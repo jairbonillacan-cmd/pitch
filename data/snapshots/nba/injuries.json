@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "league": "nba",
-  "observedAt": "2026-11-28T18:41:02.715Z",
+  "observedAt": "2026-11-28T19:54:59.730Z",
   "source": "espn-public-nba",
   "coverageStatus": "ok",
   "entries": [
@@ -367,13 +367,13 @@
     },
     {
       "teamId": "nba.indiana-pacers",
-      "player": "Tyrese Haliburton",
+      "player": "Quenton Jackson",
       "position": "G",
       "status": "Baja",
-      "detail": "Isquiotibiales",
-      "injuryType": "Hamstring",
-      "returnDate": "2026-12-13",
-      "reportedAt": "2026-11-28T15:24:00.000Z"
+      "detail": "Personal",
+      "injuryType": "Personal",
+      "returnDate": "2026-12-01",
+      "reportedAt": "2026-11-28T19:12:00.000Z"
     },
     {
       "teamId": "nba.indiana-pacers",
@@ -383,7 +383,17 @@
       "detail": "Isquiotibiales",
       "injuryType": "Hamstring",
       "returnDate": "2026-11-28",
-      "reportedAt": "2026-11-27T23:02:00.000Z"
+      "reportedAt": "2026-11-28T19:07:00.000Z"
+    },
+    {
+      "teamId": "nba.indiana-pacers",
+      "player": "Tyrese Haliburton",
+      "position": "G",
+      "status": "Baja",
+      "detail": "Isquiotibiales",
+      "injuryType": "Hamstring",
+      "returnDate": "2026-12-13",
+      "reportedAt": "2026-11-28T15:24:00.000Z"
     },
     {
       "teamId": "nba.indiana-pacers",
@@ -487,13 +497,43 @@
     },
     {
       "teamId": "nba.milwaukee-bucks",
+      "player": "Tyler Herro",
+      "position": "G",
+      "status": "Baja",
+      "detail": "Pie",
+      "injuryType": "Foot",
+      "returnDate": "2026-11-30",
+      "reportedAt": "2026-11-28T19:37:00.000Z"
+    },
+    {
+      "teamId": "nba.milwaukee-bucks",
       "player": "Kasparas Jakucionis",
       "position": "G",
-      "status": "Duda",
+      "status": "Baja",
       "detail": "Tobillo",
       "injuryType": "Ankle",
-      "returnDate": "2026-11-28",
-      "reportedAt": "2026-11-28T13:58:00.000Z"
+      "returnDate": "2026-11-30",
+      "reportedAt": "2026-11-28T19:37:00.000Z"
+    },
+    {
+      "teamId": "nba.milwaukee-bucks",
+      "player": "Kyle Kuzma",
+      "position": "F",
+      "status": "Baja",
+      "detail": "Pie",
+      "injuryType": "Foot",
+      "returnDate": "2026-11-30",
+      "reportedAt": "2026-11-28T19:36:00.000Z"
+    },
+    {
+      "teamId": "nba.milwaukee-bucks",
+      "player": "Jaime Jaquez Jr.",
+      "position": "F",
+      "status": "Baja",
+      "detail": "Tobillo",
+      "injuryType": "Ankle",
+      "returnDate": "2026-11-30",
+      "reportedAt": "2026-11-28T19:36:00.000Z"
     },
     {
       "teamId": "nba.minnesota-timberwolves",
@@ -737,6 +777,36 @@
     },
     {
       "teamId": "nba.philadelphia-76ers",
+      "player": "Dean Wade",
+      "position": "F",
+      "status": "Baja",
+      "detail": "Isquiotibiales",
+      "injuryType": "Hamstring",
+      "returnDate": "2026-12-01",
+      "reportedAt": "2026-11-28T19:23:00.000Z"
+    },
+    {
+      "teamId": "nba.philadelphia-76ers",
+      "player": "Kentavious Caldwell-Pope",
+      "position": "G",
+      "status": "Duda",
+      "detail": "Hand",
+      "injuryType": "Hand",
+      "returnDate": "2026-11-28",
+      "reportedAt": "2026-11-28T19:21:00.000Z"
+    },
+    {
+      "teamId": "nba.philadelphia-76ers",
+      "player": "Dominick Barlow",
+      "position": "F",
+      "status": "Baja",
+      "detail": "Espalda",
+      "injuryType": "Back",
+      "returnDate": "2026-12-01",
+      "reportedAt": "2026-11-28T19:17:00.000Z"
+    },
+    {
+      "teamId": "nba.philadelphia-76ers",
       "player": "Joel Embiid",
       "position": "C",
       "status": "Baja",
@@ -744,16 +814,6 @@
       "injuryType": "Foot",
       "returnDate": "2026-12-01",
       "reportedAt": "2026-11-28T17:33:00.000Z"
-    },
-    {
-      "teamId": "nba.philadelphia-76ers",
-      "player": "Dean Wade",
-      "position": "F",
-      "status": "Duda",
-      "detail": "Isquiotibiales",
-      "injuryType": "Hamstring",
-      "returnDate": "2026-11-28",
-      "reportedAt": "2026-11-28T13:58:00.000Z"
     },
     {
       "teamId": "nba.philadelphia-76ers",

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "league": "nhl",
-  "observedAt": "2026-11-28T18:41:02.715Z",
+  "observedAt": "2026-11-28T19:54:59.730Z",
   "source": "espn-public-nhl",
   "coverageStatus": "ok",
   "entries": [
@@ -107,16 +107,6 @@
     },
     {
       "teamId": "nhl.calgary-flames",
-      "player": "Jonathan Huberdeau",
-      "position": "LW",
-      "status": "Baja",
-      "detail": "Cadera",
-      "injuryType": "Hip",
-      "returnDate": "2026-12-03",
-      "reportedAt": "2026-11-19T04:00:00.000Z"
-    },
-    {
-      "teamId": "nhl.calgary-flames",
       "player": "Kevin Bahl",
       "position": "D",
       "status": "Baja",
@@ -129,11 +119,11 @@
       "teamId": "nhl.carolina-hurricanes",
       "player": "Nikolaj Ehlers",
       "position": "LW",
-      "status": "Duda",
+      "status": "Baja",
       "detail": "Lower Body",
       "injuryType": "Lower Body",
-      "returnDate": "2026-11-28",
-      "reportedAt": "2026-11-26T14:08:00.000Z"
+      "returnDate": "2026-11-30",
+      "reportedAt": "2026-11-28T19:00:00.000Z"
     },
     {
       "teamId": "nhl.chicago-blackhawks",
@@ -187,6 +177,16 @@
     },
     {
       "teamId": "nhl.colorado-avalanche",
+      "player": "Nathan MacKinnon",
+      "position": "C",
+      "status": "Baja",
+      "detail": "Lower Body",
+      "injuryType": "Lower Body",
+      "returnDate": "2027-02-13",
+      "reportedAt": "2026-11-28T18:52:00.000Z"
+    },
+    {
+      "teamId": "nhl.colorado-avalanche",
       "player": "Martin Necas",
       "position": "C",
       "status": "Duda",
@@ -204,16 +204,6 @@
       "injuryType": "Concussion",
       "returnDate": "2026-12-08",
       "reportedAt": "2026-11-27T01:27:00.000Z"
-    },
-    {
-      "teamId": "nhl.colorado-avalanche",
-      "player": "Nathan MacKinnon",
-      "position": "C",
-      "status": "Baja",
-      "detail": "Lower Body",
-      "injuryType": "Lower Body",
-      "returnDate": "2027-02-13",
-      "reportedAt": "2026-11-21T20:30:00.000Z"
     },
     {
       "teamId": "nhl.colorado-avalanche",
@@ -617,16 +607,6 @@
     },
     {
       "teamId": "nhl.new-york-rangers",
-      "player": "Igor Shesterkin",
-      "position": "G",
-      "status": "Baja",
-      "detail": "Rodilla",
-      "injuryType": "Knee",
-      "returnDate": "2027-09-15",
-      "reportedAt": "2026-10-11T21:06:00.000Z"
-    },
-    {
-      "teamId": "nhl.new-york-rangers",
       "player": "Aidan Thompson",
       "position": "C",
       "status": "Baja",
@@ -834,16 +814,6 @@
       "injuryType": "Lower Body",
       "returnDate": "2026-12-02",
       "reportedAt": "2026-11-24T22:25:00.000Z"
-    },
-    {
-      "teamId": "nhl.st-louis-blues",
-      "player": "Torey Krug",
-      "position": "D",
-      "status": "Baja",
-      "detail": "Tobillo",
-      "injuryType": "Ankle",
-      "returnDate": "2027-07-01",
-      "reportedAt": "2026-10-13T01:42:00.000Z"
     },
     {
       "teamId": "nhl.st-louis-blues",
@@ -1154,16 +1124,6 @@
       "injuryType": "Lower Body",
       "returnDate": "2026-12-06",
       "reportedAt": "2026-10-23T18:11:00.000Z"
-    },
-    {
-      "teamId": "nhl.winnipeg-jets",
-      "player": "Nick Bjugstad",
-      "position": "C",
-      "status": "Baja",
-      "detail": "Pectoral",
-      "injuryType": "Pectoral",
-      "returnDate": "2027-03-11",
-      "reportedAt": "2026-10-23T16:48:00.000Z"
     }
   ]
 }

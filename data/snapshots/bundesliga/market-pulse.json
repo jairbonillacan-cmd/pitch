@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "league": "bundesliga",
-  "observedAt": "2026-11-28T18:48:27.968Z",
+  "observedAt": "2026-11-28T19:56:28.974Z",
   "entries": [
     {
       "gameId": "bundesliga-2026-27-md10-augsburg-mainz",
@@ -214,16 +214,16 @@
       "gameId": "bundesliga-2026-27-md11-borussia-dortmund-bayer-leverkusen",
       "source": "polymarket",
       "unit": "usd",
-      "observedAt": "2026-11-28T18:48:27.968Z",
+      "observedAt": "2026-11-28T19:56:28.974Z",
       "outcomes": [
         {
           "side": "home",
-          "volume": 4790.543981999999,
-          "price": 0.45
+          "volume": 4818.804856,
+          "price": 0.455
         },
         {
           "side": "draw",
-          "volume": 26.5,
+          "volume": 68.16666699999999,
           "price": 0.235
         },
         {
@@ -237,21 +237,21 @@
       "gameId": "bundesliga-2026-27-md11-freiburg-rb-leipzig",
       "source": "polymarket",
       "unit": "usd",
-      "observedAt": "2026-11-28T18:48:27.968Z",
+      "observedAt": "2026-11-28T19:56:28.974Z",
       "outcomes": [
         {
           "side": "home",
-          "volume": 70.473751,
+          "volume": 76.18803700000001,
           "price": 0.345
         },
         {
           "side": "draw",
-          "volume": 159.19,
+          "volume": 163.19,
           "price": 0.245
         },
         {
           "side": "away",
-          "volume": 661.5767510000001,
+          "volume": 740.876751,
           "price": 0.405
         }
       ]
@@ -283,7 +283,7 @@
       "gameId": "bundesliga-2026-27-md11-hoffenheim-augsburg",
       "source": "polymarket",
       "unit": "usd",
-      "observedAt": "2026-11-28T18:48:27.968Z",
+      "observedAt": "2026-11-28T19:56:28.974Z",
       "outcomes": [
         {
           "side": "home",
@@ -297,8 +297,8 @@
         },
         {
           "side": "away",
-          "volume": 273.549779,
-          "price": 0.23
+          "volume": 274.848479,
+          "price": 0.235
         }
       ]
     },
