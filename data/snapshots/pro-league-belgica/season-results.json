@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "pro-league-belgica",
   "season": "2026/27",
-  "updatedAt": "2026-11-27T19:49:57.890Z",
+  "updatedAt": "2026-11-28T18:41:58.164Z",
   "matches": [
     {
       "id": "pro-league-belgica-2026-08-07-brugge-kv-kv-kortrijk-n6m4ea",
@@ -1189,6 +1189,28 @@
       "homeTeam": "pro-league-belgica.lommel",
       "awayTeam": "pro-league-belgica.standard-liege",
       "homeScore": 1,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "pro-league-belgica-2026-11-27-oud-heverlee-l-kv-kortrijk-azl7yc",
+      "date": "2026-11-27",
+      "startTime": "2026-11-27T19:45:00.000Z",
+      "round": "Regular season · Matchday 13",
+      "homeTeam": "pro-league-belgica.oud-heverlee-leuven",
+      "awayTeam": "pro-league-belgica.kv-kortrijk",
+      "homeScore": 2,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "pro-league-belgica-2026-11-28-kvc-westerlo-raal-la-louvie-kcwm59",
+      "date": "2026-11-28",
+      "startTime": "2026-11-28T15:00:00.000Z",
+      "round": "Regular season · Matchday 13",
+      "homeTeam": "pro-league-belgica.kvc-westerlo",
+      "awayTeam": "pro-league-belgica.raal-la-louviere",
+      "homeScore": 0,
       "awayScore": 2,
       "neutralSite": false
     }

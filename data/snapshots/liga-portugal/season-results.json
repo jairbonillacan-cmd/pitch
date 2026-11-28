@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "liga-portugal",
   "season": "2026/27",
-  "updatedAt": "2026-11-27T19:49:57.890Z",
+  "updatedAt": "2026-11-28T18:41:58.164Z",
   "matches": [
     {
       "id": "liga-portugal-2026-08-07-estoril-praia-famalicao-wyu5am",
@@ -1080,6 +1080,39 @@
       "awayTeam": "liga-portugal.benfica",
       "homeScore": 2,
       "awayScore": 3,
+      "neutralSite": false
+    },
+    {
+      "id": "liga-portugal-2026-11-27-cs-maritimo-nacional-wfe5c3",
+      "date": "2026-11-27",
+      "startTime": "2026-11-27T20:15:00.000Z",
+      "round": "Regular season · Matchday 12",
+      "homeTeam": "liga-portugal.cs-maritimo",
+      "awayTeam": "liga-portugal.nacional",
+      "homeScore": 1,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "liga-portugal-2026-11-28-moreirense-santa-clara-mkxyjn",
+      "date": "2026-11-28",
+      "startTime": "2026-11-28T15:30:00.000Z",
+      "round": "Regular season · Matchday 12",
+      "homeTeam": "liga-portugal.moreirense",
+      "awayTeam": "liga-portugal.santa-clara",
+      "homeScore": 0,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "liga-portugal-2026-11-28-arouca-rio-ave-wvckwd",
+      "date": "2026-11-28",
+      "startTime": "2026-11-28T15:30:00.000Z",
+      "round": "Regular season · Matchday 12",
+      "homeTeam": "liga-portugal.arouca",
+      "awayTeam": "liga-portugal.rio-ave",
+      "homeScore": 0,
+      "awayScore": 0,
       "neutralSite": false
     }
   ]

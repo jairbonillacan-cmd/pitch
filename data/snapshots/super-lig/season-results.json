@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "super-lig",
   "season": "2026/27",
-  "updatedAt": "2026-11-27T19:49:57.890Z",
+  "updatedAt": "2026-11-28T18:41:58.164Z",
   "matches": [
     {
       "id": "super-lig-2026-08-14-galatasaray-corum-55kt5k",
@@ -1210,6 +1210,28 @@
       "round": "Regular season · Matchday 13",
       "homeTeam": "super-lig.alanyaspor",
       "awayTeam": "super-lig.konyaspor",
+      "homeScore": 1,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "super-lig-2026-11-28-samsunspor-genclerbirligi-m5u3rt",
+      "date": "2026-11-28",
+      "startTime": "2026-11-28T13:00:00.000Z",
+      "round": "Regular season · Matchday 13",
+      "homeTeam": "super-lig.samsunspor",
+      "awayTeam": "super-lig.genclerbirligi",
+      "homeScore": 3,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "super-lig-2026-11-28-gaziantep-amedspor-2puqnd",
+      "date": "2026-11-28",
+      "startTime": "2026-11-28T16:00:00.000Z",
+      "round": "Regular season · Matchday 13",
+      "homeTeam": "super-lig.gaziantep",
+      "awayTeam": "super-lig.amedspor",
       "homeScore": 1,
       "awayScore": 2,
       "neutralSite": false

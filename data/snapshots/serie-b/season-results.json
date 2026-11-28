@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "serie-b",
   "season": "2026/27",
-  "updatedAt": "2026-11-27T19:49:57.890Z",
+  "updatedAt": "2026-11-28T18:41:58.164Z",
   "matches": [
     {
       "id": "serie-b-2026-08-21-l-r-vicenza-catanzaro-j05jn1",
@@ -1432,6 +1432,50 @@
       "awayTeam": "serie-b.arezzo",
       "homeScore": 3,
       "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "serie-b-2026-11-28-empoli-hellas-verona-a3cbdj",
+      "date": "2026-11-28",
+      "startTime": "2026-11-28T14:00:00.000Z",
+      "round": "Regular season · Matchday 14",
+      "homeTeam": "serie-b.empoli",
+      "awayTeam": "serie-b.hellas-verona",
+      "homeScore": 2,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "serie-b-2026-11-28-carrarese-juve-stabia-f7n5ii",
+      "date": "2026-11-28",
+      "startTime": "2026-11-28T14:00:00.000Z",
+      "round": "Regular season · Matchday 14",
+      "homeTeam": "serie-b.carrarese",
+      "awayTeam": "serie-b.juve-stabia",
+      "homeScore": 3,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "serie-b-2026-11-28-ascoli-virtus-entella-a4pq6s",
+      "date": "2026-11-28",
+      "startTime": "2026-11-28T14:00:00.000Z",
+      "round": "Regular season · Matchday 14",
+      "homeTeam": "serie-b.ascoli",
+      "awayTeam": "serie-b.virtus-entella",
+      "homeScore": 2,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "serie-b-2026-11-28-l-r-vicenza-cesena-djx4rl",
+      "date": "2026-11-28",
+      "startTime": "2026-11-28T16:15:00.000Z",
+      "round": "Regular season · Matchday 14",
+      "homeTeam": "serie-b.l-r-vicenza",
+      "awayTeam": "serie-b.cesena",
+      "homeScore": 1,
+      "awayScore": 1,
       "neutralSite": false
     }
   ]

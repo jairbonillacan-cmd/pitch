@@ -1,8 +1,17 @@
 {
   "schemaVersion": 1,
   "league": "ligapro-ecuador",
-  "observedAt": "2026-11-27T19:49:57.890Z",
+  "observedAt": "2026-11-28T18:41:58.164Z",
   "source": "pitchlab-availability",
-  "coverageStatus": "partial",
-  "entries": []
+  "coverageStatus": "ok",
+  "entries": [
+    {
+      "teamId": "ligapro-ecuador.ldu",
+      "player": "José Quintero",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Lesión reportada",
+      "reportedAt": "2026-11-28T18:41:58.164Z"
+    }
+  ]
 }

@@ -1,10 +1,100 @@
 {
   "schemaVersion": 1,
   "league": "serie-b",
-  "observedAt": "2026-11-27T19:49:57.890Z",
+  "observedAt": "2026-11-28T18:41:58.164Z",
   "source": "pitchlab-availability",
   "coverageStatus": "ok",
   "entries": [
+    {
+      "teamId": "serie-b.avellino",
+      "player": "Andrea Favilli",
+      "position": "Delantero",
+      "status": "Baja",
+      "detail": "Unknown",
+      "injuryType": "Unknown",
+      "reportedAt": "2026-11-28T18:41:58.164Z"
+    },
+    {
+      "teamId": "serie-b.avellino",
+      "player": "Antony Iannarilli",
+      "position": "Portero",
+      "status": "Baja",
+      "detail": "Calf Injury",
+      "injuryType": "Calf Injury",
+      "reportedAt": "2026-11-28T18:41:58.164Z"
+    },
+    {
+      "teamId": "serie-b.avellino",
+      "player": "Lorenco Šimić",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Unknown",
+      "injuryType": "Unknown",
+      "reportedAt": "2026-11-28T18:41:58.164Z"
+    },
+    {
+      "teamId": "serie-b.avellino",
+      "player": "Luca Di Maggio",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Unknown",
+      "injuryType": "Unknown",
+      "reportedAt": "2026-11-28T18:41:58.164Z"
+    },
+    {
+      "teamId": "serie-b.mantova",
+      "player": "Simone Trimboli",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "yellow_card_accumulation_suspension",
+      "injuryType": "yellow_card_accumulation_suspension",
+      "reportedAt": "2026-11-28T18:41:58.164Z"
+    },
+    {
+      "teamId": "serie-b.arezzo",
+      "player": "Luca Chierico",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Knee Injury",
+      "injuryType": "Knee Injury",
+      "reportedAt": "2026-11-28T18:41:58.164Z"
+    },
+    {
+      "teamId": "serie-b.padova",
+      "player": "Gabriele Artistico",
+      "position": "Delantero",
+      "status": "Baja",
+      "detail": "Muscle Injury",
+      "injuryType": "Muscle Injury",
+      "reportedAt": "2026-11-28T18:41:58.164Z"
+    },
+    {
+      "teamId": "serie-b.padova",
+      "player": "Nicolas Galazzi",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Achilles Tendon Injury",
+      "injuryType": "Achilles Tendon Injury",
+      "reportedAt": "2026-11-28T18:41:58.164Z"
+    },
+    {
+      "teamId": "serie-b.padova",
+      "player": "Pietro Fusi",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "yellow_card_accumulation_suspension",
+      "injuryType": "yellow_card_accumulation_suspension",
+      "reportedAt": "2026-11-28T18:41:58.164Z"
+    },
+    {
+      "teamId": "serie-b.juve-stabia",
+      "player": "Nicola Patanè",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Unknown",
+      "injuryType": "Unknown",
+      "reportedAt": "2026-11-28T18:41:58.164Z"
+    },
     {
       "teamId": "serie-b.virtus-entella",
       "player": "Mattia Alborghetti",
@@ -12,70 +102,16 @@
       "status": "Baja",
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
-      "reportedAt": "2026-11-27T19:49:57.890Z"
+      "reportedAt": "2026-11-28T18:41:58.164Z"
     },
     {
-      "teamId": "serie-b.ascoli",
-      "player": "Gennaro Acampora",
+      "teamId": "serie-b.hellas-verona",
+      "player": "Davide De Battisti",
       "position": "Mediocampista",
       "status": "Baja",
       "detail": "Unknown",
       "injuryType": "Unknown",
-      "reportedAt": "2026-11-27T19:49:57.890Z"
-    },
-    {
-      "teamId": "serie-b.l-r-vicenza",
-      "player": "Frank Tsadjout",
-      "position": "Delantero",
-      "status": "Baja",
-      "detail": "Hip Injury",
-      "injuryType": "Hip Injury",
-      "reportedAt": "2026-11-27T19:49:57.890Z"
-    },
-    {
-      "teamId": "serie-b.l-r-vicenza",
-      "player": "Nicolò Brighenti",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "yellow_card_accumulation_suspension",
-      "injuryType": "yellow_card_accumulation_suspension",
-      "reportedAt": "2026-11-27T19:49:57.890Z"
-    },
-    {
-      "teamId": "serie-b.palermo",
-      "player": "Antonio Palumbo",
-      "position": "Delantero",
-      "status": "Baja",
-      "detail": "Unknown",
-      "injuryType": "Unknown",
-      "reportedAt": "2026-11-27T19:49:57.890Z"
-    },
-    {
-      "teamId": "serie-b.palermo",
-      "player": "Mattia Bani",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "Muscle Injury",
-      "injuryType": "Muscle Injury",
-      "reportedAt": "2026-11-27T19:49:57.890Z"
-    },
-    {
-      "teamId": "serie-b.palermo",
-      "player": "Niccolò Pierozzi",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Dislocated Shoulder",
-      "injuryType": "Dislocated Shoulder",
-      "reportedAt": "2026-11-27T19:49:57.890Z"
-    },
-    {
-      "teamId": "serie-b.empoli",
-      "player": "Luca Magnino",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Hernia",
-      "injuryType": "Hernia",
-      "reportedAt": "2026-11-27T19:49:57.890Z"
+      "reportedAt": "2026-11-28T18:41:58.164Z"
     }
   ]
 }

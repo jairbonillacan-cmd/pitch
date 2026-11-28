@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "mls",
   "season": "2026",
-  "updatedAt": "2026-11-27T19:49:57.890Z",
+  "updatedAt": "2026-11-28T18:41:58.164Z",
   "matches": [
     {
       "id": "mls-2026-07-16-montreal-toronto-uyevum",
@@ -3323,6 +3323,28 @@
       "homeTeam": "mls.san-jose-earthquakes",
       "awayTeam": "mls.houston-dynamo",
       "homeScore": 2,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "mls-2026-11-28-columbus-crew-inter-miami-8iiytl",
+      "date": "2026-11-28",
+      "startTime": "2026-11-28T01:00:00.000Z",
+      "round": "Round 1",
+      "homeTeam": "mls.columbus-crew",
+      "awayTeam": "mls.inter-miami",
+      "homeScore": 1,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "mls-2026-11-28-real-salt-lake-vancouver-whit-uaet10",
+      "date": "2026-11-28",
+      "startTime": "2026-11-28T03:00:00.000Z",
+      "round": "Round 1",
+      "homeTeam": "mls.real-salt-lake",
+      "awayTeam": "mls.vancouver-whitecaps",
+      "homeScore": 0,
       "awayScore": 1,
       "neutralSite": false
     }

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "laliga",
   "season": "laliga-2026-27",
-  "updatedAt": "2026-11-27T19:55:57.623Z",
+  "updatedAt": "2026-11-28T18:47:39.884Z",
   "matches": [
     {
       "id": "la-liga:2026-27:alaves:getafe",
@@ -154,28 +154,6 @@
       "round": "Jornada 2",
       "homeTeam": "laliga.malaga",
       "awayTeam": "laliga.deportivo-la-coruna",
-      "homeScore": 1,
-      "awayScore": 1,
-      "neutralSite": false
-    },
-    {
-      "id": "laliga-espn-401882909",
-      "date": "2026-08-24",
-      "startTime": "2026-08-24T17:30Z",
-      "round": null,
-      "homeTeam": "laliga.osasuna",
-      "awayTeam": "laliga.levante",
-      "homeScore": 0,
-      "awayScore": 0,
-      "neutralSite": false
-    },
-    {
-      "id": "laliga-espn-401882910",
-      "date": "2026-08-24",
-      "startTime": "2026-08-24T19:30Z",
-      "round": null,
-      "homeTeam": "laliga.malaga",
-      "awayTeam": "laliga.alaves",
       "homeScore": 1,
       "awayScore": 1,
       "neutralSite": false
@@ -1553,6 +1531,28 @@
       "awayTeam": "laliga.racing-santander",
       "homeScore": 1,
       "awayScore": 3,
+      "neutralSite": false
+    },
+    {
+      "id": "laliga-espn-401882796",
+      "date": "2026-11-28",
+      "startTime": "2026-11-28T13:00Z",
+      "round": null,
+      "homeTeam": "laliga.real-betis",
+      "awayTeam": "laliga.rayo-vallecano",
+      "homeScore": 0,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "laliga-espn-401882790",
+      "date": "2026-11-28",
+      "startTime": "2026-11-28T15:15Z",
+      "round": null,
+      "homeTeam": "laliga.malaga",
+      "awayTeam": "laliga.athletic-club",
+      "homeScore": 3,
+      "awayScore": 4,
       "neutralSite": false
     }
   ]

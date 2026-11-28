@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "brasileirao",
   "season": "2026",
-  "updatedAt": "2026-11-27T19:49:57.890Z",
+  "updatedAt": "2026-11-28T18:41:58.164Z",
   "matches": [
     {
       "id": "brasileirao-2026-07-16-vitoria-vasco-gama-a31ng3",
@@ -2036,6 +2036,17 @@
       "homeTeam": "brasileirao.sao-paulo",
       "awayTeam": "brasileirao.remo",
       "homeScore": 3,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "brasileirao-2026-11-27-fluminense-cruzeiro-tgfei8",
+      "date": "2026-11-27",
+      "startTime": "2026-11-27T23:00:00.000Z",
+      "round": "Regular season · Matchday 37",
+      "homeTeam": "brasileirao.fluminense",
+      "awayTeam": "brasileirao.cruzeiro",
+      "homeScore": 0,
       "awayScore": 1,
       "neutralSite": false
     }

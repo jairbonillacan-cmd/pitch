@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "league": "bundesliga",
-  "observedAt": "2026-11-28T13:26:54.227Z",
+  "observedAt": "2026-11-28T18:48:27.968Z",
   "entries": [
     {
       "gameId": "bundesliga-2026-27-md10-augsburg-mainz",
@@ -214,12 +214,12 @@
       "gameId": "bundesliga-2026-27-md11-borussia-dortmund-bayer-leverkusen",
       "source": "polymarket",
       "unit": "usd",
-      "observedAt": "2026-11-28T13:26:54.227Z",
+      "observedAt": "2026-11-28T18:48:27.968Z",
       "outcomes": [
         {
           "side": "home",
-          "volume": 4713.780693999999,
-          "price": 0.455
+          "volume": 4790.543981999999,
+          "price": 0.45
         },
         {
           "side": "draw",
@@ -228,7 +228,7 @@
         },
         {
           "side": "away",
-          "volume": 176.791613,
+          "volume": 179.916613,
           "price": 0.315
         }
       ]
@@ -237,21 +237,21 @@
       "gameId": "bundesliga-2026-27-md11-freiburg-rb-leipzig",
       "source": "polymarket",
       "unit": "usd",
-      "observedAt": "2026-11-28T13:26:54.227Z",
+      "observedAt": "2026-11-28T18:48:27.968Z",
       "outcomes": [
         {
           "side": "home",
-          "volume": 67.04517899999999,
-          "price": 0.355
+          "volume": 70.473751,
+          "price": 0.345
         },
         {
           "side": "draw",
-          "volume": 151.19,
+          "volume": 159.19,
           "price": 0.245
         },
         {
           "side": "away",
-          "volume": 550.154474,
+          "volume": 661.5767510000001,
           "price": 0.405
         }
       ]
@@ -283,11 +283,11 @@
       "gameId": "bundesliga-2026-27-md11-hoffenheim-augsburg",
       "source": "polymarket",
       "unit": "usd",
-      "observedAt": "2026-11-28T13:26:54.227Z",
+      "observedAt": "2026-11-28T18:48:27.968Z",
       "outcomes": [
         {
           "side": "home",
-          "volume": 86.961005,
+          "volume": 157.33293500000002,
           "price": 0.565
         },
         {
@@ -298,7 +298,7 @@
         {
           "side": "away",
           "volume": 273.549779,
-          "price": 0.225
+          "price": 0.23
         }
       ]
     },

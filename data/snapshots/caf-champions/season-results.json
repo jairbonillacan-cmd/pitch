@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "caf-champions",
   "season": "2026/27",
-  "updatedAt": "2026-11-27T19:49:57.890Z",
+  "updatedAt": "2026-11-28T18:41:58.164Z",
   "matches": [
     {
       "id": "caf-champions-2026-09-04-swehly-kvz-u51eqt",
@@ -599,12 +599,12 @@
       "neutralSite": false
     },
     {
-      "id": "caf-champions-2026-09-13-teungueth-bara-mama-0jepe3",
+      "id": "caf-champions-2026-09-13-teungueth-canchungo-psj2wu",
       "date": "2026-09-13",
       "startTime": "2026-09-13T17:00:00.000Z",
       "round": "Qualification Round 1",
       "homeTeam": "caf-champions.teungueth",
-      "awayTeam": "caf-champions.bara-mama",
+      "awayTeam": "caf-champions.canchungo",
       "homeScore": 1,
       "awayScore": 0,
       "neutralSite": false
@@ -991,6 +991,50 @@
       "homeTeam": "caf-champions.africain",
       "awayTeam": "caf-champions.tout-puissant-mazembe",
       "homeScore": 1,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "caf-champions-2026-11-28-young-africans-mc-alger-y2rczl",
+      "date": "2026-11-28",
+      "startTime": "2026-11-28T13:00:00.000Z",
+      "round": "Group B · Matchday 1",
+      "homeTeam": "caf-champions.young-africans",
+      "awayTeam": "caf-champions.mc-alger",
+      "homeScore": 0,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "caf-champions-2026-11-28-zamalek-africain-g9cm5d",
+      "date": "2026-11-28",
+      "startTime": "2026-11-28T16:00:00.000Z",
+      "round": "Group B · Matchday 1",
+      "homeTeam": "caf-champions.zamalek",
+      "awayTeam": "caf-champions.africain",
+      "homeScore": 1,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "caf-champions-2026-11-28-pyramids-maghreb-fes-3quqh1",
+      "date": "2026-11-28",
+      "startTime": "2026-11-28T16:00:00.000Z",
+      "round": "Group D · Matchday 1",
+      "homeTeam": "caf-champions.pyramids",
+      "awayTeam": "caf-champions.maghreb-fes",
+      "homeScore": 2,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "caf-champions-2026-11-28-esperance-spor-wiliete-r9pl55",
+      "date": "2026-11-28",
+      "startTime": "2026-11-28T16:00:00.000Z",
+      "round": "Group A · Matchday 1",
+      "homeTeam": "caf-champions.esperance-sportive-tunis",
+      "awayTeam": "caf-champions.wiliete",
+      "homeScore": 3,
       "awayScore": 0,
       "neutralSite": false
     }

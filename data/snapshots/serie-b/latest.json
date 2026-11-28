@@ -5,7 +5,7 @@
   "season": "serie-b-2026-27",
   "seasonLabel": "2026/27",
   "periodLabel": "Regular season · Matchday 12",
-  "updatedAt": "2026-11-27T19:49:57.890Z",
+  "updatedAt": "2026-11-28T18:41:58.164Z",
   "source": "pitchlab-football-v2",
   "provenance": "derived",
   "isDemo": false,
@@ -15,11 +15,11 @@
       "name": "L.R. Vicenza",
       "shortName": "L.R. Vicenza",
       "code": "LRV",
-      "forPerGame": 1.2307692307692308,
-      "againstPerGame": 2.076923076923077,
-      "gamesPlayed": 13,
-      "adjustedFor": 1.1870475678702717,
-      "adjustedAgainst": 1.5785599859073012
+      "forPerGame": 1.2142857142857142,
+      "againstPerGame": 2,
+      "gamesPlayed": 14,
+      "adjustedFor": 1.1626881597491607,
+      "adjustedAgainst": 1.5350782088383852
     },
     "serie-b.catanzaro": {
       "teamId": "serie-b.catanzaro",
@@ -29,8 +29,8 @@
       "forPerGame": 1.3076923076923077,
       "againstPerGame": 1.9230769230769231,
       "gamesPlayed": 13,
-      "adjustedFor": 1.2431632977309346,
-      "adjustedAgainst": 1.489444170213036
+      "adjustedFor": 1.2349326892020267,
+      "adjustedAgainst": 1.4759536512544529
     },
     "serie-b.sudtirol": {
       "teamId": "serie-b.sudtirol",
@@ -40,30 +40,30 @@
       "forPerGame": 1.1538461538461537,
       "againstPerGame": 1.2307692307692308,
       "gamesPlayed": 13,
-      "adjustedFor": 1.1248962300071377,
-      "adjustedAgainst": 1.1713204129135633
+      "adjustedFor": 1.1152385696078262,
+      "adjustedAgainst": 1.1656490531463375
     },
     "serie-b.virtus-entella": {
       "teamId": "serie-b.virtus-entella",
       "name": "Virtus Entella",
       "shortName": "Virtus Entella",
       "code": "VIR",
-      "forPerGame": 1,
-      "againstPerGame": 1.2307692307692308,
-      "gamesPlayed": 13,
-      "adjustedFor": 1.059695579066964,
-      "adjustedAgainst": 1.174944184569819
+      "forPerGame": 0.9285714285714286,
+      "againstPerGame": 1.2857142857142858,
+      "gamesPlayed": 14,
+      "adjustedFor": 1.0071842623322458,
+      "adjustedAgainst": 1.1865821103580567
     },
     "serie-b.carrarese": {
       "teamId": "serie-b.carrarese",
       "name": "Carrarese",
       "shortName": "Carrarese",
       "code": "CAR",
-      "forPerGame": 0.8461538461538461,
-      "againstPerGame": 1.0769230769230769,
-      "gamesPlayed": 13,
-      "adjustedFor": 0.9421052546542904,
-      "adjustedAgainst": 1.0691730390335132
+      "forPerGame": 1,
+      "againstPerGame": 1.0714285714285714,
+      "gamesPlayed": 14,
+      "adjustedFor": 1.0113676130287976,
+      "adjustedAgainst": 1.0657458907361845
     },
     "serie-b.mantova": {
       "teamId": "serie-b.mantova",
@@ -73,8 +73,8 @@
       "forPerGame": 1.4615384615384615,
       "againstPerGame": 1.1538461538461537,
       "gamesPlayed": 13,
-      "adjustedFor": 1.2686438959640913,
-      "adjustedAgainst": 1.123778014552856
+      "adjustedFor": 1.2561392863958072,
+      "adjustedAgainst": 1.1147944376708898
     },
     "serie-b.avellino": {
       "teamId": "serie-b.avellino",
@@ -84,8 +84,8 @@
       "forPerGame": 1.6153846153846154,
       "againstPerGame": 0.9230769230769231,
       "gamesPlayed": 13,
-      "adjustedFor": 1.3745913701737267,
-      "adjustedAgainst": 0.981391370335131
+      "adjustedFor": 1.3680718178979079,
+      "adjustedAgainst": 0.9769827995513202
     },
     "serie-b.arezzo": {
       "teamId": "serie-b.arezzo",
@@ -95,19 +95,19 @@
       "forPerGame": 0.7692307692307693,
       "againstPerGame": 1.8461538461538463,
       "gamesPlayed": 13,
-      "adjustedFor": 0.9342404435778138,
-      "adjustedAgainst": 1.4852803421445941
+      "adjustedFor": 0.924096992181946,
+      "adjustedAgainst": 1.467492357874305
     },
     "serie-b.empoli": {
       "teamId": "serie-b.empoli",
       "name": "Empoli",
       "shortName": "Empoli",
       "code": "EMP",
-      "forPerGame": 0.9230769230769231,
-      "againstPerGame": 1.9230769230769231,
-      "gamesPlayed": 13,
-      "adjustedFor": 1.0154040435817864,
-      "adjustedAgainst": 1.529844805615212
+      "forPerGame": 1,
+      "againstPerGame": 1.9285714285714286,
+      "gamesPlayed": 14,
+      "adjustedFor": 1.0401213597777734,
+      "adjustedAgainst": 1.5319861971777615
     },
     "serie-b.cremonese": {
       "teamId": "serie-b.cremonese",
@@ -117,8 +117,8 @@
       "forPerGame": 1.0769230769230769,
       "againstPerGame": 1.0769230769230769,
       "gamesPlayed": 13,
-      "adjustedFor": 1.0977357416173352,
-      "adjustedAgainst": 1.0819915203658543
+      "adjustedFor": 1.0872030544412272,
+      "adjustedAgainst": 1.0760953788880978
     },
     "serie-b.benevento": {
       "teamId": "serie-b.benevento",
@@ -128,8 +128,8 @@
       "forPerGame": 1.6153846153846154,
       "againstPerGame": 1.0769230769230769,
       "gamesPlayed": 13,
-      "adjustedFor": 1.3527019470568733,
-      "adjustedAgainst": 1.1149123233944929
+      "adjustedFor": 1.3430754384405301,
+      "adjustedAgainst": 1.1044424553074175
     },
     "serie-b.modena": {
       "teamId": "serie-b.modena",
@@ -139,8 +139,8 @@
       "forPerGame": 1.7692307692307692,
       "againstPerGame": 0.8461538461538461,
       "gamesPlayed": 13,
-      "adjustedFor": 1.46995159427228,
-      "adjustedAgainst": 0.971307734223602
+      "adjustedFor": 1.4538422531268236,
+      "adjustedAgainst": 0.9622186567732889
     },
     "serie-b.pisa": {
       "teamId": "serie-b.pisa",
@@ -150,8 +150,8 @@
       "forPerGame": 1.6923076923076923,
       "againstPerGame": 1.3846153846153846,
       "gamesPlayed": 13,
-      "adjustedFor": 1.404783491866207,
-      "adjustedAgainst": 1.2423155954732332
+      "adjustedFor": 1.3899153924626986,
+      "adjustedAgainst": 1.234504844076816
     },
     "serie-b.padova": {
       "teamId": "serie-b.padova",
@@ -161,30 +161,30 @@
       "forPerGame": 1.0769230769230769,
       "againstPerGame": 1.2307692307692308,
       "gamesPlayed": 13,
-      "adjustedFor": 1.0734006456221348,
-      "adjustedAgainst": 1.1784204512777239
+      "adjustedFor": 1.0633414858823322,
+      "adjustedAgainst": 1.166321818922853
     },
     "serie-b.hellas-verona": {
       "teamId": "serie-b.hellas-verona",
       "name": "Hellas Verona",
       "shortName": "Hellas Verona",
       "code": "HEL",
-      "forPerGame": 1.5384615384615385,
-      "againstPerGame": 1.3076923076923077,
-      "gamesPlayed": 13,
-      "adjustedFor": 1.311263447549772,
-      "adjustedAgainst": 1.2187740051683307
+      "forPerGame": 1.5714285714285714,
+      "againstPerGame": 1.3571428571428572,
+      "gamesPlayed": 14,
+      "adjustedFor": 1.3155692528387566,
+      "adjustedAgainst": 1.2443864764504464
     },
     "serie-b.ascoli": {
       "teamId": "serie-b.ascoli",
       "name": "Ascoli",
       "shortName": "Ascoli",
       "code": "ASC",
-      "forPerGame": 1.5384615384615385,
-      "againstPerGame": 1.0769230769230769,
-      "gamesPlayed": 13,
-      "adjustedFor": 1.2953525729491953,
-      "adjustedAgainst": 1.108653306604908
+      "forPerGame": 1.5714285714285714,
+      "againstPerGame": 1,
+      "gamesPlayed": 14,
+      "adjustedFor": 1.3071319530584247,
+      "adjustedAgainst": 1.0592445665272374
     },
     "serie-b.palermo": {
       "teamId": "serie-b.palermo",
@@ -194,8 +194,8 @@
       "forPerGame": 2.3076923076923075,
       "againstPerGame": 1.3076923076923077,
       "gamesPlayed": 13,
-      "adjustedFor": 1.7118285044215868,
-      "adjustedAgainst": 1.2412598505907875
+      "adjustedFor": 1.7015977666248987,
+      "adjustedAgainst": 1.2266525527779186
     },
     "serie-b.juve-stabia": {
       "teamId": "serie-b.juve-stabia",
@@ -203,21 +203,21 @@
       "shortName": "Juve Stabia",
       "code": "JUV",
       "forPerGame": 1,
-      "againstPerGame": 1.2307692307692308,
-      "gamesPlayed": 13,
-      "adjustedFor": 1.0201925001691214,
-      "adjustedAgainst": 1.157958517604818
+      "againstPerGame": 1.3571428571428572,
+      "gamesPlayed": 14,
+      "adjustedFor": 1.0158286018069524,
+      "adjustedAgainst": 1.2297233646526466
     },
     "serie-b.cesena": {
       "teamId": "serie-b.cesena",
       "name": "Cesena",
       "shortName": "Cesena",
       "code": "CES",
-      "forPerGame": 1.4615384615384615,
-      "againstPerGame": 1.1538461538461537,
-      "gamesPlayed": 13,
-      "adjustedFor": 1.3143063494341742,
-      "adjustedAgainst": 1.1217609390516576
+      "forPerGame": 1.4285714285714286,
+      "againstPerGame": 1.1428571428571428,
+      "gamesPlayed": 14,
+      "adjustedFor": 1.272352403787269,
+      "adjustedAgainst": 1.101555110192479
     },
     "serie-b.sampdoria": {
       "teamId": "serie-b.sampdoria",
@@ -227,151 +227,11 @@
       "forPerGame": 1.2307692307692308,
       "againstPerGame": 1.5384615384615385,
       "gamesPlayed": 13,
-      "adjustedFor": 1.205672385439378,
-      "adjustedAgainst": 1.3091434245865137
+      "adjustedFor": 1.1959590927985158,
+      "adjustedAgainst": 1.2964738765583368
     }
   },
   "games": [
-    {
-      "id": "serie-b-2026-11-21-carrarese-virtus-entella-1d9cky",
-      "league": "serie-b",
-      "season": "serie-b-2026-27",
-      "week": 12,
-      "round": "Regular season · Matchday 12",
-      "phase": "Regular season",
-      "startTime": "2026-11-21T14:00:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "serie-b.carrarese",
-        "league": "serie-b",
-        "name": "Carrarese",
-        "shortName": "Carrarese",
-        "code": "CAR",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/1596/?bg=transparent"
-      },
-      "away": {
-        "id": "serie-b.virtus-entella",
-        "league": "serie-b",
-        "name": "Virtus Entella",
-        "shortName": "Virtus Entella",
-        "code": "VIR",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/1598/?bg=transparent"
-      },
-      "venue": "Stadio dei Marmi, Carrara",
-      "referee": "Dario Madonia",
-      "neutralSite": false,
-      "result": {
-        "home": 1,
-        "away": 0,
-        "observedAt": "2026-11-27T19:49:57.890Z",
-        "source": "pitchlab-feed"
-      }
-    },
-    {
-      "id": "serie-b-2026-11-21-ascoli-l-r-vicenza-q3yc3g",
-      "league": "serie-b",
-      "season": "serie-b-2026-27",
-      "week": 12,
-      "round": "Regular season · Matchday 12",
-      "phase": "Regular season",
-      "startTime": "2026-11-21T14:00:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "serie-b.ascoli",
-        "league": "serie-b",
-        "name": "Ascoli",
-        "shortName": "Ascoli",
-        "code": "ASC",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/3889/?bg=transparent"
-      },
-      "away": {
-        "id": "serie-b.l-r-vicenza",
-        "league": "serie-b",
-        "name": "L.R. Vicenza",
-        "shortName": "L.R. Vicenza",
-        "code": "LRV",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/1601/?bg=transparent"
-      },
-      "venue": "Cino e Lillo Del Duca, Ascoli Piceno",
-      "referee": "Michael Fabbri",
-      "neutralSite": false,
-      "result": {
-        "home": 2,
-        "away": 2,
-        "observedAt": "2026-11-27T19:49:57.890Z",
-        "source": "pitchlab-feed"
-      }
-    },
-    {
-      "id": "serie-b-2026-11-21-catanzaro-palermo-09d4ss",
-      "league": "serie-b",
-      "season": "serie-b-2026-27",
-      "week": 12,
-      "round": "Regular season · Matchday 12",
-      "phase": "Regular season",
-      "startTime": "2026-11-21T16:15:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "serie-b.catanzaro",
-        "league": "serie-b",
-        "name": "Catanzaro",
-        "shortName": "Catanzaro",
-        "code": "CAT",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/1605/?bg=transparent"
-      },
-      "away": {
-        "id": "serie-b.palermo",
-        "league": "serie-b",
-        "name": "Palermo",
-        "shortName": "Palermo",
-        "code": "PAL",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/1393/?bg=transparent"
-      },
-      "venue": "Stadio Nicola Ceravolo, Catanzaro",
-      "referee": "Ermanno Feliciani",
-      "neutralSite": false,
-      "result": {
-        "home": 3,
-        "away": 1,
-        "observedAt": "2026-11-27T19:49:57.890Z",
-        "source": "pitchlab-feed"
-      }
-    },
-    {
-      "id": "serie-b-2026-11-21-empoli-pisa-ixx958",
-      "league": "serie-b",
-      "season": "serie-b-2026-27",
-      "week": 12,
-      "round": "Regular season · Matchday 12",
-      "phase": "Regular season",
-      "startTime": "2026-11-21T18:30:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "serie-b.empoli",
-        "league": "serie-b",
-        "name": "Empoli",
-        "shortName": "Empoli",
-        "code": "EMP",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/1276/?bg=transparent"
-      },
-      "away": {
-        "id": "serie-b.pisa",
-        "league": "serie-b",
-        "name": "Pisa",
-        "shortName": "Pisa",
-        "code": "PIS",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/72/?bg=transparent"
-      },
-      "venue": "Carlo Castellani, Empoli",
-      "referee": "Federico La Penna",
-      "neutralSite": false,
-      "result": {
-        "home": 0,
-        "away": 1,
-        "observedAt": "2026-11-27T19:49:57.890Z",
-        "source": "pitchlab-feed"
-      }
-    },
     {
       "id": "serie-b-2026-11-22-avellino-mantova-7sixtn",
       "league": "serie-b",
@@ -403,7 +263,7 @@
       "result": {
         "home": 4,
         "away": 1,
-        "observedAt": "2026-11-27T19:49:57.890Z",
+        "observedAt": "2026-11-28T18:41:58.164Z",
         "source": "pitchlab-feed"
       }
     },
@@ -438,7 +298,7 @@
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-11-27T19:49:57.890Z",
+        "observedAt": "2026-11-28T18:41:58.164Z",
         "source": "pitchlab-feed"
       }
     },
@@ -473,7 +333,7 @@
       "result": {
         "home": 1,
         "away": 3,
-        "observedAt": "2026-11-27T19:49:57.890Z",
+        "observedAt": "2026-11-28T18:41:58.164Z",
         "source": "pitchlab-feed"
       }
     },
@@ -508,7 +368,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-11-27T19:49:57.890Z",
+        "observedAt": "2026-11-28T18:41:58.164Z",
         "source": "pitchlab-feed"
       }
     },
@@ -543,7 +403,7 @@
       "result": {
         "home": 4,
         "away": 1,
-        "observedAt": "2026-11-27T19:49:57.890Z",
+        "observedAt": "2026-11-28T18:41:58.164Z",
         "source": "pitchlab-feed"
       }
     },
@@ -578,7 +438,7 @@
       "result": {
         "home": 0,
         "away": 1,
-        "observedAt": "2026-11-27T19:49:57.890Z",
+        "observedAt": "2026-11-28T18:41:58.164Z",
         "source": "pitchlab-feed"
       }
     },
@@ -613,7 +473,7 @@
       "result": {
         "home": 5,
         "away": 1,
-        "observedAt": "2026-11-27T19:49:57.890Z",
+        "observedAt": "2026-11-28T18:41:58.164Z",
         "source": "pitchlab-feed"
       }
     },
@@ -648,7 +508,7 @@
       "result": {
         "home": 5,
         "away": 0,
-        "observedAt": "2026-11-27T19:49:57.890Z",
+        "observedAt": "2026-11-28T18:41:58.164Z",
         "source": "pitchlab-feed"
       }
     },
@@ -683,7 +543,7 @@
       "result": {
         "home": 0,
         "away": 1,
-        "observedAt": "2026-11-27T19:49:57.890Z",
+        "observedAt": "2026-11-28T18:41:58.164Z",
         "source": "pitchlab-feed"
       }
     },
@@ -718,7 +578,7 @@
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-11-27T19:49:57.890Z",
+        "observedAt": "2026-11-28T18:41:58.164Z",
         "source": "pitchlab-feed"
       }
     },
@@ -753,7 +613,7 @@
       "result": {
         "home": 1,
         "away": 2,
-        "observedAt": "2026-11-27T19:49:57.890Z",
+        "observedAt": "2026-11-28T18:41:58.164Z",
         "source": "pitchlab-feed"
       }
     },
@@ -788,7 +648,7 @@
       "result": {
         "home": 3,
         "away": 0,
-        "observedAt": "2026-11-27T19:49:57.890Z",
+        "observedAt": "2026-11-28T18:41:58.164Z",
         "source": "pitchlab-feed"
       }
     },
@@ -800,7 +660,7 @@
       "round": "Regular season · Matchday 14",
       "phase": "Regular season",
       "startTime": "2026-11-28T14:00:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "serie-b.empoli",
         "league": "serie-b",
@@ -819,7 +679,13 @@
       },
       "venue": "Carlo Castellani, Empoli",
       "referee": "Francesco Fourneau",
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 2,
+        "away": 2,
+        "observedAt": "2026-11-28T18:41:58.164Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "serie-b-2026-11-28-carrarese-juve-stabia-f7n5ii",
@@ -829,7 +695,7 @@
       "round": "Regular season · Matchday 14",
       "phase": "Regular season",
       "startTime": "2026-11-28T14:00:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "serie-b.carrarese",
         "league": "serie-b",
@@ -848,7 +714,13 @@
       },
       "venue": "Stadio dei Marmi, Carrara",
       "referee": "Ermanno Feliciani",
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 3,
+        "away": 1,
+        "observedAt": "2026-11-28T18:41:58.164Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "serie-b-2026-11-28-ascoli-virtus-entella-a4pq6s",
@@ -858,7 +730,7 @@
       "round": "Regular season · Matchday 14",
       "phase": "Regular season",
       "startTime": "2026-11-28T14:00:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "serie-b.ascoli",
         "league": "serie-b",
@@ -877,7 +749,13 @@
       },
       "venue": "Cino e Lillo Del Duca, Ascoli Piceno",
       "referee": "Fabio Maresca",
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 2,
+        "away": 0,
+        "observedAt": "2026-11-28T18:41:58.164Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "serie-b-2026-11-28-l-r-vicenza-cesena-djx4rl",
@@ -887,7 +765,7 @@
       "round": "Regular season · Matchday 14",
       "phase": "Regular season",
       "startTime": "2026-11-28T16:15:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "serie-b.l-r-vicenza",
         "league": "serie-b",
@@ -906,7 +784,13 @@
       },
       "venue": "Stadio Romeo Menti, Vicenza",
       "referee": "Luca Pairetto",
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 1,
+        "away": 1,
+        "observedAt": "2026-11-28T18:41:58.164Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "serie-b-2026-11-28-palermo-benevento-64ljkm",
@@ -1697,1961 +1581,121 @@
       },
       "venue": "Stadio Danilo Martelli, Mantova",
       "neutralSite": false
+    },
+    {
+      "id": "serie-b-2026-12-12-juve-stabia-padova-klnot2",
+      "league": "serie-b",
+      "season": "serie-b-2026-27",
+      "week": 17,
+      "round": "Regular season · Matchday 17",
+      "phase": "Regular season",
+      "startTime": "2026-12-12T14:00:00.000Z",
+      "status": "scheduled",
+      "home": {
+        "id": "serie-b.juve-stabia",
+        "league": "serie-b",
+        "name": "Juve Stabia",
+        "shortName": "Juve Stabia",
+        "code": "JUV",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/1606/?bg=transparent"
+      },
+      "away": {
+        "id": "serie-b.padova",
+        "league": "serie-b",
+        "name": "Padova",
+        "shortName": "Padova",
+        "code": "PAD",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/1600/?bg=transparent"
+      },
+      "venue": "Stadio Romeo Menti, Castellammare di Stabia",
+      "neutralSite": false
+    },
+    {
+      "id": "serie-b-2026-12-12-cesena-palermo-52e5z1",
+      "league": "serie-b",
+      "season": "serie-b-2026-27",
+      "week": 17,
+      "round": "Regular season · Matchday 17",
+      "phase": "Regular season",
+      "startTime": "2026-12-12T16:15:00.000Z",
+      "status": "scheduled",
+      "home": {
+        "id": "serie-b.cesena",
+        "league": "serie-b",
+        "name": "Cesena",
+        "shortName": "Cesena",
+        "code": "CES",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/1275/?bg=transparent"
+      },
+      "away": {
+        "id": "serie-b.palermo",
+        "league": "serie-b",
+        "name": "Palermo",
+        "shortName": "Palermo",
+        "code": "PAL",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/1393/?bg=transparent"
+      },
+      "venue": "Orogel Stadium-Dino Manuzzi, Cesena",
+      "neutralSite": false
+    },
+    {
+      "id": "serie-b-2026-12-12-sampdoria-l-r-vicenza-qcslsq",
+      "league": "serie-b",
+      "season": "serie-b-2026-27",
+      "week": 17,
+      "round": "Regular season · Matchday 17",
+      "phase": "Regular season",
+      "startTime": "2026-12-12T18:30:00.000Z",
+      "status": "scheduled",
+      "home": {
+        "id": "serie-b.sampdoria",
+        "league": "serie-b",
+        "name": "Sampdoria",
+        "shortName": "Sampdoria",
+        "code": "SAM",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/1271/?bg=transparent"
+      },
+      "away": {
+        "id": "serie-b.l-r-vicenza",
+        "league": "serie-b",
+        "name": "L.R. Vicenza",
+        "shortName": "L.R. Vicenza",
+        "code": "LRV",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/1601/?bg=transparent"
+      },
+      "venue": "Luigi Ferraris, Genoa",
+      "neutralSite": false
+    },
+    {
+      "id": "serie-b-2026-12-13-virtus-entella-arezzo-bh3wng",
+      "league": "serie-b",
+      "season": "serie-b-2026-27",
+      "week": 17,
+      "round": "Regular season · Matchday 17",
+      "phase": "Regular season",
+      "startTime": "2026-12-13T14:00:00.000Z",
+      "status": "scheduled",
+      "home": {
+        "id": "serie-b.virtus-entella",
+        "league": "serie-b",
+        "name": "Virtus Entella",
+        "shortName": "Virtus Entella",
+        "code": "VIR",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/1598/?bg=transparent"
+      },
+      "away": {
+        "id": "serie-b.arezzo",
+        "league": "serie-b",
+        "name": "Arezzo",
+        "shortName": "Arezzo",
+        "code": "ARE",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/3887/?bg=transparent"
+      },
+      "venue": "Stadio Comunale di Chiavari, Chiavari",
+      "neutralSite": false
     }
   ],
   "analyses": {
-    "serie-b-2026-11-21-carrarese-virtus-entella-1d9cky": {
-      "game": "serie-b-2026-11-21-carrarese-virtus-entella-1d9cky",
-      "model": {
-        "id": "pitchlab-statistical-serie-b",
-        "version": "2.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 0.9417866847726594,
-        "away": 1.031553152513347,
-        "total": 1.9733398372860065,
-        "margin": -0.08976646774068764
-      },
-      "x12": [
-        0.3042007629079804,
-        0.3443400827857086,
-        0.3514591543063101
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Carrarese gana",
-          "p": 0.3042007629079804,
-          "fairOdds": 3.287302735340267
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.3443400827857086,
-          "fairOdds": 2.904105708257975
-        },
-        {
-          "market": "h2h",
-          "selection": "Virtus Entella gana",
-          "p": 0.3514591543063101,
-          "fairOdds": 2.8452808462870816
-        },
-        {
-          "market": "double_chance",
-          "selection": "Carrarese o empate",
-          "p": 0.648540845693689,
-          "fairOdds": 1.5419229284323412
-        },
-        {
-          "market": "double_chance",
-          "selection": "Virtus Entella o empate",
-          "p": 0.6957992370920187,
-          "fairOdds": 1.4371961719580773
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.6556599172142905,
-          "fairOdds": 1.5251809264911464
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.6036088062029835,
-          "fairOdds": 1.656702138410679
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.3161078795919685,
-          "fairOdds": 3.163476979095865
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.6838921204080315,
-          "fairOdds": 1.4622189233637735
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.13809812317541903,
-          "fairOdds": 7.241228026899039
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.861901876824581,
-          "fairOdds": 1.1602248781313718
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.4094873092672929,
-          "fairOdds": 2.442078123957805
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.5905126907327072,
-          "fairOdds": 1.6934437069577652
-        },
-        {
-          "market": "team_totals",
-          "selection": "Carrarese más de 1.5",
-          "line": 1.5,
-          "p": 0.24283808535023643,
-          "fairOdds": 4.117970204540762
-        },
-        {
-          "market": "team_totals",
-          "selection": "Carrarese menos de 1.5",
-          "line": 1.5,
-          "p": 0.7571619146497636,
-          "fairOdds": 1.3207214740357942
-        },
-        {
-          "market": "team_totals",
-          "selection": "Virtus Entella más de 1.5",
-          "line": 1.5,
-          "p": 0.2758469678061357,
-          "fairOdds": 3.6251984495359633
-        },
-        {
-          "market": "team_totals",
-          "selection": "Virtus Entella menos de 1.5",
-          "line": 1.5,
-          "p": 0.7241530321938643,
-          "fairOdds": 1.3809235831968294
-        },
-        {
-          "market": "correct_score",
-          "selection": "0–0",
-          "p": 0.15587075066152825,
-          "fairOdds": 6.415571848829353
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–1",
-          "p": 0.15190990255832204,
-          "fairOdds": 6.582849328180398
-        },
-        {
-          "market": "correct_score",
-          "selection": "0–1",
-          "p": 0.12649862629170416,
-          "fairOdds": 7.905224185549756
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Carrarese gana",
-              "p": 0.3042007629079804,
-              "fairOdds": 3.287302735340267
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.3443400827857086,
-              "fairOdds": 2.904105708257975
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Virtus Entella gana",
-              "p": 0.3514591543063101,
-              "fairOdds": 2.8452808462870816
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Carrarese o empate",
-              "p": 0.648540845693689,
-              "fairOdds": 1.5419229284323412
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Virtus Entella o empate",
-              "p": 0.6957992370920187,
-              "fairOdds": 1.4371961719580773
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.6556599172142905,
-              "fairOdds": 1.5251809264911464
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.6036088062029835,
-              "fairOdds": 1.656702138410679
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.3161078795919685,
-              "fairOdds": 3.163476979095865
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.6838921204080315,
-              "fairOdds": 1.4622189233637735
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.13809812317541903,
-              "fairOdds": 7.241228026899039
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.861901876824581,
-              "fairOdds": 1.1602248781313718
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.4094873092672929,
-              "fairOdds": 2.442078123957805
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.5905126907327072,
-              "fairOdds": 1.6934437069577652
-            }
-          ]
-        },
-        {
-          "group": "Goles por equipo (1.5)",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "Carrarese más de 1.5",
-              "line": 1.5,
-              "p": 0.24283808535023643,
-              "fairOdds": 4.117970204540762
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "Carrarese menos de 1.5",
-              "line": 1.5,
-              "p": 0.7571619146497636,
-              "fairOdds": 1.3207214740357942
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "Virtus Entella más de 1.5",
-              "line": 1.5,
-              "p": 0.2758469678061357,
-              "fairOdds": 3.6251984495359633
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "Virtus Entella menos de 1.5",
-              "line": 1.5,
-              "p": 0.7241530321938643,
-              "fairOdds": 1.3809235831968294
-            }
-          ]
-        },
-        {
-          "group": "Marcador exacto (más probables)",
-          "rows": [
-            {
-              "market": "correct_score",
-              "selection": "0-0",
-              "label": "0–0",
-              "p": 0.15587075066152825,
-              "fairOdds": 6.415571848829353
-            },
-            {
-              "market": "correct_score",
-              "selection": "1-1",
-              "label": "1–1",
-              "p": 0.15190990255832204,
-              "fairOdds": 6.582849328180398
-            },
-            {
-              "market": "correct_score",
-              "selection": "0-1",
-              "label": "0–1",
-              "p": 0.12649862629170416,
-              "fairOdds": 7.905224185549756
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 0,
-        "away": 0,
-        "p": 0.15587075066152825
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "0.92 goles/partido",
-          "detail": "26 % menos que la media · 11 partidos"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.24 concedidos/partido",
-          "detail": "en la media de la liga · 11 partidos"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "1.03 goles/partido",
-          "detail": "15 % menos que la media · ajustado por rival"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "1.21 concedidos/partido",
-          "detail": "en la media de la liga · ajustado por rival"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "×1.03",
-          "detail": "estimada de 110 partidos"
-        },
-        {
-          "key": "uncertainty",
-          "label": "Intervalo 90%",
-          "value": "goles 1.4–3.2",
-          "detail": "local 12%–56% · 110 partidos"
-        },
-        {
-          "key": "home_position",
-          "label": "Posición local",
-          "value": "17.º · 10 pts",
-          "detail": "de 20 equipos"
-        },
-        {
-          "key": "away_position",
-          "label": "Posición visitante",
-          "value": "16.º · 10 pts",
-          "detail": "de 20 equipos"
-        },
-        {
-          "key": "home_form",
-          "label": "Forma local",
-          "value": "G-P-G-P-P · 6 pts",
-          "detail": "5 goles a favor · 8 en contra"
-        },
-        {
-          "key": "away_form",
-          "label": "Forma visitante",
-          "value": "G-P-E-P-P · 4 pts",
-          "detail": "3 goles a favor · 7 en contra"
-        }
-      ],
-      "steps": [
-        "Sincronizando Serie B Italia · corte 19 nov 2026, 10:05",
-        "Fuerza ajustada por rival · CAR 0.74 / 0.98 · VIR 0.85 / 1.01",
-        "Ponderando 100.6 partidos por antigüedad y calidad del rival",
-        "Proyección de goles 0.94 – 1.03 · total 1.97",
-        "Simulando 121 marcadores con incertidumbre del ajuste",
-        "20 mercados listos · marcador proyectado 0–1"
-      ],
-      "inputsAsOf": "2026-11-19T16:05:39.021Z",
-      "publishedAt": "2026-11-19T16:05:39.021Z",
-      "source": "pitchlab-football-v2",
-      "picks": [
-        {
-          "profile": "conservadora",
-          "market": "totals",
-          "selection": "under_3.5",
-          "label": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.861901876824581,
-          "fairOdds": 1.1602248781313718
-        },
-        {
-          "profile": "intermedia",
-          "market": "double_chance",
-          "selection": "x2",
-          "label": "Virtus Entella o empate",
-          "p": 0.6957992370920187,
-          "fairOdds": 1.4371961719580773
-        },
-        {
-          "profile": "arriesgada",
-          "market": "btts",
-          "selection": "yes",
-          "label": "Ambos anotan: Sí",
-          "p": 0.4094873092672929,
-          "fairOdds": 2.442078123957805
-        }
-      ],
-      "confidence": {
-        "score": 29,
-        "level": "baja",
-        "reasons": [
-          "Partido parejo",
-          "Muestra suficiente",
-          "Rango de incertidumbre amplio"
-        ]
-      },
-      "projectedScore": {
-        "home": 0,
-        "away": 1,
-        "p": 0.12649862629170416
-      },
-      "insights": {
-        "why": [
-          "Virtus Entella gana en 35% de los escenarios; el empate, en 34%.",
-          "Carrarese anota 26 % menos que la media.",
-          "Virtus Entella anota 15 % menos que la media."
-        ],
-        "restDays": {
-          "home": 13,
-          "away": 13
-        }
-      },
-      "picksAt": "2026-11-19T16:05:39.021Z",
-      "matchContext": {
-        "referee": "Dario Madonia",
-        "refereeStats": {
-          "country": "Italy",
-          "matches": 33,
-          "avgYellow": 0.39,
-          "avgRed": 0.03,
-          "avgFouls": 28.4,
-          "avgGoals": 2.45
-        },
-        "weather": {
-          "description": "clear",
-          "temperatureC": 15,
-          "windSpeedKmh": 19
-        },
-        "travelDistanceKm": 66,
-        "halfTimeScore": {
-          "home": 1,
-          "away": 0
-        },
-        "stageName": "Regular season",
-        "venueCity": "Carrara",
-        "venueCountry": "Italy",
-        "venueCapacity": 5000
-      }
-    },
-    "serie-b-2026-11-21-ascoli-l-r-vicenza-q3yc3g": {
-      "game": "serie-b-2026-11-21-ascoli-l-r-vicenza-q3yc3g",
-      "model": {
-        "id": "pitchlab-statistical-serie-b",
-        "version": "2.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 2.034338389727978,
-        "away": 0.8059419010667016,
-        "total": 2.8402802907946794,
-        "margin": 1.2283964886612764
-      },
-      "x12": [
-        0.6479555026586867,
-        0.2253055476975918,
-        0.1267389496437212
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Ascoli gana",
-          "p": 0.6479555026586867,
-          "fairOdds": 1.5433158540930767
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.2253055476975918,
-          "fairOdds": 4.438417119414271
-        },
-        {
-          "market": "h2h",
-          "selection": "L.R. Vicenza gana",
-          "p": 0.1267389496437212,
-          "fairOdds": 7.890234239838054
-        },
-        {
-          "market": "double_chance",
-          "selection": "Ascoli o empate",
-          "p": 0.8732610503562785,
-          "fairOdds": 1.1451329468914406
-        },
-        {
-          "market": "double_chance",
-          "selection": "L.R. Vicenza o empate",
-          "p": 0.35204449734131305,
-          "fairOdds": 2.8405500087407507
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.774694452302408,
-          "fairOdds": 1.2908314975381316
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.7876605658502149,
-          "fairOdds": 1.269582410693091
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.540087988358452,
-          "fairOdds": 1.8515501576685838
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.45991201164154805,
-          "fairOdds": 2.174328947032139
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.3170296248283473,
-          "fairOdds": 3.1542793533615057
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.6829703751716527,
-          "fairOdds": 1.4641923520455298
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.49294540399148695,
-          "fairOdds": 2.028622220438168
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.5070545960085131,
-          "fairOdds": 1.9721742153052306
-        },
-        {
-          "market": "team_totals",
-          "selection": "Ascoli más de 1.5",
-          "line": 1.5,
-          "p": 0.6032049066545356,
-          "fairOdds": 1.657811448428278
-        },
-        {
-          "market": "team_totals",
-          "selection": "Ascoli menos de 1.5",
-          "line": 1.5,
-          "p": 0.39679509334546437,
-          "fairOdds": 2.520192453915662
-        },
-        {
-          "market": "team_totals",
-          "selection": "L.R. Vicenza más de 1.5",
-          "line": 1.5,
-          "p": 0.19334532589660802,
-          "fairOdds": 5.172092965592315
-        },
-        {
-          "market": "team_totals",
-          "selection": "L.R. Vicenza menos de 1.5",
-          "line": 1.5,
-          "p": 0.806654674103392,
-          "fairOdds": 1.239687851696284
-        },
-        {
-          "market": "correct_score",
-          "selection": "2–0",
-          "p": 0.1208655562944047,
-          "fairOdds": 8.273655710185928
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–1",
-          "p": 0.1077371825586254,
-          "fairOdds": 9.28184658491369
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–0",
-          "p": 0.1068546214499383,
-          "fairOdds": 9.358509593976736
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Ascoli gana",
-              "p": 0.6479555026586867,
-              "fairOdds": 1.5433158540930767
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.2253055476975918,
-              "fairOdds": 4.438417119414271
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "L.R. Vicenza gana",
-              "p": 0.1267389496437212,
-              "fairOdds": 7.890234239838054
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Ascoli o empate",
-              "p": 0.8732610503562785,
-              "fairOdds": 1.1451329468914406
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "L.R. Vicenza o empate",
-              "p": 0.35204449734131305,
-              "fairOdds": 2.8405500087407507
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.774694452302408,
-              "fairOdds": 1.2908314975381316
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.7876605658502149,
-              "fairOdds": 1.269582410693091
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.540087988358452,
-              "fairOdds": 1.8515501576685838
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.45991201164154805,
-              "fairOdds": 2.174328947032139
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.3170296248283473,
-              "fairOdds": 3.1542793533615057
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.6829703751716527,
-              "fairOdds": 1.4641923520455298
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.49294540399148695,
-              "fairOdds": 2.028622220438168
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.5070545960085131,
-              "fairOdds": 1.9721742153052306
-            }
-          ]
-        },
-        {
-          "group": "Goles por equipo (1.5)",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "Ascoli más de 1.5",
-              "line": 1.5,
-              "p": 0.6032049066545356,
-              "fairOdds": 1.657811448428278
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "Ascoli menos de 1.5",
-              "line": 1.5,
-              "p": 0.39679509334546437,
-              "fairOdds": 2.520192453915662
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "L.R. Vicenza más de 1.5",
-              "line": 1.5,
-              "p": 0.19334532589660802,
-              "fairOdds": 5.172092965592315
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "L.R. Vicenza menos de 1.5",
-              "line": 1.5,
-              "p": 0.806654674103392,
-              "fairOdds": 1.239687851696284
-            }
-          ]
-        },
-        {
-          "group": "Marcador exacto (más probables)",
-          "rows": [
-            {
-              "market": "correct_score",
-              "selection": "2-0",
-              "label": "2–0",
-              "p": 0.1208655562944047,
-              "fairOdds": 8.273655710185928
-            },
-            {
-              "market": "correct_score",
-              "selection": "1-1",
-              "label": "1–1",
-              "p": 0.1077371825586254,
-              "fairOdds": 9.28184658491369
-            },
-            {
-              "market": "correct_score",
-              "selection": "1-0",
-              "label": "1–0",
-              "p": 0.1068546214499383,
-              "fairOdds": 9.358509593976736
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 2,
-        "away": 0,
-        "p": 0.1208655562944047
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "1.98 goles/partido",
-          "detail": "12 % más que la media · 11 partidos"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.77 concedidos/partido",
-          "detail": "44 % más que la media · 11 partidos"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "0.81 goles/partido",
-          "detail": "en la media de la liga · ajustado por rival"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "0.80 concedidos/partido",
-          "detail": "35 % menos que la media · ajustado por rival"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "×1.03",
-          "detail": "estimada de 110 partidos"
-        },
-        {
-          "key": "uncertainty",
-          "label": "Intervalo 90%",
-          "value": "goles 2.1–4.1",
-          "detail": "local 44%–85% · 110 partidos"
-        },
-        {
-          "key": "home_position",
-          "label": "Posición local",
-          "value": "3.º · 20 pts",
-          "detail": "de 20 equipos"
-        },
-        {
-          "key": "away_position",
-          "label": "Posición visitante",
-          "value": "19.º · 9 pts",
-          "detail": "de 20 equipos"
-        },
-        {
-          "key": "home_form",
-          "label": "Forma local",
-          "value": "E-G-G-E-E · 9 pts",
-          "detail": "10 goles a favor · 3 en contra"
-        },
-        {
-          "key": "away_form",
-          "label": "Forma visitante",
-          "value": "E-G-P-P-P · 4 pts",
-          "detail": "7 goles a favor · 11 en contra"
-        }
-      ],
-      "steps": [
-        "Sincronizando Serie B Italia · corte 19 nov 2026, 10:05",
-        "Fuerza ajustada por rival · ASC 1.12 / 0.65 · LRV 1.01 / 1.44",
-        "Ponderando 100.6 partidos por antigüedad y calidad del rival",
-        "Proyección de goles 2.03 – 0.81 · total 2.84",
-        "Simulando 121 marcadores con incertidumbre del ajuste",
-        "20 mercados listos · marcador proyectado 2–1"
-      ],
-      "inputsAsOf": "2026-11-19T16:05:39.021Z",
-      "publishedAt": "2026-11-19T16:05:39.021Z",
-      "source": "pitchlab-football-v2",
-      "picks": [
-        {
-          "profile": "conservadora",
-          "market": "double_chance",
-          "selection": "1x",
-          "label": "Ascoli o empate",
-          "p": 0.8732610503562785,
-          "fairOdds": 1.1451329468914406
-        },
-        {
-          "profile": "intermedia",
-          "market": "totals",
-          "selection": "under_3.5",
-          "label": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.6829703751716527,
-          "fairOdds": 1.4641923520455298
-        },
-        {
-          "profile": "arriesgada",
-          "market": "btts",
-          "selection": "no",
-          "label": "Ambos anotan: No",
-          "p": 0.5070545960085131,
-          "fairOdds": 1.9721742153052306
-        }
-      ],
-      "confidence": {
-        "score": 72,
-        "level": "alta",
-        "reasons": [
-          "Favorito claro",
-          "Muestra suficiente",
-          "Rango de incertidumbre amplio"
-        ]
-      },
-      "projectedScore": {
-        "home": 2,
-        "away": 1,
-        "p": 0.09741061621339696
-      },
-      "insights": {
-        "why": [
-          "Se esperan 2.8 goles: 2.0 de Ascoli y 0.8 de L.R. Vicenza.",
-          "Ascoli concede 35 % menos que la media.",
-          "L.R. Vicenza concede 44 % más que la media."
-        ],
-        "restDays": {
-          "home": 15,
-          "away": 13
-        }
-      },
-      "picksAt": "2026-11-19T16:05:39.021Z",
-      "matchContext": {
-        "referee": "Michael Fabbri",
-        "refereeStats": {
-          "country": "Italy",
-          "matches": 43,
-          "avgYellow": 3.65,
-          "avgRed": 0.3,
-          "avgFouls": 24.1,
-          "avgGoals": 2.12
-        },
-        "weather": {
-          "description": "clear",
-          "temperatureC": 11,
-          "windSpeedKmh": 42
-        },
-        "travelDistanceKm": 340,
-        "halfTimeScore": {
-          "home": 1,
-          "away": 1
-        },
-        "stageName": "Regular season",
-        "venueCity": "Ascoli Piceno",
-        "venueCountry": "Italy",
-        "venueCapacity": 12461
-      }
-    },
-    "serie-b-2026-11-21-catanzaro-palermo-09d4ss": {
-      "game": "serie-b-2026-11-21-catanzaro-palermo-09d4ss",
-      "model": {
-        "id": "pitchlab-statistical-serie-b",
-        "version": "2.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 1.083258222016557,
-        "away": 2.8403826168926503,
-        "total": 3.9236408389092072,
-        "margin": -1.7571243948760933
-      },
-      "x12": [
-        0.10899819465519303,
-        0.1621060302970015,
-        0.7288957750478058
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Catanzaro gana",
-          "p": 0.10899819465519303,
-          "fairOdds": 9.174463881382797
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.1621060302970015,
-          "fairOdds": 6.168801975891067
-        },
-        {
-          "market": "h2h",
-          "selection": "Palermo gana",
-          "p": 0.7288957750478058,
-          "fairOdds": 1.3719382581610018
-        },
-        {
-          "market": "double_chance",
-          "selection": "Catanzaro o empate",
-          "p": 0.27110422495219455,
-          "fairOdds": 3.688618280206943
-        },
-        {
-          "market": "double_chance",
-          "selection": "Palermo o empate",
-          "p": 0.8910018053448072,
-          "fairOdds": 1.1223321815975578
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.8378939697029988,
-          "fairOdds": 1.1934684293699613
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.9102513326629417,
-          "fairOdds": 1.0985976774947404
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.7504471062762393,
-          "fairOdds": 1.33253895129539
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.24955289372376066,
-          "fairOdds": 4.007166517199104
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.5513883814179729,
-          "fairOdds": 1.8136036842640013
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.44861161858202714,
-          "fairOdds": 2.229099645615071
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.6304723999465913,
-          "fairOdds": 1.5861122550086446
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.3695276000534087,
-          "fairOdds": 2.7061578075777497
-        },
-        {
-          "market": "team_totals",
-          "selection": "Catanzaro más de 1.5",
-          "line": 1.5,
-          "p": 0.29483614065157016,
-          "fairOdds": 3.391714454646096
-        },
-        {
-          "market": "team_totals",
-          "selection": "Catanzaro menos de 1.5",
-          "line": 1.5,
-          "p": 0.7051638593484298,
-          "fairOdds": 1.4181101126254516
-        },
-        {
-          "market": "team_totals",
-          "selection": "Palermo más de 1.5",
-          "line": 1.5,
-          "p": 0.7756674550401206,
-          "fairOdds": 1.2892122693845343
-        },
-        {
-          "market": "team_totals",
-          "selection": "Palermo menos de 1.5",
-          "line": 1.5,
-          "p": 0.22433254495987942,
-          "fairOdds": 4.457667968679463
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–2",
-          "p": 0.08640132847476316,
-          "fairOdds": 11.573896115406242
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–3",
-          "p": 0.08180427715871642,
-          "fairOdds": 12.224299691076089
-        },
-        {
-          "market": "correct_score",
-          "selection": "0–2",
-          "p": 0.07976060252182657,
-          "fairOdds": 12.5375181277793
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Catanzaro gana",
-              "p": 0.10899819465519303,
-              "fairOdds": 9.174463881382797
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.1621060302970015,
-              "fairOdds": 6.168801975891067
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Palermo gana",
-              "p": 0.7288957750478058,
-              "fairOdds": 1.3719382581610018
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Catanzaro o empate",
-              "p": 0.27110422495219455,
-              "fairOdds": 3.688618280206943
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Palermo o empate",
-              "p": 0.8910018053448072,
-              "fairOdds": 1.1223321815975578
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.8378939697029988,
-              "fairOdds": 1.1934684293699613
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.9102513326629417,
-              "fairOdds": 1.0985976774947404
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.7504471062762393,
-              "fairOdds": 1.33253895129539
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.24955289372376066,
-              "fairOdds": 4.007166517199104
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.5513883814179729,
-              "fairOdds": 1.8136036842640013
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.44861161858202714,
-              "fairOdds": 2.229099645615071
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.6304723999465913,
-              "fairOdds": 1.5861122550086446
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.3695276000534087,
-              "fairOdds": 2.7061578075777497
-            }
-          ]
-        },
-        {
-          "group": "Goles por equipo (1.5)",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "Catanzaro más de 1.5",
-              "line": 1.5,
-              "p": 0.29483614065157016,
-              "fairOdds": 3.391714454646096
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "Catanzaro menos de 1.5",
-              "line": 1.5,
-              "p": 0.7051638593484298,
-              "fairOdds": 1.4181101126254516
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "Palermo más de 1.5",
-              "line": 1.5,
-              "p": 0.7756674550401206,
-              "fairOdds": 1.2892122693845343
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "Palermo menos de 1.5",
-              "line": 1.5,
-              "p": 0.22433254495987942,
-              "fairOdds": 4.457667968679463
-            }
-          ]
-        },
-        {
-          "group": "Marcador exacto (más probables)",
-          "rows": [
-            {
-              "market": "correct_score",
-              "selection": "1-2",
-              "label": "1–2",
-              "p": 0.08640132847476316,
-              "fairOdds": 11.573896115406242
-            },
-            {
-              "market": "correct_score",
-              "selection": "1-3",
-              "label": "1–3",
-              "p": 0.08180427715871642,
-              "fairOdds": 12.224299691076089
-            },
-            {
-              "market": "correct_score",
-              "selection": "0-2",
-              "label": "0–2",
-              "p": 0.07976060252182657,
-              "fairOdds": 12.5375181277793
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 1,
-        "away": 2,
-        "p": 0.08640132847476316
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "1.06 goles/partido",
-          "detail": "14 % menos que la media · 11 partidos"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.22 concedidos/partido",
-          "detail": "en la media de la liga · 11 partidos"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "2.84 goles/partido",
-          "detail": "56 % más que la media · ajustado por rival"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "1.83 concedidos/partido",
-          "detail": "48 % más que la media · ajustado por rival"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "×1.03",
-          "detail": "estimada de 110 partidos"
-        },
-        {
-          "key": "uncertainty",
-          "label": "Intervalo 90%",
-          "value": "goles 2.8–5.7",
-          "detail": "local 3%–32% · 110 partidos"
-        },
-        {
-          "key": "home_position",
-          "label": "Posición local",
-          "value": "20.º · 6 pts",
-          "detail": "de 20 equipos"
-        },
-        {
-          "key": "away_position",
-          "label": "Posición visitante",
-          "value": "1.º · 27 pts",
-          "detail": "de 20 equipos"
-        },
-        {
-          "key": "home_form",
-          "label": "Forma local",
-          "value": "E-P-E-E-P · 3 pts",
-          "detail": "5 goles a favor · 11 en contra"
-        },
-        {
-          "key": "away_form",
-          "label": "Forma visitante",
-          "value": "G-G-E-G-E · 11 pts",
-          "detail": "11 goles a favor · 6 en contra"
-        }
-      ],
-      "steps": [
-        "Sincronizando Serie B Italia · corte 19 nov 2026, 10:05",
-        "Fuerza ajustada por rival · CAT 0.86 / 1.48 · PAL 1.56 / 0.99",
-        "Ponderando 100.6 partidos por antigüedad y calidad del rival",
-        "Proyección de goles 1.08 – 2.84 · total 3.92",
-        "Simulando 121 marcadores con incertidumbre del ajuste",
-        "20 mercados listos · marcador proyectado 1–2"
-      ],
-      "inputsAsOf": "2026-11-19T16:05:39.021Z",
-      "publishedAt": "2026-11-19T16:05:39.021Z",
-      "source": "pitchlab-football-v2",
-      "picks": [
-        {
-          "profile": "conservadora",
-          "market": "totals",
-          "selection": "over_1.5",
-          "label": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.9102513326629417,
-          "fairOdds": 1.0985976774947404
-        },
-        {
-          "profile": "intermedia",
-          "market": "btts",
-          "selection": "yes",
-          "label": "Ambos anotan: Sí",
-          "p": 0.6304723999465913,
-          "fairOdds": 1.5861122550086446
-        },
-        {
-          "profile": "arriesgada",
-          "market": "totals",
-          "selection": "under_3.5",
-          "label": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.44861161858202714,
-          "fairOdds": 2.229099645615071
-        }
-      ],
-      "confidence": {
-        "score": 90,
-        "level": "alta",
-        "reasons": [
-          "Favorito claro",
-          "Muestra suficiente"
-        ]
-      },
-      "projectedScore": {
-        "home": 1,
-        "away": 2,
-        "p": 0.08640132847476316
-      },
-      "insights": {
-        "why": [
-          "Se esperan 3.9 goles: 1.1 de Catanzaro y 2.8 de Palermo.",
-          "Palermo anota 56 % más que la media.",
-          "Catanzaro concede 48 % más que la media."
-        ],
-        "restDays": {
-          "home": 14,
-          "away": 15
-        }
-      },
-      "picksAt": "2026-11-19T16:05:39.021Z",
-      "matchContext": {
-        "referee": "Ermanno Feliciani",
-        "refereeStats": {
-          "country": "Italy",
-          "matches": 42,
-          "avgYellow": 1.93,
-          "avgRed": 0.05,
-          "avgFouls": 24.4,
-          "avgGoals": 3.02
-        },
-        "weather": {
-          "description": "cloudy",
-          "temperatureC": 14,
-          "windSpeedKmh": 13
-        },
-        "travelDistanceKm": 295,
-        "halfTimeScore": {
-          "home": 1,
-          "away": 1
-        },
-        "stageName": "Regular season",
-        "venueCity": "Catanzaro",
-        "venueCountry": "Italy",
-        "venueCapacity": 14650
-      }
-    },
-    "serie-b-2026-11-21-empoli-pisa-ixx958": {
-      "game": "serie-b-2026-11-21-empoli-pisa-ixx958",
-      "model": {
-        "id": "pitchlab-statistical-serie-b",
-        "version": "2.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 1.3676404258490469,
-        "away": 2.088403646274964,
-        "total": 3.456044072124011,
-        "margin": -0.7207632204259173
-      },
-      "x12": [
-        0.23748319442183352,
-        0.23308714316448012,
-        0.5294296624136857
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Empoli gana",
-          "p": 0.23748319442183352,
-          "fairOdds": 4.2108242751010545
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.23308714316448012,
-          "fairOdds": 4.290240922015766
-        },
-        {
-          "market": "h2h",
-          "selection": "Pisa gana",
-          "p": 0.5294296624136857,
-          "fairOdds": 1.8888250337938566
-        },
-        {
-          "market": "double_chance",
-          "selection": "Empoli o empate",
-          "p": 0.4705703375863136,
-          "fairOdds": 2.125080822410691
-        },
-        {
-          "market": "double_chance",
-          "selection": "Pisa o empate",
-          "p": 0.7625168055781658,
-          "fairOdds": 1.3114465054206463
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.7669128568355192,
-          "fairOdds": 1.30392911148505
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.8706564657933008,
-          "fairOdds": 1.148558632811447
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.670941996932954,
-          "fairOdds": 1.4904418035705822
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.329058003067046,
-          "fairOdds": 3.0389779026169093
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.4538463302106809,
-          "fairOdds": 2.203388974271948
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.5461536697893191,
-          "fairOdds": 1.8309865067568873
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.6642269309307894,
-          "fairOdds": 1.5055095682415158
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.33577306906921056,
-          "fairOdds": 2.978201923019255
-        },
-        {
-          "market": "team_totals",
-          "selection": "Empoli más de 1.5",
-          "line": 1.5,
-          "p": 0.3969446782906205,
-          "fairOdds": 2.5192427426067074
-        },
-        {
-          "market": "team_totals",
-          "selection": "Empoli menos de 1.5",
-          "line": 1.5,
-          "p": 0.6030553217093795,
-          "fairOdds": 1.658222660510595
-        },
-        {
-          "market": "team_totals",
-          "selection": "Pisa más de 1.5",
-          "line": 1.5,
-          "p": 0.617389188270781,
-          "fairOdds": 1.6197238613796545
-        },
-        {
-          "market": "team_totals",
-          "selection": "Pisa menos de 1.5",
-          "line": 1.5,
-          "p": 0.38261081172921896,
-          "fairOdds": 2.6136219085929002
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–1",
-          "p": 0.10139195195015187,
-          "fairOdds": 9.862715735975158
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–2",
-          "p": 0.09410992095805917,
-          "fairOdds": 10.625872275949078
-        },
-        {
-          "market": "correct_score",
-          "selection": "0–2",
-          "p": 0.06881188884105605,
-          "fairOdds": 14.532372484496578
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Empoli gana",
-              "p": 0.23748319442183352,
-              "fairOdds": 4.2108242751010545
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.23308714316448012,
-              "fairOdds": 4.290240922015766
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Pisa gana",
-              "p": 0.5294296624136857,
-              "fairOdds": 1.8888250337938566
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Empoli o empate",
-              "p": 0.4705703375863136,
-              "fairOdds": 2.125080822410691
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Pisa o empate",
-              "p": 0.7625168055781658,
-              "fairOdds": 1.3114465054206463
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.7669128568355192,
-              "fairOdds": 1.30392911148505
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.8706564657933008,
-              "fairOdds": 1.148558632811447
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.670941996932954,
-              "fairOdds": 1.4904418035705822
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.329058003067046,
-              "fairOdds": 3.0389779026169093
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.4538463302106809,
-              "fairOdds": 2.203388974271948
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.5461536697893191,
-              "fairOdds": 1.8309865067568873
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.6642269309307894,
-              "fairOdds": 1.5055095682415158
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.33577306906921056,
-              "fairOdds": 2.978201923019255
-            }
-          ]
-        },
-        {
-          "group": "Goles por equipo (1.5)",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "Empoli más de 1.5",
-              "line": 1.5,
-              "p": 0.3969446782906205,
-              "fairOdds": 2.5192427426067074
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "Empoli menos de 1.5",
-              "line": 1.5,
-              "p": 0.6030553217093795,
-              "fairOdds": 1.658222660510595
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "Pisa más de 1.5",
-              "line": 1.5,
-              "p": 0.617389188270781,
-              "fairOdds": 1.6197238613796545
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "Pisa menos de 1.5",
-              "line": 1.5,
-              "p": 0.38261081172921896,
-              "fairOdds": 2.6136219085929002
-            }
-          ]
-        },
-        {
-          "group": "Marcador exacto (más probables)",
-          "rows": [
-            {
-              "market": "correct_score",
-              "selection": "1-1",
-              "label": "1–1",
-              "p": 0.10139195195015187,
-              "fairOdds": 9.862715735975158
-            },
-            {
-              "market": "correct_score",
-              "selection": "1-2",
-              "label": "1–2",
-              "p": 0.09410992095805917,
-              "fairOdds": 10.625872275949078
-            },
-            {
-              "market": "correct_score",
-              "selection": "0-2",
-              "label": "0–2",
-              "p": 0.06881188884105605,
-              "fairOdds": 14.532372484496578
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 1,
-        "away": 1,
-        "p": 0.10139195195015187
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "1.33 goles/partido",
-          "detail": "6 % menos que la media · 11 partidos"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.42 concedidos/partido",
-          "detail": "15 % más que la media · 11 partidos"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "2.09 goles/partido",
-          "detail": "33 % más que la media · ajustado por rival"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "1.57 concedidos/partido",
-          "detail": "28 % más que la media · ajustado por rival"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "×1.03",
-          "detail": "estimada de 110 partidos"
-        },
-        {
-          "key": "uncertainty",
-          "label": "Intervalo 90%",
-          "value": "goles 2.5–5.0",
-          "detail": "local 9%–47% · 110 partidos"
-        },
-        {
-          "key": "home_position",
-          "label": "Posición local",
-          "value": "18.º · 9 pts",
-          "detail": "de 20 equipos"
-        },
-        {
-          "key": "away_position",
-          "label": "Posición visitante",
-          "value": "8.º · 16 pts",
-          "detail": "de 20 equipos"
-        },
-        {
-          "key": "home_form",
-          "label": "Forma local",
-          "value": "E-P-P-E-E · 3 pts",
-          "detail": "6 goles a favor · 9 en contra"
-        },
-        {
-          "key": "away_form",
-          "label": "Forma visitante",
-          "value": "G-E-E-P-E · 6 pts",
-          "detail": "9 goles a favor · 9 en contra"
-        }
-      ],
-      "steps": [
-        "Sincronizando Serie B Italia · corte 19 nov 2026, 10:05",
-        "Fuerza ajustada por rival · EMP 0.94 / 1.28 · PIS 1.33 / 1.15",
-        "Ponderando 100.6 partidos por antigüedad y calidad del rival",
-        "Proyección de goles 1.37 – 2.09 · total 3.46",
-        "Simulando 121 marcadores con incertidumbre del ajuste",
-        "20 mercados listos · marcador proyectado 1–2"
-      ],
-      "inputsAsOf": "2026-11-19T16:05:39.021Z",
-      "publishedAt": "2026-11-19T16:05:39.021Z",
-      "source": "pitchlab-football-v2",
-      "picks": [
-        {
-          "profile": "conservadora",
-          "market": "totals",
-          "selection": "over_1.5",
-          "label": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.8706564657933008,
-          "fairOdds": 1.148558632811447
-        },
-        {
-          "profile": "intermedia",
-          "market": "totals",
-          "selection": "over_2.5",
-          "label": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.670941996932954,
-          "fairOdds": 1.4904418035705822
-        },
-        {
-          "profile": "arriesgada",
-          "market": "double_chance",
-          "selection": "1x",
-          "label": "Empoli o empate",
-          "p": 0.4705703375863136,
-          "fairOdds": 2.125080822410691
-        }
-      ],
-      "confidence": {
-        "score": 57,
-        "level": "media",
-        "reasons": [
-          "Muestra suficiente"
-        ]
-      },
-      "projectedScore": {
-        "home": 1,
-        "away": 2,
-        "p": 0.09410992095805917
-      },
-      "insights": {
-        "why": [
-          "Se esperan 3.5 goles: 1.4 de Empoli y 2.1 de Pisa.",
-          "Pisa anota 33 % más que la media.",
-          "Empoli concede 28 % más que la media."
-        ],
-        "restDays": {
-          "home": 14,
-          "away": 14
-        }
-      },
-      "picksAt": "2026-11-19T16:05:39.021Z",
-      "matchContext": {
-        "referee": "Federico La Penna",
-        "refereeStats": {
-          "country": "Italy",
-          "matches": 46,
-          "avgYellow": 3.3,
-          "avgRed": 0.17,
-          "avgFouls": 29.1,
-          "avgGoals": 2.54
-        },
-        "weather": {
-          "description": "cloudy",
-          "temperatureC": 12,
-          "windSpeedKmh": 7
-        },
-        "travelDistanceKm": 45,
-        "isLocalDerby": true,
-        "halfTimeScore": {
-          "home": 0,
-          "away": 1
-        },
-        "stageName": "Regular season",
-        "venueCity": "Empoli",
-        "venueCountry": "Italy",
-        "venueCapacity": 16284
-      }
-    },
     "serie-b-2026-11-22-avellino-mantova-7sixtn": {
       "game": "serie-b-2026-11-22-avellino-mantova-7sixtn",
       "model": {
@@ -4605,9 +2649,9 @@
         "referee": "Daniele Perenzoni",
         "refereeStats": {
           "country": "Italy",
-          "matches": 42,
-          "avgYellow": 1.29,
-          "avgRed": 0.1,
+          "matches": 43,
+          "avgYellow": 1.26,
+          "avgRed": 0.09,
           "avgFouls": 27,
           "avgGoals": 2.12
         },
@@ -5092,11 +3136,11 @@
         "referee": "Andrea Zanotti",
         "refereeStats": {
           "country": "Italy",
-          "matches": 37,
-          "avgYellow": 0.97,
+          "matches": 38,
+          "avgYellow": 0.95,
           "avgRed": 0.05,
           "avgFouls": 27.3,
-          "avgGoals": 2.41
+          "avgGoals": 2.45
         },
         "weather": {
           "description": "cloudy",
@@ -5578,11 +3622,11 @@
         "referee": "Juan Luca Sacchi",
         "refereeStats": {
           "country": "Italy",
-          "matches": 41,
-          "avgYellow": 2.29,
+          "matches": 42,
+          "avgYellow": 2.36,
           "avgRed": 0.07,
           "avgFouls": 26.5,
-          "avgGoals": 2.61
+          "avgGoals": 2.67
         },
         "weather": {
           "description": "rain",
@@ -6065,11 +4109,11 @@
         "referee": "Maco Di Loreto",
         "refereeStats": {
           "country": "Italy",
-          "matches": 34,
-          "avgYellow": 1.03,
+          "matches": 35,
+          "avgYellow": 1,
           "avgRed": 0.03,
           "avgFouls": 30.5,
-          "avgGoals": 2.12
+          "avgGoals": 2.17
         },
         "weather": {
           "description": "clear",
@@ -6554,11 +4598,11 @@
         "referee": "Niccolo Turrini",
         "refereeStats": {
           "country": "Italy",
-          "matches": 34,
-          "avgYellow": 0.71,
+          "matches": 35,
+          "avgYellow": 0.69,
           "avgRed": 0.03,
           "avgFouls": 23.9,
-          "avgGoals": 2.18
+          "avgGoals": 2.17
         },
         "weather": {
           "description": "cloudy",
@@ -7040,11 +5084,11 @@
         "referee": "Alberto Poli",
         "refereeStats": {
           "country": "Italy",
-          "matches": 30,
-          "avgYellow": 0.43,
+          "matches": 31,
+          "avgYellow": 0.42,
           "avgRed": 0.03,
           "avgFouls": 26.4,
-          "avgGoals": 2.2
+          "avgGoals": 2.32
         },
         "weather": {
           "description": "clear",
@@ -8014,11 +6058,11 @@
         "referee": "Giuseppe Collu",
         "refereeStats": {
           "country": "Italy",
-          "matches": 40,
-          "avgYellow": 2.83,
+          "matches": 41,
+          "avgYellow": 2.76,
           "avgRed": 0.15,
           "avgFouls": 25,
-          "avgGoals": 2.12
+          "avgGoals": 2.15
         },
         "weather": {
           "description": "cloudy",
@@ -8501,11 +6545,11 @@
         "referee": "Gianluca Manganiello",
         "refereeStats": {
           "country": "Italy",
-          "matches": 44,
-          "avgYellow": 2.55,
+          "matches": 45,
+          "avgYellow": 2.49,
           "avgRed": 0.11,
           "avgFouls": 23.7,
-          "avgGoals": 2.48
+          "avgGoals": 2.42
         },
         "weather": {
           "description": "cloudy",
@@ -9477,11 +7521,11 @@
         "referee": "Davide Di Marco",
         "refereeStats": {
           "country": "Italy",
-          "matches": 32,
-          "avgYellow": 1.59,
-          "avgRed": 0.03,
+          "matches": 33,
+          "avgYellow": 1.64,
+          "avgRed": 0.06,
           "avgFouls": 26.5,
-          "avgGoals": 2.84
+          "avgGoals": 2.88
         },
         "weather": {
           "description": "cloudy",
@@ -9965,17 +8009,22 @@
         "referee": "Francesco Fourneau",
         "refereeStats": {
           "country": "Italy",
-          "matches": 40,
+          "matches": 42,
           "avgYellow": 3.05,
-          "avgRed": 0.03,
-          "avgFouls": 26.1,
-          "avgGoals": 2.73
+          "avgRed": 0.02,
+          "avgFouls": 26,
+          "avgGoals": 2.76
         },
         "weather": {
+          "description": "cloudy",
           "temperatureC": 14,
           "windSpeedKmh": 100
         },
         "travelDistanceKm": 190,
+        "halfTimeScore": {
+          "home": 1,
+          "away": 1
+        },
         "stageName": "Regular season",
         "venueCity": "Empoli",
         "venueCountry": "Italy",
@@ -10447,15 +8496,20 @@
         "referee": "Ermanno Feliciani",
         "refereeStats": {
           "country": "Italy",
-          "matches": 42,
-          "avgYellow": 1.93,
-          "avgRed": 0.05,
-          "avgFouls": 24.4,
-          "avgGoals": 3.02
+          "matches": 44,
+          "avgYellow": 1.98,
+          "avgRed": 0.09,
+          "avgFouls": 24.9,
+          "avgGoals": 2.98
         },
         "weather": {
+          "description": "clear",
           "temperatureC": 15,
           "windSpeedKmh": 71
+        },
+        "halfTimeScore": {
+          "home": 0,
+          "away": 0
         },
         "stageName": "Regular season",
         "venueCity": "Carrara",
@@ -10928,17 +8982,22 @@
         "referee": "Fabio Maresca",
         "refereeStats": {
           "country": "Italy",
-          "matches": 34,
-          "avgYellow": 3.03,
+          "matches": 35,
+          "avgYellow": 3.11,
           "avgRed": 0.26,
           "avgFouls": 26,
-          "avgGoals": 2.97
+          "avgGoals": 2.94
         },
         "weather": {
+          "description": "cloudy",
           "temperatureC": 16,
           "windSpeedKmh": 26
         },
         "travelDistanceKm": 380,
+        "halfTimeScore": {
+          "home": 1,
+          "away": 0
+        },
         "stageName": "Regular season",
         "venueCity": "Ascoli Piceno",
         "venueCountry": "Italy",
@@ -11412,17 +9471,22 @@
         "referee": "Luca Pairetto",
         "refereeStats": {
           "country": "Italy",
-          "matches": 50,
-          "avgYellow": 3.54,
-          "avgRed": 0.3,
-          "avgFouls": 24.2,
-          "avgGoals": 2.6
+          "matches": 53,
+          "avgYellow": 3.6,
+          "avgRed": 0.28,
+          "avgFouls": 24.1,
+          "avgGoals": 2.58
         },
         "weather": {
+          "description": "cloudy",
           "temperatureC": 8,
           "windSpeedKmh": 27
         },
         "travelDistanceKm": 166,
+        "halfTimeScore": {
+          "home": 0,
+          "away": 1
+        },
         "stageName": "Regular season",
         "venueCity": "Vicenza",
         "venueCountry": "Italy",
@@ -11896,11 +9960,11 @@
         "referee": "Valerio Crezzini",
         "refereeStats": {
           "country": "Italy",
-          "matches": 39,
-          "avgYellow": 1.44,
+          "matches": 40,
+          "avgYellow": 1.4,
           "avgRed": 0.05,
           "avgFouls": 25.9,
-          "avgGoals": 2.59
+          "avgGoals": 2.62
         },
         "weather": {
           "description": "rain",
@@ -11908,6 +9972,10 @@
           "windSpeedKmh": 57
         },
         "travelDistanceKm": 353,
+        "halfTimeScore": {
+          "home": 1,
+          "away": 0
+        },
         "stageName": "Regular season",
         "venueCity": "Palermo",
         "venueCountry": "Italy",
@@ -12380,17 +10448,18 @@
         "referee": "Dario Madonia",
         "refereeStats": {
           "country": "Italy",
-          "matches": 33,
-          "avgYellow": 0.39,
+          "matches": 34,
+          "avgYellow": 0.38,
           "avgRed": 0.03,
           "avgFouls": 28.4,
-          "avgGoals": 2.45
+          "avgGoals": 2.41
         },
         "weather": {
           "description": "clear",
           "temperatureC": 6,
           "windSpeedKmh": 8
         },
+        "travelDistanceKm": 158,
         "stageName": "Regular season",
         "venueCity": "Bozen",
         "venueCountry": "Italy",
@@ -12862,17 +10931,18 @@
         "referee": "Alberto Ruben Arena",
         "refereeStats": {
           "country": "Italy",
-          "matches": 39,
-          "avgYellow": 1.54,
+          "matches": 40,
+          "avgYellow": 1.5,
           "avgRed": 0.05,
           "avgFouls": 22.5,
-          "avgGoals": 2.69
+          "avgGoals": 2.65
         },
         "weather": {
           "description": "clear",
           "temperatureC": 9,
           "windSpeedKmh": 24
         },
+        "travelDistanceKm": 114,
         "stageName": "Regular season",
         "venueCity": "Modena",
         "venueCountry": "Italy",
@@ -13344,17 +11414,18 @@
         "referee": "Davide Massa",
         "refereeStats": {
           "country": "Italy",
-          "matches": 76,
-          "avgYellow": 3.66,
+          "matches": 77,
+          "avgYellow": 3.62,
           "avgRed": 0.3,
           "avgFouls": 25.2,
-          "avgGoals": 2.53
+          "avgGoals": 2.55
         },
         "weather": {
           "description": "rain",
           "temperatureC": 4,
           "windSpeedKmh": 62
         },
+        "travelDistanceKm": 118,
         "stageName": "Regular season",
         "venueCity": "Genoa",
         "venueCountry": "Italy",
@@ -13828,16 +11899,17 @@
         "referee": "Luca Zufferli",
         "refereeStats": {
           "country": "Italy",
-          "matches": 48,
-          "avgYellow": 2.35,
-          "avgRed": 0.21,
+          "matches": 50,
+          "avgYellow": 2.34,
+          "avgRed": 0.2,
           "avgFouls": 26,
-          "avgGoals": 2.83
+          "avgGoals": 2.78
         },
         "weather": {
           "temperatureC": 1,
           "windSpeedKmh": 33
         },
+        "travelDistanceKm": 124,
         "stageName": "Regular season",
         "venueCity": "Arezzo",
         "venueCountry": "Italy",
@@ -14309,11 +12381,11 @@
         "referee": "Matteo Marchetti",
         "refereeStats": {
           "country": "Italy",
-          "matches": 50,
-          "avgYellow": 2.68,
+          "matches": 51,
+          "avgYellow": 2.73,
           "avgRed": 0.22,
           "avgFouls": 25.5,
-          "avgGoals": 2.34
+          "avgGoals": 2.33
         },
         "weather": {
           "description": "clear",
@@ -24736,6 +22808,1902 @@
         "venueCountry": "Italy",
         "venueCapacity": 11219
       }
+    },
+    "serie-b-2026-12-12-juve-stabia-padova-klnot2": {
+      "game": "serie-b-2026-12-12-juve-stabia-padova-klnot2",
+      "model": {
+        "id": "pitchlab-statistical-serie-b",
+        "version": "2.0.0",
+        "status": "candidate",
+        "label": "Modelo PitchLab · en validación"
+      },
+      "projection": {
+        "home": 1.167119063138674,
+        "away": 1.0898255099785847,
+        "total": 2.256944573117259,
+        "margin": 0.07729355316008935
+      },
+      "x12": [
+        0.3699372155165097,
+        0.2986069690807642,
+        0.3314558154027262
+      ],
+      "probabilities": [
+        {
+          "market": "h2h",
+          "selection": "Juve Stabia gana",
+          "p": 0.3699372155165097,
+          "fairOdds": 2.7031613961947323
+        },
+        {
+          "market": "h2h",
+          "selection": "Empate",
+          "p": 0.2986069690807642,
+          "fairOdds": 3.348883661618528
+        },
+        {
+          "market": "h2h",
+          "selection": "Padova gana",
+          "p": 0.3314558154027262,
+          "fairOdds": 3.016993377488272
+        },
+        {
+          "market": "double_chance",
+          "selection": "Juve Stabia o empate",
+          "p": 0.6685441845972739,
+          "fairOdds": 1.4957874483679678
+        },
+        {
+          "market": "double_chance",
+          "selection": "Padova o empate",
+          "p": 0.6300627844834903,
+          "fairOdds": 1.5871434159054085
+        },
+        {
+          "market": "double_chance",
+          "selection": "Sin empate",
+          "p": 0.7013930309192359,
+          "fairOdds": 1.4257341546285598
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.66508730745109,
+          "fairOdds": 1.5035619967436218
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 2.5 goles",
+          "line": 2.5,
+          "p": 0.3925127243913906,
+          "fairOdds": 2.5476881075652944
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 2.5 goles",
+          "line": 2.5,
+          "p": 0.6074872756086094,
+          "fairOdds": 1.6461250138912833
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 3.5 goles",
+          "line": 3.5,
+          "p": 0.19195800443033384,
+          "fairOdds": 5.209472785298328
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 3.5 goles",
+          "line": 3.5,
+          "p": 0.8080419955696662,
+          "fairOdds": 1.2375594405771004
+        },
+        {
+          "market": "btts",
+          "selection": "Sí",
+          "p": 0.4631233426001558,
+          "fairOdds": 2.159251991889695
+        },
+        {
+          "market": "btts",
+          "selection": "No",
+          "p": 0.5368766573998442,
+          "fairOdds": 1.862625216084297
+        },
+        {
+          "market": "team_totals",
+          "selection": "Juve Stabia más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.3254573350118828,
+          "fairOdds": 3.072599362258924
+        },
+        {
+          "market": "team_totals",
+          "selection": "Juve Stabia menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.6745426649881172,
+          "fairOdds": 1.482485915131278
+        },
+        {
+          "market": "team_totals",
+          "selection": "Padova más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.2972435645304078,
+          "fairOdds": 3.364244408721928
+        },
+        {
+          "market": "team_totals",
+          "selection": "Padova menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.7027564354695922,
+          "fairOdds": 1.4229681145954718
+        },
+        {
+          "market": "correct_score",
+          "selection": "1–1",
+          "p": 0.13912650627029846,
+          "fairOdds": 7.187702953290403
+        },
+        {
+          "market": "correct_score",
+          "selection": "1–0",
+          "p": 0.11617104291723274,
+          "fairOdds": 8.607997095390289
+        },
+        {
+          "market": "correct_score",
+          "selection": "0–0",
+          "p": 0.11066090862883972,
+          "fairOdds": 9.03661475755664
+        }
+      ],
+      "marketGroups": [
+        {
+          "group": "Resultado",
+          "rows": [
+            {
+              "market": "h2h",
+              "selection": "home",
+              "label": "Juve Stabia gana",
+              "p": 0.3699372155165097,
+              "fairOdds": 2.7031613961947323
+            },
+            {
+              "market": "h2h",
+              "selection": "draw",
+              "label": "Empate",
+              "p": 0.2986069690807642,
+              "fairOdds": 3.348883661618528
+            },
+            {
+              "market": "h2h",
+              "selection": "away",
+              "label": "Padova gana",
+              "p": 0.3314558154027262,
+              "fairOdds": 3.016993377488272
+            }
+          ]
+        },
+        {
+          "group": "Doble oportunidad",
+          "rows": [
+            {
+              "market": "double_chance",
+              "selection": "1x",
+              "label": "Juve Stabia o empate",
+              "p": 0.6685441845972739,
+              "fairOdds": 1.4957874483679678
+            },
+            {
+              "market": "double_chance",
+              "selection": "x2",
+              "label": "Padova o empate",
+              "p": 0.6300627844834903,
+              "fairOdds": 1.5871434159054085
+            },
+            {
+              "market": "double_chance",
+              "selection": "12",
+              "label": "Sin empate",
+              "p": 0.7013930309192359,
+              "fairOdds": 1.4257341546285598
+            }
+          ]
+        },
+        {
+          "group": "Goles totales",
+          "rows": [
+            {
+              "market": "totals",
+              "selection": "over_1.5",
+              "label": "Más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.66508730745109,
+              "fairOdds": 1.5035619967436218
+            },
+            {
+              "market": "totals",
+              "selection": "over_2.5",
+              "label": "Más de 2.5 goles",
+              "line": 2.5,
+              "p": 0.3925127243913906,
+              "fairOdds": 2.5476881075652944
+            },
+            {
+              "market": "totals",
+              "selection": "under_2.5",
+              "label": "Menos de 2.5 goles",
+              "line": 2.5,
+              "p": 0.6074872756086094,
+              "fairOdds": 1.6461250138912833
+            },
+            {
+              "market": "totals",
+              "selection": "over_3.5",
+              "label": "Más de 3.5 goles",
+              "line": 3.5,
+              "p": 0.19195800443033384,
+              "fairOdds": 5.209472785298328
+            },
+            {
+              "market": "totals",
+              "selection": "under_3.5",
+              "label": "Menos de 3.5 goles",
+              "line": 3.5,
+              "p": 0.8080419955696662,
+              "fairOdds": 1.2375594405771004
+            }
+          ]
+        },
+        {
+          "group": "Ambos anotan",
+          "rows": [
+            {
+              "market": "btts",
+              "selection": "yes",
+              "label": "Sí",
+              "p": 0.4631233426001558,
+              "fairOdds": 2.159251991889695
+            },
+            {
+              "market": "btts",
+              "selection": "no",
+              "label": "No",
+              "p": 0.5368766573998442,
+              "fairOdds": 1.862625216084297
+            }
+          ]
+        },
+        {
+          "group": "Goles por equipo (1.5)",
+          "rows": [
+            {
+              "market": "team_totals",
+              "selection": "home_over",
+              "label": "Juve Stabia más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.3254573350118828,
+              "fairOdds": 3.072599362258924
+            },
+            {
+              "market": "team_totals",
+              "selection": "home_under",
+              "label": "Juve Stabia menos de 1.5 goles",
+              "line": 1.5,
+              "p": 0.6745426649881172,
+              "fairOdds": 1.482485915131278
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_over",
+              "label": "Padova más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.2972435645304078,
+              "fairOdds": 3.364244408721928
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_under",
+              "label": "Padova menos de 1.5 goles",
+              "line": 1.5,
+              "p": 0.7027564354695922,
+              "fairOdds": 1.4229681145954718
+            }
+          ]
+        },
+        {
+          "group": "Marcador exacto (más probables)",
+          "rows": [
+            {
+              "market": "correct_score",
+              "selection": "1-1",
+              "label": "1–1",
+              "p": 0.13912650627029846,
+              "fairOdds": 7.187702953290403
+            },
+            {
+              "market": "correct_score",
+              "selection": "1-0",
+              "label": "1–0",
+              "p": 0.11617104291723274,
+              "fairOdds": 8.607997095390289
+            },
+            {
+              "market": "correct_score",
+              "selection": "0-0",
+              "label": "0–0",
+              "p": 0.11066090862883972,
+              "fairOdds": 9.03661475755664
+            }
+          ]
+        }
+      ],
+      "mostLikelyScore": {
+        "home": 1,
+        "away": 1,
+        "p": 0.13912650627029846
+      },
+      "factors": [
+        {
+          "key": "home_attack",
+          "label": "Ataque local",
+          "value": "0.99 goles/partido",
+          "detail": "15 % menos que la media · 14 partidos"
+        },
+        {
+          "key": "away_defense",
+          "label": "Defensa visitante",
+          "value": "1.17 concedidos/partido",
+          "detail": "3 % menos que la media · 13 partidos"
+        },
+        {
+          "key": "away_attack",
+          "label": "Ataque visitante",
+          "value": "1.09 goles/partido",
+          "detail": "11 % menos que la media · ajustado por rival"
+        },
+        {
+          "key": "home_defense",
+          "label": "Defensa local",
+          "value": "1.23 concedidos/partido",
+          "detail": "en la media de la liga · ajustado por rival"
+        },
+        {
+          "key": "home_advantage",
+          "label": "Localía",
+          "value": "×1.18",
+          "detail": "estimada de 134 partidos"
+        },
+        {
+          "key": "uncertainty",
+          "label": "Intervalo 90%",
+          "value": "goles 1.7–3.2",
+          "detail": "local 22%–54% · 134 partidos"
+        },
+        {
+          "key": "home_position",
+          "label": "Posición local",
+          "value": "14.º · 16 pts",
+          "detail": "de 20 equipos"
+        },
+        {
+          "key": "away_position",
+          "label": "Posición visitante",
+          "value": "13.º · 16 pts",
+          "detail": "de 20 equipos"
+        },
+        {
+          "key": "home_form",
+          "label": "Forma local",
+          "value": "E-G-P-P-P · 4 pts",
+          "detail": "5 goles a favor · 10 en contra"
+        },
+        {
+          "key": "away_form",
+          "label": "Forma visitante",
+          "value": "G-E-E-E-P · 6 pts",
+          "detail": "7 goles a favor · 6 en contra"
+        }
+      ],
+      "steps": [
+        "Sincronizando Serie B Italia · corte 28 nov 2026, 18:41",
+        "Fuerza ajustada por rival · JUV 0.85 / 1.02 · PAD 0.89 / 0.97",
+        "Ponderando 122.7 partidos por antigüedad y calidad del rival",
+        "Proyección de goles 1.17 – 1.09 · total 2.26",
+        "Simulando 121 marcadores con incertidumbre del ajuste",
+        "20 mercados listos · marcador proyectado 1–0"
+      ],
+      "inputsAsOf": "2026-11-28T18:41:58.164Z",
+      "publishedAt": "2026-11-28T18:41:58.164Z",
+      "source": "pitchlab-football-v2",
+      "picks": [
+        {
+          "profile": "conservadora",
+          "market": "totals",
+          "selection": "under_3.5",
+          "label": "Menos de 3.5 goles",
+          "line": 3.5,
+          "p": 0.8080419955696662,
+          "fairOdds": 1.2375594405771004
+        },
+        {
+          "profile": "intermedia",
+          "market": "team_totals",
+          "selection": "home_under",
+          "label": "Juve Stabia menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.6745426649881172,
+          "fairOdds": 1.482485915131278
+        },
+        {
+          "profile": "arriesgada",
+          "market": "btts",
+          "selection": "yes",
+          "label": "Ambos anotan: Sí",
+          "p": 0.4631233426001558,
+          "fairOdds": 2.159251991889695
+        }
+      ],
+      "confidence": {
+        "score": 37,
+        "level": "baja",
+        "reasons": [
+          "Partido parejo",
+          "Muestra suficiente"
+        ]
+      },
+      "projectedScore": {
+        "home": 1,
+        "away": 0,
+        "p": 0.11617104291723274
+      },
+      "insights": {
+        "why": [
+          "Se esperan 2.3 goles: 1.2 de Juve Stabia y 1.1 de Padova.",
+          "Juve Stabia anota 15 % menos que la media.",
+          "Padova anota 11 % menos que la media."
+        ],
+        "restDays": {
+          "home": 14,
+          "away": 17
+        }
+      },
+      "picksAt": "2026-11-28T18:41:58.164Z",
+      "matchContext": {
+        "weather": {
+          "description": "unknown",
+          "temperatureC": 14,
+          "windSpeedKmh": 39
+        },
+        "stageName": "Regular season",
+        "venueCity": "Castellammare di Stabia",
+        "venueCountry": "Italy",
+        "venueCapacity": 12000
+      }
+    },
+    "serie-b-2026-12-12-cesena-palermo-52e5z1": {
+      "game": "serie-b-2026-12-12-cesena-palermo-52e5z1",
+      "model": {
+        "id": "pitchlab-statistical-serie-b",
+        "version": "2.0.0",
+        "status": "candidate",
+        "label": "Modelo PitchLab · en validación"
+      },
+      "projection": {
+        "home": 1.5374652455284028,
+        "away": 1.5622118331079955,
+        "total": 3.0996770786363985,
+        "margin": -0.024746587579592694
+      },
+      "x12": [
+        0.37051273521461603,
+        0.2482490888297774,
+        0.3812381759556067
+      ],
+      "probabilities": [
+        {
+          "market": "h2h",
+          "selection": "Cesena gana",
+          "p": 0.37051273521461603,
+          "fairOdds": 2.6989625590622666
+        },
+        {
+          "market": "h2h",
+          "selection": "Empate",
+          "p": 0.2482490888297774,
+          "fairOdds": 4.028212166714911
+        },
+        {
+          "market": "h2h",
+          "selection": "Palermo gana",
+          "p": 0.3812381759556067,
+          "fairOdds": 2.623032170095277
+        },
+        {
+          "market": "double_chance",
+          "selection": "Cesena o empate",
+          "p": 0.6187618240443934,
+          "fairOdds": 1.6161307326035914
+        },
+        {
+          "market": "double_chance",
+          "selection": "Palermo o empate",
+          "p": 0.6294872647853841,
+          "fairOdds": 1.5885944894229713
+        },
+        {
+          "market": "double_chance",
+          "selection": "Sin empate",
+          "p": 0.7517509111702227,
+          "fairOdds": 1.3302278522593836
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.8201235254368484,
+          "fairOdds": 1.219328514527538
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 2.5 goles",
+          "line": 2.5,
+          "p": 0.5987663407924191,
+          "fairOdds": 1.670100558218721
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 2.5 goles",
+          "line": 2.5,
+          "p": 0.4012336592075809,
+          "fairOdds": 2.492313336759824
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 3.5 goles",
+          "line": 3.5,
+          "p": 0.3750868774601308,
+          "fairOdds": 2.666049014488099
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 3.5 goles",
+          "line": 3.5,
+          "p": 0.6249131225398692,
+          "fairOdds": 1.6002224372175837
+        },
+        {
+          "market": "btts",
+          "selection": "Sí",
+          "p": 0.6253371428168353,
+          "fairOdds": 1.5991373797108763
+        },
+        {
+          "market": "btts",
+          "selection": "No",
+          "p": 0.3746628571831647,
+          "fairOdds": 2.669066284067548
+        },
+        {
+          "market": "team_totals",
+          "selection": "Cesena más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.45463440789334286,
+          "fairOdds": 2.199569550034145
+        },
+        {
+          "market": "team_totals",
+          "selection": "Cesena menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.5453655921066571,
+          "fairOdds": 1.833632364185583
+        },
+        {
+          "market": "team_totals",
+          "selection": "Palermo más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.46277599768359245,
+          "fairOdds": 2.160872657625853
+        },
+        {
+          "market": "team_totals",
+          "selection": "Palermo menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.5372240023164075,
+          "fairOdds": 1.8614209262583028
+        },
+        {
+          "market": "correct_score",
+          "selection": "1–1",
+          "p": 0.1131070115540441,
+          "fairOdds": 8.841184876696934
+        },
+        {
+          "market": "correct_score",
+          "selection": "1–2",
+          "p": 0.08454407265895238,
+          "fairOdds": 11.828150319111815
+        },
+        {
+          "market": "correct_score",
+          "selection": "2–1",
+          "p": 0.08320483219613507,
+          "fairOdds": 12.018532741496843
+        }
+      ],
+      "marketGroups": [
+        {
+          "group": "Resultado",
+          "rows": [
+            {
+              "market": "h2h",
+              "selection": "home",
+              "label": "Cesena gana",
+              "p": 0.37051273521461603,
+              "fairOdds": 2.6989625590622666
+            },
+            {
+              "market": "h2h",
+              "selection": "draw",
+              "label": "Empate",
+              "p": 0.2482490888297774,
+              "fairOdds": 4.028212166714911
+            },
+            {
+              "market": "h2h",
+              "selection": "away",
+              "label": "Palermo gana",
+              "p": 0.3812381759556067,
+              "fairOdds": 2.623032170095277
+            }
+          ]
+        },
+        {
+          "group": "Doble oportunidad",
+          "rows": [
+            {
+              "market": "double_chance",
+              "selection": "1x",
+              "label": "Cesena o empate",
+              "p": 0.6187618240443934,
+              "fairOdds": 1.6161307326035914
+            },
+            {
+              "market": "double_chance",
+              "selection": "x2",
+              "label": "Palermo o empate",
+              "p": 0.6294872647853841,
+              "fairOdds": 1.5885944894229713
+            },
+            {
+              "market": "double_chance",
+              "selection": "12",
+              "label": "Sin empate",
+              "p": 0.7517509111702227,
+              "fairOdds": 1.3302278522593836
+            }
+          ]
+        },
+        {
+          "group": "Goles totales",
+          "rows": [
+            {
+              "market": "totals",
+              "selection": "over_1.5",
+              "label": "Más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.8201235254368484,
+              "fairOdds": 1.219328514527538
+            },
+            {
+              "market": "totals",
+              "selection": "over_2.5",
+              "label": "Más de 2.5 goles",
+              "line": 2.5,
+              "p": 0.5987663407924191,
+              "fairOdds": 1.670100558218721
+            },
+            {
+              "market": "totals",
+              "selection": "under_2.5",
+              "label": "Menos de 2.5 goles",
+              "line": 2.5,
+              "p": 0.4012336592075809,
+              "fairOdds": 2.492313336759824
+            },
+            {
+              "market": "totals",
+              "selection": "over_3.5",
+              "label": "Más de 3.5 goles",
+              "line": 3.5,
+              "p": 0.3750868774601308,
+              "fairOdds": 2.666049014488099
+            },
+            {
+              "market": "totals",
+              "selection": "under_3.5",
+              "label": "Menos de 3.5 goles",
+              "line": 3.5,
+              "p": 0.6249131225398692,
+              "fairOdds": 1.6002224372175837
+            }
+          ]
+        },
+        {
+          "group": "Ambos anotan",
+          "rows": [
+            {
+              "market": "btts",
+              "selection": "yes",
+              "label": "Sí",
+              "p": 0.6253371428168353,
+              "fairOdds": 1.5991373797108763
+            },
+            {
+              "market": "btts",
+              "selection": "no",
+              "label": "No",
+              "p": 0.3746628571831647,
+              "fairOdds": 2.669066284067548
+            }
+          ]
+        },
+        {
+          "group": "Goles por equipo (1.5)",
+          "rows": [
+            {
+              "market": "team_totals",
+              "selection": "home_over",
+              "label": "Cesena más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.45463440789334286,
+              "fairOdds": 2.199569550034145
+            },
+            {
+              "market": "team_totals",
+              "selection": "home_under",
+              "label": "Cesena menos de 1.5 goles",
+              "line": 1.5,
+              "p": 0.5453655921066571,
+              "fairOdds": 1.833632364185583
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_over",
+              "label": "Palermo más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.46277599768359245,
+              "fairOdds": 2.160872657625853
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_under",
+              "label": "Palermo menos de 1.5 goles",
+              "line": 1.5,
+              "p": 0.5372240023164075,
+              "fairOdds": 1.8614209262583028
+            }
+          ]
+        },
+        {
+          "group": "Marcador exacto (más probables)",
+          "rows": [
+            {
+              "market": "correct_score",
+              "selection": "1-1",
+              "label": "1–1",
+              "p": 0.1131070115540441,
+              "fairOdds": 8.841184876696934
+            },
+            {
+              "market": "correct_score",
+              "selection": "1-2",
+              "label": "1–2",
+              "p": 0.08454407265895238,
+              "fairOdds": 11.828150319111815
+            },
+            {
+              "market": "correct_score",
+              "selection": "2-1",
+              "label": "2–1",
+              "p": 0.08320483219613507,
+              "fairOdds": 12.018532741496843
+            }
+          ]
+        }
+      ],
+      "mostLikelyScore": {
+        "home": 1,
+        "away": 1,
+        "p": 0.1131070115540441
+      },
+      "factors": [
+        {
+          "key": "home_attack",
+          "label": "Ataque local",
+          "value": "1.30 goles/partido",
+          "detail": "6 % más que la media · 14 partidos"
+        },
+        {
+          "key": "away_defense",
+          "label": "Defensa visitante",
+          "value": "1.23 concedidos/partido",
+          "detail": "en la media de la liga · 13 partidos"
+        },
+        {
+          "key": "away_attack",
+          "label": "Ataque visitante",
+          "value": "1.56 goles/partido",
+          "detail": "42 % más que la media · ajustado por rival"
+        },
+        {
+          "key": "home_defense",
+          "label": "Defensa local",
+          "value": "1.10 concedidos/partido",
+          "detail": "8 % menos que la media · ajustado por rival"
+        },
+        {
+          "key": "home_advantage",
+          "label": "Localía",
+          "value": "×1.18",
+          "detail": "estimada de 134 partidos"
+        },
+        {
+          "key": "uncertainty",
+          "label": "Intervalo 90%",
+          "value": "goles 2.3–4.3",
+          "detail": "local 20%–57% · 134 partidos"
+        },
+        {
+          "key": "home_position",
+          "label": "Posición local",
+          "value": "5.º · 22 pts",
+          "detail": "de 20 equipos"
+        },
+        {
+          "key": "away_position",
+          "label": "Posición visitante",
+          "value": "1.º · 30 pts",
+          "detail": "de 20 equipos"
+        },
+        {
+          "key": "home_form",
+          "label": "Forma local",
+          "value": "E-G-G-G-E · 11 pts",
+          "detail": "10 goles a favor · 3 en contra"
+        },
+        {
+          "key": "away_form",
+          "label": "Forma visitante",
+          "value": "E-G-E-P-G · 8 pts",
+          "detail": "12 goles a favor · 9 en contra"
+        }
+      ],
+      "steps": [
+        "Sincronizando Serie B Italia · corte 28 nov 2026, 18:41",
+        "Fuerza ajustada por rival · CES 1.06 / 0.92 · PAL 1.42 / 1.02",
+        "Ponderando 122.7 partidos por antigüedad y calidad del rival",
+        "Proyección de goles 1.54 – 1.56 · total 3.10",
+        "Simulando 121 marcadores con incertidumbre del ajuste",
+        "20 mercados listos · marcador proyectado 1–2"
+      ],
+      "inputsAsOf": "2026-11-28T18:41:58.164Z",
+      "publishedAt": "2026-11-28T18:41:58.164Z",
+      "source": "pitchlab-football-v2",
+      "picks": [
+        {
+          "profile": "conservadora",
+          "market": "totals",
+          "selection": "over_1.5",
+          "label": "Más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.8201235254368484,
+          "fairOdds": 1.219328514527538
+        },
+        {
+          "profile": "intermedia",
+          "market": "double_chance",
+          "selection": "x2",
+          "label": "Palermo o empate",
+          "p": 0.6294872647853841,
+          "fairOdds": 1.5885944894229713
+        },
+        {
+          "profile": "arriesgada",
+          "market": "team_totals",
+          "selection": "away_over",
+          "label": "Palermo más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.46277599768359245,
+          "fairOdds": 2.160872657625853
+        }
+      ],
+      "confidence": {
+        "score": 36,
+        "level": "baja",
+        "reasons": [
+          "Partido parejo",
+          "Muestra suficiente"
+        ]
+      },
+      "projectedScore": {
+        "home": 1,
+        "away": 2,
+        "p": 0.08454407265895238
+      },
+      "insights": {
+        "why": [
+          "Palermo gana en 38% de los escenarios; el empate, en 25%.",
+          "Palermo anota 42 % más que la media.",
+          "Cesena concede 8 % menos que la media."
+        ],
+        "restDays": {
+          "home": 14,
+          "away": 18
+        }
+      },
+      "picksAt": "2026-11-28T18:41:58.164Z",
+      "matchContext": {
+        "weather": {
+          "description": "unknown",
+          "temperatureC": 6,
+          "windSpeedKmh": 12
+        },
+        "stageName": "Regular season",
+        "venueCity": "Cesena",
+        "venueCountry": "Italy",
+        "venueCapacity": 23860
+      }
+    },
+    "serie-b-2026-12-12-sampdoria-l-r-vicenza-qcslsq": {
+      "game": "serie-b-2026-12-12-sampdoria-l-r-vicenza-qcslsq",
+      "model": {
+        "id": "pitchlab-statistical-serie-b",
+        "version": "2.0.0",
+        "status": "candidate",
+        "label": "Modelo PitchLab · en validación"
+      },
+      "projection": {
+        "home": 1.8085193404048598,
+        "away": 1.2563302209805425,
+        "total": 3.0648495613854023,
+        "margin": 0.5521891194243174
+      },
+      "x12": [
+        0.4988684346375033,
+        0.2400133218537933,
+        0.26111824350870366
+      ],
+      "probabilities": [
+        {
+          "market": "h2h",
+          "selection": "Sampdoria gana",
+          "p": 0.4988684346375033,
+          "fairOdds": 2.0045365282063554
+        },
+        {
+          "market": "h2h",
+          "selection": "Empate",
+          "p": 0.2400133218537933,
+          "fairOdds": 4.16643539731999
+        },
+        {
+          "market": "h2h",
+          "selection": "L.R. Vicenza gana",
+          "p": 0.26111824350870366,
+          "fairOdds": 3.8296826240969555
+        },
+        {
+          "market": "double_chance",
+          "selection": "Sampdoria o empate",
+          "p": 0.7388817564912966,
+          "fairOdds": 1.3533965228058504
+        },
+        {
+          "market": "double_chance",
+          "selection": "L.R. Vicenza o empate",
+          "p": 0.5011315653624969,
+          "fairOdds": 1.9954839589412876
+        },
+        {
+          "market": "double_chance",
+          "selection": "Sin empate",
+          "p": 0.759986678146207,
+          "fairOdds": 1.3158125382398072
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.8151008092097931,
+          "fairOdds": 1.22684211412998
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 2.5 goles",
+          "line": 2.5,
+          "p": 0.5911794463582475,
+          "fairOdds": 1.6915337739837666
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 2.5 goles",
+          "line": 2.5,
+          "p": 0.4088205536417525,
+          "fairOdds": 2.4460609700076263
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 3.5 goles",
+          "line": 3.5,
+          "p": 0.3672916386652665,
+          "fairOdds": 2.722632085048242
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 3.5 goles",
+          "line": 3.5,
+          "p": 0.6327083613347335,
+          "fairOdds": 1.5805070094070581
+        },
+        {
+          "market": "btts",
+          "selection": "Sí",
+          "p": 0.6028377632005966,
+          "fairOdds": 1.6588210975549755
+        },
+        {
+          "market": "btts",
+          "selection": "No",
+          "p": 0.39716223679940343,
+          "fairOdds": 2.5178627456091065
+        },
+        {
+          "market": "team_totals",
+          "selection": "Sampdoria más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.5396916351909486,
+          "fairOdds": 1.8529099485601428
+        },
+        {
+          "market": "team_totals",
+          "selection": "Sampdoria menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.46030836480905135,
+          "fairOdds": 2.172456719127465
+        },
+        {
+          "market": "team_totals",
+          "selection": "L.R. Vicenza más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.35762974835387207,
+          "fairOdds": 2.796187969828805
+        },
+        {
+          "market": "team_totals",
+          "selection": "L.R. Vicenza menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.6423702516461279,
+          "fairOdds": 1.5567346050621362
+        },
+        {
+          "market": "correct_score",
+          "selection": "1–1",
+          "p": 0.11078920934700101,
+          "fairOdds": 9.02614980189918
+        },
+        {
+          "market": "correct_score",
+          "selection": "2–1",
+          "p": 0.09586814727857139,
+          "fairOdds": 10.43099327969929
+        },
+        {
+          "market": "correct_score",
+          "selection": "1–0",
+          "p": 0.07961652604822826,
+          "fairOdds": 12.560206399789951
+        }
+      ],
+      "marketGroups": [
+        {
+          "group": "Resultado",
+          "rows": [
+            {
+              "market": "h2h",
+              "selection": "home",
+              "label": "Sampdoria gana",
+              "p": 0.4988684346375033,
+              "fairOdds": 2.0045365282063554
+            },
+            {
+              "market": "h2h",
+              "selection": "draw",
+              "label": "Empate",
+              "p": 0.2400133218537933,
+              "fairOdds": 4.16643539731999
+            },
+            {
+              "market": "h2h",
+              "selection": "away",
+              "label": "L.R. Vicenza gana",
+              "p": 0.26111824350870366,
+              "fairOdds": 3.8296826240969555
+            }
+          ]
+        },
+        {
+          "group": "Doble oportunidad",
+          "rows": [
+            {
+              "market": "double_chance",
+              "selection": "1x",
+              "label": "Sampdoria o empate",
+              "p": 0.7388817564912966,
+              "fairOdds": 1.3533965228058504
+            },
+            {
+              "market": "double_chance",
+              "selection": "x2",
+              "label": "L.R. Vicenza o empate",
+              "p": 0.5011315653624969,
+              "fairOdds": 1.9954839589412876
+            },
+            {
+              "market": "double_chance",
+              "selection": "12",
+              "label": "Sin empate",
+              "p": 0.759986678146207,
+              "fairOdds": 1.3158125382398072
+            }
+          ]
+        },
+        {
+          "group": "Goles totales",
+          "rows": [
+            {
+              "market": "totals",
+              "selection": "over_1.5",
+              "label": "Más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.8151008092097931,
+              "fairOdds": 1.22684211412998
+            },
+            {
+              "market": "totals",
+              "selection": "over_2.5",
+              "label": "Más de 2.5 goles",
+              "line": 2.5,
+              "p": 0.5911794463582475,
+              "fairOdds": 1.6915337739837666
+            },
+            {
+              "market": "totals",
+              "selection": "under_2.5",
+              "label": "Menos de 2.5 goles",
+              "line": 2.5,
+              "p": 0.4088205536417525,
+              "fairOdds": 2.4460609700076263
+            },
+            {
+              "market": "totals",
+              "selection": "over_3.5",
+              "label": "Más de 3.5 goles",
+              "line": 3.5,
+              "p": 0.3672916386652665,
+              "fairOdds": 2.722632085048242
+            },
+            {
+              "market": "totals",
+              "selection": "under_3.5",
+              "label": "Menos de 3.5 goles",
+              "line": 3.5,
+              "p": 0.6327083613347335,
+              "fairOdds": 1.5805070094070581
+            }
+          ]
+        },
+        {
+          "group": "Ambos anotan",
+          "rows": [
+            {
+              "market": "btts",
+              "selection": "yes",
+              "label": "Sí",
+              "p": 0.6028377632005966,
+              "fairOdds": 1.6588210975549755
+            },
+            {
+              "market": "btts",
+              "selection": "no",
+              "label": "No",
+              "p": 0.39716223679940343,
+              "fairOdds": 2.5178627456091065
+            }
+          ]
+        },
+        {
+          "group": "Goles por equipo (1.5)",
+          "rows": [
+            {
+              "market": "team_totals",
+              "selection": "home_over",
+              "label": "Sampdoria más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.5396916351909486,
+              "fairOdds": 1.8529099485601428
+            },
+            {
+              "market": "team_totals",
+              "selection": "home_under",
+              "label": "Sampdoria menos de 1.5 goles",
+              "line": 1.5,
+              "p": 0.46030836480905135,
+              "fairOdds": 2.172456719127465
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_over",
+              "label": "L.R. Vicenza más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.35762974835387207,
+              "fairOdds": 2.796187969828805
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_under",
+              "label": "L.R. Vicenza menos de 1.5 goles",
+              "line": 1.5,
+              "p": 0.6423702516461279,
+              "fairOdds": 1.5567346050621362
+            }
+          ]
+        },
+        {
+          "group": "Marcador exacto (más probables)",
+          "rows": [
+            {
+              "market": "correct_score",
+              "selection": "1-1",
+              "label": "1–1",
+              "p": 0.11078920934700101,
+              "fairOdds": 9.02614980189918
+            },
+            {
+              "market": "correct_score",
+              "selection": "2-1",
+              "label": "2–1",
+              "p": 0.09586814727857139,
+              "fairOdds": 10.43099327969929
+            },
+            {
+              "market": "correct_score",
+              "selection": "1-0",
+              "label": "1–0",
+              "p": 0.07961652604822826,
+              "fairOdds": 12.560206399789951
+            }
+          ]
+        }
+      ],
+      "mostLikelyScore": {
+        "home": 1,
+        "away": 1,
+        "p": 0.11078920934700101
+      },
+      "factors": [
+        {
+          "key": "home_attack",
+          "label": "Ataque local",
+          "value": "1.53 goles/partido",
+          "detail": "en la media de la liga · 13 partidos"
+        },
+        {
+          "key": "away_defense",
+          "label": "Defensa visitante",
+          "value": "1.54 concedidos/partido",
+          "detail": "28 % más que la media · 14 partidos"
+        },
+        {
+          "key": "away_attack",
+          "label": "Ataque visitante",
+          "value": "1.26 goles/partido",
+          "detail": "3 % menos que la media · ajustado por rival"
+        },
+        {
+          "key": "home_defense",
+          "label": "Defensa local",
+          "value": "1.30 concedidos/partido",
+          "detail": "8 % más que la media · ajustado por rival"
+        },
+        {
+          "key": "home_advantage",
+          "label": "Localía",
+          "value": "×1.18",
+          "detail": "estimada de 134 partidos"
+        },
+        {
+          "key": "uncertainty",
+          "label": "Intervalo 90%",
+          "value": "goles 2.3–4.4",
+          "detail": "local 30%–76% · 134 partidos"
+        },
+        {
+          "key": "home_position",
+          "label": "Posición local",
+          "value": "12.º · 17 pts",
+          "detail": "de 20 equipos"
+        },
+        {
+          "key": "away_position",
+          "label": "Posición visitante",
+          "value": "19.º · 11 pts",
+          "detail": "de 20 equipos"
+        },
+        {
+          "key": "home_form",
+          "label": "Forma local",
+          "value": "P-G-G-G-G · 12 pts",
+          "detail": "8 goles a favor · 4 en contra"
+        },
+        {
+          "key": "away_form",
+          "label": "Forma visitante",
+          "value": "P-P-E-P-E · 2 pts",
+          "detail": "5 goles a favor · 11 en contra"
+        }
+      ],
+      "steps": [
+        "Sincronizando Serie B Italia · corte 28 nov 2026, 18:41",
+        "Fuerza ajustada por rival · SAM 1.00 / 1.08 · LRV 0.97 / 1.28",
+        "Ponderando 122.7 partidos por antigüedad y calidad del rival",
+        "Proyección de goles 1.81 – 1.26 · total 3.06",
+        "Simulando 121 marcadores con incertidumbre del ajuste",
+        "20 mercados listos · marcador proyectado 2–1"
+      ],
+      "inputsAsOf": "2026-11-28T18:41:58.164Z",
+      "publishedAt": "2026-11-28T18:41:58.164Z",
+      "source": "pitchlab-football-v2",
+      "picks": [
+        {
+          "profile": "conservadora",
+          "market": "totals",
+          "selection": "over_1.5",
+          "label": "Más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.8151008092097931,
+          "fairOdds": 1.22684211412998
+        },
+        {
+          "profile": "intermedia",
+          "market": "team_totals",
+          "selection": "away_under",
+          "label": "L.R. Vicenza menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.6423702516461279,
+          "fairOdds": 1.5567346050621362
+        },
+        {
+          "profile": "arriesgada",
+          "market": "double_chance",
+          "selection": "x2",
+          "label": "L.R. Vicenza o empate",
+          "p": 0.5011315653624969,
+          "fairOdds": 1.9954839589412876
+        }
+      ],
+      "confidence": {
+        "score": 48,
+        "level": "media",
+        "reasons": [
+          "Muestra suficiente",
+          "Rango de incertidumbre amplio"
+        ]
+      },
+      "projectedScore": {
+        "home": 2,
+        "away": 1,
+        "p": 0.09586814727857139
+      },
+      "insights": {
+        "why": [
+          "Se esperan 3.1 goles: 1.8 de Sampdoria y 1.3 de L.R. Vicenza.",
+          "L.R. Vicenza concede 28 % más que la media.",
+          "Sampdoria concede 8 % más que la media."
+        ],
+        "restDays": {
+          "home": 17,
+          "away": 14
+        }
+      },
+      "picksAt": "2026-11-28T18:41:58.164Z",
+      "matchContext": {
+        "weather": {
+          "description": "unknown",
+          "temperatureC": 7,
+          "windSpeedKmh": 31
+        },
+        "stageName": "Regular season",
+        "venueCity": "Genoa",
+        "venueCountry": "Italy",
+        "venueCapacity": 33205
+      }
+    },
+    "serie-b-2026-12-13-virtus-entella-arezzo-bh3wng": {
+      "game": "serie-b-2026-12-13-virtus-entella-arezzo-bh3wng",
+      "model": {
+        "id": "pitchlab-statistical-serie-b",
+        "version": "2.0.0",
+        "status": "candidate",
+        "label": "Modelo PitchLab · en validación"
+      },
+      "projection": {
+        "home": 1.455999095255974,
+        "away": 0.9138862427569666,
+        "total": 2.3698853380129408,
+        "margin": 0.5421128524990074
+      },
+      "x12": [
+        0.4919115973536139,
+        0.2771269032473222,
+        0.23096149939906388
+      ],
+      "probabilities": [
+        {
+          "market": "h2h",
+          "selection": "Virtus Entella gana",
+          "p": 0.4919115973536139,
+          "fairOdds": 2.032885594443799
+        },
+        {
+          "market": "h2h",
+          "selection": "Empate",
+          "p": 0.2771269032473222,
+          "fairOdds": 3.6084551455747658
+        },
+        {
+          "market": "h2h",
+          "selection": "Arezzo gana",
+          "p": 0.23096149939906388,
+          "fairOdds": 4.3297259612614605
+        },
+        {
+          "market": "double_chance",
+          "selection": "Virtus Entella o empate",
+          "p": 0.7690385006009361,
+          "fairOdds": 1.3003250152217187
+        },
+        {
+          "market": "double_chance",
+          "selection": "Arezzo o empate",
+          "p": 0.5080884026463861,
+          "fairOdds": 1.9681614356704167
+        },
+        {
+          "market": "double_chance",
+          "selection": "Sin empate",
+          "p": 0.7228730967526777,
+          "fairOdds": 1.383368677700476
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.6905424800868165,
+          "fairOdds": 1.4481368327612196
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 2.5 goles",
+          "line": 2.5,
+          "p": 0.4224036621923274,
+          "fairOdds": 2.3674037171218543
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 2.5 goles",
+          "line": 2.5,
+          "p": 0.5775963378076726,
+          "fairOdds": 1.7313129162065064
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 3.5 goles",
+          "line": 3.5,
+          "p": 0.21500650064699434,
+          "fairOdds": 4.6510221644034715
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 3.5 goles",
+          "line": 3.5,
+          "p": 0.7849934993530057,
+          "fairOdds": 1.2738958995510197
+        },
+        {
+          "market": "btts",
+          "selection": "Sí",
+          "p": 0.4649592059190408,
+          "fairOdds": 2.150726315921404
+        },
+        {
+          "market": "btts",
+          "selection": "No",
+          "p": 0.5350407940809592,
+          "fairOdds": 1.869016364850651
+        },
+        {
+          "market": "team_totals",
+          "selection": "Virtus Entella más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.4273411068817776,
+          "fairOdds": 2.3400510362712343
+        },
+        {
+          "market": "team_totals",
+          "selection": "Virtus Entella menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.5726588931182224,
+          "fairOdds": 1.746240234836544
+        },
+        {
+          "market": "team_totals",
+          "selection": "Arezzo más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.23260251751568228,
+          "fairOdds": 4.299179607686658
+        },
+        {
+          "market": "team_totals",
+          "selection": "Arezzo menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.7673974824843177,
+          "fairOdds": 1.3031056562274241
+        },
+        {
+          "market": "correct_score",
+          "selection": "1–0",
+          "p": 0.130525453631059,
+          "fairOdds": 7.661340927621541
+        },
+        {
+          "market": "correct_score",
+          "selection": "1–1",
+          "p": 0.12999947298799622,
+          "fairOdds": 7.692338876576347
+        },
+        {
+          "market": "correct_score",
+          "selection": "2–0",
+          "p": 0.09909785884205806,
+          "fairOdds": 10.091035383456648
+        }
+      ],
+      "marketGroups": [
+        {
+          "group": "Resultado",
+          "rows": [
+            {
+              "market": "h2h",
+              "selection": "home",
+              "label": "Virtus Entella gana",
+              "p": 0.4919115973536139,
+              "fairOdds": 2.032885594443799
+            },
+            {
+              "market": "h2h",
+              "selection": "draw",
+              "label": "Empate",
+              "p": 0.2771269032473222,
+              "fairOdds": 3.6084551455747658
+            },
+            {
+              "market": "h2h",
+              "selection": "away",
+              "label": "Arezzo gana",
+              "p": 0.23096149939906388,
+              "fairOdds": 4.3297259612614605
+            }
+          ]
+        },
+        {
+          "group": "Doble oportunidad",
+          "rows": [
+            {
+              "market": "double_chance",
+              "selection": "1x",
+              "label": "Virtus Entella o empate",
+              "p": 0.7690385006009361,
+              "fairOdds": 1.3003250152217187
+            },
+            {
+              "market": "double_chance",
+              "selection": "x2",
+              "label": "Arezzo o empate",
+              "p": 0.5080884026463861,
+              "fairOdds": 1.9681614356704167
+            },
+            {
+              "market": "double_chance",
+              "selection": "12",
+              "label": "Sin empate",
+              "p": 0.7228730967526777,
+              "fairOdds": 1.383368677700476
+            }
+          ]
+        },
+        {
+          "group": "Goles totales",
+          "rows": [
+            {
+              "market": "totals",
+              "selection": "over_1.5",
+              "label": "Más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.6905424800868165,
+              "fairOdds": 1.4481368327612196
+            },
+            {
+              "market": "totals",
+              "selection": "over_2.5",
+              "label": "Más de 2.5 goles",
+              "line": 2.5,
+              "p": 0.4224036621923274,
+              "fairOdds": 2.3674037171218543
+            },
+            {
+              "market": "totals",
+              "selection": "under_2.5",
+              "label": "Menos de 2.5 goles",
+              "line": 2.5,
+              "p": 0.5775963378076726,
+              "fairOdds": 1.7313129162065064
+            },
+            {
+              "market": "totals",
+              "selection": "over_3.5",
+              "label": "Más de 3.5 goles",
+              "line": 3.5,
+              "p": 0.21500650064699434,
+              "fairOdds": 4.6510221644034715
+            },
+            {
+              "market": "totals",
+              "selection": "under_3.5",
+              "label": "Menos de 3.5 goles",
+              "line": 3.5,
+              "p": 0.7849934993530057,
+              "fairOdds": 1.2738958995510197
+            }
+          ]
+        },
+        {
+          "group": "Ambos anotan",
+          "rows": [
+            {
+              "market": "btts",
+              "selection": "yes",
+              "label": "Sí",
+              "p": 0.4649592059190408,
+              "fairOdds": 2.150726315921404
+            },
+            {
+              "market": "btts",
+              "selection": "no",
+              "label": "No",
+              "p": 0.5350407940809592,
+              "fairOdds": 1.869016364850651
+            }
+          ]
+        },
+        {
+          "group": "Goles por equipo (1.5)",
+          "rows": [
+            {
+              "market": "team_totals",
+              "selection": "home_over",
+              "label": "Virtus Entella más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.4273411068817776,
+              "fairOdds": 2.3400510362712343
+            },
+            {
+              "market": "team_totals",
+              "selection": "home_under",
+              "label": "Virtus Entella menos de 1.5 goles",
+              "line": 1.5,
+              "p": 0.5726588931182224,
+              "fairOdds": 1.746240234836544
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_over",
+              "label": "Arezzo más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.23260251751568228,
+              "fairOdds": 4.299179607686658
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_under",
+              "label": "Arezzo menos de 1.5 goles",
+              "line": 1.5,
+              "p": 0.7673974824843177,
+              "fairOdds": 1.3031056562274241
+            }
+          ]
+        },
+        {
+          "group": "Marcador exacto (más probables)",
+          "rows": [
+            {
+              "market": "correct_score",
+              "selection": "1-0",
+              "label": "1–0",
+              "p": 0.130525453631059,
+              "fairOdds": 7.661340927621541
+            },
+            {
+              "market": "correct_score",
+              "selection": "1-1",
+              "label": "1–1",
+              "p": 0.12999947298799622,
+              "fairOdds": 7.692338876576347
+            },
+            {
+              "market": "correct_score",
+              "selection": "2-0",
+              "label": "2–0",
+              "p": 0.09909785884205806,
+              "fairOdds": 10.091035383456648
+            }
+          ]
+        }
+      ],
+      "mostLikelyScore": {
+        "home": 1,
+        "away": 0,
+        "p": 0.130525453631059
+      },
+      "factors": [
+        {
+          "key": "home_attack",
+          "label": "Ataque local",
+          "value": "1.23 goles/partido",
+          "detail": "16 % menos que la media · 14 partidos"
+        },
+        {
+          "key": "away_defense",
+          "label": "Defensa visitante",
+          "value": "1.47 concedidos/partido",
+          "detail": "22 % más que la media · 13 partidos"
+        },
+        {
+          "key": "away_attack",
+          "label": "Ataque visitante",
+          "value": "0.91 goles/partido",
+          "detail": "23 % menos que la media · ajustado por rival"
+        },
+        {
+          "key": "home_defense",
+          "label": "Defensa local",
+          "value": "1.19 concedidos/partido",
+          "detail": "en la media de la liga · ajustado por rival"
+        },
+        {
+          "key": "home_advantage",
+          "label": "Localía",
+          "value": "×1.18",
+          "detail": "estimada de 134 partidos"
+        },
+        {
+          "key": "uncertainty",
+          "label": "Intervalo 90%",
+          "value": "goles 1.7–3.3",
+          "detail": "local 29%–70% · 134 partidos"
+        },
+        {
+          "key": "home_position",
+          "label": "Posición local",
+          "value": "16.º · 13 pts",
+          "detail": "de 20 equipos"
+        },
+        {
+          "key": "away_position",
+          "label": "Posición visitante",
+          "value": "18.º · 12 pts",
+          "detail": "de 20 equipos"
+        },
+        {
+          "key": "home_form",
+          "label": "Forma local",
+          "value": "P-P-P-G-P · 3 pts",
+          "detail": "2 goles a favor · 8 en contra"
+        },
+        {
+          "key": "away_form",
+          "label": "Forma visitante",
+          "value": "P-E-P-E-P · 2 pts",
+          "detail": "2 goles a favor · 7 en contra"
+        }
+      ],
+      "steps": [
+        "Sincronizando Serie B Italia · corte 28 nov 2026, 18:41",
+        "Fuerza ajustada por rival · VIR 0.84 / 0.99 · ARE 0.77 / 1.22",
+        "Ponderando 122.7 partidos por antigüedad y calidad del rival",
+        "Proyección de goles 1.46 – 0.91 · total 2.37",
+        "Simulando 121 marcadores con incertidumbre del ajuste",
+        "20 mercados listos · marcador proyectado 1–0"
+      ],
+      "inputsAsOf": "2026-11-28T18:41:58.164Z",
+      "publishedAt": "2026-11-28T18:41:58.164Z",
+      "source": "pitchlab-football-v2",
+      "picks": [
+        {
+          "profile": "conservadora",
+          "market": "totals",
+          "selection": "under_3.5",
+          "label": "Menos de 3.5 goles",
+          "line": 3.5,
+          "p": 0.7849934993530057,
+          "fairOdds": 1.2738958995510197
+        },
+        {
+          "profile": "intermedia",
+          "market": "totals",
+          "selection": "over_1.5",
+          "label": "Más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.6905424800868165,
+          "fairOdds": 1.4481368327612196
+        },
+        {
+          "profile": "arriesgada",
+          "market": "double_chance",
+          "selection": "x2",
+          "label": "Arezzo o empate",
+          "p": 0.5080884026463861,
+          "fairOdds": 1.9681614356704167
+        }
+      ],
+      "confidence": {
+        "score": 50,
+        "level": "media",
+        "reasons": [
+          "Muestra suficiente",
+          "Rango de incertidumbre amplio"
+        ]
+      },
+      "projectedScore": {
+        "home": 1,
+        "away": 0,
+        "p": 0.130525453631059
+      },
+      "insights": {
+        "why": [
+          "Se esperan 2.4 goles: 1.5 de Virtus Entella y 0.9 de Arezzo.",
+          "Arezzo anota 23 % menos que la media.",
+          "Arezzo concede 22 % más que la media."
+        ],
+        "restDays": {
+          "home": 15,
+          "away": 18
+        }
+      },
+      "picksAt": "2026-11-28T18:41:58.164Z",
+      "matchContext": {
+        "weather": {
+          "description": "unknown",
+          "temperatureC": 7,
+          "windSpeedKmh": 17
+        },
+        "stageName": "Regular season",
+        "venueCity": "Chiavari",
+        "venueCountry": "Italy",
+        "venueCapacity": 5587
+      }
     }
   },
   "standings": [
@@ -24780,6 +24748,26 @@
       ]
     },
     {
+      "teamId": "serie-b.ascoli",
+      "name": "Ascoli",
+      "shortName": "Ascoli",
+      "code": "ASC",
+      "played": 14,
+      "won": 6,
+      "drawn": 6,
+      "lost": 2,
+      "goalsFor": 22,
+      "goalsAgainst": 14,
+      "points": 24,
+      "form": [
+        "D",
+        "D",
+        "D",
+        "L",
+        "W"
+      ]
+    },
+    {
       "teamId": "serie-b.avellino",
       "name": "US Avellino 1912",
       "shortName": "US Avellino 1912",
@@ -24800,6 +24788,26 @@
       ]
     },
     {
+      "teamId": "serie-b.cesena",
+      "name": "Cesena",
+      "shortName": "Cesena",
+      "code": "CES",
+      "played": 14,
+      "won": 5,
+      "drawn": 7,
+      "lost": 2,
+      "goalsFor": 20,
+      "goalsAgainst": 16,
+      "points": 22,
+      "form": [
+        "D",
+        "W",
+        "W",
+        "W",
+        "D"
+      ]
+    },
+    {
       "teamId": "serie-b.mantova",
       "name": "Mantova",
       "shortName": "Mantova",
@@ -24816,46 +24824,6 @@
         "D",
         "D",
         "L",
-        "W"
-      ]
-    },
-    {
-      "teamId": "serie-b.ascoli",
-      "name": "Ascoli",
-      "shortName": "Ascoli",
-      "code": "ASC",
-      "played": 13,
-      "won": 5,
-      "drawn": 6,
-      "lost": 2,
-      "goalsFor": 20,
-      "goalsAgainst": 14,
-      "points": 21,
-      "form": [
-        "W",
-        "D",
-        "D",
-        "D",
-        "L"
-      ]
-    },
-    {
-      "teamId": "serie-b.cesena",
-      "name": "Cesena",
-      "shortName": "Cesena",
-      "code": "CES",
-      "played": 13,
-      "won": 5,
-      "drawn": 6,
-      "lost": 2,
-      "goalsFor": 19,
-      "goalsAgainst": 15,
-      "points": 21,
-      "form": [
-        "W",
-        "D",
-        "W",
-        "W",
         "W"
       ]
     },
@@ -24900,6 +24868,26 @@
       ]
     },
     {
+      "teamId": "serie-b.carrarese",
+      "name": "Carrarese",
+      "shortName": "Carrarese",
+      "code": "CAR",
+      "played": 14,
+      "won": 6,
+      "drawn": 1,
+      "lost": 7,
+      "goalsFor": 14,
+      "goalsAgainst": 15,
+      "points": 19,
+      "form": [
+        "L",
+        "L",
+        "W",
+        "W",
+        "W"
+      ]
+    },
+    {
       "teamId": "serie-b.sudtirol",
       "name": "Südtirol",
       "shortName": "Südtirol",
@@ -24920,6 +24908,26 @@
       ]
     },
     {
+      "teamId": "serie-b.hellas-verona",
+      "name": "Hellas Verona",
+      "shortName": "Hellas Verona",
+      "code": "HEL",
+      "played": 14,
+      "won": 4,
+      "drawn": 5,
+      "lost": 5,
+      "goalsFor": 22,
+      "goalsAgainst": 19,
+      "points": 17,
+      "form": [
+        "W",
+        "D",
+        "L",
+        "L",
+        "D"
+      ]
+    },
+    {
       "teamId": "serie-b.sampdoria",
       "name": "Sampdoria",
       "shortName": "Sampdoria",
@@ -24937,26 +24945,6 @@
         "W",
         "W",
         "W"
-      ]
-    },
-    {
-      "teamId": "serie-b.hellas-verona",
-      "name": "Hellas Verona",
-      "shortName": "Hellas Verona",
-      "code": "HEL",
-      "played": 13,
-      "won": 4,
-      "drawn": 4,
-      "lost": 5,
-      "goalsFor": 20,
-      "goalsAgainst": 17,
-      "points": 16,
-      "form": [
-        "W",
-        "W",
-        "D",
-        "L",
-        "L"
       ]
     },
     {
@@ -24984,39 +24972,19 @@
       "name": "Juve Stabia",
       "shortName": "Juve Stabia",
       "code": "JUV",
-      "played": 13,
+      "played": 14,
       "won": 4,
       "drawn": 4,
-      "lost": 5,
-      "goalsFor": 13,
-      "goalsAgainst": 16,
+      "lost": 6,
+      "goalsFor": 14,
+      "goalsAgainst": 19,
       "points": 16,
       "form": [
-        "L",
         "D",
         "W",
         "L",
+        "L",
         "L"
-      ]
-    },
-    {
-      "teamId": "serie-b.carrarese",
-      "name": "Carrarese",
-      "shortName": "Carrarese",
-      "code": "CAR",
-      "played": 13,
-      "won": 5,
-      "drawn": 1,
-      "lost": 7,
-      "goalsFor": 11,
-      "goalsAgainst": 14,
-      "points": 16,
-      "form": [
-        "W",
-        "L",
-        "L",
-        "W",
-        "W"
       ]
     },
     {
@@ -25044,19 +25012,19 @@
       "name": "Virtus Entella",
       "shortName": "Virtus Entella",
       "code": "VIR",
-      "played": 13,
+      "played": 14,
       "won": 3,
       "drawn": 4,
-      "lost": 6,
+      "lost": 7,
       "goalsFor": 13,
-      "goalsAgainst": 16,
+      "goalsAgainst": 18,
       "points": 13,
       "form": [
-        "D",
         "L",
         "L",
         "L",
-        "W"
+        "W",
+        "L"
       ]
     },
     {
@@ -25104,19 +25072,19 @@
       "name": "L.R. Vicenza",
       "shortName": "L.R. Vicenza",
       "code": "LRV",
-      "played": 13,
+      "played": 14,
       "won": 2,
-      "drawn": 4,
+      "drawn": 5,
       "lost": 7,
-      "goalsFor": 16,
-      "goalsAgainst": 27,
-      "points": 10,
+      "goalsFor": 17,
+      "goalsAgainst": 28,
+      "points": 11,
       "form": [
         "L",
         "L",
-        "L",
         "D",
-        "L"
+        "L",
+        "D"
       ]
     },
     {
@@ -25124,19 +25092,19 @@
       "name": "Empoli",
       "shortName": "Empoli",
       "code": "EMP",
-      "played": 13,
+      "played": 14,
       "won": 2,
-      "drawn": 3,
+      "drawn": 4,
       "lost": 8,
-      "goalsFor": 12,
-      "goalsAgainst": 25,
-      "points": 9,
+      "goalsFor": 14,
+      "goalsAgainst": 27,
+      "points": 10,
       "form": [
-        "L",
         "D",
         "D",
         "L",
-        "L"
+        "L",
+        "D"
       ]
     }
   ]

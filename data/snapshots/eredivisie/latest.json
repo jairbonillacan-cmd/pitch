@@ -5,7 +5,7 @@
   "season": "eredivisie-2026-27",
   "seasonLabel": "2026/27",
   "periodLabel": "Regular season · Matchday 12",
-  "updatedAt": "2026-11-27T19:49:57.890Z",
+  "updatedAt": "2026-11-28T18:41:58.164Z",
   "source": "pitchlab-football-v2",
   "provenance": "derived",
   "isDemo": false,
@@ -18,19 +18,19 @@
       "forPerGame": 2.1538461538461537,
       "againstPerGame": 2.230769230769231,
       "gamesPlayed": 13,
-      "adjustedFor": 2.149023520850541,
-      "adjustedAgainst": 2.1681425796433578
+      "adjustedFor": 2.14069165456595,
+      "adjustedAgainst": 2.154185634729938
     },
     "eredivisie.excelsior": {
       "teamId": "eredivisie.excelsior",
       "name": "Excelsior",
       "shortName": "Excelsior",
       "code": "EXC",
-      "forPerGame": 1.4615384615384615,
-      "againstPerGame": 2.3846153846153846,
-      "gamesPlayed": 13,
-      "adjustedFor": 1.7170198452628942,
-      "adjustedAgainst": 2.233836730746878
+      "forPerGame": 1.4285714285714286,
+      "againstPerGame": 2.2142857142857144,
+      "gamesPlayed": 14,
+      "adjustedFor": 1.67469476267525,
+      "adjustedAgainst": 2.1312723448693744
     },
     "eredivisie.nec-nijmegen": {
       "teamId": "eredivisie.nec-nijmegen",
@@ -40,19 +40,19 @@
       "forPerGame": 1.6153846153846154,
       "againstPerGame": 1.9230769230769231,
       "gamesPlayed": 13,
-      "adjustedFor": 1.803303929897034,
-      "adjustedAgainst": 1.9781463481428592
+      "adjustedFor": 1.7950449740839651,
+      "adjustedAgainst": 1.9673879051495584
     },
     "eredivisie.telstar": {
       "teamId": "eredivisie.telstar",
       "name": "SC Telstar",
       "shortName": "Telstar",
       "code": "TEL",
-      "forPerGame": 1.4615384615384615,
-      "againstPerGame": 2.1538461538461537,
-      "gamesPlayed": 13,
-      "adjustedFor": 1.7932699160479006,
-      "adjustedAgainst": 2.1301425891671566
+      "forPerGame": 1.3571428571428572,
+      "againstPerGame": 2.0714285714285716,
+      "gamesPlayed": 14,
+      "adjustedFor": 1.6865465285328867,
+      "adjustedAgainst": 2.079316555192712
     },
     "eredivisie.go-ahead-eagles": {
       "teamId": "eredivisie.go-ahead-eagles",
@@ -62,19 +62,19 @@
       "forPerGame": 1.8461538461538463,
       "againstPerGame": 2.1538461538461537,
       "gamesPlayed": 13,
-      "adjustedFor": 1.8645206146852684,
-      "adjustedAgainst": 2.193867300685635
+      "adjustedFor": 1.8567073846827709,
+      "adjustedAgainst": 2.185189405362279
     },
     "eredivisie.willem-ii-tilburg": {
       "teamId": "eredivisie.willem-ii-tilburg",
       "name": "Willem II Tilburg",
       "shortName": "Willem II Tilburg",
       "code": "WIL",
-      "forPerGame": 0.9230769230769231,
-      "againstPerGame": 3.230769230769231,
-      "gamesPlayed": 13,
-      "adjustedFor": 1.4622412931065452,
-      "adjustedAgainst": 2.714200771427206
+      "forPerGame": 0.9285714285714286,
+      "againstPerGame": 3.0714285714285716,
+      "gamesPlayed": 14,
+      "adjustedFor": 1.4190023200526054,
+      "adjustedAgainst": 2.613961781724196
     },
     "eredivisie.psv-eindhoven": {
       "teamId": "eredivisie.psv-eindhoven",
@@ -84,8 +84,8 @@
       "forPerGame": 3.3846153846153846,
       "againstPerGame": 1.2307692307692308,
       "gamesPlayed": 13,
-      "adjustedFor": 2.7849318858778025,
-      "adjustedAgainst": 1.6113894021029
+      "adjustedFor": 2.7776293745386433,
+      "adjustedAgainst": 1.5970065987041122
     },
     "eredivisie.fortuna-sittard": {
       "teamId": "eredivisie.fortuna-sittard",
@@ -95,8 +95,8 @@
       "forPerGame": 1.6153846153846154,
       "againstPerGame": 1.5384615384615385,
       "gamesPlayed": 13,
-      "adjustedFor": 1.8110986475595372,
-      "adjustedAgainst": 1.7410090047275708
+      "adjustedFor": 1.8039328446409568,
+      "adjustedAgainst": 1.7303666316481026
     },
     "eredivisie.az-alkmaar": {
       "teamId": "eredivisie.az-alkmaar",
@@ -106,8 +106,8 @@
       "forPerGame": 2.230769230769231,
       "againstPerGame": 1.3076923076923077,
       "gamesPlayed": 13,
-      "adjustedFor": 2.1341527150613278,
-      "adjustedAgainst": 1.6657744666620031
+      "adjustedFor": 2.1230354814120163,
+      "adjustedAgainst": 1.6540439939616043
     },
     "eredivisie.ado-den-haag": {
       "teamId": "eredivisie.ado-den-haag",
@@ -117,8 +117,8 @@
       "forPerGame": 1.2307692307692308,
       "againstPerGame": 2.1538461538461537,
       "gamesPlayed": 13,
-      "adjustedFor": 1.6610809287103863,
-      "adjustedAgainst": 2.0504618070440173
+      "adjustedFor": 1.6470305545912085,
+      "adjustedAgainst": 2.0363855702093754
     },
     "eredivisie.sparta-rotterdam": {
       "teamId": "eredivisie.sparta-rotterdam",
@@ -128,8 +128,8 @@
       "forPerGame": 1.6923076923076923,
       "againstPerGame": 2.6153846153846154,
       "gamesPlayed": 13,
-      "adjustedFor": 1.8590156157714521,
-      "adjustedAgainst": 2.388927132732995
+      "adjustedFor": 1.85163123703822,
+      "adjustedAgainst": 2.378821321588283
     },
     "eredivisie.feyenoord": {
       "teamId": "eredivisie.feyenoord",
@@ -139,8 +139,8 @@
       "forPerGame": 2.923076923076923,
       "againstPerGame": 1.5384615384615385,
       "gamesPlayed": 13,
-      "adjustedFor": 2.5338798742153403,
-      "adjustedAgainst": 1.840696234590867
+      "adjustedFor": 2.522345712211722,
+      "adjustedAgainst": 1.8258945952111483
     },
     "eredivisie.pec-zwolle": {
       "teamId": "eredivisie.pec-zwolle",
@@ -150,8 +150,8 @@
       "forPerGame": 1.2307692307692308,
       "againstPerGame": 1.9230769230769231,
       "gamesPlayed": 13,
-      "adjustedFor": 1.5843797952863896,
-      "adjustedAgainst": 1.9766445040475324
+      "adjustedFor": 1.5735255249366933,
+      "adjustedAgainst": 1.9648772021958885
     },
     "eredivisie.ajax": {
       "teamId": "eredivisie.ajax",
@@ -161,19 +161,19 @@
       "forPerGame": 2.6923076923076925,
       "againstPerGame": 1.1538461538461537,
       "gamesPlayed": 13,
-      "adjustedFor": 2.4343275328836187,
-      "adjustedAgainst": 1.5833854898231925
+      "adjustedFor": 2.4283660662641573,
+      "adjustedAgainst": 1.5723804590770438
     },
     "eredivisie.groningen": {
       "teamId": "eredivisie.groningen",
       "name": "FC Groningen",
       "shortName": "Groningen",
       "code": "GRO",
-      "forPerGame": 2.3076923076923075,
-      "againstPerGame": 2.3846153846153846,
-      "gamesPlayed": 13,
-      "adjustedFor": 2.2624548744937303,
-      "adjustedAgainst": 2.2706798709618137
+      "forPerGame": 2.2142857142857144,
+      "againstPerGame": 2.2857142857142856,
+      "gamesPlayed": 14,
+      "adjustedFor": 2.1683928997769133,
+      "adjustedAgainst": 2.2214133508040166
     },
     "eredivisie.utrecht": {
       "teamId": "eredivisie.utrecht",
@@ -183,8 +183,8 @@
       "forPerGame": 1.7692307692307692,
       "againstPerGame": 2.8461538461538463,
       "gamesPlayed": 13,
-      "adjustedFor": 1.8961913329344005,
-      "adjustedAgainst": 2.4901427677602657
+      "adjustedFor": 1.8888919068276675,
+      "adjustedAgainst": 2.4800476222758623
     },
     "eredivisie.heerenveen": {
       "teamId": "eredivisie.heerenveen",
@@ -194,8 +194,8 @@
       "forPerGame": 2.076923076923077,
       "againstPerGame": 1.3076923076923077,
       "gamesPlayed": 13,
-      "adjustedFor": 2.112358757306688,
-      "adjustedAgainst": 1.6396514911195517
+      "adjustedFor": 2.1060707781596983,
+      "adjustedAgainst": 1.6291311451381885
     },
     "eredivisie.twente": {
       "teamId": "eredivisie.twente",
@@ -205,81 +205,11 @@
       "forPerGame": 2.4615384615384617,
       "againstPerGame": 1,
       "gamesPlayed": 13,
-      "adjustedFor": 2.307586782135035,
-      "adjustedAgainst": 1.487391846933525
+      "adjustedFor": 2.302219429502424,
+      "adjustedAgainst": 1.4764082452742617
     }
   },
   "games": [
-    {
-      "id": "eredivisie-2026-11-07-ado-den-haag-sparta-rotterd-0xlj58",
-      "league": "eredivisie",
-      "season": "eredivisie-2026-27",
-      "week": 12,
-      "round": "Regular season · Matchday 12",
-      "phase": "Regular season",
-      "startTime": "2026-11-07T17:45:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "eredivisie.ado-den-haag",
-        "league": "eredivisie",
-        "name": "ADO Den Haag",
-        "shortName": "ADO Den Haag",
-        "code": "ADO",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/1319/?bg=transparent"
-      },
-      "away": {
-        "id": "eredivisie.sparta-rotterdam",
-        "league": "eredivisie",
-        "name": "Sparta Rotterdam",
-        "shortName": "Sparta Rotterdam",
-        "code": "SPA",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/176/?bg=transparent"
-      },
-      "venue": "Bingoal Stadium, The Hague",
-      "referee": "Alex Bos",
-      "neutralSite": false,
-      "result": {
-        "home": 3,
-        "away": 1,
-        "observedAt": "2026-11-27T19:49:57.890Z",
-        "source": "pitchlab-feed"
-      }
-    },
-    {
-      "id": "eredivisie-2026-11-07-excelsior-go-ahead-eagle-l8f4xu",
-      "league": "eredivisie",
-      "season": "eredivisie-2026-27",
-      "week": 12,
-      "round": "Regular season · Matchday 12",
-      "phase": "Regular season",
-      "startTime": "2026-11-07T20:00:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "eredivisie.excelsior",
-        "league": "eredivisie",
-        "name": "Excelsior",
-        "shortName": "Excelsior",
-        "code": "EXC",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/172/?bg=transparent"
-      },
-      "away": {
-        "id": "eredivisie.go-ahead-eagles",
-        "league": "eredivisie",
-        "name": "Go Ahead Eagles",
-        "shortName": "Go Ahead Eagles",
-        "code": "GOA",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/139/?bg=transparent"
-      },
-      "venue": "Stadion Woudestein, Rotterdam",
-      "referee": "Jeroen Manschot",
-      "neutralSite": false,
-      "result": {
-        "home": 0,
-        "away": 1,
-        "observedAt": "2026-11-27T19:49:57.890Z",
-        "source": "pitchlab-feed"
-      }
-    },
     {
       "id": "eredivisie-2026-11-08-heerenveen-feyenoord-taxfhg",
       "league": "eredivisie",
@@ -311,7 +241,7 @@
       "result": {
         "home": 5,
         "away": 3,
-        "observedAt": "2026-11-27T19:49:57.890Z",
+        "observedAt": "2026-11-28T18:41:58.164Z",
         "source": "pitchlab-feed"
       }
     },
@@ -346,7 +276,7 @@
       "result": {
         "home": 2,
         "away": 2,
-        "observedAt": "2026-11-27T19:49:57.890Z",
+        "observedAt": "2026-11-28T18:41:58.164Z",
         "source": "pitchlab-feed"
       }
     },
@@ -381,7 +311,7 @@
       "result": {
         "home": 4,
         "away": 3,
-        "observedAt": "2026-11-27T19:49:57.890Z",
+        "observedAt": "2026-11-28T18:41:58.164Z",
         "source": "pitchlab-feed"
       }
     },
@@ -416,7 +346,7 @@
       "result": {
         "home": 2,
         "away": 5,
-        "observedAt": "2026-11-27T19:49:57.890Z",
+        "observedAt": "2026-11-28T18:41:58.164Z",
         "source": "pitchlab-feed"
       }
     },
@@ -451,7 +381,7 @@
       "result": {
         "home": 2,
         "away": 3,
-        "observedAt": "2026-11-27T19:49:57.890Z",
+        "observedAt": "2026-11-28T18:41:58.164Z",
         "source": "pitchlab-feed"
       }
     },
@@ -486,7 +416,7 @@
       "result": {
         "home": 1,
         "away": 4,
-        "observedAt": "2026-11-27T19:49:57.890Z",
+        "observedAt": "2026-11-28T18:41:58.164Z",
         "source": "pitchlab-feed"
       }
     },
@@ -521,7 +451,7 @@
       "result": {
         "home": 2,
         "away": 3,
-        "observedAt": "2026-11-27T19:49:57.890Z",
+        "observedAt": "2026-11-28T18:41:58.164Z",
         "source": "pitchlab-feed"
       }
     },
@@ -556,7 +486,7 @@
       "result": {
         "home": 2,
         "away": 3,
-        "observedAt": "2026-11-27T19:49:57.890Z",
+        "observedAt": "2026-11-28T18:41:58.164Z",
         "source": "pitchlab-feed"
       }
     },
@@ -591,7 +521,7 @@
       "result": {
         "home": 1,
         "away": 3,
-        "observedAt": "2026-11-27T19:49:57.890Z",
+        "observedAt": "2026-11-28T18:41:58.164Z",
         "source": "pitchlab-feed"
       }
     },
@@ -626,7 +556,7 @@
       "result": {
         "home": 1,
         "away": 3,
-        "observedAt": "2026-11-27T19:49:57.890Z",
+        "observedAt": "2026-11-28T18:41:58.164Z",
         "source": "pitchlab-feed"
       }
     },
@@ -661,7 +591,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-11-27T19:49:57.890Z",
+        "observedAt": "2026-11-28T18:41:58.164Z",
         "source": "pitchlab-feed"
       }
     },
@@ -696,7 +626,7 @@
       "result": {
         "home": 1,
         "away": 5,
-        "observedAt": "2026-11-27T19:49:57.890Z",
+        "observedAt": "2026-11-28T18:41:58.164Z",
         "source": "pitchlab-feed"
       }
     },
@@ -731,7 +661,7 @@
       "result": {
         "home": 3,
         "away": 0,
-        "observedAt": "2026-11-27T19:49:57.890Z",
+        "observedAt": "2026-11-28T18:41:58.164Z",
         "source": "pitchlab-feed"
       }
     },
@@ -766,7 +696,7 @@
       "result": {
         "home": 0,
         "away": 1,
-        "observedAt": "2026-11-27T19:49:57.890Z",
+        "observedAt": "2026-11-28T18:41:58.164Z",
         "source": "pitchlab-feed"
       }
     },
@@ -778,7 +708,7 @@
       "round": "Regular season · Matchday 14",
       "phase": "Regular season",
       "startTime": "2026-11-27T19:00:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "eredivisie.groningen",
         "league": "eredivisie",
@@ -797,7 +727,13 @@
       },
       "venue": "Euroborg Stadium, Groningen",
       "referee": "Richard Martens",
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 1,
+        "away": 1,
+        "observedAt": "2026-11-28T18:41:58.164Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "eredivisie-2026-11-28-excelsior-telstar-3wnx6y",
@@ -807,7 +743,7 @@
       "round": "Regular season · Matchday 14",
       "phase": "Regular season",
       "startTime": "2026-11-28T15:30:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "eredivisie.excelsior",
         "league": "eredivisie",
@@ -825,7 +761,14 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/179/?bg=transparent"
       },
       "venue": "Stadion Woudestein, Rotterdam",
-      "neutralSite": false
+      "referee": "Danny Makkelie",
+      "neutralSite": false,
+      "result": {
+        "home": 1,
+        "away": 0,
+        "observedAt": "2026-11-28T18:41:58.164Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "eredivisie-2026-11-28-psv-eindhoven-go-ahead-eagle-tmlj84",
@@ -853,6 +796,7 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/139/?bg=transparent"
       },
       "venue": "Philips Stadion, Eindhoven",
+      "referee": "Dennis Higler",
       "neutralSite": false
     },
     {
@@ -881,6 +825,7 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/176/?bg=transparent"
       },
       "venue": "Kooi Stadion, Leeuwarden",
+      "referee": "Martin Van den Kerkhof",
       "neutralSite": false
     },
     {
@@ -909,6 +854,7 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/142/?bg=transparent"
       },
       "venue": "Bingoal Stadium, The Hague",
+      "referee": "Serdar Gozubuyuk",
       "neutralSite": false
     },
     {
@@ -937,6 +883,7 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/174/?bg=transparent"
       },
       "venue": "Fortuna Sittard Stadion, Sittard",
+      "referee": "Jannick van der Laan",
       "neutralSite": false
     },
     {
@@ -965,6 +912,7 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/122/?bg=transparent"
       },
       "venue": "De Kuip, Rotterdam",
+      "referee": "Allard Lindhout",
       "neutralSite": false
     },
     {
@@ -993,6 +941,7 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/180/?bg=transparent"
       },
       "venue": "Mac3Park Stadion, Zwolle",
+      "referee": "Marc Nagtegaal",
       "neutralSite": false
     },
     {
@@ -1021,6 +970,7 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/178/?bg=transparent"
       },
       "venue": "Stadion de Goffert, Nijmegen",
+      "referee": "Sander van der Eijk",
       "neutralSite": false
     },
     {
@@ -1666,912 +1616,65 @@
       },
       "venue": "Stadion de Goffert, Nijmegen",
       "neutralSite": false
+    },
+    {
+      "id": "eredivisie-2026-12-20-cambuur-groningen-7760ox",
+      "league": "eredivisie",
+      "season": "eredivisie-2026-27",
+      "week": 17,
+      "round": "Regular season · Matchday 17",
+      "phase": "Regular season",
+      "startTime": "2026-12-20T13:30:00.000Z",
+      "status": "scheduled",
+      "home": {
+        "id": "eredivisie.cambuur",
+        "league": "eredivisie",
+        "name": "SC Cambuur",
+        "shortName": "Cambuur",
+        "code": "CAM",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/1324/?bg=transparent"
+      },
+      "away": {
+        "id": "eredivisie.groningen",
+        "league": "eredivisie",
+        "name": "FC Groningen",
+        "shortName": "Groningen",
+        "code": "GRO",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/181/?bg=transparent"
+      },
+      "venue": "Kooi Stadion, Leeuwarden",
+      "neutralSite": false
+    },
+    {
+      "id": "eredivisie-2026-12-20-feyenoord-twente-wf3qt3",
+      "league": "eredivisie",
+      "season": "eredivisie-2026-27",
+      "week": 17,
+      "round": "Regular season · Matchday 17",
+      "phase": "Regular season",
+      "startTime": "2026-12-20T13:30:00.000Z",
+      "status": "scheduled",
+      "home": {
+        "id": "eredivisie.feyenoord",
+        "league": "eredivisie",
+        "name": "Feyenoord",
+        "shortName": "Feyenoord",
+        "code": "FEY",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/138/?bg=transparent"
+      },
+      "away": {
+        "id": "eredivisie.twente",
+        "league": "eredivisie",
+        "name": "FC Twente",
+        "shortName": "Twente",
+        "code": "TWE",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/178/?bg=transparent"
+      },
+      "venue": "De Kuip, Rotterdam",
+      "neutralSite": false
     }
   ],
   "analyses": {
-    "eredivisie-2026-11-07-ado-den-haag-sparta-rotterd-0xlj58": {
-      "game": "eredivisie-2026-11-07-ado-den-haag-sparta-rotterd-0xlj58",
-      "model": {
-        "id": "pitchlab-statistical-eredivisie",
-        "version": "2.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 1.7337540100939777,
-        "away": 1.7331611390249952,
-        "total": 3.466915149118973,
-        "margin": 0.0005928710689824257
-      },
-      "x12": [
-        0.3928196140321913,
-        0.21460502001317638,
-        0.3925753659546325
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "ADO Den Haag gana",
-          "p": 0.3928196140321913,
-          "fairOdds": 2.5456977306587616
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.21460502001317638,
-          "fairOdds": 4.659723243839318
-        },
-        {
-          "market": "h2h",
-          "selection": "Sparta Rotterdam gana",
-          "p": 0.3925753659546325,
-          "fairOdds": 2.5472815839279224
-        },
-        {
-          "market": "double_chance",
-          "selection": "ADO Den Haag o empate",
-          "p": 0.6074246340453677,
-          "fairOdds": 1.6462947729665363
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sparta Rotterdam o empate",
-          "p": 0.6071803859678089,
-          "fairOdds": 1.646957021521801
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.7853949799868238,
-          "fairOdds": 1.2732447055070004
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.8558832010806556,
-          "fairOdds": 1.1683837219113304
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.6729886228027157,
-          "fairOdds": 1.4859092206275628
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.32701137719728435,
-          "fairOdds": 3.0579975796888097
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.4562091412136364,
-          "fairOdds": 2.191977121150481
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.5437908587863636,
-          "fairOdds": 1.8389422768742516
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.6731779237482014,
-          "fairOdds": 1.4854913756411963
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.3268220762517986,
-          "fairOdds": 3.0597688242747547
-        },
-        {
-          "market": "team_totals",
-          "selection": "ADO Den Haag más de 1.5",
-          "line": 1.5,
-          "p": 0.5171629507042005,
-          "fairOdds": 1.933626526491001
-        },
-        {
-          "market": "team_totals",
-          "selection": "ADO Den Haag menos de 1.5",
-          "line": 1.5,
-          "p": 0.4828370492957995,
-          "fairOdds": 2.071092103347214
-        },
-        {
-          "market": "team_totals",
-          "selection": "Sparta Rotterdam más de 1.5",
-          "line": 1.5,
-          "p": 0.5169813844228979,
-          "fairOdds": 1.9343056251750572
-        },
-        {
-          "market": "team_totals",
-          "selection": "Sparta Rotterdam menos de 1.5",
-          "line": 1.5,
-          "p": 0.48301861557710213,
-          "fairOdds": 2.0703135816105505
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–1",
-          "p": 0.08910248418084561,
-          "fairOdds": 11.223031649379875
-        },
-        {
-          "market": "correct_score",
-          "selection": "2–1",
-          "p": 0.08130620487256648,
-          "fairOdds": 12.299184318925331
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–2",
-          "p": 0.08127840156464791,
-          "fairOdds": 12.303391562205015
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "ADO Den Haag gana",
-              "p": 0.3928196140321913,
-              "fairOdds": 2.5456977306587616
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.21460502001317638,
-              "fairOdds": 4.659723243839318
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Sparta Rotterdam gana",
-              "p": 0.3925753659546325,
-              "fairOdds": 2.5472815839279224
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "ADO Den Haag o empate",
-              "p": 0.6074246340453677,
-              "fairOdds": 1.6462947729665363
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Sparta Rotterdam o empate",
-              "p": 0.6071803859678089,
-              "fairOdds": 1.646957021521801
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.7853949799868238,
-              "fairOdds": 1.2732447055070004
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.8558832010806556,
-              "fairOdds": 1.1683837219113304
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.6729886228027157,
-              "fairOdds": 1.4859092206275628
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.32701137719728435,
-              "fairOdds": 3.0579975796888097
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.4562091412136364,
-              "fairOdds": 2.191977121150481
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.5437908587863636,
-              "fairOdds": 1.8389422768742516
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.6731779237482014,
-              "fairOdds": 1.4854913756411963
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.3268220762517986,
-              "fairOdds": 3.0597688242747547
-            }
-          ]
-        },
-        {
-          "group": "Goles por equipo (1.5)",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "ADO Den Haag más de 1.5",
-              "line": 1.5,
-              "p": 0.5171629507042005,
-              "fairOdds": 1.933626526491001
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "ADO Den Haag menos de 1.5",
-              "line": 1.5,
-              "p": 0.4828370492957995,
-              "fairOdds": 2.071092103347214
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "Sparta Rotterdam más de 1.5",
-              "line": 1.5,
-              "p": 0.5169813844228979,
-              "fairOdds": 1.9343056251750572
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "Sparta Rotterdam menos de 1.5",
-              "line": 1.5,
-              "p": 0.48301861557710213,
-              "fairOdds": 2.0703135816105505
-            }
-          ]
-        },
-        {
-          "group": "Marcador exacto (más probables)",
-          "rows": [
-            {
-              "market": "correct_score",
-              "selection": "1-1",
-              "label": "1–1",
-              "p": 0.08910248418084561,
-              "fairOdds": 11.223031649379875
-            },
-            {
-              "market": "correct_score",
-              "selection": "2-1",
-              "label": "2–1",
-              "p": 0.08130620487256648,
-              "fairOdds": 12.299184318925331
-            },
-            {
-              "market": "correct_score",
-              "selection": "1-2",
-              "label": "1–2",
-              "p": 0.08127840156464791,
-              "fairOdds": 12.303391562205015
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 1,
-        "away": 1,
-        "p": 0.08910248418084561
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "1.86 goles/partido",
-          "detail": "16 % menos que la media · 12 partidos"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "2.22 concedidos/partido",
-          "detail": "21 % más que la media · 12 partidos"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "1.73 goles/partido",
-          "detail": "7 % menos que la media · ajustado por rival"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "1.87 concedidos/partido",
-          "detail": "en la media de la liga · ajustado por rival"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "×0.93",
-          "detail": "estimada de 108 partidos"
-        },
-        {
-          "key": "uncertainty",
-          "label": "Intervalo 90%",
-          "value": "goles 2.7–4.9",
-          "detail": "local 20%–61% · 108 partidos"
-        },
-        {
-          "key": "home_position",
-          "label": "Posición local",
-          "value": "17.º · 9 pts",
-          "detail": "de 18 equipos"
-        },
-        {
-          "key": "away_position",
-          "label": "Posición visitante",
-          "value": "12.º · 12 pts",
-          "detail": "de 18 equipos"
-        },
-        {
-          "key": "home_form",
-          "label": "Forma local",
-          "value": "E-E-G-P-P · 5 pts",
-          "detail": "7 goles a favor · 8 en contra"
-        },
-        {
-          "key": "away_form",
-          "label": "Forma visitante",
-          "value": "P-E-G-P-G · 7 pts",
-          "detail": "10 goles a favor · 13 en contra"
-        }
-      ],
-      "steps": [
-        "Sincronizando Eredivisie · corte 7 nov 2026, 10:45",
-        "Fuerza ajustada por rival · ADO 0.84 / 1.02 · SPA 0.93 / 1.21",
-        "Ponderando 96.9 partidos por antigüedad y calidad del rival",
-        "Proyección de goles 1.73 – 1.73 · total 3.47",
-        "Simulando 121 marcadores con incertidumbre del ajuste",
-        "20 mercados listos · marcador proyectado 2–1"
-      ],
-      "inputsAsOf": "2026-11-07T16:45:00.000Z",
-      "publishedAt": "2026-11-07T16:45:00.000Z",
-      "source": "pitchlab-football-v2",
-      "projectedScore": {
-        "home": 2,
-        "away": 1,
-        "p": 0.08130620487256648
-      },
-      "insights": {
-        "why": [
-          "Se esperan 3.5 goles: 1.7 de ADO Den Haag y 1.7 de Sparta Rotterdam.",
-          "Sparta Rotterdam concede 21 % más que la media.",
-          "ADO Den Haag anota 16 % menos que la media."
-        ],
-        "restDays": {
-          "home": 6,
-          "away": 6
-        }
-      },
-      "matchContext": {
-        "referee": "Alex Bos",
-        "refereeStats": {
-          "country": "Netherlands",
-          "matches": 41,
-          "avgYellow": 2.88,
-          "avgRed": 0.24,
-          "avgFouls": 22.1,
-          "avgGoals": 3.54
-        },
-        "weather": {
-          "description": "cloudy",
-          "temperatureC": 7,
-          "windSpeedKmh": 8
-        },
-        "travelDistanceKm": 16,
-        "isLocalDerby": true,
-        "halfTimeScore": {
-          "home": 1,
-          "away": 0
-        },
-        "stageName": "Regular season",
-        "venueCity": "The Hague",
-        "venueCountry": "Netherlands",
-        "venueCapacity": 15000
-      }
-    },
-    "eredivisie-2026-11-07-excelsior-go-ahead-eagle-l8f4xu": {
-      "game": "eredivisie-2026-11-07-excelsior-go-ahead-eagle-l8f4xu",
-      "model": {
-        "id": "pitchlab-statistical-eredivisie",
-        "version": "2.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 1.5823512295923305,
-        "away": 2.1282035250721676,
-        "total": 3.710554754664498,
-        "margin": -0.545852295479837
-      },
-      "x12": [
-        0.29200043303707784,
-        0.2001948313572758,
-        0.5078047356056463
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Excelsior gana",
-          "p": 0.29200043303707784,
-          "fairOdds": 3.4246524554743427
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.2001948313572758,
-          "fairOdds": 4.995133956357542
-        },
-        {
-          "market": "h2h",
-          "selection": "Go Ahead Eagles gana",
-          "p": 0.5078047356056463,
-          "fairOdds": 1.969260879001698
-        },
-        {
-          "market": "double_chance",
-          "selection": "Excelsior o empate",
-          "p": 0.4921952643943537,
-          "fairOdds": 2.031713980894351
-        },
-        {
-          "market": "double_chance",
-          "selection": "Go Ahead Eagles o empate",
-          "p": 0.7079995669629221,
-          "fairOdds": 1.4124302424218431
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.7998051686427241,
-          "fairOdds": 1.2503044981529792
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.880640176514215,
-          "fairOdds": 1.1355375630921585
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.7163443468246833,
-          "fairOdds": 1.3959766757882128
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.2836556531753167,
-          "fairOdds": 3.525401270187054
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.508039874370517,
-          "fairOdds": 1.968349435640347
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.491960125629483,
-          "fairOdds": 2.032685065116729
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.6958007869345789,
-          "fairOdds": 1.4371929707145081
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.3041992130654211,
-          "fairOdds": 3.28731948358111
-        },
-        {
-          "market": "team_totals",
-          "selection": "Excelsior más de 1.5",
-          "line": 1.5,
-          "p": 0.4693486127605335,
-          "fairOdds": 2.1306124548198255
-        },
-        {
-          "market": "team_totals",
-          "selection": "Excelsior menos de 1.5",
-          "line": 1.5,
-          "p": 0.5306513872394665,
-          "fairOdds": 1.884476370074448
-        },
-        {
-          "market": "team_totals",
-          "selection": "Go Ahead Eagles más de 1.5",
-          "line": 1.5,
-          "p": 0.6275788649634391,
-          "fairOdds": 1.5934252343858921
-        },
-        {
-          "market": "team_totals",
-          "selection": "Go Ahead Eagles menos de 1.5",
-          "line": 1.5,
-          "p": 0.37242113503656094,
-          "fairOdds": 2.685132249279647
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–2",
-          "p": 0.08766626840363854,
-          "fairOdds": 11.40689592712829
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–1",
-          "p": 0.0782659684586628,
-          "fairOdds": 12.776945327497778
-        },
-        {
-          "market": "correct_score",
-          "selection": "2–2",
-          "p": 0.06935941380113436,
-          "fairOdds": 14.417653569956284
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Excelsior gana",
-              "p": 0.29200043303707784,
-              "fairOdds": 3.4246524554743427
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.2001948313572758,
-              "fairOdds": 4.995133956357542
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Go Ahead Eagles gana",
-              "p": 0.5078047356056463,
-              "fairOdds": 1.969260879001698
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Excelsior o empate",
-              "p": 0.4921952643943537,
-              "fairOdds": 2.031713980894351
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Go Ahead Eagles o empate",
-              "p": 0.7079995669629221,
-              "fairOdds": 1.4124302424218431
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.7998051686427241,
-              "fairOdds": 1.2503044981529792
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.880640176514215,
-              "fairOdds": 1.1355375630921585
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.7163443468246833,
-              "fairOdds": 1.3959766757882128
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.2836556531753167,
-              "fairOdds": 3.525401270187054
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.508039874370517,
-              "fairOdds": 1.968349435640347
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.491960125629483,
-              "fairOdds": 2.032685065116729
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.6958007869345789,
-              "fairOdds": 1.4371929707145081
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.3041992130654211,
-              "fairOdds": 3.28731948358111
-            }
-          ]
-        },
-        {
-          "group": "Goles por equipo (1.5)",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "Excelsior más de 1.5",
-              "line": 1.5,
-              "p": 0.4693486127605335,
-              "fairOdds": 2.1306124548198255
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "Excelsior menos de 1.5",
-              "line": 1.5,
-              "p": 0.5306513872394665,
-              "fairOdds": 1.884476370074448
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "Go Ahead Eagles más de 1.5",
-              "line": 1.5,
-              "p": 0.6275788649634391,
-              "fairOdds": 1.5934252343858921
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "Go Ahead Eagles menos de 1.5",
-              "line": 1.5,
-              "p": 0.37242113503656094,
-              "fairOdds": 2.685132249279647
-            }
-          ]
-        },
-        {
-          "group": "Marcador exacto (más probables)",
-          "rows": [
-            {
-              "market": "correct_score",
-              "selection": "1-2",
-              "label": "1–2",
-              "p": 0.08766626840363854,
-              "fairOdds": 11.40689592712829
-            },
-            {
-              "market": "correct_score",
-              "selection": "1-1",
-              "label": "1–1",
-              "p": 0.0782659684586628,
-              "fairOdds": 12.776945327497778
-            },
-            {
-              "market": "correct_score",
-              "selection": "2-2",
-              "label": "2–2",
-              "p": 0.06935941380113436,
-              "fairOdds": 14.417653569956284
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 1,
-        "away": 2,
-        "p": 0.08766626840363854
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "1.70 goles/partido",
-          "detail": "24 % menos que la media · 12 partidos"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "2.23 concedidos/partido",
-          "detail": "22 % más que la media · 12 partidos"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "2.13 goles/partido",
-          "detail": "3 % menos que la media · ajustado por rival"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "2.20 concedidos/partido",
-          "detail": "20 % más que la media · ajustado por rival"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "×0.93",
-          "detail": "estimada de 108 partidos"
-        },
-        {
-          "key": "uncertainty",
-          "label": "Intervalo 90%",
-          "value": "goles 2.6–5.0",
-          "detail": "local 14%–53% · 108 partidos"
-        },
-        {
-          "key": "home_position",
-          "label": "Posición local",
-          "value": "15.º · 11 pts",
-          "detail": "de 18 equipos"
-        },
-        {
-          "key": "away_position",
-          "label": "Posición visitante",
-          "value": "8.º · 17 pts",
-          "detail": "de 18 equipos"
-        },
-        {
-          "key": "home_form",
-          "label": "Forma local",
-          "value": "E-P-P-P-P · 1 pts",
-          "detail": "3 goles a favor · 21 en contra"
-        },
-        {
-          "key": "away_form",
-          "label": "Forma visitante",
-          "value": "E-E-P-G-P · 5 pts",
-          "detail": "8 goles a favor · 14 en contra"
-        }
-      ],
-      "steps": [
-        "Sincronizando Eredivisie · corte 7 nov 2026, 13:00",
-        "Fuerza ajustada por rival · EXC 0.76 / 1.20 · GOA 0.97 / 1.22",
-        "Ponderando 96.9 partidos por antigüedad y calidad del rival",
-        "Proyección de goles 1.58 – 2.13 · total 3.71",
-        "Simulando 121 marcadores con incertidumbre del ajuste",
-        "20 mercados listos · marcador proyectado 1–2"
-      ],
-      "inputsAsOf": "2026-11-07T19:00:00.000Z",
-      "publishedAt": "2026-11-07T19:00:00.000Z",
-      "source": "pitchlab-football-v2",
-      "projectedScore": {
-        "home": 1,
-        "away": 2,
-        "p": 0.08766626840363854
-      },
-      "insights": {
-        "why": [
-          "Se esperan 3.7 goles: 1.6 de Excelsior y 2.1 de Go Ahead Eagles.",
-          "Excelsior anota 24 % menos que la media.",
-          "Go Ahead Eagles concede 22 % más que la media."
-        ],
-        "restDays": {
-          "home": 6,
-          "away": 7
-        }
-      },
-      "matchContext": {
-        "referee": "Jeroen Manschot",
-        "refereeStats": {
-          "country": "Netherlands",
-          "matches": 53,
-          "avgYellow": 3.62,
-          "avgRed": 0.15,
-          "avgFouls": 19.8,
-          "avgGoals": 3.23
-        },
-        "weather": {
-          "description": "cloudy",
-          "temperatureC": 6,
-          "windSpeedKmh": 27
-        },
-        "travelDistanceKm": 119,
-        "halfTimeScore": {
-          "home": 0,
-          "away": 0
-        },
-        "stageName": "Regular season",
-        "venueCity": "Rotterdam",
-        "venueCountry": "Netherlands",
-        "venueCapacity": 4400
-      }
-    },
     "eredivisie-2026-11-08-heerenveen-feyenoord-taxfhg": {
       "game": "eredivisie-2026-11-08-heerenveen-feyenoord-taxfhg",
       "model": {
@@ -3001,10 +2104,10 @@
         "referee": "Danny Makkelie",
         "refereeStats": {
           "country": "Netherlands",
-          "matches": 91,
-          "avgYellow": 3.16,
+          "matches": 94,
+          "avgYellow": 3.18,
           "avgRed": 0.16,
-          "avgFouls": 22.5,
+          "avgFouls": 22.4,
           "avgGoals": 3.81
         },
         "weather": {
@@ -3452,11 +2555,11 @@
         "referee": "Joey Kooij",
         "refereeStats": {
           "country": "Netherlands",
-          "matches": 58,
-          "avgYellow": 3.4,
-          "avgRed": 0.14,
+          "matches": 59,
+          "avgYellow": 3.44,
+          "avgRed": 0.15,
           "avgFouls": 24.6,
-          "avgGoals": 2.81
+          "avgGoals": 2.85
         },
         "halfTimeScore": {
           "home": 0,
@@ -3897,11 +3000,11 @@
         "referee": "Jannick van der Laan",
         "refereeStats": {
           "country": "Netherlands",
-          "matches": 36,
-          "avgYellow": 3.53,
-          "avgRed": 0.11,
+          "matches": 37,
+          "avgYellow": 3.51,
+          "avgRed": 0.14,
           "avgFouls": 22.6,
-          "avgGoals": 2.64
+          "avgGoals": 2.59
         },
         "weather": {
           "description": "clear",
@@ -4348,11 +3451,11 @@
         "referee": "Sander van der Eijk",
         "refereeStats": {
           "country": "Netherlands",
-          "matches": 62,
-          "avgYellow": 3.48,
+          "matches": 63,
+          "avgYellow": 3.44,
           "avgRed": 0.27,
           "avgFouls": 22.2,
-          "avgGoals": 3.21
+          "avgGoals": 3.32
         },
         "weather": {
           "description": "cloudy",
@@ -5288,11 +4391,11 @@
         "referee": "Jeroen Manschot",
         "refereeStats": {
           "country": "Netherlands",
-          "matches": 53,
-          "avgYellow": 3.62,
+          "matches": 54,
+          "avgYellow": 3.57,
           "avgRed": 0.15,
           "avgFouls": 19.8,
-          "avgGoals": 3.23
+          "avgGoals": 3.22
         },
         "weather": {
           "description": "cloudy",
@@ -6268,11 +5371,11 @@
         "referee": "Allard Lindhout",
         "refereeStats": {
           "country": "Netherlands",
-          "matches": 74,
-          "avgYellow": 3.38,
-          "avgRed": 0.15,
+          "matches": 76,
+          "avgYellow": 3.42,
+          "avgRed": 0.16,
           "avgFouls": 21.5,
-          "avgGoals": 3.14
+          "avgGoals": 3.09
         },
         "weather": {
           "description": "cloudy",
@@ -6756,11 +5859,11 @@
         "referee": "Joey Kooij",
         "refereeStats": {
           "country": "Netherlands",
-          "matches": 58,
-          "avgYellow": 3.4,
-          "avgRed": 0.14,
+          "matches": 59,
+          "avgYellow": 3.44,
+          "avgRed": 0.15,
           "avgFouls": 24.6,
-          "avgGoals": 2.81
+          "avgGoals": 2.85
         },
         "weather": {
           "description": "cloudy",
@@ -7732,11 +6835,11 @@
         "referee": "Serdar Gozubuyuk",
         "refereeStats": {
           "country": "Netherlands",
-          "matches": 94,
-          "avgYellow": 3.96,
+          "matches": 96,
+          "avgYellow": 3.95,
           "avgRed": 0.14,
           "avgFouls": 23.2,
-          "avgGoals": 3.19
+          "avgGoals": 3.18
         },
         "halfTimeScore": {
           "home": 0,
@@ -8215,11 +7318,11 @@
         "referee": "Ingmar Oostrom",
         "refereeStats": {
           "country": "Netherlands",
-          "matches": 28,
-          "avgYellow": 3.29,
-          "avgRed": 0.18,
+          "matches": 29,
+          "avgYellow": 3.38,
+          "avgRed": 0.17,
           "avgFouls": 23.6,
-          "avgGoals": 3.43
+          "avgGoals": 3.41
         },
         "weather": {
           "description": "clear",
@@ -9673,14 +8776,14 @@
         "referee": "Richard Martens",
         "refereeStats": {
           "country": "Netherlands",
-          "matches": 21,
-          "avgYellow": 3.38,
-          "avgRed": 0.19,
-          "avgFouls": 22.4,
-          "avgGoals": 3.81
+          "matches": 22,
+          "avgYellow": 3.36,
+          "avgRed": 0.18,
+          "avgFouls": 22.6,
+          "avgGoals": 3.73
         },
         "weather": {
-          "description": "rain",
+          "description": "cloudy",
           "temperatureC": 5,
           "windSpeedKmh": 75
         },
@@ -10157,11 +9260,25 @@
       },
       "picksAt": "2026-11-19T16:05:39.021Z",
       "matchContext": {
+        "referee": "Danny Makkelie",
+        "refereeStats": {
+          "country": "Netherlands",
+          "matches": 94,
+          "avgYellow": 3.18,
+          "avgRed": 0.16,
+          "avgFouls": 22.4,
+          "avgGoals": 3.81
+        },
         "weather": {
+          "description": "cloudy",
           "temperatureC": 6,
           "windSpeedKmh": 42
         },
         "travelDistanceKm": 60,
+        "halfTimeScore": {
+          "home": 0,
+          "away": 0
+        },
         "stageName": "Regular season",
         "venueCity": "Rotterdam",
         "venueCountry": "Netherlands",
@@ -10632,12 +9749,25 @@
       },
       "picksAt": "2026-11-19T16:05:39.021Z",
       "matchContext": {
+        "referee": "Dennis Higler",
+        "refereeStats": {
+          "country": "Netherlands",
+          "matches": 40,
+          "avgYellow": 2.8,
+          "avgRed": 0.25,
+          "avgFouls": 23.8,
+          "avgGoals": 3.15
+        },
         "weather": {
           "description": "rain",
           "temperatureC": 6,
           "windSpeedKmh": 34
         },
         "travelDistanceKm": 103,
+        "halfTimeScore": {
+          "home": 2,
+          "away": 0
+        },
         "stageName": "Regular season",
         "venueCity": "Eindhoven",
         "venueCountry": "Netherlands",
@@ -11107,6 +10237,15 @@
       },
       "picksAt": "2026-11-19T16:05:39.021Z",
       "matchContext": {
+        "referee": "Martin Van den Kerkhof",
+        "refereeStats": {
+          "country": "Netherlands",
+          "matches": 34,
+          "avgYellow": 2.47,
+          "avgRed": 0.15,
+          "avgFouls": 20.4,
+          "avgGoals": 3.41
+        },
         "weather": {
           "temperatureC": 2,
           "windSpeedKmh": 56
@@ -11581,11 +10720,21 @@
       },
       "picksAt": "2026-11-19T16:05:39.021Z",
       "matchContext": {
+        "referee": "Serdar Gozubuyuk",
+        "refereeStats": {
+          "country": "Netherlands",
+          "matches": 96,
+          "avgYellow": 3.95,
+          "avgRed": 0.14,
+          "avgFouls": 23.2,
+          "avgGoals": 3.18
+        },
         "weather": {
           "description": "clear",
           "temperatureC": 8,
           "windSpeedKmh": 2
         },
+        "travelDistanceKm": 52,
         "stageName": "Regular season",
         "venueCity": "The Hague",
         "venueCountry": "Netherlands",
@@ -12054,10 +11203,20 @@
       },
       "picksAt": "2026-11-19T16:05:39.021Z",
       "matchContext": {
+        "referee": "Jannick van der Laan",
+        "refereeStats": {
+          "country": "Netherlands",
+          "matches": 37,
+          "avgYellow": 3.51,
+          "avgRed": 0.14,
+          "avgFouls": 22.6,
+          "avgGoals": 2.59
+        },
         "weather": {
           "temperatureC": 7,
           "windSpeedKmh": 15
         },
+        "travelDistanceKm": 219,
         "stageName": "Regular season",
         "venueCity": "Sittard",
         "venueCountry": "Netherlands",
@@ -12527,10 +11686,20 @@
       },
       "picksAt": "2026-11-19T16:05:39.021Z",
       "matchContext": {
+        "referee": "Allard Lindhout",
+        "refereeStats": {
+          "country": "Netherlands",
+          "matches": 76,
+          "avgYellow": 3.42,
+          "avgRed": 0.16,
+          "avgFouls": 21.5,
+          "avgGoals": 3.09
+        },
         "weather": {
           "temperatureC": 8,
           "windSpeedKmh": 2
         },
+        "travelDistanceKm": 55,
         "stageName": "Regular season",
         "venueCity": "Rotterdam",
         "venueCountry": "Netherlands",
@@ -12999,11 +12168,21 @@
       },
       "picksAt": "2026-11-19T16:05:39.021Z",
       "matchContext": {
+        "referee": "Marc Nagtegaal",
+        "refereeStats": {
+          "country": "Netherlands",
+          "matches": 49,
+          "avgYellow": 2.71,
+          "avgRed": 0.08,
+          "avgFouls": 22,
+          "avgGoals": 3.33
+        },
         "weather": {
           "description": "clear",
           "temperatureC": 7,
           "windSpeedKmh": 55
         },
+        "travelDistanceKm": 94,
         "stageName": "Regular season",
         "venueCity": "Zwolle",
         "venueCountry": "Netherlands",
@@ -13471,6 +12650,15 @@
       },
       "picksAt": "2026-11-19T16:05:39.021Z",
       "matchContext": {
+        "referee": "Sander van der Eijk",
+        "refereeStats": {
+          "country": "Netherlands",
+          "matches": 63,
+          "avgYellow": 3.44,
+          "avgRed": 0.27,
+          "avgFouls": 22.2,
+          "avgGoals": 3.32
+        },
         "weather": {
           "description": "rain",
           "temperatureC": 6,
@@ -18195,6 +17383,10 @@
       },
       "picksAt": "2026-11-19T16:05:39.021Z",
       "matchContext": {
+        "weather": {
+          "temperatureC": 4,
+          "windSpeedKmh": 40
+        },
         "stageName": "Regular season",
         "venueCity": "Utrecht",
         "venueCountry": "Netherlands",
@@ -19126,6 +18318,11 @@
       },
       "picksAt": "2026-11-19T16:05:39.021Z",
       "matchContext": {
+        "weather": {
+          "description": "rain",
+          "temperatureC": 4,
+          "windSpeedKmh": 54
+        },
         "stageName": "Regular season",
         "venueCity": "Heerenveen",
         "venueCountry": "Netherlands",
@@ -19593,6 +18790,11 @@
       },
       "picksAt": "2026-11-19T16:05:39.021Z",
       "matchContext": {
+        "weather": {
+          "description": "rain",
+          "temperatureC": 2,
+          "windSpeedKmh": 32
+        },
         "stageName": "Regular season",
         "venueCity": "Zwolle",
         "venueCountry": "Netherlands",
@@ -24284,6 +23486,942 @@
         "venueCountry": "Netherlands",
         "venueCapacity": 12500
       }
+    },
+    "eredivisie-2026-12-20-cambuur-groningen-7760ox": {
+      "game": "eredivisie-2026-12-20-cambuur-groningen-7760ox",
+      "model": {
+        "id": "pitchlab-statistical-eredivisie",
+        "version": "2.0.0",
+        "status": "candidate",
+        "label": "Modelo PitchLab · en validación"
+      },
+      "projection": {
+        "home": 2.224504344845988,
+        "away": 2.3866583082493142,
+        "total": 4.6111626530953025,
+        "margin": -0.16215396340332644
+      },
+      "x12": [
+        0.377801595126379,
+        0.18591813167802052,
+        0.4362802731956007
+      ],
+      "probabilities": [
+        {
+          "market": "h2h",
+          "selection": "Cambuur gana",
+          "p": 0.377801595126379,
+          "fairOdds": 2.6468919477840966
+        },
+        {
+          "market": "h2h",
+          "selection": "Empate",
+          "p": 0.18591813167802052,
+          "fairOdds": 5.378711538107724
+        },
+        {
+          "market": "h2h",
+          "selection": "Groningen gana",
+          "p": 0.4362802731956007,
+          "fairOdds": 2.292104551680389
+        },
+        {
+          "market": "double_chance",
+          "selection": "Cambuur o empate",
+          "p": 0.5637197268043995,
+          "fairOdds": 1.7739311797172246
+        },
+        {
+          "market": "double_chance",
+          "selection": "Groningen o empate",
+          "p": 0.6221984048736212,
+          "fairOdds": 1.6072043775218559
+        },
+        {
+          "market": "double_chance",
+          "selection": "Sin empate",
+          "p": 0.8140818683219797,
+          "fairOdds": 1.228377684005225
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.941581238581785,
+          "fairOdds": 1.062043251314359
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 2.5 goles",
+          "line": 2.5,
+          "p": 0.8385345438973634,
+          "fairOdds": 1.1925567137069548
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 2.5 goles",
+          "line": 2.5,
+          "p": 0.16146545610263663,
+          "fairOdds": 6.193275169422884
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 3.5 goles",
+          "line": 3.5,
+          "p": 0.6760900980957363,
+          "fairOdds": 1.4790928055544412
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 3.5 goles",
+          "line": 3.5,
+          "p": 0.3239099019042637,
+          "fairOdds": 3.087278265100906
+        },
+        {
+          "market": "btts",
+          "selection": "Sí",
+          "p": 0.8072384864328204,
+          "fairOdds": 1.2387912826344432
+        },
+        {
+          "market": "btts",
+          "selection": "No",
+          "p": 0.19276151356717963,
+          "fairOdds": 5.1877575637083195
+        },
+        {
+          "market": "team_totals",
+          "selection": "Cambuur más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.6513557552803827,
+          "fairOdds": 1.5352593293192593
+        },
+        {
+          "market": "team_totals",
+          "selection": "Cambuur menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.3486442447196173,
+          "fairOdds": 2.8682532843879542
+        },
+        {
+          "market": "team_totals",
+          "selection": "Groningen más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.6886300911701653,
+          "fairOdds": 1.4521584415527569
+        },
+        {
+          "market": "team_totals",
+          "selection": "Groningen menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.31136990882983473,
+          "fairOdds": 3.211614133678233
+        },
+        {
+          "market": "correct_score",
+          "selection": "2–2",
+          "p": 0.07005059213642426,
+          "fairOdds": 14.27539681681048
+        },
+        {
+          "market": "correct_score",
+          "selection": "1–2",
+          "p": 0.0629808544080629,
+          "fairOdds": 15.877841121697747
+        },
+        {
+          "market": "correct_score",
+          "selection": "2–1",
+          "p": 0.058701819103555285,
+          "fairOdds": 17.03524720819827
+        }
+      ],
+      "marketGroups": [
+        {
+          "group": "Resultado",
+          "rows": [
+            {
+              "market": "h2h",
+              "selection": "home",
+              "label": "Cambuur gana",
+              "p": 0.377801595126379,
+              "fairOdds": 2.6468919477840966
+            },
+            {
+              "market": "h2h",
+              "selection": "draw",
+              "label": "Empate",
+              "p": 0.18591813167802052,
+              "fairOdds": 5.378711538107724
+            },
+            {
+              "market": "h2h",
+              "selection": "away",
+              "label": "Groningen gana",
+              "p": 0.4362802731956007,
+              "fairOdds": 2.292104551680389
+            }
+          ]
+        },
+        {
+          "group": "Doble oportunidad",
+          "rows": [
+            {
+              "market": "double_chance",
+              "selection": "1x",
+              "label": "Cambuur o empate",
+              "p": 0.5637197268043995,
+              "fairOdds": 1.7739311797172246
+            },
+            {
+              "market": "double_chance",
+              "selection": "x2",
+              "label": "Groningen o empate",
+              "p": 0.6221984048736212,
+              "fairOdds": 1.6072043775218559
+            },
+            {
+              "market": "double_chance",
+              "selection": "12",
+              "label": "Sin empate",
+              "p": 0.8140818683219797,
+              "fairOdds": 1.228377684005225
+            }
+          ]
+        },
+        {
+          "group": "Goles totales",
+          "rows": [
+            {
+              "market": "totals",
+              "selection": "over_1.5",
+              "label": "Más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.941581238581785,
+              "fairOdds": 1.062043251314359
+            },
+            {
+              "market": "totals",
+              "selection": "over_2.5",
+              "label": "Más de 2.5 goles",
+              "line": 2.5,
+              "p": 0.8385345438973634,
+              "fairOdds": 1.1925567137069548
+            },
+            {
+              "market": "totals",
+              "selection": "under_2.5",
+              "label": "Menos de 2.5 goles",
+              "line": 2.5,
+              "p": 0.16146545610263663,
+              "fairOdds": 6.193275169422884
+            },
+            {
+              "market": "totals",
+              "selection": "over_3.5",
+              "label": "Más de 3.5 goles",
+              "line": 3.5,
+              "p": 0.6760900980957363,
+              "fairOdds": 1.4790928055544412
+            },
+            {
+              "market": "totals",
+              "selection": "under_3.5",
+              "label": "Menos de 3.5 goles",
+              "line": 3.5,
+              "p": 0.3239099019042637,
+              "fairOdds": 3.087278265100906
+            }
+          ]
+        },
+        {
+          "group": "Ambos anotan",
+          "rows": [
+            {
+              "market": "btts",
+              "selection": "yes",
+              "label": "Sí",
+              "p": 0.8072384864328204,
+              "fairOdds": 1.2387912826344432
+            },
+            {
+              "market": "btts",
+              "selection": "no",
+              "label": "No",
+              "p": 0.19276151356717963,
+              "fairOdds": 5.1877575637083195
+            }
+          ]
+        },
+        {
+          "group": "Goles por equipo (1.5)",
+          "rows": [
+            {
+              "market": "team_totals",
+              "selection": "home_over",
+              "label": "Cambuur más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.6513557552803827,
+              "fairOdds": 1.5352593293192593
+            },
+            {
+              "market": "team_totals",
+              "selection": "home_under",
+              "label": "Cambuur menos de 1.5 goles",
+              "line": 1.5,
+              "p": 0.3486442447196173,
+              "fairOdds": 2.8682532843879542
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_over",
+              "label": "Groningen más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.6886300911701653,
+              "fairOdds": 1.4521584415527569
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_under",
+              "label": "Groningen menos de 1.5 goles",
+              "line": 1.5,
+              "p": 0.31136990882983473,
+              "fairOdds": 3.211614133678233
+            }
+          ]
+        },
+        {
+          "group": "Marcador exacto (más probables)",
+          "rows": [
+            {
+              "market": "correct_score",
+              "selection": "2-2",
+              "label": "2–2",
+              "p": 0.07005059213642426,
+              "fairOdds": 14.27539681681048
+            },
+            {
+              "market": "correct_score",
+              "selection": "1-2",
+              "label": "1–2",
+              "p": 0.0629808544080629,
+              "fairOdds": 15.877841121697747
+            },
+            {
+              "market": "correct_score",
+              "selection": "2-1",
+              "label": "2–1",
+              "p": 0.058701819103555285,
+              "fairOdds": 17.03524720819827
+            }
+          ]
+        }
+      ],
+      "mostLikelyScore": {
+        "home": 2,
+        "away": 2,
+        "p": 0.07005059213642426
+      },
+      "factors": [
+        {
+          "key": "home_attack",
+          "label": "Ataque local",
+          "value": "2.43 goles/partido",
+          "detail": "9 % más que la media · 13 partidos"
+        },
+        {
+          "key": "away_defense",
+          "label": "Defensa visitante",
+          "value": "2.22 concedidos/partido",
+          "detail": "14 % más que la media · 14 partidos"
+        },
+        {
+          "key": "away_attack",
+          "label": "Ataque visitante",
+          "value": "2.39 goles/partido",
+          "detail": "11 % más que la media · ajustado por rival"
+        },
+        {
+          "key": "home_defense",
+          "label": "Defensa local",
+          "value": "2.15 concedidos/partido",
+          "detail": "10 % más que la media · ajustado por rival"
+        },
+        {
+          "key": "home_advantage",
+          "label": "Localía",
+          "value": "×0.92",
+          "detail": "estimada de 119 partidos"
+        },
+        {
+          "key": "uncertainty",
+          "label": "Intervalo 90%",
+          "value": "goles 3.6–5.9",
+          "detail": "local 20%–60% · 119 partidos"
+        },
+        {
+          "key": "home_position",
+          "label": "Posición local",
+          "value": "8.º · 18 pts",
+          "detail": "de 18 equipos"
+        },
+        {
+          "key": "away_position",
+          "label": "Posición visitante",
+          "value": "11.º · 16 pts",
+          "detail": "de 18 equipos"
+        },
+        {
+          "key": "home_form",
+          "label": "Forma local",
+          "value": "E-G-G-P-G · 10 pts",
+          "detail": "17 goles a favor · 10 en contra"
+        },
+        {
+          "key": "away_form",
+          "label": "Forma visitante",
+          "value": "E-P-P-P-E · 2 pts",
+          "detail": "9 goles a favor · 13 en contra"
+        }
+      ],
+      "steps": [
+        "Sincronizando Eredivisie · corte 28 nov 2026, 18:41",
+        "Fuerza ajustada por rival · CAM 1.09 / 1.10 · GRO 1.11 / 1.14",
+        "Ponderando 106.2 partidos por antigüedad y calidad del rival",
+        "Proyección de goles 2.22 – 2.39 · total 4.61",
+        "Simulando 121 marcadores con incertidumbre del ajuste",
+        "20 mercados listos · marcador proyectado 1–2"
+      ],
+      "inputsAsOf": "2026-11-28T18:41:58.164Z",
+      "publishedAt": "2026-11-28T18:41:58.164Z",
+      "source": "pitchlab-football-v2",
+      "picks": [
+        {
+          "profile": "conservadora",
+          "market": "totals",
+          "selection": "over_1.5",
+          "label": "Más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.941581238581785,
+          "fairOdds": 1.062043251314359
+        },
+        {
+          "profile": "intermedia",
+          "market": "team_totals",
+          "selection": "away_over",
+          "label": "Groningen más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.6886300911701653,
+          "fairOdds": 1.4521584415527569
+        },
+        {
+          "profile": "arriesgada",
+          "market": "h2h",
+          "selection": "away",
+          "label": "Groningen gana",
+          "p": 0.4362802731956007,
+          "fairOdds": 2.292104551680389
+        }
+      ],
+      "confidence": {
+        "score": 42,
+        "level": "baja",
+        "reasons": [
+          "Muestra suficiente"
+        ]
+      },
+      "projectedScore": {
+        "home": 1,
+        "away": 2,
+        "p": 0.0629808544080629
+      },
+      "insights": {
+        "why": [
+          "Se esperan 4.6 goles: 2.2 de Cambuur y 2.4 de Groningen.",
+          "Groningen concede 14 % más que la media.",
+          "Groningen anota 11 % más que la media."
+        ],
+        "restDays": {
+          "home": 29,
+          "away": 23
+        }
+      },
+      "picksAt": "2026-11-28T18:41:58.164Z",
+      "matchContext": {
+        "stageName": "Regular season",
+        "venueCity": "Leeuwarden",
+        "venueCountry": "Netherlands",
+        "venueCapacity": 15000
+      }
+    },
+    "eredivisie-2026-12-20-feyenoord-twente-wf3qt3": {
+      "game": "eredivisie-2026-12-20-feyenoord-twente-wf3qt3",
+      "model": {
+        "id": "pitchlab-statistical-eredivisie",
+        "version": "2.0.0",
+        "status": "candidate",
+        "label": "Modelo PitchLab · en validación"
+      },
+      "projection": {
+        "home": 1.7420508879151584,
+        "away": 2.1477887464251366,
+        "total": 3.8898396343402952,
+        "margin": -0.40573785850997823
+      },
+      "x12": [
+        0.3217823197246328,
+        0.19874524868177265,
+        0.47947243159359476
+      ],
+      "probabilities": [
+        {
+          "market": "h2h",
+          "selection": "Feyenoord gana",
+          "p": 0.3217823197246328,
+          "fairOdds": 3.1076909410552953
+        },
+        {
+          "market": "h2h",
+          "selection": "Empate",
+          "p": 0.19874524868177265,
+          "fairOdds": 5.031566825535448
+        },
+        {
+          "market": "h2h",
+          "selection": "Twente gana",
+          "p": 0.47947243159359476,
+          "fairOdds": 2.0856256462469758
+        },
+        {
+          "market": "double_chance",
+          "selection": "Feyenoord o empate",
+          "p": 0.5205275684064055,
+          "fairOdds": 1.921127833942588
+        },
+        {
+          "market": "double_chance",
+          "selection": "Twente o empate",
+          "p": 0.6782176802753674,
+          "fairOdds": 1.474452862381859
+        },
+        {
+          "market": "double_chance",
+          "selection": "Sin empate",
+          "p": 0.8012547513182275,
+          "fairOdds": 1.2480425212515696
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.8961821257521633,
+          "fairOdds": 1.1158446160267954
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 2.5 goles",
+          "line": 2.5,
+          "p": 0.7453022978252386,
+          "fairOdds": 1.3417374438774157
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 2.5 goles",
+          "line": 2.5,
+          "p": 0.2546977021747614,
+          "fairOdds": 3.9262230929505906
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 3.5 goles",
+          "line": 3.5,
+          "p": 0.5447092546694073,
+          "fairOdds": 1.8358417659103585
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 3.5 goles",
+          "line": 3.5,
+          "p": 0.45529074533059266,
+          "fairOdds": 2.196398697438681
+        },
+        {
+          "market": "btts",
+          "selection": "Sí",
+          "p": 0.7247183655256165,
+          "fairOdds": 1.379846361799773
+        },
+        {
+          "market": "btts",
+          "selection": "No",
+          "p": 0.2752816344743835,
+          "fairOdds": 3.632643354175724
+        },
+        {
+          "market": "team_totals",
+          "selection": "Feyenoord más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.5196990782928884,
+          "fairOdds": 1.9241904436021087
+        },
+        {
+          "market": "team_totals",
+          "selection": "Feyenoord menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.4803009217071116,
+          "fairOdds": 2.082028067832445
+        },
+        {
+          "market": "team_totals",
+          "selection": "Twente más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.6325149340487711,
+          "fairOdds": 1.5809903389931554
+        },
+        {
+          "market": "team_totals",
+          "selection": "Twente menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.3674850659512289,
+          "fairOdds": 2.721199016377759
+        },
+        {
+          "market": "correct_score",
+          "selection": "1–2",
+          "p": 0.08216483598252512,
+          "fairOdds": 12.170656559366597
+        },
+        {
+          "market": "correct_score",
+          "selection": "1–1",
+          "p": 0.0726855416421371,
+          "fairOdds": 13.757894313059397
+        },
+        {
+          "market": "correct_score",
+          "selection": "2–2",
+          "p": 0.0715676627393806,
+          "fairOdds": 13.9727910864098
+        }
+      ],
+      "marketGroups": [
+        {
+          "group": "Resultado",
+          "rows": [
+            {
+              "market": "h2h",
+              "selection": "home",
+              "label": "Feyenoord gana",
+              "p": 0.3217823197246328,
+              "fairOdds": 3.1076909410552953
+            },
+            {
+              "market": "h2h",
+              "selection": "draw",
+              "label": "Empate",
+              "p": 0.19874524868177265,
+              "fairOdds": 5.031566825535448
+            },
+            {
+              "market": "h2h",
+              "selection": "away",
+              "label": "Twente gana",
+              "p": 0.47947243159359476,
+              "fairOdds": 2.0856256462469758
+            }
+          ]
+        },
+        {
+          "group": "Doble oportunidad",
+          "rows": [
+            {
+              "market": "double_chance",
+              "selection": "1x",
+              "label": "Feyenoord o empate",
+              "p": 0.5205275684064055,
+              "fairOdds": 1.921127833942588
+            },
+            {
+              "market": "double_chance",
+              "selection": "x2",
+              "label": "Twente o empate",
+              "p": 0.6782176802753674,
+              "fairOdds": 1.474452862381859
+            },
+            {
+              "market": "double_chance",
+              "selection": "12",
+              "label": "Sin empate",
+              "p": 0.8012547513182275,
+              "fairOdds": 1.2480425212515696
+            }
+          ]
+        },
+        {
+          "group": "Goles totales",
+          "rows": [
+            {
+              "market": "totals",
+              "selection": "over_1.5",
+              "label": "Más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.8961821257521633,
+              "fairOdds": 1.1158446160267954
+            },
+            {
+              "market": "totals",
+              "selection": "over_2.5",
+              "label": "Más de 2.5 goles",
+              "line": 2.5,
+              "p": 0.7453022978252386,
+              "fairOdds": 1.3417374438774157
+            },
+            {
+              "market": "totals",
+              "selection": "under_2.5",
+              "label": "Menos de 2.5 goles",
+              "line": 2.5,
+              "p": 0.2546977021747614,
+              "fairOdds": 3.9262230929505906
+            },
+            {
+              "market": "totals",
+              "selection": "over_3.5",
+              "label": "Más de 3.5 goles",
+              "line": 3.5,
+              "p": 0.5447092546694073,
+              "fairOdds": 1.8358417659103585
+            },
+            {
+              "market": "totals",
+              "selection": "under_3.5",
+              "label": "Menos de 3.5 goles",
+              "line": 3.5,
+              "p": 0.45529074533059266,
+              "fairOdds": 2.196398697438681
+            }
+          ]
+        },
+        {
+          "group": "Ambos anotan",
+          "rows": [
+            {
+              "market": "btts",
+              "selection": "yes",
+              "label": "Sí",
+              "p": 0.7247183655256165,
+              "fairOdds": 1.379846361799773
+            },
+            {
+              "market": "btts",
+              "selection": "no",
+              "label": "No",
+              "p": 0.2752816344743835,
+              "fairOdds": 3.632643354175724
+            }
+          ]
+        },
+        {
+          "group": "Goles por equipo (1.5)",
+          "rows": [
+            {
+              "market": "team_totals",
+              "selection": "home_over",
+              "label": "Feyenoord más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.5196990782928884,
+              "fairOdds": 1.9241904436021087
+            },
+            {
+              "market": "team_totals",
+              "selection": "home_under",
+              "label": "Feyenoord menos de 1.5 goles",
+              "line": 1.5,
+              "p": 0.4803009217071116,
+              "fairOdds": 2.082028067832445
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_over",
+              "label": "Twente más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.6325149340487711,
+              "fairOdds": 1.5809903389931554
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_under",
+              "label": "Twente menos de 1.5 goles",
+              "line": 1.5,
+              "p": 0.3674850659512289,
+              "fairOdds": 2.721199016377759
+            }
+          ]
+        },
+        {
+          "group": "Marcador exacto (más probables)",
+          "rows": [
+            {
+              "market": "correct_score",
+              "selection": "1-2",
+              "label": "1–2",
+              "p": 0.08216483598252512,
+              "fairOdds": 12.170656559366597
+            },
+            {
+              "market": "correct_score",
+              "selection": "1-1",
+              "label": "1–1",
+              "p": 0.0726855416421371,
+              "fairOdds": 13.757894313059397
+            },
+            {
+              "market": "correct_score",
+              "selection": "2-2",
+              "label": "2–2",
+              "p": 0.0715676627393806,
+              "fairOdds": 13.9727910864098
+            }
+          ]
+        }
+      ],
+      "mostLikelyScore": {
+        "home": 1,
+        "away": 2,
+        "p": 0.08216483598252512
+      },
+      "factors": [
+        {
+          "key": "home_attack",
+          "label": "Ataque local",
+          "value": "1.90 goles/partido",
+          "detail": "29 % más que la media · 13 partidos"
+        },
+        {
+          "key": "away_defense",
+          "label": "Defensa visitante",
+          "value": "1.48 concedidos/partido",
+          "detail": "25 % menos que la media · 13 partidos"
+        },
+        {
+          "key": "away_attack",
+          "label": "Ataque visitante",
+          "value": "2.15 goles/partido",
+          "detail": "18 % más que la media · ajustado por rival"
+        },
+        {
+          "key": "home_defense",
+          "label": "Defensa local",
+          "value": "1.83 concedidos/partido",
+          "detail": "7 % menos que la media · ajustado por rival"
+        },
+        {
+          "key": "home_advantage",
+          "label": "Localía",
+          "value": "×0.92",
+          "detail": "estimada de 119 partidos"
+        },
+        {
+          "key": "uncertainty",
+          "label": "Intervalo 90%",
+          "value": "goles 3.1–5.1",
+          "detail": "local 17%–52% · 119 partidos"
+        },
+        {
+          "key": "home_position",
+          "label": "Posición local",
+          "value": "5.º · 25 pts",
+          "detail": "de 18 equipos"
+        },
+        {
+          "key": "away_position",
+          "label": "Posición visitante",
+          "value": "3.º · 27 pts",
+          "detail": "de 18 equipos"
+        },
+        {
+          "key": "home_form",
+          "label": "Forma local",
+          "value": "G-E-E-P-P · 5 pts",
+          "detail": "11 goles a favor · 13 en contra"
+        },
+        {
+          "key": "away_form",
+          "label": "Forma visitante",
+          "value": "P-G-G-E-G · 10 pts",
+          "detail": "16 goles a favor · 5 en contra"
+        }
+      ],
+      "steps": [
+        "Sincronizando Eredivisie · corte 28 nov 2026, 18:41",
+        "Fuerza ajustada por rival · FEY 1.29 / 0.93 · TWE 1.18 / 0.75",
+        "Ponderando 106.2 partidos por antigüedad y calidad del rival",
+        "Proyección de goles 1.74 – 2.15 · total 3.89",
+        "Simulando 121 marcadores con incertidumbre del ajuste",
+        "20 mercados listos · marcador proyectado 1–2"
+      ],
+      "inputsAsOf": "2026-11-28T18:41:58.164Z",
+      "publishedAt": "2026-11-28T18:41:58.164Z",
+      "source": "pitchlab-football-v2",
+      "picks": [
+        {
+          "profile": "conservadora",
+          "market": "totals",
+          "selection": "over_1.5",
+          "label": "Más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.8961821257521633,
+          "fairOdds": 1.1158446160267954
+        },
+        {
+          "profile": "intermedia",
+          "market": "double_chance",
+          "selection": "x2",
+          "label": "Twente o empate",
+          "p": 0.6782176802753674,
+          "fairOdds": 1.474452862381859
+        },
+        {
+          "profile": "arriesgada",
+          "market": "team_totals",
+          "selection": "home_over",
+          "label": "Feyenoord más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.5196990782928884,
+          "fairOdds": 1.9241904436021087
+        }
+      ],
+      "confidence": {
+        "score": 51,
+        "level": "media",
+        "reasons": [
+          "Muestra suficiente"
+        ]
+      },
+      "projectedScore": {
+        "home": 1,
+        "away": 2,
+        "p": 0.08216483598252512
+      },
+      "insights": {
+        "why": [
+          "Twente gana en 48% de los escenarios; el empate, en 20%.",
+          "Twente concede 25 % menos que la media.",
+          "Feyenoord anota 29 % más que la media."
+        ],
+        "restDays": {
+          "home": 29,
+          "away": 28
+        }
+      },
+      "picksAt": "2026-11-28T18:41:58.164Z",
+      "matchContext": {
+        "stageName": "Regular season",
+        "venueCity": "Rotterdam",
+        "venueCountry": "Netherlands",
+        "venueCapacity": 47500
+      }
     }
   },
   "standings": [
@@ -24468,23 +24606,43 @@
       ]
     },
     {
+      "teamId": "eredivisie.excelsior",
+      "name": "Excelsior",
+      "shortName": "Excelsior",
+      "code": "EXC",
+      "played": 14,
+      "won": 5,
+      "drawn": 2,
+      "lost": 7,
+      "goalsFor": 20,
+      "goalsAgainst": 31,
+      "points": 17,
+      "form": [
+        "L",
+        "L",
+        "L",
+        "W",
+        "W"
+      ]
+    },
+    {
       "teamId": "eredivisie.groningen",
       "name": "FC Groningen",
       "shortName": "Groningen",
       "code": "GRO",
-      "played": 13,
+      "played": 14,
       "won": 4,
-      "drawn": 3,
+      "drawn": 4,
       "lost": 6,
-      "goalsFor": 30,
-      "goalsAgainst": 31,
-      "points": 15,
+      "goalsFor": 31,
+      "goalsAgainst": 32,
+      "points": 16,
       "form": [
-        "L",
         "D",
         "L",
         "L",
-        "L"
+        "L",
+        "D"
       ]
     },
     {
@@ -24525,26 +24683,6 @@
         "L",
         "W",
         "L"
-      ]
-    },
-    {
-      "teamId": "eredivisie.excelsior",
-      "name": "Excelsior",
-      "shortName": "Excelsior",
-      "code": "EXC",
-      "played": 13,
-      "won": 4,
-      "drawn": 2,
-      "lost": 7,
-      "goalsFor": 19,
-      "goalsAgainst": 31,
-      "points": 14,
-      "form": [
-        "L",
-        "L",
-        "L",
-        "L",
-        "W"
       ]
     },
     {
@@ -24592,18 +24730,18 @@
       "name": "SC Telstar",
       "shortName": "Telstar",
       "code": "TEL",
-      "played": 13,
+      "played": 14,
       "won": 2,
       "drawn": 4,
-      "lost": 7,
+      "lost": 8,
       "goalsFor": 19,
-      "goalsAgainst": 28,
+      "goalsAgainst": 29,
       "points": 10,
       "form": [
         "L",
-        "L",
         "W",
         "D",
+        "L",
         "L"
       ]
     },
@@ -24632,19 +24770,19 @@
       "name": "Willem II Tilburg",
       "shortName": "Willem II Tilburg",
       "code": "WIL",
-      "played": 13,
+      "played": 14,
       "won": 0,
-      "drawn": 3,
+      "drawn": 4,
       "lost": 10,
-      "goalsFor": 12,
-      "goalsAgainst": 42,
-      "points": 3,
+      "goalsFor": 13,
+      "goalsAgainst": 43,
+      "points": 4,
       "form": [
         "L",
         "L",
-        "L",
         "D",
-        "L"
+        "L",
+        "D"
       ]
     }
   ]

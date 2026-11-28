@@ -1,225 +1,135 @@
 {
   "schemaVersion": 1,
   "league": "championship",
-  "observedAt": "2026-11-27T19:49:57.890Z",
+  "observedAt": "2026-11-28T18:41:58.164Z",
   "source": "pitchlab-availability",
   "coverageStatus": "ok",
   "entries": [
     {
-      "teamId": "championship.middlesbrough",
-      "player": "Rokas Pukštas",
+      "teamId": "championship.wolverhampton",
+      "player": "Boubacar Traoré",
       "position": "Mediocampista",
       "status": "Baja",
-      "detail": "Muscle Injury",
-      "injuryType": "Muscle Injury",
-      "reportedAt": "2026-11-27T19:49:57.890Z"
+      "detail": "Calf Injury",
+      "injuryType": "Calf Injury",
+      "reportedAt": "2026-11-28T18:41:58.164Z"
     },
     {
-      "teamId": "championship.bristol-city",
-      "player": "Luke McNally",
+      "teamId": "championship.wolverhampton",
+      "player": "Raúl Jiménez",
+      "position": "Delantero",
+      "status": "Baja",
+      "detail": "Knee Injury",
+      "injuryType": "Knee Injury",
+      "reportedAt": "2026-11-28T18:41:58.164Z"
+    },
+    {
+      "teamId": "championship.wolverhampton",
+      "player": "Tawanda Chirewa",
+      "position": "Delantero",
+      "status": "Duda",
+      "detail": "Physical Discomfort",
+      "injuryType": "Physical Discomfort",
+      "reportedAt": "2026-11-28T18:41:58.164Z"
+    },
+    {
+      "teamId": "championship.derby-county",
+      "player": "Charlie Taylor",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Hamstring Injury",
+      "injuryType": "Hamstring Injury",
+      "reportedAt": "2026-11-28T18:41:58.164Z"
+    },
+    {
+      "teamId": "championship.derby-county",
+      "player": "Craig Forsyth",
       "position": "Defensa",
       "status": "Baja",
       "detail": "Knee Injury",
       "injuryType": "Knee Injury",
-      "reportedAt": "2026-11-27T19:49:57.890Z"
+      "reportedAt": "2026-11-28T18:41:58.164Z"
     },
     {
-      "teamId": "championship.bristol-city",
-      "player": "Noah Eile",
+      "teamId": "championship.derby-county",
+      "player": "Derry Murkin",
       "position": "Defensa",
       "status": "Baja",
-      "detail": "Illness",
-      "injuryType": "Illness",
-      "reportedAt": "2026-11-27T19:49:57.890Z"
+      "detail": "Hamstring Injury",
+      "injuryType": "Hamstring Injury",
+      "reportedAt": "2026-11-28T18:41:58.164Z"
     },
     {
-      "teamId": "championship.lincoln-city",
-      "player": "Conor McGrandles",
+      "teamId": "championship.derby-county",
+      "player": "Eiran Cashin",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Calf Injury",
+      "injuryType": "Calf Injury",
+      "reportedAt": "2026-11-28T18:41:58.164Z"
+    },
+    {
+      "teamId": "championship.derby-county",
+      "player": "Henrik Wendel Meister",
+      "position": "Delantero",
+      "status": "Duda",
+      "detail": "Muscle Injury",
+      "injuryType": "Muscle Injury",
+      "reportedAt": "2026-11-28T18:41:58.164Z"
+    },
+    {
+      "teamId": "championship.derby-county",
+      "player": "Sammie Szmodics",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Knee Injury",
+      "injuryType": "Knee Injury",
+      "reportedAt": "2026-11-28T18:41:58.164Z"
+    },
+    {
+      "teamId": "championship.derby-county",
+      "player": "Sondre Langås",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Groin Injury",
+      "injuryType": "Groin Injury",
+      "reportedAt": "2026-11-28T18:41:58.164Z"
+    },
+    {
+      "teamId": "championship.watford",
+      "player": "Edoardo Bove",
       "position": "Mediocampista",
       "status": "Duda",
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
-      "reportedAt": "2026-11-27T19:49:57.890Z"
+      "reportedAt": "2026-11-28T18:41:58.164Z"
     },
     {
-      "teamId": "championship.lincoln-city",
-      "player": "Mason Melia",
-      "position": "Delantero",
-      "status": "Baja",
-      "detail": "Muscle Injury",
-      "injuryType": "Muscle Injury",
-      "reportedAt": "2026-11-27T19:49:57.890Z"
-    },
-    {
-      "teamId": "championship.wrexham",
-      "player": "Callum O'Hare",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Muscle Injury",
-      "injuryType": "Muscle Injury",
-      "reportedAt": "2026-11-27T19:49:57.890Z"
-    },
-    {
-      "teamId": "championship.wrexham",
-      "player": "Josh Windass",
-      "position": "Delantero",
-      "status": "Baja",
-      "detail": "Ankle Injury",
-      "injuryType": "Ankle Injury",
-      "reportedAt": "2026-11-27T19:49:57.890Z"
-    },
-    {
-      "teamId": "championship.wrexham",
-      "player": "Nathan Broadhead",
-      "position": "Delantero",
+      "teamId": "championship.watford",
+      "player": "Jeremy Ngakia",
+      "position": "Defensa",
       "status": "Baja",
       "detail": "Thigh Injury",
       "injuryType": "Thigh Injury",
-      "reportedAt": "2026-11-27T19:49:57.890Z"
+      "reportedAt": "2026-11-28T18:41:58.164Z"
     },
     {
-      "teamId": "championship.wrexham",
-      "player": "Sam Smith",
-      "position": "Delantero",
-      "status": "Baja",
-      "detail": "Cruciate Ligament Injury",
-      "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-11-27T19:49:57.890Z"
-    },
-    {
-      "teamId": "championship.wrexham",
-      "player": "Sebastian Revan",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Hamstring Injury",
-      "injuryType": "Hamstring Injury",
-      "reportedAt": "2026-11-27T19:49:57.890Z"
-    },
-    {
-      "teamId": "championship.bolton-wanderers",
-      "player": "Eoin Toal",
+      "teamId": "championship.watford",
+      "player": "Jordan Zemura",
       "position": "Defensa",
       "status": "Baja",
-      "detail": "Muscle Injury",
-      "injuryType": "Muscle Injury",
-      "reportedAt": "2026-11-27T19:49:57.890Z"
+      "detail": "yellow_or_red_card_suspension",
+      "injuryType": "yellow_or_red_card_suspension",
+      "reportedAt": "2026-11-28T18:41:58.164Z"
     },
     {
-      "teamId": "championship.bolton-wanderers",
-      "player": "Ethan Erhahon",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Muscle Injury",
-      "injuryType": "Muscle Injury",
-      "reportedAt": "2026-11-27T19:49:57.890Z"
-    },
-    {
-      "teamId": "championship.bolton-wanderers",
-      "player": "Jayden Nelson",
-      "position": "Delantero",
-      "status": "Baja",
-      "detail": "Hamstring Injury",
-      "injuryType": "Hamstring Injury",
-      "reportedAt": "2026-11-27T19:49:57.890Z"
-    },
-    {
-      "teamId": "championship.bolton-wanderers",
-      "player": "John McAtee",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Knee Injury",
-      "injuryType": "Knee Injury",
-      "reportedAt": "2026-11-27T19:49:57.890Z"
-    },
-    {
-      "teamId": "championship.bolton-wanderers",
-      "player": "Ryan Hardie",
-      "position": "Delantero",
-      "status": "Baja",
-      "detail": "Muscle Injury",
-      "injuryType": "Muscle Injury",
-      "reportedAt": "2026-11-27T19:49:57.890Z"
-    },
-    {
-      "teamId": "championship.portsmouth",
-      "player": "Colby Bishop",
-      "position": "Delantero",
-      "status": "Baja",
-      "detail": "Knee Injury",
-      "injuryType": "Knee Injury",
-      "reportedAt": "2026-11-27T19:49:57.890Z"
-    },
-    {
-      "teamId": "championship.portsmouth",
-      "player": "Jayden Meghoma",
+      "teamId": "championship.watford",
+      "player": "Matthew Pollock",
       "position": "Defensa",
       "status": "Baja",
-      "detail": "Ankle Injury",
-      "injuryType": "Ankle Injury",
-      "reportedAt": "2026-11-27T19:49:57.890Z"
-    },
-    {
-      "teamId": "championship.portsmouth",
-      "player": "John Swift",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Knee Injury",
-      "injuryType": "Knee Injury",
-      "reportedAt": "2026-11-27T19:49:57.890Z"
-    },
-    {
-      "teamId": "championship.portsmouth",
-      "player": "Keshi Anderson",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Hamstring Injury",
-      "injuryType": "Hamstring Injury",
-      "reportedAt": "2026-11-27T19:49:57.890Z"
-    },
-    {
-      "teamId": "championship.portsmouth",
-      "player": "Luke Brooke-Smith",
-      "position": "Delantero",
-      "status": "Baja",
-      "detail": "Ankle Injury",
-      "injuryType": "Ankle Injury",
-      "reportedAt": "2026-11-27T19:49:57.890Z"
-    },
-    {
-      "teamId": "championship.portsmouth",
-      "player": "Marko Milovanović",
-      "position": "Delantero",
-      "status": "Baja",
-      "detail": "Muscle Injury",
-      "injuryType": "Muscle Injury",
-      "reportedAt": "2026-11-27T19:49:57.890Z"
-    },
-    {
-      "teamId": "championship.burnley",
-      "player": "Connor Roberts",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "fa_charge_of_improper_conduct",
-      "injuryType": "fa_charge_of_improper_conduct",
-      "reportedAt": "2026-11-27T19:49:57.890Z"
-    },
-    {
-      "teamId": "championship.burnley",
-      "player": "Dastan Satpaev",
-      "position": "Delantero",
-      "status": "Baja",
-      "detail": "Muscle Injury",
-      "injuryType": "Muscle Injury",
-      "reportedAt": "2026-11-27T19:49:57.890Z"
-    },
-    {
-      "teamId": "championship.burnley",
-      "player": "Hannibal Mejbri",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Hamstring Injury",
-      "injuryType": "Hamstring Injury",
-      "reportedAt": "2026-11-27T19:49:57.890Z"
+      "detail": "yellow_card_accumulation_suspension",
+      "injuryType": "yellow_card_accumulation_suspension",
+      "reportedAt": "2026-11-28T18:41:58.164Z"
     },
     {
       "teamId": "championship.blackburn-rovers",
@@ -228,7 +138,7 @@
       "status": "Baja",
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
-      "reportedAt": "2026-11-27T19:49:57.890Z"
+      "reportedAt": "2026-11-28T18:41:58.164Z"
     },
     {
       "teamId": "championship.blackburn-rovers",
@@ -237,7 +147,7 @@
       "status": "Baja",
       "detail": "Finger Injury",
       "injuryType": "Finger Injury",
-      "reportedAt": "2026-11-27T19:49:57.890Z"
+      "reportedAt": "2026-11-28T18:41:58.164Z"
     },
     {
       "teamId": "championship.blackburn-rovers",
@@ -246,7 +156,142 @@
       "status": "Duda",
       "detail": "Concussion",
       "injuryType": "Concussion",
-      "reportedAt": "2026-11-27T19:49:57.890Z"
+      "reportedAt": "2026-11-28T18:41:58.164Z"
+    },
+    {
+      "teamId": "championship.burnley",
+      "player": "Connor Roberts",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "fa_charge_of_improper_conduct",
+      "injuryType": "fa_charge_of_improper_conduct",
+      "reportedAt": "2026-11-28T18:41:58.164Z"
+    },
+    {
+      "teamId": "championship.burnley",
+      "player": "Dastan Satpaev",
+      "position": "Delantero",
+      "status": "Baja",
+      "detail": "Muscle Injury",
+      "injuryType": "Muscle Injury",
+      "reportedAt": "2026-11-28T18:41:58.164Z"
+    },
+    {
+      "teamId": "championship.burnley",
+      "player": "Hannibal Mejbri",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Hamstring Injury",
+      "injuryType": "Hamstring Injury",
+      "reportedAt": "2026-11-28T18:41:58.164Z"
+    },
+    {
+      "teamId": "championship.birmingham-city",
+      "player": "Ethan Laird",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Muscle Injury",
+      "injuryType": "Muscle Injury",
+      "reportedAt": "2026-11-28T18:41:58.164Z"
+    },
+    {
+      "teamId": "championship.bolton-wanderers",
+      "player": "Eoin Toal",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Muscle Injury",
+      "injuryType": "Muscle Injury",
+      "reportedAt": "2026-11-28T18:41:58.164Z"
+    },
+    {
+      "teamId": "championship.bolton-wanderers",
+      "player": "Ethan Erhahon",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Muscle Injury",
+      "injuryType": "Muscle Injury",
+      "reportedAt": "2026-11-28T18:41:58.164Z"
+    },
+    {
+      "teamId": "championship.bolton-wanderers",
+      "player": "Jayden Nelson",
+      "position": "Delantero",
+      "status": "Baja",
+      "detail": "Hamstring Injury",
+      "injuryType": "Hamstring Injury",
+      "reportedAt": "2026-11-28T18:41:58.164Z"
+    },
+    {
+      "teamId": "championship.bolton-wanderers",
+      "player": "John McAtee",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Knee Injury",
+      "injuryType": "Knee Injury",
+      "reportedAt": "2026-11-28T18:41:58.164Z"
+    },
+    {
+      "teamId": "championship.bolton-wanderers",
+      "player": "Ryan Hardie",
+      "position": "Delantero",
+      "status": "Baja",
+      "detail": "Muscle Injury",
+      "injuryType": "Muscle Injury",
+      "reportedAt": "2026-11-28T18:41:58.164Z"
+    },
+    {
+      "teamId": "championship.west-bromwich-albion",
+      "player": "Isaac Price",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Knee Injury",
+      "injuryType": "Knee Injury",
+      "reportedAt": "2026-11-28T18:41:58.164Z"
+    },
+    {
+      "teamId": "championship.west-bromwich-albion",
+      "player": "Kareem Tunde",
+      "position": "Mediocampista",
+      "status": "Duda",
+      "detail": "Muscle Injury",
+      "injuryType": "Muscle Injury",
+      "reportedAt": "2026-11-28T18:41:58.164Z"
+    },
+    {
+      "teamId": "championship.west-bromwich-albion",
+      "player": "Nolan Galves",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Cruciate Ligament Injury",
+      "injuryType": "Cruciate Ligament Injury",
+      "reportedAt": "2026-11-28T18:41:58.164Z"
+    },
+    {
+      "teamId": "championship.west-bromwich-albion",
+      "player": "Ousmane Diakité",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Calf Injury",
+      "injuryType": "Calf Injury",
+      "reportedAt": "2026-11-28T18:41:58.164Z"
+    },
+    {
+      "teamId": "championship.west-bromwich-albion",
+      "player": "Rabby Nzingoula",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "yellow_card_accumulation_suspension",
+      "injuryType": "yellow_card_accumulation_suspension",
+      "reportedAt": "2026-11-28T18:41:58.164Z"
+    },
+    {
+      "teamId": "championship.west-bromwich-albion",
+      "player": "Toby Collyer",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Hamstring Injury",
+      "injuryType": "Hamstring Injury",
+      "reportedAt": "2026-11-28T18:41:58.164Z"
     }
   ]
 }

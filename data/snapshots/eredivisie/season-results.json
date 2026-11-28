@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "eredivisie",
   "season": "2026/27",
-  "updatedAt": "2026-11-27T19:49:57.890Z",
+  "updatedAt": "2026-11-28T18:41:58.164Z",
   "matches": [
     {
       "id": "eredivisie-2026-08-07-cambuur-excelsior-dhnxi3",
@@ -1289,6 +1289,28 @@
       "awayTeam": "eredivisie.fortuna-sittard",
       "homeScore": 0,
       "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "eredivisie-2026-11-27-groningen-willem-ii-tilb-map4g6",
+      "date": "2026-11-27",
+      "startTime": "2026-11-27T19:00:00.000Z",
+      "round": "Regular season · Matchday 14",
+      "homeTeam": "eredivisie.groningen",
+      "awayTeam": "eredivisie.willem-ii-tilburg",
+      "homeScore": 1,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "eredivisie-2026-11-28-excelsior-telstar-3wnx6y",
+      "date": "2026-11-28",
+      "startTime": "2026-11-28T15:30:00.000Z",
+      "round": "Regular season · Matchday 14",
+      "homeTeam": "eredivisie.excelsior",
+      "awayTeam": "eredivisie.telstar",
+      "homeScore": 1,
+      "awayScore": 0,
       "neutralSite": false
     }
   ]

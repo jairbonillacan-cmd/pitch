@@ -2,19 +2,8 @@
   "schemaVersion": 1,
   "league": "brasileirao-b",
   "season": "2026",
-  "updatedAt": "2026-11-27T19:49:57.890Z",
+  "updatedAt": "2026-11-28T18:41:58.164Z",
   "matches": [
-    {
-      "id": "brasileirao-b-2026-06-30-botafogo-sp-crb-y7voje",
-      "date": "2026-06-30",
-      "startTime": "2026-06-30T23:00:00.000Z",
-      "round": "League phase · Matchday 15",
-      "homeTeam": "brasileirao-b.botafogo-sp",
-      "awayTeam": "brasileirao-b.crb",
-      "homeScore": 0,
-      "awayScore": 1,
-      "neutralSite": false
-    },
     {
       "id": "brasileirao-b-2026-07-02-cuiaba-america-mineir-jo01ys",
       "date": "2026-07-02",
@@ -2565,6 +2554,17 @@
       "awayTeam": "brasileirao-b.vila-nova",
       "homeScore": 1,
       "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "brasileirao-b-2026-11-27-vila-nova-atletico-goian-gt16or",
+      "date": "2026-11-27",
+      "startTime": "2026-11-27T23:00:00.000Z",
+      "round": "Final",
+      "homeTeam": "brasileirao-b.vila-nova",
+      "awayTeam": "brasileirao-b.atletico-goianiense",
+      "homeScore": 2,
+      "awayScore": 0,
       "neutralSite": false
     }
   ]

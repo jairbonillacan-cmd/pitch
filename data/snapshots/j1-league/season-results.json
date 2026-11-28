@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "j1-league",
   "season": "2026",
-  "updatedAt": "2026-11-27T19:49:57.890Z",
+  "updatedAt": "2026-11-28T18:41:58.164Z",
   "matches": [
     {
       "id": "j1-league-2026-08-07-yokohama-f-mar-kashima-antler-7xxxo0",
@@ -1729,6 +1729,61 @@
       "awayTeam": "j1-league.cerezo-osaka",
       "homeScore": 2,
       "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "j1-league-2026-11-28-shimizu-s-puls-urawa-red-diam-iwc3hi",
+      "date": "2026-11-28",
+      "startTime": "2026-11-28T05:00:00.000Z",
+      "round": "Regular season · Matchday 17",
+      "homeTeam": "j1-league.shimizu-s-pulse",
+      "awayTeam": "j1-league.urawa-red-diamonds",
+      "homeScore": 1,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "j1-league-2026-11-28-kyoto-sanga-cerezo-osaka-z5gw90",
+      "date": "2026-11-28",
+      "startTime": "2026-11-28T05:00:00.000Z",
+      "round": "Regular season · Matchday 17",
+      "homeTeam": "j1-league.kyoto-sanga",
+      "awayTeam": "j1-league.cerezo-osaka",
+      "homeScore": 4,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "j1-league-2026-11-28-vissel-kobe-jef-united-chi-h6wfjw",
+      "date": "2026-11-28",
+      "startTime": "2026-11-28T06:00:00.000Z",
+      "round": "Regular season · Matchday 17",
+      "homeTeam": "j1-league.vissel-kobe",
+      "awayTeam": "j1-league.jef-united-chiba",
+      "homeScore": 3,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "j1-league-2026-11-28-kashima-antler-fagiano-okayam-56e9gv",
+      "date": "2026-11-28",
+      "startTime": "2026-11-28T06:00:00.000Z",
+      "round": "Regular season · Matchday 17",
+      "homeTeam": "j1-league.kashima-antlers",
+      "awayTeam": "j1-league.fagiano-okayama",
+      "homeScore": 1,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "j1-league-2026-11-28-kashiwa-reysol-sanfrecce-hiro-05d96k",
+      "date": "2026-11-28",
+      "startTime": "2026-11-28T07:00:00.000Z",
+      "round": "Regular season · Matchday 17",
+      "homeTeam": "j1-league.kashiwa-reysol",
+      "awayTeam": "j1-league.sanfrecce-hiroshima",
+      "homeScore": 3,
+      "awayScore": 1,
       "neutralSite": false
     }
   ]

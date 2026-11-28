@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "saudi-pro-league",
   "season": "2026/27",
-  "updatedAt": "2026-11-27T19:49:57.890Z",
+  "updatedAt": "2026-11-28T18:41:58.164Z",
   "matches": [
     {
       "id": "saudi-pro-league-2026-08-13-abha-al-hazem-k0kswu",
@@ -1223,6 +1223,28 @@
       "awayTeam": "saudi-pro-league.neom",
       "homeScore": 1,
       "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "saudi-pro-league-2026-11-28-al-hazem-al-nassr-4z51t3",
+      "date": "2026-11-28",
+      "startTime": "2026-11-28T12:15:00.000Z",
+      "round": "Regular season · Matchday 13",
+      "homeTeam": "saudi-pro-league.al-hazem",
+      "awayTeam": "saudi-pro-league.al-nassr",
+      "homeScore": 0,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "saudi-pro-league-2026-11-28-al-ettifaq-al-hilal-uep6v5",
+      "date": "2026-11-28",
+      "startTime": "2026-11-28T14:20:00.000Z",
+      "round": "Regular season · Matchday 13",
+      "homeTeam": "saudi-pro-league.al-ettifaq",
+      "awayTeam": "saudi-pro-league.al-hilal",
+      "homeScore": 1,
+      "awayScore": 3,
       "neutralSite": false
     }
   ]

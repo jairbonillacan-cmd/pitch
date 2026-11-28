@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "bundesliga-2",
   "season": "2026/27",
-  "updatedAt": "2026-11-27T19:49:57.890Z",
+  "updatedAt": "2026-11-28T18:41:58.164Z",
   "matches": [
     {
       "id": "bundesliga-2-2026-08-07-bochum-hertha-bsc-1qv1vj",
@@ -1212,6 +1212,39 @@
       "awayTeam": "bundesliga-2.nurnberg",
       "homeScore": 3,
       "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "bundesliga-2-2026-11-28-sg-dynamo-dres-st-pauli-17pu5k",
+      "date": "2026-11-28",
+      "startTime": "2026-11-28T12:00:00.000Z",
+      "round": "Regular season · Matchday 13",
+      "homeTeam": "bundesliga-2.sg-dynamo-dresden",
+      "awayTeam": "bundesliga-2.st-pauli",
+      "homeScore": 2,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "bundesliga-2-2026-11-28-holstein-kiel-kaiserslautern-29o21p",
+      "date": "2026-11-28",
+      "startTime": "2026-11-28T12:00:00.000Z",
+      "round": "Regular season · Matchday 13",
+      "homeTeam": "bundesliga-2.holstein-kiel",
+      "awayTeam": "bundesliga-2.kaiserslautern",
+      "homeScore": 3,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "bundesliga-2-2026-11-28-hertha-bsc-karlsruher-nd6133",
+      "date": "2026-11-28",
+      "startTime": "2026-11-28T12:00:00.000Z",
+      "round": "Regular season · Matchday 13",
+      "homeTeam": "bundesliga-2.hertha-bsc",
+      "awayTeam": "bundesliga-2.karlsruher",
+      "homeScore": 4,
+      "awayScore": 0,
       "neutralSite": false
     }
   ]

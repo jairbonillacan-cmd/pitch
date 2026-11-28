@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "championship",
   "season": "2026/27",
-  "updatedAt": "2026-11-27T19:49:57.890Z",
+  "updatedAt": "2026-11-28T18:41:58.164Z",
   "matches": [
     {
       "id": "championship-2026-08-14-wolverhampton-blackburn-rove-i5q670",
@@ -2246,6 +2246,127 @@
       "awayTeam": "championship.millwall",
       "homeScore": 2,
       "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "championship-2026-11-27-southampton-middlesbrough-dtzzkv",
+      "date": "2026-11-27",
+      "startTime": "2026-11-27T20:00:00.000Z",
+      "round": "Regular season · Matchday 18",
+      "homeTeam": "championship.southampton",
+      "awayTeam": "championship.middlesbrough",
+      "homeScore": 2,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "championship-2026-11-28-preston-north--norwich-city-r9bkn7",
+      "date": "2026-11-28",
+      "startTime": "2026-11-28T12:30:00.000Z",
+      "round": "Regular season · Matchday 18",
+      "homeTeam": "championship.preston-north-end",
+      "awayTeam": "championship.norwich-city",
+      "homeScore": 1,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "championship-2026-11-28-lincoln-city-wolverhampton-bbkm4j",
+      "date": "2026-11-28",
+      "startTime": "2026-11-28T12:30:00.000Z",
+      "round": "Regular season · Matchday 18",
+      "homeTeam": "championship.lincoln-city",
+      "awayTeam": "championship.wolverhampton",
+      "homeScore": 0,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "championship-2026-11-28-blackburn-rove-charlton-athle-hsc9yf",
+      "date": "2026-11-28",
+      "startTime": "2026-11-28T12:30:00.000Z",
+      "round": "Regular season · Matchday 18",
+      "homeTeam": "championship.blackburn-rovers",
+      "awayTeam": "championship.charlton-athletic",
+      "homeScore": 1,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "championship-2026-11-28-wrexham-portsmouth-z6pczd",
+      "date": "2026-11-28",
+      "startTime": "2026-11-28T15:00:00.000Z",
+      "round": "Regular season · Matchday 18",
+      "homeTeam": "championship.wrexham",
+      "awayTeam": "championship.portsmouth",
+      "homeScore": 1,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "championship-2026-11-28-west-ham-unite-stoke-city-emghjn",
+      "date": "2026-11-28",
+      "startTime": "2026-11-28T15:00:00.000Z",
+      "round": "Regular season · Matchday 18",
+      "homeTeam": "championship.west-ham-united",
+      "awayTeam": "championship.stoke-city",
+      "homeScore": 1,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "championship-2026-11-28-west-bromwich--bristol-city-j46yo7",
+      "date": "2026-11-28",
+      "startTime": "2026-11-28T15:00:00.000Z",
+      "round": "Regular season · Matchday 18",
+      "homeTeam": "championship.west-bromwich-albion",
+      "awayTeam": "championship.bristol-city",
+      "homeScore": 1,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "championship-2026-11-28-queens-park-ra-sheffield-unit-35974z",
+      "date": "2026-11-28",
+      "startTime": "2026-11-28T15:00:00.000Z",
+      "round": "Regular season · Matchday 18",
+      "homeTeam": "championship.queens-park-rangers",
+      "awayTeam": "championship.sheffield-united",
+      "homeScore": 1,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "championship-2026-11-28-millwall-burnley-pv9buv",
+      "date": "2026-11-28",
+      "startTime": "2026-11-28T15:00:00.000Z",
+      "round": "Regular season · Matchday 18",
+      "homeTeam": "championship.millwall",
+      "awayTeam": "championship.burnley",
+      "homeScore": 0,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "championship-2026-11-28-derby-county-watford-tnohpm",
+      "date": "2026-11-28",
+      "startTime": "2026-11-28T15:00:00.000Z",
+      "round": "Regular season · Matchday 18",
+      "homeTeam": "championship.derby-county",
+      "awayTeam": "championship.watford",
+      "homeScore": 0,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "championship-2026-11-28-birmingham-cit-bolton-wandere-epqz7v",
+      "date": "2026-11-28",
+      "startTime": "2026-11-28T15:00:00.000Z",
+      "round": "Regular season · Matchday 18",
+      "homeTeam": "championship.birmingham-city",
+      "awayTeam": "championship.bolton-wanderers",
+      "homeScore": 2,
+      "awayScore": 4,
       "neutralSite": false
     }
   ]

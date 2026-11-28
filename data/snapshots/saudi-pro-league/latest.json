@@ -5,7 +5,7 @@
   "season": "saudi-pro-league-2026-27",
   "seasonLabel": "2026/27",
   "periodLabel": "Regular season · Matchday 12",
-  "updatedAt": "2026-11-27T19:49:57.890Z",
+  "updatedAt": "2026-11-28T18:41:58.164Z",
   "source": "pitchlab-football-v2",
   "provenance": "derived",
   "isDemo": false,
@@ -18,19 +18,19 @@
       "forPerGame": 0.5833333333333334,
       "againstPerGame": 1.6666666666666667,
       "gamesPlayed": 12,
-      "adjustedFor": 0.9693180715742329,
-      "adjustedAgainst": 1.430845068407747
+      "adjustedFor": 0.9690430756867383,
+      "adjustedAgainst": 1.4336005474783424
     },
     "saudi-pro-league.al-hazem": {
       "teamId": "saudi-pro-league.al-hazem",
       "name": "Al-Hazem",
       "shortName": "Al-Hazem",
       "code": "ALH",
-      "forPerGame": 1.1666666666666667,
-      "againstPerGame": 1.6666666666666667,
-      "gamesPlayed": 12,
-      "adjustedFor": 1.2759369137929288,
-      "adjustedAgainst": 1.5213603939705778
+      "forPerGame": 1.0769230769230769,
+      "againstPerGame": 1.6153846153846154,
+      "gamesPlayed": 13,
+      "adjustedFor": 1.216792302625449,
+      "adjustedAgainst": 1.4724619220975552
     },
     "saudi-pro-league.al-shabab": {
       "teamId": "saudi-pro-league.al-shabab",
@@ -40,8 +40,8 @@
       "forPerGame": 1.75,
       "againstPerGame": 1.25,
       "gamesPlayed": 12,
-      "adjustedFor": 1.5242370416127402,
-      "adjustedAgainst": 1.2833557426289335
+      "adjustedFor": 1.5249894153955654,
+      "adjustedAgainst": 1.2814941728533615
     },
     "saudi-pro-league.al-qadsiah": {
       "teamId": "saudi-pro-league.al-qadsiah",
@@ -51,8 +51,8 @@
       "forPerGame": 2.6153846153846154,
       "againstPerGame": 0.9230769230769231,
       "gamesPlayed": 13,
-      "adjustedFor": 2.0247254782623325,
-      "adjustedAgainst": 1.1119024417494698
+      "adjustedFor": 2.0214427622249387,
+      "adjustedAgainst": 1.1080364631329598
     },
     "saudi-pro-league.diriyah": {
       "teamId": "saudi-pro-league.diriyah",
@@ -62,8 +62,8 @@
       "forPerGame": 0.9230769230769231,
       "againstPerGame": 1.1538461538461537,
       "gamesPlayed": 13,
-      "adjustedFor": 1.1052719329162775,
-      "adjustedAgainst": 1.2436964070968841
+      "adjustedFor": 1.1053534010983408,
+      "adjustedAgainst": 1.2458856165700996
     },
     "saudi-pro-league.al-ahli": {
       "teamId": "saudi-pro-league.al-ahli",
@@ -73,8 +73,8 @@
       "forPerGame": 2.5833333333333335,
       "againstPerGame": 1.6666666666666667,
       "gamesPlayed": 12,
-      "adjustedFor": 1.9802656573131472,
-      "adjustedAgainst": 1.4890573122258222
+      "adjustedFor": 1.9864526250000853,
+      "adjustedAgainst": 1.4911396970795796
     },
     "saudi-pro-league.neom": {
       "teamId": "saudi-pro-league.neom",
@@ -84,8 +84,8 @@
       "forPerGame": 1.3846153846153846,
       "againstPerGame": 0.8461538461538461,
       "gamesPlayed": 13,
-      "adjustedFor": 1.3598974022490413,
-      "adjustedAgainst": 1.0599862847001706
+      "adjustedFor": 1.360866293549187,
+      "adjustedAgainst": 1.060699083403859
     },
     "saudi-pro-league.al-fayha": {
       "teamId": "saudi-pro-league.al-fayha",
@@ -95,19 +95,19 @@
       "forPerGame": 1.2307692307692308,
       "againstPerGame": 1.6923076923076923,
       "gamesPlayed": 13,
-      "adjustedFor": 1.288295089389438,
-      "adjustedAgainst": 1.4826079066453344
+      "adjustedFor": 1.2884549941949193,
+      "adjustedAgainst": 1.4821208379823454
     },
     "saudi-pro-league.al-hilal": {
       "teamId": "saudi-pro-league.al-hilal",
       "name": "Al-Hilal",
       "shortName": "Al-Hilal",
       "code": "ALH",
-      "forPerGame": 2.909090909090909,
-      "againstPerGame": 0.8181818181818182,
-      "gamesPlayed": 11,
-      "adjustedFor": 2.108545277979523,
-      "adjustedAgainst": 1.0763119353145076
+      "forPerGame": 2.9166666666666665,
+      "againstPerGame": 0.8333333333333334,
+      "gamesPlayed": 12,
+      "adjustedFor": 2.151764258192468,
+      "adjustedAgainst": 1.0675597942601693
     },
     "saudi-pro-league.al-faisaly": {
       "teamId": "saudi-pro-league.al-faisaly",
@@ -117,19 +117,19 @@
       "forPerGame": 1.1538461538461537,
       "againstPerGame": 2,
       "gamesPlayed": 13,
-      "adjustedFor": 1.27983028426524,
-      "adjustedAgainst": 1.6423784558746104
+      "adjustedFor": 1.28148304574137,
+      "adjustedAgainst": 1.64431124930557
     },
     "saudi-pro-league.al-ettifaq": {
       "teamId": "saudi-pro-league.al-ettifaq",
       "name": "Al-Ettifaq",
       "shortName": "Al-Ettifaq",
       "code": "ALE",
-      "forPerGame": 1.5,
-      "againstPerGame": 1.4166666666666667,
-      "gamesPlayed": 12,
-      "adjustedFor": 1.4158897495949776,
-      "adjustedAgainst": 1.3996691530918206
+      "forPerGame": 1.4615384615384615,
+      "againstPerGame": 1.5384615384615385,
+      "gamesPlayed": 13,
+      "adjustedFor": 1.4088018568876968,
+      "adjustedAgainst": 1.4378674403708047
     },
     "saudi-pro-league.al-riyadh": {
       "teamId": "saudi-pro-league.al-riyadh",
@@ -139,8 +139,8 @@
       "forPerGame": 0.9166666666666666,
       "againstPerGame": 2.1666666666666665,
       "gamesPlayed": 12,
-      "adjustedFor": 1.121352576264608,
-      "adjustedAgainst": 1.7185446451068718
+      "adjustedFor": 1.1195612667567323,
+      "adjustedAgainst": 1.7199427180014535
     },
     "saudi-pro-league.al-taawoun": {
       "teamId": "saudi-pro-league.al-taawoun",
@@ -150,8 +150,8 @@
       "forPerGame": 0.5,
       "againstPerGame": 1.6666666666666667,
       "gamesPlayed": 12,
-      "adjustedFor": 0.9108912813806984,
-      "adjustedAgainst": 1.4679735434979162
+      "adjustedFor": 0.9103715717206915,
+      "adjustedAgainst": 1.469716482039439
     },
     "saudi-pro-league.al-khaleej": {
       "teamId": "saudi-pro-league.al-khaleej",
@@ -161,19 +161,19 @@
       "forPerGame": 1.1538461538461537,
       "againstPerGame": 1.6153846153846154,
       "gamesPlayed": 13,
-      "adjustedFor": 1.2467407092271807,
-      "adjustedAgainst": 1.475413525947706
+      "adjustedFor": 1.2475162208642867,
+      "adjustedAgainst": 1.4769290520017806
     },
     "saudi-pro-league.al-nassr": {
       "teamId": "saudi-pro-league.al-nassr",
       "name": "Al-Nassr",
       "shortName": "Al-Nassr",
       "code": "ALN",
-      "forPerGame": 2.4166666666666665,
-      "againstPerGame": 1.1666666666666667,
-      "gamesPlayed": 12,
-      "adjustedFor": 1.8565195150236438,
-      "adjustedAgainst": 1.3014396215904422
+      "forPerGame": 2.3076923076923075,
+      "againstPerGame": 1.0769230769230769,
+      "gamesPlayed": 13,
+      "adjustedFor": 1.8092715296067483,
+      "adjustedAgainst": 1.2415604044059996
     },
     "saudi-pro-league.al-fateh": {
       "teamId": "saudi-pro-league.al-fateh",
@@ -183,8 +183,8 @@
       "forPerGame": 0.8461538461538461,
       "againstPerGame": 1.9230769230769231,
       "gamesPlayed": 13,
-      "adjustedFor": 1.0971647924804866,
-      "adjustedAgainst": 1.6144052759670076
+      "adjustedFor": 1.097491948639831,
+      "adjustedAgainst": 1.6155747272874776
     },
     "saudi-pro-league.al-ittihad": {
       "teamId": "saudi-pro-league.al-ittihad",
@@ -194,8 +194,8 @@
       "forPerGame": 1.8333333333333333,
       "againstPerGame": 0.9166666666666666,
       "gamesPlayed": 12,
-      "adjustedFor": 1.6100452377449812,
-      "adjustedAgainst": 1.0996269802979566
+      "adjustedFor": 1.6121540891399573,
+      "adjustedAgainst": 1.0996892567838785
     },
     "saudi-pro-league.al-kholood": {
       "teamId": "saudi-pro-league.al-kholood",
@@ -205,81 +205,11 @@
       "forPerGame": 1.5833333333333333,
       "againstPerGame": 2.25,
       "gamesPlayed": 12,
-      "adjustedFor": 1.4691522220818949,
-      "adjustedAgainst": 1.7838229949032216
+      "adjustedFor": 1.4681661314496397,
+      "adjustedAgainst": 1.7853631635841747
     }
   },
   "games": [
-    {
-      "id": "saudi-pro-league-2026-10-29-al-khaleej-al-hazem-h7pyee",
-      "league": "saudi-pro-league",
-      "season": "saudi-pro-league-2026-27",
-      "week": 12,
-      "round": "Regular season · Matchday 12",
-      "phase": "Regular season",
-      "startTime": "2026-10-29T14:35:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "saudi-pro-league.al-khaleej",
-        "league": "saudi-pro-league",
-        "name": "Al-Khaleej",
-        "shortName": "Al-Khaleej",
-        "code": "ALK",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/265/?bg=transparent"
-      },
-      "away": {
-        "id": "saudi-pro-league.al-hazem",
-        "league": "saudi-pro-league",
-        "name": "Al-Hazem",
-        "shortName": "Al-Hazem",
-        "code": "ALH",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/257/?bg=transparent"
-      },
-      "venue": "EGO Stadium, Dammam",
-      "referee": "Ahmad Al Rumaikhani",
-      "neutralSite": false,
-      "result": {
-        "home": 4,
-        "away": 2,
-        "observedAt": "2026-11-27T19:49:57.890Z",
-        "source": "pitchlab-feed"
-      }
-    },
-    {
-      "id": "saudi-pro-league-2026-10-29-al-riyadh-al-qadsiah-kla6ek",
-      "league": "saudi-pro-league",
-      "season": "saudi-pro-league-2026-27",
-      "week": 12,
-      "round": "Regular season · Matchday 12",
-      "phase": "Regular season",
-      "startTime": "2026-10-29T18:00:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "saudi-pro-league.al-riyadh",
-        "league": "saudi-pro-league",
-        "name": "Al-Riyadh",
-        "shortName": "Al-Riyadh",
-        "code": "ALR",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/263/?bg=transparent"
-      },
-      "away": {
-        "id": "saudi-pro-league.al-qadsiah",
-        "league": "saudi-pro-league",
-        "name": "Al-Qadsiah",
-        "shortName": "Al-Qadsiah",
-        "code": "ALQ",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/272/?bg=transparent"
-      },
-      "venue": "Prince Turki bin Abdul Aziz Stadium, Riyadh",
-      "referee": "Faisal Suleiman Al-Balawi",
-      "neutralSite": false,
-      "result": {
-        "home": 0,
-        "away": 6,
-        "observedAt": "2026-11-27T19:49:57.890Z",
-        "source": "pitchlab-feed"
-      }
-    },
     {
       "id": "saudi-pro-league-2026-10-29-al-nassr-al-kholood-805xnr",
       "league": "saudi-pro-league",
@@ -311,7 +241,7 @@
       "result": {
         "home": 5,
         "away": 3,
-        "observedAt": "2026-11-27T19:49:57.890Z",
+        "observedAt": "2026-11-28T18:41:58.164Z",
         "source": "pitchlab-feed"
       }
     },
@@ -346,7 +276,7 @@
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-11-27T19:49:57.890Z",
+        "observedAt": "2026-11-28T18:41:58.164Z",
         "source": "pitchlab-feed"
       }
     },
@@ -381,7 +311,7 @@
       "result": {
         "home": 1,
         "away": 2,
-        "observedAt": "2026-11-27T19:49:57.890Z",
+        "observedAt": "2026-11-28T18:41:58.164Z",
         "source": "pitchlab-feed"
       }
     },
@@ -416,7 +346,7 @@
       "result": {
         "home": 6,
         "away": 1,
-        "observedAt": "2026-11-27T19:49:57.890Z",
+        "observedAt": "2026-11-28T18:41:58.164Z",
         "source": "pitchlab-feed"
       }
     },
@@ -451,7 +381,7 @@
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-11-27T19:49:57.890Z",
+        "observedAt": "2026-11-28T18:41:58.164Z",
         "source": "pitchlab-feed"
       }
     },
@@ -486,7 +416,7 @@
       "result": {
         "home": 4,
         "away": 1,
-        "observedAt": "2026-11-27T19:49:57.890Z",
+        "observedAt": "2026-11-28T18:41:58.164Z",
         "source": "pitchlab-feed"
       }
     },
@@ -521,7 +451,7 @@
       "result": {
         "home": 2,
         "away": 0,
-        "observedAt": "2026-11-27T19:49:57.890Z",
+        "observedAt": "2026-11-28T18:41:58.164Z",
         "source": "pitchlab-feed"
       }
     },
@@ -556,7 +486,7 @@
       "result": {
         "home": 3,
         "away": 1,
-        "observedAt": "2026-11-27T19:49:57.890Z",
+        "observedAt": "2026-11-28T18:41:58.164Z",
         "source": "pitchlab-feed"
       }
     },
@@ -591,7 +521,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-11-27T19:49:57.890Z",
+        "observedAt": "2026-11-28T18:41:58.164Z",
         "source": "pitchlab-feed"
       }
     },
@@ -626,7 +556,7 @@
       "result": {
         "home": 0,
         "away": 1,
-        "observedAt": "2026-11-27T19:49:57.890Z",
+        "observedAt": "2026-11-28T18:41:58.164Z",
         "source": "pitchlab-feed"
       }
     },
@@ -655,13 +585,13 @@
         "code": "DIR",
         "logoUrl": "https://sports.bzzoiro.com/img/team/3256/?bg=transparent"
       },
-      "venue": "Al Majma'ah Sport City, Al Majmaah",
+      "venue": "Alinma Stadium, Buraidah",
       "referee": "Faisal Suleiman Al-Balawi",
       "neutralSite": false,
       "result": {
         "home": 2,
         "away": 2,
-        "observedAt": "2026-11-27T19:49:57.890Z",
+        "observedAt": "2026-11-28T18:41:58.164Z",
         "source": "pitchlab-feed"
       }
     },
@@ -696,7 +626,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-11-27T19:49:57.890Z",
+        "observedAt": "2026-11-28T18:41:58.164Z",
         "source": "pitchlab-feed"
       }
     },
@@ -731,7 +661,7 @@
       "result": {
         "home": 2,
         "away": 0,
-        "observedAt": "2026-11-27T19:49:57.890Z",
+        "observedAt": "2026-11-28T18:41:58.164Z",
         "source": "pitchlab-feed"
       }
     },
@@ -766,7 +696,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-11-27T19:49:57.890Z",
+        "observedAt": "2026-11-28T18:41:58.164Z",
         "source": "pitchlab-feed"
       }
     },
@@ -778,7 +708,7 @@
       "round": "Regular season · Matchday 13",
       "phase": "Regular season",
       "startTime": "2026-11-28T12:15:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "saudi-pro-league.al-hazem",
         "league": "saudi-pro-league",
@@ -796,7 +726,14 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/267/?bg=transparent"
       },
       "venue": "Alinma Stadium, Buraidah",
-      "neutralSite": false
+      "referee": "Abdullah Al-Owaidan",
+      "neutralSite": false,
+      "result": {
+        "home": 0,
+        "away": 1,
+        "observedAt": "2026-11-28T18:41:58.164Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "saudi-pro-league-2026-11-28-al-ettifaq-al-hilal-uep6v5",
@@ -806,7 +743,7 @@
       "round": "Regular season · Matchday 13",
       "phase": "Regular season",
       "startTime": "2026-11-28T14:20:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "saudi-pro-league.al-ettifaq",
         "league": "saudi-pro-league",
@@ -824,7 +761,14 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/262/?bg=transparent"
       },
       "venue": "Al-Ettifaq Club Stadium, Dammam",
-      "neutralSite": false
+      "referee": "Luís Godinho",
+      "neutralSite": false,
+      "result": {
+        "home": 1,
+        "away": 3,
+        "observedAt": "2026-11-28T18:41:58.164Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "saudi-pro-league-2026-11-28-al-ahli-al-taawoun-nliidj",
@@ -852,6 +796,7 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/266/?bg=transparent"
       },
       "venue": "Alinma Stadium, Jeddah",
+      "referee": "Khaled Al Teris",
       "neutralSite": false
     },
     {
@@ -1665,910 +1610,65 @@
       },
       "venue": "Prince Turki bin Abdul Aziz Stadium, Riyadh",
       "neutralSite": false
+    },
+    {
+      "id": "saudi-pro-league-2026-12-21-al-ittihad-al-shabab-eqsroc",
+      "league": "saudi-pro-league",
+      "season": "saudi-pro-league-2026-27",
+      "week": 9,
+      "round": "Regular season · Matchday 9",
+      "phase": "Regular season",
+      "startTime": "2026-12-21T17:30:00.000Z",
+      "status": "scheduled",
+      "home": {
+        "id": "saudi-pro-league.al-ittihad",
+        "league": "saudi-pro-league",
+        "name": "Al-Ittihad",
+        "shortName": "Al-Ittihad",
+        "code": "ALI",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/271/?bg=transparent"
+      },
+      "away": {
+        "id": "saudi-pro-league.al-shabab",
+        "league": "saudi-pro-league",
+        "name": "Al-Shabab",
+        "shortName": "Al-Shabab",
+        "code": "ALS",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/264/?bg=transparent"
+      },
+      "venue": "Alinma Stadium, Jeddah",
+      "neutralSite": false
+    },
+    {
+      "id": "saudi-pro-league-2026-12-31-al-ettifaq-al-fayha-chkibh",
+      "league": "saudi-pro-league",
+      "season": "saudi-pro-league-2026-27",
+      "week": 17,
+      "round": "Regular season · Matchday 17",
+      "phase": "Regular season",
+      "startTime": "2026-12-31T13:10:00.000Z",
+      "status": "scheduled",
+      "home": {
+        "id": "saudi-pro-league.al-ettifaq",
+        "league": "saudi-pro-league",
+        "name": "Al-Ettifaq",
+        "shortName": "Al-Ettifaq",
+        "code": "ALE",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/260/?bg=transparent"
+      },
+      "away": {
+        "id": "saudi-pro-league.al-fayha",
+        "league": "saudi-pro-league",
+        "name": "Al-Fayha",
+        "shortName": "Al-Fayha",
+        "code": "ALF",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/269/?bg=transparent"
+      },
+      "venue": "EGO Stadium, Dammam",
+      "neutralSite": false
     }
   ],
   "analyses": {
-    "saudi-pro-league-2026-10-29-al-khaleej-al-hazem-h7pyee": {
-      "game": "saudi-pro-league-2026-10-29-al-khaleej-al-hazem-h7pyee",
-      "model": {
-        "id": "pitchlab-statistical-saudi-pro-league",
-        "version": "2.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 1.4418556336345512,
-        "away": 1.3187925938386607,
-        "total": 2.7606482274732116,
-        "margin": 0.1230630397958905
-      },
-      "x12": [
-        0.3768465261406405,
-        0.30243654386082003,
-        0.3207169299985392
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Al-Khaleej gana",
-          "p": 0.3768465261406405,
-          "fairOdds": 2.6536001545276187
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.30243654386082003,
-          "fairOdds": 3.3064787318168656
-        },
-        {
-          "market": "h2h",
-          "selection": "Al-Hazem gana",
-          "p": 0.3207169299985392,
-          "fairOdds": 3.1180143811072116
-        },
-        {
-          "market": "double_chance",
-          "selection": "Al-Khaleej o empate",
-          "p": 0.6792830700014605,
-          "fairOdds": 1.4721403258259476
-        },
-        {
-          "market": "double_chance",
-          "selection": "Al-Hazem o empate",
-          "p": 0.6231534738593592,
-          "fairOdds": 1.6047411142663262
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.6975634561391797,
-          "fairOdds": 1.4335613358169919
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.7861904188586873,
-          "fairOdds": 1.2719564828221896
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.5211132592124192,
-          "fairOdds": 1.918968635554088
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.47888674078758076,
-          "fairOdds": 2.0881764200766813
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.2993202251258096,
-          "fairOdds": 3.340903540947433
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.7006797748741904,
-          "fairOdds": 1.4271854788152742
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.5833584865294986,
-          "fairOdds": 1.7142117978760787
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.4166415134705014,
-          "fairOdds": 2.400144891156654
-        },
-        {
-          "market": "team_totals",
-          "selection": "Al-Khaleej más de 1.5",
-          "line": 1.5,
-          "p": 0.42252896937148765,
-          "fairOdds": 2.3667016287368443
-        },
-        {
-          "market": "team_totals",
-          "selection": "Al-Khaleej menos de 1.5",
-          "line": 1.5,
-          "p": 0.5774710306285123,
-          "fairOdds": 1.731688599013551
-        },
-        {
-          "market": "team_totals",
-          "selection": "Al-Hazem más de 1.5",
-          "line": 1.5,
-          "p": 0.3798201854486253,
-          "fairOdds": 2.632824790022279
-        },
-        {
-          "market": "team_totals",
-          "selection": "Al-Hazem menos de 1.5",
-          "line": 1.5,
-          "p": 0.6201798145513747,
-          "fairOdds": 1.6124355816439775
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–1",
-          "p": 0.14432629554266954,
-          "fairOdds": 6.928744316757951
-        },
-        {
-          "market": "correct_score",
-          "selection": "0–0",
-          "p": 0.08730517057801986,
-          "fairOdds": 11.454075324282824
-        },
-        {
-          "market": "correct_score",
-          "selection": "2–1",
-          "p": 0.08670736762908471,
-          "fairOdds": 11.533045314877771
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Al-Khaleej gana",
-              "p": 0.3768465261406405,
-              "fairOdds": 2.6536001545276187
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.30243654386082003,
-              "fairOdds": 3.3064787318168656
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Al-Hazem gana",
-              "p": 0.3207169299985392,
-              "fairOdds": 3.1180143811072116
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Al-Khaleej o empate",
-              "p": 0.6792830700014605,
-              "fairOdds": 1.4721403258259476
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Al-Hazem o empate",
-              "p": 0.6231534738593592,
-              "fairOdds": 1.6047411142663262
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.6975634561391797,
-              "fairOdds": 1.4335613358169919
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.7861904188586873,
-              "fairOdds": 1.2719564828221896
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.5211132592124192,
-              "fairOdds": 1.918968635554088
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.47888674078758076,
-              "fairOdds": 2.0881764200766813
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.2993202251258096,
-              "fairOdds": 3.340903540947433
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.7006797748741904,
-              "fairOdds": 1.4271854788152742
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.5833584865294986,
-              "fairOdds": 1.7142117978760787
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.4166415134705014,
-              "fairOdds": 2.400144891156654
-            }
-          ]
-        },
-        {
-          "group": "Goles por equipo (1.5)",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "Al-Khaleej más de 1.5",
-              "line": 1.5,
-              "p": 0.42252896937148765,
-              "fairOdds": 2.3667016287368443
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "Al-Khaleej menos de 1.5",
-              "line": 1.5,
-              "p": 0.5774710306285123,
-              "fairOdds": 1.731688599013551
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "Al-Hazem más de 1.5",
-              "line": 1.5,
-              "p": 0.3798201854486253,
-              "fairOdds": 2.632824790022279
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "Al-Hazem menos de 1.5",
-              "line": 1.5,
-              "p": 0.6201798145513747,
-              "fairOdds": 1.6124355816439775
-            }
-          ]
-        },
-        {
-          "group": "Marcador exacto (más probables)",
-          "rows": [
-            {
-              "market": "correct_score",
-              "selection": "1-1",
-              "label": "1–1",
-              "p": 0.14432629554266954,
-              "fairOdds": 6.928744316757951
-            },
-            {
-              "market": "correct_score",
-              "selection": "0-0",
-              "label": "0–0",
-              "p": 0.08730517057801986,
-              "fairOdds": 11.454075324282824
-            },
-            {
-              "market": "correct_score",
-              "selection": "2-1",
-              "label": "2–1",
-              "p": 0.08670736762908471,
-              "fairOdds": 11.533045314877771
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 1,
-        "away": 1,
-        "p": 0.14432629554266954
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "1.40 goles/partido",
-          "detail": "11 % menos que la media · 12 partidos"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.58 concedidos/partido",
-          "detail": "15 % más que la media · 12 partidos"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "1.32 goles/partido",
-          "detail": "10 % menos que la media · ajustado por rival"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "1.47 concedidos/partido",
-          "detail": "6 % más que la media · ajustado por rival"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "×1.03",
-          "detail": "estimada de 104 partidos"
-        },
-        {
-          "key": "uncertainty",
-          "label": "Intervalo 90%",
-          "value": "goles 2.0–4.0",
-          "detail": "local 18%–63% · 104 partidos"
-        },
-        {
-          "key": "home_position",
-          "label": "Posición local",
-          "value": "9.º · 15 pts",
-          "detail": "de 18 equipos"
-        },
-        {
-          "key": "away_position",
-          "label": "Posición visitante",
-          "value": "14.º · 10 pts",
-          "detail": "de 18 equipos"
-        },
-        {
-          "key": "home_form",
-          "label": "Forma local",
-          "value": "E-E-G-G-P · 8 pts",
-          "detail": "8 goles a favor · 8 en contra"
-        },
-        {
-          "key": "away_form",
-          "label": "Forma visitante",
-          "value": "P-E-P-P-E · 2 pts",
-          "detail": "6 goles a favor · 10 en contra"
-        }
-      ],
-      "steps": [
-        "Sincronizando Saudi Pro League · corte 29 oct 2026, 07:35",
-        "Fuerza ajustada por rival · ALK 0.89 / 1.06 · ALH 0.90 / 1.15",
-        "Ponderando 92.7 partidos por antigüedad y calidad del rival",
-        "Proyección de goles 1.44 – 1.32 · total 2.76",
-        "Simulando 121 marcadores con incertidumbre del ajuste",
-        "20 mercados listos · marcador proyectado 2–1"
-      ],
-      "inputsAsOf": "2026-10-29T13:35:00.000Z",
-      "publishedAt": "2026-10-29T13:35:00.000Z",
-      "source": "pitchlab-football-v2",
-      "projectedScore": {
-        "home": 2,
-        "away": 1,
-        "p": 0.08670736762908471
-      },
-      "insights": {
-        "why": [
-          "Al-Khaleej gana en 38% de los escenarios; el empate, en 30%.",
-          "Al-Hazem concede 15 % más que la media.",
-          "Al-Khaleej anota 11 % menos que la media."
-        ],
-        "restDays": {
-          "home": 6,
-          "away": 7
-        }
-      },
-      "matchContext": {
-        "referee": "Ahmad Al Rumaikhani",
-        "refereeStats": {
-          "country": "Saudi Arabia",
-          "matches": 20,
-          "avgYellow": 3,
-          "avgRed": 0.3,
-          "avgFouls": 24.5,
-          "avgGoals": 2.7
-        },
-        "weather": {
-          "description": "cloudy",
-          "temperatureC": 28,
-          "windSpeedKmh": 56
-        },
-        "travelDistanceKm": 657,
-        "halfTimeScore": {
-          "home": 1,
-          "away": 2
-        },
-        "stageName": "Regular season",
-        "venueCity": "Dammam",
-        "venueCountry": "Saudi Arabia",
-        "venueCapacity": 15000
-      }
-    },
-    "saudi-pro-league-2026-10-29-al-riyadh-al-qadsiah-kla6ek": {
-      "game": "saudi-pro-league-2026-10-29-al-riyadh-al-qadsiah-kla6ek",
-      "model": {
-        "id": "pitchlab-statistical-saudi-pro-league",
-        "version": "2.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 0.8818963382492037,
-        "away": 3.100412064768463,
-        "total": 3.9823084030176665,
-        "margin": -2.2185157265192594
-      },
-      "x12": [
-        0.0632470647198405,
-        0.13750947823724494,
-        0.7992434570429146
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Al-Riyadh gana",
-          "p": 0.0632470647198405,
-          "fairOdds": 15.811010430754452
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.13750947823724494,
-          "fairOdds": 7.272225979031796
-        },
-        {
-          "market": "h2h",
-          "selection": "Al-Qadsiah gana",
-          "p": 0.7992434570429146,
-          "fairOdds": 1.2511832173138528
-        },
-        {
-          "market": "double_chance",
-          "selection": "Al-Riyadh o empate",
-          "p": 0.20075654295708545,
-          "fairOdds": 4.981157701115446
-        },
-        {
-          "market": "double_chance",
-          "selection": "Al-Qadsiah o empate",
-          "p": 0.9367529352801595,
-          "fairOdds": 1.0675173381772483
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.8624905217627551,
-          "fairOdds": 1.1594330311667698
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.9172799421951734,
-          "fairOdds": 1.0901797303087937
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.7592005228867501,
-          "fairOdds": 1.3171750675271465
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.2407994771132499,
-          "fairOdds": 4.152832937962287
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.5628981347929717,
-          "fairOdds": 1.7765203652127752
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.4371018652070283,
-          "fairOdds": 2.287796231494829
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.5698032564043548,
-          "fairOdds": 1.7549917252321925
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.4301967435956452,
-          "fairOdds": 2.324517827917196
-        },
-        {
-          "market": "team_totals",
-          "selection": "Al-Riyadh más de 1.5",
-          "line": 1.5,
-          "p": 0.22090039327596744,
-          "fairOdds": 4.526927205379465
-        },
-        {
-          "market": "team_totals",
-          "selection": "Al-Riyadh menos de 1.5",
-          "line": 1.5,
-          "p": 0.7790996067240326,
-          "fairOdds": 1.2835329287416946
-        },
-        {
-          "market": "team_totals",
-          "selection": "Al-Qadsiah más de 1.5",
-          "line": 1.5,
-          "p": 0.8152849092626643,
-          "fairOdds": 1.2265650800581973
-        },
-        {
-          "market": "team_totals",
-          "selection": "Al-Qadsiah menos de 1.5",
-          "line": 1.5,
-          "p": 0.18471509073733572,
-          "fairOdds": 5.413742840437422
-        },
-        {
-          "market": "correct_score",
-          "selection": "0–3",
-          "p": 0.09263586626258587,
-          "fairOdds": 10.794954916979968
-        },
-        {
-          "market": "correct_score",
-          "selection": "0–2",
-          "p": 0.08963569776603601,
-          "fairOdds": 11.156269487745444
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–3",
-          "p": 0.08169523124751743,
-          "fairOdds": 12.240616554107474
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Al-Riyadh gana",
-              "p": 0.0632470647198405,
-              "fairOdds": 15.811010430754452
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.13750947823724494,
-              "fairOdds": 7.272225979031796
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Al-Qadsiah gana",
-              "p": 0.7992434570429146,
-              "fairOdds": 1.2511832173138528
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Al-Riyadh o empate",
-              "p": 0.20075654295708545,
-              "fairOdds": 4.981157701115446
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Al-Qadsiah o empate",
-              "p": 0.9367529352801595,
-              "fairOdds": 1.0675173381772483
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.8624905217627551,
-              "fairOdds": 1.1594330311667698
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.9172799421951734,
-              "fairOdds": 1.0901797303087937
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.7592005228867501,
-              "fairOdds": 1.3171750675271465
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.2407994771132499,
-              "fairOdds": 4.152832937962287
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.5628981347929717,
-              "fairOdds": 1.7765203652127752
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.4371018652070283,
-              "fairOdds": 2.287796231494829
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.5698032564043548,
-              "fairOdds": 1.7549917252321925
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.4301967435956452,
-              "fairOdds": 2.324517827917196
-            }
-          ]
-        },
-        {
-          "group": "Goles por equipo (1.5)",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "Al-Riyadh más de 1.5",
-              "line": 1.5,
-              "p": 0.22090039327596744,
-              "fairOdds": 4.526927205379465
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "Al-Riyadh menos de 1.5",
-              "line": 1.5,
-              "p": 0.7790996067240326,
-              "fairOdds": 1.2835329287416946
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "Al-Qadsiah más de 1.5",
-              "line": 1.5,
-              "p": 0.8152849092626643,
-              "fairOdds": 1.2265650800581973
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "Al-Qadsiah menos de 1.5",
-              "line": 1.5,
-              "p": 0.18471509073733572,
-              "fairOdds": 5.413742840437422
-            }
-          ]
-        },
-        {
-          "group": "Marcador exacto (más probables)",
-          "rows": [
-            {
-              "market": "correct_score",
-              "selection": "0-3",
-              "label": "0–3",
-              "p": 0.09263586626258587,
-              "fairOdds": 10.794954916979968
-            },
-            {
-              "market": "correct_score",
-              "selection": "0-2",
-              "label": "0–2",
-              "p": 0.08963569776603601,
-              "fairOdds": 11.156269487745444
-            },
-            {
-              "market": "correct_score",
-              "selection": "1-3",
-              "label": "1–3",
-              "p": 0.08169523124751743,
-              "fairOdds": 12.240616554107474
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 0,
-        "away": 3,
-        "p": 0.09263586626258587
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "0.86 goles/partido",
-          "detail": "20 % menos que la media · 11 partidos"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.07 concedidos/partido",
-          "detail": "22 % menos que la media · 12 partidos"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "3.10 goles/partido",
-          "detail": "67 % más que la media · ajustado por rival"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "1.86 concedidos/partido",
-          "detail": "35 % más que la media · ajustado por rival"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "×1.03",
-          "detail": "estimada de 104 partidos"
-        },
-        {
-          "key": "uncertainty",
-          "label": "Intervalo 90%",
-          "value": "goles 2.8–5.9",
-          "detail": "local 2%–22% · 104 partidos"
-        },
-        {
-          "key": "home_position",
-          "label": "Posición local",
-          "value": "12.º · 12 pts",
-          "detail": "de 18 equipos"
-        },
-        {
-          "key": "away_position",
-          "label": "Posición visitante",
-          "value": "2.º · 28 pts",
-          "detail": "de 18 equipos"
-        },
-        {
-          "key": "home_form",
-          "label": "Forma local",
-          "value": "E-G-E-P-G · 8 pts",
-          "detail": "5 goles a favor · 3 en contra"
-        },
-        {
-          "key": "away_form",
-          "label": "Forma visitante",
-          "value": "E-G-G-G-P · 10 pts",
-          "detail": "13 goles a favor · 7 en contra"
-        }
-      ],
-      "steps": [
-        "Sincronizando Saudi Pro League · corte 29 oct 2026, 11:00",
-        "Fuerza ajustada por rival · ALR 0.80 / 1.35 · ALQ 1.67 / 0.78",
-        "Ponderando 92.7 partidos por antigüedad y calidad del rival",
-        "Proyección de goles 0.88 – 3.10 · total 3.98",
-        "Simulando 121 marcadores con incertidumbre del ajuste",
-        "20 mercados listos · marcador proyectado 0–3"
-      ],
-      "inputsAsOf": "2026-10-29T17:00:00.000Z",
-      "publishedAt": "2026-10-29T17:00:00.000Z",
-      "source": "pitchlab-football-v2",
-      "projectedScore": {
-        "home": 0,
-        "away": 3,
-        "p": 0.09263586626258587
-      },
-      "insights": {
-        "why": [
-          "Se esperan 4.0 goles: 0.9 de Al-Riyadh y 3.1 de Al-Qadsiah.",
-          "Al-Qadsiah anota 67 % más que la media.",
-          "Al-Riyadh concede 35 % más que la media."
-        ],
-        "restDays": {
-          "home": 5,
-          "away": 6
-        }
-      },
-      "matchContext": {
-        "referee": "Faisal Suleiman Al-Balawi",
-        "refereeStats": {
-          "country": "Saudi Arabia",
-          "matches": 39,
-          "avgYellow": 4.41,
-          "avgRed": 0.26,
-          "avgFouls": 22.4,
-          "avgGoals": 2.69
-        },
-        "weather": {
-          "description": "cloudy",
-          "temperatureC": 23,
-          "windSpeedKmh": 29
-        },
-        "halfTimeScore": {
-          "home": 0,
-          "away": 2
-        },
-        "stageName": "Regular season",
-        "venueCity": "Riyadh",
-        "venueCountry": "Saudi Arabia",
-        "venueCapacity": 15000
-      }
-    },
     "saudi-pro-league-2026-10-29-al-nassr-al-kholood-805xnr": {
       "game": "saudi-pro-league-2026-10-29-al-nassr-al-kholood-805xnr",
       "model": {
@@ -6190,11 +5290,11 @@
         "referee": "Facundo Raul Tello Figueroa",
         "refereeStats": {
           "country": "Argentina",
-          "matches": 88,
-          "avgYellow": 5.1,
+          "matches": 90,
+          "avgYellow": 5.11,
           "avgRed": 0.2,
           "avgFouls": 25.9,
-          "avgGoals": 2.11
+          "avgGoals": 2.09
         },
         "weather": {
           "description": "cloudy",
@@ -7164,11 +6264,11 @@
         "referee": "Abdullah Al-Harbi",
         "refereeStats": {
           "country": "Saudi Arabia",
-          "matches": 17,
-          "avgYellow": 4.12,
-          "avgRed": 0.18,
+          "matches": 18,
+          "avgYellow": 4.17,
+          "avgRed": 0.17,
           "avgFouls": 25,
-          "avgGoals": 2.65
+          "avgGoals": 2.83
         },
         "weather": {
           "description": "cloudy",
@@ -7652,11 +6752,11 @@
         "referee": "Faisal Suleiman Al-Balawi",
         "refereeStats": {
           "country": "Saudi Arabia",
-          "matches": 39,
-          "avgYellow": 4.41,
-          "avgRed": 0.26,
+          "matches": 40,
+          "avgYellow": 4.5,
+          "avgRed": 0.25,
           "avgFouls": 22.4,
-          "avgGoals": 2.69
+          "avgGoals": 2.65
         },
         "weather": {
           "description": "cloudy",
@@ -7668,9 +6768,9 @@
           "away": 2
         },
         "stageName": "Regular season",
-        "venueCity": "Al Majmaah",
+        "venueCity": "Buraidah",
         "venueCountry": "Saudi Arabia",
-        "venueCapacity": 7000
+        "venueCapacity": 64040
       }
     },
     "saudi-pro-league-2026-11-27-al-kholood-al-khaleej-mdv5xa": {
@@ -9602,12 +8702,25 @@
       },
       "picksAt": "2026-11-19T16:05:39.021Z",
       "matchContext": {
+        "referee": "Abdullah Al-Owaidan",
+        "refereeStats": {
+          "country": "Saudi Arabia",
+          "matches": 21,
+          "avgYellow": 3.57,
+          "avgRed": 0.14,
+          "avgFouls": 24.3,
+          "avgGoals": 2.86
+        },
         "weather": {
-          "description": "unknown",
+          "description": "clear",
           "temperatureC": 26,
           "windSpeedKmh": 64
         },
         "travelDistanceKm": 339,
+        "halfTimeScore": {
+          "home": 0,
+          "away": 1
+        },
         "stageName": "Regular season",
         "venueCity": "Buraidah",
         "venueCountry": "Saudi Arabia",
@@ -10076,12 +9189,25 @@
       },
       "picksAt": "2026-11-19T16:05:39.021Z",
       "matchContext": {
+        "referee": "Luís Godinho",
+        "refereeStats": {
+          "country": "Portugal",
+          "matches": 86,
+          "avgYellow": 4.71,
+          "avgRed": 0.09,
+          "avgFouls": 27.2,
+          "avgGoals": 2.7
+        },
         "weather": {
-          "description": "unknown",
+          "description": "clear",
           "temperatureC": 26,
           "windSpeedKmh": 73
         },
         "travelDistanceKm": 376,
+        "halfTimeScore": {
+          "home": 1,
+          "away": 1
+        },
         "stageName": "Regular season",
         "venueCity": "Dammam",
         "venueCountry": "Saudi Arabia",
@@ -10550,12 +9676,25 @@
       },
       "picksAt": "2026-11-19T16:05:39.021Z",
       "matchContext": {
+        "referee": "Khaled Al Teris",
+        "refereeStats": {
+          "country": "Saudi Arabia",
+          "matches": 47,
+          "avgYellow": 4.09,
+          "avgRed": 0.09,
+          "avgFouls": 25.8,
+          "avgGoals": 3.06
+        },
         "weather": {
           "description": "unknown",
           "temperatureC": 28,
           "windSpeedKmh": 40
         },
         "travelDistanceKm": 708,
+        "halfTimeScore": {
+          "home": 1,
+          "away": 1
+        },
         "stageName": "Regular season",
         "venueCity": "Jeddah",
         "venueCountry": "Saudi Arabia",
@@ -19483,6 +18622,11 @@
       },
       "picksAt": "2026-11-19T16:05:39.021Z",
       "matchContext": {
+        "weather": {
+          "description": "cloudy",
+          "temperatureC": 21,
+          "windSpeedKmh": 35
+        },
         "stageName": "Regular season",
         "venueCity": "Riyadh",
         "venueCountry": "Saudi Arabia",
@@ -24148,9 +23292,961 @@
         "venueCountry": "Saudi Arabia",
         "venueCapacity": 15000
       }
+    },
+    "saudi-pro-league-2026-12-21-al-ittihad-al-shabab-eqsroc": {
+      "game": "saudi-pro-league-2026-12-21-al-ittihad-al-shabab-eqsroc",
+      "model": {
+        "id": "pitchlab-statistical-saudi-pro-league",
+        "version": "2.0.0",
+        "status": "candidate",
+        "label": "Modelo PitchLab · en validación"
+      },
+      "projection": {
+        "home": 1.6054189514742474,
+        "away": 1.2161787905404478,
+        "total": 2.821597742014695,
+        "margin": 0.38924016093379965
+      },
+      "x12": [
+        0.4503121912843392,
+        0.27423661444915065,
+        0.2754511942665103
+      ],
+      "probabilities": [
+        {
+          "market": "h2h",
+          "selection": "Al-Ittihad gana",
+          "p": 0.4503121912843392,
+          "fairOdds": 2.220681605683141
+        },
+        {
+          "market": "h2h",
+          "selection": "Empate",
+          "p": 0.27423661444915065,
+          "fairOdds": 3.6464860901548994
+        },
+        {
+          "market": "h2h",
+          "selection": "Al-Shabab gana",
+          "p": 0.2754511942665103,
+          "fairOdds": 3.630407203943574
+        },
+        {
+          "market": "double_chance",
+          "selection": "Al-Ittihad o empate",
+          "p": 0.7245488057334899,
+          "fairOdds": 1.380169275122412
+        },
+        {
+          "market": "double_chance",
+          "selection": "Al-Shabab o empate",
+          "p": 0.5496878087156609,
+          "fairOdds": 1.8192144416236704
+        },
+        {
+          "market": "double_chance",
+          "selection": "Sin empate",
+          "p": 0.7257633855508495,
+          "fairOdds": 1.3778595337115371
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.786516690419303,
+          "fairOdds": 1.271428835752851
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 2.5 goles",
+          "line": 2.5,
+          "p": 0.5356782100503639,
+          "fairOdds": 1.8667923787790082
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 2.5 goles",
+          "line": 2.5,
+          "p": 0.46432178994963613,
+          "fairOdds": 2.1536788099228934
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 3.5 goles",
+          "line": 3.5,
+          "p": 0.3128705036324462,
+          "fairOdds": 3.1962105356367485
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 3.5 goles",
+          "line": 3.5,
+          "p": 0.6871294963675538,
+          "fairOdds": 1.4553297526687574
+        },
+        {
+          "market": "btts",
+          "selection": "Sí",
+          "p": 0.5762879708987843,
+          "fairOdds": 1.735243576992229
+        },
+        {
+          "market": "btts",
+          "selection": "No",
+          "p": 0.42371202910121575,
+          "fairOdds": 2.3600934864209893
+        },
+        {
+          "market": "team_totals",
+          "selection": "Al-Ittihad más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.47681722655972414,
+          "fairOdds": 2.0972396639590456
+        },
+        {
+          "market": "team_totals",
+          "selection": "Al-Ittihad menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.5231827734402759,
+          "fairOdds": 1.9113779175570569
+        },
+        {
+          "market": "team_totals",
+          "selection": "Al-Shabab más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.34321218441553203,
+          "fairOdds": 2.913649472273063
+        },
+        {
+          "market": "team_totals",
+          "selection": "Al-Shabab menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.656787815584468,
+          "fairOdds": 1.5225617410550034
+        },
+        {
+          "market": "correct_score",
+          "selection": "1–1",
+          "p": 0.1301367613385654,
+          "fairOdds": 7.684223809738032
+        },
+        {
+          "market": "correct_score",
+          "selection": "2–1",
+          "p": 0.09326965309661338,
+          "fairOdds": 10.72160093663209
+        },
+        {
+          "market": "correct_score",
+          "selection": "1–0",
+          "p": 0.08159662366984617,
+          "fairOdds": 12.255409047881322
+        }
+      ],
+      "marketGroups": [
+        {
+          "group": "Resultado",
+          "rows": [
+            {
+              "market": "h2h",
+              "selection": "home",
+              "label": "Al-Ittihad gana",
+              "p": 0.4503121912843392,
+              "fairOdds": 2.220681605683141
+            },
+            {
+              "market": "h2h",
+              "selection": "draw",
+              "label": "Empate",
+              "p": 0.27423661444915065,
+              "fairOdds": 3.6464860901548994
+            },
+            {
+              "market": "h2h",
+              "selection": "away",
+              "label": "Al-Shabab gana",
+              "p": 0.2754511942665103,
+              "fairOdds": 3.630407203943574
+            }
+          ]
+        },
+        {
+          "group": "Doble oportunidad",
+          "rows": [
+            {
+              "market": "double_chance",
+              "selection": "1x",
+              "label": "Al-Ittihad o empate",
+              "p": 0.7245488057334899,
+              "fairOdds": 1.380169275122412
+            },
+            {
+              "market": "double_chance",
+              "selection": "x2",
+              "label": "Al-Shabab o empate",
+              "p": 0.5496878087156609,
+              "fairOdds": 1.8192144416236704
+            },
+            {
+              "market": "double_chance",
+              "selection": "12",
+              "label": "Sin empate",
+              "p": 0.7257633855508495,
+              "fairOdds": 1.3778595337115371
+            }
+          ]
+        },
+        {
+          "group": "Goles totales",
+          "rows": [
+            {
+              "market": "totals",
+              "selection": "over_1.5",
+              "label": "Más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.786516690419303,
+              "fairOdds": 1.271428835752851
+            },
+            {
+              "market": "totals",
+              "selection": "over_2.5",
+              "label": "Más de 2.5 goles",
+              "line": 2.5,
+              "p": 0.5356782100503639,
+              "fairOdds": 1.8667923787790082
+            },
+            {
+              "market": "totals",
+              "selection": "under_2.5",
+              "label": "Menos de 2.5 goles",
+              "line": 2.5,
+              "p": 0.46432178994963613,
+              "fairOdds": 2.1536788099228934
+            },
+            {
+              "market": "totals",
+              "selection": "over_3.5",
+              "label": "Más de 3.5 goles",
+              "line": 3.5,
+              "p": 0.3128705036324462,
+              "fairOdds": 3.1962105356367485
+            },
+            {
+              "market": "totals",
+              "selection": "under_3.5",
+              "label": "Menos de 3.5 goles",
+              "line": 3.5,
+              "p": 0.6871294963675538,
+              "fairOdds": 1.4553297526687574
+            }
+          ]
+        },
+        {
+          "group": "Ambos anotan",
+          "rows": [
+            {
+              "market": "btts",
+              "selection": "yes",
+              "label": "Sí",
+              "p": 0.5762879708987843,
+              "fairOdds": 1.735243576992229
+            },
+            {
+              "market": "btts",
+              "selection": "no",
+              "label": "No",
+              "p": 0.42371202910121575,
+              "fairOdds": 2.3600934864209893
+            }
+          ]
+        },
+        {
+          "group": "Goles por equipo (1.5)",
+          "rows": [
+            {
+              "market": "team_totals",
+              "selection": "home_over",
+              "label": "Al-Ittihad más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.47681722655972414,
+              "fairOdds": 2.0972396639590456
+            },
+            {
+              "market": "team_totals",
+              "selection": "home_under",
+              "label": "Al-Ittihad menos de 1.5 goles",
+              "line": 1.5,
+              "p": 0.5231827734402759,
+              "fairOdds": 1.9113779175570569
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_over",
+              "label": "Al-Shabab más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.34321218441553203,
+              "fairOdds": 2.913649472273063
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_under",
+              "label": "Al-Shabab menos de 1.5 goles",
+              "line": 1.5,
+              "p": 0.656787815584468,
+              "fairOdds": 1.5225617410550034
+            }
+          ]
+        },
+        {
+          "group": "Marcador exacto (más probables)",
+          "rows": [
+            {
+              "market": "correct_score",
+              "selection": "1-1",
+              "label": "1–1",
+              "p": 0.1301367613385654,
+              "fairOdds": 7.684223809738032
+            },
+            {
+              "market": "correct_score",
+              "selection": "2-1",
+              "label": "2–1",
+              "p": 0.09326965309661338,
+              "fairOdds": 10.72160093663209
+            },
+            {
+              "market": "correct_score",
+              "selection": "1-0",
+              "label": "1–0",
+              "p": 0.08159662366984617,
+              "fairOdds": 12.255409047881322
+            }
+          ]
+        }
+      ],
+      "mostLikelyScore": {
+        "home": 1,
+        "away": 1,
+        "p": 0.1301367613385654
+      },
+      "factors": [
+        {
+          "key": "home_attack",
+          "label": "Ataque local",
+          "value": "1.50 goles/partido",
+          "detail": "17 % más que la media · 12 partidos"
+        },
+        {
+          "key": "away_defense",
+          "label": "Defensa visitante",
+          "value": "1.28 concedidos/partido",
+          "detail": "7 % menos que la media · 12 partidos"
+        },
+        {
+          "key": "away_attack",
+          "label": "Ataque visitante",
+          "value": "1.22 goles/partido",
+          "detail": "11 % más que la media · ajustado por rival"
+        },
+        {
+          "key": "home_defense",
+          "label": "Defensa local",
+          "value": "1.10 concedidos/partido",
+          "detail": "20 % menos que la media · ajustado por rival"
+        },
+        {
+          "key": "home_advantage",
+          "label": "Localía",
+          "value": "×1.07",
+          "detail": "estimada de 113 partidos"
+        },
+        {
+          "key": "uncertainty",
+          "label": "Intervalo 90%",
+          "value": "goles 2.2–4.0",
+          "detail": "local 25%–66% · 113 partidos"
+        },
+        {
+          "key": "home_position",
+          "label": "Posición local",
+          "value": "4.º · 27 pts",
+          "detail": "de 18 equipos"
+        },
+        {
+          "key": "away_position",
+          "label": "Posición visitante",
+          "value": "8.º · 17 pts",
+          "detail": "de 18 equipos"
+        },
+        {
+          "key": "home_form",
+          "label": "Forma local",
+          "value": "P-G-G-E-G · 10 pts",
+          "detail": "10 goles a favor · 5 en contra"
+        },
+        {
+          "key": "away_form",
+          "label": "Forma visitante",
+          "value": "G-E-G-G-G · 13 pts",
+          "detail": "15 goles a favor · 4 en contra"
+        }
+      ],
+      "steps": [
+        "Sincronizando Saudi Pro League · corte 28 nov 2026, 18:41",
+        "Fuerza ajustada por rival · ALI 1.17 / 0.80 · ALS 1.11 / 0.93",
+        "Ponderando 100.1 partidos por antigüedad y calidad del rival",
+        "Proyección de goles 1.61 – 1.22 · total 2.82",
+        "Simulando 121 marcadores con incertidumbre del ajuste",
+        "20 mercados listos · marcador proyectado 2–1"
+      ],
+      "inputsAsOf": "2026-11-28T18:41:58.164Z",
+      "publishedAt": "2026-11-28T18:41:58.164Z",
+      "source": "pitchlab-football-v2",
+      "picks": [
+        {
+          "profile": "conservadora",
+          "market": "totals",
+          "selection": "over_1.5",
+          "label": "Más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.786516690419303,
+          "fairOdds": 1.271428835752851
+        },
+        {
+          "profile": "intermedia",
+          "market": "totals",
+          "selection": "under_3.5",
+          "label": "Menos de 3.5 goles",
+          "line": 3.5,
+          "p": 0.6871294963675538,
+          "fairOdds": 1.4553297526687574
+        },
+        {
+          "profile": "arriesgada",
+          "market": "team_totals",
+          "selection": "home_over",
+          "label": "Al-Ittihad más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.47681722655972414,
+          "fairOdds": 2.0972396639590456
+        }
+      ],
+      "confidence": {
+        "score": 44,
+        "level": "baja",
+        "reasons": [
+          "Muestra suficiente",
+          "Rango de incertidumbre amplio"
+        ]
+      },
+      "projectedScore": {
+        "home": 2,
+        "away": 1,
+        "p": 0.09326965309661338
+      },
+      "insights": {
+        "why": [
+          "Se esperan 2.8 goles: 1.6 de Al-Ittihad y 1.2 de Al-Shabab.",
+          "Al-Ittihad concede 20 % menos que la media.",
+          "Al-Ittihad anota 17 % más que la media."
+        ],
+        "restDays": {
+          "home": 24,
+          "away": 25
+        }
+      },
+      "picksAt": "2026-11-28T18:41:58.164Z",
+      "matchContext": {
+        "stageName": "Regular season",
+        "venueCity": "Jeddah",
+        "venueCountry": "Saudi Arabia",
+        "venueCapacity": 64200
+      }
+    },
+    "saudi-pro-league-2026-12-31-al-ettifaq-al-fayha-chkibh": {
+      "game": "saudi-pro-league-2026-12-31-al-ettifaq-al-fayha-chkibh",
+      "model": {
+        "id": "pitchlab-statistical-saudi-pro-league",
+        "version": "2.0.0",
+        "status": "candidate",
+        "label": "Modelo PitchLab · en validación"
+      },
+      "projection": {
+        "home": 1.6225523926647314,
+        "away": 1.3435341701628922,
+        "total": 2.9660865628276234,
+        "margin": 0.27901822250183916
+      },
+      "x12": [
+        0.42701074001898714,
+        0.2689465988105909,
+        0.3040426611704219
+      ],
+      "probabilities": [
+        {
+          "market": "h2h",
+          "selection": "Al-Ettifaq gana",
+          "p": 0.42701074001898714,
+          "fairOdds": 2.3418614715768853
+        },
+        {
+          "market": "h2h",
+          "selection": "Empate",
+          "p": 0.2689465988105909,
+          "fairOdds": 3.718210248512058
+        },
+        {
+          "market": "h2h",
+          "selection": "Al-Fayha gana",
+          "p": 0.3040426611704219,
+          "fairOdds": 3.2890121279377973
+        },
+        {
+          "market": "double_chance",
+          "selection": "Al-Ettifaq o empate",
+          "p": 0.6959573388295781,
+          "fairOdds": 1.4368696818137499
+        },
+        {
+          "market": "double_chance",
+          "selection": "Al-Fayha o empate",
+          "p": 0.5729892599810128,
+          "fairOdds": 1.7452334098428601
+        },
+        {
+          "market": "double_chance",
+          "selection": "Sin empate",
+          "p": 0.731053401189409,
+          "fairOdds": 1.3678891287189423
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.8092018204924972,
+          "fairOdds": 1.23578565281944
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 2.5 goles",
+          "line": 2.5,
+          "p": 0.5691685250057231,
+          "fairOdds": 1.7569488755372493
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 2.5 goles",
+          "line": 2.5,
+          "p": 0.4308314749942769,
+          "fairOdds": 2.321093183856365
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 3.5 goles",
+          "line": 3.5,
+          "p": 0.3451696806903881,
+          "fairOdds": 2.897125836776448
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 3.5 goles",
+          "line": 3.5,
+          "p": 0.6548303193096119,
+          "fairOdds": 1.5271131627721526
+        },
+        {
+          "market": "btts",
+          "selection": "Sí",
+          "p": 0.6066614512455877,
+          "fairOdds": 1.6483658191019321
+        },
+        {
+          "market": "btts",
+          "selection": "No",
+          "p": 0.3933385487544123,
+          "fairOdds": 2.5423391710949925
+        },
+        {
+          "market": "team_totals",
+          "selection": "Al-Ettifaq más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.4823226887628982,
+          "fairOdds": 2.073300765852181
+        },
+        {
+          "market": "team_totals",
+          "selection": "Al-Ettifaq menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.5176773112371018,
+          "fairOdds": 1.9317052887836321
+        },
+        {
+          "market": "team_totals",
+          "selection": "Al-Fayha más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.3885205080882851,
+          "fairOdds": 2.5738667050563158
+        },
+        {
+          "market": "team_totals",
+          "selection": "Al-Fayha menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.6114794919117149,
+          "fairOdds": 1.635377822522917
+        },
+        {
+          "market": "correct_score",
+          "selection": "1–1",
+          "p": 0.12575087974198304,
+          "fairOdds": 7.9522306488178085
+        },
+        {
+          "market": "correct_score",
+          "selection": "2–1",
+          "p": 0.09108812089511137,
+          "fairOdds": 10.978379948703818
+        },
+        {
+          "market": "correct_score",
+          "selection": "1–2",
+          "p": 0.07542437672383875,
+          "fairOdds": 13.25831307378823
+        }
+      ],
+      "marketGroups": [
+        {
+          "group": "Resultado",
+          "rows": [
+            {
+              "market": "h2h",
+              "selection": "home",
+              "label": "Al-Ettifaq gana",
+              "p": 0.42701074001898714,
+              "fairOdds": 2.3418614715768853
+            },
+            {
+              "market": "h2h",
+              "selection": "draw",
+              "label": "Empate",
+              "p": 0.2689465988105909,
+              "fairOdds": 3.718210248512058
+            },
+            {
+              "market": "h2h",
+              "selection": "away",
+              "label": "Al-Fayha gana",
+              "p": 0.3040426611704219,
+              "fairOdds": 3.2890121279377973
+            }
+          ]
+        },
+        {
+          "group": "Doble oportunidad",
+          "rows": [
+            {
+              "market": "double_chance",
+              "selection": "1x",
+              "label": "Al-Ettifaq o empate",
+              "p": 0.6959573388295781,
+              "fairOdds": 1.4368696818137499
+            },
+            {
+              "market": "double_chance",
+              "selection": "x2",
+              "label": "Al-Fayha o empate",
+              "p": 0.5729892599810128,
+              "fairOdds": 1.7452334098428601
+            },
+            {
+              "market": "double_chance",
+              "selection": "12",
+              "label": "Sin empate",
+              "p": 0.731053401189409,
+              "fairOdds": 1.3678891287189423
+            }
+          ]
+        },
+        {
+          "group": "Goles totales",
+          "rows": [
+            {
+              "market": "totals",
+              "selection": "over_1.5",
+              "label": "Más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.8092018204924972,
+              "fairOdds": 1.23578565281944
+            },
+            {
+              "market": "totals",
+              "selection": "over_2.5",
+              "label": "Más de 2.5 goles",
+              "line": 2.5,
+              "p": 0.5691685250057231,
+              "fairOdds": 1.7569488755372493
+            },
+            {
+              "market": "totals",
+              "selection": "under_2.5",
+              "label": "Menos de 2.5 goles",
+              "line": 2.5,
+              "p": 0.4308314749942769,
+              "fairOdds": 2.321093183856365
+            },
+            {
+              "market": "totals",
+              "selection": "over_3.5",
+              "label": "Más de 3.5 goles",
+              "line": 3.5,
+              "p": 0.3451696806903881,
+              "fairOdds": 2.897125836776448
+            },
+            {
+              "market": "totals",
+              "selection": "under_3.5",
+              "label": "Menos de 3.5 goles",
+              "line": 3.5,
+              "p": 0.6548303193096119,
+              "fairOdds": 1.5271131627721526
+            }
+          ]
+        },
+        {
+          "group": "Ambos anotan",
+          "rows": [
+            {
+              "market": "btts",
+              "selection": "yes",
+              "label": "Sí",
+              "p": 0.6066614512455877,
+              "fairOdds": 1.6483658191019321
+            },
+            {
+              "market": "btts",
+              "selection": "no",
+              "label": "No",
+              "p": 0.3933385487544123,
+              "fairOdds": 2.5423391710949925
+            }
+          ]
+        },
+        {
+          "group": "Goles por equipo (1.5)",
+          "rows": [
+            {
+              "market": "team_totals",
+              "selection": "home_over",
+              "label": "Al-Ettifaq más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.4823226887628982,
+              "fairOdds": 2.073300765852181
+            },
+            {
+              "market": "team_totals",
+              "selection": "home_under",
+              "label": "Al-Ettifaq menos de 1.5 goles",
+              "line": 1.5,
+              "p": 0.5176773112371018,
+              "fairOdds": 1.9317052887836321
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_over",
+              "label": "Al-Fayha más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.3885205080882851,
+              "fairOdds": 2.5738667050563158
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_under",
+              "label": "Al-Fayha menos de 1.5 goles",
+              "line": 1.5,
+              "p": 0.6114794919117149,
+              "fairOdds": 1.635377822522917
+            }
+          ]
+        },
+        {
+          "group": "Marcador exacto (más probables)",
+          "rows": [
+            {
+              "market": "correct_score",
+              "selection": "1-1",
+              "label": "1–1",
+              "p": 0.12575087974198304,
+              "fairOdds": 7.9522306488178085
+            },
+            {
+              "market": "correct_score",
+              "selection": "2-1",
+              "label": "2–1",
+              "p": 0.09108812089511137,
+              "fairOdds": 10.978379948703818
+            },
+            {
+              "market": "correct_score",
+              "selection": "1-2",
+              "label": "1–2",
+              "p": 0.07542437672383875,
+              "fairOdds": 13.25831307378823
+            }
+          ]
+        }
+      ],
+      "mostLikelyScore": {
+        "home": 1,
+        "away": 1,
+        "p": 0.12575087974198304
+      },
+      "factors": [
+        {
+          "key": "home_attack",
+          "label": "Ataque local",
+          "value": "1.51 goles/partido",
+          "detail": "en la media de la liga · 13 partidos"
+        },
+        {
+          "key": "away_defense",
+          "label": "Defensa visitante",
+          "value": "1.48 concedidos/partido",
+          "detail": "7 % más que la media · 13 partidos"
+        },
+        {
+          "key": "away_attack",
+          "label": "Ataque visitante",
+          "value": "1.34 goles/partido",
+          "detail": "7 % menos que la media · ajustado por rival"
+        },
+        {
+          "key": "home_defense",
+          "label": "Defensa local",
+          "value": "1.44 concedidos/partido",
+          "detail": "4 % más que la media · ajustado por rival"
+        },
+        {
+          "key": "home_advantage",
+          "label": "Localía",
+          "value": "×1.07",
+          "detail": "estimada de 113 partidos"
+        },
+        {
+          "key": "uncertainty",
+          "label": "Intervalo 90%",
+          "value": "goles 2.2–3.9",
+          "detail": "local 25%–64% · 113 partidos"
+        },
+        {
+          "key": "home_position",
+          "label": "Posición local",
+          "value": "7.º · 19 pts",
+          "detail": "de 18 equipos"
+        },
+        {
+          "key": "away_position",
+          "label": "Posición visitante",
+          "value": "13.º · 11 pts",
+          "detail": "de 18 equipos"
+        },
+        {
+          "key": "home_form",
+          "label": "Forma local",
+          "value": "G-P-G-E-P · 7 pts",
+          "detail": "7 goles a favor · 8 en contra"
+        },
+        {
+          "key": "away_form",
+          "label": "Forma visitante",
+          "value": "P-P-E-G-P · 4 pts",
+          "detail": "8 goles a favor · 10 en contra"
+        }
+      ],
+      "steps": [
+        "Sincronizando Saudi Pro League · corte 28 nov 2026, 18:41",
+        "Fuerza ajustada por rival · ALE 1.02 / 1.04 · ALF 0.93 / 1.07",
+        "Ponderando 100.1 partidos por antigüedad y calidad del rival",
+        "Proyección de goles 1.62 – 1.34 · total 2.97",
+        "Simulando 121 marcadores con incertidumbre del ajuste",
+        "20 mercados listos · marcador proyectado 2–1"
+      ],
+      "inputsAsOf": "2026-11-28T18:41:58.164Z",
+      "publishedAt": "2026-11-28T18:41:58.164Z",
+      "source": "pitchlab-football-v2",
+      "picks": [
+        {
+          "profile": "conservadora",
+          "market": "totals",
+          "selection": "over_1.5",
+          "label": "Más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.8092018204924972,
+          "fairOdds": 1.23578565281944
+        },
+        {
+          "profile": "intermedia",
+          "market": "double_chance",
+          "selection": "1x",
+          "label": "Al-Ettifaq o empate",
+          "p": 0.6959573388295781,
+          "fairOdds": 1.4368696818137499
+        },
+        {
+          "profile": "arriesgada",
+          "market": "team_totals",
+          "selection": "home_under",
+          "label": "Al-Ettifaq menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.5176773112371018,
+          "fairOdds": 1.9317052887836321
+        }
+      ],
+      "confidence": {
+        "score": 42,
+        "level": "baja",
+        "reasons": [
+          "Muestra suficiente"
+        ]
+      },
+      "projectedScore": {
+        "home": 2,
+        "away": 1,
+        "p": 0.09108812089511137
+      },
+      "insights": {
+        "why": [
+          "Al-Ettifaq gana en 43% de los escenarios; el empate, en 27%."
+        ]
+      },
+      "picksAt": "2026-11-28T18:41:58.164Z",
+      "matchContext": {
+        "stageName": "Regular season",
+        "venueCity": "Dammam",
+        "venueCountry": "Saudi Arabia",
+        "venueCapacity": 15000
+      }
     }
   },
   "standings": [
+    {
+      "teamId": "saudi-pro-league.al-hilal",
+      "name": "Al-Hilal",
+      "shortName": "Al-Hilal",
+      "code": "ALH",
+      "played": 12,
+      "won": 11,
+      "drawn": 0,
+      "lost": 1,
+      "goalsFor": 35,
+      "goalsAgainst": 10,
+      "points": 33,
+      "form": [
+        "W",
+        "W",
+        "W",
+        "W",
+        "W"
+      ]
+    },
     {
       "teamId": "saudi-pro-league.al-qadsiah",
       "name": "Al-Qadsiah",
@@ -24172,43 +24268,23 @@
       ]
     },
     {
-      "teamId": "saudi-pro-league.al-hilal",
-      "name": "Al-Hilal",
-      "shortName": "Al-Hilal",
-      "code": "ALH",
-      "played": 11,
-      "won": 10,
-      "drawn": 0,
-      "lost": 1,
-      "goalsFor": 32,
-      "goalsAgainst": 9,
-      "points": 30,
-      "form": [
-        "W",
-        "W",
-        "W",
-        "W",
-        "W"
-      ]
-    },
-    {
       "teamId": "saudi-pro-league.al-nassr",
       "name": "Al-Nassr",
       "shortName": "Al-Nassr",
       "code": "ALN",
-      "played": 12,
-      "won": 9,
+      "played": 13,
+      "won": 10,
       "drawn": 1,
       "lost": 2,
-      "goalsFor": 29,
+      "goalsFor": 30,
       "goalsAgainst": 14,
-      "points": 28,
+      "points": 31,
       "form": [
         "W",
         "W",
         "W",
-        "W",
-        "L"
+        "L",
+        "W"
       ]
     },
     {
@@ -24276,19 +24352,19 @@
       "name": "Al-Ettifaq",
       "shortName": "Al-Ettifaq",
       "code": "ALE",
-      "played": 12,
+      "played": 13,
       "won": 5,
       "drawn": 4,
-      "lost": 3,
-      "goalsFor": 18,
-      "goalsAgainst": 17,
+      "lost": 4,
+      "goalsFor": 19,
+      "goalsAgainst": 20,
       "points": 19,
       "form": [
-        "D",
         "W",
         "L",
         "W",
-        "D"
+        "D",
+        "L"
       ]
     },
     {
@@ -24436,18 +24512,18 @@
       "name": "Al-Hazem",
       "shortName": "Al-Hazem",
       "code": "ALH",
-      "played": 12,
+      "played": 13,
       "won": 2,
       "drawn": 4,
-      "lost": 6,
+      "lost": 7,
       "goalsFor": 14,
-      "goalsAgainst": 20,
+      "goalsAgainst": 21,
       "points": 10,
       "form": [
-        "D",
         "L",
         "L",
         "D",
+        "L",
         "L"
       ]
     },

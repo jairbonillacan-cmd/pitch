@@ -1,28 +1,10 @@
 {
   "schemaVersion": 1,
   "league": "pro-league-belgica",
-  "observedAt": "2026-11-27T19:49:57.890Z",
+  "observedAt": "2026-11-28T18:41:58.164Z",
   "source": "pitchlab-availability",
   "coverageStatus": "ok",
   "entries": [
-    {
-      "teamId": "pro-league-belgica.kv-mechelen",
-      "player": "Adeshina Ibrahim Ayodele",
-      "position": "Delantero",
-      "status": "Baja",
-      "detail": "Cruciate Ligament Injury",
-      "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-11-27T19:49:57.890Z"
-    },
-    {
-      "teamId": "pro-league-belgica.royal-antwerp",
-      "player": "Álvaro Cortés",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "yellow_or_red_card_suspension",
-      "injuryType": "yellow_or_red_card_suspension",
-      "reportedAt": "2026-11-27T19:49:57.890Z"
-    },
     {
       "teamId": "pro-league-belgica.raal-la-louviere",
       "player": "Joël Ito",
@@ -30,7 +12,7 @@
       "status": "Baja",
       "detail": "Achilles Tendon Injury",
       "injuryType": "Achilles Tendon Injury",
-      "reportedAt": "2026-11-27T19:49:57.890Z"
+      "reportedAt": "2026-11-28T18:41:58.164Z"
     },
     {
       "teamId": "pro-league-belgica.cercle-brugge",
@@ -39,7 +21,7 @@
       "status": "Baja",
       "detail": "Hamstring Injury",
       "injuryType": "Hamstring Injury",
-      "reportedAt": "2026-11-27T19:49:57.890Z"
+      "reportedAt": "2026-11-28T18:41:58.164Z"
     },
     {
       "teamId": "pro-league-belgica.cercle-brugge",
@@ -48,7 +30,7 @@
       "status": "Baja",
       "detail": "Hamstring Injury",
       "injuryType": "Hamstring Injury",
-      "reportedAt": "2026-11-27T19:49:57.890Z"
+      "reportedAt": "2026-11-28T18:41:58.164Z"
     },
     {
       "teamId": "pro-league-belgica.brugge-kv",
@@ -57,7 +39,7 @@
       "status": "Baja",
       "detail": "Groin Injury",
       "injuryType": "Groin Injury",
-      "reportedAt": "2026-11-27T19:49:57.890Z"
+      "reportedAt": "2026-11-28T18:41:58.164Z"
     },
     {
       "teamId": "pro-league-belgica.rsc-anderlecht",
@@ -66,7 +48,61 @@
       "status": "Baja",
       "detail": "Broken Leg",
       "injuryType": "Broken Leg",
-      "reportedAt": "2026-11-27T19:49:57.890Z"
+      "reportedAt": "2026-11-28T18:41:58.164Z"
+    },
+    {
+      "teamId": "pro-league-belgica.kaa-gent",
+      "player": "Christian Burgess",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Broken Leg",
+      "injuryType": "Broken Leg",
+      "reportedAt": "2026-11-28T18:41:58.164Z"
+    },
+    {
+      "teamId": "pro-league-belgica.kaa-gent",
+      "player": "Mouhamed El Ngom",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Cruciate Ligament Injury",
+      "injuryType": "Cruciate Ligament Injury",
+      "reportedAt": "2026-11-28T18:41:58.164Z"
+    },
+    {
+      "teamId": "pro-league-belgica.royale-union-saint-gilloise",
+      "player": "Kevin Mac Allister",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Cruciate Ligament Injury",
+      "injuryType": "Cruciate Ligament Injury",
+      "reportedAt": "2026-11-28T18:41:58.164Z"
+    },
+    {
+      "teamId": "pro-league-belgica.royale-union-saint-gilloise",
+      "player": "Mateo Biondic",
+      "position": "Delantero",
+      "status": "Baja",
+      "detail": "Ankle Injury",
+      "injuryType": "Ankle Injury",
+      "reportedAt": "2026-11-28T18:41:58.164Z"
+    },
+    {
+      "teamId": "pro-league-belgica.royale-union-saint-gilloise",
+      "player": "Nikki Havenaar",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Unknown",
+      "injuryType": "Unknown",
+      "reportedAt": "2026-11-28T18:41:58.164Z"
+    },
+    {
+      "teamId": "pro-league-belgica.krc-genk",
+      "player": "Matte Smets",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "red_card_suspension",
+      "injuryType": "red_card_suspension",
+      "reportedAt": "2026-11-28T18:41:58.164Z"
     }
   ]
 }

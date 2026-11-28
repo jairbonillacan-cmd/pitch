@@ -5,33 +5,11 @@
   "season": "brasileirao-b-2026",
   "seasonLabel": "2026",
   "periodLabel": "League phase · Matchday 37",
-  "updatedAt": "2026-11-27T19:49:57.890Z",
+  "updatedAt": "2026-11-28T18:41:58.164Z",
   "source": "pitchlab-football-v2",
   "provenance": "derived",
   "isDemo": false,
   "teamRates": {
-    "brasileirao-b.botafogo-sp": {
-      "teamId": "brasileirao-b.botafogo-sp",
-      "name": "Botafogo-SP",
-      "shortName": "Botafogo-SP",
-      "code": "BOT",
-      "forPerGame": 1.2916666666666667,
-      "againstPerGame": 1.1666666666666667,
-      "gamesPlayed": 24,
-      "adjustedFor": 1.0143094147611458,
-      "adjustedAgainst": 0.932781560518835
-    },
-    "brasileirao-b.crb": {
-      "teamId": "brasileirao-b.crb",
-      "name": "CRB",
-      "shortName": "CRB",
-      "code": "CRB",
-      "forPerGame": 1.4583333333333333,
-      "againstPerGame": 1.1666666666666667,
-      "gamesPlayed": 24,
-      "adjustedFor": 1.138627155555633,
-      "adjustedAgainst": 0.9705873129588908
-    },
     "brasileirao-b.cuiaba": {
       "teamId": "brasileirao-b.cuiaba",
       "name": "Cuiabá",
@@ -40,8 +18,8 @@
       "forPerGame": 1,
       "againstPerGame": 1.0434782608695652,
       "gamesPlayed": 23,
-      "adjustedFor": 0.8447742746516808,
-      "adjustedAgainst": 0.8608671589434815
+      "adjustedFor": 0.8402427570374938,
+      "adjustedAgainst": 0.8565263010091531
     },
     "brasileirao-b.america-mineiro": {
       "teamId": "brasileirao-b.america-mineiro",
@@ -51,8 +29,8 @@
       "forPerGame": 0.7391304347826086,
       "againstPerGame": 1.3478260869565217,
       "gamesPlayed": 23,
-      "adjustedFor": 0.6821618000004731,
-      "adjustedAgainst": 1.0576458201582053
+      "adjustedFor": 0.6788650493296052,
+      "adjustedAgainst": 1.0523054312962914
     },
     "brasileirao-b.fortaleza": {
       "teamId": "brasileirao-b.fortaleza",
@@ -62,8 +40,8 @@
       "forPerGame": 1.125,
       "againstPerGame": 0.75,
       "gamesPlayed": 24,
-      "adjustedFor": 0.9229153953433131,
-      "adjustedAgainst": 0.7032105032859856
+      "adjustedFor": 0.9182542356021159,
+      "adjustedAgainst": 0.6998329336619474
     },
     "brasileirao-b.ponte-preta": {
       "teamId": "brasileirao-b.ponte-preta",
@@ -73,8 +51,8 @@
       "forPerGame": 0.4782608695652174,
       "againstPerGame": 2.260869565217391,
       "gamesPlayed": 23,
-      "adjustedFor": 0.548607973643883,
-      "adjustedAgainst": 1.6016318901181246
+      "adjustedFor": 0.545630514572538,
+      "adjustedAgainst": 1.5928853463373436
     },
     "brasileirao-b.londrina": {
       "teamId": "brasileirao-b.londrina",
@@ -84,8 +62,19 @@
       "forPerGame": 1.2173913043478262,
       "againstPerGame": 1.5217391304347827,
       "gamesPlayed": 23,
-      "adjustedFor": 0.9775119260539192,
-      "adjustedAgainst": 1.205875947345458
+      "adjustedFor": 0.9713188901942674,
+      "adjustedAgainst": 1.1978750660856028
+    },
+    "brasileirao-b.crb": {
+      "teamId": "brasileirao-b.crb",
+      "name": "CRB",
+      "shortName": "CRB",
+      "code": "CRB",
+      "forPerGame": 1.4782608695652173,
+      "againstPerGame": 1.2173913043478262,
+      "gamesPlayed": 23,
+      "adjustedFor": 1.1372134292469478,
+      "adjustedAgainst": 1.0010225644809596
     },
     "brasileirao-b.gremio-novorizontino": {
       "teamId": "brasileirao-b.gremio-novorizontino",
@@ -95,19 +84,19 @@
       "forPerGame": 1.8695652173913044,
       "againstPerGame": 0.782608695652174,
       "gamesPlayed": 23,
-      "adjustedFor": 1.3982508626345909,
-      "adjustedAgainst": 0.7288620566288668
+      "adjustedFor": 1.3907858528829584,
+      "adjustedAgainst": 0.7253830384881657
     },
     "brasileirao-b.atletico-goianiense": {
       "teamId": "brasileirao-b.atletico-goianiense",
       "name": "Atlético Goianiense",
       "shortName": "Goianiense",
       "code": "ATL",
-      "forPerGame": 1.2083333333333333,
-      "againstPerGame": 0.8333333333333334,
-      "gamesPlayed": 24,
-      "adjustedFor": 1.0017975890919908,
-      "adjustedAgainst": 0.7385473752521362
+      "forPerGame": 1.16,
+      "againstPerGame": 0.88,
+      "gamesPlayed": 25,
+      "adjustedFor": 0.9745172511684597,
+      "adjustedAgainst": 0.7572222746209063
     },
     "brasileirao-b.criciuma": {
       "teamId": "brasileirao-b.criciuma",
@@ -117,8 +106,8 @@
       "forPerGame": 0.9166666666666666,
       "againstPerGame": 0.875,
       "gamesPlayed": 24,
-      "adjustedFor": 0.7831842668336622,
-      "adjustedAgainst": 0.7639162591351435
+      "adjustedFor": 0.7802224013299985,
+      "adjustedAgainst": 0.7595638072593386
     },
     "brasileirao-b.sport-recife": {
       "teamId": "brasileirao-b.sport-recife",
@@ -128,8 +117,8 @@
       "forPerGame": 1.5217391304347827,
       "againstPerGame": 1.3478260869565217,
       "gamesPlayed": 23,
-      "adjustedFor": 1.1926730005745405,
-      "adjustedAgainst": 1.0638293917415222
+      "adjustedFor": 1.1871066110337958,
+      "adjustedAgainst": 1.05702226876866
     },
     "brasileirao-b.goias": {
       "teamId": "brasileirao-b.goias",
@@ -139,8 +128,8 @@
       "forPerGame": 1.0869565217391304,
       "againstPerGame": 1,
       "gamesPlayed": 23,
-      "adjustedFor": 0.8672594541250576,
-      "adjustedAgainst": 0.8565403792261829
+      "adjustedFor": 0.8617790222980435,
+      "adjustedAgainst": 0.851792616438425
     },
     "brasileirao-b.ceara": {
       "teamId": "brasileirao-b.ceara",
@@ -150,8 +139,8 @@
       "forPerGame": 1.0434782608695652,
       "againstPerGame": 1.3043478260869565,
       "gamesPlayed": 23,
-      "adjustedFor": 0.878992105091157,
-      "adjustedAgainst": 1.031313651726519
+      "adjustedFor": 0.873810423026283,
+      "adjustedAgainst": 1.0255564106516428
     },
     "brasileirao-b.nautico": {
       "teamId": "brasileirao-b.nautico",
@@ -161,8 +150,8 @@
       "forPerGame": 0.8695652173913043,
       "againstPerGame": 1.391304347826087,
       "gamesPlayed": 23,
-      "adjustedFor": 0.7697096266272782,
-      "adjustedAgainst": 1.1091500043627665
+      "adjustedFor": 0.7651501695674797,
+      "adjustedAgainst": 1.1040930192259173
     },
     "brasileirao-b.juventude": {
       "teamId": "brasileirao-b.juventude",
@@ -172,19 +161,19 @@
       "forPerGame": 1.5217391304347827,
       "againstPerGame": 0.782608695652174,
       "gamesPlayed": 23,
-      "adjustedFor": 1.2005385044769559,
-      "adjustedAgainst": 0.7327054914561233
+      "adjustedFor": 1.195481473866301,
+      "adjustedAgainst": 0.7274426460186268
     },
     "brasileirao-b.vila-nova": {
       "teamId": "brasileirao-b.vila-nova",
       "name": "Vila Nova FC",
       "shortName": "Vila Nova",
       "code": "VIL",
-      "forPerGame": 1.2916666666666667,
-      "againstPerGame": 0.9583333333333334,
-      "gamesPlayed": 24,
-      "adjustedFor": 1.054789626216322,
-      "adjustedAgainst": 0.8165677264002713
+      "forPerGame": 1.32,
+      "againstPerGame": 0.92,
+      "gamesPlayed": 25,
+      "adjustedFor": 1.072690559752555,
+      "adjustedAgainst": 0.7896020278902014
     },
     "brasileirao-b.sao-bernardo": {
       "teamId": "brasileirao-b.sao-bernardo",
@@ -194,8 +183,19 @@
       "forPerGame": 1.4782608695652173,
       "againstPerGame": 1.391304347826087,
       "gamesPlayed": 23,
-      "adjustedFor": 1.1697960199825406,
-      "adjustedAgainst": 1.0880094538669762
+      "adjustedFor": 1.1648636205509535,
+      "adjustedAgainst": 1.0817436500791373
+    },
+    "brasileirao-b.botafogo-sp": {
+      "teamId": "brasileirao-b.botafogo-sp",
+      "name": "Botafogo-SP",
+      "shortName": "Botafogo-SP",
+      "code": "BOT",
+      "forPerGame": 1.3478260869565217,
+      "againstPerGame": 1.173913043478261,
+      "gamesPlayed": 23,
+      "adjustedFor": 1.043592593285342,
+      "adjustedAgainst": 0.9319356180676874
     },
     "brasileirao-b.avai": {
       "teamId": "brasileirao-b.avai",
@@ -205,8 +205,8 @@
       "forPerGame": 0.9565217391304348,
       "againstPerGame": 1.1304347826086956,
       "gamesPlayed": 23,
-      "adjustedFor": 0.8106872058314119,
-      "adjustedAgainst": 0.9291267807429309
+      "adjustedFor": 0.8066510037510087,
+      "adjustedAgainst": 0.923422763521602
     },
     "brasileirao-b.athletic": {
       "teamId": "brasileirao-b.athletic",
@@ -216,8 +216,8 @@
       "forPerGame": 1.3043478260869565,
       "againstPerGame": 1.3478260869565217,
       "gamesPlayed": 23,
-      "adjustedFor": 1.0589943089055802,
-      "adjustedAgainst": 1.0776253412951733
+      "adjustedFor": 1.0533971867872773,
+      "adjustedAgainst": 1.0735162247883236
     },
     "brasileirao-b.operario-pr": {
       "teamId": "brasileirao-b.operario-pr",
@@ -227,46 +227,11 @@
       "forPerGame": 1.391304347826087,
       "againstPerGame": 1.434782608695652,
       "gamesPlayed": 23,
-      "adjustedFor": 1.0762874143771766,
-      "adjustedAgainst": 1.1067657325068743
+      "adjustedFor": 1.0714278358113218,
+      "adjustedAgainst": 1.1016762564371183
     }
   },
   "games": [
-    {
-      "id": "brasileirao-b-2026-11-08-nautico-crb-ol72bi",
-      "league": "brasileirao-b",
-      "season": "brasileirao-b-2026",
-      "week": 37,
-      "round": "League phase · Matchday 37",
-      "phase": "League phase",
-      "startTime": "2026-11-08T00:30:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "brasileirao-b.nautico",
-        "league": "brasileirao-b",
-        "name": "Náutico",
-        "shortName": "Náutico",
-        "code": "NAU",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/928/?bg=transparent"
-      },
-      "away": {
-        "id": "brasileirao-b.crb",
-        "league": "brasileirao-b",
-        "name": "CRB",
-        "shortName": "CRB",
-        "code": "CRB",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/831/?bg=transparent"
-      },
-      "venue": "Estádio dos Aflitos, Recife",
-      "referee": "Alex Gomes Stefano",
-      "neutralSite": false,
-      "result": {
-        "home": 0,
-        "away": 3,
-        "observedAt": "2026-11-27T19:49:57.890Z",
-        "source": "pitchlab-feed"
-      }
-    },
     {
       "id": "brasileirao-b-2026-11-08-athletic-atletico-goian-gqhxsr",
       "league": "brasileirao-b",
@@ -298,7 +263,7 @@
       "result": {
         "home": 2,
         "away": 3,
-        "observedAt": "2026-11-27T19:49:57.890Z",
+        "observedAt": "2026-11-28T18:41:58.164Z",
         "source": "pitchlab-feed"
       }
     },
@@ -333,7 +298,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-11-27T19:49:57.890Z",
+        "observedAt": "2026-11-28T18:41:58.164Z",
         "source": "pitchlab-feed"
       }
     },
@@ -368,7 +333,7 @@
       "result": {
         "home": 0,
         "away": 1,
-        "observedAt": "2026-11-27T19:49:57.890Z",
+        "observedAt": "2026-11-28T18:41:58.164Z",
         "source": "pitchlab-feed"
       }
     },
@@ -403,7 +368,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-11-27T19:49:57.890Z",
+        "observedAt": "2026-11-28T18:41:58.164Z",
         "source": "pitchlab-feed"
       }
     },
@@ -437,7 +402,7 @@
       "result": {
         "home": 0,
         "away": 2,
-        "observedAt": "2026-11-27T19:49:57.890Z",
+        "observedAt": "2026-11-28T18:41:58.164Z",
         "source": "pitchlab-feed"
       }
     },
@@ -471,7 +436,7 @@
       "result": {
         "home": 2,
         "away": 2,
-        "observedAt": "2026-11-27T19:49:57.890Z",
+        "observedAt": "2026-11-28T18:41:58.164Z",
         "source": "pitchlab-feed"
       }
     },
@@ -506,7 +471,7 @@
       "result": {
         "home": 3,
         "away": 0,
-        "observedAt": "2026-11-27T19:49:57.890Z",
+        "observedAt": "2026-11-28T18:41:58.164Z",
         "source": "pitchlab-feed"
       }
     },
@@ -541,7 +506,7 @@
       "result": {
         "home": 2,
         "away": 0,
-        "observedAt": "2026-11-27T19:49:57.890Z",
+        "observedAt": "2026-11-28T18:41:58.164Z",
         "source": "pitchlab-feed"
       }
     },
@@ -576,7 +541,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-11-27T19:49:57.890Z",
+        "observedAt": "2026-11-28T18:41:58.164Z",
         "source": "pitchlab-feed"
       }
     },
@@ -611,7 +576,7 @@
       "result": {
         "home": 0,
         "away": 1,
-        "observedAt": "2026-11-27T19:49:57.890Z",
+        "observedAt": "2026-11-28T18:41:58.164Z",
         "source": "pitchlab-feed"
       }
     },
@@ -646,7 +611,7 @@
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-11-27T19:49:57.890Z",
+        "observedAt": "2026-11-28T18:41:58.164Z",
         "source": "pitchlab-feed"
       }
     },
@@ -681,7 +646,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-11-27T19:49:57.890Z",
+        "observedAt": "2026-11-28T18:41:58.164Z",
         "source": "pitchlab-feed"
       }
     },
@@ -716,7 +681,7 @@
       "result": {
         "home": 0,
         "away": 2,
-        "observedAt": "2026-11-27T19:49:57.890Z",
+        "observedAt": "2026-11-28T18:41:58.164Z",
         "source": "pitchlab-feed"
       }
     },
@@ -751,7 +716,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-11-27T19:49:57.890Z",
+        "observedAt": "2026-11-28T18:41:58.164Z",
         "source": "pitchlab-feed"
       }
     },
@@ -786,7 +751,7 @@
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-11-27T19:49:57.890Z",
+        "observedAt": "2026-11-28T18:41:58.164Z",
         "source": "pitchlab-feed"
       }
     },
@@ -798,7 +763,7 @@
       "round": "Final",
       "phase": "Final",
       "startTime": "2026-11-27T23:00:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "brasileirao-b.vila-nova",
         "league": "brasileirao-b",
@@ -817,7 +782,13 @@
       },
       "venue": "Estádio Onésio Brasileiro Alvarenga, Goiânia",
       "referee": "Anderson Daronco",
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 2,
+        "away": 0,
+        "observedAt": "2026-11-28T18:41:58.164Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "brasileirao-b-2026-11-28-fortaleza-criciuma-i95ycp",
@@ -845,469 +816,11 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/929/?bg=transparent"
       },
       "venue": "Estádio Governador Plácido Castelo, Fortaleza",
+      "referee": "Raphael Claus",
       "neutralSite": false
     }
   ],
   "analyses": {
-    "brasileirao-b-2026-11-08-nautico-crb-ol72bi": {
-      "game": "brasileirao-b-2026-11-08-nautico-crb-ol72bi",
-      "model": {
-        "id": "pitchlab-statistical-brasileirao-b",
-        "version": "2.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 1.212877760877286,
-        "away": 1.570188678419484,
-        "total": 2.7830664392967703,
-        "margin": -0.357310917542198
-      },
-      "x12": [
-        0.30051200200337425,
-        0.23733007417978572,
-        0.46215792381684023
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Náutico gana",
-          "p": 0.30051200200337425,
-          "fairOdds": 3.327654114755695
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.23733007417978572,
-          "fairOdds": 4.213541008049681
-        },
-        {
-          "market": "h2h",
-          "selection": "CRB gana",
-          "p": 0.46215792381684023,
-          "fairOdds": 2.1637625332511106
-        },
-        {
-          "market": "double_chance",
-          "selection": "Náutico o empate",
-          "p": 0.5378420761831599,
-          "fairOdds": 1.859281830638059
-        },
-        {
-          "market": "double_chance",
-          "selection": "CRB o empate",
-          "p": 0.699487997996626,
-          "fairOdds": 1.4296170954527565
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.7626699258202145,
-          "fairOdds": 1.3111832080235084
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.7601331957968702,
-          "fairOdds": 1.315558911950517
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.5264996023425534,
-          "fairOdds": 1.8993366672086784
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.47350039765744656,
-          "fairOdds": 2.1119306445090866
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.304296828115765,
-          "fairOdds": 3.2862649479197517
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.695703171884235,
-          "fairOdds": 1.4373946251985752
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.5506127444490942,
-          "fairOdds": 1.8161584708696348
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.44938725555090575,
-          "fairOdds": 2.2252522465820617
-        },
-        {
-          "market": "team_totals",
-          "selection": "Náutico más de 1.5",
-          "line": 1.5,
-          "p": 0.34202205667184526,
-          "fairOdds": 2.923788043761911
-        },
-        {
-          "market": "team_totals",
-          "selection": "Náutico menos de 1.5",
-          "line": 1.5,
-          "p": 0.6579779433281547,
-          "fairOdds": 1.519807784044925
-        },
-        {
-          "market": "team_totals",
-          "selection": "CRB más de 1.5",
-          "line": 1.5,
-          "p": 0.46538504970745587,
-          "fairOdds": 2.148758325237578
-        },
-        {
-          "market": "team_totals",
-          "selection": "CRB menos de 1.5",
-          "line": 1.5,
-          "p": 0.5346149502925441,
-          "fairOdds": 1.8705051167252145
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–1",
-          "p": 0.11189804126284192,
-          "fairOdds": 8.936706922787494
-        },
-        {
-          "market": "correct_score",
-          "selection": "0–1",
-          "p": 0.10300337140554758,
-          "fairOdds": 9.708420087171456
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–2",
-          "p": 0.09247423027801614,
-          "fairOdds": 10.813823451069368
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Náutico gana",
-              "p": 0.30051200200337425,
-              "fairOdds": 3.327654114755695
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.23733007417978572,
-              "fairOdds": 4.213541008049681
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "CRB gana",
-              "p": 0.46215792381684023,
-              "fairOdds": 2.1637625332511106
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Náutico o empate",
-              "p": 0.5378420761831599,
-              "fairOdds": 1.859281830638059
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "CRB o empate",
-              "p": 0.699487997996626,
-              "fairOdds": 1.4296170954527565
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.7626699258202145,
-              "fairOdds": 1.3111832080235084
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.7601331957968702,
-              "fairOdds": 1.315558911950517
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.5264996023425534,
-              "fairOdds": 1.8993366672086784
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.47350039765744656,
-              "fairOdds": 2.1119306445090866
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.304296828115765,
-              "fairOdds": 3.2862649479197517
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.695703171884235,
-              "fairOdds": 1.4373946251985752
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.5506127444490942,
-              "fairOdds": 1.8161584708696348
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.44938725555090575,
-              "fairOdds": 2.2252522465820617
-            }
-          ]
-        },
-        {
-          "group": "Goles por equipo (1.5)",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "Náutico más de 1.5",
-              "line": 1.5,
-              "p": 0.34202205667184526,
-              "fairOdds": 2.923788043761911
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "Náutico menos de 1.5",
-              "line": 1.5,
-              "p": 0.6579779433281547,
-              "fairOdds": 1.519807784044925
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "CRB más de 1.5",
-              "line": 1.5,
-              "p": 0.46538504970745587,
-              "fairOdds": 2.148758325237578
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "CRB menos de 1.5",
-              "line": 1.5,
-              "p": 0.5346149502925441,
-              "fairOdds": 1.8705051167252145
-            }
-          ]
-        },
-        {
-          "group": "Marcador exacto (más probables)",
-          "rows": [
-            {
-              "market": "correct_score",
-              "selection": "1-1",
-              "label": "1–1",
-              "p": 0.11189804126284192,
-              "fairOdds": 8.936706922787494
-            },
-            {
-              "market": "correct_score",
-              "selection": "0-1",
-              "label": "0–1",
-              "p": 0.10300337140554758,
-              "fairOdds": 9.708420087171456
-            },
-            {
-              "market": "correct_score",
-              "selection": "1-2",
-              "label": "1–2",
-              "p": 0.09247423027801614,
-              "fairOdds": 10.813823451069368
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 1,
-        "away": 1,
-        "p": 0.11189804126284192
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "0.86 goles/partido",
-          "detail": "23 % menos que la media · 24 partidos"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.12 concedidos/partido",
-          "detail": "4 % más que la media · 24 partidos"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "1.57 goles/partido",
-          "detail": "24 % más que la media · ajustado por rival"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "1.26 concedidos/partido",
-          "detail": "17 % más que la media · ajustado por rival"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "×1.42",
-          "detail": "estimada de 242 partidos"
-        },
-        {
-          "key": "uncertainty",
-          "label": "Intervalo 90%",
-          "value": "goles 2.1–3.8",
-          "detail": "local 15%–51% · 242 partidos"
-        },
-        {
-          "key": "home_position",
-          "label": "Posición local",
-          "value": "17.º · 26 pts",
-          "detail": "de 20 equipos"
-        },
-        {
-          "key": "away_position",
-          "label": "Posición visitante",
-          "value": "5.º · 43 pts",
-          "detail": "de 20 equipos"
-        },
-        {
-          "key": "home_form",
-          "label": "Forma local",
-          "value": "P-P-E-P-G · 4 pts",
-          "detail": "1 goles a favor · 8 en contra"
-        },
-        {
-          "key": "away_form",
-          "label": "Forma visitante",
-          "value": "G-E-P-G-P · 7 pts",
-          "detail": "8 goles a favor · 7 en contra"
-        }
-      ],
-      "steps": [
-        "Sincronizando Brasileirão Serie B · corte 7 nov 2026, 17:30",
-        "Fuerza ajustada por rival · NAU 0.77 / 1.17 · CRB 1.24 / 1.04",
-        "Ponderando 210.6 partidos por antigüedad y calidad del rival",
-        "Proyección de goles 1.21 – 1.57 · total 2.78",
-        "Simulando 121 marcadores con incertidumbre del ajuste",
-        "20 mercados listos · marcador proyectado 1–2"
-      ],
-      "inputsAsOf": "2026-11-07T23:30:00.000Z",
-      "publishedAt": "2026-11-07T23:30:00.000Z",
-      "source": "pitchlab-football-v2",
-      "projectedScore": {
-        "home": 1,
-        "away": 2,
-        "p": 0.09247423027801614
-      },
-      "insights": {
-        "why": [
-          "CRB gana en 46% de los escenarios; el empate, en 24%.",
-          "Náutico anota 23 % menos que la media.",
-          "CRB anota 24 % más que la media."
-        ],
-        "headToHead": [
-          {
-            "date": "2026-07-16",
-            "homeTeamId": "brasileirao-b.crb",
-            "awayTeamId": "brasileirao-b.nautico",
-            "homeGoals": 2,
-            "awayGoals": 1
-          }
-        ],
-        "restDays": {
-          "home": 8,
-          "away": 6
-        }
-      },
-      "matchContext": {
-        "referee": "Alex Gomes Stefano",
-        "refereeStats": {
-          "country": "Brazil",
-          "matches": 66,
-          "avgYellow": 5.09,
-          "avgRed": 0.35,
-          "avgFouls": 29.6,
-          "avgGoals": 2.58
-        },
-        "weather": {
-          "description": "clear",
-          "temperatureC": 26,
-          "windSpeedKmh": 47
-        },
-        "halfTimeScore": {
-          "home": 0,
-          "away": 2
-        },
-        "stageName": "League phase",
-        "venueCity": "Recife",
-        "venueCountry": "Brazil",
-        "venueCapacity": 22856
-      }
-    },
     "brasileirao-b-2026-11-08-athletic-atletico-goian-gqhxsr": {
       "game": "brasileirao-b-2026-11-08-athletic-atletico-goian-gqhxsr",
       "model": {
@@ -1746,9 +1259,9 @@
         "referee": "Rafael Rodrigo Klein",
         "refereeStats": {
           "country": "Brazil",
-          "matches": 79,
-          "avgYellow": 4.49,
-          "avgRed": 0.42,
+          "matches": 81,
+          "avgYellow": 4.6,
+          "avgRed": 0.41,
           "avgFouls": 26.3,
           "avgGoals": 2.28
         },
@@ -2205,11 +1718,11 @@
         "referee": "Wagner do Nascimento Magalhaes",
         "refereeStats": {
           "country": "Brazil",
-          "matches": 60,
-          "avgYellow": 5.02,
+          "matches": 61,
+          "avgYellow": 5.07,
           "avgRed": 0.18,
           "avgFouls": 27.4,
-          "avgGoals": 2.73
+          "avgGoals": 2.75
         },
         "weather": {
           "description": "cloudy",
@@ -2665,11 +2178,11 @@
         "referee": "Edina Alves Batista",
         "refereeStats": {
           "country": "Brazil",
-          "matches": 39,
-          "avgYellow": 5.23,
-          "avgRed": 0.31,
+          "matches": 40,
+          "avgYellow": 5.33,
+          "avgRed": 0.3,
           "avgFouls": 26.3,
-          "avgGoals": 2.31
+          "avgGoals": 2.3
         },
         "weather": {
           "description": "cloudy",
@@ -4485,10 +3998,10 @@
         "referee": "Anderson Daronco",
         "refereeStats": {
           "country": "Brazil",
-          "matches": 93,
-          "avgYellow": 4.87,
+          "matches": 96,
+          "avgYellow": 4.83,
           "avgRed": 0.29,
-          "avgFouls": 26.5,
+          "avgFouls": 26.7,
           "avgGoals": 2.33
         },
         "weather": {
@@ -4945,8 +4458,8 @@
         "referee": "Davi de Oliveira Lacerda",
         "refereeStats": {
           "country": "Brazil",
-          "matches": 79,
-          "avgYellow": 4.99,
+          "matches": 80,
+          "avgYellow": 4.97,
           "avgRed": 0.25,
           "avgFouls": 24.1,
           "avgGoals": 2.33
@@ -5405,11 +4918,11 @@
         "referee": "Raphael Claus",
         "refereeStats": {
           "country": "Brazil",
-          "matches": 87,
-          "avgYellow": 3.92,
-          "avgRed": 0.2,
+          "matches": 89,
+          "avgYellow": 3.93,
+          "avgRed": 0.21,
           "avgFouls": 22.5,
-          "avgGoals": 2.23
+          "avgGoals": 2.22
         },
         "weather": {
           "description": "clear",
@@ -5865,11 +5378,11 @@
         "referee": "Wilton Pereira Sampaio",
         "refereeStats": {
           "country": "Brazil",
-          "matches": 86,
-          "avgYellow": 4.9,
-          "avgRed": 0.21,
+          "matches": 88,
+          "avgYellow": 4.93,
+          "avgRed": 0.2,
           "avgFouls": 26.7,
-          "avgGoals": 2.5
+          "avgGoals": 2.45
         },
         "weather": {
           "description": "clear",
@@ -6784,11 +6297,11 @@
         "referee": "Braulio Da Silva Machado",
         "refereeStats": {
           "country": "Brazil",
-          "matches": 33,
-          "avgYellow": 5.39,
-          "avgRed": 0.21,
+          "matches": 35,
+          "avgYellow": 5.4,
+          "avgRed": 0.2,
           "avgFouls": 24.6,
-          "avgGoals": 2.39
+          "avgGoals": 2.37
         },
         "weather": {
           "description": "cloudy",
@@ -7244,11 +6757,11 @@
         "referee": "Matheus Delgado Candançan",
         "refereeStats": {
           "country": "Brazil",
-          "matches": 59,
-          "avgYellow": 3.93,
-          "avgRed": 0.31,
+          "matches": 61,
+          "avgYellow": 4.02,
+          "avgRed": 0.33,
           "avgFouls": 25.3,
-          "avgGoals": 2.76
+          "avgGoals": 2.7
         },
         "weather": {
           "description": "clear",
@@ -7741,9 +7254,9 @@
         "referee": "Rafael Rodrigo Klein",
         "refereeStats": {
           "country": "Brazil",
-          "matches": 79,
-          "avgYellow": 4.49,
-          "avgRed": 0.42,
+          "matches": 81,
+          "avgYellow": 4.6,
+          "avgRed": 0.41,
           "avgFouls": 26.3,
           "avgGoals": 2.28
         },
@@ -8237,11 +7750,11 @@
         "referee": "Flavio Rodrigues De Souza",
         "refereeStats": {
           "country": "Brazil",
-          "matches": 63,
-          "avgYellow": 5.21,
+          "matches": 64,
+          "avgYellow": 5.27,
           "avgRed": 0.3,
           "avgFouls": 25.4,
-          "avgGoals": 2.19
+          "avgGoals": 2.2
         },
         "weather": {
           "description": "clear",
@@ -8733,17 +8246,22 @@
         "referee": "Anderson Daronco",
         "refereeStats": {
           "country": "Brazil",
-          "matches": 93,
-          "avgYellow": 4.87,
+          "matches": 96,
+          "avgYellow": 4.83,
           "avgRed": 0.29,
-          "avgFouls": 26.5,
+          "avgFouls": 26.7,
           "avgGoals": 2.33
         },
         "weather": {
+          "description": "clear",
           "temperatureC": 22,
           "windSpeedKmh": 26
         },
         "travelDistanceKm": 3,
+        "halfTimeScore": {
+          "home": 0,
+          "away": 0
+        },
         "stageName": "Final",
         "venueCity": "Goiânia",
         "venueCountry": "Brazil",
@@ -9220,6 +8738,15 @@
       },
       "picksAt": "2026-11-19T16:05:39.021Z",
       "matchContext": {
+        "referee": "Raphael Claus",
+        "refereeStats": {
+          "country": "Brazil",
+          "matches": 89,
+          "avgYellow": 3.93,
+          "avgRed": 0.21,
+          "avgFouls": 22.5,
+          "avgGoals": 2.22
+        },
         "weather": {
           "description": "cloudy",
           "temperatureC": 28,
@@ -9275,23 +8802,23 @@
       ]
     },
     {
-      "teamId": "brasileirao-b.crb",
-      "name": "CRB",
-      "shortName": "CRB",
-      "code": "CRB",
-      "played": 24,
-      "won": 13,
-      "drawn": 4,
+      "teamId": "brasileirao-b.vila-nova",
+      "name": "Vila Nova FC",
+      "shortName": "Vila Nova",
+      "code": "VIL",
+      "played": 25,
+      "won": 12,
+      "drawn": 6,
       "lost": 7,
-      "goalsFor": 35,
-      "goalsAgainst": 28,
-      "points": 43,
+      "goalsFor": 33,
+      "goalsAgainst": 23,
+      "points": 42,
       "form": [
-        "L",
+        "D",
         "W",
         "L",
-        "W",
-        "D"
+        "D",
+        "W"
       ]
     },
     {
@@ -9299,19 +8826,19 @@
       "name": "Atlético Goianiense",
       "shortName": "Goianiense",
       "code": "ATL",
-      "played": 24,
+      "played": 25,
       "won": 11,
       "drawn": 8,
-      "lost": 5,
+      "lost": 6,
       "goalsFor": 29,
-      "goalsAgainst": 20,
+      "goalsAgainst": 22,
       "points": 41,
       "form": [
-        "L",
         "D",
         "W",
         "W",
-        "D"
+        "D",
+        "L"
       ]
     },
     {
@@ -9335,22 +8862,22 @@
       ]
     },
     {
-      "teamId": "brasileirao-b.vila-nova",
-      "name": "Vila Nova FC",
-      "shortName": "Vila Nova",
-      "code": "VIL",
-      "played": 24,
-      "won": 11,
-      "drawn": 6,
+      "teamId": "brasileirao-b.crb",
+      "name": "CRB",
+      "shortName": "CRB",
+      "code": "CRB",
+      "played": 23,
+      "won": 12,
+      "drawn": 4,
       "lost": 7,
-      "goalsFor": 31,
-      "goalsAgainst": 23,
-      "points": 39,
+      "goalsFor": 34,
+      "goalsAgainst": 28,
+      "points": 40,
       "form": [
         "L",
-        "D",
         "W",
         "L",
+        "W",
         "D"
       ]
     },
@@ -9399,12 +8926,12 @@
       "name": "Botafogo-SP",
       "shortName": "Botafogo-SP",
       "code": "BOT",
-      "played": 24,
+      "played": 23,
       "won": 10,
       "drawn": 5,
-      "lost": 9,
+      "lost": 8,
       "goalsFor": 31,
-      "goalsAgainst": 28,
+      "goalsAgainst": 27,
       "points": 35,
       "form": [
         "W",
