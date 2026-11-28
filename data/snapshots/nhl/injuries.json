@@ -1,10 +1,20 @@
 {
   "schemaVersion": 1,
   "league": "nhl",
-  "observedAt": "2026-11-28T19:54:59.730Z",
+  "observedAt": "2026-11-28T22:34:18.126Z",
   "source": "espn-public-nhl",
   "coverageStatus": "ok",
   "entries": [
+    {
+      "teamId": "nhl.anaheim-ducks",
+      "player": "A.J. Greer",
+      "position": "LW",
+      "status": "Baja",
+      "detail": "Upper Body",
+      "injuryType": "Upper Body",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-11-28T20:09:00.000Z"
+    },
     {
       "teamId": "nhl.anaheim-ducks",
       "player": "Leo Carlsson",
@@ -14,16 +24,6 @@
       "injuryType": "Upper Body",
       "returnDate": "2026-12-01",
       "reportedAt": "2026-11-27T17:05:00.000Z"
-    },
-    {
-      "teamId": "nhl.anaheim-ducks",
-      "player": "A.J. Greer",
-      "position": "LW",
-      "status": "Baja",
-      "detail": "Upper Body",
-      "injuryType": "Upper Body",
-      "returnDate": "2026-12-06",
-      "reportedAt": "2026-11-02T18:46:00.000Z"
     },
     {
       "teamId": "nhl.boston-bruins",
@@ -177,6 +177,16 @@
     },
     {
       "teamId": "nhl.colorado-avalanche",
+      "player": "Martin Necas",
+      "position": "C",
+      "status": "Baja",
+      "detail": "Upper Body",
+      "injuryType": "Upper Body",
+      "returnDate": "2026-12-01",
+      "reportedAt": "2026-11-28T21:01:00.000Z"
+    },
+    {
+      "teamId": "nhl.colorado-avalanche",
       "player": "Nathan MacKinnon",
       "position": "C",
       "status": "Baja",
@@ -184,16 +194,6 @@
       "injuryType": "Lower Body",
       "returnDate": "2027-02-13",
       "reportedAt": "2026-11-28T18:52:00.000Z"
-    },
-    {
-      "teamId": "nhl.colorado-avalanche",
-      "player": "Martin Necas",
-      "position": "C",
-      "status": "Duda",
-      "detail": "Upper Body",
-      "injuryType": "Upper Body",
-      "returnDate": "2026-11-28",
-      "reportedAt": "2026-11-28T14:08:00.000Z"
     },
     {
       "teamId": "nhl.colorado-avalanche",
@@ -362,8 +362,8 @@
       "status": "Baja",
       "detail": "Lower Body",
       "injuryType": "Lower Body",
-      "returnDate": "2026-12-01",
-      "reportedAt": "2026-11-27T23:19:00.000Z"
+      "returnDate": "2026-12-05",
+      "reportedAt": "2026-11-28T21:05:00.000Z"
     },
     {
       "teamId": "nhl.florida-panthers",
@@ -477,16 +477,6 @@
     },
     {
       "teamId": "nhl.new-jersey-devils",
-      "player": "Declan Chisholm",
-      "position": "D",
-      "status": "Duda",
-      "detail": "Enfermedad",
-      "injuryType": "Illness",
-      "returnDate": "2026-11-28",
-      "reportedAt": "2026-11-28T14:08:00.000Z"
-    },
-    {
-      "teamId": "nhl.new-jersey-devils",
       "player": "Brenden Dillon",
       "position": "D",
       "status": "Baja",
@@ -572,7 +562,7 @@
       "status": "Baja",
       "detail": "Lower Body",
       "injuryType": "Lower Body",
-      "returnDate": "2026-11-28",
+      "returnDate": "2026-11-30",
       "reportedAt": "2026-11-24T18:03:00.000Z"
     },
     {
@@ -664,6 +654,16 @@
       "injuryType": "Back",
       "returnDate": "2027-02-13",
       "reportedAt": "2026-10-10T16:58:00.000Z"
+    },
+    {
+      "teamId": "nhl.pittsburgh-penguins",
+      "player": "Rickard Rakell",
+      "position": "RW",
+      "status": "Baja",
+      "detail": "Lower Body",
+      "injuryType": "Lower Body",
+      "returnDate": "2026-11-30",
+      "reportedAt": "2026-11-28T21:41:00.000Z"
     },
     {
       "teamId": "nhl.pittsburgh-penguins",
@@ -837,23 +837,33 @@
     },
     {
       "teamId": "nhl.tampa-bay-lightning",
-      "player": "Erik Cernak",
+      "player": "Victor Hedman",
       "position": "D",
-      "status": "Duda",
-      "detail": "Enfermedad",
-      "injuryType": "Illness",
-      "returnDate": "2026-11-28",
-      "reportedAt": "2026-11-28T14:08:00.000Z"
+      "status": "Baja",
+      "detail": "Parte médico reservado",
+      "injuryType": "Undisclosed",
+      "returnDate": "2026-12-02",
+      "reportedAt": "2026-11-28T21:50:00.000Z"
     },
     {
       "teamId": "nhl.tampa-bay-lightning",
-      "player": "Victor Hedman",
+      "player": "Erik Cernak",
       "position": "D",
-      "status": "Duda",
-      "detail": "Parte médico reservado",
-      "injuryType": "Undisclosed",
-      "returnDate": "2026-11-28",
-      "reportedAt": "2026-11-27T23:15:00.000Z"
+      "status": "Baja",
+      "detail": "Enfermedad",
+      "injuryType": "Illness",
+      "returnDate": "2026-12-02",
+      "reportedAt": "2026-11-28T21:50:00.000Z"
+    },
+    {
+      "teamId": "nhl.tampa-bay-lightning",
+      "player": "Brandon Hagel",
+      "position": "LW",
+      "status": "Baja",
+      "detail": "Lower Body",
+      "injuryType": "Lower Body",
+      "returnDate": "2026-12-02",
+      "reportedAt": "2026-11-28T21:48:00.000Z"
     },
     {
       "teamId": "nhl.tampa-bay-lightning",
@@ -992,7 +1002,7 @@
       "status": "Baja",
       "detail": "Lower Body",
       "injuryType": "Lower Body",
-      "returnDate": "2026-11-30",
+      "returnDate": "2026-12-05",
       "reportedAt": "2026-11-17T22:14:00.000Z"
     },
     {
@@ -1074,6 +1084,16 @@
       "injuryType": "Hip",
       "returnDate": "2026-12-21",
       "reportedAt": "2026-09-28T17:58:00.000Z"
+    },
+    {
+      "teamId": "nhl.vegas-golden-knights",
+      "player": "Mark Stone",
+      "position": "RW",
+      "status": "Baja",
+      "detail": "Parte médico reservado",
+      "injuryType": "Undisclosed",
+      "returnDate": "2026-12-01",
+      "reportedAt": "2026-11-28T20:34:00.000Z"
     },
     {
       "teamId": "nhl.washington-capitals",
