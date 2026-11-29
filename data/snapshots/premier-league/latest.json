@@ -5,7 +5,7 @@
   "season": "premier-league-2026-27",
   "seasonLabel": "2026/27",
   "periodLabel": "Jornada 13",
-  "updatedAt": "2026-11-29T20:24:24.980Z",
+  "updatedAt": "2026-11-29T22:49:23.642Z",
   "source": "football-data",
   "provenance": "derived",
   "isDemo": false,
@@ -9777,6 +9777,84 @@
     },
     "pl-2026-27-md13-hull-city-nottingham-forest": {
       "game": "pl-2026-27-md13-hull-city-nottingham-forest",
+      "cortex": {
+        "headline": "Hull City en casa con más peso ofensivo que un Forest con descanso",
+        "headlineOrigin": "ia",
+        "sections": [
+          {
+            "key": "lectura",
+            "title": "La lectura",
+            "text": "Hull City llega mejor: 39 % de probabilidad y 17 puntos contra 12 del Nottingham Forest, noveno contra decimocuarto. El Forest tiene cinco días de descanso por tres del local, y aun así la proyección lo pone por debajo en goles esperados.",
+            "origin": "ia"
+          },
+          {
+            "key": "goles",
+            "title": "Goles",
+            "text": "Se ve un partido de 2.39 goles esperados, con 42 % de pasar de 2.5 y 47 % de que anoten ambos. El Hull City aporta más: 1.44 por 0.95 del Forest, así que el peso ofensivo se concentra en el local.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Goles esperados",
+                "home": 1.44,
+                "away": 0.95
+              },
+              {
+                "label": "Ambos anotan",
+                "value": "47 %"
+              },
+              {
+                "label": "Más de 2.5 goles",
+                "value": "42 %"
+              }
+            ]
+          },
+          {
+            "key": "ritmo",
+            "title": "Ritmo del partido",
+            "text": "Los córners suman 9.8, con 5.1 del Hull City y 4.7 del Forest: el local empuja más y el visitante no se queda atrás. Las faltas llegan a 22.4, con 11.7 del Forest, así que el juego se corta seguido.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Tiros de esquina",
+                "home": 5.1,
+                "away": 4.7
+              },
+              {
+                "label": "Faltas",
+                "home": 10.8,
+                "away": 11.7
+              },
+              {
+                "label": "Amarillas",
+                "home": 1.9,
+                "away": 2.1
+              }
+            ]
+          },
+          {
+            "key": "tabla",
+            "title": "Tabla y descanso",
+            "text": "El Hull City es noveno con 17 puntos y diferencia de 3 en 12 jornadas. El Nottingham Forest es decimocuarto con 12 puntos y diferencia de -5. El Forest descansa cinco días; el Hull City, tres.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Puntos",
+                "home": 17,
+                "away": 12
+              }
+            ]
+          },
+          {
+            "key": "cambia",
+            "title": "Qué podría cambiarlo",
+            "text": "Las alineaciones pueden ajustar el peso ofensivo del Hull City. El criterio del árbitro define cuánto se corta un partido con 22.4 faltas. El primer gol ordena el ritmo: si cae temprano, el Forest se estira.",
+            "origin": "ia"
+          }
+        ],
+        "fingerprint": "419857608592bec3",
+        "generatedAt": "2026-11-29T22:50:03.635Z",
+        "version": "2"
+      },
       "counts": {
         "corners": {
           "home": 5.11,
@@ -11892,6 +11970,84 @@
     },
     "pl-2026-27-md13-aston-villa-everton": {
       "game": "pl-2026-27-md13-aston-villa-everton",
+      "cortex": {
+        "headline": "Aston Villa favorito en casa ante un Everton con menos descanso",
+        "headlineOrigin": "ia",
+        "sections": [
+          {
+            "key": "lectura",
+            "title": "La lectura",
+            "text": "Aston Villa llega con 50 % de probabilidad y cuatro días de descanso, contra un Everton que tiene tres. El Everton está mejor en la tabla, décimo con 17 puntos frente al décimo tercero con 15, pero juega fuera y con menos recuperación.",
+            "origin": "ia"
+          },
+          {
+            "key": "goles",
+            "title": "Goles",
+            "text": "Se espera un partido de 2.65 goles, con 74 % de superar 1.5 y 50 % de pasar 2.5. Aston Villa aporta más con 1.55 esperados por 1.11 del Everton, y el 52 % de ambos anotan deja la portería contraria abierta.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Goles esperados",
+                "home": 1.55,
+                "away": 1.11
+              },
+              {
+                "label": "Ambos anotan",
+                "value": "52 %"
+              },
+              {
+                "label": "Más de 2.5 goles",
+                "value": "50 %"
+              }
+            ]
+          },
+          {
+            "key": "ritmo",
+            "title": "Ritmo del partido",
+            "text": "Aston Villa empuja con 5.4 tiros de esquina por 4.1 del Everton, 9.5 en total. Las faltas suman 23.4, con el Everton cargando más (12.4), así que el juego se corta y aparece la amarilla visitante.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Tiros de esquina",
+                "home": 5.4,
+                "away": 4.1
+              },
+              {
+                "label": "Faltas",
+                "home": 11,
+                "away": 12.4
+              },
+              {
+                "label": "Amarillas",
+                "home": 1.6,
+                "away": 2.6
+              }
+            ]
+          },
+          {
+            "key": "tabla",
+            "title": "Tabla y descanso",
+            "text": "Everton es décimo con 17 puntos en 12 partidos y diferencia de -2. Aston Villa es décimo tercero con 15 puntos, -3, y llega con un día más de descanso: 4 días contra 3.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Puntos",
+                "home": 15,
+                "away": 17
+              }
+            ]
+          },
+          {
+            "key": "cambia",
+            "title": "Qué podría cambiarlo",
+            "text": "Las alineaciones pueden ajustar el peso ofensivo de cada lado. El criterio del árbitro define cuánto se corta el juego con 23.4 faltas. El primer gol cambia quién empuja y quién espera.",
+            "origin": "ia"
+          }
+        ],
+        "fingerprint": "e030f9066f092fdc",
+        "generatedAt": "2026-11-29T22:50:08.208Z",
+        "version": "2"
+      },
       "counts": {
         "corners": {
           "home": 5.42,

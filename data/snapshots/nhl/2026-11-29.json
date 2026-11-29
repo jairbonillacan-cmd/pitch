@@ -5,7 +5,7 @@
   "season": "nhl-2026-27",
   "seasonLabel": "Temporada 2026-27",
   "periodLabel": "28 nov – 1 dic",
-  "updatedAt": "2026-11-29T20:23:21.998Z",
+  "updatedAt": "2026-11-29T22:48:22.422Z",
   "source": "bzzoiro",
   "provenance": "derived",
   "isDemo": false,
@@ -388,7 +388,7 @@
       "result": {
         "home": 6,
         "away": 2,
-        "observedAt": "2026-11-29T20:22:29.022Z",
+        "observedAt": "2026-11-29T22:47:29.861Z",
         "source": "bzzoiro"
       }
     },
@@ -416,7 +416,7 @@
       "result": {
         "home": 1,
         "away": 2,
-        "observedAt": "2026-11-29T20:22:29.022Z",
+        "observedAt": "2026-11-29T22:47:29.861Z",
         "source": "bzzoiro"
       }
     },
@@ -444,7 +444,7 @@
       "result": {
         "home": 3,
         "away": 2,
-        "observedAt": "2026-11-29T20:22:29.022Z",
+        "observedAt": "2026-11-29T22:47:29.861Z",
         "source": "bzzoiro"
       }
     },
@@ -472,7 +472,7 @@
       "result": {
         "home": 1,
         "away": 4,
-        "observedAt": "2026-11-29T20:22:29.022Z",
+        "observedAt": "2026-11-29T22:47:29.861Z",
         "source": "bzzoiro"
       }
     },
@@ -500,7 +500,7 @@
       "result": {
         "home": 3,
         "away": 2,
-        "observedAt": "2026-11-29T20:22:29.022Z",
+        "observedAt": "2026-11-29T22:47:29.861Z",
         "source": "bzzoiro"
       }
     },
@@ -528,7 +528,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-11-29T20:22:29.022Z",
+        "observedAt": "2026-11-29T22:47:29.861Z",
         "source": "bzzoiro"
       }
     },
@@ -556,7 +556,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-11-29T20:22:29.022Z",
+        "observedAt": "2026-11-29T22:47:29.861Z",
         "source": "bzzoiro"
       }
     },
@@ -584,7 +584,7 @@
       "result": {
         "home": 2,
         "away": 3,
-        "observedAt": "2026-11-29T20:22:29.022Z",
+        "observedAt": "2026-11-29T22:47:29.861Z",
         "source": "bzzoiro"
       }
     },
@@ -612,7 +612,7 @@
       "result": {
         "home": 1,
         "away": 2,
-        "observedAt": "2026-11-29T20:22:29.022Z",
+        "observedAt": "2026-11-29T22:47:29.861Z",
         "source": "bzzoiro"
       }
     },
@@ -640,7 +640,7 @@
       "result": {
         "home": 7,
         "away": 4,
-        "observedAt": "2026-11-29T20:22:29.022Z",
+        "observedAt": "2026-11-29T22:47:29.861Z",
         "source": "bzzoiro"
       }
     },
@@ -668,7 +668,7 @@
       "result": {
         "home": 6,
         "away": 3,
-        "observedAt": "2026-11-29T20:22:29.022Z",
+        "observedAt": "2026-11-29T22:47:29.861Z",
         "source": "bzzoiro"
       }
     },
@@ -696,7 +696,7 @@
       "result": {
         "home": 5,
         "away": 4,
-        "observedAt": "2026-11-29T20:22:29.022Z",
+        "observedAt": "2026-11-29T22:47:29.861Z",
         "source": "bzzoiro"
       }
     },
@@ -724,7 +724,7 @@
       "result": {
         "home": 2,
         "away": 3,
-        "observedAt": "2026-11-29T20:22:29.022Z",
+        "observedAt": "2026-11-29T22:47:29.861Z",
         "source": "bzzoiro"
       }
     },
@@ -755,7 +755,7 @@
       "league": "nhl",
       "season": "nhl-2026-27",
       "startTime": "2026-11-29T22:00:00.000Z",
-      "status": "scheduled",
+      "status": "in_progress",
       "home": {
         "id": "nhl.boston-bruins",
         "league": "nhl",
@@ -9069,22 +9069,22 @@
       "shortName": "Wild",
       "code": "MIN",
       "logoUrl": "/brand/official/nhl/minnesota-wild.png",
-      "played": 28,
+      "played": 29,
       "won": 18,
       "drawn": 0,
-      "lost": 4,
-      "goalsFor": 101,
-      "goalsAgainst": 66,
+      "lost": 5,
+      "goalsFor": 103,
+      "goalsAgainst": 69,
       "points": 42,
       "conference": "Oeste",
       "division": "Central",
       "otLosses": 6,
-      "winPct": 0.643,
+      "winPct": 0.621,
       "seed": 1,
       "form": [
-        "W",
         "L",
         "W",
+        "L",
         "L",
         "L"
       ]
@@ -9662,6 +9662,32 @@
       ]
     },
     {
+      "teamId": "nhl.chicago-blackhawks",
+      "name": "Chicago Blackhawks",
+      "shortName": "Blackhawks",
+      "code": "CHI",
+      "logoUrl": "/brand/official/nhl/chicago-blackhawks.png",
+      "played": 27,
+      "won": 11,
+      "drawn": 0,
+      "lost": 14,
+      "goalsFor": 72,
+      "goalsAgainst": 100,
+      "points": 24,
+      "conference": "Oeste",
+      "division": "Central",
+      "otLosses": 2,
+      "winPct": 0.407,
+      "seed": 13,
+      "form": [
+        "W",
+        "W",
+        "W",
+        "W",
+        "W"
+      ]
+    },
+    {
       "teamId": "nhl.calgary-flames",
       "name": "Calgary Flames",
       "shortName": "Flames",
@@ -9678,7 +9704,7 @@
       "division": "Pacífico",
       "otLosses": 2,
       "winPct": 0.393,
-      "seed": 13,
+      "seed": 14,
       "form": [
         "L",
         "L",
@@ -9756,36 +9782,10 @@
       "division": "Pacífico",
       "otLosses": 2,
       "winPct": 0.417,
-      "seed": 14,
-      "form": [
-        "W",
-        "L",
-        "W",
-        "W",
-        "W"
-      ]
-    },
-    {
-      "teamId": "nhl.chicago-blackhawks",
-      "name": "Chicago Blackhawks",
-      "shortName": "Blackhawks",
-      "code": "CHI",
-      "logoUrl": "/brand/official/nhl/chicago-blackhawks.png",
-      "played": 26,
-      "won": 10,
-      "drawn": 0,
-      "lost": 14,
-      "goalsFor": 69,
-      "goalsAgainst": 98,
-      "points": 22,
-      "conference": "Oeste",
-      "division": "Central",
-      "otLosses": 2,
-      "winPct": 0.385,
       "seed": 15,
       "form": [
-        "L",
         "W",
+        "L",
         "W",
         "W",
         "W"

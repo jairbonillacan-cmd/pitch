@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "nfl",
   "season": "nfl-2026",
-  "updatedAt": "2026-11-29T20:24:24.980Z",
+  "updatedAt": "2026-11-29T22:49:23.642Z",
   "matches": [
     {
       "id": "nfl-2026-w1-new-england-patriots-seattle-seahawks",
@@ -1850,6 +1850,72 @@
       "awayTeam": "nfl.denver-broncos",
       "homeScore": 27,
       "awayScore": 5,
+      "neutralSite": false
+    },
+    {
+      "id": "nfl-2026-w12-new-orleans-saints-cincinnati-bengals",
+      "date": "2026-11-29",
+      "startTime": "2026-11-29T18:00:00.000Z",
+      "round": "Semana 12",
+      "homeTeam": "nfl.cincinnati-bengals",
+      "awayTeam": "nfl.new-orleans-saints",
+      "homeScore": 19,
+      "awayScore": 9,
+      "neutralSite": false
+    },
+    {
+      "id": "nfl-2026-w12-baltimore-ravens-houston-texans",
+      "date": "2026-11-29",
+      "startTime": "2026-11-29T18:00:00.000Z",
+      "round": "Semana 12",
+      "homeTeam": "nfl.houston-texans",
+      "awayTeam": "nfl.baltimore-ravens",
+      "homeScore": 26,
+      "awayScore": 23,
+      "neutralSite": false
+    },
+    {
+      "id": "nfl-2026-w12-new-york-giants-indianapolis-colts",
+      "date": "2026-11-29",
+      "startTime": "2026-11-29T18:00:00.000Z",
+      "round": "Semana 12",
+      "homeTeam": "nfl.indianapolis-colts",
+      "awayTeam": "nfl.new-york-giants",
+      "homeScore": 30,
+      "awayScore": 34,
+      "neutralSite": false
+    },
+    {
+      "id": "nfl-2026-w12-tennessee-titans-jacksonville-jaguars",
+      "date": "2026-11-29",
+      "startTime": "2026-11-29T18:00:00.000Z",
+      "round": "Semana 12",
+      "homeTeam": "nfl.jacksonville-jaguars",
+      "awayTeam": "nfl.tennessee-titans",
+      "homeScore": 37,
+      "awayScore": 20,
+      "neutralSite": false
+    },
+    {
+      "id": "nfl-2026-w12-new-york-jets-miami-dolphins",
+      "date": "2026-11-29",
+      "startTime": "2026-11-29T18:00:00.000Z",
+      "round": "Semana 12",
+      "homeTeam": "nfl.miami-dolphins",
+      "awayTeam": "nfl.new-york-jets",
+      "homeScore": 12,
+      "awayScore": 23,
+      "neutralSite": false
+    },
+    {
+      "id": "nfl-2026-w12-atlanta-falcons-minnesota-vikings",
+      "date": "2026-11-29",
+      "startTime": "2026-11-29T18:00:00.000Z",
+      "round": "Semana 12",
+      "homeTeam": "nfl.minnesota-vikings",
+      "awayTeam": "nfl.atlanta-falcons",
+      "homeScore": 28,
+      "awayScore": 14,
       "neutralSite": false
     }
   ]

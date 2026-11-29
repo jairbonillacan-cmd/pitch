@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "league": "nfl",
-  "observedAt": "2026-11-29T20:25:08.508Z",
+  "observedAt": "2026-11-29T22:50:12.937Z",
   "entries": [
     {
       "gameId": "nfl-2026-w12-atlanta-falcons-minnesota-vikings",
@@ -43,16 +43,16 @@
       "gameId": "nfl-2026-w12-carolina-panthers-tampa-bay-buccaneers",
       "source": "kalshi",
       "unit": "contracts",
-      "observedAt": "2026-11-29T20:25:08.508Z",
+      "observedAt": "2026-11-29T22:50:12.937Z",
       "outcomes": [
         {
           "side": "home",
-          "volume": 33782.57,
+          "volume": 40963.74,
           "price": 0.61
         },
         {
           "side": "away",
-          "volume": 118578.75,
+          "volume": 137831.9,
           "price": 0.4
         }
       ]
@@ -133,16 +133,16 @@
       "gameId": "nfl-2026-w12-las-vegas-raiders-cleveland-browns",
       "source": "kalshi",
       "unit": "contracts",
-      "observedAt": "2026-11-29T20:25:08.508Z",
+      "observedAt": "2026-11-29T22:50:12.937Z",
       "outcomes": [
         {
           "side": "home",
-          "volume": 127964.11,
+          "volume": 230908.46,
           "price": 0.7
         },
         {
           "side": "away",
-          "volume": 622002.18,
+          "volume": 1085372.05,
           "price": 0.31
         }
       ]
