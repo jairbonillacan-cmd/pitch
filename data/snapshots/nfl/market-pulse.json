@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "league": "nfl",
-  "observedAt": "2026-11-29T19:08:58.065Z",
+  "observedAt": "2026-11-29T20:25:08.508Z",
   "entries": [
     {
       "gameId": "nfl-2026-w12-atlanta-falcons-minnesota-vikings",
@@ -43,16 +43,16 @@
       "gameId": "nfl-2026-w12-carolina-panthers-tampa-bay-buccaneers",
       "source": "kalshi",
       "unit": "contracts",
-      "observedAt": "2026-11-29T19:08:58.065Z",
+      "observedAt": "2026-11-29T20:25:08.508Z",
       "outcomes": [
         {
           "side": "home",
-          "volume": 33327.05,
+          "volume": 33782.57,
           "price": 0.61
         },
         {
           "side": "away",
-          "volume": 113726.37,
+          "volume": 118578.75,
           "price": 0.4
         }
       ]
@@ -133,16 +133,16 @@
       "gameId": "nfl-2026-w12-las-vegas-raiders-cleveland-browns",
       "source": "kalshi",
       "unit": "contracts",
-      "observedAt": "2026-11-29T19:08:58.065Z",
+      "observedAt": "2026-11-29T20:25:08.508Z",
       "outcomes": [
         {
           "side": "home",
-          "volume": 111596.33,
+          "volume": 127964.11,
           "price": 0.7
         },
         {
           "side": "away",
-          "volume": 539097.24,
+          "volume": 622002.18,
           "price": 0.31
         }
       ]
@@ -151,16 +151,16 @@
       "gameId": "nfl-2026-w12-new-england-patriots-los-angeles-chargers",
       "source": "kalshi",
       "unit": "contracts",
-      "observedAt": "2026-11-29T19:08:58.065Z",
+      "observedAt": "2026-11-29T20:25:08.508Z",
       "outcomes": [
         {
           "side": "home",
-          "volume": 404502.66,
+          "volume": 447312.39,
           "price": 0.38
         },
         {
           "side": "away",
-          "volume": 545305.83,
+          "volume": 606812.83,
           "price": 0.63
         }
       ]
@@ -241,17 +241,17 @@
       "gameId": "nfl-2026-w12-seattle-seahawks-san-francisco-49ers",
       "source": "kalshi",
       "unit": "contracts",
-      "observedAt": "2026-11-29T19:08:58.065Z",
+      "observedAt": "2026-11-29T20:25:08.508Z",
       "outcomes": [
         {
           "side": "home",
-          "volume": 2930516.4,
-          "price": 0.48
+          "volume": 3345636.44,
+          "price": 0.49
         },
         {
           "side": "away",
-          "volume": 3764372.28,
-          "price": 0.53
+          "volume": 3992190.77,
+          "price": 0.52
         }
       ]
     },
@@ -277,16 +277,16 @@
       "gameId": "nfl-2026-w12-washington-commanders-arizona-cardinals",
       "source": "kalshi",
       "unit": "contracts",
-      "observedAt": "2026-11-29T19:08:58.065Z",
+      "observedAt": "2026-11-29T20:25:08.508Z",
       "outcomes": [
         {
           "side": "home",
-          "volume": 249537.85,
+          "volume": 369059.5,
           "price": 0.28
         },
         {
           "side": "away",
-          "volume": 272464.24,
+          "volume": 296415.49,
           "price": 0.73
         }
       ]

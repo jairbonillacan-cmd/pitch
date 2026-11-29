@@ -5,7 +5,7 @@
   "season": "premier-league-2026-27",
   "seasonLabel": "2026/27",
   "periodLabel": "Jornada 13",
-  "updatedAt": "2026-11-29T19:07:32.115Z",
+  "updatedAt": "2026-11-29T20:24:24.980Z",
   "source": "football-data",
   "provenance": "derived",
   "isDemo": false,
@@ -12556,6 +12556,84 @@
     },
     "pl-2026-27-md13-brentford-arsenal": {
       "game": "pl-2026-27-md13-brentford-arsenal",
+      "cortex": {
+        "headline": "Arsenal favorito con poco margen en el marcador esperado",
+        "headlineOrigin": "ia",
+        "sections": [
+          {
+            "key": "lectura",
+            "title": "La lectura",
+            "text": "El Arsenal llega mejor: es líder con 29 puntos y 49 % de probabilidad, contra un Brentford sexto con 20. La diferencia en la tabla es clara, aunque el descanso favorece al local con 4 días por 3 del visitante.",
+            "origin": "ia"
+          },
+          {
+            "key": "goles",
+            "title": "Goles",
+            "text": "Se ve un partido de anotaciones moderadas: 2.61 goles esperados en total y 49 % de que pasen de 2.5. El aporte está repartido, con 1.30 para el Brentford y 1.31 para el Arsenal, y 52 % de que ambos anoten.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Goles esperados",
+                "home": 1.3,
+                "away": 1.31
+              },
+              {
+                "label": "Ambos anotan",
+                "value": "52 %"
+              },
+              {
+                "label": "Más de 2.5 goles",
+                "value": "49 %"
+              }
+            ]
+          },
+          {
+            "key": "ritmo",
+            "title": "Ritmo del partido",
+            "text": "El Arsenal empuja más con 5.1 tiros de esquina por 4.2 del Brentford, 9.3 en total. En faltas el local corta más el juego con 12.9 contra 9.5, para 22.5 en conjunto: un partido trabado en la mitad.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Tiros de esquina",
+                "home": 4.2,
+                "away": 5.1
+              },
+              {
+                "label": "Faltas",
+                "home": 12.9,
+                "away": 9.5
+              },
+              {
+                "label": "Amarillas",
+                "home": 2,
+                "away": 2
+              }
+            ]
+          },
+          {
+            "key": "tabla",
+            "title": "Tabla y descanso",
+            "text": "El Arsenal manda con 29 puntos en 12 jornadas y diferencia de 10. El Brentford es sexto con 20 puntos, 12 jugados y diferencia de 13. El local descansa 4 días y el visitante 3.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Puntos",
+                "home": 20,
+                "away": 29
+              }
+            ]
+          },
+          {
+            "key": "cambia",
+            "title": "Qué podría cambiarlo",
+            "text": "Las alineaciones pueden ajustar el peso ofensivo de cada lado. El criterio del árbitro define cuánto se corta el juego con faltas. El primer gol cambia quién empuja y quién espera.",
+            "origin": "ia"
+          }
+        ],
+        "fingerprint": "cc03bf60ce68223d",
+        "generatedAt": "2026-11-29T20:25:00.056Z",
+        "version": "2"
+      },
       "counts": {
         "corners": {
           "home": 4.19,
@@ -14625,6 +14703,84 @@
     },
     "pl-2026-27-md13-tottenham-hotspur-fulham": {
       "game": "pl-2026-27-md13-tottenham-hotspur-fulham",
+      "cortex": {
+        "headline": "Tottenham, favorito en casa por probabilidad y mejor posición",
+        "headlineOrigin": "ia",
+        "sections": [
+          {
+            "key": "lectura",
+            "title": "La lectura",
+            "text": "Tottenham parte adelante: gana en 46 % de los escenarios, contra 28 % de Fulham; el empate se queda en 27 %.",
+            "origin": "plantilla"
+          },
+          {
+            "key": "goles",
+            "title": "Goles",
+            "text": "El total esperado es de 2.26 goles, con 1.28 del Tottenham y 0.98 del Fulham. El 65 % de más de 1.5 goles y el 39 % de más de 2.5 describen un partido con margen, y el 44 % de ambos anotan reparte el peso ofensivo.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Goles esperados",
+                "home": 1.28,
+                "away": 0.98
+              },
+              {
+                "label": "Ambos anotan",
+                "value": "44 %"
+              },
+              {
+                "label": "Más de 2.5 goles",
+                "value": "39 %"
+              }
+            ]
+          },
+          {
+            "key": "ritmo",
+            "title": "Ritmo del partido",
+            "text": "Los córners se inclinan al Tottenham, 6.1 por 4.7 del Fulham, con 10.7 de total: el local empuja. Las faltas suman 23.5, con 12.1 del Fulham y 11.3 del Tottenham, y 4.0 amarillas anticipan un juego cortado.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Tiros de esquina",
+                "home": 6.1,
+                "away": 4.7
+              },
+              {
+                "label": "Faltas",
+                "home": 11.3,
+                "away": 12.1
+              },
+              {
+                "label": "Amarillas",
+                "home": 1.7,
+                "away": 2.3
+              }
+            ]
+          },
+          {
+            "key": "tabla",
+            "title": "Tabla y descanso",
+            "text": "El Tottenham es octavo con 18 puntos en 12 partidos y diferencia de más 3. El Fulham es decimoséptimo con 11 puntos en 12 jornadas y diferencia de menos 3. Ambos llegan con 4 días de descanso.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Puntos",
+                "home": 18,
+                "away": 11
+              }
+            ]
+          },
+          {
+            "key": "cambia",
+            "title": "Qué podría cambiarlo",
+            "text": "Las alineaciones pueden ajustar el peso ofensivo de cada lado. El criterio del árbitro define cuánto se sostiene el ritmo de faltas y amarillas. El primer gol ordena el partido: si cae temprano, el Fulham se estira.",
+            "origin": "ia"
+          }
+        ],
+        "fingerprint": "10be000d07a49777",
+        "generatedAt": "2026-11-29T20:25:08.021Z",
+        "version": "2"
+      },
       "counts": {
         "corners": {
           "home": 6.08,

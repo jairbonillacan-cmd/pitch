@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "league": "nba",
-  "observedAt": "2026-11-29T19:00:36.037Z",
+  "observedAt": "2026-11-29T20:23:21.998Z",
   "source": "espn-public-nba",
   "coverageStatus": "ok",
   "entries": [
@@ -62,8 +62,8 @@
       "status": "Baja",
       "detail": "Enfermedad",
       "injuryType": "Illness",
-      "returnDate": "2026-11-29",
-      "reportedAt": "2026-11-28T23:13:00.000Z"
+      "returnDate": "2026-11-30",
+      "reportedAt": "2026-11-29T19:37:00.000Z"
     },
     {
       "teamId": "nba.brooklyn-nets",
@@ -167,23 +167,23 @@
     },
     {
       "teamId": "nba.dallas-mavericks",
-      "player": "Kyrie Irving",
-      "position": "G",
-      "status": "Duda",
-      "detail": "Rodilla",
-      "injuryType": "Knee",
-      "returnDate": "2026-11-30",
-      "reportedAt": "2026-11-29T16:06:00.000Z"
-    },
-    {
-      "teamId": "nba.dallas-mavericks",
       "player": "Caleb Martin",
       "position": "F",
       "status": "Duda",
       "detail": "Tobillo",
       "injuryType": "Ankle",
       "returnDate": "2026-11-30",
-      "reportedAt": "2026-11-28T05:35:00.000Z"
+      "reportedAt": "2026-11-29T19:04:00.000Z"
+    },
+    {
+      "teamId": "nba.dallas-mavericks",
+      "player": "Kyrie Irving",
+      "position": "G",
+      "status": "Duda",
+      "detail": "Rodilla",
+      "injuryType": "Knee",
+      "returnDate": "2026-11-30",
+      "reportedAt": "2026-11-29T18:58:00.000Z"
     },
     {
       "teamId": "nba.dallas-mavericks",
@@ -392,7 +392,7 @@
       "status": "Baja",
       "detail": "Rodilla",
       "injuryType": "Knee",
-      "returnDate": "2026-11-29",
+      "returnDate": "2026-12-06",
       "reportedAt": "2026-10-15T01:03:00.000Z"
     },
     {
@@ -414,16 +414,6 @@
       "injuryType": "Ankle",
       "returnDate": "2026-12-01",
       "reportedAt": "2026-11-29T16:04:00.000Z"
-    },
-    {
-      "teamId": "nba.memphis-grizzlies",
-      "player": "Isaiah Stewart",
-      "position": "C",
-      "status": "Duda",
-      "detail": "Cadera",
-      "injuryType": "Hip",
-      "returnDate": "2026-11-29",
-      "reportedAt": "2026-11-28T23:18:00.000Z"
     },
     {
       "teamId": "nba.memphis-grizzlies",
@@ -527,6 +517,16 @@
     },
     {
       "teamId": "nba.minnesota-timberwolves",
+      "player": "Jaylen Clark",
+      "position": "G",
+      "status": "Baja",
+      "detail": "Isquiotibiales",
+      "injuryType": "Hamstring",
+      "returnDate": "2026-12-10",
+      "reportedAt": "2026-11-29T19:07:00.000Z"
+    },
+    {
+      "teamId": "nba.minnesota-timberwolves",
       "player": "Rocco Zikarsky",
       "position": "C",
       "status": "Duda",
@@ -564,16 +564,6 @@
       "injuryType": "Achilles",
       "returnDate": "2027-01-03",
       "reportedAt": "2026-11-24T17:10:00.000Z"
-    },
-    {
-      "teamId": "nba.minnesota-timberwolves",
-      "player": "Jaylen Clark",
-      "position": "G",
-      "status": "Baja",
-      "detail": "Isquiotibiales",
-      "injuryType": "Hamstring",
-      "returnDate": "2026-11-29",
-      "reportedAt": "2026-11-15T22:40:00.000Z"
     },
     {
       "teamId": "nba.minnesota-timberwolves",
@@ -867,6 +857,16 @@
     },
     {
       "teamId": "nba.portland-trail-blazers",
+      "player": "Chris Youngblood",
+      "position": "G",
+      "status": "Baja",
+      "detail": "Heel",
+      "injuryType": "Heel",
+      "returnDate": "2026-12-05",
+      "reportedAt": "2026-11-29T19:20:00.000Z"
+    },
+    {
+      "teamId": "nba.portland-trail-blazers",
       "player": "Ja Morant",
       "position": "G",
       "status": "Baja",
@@ -897,16 +897,6 @@
     },
     {
       "teamId": "nba.portland-trail-blazers",
-      "player": "Chris Youngblood",
-      "position": "G",
-      "status": "Baja",
-      "detail": "Heel",
-      "injuryType": "Heel",
-      "returnDate": "2026-11-29",
-      "reportedAt": "2026-11-27T00:56:00.000Z"
-    },
-    {
-      "teamId": "nba.portland-trail-blazers",
       "player": "Vit Krejci",
       "position": "G",
       "status": "Baja",
@@ -929,11 +919,11 @@
       "teamId": "nba.sacramento-kings",
       "player": "Zach LaVine",
       "position": "G",
-      "status": "Duda",
+      "status": "Baja",
       "detail": "Rodilla",
       "injuryType": "Knee",
-      "returnDate": "2026-11-29",
-      "reportedAt": "2026-11-29T01:29:00.000Z"
+      "returnDate": "2026-11-30",
+      "reportedAt": "2026-11-29T19:50:00.000Z"
     },
     {
       "teamId": "nba.sacramento-kings",
@@ -957,23 +947,13 @@
     },
     {
       "teamId": "nba.san-antonio-spurs",
-      "player": "Keldon Johnson",
-      "position": "F",
-      "status": "Duda",
-      "detail": "Rodilla",
-      "injuryType": "Knee",
-      "returnDate": "2026-11-29",
-      "reportedAt": "2026-11-28T23:17:00.000Z"
-    },
-    {
-      "teamId": "nba.san-antonio-spurs",
       "player": "Tobias Harris",
       "position": "F",
       "status": "Baja",
       "detail": "Gemelo",
       "injuryType": "Calf",
       "returnDate": "2026-12-03",
-      "reportedAt": "2026-11-16T19:26:00.000Z"
+      "reportedAt": "2026-11-29T19:26:00.000Z"
     },
     {
       "teamId": "nba.san-antonio-spurs",
