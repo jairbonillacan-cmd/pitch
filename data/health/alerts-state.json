@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAtUtc": "2026-11-28T22:35:19.209Z",
+  "updatedAtUtc": "2026-11-29T00:46:49Z",
   "openIncidents": {
     "validation::calendario::premier-league": {
       "incidentKey": "validation::calendario::premier-league",
@@ -12,9 +12,9 @@
       "workflowId": "pre-mvp-snapshot",
       "message": "EMPTY_OR_REGRESSED_SNAPSHOT: El candidato perdió marcadores finales en Jornada 12 (4 < 10).",
       "failingSinceUtc": "2026-11-28T13:26:26.978Z",
-      "lastSeenAtUtc": "2026-11-28T22:35:19.209Z",
+      "lastSeenAtUtc": "2026-11-29T00:46:49Z",
       "emailedAtUtc": null,
-      "occurrences": 6
+      "occurrences": 7
     },
     "validation::calendario::bundesliga": {
       "incidentKey": "validation::calendario::bundesliga",
@@ -26,9 +26,9 @@
       "workflowId": "pre-mvp-snapshot",
       "message": "EMPTY_OR_REGRESSED_SNAPSHOT: El candidato perdió marcadores finales en Jornada 11 (1 < 9).",
       "failingSinceUtc": "2026-11-28T00:46:51.260Z",
-      "lastSeenAtUtc": "2026-11-28T22:35:19.209Z",
+      "lastSeenAtUtc": "2026-11-29T00:46:49Z",
       "emailedAtUtc": null,
-      "occurrences": 10
+      "occurrences": 11
     },
     "validation::calendario::serie-a": {
       "incidentKey": "validation::calendario::serie-a",
@@ -40,9 +40,9 @@
       "workflowId": "pre-mvp-snapshot",
       "message": "EMPTY_OR_REGRESSED_SNAPSHOT: El candidato perdió marcadores finales en Jornada 13 (4 < 10).",
       "failingSinceUtc": "2026-11-28T13:26:26.978Z",
-      "lastSeenAtUtc": "2026-11-28T22:35:19.209Z",
+      "lastSeenAtUtc": "2026-11-29T00:46:49Z",
       "emailedAtUtc": null,
-      "occurrences": 6
+      "occurrences": 7
     },
     "validation::calendario::ligue-1": {
       "incidentKey": "validation::calendario::ligue-1",
@@ -54,9 +54,9 @@
       "workflowId": "pre-mvp-snapshot",
       "message": "EMPTY_OR_REGRESSED_SNAPSHOT: El candidato perdió marcadores finales en Jornada 12 (6 < 9).",
       "failingSinceUtc": "2026-11-28T00:46:51.260Z",
-      "lastSeenAtUtc": "2026-11-28T22:35:19.209Z",
+      "lastSeenAtUtc": "2026-11-29T00:46:49Z",
       "emailedAtUtc": null,
-      "occurrences": 10
+      "occurrences": 11
     },
     "validation::calendario::liga-mx": {
       "incidentKey": "validation::calendario::liga-mx",
@@ -68,22 +68,9 @@
       "workflowId": "pre-mvp-snapshot",
       "message": "EMPTY_OR_REGRESSED_SNAPSHOT: El candidato perdió marcadores finales en Liguilla (4 < 9).",
       "failingSinceUtc": "2026-11-26T20:07:51.050Z",
-      "lastSeenAtUtc": "2026-11-28T22:35:19.209Z",
+      "lastSeenAtUtc": "2026-11-29T00:46:49Z",
       "emailedAtUtc": null,
-      "occurrences": 19
-    },
-    "stale::momios::laliga": {
-      "incidentKey": "stale::momios::laliga",
-      "kind": "stale_data",
-      "severity": "critical",
-      "targetLabel": "LaLiga · Momios",
-      "league": "laliga",
-      "dataType": "momios",
-      "message": "Última cuota de LaLiga capturada hace 73.8 h (límite alerta 36 h; caduca en app a las 72 h).",
-      "failingSinceUtc": "2026-11-27T10:02:59Z",
-      "lastSeenAtUtc": "2026-11-28T22:35:19.209Z",
-      "emailedAtUtc": null,
-      "occurrences": 14
+      "occurrences": 20
     }
   }
 }

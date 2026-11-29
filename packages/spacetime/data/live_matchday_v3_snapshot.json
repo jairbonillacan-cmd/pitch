@@ -1,7 +1,7 @@
 {
   "schema_version": "3.2.0",
   "suite_codename": "PitchLab Spacetime Suite v3.2",
-  "generated_at": "2026-11-28T19:04:40Z",
+  "generated_at": "2026-11-29T00:46:49Z",
   "n_matchups": 242,
   "n_teams": 376,
   "python_total_latency_ms": 110.5195,
@@ -24,7 +24,7 @@
   "institutionally_confirmed_count": 0,
   "outlooks_meta": {
     "schema_version": "match_outlook_v3.2.0",
-    "generated_at_utc": "2026-11-28T19:04:40Z",
+    "generated_at_utc": "2026-11-29T00:46:49Z",
     "max_quote_age_hours": 72,
     "n_outlooks_total": 130,
     "n_football": 84,
@@ -41,11 +41,11 @@
     "n_with_fresh_sharp_quotes_lt_72h": 24,
     "n_with_any_fresh_quotes_lt_72h": 24,
     "timeseries_files_scanned": 1,
-    "timeseries_rows_validated": 4035,
-    "timeseries_rows_fresh_lt_72h": 4035,
+    "timeseries_rows_validated": 4318,
+    "timeseries_rows_fresh_lt_72h": 4318,
     "capture_status": "active_permitted_capture",
-    "health_generated_at_utc": "2026-11-28T19:04:40Z",
-    "regeneration_latency_ms": 624.3769,
+    "health_generated_at_utc": "2026-11-29T00:46:49Z",
+    "regeneration_latency_ms": 462.3785,
     "active_sources": [
       "bzzoiro_odds"
     ]
@@ -60,7 +60,7 @@
       "homeTeam": "Buffalo Bills",
       "awayTeam": "Minnesota Vikings",
       "kickoffUtc": null,
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -240,7 +240,7 @@
       "homeTeam": "Buffalo Bills",
       "awayTeam": "New York Jets",
       "kickoffUtc": null,
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -420,7 +420,7 @@
       "homeTeam": "Carolina Panthers",
       "awayTeam": "New Orleans Saints",
       "kickoffUtc": null,
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -600,7 +600,7 @@
       "homeTeam": "Houston Texans",
       "awayTeam": "Cleveland Browns",
       "kickoffUtc": null,
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -780,7 +780,7 @@
       "homeTeam": "Jacksonville Jaguars",
       "awayTeam": "Tennessee Titans",
       "kickoffUtc": "2026-11-29T18:00:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -960,7 +960,7 @@
       "homeTeam": "Kansas City Chiefs",
       "awayTeam": "Atlanta Falcons",
       "kickoffUtc": null,
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -1140,7 +1140,7 @@
       "homeTeam": "Los Angeles Chargers",
       "awayTeam": "Baltimore Ravens",
       "kickoffUtc": null,
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -1320,7 +1320,7 @@
       "homeTeam": "Los Angeles Rams",
       "awayTeam": "Arizona Cardinals",
       "kickoffUtc": null,
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -1500,7 +1500,7 @@
       "homeTeam": "Miami Dolphins",
       "awayTeam": "Indianapolis Colts",
       "kickoffUtc": null,
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -1680,7 +1680,7 @@
       "homeTeam": "Minnesota Vikings",
       "awayTeam": "Green Bay Packers",
       "kickoffUtc": null,
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -1860,7 +1860,7 @@
       "homeTeam": "New England Patriots",
       "awayTeam": "Detroit Lions",
       "kickoffUtc": null,
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -2040,7 +2040,7 @@
       "homeTeam": "Pittsburgh Steelers",
       "awayTeam": "Cincinnati Bengals",
       "kickoffUtc": null,
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -2220,7 +2220,7 @@
       "homeTeam": "San Francisco 49ers",
       "awayTeam": "Dallas Cowboys",
       "kickoffUtc": null,
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -2400,7 +2400,7 @@
       "homeTeam": "Seattle Seahawks",
       "awayTeam": "Las Vegas Raiders",
       "kickoffUtc": null,
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -2580,7 +2580,7 @@
       "homeTeam": "Washington Commanders",
       "awayTeam": "New York Giants",
       "kickoffUtc": null,
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -2760,7 +2760,7 @@
       "homeTeam": "Baltimore Ravens",
       "awayTeam": "Jacksonville Jaguars",
       "kickoffUtc": "2026-11-06T01:15:00Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -2940,7 +2940,7 @@
       "homeTeam": "Atlanta Falcons",
       "awayTeam": "Cincinnati Bengals",
       "kickoffUtc": "2026-11-08T14:30:00Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -3120,7 +3120,7 @@
       "homeTeam": "Arizona Cardinals",
       "awayTeam": "Atlanta Falcons",
       "kickoffUtc": "2026-11-08T14:32:00Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -3300,7 +3300,7 @@
       "homeTeam": "Baltimore Ravens",
       "awayTeam": "Buffalo Bills",
       "kickoffUtc": "2026-11-08T14:32:00Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -3480,7 +3480,7 @@
       "homeTeam": "Carolina Panthers",
       "awayTeam": "Denver Broncos",
       "kickoffUtc": "2026-11-08T18:00:00Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -3660,7 +3660,7 @@
       "homeTeam": "Indianapolis Colts",
       "awayTeam": "Dallas Cowboys",
       "kickoffUtc": "2026-11-08T18:00:00Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -3840,7 +3840,7 @@
       "homeTeam": "Kansas City Chiefs",
       "awayTeam": "New York Jets",
       "kickoffUtc": "2026-11-08T18:00:00Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -4020,7 +4020,7 @@
       "homeTeam": "Miami Dolphins",
       "awayTeam": "Detroit Lions",
       "kickoffUtc": "2026-11-08T18:00:00Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -4200,7 +4200,7 @@
       "homeTeam": "New Orleans Saints",
       "awayTeam": "Cleveland Browns",
       "kickoffUtc": "2026-11-08T18:00:00Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -4380,7 +4380,7 @@
       "homeTeam": "Philadelphia Eagles",
       "awayTeam": "New York Giants",
       "kickoffUtc": "2026-11-08T18:00:00Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -4560,7 +4560,7 @@
       "homeTeam": "Washington Commanders",
       "awayTeam": "Los Angeles Rams",
       "kickoffUtc": "2026-11-08T18:00:00Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -4740,7 +4740,7 @@
       "homeTeam": "Los Angeles Chargers",
       "awayTeam": "Houston Texans",
       "kickoffUtc": "2026-11-08T21:05:00Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -4920,7 +4920,7 @@
       "homeTeam": "New England Patriots",
       "awayTeam": "Green Bay Packers",
       "kickoffUtc": "2026-11-08T21:25:00Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -5100,7 +5100,7 @@
       "homeTeam": "San Francisco 49ers",
       "awayTeam": "Las Vegas Raiders",
       "kickoffUtc": "2026-11-08T21:25:00Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -5280,7 +5280,7 @@
       "homeTeam": "Seattle Seahawks",
       "awayTeam": "Arizona Cardinals",
       "kickoffUtc": "2026-11-08T21:25:00Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -5460,7 +5460,7 @@
       "homeTeam": "Chicago Bears",
       "awayTeam": "Tampa Bay Buccaneers",
       "kickoffUtc": "2026-11-09T01:20:00Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -5640,7 +5640,7 @@
       "homeTeam": "Minnesota Vikings",
       "awayTeam": "Buffalo Bills",
       "kickoffUtc": "2026-11-10T01:15:00Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -5820,7 +5820,7 @@
       "homeTeam": "New York Giants",
       "awayTeam": "Washington Commanders",
       "kickoffUtc": "2026-11-13T01:15:00Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -6000,7 +6000,7 @@
       "homeTeam": "Detroit Lions",
       "awayTeam": "New England Patriots",
       "kickoffUtc": "2026-11-15T14:30:00Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -6180,7 +6180,7 @@
       "homeTeam": "Green Bay Packers",
       "awayTeam": "Minnesota Vikings",
       "kickoffUtc": "2026-11-15T18:00:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -6360,7 +6360,7 @@
       "homeTeam": "New York Jets",
       "awayTeam": "Buffalo Bills",
       "kickoffUtc": "2026-11-15T18:00:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -6540,7 +6540,7 @@
       "homeTeam": "Atlanta Falcons",
       "awayTeam": "Kansas City Chiefs",
       "kickoffUtc": "2026-11-15T18:00:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -6720,7 +6720,7 @@
       "homeTeam": "Cleveland Browns",
       "awayTeam": "Houston Texans",
       "kickoffUtc": "2026-11-15T18:00:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -6900,7 +6900,7 @@
       "homeTeam": "Indianapolis Colts",
       "awayTeam": "Miami Dolphins",
       "kickoffUtc": "2026-11-15T18:00:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -7080,7 +7080,7 @@
       "homeTeam": "New Orleans Saints",
       "awayTeam": "Carolina Panthers",
       "kickoffUtc": "2026-11-15T18:00:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -7260,7 +7260,7 @@
       "homeTeam": "Tennessee Titans",
       "awayTeam": "Jacksonville Jaguars",
       "kickoffUtc": "2026-11-15T18:00:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -7440,7 +7440,7 @@
       "homeTeam": "Arizona Cardinals",
       "awayTeam": "Los Angeles Rams",
       "kickoffUtc": "2026-11-15T21:05:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -7620,7 +7620,7 @@
       "homeTeam": "Las Vegas Raiders",
       "awayTeam": "Seattle Seahawks",
       "kickoffUtc": "2026-11-15T21:05:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -7800,7 +7800,7 @@
       "homeTeam": "Dallas Cowboys",
       "awayTeam": "San Francisco 49ers",
       "kickoffUtc": "2026-11-15T21:25:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -7980,7 +7980,7 @@
       "homeTeam": "Cincinnati Bengals",
       "awayTeam": "Pittsburgh Steelers",
       "kickoffUtc": "2026-11-16T01:20:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -8160,7 +8160,7 @@
       "homeTeam": "Baltimore Ravens",
       "awayTeam": "Los Angeles Chargers",
       "kickoffUtc": "2026-11-17T01:15:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -8340,7 +8340,7 @@
       "homeTeam": "1.FC Unión Berlín",
       "awayTeam": "RB Leipzig",
       "kickoffUtc": "2026-11-21T14:30:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -10245,7 +10245,7 @@
       "homeTeam": "1.FSV Mainz 05",
       "awayTeam": "1.FC Unión Berlín",
       "kickoffUtc": "2026-11-28T14:30:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -12298,7 +12298,7 @@
       "homeTeam": "Bayer 04 Leverkusen",
       "awayTeam": "SC Paderborn 07",
       "kickoffUtc": "2026-11-21T14:30:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -14203,7 +14203,7 @@
       "homeTeam": "Borussia Dortmund",
       "awayTeam": "Bayer 04 Leverkusen",
       "kickoffUtc": "2026-11-29T18:30:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -14312,7 +14312,7 @@
           ],
           "market": {
             "book": "pinnacle",
-            "tsCaptured": "2026-11-28T16:37:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.031061169616471318,
             "oddsBySelection": {
               "away": 3.07,
@@ -14428,7 +14428,7 @@
           ],
           "market": {
             "book": "william_hill",
-            "tsCaptured": "2026-11-28T16:37:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.12352941176470589,
             "oddsBySelection": {
               "12": 1.25,
@@ -14593,7 +14593,7 @@
           ],
           "market": {
             "book": "pinnacle",
-            "tsCaptured": "2026-11-28T16:37:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.04791916766706672,
             "oddsBySelection": {
               "over": 1.47,
@@ -14679,7 +14679,7 @@
           ],
           "market": {
             "book": "pinnacle",
-            "tsCaptured": "2026-11-28T16:37:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.039340776182881454,
             "oddsBySelection": {
               "over": 2.2,
@@ -14764,11 +14764,11 @@
             }
           ],
           "market": {
-            "book": "bet365",
-            "tsCaptured": "2026-11-28T16:37:40Z",
-            "overround": 0.07612383375742149,
+            "book": "bwin",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.06481481481481488,
             "oddsBySelection": {
-              "no": 2.62,
+              "no": 2.7,
               "yes": 1.44
             }
           }
@@ -14850,7 +14850,15 @@
               }
             }
           ],
-          "market": null
+          "market": {
+            "book": "unibet",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.06944444444444442,
+            "oddsBySelection": {
+              "away": 2.25,
+              "home": 1.6
+            }
+          }
         },
         {
           "marketKey": "ah_-1_0",
@@ -14929,7 +14937,15 @@
               }
             }
           ],
-          "market": null
+          "market": {
+            "book": "bet365",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.06060606060606055,
+            "oddsBySelection": {
+              "home": 3,
+              "away": 1.375
+            }
+          }
         },
         {
           "marketKey": "ah_-0_5",
@@ -15007,7 +15023,15 @@
               }
             }
           ],
-          "market": null
+          "market": {
+            "book": "bet365",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.06163785577090963,
+            "oddsBySelection": {
+              "home": 2.075,
+              "away": 1.725
+            }
+          }
         },
         {
           "marketKey": "ah_0_5",
@@ -15085,7 +15109,15 @@
               }
             }
           ],
-          "market": null
+          "market": {
+            "book": "unibet",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.059113300492610765,
+            "oddsBySelection": {
+              "home": 1.4,
+              "away": 2.9
+            }
+          }
         },
         {
           "marketKey": "ah_1_0",
@@ -15164,7 +15196,15 @@
               }
             }
           ],
-          "market": null
+          "market": {
+            "book": "bet365",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.05470085470085473,
+            "oddsBySelection": {
+              "home": 1.17,
+              "away": 5
+            }
+          }
         }
       ],
       "marketsByKey": {
@@ -15275,7 +15315,7 @@
           ],
           "market": {
             "book": "pinnacle",
-            "tsCaptured": "2026-11-28T16:37:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.031061169616471318,
             "oddsBySelection": {
               "away": 3.07,
@@ -15391,7 +15431,7 @@
           ],
           "market": {
             "book": "william_hill",
-            "tsCaptured": "2026-11-28T16:37:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.12352941176470589,
             "oddsBySelection": {
               "12": 1.25,
@@ -15556,7 +15596,7 @@
           ],
           "market": {
             "book": "pinnacle",
-            "tsCaptured": "2026-11-28T16:37:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.04791916766706672,
             "oddsBySelection": {
               "over": 1.47,
@@ -15642,7 +15682,7 @@
           ],
           "market": {
             "book": "pinnacle",
-            "tsCaptured": "2026-11-28T16:37:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.039340776182881454,
             "oddsBySelection": {
               "over": 2.2,
@@ -15727,11 +15767,11 @@
             }
           ],
           "market": {
-            "book": "bet365",
-            "tsCaptured": "2026-11-28T16:37:40Z",
-            "overround": 0.07612383375742149,
+            "book": "bwin",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.06481481481481488,
             "oddsBySelection": {
-              "no": 2.62,
+              "no": 2.7,
               "yes": 1.44
             }
           }
@@ -15813,7 +15853,15 @@
               }
             }
           ],
-          "market": null
+          "market": {
+            "book": "unibet",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.06944444444444442,
+            "oddsBySelection": {
+              "away": 2.25,
+              "home": 1.6
+            }
+          }
         },
         "ah_-1_0": {
           "marketKey": "ah_-1_0",
@@ -15892,7 +15940,15 @@
               }
             }
           ],
-          "market": null
+          "market": {
+            "book": "bet365",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.06060606060606055,
+            "oddsBySelection": {
+              "home": 3,
+              "away": 1.375
+            }
+          }
         },
         "ah_-0_5": {
           "marketKey": "ah_-0_5",
@@ -15970,7 +16026,15 @@
               }
             }
           ],
-          "market": null
+          "market": {
+            "book": "bet365",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.06163785577090963,
+            "oddsBySelection": {
+              "home": 2.075,
+              "away": 1.725
+            }
+          }
         },
         "ah_0_5": {
           "marketKey": "ah_0_5",
@@ -16048,7 +16112,15 @@
               }
             }
           ],
-          "market": null
+          "market": {
+            "book": "unibet",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.059113300492610765,
+            "oddsBySelection": {
+              "home": 1.4,
+              "away": 2.9
+            }
+          }
         },
         "ah_1_0": {
           "marketKey": "ah_1_0",
@@ -16127,7 +16199,15 @@
               }
             }
           ],
-          "market": null
+          "market": {
+            "book": "bet365",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.05470085470085473,
+            "oddsBySelection": {
+              "home": 1.17,
+              "away": 5
+            }
+          }
         }
       },
       "topScorelines": [
@@ -16192,7 +16272,7 @@
       "homeTeam": "Borussia Mönchengladbach",
       "awayTeam": "Borussia Dortmund",
       "kickoffUtc": "2026-11-21T14:30:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -18097,7 +18177,7 @@
       "homeTeam": "Eintracht Fráncfort",
       "awayTeam": "TSG 1899 Hoffenheim",
       "kickoffUtc": "2026-11-21T14:30:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -20002,7 +20082,7 @@
       "homeTeam": "FC Augsburgo",
       "awayTeam": "1.FSV Mainz 05",
       "kickoffUtc": "2026-11-22T14:30:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -21907,7 +21987,7 @@
       "homeTeam": "FC Schalke 04",
       "awayTeam": "VfB Stuttgart",
       "kickoffUtc": "2026-11-21T17:30:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -23812,7 +23892,7 @@
       "homeTeam": "Hamburgo SV",
       "awayTeam": "Bayern Múnich",
       "kickoffUtc": "2026-11-28T14:30:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -25849,7 +25929,7 @@
       "homeTeam": "RB Leipzig",
       "awayTeam": "RC Lens",
       "kickoffUtc": null,
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -27754,7 +27834,7 @@
       "homeTeam": "SC Friburgo",
       "awayTeam": "RB Leipzig",
       "kickoffUtc": "2026-11-29T14:30:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -27863,7 +27943,7 @@
           ],
           "market": {
             "book": "pinnacle",
-            "tsCaptured": "2026-11-28T16:37:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.030647681359325052,
             "oddsBySelection": {
               "away": 2.44,
@@ -27979,7 +28059,7 @@
           ],
           "market": {
             "book": "william_hill",
-            "tsCaptured": "2026-11-28T16:37:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.13138711960368,
             "oddsBySelection": {
               "12": 1.25,
@@ -28144,7 +28224,7 @@
           ],
           "market": {
             "book": "pinnacle",
-            "tsCaptured": "2026-11-28T16:37:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.045454545454545414,
             "oddsBySelection": {
               "over": 1.5,
@@ -28230,7 +28310,7 @@
           ],
           "market": {
             "book": "pinnacle",
-            "tsCaptured": "2026-11-28T16:37:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.03868574456809748,
             "oddsBySelection": {
               "over": 2.22,
@@ -28315,12 +28395,12 @@
             }
           ],
           "market": {
-            "book": "bet365",
-            "tsCaptured": "2026-11-28T16:37:40Z",
-            "overround": 0.07792207792207795,
+            "book": "bwin",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.06481481481481488,
             "oddsBySelection": {
-              "no": 2.75,
-              "yes": 1.4
+              "no": 2.7,
+              "yes": 1.44
             }
           }
         },
@@ -28401,7 +28481,15 @@
               }
             }
           ],
-          "market": null
+          "market": {
+            "book": "unibet",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.06583956012970549,
+            "oddsBySelection": {
+              "away": 1.73,
+              "home": 2.05
+            }
+          }
         },
         {
           "marketKey": "ah_-1_0",
@@ -28480,7 +28568,15 @@
               }
             }
           ],
-          "market": null
+          "market": {
+            "book": "bet365",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.06060606060606055,
+            "oddsBySelection": {
+              "home": 4.4,
+              "away": 1.2
+            }
+          }
         },
         {
           "marketKey": "ah_-0_5",
@@ -28558,7 +28654,15 @@
               }
             }
           ],
-          "market": null
+          "market": {
+            "book": "bet365",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.06348694811472777,
+            "oddsBySelection": {
+              "home": 2.675,
+              "away": 1.45
+            }
+          }
         },
         {
           "marketKey": "ah_0_5",
@@ -28636,7 +28740,15 @@
               }
             }
           ],
-          "market": null
+          "market": {
+            "book": "bet365",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.05978260869565233,
+            "oddsBySelection": {
+              "home": 1.6,
+              "away": 2.3
+            }
+          }
         },
         {
           "marketKey": "ah_1_0",
@@ -28715,7 +28827,15 @@
               }
             }
           ],
-          "market": null
+          "market": {
+            "book": "unibet",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.05297157622739013,
+            "oddsBySelection": {
+              "home": 1.29,
+              "away": 3.6
+            }
+          }
         }
       ],
       "marketsByKey": {
@@ -28826,7 +28946,7 @@
           ],
           "market": {
             "book": "pinnacle",
-            "tsCaptured": "2026-11-28T16:37:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.030647681359325052,
             "oddsBySelection": {
               "away": 2.44,
@@ -28942,7 +29062,7 @@
           ],
           "market": {
             "book": "william_hill",
-            "tsCaptured": "2026-11-28T16:37:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.13138711960368,
             "oddsBySelection": {
               "12": 1.25,
@@ -29107,7 +29227,7 @@
           ],
           "market": {
             "book": "pinnacle",
-            "tsCaptured": "2026-11-28T16:37:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.045454545454545414,
             "oddsBySelection": {
               "over": 1.5,
@@ -29193,7 +29313,7 @@
           ],
           "market": {
             "book": "pinnacle",
-            "tsCaptured": "2026-11-28T16:37:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.03868574456809748,
             "oddsBySelection": {
               "over": 2.22,
@@ -29278,12 +29398,12 @@
             }
           ],
           "market": {
-            "book": "bet365",
-            "tsCaptured": "2026-11-28T16:37:40Z",
-            "overround": 0.07792207792207795,
+            "book": "bwin",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.06481481481481488,
             "oddsBySelection": {
-              "no": 2.75,
-              "yes": 1.4
+              "no": 2.7,
+              "yes": 1.44
             }
           }
         },
@@ -29364,7 +29484,15 @@
               }
             }
           ],
-          "market": null
+          "market": {
+            "book": "unibet",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.06583956012970549,
+            "oddsBySelection": {
+              "away": 1.73,
+              "home": 2.05
+            }
+          }
         },
         "ah_-1_0": {
           "marketKey": "ah_-1_0",
@@ -29443,7 +29571,15 @@
               }
             }
           ],
-          "market": null
+          "market": {
+            "book": "bet365",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.06060606060606055,
+            "oddsBySelection": {
+              "home": 4.4,
+              "away": 1.2
+            }
+          }
         },
         "ah_-0_5": {
           "marketKey": "ah_-0_5",
@@ -29521,7 +29657,15 @@
               }
             }
           ],
-          "market": null
+          "market": {
+            "book": "bet365",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.06348694811472777,
+            "oddsBySelection": {
+              "home": 2.675,
+              "away": 1.45
+            }
+          }
         },
         "ah_0_5": {
           "marketKey": "ah_0_5",
@@ -29599,7 +29743,15 @@
               }
             }
           ],
-          "market": null
+          "market": {
+            "book": "bet365",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.05978260869565233,
+            "oddsBySelection": {
+              "home": 1.6,
+              "away": 2.3
+            }
+          }
         },
         "ah_1_0": {
           "marketKey": "ah_1_0",
@@ -29678,7 +29830,15 @@
               }
             }
           ],
-          "market": null
+          "market": {
+            "book": "unibet",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.05297157622739013,
+            "oddsBySelection": {
+              "home": 1.29,
+              "away": 3.6
+            }
+          }
         }
       },
       "topScorelines": [
@@ -29743,7 +29903,7 @@
       "homeTeam": "SC Paderborn 07",
       "awayTeam": "FC Schalke 04",
       "kickoffUtc": "2026-11-28T14:30:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -31812,7 +31972,7 @@
       "homeTeam": "SV 07 Elversberg",
       "awayTeam": "SC Friburgo",
       "kickoffUtc": "2026-11-21T14:30:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -33717,7 +33877,7 @@
       "homeTeam": "SV Werder Bremen",
       "awayTeam": "Hamburgo SV",
       "kickoffUtc": "2026-11-22T16:30:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -35622,7 +35782,7 @@
       "homeTeam": "SV Werder Bremen",
       "awayTeam": "Borussia Mönchengladbach",
       "kickoffUtc": "2026-11-27T19:30:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -37527,7 +37687,7 @@
       "homeTeam": "TSG 1899 Hoffenheim",
       "awayTeam": "FC Augsburgo",
       "kickoffUtc": "2026-11-29T16:30:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -37538,10 +37698,10 @@
             "selection": "home",
             "label": "TSG 1899 Hoffenheim (1)",
             "line": null,
-            "p": 0.5657447840853954,
+            "p": 0.5597456906613946,
             "fairOdds": {
-              "decimal": 1.77,
-              "american": -130
+              "decimal": 1.79,
+              "american": -127
             },
             "pSource": "market_sharp_novig"
           },
@@ -37550,10 +37710,10 @@
               "selection": "home",
               "label": "TSG 1899 Hoffenheim (1)",
               "line": null,
-              "p": 0.5657447840853954,
+              "p": 0.5597456906613946,
               "fairOdds": {
-                "decimal": 1.77,
-                "american": -130
+                "decimal": 1.79,
+                "american": -127
               },
               "rank": 1,
               "isMostLikely": true,
@@ -37579,10 +37739,10 @@
               "selection": "draw",
               "label": "Empate (X)",
               "line": null,
-              "p": 0.20281416787967008,
+              "p": 0.20691453949662664,
               "fairOdds": {
-                "decimal": 4.93,
-                "american": 393
+                "decimal": 4.83,
+                "american": 383
               },
               "rank": 3,
               "isMostLikely": false,
@@ -37608,10 +37768,10 @@
               "selection": "away",
               "label": "FC Augsburgo (2)",
               "line": null,
-              "p": 0.23144104803493454,
+              "p": 0.2333397698419789,
               "fairOdds": {
-                "decimal": 4.32,
-                "american": 332
+                "decimal": 4.29,
+                "american": 329
               },
               "rank": 2,
               "isMostLikely": false,
@@ -37636,12 +37796,12 @@
           ],
           "market": {
             "book": "pinnacle",
-            "tsCaptured": "2026-11-28T16:37:40Z",
-            "overround": 0.0336733772682134,
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.03267375117782523,
             "oddsBySelection": {
-              "away": 4.18,
-              "draw": 4.77,
-              "home": 1.71
+              "away": 4.15,
+              "draw": 4.68,
+              "home": 1.73
             }
           }
         },
@@ -37654,10 +37814,10 @@
             "selection": "12",
             "label": "TSG 1899 Hoffenheim o FC Augsburgo (12)",
             "line": null,
-            "p": 0.79718583212033,
+            "p": 0.7930854605033735,
             "fairOdds": {
-              "decimal": 1.25,
-              "american": -400
+              "decimal": 1.26,
+              "american": -385
             },
             "pSource": "market_sharp_novig"
           },
@@ -37666,7 +37826,7 @@
               "selection": "1X",
               "label": "TSG 1899 Hoffenheim o Empate (1X)",
               "line": null,
-              "p": 0.7685589519650655,
+              "p": 0.7666602301580212,
               "fairOdds": {
                 "decimal": 1.3,
                 "american": -333
@@ -37695,10 +37855,10 @@
               "selection": "12",
               "label": "TSG 1899 Hoffenheim o FC Augsburgo (12)",
               "line": null,
-              "p": 0.79718583212033,
+              "p": 0.7930854605033735,
               "fairOdds": {
-                "decimal": 1.25,
-                "american": -400
+                "decimal": 1.26,
+                "american": -385
               },
               "rank": 1,
               "isMostLikely": true,
@@ -37724,10 +37884,10 @@
               "selection": "X2",
               "label": "Empate o FC Augsburgo (X2)",
               "line": null,
-              "p": 0.4342552159146046,
+              "p": 0.44025430933860554,
               "fairOdds": {
-                "decimal": 2.3,
-                "american": 130
+                "decimal": 2.27,
+                "american": 127
               },
               "rank": 3,
               "isMostLikely": false,
@@ -37752,7 +37912,7 @@
           ],
           "market": {
             "book": "william_hill",
-            "tsCaptured": "2026-11-28T16:37:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.11812174355064187,
             "oddsBySelection": {
               "12": 1.2,
@@ -37917,7 +38077,7 @@
           ],
           "market": {
             "book": "pinnacle",
-            "tsCaptured": "2026-11-28T16:37:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.050920910075839654,
             "oddsBySelection": {
               "over": 1.3,
@@ -37934,7 +38094,7 @@
             "selection": "over",
             "label": "Más de 3.5 goles",
             "line": 3.5,
-            "p": 0.5301913697979116,
+            "p": 0.5286179833910286,
             "fairOdds": {
               "decimal": 1.89,
               "american": -112
@@ -37946,7 +38106,7 @@
               "selection": "over",
               "label": "Más de 3.5 goles",
               "line": 3.5,
-              "p": 0.5301913697979116,
+              "p": 0.5286179833910286,
               "fairOdds": {
                 "decimal": 1.89,
                 "american": -112
@@ -37975,10 +38135,10 @@
               "selection": "under",
               "label": "Menos de 3.5 goles",
               "line": 3.5,
-              "p": 0.4698086302020885,
+              "p": 0.4713820166089715,
               "fairOdds": {
-                "decimal": 2.13,
-                "american": 113
+                "decimal": 2.12,
+                "american": 112
               },
               "rank": 2,
               "isMostLikely": false,
@@ -38003,10 +38163,10 @@
           ],
           "market": {
             "book": "pinnacle",
-            "tsCaptured": "2026-11-28T16:37:40Z",
-            "overround": 0.03964662788192186,
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.03664416586306651,
             "oddsBySelection": {
-              "over": 1.82,
+              "over": 1.83,
               "under": 2.04
             }
           }
@@ -38089,7 +38249,7 @@
           ],
           "market": {
             "book": "bet365",
-            "tsCaptured": "2026-11-28T16:37:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.05957200694042797,
             "oddsBySelection": {
               "no": 3.25,
@@ -38174,7 +38334,15 @@
               }
             }
           ],
-          "market": null
+          "market": {
+            "book": "bet365",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.06334841628959276,
+            "oddsBySelection": {
+              "away": 3.4,
+              "home": 1.3
+            }
+          }
         },
         {
           "marketKey": "ah_-1_0",
@@ -38253,7 +38421,15 @@
               }
             }
           ],
-          "market": null
+          "market": {
+            "book": "unibet",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.06060606060606055,
+            "oddsBySelection": {
+              "home": 2.2,
+              "away": 1.65
+            }
+          }
         },
         {
           "marketKey": "ah_-0_5",
@@ -38331,7 +38507,15 @@
               }
             }
           ],
-          "market": null
+          "market": {
+            "book": "unibet",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.054225158271401064,
+            "oddsBySelection": {
+              "home": 1.73,
+              "away": 2.1
+            }
+          }
         },
         {
           "marketKey": "ah_0_5",
@@ -38409,7 +38593,15 @@
               }
             }
           ],
-          "market": null
+          "market": {
+            "book": "unibet",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.05406824146981615,
+            "oddsBySelection": {
+              "home": 1.27,
+              "away": 3.75
+            }
+          }
         },
         {
           "marketKey": "ah_1_0",
@@ -38501,10 +38693,10 @@
             "selection": "home",
             "label": "TSG 1899 Hoffenheim (1)",
             "line": null,
-            "p": 0.5657447840853954,
+            "p": 0.5597456906613946,
             "fairOdds": {
-              "decimal": 1.77,
-              "american": -130
+              "decimal": 1.79,
+              "american": -127
             },
             "pSource": "market_sharp_novig"
           },
@@ -38513,10 +38705,10 @@
               "selection": "home",
               "label": "TSG 1899 Hoffenheim (1)",
               "line": null,
-              "p": 0.5657447840853954,
+              "p": 0.5597456906613946,
               "fairOdds": {
-                "decimal": 1.77,
-                "american": -130
+                "decimal": 1.79,
+                "american": -127
               },
               "rank": 1,
               "isMostLikely": true,
@@ -38542,10 +38734,10 @@
               "selection": "draw",
               "label": "Empate (X)",
               "line": null,
-              "p": 0.20281416787967008,
+              "p": 0.20691453949662664,
               "fairOdds": {
-                "decimal": 4.93,
-                "american": 393
+                "decimal": 4.83,
+                "american": 383
               },
               "rank": 3,
               "isMostLikely": false,
@@ -38571,10 +38763,10 @@
               "selection": "away",
               "label": "FC Augsburgo (2)",
               "line": null,
-              "p": 0.23144104803493454,
+              "p": 0.2333397698419789,
               "fairOdds": {
-                "decimal": 4.32,
-                "american": 332
+                "decimal": 4.29,
+                "american": 329
               },
               "rank": 2,
               "isMostLikely": false,
@@ -38599,12 +38791,12 @@
           ],
           "market": {
             "book": "pinnacle",
-            "tsCaptured": "2026-11-28T16:37:40Z",
-            "overround": 0.0336733772682134,
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.03267375117782523,
             "oddsBySelection": {
-              "away": 4.18,
-              "draw": 4.77,
-              "home": 1.71
+              "away": 4.15,
+              "draw": 4.68,
+              "home": 1.73
             }
           }
         },
@@ -38617,10 +38809,10 @@
             "selection": "12",
             "label": "TSG 1899 Hoffenheim o FC Augsburgo (12)",
             "line": null,
-            "p": 0.79718583212033,
+            "p": 0.7930854605033735,
             "fairOdds": {
-              "decimal": 1.25,
-              "american": -400
+              "decimal": 1.26,
+              "american": -385
             },
             "pSource": "market_sharp_novig"
           },
@@ -38629,7 +38821,7 @@
               "selection": "1X",
               "label": "TSG 1899 Hoffenheim o Empate (1X)",
               "line": null,
-              "p": 0.7685589519650655,
+              "p": 0.7666602301580212,
               "fairOdds": {
                 "decimal": 1.3,
                 "american": -333
@@ -38658,10 +38850,10 @@
               "selection": "12",
               "label": "TSG 1899 Hoffenheim o FC Augsburgo (12)",
               "line": null,
-              "p": 0.79718583212033,
+              "p": 0.7930854605033735,
               "fairOdds": {
-                "decimal": 1.25,
-                "american": -400
+                "decimal": 1.26,
+                "american": -385
               },
               "rank": 1,
               "isMostLikely": true,
@@ -38687,10 +38879,10 @@
               "selection": "X2",
               "label": "Empate o FC Augsburgo (X2)",
               "line": null,
-              "p": 0.4342552159146046,
+              "p": 0.44025430933860554,
               "fairOdds": {
-                "decimal": 2.3,
-                "american": 130
+                "decimal": 2.27,
+                "american": 127
               },
               "rank": 3,
               "isMostLikely": false,
@@ -38715,7 +38907,7 @@
           ],
           "market": {
             "book": "william_hill",
-            "tsCaptured": "2026-11-28T16:37:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.11812174355064187,
             "oddsBySelection": {
               "12": 1.2,
@@ -38880,7 +39072,7 @@
           ],
           "market": {
             "book": "pinnacle",
-            "tsCaptured": "2026-11-28T16:37:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.050920910075839654,
             "oddsBySelection": {
               "over": 1.3,
@@ -38897,7 +39089,7 @@
             "selection": "over",
             "label": "Más de 3.5 goles",
             "line": 3.5,
-            "p": 0.5301913697979116,
+            "p": 0.5286179833910286,
             "fairOdds": {
               "decimal": 1.89,
               "american": -112
@@ -38909,7 +39101,7 @@
               "selection": "over",
               "label": "Más de 3.5 goles",
               "line": 3.5,
-              "p": 0.5301913697979116,
+              "p": 0.5286179833910286,
               "fairOdds": {
                 "decimal": 1.89,
                 "american": -112
@@ -38938,10 +39130,10 @@
               "selection": "under",
               "label": "Menos de 3.5 goles",
               "line": 3.5,
-              "p": 0.4698086302020885,
+              "p": 0.4713820166089715,
               "fairOdds": {
-                "decimal": 2.13,
-                "american": 113
+                "decimal": 2.12,
+                "american": 112
               },
               "rank": 2,
               "isMostLikely": false,
@@ -38966,10 +39158,10 @@
           ],
           "market": {
             "book": "pinnacle",
-            "tsCaptured": "2026-11-28T16:37:40Z",
-            "overround": 0.03964662788192186,
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.03664416586306651,
             "oddsBySelection": {
-              "over": 1.82,
+              "over": 1.83,
               "under": 2.04
             }
           }
@@ -39052,7 +39244,7 @@
           ],
           "market": {
             "book": "bet365",
-            "tsCaptured": "2026-11-28T16:37:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.05957200694042797,
             "oddsBySelection": {
               "no": 3.25,
@@ -39137,7 +39329,15 @@
               }
             }
           ],
-          "market": null
+          "market": {
+            "book": "bet365",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.06334841628959276,
+            "oddsBySelection": {
+              "away": 3.4,
+              "home": 1.3
+            }
+          }
         },
         "ah_-1_0": {
           "marketKey": "ah_-1_0",
@@ -39216,7 +39416,15 @@
               }
             }
           ],
-          "market": null
+          "market": {
+            "book": "unibet",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.06060606060606055,
+            "oddsBySelection": {
+              "home": 2.2,
+              "away": 1.65
+            }
+          }
         },
         "ah_-0_5": {
           "marketKey": "ah_-0_5",
@@ -39294,7 +39502,15 @@
               }
             }
           ],
-          "market": null
+          "market": {
+            "book": "unibet",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.054225158271401064,
+            "oddsBySelection": {
+              "home": 1.73,
+              "away": 2.1
+            }
+          }
         },
         "ah_0_5": {
           "marketKey": "ah_0_5",
@@ -39372,7 +39588,15 @@
               }
             }
           ],
-          "market": null
+          "market": {
+            "book": "unibet",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.05406824146981615,
+            "oddsBySelection": {
+              "home": 1.27,
+              "away": 3.75
+            }
+          }
         },
         "ah_1_0": {
           "marketKey": "ah_1_0",
@@ -39516,7 +39740,7 @@
       "homeTeam": "VfB Stuttgart",
       "awayTeam": "Eintracht Fráncfort",
       "kickoffUtc": "2026-11-28T17:30:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -41585,7 +41809,7 @@
       "homeTeam": "AFC Bournemouth",
       "awayTeam": "Nottingham Forest",
       "kickoffUtc": "2026-11-21T15:00:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -43490,7 +43714,7 @@
       "homeTeam": "Arsenal FC",
       "awayTeam": "Borussia Dortmund",
       "kickoffUtc": null,
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -45395,7 +45619,7 @@
       "homeTeam": "Arsenal FC",
       "awayTeam": "Manchester City",
       "kickoffUtc": "2026-11-29T16:30:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -45406,10 +45630,10 @@
             "selection": "home",
             "label": "Arsenal FC (1)",
             "line": null,
-            "p": 0.4870292900528641,
+            "p": 0.4750645713523276,
             "fairOdds": {
-              "decimal": 2.05,
-              "american": 105
+              "decimal": 2.1,
+              "american": 110
             },
             "pSource": "market_sharp_novig"
           },
@@ -45418,10 +45642,10 @@
               "selection": "home",
               "label": "Arsenal FC (1)",
               "line": null,
-              "p": 0.4870292900528641,
+              "p": 0.4750645713523276,
               "fairOdds": {
-                "decimal": 2.05,
-                "american": 105
+                "decimal": 2.1,
+                "american": 110
               },
               "rank": 1,
               "isMostLikely": true,
@@ -45447,12 +45671,12 @@
               "selection": "draw",
               "label": "Empate (X)",
               "line": null,
-              "p": 0.25754400346513,
+              "p": 0.2613613910649223,
               "fairOdds": {
-                "decimal": 3.88,
-                "american": 288
+                "decimal": 3.83,
+                "american": 283
               },
-              "rank": 2,
+              "rank": 3,
               "isMostLikely": false,
               "pSource": "market_sharp_novig",
               "calibrationBucket": {
@@ -45476,12 +45700,12 @@
               "selection": "away",
               "label": "Manchester City (2)",
               "line": null,
-              "p": 0.255426706482006,
+              "p": 0.2635740375827501,
               "fairOdds": {
-                "decimal": 3.92,
-                "american": 292
+                "decimal": 3.79,
+                "american": 279
               },
-              "rank": 3,
+              "rank": 2,
               "isMostLikely": false,
               "pSource": "market_sharp_novig",
               "calibrationBucket": {
@@ -45504,12 +45728,12 @@
           ],
           "market": {
             "book": "pinnacle",
-            "tsCaptured": "2026-11-28T16:37:40Z",
-            "overround": 0.03156639936476435,
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.03114862637839222,
             "oddsBySelection": {
-              "away": 3.76,
-              "draw": 3.73,
-              "home": 2.01
+              "away": 3.65,
+              "draw": 3.68,
+              "home": 2.06
             }
           }
         },
@@ -45519,13 +45743,13 @@
           "isOverlappingMarket": true,
           "expectedProbabilitySum": 2,
           "headline": {
-            "selection": "1X",
-            "label": "Arsenal FC o Empate (1X)",
+            "selection": "12",
+            "label": "Arsenal FC o Manchester City (12)",
             "line": null,
-            "p": 0.7445732935179941,
+            "p": 0.7386386089350777,
             "fairOdds": {
-              "decimal": 1.34,
-              "american": -294
+              "decimal": 1.35,
+              "american": -286
             },
             "pSource": "market_sharp_novig"
           },
@@ -45534,39 +45758,10 @@
               "selection": "1X",
               "label": "Arsenal FC o Empate (1X)",
               "line": null,
-              "p": 0.7445732935179941,
+              "p": 0.7364259624172499,
               "fairOdds": {
-                "decimal": 1.34,
-                "american": -294
-              },
-              "rank": 1,
-              "isMostLikely": true,
-              "pSource": "market_sharp_novig",
-              "calibrationBucket": {
-                "segmentKey": "THEORETICAL_FALLBACK",
-                "binIndex": 7,
-                "pMin": 0.7,
-                "pMax": 0.8,
-                "empiricalFreq": null,
-                "meanPred": null,
-                "n": 0,
-                "eceSegment": null,
-                "benchmarkNote": null
-              },
-              "dataQuality": {
-                "coverageRatio": 0.336283185840708,
-                "flag": "low_coverage",
-                "sharpMarketAvailable": true
-              }
-            },
-            {
-              "selection": "12",
-              "label": "Arsenal FC o Manchester City (12)",
-              "line": null,
-              "p": 0.74245599653487,
-              "fairOdds": {
-                "decimal": 1.35,
-                "american": -286
+                "decimal": 1.36,
+                "american": -278
               },
               "rank": 2,
               "isMostLikely": false,
@@ -45589,13 +45784,42 @@
               }
             },
             {
+              "selection": "12",
+              "label": "Arsenal FC o Manchester City (12)",
+              "line": null,
+              "p": 0.7386386089350777,
+              "fairOdds": {
+                "decimal": 1.35,
+                "american": -286
+              },
+              "rank": 1,
+              "isMostLikely": true,
+              "pSource": "market_sharp_novig",
+              "calibrationBucket": {
+                "segmentKey": "THEORETICAL_FALLBACK",
+                "binIndex": 7,
+                "pMin": 0.7,
+                "pMax": 0.8,
+                "empiricalFreq": null,
+                "meanPred": null,
+                "n": 0,
+                "eceSegment": null,
+                "benchmarkNote": null
+              },
+              "dataQuality": {
+                "coverageRatio": 0.336283185840708,
+                "flag": "low_coverage",
+                "sharpMarketAvailable": true
+              }
+            },
+            {
               "selection": "X2",
               "label": "Empate o Manchester City (X2)",
               "line": null,
-              "p": 0.512970709947136,
+              "p": 0.5249354286476724,
               "fairOdds": {
-                "decimal": 1.95,
-                "american": -105
+                "decimal": 1.9,
+                "american": -111
               },
               "rank": 3,
               "isMostLikely": false,
@@ -45620,7 +45844,7 @@
           ],
           "market": {
             "book": "william_hill",
-            "tsCaptured": "2026-11-28T16:37:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.09998012323593741,
             "oddsBySelection": {
               "12": 1.29,
@@ -45716,10 +45940,10 @@
             "selection": "over",
             "label": "Más de 2.5 goles",
             "line": 2.5,
-            "p": 0.5391664236065973,
+            "p": 0.5364240892517392,
             "fairOdds": {
-              "decimal": 1.85,
-              "american": -118
+              "decimal": 1.86,
+              "american": -116
             },
             "pSource": "market_sharp_novig"
           },
@@ -45728,10 +45952,10 @@
               "selection": "over",
               "label": "Más de 2.5 goles",
               "line": 2.5,
-              "p": 0.5391664236065973,
+              "p": 0.5364240892517392,
               "fairOdds": {
-                "decimal": 1.85,
-                "american": -118
+                "decimal": 1.86,
+                "american": -116
               },
               "rank": 1,
               "isMostLikely": true,
@@ -45757,10 +45981,10 @@
               "selection": "under",
               "label": "Menos de 2.5 goles",
               "line": 2.5,
-              "p": 0.46083357639340283,
+              "p": 0.4635759107482607,
               "fairOdds": {
-                "decimal": 2.17,
-                "american": 117
+                "decimal": 2.16,
+                "american": 116
               },
               "rank": 2,
               "isMostLikely": false,
@@ -45785,11 +46009,11 @@
           ],
           "market": {
             "book": "pinnacle",
-            "tsCaptured": "2026-11-28T16:37:40Z",
-            "overround": 0.034024455077086735,
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.033255418614534626,
             "oddsBySelection": {
-              "over": 1.8,
-              "under": 2.09
+              "over": 1.81,
+              "under": 2.08
             }
           }
         },
@@ -45802,10 +46026,10 @@
             "selection": "under",
             "label": "Menos de 3.5 goles",
             "line": 3.5,
-            "p": 0.6865643846742229,
+            "p": 0.6879684047912465,
             "fairOdds": {
-              "decimal": 1.46,
-              "american": -217
+              "decimal": 1.45,
+              "american": -222
             },
             "pSource": "market_sharp_novig"
           },
@@ -45814,10 +46038,10 @@
               "selection": "over",
               "label": "Más de 3.5 goles",
               "line": 3.5,
-              "p": 0.3134356153257771,
+              "p": 0.3120315952087535,
               "fairOdds": {
-                "decimal": 3.19,
-                "american": 219
+                "decimal": 3.2,
+                "american": 220
               },
               "rank": 2,
               "isMostLikely": false,
@@ -45843,10 +46067,10 @@
               "selection": "under",
               "label": "Menos de 3.5 goles",
               "line": 3.5,
-              "p": 0.6865643846742229,
+              "p": 0.6879684047912465,
               "fairOdds": {
-                "decimal": 1.46,
-                "american": -217
+                "decimal": 1.45,
+                "american": -222
               },
               "rank": 1,
               "isMostLikely": true,
@@ -45871,10 +46095,10 @@
           ],
           "market": {
             "book": "pinnacle",
-            "tsCaptured": "2026-11-28T16:37:40Z",
-            "overround": 0.04320840296013362,
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.039795821911333906,
             "oddsBySelection": {
-              "over": 2.95,
+              "over": 2.98,
               "under": 1.42
             }
           }
@@ -45956,8 +46180,8 @@
             }
           ],
           "market": {
-            "book": "william_hill",
-            "tsCaptured": "2026-11-28T16:37:40Z",
+            "book": "bwin",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.06944444444444442,
             "oddsBySelection": {
               "no": 2.25,
@@ -46042,7 +46266,15 @@
               }
             }
           ],
-          "market": null
+          "market": {
+            "book": "unibet",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.05882352941176472,
+            "oddsBySelection": {
+              "away": 2.55,
+              "home": 1.5
+            }
+          }
         },
         {
           "marketKey": "ah_-1_0",
@@ -46121,7 +46353,15 @@
               }
             }
           ],
-          "market": null
+          "market": {
+            "book": "unibet",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.0490529383195728,
+            "oddsBySelection": {
+              "home": 2.9,
+              "away": 1.42
+            }
+          }
         },
         {
           "marketKey": "ah_-0_5",
@@ -46199,7 +46439,15 @@
               }
             }
           ],
-          "market": null
+          "market": {
+            "book": "bet365",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.03966244725738388,
+            "oddsBySelection": {
+              "home": 1.975,
+              "away": 1.875
+            }
+          }
         },
         {
           "marketKey": "ah_0_5",
@@ -46277,7 +46525,15 @@
               }
             }
           ],
-          "market": null
+          "market": {
+            "book": "unibet",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.045997346306943854,
+            "oddsBySelection": {
+              "home": 1.33,
+              "away": 3.4
+            }
+          }
         },
         {
           "marketKey": "ah_1_0",
@@ -46356,7 +46612,15 @@
               }
             }
           ],
-          "market": null
+          "market": {
+            "book": "unibet",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.051948051948051965,
+            "oddsBySelection": {
+              "home": 1.1,
+              "away": 7
+            }
+          }
         }
       ],
       "marketsByKey": {
@@ -46369,10 +46633,10 @@
             "selection": "home",
             "label": "Arsenal FC (1)",
             "line": null,
-            "p": 0.4870292900528641,
+            "p": 0.4750645713523276,
             "fairOdds": {
-              "decimal": 2.05,
-              "american": 105
+              "decimal": 2.1,
+              "american": 110
             },
             "pSource": "market_sharp_novig"
           },
@@ -46381,10 +46645,10 @@
               "selection": "home",
               "label": "Arsenal FC (1)",
               "line": null,
-              "p": 0.4870292900528641,
+              "p": 0.4750645713523276,
               "fairOdds": {
-                "decimal": 2.05,
-                "american": 105
+                "decimal": 2.1,
+                "american": 110
               },
               "rank": 1,
               "isMostLikely": true,
@@ -46410,12 +46674,12 @@
               "selection": "draw",
               "label": "Empate (X)",
               "line": null,
-              "p": 0.25754400346513,
+              "p": 0.2613613910649223,
               "fairOdds": {
-                "decimal": 3.88,
-                "american": 288
+                "decimal": 3.83,
+                "american": 283
               },
-              "rank": 2,
+              "rank": 3,
               "isMostLikely": false,
               "pSource": "market_sharp_novig",
               "calibrationBucket": {
@@ -46439,12 +46703,12 @@
               "selection": "away",
               "label": "Manchester City (2)",
               "line": null,
-              "p": 0.255426706482006,
+              "p": 0.2635740375827501,
               "fairOdds": {
-                "decimal": 3.92,
-                "american": 292
+                "decimal": 3.79,
+                "american": 279
               },
-              "rank": 3,
+              "rank": 2,
               "isMostLikely": false,
               "pSource": "market_sharp_novig",
               "calibrationBucket": {
@@ -46467,12 +46731,12 @@
           ],
           "market": {
             "book": "pinnacle",
-            "tsCaptured": "2026-11-28T16:37:40Z",
-            "overround": 0.03156639936476435,
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.03114862637839222,
             "oddsBySelection": {
-              "away": 3.76,
-              "draw": 3.73,
-              "home": 2.01
+              "away": 3.65,
+              "draw": 3.68,
+              "home": 2.06
             }
           }
         },
@@ -46482,13 +46746,13 @@
           "isOverlappingMarket": true,
           "expectedProbabilitySum": 2,
           "headline": {
-            "selection": "1X",
-            "label": "Arsenal FC o Empate (1X)",
+            "selection": "12",
+            "label": "Arsenal FC o Manchester City (12)",
             "line": null,
-            "p": 0.7445732935179941,
+            "p": 0.7386386089350777,
             "fairOdds": {
-              "decimal": 1.34,
-              "american": -294
+              "decimal": 1.35,
+              "american": -286
             },
             "pSource": "market_sharp_novig"
           },
@@ -46497,39 +46761,10 @@
               "selection": "1X",
               "label": "Arsenal FC o Empate (1X)",
               "line": null,
-              "p": 0.7445732935179941,
+              "p": 0.7364259624172499,
               "fairOdds": {
-                "decimal": 1.34,
-                "american": -294
-              },
-              "rank": 1,
-              "isMostLikely": true,
-              "pSource": "market_sharp_novig",
-              "calibrationBucket": {
-                "segmentKey": "THEORETICAL_FALLBACK",
-                "binIndex": 7,
-                "pMin": 0.7,
-                "pMax": 0.8,
-                "empiricalFreq": null,
-                "meanPred": null,
-                "n": 0,
-                "eceSegment": null,
-                "benchmarkNote": null
-              },
-              "dataQuality": {
-                "coverageRatio": 0.336283185840708,
-                "flag": "low_coverage",
-                "sharpMarketAvailable": true
-              }
-            },
-            {
-              "selection": "12",
-              "label": "Arsenal FC o Manchester City (12)",
-              "line": null,
-              "p": 0.74245599653487,
-              "fairOdds": {
-                "decimal": 1.35,
-                "american": -286
+                "decimal": 1.36,
+                "american": -278
               },
               "rank": 2,
               "isMostLikely": false,
@@ -46552,13 +46787,42 @@
               }
             },
             {
+              "selection": "12",
+              "label": "Arsenal FC o Manchester City (12)",
+              "line": null,
+              "p": 0.7386386089350777,
+              "fairOdds": {
+                "decimal": 1.35,
+                "american": -286
+              },
+              "rank": 1,
+              "isMostLikely": true,
+              "pSource": "market_sharp_novig",
+              "calibrationBucket": {
+                "segmentKey": "THEORETICAL_FALLBACK",
+                "binIndex": 7,
+                "pMin": 0.7,
+                "pMax": 0.8,
+                "empiricalFreq": null,
+                "meanPred": null,
+                "n": 0,
+                "eceSegment": null,
+                "benchmarkNote": null
+              },
+              "dataQuality": {
+                "coverageRatio": 0.336283185840708,
+                "flag": "low_coverage",
+                "sharpMarketAvailable": true
+              }
+            },
+            {
               "selection": "X2",
               "label": "Empate o Manchester City (X2)",
               "line": null,
-              "p": 0.512970709947136,
+              "p": 0.5249354286476724,
               "fairOdds": {
-                "decimal": 1.95,
-                "american": -105
+                "decimal": 1.9,
+                "american": -111
               },
               "rank": 3,
               "isMostLikely": false,
@@ -46583,7 +46847,7 @@
           ],
           "market": {
             "book": "william_hill",
-            "tsCaptured": "2026-11-28T16:37:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.09998012323593741,
             "oddsBySelection": {
               "12": 1.29,
@@ -46679,10 +46943,10 @@
             "selection": "over",
             "label": "Más de 2.5 goles",
             "line": 2.5,
-            "p": 0.5391664236065973,
+            "p": 0.5364240892517392,
             "fairOdds": {
-              "decimal": 1.85,
-              "american": -118
+              "decimal": 1.86,
+              "american": -116
             },
             "pSource": "market_sharp_novig"
           },
@@ -46691,10 +46955,10 @@
               "selection": "over",
               "label": "Más de 2.5 goles",
               "line": 2.5,
-              "p": 0.5391664236065973,
+              "p": 0.5364240892517392,
               "fairOdds": {
-                "decimal": 1.85,
-                "american": -118
+                "decimal": 1.86,
+                "american": -116
               },
               "rank": 1,
               "isMostLikely": true,
@@ -46720,10 +46984,10 @@
               "selection": "under",
               "label": "Menos de 2.5 goles",
               "line": 2.5,
-              "p": 0.46083357639340283,
+              "p": 0.4635759107482607,
               "fairOdds": {
-                "decimal": 2.17,
-                "american": 117
+                "decimal": 2.16,
+                "american": 116
               },
               "rank": 2,
               "isMostLikely": false,
@@ -46748,11 +47012,11 @@
           ],
           "market": {
             "book": "pinnacle",
-            "tsCaptured": "2026-11-28T16:37:40Z",
-            "overround": 0.034024455077086735,
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.033255418614534626,
             "oddsBySelection": {
-              "over": 1.8,
-              "under": 2.09
+              "over": 1.81,
+              "under": 2.08
             }
           }
         },
@@ -46765,10 +47029,10 @@
             "selection": "under",
             "label": "Menos de 3.5 goles",
             "line": 3.5,
-            "p": 0.6865643846742229,
+            "p": 0.6879684047912465,
             "fairOdds": {
-              "decimal": 1.46,
-              "american": -217
+              "decimal": 1.45,
+              "american": -222
             },
             "pSource": "market_sharp_novig"
           },
@@ -46777,10 +47041,10 @@
               "selection": "over",
               "label": "Más de 3.5 goles",
               "line": 3.5,
-              "p": 0.3134356153257771,
+              "p": 0.3120315952087535,
               "fairOdds": {
-                "decimal": 3.19,
-                "american": 219
+                "decimal": 3.2,
+                "american": 220
               },
               "rank": 2,
               "isMostLikely": false,
@@ -46806,10 +47070,10 @@
               "selection": "under",
               "label": "Menos de 3.5 goles",
               "line": 3.5,
-              "p": 0.6865643846742229,
+              "p": 0.6879684047912465,
               "fairOdds": {
-                "decimal": 1.46,
-                "american": -217
+                "decimal": 1.45,
+                "american": -222
               },
               "rank": 1,
               "isMostLikely": true,
@@ -46834,10 +47098,10 @@
           ],
           "market": {
             "book": "pinnacle",
-            "tsCaptured": "2026-11-28T16:37:40Z",
-            "overround": 0.04320840296013362,
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.039795821911333906,
             "oddsBySelection": {
-              "over": 2.95,
+              "over": 2.98,
               "under": 1.42
             }
           }
@@ -46919,8 +47183,8 @@
             }
           ],
           "market": {
-            "book": "william_hill",
-            "tsCaptured": "2026-11-28T16:37:40Z",
+            "book": "bwin",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.06944444444444442,
             "oddsBySelection": {
               "no": 2.25,
@@ -47005,7 +47269,15 @@
               }
             }
           ],
-          "market": null
+          "market": {
+            "book": "unibet",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.05882352941176472,
+            "oddsBySelection": {
+              "away": 2.55,
+              "home": 1.5
+            }
+          }
         },
         "ah_-1_0": {
           "marketKey": "ah_-1_0",
@@ -47084,7 +47356,15 @@
               }
             }
           ],
-          "market": null
+          "market": {
+            "book": "unibet",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.0490529383195728,
+            "oddsBySelection": {
+              "home": 2.9,
+              "away": 1.42
+            }
+          }
         },
         "ah_-0_5": {
           "marketKey": "ah_-0_5",
@@ -47162,7 +47442,15 @@
               }
             }
           ],
-          "market": null
+          "market": {
+            "book": "bet365",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.03966244725738388,
+            "oddsBySelection": {
+              "home": 1.975,
+              "away": 1.875
+            }
+          }
         },
         "ah_0_5": {
           "marketKey": "ah_0_5",
@@ -47240,7 +47528,15 @@
               }
             }
           ],
-          "market": null
+          "market": {
+            "book": "unibet",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.045997346306943854,
+            "oddsBySelection": {
+              "home": 1.33,
+              "away": 3.4
+            }
+          }
         },
         "ah_1_0": {
           "marketKey": "ah_1_0",
@@ -47319,7 +47615,15 @@
               }
             }
           ],
-          "market": null
+          "market": {
+            "book": "unibet",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.051948051948051965,
+            "oddsBySelection": {
+              "home": 1.1,
+              "away": 7
+            }
+          }
         }
       },
       "topScorelines": [
@@ -47384,7 +47688,7 @@
       "homeTeam": "Aston Villa",
       "awayTeam": "Sunderland AFC",
       "kickoffUtc": "2026-11-21T15:00:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -49289,7 +49593,7 @@
       "homeTeam": "Brentford FC",
       "awayTeam": "Everton FC",
       "kickoffUtc": "2026-11-23T20:00:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -51194,7 +51498,7 @@
       "homeTeam": "Brighton & Hove Albion",
       "awayTeam": "Newcastle United",
       "kickoffUtc": "2026-11-29T14:05:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -51303,7 +51607,7 @@
           ],
           "market": {
             "book": "pinnacle",
-            "tsCaptured": "2026-11-28T16:37:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.035024994509043506,
             "oddsBySelection": {
               "away": 5.47,
@@ -51419,7 +51723,7 @@
           ],
           "market": {
             "book": "william_hill",
-            "tsCaptured": "2026-11-28T16:37:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.11956521739130421,
             "oddsBySelection": {
               "12": 1.2,
@@ -51584,7 +51888,7 @@
           ],
           "market": {
             "book": "pinnacle",
-            "tsCaptured": "2026-11-28T16:37:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.035786290322580516,
             "oddsBySelection": {
               "over": 1.55,
@@ -51670,7 +51974,7 @@
           ],
           "market": {
             "book": "pinnacle",
-            "tsCaptured": "2026-11-28T16:37:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.03722574607465945,
             "oddsBySelection": {
               "over": 2.36,
@@ -51756,7 +52060,7 @@
           ],
           "market": {
             "book": "bwin",
-            "tsCaptured": "2026-11-28T16:37:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.06804238706079202,
             "oddsBySelection": {
               "no": 2.2,
@@ -51842,12 +52146,12 @@
             }
           ],
           "market": {
-            "book": "bet365",
-            "tsCaptured": "2026-11-28T16:37:40Z",
-            "overround": 0.0683306055646482,
+            "book": "unibet",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.0630081300813008,
             "oddsBySelection": {
               "away": 4,
-              "home": 1.222
+              "home": 1.23
             }
           }
         },
@@ -51930,7 +52234,7 @@
           ],
           "market": {
             "book": "bet365",
-            "tsCaptured": "2026-11-28T16:37:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.03896103896103886,
             "oddsBySelection": {
               "home": 1.925,
@@ -52015,12 +52319,12 @@
             }
           ],
           "market": {
-            "book": "bet365",
-            "tsCaptured": "2026-11-28T16:37:40Z",
-            "overround": 0.06621392190152786,
+            "book": "unibet",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.0575139146567718,
             "oddsBySelection": {
-              "home": 1.55,
-              "away": 2.375
+              "home": 1.54,
+              "away": 2.45
             }
           }
         },
@@ -52102,7 +52406,7 @@
           ],
           "market": {
             "book": "bet365",
-            "tsCaptured": "2026-11-28T16:37:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.05470085470085473,
             "oddsBySelection": {
               "home": 1.17,
@@ -52298,7 +52602,7 @@
           ],
           "market": {
             "book": "pinnacle",
-            "tsCaptured": "2026-11-28T16:37:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.035024994509043506,
             "oddsBySelection": {
               "away": 5.47,
@@ -52414,7 +52718,7 @@
           ],
           "market": {
             "book": "william_hill",
-            "tsCaptured": "2026-11-28T16:37:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.11956521739130421,
             "oddsBySelection": {
               "12": 1.2,
@@ -52579,7 +52883,7 @@
           ],
           "market": {
             "book": "pinnacle",
-            "tsCaptured": "2026-11-28T16:37:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.035786290322580516,
             "oddsBySelection": {
               "over": 1.55,
@@ -52665,7 +52969,7 @@
           ],
           "market": {
             "book": "pinnacle",
-            "tsCaptured": "2026-11-28T16:37:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.03722574607465945,
             "oddsBySelection": {
               "over": 2.36,
@@ -52751,7 +53055,7 @@
           ],
           "market": {
             "book": "bwin",
-            "tsCaptured": "2026-11-28T16:37:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.06804238706079202,
             "oddsBySelection": {
               "no": 2.2,
@@ -52837,12 +53141,12 @@
             }
           ],
           "market": {
-            "book": "bet365",
-            "tsCaptured": "2026-11-28T16:37:40Z",
-            "overround": 0.0683306055646482,
+            "book": "unibet",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.0630081300813008,
             "oddsBySelection": {
               "away": 4,
-              "home": 1.222
+              "home": 1.23
             }
           }
         },
@@ -52925,7 +53229,7 @@
           ],
           "market": {
             "book": "bet365",
-            "tsCaptured": "2026-11-28T16:37:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.03896103896103886,
             "oddsBySelection": {
               "home": 1.925,
@@ -53010,12 +53314,12 @@
             }
           ],
           "market": {
-            "book": "bet365",
-            "tsCaptured": "2026-11-28T16:37:40Z",
-            "overround": 0.06621392190152786,
+            "book": "unibet",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.0575139146567718,
             "oddsBySelection": {
-              "home": 1.55,
-              "away": 2.375
+              "home": 1.54,
+              "away": 2.45
             }
           }
         },
@@ -53097,7 +53401,7 @@
           ],
           "market": {
             "book": "bet365",
-            "tsCaptured": "2026-11-28T16:37:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.05470085470085473,
             "oddsBySelection": {
               "home": 1.17,
@@ -53247,7 +53551,7 @@
       "homeTeam": "Chelsea FC",
       "awayTeam": "Leeds United",
       "kickoffUtc": "2026-11-21T15:00:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -55152,7 +55456,7 @@
       "homeTeam": "Coventry City",
       "awayTeam": "Crystal Palace",
       "kickoffUtc": "2026-11-21T15:00:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -57057,7 +57361,7 @@
       "homeTeam": "Crystal Palace",
       "awayTeam": "Hull City",
       "kickoffUtc": "2026-11-29T14:05:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -57166,7 +57470,7 @@
           ],
           "market": {
             "book": "pinnacle",
-            "tsCaptured": "2026-11-28T16:37:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.03323093718152359,
             "oddsBySelection": {
               "away": 3.89,
@@ -57282,7 +57586,7 @@
           ],
           "market": {
             "book": "william_hill",
-            "tsCaptured": "2026-11-28T16:37:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.13249264396805405,
             "oddsBySelection": {
               "12": 1.25,
@@ -57447,7 +57751,7 @@
           ],
           "market": {
             "book": "pinnacle",
-            "tsCaptured": "2026-11-28T16:37:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.033255418614534626,
             "oddsBySelection": {
               "over": 1.81,
@@ -57533,7 +57837,7 @@
           ],
           "market": {
             "book": "pinnacle",
-            "tsCaptured": "2026-11-28T16:37:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.04366801869114534,
             "oddsBySelection": {
               "over": 2.99,
@@ -57619,7 +57923,7 @@
           ],
           "market": {
             "book": "bwin",
-            "tsCaptured": "2026-11-28T16:37:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.060354374307862724,
             "oddsBySelection": {
               "no": 2.15,
@@ -57705,12 +58009,12 @@
             }
           ],
           "market": {
-            "book": "bet365",
-            "tsCaptured": "2026-11-28T16:37:40Z",
-            "overround": 0.07792207792207795,
+            "book": "unibet",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.05329153605015691,
             "oddsBySelection": {
               "away": 2.75,
-              "home": 1.4
+              "home": 1.45
             }
           }
         },
@@ -57792,12 +58096,12 @@
             }
           ],
           "market": {
-            "book": "bet365",
-            "tsCaptured": "2026-11-28T16:37:40Z",
-            "overround": 0.0625814863102998,
+            "book": "unibet",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.05329153605015691,
             "oddsBySelection": {
-              "home": 2.6,
-              "away": 1.475
+              "home": 2.75,
+              "away": 1.45
             }
           }
         },
@@ -57879,7 +58183,7 @@
           ],
           "market": {
             "book": "bet365",
-            "tsCaptured": "2026-11-28T16:37:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.03896103896103886,
             "oddsBySelection": {
               "home": 1.925,
@@ -57964,12 +58268,12 @@
             }
           ],
           "market": {
-            "book": "bet365",
-            "tsCaptured": "2026-11-28T16:37:40Z",
-            "overround": 0.06392106392106389,
+            "book": "unibet",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.05297157622739013,
             "oddsBySelection": {
-              "home": 1.26,
-              "away": 3.7
+              "home": 1.29,
+              "away": 3.6
             }
           }
         },
@@ -58050,7 +58354,15 @@
               }
             }
           ],
-          "market": null
+          "market": {
+            "book": "unibet",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.05925925925925912,
+            "oddsBySelection": {
+              "home": 1.08,
+              "away": 7.5
+            }
+          }
         }
       ],
       "marketsByKey": {
@@ -58161,7 +58473,7 @@
           ],
           "market": {
             "book": "pinnacle",
-            "tsCaptured": "2026-11-28T16:37:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.03323093718152359,
             "oddsBySelection": {
               "away": 3.89,
@@ -58277,7 +58589,7 @@
           ],
           "market": {
             "book": "william_hill",
-            "tsCaptured": "2026-11-28T16:37:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.13249264396805405,
             "oddsBySelection": {
               "12": 1.25,
@@ -58442,7 +58754,7 @@
           ],
           "market": {
             "book": "pinnacle",
-            "tsCaptured": "2026-11-28T16:37:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.033255418614534626,
             "oddsBySelection": {
               "over": 1.81,
@@ -58528,7 +58840,7 @@
           ],
           "market": {
             "book": "pinnacle",
-            "tsCaptured": "2026-11-28T16:37:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.04366801869114534,
             "oddsBySelection": {
               "over": 2.99,
@@ -58614,7 +58926,7 @@
           ],
           "market": {
             "book": "bwin",
-            "tsCaptured": "2026-11-28T16:37:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.060354374307862724,
             "oddsBySelection": {
               "no": 2.15,
@@ -58700,12 +59012,12 @@
             }
           ],
           "market": {
-            "book": "bet365",
-            "tsCaptured": "2026-11-28T16:37:40Z",
-            "overround": 0.07792207792207795,
+            "book": "unibet",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.05329153605015691,
             "oddsBySelection": {
               "away": 2.75,
-              "home": 1.4
+              "home": 1.45
             }
           }
         },
@@ -58787,12 +59099,12 @@
             }
           ],
           "market": {
-            "book": "bet365",
-            "tsCaptured": "2026-11-28T16:37:40Z",
-            "overround": 0.0625814863102998,
+            "book": "unibet",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.05329153605015691,
             "oddsBySelection": {
-              "home": 2.6,
-              "away": 1.475
+              "home": 2.75,
+              "away": 1.45
             }
           }
         },
@@ -58874,7 +59186,7 @@
           ],
           "market": {
             "book": "bet365",
-            "tsCaptured": "2026-11-28T16:37:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.03896103896103886,
             "oddsBySelection": {
               "home": 1.925,
@@ -58959,12 +59271,12 @@
             }
           ],
           "market": {
-            "book": "bet365",
-            "tsCaptured": "2026-11-28T16:37:40Z",
-            "overround": 0.06392106392106389,
+            "book": "unibet",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.05297157622739013,
             "oddsBySelection": {
-              "home": 1.26,
-              "away": 3.7
+              "home": 1.29,
+              "away": 3.6
             }
           }
         },
@@ -59045,7 +59357,15 @@
               }
             }
           ],
-          "market": null
+          "market": {
+            "book": "unibet",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.05925925925925912,
+            "oddsBySelection": {
+              "home": 1.08,
+              "away": 7.5
+            }
+          }
         }
       },
       "topScorelines": [
@@ -59110,7 +59430,7 @@
       "homeTeam": "Everton FC",
       "awayTeam": "Liverpool FC",
       "kickoffUtc": "2026-11-29T12:00:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -59121,10 +59441,10 @@
             "selection": "away",
             "label": "Liverpool FC (2)",
             "line": null,
-            "p": 0.5514088171712719,
+            "p": 0.5576786868844156,
             "fairOdds": {
-              "decimal": 1.81,
-              "american": -123
+              "decimal": 1.79,
+              "american": -127
             },
             "pSource": "market_sharp_novig"
           },
@@ -59133,22 +59453,22 @@
               "selection": "home",
               "label": "Everton FC (1)",
               "line": null,
-              "p": 0.20192629630033657,
+              "p": 0.1978217359623395,
               "fairOdds": {
-                "decimal": 4.95,
-                "american": 395
+                "decimal": 5.06,
+                "american": 406
               },
               "rank": 3,
               "isMostLikely": false,
               "pSource": "market_sharp_novig",
               "calibrationBucket": {
                 "segmentKey": "E0::1x2",
-                "binIndex": 2,
-                "pMin": 0.2,
-                "pMax": 0.3,
-                "empiricalFreq": 0.25588458618071375,
-                "meanPred": 0.25486196907277864,
-                "n": 2634,
+                "binIndex": 1,
+                "pMin": 0.1,
+                "pMax": 0.2,
+                "empiricalFreq": 0.15602836879432624,
+                "meanPred": 0.15495471244700584,
+                "n": 1269,
                 "eceSegment": 0.009220580693112585,
                 "benchmarkNote": "pinnacle_sharp_open_novig"
               },
@@ -59162,10 +59482,10 @@
               "selection": "draw",
               "label": "Empate (X)",
               "line": null,
-              "p": 0.24666488652839152,
+              "p": 0.24449957715324488,
               "fairOdds": {
-                "decimal": 4.05,
-                "american": 305
+                "decimal": 4.09,
+                "american": 309
               },
               "rank": 2,
               "isMostLikely": false,
@@ -59191,10 +59511,10 @@
               "selection": "away",
               "label": "Liverpool FC (2)",
               "line": null,
-              "p": 0.5514088171712719,
+              "p": 0.5576786868844156,
               "fairOdds": {
-                "decimal": 1.81,
-                "american": -123
+                "decimal": 1.79,
+                "american": -127
               },
               "rank": 1,
               "isMostLikely": true,
@@ -59219,12 +59539,12 @@
           ],
           "market": {
             "book": "pinnacle",
-            "tsCaptured": "2026-11-28T16:37:40Z",
-            "overround": 0.031843936624953884,
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.03226962721847637,
             "oddsBySelection": {
-              "away": 1.78,
-              "draw": 3.88,
-              "home": 4.71
+              "away": 1.76,
+              "draw": 3.91,
+              "home": 4.8
             }
           }
         },
@@ -59237,7 +59557,7 @@
             "selection": "X2",
             "label": "Empate o Liverpool FC (X2)",
             "line": null,
-            "p": 0.7980737036996635,
+            "p": 0.8021782640376605,
             "fairOdds": {
               "decimal": 1.25,
               "american": -400
@@ -59249,10 +59569,10 @@
               "selection": "1X",
               "label": "Everton FC o Empate (1X)",
               "line": null,
-              "p": 0.4485911828287281,
+              "p": 0.4423213131155844,
               "fairOdds": {
-                "decimal": 2.23,
-                "american": 123
+                "decimal": 2.26,
+                "american": 126
               },
               "rank": 3,
               "isMostLikely": false,
@@ -59278,10 +59598,10 @@
               "selection": "12",
               "label": "Everton FC o Liverpool FC (12)",
               "line": null,
-              "p": 0.7533351134716084,
+              "p": 0.7555004228467551,
               "fairOdds": {
-                "decimal": 1.33,
-                "american": -303
+                "decimal": 1.32,
+                "american": -312
               },
               "rank": 2,
               "isMostLikely": false,
@@ -59307,7 +59627,7 @@
               "selection": "X2",
               "label": "Empate o Liverpool FC (X2)",
               "line": null,
-              "p": 0.7980737036996635,
+              "p": 0.8021782640376605,
               "fairOdds": {
                 "decimal": 1.25,
                 "american": -400
@@ -59317,9 +59637,9 @@
               "pSource": "market_sharp_novig",
               "calibrationBucket": {
                 "segmentKey": "THEORETICAL_FALLBACK",
-                "binIndex": 7,
-                "pMin": 0.7,
-                "pMax": 0.8,
+                "binIndex": 8,
+                "pMin": 0.8,
+                "pMax": 0.9,
                 "empiricalFreq": null,
                 "meanPred": null,
                 "n": 0,
@@ -59335,7 +59655,7 @@
           ],
           "market": {
             "book": "william_hill",
-            "tsCaptured": "2026-11-28T16:37:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.12113821138211378,
             "oddsBySelection": {
               "12": 1.25,
@@ -59431,10 +59751,10 @@
             "selection": "over",
             "label": "Más de 2.5 goles",
             "line": 2.5,
-            "p": 0.5786793246984792,
+            "p": 0.5804807958917213,
             "fairOdds": {
-              "decimal": 1.73,
-              "american": -137
+              "decimal": 1.72,
+              "american": -139
             },
             "pSource": "market_sharp_novig"
           },
@@ -59443,10 +59763,10 @@
               "selection": "over",
               "label": "Más de 2.5 goles",
               "line": 2.5,
-              "p": 0.5786793246984792,
+              "p": 0.5804807958917213,
               "fairOdds": {
-                "decimal": 1.73,
-                "american": -137
+                "decimal": 1.72,
+                "american": -139
               },
               "rank": 1,
               "isMostLikely": true,
@@ -59472,10 +59792,10 @@
               "selection": "under",
               "label": "Menos de 2.5 goles",
               "line": 2.5,
-              "p": 0.42132067530152073,
+              "p": 0.4195192041082787,
               "fairOdds": {
-                "decimal": 2.37,
-                "american": 137
+                "decimal": 2.38,
+                "american": 138
               },
               "rank": 2,
               "isMostLikely": false,
@@ -59500,11 +59820,11 @@
           ],
           "market": {
             "book": "pinnacle",
-            "tsCaptured": "2026-11-28T16:37:40Z",
-            "overround": 0.035766729599328695,
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.03191931794551883,
             "oddsBySelection": {
               "over": 1.68,
-              "under": 2.27
+              "under": 2.29
             }
           }
         },
@@ -59517,7 +59837,7 @@
             "selection": "under",
             "label": "Menos de 3.5 goles",
             "line": 3.5,
-            "p": 0.6452069804578593,
+            "p": 0.6439588638926016,
             "fairOdds": {
               "decimal": 1.55,
               "american": -182
@@ -59529,10 +59849,10 @@
               "selection": "over",
               "label": "Más de 3.5 goles",
               "line": 3.5,
-              "p": 0.3547930195421406,
+              "p": 0.3560411361073984,
               "fairOdds": {
-                "decimal": 2.82,
-                "american": 182
+                "decimal": 2.81,
+                "american": 181
               },
               "rank": 2,
               "isMostLikely": false,
@@ -59558,7 +59878,7 @@
               "selection": "under",
               "label": "Menos de 3.5 goles",
               "line": 3.5,
-              "p": 0.6452069804578593,
+              "p": 0.6439588638926016,
               "fairOdds": {
                 "decimal": 1.55,
                 "american": -182
@@ -59586,10 +59906,10 @@
           ],
           "market": {
             "book": "pinnacle",
-            "tsCaptured": "2026-11-28T16:37:40Z",
-            "overround": 0.039610146195177,
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.04247979251126832,
             "oddsBySelection": {
-              "over": 2.65,
+              "over": 2.63,
               "under": 1.51
             }
           }
@@ -59671,12 +59991,12 @@
             }
           ],
           "market": {
-            "book": "bwin",
-            "tsCaptured": "2026-11-28T16:37:40Z",
-            "overround": 0.06804238706079202,
+            "book": "unibet",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.06601731601731609,
             "oddsBySelection": {
-              "no": 2.2,
-              "yes": 1.63
+              "no": 2.4,
+              "yes": 1.54
             }
           }
         },
@@ -59758,12 +60078,12 @@
             }
           ],
           "market": {
-            "book": "bet365",
-            "tsCaptured": "2026-11-28T16:37:40Z",
-            "overround": 0.06334841628959276,
+            "book": "unibet",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.053960964408725554,
             "oddsBySelection": {
-              "away": 1.3,
-              "home": 3.4
+              "away": 1.34,
+              "home": 3.25
             }
           }
         },
@@ -59923,12 +60243,12 @@
             }
           ],
           "market": {
-            "book": "bet365",
-            "tsCaptured": "2026-11-28T16:37:40Z",
-            "overround": 0.061740398638794325,
+            "book": "unibet",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.04830224772835967,
             "oddsBySelection": {
               "home": 4.25,
-              "away": 1.21
+              "away": 1.23
             }
           }
         },
@@ -60009,12 +60329,12 @@
             }
           ],
           "market": {
-            "book": "bet365",
-            "tsCaptured": "2026-11-28T16:37:40Z",
-            "overround": 0.06163785577090963,
+            "book": "unibet",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.04761904761904745,
             "oddsBySelection": {
-              "home": 2.075,
-              "away": 1.725
+              "home": 2.1,
+              "away": 1.75
             }
           }
         },
@@ -60096,12 +60416,12 @@
             }
           ],
           "market": {
-            "book": "bet365",
-            "tsCaptured": "2026-11-28T16:37:40Z",
-            "overround": 0.05982905982905984,
+            "book": "unibet",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.05053191489361697,
             "oddsBySelection": {
-              "home": 1.625,
-              "away": 2.25
+              "home": 1.6,
+              "away": 2.35
             }
           }
         }
@@ -60116,10 +60436,10 @@
             "selection": "away",
             "label": "Liverpool FC (2)",
             "line": null,
-            "p": 0.5514088171712719,
+            "p": 0.5576786868844156,
             "fairOdds": {
-              "decimal": 1.81,
-              "american": -123
+              "decimal": 1.79,
+              "american": -127
             },
             "pSource": "market_sharp_novig"
           },
@@ -60128,22 +60448,22 @@
               "selection": "home",
               "label": "Everton FC (1)",
               "line": null,
-              "p": 0.20192629630033657,
+              "p": 0.1978217359623395,
               "fairOdds": {
-                "decimal": 4.95,
-                "american": 395
+                "decimal": 5.06,
+                "american": 406
               },
               "rank": 3,
               "isMostLikely": false,
               "pSource": "market_sharp_novig",
               "calibrationBucket": {
                 "segmentKey": "E0::1x2",
-                "binIndex": 2,
-                "pMin": 0.2,
-                "pMax": 0.3,
-                "empiricalFreq": 0.25588458618071375,
-                "meanPred": 0.25486196907277864,
-                "n": 2634,
+                "binIndex": 1,
+                "pMin": 0.1,
+                "pMax": 0.2,
+                "empiricalFreq": 0.15602836879432624,
+                "meanPred": 0.15495471244700584,
+                "n": 1269,
                 "eceSegment": 0.009220580693112585,
                 "benchmarkNote": "pinnacle_sharp_open_novig"
               },
@@ -60157,10 +60477,10 @@
               "selection": "draw",
               "label": "Empate (X)",
               "line": null,
-              "p": 0.24666488652839152,
+              "p": 0.24449957715324488,
               "fairOdds": {
-                "decimal": 4.05,
-                "american": 305
+                "decimal": 4.09,
+                "american": 309
               },
               "rank": 2,
               "isMostLikely": false,
@@ -60186,10 +60506,10 @@
               "selection": "away",
               "label": "Liverpool FC (2)",
               "line": null,
-              "p": 0.5514088171712719,
+              "p": 0.5576786868844156,
               "fairOdds": {
-                "decimal": 1.81,
-                "american": -123
+                "decimal": 1.79,
+                "american": -127
               },
               "rank": 1,
               "isMostLikely": true,
@@ -60214,12 +60534,12 @@
           ],
           "market": {
             "book": "pinnacle",
-            "tsCaptured": "2026-11-28T16:37:40Z",
-            "overround": 0.031843936624953884,
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.03226962721847637,
             "oddsBySelection": {
-              "away": 1.78,
-              "draw": 3.88,
-              "home": 4.71
+              "away": 1.76,
+              "draw": 3.91,
+              "home": 4.8
             }
           }
         },
@@ -60232,7 +60552,7 @@
             "selection": "X2",
             "label": "Empate o Liverpool FC (X2)",
             "line": null,
-            "p": 0.7980737036996635,
+            "p": 0.8021782640376605,
             "fairOdds": {
               "decimal": 1.25,
               "american": -400
@@ -60244,10 +60564,10 @@
               "selection": "1X",
               "label": "Everton FC o Empate (1X)",
               "line": null,
-              "p": 0.4485911828287281,
+              "p": 0.4423213131155844,
               "fairOdds": {
-                "decimal": 2.23,
-                "american": 123
+                "decimal": 2.26,
+                "american": 126
               },
               "rank": 3,
               "isMostLikely": false,
@@ -60273,10 +60593,10 @@
               "selection": "12",
               "label": "Everton FC o Liverpool FC (12)",
               "line": null,
-              "p": 0.7533351134716084,
+              "p": 0.7555004228467551,
               "fairOdds": {
-                "decimal": 1.33,
-                "american": -303
+                "decimal": 1.32,
+                "american": -312
               },
               "rank": 2,
               "isMostLikely": false,
@@ -60302,7 +60622,7 @@
               "selection": "X2",
               "label": "Empate o Liverpool FC (X2)",
               "line": null,
-              "p": 0.7980737036996635,
+              "p": 0.8021782640376605,
               "fairOdds": {
                 "decimal": 1.25,
                 "american": -400
@@ -60312,9 +60632,9 @@
               "pSource": "market_sharp_novig",
               "calibrationBucket": {
                 "segmentKey": "THEORETICAL_FALLBACK",
-                "binIndex": 7,
-                "pMin": 0.7,
-                "pMax": 0.8,
+                "binIndex": 8,
+                "pMin": 0.8,
+                "pMax": 0.9,
                 "empiricalFreq": null,
                 "meanPred": null,
                 "n": 0,
@@ -60330,7 +60650,7 @@
           ],
           "market": {
             "book": "william_hill",
-            "tsCaptured": "2026-11-28T16:37:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.12113821138211378,
             "oddsBySelection": {
               "12": 1.25,
@@ -60426,10 +60746,10 @@
             "selection": "over",
             "label": "Más de 2.5 goles",
             "line": 2.5,
-            "p": 0.5786793246984792,
+            "p": 0.5804807958917213,
             "fairOdds": {
-              "decimal": 1.73,
-              "american": -137
+              "decimal": 1.72,
+              "american": -139
             },
             "pSource": "market_sharp_novig"
           },
@@ -60438,10 +60758,10 @@
               "selection": "over",
               "label": "Más de 2.5 goles",
               "line": 2.5,
-              "p": 0.5786793246984792,
+              "p": 0.5804807958917213,
               "fairOdds": {
-                "decimal": 1.73,
-                "american": -137
+                "decimal": 1.72,
+                "american": -139
               },
               "rank": 1,
               "isMostLikely": true,
@@ -60467,10 +60787,10 @@
               "selection": "under",
               "label": "Menos de 2.5 goles",
               "line": 2.5,
-              "p": 0.42132067530152073,
+              "p": 0.4195192041082787,
               "fairOdds": {
-                "decimal": 2.37,
-                "american": 137
+                "decimal": 2.38,
+                "american": 138
               },
               "rank": 2,
               "isMostLikely": false,
@@ -60495,11 +60815,11 @@
           ],
           "market": {
             "book": "pinnacle",
-            "tsCaptured": "2026-11-28T16:37:40Z",
-            "overround": 0.035766729599328695,
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.03191931794551883,
             "oddsBySelection": {
               "over": 1.68,
-              "under": 2.27
+              "under": 2.29
             }
           }
         },
@@ -60512,7 +60832,7 @@
             "selection": "under",
             "label": "Menos de 3.5 goles",
             "line": 3.5,
-            "p": 0.6452069804578593,
+            "p": 0.6439588638926016,
             "fairOdds": {
               "decimal": 1.55,
               "american": -182
@@ -60524,10 +60844,10 @@
               "selection": "over",
               "label": "Más de 3.5 goles",
               "line": 3.5,
-              "p": 0.3547930195421406,
+              "p": 0.3560411361073984,
               "fairOdds": {
-                "decimal": 2.82,
-                "american": 182
+                "decimal": 2.81,
+                "american": 181
               },
               "rank": 2,
               "isMostLikely": false,
@@ -60553,7 +60873,7 @@
               "selection": "under",
               "label": "Menos de 3.5 goles",
               "line": 3.5,
-              "p": 0.6452069804578593,
+              "p": 0.6439588638926016,
               "fairOdds": {
                 "decimal": 1.55,
                 "american": -182
@@ -60581,10 +60901,10 @@
           ],
           "market": {
             "book": "pinnacle",
-            "tsCaptured": "2026-11-28T16:37:40Z",
-            "overround": 0.039610146195177,
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.04247979251126832,
             "oddsBySelection": {
-              "over": 2.65,
+              "over": 2.63,
               "under": 1.51
             }
           }
@@ -60666,12 +60986,12 @@
             }
           ],
           "market": {
-            "book": "bwin",
-            "tsCaptured": "2026-11-28T16:37:40Z",
-            "overround": 0.06804238706079202,
+            "book": "unibet",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.06601731601731609,
             "oddsBySelection": {
-              "no": 2.2,
-              "yes": 1.63
+              "no": 2.4,
+              "yes": 1.54
             }
           }
         },
@@ -60753,12 +61073,12 @@
             }
           ],
           "market": {
-            "book": "bet365",
-            "tsCaptured": "2026-11-28T16:37:40Z",
-            "overround": 0.06334841628959276,
+            "book": "unibet",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.053960964408725554,
             "oddsBySelection": {
-              "away": 1.3,
-              "home": 3.4
+              "away": 1.34,
+              "home": 3.25
             }
           }
         },
@@ -60918,12 +61238,12 @@
             }
           ],
           "market": {
-            "book": "bet365",
-            "tsCaptured": "2026-11-28T16:37:40Z",
-            "overround": 0.061740398638794325,
+            "book": "unibet",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.04830224772835967,
             "oddsBySelection": {
               "home": 4.25,
-              "away": 1.21
+              "away": 1.23
             }
           }
         },
@@ -61004,12 +61324,12 @@
             }
           ],
           "market": {
-            "book": "bet365",
-            "tsCaptured": "2026-11-28T16:37:40Z",
-            "overround": 0.06163785577090963,
+            "book": "unibet",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.04761904761904745,
             "oddsBySelection": {
-              "home": 2.075,
-              "away": 1.725
+              "home": 2.1,
+              "away": 1.75
             }
           }
         },
@@ -61091,12 +61411,12 @@
             }
           ],
           "market": {
-            "book": "bet365",
-            "tsCaptured": "2026-11-28T16:37:40Z",
-            "overround": 0.05982905982905984,
+            "book": "unibet",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.05053191489361697,
             "oddsBySelection": {
-              "home": 1.625,
-              "away": 2.25
+              "home": 1.6,
+              "away": 2.35
             }
           }
         }
@@ -61163,7 +61483,7 @@
       "homeTeam": "Fulham FC",
       "awayTeam": "AFC Bournemouth",
       "kickoffUtc": "2026-11-29T14:05:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -61272,7 +61592,7 @@
           ],
           "market": {
             "book": "pinnacle",
-            "tsCaptured": "2026-11-28T16:37:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.03103439487878834,
             "oddsBySelection": {
               "away": 2.53,
@@ -61388,7 +61708,7 @@
           ],
           "market": {
             "book": "william_hill",
-            "tsCaptured": "2026-11-28T16:37:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.10883650399779388,
             "oddsBySelection": {
               "12": 1.3,
@@ -61553,7 +61873,7 @@
           ],
           "market": {
             "book": "pinnacle",
-            "tsCaptured": "2026-11-28T16:37:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.03367433930093777,
             "oddsBySelection": {
               "over": 1.84,
@@ -61639,7 +61959,7 @@
           ],
           "market": {
             "book": "pinnacle",
-            "tsCaptured": "2026-11-28T16:37:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.04323308270676707,
             "oddsBySelection": {
               "over": 3.04,
@@ -61725,7 +62045,7 @@
           ],
           "market": {
             "book": "bwin",
-            "tsCaptured": "2026-11-28T16:37:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.06556245686680473,
             "oddsBySelection": {
               "no": 2.25,
@@ -61811,11 +62131,11 @@
             }
           ],
           "market": {
-            "book": "bet365",
-            "tsCaptured": "2026-11-28T16:37:40Z",
-            "overround": 0.07903879559930527,
+            "book": "unibet",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.061797752808988804,
             "oddsBySelection": {
-              "away": 1.727,
+              "away": 1.78,
               "home": 2
             }
           }
@@ -61898,12 +62218,12 @@
             }
           ],
           "market": {
-            "book": "bet365",
-            "tsCaptured": "2026-11-28T16:37:40Z",
-            "overround": 0.06251139055950428,
+            "book": "unibet",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.05470085470085473,
             "oddsBySelection": {
-              "home": 4.65,
-              "away": 1.18
+              "home": 5,
+              "away": 1.17
             }
           }
         },
@@ -61984,12 +62304,12 @@
             }
           ],
           "market": {
-            "book": "bet365",
-            "tsCaptured": "2026-11-28T16:37:40Z",
-            "overround": 0.065390749601276,
+            "book": "unibet",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.05329153605015691,
             "oddsBySelection": {
               "home": 2.75,
-              "away": 1.425
+              "away": 1.45
             }
           }
         },
@@ -62070,12 +62390,12 @@
             }
           ],
           "market": {
-            "book": "bet365",
-            "tsCaptured": "2026-11-28T16:37:40Z",
-            "overround": 0.0681088389386515,
+            "book": "unibet",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.0575139146567718,
             "oddsBySelection": {
-              "home": 1.525,
-              "away": 2.425
+              "home": 1.54,
+              "away": 2.45
             }
           }
         },
@@ -62157,12 +62477,12 @@
             }
           ],
           "market": {
-            "book": "bet365",
-            "tsCaptured": "2026-11-28T16:37:40Z",
-            "overround": 0.06286186931348237,
+            "book": "unibet",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.04830224772835967,
             "oddsBySelection": {
-              "home": 1.24,
-              "away": 3.9
+              "home": 1.23,
+              "away": 4.25
             }
           }
         }
@@ -62275,7 +62595,7 @@
           ],
           "market": {
             "book": "pinnacle",
-            "tsCaptured": "2026-11-28T16:37:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.03103439487878834,
             "oddsBySelection": {
               "away": 2.53,
@@ -62391,7 +62711,7 @@
           ],
           "market": {
             "book": "william_hill",
-            "tsCaptured": "2026-11-28T16:37:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.10883650399779388,
             "oddsBySelection": {
               "12": 1.3,
@@ -62556,7 +62876,7 @@
           ],
           "market": {
             "book": "pinnacle",
-            "tsCaptured": "2026-11-28T16:37:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.03367433930093777,
             "oddsBySelection": {
               "over": 1.84,
@@ -62642,7 +62962,7 @@
           ],
           "market": {
             "book": "pinnacle",
-            "tsCaptured": "2026-11-28T16:37:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.04323308270676707,
             "oddsBySelection": {
               "over": 3.04,
@@ -62728,7 +63048,7 @@
           ],
           "market": {
             "book": "bwin",
-            "tsCaptured": "2026-11-28T16:37:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.06556245686680473,
             "oddsBySelection": {
               "no": 2.25,
@@ -62814,11 +63134,11 @@
             }
           ],
           "market": {
-            "book": "bet365",
-            "tsCaptured": "2026-11-28T16:37:40Z",
-            "overround": 0.07903879559930527,
+            "book": "unibet",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.061797752808988804,
             "oddsBySelection": {
-              "away": 1.727,
+              "away": 1.78,
               "home": 2
             }
           }
@@ -62901,12 +63221,12 @@
             }
           ],
           "market": {
-            "book": "bet365",
-            "tsCaptured": "2026-11-28T16:37:40Z",
-            "overround": 0.06251139055950428,
+            "book": "unibet",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.05470085470085473,
             "oddsBySelection": {
-              "home": 4.65,
-              "away": 1.18
+              "home": 5,
+              "away": 1.17
             }
           }
         },
@@ -62987,12 +63307,12 @@
             }
           ],
           "market": {
-            "book": "bet365",
-            "tsCaptured": "2026-11-28T16:37:40Z",
-            "overround": 0.065390749601276,
+            "book": "unibet",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.05329153605015691,
             "oddsBySelection": {
               "home": 2.75,
-              "away": 1.425
+              "away": 1.45
             }
           }
         },
@@ -63073,12 +63393,12 @@
             }
           ],
           "market": {
-            "book": "bet365",
-            "tsCaptured": "2026-11-28T16:37:40Z",
-            "overround": 0.0681088389386515,
+            "book": "unibet",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.0575139146567718,
             "oddsBySelection": {
-              "home": 1.525,
-              "away": 2.425
+              "home": 1.54,
+              "away": 2.45
             }
           }
         },
@@ -63160,12 +63480,12 @@
             }
           ],
           "market": {
-            "book": "bet365",
-            "tsCaptured": "2026-11-28T16:37:40Z",
-            "overround": 0.06286186931348237,
+            "book": "unibet",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.04830224772835967,
             "oddsBySelection": {
-              "home": 1.24,
-              "away": 3.9
+              "home": 1.23,
+              "away": 4.25
             }
           }
         }
@@ -63232,7 +63552,7 @@
       "homeTeam": "Hull City",
       "awayTeam": "Brighton & Hove Albion",
       "kickoffUtc": "2026-11-22T14:00:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -65137,7 +65457,7 @@
       "homeTeam": "Ipswich Town",
       "awayTeam": "Aston Villa",
       "kickoffUtc": "2026-11-28T17:30:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -67206,7 +67526,7 @@
       "homeTeam": "Leeds United",
       "awayTeam": "Coventry City",
       "kickoffUtc": "2026-11-28T15:00:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -69259,7 +69579,7 @@
       "homeTeam": "Manchester City",
       "awayTeam": "SSC Nápoles",
       "kickoffUtc": null,
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -71164,7 +71484,7 @@
       "homeTeam": "Manchester City",
       "awayTeam": "Fulham FC",
       "kickoffUtc": "2026-11-21T12:30:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -73069,7 +73389,7 @@
       "homeTeam": "Manchester United",
       "awayTeam": "Brentford FC",
       "kickoffUtc": "2026-11-28T15:00:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -75138,7 +75458,7 @@
       "homeTeam": "Newcastle United",
       "awayTeam": "Arsenal FC",
       "kickoffUtc": "2026-11-21T17:30:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -77043,7 +77363,7 @@
       "homeTeam": "Nottingham Forest",
       "awayTeam": "Chelsea FC",
       "kickoffUtc": "2026-11-27T20:00:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -79112,7 +79432,7 @@
       "homeTeam": "Sunderland AFC",
       "awayTeam": "Tottenham Hotspur",
       "kickoffUtc": "2026-11-29T14:05:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -79221,7 +79541,7 @@
           ],
           "market": {
             "book": "pinnacle",
-            "tsCaptured": "2026-11-28T16:37:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.030817906100669035,
             "oddsBySelection": {
               "away": 1.98,
@@ -79337,7 +79657,7 @@
           ],
           "market": {
             "book": "william_hill",
-            "tsCaptured": "2026-11-28T16:37:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.11567885666246314,
             "oddsBySelection": {
               "12": 1.3,
@@ -79424,7 +79744,7 @@
           ],
           "market": {
             "book": "pinnacle",
-            "tsCaptured": "2026-11-28T16:37:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.041910310659380334,
             "oddsBySelection": {
               "over": 1.31,
@@ -79510,7 +79830,7 @@
           ],
           "market": {
             "book": "pinnacle",
-            "tsCaptured": "2026-11-28T16:37:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.029808863239265015,
             "oddsBySelection": {
               "over": 2.02,
@@ -79596,7 +79916,7 @@
           ],
           "market": {
             "book": "pinnacle",
-            "tsCaptured": "2026-11-28T16:37:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.04257737366672498,
             "oddsBySelection": {
               "over": 3.44,
@@ -79681,11 +80001,11 @@
             }
           ],
           "market": {
-            "book": "bwin",
-            "tsCaptured": "2026-11-28T16:37:40Z",
-            "overround": 0.06060606060606055,
+            "book": "bet365",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.06837606837606858,
             "oddsBySelection": {
-              "no": 1.98,
+              "no": 1.95,
               "yes": 1.8
             }
           }
@@ -79768,12 +80088,12 @@
             }
           ],
           "market": {
-            "book": "bet365",
-            "tsCaptured": "2026-11-28T16:37:40Z",
-            "overround": 0.07792207792207795,
+            "book": "unibet",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.059113300492610765,
             "oddsBySelection": {
               "away": 1.4,
-              "home": 2.75
+              "home": 2.9
             }
           }
         },
@@ -79854,7 +80174,15 @@
               }
             }
           ],
-          "market": null
+          "market": {
+            "book": "unibet",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.05222649807586577,
+            "oddsBySelection": {
+              "home": 8.5,
+              "away": 1.07
+            }
+          }
         },
         {
           "marketKey": "ah_-0_5",
@@ -79933,12 +80261,12 @@
             }
           ],
           "market": {
-            "book": "bet365",
-            "tsCaptured": "2026-11-28T16:37:40Z",
-            "overround": 0.06392106392106389,
+            "book": "unibet",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.05641025641025643,
             "oddsBySelection": {
-              "home": 3.7,
-              "away": 1.26
+              "home": 3.9,
+              "away": 1.25
             }
           }
         },
@@ -80020,11 +80348,11 @@
           ],
           "market": {
             "book": "bet365",
-            "tsCaptured": "2026-11-28T16:37:40Z",
-            "overround": 0.03966244725738388,
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.03896103896103886,
             "oddsBySelection": {
-              "home": 1.875,
-              "away": 1.975
+              "home": 1.925,
+              "away": 1.925
             }
           }
         },
@@ -80106,11 +80434,11 @@
             }
           ],
           "market": {
-            "book": "bet365",
-            "tsCaptured": "2026-11-28T16:37:40Z",
-            "overround": 0.065390749601276,
+            "book": "unibet",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.05329153605015691,
             "oddsBySelection": {
-              "home": 1.425,
+              "home": 1.45,
               "away": 2.75
             }
           }
@@ -80224,7 +80552,7 @@
           ],
           "market": {
             "book": "pinnacle",
-            "tsCaptured": "2026-11-28T16:37:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.030817906100669035,
             "oddsBySelection": {
               "away": 1.98,
@@ -80340,7 +80668,7 @@
           ],
           "market": {
             "book": "william_hill",
-            "tsCaptured": "2026-11-28T16:37:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.11567885666246314,
             "oddsBySelection": {
               "12": 1.3,
@@ -80427,7 +80755,7 @@
           ],
           "market": {
             "book": "pinnacle",
-            "tsCaptured": "2026-11-28T16:37:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.041910310659380334,
             "oddsBySelection": {
               "over": 1.31,
@@ -80513,7 +80841,7 @@
           ],
           "market": {
             "book": "pinnacle",
-            "tsCaptured": "2026-11-28T16:37:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.029808863239265015,
             "oddsBySelection": {
               "over": 2.02,
@@ -80599,7 +80927,7 @@
           ],
           "market": {
             "book": "pinnacle",
-            "tsCaptured": "2026-11-28T16:37:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.04257737366672498,
             "oddsBySelection": {
               "over": 3.44,
@@ -80684,11 +81012,11 @@
             }
           ],
           "market": {
-            "book": "bwin",
-            "tsCaptured": "2026-11-28T16:37:40Z",
-            "overround": 0.06060606060606055,
+            "book": "bet365",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.06837606837606858,
             "oddsBySelection": {
-              "no": 1.98,
+              "no": 1.95,
               "yes": 1.8
             }
           }
@@ -80771,12 +81099,12 @@
             }
           ],
           "market": {
-            "book": "bet365",
-            "tsCaptured": "2026-11-28T16:37:40Z",
-            "overround": 0.07792207792207795,
+            "book": "unibet",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.059113300492610765,
             "oddsBySelection": {
               "away": 1.4,
-              "home": 2.75
+              "home": 2.9
             }
           }
         },
@@ -80857,7 +81185,15 @@
               }
             }
           ],
-          "market": null
+          "market": {
+            "book": "unibet",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.05222649807586577,
+            "oddsBySelection": {
+              "home": 8.5,
+              "away": 1.07
+            }
+          }
         },
         "ah_-0_5": {
           "marketKey": "ah_-0_5",
@@ -80936,12 +81272,12 @@
             }
           ],
           "market": {
-            "book": "bet365",
-            "tsCaptured": "2026-11-28T16:37:40Z",
-            "overround": 0.06392106392106389,
+            "book": "unibet",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.05641025641025643,
             "oddsBySelection": {
-              "home": 3.7,
-              "away": 1.26
+              "home": 3.9,
+              "away": 1.25
             }
           }
         },
@@ -81023,11 +81359,11 @@
           ],
           "market": {
             "book": "bet365",
-            "tsCaptured": "2026-11-28T16:37:40Z",
-            "overround": 0.03966244725738388,
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.03896103896103886,
             "oddsBySelection": {
-              "home": 1.875,
-              "away": 1.975
+              "home": 1.925,
+              "away": 1.925
             }
           }
         },
@@ -81109,11 +81445,11 @@
             }
           ],
           "market": {
-            "book": "bet365",
-            "tsCaptured": "2026-11-28T16:37:40Z",
-            "overround": 0.065390749601276,
+            "book": "unibet",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.05329153605015691,
             "oddsBySelection": {
-              "home": 1.425,
+              "home": 1.45,
               "away": 2.75
             }
           }
@@ -81181,7 +81517,7 @@
       "homeTeam": "Tottenham Hotspur",
       "awayTeam": "Ipswich Town",
       "kickoffUtc": "2026-11-21T15:00:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -83086,7 +83422,7 @@
       "homeTeam": "Liverpool FC",
       "awayTeam": "Manchester United",
       "kickoffUtc": "2026-11-22T16:30:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -84991,7 +85327,7 @@
       "homeTeam": "Crystal Palace",
       "awayTeam": "Sunderland AFC",
       "kickoffUtc": "2026-12-16T19:30:00Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -86896,7 +87232,7 @@
       "homeTeam": "Liverpool FC",
       "awayTeam": "AFC Bournemouth",
       "kickoffUtc": "2026-12-16T20:00:00Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -88801,7 +89137,7 @@
       "homeTeam": "Athletic Club",
       "awayTeam": "RCD Espanyol",
       "kickoffUtc": "2026-11-20T20:00:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -90706,7 +91042,7 @@
       "homeTeam": "Deportivo Alavés",
       "awayTeam": "RC Deportivo A Coruña",
       "kickoffUtc": "2026-11-21T13:00:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -92611,7 +92947,7 @@
       "homeTeam": "Rayo Vallecano",
       "awayTeam": "Valencia CF",
       "kickoffUtc": "2026-11-21T15:15:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -94516,7 +94852,7 @@
       "homeTeam": "Real Madrid CF",
       "awayTeam": "RC Celta de Vigo",
       "kickoffUtc": "2026-11-21T20:00:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -96421,7 +96757,7 @@
       "homeTeam": "Sevilla FC",
       "awayTeam": "Real Betis Balompié",
       "kickoffUtc": "2026-11-21T17:30:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -98326,7 +98662,7 @@
       "homeTeam": "CD Guadalajara",
       "awayTeam": "CD Cruz Azul",
       "kickoffUtc": "2026-11-22T23:07:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -100231,7 +100567,7 @@
       "homeTeam": "CF Pachuca",
       "awayTeam": "Deportivo Toluca FC",
       "kickoffUtc": "2026-11-21T22:50:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -102136,7 +102472,7 @@
       "homeTeam": "Club Puebla",
       "awayTeam": "Atlético de San Luis",
       "kickoffUtc": "2026-11-21T01:00:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -104041,7 +104377,7 @@
       "homeTeam": "Club Tijuana",
       "awayTeam": "CF Atlante",
       "kickoffUtc": "2026-11-21T03:00:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -105946,7 +106282,7 @@
       "homeTeam": "FC Juárez",
       "awayTeam": "Atlas Guadalajara",
       "kickoffUtc": "2026-11-21T03:00:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -107851,7 +108187,7 @@
       "homeTeam": "Pumas UNAM",
       "awayTeam": "CF Monterrey",
       "kickoffUtc": "2026-11-22T01:00:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -109756,7 +110092,7 @@
       "homeTeam": "Querétaro FC",
       "awayTeam": "CF Monterrey",
       "kickoffUtc": null,
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -111661,7 +111997,7 @@
       "homeTeam": "Querétaro FC",
       "awayTeam": "Club Necaxa",
       "kickoffUtc": "2026-11-23T01:10:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -113566,7 +113902,7 @@
       "homeTeam": "Santos Laguna",
       "awayTeam": "Club León FC",
       "kickoffUtc": "2026-11-21T23:00:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -115471,7 +115807,7 @@
       "homeTeam": "Tigres UANL",
       "awayTeam": "CF América",
       "kickoffUtc": "2026-11-22T03:00:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -117376,7 +117712,7 @@
       "homeTeam": "AS Mónaco",
       "awayTeam": "AJ Auxerre",
       "kickoffUtc": "2026-11-21T19:45:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -119281,7 +119617,7 @@
       "homeTeam": "ESTAC Troyes",
       "awayTeam": "Le Havre AC",
       "kickoffUtc": "2026-11-20T19:45:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -121186,7 +121522,7 @@
       "homeTeam": "FC Lorient",
       "awayTeam": "Stade Rennais FC",
       "kickoffUtc": "2026-11-22T16:15:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -123091,7 +123427,7 @@
       "homeTeam": "LOSC Lille",
       "awayTeam": "Bayern Múnich",
       "kickoffUtc": null,
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -124996,7 +125332,7 @@
       "homeTeam": "LOSC Lille",
       "awayTeam": "Olympique de Lyon",
       "kickoffUtc": "2026-11-21T19:45:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -126901,7 +127237,7 @@
       "homeTeam": "OGC Niza",
       "awayTeam": "París Saint-Germain",
       "kickoffUtc": "2026-11-21T16:15:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -128806,7 +129142,7 @@
       "homeTeam": "Olympique de Marsella",
       "awayTeam": "Le Mans FC",
       "kickoffUtc": "2026-11-22T19:45:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -130711,7 +131047,7 @@
       "homeTeam": "Paris FC",
       "awayTeam": "Angers SCO",
       "kickoffUtc": "2026-11-22T14:00:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -132616,7 +132952,7 @@
       "homeTeam": "París Saint-Germain",
       "awayTeam": "AS Roma",
       "kickoffUtc": null,
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -134521,7 +134857,7 @@
       "homeTeam": "RC Lens",
       "awayTeam": "Toulouse FC",
       "kickoffUtc": "2026-11-21T19:45:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -136426,7 +136762,7 @@
       "homeTeam": "Racing Club de Estrasburgo",
       "awayTeam": "Stade Brestois 29",
       "kickoffUtc": "2026-11-21T19:45:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -138331,7 +138667,7 @@
       "homeTeam": "AC Milan",
       "awayTeam": "Frosinone Calcio",
       "kickoffUtc": "2026-11-22T17:00:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -140236,7 +140572,7 @@
       "homeTeam": "AC Monza",
       "awayTeam": "Fiorentina",
       "kickoffUtc": "2026-11-23T19:45:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -142141,7 +142477,7 @@
       "homeTeam": "AS Roma",
       "awayTeam": "AC Monza",
       "kickoffUtc": "2026-11-29T17:00:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -142250,7 +142586,7 @@
           ],
           "market": {
             "book": "pinnacle",
-            "tsCaptured": "2026-11-28T19:04:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.03675540401315569,
             "oddsBySelection": {
               "away": 12.38,
@@ -142366,7 +142702,7 @@
           ],
           "market": {
             "book": "william_hill",
-            "tsCaptured": "2026-11-28T19:04:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.08802067497719657,
             "oddsBySelection": {
               "12": 1.1,
@@ -142531,7 +142867,7 @@
           ],
           "market": {
             "book": "pinnacle",
-            "tsCaptured": "2026-11-28T19:04:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.05405645304455886,
             "oddsBySelection": {
               "over": 1.31,
@@ -142617,7 +142953,7 @@
           ],
           "market": {
             "book": "pinnacle",
-            "tsCaptured": "2026-11-28T19:04:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.035590045491035394,
             "oddsBySelection": {
               "over": 1.85,
@@ -142703,7 +143039,7 @@
           ],
           "market": {
             "book": "bwin",
-            "tsCaptured": "2026-11-28T19:04:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.05867525556644715,
             "oddsBySelection": {
               "no": 1.85,
@@ -142790,7 +143126,7 @@
           ],
           "market": {
             "book": "bet365",
-            "tsCaptured": "2026-11-28T19:04:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.043290043290043156,
             "oddsBySelection": {
               "away": 11,
@@ -142876,11 +143212,11 @@
             }
           ],
           "market": {
-            "book": "bet365",
-            "tsCaptured": "2026-11-28T19:04:40Z",
-            "overround": 0.06286186931348237,
+            "book": "unibet",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.05641025641025643,
             "oddsBySelection": {
-              "home": 1.24,
+              "home": 1.25,
               "away": 3.9
             }
           }
@@ -142962,12 +143298,12 @@
             }
           ],
           "market": {
-            "book": "bet365",
-            "tsCaptured": "2026-11-28T19:04:40Z",
-            "overround": 0.05939716312056742,
+            "book": "unibet",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.050862450243255086,
             "oddsBySelection": {
-              "home": 1.175,
-              "away": 4.8
+              "home": 1.19,
+              "away": 4.75
             }
           }
         },
@@ -143237,7 +143573,7 @@
           ],
           "market": {
             "book": "pinnacle",
-            "tsCaptured": "2026-11-28T19:04:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.03675540401315569,
             "oddsBySelection": {
               "away": 12.38,
@@ -143353,7 +143689,7 @@
           ],
           "market": {
             "book": "william_hill",
-            "tsCaptured": "2026-11-28T19:04:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.08802067497719657,
             "oddsBySelection": {
               "12": 1.1,
@@ -143518,7 +143854,7 @@
           ],
           "market": {
             "book": "pinnacle",
-            "tsCaptured": "2026-11-28T19:04:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.05405645304455886,
             "oddsBySelection": {
               "over": 1.31,
@@ -143604,7 +143940,7 @@
           ],
           "market": {
             "book": "pinnacle",
-            "tsCaptured": "2026-11-28T19:04:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.035590045491035394,
             "oddsBySelection": {
               "over": 1.85,
@@ -143690,7 +144026,7 @@
           ],
           "market": {
             "book": "bwin",
-            "tsCaptured": "2026-11-28T19:04:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.05867525556644715,
             "oddsBySelection": {
               "no": 1.85,
@@ -143777,7 +144113,7 @@
           ],
           "market": {
             "book": "bet365",
-            "tsCaptured": "2026-11-28T19:04:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.043290043290043156,
             "oddsBySelection": {
               "away": 11,
@@ -143863,11 +144199,11 @@
             }
           ],
           "market": {
-            "book": "bet365",
-            "tsCaptured": "2026-11-28T19:04:40Z",
-            "overround": 0.06286186931348237,
+            "book": "unibet",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.05641025641025643,
             "oddsBySelection": {
-              "home": 1.24,
+              "home": 1.25,
               "away": 3.9
             }
           }
@@ -143949,12 +144285,12 @@
             }
           ],
           "market": {
-            "book": "bet365",
-            "tsCaptured": "2026-11-28T19:04:40Z",
-            "overround": 0.05939716312056742,
+            "book": "unibet",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.050862450243255086,
             "oddsBySelection": {
-              "home": 1.175,
-              "away": 4.8
+              "home": 1.19,
+              "away": 4.75
             }
           }
         },
@@ -144178,7 +144514,7 @@
       "homeTeam": "Atalanta de Bérgamo",
       "awayTeam": "Inter de Milán",
       "kickoffUtc": "2026-11-22T19:45:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -146083,7 +146419,7 @@
       "homeTeam": "Bolonia",
       "awayTeam": "Udinese",
       "kickoffUtc": "2026-11-22T14:00:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -147988,7 +148324,7 @@
       "homeTeam": "Como 1907",
       "awayTeam": "Cagliari",
       "kickoffUtc": "2026-11-21T14:00:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -149893,7 +150229,7 @@
       "homeTeam": "Como 1907",
       "awayTeam": "Juventus de Turín",
       "kickoffUtc": "2026-11-29T19:45:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -150002,7 +150338,7 @@
           ],
           "market": {
             "book": "pinnacle",
-            "tsCaptured": "2026-11-28T19:04:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.03085118884796323,
             "oddsBySelection": {
               "away": 3.91,
@@ -150118,7 +150454,7 @@
           ],
           "market": {
             "book": "william_hill",
-            "tsCaptured": "2026-11-28T19:04:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.09998012323593741,
             "oddsBySelection": {
               "12": 1.3,
@@ -150205,7 +150541,7 @@
           ],
           "market": {
             "book": "pinnacle",
-            "tsCaptured": "2026-11-28T19:04:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.04302735225428478,
             "oddsBySelection": {
               "over": 1.26,
@@ -150291,7 +150627,7 @@
           ],
           "market": {
             "book": "pinnacle",
-            "tsCaptured": "2026-11-28T19:04:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.02737019572719368,
             "oddsBySelection": {
               "over": 1.87,
@@ -150377,7 +150713,7 @@
           ],
           "market": {
             "book": "pinnacle",
-            "tsCaptured": "2026-11-28T19:04:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.04001861330851564,
             "oddsBySelection": {
               "over": 3.07,
@@ -150462,12 +150798,12 @@
             }
           ],
           "market": {
-            "book": "william_hill",
-            "tsCaptured": "2026-11-28T19:04:40Z",
-            "overround": 0.07182940516273839,
+            "book": "bwin",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.06442577030812324,
             "oddsBySelection": {
-              "no": 2.2,
-              "yes": 1.62
+              "no": 2.1,
+              "yes": 1.7
             }
           }
         },
@@ -150548,7 +150884,15 @@
               }
             }
           ],
-          "market": null
+          "market": {
+            "book": "bet365",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.07347315657564968,
+            "oddsBySelection": {
+              "away": 2.625,
+              "home": 1.444
+            }
+          }
         },
         {
           "marketKey": "ah_-1_0",
@@ -150627,7 +150971,15 @@
               }
             }
           ],
-          "market": null
+          "market": {
+            "book": "bet365",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.06348694811472777,
+            "oddsBySelection": {
+              "home": 2.675,
+              "away": 1.45
+            }
+          }
         },
         {
           "marketKey": "ah_-0_5",
@@ -150705,7 +151057,15 @@
               }
             }
           ],
-          "market": null
+          "market": {
+            "book": "bet365",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.03966244725738388,
+            "oddsBySelection": {
+              "home": 1.975,
+              "away": 1.875
+            }
+          }
         },
         {
           "marketKey": "ah_0_5",
@@ -150783,7 +151143,15 @@
               }
             }
           ],
-          "market": null
+          "market": {
+            "book": "bet365",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.06392106392106389,
+            "oddsBySelection": {
+              "home": 1.26,
+              "away": 3.7
+            }
+          }
         },
         {
           "marketKey": "ah_1_0",
@@ -150973,7 +151341,7 @@
           ],
           "market": {
             "book": "pinnacle",
-            "tsCaptured": "2026-11-28T19:04:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.03085118884796323,
             "oddsBySelection": {
               "away": 3.91,
@@ -151089,7 +151457,7 @@
           ],
           "market": {
             "book": "william_hill",
-            "tsCaptured": "2026-11-28T19:04:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.09998012323593741,
             "oddsBySelection": {
               "12": 1.3,
@@ -151176,7 +151544,7 @@
           ],
           "market": {
             "book": "pinnacle",
-            "tsCaptured": "2026-11-28T19:04:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.04302735225428478,
             "oddsBySelection": {
               "over": 1.26,
@@ -151262,7 +151630,7 @@
           ],
           "market": {
             "book": "pinnacle",
-            "tsCaptured": "2026-11-28T19:04:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.02737019572719368,
             "oddsBySelection": {
               "over": 1.87,
@@ -151348,7 +151716,7 @@
           ],
           "market": {
             "book": "pinnacle",
-            "tsCaptured": "2026-11-28T19:04:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.04001861330851564,
             "oddsBySelection": {
               "over": 3.07,
@@ -151433,12 +151801,12 @@
             }
           ],
           "market": {
-            "book": "william_hill",
-            "tsCaptured": "2026-11-28T19:04:40Z",
-            "overround": 0.07182940516273839,
+            "book": "bwin",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.06442577030812324,
             "oddsBySelection": {
-              "no": 2.2,
-              "yes": 1.62
+              "no": 2.1,
+              "yes": 1.7
             }
           }
         },
@@ -151519,7 +151887,15 @@
               }
             }
           ],
-          "market": null
+          "market": {
+            "book": "bet365",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.07347315657564968,
+            "oddsBySelection": {
+              "away": 2.625,
+              "home": 1.444
+            }
+          }
         },
         "ah_-1_0": {
           "marketKey": "ah_-1_0",
@@ -151598,7 +151974,15 @@
               }
             }
           ],
-          "market": null
+          "market": {
+            "book": "bet365",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.06348694811472777,
+            "oddsBySelection": {
+              "home": 2.675,
+              "away": 1.45
+            }
+          }
         },
         "ah_-0_5": {
           "marketKey": "ah_-0_5",
@@ -151676,7 +152060,15 @@
               }
             }
           ],
-          "market": null
+          "market": {
+            "book": "bet365",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.03966244725738388,
+            "oddsBySelection": {
+              "home": 1.975,
+              "away": 1.875
+            }
+          }
         },
         "ah_0_5": {
           "marketKey": "ah_0_5",
@@ -151754,7 +152146,15 @@
               }
             }
           ],
-          "market": null
+          "market": {
+            "book": "bet365",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.06392106392106389,
+            "oddsBySelection": {
+              "home": 1.26,
+              "away": 3.7
+            }
+          }
         },
         "ah_1_0": {
           "marketKey": "ah_1_0",
@@ -151898,7 +152298,7 @@
       "homeTeam": "Frosinone Calcio",
       "awayTeam": "Parma",
       "kickoffUtc": "2026-11-28T14:00:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -153951,7 +154351,7 @@
       "homeTeam": "Inter de Milán",
       "awayTeam": "VfB Stuttgart",
       "kickoffUtc": null,
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -155856,7 +156256,7 @@
       "homeTeam": "Juventus de Turín",
       "awayTeam": "Venezia FC",
       "kickoffUtc": "2026-11-22T11:30:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -157761,7 +158161,7 @@
       "homeTeam": "Parma",
       "awayTeam": "AS Roma",
       "kickoffUtc": "2026-11-21T17:00:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -159666,7 +160066,7 @@
       "homeTeam": "SS Lazio",
       "awayTeam": "US Lecce",
       "kickoffUtc": "2026-11-21T14:00:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -161571,7 +161971,7 @@
       "homeTeam": "SSC Nápoles",
       "awayTeam": "Torino FC",
       "kickoffUtc": "2026-11-21T19:45:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -163476,7 +163876,7 @@
       "homeTeam": "Torino FC",
       "awayTeam": "SS Lazio",
       "kickoffUtc": "2026-11-28T17:00:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -165561,7 +165961,7 @@
       "homeTeam": "US Sassuolo",
       "awayTeam": "SSC Nápoles",
       "kickoffUtc": "2026-11-29T14:00:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -165670,7 +166070,7 @@
           ],
           "market": {
             "book": "pinnacle",
-            "tsCaptured": "2026-11-28T19:04:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.0338810877035276,
             "oddsBySelection": {
               "away": 1.67,
@@ -165786,7 +166186,7 @@
           ],
           "market": {
             "book": "william_hill",
-            "tsCaptured": "2026-11-28T19:04:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.11812174355064187,
             "oddsBySelection": {
               "12": 1.22,
@@ -165951,7 +166351,7 @@
           ],
           "market": {
             "book": "pinnacle",
-            "tsCaptured": "2026-11-28T19:04:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.03776969200020486,
             "oddsBySelection": {
               "over": 1.58,
@@ -166037,7 +166437,7 @@
           ],
           "market": {
             "book": "pinnacle",
-            "tsCaptured": "2026-11-28T19:04:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.03534904966122765,
             "oddsBySelection": {
               "over": 2.51,
@@ -166123,7 +166523,7 @@
           ],
           "market": {
             "book": "bwin",
-            "tsCaptured": "2026-11-28T19:04:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.06769400110071544,
             "oddsBySelection": {
               "no": 2.3,
@@ -166210,7 +166610,7 @@
           ],
           "market": {
             "book": "bet365",
-            "tsCaptured": "2026-11-28T19:04:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.06331926238613628,
             "oddsBySelection": {
               "away": 1.286,
@@ -166375,7 +166775,7 @@
           ],
           "market": {
             "book": "bet365",
-            "tsCaptured": "2026-11-28T19:04:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.06060606060606055,
             "oddsBySelection": {
               "home": 4.4,
@@ -166461,11 +166861,11 @@
           ],
           "market": {
             "book": "bet365",
-            "tsCaptured": "2026-11-28T19:04:40Z",
-            "overround": 0.05982905982905984,
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.06060606060606055,
             "oddsBySelection": {
-              "home": 2.25,
-              "away": 1.625
+              "home": 2.2,
+              "away": 1.65
             }
           }
         },
@@ -166548,11 +166948,11 @@
           ],
           "market": {
             "book": "bet365",
-            "tsCaptured": "2026-11-28T19:04:40Z",
-            "overround": 0.06163785577090963,
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.06442577030812324,
             "oddsBySelection": {
-              "home": 1.725,
-              "away": 2.075
+              "home": 1.7,
+              "away": 2.1
             }
           }
         }
@@ -166665,7 +167065,7 @@
           ],
           "market": {
             "book": "pinnacle",
-            "tsCaptured": "2026-11-28T19:04:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.0338810877035276,
             "oddsBySelection": {
               "away": 1.67,
@@ -166781,7 +167181,7 @@
           ],
           "market": {
             "book": "william_hill",
-            "tsCaptured": "2026-11-28T19:04:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.11812174355064187,
             "oddsBySelection": {
               "12": 1.22,
@@ -166946,7 +167346,7 @@
           ],
           "market": {
             "book": "pinnacle",
-            "tsCaptured": "2026-11-28T19:04:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.03776969200020486,
             "oddsBySelection": {
               "over": 1.58,
@@ -167032,7 +167432,7 @@
           ],
           "market": {
             "book": "pinnacle",
-            "tsCaptured": "2026-11-28T19:04:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.03534904966122765,
             "oddsBySelection": {
               "over": 2.51,
@@ -167118,7 +167518,7 @@
           ],
           "market": {
             "book": "bwin",
-            "tsCaptured": "2026-11-28T19:04:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.06769400110071544,
             "oddsBySelection": {
               "no": 2.3,
@@ -167205,7 +167605,7 @@
           ],
           "market": {
             "book": "bet365",
-            "tsCaptured": "2026-11-28T19:04:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.06331926238613628,
             "oddsBySelection": {
               "away": 1.286,
@@ -167370,7 +167770,7 @@
           ],
           "market": {
             "book": "bet365",
-            "tsCaptured": "2026-11-28T19:04:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.06060606060606055,
             "oddsBySelection": {
               "home": 4.4,
@@ -167456,11 +167856,11 @@
           ],
           "market": {
             "book": "bet365",
-            "tsCaptured": "2026-11-28T19:04:40Z",
-            "overround": 0.05982905982905984,
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.06060606060606055,
             "oddsBySelection": {
-              "home": 2.25,
-              "away": 1.625
+              "home": 2.2,
+              "away": 1.65
             }
           }
         },
@@ -167543,11 +167943,11 @@
           ],
           "market": {
             "book": "bet365",
-            "tsCaptured": "2026-11-28T19:04:40Z",
-            "overround": 0.06163785577090963,
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.06442577030812324,
             "oddsBySelection": {
-              "home": 1.725,
-              "away": 2.075
+              "home": 1.7,
+              "away": 2.1
             }
           }
         }
@@ -167614,7 +168014,7 @@
       "homeTeam": "Udinese",
       "awayTeam": "Fiorentina",
       "kickoffUtc": "2026-11-29T11:30:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -167723,7 +168123,7 @@
           ],
           "market": {
             "book": "pinnacle",
-            "tsCaptured": "2026-11-28T19:04:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.03120853604599727,
             "oddsBySelection": {
               "away": 2.28,
@@ -167839,7 +168239,7 @@
           ],
           "market": {
             "book": "william_hill",
-            "tsCaptured": "2026-11-28T19:04:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.12180883749511207,
             "oddsBySelection": {
               "12": 1.3,
@@ -167926,7 +168326,7 @@
           ],
           "market": {
             "book": "pinnacle",
-            "tsCaptured": "2026-11-28T19:04:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.0423006695069994,
             "oddsBySelection": {
               "over": 1.24,
@@ -168012,7 +168412,7 @@
           ],
           "market": {
             "book": "pinnacle",
-            "tsCaptured": "2026-11-28T19:04:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.032258064516129004,
             "oddsBySelection": {
               "over": 1.75,
@@ -168098,7 +168498,7 @@
           ],
           "market": {
             "book": "pinnacle",
-            "tsCaptured": "2026-11-28T19:04:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.042074363992172126,
             "oddsBySelection": {
               "over": 2.8,
@@ -168184,7 +168584,7 @@
           ],
           "market": {
             "book": "bwin",
-            "tsCaptured": "2026-11-28T19:04:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.05978260869565233,
             "oddsBySelection": {
               "no": 2.3,
@@ -168270,12 +168670,12 @@
             }
           ],
           "market": {
-            "book": "bet365",
-            "tsCaptured": "2026-11-28T19:04:40Z",
-            "overround": 0.07374050098508311,
+            "book": "unibet",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.07117688513037357,
             "oddsBySelection": {
-              "away": 1.615,
-              "home": 2.2
+              "away": 1.65,
+              "home": 2.15
             }
           }
         },
@@ -168358,7 +168758,7 @@
           ],
           "market": {
             "book": "bet365",
-            "tsCaptured": "2026-11-28T19:04:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.05138339920948631,
             "oddsBySelection": {
               "home": 5.5,
@@ -168443,12 +168843,12 @@
             }
           ],
           "market": {
-            "book": "bet365",
-            "tsCaptured": "2026-11-28T19:04:40Z",
-            "overround": 0.06060606060606055,
+            "book": "unibet",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.059113300492610765,
             "oddsBySelection": {
-              "home": 3,
-              "away": 1.375
+              "home": 2.9,
+              "away": 1.4
             }
           }
         },
@@ -168530,7 +168930,7 @@
           ],
           "market": {
             "book": "bet365",
-            "tsCaptured": "2026-11-28T19:04:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.06060606060606055,
             "oddsBySelection": {
               "home": 1.65,
@@ -168616,12 +169016,12 @@
             }
           ],
           "market": {
-            "book": "bet365",
-            "tsCaptured": "2026-11-28T19:04:40Z",
-            "overround": 0.05774728416237851,
+            "book": "unibet",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.05297157622739013,
             "oddsBySelection": {
-              "home": 1.325,
-              "away": 3.3
+              "home": 1.29,
+              "away": 3.6
             }
           }
         }
@@ -168734,7 +169134,7 @@
           ],
           "market": {
             "book": "pinnacle",
-            "tsCaptured": "2026-11-28T19:04:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.03120853604599727,
             "oddsBySelection": {
               "away": 2.28,
@@ -168850,7 +169250,7 @@
           ],
           "market": {
             "book": "william_hill",
-            "tsCaptured": "2026-11-28T19:04:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.12180883749511207,
             "oddsBySelection": {
               "12": 1.3,
@@ -168937,7 +169337,7 @@
           ],
           "market": {
             "book": "pinnacle",
-            "tsCaptured": "2026-11-28T19:04:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.0423006695069994,
             "oddsBySelection": {
               "over": 1.24,
@@ -169023,7 +169423,7 @@
           ],
           "market": {
             "book": "pinnacle",
-            "tsCaptured": "2026-11-28T19:04:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.032258064516129004,
             "oddsBySelection": {
               "over": 1.75,
@@ -169109,7 +169509,7 @@
           ],
           "market": {
             "book": "pinnacle",
-            "tsCaptured": "2026-11-28T19:04:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.042074363992172126,
             "oddsBySelection": {
               "over": 2.8,
@@ -169195,7 +169595,7 @@
           ],
           "market": {
             "book": "bwin",
-            "tsCaptured": "2026-11-28T19:04:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.05978260869565233,
             "oddsBySelection": {
               "no": 2.3,
@@ -169281,12 +169681,12 @@
             }
           ],
           "market": {
-            "book": "bet365",
-            "tsCaptured": "2026-11-28T19:04:40Z",
-            "overround": 0.07374050098508311,
+            "book": "unibet",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.07117688513037357,
             "oddsBySelection": {
-              "away": 1.615,
-              "home": 2.2
+              "away": 1.65,
+              "home": 2.15
             }
           }
         },
@@ -169369,7 +169769,7 @@
           ],
           "market": {
             "book": "bet365",
-            "tsCaptured": "2026-11-28T19:04:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.05138339920948631,
             "oddsBySelection": {
               "home": 5.5,
@@ -169454,12 +169854,12 @@
             }
           ],
           "market": {
-            "book": "bet365",
-            "tsCaptured": "2026-11-28T19:04:40Z",
-            "overround": 0.06060606060606055,
+            "book": "unibet",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.059113300492610765,
             "oddsBySelection": {
-              "home": 3,
-              "away": 1.375
+              "home": 2.9,
+              "away": 1.4
             }
           }
         },
@@ -169541,7 +169941,7 @@
           ],
           "market": {
             "book": "bet365",
-            "tsCaptured": "2026-11-28T19:04:40Z",
+            "tsCaptured": "2026-11-29T00:46:49Z",
             "overround": 0.06060606060606055,
             "oddsBySelection": {
               "home": 1.65,
@@ -169627,12 +170027,12 @@
             }
           ],
           "market": {
-            "book": "bet365",
-            "tsCaptured": "2026-11-28T19:04:40Z",
-            "overround": 0.05774728416237851,
+            "book": "unibet",
+            "tsCaptured": "2026-11-29T00:46:49Z",
+            "overround": 0.05297157622739013,
             "oddsBySelection": {
-              "home": 1.325,
-              "away": 3.3
+              "home": 1.29,
+              "away": 3.6
             }
           }
         }
@@ -169699,7 +170099,7 @@
       "homeTeam": "Venezia FC",
       "awayTeam": "Bolonia",
       "kickoffUtc": "2026-11-27T19:45:00.000Z",
-      "tsDecision": "2026-11-28T19:04:40Z",
+      "tsDecision": "2026-11-29T00:46:49Z",
       "markets": [
         {
           "marketKey": "1x2",
