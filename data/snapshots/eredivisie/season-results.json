@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "eredivisie",
   "season": "2026/27",
-  "updatedAt": "2026-11-28T18:41:58.164Z",
+  "updatedAt": "2026-11-29T19:01:33.588Z",
   "matches": [
     {
       "id": "eredivisie-2026-08-07-cambuur-excelsior-dhnxi3",
@@ -1311,6 +1311,72 @@
       "awayTeam": "eredivisie.telstar",
       "homeScore": 1,
       "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "eredivisie-2026-11-28-psv-eindhoven-go-ahead-eagle-tmlj84",
+      "date": "2026-11-28",
+      "startTime": "2026-11-28T17:45:00.000Z",
+      "round": "Regular season · Matchday 14",
+      "homeTeam": "eredivisie.psv-eindhoven",
+      "awayTeam": "eredivisie.go-ahead-eagles",
+      "homeScore": 4,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "eredivisie-2026-11-28-cambuur-sparta-rotterd-73uons",
+      "date": "2026-11-28",
+      "startTime": "2026-11-28T20:00:00.000Z",
+      "round": "Regular season · Matchday 14",
+      "homeTeam": "eredivisie.cambuur",
+      "awayTeam": "eredivisie.sparta-rotterdam",
+      "homeScore": 2,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "eredivisie-2026-11-29-ado-den-haag-utrecht-inkmde",
+      "date": "2026-11-29",
+      "startTime": "2026-11-29T11:15:00.000Z",
+      "round": "Regular season · Matchday 14",
+      "homeTeam": "eredivisie.ado-den-haag",
+      "awayTeam": "eredivisie.utrecht",
+      "homeScore": 3,
+      "awayScore": 4,
+      "neutralSite": false
+    },
+    {
+      "id": "eredivisie-2026-11-29-fortuna-sittar-heerenveen-glbl6t",
+      "date": "2026-11-29",
+      "startTime": "2026-11-29T13:30:00.000Z",
+      "round": "Regular season · Matchday 14",
+      "homeTeam": "eredivisie.fortuna-sittard",
+      "awayTeam": "eredivisie.heerenveen",
+      "homeScore": 1,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "eredivisie-2026-11-29-feyenoord-ajax-8sb0rm",
+      "date": "2026-11-29",
+      "startTime": "2026-11-29T13:30:00.000Z",
+      "round": "Regular season · Matchday 14",
+      "homeTeam": "eredivisie.feyenoord",
+      "awayTeam": "eredivisie.ajax",
+      "homeScore": 1,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "eredivisie-2026-11-29-pec-zwolle-az-alkmaar-gcp199",
+      "date": "2026-11-29",
+      "startTime": "2026-11-29T15:45:00.000Z",
+      "round": "Regular season · Matchday 14",
+      "homeTeam": "eredivisie.pec-zwolle",
+      "awayTeam": "eredivisie.az-alkmaar",
+      "homeScore": 1,
+      "awayScore": 1,
       "neutralSite": false
     }
   ]

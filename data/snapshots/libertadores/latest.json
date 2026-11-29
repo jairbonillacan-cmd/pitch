@@ -5,7 +5,7 @@
   "season": "libertadores-2026",
   "seasonLabel": "2026",
   "periodLabel": "Round of 16",
-  "updatedAt": "2026-11-28T18:41:58.164Z",
+  "updatedAt": "2026-11-29T19:01:33.588Z",
   "source": "pitchlab-football-v2",
   "provenance": "derived",
   "isDemo": false,
@@ -18,8 +18,8 @@
       "forPerGame": 1,
       "againstPerGame": 0.8333333333333334,
       "gamesPlayed": 6,
-      "adjustedFor": 0.863958851625911,
-      "adjustedAgainst": 0.8102144148487764
+      "adjustedFor": 0.8535285839023053,
+      "adjustedAgainst": 0.7903315631970551
     },
     "libertadores.independiente-rivadavia": {
       "teamId": "libertadores.independiente-rivadavia",
@@ -29,8 +29,8 @@
       "forPerGame": 0.5,
       "againstPerGame": 0.5,
       "gamesPlayed": 2,
-      "adjustedFor": 0.7638940232881761,
-      "adjustedAgainst": 0.7584947990475277
+      "adjustedFor": 0.745186441510906,
+      "adjustedAgainst": 0.7381350535403904
     },
     "libertadores.deportes-tolima": {
       "teamId": "libertadores.deportes-tolima",
@@ -40,8 +40,8 @@
       "forPerGame": 0.5,
       "againstPerGame": 2,
       "gamesPlayed": 2,
-      "adjustedFor": 0.7569095991336785,
-      "adjustedAgainst": 0.9619786562685093
+      "adjustedFor": 0.7379992023129665,
+      "adjustedAgainst": 0.9418063776306304
     },
     "libertadores.independiente-valle": {
       "teamId": "libertadores.independiente-valle",
@@ -51,19 +51,19 @@
       "forPerGame": 1.25,
       "againstPerGame": 1,
       "gamesPlayed": 4,
-      "adjustedFor": 0.9120831303477442,
-      "adjustedAgainst": 0.8574567750738671
+      "adjustedFor": 0.8924669595796045,
+      "adjustedAgainst": 0.8388619478402582
     },
     "libertadores.estudiantes-la-plata": {
       "teamId": "libertadores.estudiantes-la-plata",
       "name": "Estudiantes de La Plata",
       "shortName": "Estudiantes de La Plat",
       "code": "EST",
-      "forPerGame": 1,
-      "againstPerGame": 0.3333333333333333,
-      "gamesPlayed": 6,
-      "adjustedFor": 0.8635520462921066,
-      "adjustedAgainst": 0.6400252906076092
+      "forPerGame": 0.8571428571428571,
+      "againstPerGame": 0.42857142857142855,
+      "gamesPlayed": 7,
+      "adjustedFor": 0.7910076506403754,
+      "adjustedAgainst": 0.637582782884996
     },
     "libertadores.universidad-catolica": {
       "teamId": "libertadores.universidad-catolica",
@@ -73,8 +73,8 @@
       "forPerGame": 0.5,
       "againstPerGame": 2,
       "gamesPlayed": 2,
-      "adjustedFor": 0.7866505824978992,
-      "adjustedAgainst": 0.9685403164797085
+      "adjustedFor": 0.7656959701820762,
+      "adjustedAgainst": 0.9577390416343502
     },
     "libertadores.atletico-platense": {
       "teamId": "libertadores.atletico-platense",
@@ -84,8 +84,8 @@
       "forPerGame": 0.75,
       "againstPerGame": 1,
       "gamesPlayed": 4,
-      "adjustedFor": 0.7974908387200782,
-      "adjustedAgainst": 0.8567736830811984
+      "adjustedFor": 0.7796963184761074,
+      "adjustedAgainst": 0.8368349420949774
     },
     "libertadores.coquimbo-unido": {
       "teamId": "libertadores.coquimbo-unido",
@@ -95,19 +95,19 @@
       "forPerGame": 0.5,
       "againstPerGame": 0.5,
       "gamesPlayed": 2,
-      "adjustedFor": 0.7566303277997549,
-      "adjustedAgainst": 0.7664364560393198
+      "adjustedFor": 0.7378706139002074,
+      "adjustedAgainst": 0.7471532902579738
     },
     "libertadores.palmeiras": {
       "teamId": "libertadores.palmeiras",
       "name": "Palmeiras",
       "shortName": "Palmeiras",
       "code": "PAL",
-      "forPerGame": 1.1666666666666667,
-      "againstPerGame": 1,
-      "gamesPlayed": 6,
-      "adjustedFor": 0.9179666079809679,
-      "adjustedAgainst": 0.8677929868174725
+      "forPerGame": 1.1428571428571428,
+      "againstPerGame": 0.8571428571428571,
+      "gamesPlayed": 7,
+      "adjustedFor": 0.9140254064025352,
+      "adjustedAgainst": 0.7953864567318276
     },
     "libertadores.cerro-porteno": {
       "teamId": "libertadores.cerro-porteno",
@@ -117,8 +117,8 @@
       "forPerGame": 0.5,
       "againstPerGame": 1,
       "gamesPlayed": 2,
-      "adjustedFor": 0.7551652113250651,
-      "adjustedAgainst": 0.820024702399988
+      "adjustedFor": 0.7434909891447647,
+      "adjustedAgainst": 0.7982588418059768
     },
     "libertadores.cruzeiro": {
       "teamId": "libertadores.cruzeiro",
@@ -128,8 +128,8 @@
       "forPerGame": 1,
       "againstPerGame": 1.5,
       "gamesPlayed": 2,
-      "adjustedFor": 0.854564619281863,
-      "adjustedAgainst": 0.8982536933388582
+      "adjustedFor": 0.8345778925632487,
+      "adjustedAgainst": 0.8785343936866149
     },
     "libertadores.flamengo": {
       "teamId": "libertadores.flamengo",
@@ -139,8 +139,8 @@
       "forPerGame": 1,
       "againstPerGame": 0.5,
       "gamesPlayed": 6,
-      "adjustedFor": 0.8638955218928994,
-      "adjustedAgainst": 0.6734517719579227
+      "adjustedFor": 0.8440810625425933,
+      "adjustedAgainst": 0.662020518811469
     },
     "libertadores.mirassol": {
       "teamId": "libertadores.mirassol",
@@ -150,8 +150,8 @@
       "forPerGame": 0.5,
       "againstPerGame": 0.5,
       "gamesPlayed": 2,
-      "adjustedFor": 0.7574598141139014,
-      "adjustedAgainst": 0.7584607690106059
+      "adjustedFor": 0.7388619145908684,
+      "adjustedAgainst": 0.7381194229335504
     },
     "libertadores.ldu": {
       "teamId": "libertadores.ldu",
@@ -161,8 +161,8 @@
       "forPerGame": 1,
       "againstPerGame": 1,
       "gamesPlayed": 4,
-      "adjustedFor": 0.855735658326214,
-      "adjustedAgainst": 0.8501574261641491
+      "adjustedFor": 0.8451179861338407,
+      "adjustedAgainst": 0.8292508493112858
     },
     "libertadores.rosario-central": {
       "teamId": "libertadores.rosario-central",
@@ -172,8 +172,8 @@
       "forPerGame": 0,
       "againstPerGame": 0.5,
       "gamesPlayed": 2,
-      "adjustedFor": 0.7016523965805057,
-      "adjustedAgainst": 0.7734622551106349
+      "adjustedFor": 0.682204592236963,
+      "adjustedAgainst": 0.7544671769752844
     },
     "libertadores.corinthians": {
       "teamId": "libertadores.corinthians",
@@ -183,46 +183,11 @@
       "forPerGame": 0.5,
       "againstPerGame": 0.5,
       "gamesPlayed": 4,
-      "adjustedFor": 0.7521592165223816,
-      "adjustedAgainst": 0.7380451180961596
+      "adjustedFor": 0.7326322579871198,
+      "adjustedAgainst": 0.7267825327908999
     }
   },
   "games": [
-    {
-      "id": "libertadores-2026-08-20-flamengo-cruzeiro-la4qqm",
-      "league": "libertadores",
-      "season": "libertadores-2026",
-      "week": 5,
-      "round": "Round of 16",
-      "phase": "Round of 16",
-      "startTime": "2026-08-20T00:30:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "libertadores.flamengo",
-        "league": "libertadores",
-        "name": "Flamengo",
-        "shortName": "Flamengo",
-        "code": "FLA",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/160/?bg=transparent"
-      },
-      "away": {
-        "id": "libertadores.cruzeiro",
-        "league": "libertadores",
-        "name": "Cruzeiro",
-        "shortName": "Cruzeiro",
-        "code": "CRU",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/150/?bg=transparent"
-      },
-      "venue": "Estádio do Maracanã, Rio de Janeiro",
-      "referee": "Gustavo Tejera",
-      "neutralSite": false,
-      "result": {
-        "home": 2,
-        "away": 1,
-        "observedAt": "2026-11-28T18:41:58.164Z",
-        "source": "pitchlab-feed"
-      }
-    },
     {
       "id": "libertadores-2026-08-20-ldu-mirassol-3tmaet",
       "league": "libertadores",
@@ -254,7 +219,7 @@
       "result": {
         "home": 0,
         "away": 0,
-        "observedAt": "2026-11-28T18:41:58.164Z",
+        "observedAt": "2026-11-29T19:01:33.588Z",
         "source": "pitchlab-feed"
       }
     },
@@ -289,7 +254,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-11-28T18:41:58.164Z",
+        "observedAt": "2026-11-29T19:01:33.588Z",
         "source": "pitchlab-feed"
       }
     },
@@ -324,7 +289,7 @@
       "result": {
         "home": 3,
         "away": 1,
-        "observedAt": "2026-11-28T18:41:58.164Z",
+        "observedAt": "2026-11-29T19:01:33.588Z",
         "source": "pitchlab-feed"
       }
     },
@@ -359,7 +324,7 @@
       "result": {
         "home": 2,
         "away": 0,
-        "observedAt": "2026-11-28T18:41:58.164Z",
+        "observedAt": "2026-11-29T19:01:33.588Z",
         "source": "pitchlab-feed"
       }
     },
@@ -394,7 +359,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-11-28T18:41:58.164Z",
+        "observedAt": "2026-11-29T19:01:33.588Z",
         "source": "pitchlab-feed"
       }
     },
@@ -429,7 +394,7 @@
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-11-28T18:41:58.164Z",
+        "observedAt": "2026-11-29T19:01:33.588Z",
         "source": "pitchlab-feed"
       }
     },
@@ -464,7 +429,7 @@
       "result": {
         "home": 0,
         "away": 2,
-        "observedAt": "2026-11-28T18:41:58.164Z",
+        "observedAt": "2026-11-29T19:01:33.588Z",
         "source": "pitchlab-feed"
       }
     },
@@ -499,7 +464,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-11-28T18:41:58.164Z",
+        "observedAt": "2026-11-29T19:01:33.588Z",
         "source": "pitchlab-feed"
       }
     },
@@ -534,7 +499,7 @@
       "result": {
         "home": 3,
         "away": 2,
-        "observedAt": "2026-11-28T18:41:58.164Z",
+        "observedAt": "2026-11-29T19:01:33.588Z",
         "source": "pitchlab-feed"
       }
     },
@@ -569,7 +534,7 @@
       "result": {
         "home": 0,
         "away": 1,
-        "observedAt": "2026-11-28T18:41:58.164Z",
+        "observedAt": "2026-11-29T19:01:33.588Z",
         "source": "pitchlab-feed"
       }
     },
@@ -604,7 +569,7 @@
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-11-28T18:41:58.164Z",
+        "observedAt": "2026-11-29T19:01:33.588Z",
         "source": "pitchlab-feed"
       }
     },
@@ -639,7 +604,7 @@
       "result": {
         "home": 1,
         "away": 2,
-        "observedAt": "2026-11-28T18:41:58.164Z",
+        "observedAt": "2026-11-29T19:01:33.588Z",
         "source": "pitchlab-feed"
       }
     },
@@ -674,7 +639,7 @@
       "result": {
         "home": 0,
         "away": 0,
-        "observedAt": "2026-11-28T18:41:58.164Z",
+        "observedAt": "2026-11-29T19:01:33.588Z",
         "source": "pitchlab-feed"
       }
     },
@@ -709,7 +674,7 @@
       "result": {
         "home": 0,
         "away": 1,
-        "observedAt": "2026-11-28T18:41:58.164Z",
+        "observedAt": "2026-11-29T19:01:33.588Z",
         "source": "pitchlab-feed"
       }
     },
@@ -744,7 +709,7 @@
       "result": {
         "home": 0,
         "away": 0,
-        "observedAt": "2026-11-28T18:41:58.164Z",
+        "observedAt": "2026-11-29T19:01:33.588Z",
         "source": "pitchlab-feed"
       }
     },
@@ -756,7 +721,7 @@
       "round": "Final",
       "phase": "Final",
       "startTime": "2026-11-28T20:00:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "libertadores.palmeiras",
         "league": "libertadores",
@@ -774,470 +739,17 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/787/?bg=transparent"
       },
       "venue": "Estadio Centenario, Montevideo",
-      "neutralSite": false
+      "referee": "Jesús Valenzuela",
+      "neutralSite": false,
+      "result": {
+        "home": 1,
+        "away": 0,
+        "observedAt": "2026-11-29T19:01:33.588Z",
+        "source": "pitchlab-feed"
+      }
     }
   ],
   "analyses": {
-    "libertadores-2026-08-20-flamengo-cruzeiro-la4qqm": {
-      "game": "libertadores-2026-08-20-flamengo-cruzeiro-la4qqm",
-      "model": {
-        "id": "pitchlab-statistical-libertadores",
-        "version": "2.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 1.089068778111236,
-        "away": 0.6553333394547264,
-        "total": 1.7444021175659623,
-        "margin": 0.43373543865650965
-      },
-      "x12": [
-        0.43211991353264456,
-        0.37345515238259525,
-        0.19442493408476008
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Flamengo gana",
-          "p": 0.43211991353264456,
-          "fairOdds": 2.314172452328918
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.37345515238259525,
-          "fairOdds": 2.677697693070052
-        },
-        {
-          "market": "h2h",
-          "selection": "Cruzeiro gana",
-          "p": 0.19442493408476008,
-          "fairOdds": 5.1433732237453
-        },
-        {
-          "market": "double_chance",
-          "selection": "Flamengo o empate",
-          "p": 0.8055750659152399,
-          "fairOdds": 1.2413492451679444
-        },
-        {
-          "market": "double_chance",
-          "selection": "Cruzeiro o empate",
-          "p": 0.5678800864673553,
-          "fairOdds": 1.7609351407631815
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.6265448476174047,
-          "fairOdds": 1.5960549413226413
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.5453611055494996,
-          "fairOdds": 1.8336474490464654
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.254541339270116,
-          "fairOdds": 3.928634943414094
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.745458660729884,
-          "fairOdds": 1.3414560091379082
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.09994316468718412,
-          "fairOdds": 10.00568676337134
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.9000568353128159,
-          "fairOdds": 1.111040948489046
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.3438946037855668,
-          "fairOdds": 2.90786766931517
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.6561053962144332,
-          "fairOdds": 1.5241453671464282
-        },
-        {
-          "market": "team_totals",
-          "selection": "Flamengo más de 1.5",
-          "line": 1.5,
-          "p": 0.2969662279701393,
-          "fairOdds": 3.3673862743091196
-        },
-        {
-          "market": "team_totals",
-          "selection": "Flamengo menos de 1.5",
-          "line": 1.5,
-          "p": 0.7030337720298607,
-          "fairOdds": 1.422406774446571
-        },
-        {
-          "market": "team_totals",
-          "selection": "Cruzeiro más de 1.5",
-          "line": 1.5,
-          "p": 0.14043680985696094,
-          "fairOdds": 7.120640243954058
-        },
-        {
-          "market": "team_totals",
-          "selection": "Cruzeiro menos de 1.5",
-          "line": 1.5,
-          "p": 0.8595631901430391,
-          "fairOdds": 1.1633816006401938
-        },
-        {
-          "market": "correct_score",
-          "selection": "0–0",
-          "p": 0.19969328442296724,
-          "fairOdds": 5.007679666792978
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–0",
-          "p": 0.16537031785024062,
-          "fairOdds": 6.04703439528731
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–1",
-          "p": 0.14966305741378078,
-          "fairOdds": 6.681675607062143
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Flamengo gana",
-              "p": 0.43211991353264456,
-              "fairOdds": 2.314172452328918
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.37345515238259525,
-              "fairOdds": 2.677697693070052
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Cruzeiro gana",
-              "p": 0.19442493408476008,
-              "fairOdds": 5.1433732237453
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Flamengo o empate",
-              "p": 0.8055750659152399,
-              "fairOdds": 1.2413492451679444
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Cruzeiro o empate",
-              "p": 0.5678800864673553,
-              "fairOdds": 1.7609351407631815
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.6265448476174047,
-              "fairOdds": 1.5960549413226413
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.5453611055494996,
-              "fairOdds": 1.8336474490464654
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.254541339270116,
-              "fairOdds": 3.928634943414094
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.745458660729884,
-              "fairOdds": 1.3414560091379082
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.09994316468718412,
-              "fairOdds": 10.00568676337134
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.9000568353128159,
-              "fairOdds": 1.111040948489046
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.3438946037855668,
-              "fairOdds": 2.90786766931517
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.6561053962144332,
-              "fairOdds": 1.5241453671464282
-            }
-          ]
-        },
-        {
-          "group": "Goles por equipo (1.5)",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "Flamengo más de 1.5",
-              "line": 1.5,
-              "p": 0.2969662279701393,
-              "fairOdds": 3.3673862743091196
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "Flamengo menos de 1.5",
-              "line": 1.5,
-              "p": 0.7030337720298607,
-              "fairOdds": 1.422406774446571
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "Cruzeiro más de 1.5",
-              "line": 1.5,
-              "p": 0.14043680985696094,
-              "fairOdds": 7.120640243954058
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "Cruzeiro menos de 1.5",
-              "line": 1.5,
-              "p": 0.8595631901430391,
-              "fairOdds": 1.1633816006401938
-            }
-          ]
-        },
-        {
-          "group": "Marcador exacto (más probables)",
-          "rows": [
-            {
-              "market": "correct_score",
-              "selection": "0-0",
-              "label": "0–0",
-              "p": 0.19969328442296724,
-              "fairOdds": 5.007679666792978
-            },
-            {
-              "market": "correct_score",
-              "selection": "1-0",
-              "label": "1–0",
-              "p": 0.16537031785024062,
-              "fairOdds": 6.04703439528731
-            },
-            {
-              "market": "correct_score",
-              "selection": "1-1",
-              "label": "1–1",
-              "p": 0.14966305741378078,
-              "fairOdds": 6.681675607062143
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 0,
-        "away": 0,
-        "p": 0.19969328442296724
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "1.09 goles/partido",
-          "detail": "13 % más que la media · 6 partidos"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "0.96 concedidos/partido",
-          "detail": "23 % más que la media · 2 partidos"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "0.66 goles/partido",
-          "detail": "18 % más que la media · ajustado por rival"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "0.55 concedidos/partido",
-          "detail": "29 % menos que la media · ajustado por rival"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "×1.00",
-          "detail": "estimada de 28 partidos"
-        },
-        {
-          "key": "uncertainty",
-          "label": "Intervalo 90%",
-          "value": "goles 0.9–3.7",
-          "detail": "local 12%–83% · 28 partidos"
-        },
-        {
-          "key": "home_position",
-          "label": "Posición local",
-          "value": "2.º · 10 pts",
-          "detail": "de 16 equipos"
-        },
-        {
-          "key": "away_position",
-          "label": "Posición visitante",
-          "value": "12.º · 1 pts",
-          "detail": "de 16 equipos"
-        },
-        {
-          "key": "home_form",
-          "label": "Forma local",
-          "value": "E · 1 pts",
-          "detail": "1 goles a favor · 1 en contra"
-        },
-        {
-          "key": "away_form",
-          "label": "Forma visitante",
-          "value": "E · 1 pts",
-          "detail": "1 goles a favor · 1 en contra"
-        }
-      ],
-      "steps": [
-        "Sincronizando Copa Libertadores · corte 19 ago 2026, 17:30",
-        "Fuerza ajustada por rival · FLA 1.13 / 0.71 · CRU 1.18 / 1.23",
-        "Ponderando 24.2 partidos por antigüedad y calidad del rival",
-        "Proyección de goles 1.09 – 0.66 · total 1.74",
-        "Simulando 121 marcadores con incertidumbre del ajuste",
-        "20 mercados listos · marcador proyectado 1–0"
-      ],
-      "inputsAsOf": "2026-08-19T23:30:00.000Z",
-      "publishedAt": "2026-08-19T23:30:00.000Z",
-      "source": "pitchlab-football-v2",
-      "projectedScore": {
-        "home": 1,
-        "away": 0,
-        "p": 0.16537031785024062
-      },
-      "insights": {
-        "why": [
-          "Se esperan 1.7 goles: 1.1 de Flamengo y 0.7 de Cruzeiro.",
-          "Flamengo concede 29 % menos que la media.",
-          "Cruzeiro concede 23 % más que la media."
-        ],
-        "headToHead": [
-          {
-            "date": "2026-08-13",
-            "homeTeamId": "libertadores.cruzeiro",
-            "awayTeamId": "libertadores.flamengo",
-            "homeGoals": 1,
-            "awayGoals": 1
-          }
-        ],
-        "restDays": {
-          "home": 7,
-          "away": 7
-        }
-      },
-      "matchContext": {
-        "referee": "Gustavo Tejera",
-        "refereeStats": {
-          "country": "Uruguay",
-          "matches": 27,
-          "avgYellow": 4.15,
-          "avgRed": 0.11,
-          "avgFouls": 25.2,
-          "avgGoals": 2.04
-        },
-        "weather": {
-          "description": "clear",
-          "temperatureC": 24,
-          "windSpeedKmh": 8
-        },
-        "travelDistanceKm": 396,
-        "halfTimeScore": {
-          "home": 1,
-          "away": 0
-        },
-        "stageName": "Round of 16",
-        "venueCity": "Rio de Janeiro",
-        "venueCountry": "Brazil",
-        "venueCapacity": 78838
-      }
-    },
     "libertadores-2026-08-20-ldu-mirassol-3tmaet": {
       "game": "libertadores-2026-08-20-ldu-mirassol-3tmaet",
       "model": {
@@ -1676,11 +1188,11 @@
         "referee": "Yael Falcon Perez",
         "refereeStats": {
           "country": "Argentina",
-          "matches": 95,
-          "avgYellow": 5.4,
-          "avgRed": 0.29,
+          "matches": 96,
+          "avgYellow": 5.45,
+          "avgRed": 0.3,
           "avgFouls": 25.2,
-          "avgGoals": 2.45
+          "avgGoals": 2.43
         },
         "halfTimeScore": {
           "home": 0,
@@ -2594,11 +2106,11 @@
         "referee": "Dario Herrera",
         "refereeStats": {
           "country": "Argentina",
-          "matches": 100,
-          "avgYellow": 5.55,
+          "matches": 102,
+          "avgYellow": 5.51,
           "avgRed": 0.33,
           "avgFouls": 24.6,
-          "avgGoals": 2.11
+          "avgGoals": 2.1
         },
         "weather": {
           "description": "cloudy",
@@ -3494,11 +3006,11 @@
         "referee": "Jesús Valenzuela",
         "refereeStats": {
           "country": "Venezuela",
-          "matches": 38,
-          "avgYellow": 4.21,
+          "matches": 39,
+          "avgYellow": 4.36,
           "avgRed": 0.13,
-          "avgFouls": 25,
-          "avgGoals": 2.42
+          "avgFouls": 25.3,
+          "avgGoals": 2.38
         },
         "weather": {
           "temperatureC": 23,
@@ -4393,10 +3905,10 @@
         "referee": "Facundo Raul Tello Figueroa",
         "refereeStats": {
           "country": "Argentina",
-          "matches": 90,
-          "avgYellow": 5.11,
+          "matches": 91,
+          "avgYellow": 5.1,
           "avgRed": 0.2,
-          "avgFouls": 25.9,
+          "avgFouls": 25.8,
           "avgGoals": 2.09
         },
         "weather": {
@@ -5770,11 +5282,11 @@
         "referee": "Jesús Valenzuela",
         "refereeStats": {
           "country": "Venezuela",
-          "matches": 38,
-          "avgYellow": 4.21,
+          "matches": 39,
+          "avgYellow": 4.36,
           "avgRed": 0.13,
-          "avgFouls": 25,
-          "avgGoals": 2.42
+          "avgFouls": 25.3,
+          "avgGoals": 2.38
         },
         "weather": {
           "description": "clear",
@@ -6680,10 +6192,10 @@
         "referee": "Facundo Raul Tello Figueroa",
         "refereeStats": {
           "country": "Argentina",
-          "matches": 90,
-          "avgYellow": 5.11,
+          "matches": 91,
+          "avgYellow": 5.1,
           "avgRed": 0.2,
-          "avgFouls": 25.9,
+          "avgFouls": 25.8,
           "avgGoals": 2.09
         },
         "weather": {
@@ -8540,10 +8052,23 @@
       },
       "picksAt": "2026-11-19T16:05:39.021Z",
       "matchContext": {
+        "referee": "Jesús Valenzuela",
+        "refereeStats": {
+          "country": "Venezuela",
+          "matches": 39,
+          "avgYellow": 4.36,
+          "avgRed": 0.13,
+          "avgFouls": 25.3,
+          "avgGoals": 2.38
+        },
         "weather": {
-          "description": "rain",
+          "description": "cloudy",
           "temperatureC": 16,
           "windSpeedKmh": 101
+        },
+        "halfTimeScore": {
+          "home": 0,
+          "away": 0
         },
         "stageName": "Final",
         "venueCity": "Montevideo",
@@ -8554,23 +8079,43 @@
   },
   "standings": [
     {
+      "teamId": "libertadores.palmeiras",
+      "name": "Palmeiras",
+      "shortName": "Palmeiras",
+      "code": "PAL",
+      "played": 7,
+      "won": 4,
+      "drawn": 1,
+      "lost": 2,
+      "goalsFor": 8,
+      "goalsAgainst": 6,
+      "points": 13,
+      "form": [
+        "W",
+        "L",
+        "W",
+        "L",
+        "W"
+      ]
+    },
+    {
       "teamId": "libertadores.estudiantes-la-plata",
       "name": "Estudiantes de La Plata",
       "shortName": "Estudiantes de La Plat",
       "code": "EST",
-      "played": 6,
+      "played": 7,
       "won": 2,
       "drawn": 4,
-      "lost": 0,
+      "lost": 1,
       "goalsFor": 6,
-      "goalsAgainst": 2,
+      "goalsAgainst": 3,
       "points": 10,
       "form": [
-        "W",
         "D",
         "W",
         "D",
-        "D"
+        "D",
+        "L"
       ]
     },
     {
@@ -8591,26 +8136,6 @@
         "D",
         "D",
         "D"
-      ]
-    },
-    {
-      "teamId": "libertadores.palmeiras",
-      "name": "Palmeiras",
-      "shortName": "Palmeiras",
-      "code": "PAL",
-      "played": 6,
-      "won": 3,
-      "drawn": 1,
-      "lost": 2,
-      "goalsFor": 7,
-      "goalsAgainst": 6,
-      "points": 10,
-      "form": [
-        "W",
-        "W",
-        "L",
-        "W",
-        "L"
       ]
     },
     {

@@ -4,8 +4,8 @@
   "logoUrl": "https://sports.bzzoiro.com/img/league/85/?bg=transparent",
   "season": "liga-argentina-2026",
   "seasonLabel": "2026",
-  "periodLabel": "Clausura, Group B · Matchday 16",
-  "updatedAt": "2026-11-28T18:41:58.164Z",
+  "periodLabel": "Clausura, Group A · Matchday 16",
+  "updatedAt": "2026-11-29T19:01:33.588Z",
   "source": "pitchlab-football-v2",
   "provenance": "derived",
   "isDemo": false,
@@ -18,8 +18,8 @@
       "forPerGame": 1.4375,
       "againstPerGame": 1.5,
       "gamesPlayed": 16,
-      "adjustedFor": 1.1845685263147683,
-      "adjustedAgainst": 1.2337135831752521
+      "adjustedFor": 1.1837659883371532,
+      "adjustedAgainst": 1.2310429263971656
     },
     "liga-argentina.argentinos-juniors": {
       "teamId": "liga-argentina.argentinos-juniors",
@@ -29,8 +29,8 @@
       "forPerGame": 1.2352941176470589,
       "againstPerGame": 0.9411764705882353,
       "gamesPlayed": 17,
-      "adjustedFor": 1.0769133246722284,
-      "adjustedAgainst": 0.927479763661963
+      "adjustedFor": 1.0780117403794256,
+      "adjustedAgainst": 0.9265364642101599
     },
     "liga-argentina.atletico-belgrano": {
       "teamId": "liga-argentina.atletico-belgrano",
@@ -40,8 +40,8 @@
       "forPerGame": 1.0588235294117647,
       "againstPerGame": 0.9411764705882353,
       "gamesPlayed": 17,
-      "adjustedFor": 0.9878521902281385,
-      "adjustedAgainst": 0.9235520957965082
+      "adjustedFor": 0.9881100817681664,
+      "adjustedAgainst": 0.923358452228592
     },
     "liga-argentina.rosario-central": {
       "teamId": "liga-argentina.rosario-central",
@@ -51,8 +51,8 @@
       "forPerGame": 1.7058823529411764,
       "againstPerGame": 0.7647058823529411,
       "gamesPlayed": 17,
-      "adjustedFor": 1.3687722833318514,
-      "adjustedAgainst": 0.8343321140801377
+      "adjustedFor": 1.3675684956627925,
+      "adjustedAgainst": 0.8319471061282021
     },
     "liga-argentina.defensa-y-justicia": {
       "teamId": "liga-argentina.defensa-y-justicia",
@@ -62,8 +62,8 @@
       "forPerGame": 1.2352941176470589,
       "againstPerGame": 0.9411764705882353,
       "gamesPlayed": 17,
-      "adjustedFor": 1.0979104598127756,
-      "adjustedAgainst": 0.9210392939724646
+      "adjustedFor": 1.0971941708155641,
+      "adjustedAgainst": 0.9230916159293321
     },
     "liga-argentina.aldosivi": {
       "teamId": "liga-argentina.aldosivi",
@@ -73,8 +73,8 @@
       "forPerGame": 1,
       "againstPerGame": 1.625,
       "gamesPlayed": 16,
-      "adjustedFor": 0.9547333198381524,
-      "adjustedAgainst": 1.310107403087065
+      "adjustedFor": 0.9540010086171272,
+      "adjustedAgainst": 1.307329100167385
     },
     "liga-argentina.gimnasia-y-esgrima-mendoza": {
       "teamId": "liga-argentina.gimnasia-y-esgrima-mendoza",
@@ -84,8 +84,8 @@
       "forPerGame": 1.1176470588235294,
       "againstPerGame": 1.1764705882352942,
       "gamesPlayed": 17,
-      "adjustedFor": 1.025278082032743,
-      "adjustedAgainst": 1.0404610417751552
+      "adjustedFor": 1.0239962207625846,
+      "adjustedAgainst": 1.0433804219245904
     },
     "liga-argentina.central-cordoba": {
       "teamId": "liga-argentina.central-cordoba",
@@ -95,30 +95,30 @@
       "forPerGame": 0.75,
       "againstPerGame": 1.625,
       "gamesPlayed": 16,
-      "adjustedFor": 0.8434541542978298,
-      "adjustedAgainst": 1.330060665113691
+      "adjustedFor": 0.8425220748985472,
+      "adjustedAgainst": 1.3334674178010548
     },
     "liga-argentina.velez-sarsfield": {
       "teamId": "liga-argentina.velez-sarsfield",
       "name": "Vélez Sarsfield",
       "shortName": "Vélez Sarsfield",
       "code": "VEL",
-      "forPerGame": 1.5294117647058822,
-      "againstPerGame": 1.0588235294117647,
-      "gamesPlayed": 17,
-      "adjustedFor": 1.2934607149230302,
-      "adjustedAgainst": 1.0135738915793675
+      "forPerGame": 1.4444444444444444,
+      "againstPerGame": 1,
+      "gamesPlayed": 18,
+      "adjustedFor": 1.2416474278698895,
+      "adjustedAgainst": 0.9789665101657108
     },
     "liga-argentina.instituto-cordoba": {
       "teamId": "liga-argentina.instituto-cordoba",
       "name": "Instituto De Córdoba",
       "shortName": "Instituto De Córdoba",
       "code": "INS",
-      "forPerGame": 1.6470588235294117,
-      "againstPerGame": 0.9411764705882353,
-      "gamesPlayed": 17,
-      "adjustedFor": 1.35896860622671,
-      "adjustedAgainst": 0.9669978846233019
+      "forPerGame": 1.5555555555555556,
+      "againstPerGame": 0.9444444444444444,
+      "gamesPlayed": 18,
+      "adjustedFor": 1.3090609160894426,
+      "adjustedAgainst": 0.963010365016531
     },
     "liga-argentina.racing": {
       "teamId": "liga-argentina.racing",
@@ -128,8 +128,8 @@
       "forPerGame": 1,
       "againstPerGame": 1.5,
       "gamesPlayed": 16,
-      "adjustedFor": 0.9608664760404669,
-      "adjustedAgainst": 1.2467461364760237
+      "adjustedFor": 0.9621899812917265,
+      "adjustedAgainst": 1.2456440006722893
     },
     "liga-argentina.gimnasia-y-esgrima": {
       "teamId": "liga-argentina.gimnasia-y-esgrima",
@@ -139,8 +139,8 @@
       "forPerGame": 1.588235294117647,
       "againstPerGame": 1.2941176470588236,
       "gamesPlayed": 17,
-      "adjustedFor": 1.3065639199238102,
-      "adjustedAgainst": 1.142416636397457
+      "adjustedFor": 1.3055433787940949,
+      "adjustedAgainst": 1.1397781996721792
     },
     "liga-argentina.huracan": {
       "teamId": "liga-argentina.huracan",
@@ -150,8 +150,8 @@
       "forPerGame": 0.8823529411764706,
       "againstPerGame": 1.0588235294117647,
       "gamesPlayed": 17,
-      "adjustedFor": 0.8877545944399583,
-      "adjustedAgainst": 1.0002997925068358
+      "adjustedFor": 0.8866569101255348,
+      "adjustedAgainst": 1.0002764893402238
     },
     "liga-argentina.banfield": {
       "teamId": "liga-argentina.banfield",
@@ -161,8 +161,8 @@
       "forPerGame": 1.125,
       "againstPerGame": 1.5625,
       "gamesPlayed": 16,
-      "adjustedFor": 1.056480564912366,
-      "adjustedAgainst": 1.2929330588014911
+      "adjustedFor": 1.0555476175619334,
+      "adjustedAgainst": 1.2900672094989212
     },
     "liga-argentina.atletico-platense": {
       "teamId": "liga-argentina.atletico-platense",
@@ -172,8 +172,8 @@
       "forPerGame": 1.125,
       "againstPerGame": 1.25,
       "gamesPlayed": 16,
-      "adjustedFor": 1.0631368076530001,
-      "adjustedAgainst": 1.0846842793059666
+      "adjustedFor": 1.0617960298560765,
+      "adjustedAgainst": 1.0878882719644545
     },
     "liga-argentina.atletico-union-santa-fe": {
       "teamId": "liga-argentina.atletico-union-santa-fe",
@@ -183,8 +183,8 @@
       "forPerGame": 1.5,
       "againstPerGame": 1.5,
       "gamesPlayed": 16,
-      "adjustedFor": 1.2452107753741408,
-      "adjustedAgainst": 1.243092466428592
+      "adjustedFor": 1.245079613386925,
+      "adjustedAgainst": 1.2463705777515888
     },
     "liga-argentina.estudiantes-rio-cuarto": {
       "teamId": "liga-argentina.estudiantes-rio-cuarto",
@@ -194,8 +194,8 @@
       "forPerGame": 0.625,
       "againstPerGame": 1.4375,
       "gamesPlayed": 16,
-      "adjustedFor": 0.7529380402121948,
-      "adjustedAgainst": 1.2017547977366252
+      "adjustedFor": 0.7519646450080484,
+      "adjustedAgainst": 1.2016967127143987
     },
     "liga-argentina.tigre": {
       "teamId": "liga-argentina.tigre",
@@ -205,8 +205,8 @@
       "forPerGame": 1,
       "againstPerGame": 1,
       "gamesPlayed": 16,
-      "adjustedFor": 0.9471791283554374,
-      "adjustedAgainst": 0.9624689460535241
+      "adjustedFor": 0.9472870215303031,
+      "adjustedAgainst": 0.9619853151772397
     },
     "liga-argentina.newell-s-old-boys": {
       "teamId": "liga-argentina.newell-s-old-boys",
@@ -216,8 +216,8 @@
       "forPerGame": 1.0588235294117647,
       "againstPerGame": 0.8823529411764706,
       "gamesPlayed": 17,
-      "adjustedFor": 0.994091689294015,
-      "adjustedAgainst": 0.8664480393655005
+      "adjustedFor": 0.9928649405473521,
+      "adjustedAgainst": 0.8684770150557628
     },
     "liga-argentina.talleres": {
       "teamId": "liga-argentina.talleres",
@@ -227,19 +227,19 @@
       "forPerGame": 1.0625,
       "againstPerGame": 1.4375,
       "gamesPlayed": 16,
-      "adjustedFor": 1.0164419057817633,
-      "adjustedAgainst": 1.1933957677300804
+      "adjustedFor": 1.0158592153224622,
+      "adjustedAgainst": 1.1962879014894667
     },
     "liga-argentina.river-plate": {
       "teamId": "liga-argentina.river-plate",
       "name": "River Plate",
       "shortName": "River Plate",
       "code": "RIV",
-      "forPerGame": 1.411764705882353,
-      "againstPerGame": 0.8823529411764706,
-      "gamesPlayed": 17,
-      "adjustedFor": 1.213368575485557,
-      "adjustedAgainst": 0.8740455542204552
+      "forPerGame": 1.3888888888888888,
+      "againstPerGame": 0.8333333333333334,
+      "gamesPlayed": 18,
+      "adjustedFor": 1.2074400039627342,
+      "adjustedAgainst": 0.8248180157334207
     },
     "liga-argentina.barracas-central": {
       "teamId": "liga-argentina.barracas-central",
@@ -249,8 +249,8 @@
       "forPerGame": 1.0588235294117647,
       "againstPerGame": 0.7647058823529411,
       "gamesPlayed": 17,
-      "adjustedFor": 0.9987521992086497,
-      "adjustedAgainst": 0.8260293454595509
+      "adjustedFor": 0.9971797426149498,
+      "adjustedAgainst": 0.823791864524548
     },
     "liga-argentina.lanus": {
       "teamId": "liga-argentina.lanus",
@@ -260,8 +260,8 @@
       "forPerGame": 1.1764705882352942,
       "againstPerGame": 0.8823529411764706,
       "gamesPlayed": 17,
-      "adjustedFor": 1.0729674897207797,
-      "adjustedAgainst": 0.8823401537275921
+      "adjustedFor": 1.0739555478366816,
+      "adjustedAgainst": 0.8840375362334296
     },
     "liga-argentina.san-lorenzo": {
       "teamId": "liga-argentina.san-lorenzo",
@@ -271,8 +271,8 @@
       "forPerGame": 0.5625,
       "againstPerGame": 1,
       "gamesPlayed": 16,
-      "adjustedFor": 0.7221010086465998,
-      "adjustedAgainst": 0.969674286282243
+      "adjustedFor": 0.7205609724816261,
+      "adjustedAgainst": 0.9726660060437963
     },
     "liga-argentina.atletico-tucuman": {
       "teamId": "liga-argentina.atletico-tucuman",
@@ -282,8 +282,8 @@
       "forPerGame": 1,
       "againstPerGame": 1.0625,
       "gamesPlayed": 16,
-      "adjustedFor": 0.9633593227086431,
-      "adjustedAgainst": 1.015376718859266
+      "adjustedFor": 0.9625616962036772,
+      "adjustedAgainst": 1.0143884916586867
     },
     "liga-argentina.independiente-rivadavia": {
       "teamId": "liga-argentina.independiente-rivadavia",
@@ -293,8 +293,8 @@
       "forPerGame": 1.2352941176470589,
       "againstPerGame": 1.5294117647058822,
       "gamesPlayed": 17,
-      "adjustedFor": 1.110867973558569,
-      "adjustedAgainst": 1.257037092227932
+      "adjustedFor": 1.111399007032227,
+      "adjustedAgainst": 1.2565364155682572
     },
     "liga-argentina.estudiantes-la-plata": {
       "teamId": "liga-argentina.estudiantes-la-plata",
@@ -304,19 +304,19 @@
       "forPerGame": 1.3125,
       "againstPerGame": 1.375,
       "gamesPlayed": 16,
-      "adjustedFor": 1.1554067983154221,
-      "adjustedAgainst": 1.1711083192811942
+      "adjustedFor": 1.1543194115795172,
+      "adjustedAgainst": 1.1742565195229597
     },
     "liga-argentina.independiente": {
       "teamId": "liga-argentina.independiente",
       "name": "CA Independiente",
       "shortName": "Independiente",
       "code": "IND",
-      "forPerGame": 1,
-      "againstPerGame": 1,
-      "gamesPlayed": 17,
-      "adjustedFor": 0.9657053347725147,
-      "adjustedAgainst": 0.9559643943454649
+      "forPerGame": 0.9444444444444444,
+      "againstPerGame": 0.9444444444444444,
+      "gamesPlayed": 18,
+      "adjustedFor": 0.9280794794667987,
+      "adjustedAgainst": 0.906914693833547
     },
     "liga-argentina.deportivo-riestra": {
       "teamId": "liga-argentina.deportivo-riestra",
@@ -326,8 +326,8 @@
       "forPerGame": 0.6875,
       "againstPerGame": 1.1875,
       "gamesPlayed": 16,
-      "adjustedFor": 0.7838002482764359,
-      "adjustedAgainst": 1.0763133144760066
+      "adjustedFor": 0.7826364273995783,
+      "adjustedAgainst": 1.0796194518692115
     },
     "liga-argentina.boca-juniors": {
       "teamId": "liga-argentina.boca-juniors",
@@ -337,81 +337,11 @@
       "forPerGame": 1.5294117647058822,
       "againstPerGame": 0.8235294117647058,
       "gamesPlayed": 17,
-      "adjustedFor": 1.260562985694351,
-      "adjustedAgainst": 0.8396975500775651
+      "adjustedFor": 1.2622866139390978,
+      "adjustedAgainst": 0.8415573552468825
     }
   },
   "games": [
-    {
-      "id": "liga-argentina-2026-11-07-banfield-atletico-tucum-3wzbw9",
-      "league": "liga-argentina",
-      "season": "liga-argentina-2026",
-      "week": 16,
-      "round": "Clausura, Group B · Matchday 16",
-      "phase": "Group stage",
-      "startTime": "2026-11-07T01:00:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "liga-argentina.banfield",
-        "league": "liga-argentina",
-        "name": "Banfield",
-        "shortName": "Banfield",
-        "code": "BAN",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/4994/?bg=transparent"
-      },
-      "away": {
-        "id": "liga-argentina.atletico-tucuman",
-        "league": "liga-argentina",
-        "name": "Atlético Tucumán",
-        "shortName": "Tucumán",
-        "code": "ATL",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/3132/?bg=transparent"
-      },
-      "venue": "Florencio Sola, Buenos Aires",
-      "referee": "Maximiliano Manduca",
-      "neutralSite": false,
-      "result": {
-        "home": 2,
-        "away": 2,
-        "observedAt": "2026-11-28T18:41:58.164Z",
-        "source": "pitchlab-feed"
-      }
-    },
-    {
-      "id": "liga-argentina-2026-11-07-gimnasia-y-esg-independiente--f1qjw2",
-      "league": "liga-argentina",
-      "season": "liga-argentina-2026",
-      "week": 16,
-      "round": "League phase · Matchday 16",
-      "phase": "League phase",
-      "startTime": "2026-11-07T18:00:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "liga-argentina.gimnasia-y-esgrima-mendoza",
-        "league": "liga-argentina",
-        "name": "Gimnasia y Esgrima Mendoza",
-        "shortName": "Gimnasia y Esgrima Men",
-        "code": "GIM",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/3125/?bg=transparent"
-      },
-      "away": {
-        "id": "liga-argentina.independiente-rivadavia",
-        "league": "liga-argentina",
-        "name": "Independiente Rivadavia",
-        "shortName": "Independiente Rivadavi",
-        "code": "IND",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/774/?bg=transparent"
-      },
-      "venue": "Víctor Legrotaglie, Mendoza",
-      "referee": "Facundo Raul Tello Figueroa",
-      "neutralSite": false,
-      "result": {
-        "home": 1,
-        "away": 1,
-        "observedAt": "2026-11-28T18:41:58.164Z",
-        "source": "pitchlab-feed"
-      }
-    },
     {
       "id": "liga-argentina-2026-11-07-talleres-estudiantes-la-eelr6t",
       "league": "liga-argentina",
@@ -443,7 +373,7 @@
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-11-28T18:41:58.164Z",
+        "observedAt": "2026-11-29T19:01:33.588Z",
         "source": "pitchlab-feed"
       }
     },
@@ -478,7 +408,7 @@
       "result": {
         "home": 2,
         "away": 0,
-        "observedAt": "2026-11-28T18:41:58.164Z",
+        "observedAt": "2026-11-29T19:01:33.588Z",
         "source": "pitchlab-feed"
       }
     },
@@ -513,7 +443,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-11-28T18:41:58.164Z",
+        "observedAt": "2026-11-29T19:01:33.588Z",
         "source": "pitchlab-feed"
       }
     },
@@ -548,7 +478,7 @@
       "result": {
         "home": 0,
         "away": 2,
-        "observedAt": "2026-11-28T18:41:58.164Z",
+        "observedAt": "2026-11-29T19:01:33.588Z",
         "source": "pitchlab-feed"
       }
     },
@@ -583,7 +513,7 @@
       "result": {
         "home": 2,
         "away": 2,
-        "observedAt": "2026-11-28T18:41:58.164Z",
+        "observedAt": "2026-11-29T19:01:33.588Z",
         "source": "pitchlab-feed"
       }
     },
@@ -618,7 +548,7 @@
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-11-28T18:41:58.164Z",
+        "observedAt": "2026-11-29T19:01:33.588Z",
         "source": "pitchlab-feed"
       }
     },
@@ -653,7 +583,7 @@
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-11-28T18:41:58.164Z",
+        "observedAt": "2026-11-29T19:01:33.588Z",
         "source": "pitchlab-feed"
       }
     },
@@ -688,7 +618,7 @@
       "result": {
         "home": 0,
         "away": 1,
-        "observedAt": "2026-11-28T18:41:58.164Z",
+        "observedAt": "2026-11-29T19:01:33.588Z",
         "source": "pitchlab-feed"
       }
     },
@@ -723,7 +653,7 @@
       "result": {
         "home": 1,
         "away": 2,
-        "observedAt": "2026-11-28T18:41:58.164Z",
+        "observedAt": "2026-11-29T19:01:33.588Z",
         "source": "pitchlab-feed"
       }
     },
@@ -758,7 +688,7 @@
       "result": {
         "home": 3,
         "away": 1,
-        "observedAt": "2026-11-28T18:41:58.164Z",
+        "observedAt": "2026-11-29T19:01:33.588Z",
         "source": "pitchlab-feed"
       }
     },
@@ -793,7 +723,7 @@
       "result": {
         "home": 3,
         "away": 1,
-        "observedAt": "2026-11-28T18:41:58.164Z",
+        "observedAt": "2026-11-29T19:01:33.588Z",
         "source": "pitchlab-feed"
       }
     },
@@ -828,7 +758,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-11-28T18:41:58.164Z",
+        "observedAt": "2026-11-29T19:01:33.588Z",
         "source": "pitchlab-feed"
       }
     },
@@ -863,7 +793,7 @@
       "result": {
         "home": 2,
         "away": 2,
-        "observedAt": "2026-11-28T18:41:58.164Z",
+        "observedAt": "2026-11-29T19:01:33.588Z",
         "source": "pitchlab-feed"
       }
     },
@@ -898,7 +828,7 @@
       "result": {
         "home": 2,
         "away": 0,
-        "observedAt": "2026-11-28T18:41:58.164Z",
+        "observedAt": "2026-11-29T19:01:33.588Z",
         "source": "pitchlab-feed"
       }
     },
@@ -910,7 +840,7 @@
       "round": "Quarterfinals",
       "phase": "Quarterfinals",
       "startTime": "2026-11-28T23:00:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "liga-argentina.velez-sarsfield",
         "league": "liga-argentina",
@@ -929,7 +859,13 @@
       },
       "venue": "Jose Amalfitani, Buenos Aires",
       "referee": "Facundo Raul Tello Figueroa",
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 0,
+        "away": 0,
+        "observedAt": "2026-11-29T19:01:33.588Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "liga-argentina-2026-11-29-instituto-cord-river-plate-jl0r2y",
@@ -939,7 +875,7 @@
       "round": "Quarterfinals",
       "phase": "Quarterfinals",
       "startTime": "2026-11-29T01:00:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "liga-argentina.instituto-cordoba",
         "league": "liga-argentina",
@@ -958,7 +894,13 @@
       },
       "venue": "Estadio Presidente Peron, Cordoba",
       "referee": "Nazareno Arasa",
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 0,
+        "away": 1,
+        "observedAt": "2026-11-29T19:01:33.588Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "liga-argentina-2026-11-29-rosario-centra-barracas-centr-n7qo26",
@@ -1020,909 +962,6 @@
     }
   ],
   "analyses": {
-    "liga-argentina-2026-11-07-banfield-atletico-tucum-3wzbw9": {
-      "game": "liga-argentina-2026-11-07-banfield-atletico-tucum-3wzbw9",
-      "model": {
-        "id": "pitchlab-statistical-liga-argentina",
-        "version": "2.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 1.3026443274756754,
-        "away": 1.303497302660021,
-        "total": 2.6061416301356966,
-        "margin": -0.0008529751843455724
-      },
-      "x12": [
-        0.36990511359290784,
-        0.25979050997325326,
-        0.37030437643383923
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Banfield gana",
-          "p": 0.36990511359290784,
-          "fairOdds": 2.7033959879249774
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.25979050997325326,
-          "fairOdds": 3.849255309991712
-        },
-        {
-          "market": "h2h",
-          "selection": "Tucumán gana",
-          "p": 0.37030437643383923,
-          "fairOdds": 2.700481181535984
-        },
-        {
-          "market": "double_chance",
-          "selection": "Banfield o empate",
-          "p": 0.629695623566161,
-          "fairOdds": 1.5880688424300788
-        },
-        {
-          "market": "double_chance",
-          "selection": "Tucumán o empate",
-          "p": 0.6300948864070925,
-          "fairOdds": 1.5870625545021781
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.7402094900267471,
-          "fairOdds": 1.350968899309661
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.7319186639955795,
-          "fairOdds": 1.366272031568305
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.48311100773913074,
-          "fairOdds": 2.069917646215128
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.5168889922608693,
-          "fairOdds": 1.934651375774141
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.2653350244170377,
-          "fairOdds": 3.768820200789851
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.7346649755829623,
-          "fairOdds": 1.3611646576815402
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.5285461880274376,
-          "fairOdds": 1.8919822385476908
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.4714538119725624,
-          "fairOdds": 2.1210985564333455
-        },
-        {
-          "market": "team_totals",
-          "selection": "Banfield más de 1.5",
-          "line": 1.5,
-          "p": 0.37411336436258347,
-          "fairOdds": 2.67298657374565
-        },
-        {
-          "market": "team_totals",
-          "selection": "Banfield menos de 1.5",
-          "line": 1.5,
-          "p": 0.6258866356374165,
-          "fairOdds": 1.5977334281655946
-        },
-        {
-          "market": "team_totals",
-          "selection": "Tucumán más de 1.5",
-          "line": 1.5,
-          "p": 0.3744153506288488,
-          "fairOdds": 2.6708306652503735
-        },
-        {
-          "market": "team_totals",
-          "selection": "Tucumán menos de 1.5",
-          "line": 1.5,
-          "p": 0.6255846493711512,
-          "fairOdds": 1.5985046963751712
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–1",
-          "p": 0.12346373549690212,
-          "fairOdds": 8.099544339682573
-        },
-        {
-          "market": "correct_score",
-          "selection": "0–1",
-          "p": 0.09810281202300486,
-          "fairOdds": 10.193387726393638
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–0",
-          "p": 0.0980398463877577,
-          "fairOdds": 10.199934382239817
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Banfield gana",
-              "p": 0.36990511359290784,
-              "fairOdds": 2.7033959879249774
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.25979050997325326,
-              "fairOdds": 3.849255309991712
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Tucumán gana",
-              "p": 0.37030437643383923,
-              "fairOdds": 2.700481181535984
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Banfield o empate",
-              "p": 0.629695623566161,
-              "fairOdds": 1.5880688424300788
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Tucumán o empate",
-              "p": 0.6300948864070925,
-              "fairOdds": 1.5870625545021781
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.7402094900267471,
-              "fairOdds": 1.350968899309661
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.7319186639955795,
-              "fairOdds": 1.366272031568305
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.48311100773913074,
-              "fairOdds": 2.069917646215128
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.5168889922608693,
-              "fairOdds": 1.934651375774141
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.2653350244170377,
-              "fairOdds": 3.768820200789851
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.7346649755829623,
-              "fairOdds": 1.3611646576815402
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.5285461880274376,
-              "fairOdds": 1.8919822385476908
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.4714538119725624,
-              "fairOdds": 2.1210985564333455
-            }
-          ]
-        },
-        {
-          "group": "Goles por equipo (1.5)",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "Banfield más de 1.5",
-              "line": 1.5,
-              "p": 0.37411336436258347,
-              "fairOdds": 2.67298657374565
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "Banfield menos de 1.5",
-              "line": 1.5,
-              "p": 0.6258866356374165,
-              "fairOdds": 1.5977334281655946
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "Tucumán más de 1.5",
-              "line": 1.5,
-              "p": 0.3744153506288488,
-              "fairOdds": 2.6708306652503735
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "Tucumán menos de 1.5",
-              "line": 1.5,
-              "p": 0.6255846493711512,
-              "fairOdds": 1.5985046963751712
-            }
-          ]
-        },
-        {
-          "group": "Marcador exacto (más probables)",
-          "rows": [
-            {
-              "market": "correct_score",
-              "selection": "1-1",
-              "label": "1–1",
-              "p": 0.12346373549690212,
-              "fairOdds": 8.099544339682573
-            },
-            {
-              "market": "correct_score",
-              "selection": "0-1",
-              "label": "0–1",
-              "p": 0.09810281202300486,
-              "fairOdds": 10.193387726393638
-            },
-            {
-              "market": "correct_score",
-              "selection": "1-0",
-              "label": "1–0",
-              "p": 0.0980398463877577,
-              "fairOdds": 10.199934382239817
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 1,
-        "away": 1,
-        "p": 0.12346373549690212
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "1.10 goles/partido",
-          "detail": "4 % más que la media · 16 partidos"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.06 concedidos/partido",
-          "detail": "en la media de la liga · 16 partidos"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "1.30 goles/partido",
-          "detail": "9 % menos que la media · ajustado por rival"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "1.44 concedidos/partido",
-          "detail": "33 % más que la media · ajustado por rival"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "×1.19",
-          "detail": "estimada de 240 partidos"
-        },
-        {
-          "key": "uncertainty",
-          "label": "Intervalo 90%",
-          "value": "goles 1.9–3.9",
-          "detail": "local 16%–60% · 240 partidos"
-        },
-        {
-          "key": "home_position",
-          "label": "Posición local",
-          "value": "24.º · 15 pts",
-          "detail": "de 30 equipos"
-        },
-        {
-          "key": "away_position",
-          "label": "Posición visitante",
-          "value": "22.º · 18 pts",
-          "detail": "de 30 equipos"
-        },
-        {
-          "key": "home_form",
-          "label": "Forma local",
-          "value": "E-G-P-E-P · 5 pts",
-          "detail": "5 goles a favor · 7 en contra"
-        },
-        {
-          "key": "away_form",
-          "label": "Forma visitante",
-          "value": "P-E-P-G-P · 4 pts",
-          "detail": "7 goles a favor · 9 en contra"
-        }
-      ],
-      "steps": [
-        "Sincronizando Liga Profesional Argentina · corte 6 nov 2026, 18:00",
-        "Fuerza ajustada por rival · BAN 1.04 / 1.33 · ATL 0.91 / 0.98",
-        "Ponderando 211.6 partidos por antigüedad y calidad del rival",
-        "Proyección de goles 1.30 – 1.30 · total 2.61",
-        "Simulando 121 marcadores con incertidumbre del ajuste",
-        "20 mercados listos · marcador proyectado 0–1"
-      ],
-      "inputsAsOf": "2026-11-07T00:00:00.000Z",
-      "publishedAt": "2026-11-07T00:00:00.000Z",
-      "source": "pitchlab-football-v2",
-      "projectedScore": {
-        "home": 0,
-        "away": 1,
-        "p": 0.09810281202300486
-      },
-      "insights": {
-        "why": [
-          "Tucumán gana en 37% de los escenarios; el empate, en 26%.",
-          "Banfield concede 33 % más que la media.",
-          "Tucumán anota 9 % menos que la media."
-        ],
-        "restDays": {
-          "home": 4,
-          "away": 4
-        }
-      },
-      "matchContext": {
-        "referee": "Maximiliano Manduca",
-        "refereeStats": {
-          "country": "Argentina",
-          "matches": 1,
-          "avgYellow": 3,
-          "avgRed": 0,
-          "avgFouls": 17,
-          "avgGoals": 4
-        },
-        "weather": {
-          "description": "cloudy",
-          "temperatureC": 23,
-          "windSpeedKmh": 38
-        },
-        "travelDistanceKm": 1098,
-        "halfTimeScore": {
-          "home": 0,
-          "away": 2
-        },
-        "groupName": "Clausura, Group B",
-        "stageName": "Group stage",
-        "venueCity": "Buenos Aires",
-        "venueCountry": "Argentina",
-        "venueCapacity": 34901
-      }
-    },
-    "liga-argentina-2026-11-07-gimnasia-y-esg-independiente--f1qjw2": {
-      "game": "liga-argentina-2026-11-07-gimnasia-y-esg-independiente--f1qjw2",
-      "model": {
-        "id": "pitchlab-statistical-liga-argentina",
-        "version": "2.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 1.6453991530320171,
-        "away": 1.147456094808885,
-        "total": 2.792855247840902,
-        "margin": 0.4979430582231321
-      },
-      "x12": [
-        0.4914613177913056,
-        0.24089988445679708,
-        0.2676387977518977
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Gimnasia y Esgrima Men gana",
-          "p": 0.4914613177913056,
-          "fairOdds": 2.0347481354059296
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.24089988445679708,
-          "fairOdds": 4.151102032509857
-        },
-        {
-          "market": "h2h",
-          "selection": "Independiente Rivadavi gana",
-          "p": 0.2676387977518977,
-          "fairOdds": 3.736379061629937
-        },
-        {
-          "market": "double_chance",
-          "selection": "Gimnasia y Esgrima Men o empate",
-          "p": 0.7323612022481026,
-          "fairOdds": 1.3654464449104298
-        },
-        {
-          "market": "double_chance",
-          "selection": "Independiente Rivadavi o empate",
-          "p": 0.5085386822086948,
-          "fairOdds": 1.966418750402194
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.7591001155432033,
-          "fairOdds": 1.3173492923056815
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.765967608185282,
-          "fairOdds": 1.305538235969513
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.5288407979784012,
-          "fairOdds": 1.8909282412073694
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.4711592020215988,
-          "fairOdds": 2.122424852808368
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.3064724312219952,
-          "fairOdds": 3.26293623218476
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.6935275687780048,
-          "fairOdds": 1.4419037469007894
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.5491325663973305,
-          "fairOdds": 1.8210538969863967
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.45086743360266945,
-          "fairOdds": 2.2179468408473655
-        },
-        {
-          "market": "team_totals",
-          "selection": "Gimnasia y Esgrima Men más de 1.5",
-          "line": 1.5,
-          "p": 0.48960781189334,
-          "fairOdds": 2.0424510714666617
-        },
-        {
-          "market": "team_totals",
-          "selection": "Gimnasia y Esgrima Men menos de 1.5",
-          "line": 1.5,
-          "p": 0.51039218810666,
-          "fairOdds": 1.9592776364967082
-        },
-        {
-          "market": "team_totals",
-          "selection": "Independiente Rivadavi más de 1.5",
-          "line": 1.5,
-          "p": 0.31830444768772315,
-          "fairOdds": 3.1416463303116124
-        },
-        {
-          "market": "team_totals",
-          "selection": "Independiente Rivadavi menos de 1.5",
-          "line": 1.5,
-          "p": 0.6816955523122769,
-          "fairOdds": 1.4669305038122231
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–1",
-          "p": 0.11389969275252283,
-          "fairOdds": 8.779654938778142
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–0",
-          "p": 0.10250891862978884,
-          "fairOdds": 9.755248746809066
-        },
-        {
-          "market": "correct_score",
-          "selection": "2–1",
-          "p": 0.09513221217543556,
-          "fairOdds": 10.511686600495281
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Gimnasia y Esgrima Men gana",
-              "p": 0.4914613177913056,
-              "fairOdds": 2.0347481354059296
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.24089988445679708,
-              "fairOdds": 4.151102032509857
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Independiente Rivadavi gana",
-              "p": 0.2676387977518977,
-              "fairOdds": 3.736379061629937
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Gimnasia y Esgrima Men o empate",
-              "p": 0.7323612022481026,
-              "fairOdds": 1.3654464449104298
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Independiente Rivadavi o empate",
-              "p": 0.5085386822086948,
-              "fairOdds": 1.966418750402194
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.7591001155432033,
-              "fairOdds": 1.3173492923056815
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.765967608185282,
-              "fairOdds": 1.305538235969513
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.5288407979784012,
-              "fairOdds": 1.8909282412073694
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.4711592020215988,
-              "fairOdds": 2.122424852808368
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.3064724312219952,
-              "fairOdds": 3.26293623218476
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.6935275687780048,
-              "fairOdds": 1.4419037469007894
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.5491325663973305,
-              "fairOdds": 1.8210538969863967
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.45086743360266945,
-              "fairOdds": 2.2179468408473655
-            }
-          ]
-        },
-        {
-          "group": "Goles por equipo (1.5)",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "Gimnasia y Esgrima Men más de 1.5",
-              "line": 1.5,
-              "p": 0.48960781189334,
-              "fairOdds": 2.0424510714666617
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "Gimnasia y Esgrima Men menos de 1.5",
-              "line": 1.5,
-              "p": 0.51039218810666,
-              "fairOdds": 1.9592776364967082
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "Independiente Rivadavi más de 1.5",
-              "line": 1.5,
-              "p": 0.31830444768772315,
-              "fairOdds": 3.1416463303116124
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "Independiente Rivadavi menos de 1.5",
-              "line": 1.5,
-              "p": 0.6816955523122769,
-              "fairOdds": 1.4669305038122231
-            }
-          ]
-        },
-        {
-          "group": "Marcador exacto (más probables)",
-          "rows": [
-            {
-              "market": "correct_score",
-              "selection": "1-1",
-              "label": "1–1",
-              "p": 0.11389969275252283,
-              "fairOdds": 8.779654938778142
-            },
-            {
-              "market": "correct_score",
-              "selection": "1-0",
-              "label": "1–0",
-              "p": 0.10250891862978884,
-              "fairOdds": 9.755248746809066
-            },
-            {
-              "market": "correct_score",
-              "selection": "2-1",
-              "label": "2–1",
-              "p": 0.09513221217543556,
-              "fairOdds": 10.511686600495281
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 1,
-        "away": 1,
-        "p": 0.11389969275252283
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "1.39 goles/partido",
-          "detail": "en la media de la liga · 16 partidos"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.41 concedidos/partido",
-          "detail": "30 % más que la media · 16 partidos"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "1.15 goles/partido",
-          "detail": "14 % más que la media · ajustado por rival"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "1.01 concedidos/partido",
-          "detail": "7 % menos que la media · ajustado por rival"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "×1.19",
-          "detail": "estimada de 240 partidos"
-        },
-        {
-          "key": "uncertainty",
-          "label": "Intervalo 90%",
-          "value": "goles 2.0–4.2",
-          "detail": "local 28%–70% · 240 partidos"
-        },
-        {
-          "key": "home_position",
-          "label": "Posición local",
-          "value": "15.º · 22 pts",
-          "detail": "de 30 equipos"
-        },
-        {
-          "key": "away_position",
-          "label": "Posición visitante",
-          "value": "14.º · 23 pts",
-          "detail": "de 30 equipos"
-        },
-        {
-          "key": "home_form",
-          "label": "Forma local",
-          "value": "P-G-P-P-E · 4 pts",
-          "detail": "3 goles a favor · 7 en contra"
-        },
-        {
-          "key": "away_form",
-          "label": "Forma visitante",
-          "value": "E-P-E-P-G · 5 pts",
-          "detail": "6 goles a favor · 10 en contra"
-        }
-      ],
-      "steps": [
-        "Sincronizando Liga Profesional Argentina · corte 7 nov 2026, 11:00",
-        "Fuerza ajustada por rival · GIM 0.98 / 0.93 · IND 1.14 / 1.30",
-        "Ponderando 211.6 partidos por antigüedad y calidad del rival",
-        "Proyección de goles 1.65 – 1.15 · total 2.79",
-        "Simulando 121 marcadores con incertidumbre del ajuste",
-        "20 mercados listos · marcador proyectado 2–1"
-      ],
-      "inputsAsOf": "2026-11-07T17:00:00.000Z",
-      "publishedAt": "2026-11-07T17:00:00.000Z",
-      "source": "pitchlab-football-v2",
-      "projectedScore": {
-        "home": 2,
-        "away": 1,
-        "p": 0.09513221217543556
-      },
-      "insights": {
-        "why": [
-          "Se esperan 2.8 goles: 1.6 de Gimnasia y Esgrima Men y 1.1 de Independiente Rivadavi.",
-          "Independiente Rivadavi concede 30 % más que la media.",
-          "Independiente Rivadavi anota 14 % más que la media."
-        ],
-        "restDays": {
-          "home": 6,
-          "away": 4
-        }
-      },
-      "matchContext": {
-        "referee": "Facundo Raul Tello Figueroa",
-        "refereeStats": {
-          "country": "Argentina",
-          "matches": 90,
-          "avgYellow": 5.11,
-          "avgRed": 0.2,
-          "avgFouls": 25.9,
-          "avgGoals": 2.09
-        },
-        "weather": {
-          "description": "clear",
-          "temperatureC": 31,
-          "windSpeedKmh": 72
-        },
-        "travelDistanceKm": 1,
-        "halfTimeScore": {
-          "home": 1,
-          "away": 0
-        },
-        "stageName": "League phase",
-        "venueCity": "Mendoza",
-        "venueCountry": "Argentina",
-        "venueCapacity": 11000
-      }
-    },
     "liga-argentina-2026-11-07-talleres-estudiantes-la-eelr6t": {
       "game": "liga-argentina-2026-11-07-talleres-estudiantes-la-eelr6t",
       "model": {
@@ -3255,11 +2294,11 @@
         "referee": "Sebastian Zunino",
         "refereeStats": {
           "country": "Argentina",
-          "matches": 68,
-          "avgYellow": 4.88,
-          "avgRed": 0.31,
+          "matches": 69,
+          "avgYellow": 4.84,
+          "avgRed": 0.3,
           "avgFouls": 23.7,
-          "avgGoals": 2.1
+          "avgGoals": 2.14
         },
         "weather": {
           "description": "clear",
@@ -5099,11 +4138,11 @@
         "referee": "Yael Falcon Perez",
         "refereeStats": {
           "country": "Argentina",
-          "matches": 95,
-          "avgYellow": 5.4,
-          "avgRed": 0.29,
+          "matches": 96,
+          "avgYellow": 5.45,
+          "avgRed": 0.3,
           "avgFouls": 25.2,
-          "avgGoals": 2.45
+          "avgGoals": 2.43
         },
         "weather": {
           "description": "rain",
@@ -7546,11 +6585,11 @@
         "referee": "Dario Herrera",
         "refereeStats": {
           "country": "Argentina",
-          "matches": 100,
-          "avgYellow": 5.55,
+          "matches": 102,
+          "avgYellow": 5.51,
           "avgRed": 0.33,
           "avgFouls": 24.6,
-          "avgGoals": 2.11
+          "avgGoals": 2.1
         },
         "weather": {
           "description": "clear",
@@ -9019,18 +8058,30 @@
         "referee": "Facundo Raul Tello Figueroa",
         "refereeStats": {
           "country": "Argentina",
-          "matches": 90,
-          "avgYellow": 5.11,
+          "matches": 91,
+          "avgYellow": 5.1,
           "avgRed": 0.2,
-          "avgFouls": 25.9,
+          "avgFouls": 25.8,
           "avgGoals": 2.09
         },
         "weather": {
-          "description": "cloudy",
+          "description": "clear",
           "temperatureC": 29,
           "windSpeedKmh": 29
         },
         "travelDistanceKm": 14,
+        "halfTimeScore": {
+          "home": 0,
+          "away": 0
+        },
+        "extraTimeScore": {
+          "home": 1,
+          "away": 1
+        },
+        "penaltyShootout": {
+          "home": 1,
+          "away": 3
+        },
         "groupName": "Clausura, Group A",
         "stageName": "Quarterfinals",
         "venueCity": "Buenos Aires",
@@ -9505,11 +8556,11 @@
         "referee": "Nazareno Arasa",
         "refereeStats": {
           "country": "Argentina",
-          "matches": 75,
-          "avgYellow": 5,
-          "avgRed": 0.4,
+          "matches": 77,
+          "avgYellow": 5.01,
+          "avgRed": 0.39,
           "avgFouls": 23,
-          "avgGoals": 1.85
+          "avgGoals": 1.86
         },
         "weather": {
           "description": "cloudy",
@@ -9517,6 +8568,10 @@
           "windSpeedKmh": 36
         },
         "travelDistanceKm": 641,
+        "halfTimeScore": {
+          "home": 0,
+          "away": 1
+        },
         "stageName": "Quarterfinals",
         "venueCity": "Cordoba",
         "venueCountry": "Argentina",
@@ -10481,11 +9536,11 @@
         "referee": "Dario Herrera",
         "refereeStats": {
           "country": "Argentina",
-          "matches": 100,
-          "avgYellow": 5.55,
+          "matches": 102,
+          "avgYellow": 5.51,
           "avgRed": 0.33,
           "avgFouls": 24.6,
-          "avgGoals": 2.11
+          "avgGoals": 2.1
         },
         "weather": {
           "description": "unknown",
@@ -10526,19 +9581,19 @@
       "name": "Instituto De Córdoba",
       "shortName": "Instituto De Córdoba",
       "code": "INS",
-      "played": 17,
+      "played": 18,
       "won": 11,
       "drawn": 4,
-      "lost": 2,
+      "lost": 3,
       "goalsFor": 28,
-      "goalsAgainst": 16,
+      "goalsAgainst": 17,
       "points": 37,
       "form": [
         "W",
+        "D",
+        "D",
         "W",
-        "D",
-        "D",
-        "W"
+        "L"
       ]
     },
     {
@@ -10556,6 +9611,26 @@
       "form": [
         "W",
         "W",
+        "W",
+        "W",
+        "W"
+      ]
+    },
+    {
+      "teamId": "liga-argentina.river-plate",
+      "name": "River Plate",
+      "shortName": "River Plate",
+      "code": "RIV",
+      "played": 18,
+      "won": 10,
+      "drawn": 2,
+      "lost": 6,
+      "goalsFor": 25,
+      "goalsAgainst": 15,
+      "points": 32,
+      "form": [
+        "W",
+        "L",
         "W",
         "W",
         "W"
@@ -10602,42 +9677,22 @@
       ]
     },
     {
-      "teamId": "liga-argentina.river-plate",
-      "name": "River Plate",
-      "shortName": "River Plate",
-      "code": "RIV",
-      "played": 17,
-      "won": 9,
-      "drawn": 2,
-      "lost": 6,
-      "goalsFor": 24,
-      "goalsAgainst": 15,
-      "points": 29,
-      "form": [
-        "W",
-        "W",
-        "L",
-        "W",
-        "W"
-      ]
-    },
-    {
       "teamId": "liga-argentina.velez-sarsfield",
       "name": "Vélez Sarsfield",
       "shortName": "Vélez Sarsfield",
       "code": "VEL",
-      "played": 17,
+      "played": 18,
       "won": 7,
-      "drawn": 8,
+      "drawn": 9,
       "lost": 2,
       "goalsFor": 26,
       "goalsAgainst": 18,
-      "points": 29,
+      "points": 30,
       "form": [
-        "W",
         "W",
         "D",
         "L",
+        "D",
         "D"
       ]
     },
@@ -10682,6 +9737,26 @@
       ]
     },
     {
+      "teamId": "liga-argentina.independiente",
+      "name": "CA Independiente",
+      "shortName": "Independiente",
+      "code": "IND",
+      "played": 18,
+      "won": 7,
+      "drawn": 6,
+      "lost": 5,
+      "goalsFor": 17,
+      "goalsAgainst": 17,
+      "points": 27,
+      "form": [
+        "L",
+        "D",
+        "W",
+        "W",
+        "D"
+      ]
+    },
+    {
       "teamId": "liga-argentina.lanus",
       "name": "CA Lanús",
       "shortName": "Lanús",
@@ -10699,26 +9774,6 @@
         "D",
         "D",
         "L"
-      ]
-    },
-    {
-      "teamId": "liga-argentina.independiente",
-      "name": "CA Independiente",
-      "shortName": "Independiente",
-      "code": "IND",
-      "played": 17,
-      "won": 7,
-      "drawn": 5,
-      "lost": 5,
-      "goalsFor": 17,
-      "goalsAgainst": 17,
-      "points": 26,
-      "form": [
-        "D",
-        "L",
-        "D",
-        "W",
-        "W"
       ]
     },
     {

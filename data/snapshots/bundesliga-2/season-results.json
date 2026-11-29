@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "bundesliga-2",
   "season": "2026/27",
-  "updatedAt": "2026-11-28T18:41:58.164Z",
+  "updatedAt": "2026-11-29T19:01:33.588Z",
   "matches": [
     {
       "id": "bundesliga-2-2026-08-07-bochum-hertha-bsc-1qv1vj",
@@ -1245,6 +1245,50 @@
       "awayTeam": "bundesliga-2.karlsruher",
       "homeScore": 4,
       "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "bundesliga-2-2026-11-28-osnabruck-hannover-sqp4de",
+      "date": "2026-11-28",
+      "startTime": "2026-11-28T19:30:00.000Z",
+      "round": "Regular season · Matchday 13",
+      "homeTeam": "bundesliga-2.osnabruck",
+      "awayTeam": "bundesliga-2.hannover",
+      "homeScore": 0,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "bundesliga-2-2026-11-29-greuther-furth-arminia-bielef-nnyzc6",
+      "date": "2026-11-29",
+      "startTime": "2026-11-29T12:30:00.000Z",
+      "round": "Regular season · Matchday 13",
+      "homeTeam": "bundesliga-2.greuther-furth",
+      "awayTeam": "bundesliga-2.arminia-bielefeld",
+      "homeScore": 0,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "bundesliga-2-2026-11-29-eintracht-brau-wolfsburg-buj5zj",
+      "date": "2026-11-29",
+      "startTime": "2026-11-29T12:30:00.000Z",
+      "round": "Regular season · Matchday 13",
+      "homeTeam": "bundesliga-2.eintracht-braunschweig",
+      "awayTeam": "bundesliga-2.wolfsburg",
+      "homeScore": 1,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "bundesliga-2-2026-11-29-magdeburg-energie-cottbu-h8zwyc",
+      "date": "2026-11-29",
+      "startTime": "2026-11-29T12:30:00.000Z",
+      "round": "Regular season · Matchday 13",
+      "homeTeam": "bundesliga-2.magdeburg",
+      "awayTeam": "bundesliga-2.energie-cottbus",
+      "homeScore": 2,
+      "awayScore": 1,
       "neutralSite": false
     }
   ]

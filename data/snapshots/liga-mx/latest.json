@@ -671,6 +671,7 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/310/?bg=transparent"
       },
       "venue": "Estadio Jalisco",
+      "referee": "Jesus Rafael Lopez Valle",
       "neutralSite": false
     },
     {
@@ -698,6 +699,7 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/317/?bg=transparent"
       },
       "venue": "Estadio Banorte",
+      "referee": "Luis Santander",
       "neutralSite": false
     },
     {
@@ -2791,11 +2793,11 @@
         "referee": "Jesus Rafael Lopez Valle",
         "refereeStats": {
           "country": "Mexico",
-          "matches": 38,
-          "avgYellow": 4.95,
-          "avgRed": 0.45,
+          "matches": 39,
+          "avgYellow": 4.9,
+          "avgRed": 0.44,
           "avgFouls": 24.4,
-          "avgGoals": 2.66
+          "avgGoals": 2.69
         }
       }
     },
@@ -3546,11 +3548,11 @@
         "referee": "Jesus Rafael Lopez Valle",
         "refereeStats": {
           "country": "Mexico",
-          "matches": 38,
-          "avgYellow": 4.95,
-          "avgRed": 0.45,
+          "matches": 39,
+          "avgYellow": 4.9,
+          "avgRed": 0.44,
           "avgFouls": 24.4,
-          "avgGoals": 2.66
+          "avgGoals": 2.69
         }
       }
     },
@@ -4300,11 +4302,11 @@
         "referee": "Luis Santander",
         "refereeStats": {
           "country": "Mexico",
-          "matches": 40,
-          "avgYellow": 4.45,
-          "avgRed": 0.45,
-          "avgFouls": 26.6,
-          "avgGoals": 3.12
+          "matches": 42,
+          "avgYellow": 4.5,
+          "avgRed": 0.48,
+          "avgFouls": 26.5,
+          "avgGoals": 3.07
         }
       }
     },
@@ -5052,11 +5054,11 @@
         "referee": "Fernando Hernandez",
         "refereeStats": {
           "country": "Mexico",
-          "matches": 49,
-          "avgYellow": 4.43,
-          "avgRed": 0.69,
+          "matches": 50,
+          "avgYellow": 4.48,
+          "avgRed": 0.72,
           "avgFouls": 26.4,
-          "avgGoals": 2.61
+          "avgGoals": 2.58
         }
       }
     },
@@ -5806,11 +5808,11 @@
         "referee": "Guillermo Pacheco Larios",
         "refereeStats": {
           "country": "Mexico",
-          "matches": 34,
-          "avgYellow": 3.94,
-          "avgRed": 0.44,
+          "matches": 35,
+          "avgYellow": 3.89,
+          "avgRed": 0.43,
           "avgFouls": 21.9,
-          "avgGoals": 2.68
+          "avgGoals": 2.74
         }
       }
     },
@@ -8069,11 +8071,11 @@
         "referee": "Guillermo Pacheco Larios",
         "refereeStats": {
           "country": "Mexico",
-          "matches": 34,
-          "avgYellow": 3.94,
-          "avgRed": 0.44,
+          "matches": 35,
+          "avgYellow": 3.89,
+          "avgRed": 0.43,
           "avgFouls": 21.9,
-          "avgGoals": 2.68
+          "avgGoals": 2.74
         }
       }
     },
@@ -9575,11 +9577,11 @@
         "referee": "Fernando Hernandez",
         "refereeStats": {
           "country": "Mexico",
-          "matches": 49,
-          "avgYellow": 4.43,
-          "avgRed": 0.69,
+          "matches": 50,
+          "avgYellow": 4.48,
+          "avgRed": 0.72,
           "avgFouls": 26.4,
-          "avgGoals": 2.61
+          "avgGoals": 2.58
         }
       }
     },
@@ -10327,11 +10329,11 @@
         "referee": "César Ramos Palazuelos",
         "refereeStats": {
           "country": "Mexico",
-          "matches": 61,
-          "avgYellow": 4.36,
-          "avgRed": 0.48,
+          "matches": 62,
+          "avgYellow": 4.39,
+          "avgRed": 0.47,
           "avgFouls": 24.4,
-          "avgGoals": 3.15
+          "avgGoals": 3.18
         }
       }
     },
@@ -11075,7 +11077,18 @@
           "away": 8
         }
       },
-      "picksAt": "2026-11-24T21:08:59.597Z"
+      "picksAt": "2026-11-24T21:08:59.597Z",
+      "matchContext": {
+        "referee": "Jesus Rafael Lopez Valle",
+        "refereeStats": {
+          "country": "Mexico",
+          "matches": 39,
+          "avgYellow": 4.9,
+          "avgRed": 0.44,
+          "avgFouls": 24.4,
+          "avgGoals": 2.69
+        }
+      }
     },
     "mx-2026-lg-america-monterrey-401931996": {
       "game": "mx-2026-lg-america-monterrey-401931996",
@@ -11817,7 +11830,18 @@
           "away": 7
         }
       },
-      "picksAt": "2026-11-24T21:08:59.597Z"
+      "picksAt": "2026-11-24T21:08:59.597Z",
+      "matchContext": {
+        "referee": "Luis Santander",
+        "refereeStats": {
+          "country": "Mexico",
+          "matches": 42,
+          "avgYellow": 4.5,
+          "avgRed": 0.48,
+          "avgFouls": 26.5,
+          "avgGoals": 3.07
+        }
+      }
     },
     "mx-2026-lg-chivas-pachuca-401931983": {
       "game": "mx-2026-lg-chivas-pachuca-401931983",

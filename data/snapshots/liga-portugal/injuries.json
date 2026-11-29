@@ -1,46 +1,10 @@
 {
   "schemaVersion": 1,
   "league": "liga-portugal",
-  "observedAt": "2026-11-28T18:41:58.164Z",
+  "observedAt": "2026-11-29T19:01:33.588Z",
   "source": "pitchlab-availability",
   "coverageStatus": "ok",
   "entries": [
-    {
-      "teamId": "liga-portugal.santa-clara",
-      "player": "Emanuel Fernandes",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "yellow_card_accumulation_suspension",
-      "injuryType": "yellow_card_accumulation_suspension",
-      "reportedAt": "2026-11-28T18:41:58.164Z"
-    },
-    {
-      "teamId": "liga-portugal.santa-clara",
-      "player": "Lucas França",
-      "position": "Portero",
-      "status": "Baja",
-      "detail": "Unknown",
-      "injuryType": "Unknown",
-      "reportedAt": "2026-11-28T18:41:58.164Z"
-    },
-    {
-      "teamId": "liga-portugal.santa-clara",
-      "player": "Pedro Ferreira",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Unknown",
-      "injuryType": "Unknown",
-      "reportedAt": "2026-11-28T18:41:58.164Z"
-    },
-    {
-      "teamId": "liga-portugal.santa-clara",
-      "player": "Pedro Pacheco",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "red_card_suspension",
-      "injuryType": "red_card_suspension",
-      "reportedAt": "2026-11-28T18:41:58.164Z"
-    },
     {
       "teamId": "liga-portugal.gil-vicente",
       "player": "José Silva",
@@ -48,7 +12,7 @@
       "status": "Baja",
       "detail": "Unknown",
       "injuryType": "Unknown",
-      "reportedAt": "2026-11-28T18:41:58.164Z"
+      "reportedAt": "2026-11-29T19:01:33.588Z"
     },
     {
       "teamId": "liga-portugal.gil-vicente",
@@ -57,7 +21,7 @@
       "status": "Baja",
       "detail": "Unknown",
       "injuryType": "Unknown",
-      "reportedAt": "2026-11-28T18:41:58.164Z"
+      "reportedAt": "2026-11-29T19:01:33.588Z"
     },
     {
       "teamId": "liga-portugal.vitoria",
@@ -66,16 +30,25 @@
       "status": "Baja",
       "detail": "Cruciate Ligament Injury",
       "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-11-28T18:41:58.164Z"
+      "reportedAt": "2026-11-29T19:01:33.588Z"
     },
     {
-      "teamId": "liga-portugal.vitoria",
-      "player": "Toni Borevković",
-      "position": "Defensa",
+      "teamId": "liga-portugal.benfica",
+      "player": "Leandro Barreiro",
+      "position": "Mediocampista",
       "status": "Baja",
-      "detail": "yellow_card_accumulation_suspension",
-      "injuryType": "yellow_card_accumulation_suspension",
-      "reportedAt": "2026-11-28T18:41:58.164Z"
+      "detail": "Cruciate Ligament Injury",
+      "injuryType": "Cruciate Ligament Injury",
+      "reportedAt": "2026-11-29T19:01:33.588Z"
+    },
+    {
+      "teamId": "liga-portugal.alverca",
+      "player": "Noah Raveyre",
+      "position": "Portero",
+      "status": "Baja",
+      "detail": "Unknown",
+      "injuryType": "Unknown",
+      "reportedAt": "2026-11-29T19:01:33.588Z"
     }
   ]
 }

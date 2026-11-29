@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "serie-b",
   "season": "2026/27",
-  "updatedAt": "2026-11-28T18:41:58.164Z",
+  "updatedAt": "2026-11-29T19:01:33.588Z",
   "matches": [
     {
       "id": "serie-b-2026-08-21-l-r-vicenza-catanzaro-j05jn1",
@@ -1476,6 +1476,50 @@
       "awayTeam": "serie-b.cesena",
       "homeScore": 1,
       "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "serie-b-2026-11-28-palermo-benevento-64ljkm",
+      "date": "2026-11-28",
+      "startTime": "2026-11-28T18:30:00.000Z",
+      "round": "Regular season · Matchday 14",
+      "homeTeam": "serie-b.palermo",
+      "awayTeam": "serie-b.benevento",
+      "homeScore": 3,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "serie-b-2026-11-29-sudtirol-mantova-pukzgw",
+      "date": "2026-11-29",
+      "startTime": "2026-11-29T14:00:00.000Z",
+      "round": "Regular season · Matchday 14",
+      "homeTeam": "serie-b.sudtirol",
+      "awayTeam": "serie-b.mantova",
+      "homeScore": 0,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "serie-b-2026-11-29-modena-padova-3vtcj5",
+      "date": "2026-11-29",
+      "startTime": "2026-11-29T14:00:00.000Z",
+      "round": "Regular season · Matchday 14",
+      "homeTeam": "serie-b.modena",
+      "awayTeam": "serie-b.padova",
+      "homeScore": 3,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "serie-b-2026-11-29-sampdoria-cremonese-n90ta6",
+      "date": "2026-11-29",
+      "startTime": "2026-11-29T16:15:00.000Z",
+      "round": "Regular season · Matchday 14",
+      "homeTeam": "serie-b.sampdoria",
+      "awayTeam": "serie-b.cremonese",
+      "homeScore": 1,
+      "awayScore": 2,
       "neutralSite": false
     }
   ]

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "championship",
   "season": "2026/27",
-  "updatedAt": "2026-11-28T18:41:58.164Z",
+  "updatedAt": "2026-11-29T19:01:33.588Z",
   "matches": [
     {
       "id": "championship-2026-08-14-wolverhampton-blackburn-rove-i5q670",
@@ -2367,6 +2367,17 @@
       "awayTeam": "championship.bolton-wanderers",
       "homeScore": 2,
       "awayScore": 4,
+      "neutralSite": false
+    },
+    {
+      "id": "championship-2026-11-29-swansea-city-cardiff-city-f77fq6",
+      "date": "2026-11-29",
+      "startTime": "2026-11-29T12:00:00.000Z",
+      "round": "Regular season · Matchday 18",
+      "homeTeam": "championship.swansea-city",
+      "awayTeam": "championship.cardiff-city",
+      "homeScore": 3,
+      "awayScore": 0,
       "neutralSite": false
     }
   ]

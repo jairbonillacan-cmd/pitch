@@ -1,53 +1,18 @@
 {
   "schemaVersion": 1,
   "league": "brasileirao",
-  "observedAt": "2026-11-28T18:41:58.164Z",
+  "observedAt": "2026-11-29T19:01:33.588Z",
   "source": "pitchlab-availability",
   "coverageStatus": "ok",
   "entries": [
     {
-      "teamId": "brasileirao.vitoria",
-      "player": "Dudu",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Lesión reportada",
-      "reportedAt": "2026-11-28T18:41:58.164Z"
-    },
-    {
-      "teamId": "brasileirao.vitoria",
-      "player": "Edu",
+      "teamId": "brasileirao.vasco-gama",
+      "player": "Alan Saldivia",
       "position": "Defensa",
       "status": "Baja",
-      "detail": "Achilles Tendon Injury",
-      "injuryType": "Achilles Tendon Injury",
-      "reportedAt": "2026-11-28T18:41:58.164Z"
-    },
-    {
-      "teamId": "brasileirao.vitoria",
-      "player": "Emmanuel Martínez",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "yellow_card_accumulation_suspension",
-      "injuryType": "yellow_card_accumulation_suspension",
-      "reportedAt": "2026-11-28T18:41:58.164Z"
-    },
-    {
-      "teamId": "brasileirao.vitoria",
-      "player": "Fabiano Souza",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "Cruciate Ligament Injury",
-      "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-11-28T18:41:58.164Z"
-    },
-    {
-      "teamId": "brasileirao.vitoria",
-      "player": "Nathan Mendes",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "Cruciate Ligament Injury",
-      "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-11-28T18:41:58.164Z"
+      "detail": "Physical Discomfort",
+      "injuryType": "Physical Discomfort",
+      "reportedAt": "2026-11-29T19:01:33.588Z"
     },
     {
       "teamId": "brasileirao.vasco-gama",
@@ -56,7 +21,7 @@
       "status": "Baja",
       "detail": "Hip Injury",
       "injuryType": "Hip Injury",
-      "reportedAt": "2026-11-28T18:41:58.164Z"
+      "reportedAt": "2026-11-29T19:01:33.588Z"
     },
     {
       "teamId": "brasileirao.vasco-gama",
@@ -64,7 +29,25 @@
       "position": "Mediocampista",
       "status": "Baja",
       "detail": "Lesión reportada",
-      "reportedAt": "2026-11-28T18:41:58.164Z"
+      "reportedAt": "2026-11-29T19:01:33.588Z"
+    },
+    {
+      "teamId": "brasileirao.vasco-gama",
+      "player": "David",
+      "position": "Delantero",
+      "status": "Baja",
+      "detail": "police_investigation",
+      "injuryType": "police_investigation",
+      "reportedAt": "2026-11-29T19:01:33.588Z"
+    },
+    {
+      "teamId": "brasileirao.vasco-gama",
+      "player": "Facundo Colidio",
+      "position": "Delantero",
+      "status": "Baja",
+      "detail": "Physical Discomfort",
+      "injuryType": "Physical Discomfort",
+      "reportedAt": "2026-11-29T19:01:33.588Z"
     },
     {
       "teamId": "brasileirao.vasco-gama",
@@ -73,7 +56,7 @@
       "status": "Baja",
       "detail": "personal_reason",
       "injuryType": "personal_reason",
-      "reportedAt": "2026-11-28T18:41:58.164Z"
+      "reportedAt": "2026-11-29T19:01:33.588Z"
     },
     {
       "teamId": "brasileirao.vasco-gama",
@@ -82,7 +65,7 @@
       "status": "Baja",
       "detail": "Cruciate Ligament Injury",
       "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-11-28T18:41:58.164Z"
+      "reportedAt": "2026-11-29T19:01:33.588Z"
     },
     {
       "teamId": "brasileirao.vasco-gama",
@@ -91,7 +74,7 @@
       "status": "Baja",
       "detail": "Thigh Injury",
       "injuryType": "Thigh Injury",
-      "reportedAt": "2026-11-28T18:41:58.164Z"
+      "reportedAt": "2026-11-29T19:01:33.588Z"
     },
     {
       "teamId": "brasileirao.vasco-gama",
@@ -100,7 +83,7 @@
       "status": "Baja",
       "detail": "yellow_card_accumulation_suspension",
       "injuryType": "yellow_card_accumulation_suspension",
-      "reportedAt": "2026-11-28T18:41:58.164Z"
+      "reportedAt": "2026-11-29T19:01:33.588Z"
     },
     {
       "teamId": "brasileirao.internacional",
@@ -109,7 +92,7 @@
       "status": "Baja",
       "detail": "yellow_card_accumulation_suspension",
       "injuryType": "yellow_card_accumulation_suspension",
-      "reportedAt": "2026-11-28T18:41:58.164Z"
+      "reportedAt": "2026-11-29T19:01:33.588Z"
     },
     {
       "teamId": "brasileirao.internacional",
@@ -118,7 +101,7 @@
       "status": "Baja",
       "detail": "Sprained Knee Injury",
       "injuryType": "Sprained Knee Injury",
-      "reportedAt": "2026-11-28T18:41:58.164Z"
+      "reportedAt": "2026-11-29T19:01:33.588Z"
     },
     {
       "teamId": "brasileirao.internacional",
@@ -127,7 +110,7 @@
       "status": "Baja",
       "detail": "Thigh Injury",
       "injuryType": "Thigh Injury",
-      "reportedAt": "2026-11-28T18:41:58.164Z"
+      "reportedAt": "2026-11-29T19:01:33.588Z"
     },
     {
       "teamId": "brasileirao.internacional",
@@ -136,7 +119,7 @@
       "status": "Baja",
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
-      "reportedAt": "2026-11-28T18:41:58.164Z"
+      "reportedAt": "2026-11-29T19:01:33.588Z"
     },
     {
       "teamId": "brasileirao.internacional",
@@ -145,7 +128,7 @@
       "status": "Baja",
       "detail": "Ankle Injury",
       "injuryType": "Ankle Injury",
-      "reportedAt": "2026-11-28T18:41:58.164Z"
+      "reportedAt": "2026-11-29T19:01:33.588Z"
     },
     {
       "teamId": "brasileirao.sao-paulo",
@@ -154,7 +137,7 @@
       "status": "Baja",
       "detail": "Knee Injury",
       "injuryType": "Knee Injury",
-      "reportedAt": "2026-11-28T18:41:58.164Z"
+      "reportedAt": "2026-11-29T19:01:33.588Z"
     },
     {
       "teamId": "brasileirao.sao-paulo",
@@ -163,7 +146,7 @@
       "status": "Baja",
       "detail": "coach_decision",
       "injuryType": "coach_decision",
-      "reportedAt": "2026-11-28T18:41:58.164Z"
+      "reportedAt": "2026-11-29T19:01:33.588Z"
     },
     {
       "teamId": "brasileirao.sao-paulo",
@@ -172,7 +155,7 @@
       "status": "Baja",
       "detail": "Cruciate Ligament Injury",
       "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-11-28T18:41:58.164Z"
+      "reportedAt": "2026-11-29T19:01:33.588Z"
     },
     {
       "teamId": "brasileirao.sao-paulo",
@@ -181,7 +164,7 @@
       "status": "Baja",
       "detail": "coach_decision",
       "injuryType": "coach_decision",
-      "reportedAt": "2026-11-28T18:41:58.164Z"
+      "reportedAt": "2026-11-29T19:01:33.588Z"
     },
     {
       "teamId": "brasileirao.fluminense",
@@ -190,7 +173,7 @@
       "status": "Baja",
       "detail": "Hip Injury",
       "injuryType": "Hip Injury",
-      "reportedAt": "2026-11-28T18:41:58.164Z"
+      "reportedAt": "2026-11-29T19:01:33.588Z"
     },
     {
       "teamId": "brasileirao.fluminense",
@@ -199,7 +182,7 @@
       "status": "Baja",
       "detail": "Cruciate Ligament Injury",
       "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-11-28T18:41:58.164Z"
+      "reportedAt": "2026-11-29T19:01:33.588Z"
     },
     {
       "teamId": "brasileirao.fluminense",
@@ -208,7 +191,7 @@
       "status": "Baja",
       "detail": "yellow_card_accumulation_suspension",
       "injuryType": "yellow_card_accumulation_suspension",
-      "reportedAt": "2026-11-28T18:41:58.164Z"
+      "reportedAt": "2026-11-29T19:01:33.588Z"
     },
     {
       "teamId": "brasileirao.fluminense",
@@ -217,7 +200,7 @@
       "status": "Baja",
       "detail": "yellow_card_accumulation_suspension",
       "injuryType": "yellow_card_accumulation_suspension",
-      "reportedAt": "2026-11-28T18:41:58.164Z"
+      "reportedAt": "2026-11-29T19:01:33.588Z"
     },
     {
       "teamId": "brasileirao.fluminense",
@@ -226,7 +209,7 @@
       "status": "Baja",
       "detail": "yellow_card_accumulation_suspension",
       "injuryType": "yellow_card_accumulation_suspension",
-      "reportedAt": "2026-11-28T18:41:58.164Z"
+      "reportedAt": "2026-11-29T19:01:33.588Z"
     },
     {
       "teamId": "brasileirao.fluminense",
@@ -235,41 +218,16 @@
       "status": "Baja",
       "detail": "red_card_suspension",
       "injuryType": "red_card_suspension",
-      "reportedAt": "2026-11-28T18:41:58.164Z"
+      "reportedAt": "2026-11-29T19:01:33.588Z"
     },
     {
       "teamId": "brasileirao.palmeiras",
       "player": "Jefté",
       "position": "Defensa",
       "status": "Baja",
-      "detail": "Lesión reportada",
-      "reportedAt": "2026-11-28T18:41:58.164Z"
-    },
-    {
-      "teamId": "brasileirao.palmeiras",
-      "player": "Joaquín Piquerez",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "Thigh Injury",
-      "injuryType": "Thigh Injury",
-      "reportedAt": "2026-11-28T18:41:58.164Z"
-    },
-    {
-      "teamId": "brasileirao.palmeiras",
-      "player": "Murilo",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "Thigh Injury",
-      "injuryType": "Thigh Injury",
-      "reportedAt": "2026-11-28T18:41:58.164Z"
-    },
-    {
-      "teamId": "brasileirao.palmeiras",
-      "player": "Paulinho",
-      "position": "Delantero",
-      "status": "Baja",
-      "detail": "Lesión reportada",
-      "reportedAt": "2026-11-28T18:41:58.164Z"
+      "detail": "Meniscus Injury",
+      "injuryType": "Meniscus Injury",
+      "reportedAt": "2026-11-29T19:01:33.588Z"
     },
     {
       "teamId": "brasileirao.flamengo",
@@ -278,16 +236,70 @@
       "status": "Baja",
       "detail": "yellow_card_accumulation_suspension",
       "injuryType": "yellow_card_accumulation_suspension",
-      "reportedAt": "2026-11-28T18:41:58.164Z"
+      "reportedAt": "2026-11-29T19:01:33.588Z"
+    },
+    {
+      "teamId": "brasileirao.flamengo",
+      "player": "Bruno Henrique",
+      "position": "Delantero",
+      "status": "Baja",
+      "detail": "Illness",
+      "injuryType": "Illness",
+      "reportedAt": "2026-11-29T19:01:33.588Z"
     },
     {
       "teamId": "brasileirao.flamengo",
       "player": "Gonzalo Plata",
       "position": "Mediocampista",
-      "status": "Duda",
+      "status": "Baja",
       "detail": "Elbow Injury",
       "injuryType": "Elbow Injury",
-      "reportedAt": "2026-11-28T18:41:58.164Z"
+      "reportedAt": "2026-11-29T19:01:33.588Z"
+    },
+    {
+      "teamId": "brasileirao.flamengo",
+      "player": "Léo Pereira",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Muscle Injury",
+      "injuryType": "Muscle Injury",
+      "reportedAt": "2026-11-29T19:01:33.588Z"
+    },
+    {
+      "teamId": "brasileirao.bahia",
+      "player": "Léo Vieira",
+      "position": "Portero",
+      "status": "Baja",
+      "detail": "Knee Surgery",
+      "injuryType": "Knee Surgery",
+      "reportedAt": "2026-11-29T19:01:33.588Z"
+    },
+    {
+      "teamId": "brasileirao.bahia",
+      "player": "Nicolás Acevedo",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "yellow_or_red_card_suspension",
+      "injuryType": "yellow_or_red_card_suspension",
+      "reportedAt": "2026-11-29T19:01:33.588Z"
+    },
+    {
+      "teamId": "brasileirao.coritiba",
+      "player": "Lucas Ronier",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Cruciate Ligament Injury",
+      "injuryType": "Cruciate Ligament Injury",
+      "reportedAt": "2026-11-29T19:01:33.588Z"
+    },
+    {
+      "teamId": "brasileirao.coritiba",
+      "player": "Rodrigo Moledo",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Hamstring Injury",
+      "injuryType": "Hamstring Injury",
+      "reportedAt": "2026-11-29T19:01:33.588Z"
     }
   ]
 }

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "pro-league-belgica",
   "season": "2026/27",
-  "updatedAt": "2026-11-28T18:41:58.164Z",
+  "updatedAt": "2026-11-29T19:01:33.588Z",
   "matches": [
     {
       "id": "pro-league-belgica-2026-08-07-brugge-kv-kv-kortrijk-n6m4ea",
@@ -1212,6 +1212,61 @@
       "awayTeam": "pro-league-belgica.raal-la-louviere",
       "homeScore": 0,
       "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "pro-league-belgica-2026-11-28-cercle-brugge-kv-mechelen-03ejba",
+      "date": "2026-11-28",
+      "startTime": "2026-11-28T17:15:00.000Z",
+      "round": "Regular season · Matchday 13",
+      "homeTeam": "pro-league-belgica.cercle-brugge",
+      "awayTeam": "pro-league-belgica.kv-mechelen",
+      "homeScore": 3,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "pro-league-belgica-2026-11-28-sporting-charl-beveren-5av4zj",
+      "date": "2026-11-28",
+      "startTime": "2026-11-28T19:45:00.000Z",
+      "round": "Regular season · Matchday 13",
+      "homeTeam": "pro-league-belgica.sporting-charleroi",
+      "awayTeam": "pro-league-belgica.beveren",
+      "homeScore": 0,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "pro-league-belgica-2026-11-28-lommel-zulte-waregem-8hqi4z",
+      "date": "2026-11-28",
+      "startTime": "2026-11-28T19:45:00.000Z",
+      "round": "Regular season · Matchday 13",
+      "homeTeam": "pro-league-belgica.lommel",
+      "awayTeam": "pro-league-belgica.zulte-waregem",
+      "homeScore": 0,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "pro-league-belgica-2026-11-29-sint-truidense-krc-genk-wdfril",
+      "date": "2026-11-29",
+      "startTime": "2026-11-29T12:30:00.000Z",
+      "round": "Regular season · Matchday 13",
+      "homeTeam": "pro-league-belgica.sint-truidense-vv",
+      "awayTeam": "pro-league-belgica.krc-genk",
+      "homeScore": 3,
+      "awayScore": 3,
+      "neutralSite": false
+    },
+    {
+      "id": "pro-league-belgica-2026-11-29-royal-antwerp-rsc-anderlecht-1zf18n",
+      "date": "2026-11-29",
+      "startTime": "2026-11-29T15:00:00.000Z",
+      "round": "Regular season · Matchday 13",
+      "homeTeam": "pro-league-belgica.royal-antwerp",
+      "awayTeam": "pro-league-belgica.rsc-anderlecht",
+      "homeScore": 0,
+      "awayScore": 1,
       "neutralSite": false
     }
   ]

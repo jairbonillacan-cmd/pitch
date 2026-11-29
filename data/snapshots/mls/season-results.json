@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "mls",
   "season": "2026",
-  "updatedAt": "2026-11-28T18:41:58.164Z",
+  "updatedAt": "2026-11-29T19:01:33.588Z",
   "matches": [
     {
       "id": "mls-2026-07-16-montreal-toronto-uyevum",
@@ -3330,7 +3330,7 @@
       "id": "mls-2026-11-28-columbus-crew-inter-miami-8iiytl",
       "date": "2026-11-28",
       "startTime": "2026-11-28T01:00:00.000Z",
-      "round": "Round 1",
+      "round": "League phase",
       "homeTeam": "mls.columbus-crew",
       "awayTeam": "mls.inter-miami",
       "homeScore": 1,
@@ -3340,12 +3340,78 @@
     {
       "id": "mls-2026-11-28-real-salt-lake-vancouver-whit-uaet10",
       "date": "2026-11-28",
-      "startTime": "2026-11-28T03:00:00.000Z",
-      "round": "Round 1",
+      "startTime": "2026-11-28T03:15:00.000Z",
+      "round": "League phase",
       "homeTeam": "mls.real-salt-lake",
       "awayTeam": "mls.vancouver-whitecaps",
       "homeScore": 0,
       "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "mls-2026-11-28-charlotte-chicago-fire-4bqhcz",
+      "date": "2026-11-28",
+      "startTime": "2026-11-28T17:30:00.000Z",
+      "round": "League phase",
+      "homeTeam": "mls.charlotte",
+      "awayTeam": "mls.chicago-fire",
+      "homeScore": 2,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "mls-2026-11-28-houston-dynamo-san-jose-earth-md4g9k",
+      "date": "2026-11-28",
+      "startTime": "2026-11-28T19:30:00.000Z",
+      "round": "League phase",
+      "homeTeam": "mls.houston-dynamo",
+      "awayTeam": "mls.san-jose-earthquakes",
+      "homeScore": 3,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "mls-2026-11-28-philadelphia-u-new-england-re-58xq63",
+      "date": "2026-11-28",
+      "startTime": "2026-11-28T21:30:00.000Z",
+      "round": "League phase",
+      "homeTeam": "mls.philadelphia-union",
+      "awayTeam": "mls.new-england-revolution",
+      "homeScore": 1,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "mls-2026-11-28-cincinnati-nashville-6nrhpt",
+      "date": "2026-11-28",
+      "startTime": "2026-11-28T23:30:00.000Z",
+      "round": "Round 1",
+      "homeTeam": "mls.cincinnati",
+      "awayTeam": "mls.nashville",
+      "homeScore": 1,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "mls-2026-11-29-los-angeles-st-louis-city-mwpyut",
+      "date": "2026-11-29",
+      "startTime": "2026-11-29T01:30:00.000Z",
+      "round": "League phase",
+      "homeTeam": "mls.los-angeles",
+      "awayTeam": "mls.st-louis-city",
+      "homeScore": 4,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "mls-2026-11-29-portland-timbe-dallas-axqpj1",
+      "date": "2026-11-29",
+      "startTime": "2026-11-29T03:45:00.000Z",
+      "round": "Round 1",
+      "homeTeam": "mls.portland-timbers",
+      "awayTeam": "mls.dallas",
+      "homeScore": 2,
+      "awayScore": 2,
       "neutralSite": false
     }
   ]

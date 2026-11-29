@@ -1,127 +1,10 @@
 {
   "schemaVersion": 1,
   "league": "bundesliga-2",
-  "observedAt": "2026-11-28T18:41:58.164Z",
+  "observedAt": "2026-11-29T19:01:33.588Z",
   "source": "pitchlab-availability",
   "coverageStatus": "ok",
   "entries": [
-    {
-      "teamId": "bundesliga-2.magdeburg",
-      "player": "Lubambo Musonda",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "Achilles Tendon Injury",
-      "injuryType": "Achilles Tendon Injury",
-      "reportedAt": "2026-11-28T18:41:58.164Z"
-    },
-    {
-      "teamId": "bundesliga-2.st-pauli",
-      "player": "Rony Jansson",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "Physical Discomfort",
-      "injuryType": "Physical Discomfort",
-      "reportedAt": "2026-11-28T18:41:58.164Z"
-    },
-    {
-      "teamId": "bundesliga-2.heidenheim",
-      "player": "Jonas Föhrenbach",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "Shin Injury",
-      "injuryType": "Shin Injury",
-      "reportedAt": "2026-11-28T18:41:58.164Z"
-    },
-    {
-      "teamId": "bundesliga-2.heidenheim",
-      "player": "Luca Kerber",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Muscle Injury",
-      "injuryType": "Muscle Injury",
-      "reportedAt": "2026-11-28T18:41:58.164Z"
-    },
-    {
-      "teamId": "bundesliga-2.heidenheim",
-      "player": "Thomas Dähne",
-      "position": "Portero",
-      "status": "Baja",
-      "detail": "Abdominal Injury",
-      "injuryType": "Abdominal Injury",
-      "reportedAt": "2026-11-28T18:41:58.164Z"
-    },
-    {
-      "teamId": "bundesliga-2.hannover",
-      "player": "Benedikt Pichler",
-      "position": "Delantero",
-      "status": "Baja",
-      "detail": "Unknown",
-      "injuryType": "Unknown",
-      "reportedAt": "2026-11-28T18:41:58.164Z"
-    },
-    {
-      "teamId": "bundesliga-2.hannover",
-      "player": "Karl Steinmann",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "Unknown",
-      "injuryType": "Unknown",
-      "reportedAt": "2026-11-28T18:41:58.164Z"
-    },
-    {
-      "teamId": "bundesliga-2.darmstadt",
-      "player": "Fabian Nürnberger",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "Unknown",
-      "injuryType": "Unknown",
-      "reportedAt": "2026-11-28T18:41:58.164Z"
-    },
-    {
-      "teamId": "bundesliga-2.darmstadt",
-      "player": "Luca Marseiler",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Cruciate Ligament Injury",
-      "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-11-28T18:41:58.164Z"
-    },
-    {
-      "teamId": "bundesliga-2.darmstadt",
-      "player": "Nicolas Verkooijen",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Unknown",
-      "injuryType": "Unknown",
-      "reportedAt": "2026-11-28T18:41:58.164Z"
-    },
-    {
-      "teamId": "bundesliga-2.darmstadt",
-      "player": "Patric Pfeiffer",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "Unknown",
-      "injuryType": "Unknown",
-      "reportedAt": "2026-11-28T18:41:58.164Z"
-    },
-    {
-      "teamId": "bundesliga-2.arminia-bielefeld",
-      "player": "David Min",
-      "position": "Delantero",
-      "status": "Baja",
-      "detail": "Thigh Injury",
-      "injuryType": "Thigh Injury",
-      "reportedAt": "2026-11-28T18:41:58.164Z"
-    },
-    {
-      "teamId": "bundesliga-2.arminia-bielefeld",
-      "player": "Joel Felix",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "Unknown",
-      "injuryType": "Unknown",
-      "reportedAt": "2026-11-28T18:41:58.164Z"
-    },
     {
       "teamId": "bundesliga-2.wolfsburg",
       "player": "Mattias Svanberg",
@@ -129,7 +12,7 @@
       "status": "Baja",
       "detail": "Unknown",
       "injuryType": "Unknown",
-      "reportedAt": "2026-11-28T18:41:58.164Z"
+      "reportedAt": "2026-11-29T19:01:33.588Z"
     },
     {
       "teamId": "bundesliga-2.wolfsburg",
@@ -138,7 +21,106 @@
       "status": "Baja",
       "detail": "Unknown",
       "injuryType": "Unknown",
-      "reportedAt": "2026-11-28T18:41:58.164Z"
+      "reportedAt": "2026-11-29T19:01:33.588Z"
+    },
+    {
+      "teamId": "bundesliga-2.hannover",
+      "player": "Benedikt Pichler",
+      "position": "Delantero",
+      "status": "Baja",
+      "detail": "Unknown",
+      "injuryType": "Unknown",
+      "reportedAt": "2026-11-29T19:01:33.588Z"
+    },
+    {
+      "teamId": "bundesliga-2.hannover",
+      "player": "Karl Steinmann",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Unknown",
+      "injuryType": "Unknown",
+      "reportedAt": "2026-11-29T19:01:33.588Z"
+    },
+    {
+      "teamId": "bundesliga-2.greuther-furth",
+      "player": "Maxim Dal",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Shoulder Injury",
+      "injuryType": "Shoulder Injury",
+      "reportedAt": "2026-11-29T19:01:33.588Z"
+    },
+    {
+      "teamId": "bundesliga-2.nurnberg",
+      "player": "Finn Ole Becker",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Unknown",
+      "injuryType": "Unknown",
+      "reportedAt": "2026-11-29T19:01:33.588Z"
+    },
+    {
+      "teamId": "bundesliga-2.nurnberg",
+      "player": "Kristian Mandić",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Unknown",
+      "injuryType": "Unknown",
+      "reportedAt": "2026-11-29T19:01:33.588Z"
+    },
+    {
+      "teamId": "bundesliga-2.nurnberg",
+      "player": "Mohamed Ali Zoma",
+      "position": "Delantero",
+      "status": "Baja",
+      "detail": "Dislocated Shoulder",
+      "injuryType": "Dislocated Shoulder",
+      "reportedAt": "2026-11-29T19:01:33.588Z"
+    },
+    {
+      "teamId": "bundesliga-2.eintracht-braunschweig",
+      "player": "Frederik Jäkel",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Cruciate Ligament Injury",
+      "injuryType": "Cruciate Ligament Injury",
+      "reportedAt": "2026-11-29T19:01:33.588Z"
+    },
+    {
+      "teamId": "bundesliga-2.eintracht-braunschweig",
+      "player": "Samuele Di Benedetto",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Ligament Injury",
+      "injuryType": "Ligament Injury",
+      "reportedAt": "2026-11-29T19:01:33.588Z"
+    },
+    {
+      "teamId": "bundesliga-2.st-pauli",
+      "player": "Rony Jansson",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Physical Discomfort",
+      "injuryType": "Physical Discomfort",
+      "reportedAt": "2026-11-29T19:01:33.588Z"
+    },
+    {
+      "teamId": "bundesliga-2.bochum",
+      "player": "Charalampos Drakas",
+      "position": "Delantero",
+      "status": "Baja",
+      "detail": "Unknown",
+      "injuryType": "Unknown",
+      "reportedAt": "2026-11-29T19:01:33.588Z"
+    },
+    {
+      "teamId": "bundesliga-2.bochum",
+      "player": "Philipp Strompf",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Unknown",
+      "injuryType": "Unknown",
+      "reportedAt": "2026-11-29T19:01:33.588Z"
     }
   ]
 }

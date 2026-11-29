@@ -1,10 +1,19 @@
 {
   "schemaVersion": 1,
   "league": "mls",
-  "observedAt": "2026-11-28T18:41:58.164Z",
+  "observedAt": "2026-11-29T19:01:33.588Z",
   "source": "pitchlab-availability",
   "coverageStatus": "ok",
   "entries": [
+    {
+      "teamId": "mls.philadelphia-union",
+      "player": "Japhet Sery Larsen",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Concussion",
+      "injuryType": "Concussion",
+      "reportedAt": "2026-11-29T19:01:33.588Z"
+    },
     {
       "teamId": "mls.portland-timbers",
       "player": "Alex Bonetig",
@@ -12,7 +21,7 @@
       "status": "Baja",
       "detail": "Shoulder Injury",
       "injuryType": "Shoulder Injury",
-      "reportedAt": "2026-11-28T18:41:58.164Z"
+      "reportedAt": "2026-11-29T19:01:33.588Z"
     },
     {
       "teamId": "mls.portland-timbers",
@@ -21,7 +30,7 @@
       "status": "Baja",
       "detail": "Foot Injury",
       "injuryType": "Foot Injury",
-      "reportedAt": "2026-11-28T18:41:58.164Z"
+      "reportedAt": "2026-11-29T19:01:33.588Z"
     },
     {
       "teamId": "mls.portland-timbers",
@@ -30,7 +39,7 @@
       "status": "Baja",
       "detail": "Concussion",
       "injuryType": "Concussion",
-      "reportedAt": "2026-11-28T18:41:58.164Z"
+      "reportedAt": "2026-11-29T19:01:33.588Z"
     },
     {
       "teamId": "mls.portland-timbers",
@@ -39,88 +48,34 @@
       "status": "Baja",
       "detail": "Back Injury",
       "injuryType": "Back Injury",
-      "reportedAt": "2026-11-28T18:41:58.164Z"
+      "reportedAt": "2026-11-29T19:01:33.588Z"
     },
     {
-      "teamId": "mls.colorado-rapids",
-      "player": "Ibrahim Sadiq",
-      "position": "Delantero",
+      "teamId": "mls.inter-miami",
+      "player": "Ezequiel Abadia-Reda",
+      "position": "Defensa",
       "status": "Baja",
-      "detail": "Leg Injury",
-      "injuryType": "Leg Injury",
-      "reportedAt": "2026-11-28T18:41:58.164Z"
+      "detail": "Groin Injury",
+      "injuryType": "Groin Injury",
+      "reportedAt": "2026-11-29T19:01:33.588Z"
     },
     {
-      "teamId": "mls.colorado-rapids",
-      "player": "Reggie Cannon",
+      "teamId": "mls.cincinnati",
+      "player": "Tah Anunga",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Muscle Injury",
+      "injuryType": "Muscle Injury",
+      "reportedAt": "2026-11-29T19:01:33.588Z"
+    },
+    {
+      "teamId": "mls.cincinnati",
+      "player": "Teenage Hadebe",
       "position": "Defensa",
       "status": "Baja",
       "detail": "Leg Injury",
       "injuryType": "Leg Injury",
-      "reportedAt": "2026-11-28T18:41:58.164Z"
-    },
-    {
-      "teamId": "mls.colorado-rapids",
-      "player": "Zack Steffen",
-      "position": "Portero",
-      "status": "Baja",
-      "detail": "Shoulder Injury",
-      "injuryType": "Shoulder Injury",
-      "reportedAt": "2026-11-28T18:41:58.164Z"
-    },
-    {
-      "teamId": "mls.real-salt-lake",
-      "player": "Diego Luna",
-      "position": "Delantero",
-      "status": "Baja",
-      "detail": "Knee Injury",
-      "injuryType": "Knee Injury",
-      "reportedAt": "2026-11-28T18:41:58.164Z"
-    },
-    {
-      "teamId": "mls.real-salt-lake",
-      "player": "Emeka Eneli",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Knee Injury",
-      "injuryType": "Knee Injury",
-      "reportedAt": "2026-11-28T18:41:58.164Z"
-    },
-    {
-      "teamId": "mls.la-galaxy",
-      "player": "Isaiah Parente",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Ankle Injury",
-      "injuryType": "Ankle Injury",
-      "reportedAt": "2026-11-28T18:41:58.164Z"
-    },
-    {
-      "teamId": "mls.los-angeles",
-      "player": "Aaron Long",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "Head Injury",
-      "injuryType": "Head Injury",
-      "reportedAt": "2026-11-28T18:41:58.164Z"
-    },
-    {
-      "teamId": "mls.los-angeles",
-      "player": "Hugo Lloris",
-      "position": "Portero",
-      "status": "Baja",
-      "detail": "Back Injury",
-      "injuryType": "Back Injury",
-      "reportedAt": "2026-11-28T18:41:58.164Z"
-    },
-    {
-      "teamId": "mls.los-angeles",
-      "player": "Timothy Tillman",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Leg Injury",
-      "injuryType": "Leg Injury",
-      "reportedAt": "2026-11-28T18:41:58.164Z"
+      "reportedAt": "2026-11-29T19:01:33.588Z"
     }
   ]
 }

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "brasileirao",
   "season": "2026",
-  "updatedAt": "2026-11-28T18:41:58.164Z",
+  "updatedAt": "2026-11-29T19:01:33.588Z",
   "matches": [
     {
       "id": "brasileirao-2026-07-16-vitoria-vasco-gama-a31ng3",
@@ -2048,6 +2048,17 @@
       "awayTeam": "brasileirao.cruzeiro",
       "homeScore": 0,
       "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "brasileirao-2026-11-29-botafogo-bahia-cf3svc",
+      "date": "2026-11-29",
+      "startTime": "2026-11-29T00:00:00.000Z",
+      "round": "Regular season · Matchday 37",
+      "homeTeam": "brasileirao.botafogo",
+      "awayTeam": "brasileirao.bahia",
+      "homeScore": 1,
+      "awayScore": 2,
       "neutralSite": false
     }
   ]

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "laliga",
   "season": "laliga-2026-27",
-  "updatedAt": "2026-11-28T18:47:39.884Z",
+  "updatedAt": "2026-11-29T19:07:32.115Z",
   "matches": [
     {
       "id": "la-liga:2026-27:alaves:getafe",
@@ -159,10 +159,10 @@
       "neutralSite": false
     },
     {
-      "id": "laliga-espn-401882917",
+      "id": "la-liga:2026-27:valencia:real-betis",
       "date": "2026-08-25",
-      "startTime": "2026-08-25T19:00Z",
-      "round": null,
+      "startTime": "2026-08-25T12:00:00Z",
+      "round": "Jornada 1",
       "homeTeam": "laliga.valencia",
       "awayTeam": "laliga.real-betis",
       "homeScore": 0,
@@ -1575,6 +1575,28 @@
       "awayTeam": "laliga.alaves",
       "homeScore": 1,
       "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "laliga-espn-401882787",
+      "date": "2026-11-29",
+      "startTime": "2026-11-29T13:00Z",
+      "round": null,
+      "homeTeam": "laliga.valencia",
+      "awayTeam": "laliga.osasuna",
+      "homeScore": 1,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "laliga-espn-401882794",
+      "date": "2026-11-29",
+      "startTime": "2026-11-29T15:15Z",
+      "round": null,
+      "homeTeam": "laliga.alaves",
+      "awayTeam": "laliga.barcelona",
+      "homeScore": 1,
+      "awayScore": 5,
       "neutralSite": false
     }
   ]

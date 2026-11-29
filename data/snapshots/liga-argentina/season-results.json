@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "liga-argentina",
   "season": "2026",
-  "updatedAt": "2026-11-28T18:41:58.164Z",
+  "updatedAt": "2026-11-29T19:01:33.588Z",
   "matches": [
     {
       "id": "liga-argentina-2026-07-23-sarmiento-argentinos-jun-q7ein3",
@@ -2730,6 +2730,28 @@
       "awayTeam": "liga-argentina.independiente-rivadavia",
       "homeScore": 2,
       "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "liga-argentina-2026-11-28-velez-sarsfiel-independiente-wvspxy",
+      "date": "2026-11-28",
+      "startTime": "2026-11-28T23:00:00.000Z",
+      "round": "Quarterfinals",
+      "homeTeam": "liga-argentina.velez-sarsfield",
+      "awayTeam": "liga-argentina.independiente",
+      "homeScore": 0,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "liga-argentina-2026-11-29-instituto-cord-river-plate-jl0r2y",
+      "date": "2026-11-29",
+      "startTime": "2026-11-29T01:00:00.000Z",
+      "round": "Quarterfinals",
+      "homeTeam": "liga-argentina.instituto-cordoba",
+      "awayTeam": "liga-argentina.river-plate",
+      "homeScore": 0,
+      "awayScore": 1,
       "neutralSite": false
     }
   ]

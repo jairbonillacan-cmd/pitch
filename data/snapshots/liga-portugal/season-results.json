@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "liga-portugal",
   "season": "2026/27",
-  "updatedAt": "2026-11-28T18:41:58.164Z",
+  "updatedAt": "2026-11-29T19:01:33.588Z",
   "matches": [
     {
       "id": "liga-portugal-2026-08-07-estoril-praia-famalicao-wyu5am",
@@ -1113,6 +1113,28 @@
       "awayTeam": "liga-portugal.rio-ave",
       "homeScore": 0,
       "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "liga-portugal-2026-11-28-academico-vise-alverca-kck4ep",
+      "date": "2026-11-28",
+      "startTime": "2026-11-28T18:00:00.000Z",
+      "round": "Regular season · Matchday 12",
+      "homeTeam": "liga-portugal.academico-viseu",
+      "awayTeam": "liga-portugal.alverca",
+      "homeScore": 1,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "liga-portugal-2026-11-28-vitoria-estrela-amador-bjcm73",
+      "date": "2026-11-28",
+      "startTime": "2026-11-28T20:30:00.000Z",
+      "round": "Regular season · Matchday 12",
+      "homeTeam": "liga-portugal.vitoria",
+      "awayTeam": "liga-portugal.estrela-amadora",
+      "homeScore": 1,
+      "awayScore": 1,
       "neutralSite": false
     }
   ]

@@ -2,19 +2,8 @@
   "schemaVersion": 1,
   "league": "ligapro-ecuador",
   "season": "2026",
-  "updatedAt": "2026-11-28T18:41:58.164Z",
+  "updatedAt": "2026-11-29T19:01:33.588Z",
   "matches": [
-    {
-      "id": "ligapro-ecuador-2026-07-01-ldu-orense-hsz276",
-      "date": "2026-07-01",
-      "startTime": "2026-07-01T22:00:00.000Z",
-      "round": "Regular season · Matchday 16",
-      "homeTeam": "ligapro-ecuador.ldu",
-      "awayTeam": "ligapro-ecuador.orense",
-      "homeScore": 3,
-      "awayScore": 0,
-      "neutralSite": false
-    },
     {
       "id": "ligapro-ecuador-2026-07-04-independiente--manta-v2e5hq",
       "date": "2026-07-04",
@@ -1872,6 +1861,28 @@
       "awayTeam": "ligapro-ecuador.independiente-valle",
       "homeScore": 1,
       "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "ligapro-ecuador-2026-11-28-macara-ldu-nuz02t",
+      "date": "2026-11-28",
+      "startTime": "2026-11-28T19:00:00.000Z",
+      "round": "Regular season · Matchday 8",
+      "homeTeam": "ligapro-ecuador.macara",
+      "awayTeam": "ligapro-ecuador.ldu",
+      "homeScore": 0,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "ligapro-ecuador-2026-11-28-barcelona-guay-aucas-6ilxsb",
+      "date": "2026-11-28",
+      "startTime": "2026-11-28T21:30:00.000Z",
+      "round": "Regular season · Matchday 8",
+      "homeTeam": "ligapro-ecuador.barcelona-guayaquil",
+      "awayTeam": "ligapro-ecuador.aucas",
+      "homeScore": 1,
+      "awayScore": 3,
       "neutralSite": false
     }
   ]

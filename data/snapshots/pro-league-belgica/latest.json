@@ -4,8 +4,8 @@
   "logoUrl": "https://sports.bzzoiro.com/img/league/14/?bg=transparent",
   "season": "pro-league-belgica-2026-27",
   "seasonLabel": "2026/27",
-  "periodLabel": "Regular season · Matchday 11",
-  "updatedAt": "2026-11-28T18:41:58.164Z",
+  "periodLabel": "Regular season · Matchday 12",
+  "updatedAt": "2026-11-29T19:01:33.588Z",
   "source": "pitchlab-football-v2",
   "provenance": "derived",
   "isDemo": false,
@@ -18,8 +18,8 @@
       "forPerGame": 2.6666666666666665,
       "againstPerGame": 0.8333333333333334,
       "gamesPlayed": 12,
-      "adjustedFor": 1.8608145380872028,
-      "adjustedAgainst": 1.0435214353596476
+      "adjustedFor": 1.8592853701553604,
+      "adjustedAgainst": 1.04034401320209
     },
     "pro-league-belgica.kv-kortrijk": {
       "teamId": "pro-league-belgica.kv-kortrijk",
@@ -29,8 +29,8 @@
       "forPerGame": 0.46153846153846156,
       "againstPerGame": 2,
       "gamesPlayed": 13,
-      "adjustedFor": 0.8133887549838344,
-      "adjustedAgainst": 1.5128333298928898
+      "adjustedFor": 0.8142523712123063,
+      "adjustedAgainst": 1.5181910054371675
     },
     "pro-league-belgica.standard-liege": {
       "teamId": "pro-league-belgica.standard-liege",
@@ -40,41 +40,41 @@
       "forPerGame": 1.6666666666666667,
       "againstPerGame": 1.4166666666666667,
       "gamesPlayed": 12,
-      "adjustedFor": 1.3373631638589742,
-      "adjustedAgainst": 1.2880351144798134
+      "adjustedFor": 1.3400043367777292,
+      "adjustedAgainst": 1.2935780505833068
     },
     "pro-league-belgica.cercle-brugge": {
       "teamId": "pro-league-belgica.cercle-brugge",
       "name": "Cercle Brugge",
       "shortName": "Cercle Brugge",
       "code": "CER",
-      "forPerGame": 1.25,
-      "againstPerGame": 1.8333333333333333,
-      "gamesPlayed": 12,
-      "adjustedFor": 1.1980922860420529,
-      "adjustedAgainst": 1.3958777520970815
+      "forPerGame": 1.3846153846153846,
+      "againstPerGame": 1.7692307692307692,
+      "gamesPlayed": 13,
+      "adjustedFor": 1.243489969097345,
+      "adjustedAgainst": 1.3929876534750076
     },
     "pro-league-belgica.sint-truidense-vv": {
       "teamId": "pro-league-belgica.sint-truidense-vv",
       "name": "Sint-Truidense VV",
       "shortName": "Sint-Truidense VV",
       "code": "SIN",
-      "forPerGame": 2,
-      "againstPerGame": 2,
-      "gamesPlayed": 12,
-      "adjustedFor": 1.5175677856257783,
-      "adjustedAgainst": 1.5198142302626776
+      "forPerGame": 2.076923076923077,
+      "againstPerGame": 2.076923076923077,
+      "gamesPlayed": 13,
+      "adjustedFor": 1.5756776979186071,
+      "adjustedAgainst": 1.5883817389549448
     },
     "pro-league-belgica.lommel": {
       "teamId": "pro-league-belgica.lommel",
       "name": "Lommel SK",
       "shortName": "Lommel SK",
       "code": "LOM",
-      "forPerGame": 1.3333333333333333,
-      "againstPerGame": 1.25,
-      "gamesPlayed": 12,
-      "adjustedFor": 1.2292908293099492,
-      "adjustedAgainst": 1.154348021089988
+      "forPerGame": 1.2307692307692308,
+      "againstPerGame": 1.2307692307692308,
+      "gamesPlayed": 13,
+      "adjustedFor": 1.1560505863085881,
+      "adjustedAgainst": 1.153056705255748
     },
     "pro-league-belgica.kvc-westerlo": {
       "teamId": "pro-league-belgica.kvc-westerlo",
@@ -84,8 +84,8 @@
       "forPerGame": 2,
       "againstPerGame": 2.5384615384615383,
       "gamesPlayed": 13,
-      "adjustedFor": 1.5155850518777392,
-      "adjustedAgainst": 1.83864328072699
+      "adjustedFor": 1.5244137411198646,
+      "adjustedAgainst": 1.8453236415559184
     },
     "pro-league-belgica.royale-union-saint-gilloise": {
       "teamId": "pro-league-belgica.royale-union-saint-gilloise",
@@ -95,8 +95,8 @@
       "forPerGame": 2.5833333333333335,
       "againstPerGame": 0.5833333333333334,
       "gamesPlayed": 12,
-      "adjustedFor": 1.7738966448465328,
-      "adjustedAgainst": 0.8827370880898755
+      "adjustedFor": 1.7826595708182387,
+      "adjustedAgainst": 0.8826547648168944
     },
     "pro-league-belgica.kaa-gent": {
       "teamId": "pro-league-belgica.kaa-gent",
@@ -106,52 +106,52 @@
       "forPerGame": 1.6666666666666667,
       "againstPerGame": 0.5833333333333334,
       "gamesPlayed": 12,
-      "adjustedFor": 1.3697726096383283,
-      "adjustedAgainst": 0.9043179236691035
+      "adjustedFor": 1.3738325435958312,
+      "adjustedAgainst": 0.9019090581222259
     },
     "pro-league-belgica.kv-mechelen": {
       "teamId": "pro-league-belgica.kv-mechelen",
       "name": "KV Mechelen",
       "shortName": "KV Mechelen",
       "code": "KVM",
-      "forPerGame": 1.1666666666666667,
-      "againstPerGame": 2.0833333333333335,
-      "gamesPlayed": 12,
-      "adjustedFor": 1.1630270181180615,
-      "adjustedAgainst": 1.5916150910284794
+      "forPerGame": 1.1538461538461537,
+      "againstPerGame": 2.1538461538461537,
+      "gamesPlayed": 13,
+      "adjustedFor": 1.1478973612312258,
+      "adjustedAgainst": 1.639971560041881
     },
     "pro-league-belgica.zulte-waregem": {
       "teamId": "pro-league-belgica.zulte-waregem",
       "name": "SV Zulte Waregem",
       "shortName": "Zulte Waregem",
       "code": "ZUL",
-      "forPerGame": 1.25,
-      "againstPerGame": 1.8333333333333333,
-      "gamesPlayed": 12,
-      "adjustedFor": 1.1850193272376264,
-      "adjustedAgainst": 1.4612454204718568
+      "forPerGame": 1.2307692307692308,
+      "againstPerGame": 1.6923076923076923,
+      "gamesPlayed": 13,
+      "adjustedFor": 1.1845572579308699,
+      "adjustedAgainst": 1.3921923730274501
     },
     "pro-league-belgica.krc-genk": {
       "teamId": "pro-league-belgica.krc-genk",
       "name": "KRC Genk",
       "shortName": "KRC Genk",
       "code": "KRC",
-      "forPerGame": 1.75,
-      "againstPerGame": 1.25,
-      "gamesPlayed": 12,
-      "adjustedFor": 1.3917368187968377,
-      "adjustedAgainst": 1.1628122079498908
+      "forPerGame": 1.8461538461538463,
+      "againstPerGame": 1.3846153846153846,
+      "gamesPlayed": 13,
+      "adjustedFor": 1.4543506624873337,
+      "adjustedAgainst": 1.2159212545200586
     },
     "pro-league-belgica.sporting-charleroi": {
       "teamId": "pro-league-belgica.sporting-charleroi",
       "name": "RC Sporting Charleroi",
       "shortName": "RC Sporting Charleroi",
       "code": "SPO",
-      "forPerGame": 2.3333333333333335,
-      "againstPerGame": 1.25,
-      "gamesPlayed": 12,
-      "adjustedFor": 1.6470694888722328,
-      "adjustedAgainst": 1.2204928797555867
+      "forPerGame": 2.1538461538461537,
+      "againstPerGame": 1.1538461538461537,
+      "gamesPlayed": 13,
+      "adjustedFor": 1.5480906071119898,
+      "adjustedAgainst": 1.1729577753518372
     },
     "pro-league-belgica.oud-heverlee-leuven": {
       "teamId": "pro-league-belgica.oud-heverlee-leuven",
@@ -161,19 +161,19 @@
       "forPerGame": 1.0769230769230769,
       "againstPerGame": 1.5384615384615385,
       "gamesPlayed": 13,
-      "adjustedFor": 1.1124500740952386,
-      "adjustedAgainst": 1.3075097457647236
+      "adjustedFor": 1.1121724840031457,
+      "adjustedAgainst": 1.3114302699900258
     },
     "pro-league-belgica.rsc-anderlecht": {
       "teamId": "pro-league-belgica.rsc-anderlecht",
       "name": "RSC Anderlecht",
       "shortName": "RSC Anderlecht",
       "code": "RSC",
-      "forPerGame": 1.25,
-      "againstPerGame": 1,
-      "gamesPlayed": 12,
-      "adjustedFor": 1.1747397956842773,
-      "adjustedAgainst": 1.0661733190373013
+      "forPerGame": 1.2307692307692308,
+      "againstPerGame": 0.9230769230769231,
+      "gamesPlayed": 13,
+      "adjustedFor": 1.1567166762812502,
+      "adjustedAgainst": 1.0015219550689949
     },
     "pro-league-belgica.raal-la-louviere": {
       "teamId": "pro-league-belgica.raal-la-louviere",
@@ -183,208 +183,33 @@
       "forPerGame": 1.1538461538461537,
       "againstPerGame": 2.076923076923077,
       "gamesPlayed": 13,
-      "adjustedFor": 1.1376835624344415,
-      "adjustedAgainst": 1.5675553166236575
+      "adjustedFor": 1.134447245034476,
+      "adjustedAgainst": 1.5648561806492909
     },
     "pro-league-belgica.royal-antwerp": {
       "teamId": "pro-league-belgica.royal-antwerp",
       "name": "Royal Antwerp FC",
       "shortName": "Royal Antwerp",
       "code": "ROY",
-      "forPerGame": 1.6666666666666667,
-      "againstPerGame": 2.1666666666666665,
-      "gamesPlayed": 12,
-      "adjustedFor": 1.3865526523160592,
-      "adjustedAgainst": 1.5904365943167582
+      "forPerGame": 1.5384615384615385,
+      "againstPerGame": 2.076923076923077,
+      "gamesPlayed": 13,
+      "adjustedFor": 1.3283337349347126,
+      "adjustedAgainst": 1.5735368344529457
     },
     "pro-league-belgica.beveren": {
       "teamId": "pro-league-belgica.beveren",
       "name": "SK Beveren",
       "shortName": "SK Beveren",
       "code": "BEV",
-      "forPerGame": 1.1666666666666667,
-      "againstPerGame": 1.9166666666666667,
-      "gamesPlayed": 12,
-      "adjustedFor": 1.1709953624767726,
-      "adjustedAgainst": 1.5155051156612782
+      "forPerGame": 1.0769230769230769,
+      "againstPerGame": 1.7692307692307692,
+      "gamesPlayed": 13,
+      "adjustedFor": 1.120857550515053,
+      "adjustedAgainst": 1.4151847595841827
     }
   },
   "games": [
-    {
-      "id": "pro-league-belgica-2026-11-07-raal-la-louvie-cercle-brugge-qrjuti",
-      "league": "pro-league-belgica",
-      "season": "pro-league-belgica-2026-27",
-      "week": 11,
-      "round": "Regular season · Matchday 11",
-      "phase": "Regular season",
-      "startTime": "2026-11-07T19:45:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "pro-league-belgica.raal-la-louviere",
-        "league": "pro-league-belgica",
-        "name": "RAAL La Louvière",
-        "shortName": "RAAL La Louvière",
-        "code": "RAA",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/238/?bg=transparent"
-      },
-      "away": {
-        "id": "pro-league-belgica.cercle-brugge",
-        "league": "pro-league-belgica",
-        "name": "Cercle Brugge",
-        "shortName": "Cercle Brugge",
-        "code": "CER",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/235/?bg=transparent"
-      },
-      "venue": "Stade Communal du Tivoli, La Louviere",
-      "referee": "Wim Smet",
-      "neutralSite": false,
-      "result": {
-        "home": 0,
-        "away": 1,
-        "observedAt": "2026-11-28T18:41:58.164Z",
-        "source": "pitchlab-feed"
-      }
-    },
-    {
-      "id": "pro-league-belgica-2026-11-08-brugge-kv-rsc-anderlecht-ix9yj1",
-      "league": "pro-league-belgica",
-      "season": "pro-league-belgica-2026-27",
-      "week": 11,
-      "round": "Regular season · Matchday 11",
-      "phase": "Regular season",
-      "startTime": "2026-11-08T12:30:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "pro-league-belgica.brugge-kv",
-        "league": "pro-league-belgica",
-        "name": "Club Brugge KV",
-        "shortName": "Brugge KV",
-        "code": "BRU",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/123/?bg=transparent"
-      },
-      "away": {
-        "id": "pro-league-belgica.rsc-anderlecht",
-        "league": "pro-league-belgica",
-        "name": "RSC Anderlecht",
-        "shortName": "RSC Anderlecht",
-        "code": "RSC",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/240/?bg=transparent"
-      },
-      "venue": "Jan Breydel Stadium, Bruges",
-      "referee": "Jasper Vergoote",
-      "neutralSite": false,
-      "result": {
-        "home": 1,
-        "away": 1,
-        "observedAt": "2026-11-28T18:41:58.164Z",
-        "source": "pitchlab-feed"
-      }
-    },
-    {
-      "id": "pro-league-belgica-2026-11-08-kaa-gent-kv-kortrijk-se54c3",
-      "league": "pro-league-belgica",
-      "season": "pro-league-belgica-2026-27",
-      "week": 11,
-      "round": "Regular season · Matchday 11",
-      "phase": "Regular season",
-      "startTime": "2026-11-08T15:00:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "pro-league-belgica.kaa-gent",
-        "league": "pro-league-belgica",
-        "name": "KAA Gent",
-        "shortName": "KAA Gent",
-        "code": "KAA",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/245/?bg=transparent"
-      },
-      "away": {
-        "id": "pro-league-belgica.kv-kortrijk",
-        "league": "pro-league-belgica",
-        "name": "KV Kortrijk",
-        "shortName": "KV Kortrijk",
-        "code": "KVK",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/2763/?bg=transparent"
-      },
-      "venue": "Planet Group Arena, Gent",
-      "referee": "Jan Boterberg",
-      "neutralSite": false,
-      "result": {
-        "home": 1,
-        "away": 0,
-        "observedAt": "2026-11-28T18:41:58.164Z",
-        "source": "pitchlab-feed"
-      }
-    },
-    {
-      "id": "pro-league-belgica-2026-11-08-royale-union-s-krc-genk-ucomxc",
-      "league": "pro-league-belgica",
-      "season": "pro-league-belgica-2026-27",
-      "week": 11,
-      "round": "Regular season · Matchday 11",
-      "phase": "Regular season",
-      "startTime": "2026-11-08T17:30:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "pro-league-belgica.royale-union-saint-gilloise",
-        "league": "pro-league-belgica",
-        "name": "Royale Union Saint-Gilloise",
-        "shortName": "Royale Union Saint-Gil",
-        "code": "ROY",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/116/?bg=transparent"
-      },
-      "away": {
-        "id": "pro-league-belgica.krc-genk",
-        "league": "pro-league-belgica",
-        "name": "KRC Genk",
-        "shortName": "KRC Genk",
-        "code": "KRC",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/146/?bg=transparent"
-      },
-      "venue": "Stade Joseph Marien, Saint-Gilles",
-      "referee": "Bram Van Driessche",
-      "neutralSite": false,
-      "result": {
-        "home": 1,
-        "away": 0,
-        "observedAt": "2026-11-28T18:41:58.164Z",
-        "source": "pitchlab-feed"
-      }
-    },
-    {
-      "id": "pro-league-belgica-2026-11-08-sint-truidense-zulte-waregem-7bdril",
-      "league": "pro-league-belgica",
-      "season": "pro-league-belgica-2026-27",
-      "week": 11,
-      "round": "Regular season · Matchday 11",
-      "phase": "Regular season",
-      "startTime": "2026-11-08T18:15:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "pro-league-belgica.sint-truidense-vv",
-        "league": "pro-league-belgica",
-        "name": "Sint-Truidense VV",
-        "shortName": "Sint-Truidense VV",
-        "code": "SIN",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/244/?bg=transparent"
-      },
-      "away": {
-        "id": "pro-league-belgica.zulte-waregem",
-        "league": "pro-league-belgica",
-        "name": "SV Zulte Waregem",
-        "shortName": "Zulte Waregem",
-        "code": "ZUL",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/236/?bg=transparent"
-      },
-      "venue": "Stayen, Sint- Truiden",
-      "referee": "Anthony Letellier",
-      "neutralSite": false,
-      "result": {
-        "home": 4,
-        "away": 1,
-        "observedAt": "2026-11-28T18:41:58.164Z",
-        "source": "pitchlab-feed"
-      }
-    },
     {
       "id": "pro-league-belgica-2026-11-20-cercle-brugge-kvc-westerlo-dqmubw",
       "league": "pro-league-belgica",
@@ -416,7 +241,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-11-28T18:41:58.164Z",
+        "observedAt": "2026-11-29T19:01:33.588Z",
         "source": "pitchlab-feed"
       }
     },
@@ -451,7 +276,7 @@
       "result": {
         "home": 2,
         "away": 2,
-        "observedAt": "2026-11-28T18:41:58.164Z",
+        "observedAt": "2026-11-29T19:01:33.588Z",
         "source": "pitchlab-feed"
       }
     },
@@ -486,7 +311,7 @@
       "result": {
         "home": 3,
         "away": 0,
-        "observedAt": "2026-11-28T18:41:58.164Z",
+        "observedAt": "2026-11-29T19:01:33.588Z",
         "source": "pitchlab-feed"
       }
     },
@@ -521,7 +346,7 @@
       "result": {
         "home": 2,
         "away": 2,
-        "observedAt": "2026-11-28T18:41:58.164Z",
+        "observedAt": "2026-11-29T19:01:33.588Z",
         "source": "pitchlab-feed"
       }
     },
@@ -556,7 +381,7 @@
       "result": {
         "home": 1,
         "away": 5,
-        "observedAt": "2026-11-28T18:41:58.164Z",
+        "observedAt": "2026-11-29T19:01:33.588Z",
         "source": "pitchlab-feed"
       }
     },
@@ -591,7 +416,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-11-28T18:41:58.164Z",
+        "observedAt": "2026-11-29T19:01:33.588Z",
         "source": "pitchlab-feed"
       }
     },
@@ -626,7 +451,7 @@
       "result": {
         "home": 0,
         "away": 1,
-        "observedAt": "2026-11-28T18:41:58.164Z",
+        "observedAt": "2026-11-29T19:01:33.588Z",
         "source": "pitchlab-feed"
       }
     },
@@ -661,7 +486,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-11-28T18:41:58.164Z",
+        "observedAt": "2026-11-29T19:01:33.588Z",
         "source": "pitchlab-feed"
       }
     },
@@ -696,7 +521,7 @@
       "result": {
         "home": 1,
         "away": 2,
-        "observedAt": "2026-11-28T18:41:58.164Z",
+        "observedAt": "2026-11-29T19:01:33.588Z",
         "source": "pitchlab-feed"
       }
     },
@@ -731,7 +556,7 @@
       "result": {
         "home": 2,
         "away": 2,
-        "observedAt": "2026-11-28T18:41:58.164Z",
+        "observedAt": "2026-11-29T19:01:33.588Z",
         "source": "pitchlab-feed"
       }
     },
@@ -766,7 +591,7 @@
       "result": {
         "home": 0,
         "away": 2,
-        "observedAt": "2026-11-28T18:41:58.164Z",
+        "observedAt": "2026-11-29T19:01:33.588Z",
         "source": "pitchlab-feed"
       }
     },
@@ -778,7 +603,7 @@
       "round": "Regular season · Matchday 13",
       "phase": "Regular season",
       "startTime": "2026-11-28T17:15:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "pro-league-belgica.cercle-brugge",
         "league": "pro-league-belgica",
@@ -797,7 +622,13 @@
       },
       "venue": "Jan Breydel Stadium, Bruges",
       "referee": "Massimiliano Ledda",
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 3,
+        "away": 1,
+        "observedAt": "2026-11-29T19:01:33.588Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "pro-league-belgica-2026-11-28-sporting-charl-beveren-5av4zj",
@@ -807,7 +638,7 @@
       "round": "Regular season · Matchday 13",
       "phase": "Regular season",
       "startTime": "2026-11-28T19:45:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "pro-league-belgica.sporting-charleroi",
         "league": "pro-league-belgica",
@@ -826,7 +657,13 @@
       },
       "venue": "Stade du Pays de Charleroi, Charleroi",
       "referee": "Jasper Vergoote",
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 0,
+        "away": 0,
+        "observedAt": "2026-11-29T19:01:33.588Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "pro-league-belgica-2026-11-28-lommel-zulte-waregem-8hqi4z",
@@ -836,7 +673,7 @@
       "round": "Regular season · Matchday 13",
       "phase": "Regular season",
       "startTime": "2026-11-28T19:45:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "pro-league-belgica.lommel",
         "league": "pro-league-belgica",
@@ -855,7 +692,13 @@
       },
       "venue": "Soevereinstadion, Lommel",
       "referee": "Wim Smet",
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 0,
+        "away": 1,
+        "observedAt": "2026-11-29T19:01:33.588Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "pro-league-belgica-2026-11-29-sint-truidense-krc-genk-wdfril",
@@ -865,7 +708,7 @@
       "round": "Regular season · Matchday 13",
       "phase": "Regular season",
       "startTime": "2026-11-29T12:30:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "pro-league-belgica.sint-truidense-vv",
         "league": "pro-league-belgica",
@@ -884,7 +727,13 @@
       },
       "venue": "Stayen, Sint- Truiden",
       "referee": "Jan Boterberg",
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 3,
+        "away": 3,
+        "observedAt": "2026-11-29T19:01:33.588Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "pro-league-belgica-2026-11-29-royal-antwerp-rsc-anderlecht-1zf18n",
@@ -894,7 +743,7 @@
       "round": "Regular season · Matchday 13",
       "phase": "Regular season",
       "startTime": "2026-11-29T15:00:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "pro-league-belgica.royal-antwerp",
         "league": "pro-league-belgica",
@@ -913,7 +762,13 @@
       },
       "venue": "Bosuilstadion, Antwerp",
       "referee": "Lawrence Visser",
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 0,
+        "away": 1,
+        "observedAt": "2026-11-29T19:01:33.588Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "pro-league-belgica-2026-11-29-standard-liege-brugge-kv-kxzg5w",
@@ -1672,2264 +1527,65 @@
       },
       "venue": "Cegeka Arena, Genk",
       "neutralSite": false
+    },
+    {
+      "id": "pro-league-belgica-2026-12-27-kaa-gent-royal-antwerp-dqlsjr",
+      "league": "pro-league-belgica",
+      "season": "pro-league-belgica-2026-27",
+      "week": 16,
+      "round": "Regular season · Matchday 16",
+      "phase": "Regular season",
+      "startTime": "2026-12-27T17:30:00.000Z",
+      "status": "scheduled",
+      "home": {
+        "id": "pro-league-belgica.kaa-gent",
+        "league": "pro-league-belgica",
+        "name": "KAA Gent",
+        "shortName": "KAA Gent",
+        "code": "KAA",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/245/?bg=transparent"
+      },
+      "away": {
+        "id": "pro-league-belgica.royal-antwerp",
+        "league": "pro-league-belgica",
+        "name": "Royal Antwerp FC",
+        "shortName": "Royal Antwerp",
+        "code": "ROY",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/233/?bg=transparent"
+      },
+      "venue": "Planet Group Arena, Gent",
+      "neutralSite": false
+    },
+    {
+      "id": "pro-league-belgica-2026-12-27-kv-mechelen-zulte-waregem-6492aq",
+      "league": "pro-league-belgica",
+      "season": "pro-league-belgica-2026-27",
+      "week": 16,
+      "round": "Regular season · Matchday 16",
+      "phase": "Regular season",
+      "startTime": "2026-12-27T18:15:00.000Z",
+      "status": "scheduled",
+      "home": {
+        "id": "pro-league-belgica.kv-mechelen",
+        "league": "pro-league-belgica",
+        "name": "KV Mechelen",
+        "shortName": "KV Mechelen",
+        "code": "KVM",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/237/?bg=transparent"
+      },
+      "away": {
+        "id": "pro-league-belgica.zulte-waregem",
+        "league": "pro-league-belgica",
+        "name": "SV Zulte Waregem",
+        "shortName": "Zulte Waregem",
+        "code": "ZUL",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/236/?bg=transparent"
+      },
+      "venue": "Veoliastadion Achter De Kazerne, Mechelen",
+      "neutralSite": false
     }
   ],
   "analyses": {
-    "pro-league-belgica-2026-11-07-raal-la-louvie-cercle-brugge-qrjuti": {
-      "game": "pro-league-belgica-2026-11-07-raal-la-louvie-cercle-brugge-qrjuti",
-      "model": {
-        "id": "pitchlab-statistical-pro-league-belgica",
-        "version": "2.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 1.9147803899187192,
-        "away": 1.846920659942782,
-        "total": 3.761701049861501,
-        "margin": 0.06785972997593714
-      },
-      "x12": [
-        0.41058277071528887,
-        0.20575950700423218,
-        0.383657722280479
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "RAAL La Louvière gana",
-          "p": 0.41058277071528887,
-          "fairOdds": 2.4355625012171584
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.20575950700423218,
-          "fairOdds": 4.860042748738854
-        },
-        {
-          "market": "h2h",
-          "selection": "Cercle Brugge gana",
-          "p": 0.383657722280479,
-          "fairOdds": 2.6064899568708126
-        },
-        {
-          "market": "double_chance",
-          "selection": "RAAL La Louvière o empate",
-          "p": 0.6163422777195211,
-          "fairOdds": 1.6224751021461974
-        },
-        {
-          "market": "double_chance",
-          "selection": "Cercle Brugge o empate",
-          "p": 0.5894172292847112,
-          "fairOdds": 1.6965910569216862
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.7942404929957678,
-          "fairOdds": 1.2590644884248285
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.8852070414436312,
-          "fairOdds": 1.1296792198683372
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.7248585303406312,
-          "fairOdds": 1.3795795429627795
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.2751414696593688,
-          "fairOdds": 3.634493925027085
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.5186437852305692,
-          "fairOdds": 1.928105625627883
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.4813562147694308,
-          "fairOdds": 2.077463569217651
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.7140365217583566,
-          "fairOdds": 1.4004885878070237
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.28596347824164337,
-          "fairOdds": 3.496950051625072
-        },
-        {
-          "market": "team_totals",
-          "selection": "RAAL La Louvière más de 1.5",
-          "line": 1.5,
-          "p": 0.5704342020607683,
-          "fairOdds": 1.7530505646179155
-        },
-        {
-          "market": "team_totals",
-          "selection": "RAAL La Louvière menos de 1.5",
-          "line": 1.5,
-          "p": 0.42956579793923166,
-          "fairOdds": 2.3279320765231515
-        },
-        {
-          "market": "team_totals",
-          "selection": "Cercle Brugge más de 1.5",
-          "line": 1.5,
-          "p": 0.5509759127292404,
-          "fairOdds": 1.814961374711526
-        },
-        {
-          "market": "team_totals",
-          "selection": "Cercle Brugge menos de 1.5",
-          "line": 1.5,
-          "p": 0.4490240872707596,
-          "fairOdds": 2.2270520186971714
-        },
-        {
-          "market": "correct_score",
-          "selection": "2–1",
-          "p": 0.07869992472892413,
-          "fairOdds": 12.706492457831738
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–1",
-          "p": 0.07809243178603019,
-          "fairOdds": 12.805338201529642
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–2",
-          "p": 0.07591080297410081,
-          "fairOdds": 13.173355580775231
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "RAAL La Louvière gana",
-              "p": 0.41058277071528887,
-              "fairOdds": 2.4355625012171584
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.20575950700423218,
-              "fairOdds": 4.860042748738854
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Cercle Brugge gana",
-              "p": 0.383657722280479,
-              "fairOdds": 2.6064899568708126
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "RAAL La Louvière o empate",
-              "p": 0.6163422777195211,
-              "fairOdds": 1.6224751021461974
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Cercle Brugge o empate",
-              "p": 0.5894172292847112,
-              "fairOdds": 1.6965910569216862
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.7942404929957678,
-              "fairOdds": 1.2590644884248285
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.8852070414436312,
-              "fairOdds": 1.1296792198683372
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.7248585303406312,
-              "fairOdds": 1.3795795429627795
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.2751414696593688,
-              "fairOdds": 3.634493925027085
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.5186437852305692,
-              "fairOdds": 1.928105625627883
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.4813562147694308,
-              "fairOdds": 2.077463569217651
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.7140365217583566,
-              "fairOdds": 1.4004885878070237
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.28596347824164337,
-              "fairOdds": 3.496950051625072
-            }
-          ]
-        },
-        {
-          "group": "Goles por equipo (1.5)",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "RAAL La Louvière más de 1.5",
-              "line": 1.5,
-              "p": 0.5704342020607683,
-              "fairOdds": 1.7530505646179155
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "RAAL La Louvière menos de 1.5",
-              "line": 1.5,
-              "p": 0.42956579793923166,
-              "fairOdds": 2.3279320765231515
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "Cercle Brugge más de 1.5",
-              "line": 1.5,
-              "p": 0.5509759127292404,
-              "fairOdds": 1.814961374711526
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "Cercle Brugge menos de 1.5",
-              "line": 1.5,
-              "p": 0.4490240872707596,
-              "fairOdds": 2.2270520186971714
-            }
-          ]
-        },
-        {
-          "group": "Marcador exacto (más probables)",
-          "rows": [
-            {
-              "market": "correct_score",
-              "selection": "2-1",
-              "label": "2–1",
-              "p": 0.07869992472892413,
-              "fairOdds": 12.706492457831738
-            },
-            {
-              "market": "correct_score",
-              "selection": "1-1",
-              "label": "1–1",
-              "p": 0.07809243178603019,
-              "fairOdds": 12.805338201529642
-            },
-            {
-              "market": "correct_score",
-              "selection": "1-2",
-              "label": "1–2",
-              "p": 0.07591080297410081,
-              "fairOdds": 13.173355580775231
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 2,
-        "away": 1,
-        "p": 0.07869992472892413
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "1.40 goles/partido",
-          "detail": "14 % menos que la media · 11 partidos"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.64 concedidos/partido",
-          "detail": "18 % más que la media · 11 partidos"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "1.85 goles/partido",
-          "detail": "3 % menos que la media · ajustado por rival"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "1.90 concedidos/partido",
-          "detail": "37 % más que la media · ajustado por rival"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "×1.37",
-          "detail": "estimada de 99 partidos"
-        },
-        {
-          "key": "uncertainty",
-          "label": "Intervalo 90%",
-          "value": "goles 2.7–5.3",
-          "detail": "local 17%–65% · 99 partidos"
-        },
-        {
-          "key": "home_position",
-          "label": "Posición local",
-          "value": "17.º · 7 pts",
-          "detail": "de 18 equipos"
-        },
-        {
-          "key": "away_position",
-          "label": "Posición visitante",
-          "value": "16.º · 9 pts",
-          "detail": "de 18 equipos"
-        },
-        {
-          "key": "home_form",
-          "label": "Forma local",
-          "value": "G-P-P-G-P · 6 pts",
-          "detail": "9 goles a favor · 11 en contra"
-        },
-        {
-          "key": "away_form",
-          "label": "Forma visitante",
-          "value": "E-P-P-P-G · 4 pts",
-          "detail": "8 goles a favor · 12 en contra"
-        }
-      ],
-      "steps": [
-        "Sincronizando Pro League Bélgica · corte 7 nov 2026, 12:45",
-        "Fuerza ajustada por rival · RAA 0.86 / 1.37 · CER 0.97 / 1.18",
-        "Ponderando 88.4 partidos por antigüedad y calidad del rival",
-        "Proyección de goles 1.91 – 1.85 · total 3.76",
-        "Simulando 121 marcadores con incertidumbre del ajuste",
-        "20 mercados listos · marcador proyectado 2–1"
-      ],
-      "inputsAsOf": "2026-11-07T18:45:00.000Z",
-      "publishedAt": "2026-11-07T18:45:00.000Z",
-      "source": "pitchlab-football-v2",
-      "projectedScore": {
-        "home": 2,
-        "away": 1,
-        "p": 0.07869992472892413
-      },
-      "insights": {
-        "why": [
-          "RAAL La Louvière gana en 41% de los escenarios; el empate, en 21%.",
-          "RAAL La Louvière concede 37 % más que la media.",
-          "Cercle Brugge concede 18 % más que la media."
-        ],
-        "restDays": {
-          "home": 6,
-          "away": 6
-        }
-      },
-      "matchContext": {
-        "referee": "Wim Smet",
-        "refereeStats": {
-          "country": "Belgium",
-          "matches": 26,
-          "avgYellow": 2.62,
-          "avgRed": 0.04,
-          "avgFouls": 24.6,
-          "avgGoals": 3.19
-        },
-        "weather": {
-          "description": "cloudy",
-          "temperatureC": 5,
-          "windSpeedKmh": 28
-        },
-        "halfTimeScore": {
-          "home": 0,
-          "away": 1
-        },
-        "stageName": "Regular season",
-        "venueCity": "La Louviere",
-        "venueCountry": "Belgium",
-        "venueCapacity": 12500
-      }
-    },
-    "pro-league-belgica-2026-11-08-brugge-kv-rsc-anderlecht-ix9yj1": {
-      "game": "pro-league-belgica-2026-11-08-brugge-kv-rsc-anderlecht-ix9yj1",
-      "model": {
-        "id": "pitchlab-statistical-pro-league-belgica",
-        "version": "2.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 2.163818945892875,
-        "away": 0.8692169528366847,
-        "total": 3.03303589872956,
-        "margin": 1.2946019930561905
-      },
-      "x12": [
-        0.674524746918011,
-        0.18234228919939321,
-        0.1431329638825959
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Brugge KV gana",
-          "p": 0.674524746918011,
-          "fairOdds": 1.482525295875543
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.18234228919939321,
-          "fairOdds": 5.484191321665867
-        },
-        {
-          "market": "h2h",
-          "selection": "RSC Anderlecht gana",
-          "p": 0.1431329638825959,
-          "fairOdds": 6.986510813960683
-        },
-        {
-          "market": "double_chance",
-          "selection": "Brugge KV o empate",
-          "p": 0.8568670361174042,
-          "fairOdds": 1.1670422105758125
-        },
-        {
-          "market": "double_chance",
-          "selection": "RSC Anderlecht o empate",
-          "p": 0.3254752530819891,
-          "fairOdds": 3.0724302094577194
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.8176577108006069,
-          "fairOdds": 1.22300564990802
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.8011986865064216,
-          "fairOdds": 1.2481298544814639
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.584163357900346,
-          "fairOdds": 1.7118499242990737
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.415836642099654,
-          "fairOdds": 2.4047904844334353
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.3601581851571025,
-          "fairOdds": 2.776557749378362
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.6398418148428975,
-          "fairOdds": 1.5628862897082356
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.509472790049553,
-          "fairOdds": 1.962813362226345
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.49052720995044696,
-          "fairOdds": 2.038622893317213
-        },
-        {
-          "market": "team_totals",
-          "selection": "Brugge KV más de 1.5",
-          "line": 1.5,
-          "p": 0.6365167577231128,
-          "fairOdds": 1.571050546378551
-        },
-        {
-          "market": "team_totals",
-          "selection": "Brugge KV menos de 1.5",
-          "line": 1.5,
-          "p": 0.3634832422768872,
-          "fairOdds": 2.751158468093116
-        },
-        {
-          "market": "team_totals",
-          "selection": "RSC Anderlecht más de 1.5",
-          "line": 1.5,
-          "p": 0.2162752065686957,
-          "fairOdds": 4.623738503666018
-        },
-        {
-          "market": "team_totals",
-          "selection": "RSC Anderlecht menos de 1.5",
-          "line": 1.5,
-          "p": 0.7837247934313043,
-          "fairOdds": 1.2759581021059694
-        },
-        {
-          "market": "correct_score",
-          "selection": "2–0",
-          "p": 0.11276867774777843,
-          "fairOdds": 8.867710608761662
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–0",
-          "p": 0.1087611329898867,
-          "fairOdds": 9.194461040535376
-        },
-        {
-          "market": "correct_score",
-          "selection": "2–1",
-          "p": 0.09802044644734602,
-          "fairOdds": 10.201953125536654
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Brugge KV gana",
-              "p": 0.674524746918011,
-              "fairOdds": 1.482525295875543
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.18234228919939321,
-              "fairOdds": 5.484191321665867
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "RSC Anderlecht gana",
-              "p": 0.1431329638825959,
-              "fairOdds": 6.986510813960683
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Brugge KV o empate",
-              "p": 0.8568670361174042,
-              "fairOdds": 1.1670422105758125
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "RSC Anderlecht o empate",
-              "p": 0.3254752530819891,
-              "fairOdds": 3.0724302094577194
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.8176577108006069,
-              "fairOdds": 1.22300564990802
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.8011986865064216,
-              "fairOdds": 1.2481298544814639
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.584163357900346,
-              "fairOdds": 1.7118499242990737
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.415836642099654,
-              "fairOdds": 2.4047904844334353
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.3601581851571025,
-              "fairOdds": 2.776557749378362
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.6398418148428975,
-              "fairOdds": 1.5628862897082356
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.509472790049553,
-              "fairOdds": 1.962813362226345
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.49052720995044696,
-              "fairOdds": 2.038622893317213
-            }
-          ]
-        },
-        {
-          "group": "Goles por equipo (1.5)",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "Brugge KV más de 1.5",
-              "line": 1.5,
-              "p": 0.6365167577231128,
-              "fairOdds": 1.571050546378551
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "Brugge KV menos de 1.5",
-              "line": 1.5,
-              "p": 0.3634832422768872,
-              "fairOdds": 2.751158468093116
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "RSC Anderlecht más de 1.5",
-              "line": 1.5,
-              "p": 0.2162752065686957,
-              "fairOdds": 4.623738503666018
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "RSC Anderlecht menos de 1.5",
-              "line": 1.5,
-              "p": 0.7837247934313043,
-              "fairOdds": 1.2759581021059694
-            }
-          ]
-        },
-        {
-          "group": "Marcador exacto (más probables)",
-          "rows": [
-            {
-              "market": "correct_score",
-              "selection": "2-0",
-              "label": "2–0",
-              "p": 0.11276867774777843,
-              "fairOdds": 8.867710608761662
-            },
-            {
-              "market": "correct_score",
-              "selection": "1-0",
-              "label": "1–0",
-              "p": 0.1087611329898867,
-              "fairOdds": 9.194461040535376
-            },
-            {
-              "market": "correct_score",
-              "selection": "2-1",
-              "label": "2–1",
-              "p": 0.09802044644734602,
-              "fairOdds": 10.201953125536654
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 2,
-        "away": 0,
-        "p": 0.11276867774777843
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "1.58 goles/partido",
-          "detail": "44 % más que la media · 11 partidos"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.10 concedidos/partido",
-          "detail": "21 % menos que la media · 11 partidos"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "0.87 goles/partido",
-          "detail": "13 % menos que la media · ajustado por rival"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "1.00 concedidos/partido",
-          "detail": "28 % menos que la media · ajustado por rival"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "×1.37",
-          "detail": "estimada de 99 partidos"
-        },
-        {
-          "key": "uncertainty",
-          "label": "Intervalo 90%",
-          "value": "goles 2.2–4.4",
-          "detail": "local 42%–88% · 99 partidos"
-        },
-        {
-          "key": "home_position",
-          "label": "Posición local",
-          "value": "2.º · 28 pts",
-          "detail": "de 18 equipos"
-        },
-        {
-          "key": "away_position",
-          "label": "Posición visitante",
-          "value": "5.º · 20 pts",
-          "detail": "de 18 equipos"
-        },
-        {
-          "key": "home_form",
-          "label": "Forma local",
-          "value": "G-G-G-G-G · 15 pts",
-          "detail": "17 goles a favor · 6 en contra"
-        },
-        {
-          "key": "away_form",
-          "label": "Forma visitante",
-          "value": "G-G-G-P-G · 12 pts",
-          "detail": "10 goles a favor · 6 en contra"
-        }
-      ],
-      "steps": [
-        "Sincronizando Pro League Bélgica · corte 8 nov 2026, 05:30",
-        "Fuerza ajustada por rival · BRU 1.44 / 0.72 · RSC 0.87 / 0.79",
-        "Ponderando 88.4 partidos por antigüedad y calidad del rival",
-        "Proyección de goles 2.16 – 0.87 · total 3.03",
-        "Simulando 121 marcadores con incertidumbre del ajuste",
-        "20 mercados listos · marcador proyectado 2–1"
-      ],
-      "inputsAsOf": "2026-11-08T11:30:00.000Z",
-      "publishedAt": "2026-11-08T11:30:00.000Z",
-      "source": "pitchlab-football-v2",
-      "projectedScore": {
-        "home": 2,
-        "away": 1,
-        "p": 0.09802044644734602
-      },
-      "insights": {
-        "why": [
-          "Brugge KV gana en 67% de los escenarios; el empate, en 18%.",
-          "Brugge KV anota 44 % más que la media.",
-          "Brugge KV concede 28 % menos que la media."
-        ],
-        "restDays": {
-          "home": 9,
-          "away": 8
-        }
-      },
-      "matchContext": {
-        "referee": "Jasper Vergoote",
-        "refereeStats": {
-          "country": "Belgium",
-          "matches": 71,
-          "avgYellow": 3.41,
-          "avgRed": 0.27,
-          "avgFouls": 22,
-          "avgGoals": 2.8
-        },
-        "weather": {
-          "description": "clear",
-          "temperatureC": 11,
-          "windSpeedKmh": 57
-        },
-        "travelDistanceKm": 88,
-        "halfTimeScore": {
-          "home": 1,
-          "away": 0
-        },
-        "stageName": "Regular season",
-        "venueCity": "Bruges",
-        "venueCountry": "Belgium",
-        "venueCapacity": 29975
-      }
-    },
-    "pro-league-belgica-2026-11-08-kaa-gent-kv-kortrijk-se54c3": {
-      "game": "pro-league-belgica-2026-11-08-kaa-gent-kv-kortrijk-se54c3",
-      "model": {
-        "id": "pitchlab-statistical-pro-league-belgica",
-        "version": "2.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 2.806414093382961,
-        "away": 0.35244197163802593,
-        "total": 3.158856065020987,
-        "margin": 2.4539721217449353
-      },
-      "x12": [
-        0.8782393202414298,
-        0.09190320273316784,
-        0.02985747702540232
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "KAA Gent gana",
-          "p": 0.8782393202414298,
-          "fairOdds": 1.1386417995098397
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.09190320273316784,
-          "fairOdds": 10.881013612805251
-        },
-        {
-          "market": "h2h",
-          "selection": "KV Kortrijk gana",
-          "p": 0.02985747702540232,
-          "fairOdds": 33.49244811104482
-        },
-        {
-          "market": "double_chance",
-          "selection": "KAA Gent o empate",
-          "p": 0.9701425229745977,
-          "fairOdds": 1.030776382148321
-        },
-        {
-          "market": "double_chance",
-          "selection": "KV Kortrijk o empate",
-          "p": 0.12176067975857016,
-          "fairOdds": 8.212831941993283
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.9080967972668321,
-          "fairOdds": 1.1012041921189193
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.8212250875424656,
-          "fairOdds": 1.2176929506531788
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.611378436992123,
-          "fairOdds": 1.6356481345986429
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.388621563007877,
-          "fairOdds": 2.573197411538718
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.38820782115496666,
-          "fairOdds": 2.575939858771715
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.6117921788450333,
-          "fairOdds": 1.6345419810495805
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.27697976104469085,
-          "fairOdds": 3.610372094438515
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.7230202389553091,
-          "fairOdds": 1.3830871476639417
-        },
-        {
-          "market": "team_totals",
-          "selection": "KAA Gent más de 1.5",
-          "line": 1.5,
-          "p": 0.7699732274861921,
-          "fairOdds": 1.2987464554641712
-        },
-        {
-          "market": "team_totals",
-          "selection": "KAA Gent menos de 1.5",
-          "line": 1.5,
-          "p": 0.23002677251380788,
-          "fairOdds": 4.347320049191112
-        },
-        {
-          "market": "team_totals",
-          "selection": "KV Kortrijk más de 1.5",
-          "line": 1.5,
-          "p": 0.049274731694961105,
-          "fairOdds": 20.294377373591285
-        },
-        {
-          "market": "team_totals",
-          "selection": "KV Kortrijk menos de 1.5",
-          "line": 1.5,
-          "p": 0.9507252683050389,
-          "fairOdds": 1.0518285706056898
-        },
-        {
-          "market": "correct_score",
-          "selection": "2–0",
-          "p": 0.16729087757960412,
-          "fairOdds": 5.9776122551820405
-        },
-        {
-          "market": "correct_score",
-          "selection": "3–0",
-          "p": 0.1564958255112682,
-          "fairOdds": 6.389946803584206
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–0",
-          "p": 0.12132129347380241,
-          "fairOdds": 8.242576149387459
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "KAA Gent gana",
-              "p": 0.8782393202414298,
-              "fairOdds": 1.1386417995098397
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.09190320273316784,
-              "fairOdds": 10.881013612805251
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "KV Kortrijk gana",
-              "p": 0.02985747702540232,
-              "fairOdds": 33.49244811104482
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "KAA Gent o empate",
-              "p": 0.9701425229745977,
-              "fairOdds": 1.030776382148321
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "KV Kortrijk o empate",
-              "p": 0.12176067975857016,
-              "fairOdds": 8.212831941993283
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.9080967972668321,
-              "fairOdds": 1.1012041921189193
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.8212250875424656,
-              "fairOdds": 1.2176929506531788
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.611378436992123,
-              "fairOdds": 1.6356481345986429
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.388621563007877,
-              "fairOdds": 2.573197411538718
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.38820782115496666,
-              "fairOdds": 2.575939858771715
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.6117921788450333,
-              "fairOdds": 1.6345419810495805
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.27697976104469085,
-              "fairOdds": 3.610372094438515
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.7230202389553091,
-              "fairOdds": 1.3830871476639417
-            }
-          ]
-        },
-        {
-          "group": "Goles por equipo (1.5)",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "KAA Gent más de 1.5",
-              "line": 1.5,
-              "p": 0.7699732274861921,
-              "fairOdds": 1.2987464554641712
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "KAA Gent menos de 1.5",
-              "line": 1.5,
-              "p": 0.23002677251380788,
-              "fairOdds": 4.347320049191112
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "KV Kortrijk más de 1.5",
-              "line": 1.5,
-              "p": 0.049274731694961105,
-              "fairOdds": 20.294377373591285
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "KV Kortrijk menos de 1.5",
-              "line": 1.5,
-              "p": 0.9507252683050389,
-              "fairOdds": 1.0518285706056898
-            }
-          ]
-        },
-        {
-          "group": "Marcador exacto (más probables)",
-          "rows": [
-            {
-              "market": "correct_score",
-              "selection": "2-0",
-              "label": "2–0",
-              "p": 0.16729087757960412,
-              "fairOdds": 5.9776122551820405
-            },
-            {
-              "market": "correct_score",
-              "selection": "3-0",
-              "label": "3–0",
-              "p": 0.1564958255112682,
-              "fairOdds": 6.389946803584206
-            },
-            {
-              "market": "correct_score",
-              "selection": "1-0",
-              "label": "1–0",
-              "p": 0.12132129347380241,
-              "fairOdds": 8.242576149387459
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 2,
-        "away": 0,
-        "p": 0.16729087757960412
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "2.05 goles/partido",
-          "detail": "15 % más que la media · 11 partidos"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.79 concedidos/partido",
-          "detail": "29 % más que la media · 11 partidos"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "0.35 goles/partido",
-          "detail": "56 % menos que la media · ajustado por rival"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "0.79 concedidos/partido",
-          "detail": "43 % menos que la media · ajustado por rival"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "×1.37",
-          "detail": "estimada de 99 partidos"
-        },
-        {
-          "key": "uncertainty",
-          "label": "Intervalo 90%",
-          "value": "goles 2.1–4.9",
-          "detail": "local 67%–97% · 99 partidos"
-        },
-        {
-          "key": "home_position",
-          "label": "Posición local",
-          "value": "3.º · 28 pts",
-          "detail": "de 18 equipos"
-        },
-        {
-          "key": "away_position",
-          "label": "Posición visitante",
-          "value": "18.º · 4 pts",
-          "detail": "de 18 equipos"
-        },
-        {
-          "key": "home_form",
-          "label": "Forma local",
-          "value": "E-G-G-G-P · 10 pts",
-          "detail": "9 goles a favor · 4 en contra"
-        },
-        {
-          "key": "away_form",
-          "label": "Forma visitante",
-          "value": "P-G-P-E-P · 4 pts",
-          "detail": "3 goles a favor · 10 en contra"
-        }
-      ],
-      "steps": [
-        "Sincronizando Pro League Bélgica · corte 8 nov 2026, 08:00",
-        "Fuerza ajustada por rival · KAA 1.15 / 0.57 · KVK 0.44 / 1.29",
-        "Ponderando 88.4 partidos por antigüedad y calidad del rival",
-        "Proyección de goles 2.81 – 0.35 · total 3.16",
-        "Simulando 121 marcadores con incertidumbre del ajuste",
-        "20 mercados listos · marcador proyectado 3–0"
-      ],
-      "inputsAsOf": "2026-11-08T14:00:00.000Z",
-      "publishedAt": "2026-11-08T14:00:00.000Z",
-      "source": "pitchlab-football-v2",
-      "projectedScore": {
-        "home": 3,
-        "away": 0,
-        "p": 0.1564958255112682
-      },
-      "insights": {
-        "why": [
-          "Se esperan 3.2 goles: 2.8 de KAA Gent y 0.4 de KV Kortrijk.",
-          "KV Kortrijk anota 56 % menos que la media.",
-          "KAA Gent concede 43 % menos que la media."
-        ],
-        "restDays": {
-          "home": 7,
-          "away": 4
-        }
-      },
-      "matchContext": {
-        "referee": "Jan Boterberg",
-        "refereeStats": {
-          "country": "Belgium",
-          "matches": 51,
-          "avgYellow": 3.84,
-          "avgRed": 0.16,
-          "avgFouls": 22.5,
-          "avgGoals": 2.55
-        },
-        "weather": {
-          "description": "clear",
-          "temperatureC": 7,
-          "windSpeedKmh": 23
-        },
-        "travelDistanceKm": 40,
-        "isLocalDerby": true,
-        "halfTimeScore": {
-          "home": 1,
-          "away": 0
-        },
-        "stageName": "Regular season",
-        "venueCity": "Gent",
-        "venueCountry": "Belgium",
-        "venueCapacity": 20185
-      }
-    },
-    "pro-league-belgica-2026-11-08-royale-union-s-krc-genk-ucomxc": {
-      "game": "pro-league-belgica-2026-11-08-royale-union-s-krc-genk-ucomxc",
-      "model": {
-        "id": "pitchlab-statistical-pro-league-belgica",
-        "version": "2.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 2.652775459629398,
-        "away": 0.8295514376868905,
-        "total": 3.482326897316289,
-        "margin": 1.8232240219425075
-      },
-      "x12": [
-        0.764516641711228,
-        0.13930231996263442,
-        0.09618103832613809
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Royale Union Saint-Gil gana",
-          "p": 0.764516641711228,
-          "fairOdds": 1.30801600049109
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.13930231996263442,
-          "fairOdds": 7.178631341303101
-        },
-        {
-          "market": "h2h",
-          "selection": "KRC Genk gana",
-          "p": 0.09618103832613809,
-          "fairOdds": 10.397059726150209
-        },
-        {
-          "market": "double_chance",
-          "selection": "Royale Union Saint-Gil o empate",
-          "p": 0.9038189616738624,
-          "fairOdds": 1.1064162652087
-        },
-        {
-          "market": "double_chance",
-          "selection": "KRC Genk o empate",
-          "p": 0.2354833582887725,
-          "fairOdds": 4.246584587831906
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.8606976800373661,
-          "fairOdds": 1.1618481415641624
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.8588356137351427,
-          "fairOdds": 1.1643671780807068
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.6758381798766012,
-          "fairOdds": 1.4796441363857045
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.3241618201233988,
-          "fairOdds": 3.0848790262200825
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.4594932065480605,
-          "fairOdds": 2.1763107392000265
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.5405067934519395,
-          "fairOdds": 1.8501155066220596
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.5206491585428877,
-          "fairOdds": 1.920679182116889
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.47935084145711226,
-          "fairOdds": 2.0861546773553967
-        },
-        {
-          "market": "team_totals",
-          "selection": "Royale Union Saint-Gil más de 1.5",
-          "line": 1.5,
-          "p": 0.7426157101293889,
-          "fairOdds": 1.3465914959242729
-        },
-        {
-          "market": "team_totals",
-          "selection": "Royale Union Saint-Gil menos de 1.5",
-          "line": 1.5,
-          "p": 0.2573842898706111,
-          "fairOdds": 3.8852410164688256
-        },
-        {
-          "market": "team_totals",
-          "selection": "KRC Genk más de 1.5",
-          "line": 1.5,
-          "p": 0.2018674682182824,
-          "fairOdds": 4.953745191467328
-        },
-        {
-          "market": "team_totals",
-          "selection": "KRC Genk menos de 1.5",
-          "line": 1.5,
-          "p": 0.7981325317817176,
-          "fairOdds": 1.2529247464298214
-        },
-        {
-          "market": "correct_score",
-          "selection": "2–0",
-          "p": 0.10815844490375158,
-          "fairOdds": 9.24569506236784
-        },
-        {
-          "market": "correct_score",
-          "selection": "3–0",
-          "p": 0.0956400227974502,
-          "fairOdds": 10.4558737100872
-        },
-        {
-          "market": "correct_score",
-          "selection": "2–1",
-          "p": 0.08972299346788547,
-          "fairOdds": 11.145415030740473
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Royale Union Saint-Gil gana",
-              "p": 0.764516641711228,
-              "fairOdds": 1.30801600049109
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.13930231996263442,
-              "fairOdds": 7.178631341303101
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "KRC Genk gana",
-              "p": 0.09618103832613809,
-              "fairOdds": 10.397059726150209
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Royale Union Saint-Gil o empate",
-              "p": 0.9038189616738624,
-              "fairOdds": 1.1064162652087
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "KRC Genk o empate",
-              "p": 0.2354833582887725,
-              "fairOdds": 4.246584587831906
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.8606976800373661,
-              "fairOdds": 1.1618481415641624
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.8588356137351427,
-              "fairOdds": 1.1643671780807068
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.6758381798766012,
-              "fairOdds": 1.4796441363857045
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.3241618201233988,
-              "fairOdds": 3.0848790262200825
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.4594932065480605,
-              "fairOdds": 2.1763107392000265
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.5405067934519395,
-              "fairOdds": 1.8501155066220596
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.5206491585428877,
-              "fairOdds": 1.920679182116889
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.47935084145711226,
-              "fairOdds": 2.0861546773553967
-            }
-          ]
-        },
-        {
-          "group": "Goles por equipo (1.5)",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "Royale Union Saint-Gil más de 1.5",
-              "line": 1.5,
-              "p": 0.7426157101293889,
-              "fairOdds": 1.3465914959242729
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "Royale Union Saint-Gil menos de 1.5",
-              "line": 1.5,
-              "p": 0.2573842898706111,
-              "fairOdds": 3.8852410164688256
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "KRC Genk más de 1.5",
-              "line": 1.5,
-              "p": 0.2018674682182824,
-              "fairOdds": 4.953745191467328
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "KRC Genk menos de 1.5",
-              "line": 1.5,
-              "p": 0.7981325317817176,
-              "fairOdds": 1.2529247464298214
-            }
-          ]
-        },
-        {
-          "group": "Marcador exacto (más probables)",
-          "rows": [
-            {
-              "market": "correct_score",
-              "selection": "2-0",
-              "label": "2–0",
-              "p": 0.10815844490375158,
-              "fairOdds": 9.24569506236784
-            },
-            {
-              "market": "correct_score",
-              "selection": "3-0",
-              "label": "3–0",
-              "p": 0.0956400227974502,
-              "fairOdds": 10.4558737100872
-            },
-            {
-              "market": "correct_score",
-              "selection": "2-1",
-              "label": "2–1",
-              "p": 0.08972299346788547,
-              "fairOdds": 11.145415030740473
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 2,
-        "away": 0,
-        "p": 0.10815844490375158
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "1.94 goles/partido",
-          "detail": "54 % más que la media · 11 partidos"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.26 concedidos/partido",
-          "detail": "9 % menos que la media · 11 partidos"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "0.83 goles/partido",
-          "detail": "5 % más que la media · ajustado por rival"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "0.79 concedidos/partido",
-          "detail": "43 % menos que la media · ajustado por rival"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "×1.37",
-          "detail": "estimada de 99 partidos"
-        },
-        {
-          "key": "uncertainty",
-          "label": "Intervalo 90%",
-          "value": "goles 2.3–5.3",
-          "detail": "local 53%–92% · 99 partidos"
-        },
-        {
-          "key": "home_position",
-          "label": "Posición local",
-          "value": "1.º · 29 pts",
-          "detail": "de 18 equipos"
-        },
-        {
-          "key": "away_position",
-          "label": "Posición visitante",
-          "value": "7.º · 15 pts",
-          "detail": "de 18 equipos"
-        },
-        {
-          "key": "home_form",
-          "label": "Forma local",
-          "value": "G-G-E-G-G · 13 pts",
-          "detail": "15 goles a favor · 4 en contra"
-        },
-        {
-          "key": "away_form",
-          "label": "Forma visitante",
-          "value": "E-P-G-G-P · 7 pts",
-          "detail": "6 goles a favor · 6 en contra"
-        }
-      ],
-      "steps": [
-        "Sincronizando Pro League Bélgica · corte 8 nov 2026, 10:30",
-        "Fuerza ajustada por rival · ROY 1.54 / 0.57 · KRC 1.05 / 0.91",
-        "Ponderando 88.4 partidos por antigüedad y calidad del rival",
-        "Proyección de goles 2.65 – 0.83 · total 3.48",
-        "Simulando 121 marcadores con incertidumbre del ajuste",
-        "20 mercados listos · marcador proyectado 3–0"
-      ],
-      "inputsAsOf": "2026-11-08T16:30:00.000Z",
-      "publishedAt": "2026-11-08T16:30:00.000Z",
-      "source": "pitchlab-football-v2",
-      "projectedScore": {
-        "home": 3,
-        "away": 0,
-        "p": 0.0956400227974502
-      },
-      "insights": {
-        "why": [
-          "Se esperan 3.5 goles: 2.7 de Royale Union Saint-Gil y 0.8 de KRC Genk.",
-          "Royale Union Saint-Gil concede 43 % menos que la media.",
-          "Royale Union Saint-Gil anota 54 % más que la media."
-        ],
-        "restDays": {
-          "home": 8,
-          "away": 8
-        }
-      },
-      "matchContext": {
-        "referee": "Bram Van Driessche",
-        "refereeStats": {
-          "country": "Belgium",
-          "matches": 53,
-          "avgYellow": 4.06,
-          "avgRed": 0.19,
-          "avgFouls": 22.4,
-          "avgGoals": 2.6
-        },
-        "weather": {
-          "description": "cloudy",
-          "temperatureC": 8,
-          "windSpeedKmh": 23
-        },
-        "travelDistanceKm": 87,
-        "halfTimeScore": {
-          "home": 0,
-          "away": 0
-        },
-        "stageName": "Regular season",
-        "venueCity": "Saint-Gilles",
-        "venueCountry": "Belgium",
-        "venueCapacity": 9400
-      }
-    },
-    "pro-league-belgica-2026-11-08-sint-truidense-zulte-waregem-7bdril": {
-      "game": "pro-league-belgica-2026-11-08-sint-truidense-zulte-waregem-7bdril",
-      "model": {
-        "id": "pitchlab-statistical-pro-league-belgica",
-        "version": "2.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 2.542167938417638,
-        "away": 1.4608388708690783,
-        "total": 4.003006809286716,
-        "margin": 1.0813290675485596
-      },
-      "x12": [
-        0.6132359070178598,
-        0.17527225194371115,
-        0.2114918410384286
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Sint-Truidense VV gana",
-          "p": 0.6132359070178598,
-          "fairOdds": 1.6306938138423068
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.17527225194371115,
-          "fairOdds": 5.7054096635966705
-        },
-        {
-          "market": "h2h",
-          "selection": "Zulte Waregem gana",
-          "p": 0.2114918410384286,
-          "fairOdds": 4.728314790253764
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sint-Truidense VV o empate",
-          "p": 0.788508158961571,
-          "fairOdds": 1.268217695194117
-        },
-        {
-          "market": "double_chance",
-          "selection": "Zulte Waregem o empate",
-          "p": 0.38676409298213976,
-          "fairOdds": 2.585555428089284
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.8247277480562885,
-          "fairOdds": 1.2125213470224467
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.9052443187399705,
-          "fairOdds": 1.1046741518266827
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.7623198836607007,
-          "fairOdds": 1.3117852773273428
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.2376801163392993,
-          "fairOdds": 4.207335537367602
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.5670860293591165,
-          "fairOdds": 1.763400874343765
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.43291397064088355,
-          "fairOdds": 2.3099277635221735
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.7041281304341507,
-          "fairOdds": 1.4201960648602705
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.2958718695658493,
-          "fairOdds": 3.3798414207723106
-        },
-        {
-          "market": "team_totals",
-          "selection": "Sint-Truidense VV más de 1.5",
-          "line": 1.5,
-          "p": 0.7212270603449167,
-          "fairOdds": 1.386525901457114
-        },
-        {
-          "market": "team_totals",
-          "selection": "Sint-Truidense VV menos de 1.5",
-          "line": 1.5,
-          "p": 0.2787729396550833,
-          "fairOdds": 3.587148742762721
-        },
-        {
-          "market": "team_totals",
-          "selection": "Zulte Waregem más de 1.5",
-          "line": 1.5,
-          "p": 0.4289829142528224,
-          "fairOdds": 2.3310951713350683
-        },
-        {
-          "market": "team_totals",
-          "selection": "Zulte Waregem menos de 1.5",
-          "line": 1.5,
-          "p": 0.5710170857471776,
-          "fairOdds": 1.751261083005068
-        },
-        {
-          "market": "correct_score",
-          "selection": "2–1",
-          "p": 0.08620415257886763,
-          "fairOdds": 11.600369240740536
-        },
-        {
-          "market": "correct_score",
-          "selection": "3–1",
-          "p": 0.07304847761481979,
-          "fairOdds": 13.68953923000202
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–1",
-          "p": 0.06442843032698996,
-          "fairOdds": 15.5210982934825
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Sint-Truidense VV gana",
-              "p": 0.6132359070178598,
-              "fairOdds": 1.6306938138423068
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.17527225194371115,
-              "fairOdds": 5.7054096635966705
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Zulte Waregem gana",
-              "p": 0.2114918410384286,
-              "fairOdds": 4.728314790253764
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Sint-Truidense VV o empate",
-              "p": 0.788508158961571,
-              "fairOdds": 1.268217695194117
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Zulte Waregem o empate",
-              "p": 0.38676409298213976,
-              "fairOdds": 2.585555428089284
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.8247277480562885,
-              "fairOdds": 1.2125213470224467
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.9052443187399705,
-              "fairOdds": 1.1046741518266827
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.7623198836607007,
-              "fairOdds": 1.3117852773273428
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.2376801163392993,
-              "fairOdds": 4.207335537367602
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.5670860293591165,
-              "fairOdds": 1.763400874343765
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.43291397064088355,
-              "fairOdds": 2.3099277635221735
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.7041281304341507,
-              "fairOdds": 1.4201960648602705
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.2958718695658493,
-              "fairOdds": 3.3798414207723106
-            }
-          ]
-        },
-        {
-          "group": "Goles por equipo (1.5)",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "Sint-Truidense VV más de 1.5",
-              "line": 1.5,
-              "p": 0.7212270603449167,
-              "fairOdds": 1.386525901457114
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "Sint-Truidense VV menos de 1.5",
-              "line": 1.5,
-              "p": 0.2787729396550833,
-              "fairOdds": 3.587148742762721
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "Zulte Waregem más de 1.5",
-              "line": 1.5,
-              "p": 0.4289829142528224,
-              "fairOdds": 2.3310951713350683
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "Zulte Waregem menos de 1.5",
-              "line": 1.5,
-              "p": 0.5710170857471776,
-              "fairOdds": 1.751261083005068
-            }
-          ]
-        },
-        {
-          "group": "Marcador exacto (más probables)",
-          "rows": [
-            {
-              "market": "correct_score",
-              "selection": "2-1",
-              "label": "2–1",
-              "p": 0.08620415257886763,
-              "fairOdds": 11.600369240740536
-            },
-            {
-              "market": "correct_score",
-              "selection": "3-1",
-              "label": "3–1",
-              "p": 0.07304847761481979,
-              "fairOdds": 13.68953923000202
-            },
-            {
-              "market": "correct_score",
-              "selection": "1-1",
-              "label": "1–1",
-              "p": 0.06442843032698996,
-              "fairOdds": 15.5210982934825
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 2,
-        "away": 1,
-        "p": 0.08620415257886763
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "1.86 goles/partido",
-          "detail": "19 % más que la media · 11 partidos"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.57 concedidos/partido",
-          "detail": "13 % más que la media · 11 partidos"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "1.46 goles/partido",
-          "detail": "14 % menos que la media · ajustado por rival"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "1.71 concedidos/partido",
-          "detail": "23 % más que la media · ajustado por rival"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "×1.37",
-          "detail": "estimada de 99 partidos"
-        },
-        {
-          "key": "uncertainty",
-          "label": "Intervalo 90%",
-          "value": "goles 2.9–5.8",
-          "detail": "local 32%–81% · 99 partidos"
-        },
-        {
-          "key": "home_position",
-          "label": "Posición local",
-          "value": "12.º · 11 pts",
-          "detail": "de 18 equipos"
-        },
-        {
-          "key": "away_position",
-          "label": "Posición visitante",
-          "value": "14.º · 11 pts",
-          "detail": "de 18 equipos"
-        },
-        {
-          "key": "home_form",
-          "label": "Forma local",
-          "value": "P-P-P-P-P · 0 pts",
-          "detail": "6 goles a favor · 13 en contra"
-        },
-        {
-          "key": "away_form",
-          "label": "Forma visitante",
-          "value": "P-P-P-P-P · 0 pts",
-          "detail": "2 goles a favor · 13 en contra"
-        }
-      ],
-      "steps": [
-        "Sincronizando Pro League Bélgica · corte 8 nov 2026, 11:15",
-        "Fuerza ajustada por rival · SIN 1.19 / 1.23 · ZUL 0.86 / 1.13",
-        "Ponderando 88.4 partidos por antigüedad y calidad del rival",
-        "Proyección de goles 2.54 – 1.46 · total 4.00",
-        "Simulando 121 marcadores con incertidumbre del ajuste",
-        "20 mercados listos · marcador proyectado 2–1"
-      ],
-      "inputsAsOf": "2026-11-08T17:15:00.000Z",
-      "publishedAt": "2026-11-08T17:15:00.000Z",
-      "source": "pitchlab-football-v2",
-      "projectedScore": {
-        "home": 2,
-        "away": 1,
-        "p": 0.08620415257886763
-      },
-      "insights": {
-        "why": [
-          "Sint-Truidense VV gana en 61% de los escenarios; el empate, en 18%.",
-          "Sint-Truidense VV concede 23 % más que la media.",
-          "Sint-Truidense VV anota 19 % más que la media."
-        ],
-        "restDays": {
-          "home": 7,
-          "away": 9
-        }
-      },
-      "matchContext": {
-        "referee": "Anthony Letellier",
-        "refereeStats": {
-          "country": "Belgium",
-          "matches": 17,
-          "avgYellow": 2.76,
-          "avgRed": 0.18,
-          "avgFouls": 21.8,
-          "avgGoals": 3.12
-        },
-        "weather": {
-          "description": "cloudy",
-          "temperatureC": 6,
-          "windSpeedKmh": 26
-        },
-        "travelDistanceKm": 122,
-        "halfTimeScore": {
-          "home": 2,
-          "away": 1
-        },
-        "stageName": "Regular season",
-        "venueCity": "Sint- Truiden",
-        "venueCountry": "Belgium",
-        "venueCapacity": 14600
-      }
-    },
     "pro-league-belgica-2026-11-20-cercle-brugge-kvc-westerlo-dqmubw": {
       "game": "pro-league-belgica-2026-11-20-cercle-brugge-kvc-westerlo-dqmubw",
       "model": {
@@ -6836,11 +4492,11 @@
         "referee": "Lawrence Visser",
         "refereeStats": {
           "country": "Belgium",
-          "matches": 79,
-          "avgYellow": 4.63,
+          "matches": 80,
+          "avgYellow": 4.65,
           "avgRed": 0.33,
-          "avgFouls": 24.2,
-          "avgGoals": 3.2
+          "avgFouls": 24.3,
+          "avgGoals": 3.17
         },
         "weather": {
           "description": "clear",
@@ -9753,14 +7409,14 @@
         "referee": "Massimiliano Ledda",
         "refereeStats": {
           "country": "Belgium",
-          "matches": 20,
-          "avgYellow": 3.65,
-          "avgRed": 0.25,
-          "avgFouls": 24.7,
-          "avgGoals": 2.7
+          "matches": 21,
+          "avgYellow": 3.76,
+          "avgRed": 0.29,
+          "avgFouls": 24.6,
+          "avgGoals": 2.76
         },
         "weather": {
-          "description": "unknown",
+          "description": "cloudy",
           "temperatureC": 4,
           "windSpeedKmh": 40
         },
@@ -10241,11 +7897,11 @@
         "referee": "Jasper Vergoote",
         "refereeStats": {
           "country": "Belgium",
-          "matches": 71,
-          "avgYellow": 3.41,
-          "avgRed": 0.27,
-          "avgFouls": 22,
-          "avgGoals": 2.8
+          "matches": 72,
+          "avgYellow": 3.44,
+          "avgRed": 0.26,
+          "avgFouls": 22.1,
+          "avgGoals": 2.76
         },
         "weather": {
           "description": "cloudy",
@@ -10253,6 +7909,10 @@
           "windSpeedKmh": 43
         },
         "travelDistanceKm": 90,
+        "halfTimeScore": {
+          "home": 0,
+          "away": 0
+        },
         "stageName": "Regular season",
         "venueCity": "Charleroi",
         "venueCountry": "Belgium",
@@ -10725,15 +8385,20 @@
         "referee": "Wim Smet",
         "refereeStats": {
           "country": "Belgium",
-          "matches": 26,
-          "avgYellow": 2.62,
+          "matches": 28,
+          "avgYellow": 2.75,
           "avgRed": 0.04,
-          "avgFouls": 24.6,
-          "avgGoals": 3.19
+          "avgFouls": 23.8,
+          "avgGoals": 3.07
         },
         "weather": {
+          "description": "cloudy",
           "temperatureC": 5,
           "windSpeedKmh": 40
+        },
+        "halfTimeScore": {
+          "home": 0,
+          "away": 0
         },
         "stageName": "Regular season",
         "venueCity": "Lommel",
@@ -11207,19 +8872,23 @@
         "referee": "Jan Boterberg",
         "refereeStats": {
           "country": "Belgium",
-          "matches": 51,
-          "avgYellow": 3.84,
-          "avgRed": 0.16,
-          "avgFouls": 22.5,
-          "avgGoals": 2.55
+          "matches": 52,
+          "avgYellow": 3.83,
+          "avgRed": 0.15,
+          "avgFouls": 22.7,
+          "avgGoals": 2.62
         },
         "weather": {
-          "description": "rain",
+          "description": "cloudy",
           "temperatureC": 7,
           "windSpeedKmh": 18
         },
         "travelDistanceKm": 33,
         "isLocalDerby": true,
+        "halfTimeScore": {
+          "home": 1,
+          "away": 0
+        },
         "stageName": "Regular season",
         "venueCity": "Sint- Truiden",
         "venueCountry": "Belgium",
@@ -11693,19 +9362,23 @@
         "referee": "Lawrence Visser",
         "refereeStats": {
           "country": "Belgium",
-          "matches": 79,
-          "avgYellow": 4.63,
+          "matches": 80,
+          "avgYellow": 4.65,
           "avgRed": 0.33,
-          "avgFouls": 24.2,
-          "avgGoals": 3.2
+          "avgFouls": 24.3,
+          "avgGoals": 3.17
         },
         "weather": {
-          "description": "rain",
+          "description": "cloudy",
           "temperatureC": 7,
           "windSpeedKmh": 37
         },
         "travelDistanceKm": 46,
         "isLocalDerby": true,
+        "halfTimeScore": {
+          "home": 0,
+          "away": 0
+        },
         "stageName": "Regular season",
         "venueCity": "Antwerp",
         "venueCountry": "Belgium",
@@ -12190,6 +9863,10 @@
           "windSpeedKmh": 46
         },
         "travelDistanceKm": 178,
+        "halfTimeScore": {
+          "home": 1,
+          "away": 0
+        },
         "stageName": "Regular season",
         "venueCity": "Liege",
         "venueCountry": "Belgium",
@@ -12674,6 +10351,10 @@
         },
         "travelDistanceKm": 47,
         "isLocalDerby": true,
+        "halfTimeScore": {
+          "home": 1,
+          "away": 0
+        },
         "stageName": "Regular season",
         "venueCity": "Saint-Gilles",
         "venueCountry": "Belgium",
@@ -15491,6 +13172,10 @@
       },
       "picksAt": "2026-11-19T16:05:39.021Z",
       "matchContext": {
+        "weather": {
+          "temperatureC": -2,
+          "windSpeedKmh": 24
+        },
         "stageName": "Regular season",
         "venueCity": "Brussels",
         "venueCountry": "Belgium",
@@ -15948,6 +13633,11 @@
       },
       "picksAt": "2026-11-19T16:05:39.021Z",
       "matchContext": {
+        "weather": {
+          "description": "clear",
+          "temperatureC": 3,
+          "windSpeedKmh": 58
+        },
         "stageName": "Regular season",
         "venueCity": "Bruges",
         "venueCountry": "Belgium",
@@ -16412,6 +14102,11 @@
       },
       "picksAt": "2026-11-19T16:05:39.021Z",
       "matchContext": {
+        "weather": {
+          "description": "unknown",
+          "temperatureC": 1,
+          "windSpeedKmh": 50
+        },
         "stageName": "Regular season",
         "venueCity": "Mechelen",
         "venueCountry": "Belgium",
@@ -16876,6 +14571,11 @@
       },
       "picksAt": "2026-11-19T16:05:39.021Z",
       "matchContext": {
+        "weather": {
+          "description": "unknown",
+          "temperatureC": 0,
+          "windSpeedKmh": 45
+        },
         "stageName": "Regular season",
         "venueCity": "Gent",
         "venueCountry": "Belgium",
@@ -24319,6 +22019,942 @@
         "venueCountry": "Belgium",
         "venueCapacity": 24956
       }
+    },
+    "pro-league-belgica-2026-12-27-kaa-gent-royal-antwerp-dqlsjr": {
+      "game": "pro-league-belgica-2026-12-27-kaa-gent-royal-antwerp-dqlsjr",
+      "model": {
+        "id": "pitchlab-statistical-pro-league-belgica",
+        "version": "2.0.0",
+        "status": "candidate",
+        "label": "Modelo PitchLab · en validación"
+      },
+      "projection": {
+        "home": 2.1445769012547777,
+        "away": 0.9208135412872988,
+        "total": 3.0653904425420766,
+        "margin": 1.2237633599674789
+      },
+      "x12": [
+        0.6586097548257551,
+        0.18629893479658546,
+        0.1550913103776602
+      ],
+      "probabilities": [
+        {
+          "market": "h2h",
+          "selection": "KAA Gent gana",
+          "p": 0.6586097548257551,
+          "fairOdds": 1.5183498159157462
+        },
+        {
+          "market": "h2h",
+          "selection": "Empate",
+          "p": 0.18629893479658546,
+          "fairOdds": 5.367717217985555
+        },
+        {
+          "market": "h2h",
+          "selection": "Royal Antwerp gana",
+          "p": 0.1550913103776602,
+          "fairOdds": 6.447814500792579
+        },
+        {
+          "market": "double_chance",
+          "selection": "KAA Gent o empate",
+          "p": 0.8449086896223406,
+          "fairOdds": 1.1835598476883729
+        },
+        {
+          "market": "double_chance",
+          "selection": "Royal Antwerp o empate",
+          "p": 0.34139024517424565,
+          "fairOdds": 2.929199103183513
+        },
+        {
+          "market": "double_chance",
+          "selection": "Sin empate",
+          "p": 0.8137010652034153,
+          "fairOdds": 1.228952551205045
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.8058002059877036,
+          "fairOdds": 1.241002412966943
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 2.5 goles",
+          "line": 2.5,
+          "p": 0.5912929205103317,
+          "fairOdds": 1.6912091542325967
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 2.5 goles",
+          "line": 2.5,
+          "p": 0.40870707948966833,
+          "fairOdds": 2.4467400986756798
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 3.5 goles",
+          "line": 3.5,
+          "p": 0.36740491968372435,
+          "fairOdds": 2.7217926228664457
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 3.5 goles",
+          "line": 3.5,
+          "p": 0.6325950803162756,
+          "fairOdds": 1.580790036337359
+        },
+        {
+          "market": "btts",
+          "selection": "Sí",
+          "p": 0.5267172100922887,
+          "fairOdds": 1.8985519759735687
+        },
+        {
+          "market": "btts",
+          "selection": "No",
+          "p": 0.47328278990771133,
+          "fairOdds": 2.1129016759620542
+        },
+        {
+          "market": "team_totals",
+          "selection": "KAA Gent más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.6317089799547091,
+          "fairOdds": 1.5830074159650158
+        },
+        {
+          "market": "team_totals",
+          "selection": "KAA Gent menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.3682910200452909,
+          "fairOdds": 2.7152440477017987
+        },
+        {
+          "market": "team_totals",
+          "selection": "Royal Antwerp más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.2351417230545355,
+          "fairOdds": 4.252754411296348
+        },
+        {
+          "market": "team_totals",
+          "selection": "Royal Antwerp menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.7648582769454645,
+          "fairOdds": 1.3074317558457977
+        },
+        {
+          "market": "correct_score",
+          "selection": "2–0",
+          "p": 0.10724521497271695,
+          "fairOdds": 9.324425339204167
+        },
+        {
+          "market": "correct_score",
+          "selection": "1–0",
+          "p": 0.10462003690922604,
+          "fairOdds": 9.558398463075038
+        },
+        {
+          "market": "correct_score",
+          "selection": "2–1",
+          "p": 0.09875284618514513,
+          "fairOdds": 10.126290417241917
+        }
+      ],
+      "marketGroups": [
+        {
+          "group": "Resultado",
+          "rows": [
+            {
+              "market": "h2h",
+              "selection": "home",
+              "label": "KAA Gent gana",
+              "p": 0.6586097548257551,
+              "fairOdds": 1.5183498159157462
+            },
+            {
+              "market": "h2h",
+              "selection": "draw",
+              "label": "Empate",
+              "p": 0.18629893479658546,
+              "fairOdds": 5.367717217985555
+            },
+            {
+              "market": "h2h",
+              "selection": "away",
+              "label": "Royal Antwerp gana",
+              "p": 0.1550913103776602,
+              "fairOdds": 6.447814500792579
+            }
+          ]
+        },
+        {
+          "group": "Doble oportunidad",
+          "rows": [
+            {
+              "market": "double_chance",
+              "selection": "1x",
+              "label": "KAA Gent o empate",
+              "p": 0.8449086896223406,
+              "fairOdds": 1.1835598476883729
+            },
+            {
+              "market": "double_chance",
+              "selection": "x2",
+              "label": "Royal Antwerp o empate",
+              "p": 0.34139024517424565,
+              "fairOdds": 2.929199103183513
+            },
+            {
+              "market": "double_chance",
+              "selection": "12",
+              "label": "Sin empate",
+              "p": 0.8137010652034153,
+              "fairOdds": 1.228952551205045
+            }
+          ]
+        },
+        {
+          "group": "Goles totales",
+          "rows": [
+            {
+              "market": "totals",
+              "selection": "over_1.5",
+              "label": "Más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.8058002059877036,
+              "fairOdds": 1.241002412966943
+            },
+            {
+              "market": "totals",
+              "selection": "over_2.5",
+              "label": "Más de 2.5 goles",
+              "line": 2.5,
+              "p": 0.5912929205103317,
+              "fairOdds": 1.6912091542325967
+            },
+            {
+              "market": "totals",
+              "selection": "under_2.5",
+              "label": "Menos de 2.5 goles",
+              "line": 2.5,
+              "p": 0.40870707948966833,
+              "fairOdds": 2.4467400986756798
+            },
+            {
+              "market": "totals",
+              "selection": "over_3.5",
+              "label": "Más de 3.5 goles",
+              "line": 3.5,
+              "p": 0.36740491968372435,
+              "fairOdds": 2.7217926228664457
+            },
+            {
+              "market": "totals",
+              "selection": "under_3.5",
+              "label": "Menos de 3.5 goles",
+              "line": 3.5,
+              "p": 0.6325950803162756,
+              "fairOdds": 1.580790036337359
+            }
+          ]
+        },
+        {
+          "group": "Ambos anotan",
+          "rows": [
+            {
+              "market": "btts",
+              "selection": "yes",
+              "label": "Sí",
+              "p": 0.5267172100922887,
+              "fairOdds": 1.8985519759735687
+            },
+            {
+              "market": "btts",
+              "selection": "no",
+              "label": "No",
+              "p": 0.47328278990771133,
+              "fairOdds": 2.1129016759620542
+            }
+          ]
+        },
+        {
+          "group": "Goles por equipo (1.5)",
+          "rows": [
+            {
+              "market": "team_totals",
+              "selection": "home_over",
+              "label": "KAA Gent más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.6317089799547091,
+              "fairOdds": 1.5830074159650158
+            },
+            {
+              "market": "team_totals",
+              "selection": "home_under",
+              "label": "KAA Gent menos de 1.5 goles",
+              "line": 1.5,
+              "p": 0.3682910200452909,
+              "fairOdds": 2.7152440477017987
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_over",
+              "label": "Royal Antwerp más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.2351417230545355,
+              "fairOdds": 4.252754411296348
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_under",
+              "label": "Royal Antwerp menos de 1.5 goles",
+              "line": 1.5,
+              "p": 0.7648582769454645,
+              "fairOdds": 1.3074317558457977
+            }
+          ]
+        },
+        {
+          "group": "Marcador exacto (más probables)",
+          "rows": [
+            {
+              "market": "correct_score",
+              "selection": "2-0",
+              "label": "2–0",
+              "p": 0.10724521497271695,
+              "fairOdds": 9.324425339204167
+            },
+            {
+              "market": "correct_score",
+              "selection": "1-0",
+              "label": "1–0",
+              "p": 0.10462003690922604,
+              "fairOdds": 9.558398463075038
+            },
+            {
+              "market": "correct_score",
+              "selection": "2-1",
+              "label": "2–1",
+              "p": 0.09875284618514513,
+              "fairOdds": 10.126290417241917
+            }
+          ]
+        }
+      ],
+      "mostLikelyScore": {
+        "home": 2,
+        "away": 0,
+        "p": 0.10724521497271695
+      },
+      "factors": [
+        {
+          "key": "home_attack",
+          "label": "Ataque local",
+          "value": "1.66 goles/partido",
+          "detail": "6 % más que la media · 12 partidos"
+        },
+        {
+          "key": "away_defense",
+          "label": "Defensa visitante",
+          "value": "1.57 concedidos/partido",
+          "detail": "21 % más que la media · 13 partidos"
+        },
+        {
+          "key": "away_attack",
+          "label": "Ataque visitante",
+          "value": "0.92 goles/partido",
+          "detail": "en la media de la liga · ajustado por rival"
+        },
+        {
+          "key": "home_defense",
+          "label": "Defensa local",
+          "value": "0.90 concedidos/partido",
+          "detail": "31 % menos que la media · ajustado por rival"
+        },
+        {
+          "key": "home_advantage",
+          "label": "Localía",
+          "value": "×1.29",
+          "detail": "estimada de 115 partidos"
+        },
+        {
+          "key": "uncertainty",
+          "label": "Intervalo 90%",
+          "value": "goles 2.3–4.2",
+          "detail": "local 45%–83% · 115 partidos"
+        },
+        {
+          "key": "home_position",
+          "label": "Posición local",
+          "value": "4.º · 28 pts",
+          "detail": "de 18 equipos"
+        },
+        {
+          "key": "away_position",
+          "label": "Posición visitante",
+          "value": "15.º · 12 pts",
+          "detail": "de 18 equipos"
+        },
+        {
+          "key": "home_form",
+          "label": "Forma local",
+          "value": "G-G-P-G-P · 9 pts",
+          "detail": "7 goles a favor · 3 en contra"
+        },
+        {
+          "key": "away_form",
+          "label": "Forma visitante",
+          "value": "G-P-E-E-P · 5 pts",
+          "detail": "8 goles a favor · 7 en contra"
+        }
+      ],
+      "steps": [
+        "Sincronizando Pro League Bélgica · corte 29 nov 2026, 19:01",
+        "Fuerza ajustada por rival · KAA 1.06 / 0.69 · ROY 1.02 / 1.21",
+        "Ponderando 102.6 partidos por antigüedad y calidad del rival",
+        "Proyección de goles 2.14 – 0.92 · total 3.07",
+        "Simulando 121 marcadores con incertidumbre del ajuste",
+        "20 mercados listos · marcador proyectado 2–1"
+      ],
+      "inputsAsOf": "2026-11-29T19:01:33.588Z",
+      "publishedAt": "2026-11-29T19:01:33.588Z",
+      "source": "pitchlab-football-v2",
+      "picks": [
+        {
+          "profile": "conservadora",
+          "market": "double_chance",
+          "selection": "1x",
+          "label": "KAA Gent o empate",
+          "p": 0.8449086896223406,
+          "fairOdds": 1.1835598476883729
+        },
+        {
+          "profile": "intermedia",
+          "market": "h2h",
+          "selection": "home",
+          "label": "KAA Gent gana",
+          "p": 0.6586097548257551,
+          "fairOdds": 1.5183498159157462
+        },
+        {
+          "profile": "arriesgada",
+          "market": "btts",
+          "selection": "no",
+          "label": "Ambos anotan: No",
+          "p": 0.47328278990771133,
+          "fairOdds": 2.1129016759620542
+        }
+      ],
+      "confidence": {
+        "score": 75,
+        "level": "alta",
+        "reasons": [
+          "Favorito claro",
+          "Muestra suficiente"
+        ]
+      },
+      "projectedScore": {
+        "home": 2,
+        "away": 1,
+        "p": 0.09875284618514513
+      },
+      "insights": {
+        "why": [
+          "KAA Gent gana en 66% de los escenarios; el empate, en 19%.",
+          "KAA Gent concede 31 % menos que la media.",
+          "Royal Antwerp concede 21 % más que la media."
+        ],
+        "restDays": {
+          "away": 28
+        }
+      },
+      "picksAt": "2026-11-29T19:01:33.588Z",
+      "matchContext": {
+        "stageName": "Regular season",
+        "venueCity": "Gent",
+        "venueCountry": "Belgium",
+        "venueCapacity": 20185
+      }
+    },
+    "pro-league-belgica-2026-12-27-kv-mechelen-zulte-waregem-6492aq": {
+      "game": "pro-league-belgica-2026-12-27-kv-mechelen-zulte-waregem-6492aq",
+      "model": {
+        "id": "pitchlab-statistical-pro-league-belgica",
+        "version": "2.0.0",
+        "status": "candidate",
+        "label": "Modelo PitchLab · en validación"
+      },
+      "projection": {
+        "home": 1.585379427345672,
+        "away": 1.4931179656334181,
+        "total": 3.07849739297909,
+        "margin": 0.09226146171225391
+      },
+      "x12": [
+        0.40590368935162446,
+        0.22829102734835957,
+        0.3658052833000162
+      ],
+      "probabilities": [
+        {
+          "market": "h2h",
+          "selection": "KV Mechelen gana",
+          "p": 0.40590368935162446,
+          "fairOdds": 2.4636386074671135
+        },
+        {
+          "market": "h2h",
+          "selection": "Empate",
+          "p": 0.22829102734835957,
+          "fairOdds": 4.380373646810283
+        },
+        {
+          "market": "h2h",
+          "selection": "Zulte Waregem gana",
+          "p": 0.3658052833000162,
+          "fairOdds": 2.7336947978956534
+        },
+        {
+          "market": "double_chance",
+          "selection": "KV Mechelen o empate",
+          "p": 0.6341947166999841,
+          "fairOdds": 1.5768027920564749
+        },
+        {
+          "market": "double_chance",
+          "selection": "Zulte Waregem o empate",
+          "p": 0.5940963106483758,
+          "fairOdds": 1.6832287662393246
+        },
+        {
+          "market": "double_chance",
+          "selection": "Sin empate",
+          "p": 0.7717089726516406,
+          "fairOdds": 1.2958252857472126
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.8068253187518399,
+          "fairOdds": 1.2394256560354373
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 2.5 goles",
+          "line": 2.5,
+          "p": 0.5941640459984106,
+          "fairOdds": 1.6830368763219898
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 2.5 goles",
+          "line": 2.5,
+          "p": 0.40583595400158945,
+          "fairOdds": 2.4640497968203268
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 3.5 goles",
+          "line": 3.5,
+          "p": 0.3703479445510707,
+          "fairOdds": 2.700163494122217
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 3.5 goles",
+          "line": 3.5,
+          "p": 0.6296520554489293,
+          "fairOdds": 1.5881787271972296
+        },
+        {
+          "market": "btts",
+          "selection": "Sí",
+          "p": 0.6110392030204094,
+          "fairOdds": 1.6365562063071082
+        },
+        {
+          "market": "btts",
+          "selection": "No",
+          "p": 0.38896079697959063,
+          "fairOdds": 2.570953185424678
+        },
+        {
+          "market": "team_totals",
+          "selection": "KV Mechelen más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.47033270292892393,
+          "fairOdds": 2.126154515245602
+        },
+        {
+          "market": "team_totals",
+          "selection": "KV Mechelen menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.5296672970710761,
+          "fairOdds": 1.8879776144945002
+        },
+        {
+          "market": "team_totals",
+          "selection": "Zulte Waregem más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.4398682839309628,
+          "fairOdds": 2.2734078280509755
+        },
+        {
+          "market": "team_totals",
+          "selection": "Zulte Waregem menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.5601317160690372,
+          "fairOdds": 1.7852943715059124
+        },
+        {
+          "market": "correct_score",
+          "selection": "1–1",
+          "p": 0.1035087708059102,
+          "fairOdds": 9.661017054053369
+        },
+        {
+          "market": "correct_score",
+          "selection": "2–1",
+          "p": 0.08636877672922545,
+          "fairOdds": 11.5782582302294
+        },
+        {
+          "market": "correct_score",
+          "selection": "1–2",
+          "p": 0.08134252910049282,
+          "fairOdds": 12.29369200906665
+        }
+      ],
+      "marketGroups": [
+        {
+          "group": "Resultado",
+          "rows": [
+            {
+              "market": "h2h",
+              "selection": "home",
+              "label": "KV Mechelen gana",
+              "p": 0.40590368935162446,
+              "fairOdds": 2.4636386074671135
+            },
+            {
+              "market": "h2h",
+              "selection": "draw",
+              "label": "Empate",
+              "p": 0.22829102734835957,
+              "fairOdds": 4.380373646810283
+            },
+            {
+              "market": "h2h",
+              "selection": "away",
+              "label": "Zulte Waregem gana",
+              "p": 0.3658052833000162,
+              "fairOdds": 2.7336947978956534
+            }
+          ]
+        },
+        {
+          "group": "Doble oportunidad",
+          "rows": [
+            {
+              "market": "double_chance",
+              "selection": "1x",
+              "label": "KV Mechelen o empate",
+              "p": 0.6341947166999841,
+              "fairOdds": 1.5768027920564749
+            },
+            {
+              "market": "double_chance",
+              "selection": "x2",
+              "label": "Zulte Waregem o empate",
+              "p": 0.5940963106483758,
+              "fairOdds": 1.6832287662393246
+            },
+            {
+              "market": "double_chance",
+              "selection": "12",
+              "label": "Sin empate",
+              "p": 0.7717089726516406,
+              "fairOdds": 1.2958252857472126
+            }
+          ]
+        },
+        {
+          "group": "Goles totales",
+          "rows": [
+            {
+              "market": "totals",
+              "selection": "over_1.5",
+              "label": "Más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.8068253187518399,
+              "fairOdds": 1.2394256560354373
+            },
+            {
+              "market": "totals",
+              "selection": "over_2.5",
+              "label": "Más de 2.5 goles",
+              "line": 2.5,
+              "p": 0.5941640459984106,
+              "fairOdds": 1.6830368763219898
+            },
+            {
+              "market": "totals",
+              "selection": "under_2.5",
+              "label": "Menos de 2.5 goles",
+              "line": 2.5,
+              "p": 0.40583595400158945,
+              "fairOdds": 2.4640497968203268
+            },
+            {
+              "market": "totals",
+              "selection": "over_3.5",
+              "label": "Más de 3.5 goles",
+              "line": 3.5,
+              "p": 0.3703479445510707,
+              "fairOdds": 2.700163494122217
+            },
+            {
+              "market": "totals",
+              "selection": "under_3.5",
+              "label": "Menos de 3.5 goles",
+              "line": 3.5,
+              "p": 0.6296520554489293,
+              "fairOdds": 1.5881787271972296
+            }
+          ]
+        },
+        {
+          "group": "Ambos anotan",
+          "rows": [
+            {
+              "market": "btts",
+              "selection": "yes",
+              "label": "Sí",
+              "p": 0.6110392030204094,
+              "fairOdds": 1.6365562063071082
+            },
+            {
+              "market": "btts",
+              "selection": "no",
+              "label": "No",
+              "p": 0.38896079697959063,
+              "fairOdds": 2.570953185424678
+            }
+          ]
+        },
+        {
+          "group": "Goles por equipo (1.5)",
+          "rows": [
+            {
+              "market": "team_totals",
+              "selection": "home_over",
+              "label": "KV Mechelen más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.47033270292892393,
+              "fairOdds": 2.126154515245602
+            },
+            {
+              "market": "team_totals",
+              "selection": "home_under",
+              "label": "KV Mechelen menos de 1.5 goles",
+              "line": 1.5,
+              "p": 0.5296672970710761,
+              "fairOdds": 1.8879776144945002
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_over",
+              "label": "Zulte Waregem más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.4398682839309628,
+              "fairOdds": 2.2734078280509755
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_under",
+              "label": "Zulte Waregem menos de 1.5 goles",
+              "line": 1.5,
+              "p": 0.5601317160690372,
+              "fairOdds": 1.7852943715059124
+            }
+          ]
+        },
+        {
+          "group": "Marcador exacto (más probables)",
+          "rows": [
+            {
+              "market": "correct_score",
+              "selection": "1-1",
+              "label": "1–1",
+              "p": 0.1035087708059102,
+              "fairOdds": 9.661017054053369
+            },
+            {
+              "market": "correct_score",
+              "selection": "2-1",
+              "label": "2–1",
+              "p": 0.08636877672922545,
+              "fairOdds": 11.5782582302294
+            },
+            {
+              "market": "correct_score",
+              "selection": "1-2",
+              "label": "1–2",
+              "p": 0.08134252910049282,
+              "fairOdds": 12.29369200906665
+            }
+          ]
+        }
+      ],
+      "mostLikelyScore": {
+        "home": 1,
+        "away": 1,
+        "p": 0.1035087708059102
+      },
+      "factors": [
+        {
+          "key": "home_attack",
+          "label": "Ataque local",
+          "value": "1.23 goles/partido",
+          "detail": "12 % menos que la media · 13 partidos"
+        },
+        {
+          "key": "away_defense",
+          "label": "Defensa visitante",
+          "value": "1.39 concedidos/partido",
+          "detail": "7 % más que la media · 13 partidos"
+        },
+        {
+          "key": "away_attack",
+          "label": "Ataque visitante",
+          "value": "1.49 goles/partido",
+          "detail": "9 % menos que la media · ajustado por rival"
+        },
+        {
+          "key": "home_defense",
+          "label": "Defensa local",
+          "value": "1.64 concedidos/partido",
+          "detail": "26 % más que la media · ajustado por rival"
+        },
+        {
+          "key": "home_advantage",
+          "label": "Localía",
+          "value": "×1.29",
+          "detail": "estimada de 115 partidos"
+        },
+        {
+          "key": "uncertainty",
+          "label": "Intervalo 90%",
+          "value": "goles 2.4–4.5",
+          "detail": "local 24%–65% · 115 partidos"
+        },
+        {
+          "key": "home_position",
+          "label": "Posición local",
+          "value": "16.º · 12 pts",
+          "detail": "de 18 equipos"
+        },
+        {
+          "key": "away_position",
+          "label": "Posición visitante",
+          "value": "10.º · 15 pts",
+          "detail": "de 18 equipos"
+        },
+        {
+          "key": "home_form",
+          "label": "Forma local",
+          "value": "G-G-P-P-P · 6 pts",
+          "detail": "6 goles a favor · 11 en contra"
+        },
+        {
+          "key": "away_form",
+          "label": "Forma visitante",
+          "value": "P-P-P-E-G · 4 pts",
+          "detail": "6 goles a favor · 13 en contra"
+        }
+      ],
+      "steps": [
+        "Sincronizando Pro League Bélgica · corte 29 nov 2026, 19:01",
+        "Fuerza ajustada por rival · KVM 0.88 / 1.26 · ZUL 0.91 / 1.07",
+        "Ponderando 102.6 partidos por antigüedad y calidad del rival",
+        "Proyección de goles 1.59 – 1.49 · total 3.08",
+        "Simulando 121 marcadores con incertidumbre del ajuste",
+        "20 mercados listos · marcador proyectado 2–1"
+      ],
+      "inputsAsOf": "2026-11-29T19:01:33.588Z",
+      "publishedAt": "2026-11-29T19:01:33.588Z",
+      "source": "pitchlab-football-v2",
+      "picks": [
+        {
+          "profile": "conservadora",
+          "market": "totals",
+          "selection": "over_1.5",
+          "label": "Más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.8068253187518399,
+          "fairOdds": 1.2394256560354373
+        },
+        {
+          "profile": "intermedia",
+          "market": "double_chance",
+          "selection": "1x",
+          "label": "KV Mechelen o empate",
+          "p": 0.6341947166999841,
+          "fairOdds": 1.5768027920564749
+        },
+        {
+          "profile": "arriesgada",
+          "market": "team_totals",
+          "selection": "home_over",
+          "label": "KV Mechelen más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.47033270292892393,
+          "fairOdds": 2.126154515245602
+        }
+      ],
+      "confidence": {
+        "score": 38,
+        "level": "baja",
+        "reasons": [
+          "Partido parejo",
+          "Muestra suficiente",
+          "Rango de incertidumbre amplio"
+        ]
+      },
+      "projectedScore": {
+        "home": 2,
+        "away": 1,
+        "p": 0.08636877672922545
+      },
+      "insights": {
+        "why": [
+          "KV Mechelen gana en 41% de los escenarios; el empate, en 23%.",
+          "KV Mechelen concede 26 % más que la media.",
+          "KV Mechelen anota 12 % menos que la media."
+        ],
+        "restDays": {
+          "home": 29,
+          "away": 29
+        }
+      },
+      "picksAt": "2026-11-29T19:01:33.588Z",
+      "matchContext": {
+        "stageName": "Regular season",
+        "venueCity": "Mechelen",
+        "venueCountry": "Belgium",
+        "venueCapacity": 16672
+      }
     }
   },
   "standings": [
@@ -24367,18 +23003,18 @@
       "name": "RC Sporting Charleroi",
       "shortName": "RC Sporting Charleroi",
       "code": "SPO",
-      "played": 12,
+      "played": 13,
       "won": 9,
-      "drawn": 1,
+      "drawn": 2,
       "lost": 2,
       "goalsFor": 28,
       "goalsAgainst": 15,
-      "points": 28,
+      "points": 29,
       "form": [
-        "W",
         "L",
         "W",
         "W",
+        "D",
         "D"
       ]
     },
@@ -24407,18 +23043,18 @@
       "name": "RSC Anderlecht",
       "shortName": "RSC Anderlecht",
       "code": "RSC",
-      "played": 12,
-      "won": 7,
+      "played": 13,
+      "won": 8,
       "drawn": 2,
       "lost": 3,
-      "goalsFor": 15,
+      "goalsFor": 16,
       "goalsAgainst": 12,
-      "points": 23,
+      "points": 26,
       "form": [
-        "W",
         "L",
         "W",
         "D",
+        "W",
         "W"
       ]
     },
@@ -24427,19 +23063,19 @@
       "name": "KRC Genk",
       "shortName": "KRC Genk",
       "code": "KRC",
-      "played": 12,
+      "played": 13,
       "won": 5,
-      "drawn": 3,
+      "drawn": 4,
       "lost": 4,
-      "goalsFor": 21,
-      "goalsAgainst": 15,
-      "points": 18,
+      "goalsFor": 24,
+      "goalsAgainst": 18,
+      "points": 19,
       "form": [
         "W",
+        "L",
+        "L",
         "W",
-        "L",
-        "L",
-        "W"
+        "D"
       ]
     },
     {
@@ -24467,19 +23103,59 @@
       "name": "Lommel SK",
       "shortName": "Lommel SK",
       "code": "LOM",
-      "played": 12,
+      "played": 13,
       "won": 4,
       "drawn": 4,
-      "lost": 4,
+      "lost": 5,
       "goalsFor": 16,
-      "goalsAgainst": 15,
+      "goalsAgainst": 16,
       "points": 16,
       "form": [
-        "W",
         "D",
         "W",
         "D",
+        "L",
         "L"
+      ]
+    },
+    {
+      "teamId": "pro-league-belgica.cercle-brugge",
+      "name": "Cercle Brugge",
+      "shortName": "Cercle Brugge",
+      "code": "CER",
+      "played": 13,
+      "won": 4,
+      "drawn": 3,
+      "lost": 6,
+      "goalsFor": 18,
+      "goalsAgainst": 23,
+      "points": 15,
+      "form": [
+        "L",
+        "W",
+        "W",
+        "W",
+        "W"
+      ]
+    },
+    {
+      "teamId": "pro-league-belgica.zulte-waregem",
+      "name": "SV Zulte Waregem",
+      "shortName": "Zulte Waregem",
+      "code": "ZUL",
+      "played": 13,
+      "won": 4,
+      "drawn": 3,
+      "lost": 6,
+      "goalsFor": 16,
+      "goalsAgainst": 22,
+      "points": 15,
+      "form": [
+        "L",
+        "L",
+        "L",
+        "D",
+        "W"
       ]
     },
     {
@@ -24503,6 +23179,46 @@
       ]
     },
     {
+      "teamId": "pro-league-belgica.beveren",
+      "name": "SK Beveren",
+      "shortName": "SK Beveren",
+      "code": "BEV",
+      "played": 13,
+      "won": 4,
+      "drawn": 2,
+      "lost": 7,
+      "goalsFor": 14,
+      "goalsAgainst": 23,
+      "points": 14,
+      "form": [
+        "D",
+        "L",
+        "L",
+        "W",
+        "D"
+      ]
+    },
+    {
+      "teamId": "pro-league-belgica.sint-truidense-vv",
+      "name": "Sint-Truidense VV",
+      "shortName": "Sint-Truidense VV",
+      "code": "SIN",
+      "played": 13,
+      "won": 3,
+      "drawn": 4,
+      "lost": 6,
+      "goalsFor": 27,
+      "goalsAgainst": 27,
+      "points": 13,
+      "form": [
+        "L",
+        "L",
+        "W",
+        "D",
+        "D"
+      ]
+    },
+    {
       "teamId": "pro-league-belgica.oud-heverlee-leuven",
       "name": "Oud-Heverlee Leuven",
       "shortName": "Oud-Heverlee Leuven",
@@ -24523,103 +23239,23 @@
       ]
     },
     {
-      "teamId": "pro-league-belgica.beveren",
-      "name": "SK Beveren",
-      "shortName": "SK Beveren",
-      "code": "BEV",
-      "played": 12,
-      "won": 4,
-      "drawn": 1,
-      "lost": 7,
-      "goalsFor": 14,
-      "goalsAgainst": 23,
-      "points": 13,
-      "form": [
-        "L",
-        "D",
-        "L",
-        "L",
-        "W"
-      ]
-    },
-    {
-      "teamId": "pro-league-belgica.sint-truidense-vv",
-      "name": "Sint-Truidense VV",
-      "shortName": "Sint-Truidense VV",
-      "code": "SIN",
-      "played": 12,
-      "won": 3,
-      "drawn": 3,
-      "lost": 6,
-      "goalsFor": 24,
-      "goalsAgainst": 24,
-      "points": 12,
-      "form": [
-        "L",
-        "L",
-        "L",
-        "W",
-        "D"
-      ]
-    },
-    {
       "teamId": "pro-league-belgica.royal-antwerp",
       "name": "Royal Antwerp FC",
       "shortName": "Royal Antwerp",
       "code": "ROY",
-      "played": 12,
+      "played": 13,
       "won": 3,
       "drawn": 3,
-      "lost": 6,
+      "lost": 7,
       "goalsFor": 20,
-      "goalsAgainst": 26,
+      "goalsAgainst": 27,
       "points": 12,
       "form": [
-        "L",
         "W",
         "L",
         "D",
-        "D"
-      ]
-    },
-    {
-      "teamId": "pro-league-belgica.cercle-brugge",
-      "name": "Cercle Brugge",
-      "shortName": "Cercle Brugge",
-      "code": "CER",
-      "played": 12,
-      "won": 3,
-      "drawn": 3,
-      "lost": 6,
-      "goalsFor": 15,
-      "goalsAgainst": 22,
-      "points": 12,
-      "form": [
-        "L",
-        "L",
-        "W",
-        "W",
-        "W"
-      ]
-    },
-    {
-      "teamId": "pro-league-belgica.zulte-waregem",
-      "name": "SV Zulte Waregem",
-      "shortName": "Zulte Waregem",
-      "code": "ZUL",
-      "played": 12,
-      "won": 3,
-      "drawn": 3,
-      "lost": 6,
-      "goalsFor": 15,
-      "goalsAgainst": 22,
-      "points": 12,
-      "form": [
-        "L",
-        "L",
-        "L",
-        "L",
-        "D"
+        "D",
+        "L"
       ]
     },
     {
@@ -24627,17 +23263,17 @@
       "name": "KV Mechelen",
       "shortName": "KV Mechelen",
       "code": "KVM",
-      "played": 12,
+      "played": 13,
       "won": 3,
       "drawn": 3,
-      "lost": 6,
-      "goalsFor": 14,
-      "goalsAgainst": 25,
+      "lost": 7,
+      "goalsFor": 15,
+      "goalsAgainst": 28,
       "points": 12,
       "form": [
         "W",
         "W",
-        "W",
+        "L",
         "L",
         "L"
       ]

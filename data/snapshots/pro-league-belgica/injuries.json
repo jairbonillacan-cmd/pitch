@@ -1,19 +1,10 @@
 {
   "schemaVersion": 1,
   "league": "pro-league-belgica",
-  "observedAt": "2026-11-28T18:41:58.164Z",
+  "observedAt": "2026-11-29T19:01:33.588Z",
   "source": "pitchlab-availability",
   "coverageStatus": "ok",
   "entries": [
-    {
-      "teamId": "pro-league-belgica.raal-la-louviere",
-      "player": "Joël Ito",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Achilles Tendon Injury",
-      "injuryType": "Achilles Tendon Injury",
-      "reportedAt": "2026-11-28T18:41:58.164Z"
-    },
     {
       "teamId": "pro-league-belgica.cercle-brugge",
       "player": "Abdoulie Manneh",
@@ -21,79 +12,34 @@
       "status": "Baja",
       "detail": "Hamstring Injury",
       "injuryType": "Hamstring Injury",
-      "reportedAt": "2026-11-28T18:41:58.164Z"
+      "reportedAt": "2026-11-29T19:01:33.588Z"
     },
     {
-      "teamId": "pro-league-belgica.cercle-brugge",
-      "player": "Yago Lincoln",
+      "teamId": "pro-league-belgica.kvc-westerlo",
+      "player": "Dylan Ourega",
       "position": "Defensa",
       "status": "Baja",
-      "detail": "Hamstring Injury",
-      "injuryType": "Hamstring Injury",
-      "reportedAt": "2026-11-28T18:41:58.164Z"
+      "detail": "Thigh Injury",
+      "injuryType": "Thigh Injury",
+      "reportedAt": "2026-11-29T19:01:33.588Z"
     },
     {
-      "teamId": "pro-league-belgica.brugge-kv",
-      "player": "Jan Virgili",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Groin Injury",
-      "injuryType": "Groin Injury",
-      "reportedAt": "2026-11-28T18:41:58.164Z"
-    },
-    {
-      "teamId": "pro-league-belgica.rsc-anderlecht",
-      "player": "Lucas Hey",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "Broken Leg",
-      "injuryType": "Broken Leg",
-      "reportedAt": "2026-11-28T18:41:58.164Z"
-    },
-    {
-      "teamId": "pro-league-belgica.kaa-gent",
-      "player": "Christian Burgess",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "Broken Leg",
-      "injuryType": "Broken Leg",
-      "reportedAt": "2026-11-28T18:41:58.164Z"
-    },
-    {
-      "teamId": "pro-league-belgica.kaa-gent",
-      "player": "Mouhamed El Ngom",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "Cruciate Ligament Injury",
-      "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-11-28T18:41:58.164Z"
-    },
-    {
-      "teamId": "pro-league-belgica.royale-union-saint-gilloise",
-      "player": "Kevin Mac Allister",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "Cruciate Ligament Injury",
-      "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-11-28T18:41:58.164Z"
-    },
-    {
-      "teamId": "pro-league-belgica.royale-union-saint-gilloise",
-      "player": "Mateo Biondic",
-      "position": "Delantero",
-      "status": "Baja",
-      "detail": "Ankle Injury",
-      "injuryType": "Ankle Injury",
-      "reportedAt": "2026-11-28T18:41:58.164Z"
-    },
-    {
-      "teamId": "pro-league-belgica.royale-union-saint-gilloise",
-      "player": "Nikki Havenaar",
+      "teamId": "pro-league-belgica.sporting-charleroi",
+      "player": "Massamba Sow",
       "position": "Defensa",
       "status": "Baja",
       "detail": "Unknown",
       "injuryType": "Unknown",
-      "reportedAt": "2026-11-28T18:41:58.164Z"
+      "reportedAt": "2026-11-29T19:01:33.588Z"
+    },
+    {
+      "teamId": "pro-league-belgica.sint-truidense-vv",
+      "player": "Shion Shinkawa",
+      "position": "Delantero",
+      "status": "Baja",
+      "detail": "fa_charge_of_improper_conduct",
+      "injuryType": "fa_charge_of_improper_conduct",
+      "reportedAt": "2026-11-29T19:01:33.588Z"
     },
     {
       "teamId": "pro-league-belgica.krc-genk",
@@ -102,7 +48,25 @@
       "status": "Baja",
       "detail": "red_card_suspension",
       "injuryType": "red_card_suspension",
-      "reportedAt": "2026-11-28T18:41:58.164Z"
+      "reportedAt": "2026-11-29T19:01:33.588Z"
+    },
+    {
+      "teamId": "pro-league-belgica.raal-la-louviere",
+      "player": "Joël Ito",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Achilles Tendon Injury",
+      "injuryType": "Achilles Tendon Injury",
+      "reportedAt": "2026-11-29T19:01:33.588Z"
+    },
+    {
+      "teamId": "pro-league-belgica.royal-antwerp",
+      "player": "Álvaro Cortés",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "yellow_or_red_card_suspension",
+      "injuryType": "yellow_or_red_card_suspension",
+      "reportedAt": "2026-11-29T19:01:33.588Z"
     }
   ]
 }

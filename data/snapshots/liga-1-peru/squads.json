@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "liga-1-peru",
   "seasonLabel": "2026",
-  "observedAt": "2026-11-28T18:41:58.164Z",
+  "observedAt": "2026-11-29T19:01:33.588Z",
   "teams": [
     {
       "teamId": "liga-1-peru.cajamarca",
@@ -24,7 +24,7 @@
           "winPct": 25.7
         }
       },
-      "updatedAt": "2026-11-28T18:41:58.164Z",
+      "updatedAt": "2026-11-29T19:01:33.588Z",
       "players": [
         {
           "id": "liga-1-peru.cajamarca.alejandro-posito",
@@ -1158,7 +1158,7 @@
           "winPct": 35.7
         }
       },
-      "updatedAt": "2026-11-28T18:41:58.164Z",
+      "updatedAt": "2026-11-29T19:01:33.588Z",
       "players": [
         {
           "id": "liga-1-peru.alianza-atletico-sullana.anthony-gordillo",
@@ -1193,7 +1193,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 0
+            "goalsConceded": 1
           },
           "candidatePicks": []
         },
@@ -1221,7 +1221,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 1,
+            "shots": 2,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -1230,7 +1230,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 1
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -1665,7 +1665,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 0,
+            "shots": 1,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -1674,7 +1674,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 1
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -1813,7 +1813,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 1,
+            "shots": 2,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -1822,7 +1822,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 0
+            "goalsConceded": 2
           },
           "candidatePicks": []
         },
@@ -1896,7 +1896,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 1
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -2144,7 +2144,7 @@
           "winPct": 46.9
         }
       },
-      "updatedAt": "2026-11-28T18:41:58.164Z",
+      "updatedAt": "2026-11-29T19:01:33.588Z",
       "players": [
         {
           "id": "liga-1-peru.melgar.abraham-aguinaga",
@@ -2216,7 +2216,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 0
+            "goalsConceded": 1
           },
           "candidatePicks": []
         },
@@ -2475,7 +2475,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 1
+            "goalsConceded": 2
           },
           "candidatePicks": []
         },
@@ -2559,16 +2559,16 @@
           "name": "Ian Arrospide",
           "shortName": "I. Arrospide",
           "jersey": "42",
-          "positionGroup": "MID",
-          "positionLabel": "Mediocampista",
+          "positionGroup": "DEF",
+          "positionLabel": "Defensa",
           "age": 17,
-          "birthDate": "2009-01-28",
-          "heightCm": null,
+          "birthDate": "2009-01-29",
+          "heightCm": 183,
           "weightKg": null,
-          "preferredFoot": null,
+          "preferredFoot": "R",
           "nationality": "Peru",
           "nationalityCode": null,
-          "photoKey": "pl-p:231244",
+          "photoKey": "pl-p:25293",
           "availability": "available",
           "injuryDetail": null,
           "expectedReturn": null,
@@ -2591,21 +2591,21 @@
           "candidatePicks": []
         },
         {
-          "id": "liga-1-peru.melgar.ian-arrospide-73",
-          "slug": "ian-arrospide-73",
+          "id": "liga-1-peru.melgar.ian-arrospide-93",
+          "slug": "ian-arrospide-93",
           "name": "Ian Arrospide",
           "shortName": "I. Arrospide",
           "jersey": "42",
-          "positionGroup": "DEF",
-          "positionLabel": "Defensa",
+          "positionGroup": "MID",
+          "positionLabel": "Mediocampista",
           "age": 17,
-          "birthDate": "2009-01-29",
-          "heightCm": 183,
+          "birthDate": "2009-01-28",
+          "heightCm": null,
           "weightKg": null,
-          "preferredFoot": "R",
+          "preferredFoot": null,
           "nationality": "Peru",
           "nationalityCode": null,
-          "photoKey": "pl-p:25293",
+          "photoKey": "pl-p:231244",
           "availability": "available",
           "injuryDetail": null,
           "expectedReturn": null,
@@ -2762,8 +2762,8 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 4,
-            "shotsOnTarget": 1,
+            "shots": 0,
+            "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -2771,7 +2771,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 1
+            "goalsConceded": 2
           },
           "candidatePicks": []
         },
@@ -2806,9 +2806,9 @@
             "yellowCards": 0,
             "redCards": 0,
             "offsides": 0,
-            "saves": 5,
+            "saves": 4,
             "shotsFaced": 0,
-            "goalsConceded": 2
+            "goalsConceded": 1
           },
           "candidatePicks": []
         },
@@ -2845,7 +2845,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 2
+            "goalsConceded": 1
           },
           "candidatePicks": []
         },
@@ -2919,7 +2919,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 1
+            "goalsConceded": 2
           },
           "candidatePicks": []
         },
@@ -2985,7 +2985,7 @@
             "goals": 0,
             "assists": 0,
             "shots": 1,
-            "shotsOnTarget": 0,
+            "shotsOnTarget": 1,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -2993,7 +2993,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 2
+            "goalsConceded": 1
           },
           "candidatePicks": []
         },
@@ -3058,7 +3058,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 1,
+            "shots": 0,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -3067,7 +3067,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 2
+            "goalsConceded": 1
           },
           "candidatePicks": []
         },
@@ -3132,8 +3132,8 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 1,
-            "shotsOnTarget": 0,
+            "shots": 2,
+            "shotsOnTarget": 1,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -3352,7 +3352,7 @@
           "winPct": 34.3
         }
       },
-      "updatedAt": "2026-11-28T18:41:58.164Z",
+      "updatedAt": "2026-11-29T19:01:33.588Z",
       "players": [
         {
           "id": "liga-1-peru.acd-juan-pablo-ii.adan-henricks",
@@ -3614,21 +3614,21 @@
           "candidatePicks": []
         },
         {
-          "id": "liga-1-peru.acd-juan-pablo-ii.diego-lozano",
-          "slug": "diego-lozano",
-          "name": "Diego Lozano",
-          "shortName": "D. Lozano",
-          "jersey": null,
+          "id": "liga-1-peru.acd-juan-pablo-ii.cristian-garcia",
+          "slug": "cristian-garcia",
+          "name": "Cristian García",
+          "shortName": "C. García",
+          "jersey": "5",
           "positionGroup": "MID",
           "positionLabel": "Mediocampista",
-          "age": 17,
-          "birthDate": "2009-05-26",
-          "heightCm": 181,
+          "age": 30,
+          "birthDate": "1996-07-22",
+          "heightCm": 180,
           "weightKg": null,
-          "preferredFoot": null,
-          "nationality": "Peru",
+          "preferredFoot": "R",
+          "nationality": "Argentina",
           "nationalityCode": null,
-          "photoKey": "pl-p:90761",
+          "photoKey": "pl-p:79061",
           "availability": "available",
           "injuryDetail": null,
           "expectedReturn": null,
@@ -3651,8 +3651,8 @@
           "candidatePicks": []
         },
         {
-          "id": "liga-1-peru.acd-juan-pablo-ii.diego-lozano-11",
-          "slug": "diego-lozano-11",
+          "id": "liga-1-peru.acd-juan-pablo-ii.diego-lozano",
+          "slug": "diego-lozano",
           "name": "Diego Lozano",
           "shortName": "D. Lozano",
           "jersey": "77",
@@ -3666,6 +3666,43 @@
           "nationality": "Peru",
           "nationalityCode": null,
           "photoKey": "pl-p:79066",
+          "availability": "available",
+          "injuryDetail": null,
+          "expectedReturn": null,
+          "stats": {
+            "appearances": 0,
+            "subIns": 0,
+            "goals": 0,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsSuffered": 0,
+            "yellowCards": 0,
+            "redCards": 0,
+            "offsides": 0,
+            "saves": 0,
+            "shotsFaced": 0,
+            "goalsConceded": 0
+          },
+          "candidatePicks": []
+        },
+        {
+          "id": "liga-1-peru.acd-juan-pablo-ii.diego-lozano-66",
+          "slug": "diego-lozano-66",
+          "name": "Diego Lozano",
+          "shortName": "D. Lozano",
+          "jersey": null,
+          "positionGroup": "MID",
+          "positionLabel": "Mediocampista",
+          "age": 17,
+          "birthDate": "2009-05-26",
+          "heightCm": 181,
+          "weightKg": null,
+          "preferredFoot": null,
+          "nationality": "Peru",
+          "nationalityCode": null,
+          "photoKey": "pl-p:90761",
           "availability": "available",
           "injuryDetail": null,
           "expectedReturn": null,
@@ -4500,43 +4537,6 @@
             "goalsConceded": 1
           },
           "candidatePicks": []
-        },
-        {
-          "id": "liga-1-peru.acd-juan-pablo-ii.nicolas-leguizamon",
-          "slug": "nicolas-leguizamon",
-          "name": "Nicolás Leguizamón",
-          "shortName": "N. Leguizamón",
-          "jersey": "25",
-          "positionGroup": "FWD",
-          "positionLabel": "Delantero",
-          "age": 31,
-          "birthDate": "1995-01-25",
-          "heightCm": 181,
-          "weightKg": null,
-          "preferredFoot": "R",
-          "nationality": "Argentina",
-          "nationalityCode": null,
-          "photoKey": "pl-p:19280",
-          "availability": "available",
-          "injuryDetail": null,
-          "expectedReturn": null,
-          "stats": {
-            "appearances": 0,
-            "subIns": 0,
-            "goals": 0,
-            "assists": 0,
-            "shots": 0,
-            "shotsOnTarget": 0,
-            "foulsCommitted": 0,
-            "foulsSuffered": 0,
-            "yellowCards": 0,
-            "redCards": 0,
-            "offsides": 0,
-            "saves": 0,
-            "shotsFaced": 0,
-            "goalsConceded": 0
-          },
-          "candidatePicks": []
         }
       ]
     },
@@ -4560,7 +4560,7 @@
           "winPct": 38.6
         }
       },
-      "updatedAt": "2026-11-28T18:41:58.164Z",
+      "updatedAt": "2026-11-29T19:01:33.588Z",
       "players": [
         {
           "id": "liga-1-peru.cienciano.ademar-robles",
@@ -4570,7 +4570,7 @@
           "jersey": "29",
           "positionGroup": "MID",
           "positionLabel": "Mediocampista",
-          "age": 31,
+          "age": 32,
           "birthDate": "1994-11-29",
           "heightCm": 178,
           "weightKg": null,
@@ -4586,7 +4586,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 0,
+            "shots": 1,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -4595,7 +4595,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 0
+            "goalsConceded": 2
           },
           "candidatePicks": []
         },
@@ -4706,7 +4706,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 2
+            "goalsConceded": 1
           },
           "candidatePicks": []
         },
@@ -4845,7 +4845,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 2,
+            "shots": 0,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -4854,7 +4854,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 1
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -4919,7 +4919,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 0,
+            "shots": 1,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -4928,7 +4928,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 0
+            "goalsConceded": 1
           },
           "candidatePicks": []
         },
@@ -4963,9 +4963,9 @@
             "yellowCards": 0,
             "redCards": 0,
             "offsides": 0,
-            "saves": 5,
+            "saves": 1,
             "shotsFaced": 0,
-            "goalsConceded": 1
+            "goalsConceded": 2
           },
           "candidatePicks": []
         },
@@ -5178,8 +5178,8 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 2,
-            "shotsOnTarget": 1,
+            "shots": 1,
+            "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -5187,7 +5187,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 2
+            "goalsConceded": 1
           },
           "candidatePicks": []
         },
@@ -5252,8 +5252,8 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 0,
-            "shotsOnTarget": 0,
+            "shots": 1,
+            "shotsOnTarget": 1,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -5261,7 +5261,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 1
+            "goalsConceded": 2
           },
           "candidatePicks": []
         },
@@ -5583,7 +5583,7 @@
           "winPct": 47.1
         }
       },
-      "updatedAt": "2026-11-28T18:41:58.164Z",
+      "updatedAt": "2026-11-29T19:01:33.588Z",
       "players": [
         {
           "id": "liga-1-peru.sport-huancayo.aldair-ccorahua",
@@ -5646,7 +5646,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 2,
+            "shots": 1,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -5794,8 +5794,8 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 2,
-            "shotsOnTarget": 1,
+            "shots": 1,
+            "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -5803,7 +5803,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 0
+            "goalsConceded": 1
           },
           "candidatePicks": []
         },
@@ -6099,7 +6099,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 0
+            "goalsConceded": 1
           },
           "candidatePicks": []
         },
@@ -6275,7 +6275,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 1,
+            "shots": 0,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -6284,7 +6284,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 0
+            "goalsConceded": 1
           },
           "candidatePicks": []
         },
@@ -6349,8 +6349,8 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 2,
-            "shotsOnTarget": 0,
+            "shots": 6,
+            "shotsOnTarget": 2,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -6358,7 +6358,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 1
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -6386,8 +6386,8 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 2,
-            "shotsOnTarget": 1,
+            "shots": 1,
+            "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -6395,7 +6395,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 0
+            "goalsConceded": 1
           },
           "candidatePicks": []
         },
@@ -6580,7 +6580,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 1
+            "goalsConceded": 0
           },
           "candidatePicks": []
         }
@@ -6606,7 +6606,7 @@
           "winPct": 38.2
         }
       },
-      "updatedAt": "2026-11-28T18:41:58.164Z",
+      "updatedAt": "2026-11-29T19:01:33.588Z",
       "players": [
         {
           "id": "liga-1-peru.los-chankas-cyc.abdiel-ayarza",
@@ -7592,7 +7592,7 @@
           "winPct": 56.4
         }
       },
-      "updatedAt": "2026-11-28T18:41:58.164Z",
+      "updatedAt": "2026-11-29T19:01:33.588Z",
       "players": [
         {
           "id": "liga-1-peru.alianza-lima.alan-cantero",
@@ -7618,7 +7618,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 0,
+            "shots": 1,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -7877,8 +7877,8 @@
             "subIns": 0,
             "goals": 1,
             "assists": 0,
-            "shots": 2,
-            "shotsOnTarget": 1,
+            "shots": 4,
+            "shotsOnTarget": 2,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -7886,7 +7886,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 1
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -7914,7 +7914,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 0,
+            "shots": 1,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -7923,7 +7923,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 1
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -7988,8 +7988,8 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 1,
-            "shotsOnTarget": 1,
+            "shots": 3,
+            "shotsOnTarget": 2,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -7997,7 +7997,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 1
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -8173,7 +8173,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 1,
+            "shots": 0,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -8441,7 +8441,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 0
+            "goalsConceded": 1
           },
           "candidatePicks": []
         },
@@ -8543,7 +8543,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 2,
+            "shots": 0,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -8552,7 +8552,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 0
+            "goalsConceded": 1
           },
           "candidatePicks": []
         },
@@ -8580,7 +8580,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 1,
+            "shots": 0,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -8589,7 +8589,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 1
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -8691,7 +8691,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 1,
+            "shots": 0,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "super-lig",
   "season": "2026/27",
-  "updatedAt": "2026-11-28T18:41:58.164Z",
+  "updatedAt": "2026-11-29T19:01:33.588Z",
   "matches": [
     {
       "id": "super-lig-2026-08-14-galatasaray-corum-55kt5k",
@@ -1234,6 +1234,39 @@
       "awayTeam": "super-lig.amedspor",
       "homeScore": 1,
       "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "super-lig-2026-11-29-corum-kocaelispor-j0ooe7",
+      "date": "2026-11-29",
+      "startTime": "2026-11-29T10:30:00.000Z",
+      "round": "Regular season · Matchday 13",
+      "homeTeam": "super-lig.corum",
+      "awayTeam": "super-lig.kocaelispor",
+      "homeScore": 0,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "super-lig-2026-11-29-eyupspor-basaksehir-mltmof",
+      "date": "2026-11-29",
+      "startTime": "2026-11-29T13:00:00.000Z",
+      "round": "Regular season · Matchday 13",
+      "homeTeam": "super-lig.eyupspor",
+      "awayTeam": "super-lig.basaksehir",
+      "homeScore": 1,
+      "awayScore": 5,
+      "neutralSite": false
+    },
+    {
+      "id": "super-lig-2026-11-29-fenerbahce-erzurumspor-f159ug",
+      "date": "2026-11-29",
+      "startTime": "2026-11-29T16:00:00.000Z",
+      "round": "Regular season · Matchday 13",
+      "homeTeam": "super-lig.fenerbahce",
+      "awayTeam": "super-lig.erzurumspor",
+      "homeScore": 3,
+      "awayScore": 0,
       "neutralSite": false
     }
   ]
