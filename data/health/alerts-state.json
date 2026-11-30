@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAtUtc": "2026-11-30T01:36:18Z",
+  "updatedAtUtc": "2026-11-30T08:48:30Z",
   "openIncidents": {
     "validation::calendario::bundesliga": {
       "incidentKey": "validation::calendario::bundesliga",
@@ -12,9 +12,9 @@
       "workflowId": "pre-mvp-snapshot",
       "message": "EMPTY_OR_REGRESSED_SNAPSHOT: El candidato perdió marcadores finales en Jornada 11 (8 < 9).",
       "failingSinceUtc": "2026-11-28T00:46:51.260Z",
-      "lastSeenAtUtc": "2026-11-30T01:36:18Z",
+      "lastSeenAtUtc": "2026-11-30T08:48:30Z",
       "emailedAtUtc": null,
-      "occurrences": 19
+      "occurrences": 20
     },
     "validation::calendario::serie-a": {
       "incidentKey": "validation::calendario::serie-a",
@@ -26,9 +26,9 @@
       "workflowId": "pre-mvp-snapshot",
       "message": "EMPTY_OR_REGRESSED_SNAPSHOT: El candidato perdió marcadores finales en Jornada 13 (8 < 10).",
       "failingSinceUtc": "2026-11-28T13:26:26.978Z",
-      "lastSeenAtUtc": "2026-11-30T01:36:18Z",
+      "lastSeenAtUtc": "2026-11-30T08:48:30Z",
       "emailedAtUtc": null,
-      "occurrences": 15
+      "occurrences": 16
     },
     "validation::calendario::ligue-1": {
       "incidentKey": "validation::calendario::ligue-1",
@@ -40,9 +40,9 @@
       "workflowId": "pre-mvp-snapshot",
       "message": "EMPTY_OR_REGRESSED_SNAPSHOT: El candidato perdió marcadores finales en Jornada 12 (6 < 9).",
       "failingSinceUtc": "2026-11-28T00:46:51.260Z",
-      "lastSeenAtUtc": "2026-11-30T01:36:18Z",
+      "lastSeenAtUtc": "2026-11-30T08:48:30Z",
       "emailedAtUtc": null,
-      "occurrences": 19
+      "occurrences": 20
     },
     "validation::calendario::liga-mx": {
       "incidentKey": "validation::calendario::liga-mx",
@@ -54,9 +54,9 @@
       "workflowId": "pre-mvp-snapshot",
       "message": "EMPTY_OR_REGRESSED_SNAPSHOT: El candidato perdió marcadores finales en Liguilla (6 < 9).",
       "failingSinceUtc": "2026-11-26T20:07:51.050Z",
-      "lastSeenAtUtc": "2026-11-30T01:36:18Z",
+      "lastSeenAtUtc": "2026-11-30T08:48:30Z",
       "emailedAtUtc": null,
-      "occurrences": 28
+      "occurrences": 29
     }
   }
 }

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAtUtc": "2026-11-30T01:36:18Z",
+  "generatedAtUtc": "2026-11-30T08:48:30Z",
   "overallStatus": "critical",
   "thresholdsHours": {
     "calendario": 30,
@@ -16,9 +16,9 @@
       "label": "Momios automáticos",
       "workflowFile": ".github/workflows/odds-refresh.yml",
       "status": "ok",
-      "lastRunAtUtc": "2026-11-30T01:36:18Z",
-      "lastSuccessAtUtc": "2026-11-30T01:36:18Z",
-      "durationMs": 18443,
+      "lastRunAtUtc": "2026-11-30T08:48:30Z",
+      "lastSuccessAtUtc": "2026-11-30T08:48:30Z",
+      "durationMs": 23229,
       "cadenceLabel": "Multi-régimen: cada 90–120 min en jornada y pre-partido · 3×/día entre semana",
       "lastError": null
     },
@@ -44,9 +44,9 @@
       "cells": {
         "calendario": {
           "dataType": "calendario",
-          "status": "ok",
+          "status": "warning",
           "updatedAtUtc": "2026-11-29T22:49:23.642Z",
-          "ageHours": 2.8,
+          "ageHours": 10,
           "maxHours": 12,
           "sourceLabel": "nflverse",
           "recordsCount": 16,
@@ -57,7 +57,7 @@
           "dataType": "bajas",
           "status": "ok",
           "updatedAtUtc": "2026-11-29T22:49:23.642Z",
-          "ageHours": 2.8,
+          "ageHours": 10,
           "maxHours": 36,
           "sourceLabel": "nflverse-cc-by-4.0",
           "recordsCount": 155,
@@ -67,7 +67,7 @@
         "momios": {
           "dataType": "momios",
           "status": "ok",
-          "updatedAtUtc": "2026-11-30T01:36:18Z",
+          "updatedAtUtc": "2026-11-30T08:48:30Z",
           "ageHours": 0,
           "maxHours": 36,
           "sourceLabel": "Bzzoiro / The Odds API / Betfair",
@@ -96,7 +96,7 @@
           "dataType": "calendario",
           "status": "ok",
           "updatedAtUtc": "2026-11-29T22:49:23.642Z",
-          "ageHours": 2.8,
+          "ageHours": 10,
           "maxHours": 30,
           "sourceLabel": "football-data",
           "recordsCount": 20,
@@ -107,7 +107,7 @@
           "dataType": "bajas",
           "status": "ok",
           "updatedAtUtc": "2026-11-29T22:49:23.642Z",
-          "ageHours": 2.8,
+          "ageHours": 10,
           "maxHours": 36,
           "sourceLabel": "espn-public-eng.1",
           "recordsCount": 0,
@@ -117,12 +117,12 @@
         "momios": {
           "dataType": "momios",
           "status": "ok",
-          "updatedAtUtc": "2026-11-29T16:43:39Z",
-          "ageHours": 8.9,
+          "updatedAtUtc": "2026-11-30T08:48:30Z",
+          "ageHours": 0,
           "maxHours": 36,
           "sourceLabel": "bet365, bwin",
-          "recordsCount": 1413,
-          "note": "1413 cuotas vigentes (< 72 h)",
+          "recordsCount": 1523,
+          "note": "1523 cuotas vigentes (< 72 h)",
           "lastError": null
         },
         "alineaciones": {
@@ -146,7 +146,7 @@
           "dataType": "calendario",
           "status": "ok",
           "updatedAtUtc": "2026-11-29T19:07:32.115Z",
-          "ageHours": 6.5,
+          "ageHours": 13.7,
           "maxHours": 30,
           "sourceLabel": "openfootball+football-data",
           "recordsCount": 10,
@@ -157,7 +157,7 @@
           "dataType": "bajas",
           "status": "ok",
           "updatedAtUtc": "2026-11-29T19:07:32.115Z",
-          "ageHours": 6.5,
+          "ageHours": 13.7,
           "maxHours": 36,
           "sourceLabel": "espn-public-esp.1",
           "recordsCount": 0,
@@ -167,7 +167,7 @@
         "momios": {
           "dataType": "momios",
           "status": "ok",
-          "updatedAtUtc": "2026-11-30T01:36:18Z",
+          "updatedAtUtc": "2026-11-30T08:48:30Z",
           "ageHours": 0,
           "maxHours": 36,
           "sourceLabel": "Bzzoiro / The Odds API / Betfair",
@@ -196,7 +196,7 @@
           "dataType": "calendario",
           "status": "error",
           "updatedAtUtc": "2026-11-29T22:49:23.642Z",
-          "ageHours": 2.8,
+          "ageHours": 10,
           "maxHours": 30,
           "sourceLabel": "openfootball+football-data",
           "recordsCount": 18,
@@ -211,7 +211,7 @@
           "dataType": "bajas",
           "status": "ok",
           "updatedAtUtc": "2026-11-29T22:49:23.642Z",
-          "ageHours": 2.8,
+          "ageHours": 10,
           "maxHours": 36,
           "sourceLabel": "espn-public-ger.1",
           "recordsCount": 0,
@@ -221,12 +221,12 @@
         "momios": {
           "dataType": "momios",
           "status": "ok",
-          "updatedAtUtc": "2026-11-29T16:43:39Z",
-          "ageHours": 8.9,
+          "updatedAtUtc": "2026-11-30T08:48:30Z",
+          "ageHours": 0,
           "maxHours": 36,
           "sourceLabel": "bet365, bwin",
-          "recordsCount": 1022,
-          "note": "1022 cuotas vigentes (< 72 h)",
+          "recordsCount": 1141,
+          "note": "1141 cuotas vigentes (< 72 h)",
           "lastError": null
         },
         "alineaciones": {
@@ -250,7 +250,7 @@
           "dataType": "calendario",
           "status": "error",
           "updatedAtUtc": "2026-11-28T00:46:51.260Z",
-          "ageHours": 48.8,
+          "ageHours": 56,
           "maxHours": 12,
           "sourceLabel": "openfootball+football-data",
           "recordsCount": 20,
@@ -265,7 +265,7 @@
           "dataType": "bajas",
           "status": "ok",
           "updatedAtUtc": "2026-11-29T22:49:23.642Z",
-          "ageHours": 2.8,
+          "ageHours": 10,
           "maxHours": 36,
           "sourceLabel": "espn-public-ita.1",
           "recordsCount": 0,
@@ -275,12 +275,12 @@
         "momios": {
           "dataType": "momios",
           "status": "ok",
-          "updatedAtUtc": "2026-11-30T01:36:18Z",
+          "updatedAtUtc": "2026-11-30T08:48:30Z",
           "ageHours": 0,
           "maxHours": 36,
           "sourceLabel": "bet365, bwin",
-          "recordsCount": 1044,
-          "note": "1044 cuotas vigentes (< 72 h)",
+          "recordsCount": 1073,
+          "note": "1073 cuotas vigentes (< 72 h)",
           "lastError": null
         },
         "alineaciones": {
@@ -304,7 +304,7 @@
           "dataType": "calendario",
           "status": "error",
           "updatedAtUtc": "2026-11-27T19:55:57.623Z",
-          "ageHours": 53.7,
+          "ageHours": 60.9,
           "maxHours": 12,
           "sourceLabel": "openfootball+football-data",
           "recordsCount": 18,
@@ -319,7 +319,7 @@
           "dataType": "bajas",
           "status": "ok",
           "updatedAtUtc": "2026-11-29T22:49:23.642Z",
-          "ageHours": 2.8,
+          "ageHours": 10,
           "maxHours": 36,
           "sourceLabel": "espn-public-fra.1",
           "recordsCount": 0,
@@ -330,7 +330,7 @@
           "dataType": "momios",
           "status": "ok",
           "updatedAtUtc": "2026-11-29T19:29:48Z",
-          "ageHours": 6.1,
+          "ageHours": 13.3,
           "maxHours": 36,
           "sourceLabel": "bet365, bwin",
           "recordsCount": 930,
@@ -358,7 +358,7 @@
           "dataType": "calendario",
           "status": "error",
           "updatedAtUtc": "2026-11-25T20:29:53.678Z",
-          "ageHours": 101.1,
+          "ageHours": 108.3,
           "maxHours": 12,
           "sourceLabel": "espn",
           "recordsCount": 17,
@@ -373,7 +373,7 @@
           "dataType": "bajas",
           "status": "ok",
           "updatedAtUtc": "2026-11-29T22:49:23.642Z",
-          "ageHours": 2.8,
+          "ageHours": 10,
           "maxHours": 36,
           "sourceLabel": "espn-public-mex.1",
           "recordsCount": 0,
@@ -384,7 +384,7 @@
           "dataType": "momios",
           "status": "ok",
           "updatedAtUtc": "2026-11-30T01:36:18Z",
-          "ageHours": 0,
+          "ageHours": 7.2,
           "maxHours": 36,
           "sourceLabel": "bet365, bwin",
           "recordsCount": 400,
@@ -416,9 +416,9 @@
       "workflowId": "pre-mvp-snapshot",
       "message": "EMPTY_OR_REGRESSED_SNAPSHOT: El candidato perdió marcadores finales en Liguilla (6 < 9).",
       "failingSinceUtc": "2026-11-26T20:07:51.050Z",
-      "lastSeenAtUtc": "2026-11-30T01:36:18Z",
+      "lastSeenAtUtc": "2026-11-30T08:48:30Z",
       "emailedAtUtc": null,
-      "occurrences": 28
+      "occurrences": 29
     },
     {
       "incidentKey": "validation::calendario::bundesliga",
@@ -430,9 +430,9 @@
       "workflowId": "pre-mvp-snapshot",
       "message": "EMPTY_OR_REGRESSED_SNAPSHOT: El candidato perdió marcadores finales en Jornada 11 (8 < 9).",
       "failingSinceUtc": "2026-11-28T00:46:51.260Z",
-      "lastSeenAtUtc": "2026-11-30T01:36:18Z",
+      "lastSeenAtUtc": "2026-11-30T08:48:30Z",
       "emailedAtUtc": null,
-      "occurrences": 19
+      "occurrences": 20
     },
     {
       "incidentKey": "validation::calendario::ligue-1",
@@ -444,9 +444,9 @@
       "workflowId": "pre-mvp-snapshot",
       "message": "EMPTY_OR_REGRESSED_SNAPSHOT: El candidato perdió marcadores finales en Jornada 12 (6 < 9).",
       "failingSinceUtc": "2026-11-28T00:46:51.260Z",
-      "lastSeenAtUtc": "2026-11-30T01:36:18Z",
+      "lastSeenAtUtc": "2026-11-30T08:48:30Z",
       "emailedAtUtc": null,
-      "occurrences": 19
+      "occurrences": 20
     },
     {
       "incidentKey": "validation::calendario::serie-a",
@@ -458,9 +458,9 @@
       "workflowId": "pre-mvp-snapshot",
       "message": "EMPTY_OR_REGRESSED_SNAPSHOT: El candidato perdió marcadores finales en Jornada 13 (8 < 10).",
       "failingSinceUtc": "2026-11-28T13:26:26.978Z",
-      "lastSeenAtUtc": "2026-11-30T01:36:18Z",
+      "lastSeenAtUtc": "2026-11-30T08:48:30Z",
       "emailedAtUtc": null,
-      "occurrences": 15
+      "occurrences": 16
     }
   ]
 }
