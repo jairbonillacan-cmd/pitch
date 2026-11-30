@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "nfl",
   "season": "nfl-2026",
-  "updatedAt": "2026-11-29T22:49:23.642Z",
+  "updatedAt": "2026-11-30T15:58:07.339Z",
   "matches": [
     {
       "id": "nfl-2026-w1-new-england-patriots-seattle-seahawks",
@@ -1916,6 +1916,50 @@
       "awayTeam": "nfl.atlanta-falcons",
       "homeScore": 28,
       "awayScore": 14,
+      "neutralSite": false
+    },
+    {
+      "id": "nfl-2026-w12-new-england-patriots-los-angeles-chargers",
+      "date": "2026-11-29",
+      "startTime": "2026-11-29T21:05:00.000Z",
+      "round": "Semana 12",
+      "homeTeam": "nfl.los-angeles-chargers",
+      "awayTeam": "nfl.new-england-patriots",
+      "homeScore": 10,
+      "awayScore": 35,
+      "neutralSite": false
+    },
+    {
+      "id": "nfl-2026-w12-washington-commanders-arizona-cardinals",
+      "date": "2026-11-29",
+      "startTime": "2026-11-29T21:25:00.000Z",
+      "round": "Semana 12",
+      "homeTeam": "nfl.arizona-cardinals",
+      "awayTeam": "nfl.washington-commanders",
+      "homeScore": 17,
+      "awayScore": 27,
+      "neutralSite": false
+    },
+    {
+      "id": "nfl-2026-w12-seattle-seahawks-san-francisco-49ers",
+      "date": "2026-11-29",
+      "startTime": "2026-11-29T21:25:00.000Z",
+      "round": "Semana 12",
+      "homeTeam": "nfl.san-francisco-49ers",
+      "awayTeam": "nfl.seattle-seahawks",
+      "homeScore": 20,
+      "awayScore": 17,
+      "neutralSite": false
+    },
+    {
+      "id": "nfl-2026-w12-las-vegas-raiders-cleveland-browns",
+      "date": "2026-11-30",
+      "startTime": "2026-11-30T01:20:00.000Z",
+      "round": "Semana 12",
+      "homeTeam": "nfl.cleveland-browns",
+      "awayTeam": "nfl.las-vegas-raiders",
+      "homeScore": 13,
+      "awayScore": 16,
       "neutralSite": false
     }
   ]
