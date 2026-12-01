@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "nfl",
   "season": "nfl-2026",
-  "updatedAt": "2026-12-01T00:04:27.165Z",
+  "updatedAt": "2026-12-01T07:54:53.452Z",
   "matches": [
     {
       "id": "nfl-2026-w1-new-england-patriots-seattle-seahawks",
@@ -1960,6 +1960,17 @@
       "awayTeam": "nfl.las-vegas-raiders",
       "homeScore": 13,
       "awayScore": 16,
+      "neutralSite": false
+    },
+    {
+      "id": "nfl-2026-w12-carolina-panthers-tampa-bay-buccaneers",
+      "date": "2026-12-01",
+      "startTime": "2026-12-01T01:15:00.000Z",
+      "round": "Semana 12",
+      "homeTeam": "nfl.tampa-bay-buccaneers",
+      "awayTeam": "nfl.carolina-panthers",
+      "homeScore": 20,
+      "awayScore": 38,
       "neutralSite": false
     }
   ]

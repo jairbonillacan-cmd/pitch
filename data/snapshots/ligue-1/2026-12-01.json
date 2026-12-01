@@ -7491,6 +7491,84 @@
     },
     "ligue-1-2026-27-md13-toulouse-paris-saint-germain": {
       "game": "ligue-1-2026-27-md13-toulouse-paris-saint-germain",
+      "cortex": {
+        "headline": "PSG favorito con 55 % y el Toulouse sostiene su localía",
+        "headlineOrigin": "ia",
+        "sections": [
+          {
+            "key": "lectura",
+            "title": "La lectura",
+            "text": "El PSG llega primero con 29 puntos y una diferencia de 15, además de un día más de descanso que el Toulouse. El local es décimo con 17 puntos y diferencia de 2, así que su margen está en el orden y no en el volumen ofensivo.",
+            "origin": "ia"
+          },
+          {
+            "key": "goles",
+            "title": "Goles",
+            "text": "Se espera un total de 3.00 goles, con 58 % de más de 2.5 y 58 % de ambos anotan. El PSG aporta 1.75 esperados por 1.25 del Toulouse: el peso ofensivo se inclina al visitante.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Goles esperados",
+                "home": 1.25,
+                "away": 1.75
+              },
+              {
+                "label": "Ambos anotan",
+                "value": "58 %"
+              },
+              {
+                "label": "Más de 2.5 goles",
+                "value": "58 %"
+              }
+            ]
+          },
+          {
+            "key": "ritmo",
+            "title": "Ritmo del partido",
+            "text": "El total de córners es 8.8, con 4.9 del PSG y 3.9 del Toulouse: el visitante empuja más arriba. Las faltas suman 21.3, con 12.6 del local, señal de un partido cortado por el equipo de casa.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Tiros de esquina",
+                "home": 3.9,
+                "away": 4.9
+              },
+              {
+                "label": "Faltas",
+                "home": 12.6,
+                "away": 8.7
+              },
+              {
+                "label": "Amarillas",
+                "home": 1.6,
+                "away": 1.5
+              }
+            ]
+          },
+          {
+            "key": "tabla",
+            "title": "Tabla y descanso",
+            "text": "El PSG es primero con 29 puntos en 12 jornadas y descansa 6 días. El Toulouse es décimo con 17 puntos y llega con 5 días de descanso.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Puntos",
+                "home": 17,
+                "away": 29
+              }
+            ]
+          },
+          {
+            "key": "cambia",
+            "title": "Qué podría cambiarlo",
+            "text": "Las alineaciones pueden ajustar el peso ofensivo del PSG. El criterio del árbitro importa con 21.3 faltas previstas. El primer gol define si el Toulouse sostiene el orden o se estira.",
+            "origin": "ia"
+          }
+        ],
+        "fingerprint": "2612b309d3f482ce",
+        "generatedAt": "2026-12-01T07:56:30.404Z",
+        "version": "2"
+      },
       "counts": {
         "corners": {
           "home": 3.9,
