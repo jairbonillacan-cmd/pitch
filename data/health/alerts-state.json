@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAtUtc": "2026-12-01T00:04:27.165Z",
+  "updatedAtUtc": "2026-12-01T00:27:32Z",
   "openIncidents": {
     "validation::calendario::liga-mx": {
       "incidentKey": "validation::calendario::liga-mx",
@@ -12,9 +12,9 @@
       "workflowId": "pre-mvp-snapshot",
       "message": "EMPTY_OR_REGRESSED_SNAPSHOT: El candidato perdió marcadores finales en Liguilla (6 < 9).",
       "failingSinceUtc": "2026-11-26T20:07:51.050Z",
-      "lastSeenAtUtc": "2026-12-01T00:04:27.165Z",
+      "lastSeenAtUtc": "2026-12-01T00:27:32Z",
       "emailedAtUtc": null,
-      "occurrences": 31
+      "occurrences": 32
     }
   }
 }
