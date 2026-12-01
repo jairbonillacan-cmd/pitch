@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "liga-mx",
   "season": "liga-mx-2026-apertura",
-  "updatedAt": "2026-11-25T20:29:53.678Z",
+  "updatedAt": "2026-12-01T22:59:21.544Z",
   "matches": [
     {
       "id": "mx-2026-j1-necaxa-atlante-401877045",
@@ -1707,6 +1707,72 @@
       "awayTeam": "liga-mx.america",
       "homeScore": 0,
       "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "mx-2026-lg-pachuca-chivas-401931982",
+      "date": "2026-11-27",
+      "startTime": "2026-11-27T01:00Z",
+      "round": "Liguilla",
+      "homeTeam": "liga-mx.pachuca",
+      "awayTeam": "liga-mx.chivas",
+      "homeScore": 2,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "mx-2026-lg-leon-cruz-azul-401931995",
+      "date": "2026-11-27",
+      "startTime": "2026-11-27T03:10Z",
+      "round": "Liguilla",
+      "homeTeam": "liga-mx.leon",
+      "awayTeam": "liga-mx.cruz-azul",
+      "homeScore": 0,
+      "awayScore": 4,
+      "neutralSite": false
+    },
+    {
+      "id": "mx-2026-lg-atlas-toluca-401931997",
+      "date": "2026-11-29",
+      "startTime": "2026-11-29T01:00Z",
+      "round": "Liguilla",
+      "homeTeam": "liga-mx.atlas",
+      "awayTeam": "liga-mx.toluca",
+      "homeScore": 2,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "mx-2026-lg-america-monterrey-401931996",
+      "date": "2026-11-29",
+      "startTime": "2026-11-29T03:10Z",
+      "round": "Liguilla",
+      "homeTeam": "liga-mx.america",
+      "awayTeam": "liga-mx.monterrey",
+      "homeScore": 0,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "mx-2026-lg-chivas-pachuca-401931983",
+      "date": "2026-11-30",
+      "startTime": "2026-11-30T01:07Z",
+      "round": "Liguilla",
+      "homeTeam": "liga-mx.chivas",
+      "awayTeam": "liga-mx.pachuca",
+      "homeScore": 4,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "mx-2026-lg-cruz-azul-leon-401932000",
+      "date": "2026-11-30",
+      "startTime": "2026-11-30T03:00Z",
+      "round": "Liguilla",
+      "homeTeam": "liga-mx.cruz-azul",
+      "awayTeam": "liga-mx.leon",
+      "homeScore": 2,
+      "awayScore": 2,
       "neutralSite": false
     }
   ]

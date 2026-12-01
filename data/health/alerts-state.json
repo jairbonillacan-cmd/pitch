@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAtUtc": "2026-12-01T18:00:03Z",
+  "updatedAtUtc": "2026-12-01T22:59:29.800Z",
   "openIncidents": {
     "validation::calendario::liga-mx": {
       "incidentKey": "validation::calendario::liga-mx",
@@ -12,9 +12,35 @@
       "workflowId": "pre-mvp-snapshot",
       "message": "EMPTY_OR_REGRESSED_SNAPSHOT: El candidato perdió marcadores finales en Liguilla (6 < 9).",
       "failingSinceUtc": "2026-11-26T20:07:51.050Z",
-      "lastSeenAtUtc": "2026-12-01T18:00:03Z",
+      "lastSeenAtUtc": "2026-12-01T22:59:29.800Z",
       "emailedAtUtc": null,
-      "occurrences": 37
+      "occurrences": 39
+    },
+    "validation::calendario::premier-league": {
+      "incidentKey": "validation::calendario::premier-league",
+      "kind": "validation_rejected",
+      "severity": "critical",
+      "targetLabel": "Premier League · Calendario y resultados",
+      "league": "premier-league",
+      "dataType": "calendario",
+      "workflowId": "pre-mvp-snapshot",
+      "message": "EMPTY_OR_REGRESSED_SNAPSHOT: El candidato perdió marcadores finales en Jornada 13 (1 < 10).",
+      "failingSinceUtc": "2026-12-01T22:59:21.544Z",
+      "lastSeenAtUtc": "2026-12-01T22:59:29.800Z",
+      "emailedAtUtc": null,
+      "occurrences": 2
+    },
+    "workflow::pre-mvp-snapshot": {
+      "incidentKey": "workflow::pre-mvp-snapshot",
+      "kind": "workflow_failure",
+      "severity": "critical",
+      "targetLabel": "Workflow Calendario y bajas",
+      "workflowId": "pre-mvp-snapshot",
+      "message": "El paso principal de 'pre-mvp-snapshot' terminó con estado 'failure' en GitHub Actions.",
+      "failingSinceUtc": "2026-12-01T22:59:21.544Z",
+      "lastSeenAtUtc": "2026-12-01T22:59:29.800Z",
+      "emailedAtUtc": null,
+      "occurrences": 2
     },
     "stale::momios::liga-mx": {
       "incidentKey": "stale::momios::liga-mx",
@@ -23,11 +49,11 @@
       "targetLabel": "Liga MX · Momios",
       "league": "liga-mx",
       "dataType": "momios",
-      "message": "Última cuota de Liga MX capturada hace 40.4 h (límite alerta 36 h; caduca en app a las 72 h).",
+      "message": "Última cuota de Liga MX capturada hace 45.4 h (límite alerta 36 h; caduca en app a las 72 h).",
       "failingSinceUtc": "2026-12-01T14:13:54Z",
-      "lastSeenAtUtc": "2026-12-01T18:00:03Z",
+      "lastSeenAtUtc": "2026-12-01T22:59:29.800Z",
       "emailedAtUtc": null,
-      "occurrences": 2
+      "occurrences": 4
     }
   }
 }
