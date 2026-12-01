@@ -277,6 +277,7 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/13/?bg=transparent"
       },
       "venue": "City Ground",
+      "referee": "Andy Madley",
       "neutralSite": false,
       "result": {
         "home": 3,
@@ -310,6 +311,7 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/203/?bg=transparent"
       },
       "venue": "Elland Road",
+      "referee": "Paul Tierney",
       "neutralSite": false,
       "result": {
         "home": 3,
@@ -343,6 +345,7 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/16/?bg=transparent"
       },
       "venue": "Old Trafford",
+      "referee": "Robert Jones",
       "neutralSite": false,
       "result": {
         "home": 0,
@@ -376,6 +379,7 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/3/?bg=transparent"
       },
       "venue": "Portman Road",
+      "referee": "Michael Salisbury",
       "neutralSite": false,
       "result": {
         "home": 2,
@@ -409,6 +413,7 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/1/?bg=transparent"
       },
       "venue": "Hill Dickinson Stadium",
+      "referee": "Michael Oliver",
       "neutralSite": false,
       "result": {
         "home": 1,
@@ -442,6 +447,7 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/2/?bg=transparent"
       },
       "venue": "Craven Cottage",
+      "referee": "Stuart Attwell",
       "neutralSite": false,
       "result": {
         "home": 1,
@@ -475,6 +481,7 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/4/?bg=transparent"
       },
       "venue": "Amex Stadium",
+      "referee": "Simon Hooper",
       "neutralSite": false,
       "result": {
         "home": 0,
@@ -508,6 +515,7 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/9/?bg=transparent"
       },
       "venue": "Stadium of Light",
+      "referee": "Peter Bankes",
       "neutralSite": false,
       "result": {
         "home": 0,
@@ -541,6 +549,7 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/204/?bg=transparent"
       },
       "venue": "Selhurst Park",
+      "referee": "Jarred Gillett",
       "neutralSite": false,
       "result": {
         "home": 2,
@@ -574,6 +583,7 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/12/?bg=transparent"
       },
       "venue": "Emirates Stadium",
+      "referee": "John Brooks",
       "neutralSite": false,
       "result": {
         "home": 2,
@@ -607,6 +617,7 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/200/?bg=transparent"
       },
       "venue": "Coventry Building Society Arena",
+      "referee": "Andrew Kitchen",
       "neutralSite": false
     },
     {
@@ -634,6 +645,7 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/7/?bg=transparent"
       },
       "venue": "Anfield",
+      "referee": "Lewis Smith",
       "neutralSite": false
     },
     {
@@ -661,6 +673,7 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/15/?bg=transparent"
       },
       "venue": "MKM Stadium",
+      "referee": "Craig Pawson",
       "neutralSite": false
     },
     {
@@ -688,6 +701,7 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/14/?bg=transparent"
       },
       "venue": "Stamford Bridge",
+      "referee": "Thomas Kirk",
       "neutralSite": false
     },
     {
@@ -715,6 +729,7 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/19/?bg=transparent"
       },
       "venue": "Etihad Stadium",
+      "referee": "Chris Kavanagh",
       "neutralSite": false
     },
     {
@@ -742,6 +757,7 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/20/?bg=transparent"
       },
       "venue": "Villa Park",
+      "referee": "Thomas Bramall",
       "neutralSite": false
     },
     {
@@ -769,6 +785,7 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/18/?bg=transparent"
       },
       "venue": "Gtech Community Stadium",
+      "referee": "Samuel Barrott",
       "neutralSite": false
     },
     {
@@ -796,6 +813,7 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/17/?bg=transparent"
       },
       "venue": "St. James' Park",
+      "referee": "Darren England",
       "neutralSite": false
     },
     {
@@ -823,6 +841,7 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/5/?bg=transparent"
       },
       "venue": "Vitality Stadium",
+      "referee": "Tony Harrington",
       "neutralSite": false
     },
     {
@@ -850,6 +869,7 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/6/?bg=transparent"
       },
       "venue": "Tottenham Hotspur Stadium",
+      "referee": "Paul Tierney",
       "neutralSite": false
     }
   ],
@@ -3068,8 +3088,8 @@
         "referee": "Robert Jones",
         "refereeStats": {
           "country": "England",
-          "matches": 67,
-          "avgYellow": 4.24,
+          "matches": 68,
+          "avgYellow": 4.29,
           "avgRed": 0.1,
           "avgFouls": 23.4,
           "avgGoals": 2.79
@@ -7566,11 +7586,11 @@
         "referee": "Jarred Gillett",
         "refereeStats": {
           "country": "Australia",
-          "matches": 60,
-          "avgYellow": 4.13,
+          "matches": 61,
+          "avgYellow": 4.16,
           "avgRed": 0.05,
           "avgFouls": 21.2,
-          "avgGoals": 2.87
+          "avgGoals": 2.85
         }
       }
     },
@@ -9030,7 +9050,18 @@
           "away": 3
         }
       },
-      "picksAt": "2026-11-29T19:07:32.115Z"
+      "picksAt": "2026-11-29T19:07:32.115Z",
+      "matchContext": {
+        "referee": "Andrew Kitchen",
+        "refereeStats": {
+          "country": "England",
+          "matches": 73,
+          "avgYellow": 3.18,
+          "avgRed": 0.1,
+          "avgFouls": 21.2,
+          "avgGoals": 2.48
+        }
+      }
     },
     "pl-2026-27-md13-liverpool-sunderland": {
       "game": "pl-2026-27-md13-liverpool-sunderland",
@@ -9773,7 +9804,18 @@
           "away": 3
         }
       },
-      "picksAt": "2026-11-29T19:07:32.115Z"
+      "picksAt": "2026-11-29T19:07:32.115Z",
+      "matchContext": {
+        "referee": "Lewis Smith",
+        "refereeStats": {
+          "country": "England",
+          "matches": 82,
+          "avgYellow": 3.62,
+          "avgRed": 0.09,
+          "avgFouls": 20.8,
+          "avgGoals": 2.61
+        }
+      }
     },
     "pl-2026-27-md13-hull-city-nottingham-forest": {
       "game": "pl-2026-27-md13-hull-city-nottingham-forest",
@@ -10480,7 +10522,18 @@
           "away": 5
         }
       },
-      "picksAt": "2026-11-29T19:07:32.115Z"
+      "picksAt": "2026-11-29T19:07:32.115Z",
+      "matchContext": {
+        "referee": "Craig Pawson",
+        "refereeStats": {
+          "country": "England",
+          "matches": 62,
+          "avgYellow": 3.55,
+          "avgRed": 0.15,
+          "avgFouls": 23.1,
+          "avgGoals": 2.77
+        }
+      }
     },
     "pl-2026-27-md13-chelsea-crystal-palace": {
       "game": "pl-2026-27-md13-chelsea-crystal-palace",
@@ -11223,7 +11276,18 @@
           "away": 3
         }
       },
-      "picksAt": "2026-11-29T19:07:32.115Z"
+      "picksAt": "2026-11-29T19:07:32.115Z",
+      "matchContext": {
+        "referee": "Thomas Kirk",
+        "refereeStats": {
+          "country": "England",
+          "matches": 76,
+          "avgYellow": 4.64,
+          "avgRed": 0.14,
+          "avgFouls": 22.2,
+          "avgGoals": 2.82
+        }
+      }
     },
     "pl-2026-27-md13-manchester-city-leeds-united": {
       "game": "pl-2026-27-md13-manchester-city-leeds-united",
@@ -11966,7 +12030,18 @@
           "away": 4
         }
       },
-      "picksAt": "2026-11-29T19:07:32.115Z"
+      "picksAt": "2026-11-29T19:07:32.115Z",
+      "matchContext": {
+        "referee": "Chris Kavanagh",
+        "refereeStats": {
+          "country": "England",
+          "matches": 95,
+          "avgYellow": 4.61,
+          "avgRed": 0.17,
+          "avgFouls": 23.4,
+          "avgGoals": 2.72
+        }
+      }
     },
     "pl-2026-27-md13-aston-villa-everton": {
       "game": "pl-2026-27-md13-aston-villa-everton",
@@ -12708,7 +12783,18 @@
           "away": 3
         }
       },
-      "picksAt": "2026-11-29T19:07:32.115Z"
+      "picksAt": "2026-11-29T19:07:32.115Z",
+      "matchContext": {
+        "referee": "Thomas Bramall",
+        "refereeStats": {
+          "country": "England",
+          "matches": 61,
+          "avgYellow": 3.79,
+          "avgRed": 0.18,
+          "avgFouls": 21.9,
+          "avgGoals": 2.61
+        }
+      }
     },
     "pl-2026-27-md13-brentford-arsenal": {
       "game": "pl-2026-27-md13-brentford-arsenal",
@@ -13450,7 +13536,18 @@
           "away": 3
         }
       },
-      "picksAt": "2026-11-29T19:07:32.115Z"
+      "picksAt": "2026-11-29T19:07:32.115Z",
+      "matchContext": {
+        "referee": "Samuel Barrott",
+        "refereeStats": {
+          "country": "England",
+          "matches": 75,
+          "avgYellow": 4.13,
+          "avgRed": 0.05,
+          "avgFouls": 20.7,
+          "avgGoals": 3.11
+        }
+      }
     },
     "pl-2026-27-md13-newcastle-united-manchester-united": {
       "game": "pl-2026-27-md13-newcastle-united-manchester-united",
@@ -14190,7 +14287,18 @@
           "away": 4
         }
       },
-      "picksAt": "2026-11-29T19:07:32.115Z"
+      "picksAt": "2026-11-29T19:07:32.115Z",
+      "matchContext": {
+        "referee": "Darren England",
+        "refereeStats": {
+          "country": "England",
+          "matches": 61,
+          "avgYellow": 4.18,
+          "avgRed": 0.11,
+          "avgFouls": 22.2,
+          "avgGoals": 2.67
+        }
+      }
     },
     "pl-2026-27-md13-afc-bournemouth-brighton-hove-albion": {
       "game": "pl-2026-27-md13-afc-bournemouth-brighton-hove-albion",
@@ -14933,7 +15041,18 @@
           "away": 3
         }
       },
-      "picksAt": "2026-11-29T19:07:32.115Z"
+      "picksAt": "2026-11-29T19:07:32.115Z",
+      "matchContext": {
+        "referee": "Tony Harrington",
+        "refereeStats": {
+          "country": "England",
+          "matches": 54,
+          "avgYellow": 3.91,
+          "avgRed": 0.15,
+          "avgFouls": 21.5,
+          "avgGoals": 2.85
+        }
+      }
     },
     "pl-2026-27-md13-tottenham-hotspur-fulham": {
       "game": "pl-2026-27-md13-tottenham-hotspur-fulham",
@@ -15675,7 +15794,18 @@
           "away": 4
         }
       },
-      "picksAt": "2026-11-29T19:07:32.115Z"
+      "picksAt": "2026-11-29T19:07:32.115Z",
+      "matchContext": {
+        "referee": "Paul Tierney",
+        "refereeStats": {
+          "country": "England",
+          "matches": 33,
+          "avgYellow": 3.61,
+          "avgRed": 0.09,
+          "avgFouls": 23.2,
+          "avgGoals": 2.52
+        }
+      }
     }
   },
   "standings": [

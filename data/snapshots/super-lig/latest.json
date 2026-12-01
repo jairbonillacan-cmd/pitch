@@ -5,7 +5,7 @@
   "season": "super-lig-2026-27",
   "seasonLabel": "2026/27",
   "periodLabel": "Regular season · Matchday 12",
-  "updatedAt": "2026-11-29T19:01:33.588Z",
+  "updatedAt": "2026-11-30T23:57:08.487Z",
   "source": "pitchlab-football-v2",
   "provenance": "derived",
   "isDemo": false,
@@ -15,11 +15,11 @@
       "name": "Galatasaray",
       "shortName": "Galatasaray",
       "code": "GAL",
-      "forPerGame": 2.4166666666666665,
-      "againstPerGame": 1.3333333333333333,
-      "gamesPlayed": 12,
-      "adjustedFor": 1.8206175483508227,
-      "adjustedAgainst": 1.2269531681481582
+      "forPerGame": 2.3076923076923075,
+      "againstPerGame": 1.3076923076923077,
+      "gamesPlayed": 13,
+      "adjustedFor": 1.7873143209815885,
+      "adjustedAgainst": 1.1830929813922926
     },
     "super-lig.corum": {
       "teamId": "super-lig.corum",
@@ -29,8 +29,8 @@
       "forPerGame": 1.7692307692307692,
       "againstPerGame": 2,
       "gamesPlayed": 13,
-      "adjustedFor": 1.4772000232328688,
-      "adjustedAgainst": 1.5842621914779735
+      "adjustedFor": 1.469102801760939,
+      "adjustedAgainst": 1.5830275500423874
     },
     "super-lig.konyaspor": {
       "teamId": "super-lig.konyaspor",
@@ -40,8 +40,8 @@
       "forPerGame": 0.7692307692307693,
       "againstPerGame": 1.4615384615384615,
       "gamesPlayed": 13,
-      "adjustedFor": 0.9991722089918407,
-      "adjustedAgainst": 1.2701941925103584
+      "adjustedFor": 0.9932317643733769,
+      "adjustedAgainst": 1.2654034789990485
     },
     "super-lig.caykur-rizespor": {
       "teamId": "super-lig.caykur-rizespor",
@@ -51,8 +51,8 @@
       "forPerGame": 1.3846153846153846,
       "againstPerGame": 1.3846153846153846,
       "gamesPlayed": 13,
-      "adjustedFor": 1.306195987542097,
-      "adjustedAgainst": 1.2979155190351623
+      "adjustedFor": 1.298520852732352,
+      "adjustedAgainst": 1.2938203983502692
     },
     "super-lig.kas-mpasa": {
       "teamId": "super-lig.kas-mpasa",
@@ -62,19 +62,19 @@
       "forPerGame": 1.6153846153846154,
       "againstPerGame": 1.1538461538461537,
       "gamesPlayed": 13,
-      "adjustedFor": 1.3928892895052065,
-      "adjustedAgainst": 1.1600645102186353
+      "adjustedFor": 1.3862767840745411,
+      "adjustedAgainst": 1.1555463611838575
     },
     "super-lig.trabzonspor": {
       "teamId": "super-lig.trabzonspor",
       "name": "Trabzonspor",
       "shortName": "Trabzonspor",
       "code": "TRA",
-      "forPerGame": 2.25,
-      "againstPerGame": 0.6666666666666666,
-      "gamesPlayed": 12,
-      "adjustedFor": 1.6726092950324052,
-      "adjustedAgainst": 0.9263454758021753
+      "forPerGame": 2.1538461538461537,
+      "againstPerGame": 0.6153846153846154,
+      "gamesPlayed": 13,
+      "adjustedFor": 1.6340754086335747,
+      "adjustedAgainst": 0.8651028122138618
     },
     "super-lig.genclerbirligi": {
       "teamId": "super-lig.genclerbirligi",
@@ -84,8 +84,8 @@
       "forPerGame": 1.0769230769230769,
       "againstPerGame": 1.8461538461538463,
       "gamesPlayed": 13,
-      "adjustedFor": 1.14252780862322,
-      "adjustedAgainst": 1.4596205541532974
+      "adjustedFor": 1.1373314159469021,
+      "adjustedAgainst": 1.4586089296286524
     },
     "super-lig.fenerbahce": {
       "teamId": "super-lig.fenerbahce",
@@ -95,8 +95,8 @@
       "forPerGame": 2.6153846153846154,
       "againstPerGame": 0.9230769230769231,
       "gamesPlayed": 13,
-      "adjustedFor": 1.886805553072323,
-      "adjustedAgainst": 1.0688211419158757
+      "adjustedFor": 1.87925798509142,
+      "adjustedAgainst": 1.0654624086127413
     },
     "super-lig.gaziantep": {
       "teamId": "super-lig.gaziantep",
@@ -106,8 +106,8 @@
       "forPerGame": 0.7692307692307693,
       "againstPerGame": 1.6923076923076923,
       "gamesPlayed": 13,
-      "adjustedFor": 0.9529228864594219,
-      "adjustedAgainst": 1.42984466772251
+      "adjustedFor": 0.9449584853735348,
+      "adjustedAgainst": 1.4257677226319478
     },
     "super-lig.alanyaspor": {
       "teamId": "super-lig.alanyaspor",
@@ -117,8 +117,8 @@
       "forPerGame": 0.8461538461538461,
       "againstPerGame": 1.6923076923076923,
       "gamesPlayed": 13,
-      "adjustedFor": 1.0193060376246654,
-      "adjustedAgainst": 1.4698432092423666
+      "adjustedFor": 1.0129786897423747,
+      "adjustedAgainst": 1.467462946348913
     },
     "super-lig.basaksehir": {
       "teamId": "super-lig.basaksehir",
@@ -128,8 +128,8 @@
       "forPerGame": 2.1538461538461537,
       "againstPerGame": 1.5384615384615385,
       "gamesPlayed": 13,
-      "adjustedFor": 1.6919063714490201,
-      "adjustedAgainst": 1.3461495156259398
+      "adjustedFor": 1.6872063900222896,
+      "adjustedAgainst": 1.345343800291891
     },
     "super-lig.kocaelispor": {
       "teamId": "super-lig.kocaelispor",
@@ -139,19 +139,19 @@
       "forPerGame": 1.2307692307692308,
       "againstPerGame": 0.8461538461538461,
       "gamesPlayed": 13,
-      "adjustedFor": 1.1844326219560353,
-      "adjustedAgainst": 0.9691258185781751
+      "adjustedFor": 1.1767677831578225,
+      "adjustedAgainst": 0.9651796350303093
     },
     "super-lig.besiktas-jk": {
       "teamId": "super-lig.besiktas-jk",
       "name": "Beşiktaş JK",
       "shortName": "Beşiktaş JK",
       "code": "BES",
-      "forPerGame": 2.25,
-      "againstPerGame": 1.1666666666666667,
-      "gamesPlayed": 12,
-      "adjustedFor": 1.7336207765398273,
-      "adjustedAgainst": 1.1688442070007952
+      "forPerGame": 2.1538461538461537,
+      "againstPerGame": 1.1538461538461537,
+      "gamesPlayed": 13,
+      "adjustedFor": 1.6845871224075908,
+      "adjustedAgainst": 1.1363683161048088
     },
     "super-lig.eyupspor": {
       "teamId": "super-lig.eyupspor",
@@ -161,8 +161,8 @@
       "forPerGame": 0.3076923076923077,
       "againstPerGame": 2.769230769230769,
       "gamesPlayed": 13,
-      "adjustedFor": 0.7443241649368538,
-      "adjustedAgainst": 1.9215797536204002
+      "adjustedFor": 0.7375186923852699,
+      "adjustedAgainst": 1.9207830396691117
     },
     "super-lig.amedspor": {
       "teamId": "super-lig.amedspor",
@@ -172,8 +172,8 @@
       "forPerGame": 2.3076923076923075,
       "againstPerGame": 1.3846153846153846,
       "gamesPlayed": 13,
-      "adjustedFor": 1.757519121964834,
-      "adjustedAgainst": 1.315675910525657
+      "adjustedFor": 1.7517382927528495,
+      "adjustedAgainst": 1.3115633468021335
     },
     "super-lig.erzurumspor": {
       "teamId": "super-lig.erzurumspor",
@@ -183,8 +183,8 @@
       "forPerGame": 0.7692307692307693,
       "againstPerGame": 1.6153846153846154,
       "gamesPlayed": 13,
-      "adjustedFor": 0.9414923361841762,
-      "adjustedAgainst": 1.3712622005548423
+      "adjustedFor": 0.9341871853287904,
+      "adjustedAgainst": 1.3686310935539916
     },
     "super-lig.samsunspor": {
       "teamId": "super-lig.samsunspor",
@@ -194,92 +194,22 @@
       "forPerGame": 1.1538461538461537,
       "againstPerGame": 2.230769230769231,
       "gamesPlayed": 13,
-      "adjustedFor": 1.2024640256407495,
-      "adjustedAgainst": 1.6421320592487287
+      "adjustedFor": 1.1968042830245942,
+      "adjustedAgainst": 1.6388087322503753
     },
     "super-lig.goztepe": {
       "teamId": "super-lig.goztepe",
       "name": "Göztepe",
       "shortName": "Göztepe",
       "code": "GOZ",
-      "forPerGame": 1.9166666666666667,
-      "againstPerGame": 1.5833333333333333,
-      "gamesPlayed": 12,
-      "adjustedFor": 1.5238050137253911,
-      "adjustedAgainst": 1.3696126066591414
+      "forPerGame": 1.7692307692307692,
+      "againstPerGame": 1.5384615384615385,
+      "gamesPlayed": 13,
+      "adjustedFor": 1.4593131817154976,
+      "adjustedAgainst": 1.3315584649229728
     }
   },
   "games": [
-    {
-      "id": "super-lig-2026-11-21-genclerbirligi-gaziantep-trd5ox",
-      "league": "super-lig",
-      "season": "super-lig-2026-27",
-      "week": 12,
-      "round": "Regular season · Matchday 12",
-      "phase": "Regular season",
-      "startTime": "2026-11-21T10:30:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "super-lig.genclerbirligi",
-        "league": "super-lig",
-        "name": "Gençlerbirliği",
-        "shortName": "Gençlerbirliği",
-        "code": "GEN",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/185/?bg=transparent"
-      },
-      "away": {
-        "id": "super-lig.gaziantep",
-        "league": "super-lig",
-        "name": "Gaziantep FK",
-        "shortName": "Gaziantep FK",
-        "code": "GAZ",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/183/?bg=transparent"
-      },
-      "venue": "Eryaman Stadyumu, Ankara",
-      "referee": "Halil Umut Meler",
-      "neutralSite": false,
-      "result": {
-        "home": 1,
-        "away": 0,
-        "observedAt": "2026-11-29T19:01:33.588Z",
-        "source": "pitchlab-feed"
-      }
-    },
-    {
-      "id": "super-lig-2026-11-21-galatasaray-samsunspor-an1t7z",
-      "league": "super-lig",
-      "season": "super-lig-2026-27",
-      "week": 12,
-      "round": "Regular season · Matchday 12",
-      "phase": "Regular season",
-      "startTime": "2026-11-21T13:00:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "super-lig.galatasaray",
-        "league": "super-lig",
-        "name": "Galatasaray",
-        "shortName": "Galatasaray",
-        "code": "GAL",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/125/?bg=transparent"
-      },
-      "away": {
-        "id": "super-lig.samsunspor",
-        "league": "super-lig",
-        "name": "Samsunspor",
-        "shortName": "Samsunspor",
-        "code": "SAM",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/184/?bg=transparent"
-      },
-      "venue": "Basaksehir Fatih Terim Stadium, Istanbul",
-      "referee": "Ali Sansalan",
-      "neutralSite": false,
-      "result": {
-        "home": 2,
-        "away": 1,
-        "observedAt": "2026-11-29T19:01:33.588Z",
-        "source": "pitchlab-feed"
-      }
-    },
     {
       "id": "super-lig-2026-11-21-amedspor-caykur-rizespo-fh3hjp",
       "league": "super-lig",
@@ -311,7 +241,7 @@
       "result": {
         "home": 0,
         "away": 2,
-        "observedAt": "2026-11-29T19:01:33.588Z",
+        "observedAt": "2026-11-30T23:57:08.487Z",
         "source": "pitchlab-feed"
       }
     },
@@ -346,7 +276,7 @@
       "result": {
         "home": 2,
         "away": 2,
-        "observedAt": "2026-11-29T19:01:33.588Z",
+        "observedAt": "2026-11-30T23:57:08.487Z",
         "source": "pitchlab-feed"
       }
     },
@@ -381,7 +311,7 @@
       "result": {
         "home": 0,
         "away": 1,
-        "observedAt": "2026-11-29T19:01:33.588Z",
+        "observedAt": "2026-11-30T23:57:08.487Z",
         "source": "pitchlab-feed"
       }
     },
@@ -416,7 +346,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-11-29T19:01:33.588Z",
+        "observedAt": "2026-11-30T23:57:08.487Z",
         "source": "pitchlab-feed"
       }
     },
@@ -451,7 +381,7 @@
       "result": {
         "home": 2,
         "away": 4,
-        "observedAt": "2026-11-29T19:01:33.588Z",
+        "observedAt": "2026-11-30T23:57:08.487Z",
         "source": "pitchlab-feed"
       }
     },
@@ -486,7 +416,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-11-29T19:01:33.588Z",
+        "observedAt": "2026-11-30T23:57:08.487Z",
         "source": "pitchlab-feed"
       }
     },
@@ -521,7 +451,7 @@
       "result": {
         "home": 4,
         "away": 2,
-        "observedAt": "2026-11-29T19:01:33.588Z",
+        "observedAt": "2026-11-30T23:57:08.487Z",
         "source": "pitchlab-feed"
       }
     },
@@ -556,7 +486,7 @@
       "result": {
         "home": 3,
         "away": 2,
-        "observedAt": "2026-11-29T19:01:33.588Z",
+        "observedAt": "2026-11-30T23:57:08.487Z",
         "source": "pitchlab-feed"
       }
     },
@@ -591,7 +521,7 @@
       "result": {
         "home": 1,
         "away": 2,
-        "observedAt": "2026-11-29T19:01:33.588Z",
+        "observedAt": "2026-11-30T23:57:08.487Z",
         "source": "pitchlab-feed"
       }
     },
@@ -626,7 +556,7 @@
       "result": {
         "home": 3,
         "away": 1,
-        "observedAt": "2026-11-29T19:01:33.588Z",
+        "observedAt": "2026-11-30T23:57:08.487Z",
         "source": "pitchlab-feed"
       }
     },
@@ -661,7 +591,7 @@
       "result": {
         "home": 1,
         "away": 2,
-        "observedAt": "2026-11-29T19:01:33.588Z",
+        "observedAt": "2026-11-30T23:57:08.487Z",
         "source": "pitchlab-feed"
       }
     },
@@ -696,7 +626,7 @@
       "result": {
         "home": 0,
         "away": 1,
-        "observedAt": "2026-11-29T19:01:33.588Z",
+        "observedAt": "2026-11-30T23:57:08.487Z",
         "source": "pitchlab-feed"
       }
     },
@@ -731,7 +661,7 @@
       "result": {
         "home": 1,
         "away": 5,
-        "observedAt": "2026-11-29T19:01:33.588Z",
+        "observedAt": "2026-11-30T23:57:08.487Z",
         "source": "pitchlab-feed"
       }
     },
@@ -766,7 +696,7 @@
       "result": {
         "home": 3,
         "away": 0,
-        "observedAt": "2026-11-29T19:01:33.588Z",
+        "observedAt": "2026-11-30T23:57:08.487Z",
         "source": "pitchlab-feed"
       }
     },
@@ -778,7 +708,7 @@
       "round": "Regular season · Matchday 13",
       "phase": "Regular season",
       "startTime": "2026-11-30T16:00:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "super-lig.goztepe",
         "league": "super-lig",
@@ -796,7 +726,14 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/197/?bg=transparent"
       },
       "venue": "Gursel Aksel Stadium, Izmir",
-      "neutralSite": false
+      "referee": "Cihan Aydin",
+      "neutralSite": false,
+      "result": {
+        "home": 0,
+        "away": 1,
+        "observedAt": "2026-11-30T23:57:08.487Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "super-lig-2026-11-30-besiktas-jk-galatasaray-jlpeio",
@@ -806,7 +743,7 @@
       "round": "Regular season · Matchday 13",
       "phase": "Regular season",
       "startTime": "2026-11-30T18:00:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "super-lig.besiktas-jk",
         "league": "super-lig",
@@ -824,7 +761,14 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/125/?bg=transparent"
       },
       "venue": "Tüpraş Stadyumu, Istanbul",
-      "neutralSite": false
+      "referee": "Oguzhan Cakir",
+      "neutralSite": false,
+      "result": {
+        "home": 1,
+        "away": 1,
+        "observedAt": "2026-11-30T23:57:08.487Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "super-lig-2026-12-04-galatasaray-caykur-rizespo-7grm51",
@@ -1584,971 +1528,6 @@
     }
   ],
   "analyses": {
-    "super-lig-2026-11-21-genclerbirligi-gaziantep-trd5ox": {
-      "game": "super-lig-2026-11-21-genclerbirligi-gaziantep-trd5ox",
-      "model": {
-        "id": "pitchlab-statistical-super-lig",
-        "version": "2.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 1.7580653579658254,
-        "away": 0.9981237628908588,
-        "total": 2.756189120856684,
-        "margin": 0.7599415950749666
-      },
-      "x12": [
-        0.557762228668744,
-        0.2234385921844231,
-        0.2187991791468331
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Gençlerbirliği gana",
-          "p": 0.557762228668744,
-          "fairOdds": 1.7928786651379753
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.2234385921844231,
-          "fairOdds": 4.475502598828648
-        },
-        {
-          "market": "h2h",
-          "selection": "Gaziantep FK gana",
-          "p": 0.2187991791468331,
-          "fairOdds": 4.570401058629721
-        },
-        {
-          "market": "double_chance",
-          "selection": "Gençlerbirliği o empate",
-          "p": 0.7812008208531671,
-          "fairOdds": 1.280080580186638
-        },
-        {
-          "market": "double_chance",
-          "selection": "Gaziantep FK o empate",
-          "p": 0.4422377713312562,
-          "fairOdds": 2.2612270249773725
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.7765614078155771,
-          "fairOdds": 1.2877281692544351
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.7557815059620014,
-          "fairOdds": 1.3231337259664
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.5200369034440379,
-          "fairOdds": 1.9229404555279064
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.47996309655596214,
-          "fairOdds": 2.083493516846671
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.29833003004058134,
-          "fairOdds": 3.3519924221640434
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.7016699699594187,
-          "fairOdds": 1.4251714378738987
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.517010469556279,
-          "fairOdds": 1.934196808157954
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.48298953044372095,
-          "fairOdds": 2.0704382537677435
-        },
-        {
-          "market": "team_totals",
-          "selection": "Gençlerbirliği más de 1.5",
-          "line": 1.5,
-          "p": 0.5245689332877974,
-          "fairOdds": 1.906327150813874
-        },
-        {
-          "market": "team_totals",
-          "selection": "Gençlerbirliği menos de 1.5",
-          "line": 1.5,
-          "p": 0.4754310667122026,
-          "fairOdds": 2.103354345174376
-        },
-        {
-          "market": "team_totals",
-          "selection": "Gaziantep FK más de 1.5",
-          "line": 1.5,
-          "p": 0.26355088174247787,
-          "fairOdds": 3.79433372936739
-        },
-        {
-          "market": "team_totals",
-          "selection": "Gaziantep FK menos de 1.5",
-          "line": 1.5,
-          "p": 0.7364491182575221,
-          "fairOdds": 1.3578670612927792
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–0",
-          "p": 0.11727052710125083,
-          "fairOdds": 8.527291764763747
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–1",
-          "p": 0.10591229583443632,
-          "fairOdds": 9.441774367380487
-        },
-        {
-          "market": "correct_score",
-          "selection": "2–0",
-          "p": 0.09818460617488894,
-          "fairOdds": 10.184895972580206
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Gençlerbirliği gana",
-              "p": 0.557762228668744,
-              "fairOdds": 1.7928786651379753
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.2234385921844231,
-              "fairOdds": 4.475502598828648
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Gaziantep FK gana",
-              "p": 0.2187991791468331,
-              "fairOdds": 4.570401058629721
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Gençlerbirliği o empate",
-              "p": 0.7812008208531671,
-              "fairOdds": 1.280080580186638
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Gaziantep FK o empate",
-              "p": 0.4422377713312562,
-              "fairOdds": 2.2612270249773725
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.7765614078155771,
-              "fairOdds": 1.2877281692544351
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.7557815059620014,
-              "fairOdds": 1.3231337259664
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.5200369034440379,
-              "fairOdds": 1.9229404555279064
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.47996309655596214,
-              "fairOdds": 2.083493516846671
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.29833003004058134,
-              "fairOdds": 3.3519924221640434
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.7016699699594187,
-              "fairOdds": 1.4251714378738987
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.517010469556279,
-              "fairOdds": 1.934196808157954
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.48298953044372095,
-              "fairOdds": 2.0704382537677435
-            }
-          ]
-        },
-        {
-          "group": "Goles por equipo (1.5)",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "Gençlerbirliği más de 1.5",
-              "line": 1.5,
-              "p": 0.5245689332877974,
-              "fairOdds": 1.906327150813874
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "Gençlerbirliği menos de 1.5",
-              "line": 1.5,
-              "p": 0.4754310667122026,
-              "fairOdds": 2.103354345174376
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "Gaziantep FK más de 1.5",
-              "line": 1.5,
-              "p": 0.26355088174247787,
-              "fairOdds": 3.79433372936739
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "Gaziantep FK menos de 1.5",
-              "line": 1.5,
-              "p": 0.7364491182575221,
-              "fairOdds": 1.3578670612927792
-            }
-          ]
-        },
-        {
-          "group": "Marcador exacto (más probables)",
-          "rows": [
-            {
-              "market": "correct_score",
-              "selection": "1-0",
-              "label": "1–0",
-              "p": 0.11727052710125083,
-              "fairOdds": 8.527291764763747
-            },
-            {
-              "market": "correct_score",
-              "selection": "1-1",
-              "label": "1–1",
-              "p": 0.10591229583443632,
-              "fairOdds": 9.441774367380487
-            },
-            {
-              "market": "correct_score",
-              "selection": "2-0",
-              "label": "2–0",
-              "p": 0.09818460617488894,
-              "fairOdds": 10.184895972580206
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 1,
-        "away": 0,
-        "p": 0.11727052710125083
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "1.38 goles/partido",
-          "detail": "8 % menos que la media · 11 partidos"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.51 concedidos/partido",
-          "detail": "17 % más que la media · 11 partidos"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "1.00 goles/partido",
-          "detail": "31 % menos que la media · ajustado por rival"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "1.45 concedidos/partido",
-          "detail": "13 % más que la media · ajustado por rival"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "×1.27",
-          "detail": "estimada de 99 partidos"
-        },
-        {
-          "key": "uncertainty",
-          "label": "Intervalo 90%",
-          "value": "goles 1.9–4.1",
-          "detail": "local 33%–81% · 99 partidos"
-        },
-        {
-          "key": "home_position",
-          "label": "Posición local",
-          "value": "14.º · 11 pts",
-          "detail": "de 18 equipos"
-        },
-        {
-          "key": "away_position",
-          "label": "Posición visitante",
-          "value": "16.º · 8 pts",
-          "detail": "de 18 equipos"
-        },
-        {
-          "key": "home_form",
-          "label": "Forma local",
-          "value": "E-P-P-G-P · 4 pts",
-          "detail": "7 goles a favor · 8 en contra"
-        },
-        {
-          "key": "away_form",
-          "label": "Forma visitante",
-          "value": "P-P-P-P-P · 0 pts",
-          "detail": "2 goles a favor · 12 en contra"
-        }
-      ],
-      "steps": [
-        "Sincronizando Süper Lig · corte 19 nov 2026, 10:05",
-        "Fuerza ajustada por rival · GEN 0.92 / 1.13 · GAZ 0.69 / 1.17",
-        "Ponderando 89.5 partidos por antigüedad y calidad del rival",
-        "Proyección de goles 1.76 – 1.00 · total 2.76",
-        "Simulando 121 marcadores con incertidumbre del ajuste",
-        "20 mercados listos · marcador proyectado 2–1"
-      ],
-      "inputsAsOf": "2026-11-19T16:05:39.021Z",
-      "publishedAt": "2026-11-19T16:05:39.021Z",
-      "source": "pitchlab-football-v2",
-      "picks": [
-        {
-          "profile": "conservadora",
-          "market": "double_chance",
-          "selection": "1x",
-          "label": "Gençlerbirliği o empate",
-          "p": 0.7812008208531671,
-          "fairOdds": 1.280080580186638
-        },
-        {
-          "profile": "intermedia",
-          "market": "h2h",
-          "selection": "home",
-          "label": "Gençlerbirliği gana",
-          "p": 0.557762228668744,
-          "fairOdds": 1.7928786651379753
-        },
-        {
-          "profile": "arriesgada",
-          "market": "btts",
-          "selection": "yes",
-          "label": "Ambos anotan: Sí",
-          "p": 0.517010469556279,
-          "fairOdds": 1.934196808157954
-        }
-      ],
-      "confidence": {
-        "score": 56,
-        "level": "media",
-        "reasons": [
-          "Muestra suficiente",
-          "Rango de incertidumbre amplio"
-        ]
-      },
-      "projectedScore": {
-        "home": 2,
-        "away": 1,
-        "p": 0.0980003885732372
-      },
-      "insights": {
-        "why": [
-          "Gençlerbirliği gana en 56% de los escenarios; el empate, en 22%.",
-          "Gaziantep FK anota 31 % menos que la media.",
-          "Gaziantep FK concede 17 % más que la media."
-        ],
-        "restDays": {
-          "home": 13,
-          "away": 15
-        }
-      },
-      "picksAt": "2026-11-19T16:05:39.021Z",
-      "matchContext": {
-        "referee": "Halil Umut Meler",
-        "refereeStats": {
-          "country": "Türkiye",
-          "matches": 75,
-          "avgYellow": 4.6,
-          "avgRed": 0.2,
-          "avgFouls": 26.5,
-          "avgGoals": 2.95
-        },
-        "weather": {
-          "description": "cloudy",
-          "temperatureC": 18,
-          "windSpeedKmh": 73
-        },
-        "travelDistanceKm": 523,
-        "halfTimeScore": {
-          "home": 1,
-          "away": 0
-        },
-        "stageName": "Regular season",
-        "venueCity": "Ankara",
-        "venueCountry": "Türkiye",
-        "venueCapacity": 20560
-      }
-    },
-    "super-lig-2026-11-21-galatasaray-samsunspor-an1t7z": {
-      "game": "super-lig-2026-11-21-galatasaray-samsunspor-an1t7z",
-      "model": {
-        "id": "pitchlab-statistical-super-lig",
-        "version": "2.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 3.8777498412429394,
-        "away": 0.9798371953831188,
-        "total": 4.857587036626058,
-        "margin": 2.8979126458598206
-      },
-      "x12": [
-        0.8709466671941632,
-        0.07767714361941862,
-        0.05137618918641794
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Galatasaray gana",
-          "p": 0.8709466671941632,
-          "fairOdds": 1.1481759304752772
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.07767714361941862,
-          "fairOdds": 12.873799851595066
-        },
-        {
-          "market": "h2h",
-          "selection": "Samsunspor gana",
-          "p": 0.05137618918641794,
-          "fairOdds": 19.46426965167679
-        },
-        {
-          "market": "double_chance",
-          "selection": "Galatasaray o empate",
-          "p": 0.9486238108135818,
-          "fairOdds": 1.0541586544642556
-        },
-        {
-          "market": "double_chance",
-          "selection": "Samsunspor o empate",
-          "p": 0.12905333280583656,
-          "fairOdds": 7.748734405058109
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.9223228563805812,
-          "fairOdds": 1.084219037923708
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.952909276009089,
-          "fairOdds": 1.0494178461438985
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.8625202174154664,
-          "fairOdds": 1.159393113122021
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.13747978258453364,
-          "fairOdds": 7.273796780883906
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.7137673556646866,
-          "fairOdds": 1.4010167207335547
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.28623264433531337,
-          "fairOdds": 3.4936616063558725
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.6101911985374282,
-          "fairOdds": 1.6388305868667188
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.3898088014625718,
-          "fairOdds": 2.5653602387836716
-        },
-        {
-          "market": "team_totals",
-          "selection": "Galatasaray más de 1.5",
-          "line": 1.5,
-          "p": 0.898815913702541,
-          "fairOdds": 1.1125748718451656
-        },
-        {
-          "market": "team_totals",
-          "selection": "Galatasaray menos de 1.5",
-          "line": 1.5,
-          "p": 0.10118408629745901,
-          "fairOdds": 9.882977023286246
-        },
-        {
-          "market": "team_totals",
-          "selection": "Samsunspor más de 1.5",
-          "line": 1.5,
-          "p": 0.25682413796298675,
-          "fairOdds": 3.8937150064302717
-        },
-        {
-          "market": "team_totals",
-          "selection": "Samsunspor menos de 1.5",
-          "line": 1.5,
-          "p": 0.7431758620370132,
-          "fairOdds": 1.345576533203114
-        },
-        {
-          "market": "correct_score",
-          "selection": "3–0",
-          "p": 0.07567334352642159,
-          "fairOdds": 13.214692960551515
-        },
-        {
-          "market": "correct_score",
-          "selection": "3–1",
-          "p": 0.07414755668619223,
-          "fairOdds": 13.486621066048157
-        },
-        {
-          "market": "correct_score",
-          "selection": "4–0",
-          "p": 0.07336057396147595,
-          "fairOdds": 13.631300111216863
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Galatasaray gana",
-              "p": 0.8709466671941632,
-              "fairOdds": 1.1481759304752772
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.07767714361941862,
-              "fairOdds": 12.873799851595066
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Samsunspor gana",
-              "p": 0.05137618918641794,
-              "fairOdds": 19.46426965167679
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Galatasaray o empate",
-              "p": 0.9486238108135818,
-              "fairOdds": 1.0541586544642556
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Samsunspor o empate",
-              "p": 0.12905333280583656,
-              "fairOdds": 7.748734405058109
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.9223228563805812,
-              "fairOdds": 1.084219037923708
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.952909276009089,
-              "fairOdds": 1.0494178461438985
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.8625202174154664,
-              "fairOdds": 1.159393113122021
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.13747978258453364,
-              "fairOdds": 7.273796780883906
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.7137673556646866,
-              "fairOdds": 1.4010167207335547
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.28623264433531337,
-              "fairOdds": 3.4936616063558725
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.6101911985374282,
-              "fairOdds": 1.6388305868667188
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.3898088014625718,
-              "fairOdds": 2.5653602387836716
-            }
-          ]
-        },
-        {
-          "group": "Goles por equipo (1.5)",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "Galatasaray más de 1.5",
-              "line": 1.5,
-              "p": 0.898815913702541,
-              "fairOdds": 1.1125748718451656
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "Galatasaray menos de 1.5",
-              "line": 1.5,
-              "p": 0.10118408629745901,
-              "fairOdds": 9.882977023286246
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "Samsunspor más de 1.5",
-              "line": 1.5,
-              "p": 0.25682413796298675,
-              "fairOdds": 3.8937150064302717
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "Samsunspor menos de 1.5",
-              "line": 1.5,
-              "p": 0.7431758620370132,
-              "fairOdds": 1.345576533203114
-            }
-          ]
-        },
-        {
-          "group": "Marcador exacto (más probables)",
-          "rows": [
-            {
-              "market": "correct_score",
-              "selection": "3-0",
-              "label": "3–0",
-              "p": 0.07567334352642159,
-              "fairOdds": 13.214692960551515
-            },
-            {
-              "market": "correct_score",
-              "selection": "3-1",
-              "label": "3–1",
-              "p": 0.07414755668619223,
-              "fairOdds": 13.486621066048157
-            },
-            {
-              "market": "correct_score",
-              "selection": "4-0",
-              "label": "4–0",
-              "p": 0.07336057396147595,
-              "fairOdds": 13.631300111216863
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 3,
-        "away": 0,
-        "p": 0.07567334352642159
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "3.05 goles/partido",
-          "detail": "69 % más que la media · 11 partidos"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.81 concedidos/partido",
-          "detail": "41 % más que la media · 11 partidos"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "0.98 goles/partido",
-          "detail": "15 % menos que la media · ajustado por rival"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "1.16 concedidos/partido",
-          "detail": "10 % menos que la media · ajustado por rival"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "×1.27",
-          "detail": "estimada de 99 partidos"
-        },
-        {
-          "key": "uncertainty",
-          "label": "Intervalo 90%",
-          "value": "goles 3.4–6.9",
-          "detail": "local 65%–98% · 99 partidos"
-        },
-        {
-          "key": "home_position",
-          "label": "Posición local",
-          "value": "1.º · 28 pts",
-          "detail": "de 18 equipos"
-        },
-        {
-          "key": "away_position",
-          "label": "Posición visitante",
-          "value": "17.º · 7 pts",
-          "detail": "de 18 equipos"
-        },
-        {
-          "key": "home_form",
-          "label": "Forma local",
-          "value": "G-G-G-G-G · 15 pts",
-          "detail": "14 goles a favor · 5 en contra"
-        },
-        {
-          "key": "away_form",
-          "label": "Forma visitante",
-          "value": "P-P-P-P-G · 3 pts",
-          "detail": "5 goles a favor · 14 en contra"
-        }
-      ],
-      "steps": [
-        "Sincronizando Süper Lig · corte 19 nov 2026, 10:05",
-        "Fuerza ajustada por rival · GAL 1.69 / 0.90 · SAM 0.85 / 1.41",
-        "Ponderando 89.5 partidos por antigüedad y calidad del rival",
-        "Proyección de goles 3.88 – 0.98 · total 4.86",
-        "Simulando 121 marcadores con incertidumbre del ajuste",
-        "20 mercados listos · marcador proyectado 3–0"
-      ],
-      "inputsAsOf": "2026-11-19T16:05:39.021Z",
-      "publishedAt": "2026-11-19T16:05:39.021Z",
-      "source": "pitchlab-football-v2",
-      "picks": [
-        {
-          "profile": "conservadora",
-          "market": "totals",
-          "selection": "over_1.5",
-          "label": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.952909276009089,
-          "fairOdds": 1.0494178461438985
-        },
-        {
-          "profile": "intermedia",
-          "market": "btts",
-          "selection": "yes",
-          "label": "Ambos anotan: Sí",
-          "p": 0.6101911985374282,
-          "fairOdds": 1.6388305868667188
-        }
-      ],
-      "confidence": {
-        "score": 91,
-        "level": "alta",
-        "reasons": [
-          "Favorito claro",
-          "Muestra suficiente"
-        ]
-      },
-      "projectedScore": {
-        "home": 3,
-        "away": 0,
-        "p": 0.07567334352642159
-      },
-      "insights": {
-        "why": [
-          "Se esperan 4.9 goles: 3.9 de Galatasaray y 1.0 de Samsunspor.",
-          "Galatasaray anota 69 % más que la media.",
-          "Samsunspor concede 41 % más que la media."
-        ],
-        "restDays": {
-          "home": 14,
-          "away": 14
-        }
-      },
-      "picksAt": "2026-11-19T16:05:39.021Z",
-      "matchContext": {
-        "referee": "Ali Sansalan",
-        "refereeStats": {
-          "country": "Türkiye",
-          "matches": 44,
-          "avgYellow": 5.14,
-          "avgRed": 0.32,
-          "avgFouls": 25.8,
-          "avgGoals": 3.14
-        },
-        "weather": {
-          "description": "clear",
-          "temperatureC": 16,
-          "windSpeedKmh": 22
-        },
-        "travelDistanceKm": 617,
-        "halfTimeScore": {
-          "home": 1,
-          "away": 0
-        },
-        "stageName": "Regular season",
-        "venueCity": "Istanbul",
-        "venueCountry": "Türkiye",
-        "venueCapacity": 17156
-      }
-    },
     "super-lig-2026-11-21-amedspor-caykur-rizespo-fh3hjp": {
       "game": "super-lig-2026-11-21-amedspor-caykur-rizespo-fh3hjp",
       "model": {
@@ -9836,12 +8815,25 @@
       },
       "picksAt": "2026-11-19T16:05:39.021Z",
       "matchContext": {
+        "referee": "Cihan Aydin",
+        "refereeStats": {
+          "country": "Türkiye",
+          "matches": 53,
+          "avgYellow": 4.38,
+          "avgRed": 0.3,
+          "avgFouls": 27.1,
+          "avgGoals": 2.68
+        },
         "weather": {
-          "description": "clear",
+          "description": "cloudy",
           "temperatureC": 10,
           "windSpeedKmh": 55
         },
         "travelDistanceKm": 1115,
+        "halfTimeScore": {
+          "home": 0,
+          "away": 0
+        },
         "stageName": "Regular season",
         "venueCity": "Izmir",
         "venueCountry": "Türkiye",
@@ -10311,13 +9303,26 @@
       },
       "picksAt": "2026-11-19T16:05:39.021Z",
       "matchContext": {
+        "referee": "Oguzhan Cakir",
+        "refereeStats": {
+          "country": "Türkiye",
+          "matches": 58,
+          "avgYellow": 4.43,
+          "avgRed": 0.14,
+          "avgFouls": 29.1,
+          "avgGoals": 2.91
+        },
         "weather": {
-          "description": "rain",
+          "description": "cloudy",
           "temperatureC": 8,
           "windSpeedKmh": 58
         },
         "travelDistanceKm": 7,
         "isLocalDerby": true,
+        "halfTimeScore": {
+          "home": 1,
+          "away": 1
+        },
         "stageName": "Regular season",
         "venueCity": "Istanbul",
         "venueCountry": "Türkiye",
@@ -18806,6 +17811,11 @@
       },
       "picksAt": "2026-11-21T17:52:46.097Z",
       "matchContext": {
+        "weather": {
+          "description": "unknown",
+          "temperatureC": 4,
+          "windSpeedKmh": 13
+        },
         "stageName": "Regular season",
         "venueCity": "Gaziantep",
         "venueCountry": "Türkiye",
@@ -23038,12 +22048,32 @@
       "name": "Galatasaray",
       "shortName": "Galatasaray",
       "code": "GAL",
-      "played": 12,
+      "played": 13,
+      "won": 10,
+      "drawn": 2,
+      "lost": 1,
+      "goalsFor": 30,
+      "goalsAgainst": 17,
+      "points": 32,
+      "form": [
+        "W",
+        "W",
+        "W",
+        "W",
+        "D"
+      ]
+    },
+    {
+      "teamId": "super-lig.trabzonspor",
+      "name": "Trabzonspor",
+      "shortName": "Trabzonspor",
+      "code": "TRA",
+      "played": 13,
       "won": 10,
       "drawn": 1,
-      "lost": 1,
-      "goalsFor": 29,
-      "goalsAgainst": 16,
+      "lost": 2,
+      "goalsFor": 28,
+      "goalsAgainst": 8,
       "points": 31,
       "form": [
         "W",
@@ -23054,23 +22084,23 @@
       ]
     },
     {
-      "teamId": "super-lig.trabzonspor",
-      "name": "Trabzonspor",
-      "shortName": "Trabzonspor",
-      "code": "TRA",
-      "played": 12,
-      "won": 9,
-      "drawn": 1,
-      "lost": 2,
-      "goalsFor": 27,
-      "goalsAgainst": 8,
-      "points": 28,
+      "teamId": "super-lig.besiktas-jk",
+      "name": "Beşiktaş JK",
+      "shortName": "Beşiktaş JK",
+      "code": "BES",
+      "played": 13,
+      "won": 8,
+      "drawn": 2,
+      "lost": 3,
+      "goalsFor": 28,
+      "goalsAgainst": 15,
+      "points": 26,
       "form": [
         "W",
+        "D",
         "W",
         "W",
-        "W",
-        "W"
+        "D"
       ]
     },
     {
@@ -23090,26 +22120,6 @@
         "W",
         "L",
         "L",
-        "W"
-      ]
-    },
-    {
-      "teamId": "super-lig.besiktas-jk",
-      "name": "Beşiktaş JK",
-      "shortName": "Beşiktaş JK",
-      "code": "BES",
-      "played": 12,
-      "won": 8,
-      "drawn": 1,
-      "lost": 3,
-      "goalsFor": 27,
-      "goalsAgainst": 14,
-      "points": 25,
-      "form": [
-        "L",
-        "W",
-        "D",
-        "W",
         "W"
       ]
     },
@@ -23218,19 +22228,19 @@
       "name": "Göztepe",
       "shortName": "Göztepe",
       "code": "GOZ",
-      "played": 12,
+      "played": 13,
       "won": 5,
       "drawn": 3,
-      "lost": 4,
+      "lost": 5,
       "goalsFor": 23,
-      "goalsAgainst": 19,
+      "goalsAgainst": 20,
       "points": 18,
       "form": [
         "W",
         "W",
-        "W",
         "L",
-        "W"
+        "W",
+        "L"
       ]
     },
     {

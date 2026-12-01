@@ -5,7 +5,7 @@
   "season": "coupe-de-france-2026-27",
   "seasonLabel": "2026/27",
   "periodLabel": "Round 8",
-  "updatedAt": "2026-11-29T19:01:33.588Z",
+  "updatedAt": "2026-11-30T23:57:08.487Z",
   "source": "pitchlab-football-v2",
   "provenance": "derived",
   "isDemo": false,
@@ -466,11 +466,11 @@
       "name": "ASC Biesheim",
       "shortName": "ASC Biesheim",
       "code": "ASC",
-      "forPerGame": 3,
-      "againstPerGame": 1,
-      "gamesPlayed": 1,
-      "adjustedFor": 1.6714285714285713,
-      "adjustedAgainst": 1.3857142857142857
+      "forPerGame": 1.5,
+      "againstPerGame": 0.5,
+      "gamesPlayed": 2,
+      "adjustedFor": 1.4625,
+      "adjustedAgainst": 1.2125
     },
     "coupe-de-france.es-le-grau-roi": {
       "teamId": "coupe-de-france.es-le-grau-roi",
@@ -511,10 +511,10 @@
       "shortName": "Sundhoffen",
       "code": "SUN",
       "forPerGame": 1,
-      "againstPerGame": 2.5,
+      "againstPerGame": 3,
       "gamesPlayed": 2,
       "adjustedFor": 1.3375,
-      "adjustedAgainst": 1.7125
+      "adjustedAgainst": 1.8375
     },
     "coupe-de-france.fcos-koenigshoffen": {
       "teamId": "coupe-de-france.fcos-koenigshoffen",
@@ -587,11 +587,11 @@
       "name": "Racing Besançon",
       "shortName": "Racing Besançon",
       "code": "RAC",
-      "forPerGame": 4,
-      "againstPerGame": 1,
-      "gamesPlayed": 1,
-      "adjustedFor": 1.8142857142857143,
-      "adjustedAgainst": 1.3857142857142857
+      "forPerGame": 2,
+      "againstPerGame": 0.5,
+      "gamesPlayed": 2,
+      "adjustedFor": 1.5875,
+      "adjustedAgainst": 1.2125
     },
     "coupe-de-france.apm-metz": {
       "teamId": "coupe-de-france.apm-metz",
@@ -1368,10 +1368,10 @@
       "name": "US Reipertswiller",
       "shortName": "US Reipertswiller",
       "code": "REI",
-      "forPerGame": 3,
+      "forPerGame": 3.5,
       "againstPerGame": 0.5,
       "gamesPlayed": 2,
-      "adjustedFor": 1.8375,
+      "adjustedFor": 1.9625,
       "adjustedAgainst": 1.2125
     },
     "coupe-de-france.stade-pontivyen": {
@@ -2043,7 +2043,7 @@
       "result": {
         "home": 0,
         "away": 4,
-        "observedAt": "2026-11-29T19:01:33.588Z",
+        "observedAt": "2026-11-30T23:57:08.487Z",
         "source": "pitchlab-feed"
       }
     },
@@ -2076,7 +2076,7 @@
       "result": {
         "home": 0,
         "away": 2,
-        "observedAt": "2026-11-29T19:01:33.588Z",
+        "observedAt": "2026-11-30T23:57:08.487Z",
         "source": "pitchlab-feed"
       }
     },
@@ -2109,7 +2109,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-11-29T19:01:33.588Z",
+        "observedAt": "2026-11-30T23:57:08.487Z",
         "source": "pitchlab-feed"
       }
     },
@@ -2142,7 +2142,7 @@
       "result": {
         "home": 1,
         "away": 4,
-        "observedAt": "2026-11-29T19:01:33.588Z",
+        "observedAt": "2026-11-30T23:57:08.487Z",
         "source": "pitchlab-feed"
       }
     },
@@ -2175,7 +2175,7 @@
       "result": {
         "home": 2,
         "away": 6,
-        "observedAt": "2026-11-29T19:01:33.588Z",
+        "observedAt": "2026-11-30T23:57:08.487Z",
         "source": "pitchlab-feed"
       }
     },
@@ -2209,7 +2209,7 @@
       "result": {
         "home": 1,
         "away": 4,
-        "observedAt": "2026-11-29T19:01:33.588Z",
+        "observedAt": "2026-11-30T23:57:08.487Z",
         "source": "pitchlab-feed"
       }
     },
@@ -2242,7 +2242,7 @@
       "result": {
         "home": 0,
         "away": 3,
-        "observedAt": "2026-11-29T19:01:33.588Z",
+        "observedAt": "2026-11-30T23:57:08.487Z",
         "source": "pitchlab-feed"
       }
     },
@@ -2275,7 +2275,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-11-29T19:01:33.588Z",
+        "observedAt": "2026-11-30T23:57:08.487Z",
         "source": "pitchlab-feed"
       }
     },
@@ -2308,7 +2308,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-11-29T19:01:33.588Z",
+        "observedAt": "2026-11-30T23:57:08.487Z",
         "source": "pitchlab-feed"
       }
     },
@@ -2341,7 +2341,7 @@
       "result": {
         "home": 1,
         "away": 4,
-        "observedAt": "2026-11-29T19:01:33.588Z",
+        "observedAt": "2026-11-30T23:57:08.487Z",
         "source": "pitchlab-feed"
       }
     },
@@ -2374,7 +2374,7 @@
       "result": {
         "home": 0,
         "away": 4,
-        "observedAt": "2026-11-29T19:01:33.588Z",
+        "observedAt": "2026-11-30T23:57:08.487Z",
         "source": "pitchlab-feed"
       }
     },
@@ -2407,7 +2407,7 @@
       "result": {
         "home": 0,
         "away": 0,
-        "observedAt": "2026-11-29T19:01:33.588Z",
+        "observedAt": "2026-11-30T23:57:08.487Z",
         "source": "pitchlab-feed"
       }
     },
@@ -2440,7 +2440,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-11-29T19:01:33.588Z",
+        "observedAt": "2026-11-30T23:57:08.487Z",
         "source": "pitchlab-feed"
       }
     },
@@ -2473,7 +2473,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-11-29T19:01:33.588Z",
+        "observedAt": "2026-11-30T23:57:08.487Z",
         "source": "pitchlab-feed"
       }
     },
@@ -2506,7 +2506,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-11-29T19:01:33.588Z",
+        "observedAt": "2026-11-30T23:57:08.487Z",
         "source": "pitchlab-feed"
       }
     },
@@ -2540,7 +2540,7 @@
       "result": {
         "home": 3,
         "away": 1,
-        "observedAt": "2026-11-29T19:01:33.588Z",
+        "observedAt": "2026-11-30T23:57:08.487Z",
         "source": "pitchlab-feed"
       }
     }
@@ -5942,6 +5942,10 @@
           "home": 0,
           "away": 0
         },
+        "penaltyShootout": {
+          "home": 1,
+          "away": 3
+        },
         "stageName": "Round 8"
       }
     },
@@ -6222,7 +6226,7 @@
       "source": "pitchlab-football-v2",
       "matchContext": {
         "halfTimeScore": {
-          "home": 1,
+          "home": 2,
           "away": 1
         },
         "stageName": "Round 8"
@@ -7224,6 +7228,23 @@
       ]
     },
     {
+      "teamId": "coupe-de-france.reipertswiller",
+      "name": "US Reipertswiller",
+      "shortName": "US Reipertswiller",
+      "code": "REI",
+      "played": 2,
+      "won": 2,
+      "drawn": 0,
+      "lost": 0,
+      "goalsFor": 7,
+      "goalsAgainst": 1,
+      "points": 6,
+      "form": [
+        "W",
+        "W"
+      ]
+    },
+    {
       "teamId": "coupe-de-france.riviera",
       "name": "Riviera FC",
       "shortName": "Riviera",
@@ -7296,23 +7317,6 @@
       "name": "US Orléans",
       "shortName": "US Orléans",
       "code": "ORL",
-      "played": 2,
-      "won": 2,
-      "drawn": 0,
-      "lost": 0,
-      "goalsFor": 6,
-      "goalsAgainst": 1,
-      "points": 6,
-      "form": [
-        "W",
-        "W"
-      ]
-    },
-    {
-      "teamId": "coupe-de-france.reipertswiller",
-      "name": "US Reipertswiller",
-      "shortName": "US Reipertswiller",
-      "code": "REI",
       "played": 2,
       "won": 2,
       "drawn": 0,
@@ -7700,6 +7704,23 @@
       ]
     },
     {
+      "teamId": "coupe-de-france.racing-besancon",
+      "name": "Racing Besançon",
+      "shortName": "Racing Besançon",
+      "code": "RAC",
+      "played": 2,
+      "won": 1,
+      "drawn": 1,
+      "lost": 0,
+      "goalsFor": 4,
+      "goalsAgainst": 1,
+      "points": 4,
+      "form": [
+        "W",
+        "D"
+      ]
+    },
+    {
       "teamId": "coupe-de-france.nancy",
       "name": "Nancy",
       "shortName": "Nancy",
@@ -7738,6 +7759,23 @@
       "name": "AS Cannes",
       "shortName": "Cannes",
       "code": "CAN",
+      "played": 2,
+      "won": 1,
+      "drawn": 1,
+      "lost": 0,
+      "goalsFor": 3,
+      "goalsAgainst": 1,
+      "points": 4,
+      "form": [
+        "W",
+        "D"
+      ]
+    },
+    {
+      "teamId": "coupe-de-france.asc-biesheim",
+      "name": "ASC Biesheim",
+      "shortName": "ASC Biesheim",
+      "code": "ASC",
       "played": 2,
       "won": 1,
       "drawn": 1,
@@ -7938,22 +7976,6 @@
       ]
     },
     {
-      "teamId": "coupe-de-france.racing-besancon",
-      "name": "Racing Besançon",
-      "shortName": "Racing Besançon",
-      "code": "RAC",
-      "played": 1,
-      "won": 1,
-      "drawn": 0,
-      "lost": 0,
-      "goalsFor": 4,
-      "goalsAgainst": 1,
-      "points": 3,
-      "form": [
-        "W"
-      ]
-    },
-    {
       "teamId": "coupe-de-france.feurs",
       "name": "US Feurs",
       "shortName": "US Feurs",
@@ -8036,22 +8058,6 @@
       "form": [
         "W",
         "L"
-      ]
-    },
-    {
-      "teamId": "coupe-de-france.asc-biesheim",
-      "name": "ASC Biesheim",
-      "shortName": "ASC Biesheim",
-      "code": "ASC",
-      "played": 1,
-      "won": 1,
-      "drawn": 0,
-      "lost": 0,
-      "goalsFor": 3,
-      "goalsAgainst": 1,
-      "points": 3,
-      "form": [
-        "W"
       ]
     },
     {
@@ -8421,7 +8427,7 @@
       "drawn": 0,
       "lost": 1,
       "goalsFor": 2,
-      "goalsAgainst": 5,
+      "goalsAgainst": 6,
       "points": 3,
       "form": [
         "W",

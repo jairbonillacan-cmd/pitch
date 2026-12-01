@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "segunda-espana",
   "season": "2026/27",
-  "updatedAt": "2026-11-29T19:01:33.588Z",
+  "updatedAt": "2026-11-30T23:57:08.487Z",
   "matches": [
     {
       "id": "segunda-espana-2026-08-14-real-sociedad--castellon-ifica8",
@@ -1872,6 +1872,39 @@
       "awayTeam": "segunda-espana.castellon",
       "homeScore": 0,
       "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "segunda-espana-2026-11-29-cadiz-cordoba-5ua9e3",
+      "date": "2026-11-29",
+      "startTime": "2026-11-29T17:30:00.000Z",
+      "round": "Regular season · Matchday 16",
+      "homeTeam": "segunda-espana.cadiz",
+      "awayTeam": "segunda-espana.cordoba",
+      "homeScore": 1,
+      "awayScore": 3,
+      "neutralSite": false
+    },
+    {
+      "id": "segunda-espana-2026-11-29-almeria-sporting-gijon-o1b0uq",
+      "date": "2026-11-29",
+      "startTime": "2026-11-29T20:00:00.000Z",
+      "round": "Regular season · Matchday 16",
+      "homeTeam": "segunda-espana.almeria",
+      "awayTeam": "segunda-espana.sporting-gijon",
+      "homeScore": 1,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "segunda-espana-2026-11-30-real-oviedo-celta-fortuna-dz2nc9",
+      "date": "2026-11-30",
+      "startTime": "2026-11-30T19:30:00.000Z",
+      "round": "Regular season · Matchday 16",
+      "homeTeam": "segunda-espana.real-oviedo",
+      "awayTeam": "segunda-espana.celta-fortuna",
+      "homeScore": 2,
+      "awayScore": 2,
       "neutralSite": false
     }
   ]

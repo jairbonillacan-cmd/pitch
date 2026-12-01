@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "copa-del-rey",
   "seasonLabel": "2026/27",
-  "observedAt": "2026-11-29T19:01:33.588Z",
+  "observedAt": "2026-11-30T23:57:08.487Z",
   "teams": [
     {
       "teamId": "copa-del-rey.pamplona",
@@ -18,7 +18,7 @@
         "styleLabel": "",
         "careerRecord": null
       },
-      "updatedAt": "2026-11-29T19:01:33.588Z",
+      "updatedAt": "2026-11-30T23:57:08.487Z",
       "players": [
         {
           "id": "copa-del-rey.pamplona.adrian-pardo",
@@ -923,14 +923,14 @@
         "preferredFormation": "4-2-3-1",
         "styleLabel": "Counter-Attack",
         "careerRecord": {
-          "matches": 23,
-          "wins": 12,
+          "matches": 24,
+          "wins": 13,
           "draws": 6,
           "losses": 5,
-          "winPct": 52.2
+          "winPct": 54.2
         }
       },
-      "updatedAt": "2026-11-29T19:01:33.588Z",
+      "updatedAt": "2026-11-30T23:57:08.487Z",
       "players": [
         {
           "id": "copa-del-rey.eibar.aleix-garrido",
@@ -1065,9 +1065,9 @@
           "stats": {
             "appearances": 0,
             "subIns": 0,
-            "goals": 1,
+            "goals": 0,
             "assists": 0,
-            "shots": 2,
+            "shots": 1,
             "shotsOnTarget": 1,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -1076,7 +1076,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 2
+            "goalsConceded": 1
           },
           "candidatePicks": []
         },
@@ -1363,7 +1363,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 4,
+            "shots": 1,
             "shotsOnTarget": 1,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -1372,7 +1372,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 2
+            "goalsConceded": 1
           },
           "candidatePicks": []
         },
@@ -1400,7 +1400,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 1,
+            "shots": 3,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -1733,7 +1733,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 1,
+            "shots": 0,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -1742,7 +1742,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 1
+            "goalsConceded": 2
           },
           "candidatePicks": []
         },
@@ -1807,8 +1807,8 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 1,
-            "shotsOnTarget": 1,
+            "shots": 0,
+            "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -1853,7 +1853,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 1
+            "goalsConceded": 2
           },
           "candidatePicks": []
         },
@@ -1990,7 +1990,7 @@
           "winPct": 66.7
         }
       },
-      "updatedAt": "2026-11-29T19:01:33.588Z",
+      "updatedAt": "2026-11-30T23:57:08.487Z",
       "players": [
         {
           "id": "copa-del-rey.anaitasuna-ft.aimar-guembe",
@@ -3191,14 +3191,14 @@
         "preferredFormation": "4-4-2",
         "styleLabel": "Anti-Football",
         "careerRecord": {
-          "matches": 93,
-          "wins": 30,
+          "matches": 99,
+          "wins": 33,
           "draws": 28,
-          "losses": 35,
-          "winPct": 32.3
+          "losses": 38,
+          "winPct": 33.3
         }
       },
-      "updatedAt": "2026-11-29T19:01:33.588Z",
+      "updatedAt": "2026-11-30T23:57:08.487Z",
       "players": [
         {
           "id": "copa-del-rey.deportivo-alaves.abde-rebbach",
@@ -3418,7 +3418,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 0
+            "goalsConceded": 1
           },
           "candidatePicks": []
         },
@@ -3682,6 +3682,43 @@
           "candidatePicks": []
         },
         {
+          "id": "copa-del-rey.deportivo-alaves.izei-hernandez",
+          "slug": "izei-hernandez",
+          "name": "Izei Hernandez",
+          "shortName": "I. Hernandez",
+          "jersey": "29",
+          "positionGroup": "FWD",
+          "positionLabel": "Delantero",
+          "age": 19,
+          "birthDate": "2007-02-02",
+          "heightCm": 181,
+          "weightKg": null,
+          "preferredFoot": "R",
+          "nationality": "Spain",
+          "nationalityCode": null,
+          "photoKey": "pl-p:2365",
+          "availability": "available",
+          "injuryDetail": null,
+          "expectedReturn": null,
+          "stats": {
+            "appearances": 0,
+            "subIns": 0,
+            "goals": 0,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsSuffered": 0,
+            "yellowCards": 0,
+            "redCards": 0,
+            "offsides": 0,
+            "saves": 0,
+            "shotsFaced": 0,
+            "goalsConceded": 0
+          },
+          "candidatePicks": []
+        },
+        {
           "id": "copa-del-rey.deportivo-alaves.jonny-otto",
           "slug": "jonny-otto",
           "name": "Jonny Otto",
@@ -3734,16 +3771,16 @@
           "nationality": "Argentina",
           "nationalityCode": null,
           "photoKey": "pl-p:2353",
-          "availability": "available",
-          "injuryDetail": null,
+          "availability": "doubtful",
+          "injuryDetail": "Illness",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
             "subIns": 0,
-            "goals": 0,
+            "goals": 1,
             "assists": 0,
-            "shots": 0,
-            "shotsOnTarget": 0,
+            "shots": 6,
+            "shotsOnTarget": 4,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -3751,7 +3788,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 0
+            "goalsConceded": 1
           },
           "candidatePicks": []
         },
@@ -4075,7 +4112,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 3,
+            "shots": 0,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -4084,7 +4121,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 1
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -4221,7 +4258,7 @@
           "winPct": 33.3
         }
       },
-      "updatedAt": "2026-11-29T19:01:33.588Z",
+      "updatedAt": "2026-11-30T23:57:08.487Z",
       "players": [
         {
           "id": "copa-del-rey.sd-amorebieta.aitor-intxausti",
@@ -5318,7 +5355,7 @@
           "winPct": 54.5
         }
       },
-      "updatedAt": "2026-11-29T19:01:33.588Z",
+      "updatedAt": "2026-11-30T23:57:08.487Z",
       "players": [
         {
           "id": "copa-del-rey.logrones.adei-mendinueta",
@@ -6526,7 +6563,7 @@
           "winPct": 25
         }
       },
-      "updatedAt": "2026-11-29T19:01:33.588Z",
+      "updatedAt": "2026-11-30T23:57:08.487Z",
       "players": [
         {
           "id": "copa-del-rey.cp-mijas-las-lagunas.abubakar-seidu",
@@ -7475,7 +7512,7 @@
           "winPct": 55.6
         }
       },
-      "updatedAt": "2026-11-29T19:01:33.588Z",
+      "updatedAt": "2026-11-30T23:57:08.487Z",
       "players": [
         {
           "id": "copa-del-rey.real-jaen.adri",

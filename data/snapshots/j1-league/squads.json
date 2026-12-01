@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "j1-league",
   "seasonLabel": "2026",
-  "observedAt": "2026-11-29T19:01:33.588Z",
+  "observedAt": "2026-11-30T23:57:08.487Z",
   "teams": [
     {
       "teamId": "j1-league.mito-hollyhock",
@@ -15,16 +15,16 @@
         "photoKey": "pl-m:4611",
         "nationality": "Japan",
         "preferredFormation": "4-4-2",
-        "styleLabel": "defensive",
+        "styleLabel": "Park the Bus",
         "careerRecord": {
-          "matches": 4,
-          "wins": 1,
+          "matches": 6,
+          "wins": 3,
           "draws": 0,
           "losses": 3,
-          "winPct": 25
+          "winPct": 50
         }
       },
-      "updatedAt": "2026-11-29T19:01:33.588Z",
+      "updatedAt": "2026-11-30T23:57:08.487Z",
       "players": [
         {
           "id": "j1-league.mito-hollyhock.akinari-kawazura",
@@ -693,43 +693,6 @@
           "candidatePicks": []
         },
         {
-          "id": "j1-league.mito-hollyhock.leon-nozawa",
-          "slug": "leon-nozawa",
-          "name": "Leon Nozawa",
-          "shortName": "L. Nozawa",
-          "jersey": "19",
-          "positionGroup": "MID",
-          "positionLabel": "Mediocampista",
-          "age": 23,
-          "birthDate": "2003-07-21",
-          "heightCm": 174,
-          "weightKg": null,
-          "preferredFoot": "R",
-          "nationality": "Japan",
-          "nationalityCode": null,
-          "photoKey": "pl-p:43680",
-          "availability": "available",
-          "injuryDetail": null,
-          "expectedReturn": null,
-          "stats": {
-            "appearances": 0,
-            "subIns": 0,
-            "goals": 0,
-            "assists": 0,
-            "shots": 0,
-            "shotsOnTarget": 0,
-            "foulsCommitted": 0,
-            "foulsSuffered": 0,
-            "yellowCards": 0,
-            "redCards": 0,
-            "offsides": 0,
-            "saves": 0,
-            "shotsFaced": 0,
-            "goalsConceded": 0
-          },
-          "candidatePicks": []
-        },
-        {
           "id": "j1-league.mito-hollyhock.malick-fofana",
           "slug": "malick-fofana",
           "name": "Malick Fofana",
@@ -1209,6 +1172,43 @@
             "goalsConceded": 1
           },
           "candidatePicks": []
+        },
+        {
+          "id": "j1-league.mito-hollyhock.yasuki-kimoto",
+          "slug": "yasuki-kimoto",
+          "name": "Yasuki Kimoto",
+          "shortName": "Y. Kimoto",
+          "jersey": "15",
+          "positionGroup": "DEF",
+          "positionLabel": "Defensa",
+          "age": 33,
+          "birthDate": "1993-08-06",
+          "heightCm": 183,
+          "weightKg": null,
+          "preferredFoot": "R",
+          "nationality": "Japan",
+          "nationalityCode": null,
+          "photoKey": "pl-p:43694",
+          "availability": "available",
+          "injuryDetail": null,
+          "expectedReturn": null,
+          "stats": {
+            "appearances": 0,
+            "subIns": 0,
+            "goals": 1,
+            "assists": 0,
+            "shots": 1,
+            "shotsOnTarget": 1,
+            "foulsCommitted": 0,
+            "foulsSuffered": 0,
+            "yellowCards": 0,
+            "redCards": 0,
+            "offsides": 0,
+            "saves": 0,
+            "shotsFaced": 0,
+            "goalsConceded": 1
+          },
+          "candidatePicks": []
         }
       ]
     },
@@ -1225,14 +1225,14 @@
         "preferredFormation": "4-4-2",
         "styleLabel": "Terrorist Football",
         "careerRecord": {
-          "matches": 18,
-          "wins": 8,
-          "draws": 5,
-          "losses": 5,
-          "winPct": 44.4
+          "matches": 23,
+          "wins": 10,
+          "draws": 6,
+          "losses": 7,
+          "winPct": 43.5
         }
       },
-      "updatedAt": "2026-11-29T19:01:33.588Z",
+      "updatedAt": "2026-11-30T23:57:08.487Z",
       "players": [
         {
           "id": "j1-league.tokyo-verdy.gakuto-kawamura",
@@ -2303,7 +2303,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 0
+            "goalsConceded": 1
           },
           "candidatePicks": []
         },
@@ -2433,14 +2433,14 @@
         "preferredFormation": "4-4-2",
         "styleLabel": "Terrorist Football",
         "careerRecord": {
-          "matches": 40,
+          "matches": 43,
           "wins": 7,
           "draws": 11,
-          "losses": 22,
-          "winPct": 17.5
+          "losses": 25,
+          "winPct": 16.3
         }
       },
-      "updatedAt": "2026-11-29T19:01:33.588Z",
+      "updatedAt": "2026-11-30T23:57:08.487Z",
       "players": [
         {
           "id": "j1-league.jef-united-chiba.boniface-nduka",
@@ -2475,7 +2475,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 2
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -2540,7 +2540,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 0,
+            "shots": 1,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -2549,7 +2549,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 0
+            "goalsConceded": 2
           },
           "candidatePicks": []
         },
@@ -2880,9 +2880,9 @@
             "yellowCards": 0,
             "redCards": 0,
             "offsides": 0,
-            "saves": 2,
+            "saves": 8,
             "shotsFaced": 0,
-            "goalsConceded": 2
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -3252,7 +3252,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 0
+            "goalsConceded": 1
           },
           "candidatePicks": []
         },
@@ -3641,14 +3641,14 @@
         "preferredFormation": "3-4-2-1",
         "styleLabel": "Cross & Pray",
         "careerRecord": {
-          "matches": 85,
-          "wins": 27,
+          "matches": 92,
+          "wins": 32,
           "draws": 20,
-          "losses": 38,
-          "winPct": 31.8
+          "losses": 40,
+          "winPct": 34.8
         }
       },
-      "updatedAt": "2026-11-29T19:01:33.588Z",
+      "updatedAt": "2026-11-30T23:57:08.487Z",
       "players": [
         {
           "id": "j1-league.nagoya-grampus.alexandre-pisano",
@@ -4412,9 +4412,9 @@
           "stats": {
             "appearances": 0,
             "subIns": 0,
-            "goals": 1,
+            "goals": 0,
             "assists": 0,
-            "shots": 1,
+            "shots": 2,
             "shotsOnTarget": 1,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -4423,7 +4423,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 1
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -4599,7 +4599,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 2,
+            "shots": 3,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -4608,7 +4608,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 1
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -4775,14 +4775,14 @@
         "preferredFormation": "3-4-2-1",
         "styleLabel": "Cross & Pray",
         "careerRecord": {
-          "matches": 81,
-          "wins": 28,
-          "draws": 18,
+          "matches": 83,
+          "wins": 29,
+          "draws": 19,
           "losses": 35,
-          "winPct": 34.6
+          "winPct": 34.9
         }
       },
-      "updatedAt": "2026-11-29T19:01:33.588Z",
+      "updatedAt": "2026-11-30T23:57:08.487Z",
       "players": [
         {
           "id": "j1-league.fagiano-okayama.ataru-esaka",
@@ -5398,10 +5398,10 @@
           "stats": {
             "appearances": 0,
             "subIns": 0,
-            "goals": 0,
+            "goals": 1,
             "assists": 0,
-            "shots": 0,
-            "shotsOnTarget": 0,
+            "shots": 1,
+            "shotsOnTarget": 1,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -5980,17 +5980,17 @@
         "shortName": "T. Yoshida",
         "photoKey": "pl-m:1300",
         "nationality": "Japan",
-        "preferredFormation": "4-3-3",
+        "preferredFormation": "3-4-2-1",
         "styleLabel": "Territory Control",
         "careerRecord": {
-          "matches": 82,
-          "wins": 27,
+          "matches": 84,
+          "wins": 28,
           "draws": 23,
-          "losses": 32,
-          "winPct": 32.9
+          "losses": 33,
+          "winPct": 33.3
         }
       },
-      "updatedAt": "2026-11-29T19:01:33.588Z",
+      "updatedAt": "2026-11-30T23:57:08.487Z",
       "players": [
         {
           "id": "j1-league.shimizu-s-pulse.capixaba",
@@ -6201,7 +6201,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 2,
+            "shots": 0,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -6210,7 +6210,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 2
+            "goalsConceded": 1
           },
           "candidatePicks": []
         },
@@ -7191,14 +7191,14 @@
         "preferredFormation": "4-4-2",
         "styleLabel": "Chaos Football",
         "careerRecord": {
-          "matches": 88,
-          "wins": 43,
-          "draws": 21,
+          "matches": 94,
+          "wins": 46,
+          "draws": 24,
           "losses": 24,
           "winPct": 48.9
         }
       },
-      "updatedAt": "2026-11-29T19:01:33.588Z",
+      "updatedAt": "2026-11-30T23:57:08.487Z",
       "players": [
         {
           "id": "j1-league.tokyo.alexander-scholz",
@@ -7335,8 +7335,8 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 1,
-            "shotsOnTarget": 1,
+            "shots": 0,
+            "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -7575,43 +7575,6 @@
           "slug": "kento-hashimoto",
           "name": "Kento Hashimoto",
           "shortName": "K. Hashimoto",
-          "jersey": "42",
-          "positionGroup": "DEF",
-          "positionLabel": "Defensa",
-          "age": 26,
-          "birthDate": "1999-12-08",
-          "heightCm": 173,
-          "weightKg": null,
-          "preferredFoot": "L",
-          "nationality": "Japan",
-          "nationalityCode": null,
-          "photoKey": "pl-p:43695",
-          "availability": "available",
-          "injuryDetail": null,
-          "expectedReturn": null,
-          "stats": {
-            "appearances": 0,
-            "subIns": 0,
-            "goals": 0,
-            "assists": 0,
-            "shots": 1,
-            "shotsOnTarget": 0,
-            "foulsCommitted": 0,
-            "foulsSuffered": 0,
-            "yellowCards": 0,
-            "redCards": 0,
-            "offsides": 0,
-            "saves": 0,
-            "shotsFaced": 0,
-            "goalsConceded": 0
-          },
-          "candidatePicks": []
-        },
-        {
-          "id": "j1-league.tokyo.kento-hashimoto-8",
-          "slug": "kento-hashimoto-8",
-          "name": "Kento Hashimoto",
-          "shortName": "K. Hashimoto",
           "jersey": "18",
           "positionGroup": "MID",
           "positionLabel": "Mediocampista",
@@ -7641,6 +7604,43 @@
             "saves": 0,
             "shotsFaced": 0,
             "goalsConceded": 1
+          },
+          "candidatePicks": []
+        },
+        {
+          "id": "j1-league.tokyo.kento-hashimoto-45",
+          "slug": "kento-hashimoto-45",
+          "name": "Kento Hashimoto",
+          "shortName": "K. Hashimoto",
+          "jersey": "42",
+          "positionGroup": "DEF",
+          "positionLabel": "Defensa",
+          "age": 26,
+          "birthDate": "1999-12-08",
+          "heightCm": 173,
+          "weightKg": null,
+          "preferredFoot": "L",
+          "nationality": "Japan",
+          "nationalityCode": null,
+          "photoKey": "pl-p:43695",
+          "availability": "available",
+          "injuryDetail": null,
+          "expectedReturn": null,
+          "stats": {
+            "appearances": 0,
+            "subIns": 0,
+            "goals": 0,
+            "assists": 0,
+            "shots": 1,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsSuffered": 0,
+            "yellowCards": 0,
+            "redCards": 0,
+            "offsides": 0,
+            "saves": 0,
+            "shotsFaced": 0,
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -7742,8 +7742,8 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 0,
-            "shotsOnTarget": 0,
+            "shots": 1,
+            "shotsOnTarget": 1,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -7751,7 +7751,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 1
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -8232,7 +8232,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 0
+            "goalsConceded": 1
           },
           "candidatePicks": []
         },
@@ -8362,14 +8362,14 @@
         "preferredFormation": "3-4-2-1",
         "styleLabel": "Cross & Pray",
         "careerRecord": {
-          "matches": 90,
-          "wins": 49,
-          "draws": 16,
-          "losses": 25,
-          "winPct": 54.4
+          "matches": 96,
+          "wins": 51,
+          "draws": 18,
+          "losses": 27,
+          "winPct": 53.1
         }
       },
-      "updatedAt": "2026-11-29T19:01:33.588Z",
+      "updatedAt": "2026-11-30T23:57:08.487Z",
       "players": [
         {
           "id": "j1-league.sanfrecce-hiroshima.akito-suzuki",
@@ -8395,8 +8395,8 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 4,
-            "shotsOnTarget": 1,
+            "shots": 0,
+            "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -8404,7 +8404,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 1
+            "goalsConceded": 2
           },
           "candidatePicks": []
         },
@@ -8430,10 +8430,10 @@
           "stats": {
             "appearances": 0,
             "subIns": 0,
-            "goals": 1,
+            "goals": 0,
             "assists": 0,
             "shots": 1,
-            "shotsOnTarget": 1,
+            "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -8441,7 +8441,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 1
+            "goalsConceded": 2
           },
           "candidatePicks": []
         },
@@ -8469,7 +8469,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 0,
+            "shots": 3,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -8506,7 +8506,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 0,
+            "shots": 2,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -8626,7 +8626,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 2
+            "goalsConceded": 1
           },
           "candidatePicks": []
         },
@@ -8661,7 +8661,7 @@
             "yellowCards": 0,
             "redCards": 0,
             "offsides": 0,
-            "saves": 0,
+            "saves": 7,
             "shotsFaced": 0,
             "goalsConceded": 2
           },
@@ -8689,10 +8689,10 @@
           "stats": {
             "appearances": 0,
             "subIns": 0,
-            "goals": 0,
+            "goals": 1,
             "assists": 0,
-            "shots": 0,
-            "shotsOnTarget": 0,
+            "shots": 1,
+            "shotsOnTarget": 1,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -8700,7 +8700,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 1
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -8728,7 +8728,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 1,
+            "shots": 0,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -8802,8 +8802,8 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 1,
-            "shotsOnTarget": 0,
+            "shots": 3,
+            "shotsOnTarget": 2,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -8922,7 +8922,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 2
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -8959,7 +8959,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 2
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -9061,7 +9061,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 1,
+            "shots": 0,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -9070,7 +9070,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 1
+            "goalsConceded": 2
           },
           "candidatePicks": []
         },
@@ -9098,8 +9098,8 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 0,
-            "shotsOnTarget": 0,
+            "shots": 1,
+            "shotsOnTarget": 1,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -9366,7 +9366,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 1
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },

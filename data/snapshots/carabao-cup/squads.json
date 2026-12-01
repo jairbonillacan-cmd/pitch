@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "carabao-cup",
   "seasonLabel": "2026/27",
-  "observedAt": "2026-11-29T19:01:33.588Z",
+  "observedAt": "2026-11-30T23:57:08.487Z",
   "teams": [
     {
       "teamId": "carabao-cup.liverpool",
@@ -17,14 +17,14 @@
         "preferredFormation": "4-2-3-1",
         "styleLabel": "Wing Play",
         "careerRecord": {
-          "matches": 111,
-          "wins": 57,
-          "draws": 33,
-          "losses": 21,
-          "winPct": 51.4
+          "matches": 121,
+          "wins": 65,
+          "draws": 34,
+          "losses": 22,
+          "winPct": 53.7
         }
       },
-      "updatedAt": "2026-11-29T19:01:33.588Z",
+      "updatedAt": "2026-11-30T23:57:08.487Z",
       "players": [
         {
           "id": "carabao-cup.liverpool.alexander-isak",
@@ -1188,14 +1188,14 @@
         "preferredFormation": "4-2-3-1",
         "styleLabel": "Ball Dominant",
         "careerRecord": {
-          "matches": 123,
-          "wins": 46,
+          "matches": 131,
+          "wins": 52,
           "draws": 27,
-          "losses": 50,
-          "winPct": 37.4
+          "losses": 52,
+          "winPct": 39.7
         }
       },
-      "updatedAt": "2026-11-29T19:01:33.588Z",
+      "updatedAt": "2026-11-30T23:57:08.487Z",
       "players": [
         {
           "id": "carabao-cup.tottenham-hotspur.andy-robertson",
@@ -1361,43 +1361,6 @@
           "nationality": "England",
           "nationalityCode": null,
           "photoKey": "pl-p:3472",
-          "availability": "available",
-          "injuryDetail": null,
-          "expectedReturn": null,
-          "stats": {
-            "appearances": 0,
-            "subIns": 0,
-            "goals": 0,
-            "assists": 0,
-            "shots": 0,
-            "shotsOnTarget": 0,
-            "foulsCommitted": 0,
-            "foulsSuffered": 0,
-            "yellowCards": 0,
-            "redCards": 0,
-            "offsides": 0,
-            "saves": 0,
-            "shotsFaced": 0,
-            "goalsConceded": 0
-          },
-          "candidatePicks": []
-        },
-        {
-          "id": "carabao-cup.tottenham-hotspur.callum-olusesi",
-          "slug": "callum-olusesi",
-          "name": "Callum Olusesi",
-          "shortName": "C. Olusesi",
-          "jersey": "52",
-          "positionGroup": "MID",
-          "positionLabel": "Mediocampista",
-          "age": 19,
-          "birthDate": "2007-03-11",
-          "heightCm": 175,
-          "weightKg": null,
-          "preferredFoot": "R",
-          "nationality": "England",
-          "nationalityCode": null,
-          "photoKey": "pl-p:4423",
           "availability": "available",
           "injuryDetail": null,
           "expectedReturn": null,
@@ -2357,16 +2320,16 @@
         "photoKey": "pl-m:853",
         "nationality": "England",
         "preferredFormation": "4-2-3-1",
-        "styleLabel": "Gegenpressing",
+        "styleLabel": "High Press",
         "careerRecord": {
-          "matches": 116,
-          "wins": 50,
+          "matches": 122,
+          "wins": 53,
           "draws": 31,
-          "losses": 35,
-          "winPct": 43.1
+          "losses": 38,
+          "winPct": 43.4
         }
       },
-      "updatedAt": "2026-11-29T19:01:33.588Z",
+      "updatedAt": "2026-11-30T23:57:08.487Z",
       "players": [
         {
           "id": "carabao-cup.reading.andy-rinomhota",
@@ -2734,7 +2697,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 3
+            "goalsConceded": 1
           },
           "candidatePicks": []
         },
@@ -3021,8 +2984,8 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 4,
-            "shotsOnTarget": 3,
+            "shots": 1,
+            "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -3030,7 +2993,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 1
+            "goalsConceded": 3
           },
           "candidatePicks": []
         },
@@ -3050,6 +3013,43 @@
           "nationality": "England",
           "nationalityCode": null,
           "photoKey": "pl-p:6318",
+          "availability": "available",
+          "injuryDetail": null,
+          "expectedReturn": null,
+          "stats": {
+            "appearances": 0,
+            "subIns": 0,
+            "goals": 0,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsSuffered": 0,
+            "yellowCards": 0,
+            "redCards": 0,
+            "offsides": 0,
+            "saves": 0,
+            "shotsFaced": 0,
+            "goalsConceded": 0
+          },
+          "candidatePicks": []
+        },
+        {
+          "id": "carabao-cup.reading.kelvin-abrefa",
+          "slug": "kelvin-abrefa",
+          "name": "Kelvin Abrefa",
+          "shortName": "K. Abrefa",
+          "jersey": "29",
+          "positionGroup": "DEF",
+          "positionLabel": "Defensa",
+          "age": 22,
+          "birthDate": "2003-12-09",
+          "heightCm": 183,
+          "weightKg": null,
+          "preferredFoot": "R",
+          "nationality": "Ghana",
+          "nationalityCode": null,
+          "photoKey": "pl-p:29015",
           "availability": "available",
           "injuryDetail": null,
           "expectedReturn": null,
@@ -3132,7 +3132,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 0,
+            "shots": 3,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -3141,7 +3141,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 3
+            "goalsConceded": 1
           },
           "candidatePicks": []
         },
@@ -3382,14 +3382,14 @@
         "preferredFormation": "4-2-3-1",
         "styleLabel": "Chaos Ball",
         "careerRecord": {
-          "matches": 91,
-          "wins": 37,
-          "draws": 24,
-          "losses": 30,
-          "winPct": 40.7
+          "matches": 97,
+          "wins": 40,
+          "draws": 25,
+          "losses": 32,
+          "winPct": 41.2
         }
       },
-      "updatedAt": "2026-11-29T19:01:33.588Z",
+      "updatedAt": "2026-11-30T23:57:08.487Z",
       "players": [
         {
           "id": "carabao-cup.brentford.aaron-hickey",
@@ -3424,7 +3424,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 0
+            "goalsConceded": 2
           },
           "candidatePicks": []
         },
@@ -3518,16 +3518,16 @@
           "nationality": "England",
           "nationalityCode": null,
           "photoKey": "pl-p:1644",
-          "availability": "available",
-          "injuryDetail": null,
+          "availability": "doubtful",
+          "injuryDetail": "Foot Injury",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 0,
-            "shotsOnTarget": 0,
+            "shots": 2,
+            "shotsOnTarget": 1,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -3600,7 +3600,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 2,
+            "shots": 0,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -3609,7 +3609,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 0
+            "goalsConceded": 2
           },
           "candidatePicks": []
         },
@@ -3843,7 +3843,7 @@
           "jersey": "19",
           "positionGroup": "MID",
           "positionLabel": "Mediocampista",
-          "age": 26,
+          "age": 27,
           "birthDate": "1999-12-01",
           "heightCm": 177,
           "weightKg": null,
@@ -3859,7 +3859,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 1,
+            "shots": 0,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -4118,7 +4118,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 1,
+            "shots": 0,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -4127,7 +4127,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 2
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -4192,7 +4192,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 1,
+            "shots": 0,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -4266,8 +4266,8 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 2,
-            "shotsOnTarget": 2,
+            "shots": 0,
+            "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -4386,7 +4386,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 2
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -4412,10 +4412,10 @@
           "stats": {
             "appearances": 0,
             "subIns": 0,
-            "goals": 1,
+            "goals": 0,
             "assists": 0,
-            "shots": 1,
-            "shotsOnTarget": 1,
+            "shots": 0,
+            "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -4423,7 +4423,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 0
+            "goalsConceded": 2
           },
           "candidatePicks": []
         },
@@ -4479,14 +4479,14 @@
         "preferredFormation": "4-2-3-1",
         "styleLabel": "Tiki-Taka",
         "careerRecord": {
-          "matches": 92,
+          "matches": 97,
           "wins": 33,
-          "draws": 17,
-          "losses": 42,
-          "winPct": 35.9
+          "draws": 21,
+          "losses": 43,
+          "winPct": 34
         }
       },
-      "updatedAt": "2026-11-29T19:01:33.588Z",
+      "updatedAt": "2026-11-30T23:57:08.487Z",
       "players": [
         {
           "id": "carabao-cup.ipswich-town.abdoul-ouattara",
@@ -4512,8 +4512,8 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 1,
-            "shotsOnTarget": 1,
+            "shots": 0,
+            "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -4741,7 +4741,7 @@
             "yellowCards": 0,
             "redCards": 0,
             "offsides": 0,
-            "saves": 8,
+            "saves": 3,
             "shotsFaced": 0,
             "goalsConceded": 2
           },
@@ -4891,7 +4891,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 0
+            "goalsConceded": 2
           },
           "candidatePicks": []
         },
@@ -4993,7 +4993,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 1,
+            "shots": 0,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -5030,8 +5030,8 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 0,
-            "shotsOnTarget": 0,
+            "shots": 1,
+            "shotsOnTarget": 1,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -5039,7 +5039,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 2
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -5215,8 +5215,8 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 0,
-            "shotsOnTarget": 0,
+            "shots": 1,
+            "shotsOnTarget": 1,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -5224,7 +5224,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 0
+            "goalsConceded": 2
           },
           "candidatePicks": []
         },
@@ -5446,7 +5446,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 0
+            "goalsConceded": 2
           },
           "candidatePicks": []
         },
@@ -5539,14 +5539,14 @@
         "preferredFormation": "4-2-3-1",
         "styleLabel": "Tiki-Taka",
         "careerRecord": {
-          "matches": 131,
-          "wins": 83,
-          "draws": 30,
+          "matches": 140,
+          "wins": 88,
+          "draws": 34,
           "losses": 18,
-          "winPct": 63.4
+          "winPct": 62.9
         }
       },
-      "updatedAt": "2026-11-29T19:01:33.588Z",
+      "updatedAt": "2026-11-30T23:57:08.487Z",
       "players": [
         {
           "id": "carabao-cup.arsenal.ben-white",
@@ -5823,8 +5823,8 @@
           "nationality": "England",
           "nationalityCode": null,
           "photoKey": "pl-p:449",
-          "availability": "available",
-          "injuryDetail": null,
+          "availability": "doubtful",
+          "injuryDetail": "Lack of Fitness",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -6525,14 +6525,14 @@
         "preferredFormation": "4-2-3-1",
         "styleLabel": "Set-Piece Reliant",
         "careerRecord": {
-          "matches": 95,
-          "wins": 35,
-          "draws": 30,
-          "losses": 30,
-          "winPct": 36.8
+          "matches": 101,
+          "wins": 36,
+          "draws": 34,
+          "losses": 31,
+          "winPct": 35.6
         }
       },
-      "updatedAt": "2026-11-29T19:01:33.588Z",
+      "updatedAt": "2026-11-30T23:57:08.487Z",
       "players": [
         {
           "id": "carabao-cup.everton.ainsley-maitland-niles",
@@ -6653,7 +6653,7 @@
           "jersey": "24",
           "positionGroup": "MID",
           "positionLabel": "Mediocampista",
-          "age": 23,
+          "age": 24,
           "birthDate": "2002-11-30",
           "heightCm": 183,
           "weightKg": null,
@@ -7363,14 +7363,14 @@
         "preferredFormation": "4-2-3-1",
         "styleLabel": "Wing Play",
         "careerRecord": {
-          "matches": 93,
-          "wins": 42,
-          "draws": 21,
-          "losses": 30,
-          "winPct": 45.2
+          "matches": 100,
+          "wins": 43,
+          "draws": 22,
+          "losses": 35,
+          "winPct": 43
         }
       },
-      "updatedAt": "2026-11-29T19:01:33.588Z",
+      "updatedAt": "2026-11-30T23:57:08.487Z",
       "players": [
         {
           "id": "carabao-cup.wolverhampton.adam-armstrong",

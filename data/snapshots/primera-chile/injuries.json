@@ -1,45 +1,18 @@
 {
   "schemaVersion": 1,
   "league": "primera-chile",
-  "observedAt": "2026-11-29T19:01:33.588Z",
+  "observedAt": "2026-11-30T23:57:08.487Z",
   "source": "pitchlab-availability",
   "coverageStatus": "ok",
   "entries": [
     {
-      "teamId": "primera-chile.universidad-catolica",
-      "player": "Bernardo Cerezo",
-      "position": "Defensa",
+      "teamId": "primera-chile.cobresal",
+      "player": "Alejandro Santander",
+      "position": "Portero",
       "status": "Baja",
-      "detail": "Meniscus Injury",
-      "injuryType": "Meniscus Injury",
-      "reportedAt": "2026-11-29T19:01:33.588Z"
-    },
-    {
-      "teamId": "primera-chile.universidad-catolica",
-      "player": "Diego Valencia",
-      "position": "Delantero",
-      "status": "Baja",
-      "detail": "Cruciate Ligament Injury",
-      "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-11-29T19:01:33.588Z"
-    },
-    {
-      "teamId": "primera-chile.universidad-catolica",
-      "player": "Eugenio Mena",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "Muscle Injury",
-      "injuryType": "Muscle Injury",
-      "reportedAt": "2026-11-29T19:01:33.588Z"
-    },
-    {
-      "teamId": "primera-chile.universidad-catolica",
-      "player": "Sebastián Arancibia",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "Ankle Injury",
-      "injuryType": "Ankle Injury",
-      "reportedAt": "2026-11-29T19:01:33.588Z"
+      "detail": "red_card_suspension",
+      "injuryType": "red_card_suspension",
+      "reportedAt": "2026-11-30T23:57:08.487Z"
     },
     {
       "teamId": "primera-chile.audax-italiano",
@@ -48,7 +21,16 @@
       "status": "Baja",
       "detail": "Achilles Tendon Injury",
       "injuryType": "Achilles Tendon Injury",
-      "reportedAt": "2026-11-29T19:01:33.588Z"
+      "reportedAt": "2026-11-30T23:57:08.487Z"
+    },
+    {
+      "teamId": "primera-chile.audax-italiano",
+      "player": "Diego Coelho",
+      "position": "Delantero",
+      "status": "Baja",
+      "detail": "red_card_suspension",
+      "injuryType": "red_card_suspension",
+      "reportedAt": "2026-11-30T23:57:08.487Z"
     },
     {
       "teamId": "primera-chile.audax-italiano",
@@ -57,7 +39,7 @@
       "status": "Baja",
       "detail": "yellow_or_red_card_suspension",
       "injuryType": "yellow_or_red_card_suspension",
-      "reportedAt": "2026-11-29T19:01:33.588Z"
+      "reportedAt": "2026-11-30T23:57:08.487Z"
     },
     {
       "teamId": "primera-chile.audax-italiano",
@@ -66,16 +48,52 @@
       "status": "Baja",
       "detail": "red_card_suspension",
       "injuryType": "red_card_suspension",
-      "reportedAt": "2026-11-29T19:01:33.588Z"
+      "reportedAt": "2026-11-30T23:57:08.487Z"
     },
     {
-      "teamId": "primera-chile.coquimbo-unido",
-      "player": "Juan Cornejo",
+      "teamId": "primera-chile.palestino",
+      "player": "Dylan Glaby",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "red_card_suspension",
+      "injuryType": "red_card_suspension",
+      "reportedAt": "2026-11-30T23:57:08.487Z"
+    },
+    {
+      "teamId": "primera-chile.palestino",
+      "player": "Nicolás Meza",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "yellow_or_red_card_suspension",
+      "injuryType": "yellow_or_red_card_suspension",
+      "reportedAt": "2026-11-30T23:57:08.487Z"
+    },
+    {
+      "teamId": "primera-chile.palestino",
+      "player": "Ronnie Fernández",
+      "position": "Delantero",
+      "status": "Baja",
+      "detail": "red_card_suspension",
+      "injuryType": "red_card_suspension",
+      "reportedAt": "2026-11-30T23:57:08.487Z"
+    },
+    {
+      "teamId": "primera-chile.union-la-calera",
+      "player": "Camilo Moya",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "yellow_or_red_card_suspension",
+      "injuryType": "yellow_or_red_card_suspension",
+      "reportedAt": "2026-11-30T23:57:08.487Z"
+    },
+    {
+      "teamId": "primera-chile.union-la-calera",
+      "player": "Javier Saldías",
       "position": "Defensa",
       "status": "Baja",
-      "detail": "yellow_card_accumulation_suspension",
-      "injuryType": "yellow_card_accumulation_suspension",
-      "reportedAt": "2026-11-29T19:01:33.588Z"
+      "detail": "Chest Injury",
+      "injuryType": "Chest Injury",
+      "reportedAt": "2026-11-30T23:57:08.487Z"
     },
     {
       "teamId": "primera-chile.coquimbo-unido",
@@ -84,34 +102,34 @@
       "status": "Baja",
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
-      "reportedAt": "2026-11-29T19:01:33.588Z"
+      "reportedAt": "2026-11-30T23:57:08.487Z"
     },
     {
-      "teamId": "primera-chile.nublense",
-      "player": "Sebastián Valencia",
-      "position": "Defensa",
-      "status": "Duda",
-      "detail": "Knock Injury",
-      "injuryType": "Knock Injury",
-      "reportedAt": "2026-11-29T19:01:33.588Z"
-    },
-    {
-      "teamId": "primera-chile.colo-colo",
-      "player": "Diego Ulloa",
+      "teamId": "primera-chile.everton-vina-mar",
+      "player": "Nicolás Baeza",
       "position": "Defensa",
       "status": "Baja",
-      "detail": "Broken Rib",
-      "injuryType": "Broken Rib",
-      "reportedAt": "2026-11-29T19:01:33.588Z"
+      "detail": "Leg Injury",
+      "injuryType": "Leg Injury",
+      "reportedAt": "2026-11-30T23:57:08.487Z"
     },
     {
-      "teamId": "primera-chile.colo-colo",
-      "player": "Javier Correa",
+      "teamId": "primera-chile.o-higgins",
+      "player": "Cristian Morales",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Ankle Injury",
+      "injuryType": "Ankle Injury",
+      "reportedAt": "2026-11-30T23:57:08.487Z"
+    },
+    {
+      "teamId": "primera-chile.universidad-chile",
+      "player": "Eduardo Vargas",
       "position": "Delantero",
       "status": "Baja",
-      "detail": "Knee Surgery",
-      "injuryType": "Knee Surgery",
-      "reportedAt": "2026-11-29T19:01:33.588Z"
+      "detail": "Broken Hand",
+      "injuryType": "Broken Hand",
+      "reportedAt": "2026-11-30T23:57:08.487Z"
     },
     {
       "teamId": "primera-chile.universidad-chile",
@@ -120,16 +138,16 @@
       "status": "Baja",
       "detail": "yellow_or_red_card_suspension",
       "injuryType": "yellow_or_red_card_suspension",
-      "reportedAt": "2026-11-29T19:01:33.588Z"
+      "reportedAt": "2026-11-30T23:57:08.487Z"
     },
     {
-      "teamId": "primera-chile.cobresal",
-      "player": "Alejandro Santander",
-      "position": "Portero",
+      "teamId": "primera-chile.universidad-chile",
+      "player": "Marcelo Morales",
+      "position": "Defensa",
       "status": "Baja",
-      "detail": "red_card_suspension",
-      "injuryType": "red_card_suspension",
-      "reportedAt": "2026-11-29T19:01:33.588Z"
+      "detail": "yellow_card_accumulation_suspension",
+      "injuryType": "yellow_card_accumulation_suspension",
+      "reportedAt": "2026-11-30T23:57:08.487Z"
     }
   ]
 }

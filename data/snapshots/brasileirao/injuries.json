@@ -1,171 +1,10 @@
 {
   "schemaVersion": 1,
   "league": "brasileirao",
-  "observedAt": "2026-11-29T19:01:33.588Z",
+  "observedAt": "2026-11-30T23:57:08.487Z",
   "source": "pitchlab-availability",
   "coverageStatus": "ok",
   "entries": [
-    {
-      "teamId": "brasileirao.vasco-gama",
-      "player": "Alan Saldivia",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "Physical Discomfort",
-      "injuryType": "Physical Discomfort",
-      "reportedAt": "2026-11-29T19:01:33.588Z"
-    },
-    {
-      "teamId": "brasileirao.vasco-gama",
-      "player": "Carlos Cuesta",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "Hip Injury",
-      "injuryType": "Hip Injury",
-      "reportedAt": "2026-11-29T19:01:33.588Z"
-    },
-    {
-      "teamId": "brasileirao.vasco-gama",
-      "player": "Cauan Barros",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Lesión reportada",
-      "reportedAt": "2026-11-29T19:01:33.588Z"
-    },
-    {
-      "teamId": "brasileirao.vasco-gama",
-      "player": "David",
-      "position": "Delantero",
-      "status": "Baja",
-      "detail": "police_investigation",
-      "injuryType": "police_investigation",
-      "reportedAt": "2026-11-29T19:01:33.588Z"
-    },
-    {
-      "teamId": "brasileirao.vasco-gama",
-      "player": "Facundo Colidio",
-      "position": "Delantero",
-      "status": "Baja",
-      "detail": "Physical Discomfort",
-      "injuryType": "Physical Discomfort",
-      "reportedAt": "2026-11-29T19:01:33.588Z"
-    },
-    {
-      "teamId": "brasileirao.vasco-gama",
-      "player": "Johan Rojas",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "personal_reason",
-      "injuryType": "personal_reason",
-      "reportedAt": "2026-11-29T19:01:33.588Z"
-    },
-    {
-      "teamId": "brasileirao.vasco-gama",
-      "player": "Mateus Carvalho",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Cruciate Ligament Injury",
-      "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-11-29T19:01:33.588Z"
-    },
-    {
-      "teamId": "brasileirao.vasco-gama",
-      "player": "Nuno Moreira",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Thigh Injury",
-      "injuryType": "Thigh Injury",
-      "reportedAt": "2026-11-29T19:01:33.588Z"
-    },
-    {
-      "teamId": "brasileirao.vasco-gama",
-      "player": "Paulo Henrique",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "yellow_card_accumulation_suspension",
-      "injuryType": "yellow_card_accumulation_suspension",
-      "reportedAt": "2026-11-29T19:01:33.588Z"
-    },
-    {
-      "teamId": "brasileirao.internacional",
-      "player": "Alerrandro",
-      "position": "Delantero",
-      "status": "Baja",
-      "detail": "yellow_card_accumulation_suspension",
-      "injuryType": "yellow_card_accumulation_suspension",
-      "reportedAt": "2026-11-29T19:01:33.588Z"
-    },
-    {
-      "teamId": "brasileirao.internacional",
-      "player": "Alexandro Bernabei",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "Sprained Knee Injury",
-      "injuryType": "Sprained Knee Injury",
-      "reportedAt": "2026-11-29T19:01:33.588Z"
-    },
-    {
-      "teamId": "brasileirao.internacional",
-      "player": "Benjamin Arhin",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Thigh Injury",
-      "injuryType": "Thigh Injury",
-      "reportedAt": "2026-11-29T19:01:33.588Z"
-    },
-    {
-      "teamId": "brasileirao.internacional",
-      "player": "Gabriel Mercado",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "Muscle Injury",
-      "injuryType": "Muscle Injury",
-      "reportedAt": "2026-11-29T19:01:33.588Z"
-    },
-    {
-      "teamId": "brasileirao.internacional",
-      "player": "Kayky",
-      "position": "Delantero",
-      "status": "Baja",
-      "detail": "Ankle Injury",
-      "injuryType": "Ankle Injury",
-      "reportedAt": "2026-11-29T19:01:33.588Z"
-    },
-    {
-      "teamId": "brasileirao.sao-paulo",
-      "player": "Aurélio Buta",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "Knee Injury",
-      "injuryType": "Knee Injury",
-      "reportedAt": "2026-11-29T19:01:33.588Z"
-    },
-    {
-      "teamId": "brasileirao.sao-paulo",
-      "player": "Cédric Soares",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "coach_decision",
-      "injuryType": "coach_decision",
-      "reportedAt": "2026-11-29T19:01:33.588Z"
-    },
-    {
-      "teamId": "brasileirao.sao-paulo",
-      "player": "Domingos Duarte",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "Cruciate Ligament Injury",
-      "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-11-29T19:01:33.588Z"
-    },
-    {
-      "teamId": "brasileirao.sao-paulo",
-      "player": "Enzo Díaz",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "coach_decision",
-      "injuryType": "coach_decision",
-      "reportedAt": "2026-11-29T19:01:33.588Z"
-    },
     {
       "teamId": "brasileirao.fluminense",
       "player": "Alisson",
@@ -173,7 +12,7 @@
       "status": "Baja",
       "detail": "Hip Injury",
       "injuryType": "Hip Injury",
-      "reportedAt": "2026-11-29T19:01:33.588Z"
+      "reportedAt": "2026-11-30T23:57:08.487Z"
     },
     {
       "teamId": "brasileirao.fluminense",
@@ -182,7 +21,7 @@
       "status": "Baja",
       "detail": "Cruciate Ligament Injury",
       "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-11-29T19:01:33.588Z"
+      "reportedAt": "2026-11-30T23:57:08.487Z"
     },
     {
       "teamId": "brasileirao.fluminense",
@@ -191,7 +30,7 @@
       "status": "Baja",
       "detail": "yellow_card_accumulation_suspension",
       "injuryType": "yellow_card_accumulation_suspension",
-      "reportedAt": "2026-11-29T19:01:33.588Z"
+      "reportedAt": "2026-11-30T23:57:08.487Z"
     },
     {
       "teamId": "brasileirao.fluminense",
@@ -200,7 +39,7 @@
       "status": "Baja",
       "detail": "yellow_card_accumulation_suspension",
       "injuryType": "yellow_card_accumulation_suspension",
-      "reportedAt": "2026-11-29T19:01:33.588Z"
+      "reportedAt": "2026-11-30T23:57:08.487Z"
     },
     {
       "teamId": "brasileirao.fluminense",
@@ -209,97 +48,241 @@
       "status": "Baja",
       "detail": "yellow_card_accumulation_suspension",
       "injuryType": "yellow_card_accumulation_suspension",
-      "reportedAt": "2026-11-29T19:01:33.588Z"
+      "reportedAt": "2026-11-30T23:57:08.487Z"
     },
     {
-      "teamId": "brasileirao.fluminense",
-      "player": "Samuel Xavier",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "red_card_suspension",
-      "injuryType": "red_card_suspension",
-      "reportedAt": "2026-11-29T19:01:33.588Z"
-    },
-    {
-      "teamId": "brasileirao.palmeiras",
-      "player": "Jefté",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "Meniscus Injury",
-      "injuryType": "Meniscus Injury",
-      "reportedAt": "2026-11-29T19:01:33.588Z"
-    },
-    {
-      "teamId": "brasileirao.flamengo",
-      "player": "Alex Sandro",
+      "teamId": "brasileirao.mirassol",
+      "player": "Igor Formiga",
       "position": "Defensa",
       "status": "Baja",
       "detail": "yellow_card_accumulation_suspension",
       "injuryType": "yellow_card_accumulation_suspension",
-      "reportedAt": "2026-11-29T19:01:33.588Z"
+      "reportedAt": "2026-11-30T23:57:08.487Z"
     },
     {
-      "teamId": "brasileirao.flamengo",
-      "player": "Bruno Henrique",
-      "position": "Delantero",
-      "status": "Baja",
-      "detail": "Illness",
-      "injuryType": "Illness",
-      "reportedAt": "2026-11-29T19:01:33.588Z"
-    },
-    {
-      "teamId": "brasileirao.flamengo",
-      "player": "Gonzalo Plata",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Elbow Injury",
-      "injuryType": "Elbow Injury",
-      "reportedAt": "2026-11-29T19:01:33.588Z"
-    },
-    {
-      "teamId": "brasileirao.flamengo",
-      "player": "Léo Pereira",
+      "teamId": "brasileirao.mirassol",
+      "player": "Lucas Oliveira",
       "position": "Defensa",
       "status": "Baja",
-      "detail": "Muscle Injury",
-      "injuryType": "Muscle Injury",
-      "reportedAt": "2026-11-29T19:01:33.588Z"
+      "detail": "yellow_card_accumulation_suspension",
+      "injuryType": "yellow_card_accumulation_suspension",
+      "reportedAt": "2026-11-30T23:57:08.487Z"
     },
     {
-      "teamId": "brasileirao.bahia",
-      "player": "Léo Vieira",
-      "position": "Portero",
-      "status": "Baja",
-      "detail": "Knee Surgery",
-      "injuryType": "Knee Surgery",
-      "reportedAt": "2026-11-29T19:01:33.588Z"
-    },
-    {
-      "teamId": "brasileirao.bahia",
-      "player": "Nicolás Acevedo",
+      "teamId": "brasileirao.mirassol",
+      "player": "Wallisson Luiz",
       "position": "Mediocampista",
       "status": "Baja",
-      "detail": "yellow_or_red_card_suspension",
-      "injuryType": "yellow_or_red_card_suspension",
-      "reportedAt": "2026-11-29T19:01:33.588Z"
+      "detail": "yellow_card_accumulation_suspension",
+      "injuryType": "yellow_card_accumulation_suspension",
+      "reportedAt": "2026-11-30T23:57:08.487Z"
     },
     {
-      "teamId": "brasileirao.coritiba",
-      "player": "Lucas Ronier",
+      "teamId": "brasileirao.red-bull-bragantino",
+      "player": "Alix Vinicius",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "yellow_card_accumulation_suspension",
+      "injuryType": "yellow_card_accumulation_suspension",
+      "reportedAt": "2026-11-30T23:57:08.487Z"
+    },
+    {
+      "teamId": "brasileirao.vasco-gama",
+      "player": "Alan Saldivia",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Physical Discomfort",
+      "injuryType": "Physical Discomfort",
+      "reportedAt": "2026-11-30T23:57:08.487Z"
+    },
+    {
+      "teamId": "brasileirao.vasco-gama",
+      "player": "Carlos Cuesta",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Hip Injury",
+      "injuryType": "Hip Injury",
+      "reportedAt": "2026-11-30T23:57:08.487Z"
+    },
+    {
+      "teamId": "brasileirao.vasco-gama",
+      "player": "David",
+      "position": "Delantero",
+      "status": "Baja",
+      "detail": "police_investigation",
+      "injuryType": "police_investigation",
+      "reportedAt": "2026-11-30T23:57:08.487Z"
+    },
+    {
+      "teamId": "brasileirao.vasco-gama",
+      "player": "Facundo Colidio",
+      "position": "Delantero",
+      "status": "Baja",
+      "detail": "Physical Discomfort",
+      "injuryType": "Physical Discomfort",
+      "reportedAt": "2026-11-30T23:57:08.487Z"
+    },
+    {
+      "teamId": "brasileirao.vasco-gama",
+      "player": "Johan Rojas",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "personal_reason",
+      "injuryType": "personal_reason",
+      "reportedAt": "2026-11-30T23:57:08.487Z"
+    },
+    {
+      "teamId": "brasileirao.vasco-gama",
+      "player": "Mateus Carvalho",
       "position": "Mediocampista",
       "status": "Baja",
       "detail": "Cruciate Ligament Injury",
       "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-11-29T19:01:33.588Z"
+      "reportedAt": "2026-11-30T23:57:08.487Z"
     },
     {
-      "teamId": "brasileirao.coritiba",
-      "player": "Rodrigo Moledo",
+      "teamId": "brasileirao.vasco-gama",
+      "player": "Nuno Moreira",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Thigh Injury",
+      "injuryType": "Thigh Injury",
+      "reportedAt": "2026-11-30T23:57:08.487Z"
+    },
+    {
+      "teamId": "brasileirao.vasco-gama",
+      "player": "Paulo Henrique",
       "position": "Defensa",
       "status": "Baja",
-      "detail": "Hamstring Injury",
-      "injuryType": "Hamstring Injury",
-      "reportedAt": "2026-11-29T19:01:33.588Z"
+      "detail": "yellow_card_accumulation_suspension",
+      "injuryType": "yellow_card_accumulation_suspension",
+      "reportedAt": "2026-11-30T23:57:08.487Z"
+    },
+    {
+      "teamId": "brasileirao.internacional",
+      "player": "Alerrandro",
+      "position": "Delantero",
+      "status": "Baja",
+      "detail": "yellow_card_accumulation_suspension",
+      "injuryType": "yellow_card_accumulation_suspension",
+      "reportedAt": "2026-11-30T23:57:08.487Z"
+    },
+    {
+      "teamId": "brasileirao.internacional",
+      "player": "Alexandro Bernabei",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Sprained Knee Injury",
+      "injuryType": "Sprained Knee Injury",
+      "reportedAt": "2026-11-30T23:57:08.487Z"
+    },
+    {
+      "teamId": "brasileirao.internacional",
+      "player": "Benjamin Arhin",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Thigh Injury",
+      "injuryType": "Thigh Injury",
+      "reportedAt": "2026-11-30T23:57:08.487Z"
+    },
+    {
+      "teamId": "brasileirao.internacional",
+      "player": "Bruno Gomes",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "yellow_card_accumulation_suspension",
+      "injuryType": "yellow_card_accumulation_suspension",
+      "reportedAt": "2026-11-30T23:57:08.487Z"
+    },
+    {
+      "teamId": "brasileirao.internacional",
+      "player": "Gabriel Mercado",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "yellow_card_accumulation_suspension",
+      "injuryType": "yellow_card_accumulation_suspension",
+      "reportedAt": "2026-11-30T23:57:08.487Z"
+    },
+    {
+      "teamId": "brasileirao.internacional",
+      "player": "Kayky",
+      "position": "Delantero",
+      "status": "Baja",
+      "detail": "Ankle Injury",
+      "injuryType": "Ankle Injury",
+      "reportedAt": "2026-11-30T23:57:08.487Z"
+    },
+    {
+      "teamId": "brasileirao.vitoria",
+      "player": "Edu",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Achilles Tendon Injury",
+      "injuryType": "Achilles Tendon Injury",
+      "reportedAt": "2026-11-30T23:57:08.487Z"
+    },
+    {
+      "teamId": "brasileirao.vitoria",
+      "player": "Fabiano Souza",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Cruciate Ligament Injury",
+      "injuryType": "Cruciate Ligament Injury",
+      "reportedAt": "2026-11-30T23:57:08.487Z"
+    },
+    {
+      "teamId": "brasileirao.vitoria",
+      "player": "Nathan Mendes",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Cruciate Ligament Injury",
+      "injuryType": "Cruciate Ligament Injury",
+      "reportedAt": "2026-11-30T23:57:08.487Z"
+    },
+    {
+      "teamId": "brasileirao.botafogo",
+      "player": "Jordan Barrera",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Ankle Injury",
+      "injuryType": "Ankle Injury",
+      "reportedAt": "2026-11-30T23:57:08.487Z"
+    },
+    {
+      "teamId": "brasileirao.sao-paulo",
+      "player": "Aurélio Buta",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Knee Injury",
+      "injuryType": "Knee Injury",
+      "reportedAt": "2026-11-30T23:57:08.487Z"
+    },
+    {
+      "teamId": "brasileirao.sao-paulo",
+      "player": "Cédric Soares",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "coach_decision",
+      "injuryType": "coach_decision",
+      "reportedAt": "2026-11-30T23:57:08.487Z"
+    },
+    {
+      "teamId": "brasileirao.sao-paulo",
+      "player": "Domingos Duarte",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Cruciate Ligament Injury",
+      "injuryType": "Cruciate Ligament Injury",
+      "reportedAt": "2026-11-30T23:57:08.487Z"
+    },
+    {
+      "teamId": "brasileirao.sao-paulo",
+      "player": "Enzo Díaz",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "coach_decision",
+      "injuryType": "coach_decision",
+      "reportedAt": "2026-11-30T23:57:08.487Z"
     }
   ]
 }

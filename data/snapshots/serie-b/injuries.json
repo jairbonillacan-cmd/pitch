@@ -1,64 +1,10 @@
 {
   "schemaVersion": 1,
   "league": "serie-b",
-  "observedAt": "2026-11-29T19:01:33.588Z",
+  "observedAt": "2026-11-30T23:57:08.487Z",
   "source": "pitchlab-availability",
   "coverageStatus": "ok",
   "entries": [
-    {
-      "teamId": "serie-b.palermo",
-      "player": "Antonio Palumbo",
-      "position": "Delantero",
-      "status": "Baja",
-      "detail": "Unknown",
-      "injuryType": "Unknown",
-      "reportedAt": "2026-11-29T19:01:33.588Z"
-    },
-    {
-      "teamId": "serie-b.palermo",
-      "player": "Mattia Bani",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "Muscle Injury",
-      "injuryType": "Muscle Injury",
-      "reportedAt": "2026-11-29T19:01:33.588Z"
-    },
-    {
-      "teamId": "serie-b.palermo",
-      "player": "Niccolò Pierozzi",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Dislocated Shoulder",
-      "injuryType": "Dislocated Shoulder",
-      "reportedAt": "2026-11-29T19:01:33.588Z"
-    },
-    {
-      "teamId": "serie-b.sudtirol",
-      "player": "Bjarki Bjarkason",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Broken Foot",
-      "injuryType": "Broken Foot",
-      "reportedAt": "2026-11-29T19:01:33.588Z"
-    },
-    {
-      "teamId": "serie-b.sudtirol",
-      "player": "Kevin Zeroli",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Overload",
-      "injuryType": "Overload",
-      "reportedAt": "2026-11-29T19:01:33.588Z"
-    },
-    {
-      "teamId": "serie-b.l-r-vicenza",
-      "player": "Frank Tsadjout",
-      "position": "Delantero",
-      "status": "Baja",
-      "detail": "Hip Injury",
-      "injuryType": "Hip Injury",
-      "reportedAt": "2026-11-29T19:01:33.588Z"
-    },
     {
       "teamId": "serie-b.ascoli",
       "player": "Gennaro Acampora",
@@ -66,7 +12,7 @@
       "status": "Baja",
       "detail": "Unknown",
       "injuryType": "Unknown",
-      "reportedAt": "2026-11-29T19:01:33.588Z"
+      "reportedAt": "2026-11-30T23:57:08.487Z"
     },
     {
       "teamId": "serie-b.benevento",
@@ -75,7 +21,7 @@
       "status": "Baja",
       "detail": "Unknown",
       "injuryType": "Unknown",
-      "reportedAt": "2026-11-29T19:01:33.588Z"
+      "reportedAt": "2026-11-30T23:57:08.487Z"
     },
     {
       "teamId": "serie-b.empoli",
@@ -84,7 +30,97 @@
       "status": "Baja",
       "detail": "Hernia",
       "injuryType": "Hernia",
-      "reportedAt": "2026-11-29T19:01:33.588Z"
+      "reportedAt": "2026-11-30T23:57:08.487Z"
+    },
+    {
+      "teamId": "serie-b.cremonese",
+      "player": "Salvatore Elia",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Unknown",
+      "injuryType": "Unknown",
+      "reportedAt": "2026-11-30T23:57:08.487Z"
+    },
+    {
+      "teamId": "serie-b.avellino",
+      "player": "Andrea Favilli",
+      "position": "Delantero",
+      "status": "Baja",
+      "detail": "Unknown",
+      "injuryType": "Unknown",
+      "reportedAt": "2026-11-30T23:57:08.487Z"
+    },
+    {
+      "teamId": "serie-b.avellino",
+      "player": "Antony Iannarilli",
+      "position": "Portero",
+      "status": "Baja",
+      "detail": "Calf Injury",
+      "injuryType": "Calf Injury",
+      "reportedAt": "2026-11-30T23:57:08.487Z"
+    },
+    {
+      "teamId": "serie-b.avellino",
+      "player": "Lorenco Šimić",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Unknown",
+      "injuryType": "Unknown",
+      "reportedAt": "2026-11-30T23:57:08.487Z"
+    },
+    {
+      "teamId": "serie-b.avellino",
+      "player": "Luca Di Maggio",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Unknown",
+      "injuryType": "Unknown",
+      "reportedAt": "2026-11-30T23:57:08.487Z"
+    },
+    {
+      "teamId": "serie-b.modena",
+      "player": "Alessandro Sersanti",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Cruciate Ligament Injury",
+      "injuryType": "Cruciate Ligament Injury",
+      "reportedAt": "2026-11-30T23:57:08.487Z"
+    },
+    {
+      "teamId": "serie-b.modena",
+      "player": "Daniel Tonoli",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Unknown",
+      "injuryType": "Unknown",
+      "reportedAt": "2026-11-30T23:57:08.487Z"
+    },
+    {
+      "teamId": "serie-b.modena",
+      "player": "Francesco Zampano",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Unknown",
+      "injuryType": "Unknown",
+      "reportedAt": "2026-11-30T23:57:08.487Z"
+    },
+    {
+      "teamId": "serie-b.modena",
+      "player": "Giuseppe Caso",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Unknown",
+      "injuryType": "Unknown",
+      "reportedAt": "2026-11-30T23:57:08.487Z"
+    },
+    {
+      "teamId": "serie-b.modena",
+      "player": "Joris Manquant",
+      "position": "Delantero",
+      "status": "Baja",
+      "detail": "Cruciate Ligament Injury",
+      "injuryType": "Cruciate Ligament Injury",
+      "reportedAt": "2026-11-30T23:57:08.487Z"
     }
   ]
 }

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "liga-argentina",
   "season": "2026",
-  "updatedAt": "2026-11-29T19:01:33.588Z",
+  "updatedAt": "2026-11-30T23:57:08.487Z",
   "matches": [
     {
       "id": "liga-argentina-2026-07-23-sarmiento-argentinos-jun-q7ein3",
@@ -2752,6 +2752,28 @@
       "awayTeam": "liga-argentina.river-plate",
       "homeScore": 0,
       "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "liga-argentina-2026-11-29-rosario-centra-barracas-centr-n7qo26",
+      "date": "2026-11-29",
+      "startTime": "2026-11-29T20:00:00.000Z",
+      "round": "Quarterfinals",
+      "homeTeam": "liga-argentina.rosario-central",
+      "awayTeam": "liga-argentina.barracas-central",
+      "homeScore": 2,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "liga-argentina-2026-11-29-boca-juniors-gimnasia-y-esg-tmdnlb",
+      "date": "2026-11-29",
+      "startTime": "2026-11-29T23:30:00.000Z",
+      "round": "Quarterfinals",
+      "homeTeam": "liga-argentina.boca-juniors",
+      "awayTeam": "liga-argentina.gimnasia-y-esgrima",
+      "homeScore": 0,
+      "awayScore": 0,
       "neutralSite": false
     }
   ]

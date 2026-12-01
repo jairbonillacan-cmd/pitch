@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "super-lig",
   "season": "2026/27",
-  "updatedAt": "2026-11-29T19:01:33.588Z",
+  "updatedAt": "2026-11-30T23:57:08.487Z",
   "matches": [
     {
       "id": "super-lig-2026-08-14-galatasaray-corum-55kt5k",
@@ -1267,6 +1267,28 @@
       "awayTeam": "super-lig.erzurumspor",
       "homeScore": 3,
       "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "super-lig-2026-11-30-goztepe-trabzonspor-73wx7t",
+      "date": "2026-11-30",
+      "startTime": "2026-11-30T16:00:00.000Z",
+      "round": "Regular season · Matchday 13",
+      "homeTeam": "super-lig.goztepe",
+      "awayTeam": "super-lig.trabzonspor",
+      "homeScore": 0,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "super-lig-2026-11-30-besiktas-jk-galatasaray-jlpeio",
+      "date": "2026-11-30",
+      "startTime": "2026-11-30T18:00:00.000Z",
+      "round": "Regular season · Matchday 13",
+      "homeTeam": "super-lig.besiktas-jk",
+      "awayTeam": "super-lig.galatasaray",
+      "homeScore": 1,
+      "awayScore": 1,
       "neutralSite": false
     }
   ]

@@ -5,7 +5,7 @@
   "season": "nhl-2026-27",
   "seasonLabel": "Temporada 2026-27",
   "periodLabel": "29 nov – 2 dic",
-  "updatedAt": "2026-11-30T15:56:59.858Z",
+  "updatedAt": "2026-11-30T23:56:15.082Z",
   "source": "bzzoiro",
   "provenance": "derived",
   "isDemo": false,
@@ -224,10 +224,10 @@
       "name": "Nashville Predators",
       "shortName": "Predators",
       "code": "NSH",
-      "forPerGame": 3.1538461538461537,
+      "forPerGame": 3.111111111111111,
       "againstPerGame": 3,
-      "gamesPlayed": 26,
-      "adjustedFor": 3.1538461538461537,
+      "gamesPlayed": 27,
+      "adjustedFor": 3.111111111111111,
       "adjustedAgainst": 3
     },
     "nhl.minnesota-wild": {
@@ -356,11 +356,11 @@
       "name": "Ottawa Senators",
       "shortName": "Senators",
       "code": "OTT",
-      "forPerGame": 3.2857142857142856,
-      "againstPerGame": 2.892857142857143,
-      "gamesPlayed": 28,
-      "adjustedFor": 3.2857142857142856,
-      "adjustedAgainst": 2.892857142857143
+      "forPerGame": 3.2758620689655173,
+      "againstPerGame": 2.8620689655172415,
+      "gamesPlayed": 29,
+      "adjustedFor": 3.2758620689655173,
+      "adjustedAgainst": 2.8620689655172415
     }
   },
   "games": [
@@ -388,7 +388,7 @@
       "result": {
         "home": 3,
         "away": 2,
-        "observedAt": "2026-11-30T15:56:06.096Z",
+        "observedAt": "2026-11-30T23:55:22.729Z",
         "source": "bzzoiro"
       }
     },
@@ -416,7 +416,7 @@
       "result": {
         "home": 4,
         "away": 3,
-        "observedAt": "2026-11-30T15:56:06.096Z",
+        "observedAt": "2026-11-30T23:55:22.729Z",
         "source": "bzzoiro"
       }
     },
@@ -425,7 +425,7 @@
       "league": "nhl",
       "season": "nhl-2026-27",
       "startTime": "2026-11-30T18:00:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "nhl.nashville-predators",
         "league": "nhl",
@@ -440,7 +440,14 @@
         "shortName": "Senators",
         "code": "OTT"
       },
-      "neutralSite": false
+      "referee": "TJ Luxmore",
+      "neutralSite": false,
+      "result": {
+        "home": 2,
+        "away": 3,
+        "observedAt": "2026-11-30T23:55:22.729Z",
+        "source": "bzzoiro"
+      }
     },
     {
       "id": "nhl-2026-12-01-car-nyr",
@@ -462,6 +469,7 @@
         "shortName": "Hurricanes",
         "code": "CAR"
       },
+      "referee": "Kelly Sutherland",
       "neutralSite": false
     },
     {
@@ -484,6 +492,7 @@
         "shortName": "Blue Jackets",
         "code": "CBJ"
       },
+      "referee": "Francois St. Laurent",
       "neutralSite": false
     },
     {
@@ -506,6 +515,7 @@
         "shortName": "Flyers",
         "code": "PHI"
       },
+      "referee": "Kendrick Nicholson",
       "neutralSite": false
     },
     {
@@ -528,6 +538,7 @@
         "shortName": "Blackhawks",
         "code": "CHI"
       },
+      "referee": "Eric Furlatt",
       "neutralSite": false
     },
     {
@@ -1627,6 +1638,9 @@
           "Predators gana en 50 % de los escenarios.",
           "Se esperan 5.69 goles: 2.85 de Predators y 2.84 de Senators."
         ]
+      },
+      "matchContext": {
+        "referee": "TJ Luxmore"
       }
     },
     "nhl-2026-12-01-car-nyr": {
@@ -1895,6 +1909,9 @@
           "Hurricanes gana en 71 % de los escenarios.",
           "Se esperan 6.13 goles: 2.39 de Rangers y 3.74 de Hurricanes."
         ]
+      },
+      "matchContext": {
+        "referee": "Kelly Sutherland"
       }
     },
     "nhl-2026-12-01-cbj-pit": {
@@ -2164,6 +2181,9 @@
           "Penguins gana en 53 % de los escenarios.",
           "Se esperan 5.89 goles: 3.05 de Penguins y 2.84 de Blue Jackets."
         ]
+      },
+      "matchContext": {
+        "referee": "Francois St. Laurent"
       }
     },
     "nhl-2026-12-01-phi-tor": {
@@ -2433,6 +2453,9 @@
           "Flyers gana en 52 % de los escenarios.",
           "Se esperan 6.17 goles: 3.01 de Maple Leafs y 3.16 de Flyers."
         ]
+      },
+      "matchContext": {
+        "referee": "Kendrick Nicholson"
       }
     },
     "nhl-2026-12-01-chi-wpg": {
@@ -2692,6 +2715,9 @@
           "Jets gana en 65 % de los escenarios.",
           "Se esperan 6.32 goles: 3.64 de Jets y 2.69 de Blackhawks."
         ]
+      },
+      "matchContext": {
+        "referee": "Eric Furlatt"
       }
     },
     "nhl-2026-12-01-mtl-uta": {
@@ -6200,6 +6226,32 @@
       ]
     },
     {
+      "teamId": "nhl.ottawa-senators",
+      "name": "Ottawa Senators",
+      "shortName": "Senators",
+      "code": "OTT",
+      "logoUrl": "/brand/official/nhl/ottawa-senators.png",
+      "played": 29,
+      "won": 18,
+      "drawn": 0,
+      "lost": 8,
+      "goalsFor": 95,
+      "goalsAgainst": 83,
+      "points": 39,
+      "conference": "Este",
+      "division": "Atlántico",
+      "otLosses": 3,
+      "winPct": 0.621,
+      "seed": 2,
+      "form": [
+        "W",
+        "L",
+        "W",
+        "L",
+        "W"
+      ]
+    },
+    {
       "teamId": "nhl.new-jersey-devils",
       "name": "New Jersey Devils",
       "shortName": "Devils",
@@ -6216,39 +6268,13 @@
       "division": "Metropolitana",
       "otLosses": 0,
       "winPct": 0.704,
-      "seed": 2,
+      "seed": 3,
       "form": [
         "L",
         "W",
         "W",
         "W",
         "W"
-      ]
-    },
-    {
-      "teamId": "nhl.ottawa-senators",
-      "name": "Ottawa Senators",
-      "shortName": "Senators",
-      "code": "OTT",
-      "logoUrl": "/brand/official/nhl/ottawa-senators.png",
-      "played": 28,
-      "won": 17,
-      "drawn": 0,
-      "lost": 8,
-      "goalsFor": 92,
-      "goalsAgainst": 81,
-      "points": 37,
-      "conference": "Este",
-      "division": "Atlántico",
-      "otLosses": 3,
-      "winPct": 0.607,
-      "seed": 3,
-      "form": [
-        "W",
-        "W",
-        "L",
-        "W",
-        "L"
       ]
     },
     {
@@ -6361,24 +6387,24 @@
       "shortName": "Predators",
       "code": "NSH",
       "logoUrl": "/brand/official/nhl/nashville-predators.png",
-      "played": 26,
+      "played": 27,
       "won": 14,
       "drawn": 0,
-      "lost": 6,
-      "goalsFor": 82,
-      "goalsAgainst": 78,
+      "lost": 7,
+      "goalsFor": 84,
+      "goalsAgainst": 81,
       "points": 34,
       "conference": "Oeste",
       "division": "Central",
       "otLosses": 6,
-      "winPct": 0.538,
+      "winPct": 0.519,
       "seed": 6,
       "form": [
-        "L",
         "W",
         "W",
         "L",
-        "W"
+        "W",
+        "L"
       ]
     },
     {

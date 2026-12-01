@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "liga-portugal",
   "season": "2026/27",
-  "updatedAt": "2026-11-29T19:01:33.588Z",
+  "updatedAt": "2026-11-30T23:57:08.487Z",
   "matches": [
     {
       "id": "liga-portugal-2026-08-07-estoril-praia-famalicao-wyu5am",
@@ -1135,6 +1135,50 @@
       "awayTeam": "liga-portugal.estrela-amadora",
       "homeScore": 1,
       "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "liga-portugal-2026-11-29-gil-vicente-estoril-praia-k2cg33",
+      "date": "2026-11-29",
+      "startTime": "2026-11-29T18:00:00.000Z",
+      "round": "Regular season · Matchday 12",
+      "homeTeam": "liga-portugal.gil-vicente",
+      "awayTeam": "liga-portugal.estoril-praia",
+      "homeScore": 4,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "liga-portugal-2026-11-29-porto-sporting-cp-vh182d",
+      "date": "2026-11-29",
+      "startTime": "2026-11-29T20:30:00.000Z",
+      "round": "Regular season · Matchday 12",
+      "homeTeam": "liga-portugal.porto",
+      "awayTeam": "liga-portugal.sporting-cp",
+      "homeScore": 2,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "liga-portugal-2026-11-30-casa-pia-sporting-braga-kmovql",
+      "date": "2026-11-30",
+      "startTime": "2026-11-30T20:15:00.000Z",
+      "round": "Regular season · Matchday 12",
+      "homeTeam": "liga-portugal.casa-pia",
+      "awayTeam": "liga-portugal.sporting-braga",
+      "homeScore": 1,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "liga-portugal-2026-11-30-benfica-famalicao-o0rvjc",
+      "date": "2026-11-30",
+      "startTime": "2026-11-30T20:15:00.000Z",
+      "round": "Regular season · Matchday 12",
+      "homeTeam": "liga-portugal.benfica",
+      "awayTeam": "liga-portugal.famalicao",
+      "homeScore": 4,
+      "awayScore": 0,
       "neutralSite": false
     }
   ]

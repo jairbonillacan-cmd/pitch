@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "coppa-italia",
   "seasonLabel": "2026/27",
-  "observedAt": "2026-11-29T19:01:33.588Z",
+  "observedAt": "2026-11-30T23:57:08.487Z",
   "teams": [
     {
       "teamId": "coppa-italia.frosinone",
@@ -17,14 +17,14 @@
         "preferredFormation": "4-2-3-1",
         "styleLabel": "Man-Oriented Press",
         "careerRecord": {
-          "matches": 90,
-          "wins": 42,
-          "draws": 30,
-          "losses": 18,
-          "winPct": 46.7
+          "matches": 96,
+          "wins": 44,
+          "draws": 31,
+          "losses": 21,
+          "winPct": 45.8
         }
       },
-      "updatedAt": "2026-11-29T19:01:33.588Z",
+      "updatedAt": "2026-11-30T23:57:08.487Z",
       "players": [
         {
           "id": "coppa-italia.frosinone.aleksa-terzic",
@@ -597,8 +597,8 @@
           "nationality": "Georgia",
           "nationalityCode": null,
           "photoKey": "pl-p:16398",
-          "availability": "available",
-          "injuryDetail": null,
+          "availability": "doubtful",
+          "injuryDetail": "Muscle Injury",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -1151,14 +1151,14 @@
         "preferredFormation": "4-3-3",
         "styleLabel": "Ball Dominant",
         "careerRecord": {
-          "matches": 94,
-          "wins": 32,
-          "draws": 35,
-          "losses": 27,
-          "winPct": 34
+          "matches": 101,
+          "wins": 34,
+          "draws": 36,
+          "losses": 31,
+          "winPct": 33.7
         }
       },
-      "updatedAt": "2026-11-29T19:01:33.588Z",
+      "updatedAt": "2026-11-30T23:57:08.487Z",
       "players": [
         {
           "id": "coppa-italia.juve-stabia.alessandro-signorini",
@@ -2322,14 +2322,14 @@
         "preferredFormation": "3-4-2-1",
         "styleLabel": "Set-Piece Reliant",
         "careerRecord": {
-          "matches": 92,
+          "matches": 99,
           "wins": 30,
-          "draws": 24,
-          "losses": 38,
-          "winPct": 32.6
+          "draws": 26,
+          "losses": 43,
+          "winPct": 30.3
         }
       },
-      "updatedAt": "2026-11-29T19:01:33.588Z",
+      "updatedAt": "2026-11-30T23:57:08.487Z",
       "players": [
         {
           "id": "coppa-italia.genoa.alessandro-marcandalli",
@@ -2910,7 +2910,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 1,
+            "shots": 0,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -3169,7 +3169,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 2,
+            "shots": 0,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -3178,7 +3178,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 4
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -3235,8 +3235,8 @@
           "nationality": "Denmark",
           "nationalityCode": null,
           "photoKey": "pl-p:2594",
-          "availability": "available",
-          "injuryDetail": null,
+          "availability": "doubtful",
+          "injuryDetail": "Ankle Injury",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -3298,7 +3298,7 @@
           "slug": "robinho-junior",
           "name": "Robinho Júnior",
           "shortName": "Robinho Jr",
-          "jersey": "21",
+          "jersey": "7",
           "positionGroup": "FWD",
           "positionLabel": "Delantero",
           "age": 18,
@@ -3530,14 +3530,14 @@
         "preferredFormation": "4-2-3-1",
         "styleLabel": "Ball Dominant",
         "careerRecord": {
-          "matches": 83,
-          "wins": 36,
-          "draws": 25,
-          "losses": 22,
-          "winPct": 43.4
+          "matches": 91,
+          "wins": 39,
+          "draws": 26,
+          "losses": 26,
+          "winPct": 42.9
         }
       },
-      "updatedAt": "2026-11-29T19:01:33.588Z",
+      "updatedAt": "2026-11-30T23:57:08.487Z",
       "players": [
         {
           "id": "coppa-italia.ascoli.abdoul-guiebre",
@@ -3646,7 +3646,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 0
+            "goalsConceded": 5
           },
           "candidatePicks": []
         },
@@ -3674,8 +3674,8 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 2,
-            "shotsOnTarget": 1,
+            "shots": 5,
+            "shotsOnTarget": 3,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -3683,7 +3683,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 2
+            "goalsConceded": 1
           },
           "candidatePicks": []
         },
@@ -3794,7 +3794,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 0
+            "goalsConceded": 5
           },
           "candidatePicks": []
         },
@@ -4525,7 +4525,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 3,
+            "shots": 0,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -4534,7 +4534,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 5
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -4625,16 +4625,16 @@
         "photoKey": "pl-m:1912",
         "nationality": "Italy",
         "preferredFormation": "4-2-3-1",
-        "styleLabel": "Wing Play",
+        "styleLabel": "Cross & Pray",
         "careerRecord": {
-          "matches": 52,
-          "wins": 17,
-          "draws": 13,
-          "losses": 22,
-          "winPct": 32.7
+          "matches": 59,
+          "wins": 19,
+          "draws": 14,
+          "losses": 26,
+          "winPct": 32.2
         }
       },
-      "updatedAt": "2026-11-29T19:01:33.588Z",
+      "updatedAt": "2026-11-30T23:57:08.487Z",
       "players": [
         {
           "id": "coppa-italia.hellas-verona.abdou-harroui",
@@ -4822,43 +4822,6 @@
           "candidatePicks": []
         },
         {
-          "id": "coppa-italia.hellas-verona.arthur-borghi",
-          "slug": "arthur-borghi",
-          "name": "Arthur Borghi",
-          "shortName": "A. R. Borghi",
-          "jersey": "12",
-          "positionGroup": "GK",
-          "positionLabel": "Portero",
-          "age": 19,
-          "birthDate": "2007-07-27",
-          "heightCm": 194,
-          "weightKg": null,
-          "preferredFoot": "R",
-          "nationality": "Brazil",
-          "nationalityCode": null,
-          "photoKey": "pl-p:36223",
-          "availability": "available",
-          "injuryDetail": null,
-          "expectedReturn": null,
-          "stats": {
-            "appearances": 0,
-            "subIns": 0,
-            "goals": 0,
-            "assists": 0,
-            "shots": 0,
-            "shotsOnTarget": 0,
-            "foulsCommitted": 0,
-            "foulsSuffered": 0,
-            "yellowCards": 0,
-            "redCards": 0,
-            "offsides": 0,
-            "saves": 0,
-            "shotsFaced": 0,
-            "goalsConceded": 0
-          },
-          "candidatePicks": []
-        },
-        {
           "id": "coppa-italia.hellas-verona.caleb-ekuban",
           "slug": "caleb-ekuban",
           "name": "Caleb Ekuban",
@@ -4882,7 +4845,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 1,
+            "shots": 0,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -4891,7 +4854,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 1
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -4919,7 +4882,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 0,
+            "shots": 1,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -4928,7 +4891,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 1
+            "goalsConceded": 2
           },
           "candidatePicks": []
         },
@@ -4956,8 +4919,8 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 4,
-            "shotsOnTarget": 1,
+            "shots": 2,
+            "shotsOnTarget": 2,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -4965,7 +4928,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 2
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -5068,7 +5031,7 @@
             "goals": 0,
             "assists": 0,
             "shots": 1,
-            "shotsOnTarget": 0,
+            "shotsOnTarget": 1,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -5076,7 +5039,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 1
+            "goalsConceded": 2
           },
           "candidatePicks": []
         },
@@ -5599,43 +5562,6 @@
           "candidatePicks": []
         },
         {
-          "id": "coppa-italia.hellas-verona.salvatore-cerbone",
-          "slug": "salvatore-cerbone",
-          "name": "Salvatore Cerbone",
-          "shortName": "S. Cerbone",
-          "jersey": "35",
-          "positionGroup": "MID",
-          "positionLabel": "Mediocampista",
-          "age": 19,
-          "birthDate": "2007-10-22",
-          "heightCm": 183,
-          "weightKg": null,
-          "preferredFoot": "L",
-          "nationality": "Italy",
-          "nationalityCode": null,
-          "photoKey": "pl-p:76048",
-          "availability": "available",
-          "injuryDetail": null,
-          "expectedReturn": null,
-          "stats": {
-            "appearances": 0,
-            "subIns": 0,
-            "goals": 0,
-            "assists": 0,
-            "shots": 0,
-            "shotsOnTarget": 0,
-            "foulsCommitted": 0,
-            "foulsSuffered": 0,
-            "yellowCards": 0,
-            "redCards": 0,
-            "offsides": 0,
-            "saves": 0,
-            "shotsFaced": 0,
-            "goalsConceded": 0
-          },
-          "candidatePicks": []
-        },
-        {
           "id": "coppa-italia.hellas-verona.samuele-mulattieri",
           "slug": "samuele-mulattieri",
           "name": "Samuele Mulattieri",
@@ -5740,7 +5666,7 @@
             "yellowCards": 0,
             "redCards": 0,
             "offsides": 0,
-            "saves": 4,
+            "saves": 2,
             "shotsFaced": 0,
             "goalsConceded": 2
           },
@@ -5819,6 +5745,43 @@
             "goalsConceded": 0
           },
           "candidatePicks": []
+        },
+        {
+          "id": "coppa-italia.hellas-verona.tomas-suslov",
+          "slug": "tomas-suslov",
+          "name": "Tomáš Suslov",
+          "shortName": "T. Suslov",
+          "jersey": "10",
+          "positionGroup": "MID",
+          "positionLabel": "Mediocampista",
+          "age": 24,
+          "birthDate": "2002-06-07",
+          "heightCm": 175,
+          "weightKg": null,
+          "preferredFoot": "L",
+          "nationality": "Slovakia",
+          "nationalityCode": null,
+          "photoKey": "pl-p:12069",
+          "availability": "injured",
+          "injuryDetail": "Hamstring Injury",
+          "expectedReturn": null,
+          "stats": {
+            "appearances": 0,
+            "subIns": 0,
+            "goals": 0,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsSuffered": 0,
+            "yellowCards": 0,
+            "redCards": 0,
+            "offsides": 0,
+            "saves": 0,
+            "shotsFaced": 0,
+            "goalsConceded": 0
+          },
+          "candidatePicks": []
         }
       ]
     },
@@ -5835,14 +5798,14 @@
         "preferredFormation": "3-5-2",
         "styleLabel": "Cross & Pray",
         "careerRecord": {
-          "matches": 87,
-          "wins": 33,
-          "draws": 30,
-          "losses": 24,
-          "winPct": 37.9
+          "matches": 94,
+          "wins": 36,
+          "draws": 32,
+          "losses": 26,
+          "winPct": 38.3
         }
       },
-      "updatedAt": "2026-11-29T19:01:33.588Z",
+      "updatedAt": "2026-11-30T23:57:08.487Z",
       "players": [
         {
           "id": "coppa-italia.virtus-entella.andrea-franzoni",
@@ -6932,14 +6895,14 @@
         "preferredFormation": "4-3-3",
         "styleLabel": "Ball Dominant",
         "careerRecord": {
-          "matches": 65,
-          "wins": 39,
+          "matches": 71,
+          "wins": 44,
           "draws": 15,
-          "losses": 11,
-          "winPct": 60
+          "losses": 12,
+          "winPct": 62
         }
       },
-      "updatedAt": "2026-11-29T19:01:33.588Z",
+      "updatedAt": "2026-11-30T23:57:08.487Z",
       "players": [
         {
           "id": "coppa-italia.lazio.adam-marusic",
@@ -6957,8 +6920,8 @@
           "nationality": "Montenegro",
           "nationalityCode": null,
           "photoKey": "pl-p:2007",
-          "availability": "injured",
-          "injuryDetail": "Muscle Injury",
+          "availability": "available",
+          "injuryDetail": null,
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -8140,14 +8103,14 @@
         "preferredFormation": "3-4-2-1",
         "styleLabel": "Man-Oriented Press",
         "careerRecord": {
-          "matches": 87,
-          "wins": 28,
+          "matches": 93,
+          "wins": 32,
           "draws": 24,
-          "losses": 35,
-          "winPct": 32.2
+          "losses": 37,
+          "winPct": 34.4
         }
       },
-      "updatedAt": "2026-11-29T19:01:33.588Z",
+      "updatedAt": "2026-11-30T23:57:08.487Z",
       "players": [
         {
           "id": "coppa-italia.mantova.alessio-castellini",
@@ -9127,8 +9090,8 @@
           "nationality": "Italy",
           "nationalityCode": null,
           "photoKey": "pl-p:39357",
-          "availability": "suspended",
-          "injuryDetail": "yellow_card_accumulation_suspension",
+          "availability": "available",
+          "injuryDetail": null,
           "expectedReturn": null,
           "stats": {
             "appearances": 0,

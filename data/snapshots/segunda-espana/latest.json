@@ -5,7 +5,7 @@
   "season": "segunda-espana-2026-27",
   "seasonLabel": "2026/27",
   "periodLabel": "Regular season · Matchday 15",
-  "updatedAt": "2026-11-29T19:01:33.588Z",
+  "updatedAt": "2026-11-30T23:57:08.487Z",
   "source": "pitchlab-football-v2",
   "provenance": "derived",
   "isDemo": false,
@@ -18,8 +18,8 @@
       "forPerGame": 1.125,
       "againstPerGame": 1.875,
       "gamesPlayed": 16,
-      "adjustedFor": 1.016183281330805,
-      "adjustedAgainst": 1.447775229632926
+      "adjustedFor": 1.023102844341826,
+      "adjustedAgainst": 1.4592574689767441
     },
     "segunda-espana.castellon": {
       "teamId": "segunda-espana.castellon",
@@ -29,8 +29,8 @@
       "forPerGame": 1.7333333333333334,
       "againstPerGame": 0.3333333333333333,
       "gamesPlayed": 15,
-      "adjustedFor": 1.297546667943605,
-      "adjustedAgainst": 0.5886062287843309
+      "adjustedFor": 1.3074093440431884,
+      "adjustedAgainst": 0.5937245013096997
     },
     "segunda-espana.andorra": {
       "teamId": "segunda-espana.andorra",
@@ -40,8 +40,8 @@
       "forPerGame": 1.3333333333333333,
       "againstPerGame": 2.066666666666667,
       "gamesPlayed": 15,
-      "adjustedFor": 1.1135361147867777,
-      "adjustedAgainst": 1.505929104635311
+      "adjustedFor": 1.124172121899715,
+      "adjustedAgainst": 1.5189363061136205
     },
     "segunda-espana.ad-ceuta": {
       "teamId": "segunda-espana.ad-ceuta",
@@ -51,19 +51,19 @@
       "forPerGame": 0.8125,
       "againstPerGame": 2.375,
       "gamesPlayed": 16,
-      "adjustedFor": 0.838235998310213,
-      "adjustedAgainst": 1.6744691570948471
+      "adjustedFor": 0.8448850520385678,
+      "adjustedAgainst": 1.6849089523909586
     },
     "segunda-espana.real-oviedo": {
       "teamId": "segunda-espana.real-oviedo",
       "name": "Real Oviedo",
       "shortName": "Real Oviedo",
       "code": "REA",
-      "forPerGame": 1.3333333333333333,
-      "againstPerGame": 1.4,
-      "gamesPlayed": 15,
-      "adjustedFor": 1.1304500031978106,
-      "adjustedAgainst": 1.1610509391094066
+      "forPerGame": 1.375,
+      "againstPerGame": 1.4375,
+      "gamesPlayed": 16,
+      "adjustedFor": 1.1424846625819418,
+      "adjustedAgainst": 1.2019232743708284
     },
     "segunda-espana.granada": {
       "teamId": "segunda-espana.granada",
@@ -73,30 +73,30 @@
       "forPerGame": 1.6666666666666667,
       "againstPerGame": 1.0666666666666667,
       "gamesPlayed": 15,
-      "adjustedFor": 1.2509762984781374,
-      "adjustedAgainst": 0.9827545598500238
+      "adjustedFor": 1.2562308692015387,
+      "adjustedAgainst": 0.9882717080203742
     },
     "segunda-espana.cadiz": {
       "teamId": "segunda-espana.cadiz",
       "name": "Cádiz",
       "shortName": "Cádiz",
       "code": "CAD",
-      "forPerGame": 1.3333333333333333,
-      "againstPerGame": 1.2666666666666666,
-      "gamesPlayed": 15,
-      "adjustedFor": 1.0872120229036972,
-      "adjustedAgainst": 1.0845661716486443
+      "forPerGame": 1.3125,
+      "againstPerGame": 1.375,
+      "gamesPlayed": 16,
+      "adjustedFor": 1.0713150157138238,
+      "adjustedAgainst": 1.1531587308977307
     },
     "segunda-espana.celta-fortuna": {
       "teamId": "segunda-espana.celta-fortuna",
       "name": "Celta Fortuna",
       "shortName": "Celta Fortuna",
       "code": "CEL",
-      "forPerGame": 1.3333333333333333,
-      "againstPerGame": 1.8,
-      "gamesPlayed": 15,
-      "adjustedFor": 1.0900059324053901,
-      "adjustedAgainst": 1.3857057775003176
+      "forPerGame": 1.375,
+      "againstPerGame": 1.8125,
+      "gamesPlayed": 16,
+      "adjustedFor": 1.1308359562530261,
+      "adjustedAgainst": 1.3998593372841008
     },
     "segunda-espana.mallorca": {
       "teamId": "segunda-espana.mallorca",
@@ -106,8 +106,8 @@
       "forPerGame": 1.2,
       "againstPerGame": 0.6666666666666666,
       "gamesPlayed": 15,
-      "adjustedFor": 1.0418093299947264,
-      "adjustedAgainst": 0.7612311987569974
+      "adjustedFor": 1.0494172601807026,
+      "adjustedAgainst": 0.7669105489495399
     },
     "segunda-espana.real-valladolid": {
       "teamId": "segunda-espana.real-valladolid",
@@ -117,8 +117,8 @@
       "forPerGame": 1.625,
       "againstPerGame": 1.4375,
       "gamesPlayed": 16,
-      "adjustedFor": 1.2498919507552395,
-      "adjustedAgainst": 1.1860127725462537
+      "adjustedFor": 1.257533614528872,
+      "adjustedAgainst": 1.1930064102045157
     },
     "segunda-espana.eibar": {
       "teamId": "segunda-espana.eibar",
@@ -128,8 +128,8 @@
       "forPerGame": 1.7333333333333334,
       "againstPerGame": 1.1333333333333333,
       "gamesPlayed": 15,
-      "adjustedFor": 1.3190005689512356,
-      "adjustedAgainst": 0.9986398113147228
+      "adjustedFor": 1.3258626126839799,
+      "adjustedAgainst": 1.0033899007437346
     },
     "segunda-espana.tenerife": {
       "teamId": "segunda-espana.tenerife",
@@ -139,8 +139,8 @@
       "forPerGame": 1.1333333333333333,
       "againstPerGame": 1.4,
       "gamesPlayed": 15,
-      "adjustedFor": 0.9811289534885378,
-      "adjustedAgainst": 1.1772201954078572
+      "adjustedFor": 0.989401144090414,
+      "adjustedAgainst": 1.183470485385441
     },
     "segunda-espana.girona": {
       "teamId": "segunda-espana.girona",
@@ -150,8 +150,8 @@
       "forPerGame": 1.75,
       "againstPerGame": 1.0625,
       "gamesPlayed": 16,
-      "adjustedFor": 1.3177949477414084,
-      "adjustedAgainst": 0.9822472691589615
+      "adjustedFor": 1.3272440322668413,
+      "adjustedAgainst": 0.988536137288776
     },
     "segunda-espana.leganes": {
       "teamId": "segunda-espana.leganes",
@@ -161,8 +161,8 @@
       "forPerGame": 1.0625,
       "againstPerGame": 1.5625,
       "gamesPlayed": 16,
-      "adjustedFor": 1.01385861136711,
-      "adjustedAgainst": 1.234048696033189
+      "adjustedFor": 1.0203593232798334,
+      "adjustedAgainst": 1.2431526775207424
     },
     "segunda-espana.burgos": {
       "teamId": "segunda-espana.burgos",
@@ -172,19 +172,19 @@
       "forPerGame": 1.3125,
       "againstPerGame": 1.25,
       "gamesPlayed": 16,
-      "adjustedFor": 1.0541576178023075,
-      "adjustedAgainst": 1.0905024641227807
+      "adjustedFor": 1.0641379782128595,
+      "adjustedAgainst": 1.097695678121505
     },
     "segunda-espana.cordoba": {
       "teamId": "segunda-espana.cordoba",
       "name": "Córdoba",
       "shortName": "Córdoba",
       "code": "COR",
-      "forPerGame": 1.8666666666666667,
-      "againstPerGame": 1.6666666666666667,
-      "gamesPlayed": 15,
-      "adjustedFor": 1.420219359709497,
-      "adjustedAgainst": 1.2957550550108843
+      "forPerGame": 1.9375,
+      "againstPerGame": 1.625,
+      "gamesPlayed": 16,
+      "adjustedFor": 1.4883870649720228,
+      "adjustedAgainst": 1.2779101517310931
     },
     "segunda-espana.las-palmas": {
       "teamId": "segunda-espana.las-palmas",
@@ -194,8 +194,8 @@
       "forPerGame": 1.5625,
       "againstPerGame": 1.4375,
       "gamesPlayed": 16,
-      "adjustedFor": 1.2328710503227525,
-      "adjustedAgainst": 1.1758846121471163
+      "adjustedFor": 1.2397431406717612,
+      "adjustedAgainst": 1.1867227044379383
     },
     "segunda-espana.albacete-balompie": {
       "teamId": "segunda-espana.albacete-balompie",
@@ -205,19 +205,19 @@
       "forPerGame": 1.125,
       "againstPerGame": 1.5625,
       "gamesPlayed": 16,
-      "adjustedFor": 1.0156502714203772,
-      "adjustedAgainst": 1.2202320563764204
+      "adjustedFor": 1.0241389147517215,
+      "adjustedAgainst": 1.2269775799483251
     },
     "segunda-espana.sporting-gijon": {
       "teamId": "segunda-espana.sporting-gijon",
       "name": "Sporting Gijón",
       "shortName": "Sporting Gijón",
       "code": "SPO",
-      "forPerGame": 1.0666666666666667,
-      "againstPerGame": 1.2666666666666666,
-      "gamesPlayed": 15,
-      "adjustedFor": 0.9430538755860209,
-      "adjustedAgainst": 1.1309736324308535
+      "forPerGame": 1,
+      "againstPerGame": 1.25,
+      "gamesPlayed": 16,
+      "adjustedFor": 0.920093007493624,
+      "adjustedAgainst": 1.1047338678496161
     },
     "segunda-espana.ce-sabadell": {
       "teamId": "segunda-espana.ce-sabadell",
@@ -227,19 +227,19 @@
       "forPerGame": 0.8125,
       "againstPerGame": 0.875,
       "gamesPlayed": 16,
-      "adjustedFor": 0.8070810435581728,
-      "adjustedAgainst": 0.8779658587253636
+      "adjustedFor": 0.8143053897463178,
+      "adjustedAgainst": 0.8836143202538606
     },
     "segunda-espana.almeria": {
       "teamId": "segunda-espana.almeria",
       "name": "Almería",
       "shortName": "Almería",
       "code": "ALM",
-      "forPerGame": 1.9333333333333333,
-      "againstPerGame": 0.8666666666666667,
-      "gamesPlayed": 15,
-      "adjustedFor": 1.3912069299927723,
-      "adjustedAgainst": 0.8878566998701639
+      "forPerGame": 1.875,
+      "againstPerGame": 0.8125,
+      "gamesPlayed": 16,
+      "adjustedFor": 1.3647774695536052,
+      "adjustedAgainst": 0.8635079377125896
     },
     "segunda-espana.eldense": {
       "teamId": "segunda-espana.eldense",
@@ -249,116 +249,11 @@
       "forPerGame": 1.125,
       "againstPerGame": 1.4375,
       "gamesPlayed": 16,
-      "adjustedFor": 1.0616384851273948,
-      "adjustedAgainst": 1.154847510278854
+      "adjustedFor": 1.0686836371358621,
+      "adjustedAgainst": 1.1644718828029625
     }
   },
   "games": [
-    {
-      "id": "segunda-espana-2026-11-21-castellon-eldense-k9f3uw",
-      "league": "segunda-espana",
-      "season": "segunda-espana-2026-27",
-      "week": 15,
-      "round": "Regular season · Matchday 15",
-      "phase": "Regular season",
-      "startTime": "2026-11-21T17:30:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "segunda-espana.castellon",
-        "league": "segunda-espana",
-        "name": "CD Castellón",
-        "shortName": "Castellón",
-        "code": "CAS",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/1398/?bg=transparent"
-      },
-      "away": {
-        "id": "segunda-espana.eldense",
-        "league": "segunda-espana",
-        "name": "CD Eldense",
-        "shortName": "Eldense",
-        "code": "ELD",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/1403/?bg=transparent"
-      },
-      "venue": "Estadio Municipal Castalia, Castellon",
-      "referee": "Pablo Morales Moreno",
-      "neutralSite": false,
-      "result": {
-        "home": 2,
-        "away": 0,
-        "observedAt": "2026-11-29T19:01:33.588Z",
-        "source": "pitchlab-feed"
-      }
-    },
-    {
-      "id": "segunda-espana-2026-11-21-tenerife-mallorca-l948en",
-      "league": "segunda-espana",
-      "season": "segunda-espana-2026-27",
-      "week": 15,
-      "round": "Regular season · Matchday 15",
-      "phase": "Regular season",
-      "startTime": "2026-11-21T20:00:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "segunda-espana.tenerife",
-        "league": "segunda-espana",
-        "name": "CD Tenerife",
-        "shortName": "Tenerife",
-        "code": "TEN",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/1388/?bg=transparent"
-      },
-      "away": {
-        "id": "segunda-espana.mallorca",
-        "league": "segunda-espana",
-        "name": "Mallorca",
-        "shortName": "Mallorca",
-        "code": "MAL",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/43/?bg=transparent"
-      },
-      "venue": "Heliodoro Rodríguez López, Santa Cruz de Tenerife",
-      "referee": "Juan Gordillo",
-      "neutralSite": false,
-      "result": {
-        "home": 0,
-        "away": 0,
-        "observedAt": "2026-11-29T19:01:33.588Z",
-        "source": "pitchlab-feed"
-      }
-    },
-    {
-      "id": "segunda-espana-2026-11-22-cordoba-real-oviedo-v5opcq",
-      "league": "segunda-espana",
-      "season": "segunda-espana-2026-27",
-      "week": 15,
-      "round": "Regular season · Matchday 15",
-      "phase": "Regular season",
-      "startTime": "2026-11-22T13:00:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "segunda-espana.cordoba",
-        "league": "segunda-espana",
-        "name": "Córdoba",
-        "shortName": "Córdoba",
-        "code": "COR",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/1265/?bg=transparent"
-      },
-      "away": {
-        "id": "segunda-espana.real-oviedo",
-        "league": "segunda-espana",
-        "name": "Real Oviedo",
-        "shortName": "Real Oviedo",
-        "code": "REA",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/42/?bg=transparent"
-      },
-      "venue": "Estadio Nuevo Arcángel, Cordoba",
-      "referee": "Daniel Palencia Caballero",
-      "neutralSite": false,
-      "result": {
-        "home": 3,
-        "away": 0,
-        "observedAt": "2026-11-29T19:01:33.588Z",
-        "source": "pitchlab-feed"
-      }
-    },
     {
       "id": "segunda-espana-2026-11-22-sporting-gijon-las-palmas-sjsifu",
       "league": "segunda-espana",
@@ -390,7 +285,7 @@
       "result": {
         "home": 0,
         "away": 2,
-        "observedAt": "2026-11-29T19:01:33.588Z",
+        "observedAt": "2026-11-30T23:57:08.487Z",
         "source": "pitchlab-feed"
       }
     },
@@ -425,7 +320,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-11-29T19:01:33.588Z",
+        "observedAt": "2026-11-30T23:57:08.487Z",
         "source": "pitchlab-feed"
       }
     },
@@ -460,7 +355,7 @@
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-11-29T19:01:33.588Z",
+        "observedAt": "2026-11-30T23:57:08.487Z",
         "source": "pitchlab-feed"
       }
     },
@@ -495,7 +390,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-11-29T19:01:33.588Z",
+        "observedAt": "2026-11-30T23:57:08.487Z",
         "source": "pitchlab-feed"
       }
     },
@@ -530,7 +425,7 @@
       "result": {
         "home": 2,
         "away": 3,
-        "observedAt": "2026-11-29T19:01:33.588Z",
+        "observedAt": "2026-11-30T23:57:08.487Z",
         "source": "pitchlab-feed"
       }
     },
@@ -565,7 +460,7 @@
       "result": {
         "home": 0,
         "away": 0,
-        "observedAt": "2026-11-29T19:01:33.588Z",
+        "observedAt": "2026-11-30T23:57:08.487Z",
         "source": "pitchlab-feed"
       }
     },
@@ -600,7 +495,7 @@
       "result": {
         "home": 4,
         "away": 1,
-        "observedAt": "2026-11-29T19:01:33.588Z",
+        "observedAt": "2026-11-30T23:57:08.487Z",
         "source": "pitchlab-feed"
       }
     },
@@ -635,7 +530,7 @@
       "result": {
         "home": 3,
         "away": 2,
-        "observedAt": "2026-11-29T19:01:33.588Z",
+        "observedAt": "2026-11-30T23:57:08.487Z",
         "source": "pitchlab-feed"
       }
     },
@@ -670,7 +565,7 @@
       "result": {
         "home": 4,
         "away": 0,
-        "observedAt": "2026-11-29T19:01:33.588Z",
+        "observedAt": "2026-11-30T23:57:08.487Z",
         "source": "pitchlab-feed"
       }
     },
@@ -705,7 +600,7 @@
       "result": {
         "home": 3,
         "away": 0,
-        "observedAt": "2026-11-29T19:01:33.588Z",
+        "observedAt": "2026-11-30T23:57:08.487Z",
         "source": "pitchlab-feed"
       }
     },
@@ -740,7 +635,7 @@
       "result": {
         "home": 3,
         "away": 1,
-        "observedAt": "2026-11-29T19:01:33.588Z",
+        "observedAt": "2026-11-30T23:57:08.487Z",
         "source": "pitchlab-feed"
       }
     },
@@ -775,7 +670,7 @@
       "result": {
         "home": 3,
         "away": 1,
-        "observedAt": "2026-11-29T19:01:33.588Z",
+        "observedAt": "2026-11-30T23:57:08.487Z",
         "source": "pitchlab-feed"
       }
     },
@@ -810,7 +705,7 @@
       "result": {
         "home": 0,
         "away": 0,
-        "observedAt": "2026-11-29T19:01:33.588Z",
+        "observedAt": "2026-11-30T23:57:08.487Z",
         "source": "pitchlab-feed"
       }
     },
@@ -822,7 +717,7 @@
       "round": "Regular season · Matchday 16",
       "phase": "Regular season",
       "startTime": "2026-11-29T17:30:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "segunda-espana.cadiz",
         "league": "segunda-espana",
@@ -841,7 +736,13 @@
       },
       "venue": "JP Financial Estadio, Cadiz",
       "referee": "Gorka Etayo Herrera",
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 1,
+        "away": 3,
+        "observedAt": "2026-11-30T23:57:08.487Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "segunda-espana-2026-11-29-almeria-sporting-gijon-o1b0uq",
@@ -851,7 +752,7 @@
       "round": "Regular season · Matchday 16",
       "phase": "Regular season",
       "startTime": "2026-11-29T20:00:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "segunda-espana.almeria",
         "league": "segunda-espana",
@@ -870,7 +771,13 @@
       },
       "venue": "UD Almeria Stadium, Almeria",
       "referee": "Salvador Lax Franco",
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 1,
+        "away": 0,
+        "observedAt": "2026-11-30T23:57:08.487Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "segunda-espana-2026-11-30-real-oviedo-celta-fortuna-dz2nc9",
@@ -880,7 +787,7 @@
       "round": "Regular season · Matchday 16",
       "phase": "Regular season",
       "startTime": "2026-11-30T19:30:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "segunda-espana.real-oviedo",
         "league": "segunda-espana",
@@ -898,7 +805,14 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/3883/?bg=transparent"
       },
       "venue": "Carlos Tartiere, Oviedo",
-      "neutralSite": false
+      "referee": "Alejandro Ojaos Valera",
+      "neutralSite": false,
+      "result": {
+        "home": 2,
+        "away": 2,
+        "observedAt": "2026-11-30T23:57:08.487Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "segunda-espana-2026-12-05-real-sociedad--leganes-0khvde",
@@ -1711,1469 +1625,93 @@
       },
       "venue": "Estadio Abanca Balaídos, Vigo",
       "neutralSite": false
+    },
+    {
+      "id": "segunda-espana-2026-12-20-ce-sabadell-las-palmas-9zj5w1",
+      "league": "segunda-espana",
+      "season": "segunda-espana-2026-27",
+      "week": 19,
+      "round": "Regular season · Matchday 19",
+      "phase": "Regular season",
+      "startTime": "2026-12-20T19:00:00.000Z",
+      "status": "scheduled",
+      "home": {
+        "id": "segunda-espana.ce-sabadell",
+        "league": "segunda-espana",
+        "name": "CE Sabadell",
+        "shortName": "CE Sabadell",
+        "code": "CES",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/1467/?bg=transparent"
+      },
+      "away": {
+        "id": "segunda-espana.las-palmas",
+        "league": "segunda-espana",
+        "name": "UD Las Palmas",
+        "shortName": "Las Palmas",
+        "code": "LAS",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/1266/?bg=transparent"
+      },
+      "venue": "Nova Creu Alta, Sabadell",
+      "neutralSite": false
+    },
+    {
+      "id": "segunda-espana-2026-12-20-tenerife-real-oviedo-aerz61",
+      "league": "segunda-espana",
+      "season": "segunda-espana-2026-27",
+      "week": 19,
+      "round": "Regular season · Matchday 19",
+      "phase": "Regular season",
+      "startTime": "2026-12-20T19:00:00.000Z",
+      "status": "scheduled",
+      "home": {
+        "id": "segunda-espana.tenerife",
+        "league": "segunda-espana",
+        "name": "CD Tenerife",
+        "shortName": "Tenerife",
+        "code": "TEN",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/1388/?bg=transparent"
+      },
+      "away": {
+        "id": "segunda-espana.real-oviedo",
+        "league": "segunda-espana",
+        "name": "Real Oviedo",
+        "shortName": "Real Oviedo",
+        "code": "REA",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/42/?bg=transparent"
+      },
+      "venue": "Heliodoro Rodríguez López, Santa Cruz de Tenerife",
+      "neutralSite": false
+    },
+    {
+      "id": "segunda-espana-2026-12-20-castellon-granada-1984vy",
+      "league": "segunda-espana",
+      "season": "segunda-espana-2026-27",
+      "week": 19,
+      "round": "Regular season · Matchday 19",
+      "phase": "Regular season",
+      "startTime": "2026-12-20T19:00:00.000Z",
+      "status": "scheduled",
+      "home": {
+        "id": "segunda-espana.castellon",
+        "league": "segunda-espana",
+        "name": "CD Castellón",
+        "shortName": "Castellón",
+        "code": "CAS",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/1398/?bg=transparent"
+      },
+      "away": {
+        "id": "segunda-espana.granada",
+        "league": "segunda-espana",
+        "name": "Granada",
+        "shortName": "Granada",
+        "code": "GRA",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/1261/?bg=transparent"
+      },
+      "venue": "Estadio Municipal Castalia, Castellon",
+      "neutralSite": false
     }
   ],
   "analyses": {
-    "segunda-espana-2026-11-21-castellon-eldense-k9f3uw": {
-      "game": "segunda-espana-2026-11-21-castellon-eldense-k9f3uw",
-      "model": {
-        "id": "pitchlab-statistical-segunda-espana",
-        "version": "2.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 2.132784478937396,
-        "away": 0.5159890339928367,
-        "total": 2.6487735129302328,
-        "margin": 1.6167954449445592
-      },
-      "x12": [
-        0.7546668952189959,
-        0.1650269218659029,
-        0.08030618291510086
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Castellón gana",
-          "p": 0.7546668952189959,
-          "fairOdds": 1.3250879379170477
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.1650269218659029,
-          "fairOdds": 6.05961735632794
-        },
-        {
-          "market": "h2h",
-          "selection": "Eldense gana",
-          "p": 0.08030618291510086,
-          "fairOdds": 12.452341322923953
-        },
-        {
-          "market": "double_chance",
-          "selection": "Castellón o empate",
-          "p": 0.9196938170848987,
-          "fairOdds": 1.0873183894718823
-        },
-        {
-          "market": "double_chance",
-          "selection": "Eldense o empate",
-          "p": 0.24533310478100376,
-          "fairOdds": 4.0760907538045
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.8349730781340967,
-          "fairOdds": 1.1976434045450743
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.7379971081236634,
-          "fairOdds": 1.3550188598197512
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.4937371284034813,
-          "fairOdds": 2.0253692551612232
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.5062628715965187,
-          "fairOdds": 1.9752584202875927
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.27463732140139185,
-          "fairOdds": 3.6411657195653526
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.7253626785986081,
-          "fairOdds": 1.3786206948667221
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.35142802367366666,
-          "fairOdds": 2.8455328904805617
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.6485719763263333,
-          "fairOdds": 1.5418489180865307
-        },
-        {
-          "market": "team_totals",
-          "selection": "Castellón más de 1.5",
-          "line": 1.5,
-          "p": 0.6287380176612664,
-          "fairOdds": 1.5904875670151564
-        },
-        {
-          "market": "team_totals",
-          "selection": "Castellón menos de 1.5",
-          "line": 1.5,
-          "p": 0.37126198233873364,
-          "fairOdds": 2.6935157586041645
-        },
-        {
-          "market": "team_totals",
-          "selection": "Eldense más de 1.5",
-          "line": 1.5,
-          "p": 0.09509107915949522,
-          "fairOdds": 10.516233581940016
-        },
-        {
-          "market": "team_totals",
-          "selection": "Eldense menos de 1.5",
-          "line": 1.5,
-          "p": 0.9049089208405048,
-          "fairOdds": 1.1050835912537718
-        },
-        {
-          "market": "correct_score",
-          "selection": "2–0",
-          "p": 0.1608876536423904,
-          "fairOdds": 6.215517333745998
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–0",
-          "p": 0.15476337953643776,
-          "fairOdds": 6.4614768881068425
-        },
-        {
-          "market": "correct_score",
-          "selection": "3–0",
-          "p": 0.11437956351371528,
-          "fairOdds": 8.742820564095698
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Castellón gana",
-              "p": 0.7546668952189959,
-              "fairOdds": 1.3250879379170477
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.1650269218659029,
-              "fairOdds": 6.05961735632794
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Eldense gana",
-              "p": 0.08030618291510086,
-              "fairOdds": 12.452341322923953
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Castellón o empate",
-              "p": 0.9196938170848987,
-              "fairOdds": 1.0873183894718823
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Eldense o empate",
-              "p": 0.24533310478100376,
-              "fairOdds": 4.0760907538045
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.8349730781340967,
-              "fairOdds": 1.1976434045450743
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.7379971081236634,
-              "fairOdds": 1.3550188598197512
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.4937371284034813,
-              "fairOdds": 2.0253692551612232
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.5062628715965187,
-              "fairOdds": 1.9752584202875927
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.27463732140139185,
-              "fairOdds": 3.6411657195653526
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.7253626785986081,
-              "fairOdds": 1.3786206948667221
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.35142802367366666,
-              "fairOdds": 2.8455328904805617
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.6485719763263333,
-              "fairOdds": 1.5418489180865307
-            }
-          ]
-        },
-        {
-          "group": "Goles por equipo (1.5)",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "Castellón más de 1.5",
-              "line": 1.5,
-              "p": 0.6287380176612664,
-              "fairOdds": 1.5904875670151564
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "Castellón menos de 1.5",
-              "line": 1.5,
-              "p": 0.37126198233873364,
-              "fairOdds": 2.6935157586041645
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "Eldense más de 1.5",
-              "line": 1.5,
-              "p": 0.09509107915949522,
-              "fairOdds": 10.516233581940016
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "Eldense menos de 1.5",
-              "line": 1.5,
-              "p": 0.9049089208405048,
-              "fairOdds": 1.1050835912537718
-            }
-          ]
-        },
-        {
-          "group": "Marcador exacto (más probables)",
-          "rows": [
-            {
-              "market": "correct_score",
-              "selection": "2-0",
-              "label": "2–0",
-              "p": 0.1608876536423904,
-              "fairOdds": 6.215517333745998
-            },
-            {
-              "market": "correct_score",
-              "selection": "1-0",
-              "label": "1–0",
-              "p": 0.15476337953643776,
-              "fairOdds": 6.4614768881068425
-            },
-            {
-              "market": "correct_score",
-              "selection": "3-0",
-              "label": "3–0",
-              "p": 0.11437956351371528,
-              "fairOdds": 8.742820564095698
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 2,
-        "away": 0,
-        "p": 0.1608876536423904
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "1.58 goles/partido",
-          "detail": "25 % más que la media · 13 partidos"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.26 concedidos/partido",
-          "detail": "3 % más que la media · 14 partidos"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "0.52 goles/partido",
-          "detail": "12 % menos que la media · ajustado por rival"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "0.59 concedidos/partido",
-          "detail": "52 % menos que la media · ajustado por rival"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "×1.35",
-          "detail": "estimada de 151 partidos"
-        },
-        {
-          "key": "uncertainty",
-          "label": "Intervalo 90%",
-          "value": "goles 1.8–4.1",
-          "detail": "local 55%–92% · 151 partidos"
-        },
-        {
-          "key": "home_position",
-          "label": "Posición local",
-          "value": "2.º · 30 pts",
-          "detail": "de 22 equipos"
-        },
-        {
-          "key": "away_position",
-          "label": "Posición visitante",
-          "value": "15.º · 17 pts",
-          "detail": "de 22 equipos"
-        },
-        {
-          "key": "home_form",
-          "label": "Forma local",
-          "value": "P-G-G-E-G · 10 pts",
-          "detail": "9 goles a favor · 2 en contra"
-        },
-        {
-          "key": "away_form",
-          "label": "Forma visitante",
-          "value": "G-P-P-P-G · 6 pts",
-          "detail": "5 goles a favor · 8 en contra"
-        }
-      ],
-      "steps": [
-        "Sincronizando LaLiga Hypermotion · corte 19 nov 2026, 10:05",
-        "Fuerza ajustada por rival · CAS 1.25 / 0.48 · ELD 0.88 / 1.03",
-        "Ponderando 137.3 partidos por antigüedad y calidad del rival",
-        "Proyección de goles 2.13 – 0.52 · total 2.65",
-        "Simulando 121 marcadores con incertidumbre del ajuste",
-        "20 mercados listos · marcador proyectado 2–0"
-      ],
-      "inputsAsOf": "2026-11-19T16:05:39.021Z",
-      "publishedAt": "2026-11-19T16:05:39.021Z",
-      "source": "pitchlab-football-v2",
-      "picks": [
-        {
-          "profile": "conservadora",
-          "market": "double_chance",
-          "selection": "1x",
-          "label": "Castellón o empate",
-          "p": 0.9196938170848987,
-          "fairOdds": 1.0873183894718823
-        },
-        {
-          "profile": "intermedia",
-          "market": "btts",
-          "selection": "no",
-          "label": "Ambos anotan: No",
-          "p": 0.6485719763263333,
-          "fairOdds": 1.5418489180865307
-        },
-        {
-          "profile": "arriesgada",
-          "market": "totals",
-          "selection": "under_2.5",
-          "label": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.5062628715965187,
-          "fairOdds": 1.9752584202875927
-        }
-      ],
-      "confidence": {
-        "score": 89,
-        "level": "alta",
-        "reasons": [
-          "Favorito claro",
-          "Muestra suficiente"
-        ]
-      },
-      "projectedScore": {
-        "home": 2,
-        "away": 0,
-        "p": 0.1608876536423904
-      },
-      "insights": {
-        "why": [
-          "Se esperan 2.6 goles: 2.1 de Castellón y 0.5 de Eldense.",
-          "Castellón concede 52 % menos que la media.",
-          "Castellón anota 25 % más que la media."
-        ],
-        "restDays": {
-          "home": 7,
-          "away": 6
-        }
-      },
-      "picksAt": "2026-11-19T16:05:39.021Z",
-      "matchContext": {
-        "referee": "Pablo Morales Moreno",
-        "refereeStats": {
-          "country": "Spain",
-          "matches": 9,
-          "avgYellow": 5.11,
-          "avgRed": 0,
-          "avgFouls": 29.1,
-          "avgGoals": 2.44
-        },
-        "weather": {
-          "description": "cloudy",
-          "temperatureC": 21,
-          "windSpeedKmh": 13
-        },
-        "halfTimeScore": {
-          "home": 1,
-          "away": 0
-        },
-        "stageName": "Regular season",
-        "venueCity": "Castellon",
-        "venueCountry": "Spain",
-        "venueCapacity": 15500
-      }
-    },
-    "segunda-espana-2026-11-21-tenerife-mallorca-l948en": {
-      "game": "segunda-espana-2026-11-21-tenerife-mallorca-l948en",
-      "model": {
-        "id": "pitchlab-statistical-segunda-espana",
-        "version": "2.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 1.1041353128363363,
-        "away": 1.2445704594633473,
-        "total": 2.3487057722996836,
-        "margin": -0.14043514662701106
-      },
-      "x12": [
-        0.33255926916090683,
-        0.2661831040794311,
-        0.4012576267596618
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Tenerife gana",
-          "p": 0.33255926916090683,
-          "fairOdds": 3.006982792941357
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.2661831040794311,
-          "fairOdds": 3.7568124523094912
-        },
-        {
-          "market": "h2h",
-          "selection": "Mallorca gana",
-          "p": 0.4012576267596618,
-          "fairOdds": 2.49216446818832
-        },
-        {
-          "market": "double_chance",
-          "selection": "Tenerife o empate",
-          "p": 0.5987423732403379,
-          "fairOdds": 1.6701674120508514
-        },
-        {
-          "market": "double_chance",
-          "selection": "Mallorca o empate",
-          "p": 0.6674407308390928,
-          "fairOdds": 1.4982603754835586
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.7338168959205686,
-          "fairOdds": 1.3627377695433223
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.673661923377632,
-          "fairOdds": 1.4844241084402718
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.41683428723041505,
-          "fairOdds": 2.3990348938047563
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.583165712769585,
-          "fairOdds": 1.7147784550823049
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.21062667705820748,
-          "fairOdds": 4.7477366778361425
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.7893733229417925,
-          "fairOdds": 1.2668277112193957
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.4693694520360689,
-          "fairOdds": 2.130517858932061
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.530630547963931,
-          "fairOdds": 1.8845503784828719
-        },
-        {
-          "market": "team_totals",
-          "selection": "Tenerife más de 1.5",
-          "line": 1.5,
-          "p": 0.3024845958098643,
-          "fairOdds": 3.3059534728458693
-        },
-        {
-          "market": "team_totals",
-          "selection": "Tenerife menos de 1.5",
-          "line": 1.5,
-          "p": 0.6975154041901357,
-          "fairOdds": 1.4336600940893487
-        },
-        {
-          "market": "team_totals",
-          "selection": "Mallorca más de 1.5",
-          "line": 1.5,
-          "p": 0.3534186125719334,
-          "fairOdds": 2.829505760103294
-        },
-        {
-          "market": "team_totals",
-          "selection": "Mallorca menos de 1.5",
-          "line": 1.5,
-          "p": 0.6465813874280666,
-          "fairOdds": 1.5465957100586225
-        },
-        {
-          "market": "correct_score",
-          "selection": "0–1",
-          "p": 0.125408550934172,
-          "fairOdds": 7.973937921704465
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–1",
-          "p": 0.12466240117133867,
-          "fairOdds": 8.021664837223684
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–0",
-          "p": 0.11199802204395493,
-          "fairOdds": 8.928729112801102
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Tenerife gana",
-              "p": 0.33255926916090683,
-              "fairOdds": 3.006982792941357
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.2661831040794311,
-              "fairOdds": 3.7568124523094912
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Mallorca gana",
-              "p": 0.4012576267596618,
-              "fairOdds": 2.49216446818832
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Tenerife o empate",
-              "p": 0.5987423732403379,
-              "fairOdds": 1.6701674120508514
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Mallorca o empate",
-              "p": 0.6674407308390928,
-              "fairOdds": 1.4982603754835586
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.7338168959205686,
-              "fairOdds": 1.3627377695433223
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.673661923377632,
-              "fairOdds": 1.4844241084402718
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.41683428723041505,
-              "fairOdds": 2.3990348938047563
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.583165712769585,
-              "fairOdds": 1.7147784550823049
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.21062667705820748,
-              "fairOdds": 4.7477366778361425
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.7893733229417925,
-              "fairOdds": 1.2668277112193957
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.4693694520360689,
-              "fairOdds": 2.130517858932061
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.530630547963931,
-              "fairOdds": 1.8845503784828719
-            }
-          ]
-        },
-        {
-          "group": "Goles por equipo (1.5)",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "Tenerife más de 1.5",
-              "line": 1.5,
-              "p": 0.3024845958098643,
-              "fairOdds": 3.3059534728458693
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "Tenerife menos de 1.5",
-              "line": 1.5,
-              "p": 0.6975154041901357,
-              "fairOdds": 1.4336600940893487
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "Mallorca más de 1.5",
-              "line": 1.5,
-              "p": 0.3534186125719334,
-              "fairOdds": 2.829505760103294
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "Mallorca menos de 1.5",
-              "line": 1.5,
-              "p": 0.6465813874280666,
-              "fairOdds": 1.5465957100586225
-            }
-          ]
-        },
-        {
-          "group": "Marcador exacto (más probables)",
-          "rows": [
-            {
-              "market": "correct_score",
-              "selection": "0-1",
-              "label": "0–1",
-              "p": 0.125408550934172,
-              "fairOdds": 7.973937921704465
-            },
-            {
-              "market": "correct_score",
-              "selection": "1-1",
-              "label": "1–1",
-              "p": 0.12466240117133867,
-              "fairOdds": 8.021664837223684
-            },
-            {
-              "market": "correct_score",
-              "selection": "1-0",
-              "label": "1–0",
-              "p": 0.11199802204395493,
-              "fairOdds": 8.928729112801102
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 0,
-        "away": 1,
-        "p": 0.125408550934172
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "0.82 goles/partido",
-          "detail": "4 % menos que la media · 13 partidos"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "0.86 concedidos/partido",
-          "detail": "31 % menos que la media · 13 partidos"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "1.24 goles/partido",
-          "detail": "en la media de la liga · ajustado por rival"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "1.23 concedidos/partido",
-          "detail": "en la media de la liga · ajustado por rival"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "×1.35",
-          "detail": "estimada de 151 partidos"
-        },
-        {
-          "key": "uncertainty",
-          "label": "Intervalo 90%",
-          "value": "goles 1.6–3.5",
-          "detail": "local 17%–55% · 151 partidos"
-        },
-        {
-          "key": "home_position",
-          "label": "Posición local",
-          "value": "13.º · 18 pts",
-          "detail": "de 22 equipos"
-        },
-        {
-          "key": "away_position",
-          "label": "Posición visitante",
-          "value": "7.º · 23 pts",
-          "detail": "de 22 equipos"
-        },
-        {
-          "key": "home_form",
-          "label": "Forma local",
-          "value": "E-E-E-E-G · 7 pts",
-          "detail": "7 goles a favor · 5 en contra"
-        },
-        {
-          "key": "away_form",
-          "label": "Forma visitante",
-          "value": "G-E-E-G-E · 9 pts",
-          "detail": "10 goles a favor · 7 en contra"
-        }
-      ],
-      "steps": [
-        "Sincronizando LaLiga Hypermotion · corte 19 nov 2026, 10:05",
-        "Fuerza ajustada por rival · TEN 0.96 / 1.00 · MAL 1.01 / 0.69",
-        "Ponderando 137.3 partidos por antigüedad y calidad del rival",
-        "Proyección de goles 1.10 – 1.24 · total 2.35",
-        "Simulando 121 marcadores con incertidumbre del ajuste",
-        "20 mercados listos · marcador proyectado 0–1"
-      ],
-      "inputsAsOf": "2026-11-19T16:05:39.021Z",
-      "publishedAt": "2026-11-19T16:05:39.021Z",
-      "source": "pitchlab-football-v2",
-      "picks": [
-        {
-          "profile": "conservadora",
-          "market": "totals",
-          "selection": "under_3.5",
-          "label": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.7893733229417925,
-          "fairOdds": 1.2668277112193957
-        },
-        {
-          "profile": "intermedia",
-          "market": "team_totals",
-          "selection": "home_under",
-          "label": "Tenerife menos de 1.5",
-          "line": 1.5,
-          "p": 0.6975154041901357,
-          "fairOdds": 1.4336600940893487
-        },
-        {
-          "profile": "arriesgada",
-          "market": "btts",
-          "selection": "yes",
-          "label": "Ambos anotan: Sí",
-          "p": 0.4693694520360689,
-          "fairOdds": 2.130517858932061
-        }
-      ],
-      "confidence": {
-        "score": 38,
-        "level": "baja",
-        "reasons": [
-          "Partido parejo",
-          "Muestra suficiente"
-        ]
-      },
-      "projectedScore": {
-        "home": 0,
-        "away": 1,
-        "p": 0.125408550934172
-      },
-      "insights": {
-        "why": [
-          "Se esperan 2.3 goles: 1.1 de Tenerife y 1.2 de Mallorca.",
-          "Mallorca concede 31 % menos que la media."
-        ],
-        "restDays": {
-          "home": 6,
-          "away": 7
-        }
-      },
-      "picksAt": "2026-11-19T16:05:39.021Z",
-      "matchContext": {
-        "referee": "Juan Gordillo",
-        "refereeStats": {
-          "country": "Spain",
-          "matches": 8,
-          "avgYellow": 7.5,
-          "avgRed": 0.12,
-          "avgFouls": 26.3,
-          "avgGoals": 3.25
-        },
-        "weather": {
-          "description": "cloudy",
-          "temperatureC": 21,
-          "windSpeedKmh": 65
-        },
-        "travelDistanceKm": 2133,
-        "halfTimeScore": {
-          "home": 0,
-          "away": 0
-        },
-        "stageName": "Regular season",
-        "venueCity": "Santa Cruz de Tenerife",
-        "venueCountry": "Spain",
-        "venueCapacity": 22824
-      }
-    },
-    "segunda-espana-2026-11-22-cordoba-real-oviedo-v5opcq": {
-      "game": "segunda-espana-2026-11-22-cordoba-real-oviedo-v5opcq",
-      "model": {
-        "id": "pitchlab-statistical-segunda-espana",
-        "version": "2.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 2.301190451599992,
-        "away": 1.7697872523321654,
-        "total": 4.070977703932158,
-        "margin": 0.5314031992678268
-      },
-      "x12": [
-        0.5047531648022149,
-        0.19199493661042336,
-        0.30325189858736157
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Córdoba gana",
-          "p": 0.5047531648022149,
-          "fairOdds": 1.9811663793962446
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.19199493661042336,
-          "fairOdds": 5.208470690188557
-        },
-        {
-          "market": "h2h",
-          "selection": "Real Oviedo gana",
-          "p": 0.30325189858736157,
-          "fairOdds": 3.2975885877658158
-        },
-        {
-          "market": "double_chance",
-          "selection": "Córdoba o empate",
-          "p": 0.6967481014126382,
-          "fairOdds": 1.435238930644413
-        },
-        {
-          "market": "double_chance",
-          "selection": "Real Oviedo o empate",
-          "p": 0.4952468351977849,
-          "fairOdds": 2.0191951344840673
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.8080050633895765,
-          "fairOdds": 1.2376160067673412
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.9100085794818966,
-          "fairOdds": 1.0988907385569255
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.7721059200137144,
-          "fairOdds": 1.2951590890304763
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.22789407998628564,
-          "fairOdds": 4.388003409567193
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.5802585758551415,
-          "fairOdds": 1.7233696176334405
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.4197414241448585,
-          "fairOdds": 2.382419133487493
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.7430748407302424,
-          "fairOdds": 1.3457594648437692
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.25692515926975756,
-          "fairOdds": 3.892184022935854
-        },
-        {
-          "market": "team_totals",
-          "selection": "Córdoba más de 1.5",
-          "line": 1.5,
-          "p": 0.6694104426419158,
-          "fairOdds": 1.493851807948154
-        },
-        {
-          "market": "team_totals",
-          "selection": "Córdoba menos de 1.5",
-          "line": 1.5,
-          "p": 0.33058955735808415,
-          "fairOdds": 3.024898935076862
-        },
-        {
-          "market": "team_totals",
-          "selection": "Real Oviedo más de 1.5",
-          "line": 1.5,
-          "p": 0.5281122191904336,
-          "fairOdds": 1.8935369485162525
-        },
-        {
-          "market": "team_totals",
-          "selection": "Real Oviedo menos de 1.5",
-          "line": 1.5,
-          "p": 0.4718877808095664,
-          "fairOdds": 2.119147900554681
-        },
-        {
-          "market": "correct_score",
-          "selection": "2–1",
-          "p": 0.07994790060974907,
-          "fairOdds": 12.50814583463943
-        },
-        {
-          "market": "correct_score",
-          "selection": "2–2",
-          "p": 0.07074538767492643,
-          "fairOdds": 14.135197118361681
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–1",
-          "p": 0.06600975206241974,
-          "fairOdds": 15.149276716785515
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Córdoba gana",
-              "p": 0.5047531648022149,
-              "fairOdds": 1.9811663793962446
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.19199493661042336,
-              "fairOdds": 5.208470690188557
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Real Oviedo gana",
-              "p": 0.30325189858736157,
-              "fairOdds": 3.2975885877658158
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Córdoba o empate",
-              "p": 0.6967481014126382,
-              "fairOdds": 1.435238930644413
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Real Oviedo o empate",
-              "p": 0.4952468351977849,
-              "fairOdds": 2.0191951344840673
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.8080050633895765,
-              "fairOdds": 1.2376160067673412
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.9100085794818966,
-              "fairOdds": 1.0988907385569255
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.7721059200137144,
-              "fairOdds": 1.2951590890304763
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.22789407998628564,
-              "fairOdds": 4.388003409567193
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.5802585758551415,
-              "fairOdds": 1.7233696176334405
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.4197414241448585,
-              "fairOdds": 2.382419133487493
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.7430748407302424,
-              "fairOdds": 1.3457594648437692
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.25692515926975756,
-              "fairOdds": 3.892184022935854
-            }
-          ]
-        },
-        {
-          "group": "Goles por equipo (1.5)",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "Córdoba más de 1.5",
-              "line": 1.5,
-              "p": 0.6694104426419158,
-              "fairOdds": 1.493851807948154
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "Córdoba menos de 1.5",
-              "line": 1.5,
-              "p": 0.33058955735808415,
-              "fairOdds": 3.024898935076862
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "Real Oviedo más de 1.5",
-              "line": 1.5,
-              "p": 0.5281122191904336,
-              "fairOdds": 1.8935369485162525
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "Real Oviedo menos de 1.5",
-              "line": 1.5,
-              "p": 0.4718877808095664,
-              "fairOdds": 2.119147900554681
-            }
-          ]
-        },
-        {
-          "group": "Marcador exacto (más probables)",
-          "rows": [
-            {
-              "market": "correct_score",
-              "selection": "2-1",
-              "label": "2–1",
-              "p": 0.07994790060974907,
-              "fairOdds": 12.50814583463943
-            },
-            {
-              "market": "correct_score",
-              "selection": "2-2",
-              "label": "2–2",
-              "p": 0.07074538767492643,
-              "fairOdds": 14.135197118361681
-            },
-            {
-              "market": "correct_score",
-              "selection": "1-1",
-              "label": "1–1",
-              "p": 0.06600975206241974,
-              "fairOdds": 15.149276716785515
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 2,
-        "away": 1,
-        "p": 0.07994790060974907
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "1.71 goles/partido",
-          "detail": "33 % más que la media · 14 partidos"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.29 concedidos/partido",
-          "detail": "4 % más que la media · 14 partidos"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "1.77 goles/partido",
-          "detail": "9 % más que la media · ajustado por rival"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "1.62 concedidos/partido",
-          "detail": "31 % más que la media · ajustado por rival"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "×1.35",
-          "detail": "estimada de 151 partidos"
-        },
-        {
-          "key": "uncertainty",
-          "label": "Intervalo 90%",
-          "value": "goles 2.9–5.8",
-          "detail": "local 31%–74% · 151 partidos"
-        },
-        {
-          "key": "home_position",
-          "label": "Posición local",
-          "value": "10.º · 20 pts",
-          "detail": "de 22 equipos"
-        },
-        {
-          "key": "away_position",
-          "label": "Posición visitante",
-          "value": "9.º · 21 pts",
-          "detail": "de 22 equipos"
-        },
-        {
-          "key": "home_form",
-          "label": "Forma local",
-          "value": "G-G-E-G-E · 11 pts",
-          "detail": "11 goles a favor · 5 en contra"
-        },
-        {
-          "key": "away_form",
-          "label": "Forma visitante",
-          "value": "G-E-P-G-P · 7 pts",
-          "detail": "9 goles a favor · 9 en contra"
-        }
-      ],
-      "steps": [
-        "Sincronizando LaLiga Hypermotion · corte 19 nov 2026, 10:05",
-        "Fuerza ajustada por rival · COR 1.33 / 1.31 · REA 1.09 / 1.04",
-        "Ponderando 137.3 partidos por antigüedad y calidad del rival",
-        "Proyección de goles 2.30 – 1.77 · total 4.07",
-        "Simulando 121 marcadores con incertidumbre del ajuste",
-        "20 mercados listos · marcador proyectado 2–1"
-      ],
-      "inputsAsOf": "2026-11-19T16:05:39.021Z",
-      "publishedAt": "2026-11-19T16:05:39.021Z",
-      "source": "pitchlab-football-v2",
-      "picks": [
-        {
-          "profile": "conservadora",
-          "market": "totals",
-          "selection": "over_1.5",
-          "label": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.9100085794818966,
-          "fairOdds": 1.0988907385569255
-        },
-        {
-          "profile": "intermedia",
-          "market": "double_chance",
-          "selection": "1x",
-          "label": "Córdoba o empate",
-          "p": 0.6967481014126382,
-          "fairOdds": 1.435238930644413
-        },
-        {
-          "profile": "arriesgada",
-          "market": "h2h",
-          "selection": "home",
-          "label": "Córdoba gana",
-          "p": 0.5047531648022149,
-          "fairOdds": 1.9811663793962446
-        }
-      ],
-      "confidence": {
-        "score": 51,
-        "level": "media",
-        "reasons": [
-          "Muestra suficiente",
-          "Rango de incertidumbre amplio"
-        ]
-      },
-      "projectedScore": {
-        "home": 2,
-        "away": 1,
-        "p": 0.07994790060974907
-      },
-      "insights": {
-        "why": [
-          "Córdoba gana en 50% de los escenarios; el empate, en 19%.",
-          "Córdoba anota 33 % más que la media.",
-          "Córdoba concede 31 % más que la media."
-        ],
-        "restDays": {
-          "home": 8,
-          "away": 8
-        }
-      },
-      "picksAt": "2026-11-19T16:05:39.021Z",
-      "matchContext": {
-        "referee": "Daniel Palencia Caballero",
-        "refereeStats": {
-          "country": "Spain",
-          "matches": 56,
-          "avgYellow": 5.48,
-          "avgRed": 0.43,
-          "avgFouls": 29.7,
-          "avgGoals": 2.54
-        },
-        "weather": {
-          "description": "clear",
-          "temperatureC": 16,
-          "windSpeedKmh": 24
-        },
-        "travelDistanceKm": 619,
-        "halfTimeScore": {
-          "home": 1,
-          "away": 0
-        },
-        "stageName": "Regular season",
-        "venueCity": "Cordoba",
-        "venueCountry": "Spain",
-        "venueCapacity": 21384
-      }
-    },
     "segunda-espana-2026-11-22-sporting-gijon-las-palmas-sjsifu": {
       "game": "segunda-espana-2026-11-22-sporting-gijon-las-palmas-sjsifu",
       "model": {
@@ -9983,14 +8521,14 @@
         "referee": "Gorka Etayo Herrera",
         "refereeStats": {
           "country": "Spain",
-          "matches": 32,
-          "avgYellow": 4.69,
-          "avgRed": 0.16,
-          "avgFouls": 27,
-          "avgGoals": 2.66
+          "matches": 33,
+          "avgYellow": 4.76,
+          "avgRed": 0.15,
+          "avgFouls": 27.2,
+          "avgGoals": 2.7
         },
         "weather": {
-          "description": "clear",
+          "description": "cloudy",
           "temperatureC": 16,
           "windSpeedKmh": 52
         },
@@ -10470,18 +9008,22 @@
         "referee": "Salvador Lax Franco",
         "refereeStats": {
           "country": "Spain",
-          "matches": 51,
-          "avgYellow": 4.8,
-          "avgRed": 0.2,
-          "avgFouls": 23.3,
-          "avgGoals": 2.8
+          "matches": 52,
+          "avgYellow": 4.83,
+          "avgRed": 0.19,
+          "avgFouls": 23.6,
+          "avgGoals": 2.77
         },
         "weather": {
-          "description": "rain",
+          "description": "cloudy",
           "temperatureC": 18,
           "windSpeedKmh": 30
         },
         "travelDistanceKm": 794,
+        "halfTimeScore": {
+          "home": 1,
+          "away": 0
+        },
         "stageName": "Regular season",
         "venueCity": "Almeria",
         "venueCountry": "Spain",
@@ -10952,12 +9494,25 @@
       },
       "picksAt": "2026-11-19T16:05:39.021Z",
       "matchContext": {
+        "referee": "Alejandro Ojaos Valera",
+        "refereeStats": {
+          "country": "Spain",
+          "matches": 31,
+          "avgYellow": 5.42,
+          "avgRed": 0.42,
+          "avgFouls": 27.3,
+          "avgGoals": 3.23
+        },
         "weather": {
-          "description": "clear",
+          "description": "cloudy",
           "temperatureC": 13,
           "windSpeedKmh": 26
         },
         "travelDistanceKm": 262,
+        "halfTimeScore": {
+          "home": 1,
+          "away": 0
+        },
         "stageName": "Regular season",
         "venueCity": "Oviedo",
         "venueCountry": "Spain",
@@ -22786,6 +21341,11 @@
       },
       "picksAt": "2026-11-28T18:41:58.164Z",
       "matchContext": {
+        "weather": {
+          "description": "rain",
+          "temperatureC": 7,
+          "windSpeedKmh": 17
+        },
         "stageName": "Regular season",
         "venueCity": "Alicante",
         "venueCountry": "Spain",
@@ -24664,6 +23224,1410 @@
         "venueCountry": "Spain",
         "venueCapacity": 24870
       }
+    },
+    "segunda-espana-2026-12-20-ce-sabadell-las-palmas-9zj5w1": {
+      "game": "segunda-espana-2026-12-20-ce-sabadell-las-palmas-9zj5w1",
+      "model": {
+        "id": "pitchlab-statistical-segunda-espana",
+        "version": "2.0.0",
+        "status": "candidate",
+        "label": "Modelo PitchLab · en validación"
+      },
+      "projection": {
+        "home": 1.1718766871897122,
+        "away": 0.9808136517406658,
+        "total": 2.1526903389303778,
+        "margin": 0.19106303544904635
+      },
+      "x12": [
+        0.40311648617549956,
+        0.2906643270428727,
+        0.3062191867816273
+      ],
+      "probabilities": [
+        {
+          "market": "h2h",
+          "selection": "CE Sabadell gana",
+          "p": 0.40311648617549956,
+          "fairOdds": 2.480672545762971
+        },
+        {
+          "market": "h2h",
+          "selection": "Empate",
+          "p": 0.2906643270428727,
+          "fairOdds": 3.440394664779421
+        },
+        {
+          "market": "h2h",
+          "selection": "Las Palmas gana",
+          "p": 0.3062191867816273,
+          "fairOdds": 3.265634692946675
+        },
+        {
+          "market": "double_chance",
+          "selection": "CE Sabadell o empate",
+          "p": 0.6937808132183723,
+          "fairOdds": 1.4413774220147584
+        },
+        {
+          "market": "double_chance",
+          "selection": "Las Palmas o empate",
+          "p": 0.5968835138245,
+          "fairOdds": 1.6753687726982978
+        },
+        {
+          "market": "double_chance",
+          "selection": "Sin empate",
+          "p": 0.7093356729571269,
+          "fairOdds": 1.4097697861875915
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.6324129049724866,
+          "fairOdds": 1.5812454049202325
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 2.5 goles",
+          "line": 2.5,
+          "p": 0.3645750923398253,
+          "fairOdds": 2.7429191434391424
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 2.5 goles",
+          "line": 2.5,
+          "p": 0.6354249076601747,
+          "fairOdds": 1.573750081157977
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 3.5 goles",
+          "line": 3.5,
+          "p": 0.17142633233344373,
+          "fairOdds": 5.833409525759941
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 3.5 goles",
+          "line": 3.5,
+          "p": 0.8285736676665563,
+          "fairOdds": 1.206893290268586
+        },
+        {
+          "market": "btts",
+          "selection": "Sí",
+          "p": 0.43004504580776504,
+          "fairOdds": 2.3253377983268555
+        },
+        {
+          "market": "btts",
+          "selection": "No",
+          "p": 0.569954954192235,
+          "fairOdds": 1.754524621015434
+        },
+        {
+          "market": "team_totals",
+          "selection": "CE Sabadell más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.3271850913084239,
+          "fairOdds": 3.056373980858869
+        },
+        {
+          "market": "team_totals",
+          "selection": "CE Sabadell menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.6728149086915761,
+          "fairOdds": 1.486292867595192
+        },
+        {
+          "market": "team_totals",
+          "selection": "Las Palmas más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.2571832856653682,
+          "fairOdds": 3.888277565989033
+        },
+        {
+          "market": "team_totals",
+          "selection": "Las Palmas menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.7428167143346318,
+          "fairOdds": 1.3462271118868625
+        },
+        {
+          "market": "correct_score",
+          "selection": "1–0",
+          "p": 0.13747358868645254,
+          "fairOdds": 7.274124503149352
+        },
+        {
+          "market": "correct_score",
+          "selection": "1–1",
+          "p": 0.13219106480211873,
+          "fairOdds": 7.564807814332488
+        },
+        {
+          "market": "correct_score",
+          "selection": "0–1",
+          "p": 0.11527756586486576,
+          "fairOdds": 8.674714741741258
+        }
+      ],
+      "marketGroups": [
+        {
+          "group": "Resultado",
+          "rows": [
+            {
+              "market": "h2h",
+              "selection": "home",
+              "label": "CE Sabadell gana",
+              "p": 0.40311648617549956,
+              "fairOdds": 2.480672545762971
+            },
+            {
+              "market": "h2h",
+              "selection": "draw",
+              "label": "Empate",
+              "p": 0.2906643270428727,
+              "fairOdds": 3.440394664779421
+            },
+            {
+              "market": "h2h",
+              "selection": "away",
+              "label": "Las Palmas gana",
+              "p": 0.3062191867816273,
+              "fairOdds": 3.265634692946675
+            }
+          ]
+        },
+        {
+          "group": "Doble oportunidad",
+          "rows": [
+            {
+              "market": "double_chance",
+              "selection": "1x",
+              "label": "CE Sabadell o empate",
+              "p": 0.6937808132183723,
+              "fairOdds": 1.4413774220147584
+            },
+            {
+              "market": "double_chance",
+              "selection": "x2",
+              "label": "Las Palmas o empate",
+              "p": 0.5968835138245,
+              "fairOdds": 1.6753687726982978
+            },
+            {
+              "market": "double_chance",
+              "selection": "12",
+              "label": "Sin empate",
+              "p": 0.7093356729571269,
+              "fairOdds": 1.4097697861875915
+            }
+          ]
+        },
+        {
+          "group": "Goles totales",
+          "rows": [
+            {
+              "market": "totals",
+              "selection": "over_1.5",
+              "label": "Más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.6324129049724866,
+              "fairOdds": 1.5812454049202325
+            },
+            {
+              "market": "totals",
+              "selection": "over_2.5",
+              "label": "Más de 2.5 goles",
+              "line": 2.5,
+              "p": 0.3645750923398253,
+              "fairOdds": 2.7429191434391424
+            },
+            {
+              "market": "totals",
+              "selection": "under_2.5",
+              "label": "Menos de 2.5 goles",
+              "line": 2.5,
+              "p": 0.6354249076601747,
+              "fairOdds": 1.573750081157977
+            },
+            {
+              "market": "totals",
+              "selection": "over_3.5",
+              "label": "Más de 3.5 goles",
+              "line": 3.5,
+              "p": 0.17142633233344373,
+              "fairOdds": 5.833409525759941
+            },
+            {
+              "market": "totals",
+              "selection": "under_3.5",
+              "label": "Menos de 3.5 goles",
+              "line": 3.5,
+              "p": 0.8285736676665563,
+              "fairOdds": 1.206893290268586
+            }
+          ]
+        },
+        {
+          "group": "Ambos anotan",
+          "rows": [
+            {
+              "market": "btts",
+              "selection": "yes",
+              "label": "Sí",
+              "p": 0.43004504580776504,
+              "fairOdds": 2.3253377983268555
+            },
+            {
+              "market": "btts",
+              "selection": "no",
+              "label": "No",
+              "p": 0.569954954192235,
+              "fairOdds": 1.754524621015434
+            }
+          ]
+        },
+        {
+          "group": "Goles por equipo (1.5)",
+          "rows": [
+            {
+              "market": "team_totals",
+              "selection": "home_over",
+              "label": "CE Sabadell más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.3271850913084239,
+              "fairOdds": 3.056373980858869
+            },
+            {
+              "market": "team_totals",
+              "selection": "home_under",
+              "label": "CE Sabadell menos de 1.5 goles",
+              "line": 1.5,
+              "p": 0.6728149086915761,
+              "fairOdds": 1.486292867595192
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_over",
+              "label": "Las Palmas más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.2571832856653682,
+              "fairOdds": 3.888277565989033
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_under",
+              "label": "Las Palmas menos de 1.5 goles",
+              "line": 1.5,
+              "p": 0.7428167143346318,
+              "fairOdds": 1.3462271118868625
+            }
+          ]
+        },
+        {
+          "group": "Marcador exacto (más probables)",
+          "rows": [
+            {
+              "market": "correct_score",
+              "selection": "1-0",
+              "label": "1–0",
+              "p": 0.13747358868645254,
+              "fairOdds": 7.274124503149352
+            },
+            {
+              "market": "correct_score",
+              "selection": "1-1",
+              "label": "1–1",
+              "p": 0.13219106480211873,
+              "fairOdds": 7.564807814332488
+            },
+            {
+              "market": "correct_score",
+              "selection": "0-1",
+              "label": "0–1",
+              "p": 0.11527756586486576,
+              "fairOdds": 8.674714741741258
+            }
+          ]
+        }
+      ],
+      "mostLikelyScore": {
+        "home": 1,
+        "away": 0,
+        "p": 0.13747358868645254
+      },
+      "factors": [
+        {
+          "key": "home_attack",
+          "label": "Ataque local",
+          "value": "0.87 goles/partido",
+          "detail": "27 % menos que la media · 16 partidos"
+        },
+        {
+          "key": "away_defense",
+          "label": "Defensa visitante",
+          "value": "1.19 concedidos/partido",
+          "detail": "6 % más que la media · 16 partidos"
+        },
+        {
+          "key": "away_attack",
+          "label": "Ataque visitante",
+          "value": "0.98 goles/partido",
+          "detail": "11 % más que la media · ajustado por rival"
+        },
+        {
+          "key": "home_defense",
+          "label": "Defensa local",
+          "value": "0.88 concedidos/partido",
+          "detail": "21 % menos que la media · ajustado por rival"
+        },
+        {
+          "key": "home_advantage",
+          "label": "Localía",
+          "value": "×1.35",
+          "detail": "estimada de 173 partidos"
+        },
+        {
+          "key": "uncertainty",
+          "label": "Intervalo 90%",
+          "value": "goles 1.6–3.1",
+          "detail": "local 23%–58% · 173 partidos"
+        },
+        {
+          "key": "home_position",
+          "label": "Posición local",
+          "value": "13.º · 20 pts",
+          "detail": "de 22 equipos"
+        },
+        {
+          "key": "away_position",
+          "label": "Posición visitante",
+          "value": "8.º · 26 pts",
+          "detail": "de 22 equipos"
+        },
+        {
+          "key": "home_form",
+          "label": "Forma local",
+          "value": "P-E-P-E-E · 3 pts",
+          "detail": "2 goles a favor · 5 en contra"
+        },
+        {
+          "key": "away_form",
+          "label": "Forma visitante",
+          "value": "G-G-P-G-G · 12 pts",
+          "detail": "11 goles a favor · 4 en contra"
+        }
+      ],
+      "steps": [
+        "Sincronizando LaLiga Hypermotion · corte 30 nov 2026, 23:57",
+        "Fuerza ajustada por rival · CES 0.73 / 0.79 · LAS 1.11 / 1.06",
+        "Ponderando 156.3 partidos por antigüedad y calidad del rival",
+        "Proyección de goles 1.17 – 0.98 · total 2.15",
+        "Simulando 121 marcadores con incertidumbre del ajuste",
+        "20 mercados listos · marcador proyectado 1–0"
+      ],
+      "inputsAsOf": "2026-11-30T23:57:08.487Z",
+      "publishedAt": "2026-11-30T23:57:08.487Z",
+      "source": "pitchlab-football-v2",
+      "picks": [
+        {
+          "profile": "conservadora",
+          "market": "totals",
+          "selection": "under_3.5",
+          "label": "Menos de 3.5 goles",
+          "line": 3.5,
+          "p": 0.8285736676665563,
+          "fairOdds": 1.206893290268586
+        },
+        {
+          "profile": "intermedia",
+          "market": "double_chance",
+          "selection": "1x",
+          "label": "CE Sabadell o empate",
+          "p": 0.6937808132183723,
+          "fairOdds": 1.4413774220147584
+        },
+        {
+          "profile": "arriesgada",
+          "market": "btts",
+          "selection": "yes",
+          "label": "Ambos anotan: Sí",
+          "p": 0.43004504580776504,
+          "fairOdds": 2.3253377983268555
+        }
+      ],
+      "confidence": {
+        "score": 40,
+        "level": "baja",
+        "reasons": [
+          "Partido parejo",
+          "Muestra suficiente"
+        ]
+      },
+      "projectedScore": {
+        "home": 1,
+        "away": 0,
+        "p": 0.13747358868645254
+      },
+      "insights": {
+        "why": [
+          "CE Sabadell gana en 40% de los escenarios; el empate, en 29%.",
+          "CE Sabadell anota 27 % menos que la media.",
+          "CE Sabadell concede 21 % menos que la media."
+        ],
+        "restDays": {
+          "home": 23,
+          "away": 22
+        }
+      },
+      "picksAt": "2026-11-30T23:57:08.487Z",
+      "matchContext": {
+        "stageName": "Regular season",
+        "venueCity": "Sabadell",
+        "venueCountry": "Spain",
+        "venueCapacity": 11981
+      }
+    },
+    "segunda-espana-2026-12-20-tenerife-real-oviedo-aerz61": {
+      "game": "segunda-espana-2026-12-20-tenerife-real-oviedo-aerz61",
+      "model": {
+        "id": "pitchlab-statistical-segunda-espana",
+        "version": "2.0.0",
+        "status": "candidate",
+        "label": "Modelo PitchLab · en validación"
+      },
+      "projection": {
+        "home": 1.4420971124275508,
+        "away": 1.2105977221739905,
+        "total": 2.652694834601541,
+        "margin": 0.23149939025356026
+      },
+      "x12": [
+        0.4254741737093043,
+        0.2563339423018269,
+        0.31819188398886883
+      ],
+      "probabilities": [
+        {
+          "market": "h2h",
+          "selection": "Tenerife gana",
+          "p": 0.4254741737093043,
+          "fairOdds": 2.35031891896505
+        },
+        {
+          "market": "h2h",
+          "selection": "Empate",
+          "p": 0.2563339423018269,
+          "fairOdds": 3.901161083156614
+        },
+        {
+          "market": "h2h",
+          "selection": "Real Oviedo gana",
+          "p": 0.31819188398886883,
+          "fairOdds": 3.1427577204797044
+        },
+        {
+          "market": "double_chance",
+          "selection": "Tenerife o empate",
+          "p": 0.6818081160111311,
+          "fairOdds": 1.4666883196557228
+        },
+        {
+          "market": "double_chance",
+          "selection": "Real Oviedo o empate",
+          "p": 0.5745258262906957,
+          "fairOdds": 1.7405657922399906
+        },
+        {
+          "market": "double_chance",
+          "selection": "Sin empate",
+          "p": 0.7436660576981731,
+          "fairOdds": 1.344689581631899
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.7413969673383194,
+          "fairOdds": 1.3488050856076312
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 2.5 goles",
+          "line": 2.5,
+          "p": 0.49471707307071,
+          "fairOdds": 2.0213573665307276
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 2.5 goles",
+          "line": 2.5,
+          "p": 0.50528292692929,
+          "fairOdds": 1.9790892323973999
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 3.5 goles",
+          "line": 3.5,
+          "p": 0.2755072107947356,
+          "fairOdds": 3.6296690642519764
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 3.5 goles",
+          "line": 3.5,
+          "p": 0.7244927892052644,
+          "fairOdds": 1.380275987421427
+        },
+        {
+          "market": "btts",
+          "selection": "Sí",
+          "p": 0.5347803796230783,
+          "fairOdds": 1.8699264933855946
+        },
+        {
+          "market": "btts",
+          "selection": "No",
+          "p": 0.46521962037692166,
+          "fairOdds": 2.149522410920241
+        },
+        {
+          "market": "team_totals",
+          "selection": "Tenerife más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.42261130599618557,
+          "fairOdds": 2.36624052838053
+        },
+        {
+          "market": "team_totals",
+          "selection": "Tenerife menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.5773886940038144,
+          "fairOdds": 1.7319355407977448
+        },
+        {
+          "market": "team_totals",
+          "selection": "Real Oviedo más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.3411996258758392,
+          "fairOdds": 2.930835570036337
+        },
+        {
+          "market": "team_totals",
+          "selection": "Real Oviedo menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.6588003741241608,
+          "fairOdds": 1.5179104919748194
+        },
+        {
+          "market": "correct_score",
+          "selection": "1–1",
+          "p": 0.12178085496309307,
+          "fairOdds": 8.21147133761756
+        },
+        {
+          "market": "correct_score",
+          "selection": "1–0",
+          "p": 0.10284186915632942,
+          "fairOdds": 9.723666131348748
+        },
+        {
+          "market": "correct_score",
+          "selection": "2–1",
+          "p": 0.08869687842991661,
+          "fairOdds": 11.274353931070358
+        }
+      ],
+      "marketGroups": [
+        {
+          "group": "Resultado",
+          "rows": [
+            {
+              "market": "h2h",
+              "selection": "home",
+              "label": "Tenerife gana",
+              "p": 0.4254741737093043,
+              "fairOdds": 2.35031891896505
+            },
+            {
+              "market": "h2h",
+              "selection": "draw",
+              "label": "Empate",
+              "p": 0.2563339423018269,
+              "fairOdds": 3.901161083156614
+            },
+            {
+              "market": "h2h",
+              "selection": "away",
+              "label": "Real Oviedo gana",
+              "p": 0.31819188398886883,
+              "fairOdds": 3.1427577204797044
+            }
+          ]
+        },
+        {
+          "group": "Doble oportunidad",
+          "rows": [
+            {
+              "market": "double_chance",
+              "selection": "1x",
+              "label": "Tenerife o empate",
+              "p": 0.6818081160111311,
+              "fairOdds": 1.4666883196557228
+            },
+            {
+              "market": "double_chance",
+              "selection": "x2",
+              "label": "Real Oviedo o empate",
+              "p": 0.5745258262906957,
+              "fairOdds": 1.7405657922399906
+            },
+            {
+              "market": "double_chance",
+              "selection": "12",
+              "label": "Sin empate",
+              "p": 0.7436660576981731,
+              "fairOdds": 1.344689581631899
+            }
+          ]
+        },
+        {
+          "group": "Goles totales",
+          "rows": [
+            {
+              "market": "totals",
+              "selection": "over_1.5",
+              "label": "Más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.7413969673383194,
+              "fairOdds": 1.3488050856076312
+            },
+            {
+              "market": "totals",
+              "selection": "over_2.5",
+              "label": "Más de 2.5 goles",
+              "line": 2.5,
+              "p": 0.49471707307071,
+              "fairOdds": 2.0213573665307276
+            },
+            {
+              "market": "totals",
+              "selection": "under_2.5",
+              "label": "Menos de 2.5 goles",
+              "line": 2.5,
+              "p": 0.50528292692929,
+              "fairOdds": 1.9790892323973999
+            },
+            {
+              "market": "totals",
+              "selection": "over_3.5",
+              "label": "Más de 3.5 goles",
+              "line": 3.5,
+              "p": 0.2755072107947356,
+              "fairOdds": 3.6296690642519764
+            },
+            {
+              "market": "totals",
+              "selection": "under_3.5",
+              "label": "Menos de 3.5 goles",
+              "line": 3.5,
+              "p": 0.7244927892052644,
+              "fairOdds": 1.380275987421427
+            }
+          ]
+        },
+        {
+          "group": "Ambos anotan",
+          "rows": [
+            {
+              "market": "btts",
+              "selection": "yes",
+              "label": "Sí",
+              "p": 0.5347803796230783,
+              "fairOdds": 1.8699264933855946
+            },
+            {
+              "market": "btts",
+              "selection": "no",
+              "label": "No",
+              "p": 0.46521962037692166,
+              "fairOdds": 2.149522410920241
+            }
+          ]
+        },
+        {
+          "group": "Goles por equipo (1.5)",
+          "rows": [
+            {
+              "market": "team_totals",
+              "selection": "home_over",
+              "label": "Tenerife más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.42261130599618557,
+              "fairOdds": 2.36624052838053
+            },
+            {
+              "market": "team_totals",
+              "selection": "home_under",
+              "label": "Tenerife menos de 1.5 goles",
+              "line": 1.5,
+              "p": 0.5773886940038144,
+              "fairOdds": 1.7319355407977448
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_over",
+              "label": "Real Oviedo más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.3411996258758392,
+              "fairOdds": 2.930835570036337
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_under",
+              "label": "Real Oviedo menos de 1.5 goles",
+              "line": 1.5,
+              "p": 0.6588003741241608,
+              "fairOdds": 1.5179104919748194
+            }
+          ]
+        },
+        {
+          "group": "Marcador exacto (más probables)",
+          "rows": [
+            {
+              "market": "correct_score",
+              "selection": "1-1",
+              "label": "1–1",
+              "p": 0.12178085496309307,
+              "fairOdds": 8.21147133761756
+            },
+            {
+              "market": "correct_score",
+              "selection": "1-0",
+              "label": "1–0",
+              "p": 0.10284186915632942,
+              "fairOdds": 9.723666131348748
+            },
+            {
+              "market": "correct_score",
+              "selection": "2-1",
+              "label": "2–1",
+              "p": 0.08869687842991661,
+              "fairOdds": 11.274353931070358
+            }
+          ]
+        }
+      ],
+      "mostLikelyScore": {
+        "home": 1,
+        "away": 1,
+        "p": 0.12178085496309307
+      },
+      "factors": [
+        {
+          "key": "home_attack",
+          "label": "Ataque local",
+          "value": "1.06 goles/partido",
+          "detail": "11 % menos que la media · 15 partidos"
+        },
+        {
+          "key": "away_defense",
+          "label": "Defensa visitante",
+          "value": "1.20 concedidos/partido",
+          "detail": "8 % más que la media · 16 partidos"
+        },
+        {
+          "key": "away_attack",
+          "label": "Ataque visitante",
+          "value": "1.21 goles/partido",
+          "detail": "en la media de la liga · ajustado por rival"
+        },
+        {
+          "key": "home_defense",
+          "label": "Defensa local",
+          "value": "1.18 concedidos/partido",
+          "detail": "6 % más que la media · ajustado por rival"
+        },
+        {
+          "key": "home_advantage",
+          "label": "Localía",
+          "value": "×1.35",
+          "detail": "estimada de 173 partidos"
+        },
+        {
+          "key": "uncertainty",
+          "label": "Intervalo 90%",
+          "value": "goles 2.0–3.6",
+          "detail": "local 24%–61% · 173 partidos"
+        },
+        {
+          "key": "home_position",
+          "label": "Posición local",
+          "value": "15.º · 19 pts",
+          "detail": "de 22 equipos"
+        },
+        {
+          "key": "away_position",
+          "label": "Posición visitante",
+          "value": "12.º · 22 pts",
+          "detail": "de 22 equipos"
+        },
+        {
+          "key": "home_form",
+          "label": "Forma local",
+          "value": "E-E-G-E-P · 6 pts",
+          "detail": "5 goles a favor · 7 en contra"
+        },
+        {
+          "key": "away_form",
+          "label": "Forma visitante",
+          "value": "P-G-P-P-E · 4 pts",
+          "detail": "7 goles a favor · 11 en contra"
+        }
+      ],
+      "steps": [
+        "Sincronizando LaLiga Hypermotion · corte 30 nov 2026, 23:57",
+        "Fuerza ajustada por rival · TEN 0.89 / 1.06 · REA 1.02 / 1.08",
+        "Ponderando 156.3 partidos por antigüedad y calidad del rival",
+        "Proyección de goles 1.44 – 1.21 · total 2.65",
+        "Simulando 121 marcadores con incertidumbre del ajuste",
+        "20 mercados listos · marcador proyectado 1–0"
+      ],
+      "inputsAsOf": "2026-11-30T23:57:08.487Z",
+      "publishedAt": "2026-11-30T23:57:08.487Z",
+      "source": "pitchlab-football-v2",
+      "picks": [
+        {
+          "profile": "conservadora",
+          "market": "double_chance",
+          "selection": "12",
+          "label": "Sin empate",
+          "p": 0.7436660576981731,
+          "fairOdds": 1.344689581631899
+        },
+        {
+          "profile": "intermedia",
+          "market": "double_chance",
+          "selection": "1x",
+          "label": "Tenerife o empate",
+          "p": 0.6818081160111311,
+          "fairOdds": 1.4666883196557228
+        },
+        {
+          "profile": "arriesgada",
+          "market": "totals",
+          "selection": "under_2.5",
+          "label": "Menos de 2.5 goles",
+          "line": 2.5,
+          "p": 0.50528292692929,
+          "fairOdds": 1.9790892323973999
+        }
+      ],
+      "confidence": {
+        "score": 42,
+        "level": "baja",
+        "reasons": [
+          "Muestra suficiente"
+        ]
+      },
+      "projectedScore": {
+        "home": 1,
+        "away": 0,
+        "p": 0.10284186915632942
+      },
+      "insights": {
+        "why": [
+          "Tenerife gana en 43% de los escenarios; el empate, en 26%.",
+          "Tenerife anota 11 % menos que la media."
+        ],
+        "restDays": {
+          "home": 22,
+          "away": 20
+        }
+      },
+      "picksAt": "2026-11-30T23:57:08.487Z",
+      "matchContext": {
+        "stageName": "Regular season",
+        "venueCity": "Santa Cruz de Tenerife",
+        "venueCountry": "Spain",
+        "venueCapacity": 22824
+      }
+    },
+    "segunda-espana-2026-12-20-castellon-granada-1984vy": {
+      "game": "segunda-espana-2026-12-20-castellon-granada-1984vy",
+      "model": {
+        "id": "pitchlab-statistical-segunda-espana",
+        "version": "2.0.0",
+        "status": "candidate",
+        "label": "Modelo PitchLab · en validación"
+      },
+      "projection": {
+        "home": 1.5668712113133383,
+        "away": 0.6678000924018956,
+        "total": 2.234671303715234,
+        "margin": 0.8990711189114426
+      },
+      "x12": [
+        0.591724099816702,
+        0.24970975395735376,
+        0.15856614622594503
+      ],
+      "probabilities": [
+        {
+          "market": "h2h",
+          "selection": "Castellón gana",
+          "p": 0.591724099816702,
+          "fairOdds": 1.6899767988320389
+        },
+        {
+          "market": "h2h",
+          "selection": "Empate",
+          "p": 0.24970975395735376,
+          "fairOdds": 4.004649334486082
+        },
+        {
+          "market": "h2h",
+          "selection": "Granada gana",
+          "p": 0.15856614622594503,
+          "fairOdds": 6.306516389539253
+        },
+        {
+          "market": "double_chance",
+          "selection": "Castellón o empate",
+          "p": 0.8414338537740558,
+          "fairOdds": 1.188447547617359
+        },
+        {
+          "market": "double_chance",
+          "selection": "Granada o empate",
+          "p": 0.4082759001832988,
+          "fairOdds": 2.449324095669232
+        },
+        {
+          "market": "double_chance",
+          "selection": "Sin empate",
+          "p": 0.750290246042647,
+          "fairOdds": 1.3328175399779345
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.6526816736284236,
+          "fairOdds": 1.532140460510781
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 2.5 goles",
+          "line": 2.5,
+          "p": 0.3865672268779645,
+          "fairOdds": 2.5868721672975403
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 2.5 goles",
+          "line": 2.5,
+          "p": 0.6134327731220355,
+          "fairOdds": 1.6301704829211356
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 3.5 goles",
+          "line": 3.5,
+          "p": 0.18750692687711656,
+          "fairOdds": 5.333136309440739
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 3.5 goles",
+          "line": 3.5,
+          "p": 0.8124930731228834,
+          "fairOdds": 1.2307797236429578
+        },
+        {
+          "market": "btts",
+          "selection": "Sí",
+          "p": 0.3843746701799376,
+          "fairOdds": 2.6016282486352944
+        },
+        {
+          "market": "btts",
+          "selection": "No",
+          "p": 0.6156253298200625,
+          "fairOdds": 1.6243646119828827
+        },
+        {
+          "market": "team_totals",
+          "selection": "Castellón más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.4643008927220831,
+          "fairOdds": 2.1537757425734063
+        },
+        {
+          "market": "team_totals",
+          "selection": "Castellón menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.5356991072779169,
+          "fairOdds": 1.8667195565834815
+        },
+        {
+          "market": "team_totals",
+          "selection": "Granada más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.144692858020238,
+          "fairOdds": 6.91119115126008
+        },
+        {
+          "market": "team_totals",
+          "selection": "Granada menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.855307141979762,
+          "fairOdds": 1.169170641654319
+        },
+        {
+          "market": "correct_score",
+          "selection": "1–0",
+          "p": 0.16881802982862926,
+          "fairOdds": 5.923537912479615
+        },
+        {
+          "market": "correct_score",
+          "selection": "2–0",
+          "p": 0.13138069504167124,
+          "fairOdds": 7.6114683339346065
+        },
+        {
+          "market": "correct_score",
+          "selection": "1–1",
+          "p": 0.11086894603540846,
+          "fairOdds": 9.01965821593206
+        }
+      ],
+      "marketGroups": [
+        {
+          "group": "Resultado",
+          "rows": [
+            {
+              "market": "h2h",
+              "selection": "home",
+              "label": "Castellón gana",
+              "p": 0.591724099816702,
+              "fairOdds": 1.6899767988320389
+            },
+            {
+              "market": "h2h",
+              "selection": "draw",
+              "label": "Empate",
+              "p": 0.24970975395735376,
+              "fairOdds": 4.004649334486082
+            },
+            {
+              "market": "h2h",
+              "selection": "away",
+              "label": "Granada gana",
+              "p": 0.15856614622594503,
+              "fairOdds": 6.306516389539253
+            }
+          ]
+        },
+        {
+          "group": "Doble oportunidad",
+          "rows": [
+            {
+              "market": "double_chance",
+              "selection": "1x",
+              "label": "Castellón o empate",
+              "p": 0.8414338537740558,
+              "fairOdds": 1.188447547617359
+            },
+            {
+              "market": "double_chance",
+              "selection": "x2",
+              "label": "Granada o empate",
+              "p": 0.4082759001832988,
+              "fairOdds": 2.449324095669232
+            },
+            {
+              "market": "double_chance",
+              "selection": "12",
+              "label": "Sin empate",
+              "p": 0.750290246042647,
+              "fairOdds": 1.3328175399779345
+            }
+          ]
+        },
+        {
+          "group": "Goles totales",
+          "rows": [
+            {
+              "market": "totals",
+              "selection": "over_1.5",
+              "label": "Más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.6526816736284236,
+              "fairOdds": 1.532140460510781
+            },
+            {
+              "market": "totals",
+              "selection": "over_2.5",
+              "label": "Más de 2.5 goles",
+              "line": 2.5,
+              "p": 0.3865672268779645,
+              "fairOdds": 2.5868721672975403
+            },
+            {
+              "market": "totals",
+              "selection": "under_2.5",
+              "label": "Menos de 2.5 goles",
+              "line": 2.5,
+              "p": 0.6134327731220355,
+              "fairOdds": 1.6301704829211356
+            },
+            {
+              "market": "totals",
+              "selection": "over_3.5",
+              "label": "Más de 3.5 goles",
+              "line": 3.5,
+              "p": 0.18750692687711656,
+              "fairOdds": 5.333136309440739
+            },
+            {
+              "market": "totals",
+              "selection": "under_3.5",
+              "label": "Menos de 3.5 goles",
+              "line": 3.5,
+              "p": 0.8124930731228834,
+              "fairOdds": 1.2307797236429578
+            }
+          ]
+        },
+        {
+          "group": "Ambos anotan",
+          "rows": [
+            {
+              "market": "btts",
+              "selection": "yes",
+              "label": "Sí",
+              "p": 0.3843746701799376,
+              "fairOdds": 2.6016282486352944
+            },
+            {
+              "market": "btts",
+              "selection": "no",
+              "label": "No",
+              "p": 0.6156253298200625,
+              "fairOdds": 1.6243646119828827
+            }
+          ]
+        },
+        {
+          "group": "Goles por equipo (1.5)",
+          "rows": [
+            {
+              "market": "team_totals",
+              "selection": "home_over",
+              "label": "Castellón más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.4643008927220831,
+              "fairOdds": 2.1537757425734063
+            },
+            {
+              "market": "team_totals",
+              "selection": "home_under",
+              "label": "Castellón menos de 1.5 goles",
+              "line": 1.5,
+              "p": 0.5356991072779169,
+              "fairOdds": 1.8667195565834815
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_over",
+              "label": "Granada más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.144692858020238,
+              "fairOdds": 6.91119115126008
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_under",
+              "label": "Granada menos de 1.5 goles",
+              "line": 1.5,
+              "p": 0.855307141979762,
+              "fairOdds": 1.169170641654319
+            }
+          ]
+        },
+        {
+          "group": "Marcador exacto (más probables)",
+          "rows": [
+            {
+              "market": "correct_score",
+              "selection": "1-0",
+              "label": "1–0",
+              "p": 0.16881802982862926,
+              "fairOdds": 5.923537912479615
+            },
+            {
+              "market": "correct_score",
+              "selection": "2-0",
+              "label": "2–0",
+              "p": 0.13138069504167124,
+              "fairOdds": 7.6114683339346065
+            },
+            {
+              "market": "correct_score",
+              "selection": "1-1",
+              "label": "1–1",
+              "p": 0.11086894603540846,
+              "fairOdds": 9.01965821593206
+            }
+          ]
+        }
+      ],
+      "mostLikelyScore": {
+        "home": 1,
+        "away": 0,
+        "p": 0.16881802982862926
+      },
+      "factors": [
+        {
+          "key": "home_attack",
+          "label": "Ataque local",
+          "value": "1.16 goles/partido",
+          "detail": "17 % más que la media · 15 partidos"
+        },
+        {
+          "key": "away_defense",
+          "label": "Defensa visitante",
+          "value": "0.99 concedidos/partido",
+          "detail": "12 % menos que la media · 15 partidos"
+        },
+        {
+          "key": "away_attack",
+          "label": "Ataque visitante",
+          "value": "0.67 goles/partido",
+          "detail": "12 % más que la media · ajustado por rival"
+        },
+        {
+          "key": "home_defense",
+          "label": "Defensa local",
+          "value": "0.59 concedidos/partido",
+          "detail": "47 % menos que la media · ajustado por rival"
+        },
+        {
+          "key": "home_advantage",
+          "label": "Localía",
+          "value": "×1.35",
+          "detail": "estimada de 173 partidos"
+        },
+        {
+          "key": "uncertainty",
+          "label": "Intervalo 90%",
+          "value": "goles 1.7–3.3",
+          "detail": "local 41%–78% · 173 partidos"
+        },
+        {
+          "key": "home_position",
+          "label": "Posición local",
+          "value": "2.º · 34 pts",
+          "detail": "de 22 equipos"
+        },
+        {
+          "key": "away_position",
+          "label": "Posición visitante",
+          "value": "3.º · 30 pts",
+          "detail": "de 22 equipos"
+        },
+        {
+          "key": "home_form",
+          "label": "Forma local",
+          "value": "G-E-G-G-E · 11 pts",
+          "detail": "8 goles a favor · 1 en contra"
+        },
+        {
+          "key": "away_form",
+          "label": "Forma visitante",
+          "value": "G-G-G-E-G · 13 pts",
+          "detail": "9 goles a favor · 3 en contra"
+        }
+      ],
+      "steps": [
+        "Sincronizando LaLiga Hypermotion · corte 30 nov 2026, 23:57",
+        "Fuerza ajustada por rival · CAS 1.17 / 0.53 · GRA 1.12 / 0.88",
+        "Ponderando 156.3 partidos por antigüedad y calidad del rival",
+        "Proyección de goles 1.57 – 0.67 · total 2.23",
+        "Simulando 121 marcadores con incertidumbre del ajuste",
+        "20 mercados listos · marcador proyectado 1–0"
+      ],
+      "inputsAsOf": "2026-11-30T23:57:08.487Z",
+      "publishedAt": "2026-11-30T23:57:08.487Z",
+      "source": "pitchlab-football-v2",
+      "picks": [
+        {
+          "profile": "conservadora",
+          "market": "team_totals",
+          "selection": "away_under",
+          "label": "Granada menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.855307141979762,
+          "fairOdds": 1.169170641654319
+        },
+        {
+          "profile": "intermedia",
+          "market": "totals",
+          "selection": "over_1.5",
+          "label": "Más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.6526816736284236,
+          "fairOdds": 1.532140460510781
+        },
+        {
+          "profile": "arriesgada",
+          "market": "team_totals",
+          "selection": "home_over",
+          "label": "Castellón más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.4643008927220831,
+          "fairOdds": 2.1537757425734063
+        }
+      ],
+      "confidence": {
+        "score": 66,
+        "level": "alta",
+        "reasons": [
+          "Favorito claro",
+          "Muestra suficiente"
+        ]
+      },
+      "projectedScore": {
+        "home": 1,
+        "away": 0,
+        "p": 0.16881802982862926
+      },
+      "insights": {
+        "why": [
+          "Se esperan 2.2 goles: 1.6 de Castellón y 0.7 de Granada.",
+          "Castellón concede 47 % menos que la media.",
+          "Castellón anota 17 % más que la media."
+        ],
+        "restDays": {
+          "home": 21,
+          "away": 21
+        }
+      },
+      "picksAt": "2026-11-30T23:57:08.487Z",
+      "matchContext": {
+        "stageName": "Regular season",
+        "venueCity": "Castellon",
+        "venueCountry": "Spain",
+        "venueCapacity": 15500
+      }
     }
   },
   "standings": [
@@ -24672,16 +24636,16 @@
       "name": "Almería",
       "shortName": "Almería",
       "code": "ALM",
-      "played": 15,
-      "won": 11,
+      "played": 16,
+      "won": 12,
       "drawn": 2,
       "lost": 2,
-      "goalsFor": 29,
+      "goalsFor": 30,
       "goalsAgainst": 13,
-      "points": 35,
+      "points": 38,
       "form": [
         "D",
-        "D",
+        "W",
         "W",
         "W",
         "W"
@@ -24788,6 +24752,26 @@
       ]
     },
     {
+      "teamId": "segunda-espana.cordoba",
+      "name": "Córdoba",
+      "shortName": "Córdoba",
+      "code": "COR",
+      "played": 16,
+      "won": 8,
+      "drawn": 2,
+      "lost": 6,
+      "goalsFor": 31,
+      "goalsAgainst": 26,
+      "points": 26,
+      "form": [
+        "D",
+        "W",
+        "D",
+        "W",
+        "W"
+      ]
+    },
+    {
       "teamId": "segunda-espana.las-palmas",
       "name": "UD Las Palmas",
       "shortName": "Las Palmas",
@@ -24828,42 +24812,22 @@
       ]
     },
     {
-      "teamId": "segunda-espana.cordoba",
-      "name": "Córdoba",
-      "shortName": "Córdoba",
-      "code": "COR",
-      "played": 15,
-      "won": 7,
-      "drawn": 2,
-      "lost": 6,
-      "goalsFor": 28,
-      "goalsAgainst": 25,
-      "points": 23,
-      "form": [
-        "W",
-        "D",
-        "W",
-        "D",
-        "W"
-      ]
-    },
-    {
       "teamId": "segunda-espana.sporting-gijon",
       "name": "Sporting Gijón",
       "shortName": "Sporting Gijón",
       "code": "SPO",
-      "played": 15,
+      "played": 16,
       "won": 7,
       "drawn": 2,
-      "lost": 6,
+      "lost": 7,
       "goalsFor": 16,
-      "goalsAgainst": 19,
+      "goalsAgainst": 20,
       "points": 23,
       "form": [
-        "L",
         "W",
         "L",
         "D",
+        "L",
         "L"
       ]
     },
@@ -24892,19 +24856,19 @@
       "name": "Real Oviedo",
       "shortName": "Real Oviedo",
       "code": "REA",
-      "played": 15,
+      "played": 16,
       "won": 6,
-      "drawn": 3,
+      "drawn": 4,
       "lost": 6,
-      "goalsFor": 20,
-      "goalsAgainst": 21,
-      "points": 21,
+      "goalsFor": 22,
+      "goalsAgainst": 23,
+      "points": 22,
       "form": [
-        "D",
         "L",
         "W",
         "L",
-        "L"
+        "L",
+        "D"
       ]
     },
     {
@@ -25008,43 +24972,43 @@
       ]
     },
     {
-      "teamId": "segunda-espana.cadiz",
-      "name": "Cádiz",
-      "shortName": "Cádiz",
-      "code": "CAD",
-      "played": 15,
-      "won": 3,
-      "drawn": 5,
-      "lost": 7,
-      "goalsFor": 20,
-      "goalsAgainst": 19,
-      "points": 14,
-      "form": [
-        "W",
-        "L",
-        "L",
-        "D",
-        "W"
-      ]
-    },
-    {
       "teamId": "segunda-espana.celta-fortuna",
       "name": "Celta Fortuna",
       "shortName": "Celta Fortuna",
       "code": "CEL",
-      "played": 15,
+      "played": 16,
       "won": 3,
-      "drawn": 5,
+      "drawn": 6,
       "lost": 7,
-      "goalsFor": 20,
-      "goalsAgainst": 27,
-      "points": 14,
+      "goalsFor": 22,
+      "goalsAgainst": 29,
+      "points": 15,
       "form": [
-        "L",
         "D",
         "L",
         "L",
+        "D",
         "D"
+      ]
+    },
+    {
+      "teamId": "segunda-espana.cadiz",
+      "name": "Cádiz",
+      "shortName": "Cádiz",
+      "code": "CAD",
+      "played": 16,
+      "won": 3,
+      "drawn": 5,
+      "lost": 8,
+      "goalsFor": 21,
+      "goalsAgainst": 22,
+      "points": 14,
+      "form": [
+        "L",
+        "L",
+        "D",
+        "W",
+        "L"
       ]
     },
     {

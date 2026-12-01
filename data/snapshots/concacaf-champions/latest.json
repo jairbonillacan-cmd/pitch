@@ -5,7 +5,7 @@
   "season": "concacaf-champions-2026",
   "seasonLabel": "2026",
   "periodLabel": "Toluca win 6-5 on penalties",
-  "updatedAt": "2026-11-29T19:01:33.588Z",
+  "updatedAt": "2026-11-30T23:57:08.487Z",
   "source": "pitchlab-concacaf-v1",
   "provenance": "derived",
   "isDemo": false,
@@ -18,8 +18,8 @@
       "forPerGame": 1,
       "againstPerGame": 1,
       "gamesPlayed": 1,
-      "adjustedFor": 0.9285388045458305,
-      "adjustedAgainst": 0.9368784429666602
+      "adjustedFor": 0.9285415936579864,
+      "adjustedAgainst": 0.9368678541477643
     },
     "concacaf-champions.tigres-uanl": {
       "teamId": "concacaf-champions.tigres-uanl",
@@ -29,8 +29,8 @@
       "forPerGame": 1,
       "againstPerGame": 1,
       "gamesPlayed": 1,
-      "adjustedFor": 0.9368784429666602,
-      "adjustedAgainst": 0.9285388045458305
+      "adjustedFor": 0.9368678541477643,
+      "adjustedAgainst": 0.9285415936579864
     }
   },
   "games": [
@@ -62,7 +62,7 @@
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-11-29T19:01:33.588Z",
+        "observedAt": "2026-11-30T23:57:08.487Z",
         "source": "pitchlab-concacaf"
       }
     }

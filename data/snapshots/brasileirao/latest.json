@@ -4,8 +4,8 @@
   "logoUrl": "https://sports.bzzoiro.com/img/league/9/?bg=transparent",
   "season": "brasileirao-2026",
   "seasonLabel": "2026",
-  "periodLabel": "Regular season · Matchday 35",
-  "updatedAt": "2026-11-29T19:01:33.588Z",
+  "periodLabel": "Regular season · Matchday 36",
+  "updatedAt": "2026-11-30T23:57:08.487Z",
   "source": "pitchlab-football-v2",
   "provenance": "derived",
   "isDemo": false,
@@ -15,22 +15,22 @@
       "name": "Vitória",
       "shortName": "Vitória",
       "code": "VIT",
-      "forPerGame": 1.105263157894737,
-      "againstPerGame": 1.5263157894736843,
-      "gamesPlayed": 19,
-      "adjustedFor": 1.021718719343236,
-      "adjustedAgainst": 1.2720479127257824
+      "forPerGame": 1.15,
+      "againstPerGame": 1.6,
+      "gamesPlayed": 20,
+      "adjustedFor": 1.0424964562476475,
+      "adjustedAgainst": 1.3264609091740016
     },
     "brasileirao.vasco-gama": {
       "teamId": "brasileirao.vasco-gama",
       "name": "Vasco da Gama",
       "shortName": "Vasco da Gama",
       "code": "VAS",
-      "forPerGame": 1.3888888888888888,
-      "againstPerGame": 1.2777777777777777,
-      "gamesPlayed": 18,
-      "adjustedFor": 1.1816062553625546,
-      "adjustedAgainst": 1.0844616750984408
+      "forPerGame": 1.4210526315789473,
+      "againstPerGame": 1.2105263157894737,
+      "gamesPlayed": 19,
+      "adjustedFor": 1.2120945838394985,
+      "adjustedAgainst": 1.035458057390048
     },
     "brasileirao.botafogo": {
       "teamId": "brasileirao.botafogo",
@@ -40,19 +40,19 @@
       "forPerGame": 0.85,
       "againstPerGame": 1.45,
       "gamesPlayed": 20,
-      "adjustedFor": 0.8234664775075865,
-      "adjustedAgainst": 1.236990031131337
+      "adjustedFor": 0.8168763807163875,
+      "adjustedAgainst": 1.2312470067201875
     },
     "brasileirao.santos": {
       "teamId": "brasileirao.santos",
       "name": "Santos",
       "shortName": "Santos",
       "code": "SAN",
-      "forPerGame": 1.3888888888888888,
-      "againstPerGame": 1.2222222222222223,
-      "gamesPlayed": 18,
-      "adjustedFor": 1.1753649714114445,
-      "adjustedAgainst": 1.0551611061271375
+      "forPerGame": 1.4736842105263157,
+      "againstPerGame": 1.263157894736842,
+      "gamesPlayed": 19,
+      "adjustedFor": 1.2303605002222675,
+      "adjustedAgainst": 1.0773930115492605
     },
     "brasileirao.bahia": {
       "teamId": "brasileirao.bahia",
@@ -62,8 +62,8 @@
       "forPerGame": 1.35,
       "againstPerGame": 1.2,
       "gamesPlayed": 20,
-      "adjustedFor": 1.13036450439006,
-      "adjustedAgainst": 1.0512161883587163
+      "adjustedFor": 1.1268868097775844,
+      "adjustedAgainst": 1.0468409851676306
     },
     "brasileirao.chapecoense": {
       "teamId": "brasileirao.chapecoense",
@@ -73,30 +73,30 @@
       "forPerGame": 1,
       "againstPerGame": 2.05,
       "gamesPlayed": 20,
-      "adjustedFor": 0.9466304519987864,
-      "adjustedAgainst": 1.55736997172064
+      "adjustedFor": 0.9434560845221762,
+      "adjustedAgainst": 1.5530906466557663
     },
     "brasileirao.mirassol": {
       "teamId": "brasileirao.mirassol",
       "name": "Mirassol",
       "shortName": "Mirassol",
       "code": "MIR",
-      "forPerGame": 1.105263157894737,
-      "againstPerGame": 1.3157894736842106,
-      "gamesPlayed": 19,
-      "adjustedFor": 1.0044301625238916,
-      "adjustedAgainst": 1.0817706698640583
+      "forPerGame": 1.2,
+      "againstPerGame": 1.25,
+      "gamesPlayed": 20,
+      "adjustedFor": 1.0459877679799678,
+      "adjustedAgainst": 1.0321933402084476
     },
     "brasileirao.gremio": {
       "teamId": "brasileirao.gremio",
       "name": "Grêmio",
       "shortName": "Grêmio",
       "code": "GRE",
-      "forPerGame": 1.1111111111111112,
-      "againstPerGame": 1.3333333333333333,
-      "gamesPlayed": 18,
-      "adjustedFor": 1.0063374656637567,
-      "adjustedAgainst": 1.1123571800312455
+      "forPerGame": 1.105263157894737,
+      "againstPerGame": 1.4210526315789473,
+      "gamesPlayed": 19,
+      "adjustedFor": 1.0031107063085118,
+      "adjustedAgainst": 1.160044391596459
     },
     "brasileirao.fluminense": {
       "teamId": "brasileirao.fluminense",
@@ -106,41 +106,41 @@
       "forPerGame": 1.5263157894736843,
       "againstPerGame": 1.0526315789473684,
       "gamesPlayed": 19,
-      "adjustedFor": 1.2347424558776394,
-      "adjustedAgainst": 0.9612292096704707
+      "adjustedFor": 1.2314933499220977,
+      "adjustedAgainst": 0.9570408505405427
     },
     "brasileirao.red-bull-bragantino": {
       "teamId": "brasileirao.red-bull-bragantino",
       "name": "Red Bull Bragantino",
       "shortName": "Red Bull Bragantino",
       "code": "RED",
-      "forPerGame": 1.1666666666666667,
-      "againstPerGame": 1.2222222222222223,
-      "gamesPlayed": 18,
-      "adjustedFor": 1.0464053135976634,
-      "adjustedAgainst": 1.0532338898291878
+      "forPerGame": 1.105263157894737,
+      "againstPerGame": 1.2105263157894737,
+      "gamesPlayed": 19,
+      "adjustedFor": 1.0014544758150585,
+      "adjustedAgainst": 1.0390237316800808
     },
     "brasileirao.atletico-mineiro": {
       "teamId": "brasileirao.atletico-mineiro",
       "name": "Atlético Mineiro",
       "shortName": "Mineiro",
       "code": "ATL",
-      "forPerGame": 1.2777777777777777,
-      "againstPerGame": 1,
-      "gamesPlayed": 18,
-      "adjustedFor": 1.0650902246887914,
-      "adjustedAgainst": 0.9417254278946404
+      "forPerGame": 1.2105263157894737,
+      "againstPerGame": 1.0526315789473684,
+      "gamesPlayed": 19,
+      "adjustedFor": 1.0134821736562054,
+      "adjustedAgainst": 0.9720618760594739
     },
     "brasileirao.coritiba": {
       "teamId": "brasileirao.coritiba",
       "name": "Coritiba",
       "shortName": "Coritiba",
       "code": "COR",
-      "forPerGame": 0.9444444444444444,
-      "againstPerGame": 1.5555555555555556,
-      "gamesPlayed": 18,
-      "adjustedFor": 0.8807241502357047,
-      "adjustedAgainst": 1.2766769353340772
+      "forPerGame": 1,
+      "againstPerGame": 1.5789473684210527,
+      "gamesPlayed": 19,
+      "adjustedFor": 0.9139212939845707,
+      "adjustedAgainst": 1.2780910553502154
     },
     "brasileirao.palmeiras": {
       "teamId": "brasileirao.palmeiras",
@@ -150,8 +150,8 @@
       "forPerGame": 1.7894736842105263,
       "againstPerGame": 0.8421052631578947,
       "gamesPlayed": 19,
-      "adjustedFor": 1.3947798872042632,
-      "adjustedAgainst": 0.8436175209900598
+      "adjustedFor": 1.3904788475175622,
+      "adjustedAgainst": 0.8387295113344431
     },
     "brasileirao.sao-paulo": {
       "teamId": "brasileirao.sao-paulo",
@@ -161,30 +161,30 @@
       "forPerGame": 1.0526315789473684,
       "againstPerGame": 1.1578947368421053,
       "gamesPlayed": 19,
-      "adjustedFor": 0.9492496766908641,
-      "adjustedAgainst": 1.030608368355177
+      "adjustedFor": 0.9440951723319623,
+      "adjustedAgainst": 1.0260323356390713
     },
     "brasileirao.athletico": {
       "teamId": "brasileirao.athletico",
       "name": "Athletico",
       "shortName": "Athletico",
       "code": "ATH",
-      "forPerGame": 1.7777777777777777,
-      "againstPerGame": 1.6111111111111112,
-      "gamesPlayed": 18,
-      "adjustedFor": 1.4149463791872614,
-      "adjustedAgainst": 1.3021469914632202
+      "forPerGame": 1.6842105263157894,
+      "againstPerGame": 1.6842105263157894,
+      "gamesPlayed": 19,
+      "adjustedFor": 1.363886534620366,
+      "adjustedAgainst": 1.3433620871094234
     },
     "brasileirao.internacional": {
       "teamId": "brasileirao.internacional",
       "name": "Internacional",
       "shortName": "Internacional",
       "code": "INT",
-      "forPerGame": 1.1111111111111112,
-      "againstPerGame": 1.5,
-      "gamesPlayed": 18,
-      "adjustedFor": 1.0151205226546416,
-      "adjustedAgainst": 1.2359233669495122
+      "forPerGame": 1.105263157894737,
+      "againstPerGame": 1.4210526315789473,
+      "gamesPlayed": 19,
+      "adjustedFor": 0.9988766976596667,
+      "adjustedAgainst": 1.1893667130279526
     },
     "brasileirao.cruzeiro": {
       "teamId": "brasileirao.cruzeiro",
@@ -194,30 +194,30 @@
       "forPerGame": 1.894736842105263,
       "againstPerGame": 1.1578947368421053,
       "gamesPlayed": 19,
-      "adjustedFor": 1.495257132872633,
-      "adjustedAgainst": 1.0236195865828774
+      "adjustedFor": 1.4904675054223862,
+      "adjustedAgainst": 1.0186526547441792
     },
     "brasileirao.flamengo": {
       "teamId": "brasileirao.flamengo",
       "name": "Flamengo",
       "shortName": "Flamengo",
       "code": "FLA",
-      "forPerGame": 2.263157894736842,
-      "againstPerGame": 0.7894736842105263,
-      "gamesPlayed": 19,
-      "adjustedFor": 1.6772460659325739,
-      "adjustedAgainst": 0.8251232021746611
+      "forPerGame": 2.25,
+      "againstPerGame": 0.85,
+      "gamesPlayed": 20,
+      "adjustedFor": 1.6760319294533892,
+      "adjustedAgainst": 0.8583118867789558
     },
     "brasileirao.corinthians": {
       "teamId": "brasileirao.corinthians",
       "name": "Corinthians",
       "shortName": "Corinthians",
       "code": "COR",
-      "forPerGame": 1.2777777777777777,
-      "againstPerGame": 1.3333333333333333,
-      "gamesPlayed": 18,
-      "adjustedFor": 1.1037397429388944,
-      "adjustedAgainst": 1.1269715713424853
+      "forPerGame": 1.368421052631579,
+      "againstPerGame": 1.3157894736842106,
+      "gamesPlayed": 19,
+      "adjustedFor": 1.1513925341355777,
+      "adjustedAgainst": 1.1241269392295168
     },
     "brasileirao.remo": {
       "teamId": "brasileirao.remo",
@@ -227,221 +227,11 @@
       "forPerGame": 1.105263157894737,
       "againstPerGame": 1.8421052631578947,
       "gamesPlayed": 19,
-      "adjustedFor": 1.011772917479621,
-      "adjustedAgainst": 1.4187625128065586
+      "adjustedFor": 1.005533346081982,
+      "adjustedAgainst": 1.413548961490433
     }
   },
   "games": [
-    {
-      "id": "brasileirao-2026-11-19-vasco-gama-internacional-e8xwqa",
-      "league": "brasileirao",
-      "season": "brasileirao-2026",
-      "week": 35,
-      "round": "Regular season · Matchday 35",
-      "phase": "Regular season",
-      "startTime": "2026-11-19T22:30:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "brasileirao.vasco-gama",
-        "league": "brasileirao",
-        "name": "Vasco da Gama",
-        "shortName": "Vasco da Gama",
-        "code": "VAS",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/164/?bg=transparent"
-      },
-      "away": {
-        "id": "brasileirao.internacional",
-        "league": "brasileirao",
-        "name": "Internacional",
-        "shortName": "Internacional",
-        "code": "INT",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/161/?bg=transparent"
-      },
-      "venue": "Estádio São Januário, Rio de Janeiro",
-      "referee": "Paulo Cesar Zanovelli da Silva",
-      "neutralSite": false,
-      "result": {
-        "home": 2,
-        "away": 1,
-        "observedAt": "2026-11-29T19:01:33.588Z",
-        "source": "pitchlab-feed"
-      }
-    },
-    {
-      "id": "brasileirao-2026-11-20-sao-paulo-fluminense-2j2ty6",
-      "league": "brasileirao",
-      "season": "brasileirao-2026",
-      "week": 35,
-      "round": "Regular season · Matchday 35",
-      "phase": "Regular season",
-      "startTime": "2026-11-20T00:30:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "brasileirao.sao-paulo",
-        "league": "brasileirao",
-        "name": "São Paulo",
-        "shortName": "São Paulo",
-        "code": "SAO",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/158/?bg=transparent"
-      },
-      "away": {
-        "id": "brasileirao.fluminense",
-        "league": "brasileirao",
-        "name": "Fluminense",
-        "shortName": "Fluminense",
-        "code": "FLU",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/153/?bg=transparent"
-      },
-      "venue": "MorumBIS, Sao Paulo",
-      "referee": "Lucas Casagrande",
-      "neutralSite": false,
-      "result": {
-        "home": 0,
-        "away": 1,
-        "observedAt": "2026-11-29T19:01:33.588Z",
-        "source": "pitchlab-feed"
-      }
-    },
-    {
-      "id": "brasileirao-2026-11-21-palmeiras-flamengo-vx7rjd",
-      "league": "brasileirao",
-      "season": "brasileirao-2026",
-      "week": 36,
-      "round": "Regular season · Matchday 36",
-      "phase": "Regular season",
-      "startTime": "2026-11-21T19:30:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "brasileirao.palmeiras",
-        "league": "brasileirao",
-        "name": "Palmeiras",
-        "shortName": "Palmeiras",
-        "code": "PAL",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/162/?bg=transparent"
-      },
-      "away": {
-        "id": "brasileirao.flamengo",
-        "league": "brasileirao",
-        "name": "Flamengo",
-        "shortName": "Flamengo",
-        "code": "FLA",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/160/?bg=transparent"
-      },
-      "venue": "Nubank Parque, Sao Paulo",
-      "referee": "Rodrigo Jose Pereira de Lima",
-      "neutralSite": false,
-      "result": {
-        "home": 1,
-        "away": 1,
-        "observedAt": "2026-11-29T19:01:33.588Z",
-        "source": "pitchlab-feed"
-      }
-    },
-    {
-      "id": "brasileirao-2026-11-21-bahia-coritiba-xhl3km",
-      "league": "brasileirao",
-      "season": "brasileirao-2026",
-      "week": 36,
-      "round": "Regular season · Matchday 36",
-      "phase": "Regular season",
-      "startTime": "2026-11-21T20:30:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "brasileirao.bahia",
-        "league": "brasileirao",
-        "name": "Bahia",
-        "shortName": "Bahia",
-        "code": "BAH",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/166/?bg=transparent"
-      },
-      "away": {
-        "id": "brasileirao.coritiba",
-        "league": "brasileirao",
-        "name": "Coritiba",
-        "shortName": "Coritiba",
-        "code": "COR",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/370/?bg=transparent"
-      },
-      "venue": "Arena Fonte Nova, Salvador",
-      "referee": "Savio Pereira Sampaio",
-      "neutralSite": false,
-      "result": {
-        "home": 0,
-        "away": 1,
-        "observedAt": "2026-11-29T19:01:33.588Z",
-        "source": "pitchlab-feed"
-      }
-    },
-    {
-      "id": "brasileirao-2026-11-22-chapecoense-cruzeiro-gx9qf5",
-      "league": "brasileirao",
-      "season": "brasileirao-2026",
-      "week": 36,
-      "round": "Regular season · Matchday 36",
-      "phase": "Regular season",
-      "startTime": "2026-11-22T00:00:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "brasileirao.chapecoense",
-        "league": "brasileirao",
-        "name": "Chapecoense",
-        "shortName": "Chapecoense",
-        "code": "CHA",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/373/?bg=transparent"
-      },
-      "away": {
-        "id": "brasileirao.cruzeiro",
-        "league": "brasileirao",
-        "name": "Cruzeiro",
-        "shortName": "Cruzeiro",
-        "code": "CRU",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/150/?bg=transparent"
-      },
-      "venue": "Arena Condá, Chapecó",
-      "referee": "Raphael Claus",
-      "neutralSite": false,
-      "result": {
-        "home": 1,
-        "away": 2,
-        "observedAt": "2026-11-29T19:01:33.588Z",
-        "source": "pitchlab-feed"
-      }
-    },
-    {
-      "id": "brasileirao-2026-11-22-athletico-remo-bdcdjv",
-      "league": "brasileirao",
-      "season": "brasileirao-2026",
-      "week": 36,
-      "round": "Regular season · Matchday 36",
-      "phase": "Regular season",
-      "startTime": "2026-11-22T19:00:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "brasileirao.athletico",
-        "league": "brasileirao",
-        "name": "Athletico",
-        "shortName": "Athletico",
-        "code": "ATH",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/371/?bg=transparent"
-      },
-      "away": {
-        "id": "brasileirao.remo",
-        "league": "brasileirao",
-        "name": "Remo",
-        "shortName": "Remo",
-        "code": "REM",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/372/?bg=transparent"
-      },
-      "venue": "Arena da Baixada, Curitiba",
-      "referee": "Wilton Pereira Sampaio",
-      "neutralSite": false,
-      "result": {
-        "home": 4,
-        "away": 2,
-        "observedAt": "2026-11-29T19:01:33.588Z",
-        "source": "pitchlab-feed"
-      }
-    },
     {
       "id": "brasileirao-2026-11-22-fluminense-mirassol-pgk9k7",
       "league": "brasileirao",
@@ -473,7 +263,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-11-29T19:01:33.588Z",
+        "observedAt": "2026-11-30T23:57:08.487Z",
         "source": "pitchlab-feed"
       }
     },
@@ -508,7 +298,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-11-29T19:01:33.588Z",
+        "observedAt": "2026-11-30T23:57:08.487Z",
         "source": "pitchlab-feed"
       }
     },
@@ -543,7 +333,7 @@
       "result": {
         "home": 2,
         "away": 5,
-        "observedAt": "2026-11-29T19:01:33.588Z",
+        "observedAt": "2026-11-30T23:57:08.487Z",
         "source": "pitchlab-feed"
       }
     },
@@ -578,7 +368,7 @@
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-11-29T19:01:33.588Z",
+        "observedAt": "2026-11-30T23:57:08.487Z",
         "source": "pitchlab-feed"
       }
     },
@@ -613,7 +403,7 @@
       "result": {
         "home": 0,
         "away": 2,
-        "observedAt": "2026-11-29T19:01:33.588Z",
+        "observedAt": "2026-11-30T23:57:08.487Z",
         "source": "pitchlab-feed"
       }
     },
@@ -648,7 +438,7 @@
       "result": {
         "home": 3,
         "away": 0,
-        "observedAt": "2026-11-29T19:01:33.588Z",
+        "observedAt": "2026-11-30T23:57:08.487Z",
         "source": "pitchlab-feed"
       }
     },
@@ -683,7 +473,7 @@
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-11-29T19:01:33.588Z",
+        "observedAt": "2026-11-30T23:57:08.487Z",
         "source": "pitchlab-feed"
       }
     },
@@ -718,7 +508,7 @@
       "result": {
         "home": 3,
         "away": 1,
-        "observedAt": "2026-11-29T19:01:33.588Z",
+        "observedAt": "2026-11-30T23:57:08.487Z",
         "source": "pitchlab-feed"
       }
     },
@@ -753,7 +543,7 @@
       "result": {
         "home": 0,
         "away": 1,
-        "observedAt": "2026-11-29T19:01:33.588Z",
+        "observedAt": "2026-11-30T23:57:08.487Z",
         "source": "pitchlab-feed"
       }
     },
@@ -788,7 +578,7 @@
       "result": {
         "home": 1,
         "away": 2,
-        "observedAt": "2026-11-29T19:01:33.588Z",
+        "observedAt": "2026-11-30T23:57:08.487Z",
         "source": "pitchlab-feed"
       }
     },
@@ -800,7 +590,7 @@
       "round": "Regular season · Matchday 37",
       "phase": "Regular season",
       "startTime": "2026-11-29T19:00:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "brasileirao.vitoria",
         "league": "brasileirao",
@@ -819,7 +609,13 @@
       },
       "venue": "Estádio Manoel Barradas, Salvador",
       "referee": "Wilton Pereira Sampaio",
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 2,
+        "away": 3,
+        "observedAt": "2026-11-30T23:57:08.487Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "brasileirao-2026-11-29-coritiba-flamengo-hl1w71",
@@ -829,7 +625,7 @@
       "round": "Regular season · Matchday 37",
       "phase": "Regular season",
       "startTime": "2026-11-29T19:00:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "brasileirao.coritiba",
         "league": "brasileirao",
@@ -848,7 +644,13 @@
       },
       "venue": "Estádio Major Antônio Couto Pereira, Curitiba",
       "referee": "Fernando Antonio Mendes de Salles Nascimento Filho",
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 2,
+        "away": 2,
+        "observedAt": "2026-11-30T23:57:08.487Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "brasileirao-2026-11-29-mirassol-athletico-dqb8lw",
@@ -858,7 +660,7 @@
       "round": "Regular season · Matchday 37",
       "phase": "Regular season",
       "startTime": "2026-11-29T21:30:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "brasileirao.mirassol",
         "league": "brasileirao",
@@ -877,7 +679,13 @@
       },
       "venue": "Estádio José Maria de Campos Maia, Mirassol",
       "referee": "Savio Pereira Sampaio",
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 3,
+        "away": 0,
+        "observedAt": "2026-11-30T23:57:08.487Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "brasileirao-2026-11-29-internacional-red-bull-braga-pjo4sq",
@@ -887,7 +695,7 @@
       "round": "Regular season · Matchday 37",
       "phase": "Regular season",
       "startTime": "2026-11-29T21:30:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "brasileirao.internacional",
         "league": "brasileirao",
@@ -906,7 +714,13 @@
       },
       "venue": "Estádio Beira-Rio, Porto Alegre",
       "referee": "Rodrigo Jose Pereira de Lima",
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 1,
+        "away": 0,
+        "observedAt": "2026-11-30T23:57:08.487Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "brasileirao-2026-11-29-corinthians-gremio-g9et15",
@@ -916,7 +730,7 @@
       "round": "Regular season · Matchday 37",
       "phase": "Regular season",
       "startTime": "2026-11-29T21:30:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "brasileirao.corinthians",
         "league": "brasileirao",
@@ -935,7 +749,13 @@
       },
       "venue": "Neo Química Arena, Sao Paulo",
       "referee": "Davi de Oliveira Lacerda",
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 3,
+        "away": 1,
+        "observedAt": "2026-11-30T23:57:08.487Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "brasileirao-2026-11-29-atletico-minei-vasco-gama-qtixew",
@@ -945,7 +765,7 @@
       "round": "Regular season · Matchday 37",
       "phase": "Regular season",
       "startTime": "2026-11-29T22:30:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "brasileirao.atletico-mineiro",
         "league": "brasileirao",
@@ -964,7 +784,13 @@
       },
       "venue": "Arena MRV, Belo Horizonte",
       "referee": "Rafael Rodrigo Klein",
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 0,
+        "away": 2,
+        "observedAt": "2026-11-30T23:57:08.487Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "brasileirao-2026-12-03-vasco-gama-vitoria-jij8rk",
@@ -1248,2927 +1074,6 @@
     }
   ],
   "analyses": {
-    "brasileirao-2026-11-19-vasco-gama-internacional-e8xwqa": {
-      "game": "brasileirao-2026-11-19-vasco-gama-internacional-e8xwqa",
-      "model": {
-        "id": "pitchlab-statistical-brasileirao",
-        "version": "2.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 1.7627810940914967,
-        "away": 1.055396361263226,
-        "total": 2.8181774553547227,
-        "margin": 0.7073847328282707
-      },
-      "x12": [
-        0.5195040238779964,
-        0.2744966136152804,
-        0.20599936250672304
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Vasco da Gama gana",
-          "p": 0.5195040238779964,
-          "fairOdds": 1.924912905457776
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.2744966136152804,
-          "fairOdds": 3.6430321920165687
-        },
-        {
-          "market": "h2h",
-          "selection": "Internacional gana",
-          "p": 0.20599936250672304,
-          "fairOdds": 4.854383954549198
-        },
-        {
-          "market": "double_chance",
-          "selection": "Vasco da Gama o empate",
-          "p": 0.7940006374932769,
-          "fairOdds": 1.2594448326352476
-        },
-        {
-          "market": "double_chance",
-          "selection": "Internacional o empate",
-          "p": 0.48049597612200345,
-          "fairOdds": 2.081182881219568
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.7255033863847195,
-          "fairOdds": 1.378353318215555
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.7919953568170017,
-          "fairOdds": 1.262633664948442
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.5348668802744543,
-          "fairOdds": 1.8696240819526415
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.4651331197255457,
-          "fairOdds": 2.1499221568871625
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.3121075193106283,
-          "fairOdds": 3.2040240562251223
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.6878924806893717,
-          "fairOdds": 1.4537155559511998
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.5600900606303277,
-          "fairOdds": 1.7854271487599616
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.43990993936967226,
-          "fairOdds": 2.2731925571694434
-        },
-        {
-          "market": "team_totals",
-          "selection": "Vasco da Gama más de 1.5",
-          "line": 1.5,
-          "p": 0.5259965654153738,
-          "fairOdds": 1.9011530982342268
-        },
-        {
-          "market": "team_totals",
-          "selection": "Vasco da Gama menos de 1.5",
-          "line": 1.5,
-          "p": 0.47400343458462624,
-          "fairOdds": 2.1096893546273763
-        },
-        {
-          "market": "team_totals",
-          "selection": "Internacional más de 1.5",
-          "line": 1.5,
-          "p": 0.2846101485502639,
-          "fairOdds": 3.513578152760051
-        },
-        {
-          "market": "team_totals",
-          "selection": "Internacional menos de 1.5",
-          "line": 1.5,
-          "p": 0.7153898514497361,
-          "fairOdds": 1.397839231257617
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–1",
-          "p": 0.13109260347116225,
-          "fairOdds": 7.628195439874531
-        },
-        {
-          "market": "correct_score",
-          "selection": "2–1",
-          "p": 0.09791845888737209,
-          "fairOdds": 10.212579031193918
-        },
-        {
-          "market": "correct_score",
-          "selection": "2–0",
-          "p": 0.09277884828991777,
-          "fairOdds": 10.778318748635183
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Vasco da Gama gana",
-              "p": 0.5195040238779964,
-              "fairOdds": 1.924912905457776
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.2744966136152804,
-              "fairOdds": 3.6430321920165687
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Internacional gana",
-              "p": 0.20599936250672304,
-              "fairOdds": 4.854383954549198
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Vasco da Gama o empate",
-              "p": 0.7940006374932769,
-              "fairOdds": 1.2594448326352476
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Internacional o empate",
-              "p": 0.48049597612200345,
-              "fairOdds": 2.081182881219568
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.7255033863847195,
-              "fairOdds": 1.378353318215555
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.7919953568170017,
-              "fairOdds": 1.262633664948442
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.5348668802744543,
-              "fairOdds": 1.8696240819526415
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.4651331197255457,
-              "fairOdds": 2.1499221568871625
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.3121075193106283,
-              "fairOdds": 3.2040240562251223
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.6878924806893717,
-              "fairOdds": 1.4537155559511998
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.5600900606303277,
-              "fairOdds": 1.7854271487599616
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.43990993936967226,
-              "fairOdds": 2.2731925571694434
-            }
-          ]
-        },
-        {
-          "group": "Goles por equipo (1.5)",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "Vasco da Gama más de 1.5",
-              "line": 1.5,
-              "p": 0.5259965654153738,
-              "fairOdds": 1.9011530982342268
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "Vasco da Gama menos de 1.5",
-              "line": 1.5,
-              "p": 0.47400343458462624,
-              "fairOdds": 2.1096893546273763
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "Internacional más de 1.5",
-              "line": 1.5,
-              "p": 0.2846101485502639,
-              "fairOdds": 3.513578152760051
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "Internacional menos de 1.5",
-              "line": 1.5,
-              "p": 0.7153898514497361,
-              "fairOdds": 1.397839231257617
-            }
-          ]
-        },
-        {
-          "group": "Marcador exacto (más probables)",
-          "rows": [
-            {
-              "market": "correct_score",
-              "selection": "1-1",
-              "label": "1–1",
-              "p": 0.13109260347116225,
-              "fairOdds": 7.628195439874531
-            },
-            {
-              "market": "correct_score",
-              "selection": "2-1",
-              "label": "2–1",
-              "p": 0.09791845888737209,
-              "fairOdds": 10.212579031193918
-            },
-            {
-              "market": "correct_score",
-              "selection": "2-0",
-              "label": "2–0",
-              "p": 0.09277884828991777,
-              "fairOdds": 10.778318748635183
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 1,
-        "away": 1,
-        "p": 0.13109260347116225
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "1.29 goles/partido",
-          "detail": "12 % más que la media · 16 partidos"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.15 concedidos/partido",
-          "detail": "5 % menos que la media · 16 partidos"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "1.06 goles/partido",
-          "detail": "12 % menos que la media · ajustado por rival"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "1.21 concedidos/partido",
-          "detail": "en la media de la liga · ajustado por rival"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "×1.37",
-          "detail": "estimada de 170 partidos"
-        },
-        {
-          "key": "uncertainty",
-          "label": "Intervalo 90%",
-          "value": "goles 2.0–4.1",
-          "detail": "local 28%–72% · 170 partidos"
-        },
-        {
-          "key": "home_position",
-          "label": "Posición local",
-          "value": "9.º · 24 pts",
-          "detail": "de 20 equipos"
-        },
-        {
-          "key": "away_position",
-          "label": "Posición visitante",
-          "value": "14.º · 17 pts",
-          "detail": "de 20 equipos"
-        },
-        {
-          "key": "home_form",
-          "label": "Forma local",
-          "value": "P-G-P-G-G · 9 pts",
-          "detail": "9 goles a favor · 8 en contra"
-        },
-        {
-          "key": "away_form",
-          "label": "Forma visitante",
-          "value": "E-P-G-P-G · 7 pts",
-          "detail": "6 goles a favor · 5 en contra"
-        }
-      ],
-      "steps": [
-        "Sincronizando Brasileirão Serie A · corte 19 nov 2026, 10:05",
-        "Fuerza ajustada por rival · VAS 1.12 / 1.00 · INT 0.88 / 0.95",
-        "Ponderando 150.7 partidos por antigüedad y calidad del rival",
-        "Proyección de goles 1.76 – 1.06 · total 2.82",
-        "Simulando 121 marcadores con incertidumbre del ajuste",
-        "20 mercados listos · marcador proyectado 2–1"
-      ],
-      "inputsAsOf": "2026-11-19T16:05:39.021Z",
-      "publishedAt": "2026-11-19T16:05:39.021Z",
-      "source": "pitchlab-football-v2",
-      "picks": [
-        {
-          "profile": "conservadora",
-          "market": "double_chance",
-          "selection": "1x",
-          "label": "Vasco da Gama o empate",
-          "p": 0.7940006374932769,
-          "fairOdds": 1.2594448326352476
-        },
-        {
-          "profile": "intermedia",
-          "market": "totals",
-          "selection": "under_3.5",
-          "label": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.6878924806893717,
-          "fairOdds": 1.4537155559511998
-        },
-        {
-          "profile": "arriesgada",
-          "market": "h2h",
-          "selection": "home",
-          "label": "Vasco da Gama gana",
-          "p": 0.5195040238779964,
-          "fairOdds": 1.924912905457776
-        }
-      ],
-      "confidence": {
-        "score": 52,
-        "level": "media",
-        "reasons": [
-          "Muestra suficiente",
-          "Rango de incertidumbre amplio"
-        ]
-      },
-      "projectedScore": {
-        "home": 2,
-        "away": 1,
-        "p": 0.09791845888737209
-      },
-      "insights": {
-        "why": [
-          "Se esperan 2.8 goles: 1.8 de Vasco da Gama y 1.1 de Internacional.",
-          "Internacional anota 12 % menos que la media.",
-          "Vasco da Gama anota 12 % más que la media."
-        ],
-        "restDays": {
-          "home": 5,
-          "away": 15
-        }
-      },
-      "picksAt": "2026-11-19T16:05:39.021Z",
-      "matchContext": {
-        "referee": "Paulo Cesar Zanovelli da Silva",
-        "refereeStats": {
-          "country": "Brazil",
-          "matches": 64,
-          "avgYellow": 5.09,
-          "avgRed": 0.41,
-          "avgFouls": 29.1,
-          "avgGoals": 2.38
-        },
-        "weather": {
-          "description": "clear",
-          "temperatureC": 20,
-          "windSpeedKmh": 21
-        },
-        "travelDistanceKm": 1129,
-        "halfTimeScore": {
-          "home": 1,
-          "away": 0
-        },
-        "stageName": "Regular season",
-        "venueCity": "Rio de Janeiro",
-        "venueCountry": "Brazil",
-        "venueCapacity": 21880
-      }
-    },
-    "brasileirao-2026-11-20-sao-paulo-fluminense-2j2ty6": {
-      "game": "brasileirao-2026-11-20-sao-paulo-fluminense-2j2ty6",
-      "model": {
-        "id": "pitchlab-statistical-brasileirao",
-        "version": "2.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 1.2786286094826742,
-        "away": 1.389521163644456,
-        "total": 2.66814977312713,
-        "margin": -0.11089255416178179
-      },
-      "x12": [
-        0.3223888967065295,
-        0.30387359136884823,
-        0.3737375119246225
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "São Paulo gana",
-          "p": 0.3223888967065295,
-          "fairOdds": 3.101843798641427
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.30387359136884823,
-          "fairOdds": 3.2908420751383383
-        },
-        {
-          "market": "h2h",
-          "selection": "Fluminense gana",
-          "p": 0.3737375119246225,
-          "fairOdds": 2.6756746863603182
-        },
-        {
-          "market": "double_chance",
-          "selection": "São Paulo o empate",
-          "p": 0.6262624880753778,
-          "fairOdds": 1.59677454588281
-        },
-        {
-          "market": "double_chance",
-          "selection": "Fluminense o empate",
-          "p": 0.6776111032934707,
-          "fairOdds": 1.4757727480255056
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.696126408631152,
-          "fairOdds": 1.4365207060113958
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.7676899953773584,
-          "fairOdds": 1.302609133923192
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.4985412211263648,
-          "fairOdds": 2.0058521895956343
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.5014587788736352,
-          "fairOdds": 1.9941818592670293
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.2788985055723925,
-          "fairOdds": 3.58553373367013
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.7211014944276075,
-          "fairOdds": 1.3867673382008108
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.5639550155156812,
-          "fairOdds": 1.773191074620728
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.43604498448431883,
-          "fairOdds": 2.2933413651865138
-        },
-        {
-          "market": "team_totals",
-          "selection": "São Paulo más de 1.5",
-          "line": 1.5,
-          "p": 0.3655867468792111,
-          "fairOdds": 2.7353289158766945
-        },
-        {
-          "market": "team_totals",
-          "selection": "São Paulo menos de 1.5",
-          "line": 1.5,
-          "p": 0.6344132531207889,
-          "fairOdds": 1.5762596305812127
-        },
-        {
-          "market": "team_totals",
-          "selection": "Fluminense más de 1.5",
-          "line": 1.5,
-          "p": 0.4045440740774634,
-          "fairOdds": 2.4719185475165726
-        },
-        {
-          "market": "team_totals",
-          "selection": "Fluminense menos de 1.5",
-          "line": 1.5,
-          "p": 0.5954559259225366,
-          "fairOdds": 1.6793854195853464
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–1",
-          "p": 0.1454551264319262,
-          "fairOdds": 6.87497253985067
-        },
-        {
-          "market": "correct_score",
-          "selection": "0–0",
-          "p": 0.09156857270224796,
-          "fairOdds": 10.920777407459259
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–2",
-          "p": 0.08564109175328034,
-          "fairOdds": 11.676637692579352
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "São Paulo gana",
-              "p": 0.3223888967065295,
-              "fairOdds": 3.101843798641427
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.30387359136884823,
-              "fairOdds": 3.2908420751383383
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Fluminense gana",
-              "p": 0.3737375119246225,
-              "fairOdds": 2.6756746863603182
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "São Paulo o empate",
-              "p": 0.6262624880753778,
-              "fairOdds": 1.59677454588281
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Fluminense o empate",
-              "p": 0.6776111032934707,
-              "fairOdds": 1.4757727480255056
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.696126408631152,
-              "fairOdds": 1.4365207060113958
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.7676899953773584,
-              "fairOdds": 1.302609133923192
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.4985412211263648,
-              "fairOdds": 2.0058521895956343
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.5014587788736352,
-              "fairOdds": 1.9941818592670293
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.2788985055723925,
-              "fairOdds": 3.58553373367013
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.7211014944276075,
-              "fairOdds": 1.3867673382008108
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.5639550155156812,
-              "fairOdds": 1.773191074620728
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.43604498448431883,
-              "fairOdds": 2.2933413651865138
-            }
-          ]
-        },
-        {
-          "group": "Goles por equipo (1.5)",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "São Paulo más de 1.5",
-              "line": 1.5,
-              "p": 0.3655867468792111,
-              "fairOdds": 2.7353289158766945
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "São Paulo menos de 1.5",
-              "line": 1.5,
-              "p": 0.6344132531207889,
-              "fairOdds": 1.5762596305812127
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "Fluminense más de 1.5",
-              "line": 1.5,
-              "p": 0.4045440740774634,
-              "fairOdds": 2.4719185475165726
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "Fluminense menos de 1.5",
-              "line": 1.5,
-              "p": 0.5954559259225366,
-              "fairOdds": 1.6793854195853464
-            }
-          ]
-        },
-        {
-          "group": "Marcador exacto (más probables)",
-          "rows": [
-            {
-              "market": "correct_score",
-              "selection": "1-1",
-              "label": "1–1",
-              "p": 0.1454551264319262,
-              "fairOdds": 6.87497253985067
-            },
-            {
-              "market": "correct_score",
-              "selection": "0-0",
-              "label": "0–0",
-              "p": 0.09156857270224796,
-              "fairOdds": 10.920777407459259
-            },
-            {
-              "market": "correct_score",
-              "selection": "1-2",
-              "label": "1–2",
-              "p": 0.08564109175328034,
-              "fairOdds": 11.676637692579352
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 1,
-        "away": 1,
-        "p": 0.1454551264319262
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "0.94 goles/partido",
-          "detail": "18 % menos que la media · 16 partidos"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.15 concedidos/partido",
-          "detail": "5 % menos que la media · 16 partidos"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "1.39 goles/partido",
-          "detail": "27 % más que la media · ajustado por rival"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "1.10 concedidos/partido",
-          "detail": "9 % menos que la media · ajustado por rival"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "×1.37",
-          "detail": "estimada de 170 partidos"
-        },
-        {
-          "key": "uncertainty",
-          "label": "Intervalo 90%",
-          "value": "goles 1.9–3.8",
-          "detail": "local 14%–53% · 170 partidos"
-        },
-        {
-          "key": "home_position",
-          "label": "Posición local",
-          "value": "12.º · 19 pts",
-          "detail": "de 20 equipos"
-        },
-        {
-          "key": "away_position",
-          "label": "Posición visitante",
-          "value": "7.º · 26 pts",
-          "detail": "de 20 equipos"
-        },
-        {
-          "key": "home_form",
-          "label": "Forma local",
-          "value": "G-G-E-P-E · 8 pts",
-          "detail": "6 goles a favor · 5 en contra"
-        },
-        {
-          "key": "away_form",
-          "label": "Forma visitante",
-          "value": "P-P-P-G-G · 6 pts",
-          "detail": "7 goles a favor · 6 en contra"
-        }
-      ],
-      "steps": [
-        "Sincronizando Brasileirão Serie A · corte 19 nov 2026, 10:05",
-        "Fuerza ajustada por rival · SAO 0.82 / 0.91 · FLU 1.27 / 0.95",
-        "Ponderando 150.7 partidos por antigüedad y calidad del rival",
-        "Proyección de goles 1.28 – 1.39 · total 2.67",
-        "Simulando 121 marcadores con incertidumbre del ajuste",
-        "20 mercados listos · marcador proyectado 0–1"
-      ],
-      "inputsAsOf": "2026-11-19T16:05:39.021Z",
-      "publishedAt": "2026-11-19T16:05:39.021Z",
-      "source": "pitchlab-football-v2",
-      "picks": [
-        {
-          "profile": "conservadora",
-          "market": "totals",
-          "selection": "over_1.5",
-          "label": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.7676899953773584,
-          "fairOdds": 1.302609133923192
-        },
-        {
-          "profile": "intermedia",
-          "market": "double_chance",
-          "selection": "12",
-          "label": "Sin empate",
-          "p": 0.696126408631152,
-          "fairOdds": 1.4365207060113958
-        },
-        {
-          "profile": "arriesgada",
-          "market": "totals",
-          "selection": "under_2.5",
-          "label": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.5014587788736352,
-          "fairOdds": 1.9941818592670293
-        }
-      ],
-      "confidence": {
-        "score": 34,
-        "level": "baja",
-        "reasons": [
-          "Partido parejo",
-          "Muestra suficiente"
-        ]
-      },
-      "projectedScore": {
-        "home": 0,
-        "away": 1,
-        "p": 0.07421760652962495
-      },
-      "insights": {
-        "why": [
-          "Fluminense gana en 37% de los escenarios; el empate, en 30%.",
-          "Fluminense anota 27 % más que la media.",
-          "São Paulo anota 18 % menos que la media."
-        ],
-        "restDays": {
-          "home": 15,
-          "away": 14
-        }
-      },
-      "picksAt": "2026-11-19T16:05:39.021Z",
-      "matchContext": {
-        "referee": "Lucas Casagrande",
-        "refereeStats": {
-          "country": "Brazil",
-          "matches": 52,
-          "avgYellow": 4.35,
-          "avgRed": 0.21,
-          "avgFouls": 28.5,
-          "avgGoals": 2.37
-        },
-        "weather": {
-          "description": "cloudy",
-          "temperatureC": 15,
-          "windSpeedKmh": 50
-        },
-        "travelDistanceKm": 365,
-        "halfTimeScore": {
-          "home": 0,
-          "away": 1
-        },
-        "stageName": "Regular season",
-        "venueCity": "Sao Paulo",
-        "venueCountry": "Brazil",
-        "venueCapacity": 66795
-      }
-    },
-    "brasileirao-2026-11-21-palmeiras-flamengo-vx7rjd": {
-      "game": "brasileirao-2026-11-21-palmeiras-flamengo-vx7rjd",
-      "model": {
-        "id": "pitchlab-statistical-brasileirao",
-        "version": "2.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 1.6617618828216236,
-        "away": 1.2664872017966977,
-        "total": 2.9282490846183213,
-        "margin": 0.3952746810249259
-      },
-      "x12": [
-        0.4464981275733116,
-        0.2816627202387908,
-        0.27183915218789745
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Palmeiras gana",
-          "p": 0.4464981275733116,
-          "fairOdds": 2.2396510494566577
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.2816627202387908,
-          "fairOdds": 3.550345601832611
-        },
-        {
-          "market": "h2h",
-          "selection": "Flamengo gana",
-          "p": 0.27183915218789745,
-          "fairOdds": 3.67864596380433
-        },
-        {
-          "market": "double_chance",
-          "selection": "Palmeiras o empate",
-          "p": 0.7281608478121024,
-          "fairOdds": 1.3733229450672746
-        },
-        {
-          "market": "double_chance",
-          "selection": "Flamengo o empate",
-          "p": 0.5535018724266882,
-          "fairOdds": 1.8066786217285125
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.7183372797612091,
-          "fairOdds": 1.3921037208766636
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.8101389900533977,
-          "fairOdds": 1.2343560947907077
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.5605434026033969,
-          "fairOdds": 1.783983176602532
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.43945659739660314,
-          "fairOdds": 2.275537575096443
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.33669651329666683,
-          "fairOdds": 2.9700337262444103
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.6633034867033332,
-          "fairOdds": 1.5076055230315057
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.6021300310517743,
-          "fairOdds": 1.6607708442198836
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.3978699689482257,
-          "fairOdds": 2.5133839647247385
-        },
-        {
-          "market": "team_totals",
-          "selection": "Palmeiras más de 1.5",
-          "line": 1.5,
-          "p": 0.49478547974595766,
-          "fairOdds": 2.0210779033237585
-        },
-        {
-          "market": "team_totals",
-          "selection": "Palmeiras menos de 1.5",
-          "line": 1.5,
-          "p": 0.5052145202540423,
-          "fairOdds": 1.9793572035442677
-        },
-        {
-          "market": "team_totals",
-          "selection": "Flamengo más de 1.5",
-          "line": 1.5,
-          "p": 0.36125882337886017,
-          "fairOdds": 2.7680984803277116
-        },
-        {
-          "market": "team_totals",
-          "selection": "Flamengo menos de 1.5",
-          "line": 1.5,
-          "p": 0.6387411766211398,
-          "fairOdds": 1.5655793560857838
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–1",
-          "p": 0.13284030716654951,
-          "fairOdds": 7.527835649658974
-        },
-        {
-          "market": "correct_score",
-          "selection": "2–1",
-          "p": 0.09353769447105431,
-          "fairOdds": 10.690877144822666
-        },
-        {
-          "market": "correct_score",
-          "selection": "2–0",
-          "p": 0.07385601239266956,
-          "fairOdds": 13.53985907989873
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Palmeiras gana",
-              "p": 0.4464981275733116,
-              "fairOdds": 2.2396510494566577
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.2816627202387908,
-              "fairOdds": 3.550345601832611
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Flamengo gana",
-              "p": 0.27183915218789745,
-              "fairOdds": 3.67864596380433
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Palmeiras o empate",
-              "p": 0.7281608478121024,
-              "fairOdds": 1.3733229450672746
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Flamengo o empate",
-              "p": 0.5535018724266882,
-              "fairOdds": 1.8066786217285125
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.7183372797612091,
-              "fairOdds": 1.3921037208766636
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.8101389900533977,
-              "fairOdds": 1.2343560947907077
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.5605434026033969,
-              "fairOdds": 1.783983176602532
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.43945659739660314,
-              "fairOdds": 2.275537575096443
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.33669651329666683,
-              "fairOdds": 2.9700337262444103
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.6633034867033332,
-              "fairOdds": 1.5076055230315057
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.6021300310517743,
-              "fairOdds": 1.6607708442198836
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.3978699689482257,
-              "fairOdds": 2.5133839647247385
-            }
-          ]
-        },
-        {
-          "group": "Goles por equipo (1.5)",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "Palmeiras más de 1.5",
-              "line": 1.5,
-              "p": 0.49478547974595766,
-              "fairOdds": 2.0210779033237585
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "Palmeiras menos de 1.5",
-              "line": 1.5,
-              "p": 0.5052145202540423,
-              "fairOdds": 1.9793572035442677
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "Flamengo más de 1.5",
-              "line": 1.5,
-              "p": 0.36125882337886017,
-              "fairOdds": 2.7680984803277116
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "Flamengo menos de 1.5",
-              "line": 1.5,
-              "p": 0.6387411766211398,
-              "fairOdds": 1.5655793560857838
-            }
-          ]
-        },
-        {
-          "group": "Marcador exacto (más probables)",
-          "rows": [
-            {
-              "market": "correct_score",
-              "selection": "1-1",
-              "label": "1–1",
-              "p": 0.13284030716654951,
-              "fairOdds": 7.527835649658974
-            },
-            {
-              "market": "correct_score",
-              "selection": "2-1",
-              "label": "2–1",
-              "p": 0.09353769447105431,
-              "fairOdds": 10.690877144822666
-            },
-            {
-              "market": "correct_score",
-              "selection": "2-0",
-              "label": "2–0",
-              "p": 0.07385601239266956,
-              "fairOdds": 13.53985907989873
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 1,
-        "away": 1,
-        "p": 0.13284030716654951
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "1.22 goles/partido",
-          "detail": "44 % más que la media · 17 partidos"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "0.84 concedidos/partido",
-          "detail": "30 % menos que la media · 18 partidos"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "1.27 goles/partido",
-          "detail": "64 % más que la media · ajustado por rival"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "0.77 concedidos/partido",
-          "detail": "36 % menos que la media · ajustado por rival"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "×1.37",
-          "detail": "estimada de 170 partidos"
-        },
-        {
-          "key": "uncertainty",
-          "label": "Intervalo 90%",
-          "value": "goles 2.1–4.1",
-          "detail": "local 21%–66% · 170 partidos"
-        },
-        {
-          "key": "home_position",
-          "label": "Posición local",
-          "value": "3.º · 32 pts",
-          "detail": "de 20 equipos"
-        },
-        {
-          "key": "away_position",
-          "label": "Posición visitante",
-          "value": "1.º · 45 pts",
-          "detail": "de 20 equipos"
-        },
-        {
-          "key": "home_form",
-          "label": "Forma local",
-          "value": "G-G-E-G-P · 10 pts",
-          "detail": "11 goles a favor · 3 en contra"
-        },
-        {
-          "key": "away_form",
-          "label": "Forma visitante",
-          "value": "G-G-G-G-G · 15 pts",
-          "detail": "15 goles a favor · 5 en contra"
-        }
-      ],
-      "steps": [
-        "Sincronizando Brasileirão Serie A · corte 19 nov 2026, 10:05",
-        "Fuerza ajustada por rival · PAL 1.44 / 0.64 · FLA 1.64 / 0.70",
-        "Ponderando 150.7 partidos por antigüedad y calidad del rival",
-        "Proyección de goles 1.66 – 1.27 · total 2.93",
-        "Simulando 121 marcadores con incertidumbre del ajuste",
-        "20 mercados listos · marcador proyectado 2–1"
-      ],
-      "inputsAsOf": "2026-11-19T16:05:39.021Z",
-      "publishedAt": "2026-11-19T16:05:39.021Z",
-      "source": "pitchlab-football-v2",
-      "picks": [
-        {
-          "profile": "conservadora",
-          "market": "totals",
-          "selection": "over_1.5",
-          "label": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.8101389900533977,
-          "fairOdds": 1.2343560947907077
-        },
-        {
-          "profile": "intermedia",
-          "market": "totals",
-          "selection": "under_3.5",
-          "label": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.6633034867033332,
-          "fairOdds": 1.5076055230315057
-        },
-        {
-          "profile": "arriesgada",
-          "market": "team_totals",
-          "selection": "home_under",
-          "label": "Palmeiras menos de 1.5",
-          "line": 1.5,
-          "p": 0.5052145202540423,
-          "fairOdds": 1.9793572035442677
-        }
-      ],
-      "confidence": {
-        "score": 41,
-        "level": "baja",
-        "reasons": [
-          "Muestra suficiente",
-          "Rango de incertidumbre amplio"
-        ]
-      },
-      "projectedScore": {
-        "home": 2,
-        "away": 1,
-        "p": 0.09353769447105431
-      },
-      "insights": {
-        "why": [
-          "Se esperan 2.9 goles: 1.7 de Palmeiras y 1.3 de Flamengo.",
-          "Flamengo anota 64 % más que la media.",
-          "Palmeiras concede 36 % menos que la media."
-        ],
-        "restDays": {
-          "home": 3,
-          "away": 3
-        }
-      },
-      "picksAt": "2026-11-19T16:05:39.021Z",
-      "matchContext": {
-        "referee": "Rodrigo Jose Pereira de Lima",
-        "refereeStats": {
-          "country": "Brazil",
-          "matches": 75,
-          "avgYellow": 4.75,
-          "avgRed": 0.23,
-          "avgFouls": 27.7,
-          "avgGoals": 2.41
-        },
-        "weather": {
-          "description": "cloudy",
-          "temperatureC": 27,
-          "windSpeedKmh": 42
-        },
-        "travelDistanceKm": 360,
-        "halfTimeScore": {
-          "home": 1,
-          "away": 0
-        },
-        "stageName": "Regular season",
-        "venueCity": "Sao Paulo",
-        "venueCountry": "Brazil",
-        "venueCapacity": 43713
-      }
-    },
-    "brasileirao-2026-11-21-bahia-coritiba-xhl3km": {
-      "game": "brasileirao-2026-11-21-bahia-coritiba-xhl3km",
-      "model": {
-        "id": "pitchlab-statistical-brasileirao",
-        "version": "2.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 2.2059743241607874,
-        "away": 0.8583835328665315,
-        "total": 3.0643578570273187,
-        "margin": 1.347590791294256
-      },
-      "x12": [
-        0.6646269704423748,
-        0.21868848388481185,
-        0.11668454567281299
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Bahia gana",
-          "p": 0.6646269704423748,
-          "fairOdds": 1.504603400813544
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.21868848388481185,
-          "fairOdds": 4.5727144943156794
-        },
-        {
-          "market": "h2h",
-          "selection": "Coritiba gana",
-          "p": 0.11668454567281299,
-          "fairOdds": 8.570115213063694
-        },
-        {
-          "market": "double_chance",
-          "selection": "Bahia o empate",
-          "p": 0.8833154543271867,
-          "fairOdds": 1.1320983858045264
-        },
-        {
-          "market": "double_chance",
-          "selection": "Coritiba o empate",
-          "p": 0.3353730295576248,
-          "fairOdds": 2.981754380544715
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.7813115161151878,
-          "fairOdds": 1.279899219932362
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.8261686131165347,
-          "fairOdds": 1.2104066701683638
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.5910647615690522,
-          "fairOdds": 1.6918619836942745
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.4089352384309478,
-          "fairOdds": 2.4453749787788426
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.3671708453642797,
-          "fairOdds": 2.723527787201825
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.6328291546357203,
-          "fairOdds": 1.5802053250464365
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.5286048722295941,
-          "fairOdds": 1.8917721960868727
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.47139512777040593,
-          "fairOdds": 2.1213626129947025
-        },
-        {
-          "market": "team_totals",
-          "selection": "Bahia más de 1.5",
-          "line": 1.5,
-          "p": 0.6468767029562045,
-          "fairOdds": 1.545889650114209
-        },
-        {
-          "market": "team_totals",
-          "selection": "Bahia menos de 1.5",
-          "line": 1.5,
-          "p": 0.3531232970437955,
-          "fairOdds": 2.831872063870022
-        },
-        {
-          "market": "team_totals",
-          "selection": "Coritiba más de 1.5",
-          "line": 1.5,
-          "p": 0.21233033921542066,
-          "fairOdds": 4.709642548940901
-        },
-        {
-          "market": "team_totals",
-          "selection": "Coritiba menos de 1.5",
-          "line": 1.5,
-          "p": 0.7876696607845793,
-          "fairOdds": 1.2695677512879235
-        },
-        {
-          "market": "correct_score",
-          "selection": "2–0",
-          "p": 0.11359154616224552,
-          "fairOdds": 8.803472034544509
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–1",
-          "p": 0.10431312071415341,
-          "fairOdds": 9.586521744855803
-        },
-        {
-          "market": "correct_score",
-          "selection": "2–1",
-          "p": 0.09750511269852002,
-          "fairOdds": 10.255872459651835
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Bahia gana",
-              "p": 0.6646269704423748,
-              "fairOdds": 1.504603400813544
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.21868848388481185,
-              "fairOdds": 4.5727144943156794
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Coritiba gana",
-              "p": 0.11668454567281299,
-              "fairOdds": 8.570115213063694
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Bahia o empate",
-              "p": 0.8833154543271867,
-              "fairOdds": 1.1320983858045264
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Coritiba o empate",
-              "p": 0.3353730295576248,
-              "fairOdds": 2.981754380544715
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.7813115161151878,
-              "fairOdds": 1.279899219932362
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.8261686131165347,
-              "fairOdds": 1.2104066701683638
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.5910647615690522,
-              "fairOdds": 1.6918619836942745
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.4089352384309478,
-              "fairOdds": 2.4453749787788426
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.3671708453642797,
-              "fairOdds": 2.723527787201825
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.6328291546357203,
-              "fairOdds": 1.5802053250464365
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.5286048722295941,
-              "fairOdds": 1.8917721960868727
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.47139512777040593,
-              "fairOdds": 2.1213626129947025
-            }
-          ]
-        },
-        {
-          "group": "Goles por equipo (1.5)",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "Bahia más de 1.5",
-              "line": 1.5,
-              "p": 0.6468767029562045,
-              "fairOdds": 1.545889650114209
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "Bahia menos de 1.5",
-              "line": 1.5,
-              "p": 0.3531232970437955,
-              "fairOdds": 2.831872063870022
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "Coritiba más de 1.5",
-              "line": 1.5,
-              "p": 0.21233033921542066,
-              "fairOdds": 4.709642548940901
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "Coritiba menos de 1.5",
-              "line": 1.5,
-              "p": 0.7876696607845793,
-              "fairOdds": 1.2695677512879235
-            }
-          ]
-        },
-        {
-          "group": "Marcador exacto (más probables)",
-          "rows": [
-            {
-              "market": "correct_score",
-              "selection": "2-0",
-              "label": "2–0",
-              "p": 0.11359154616224552,
-              "fairOdds": 8.803472034544509
-            },
-            {
-              "market": "correct_score",
-              "selection": "1-1",
-              "label": "1–1",
-              "p": 0.10431312071415341,
-              "fairOdds": 9.586521744855803
-            },
-            {
-              "market": "correct_score",
-              "selection": "2-1",
-              "label": "2–1",
-              "p": 0.09750511269852002,
-              "fairOdds": 10.255872459651835
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 2,
-        "away": 0,
-        "p": 0.11359154616224552
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "1.61 goles/partido",
-          "detail": "7 % más que la media · 18 partidos"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.50 concedidos/partido",
-          "detail": "25 % más que la media · 17 partidos"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "0.86 goles/partido",
-          "detail": "25 % menos que la media · ajustado por rival"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "1.15 concedidos/partido",
-          "detail": "5 % menos que la media · ajustado por rival"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "×1.37",
-          "detail": "estimada de 170 partidos"
-        },
-        {
-          "key": "uncertainty",
-          "label": "Intervalo 90%",
-          "value": "goles 2.2–4.4",
-          "detail": "local 46%–85% · 170 partidos"
-        },
-        {
-          "key": "home_position",
-          "label": "Posición local",
-          "value": "5.º · 28 pts",
-          "detail": "de 20 equipos"
-        },
-        {
-          "key": "away_position",
-          "label": "Posición visitante",
-          "value": "17.º · 16 pts",
-          "detail": "de 20 equipos"
-        },
-        {
-          "key": "home_form",
-          "label": "Forma local",
-          "value": "P-E-G-P-E · 5 pts",
-          "detail": "6 goles a favor · 9 en contra"
-        },
-        {
-          "key": "away_form",
-          "label": "Forma visitante",
-          "value": "P-P-G-P-P · 3 pts",
-          "detail": "2 goles a favor · 4 en contra"
-        }
-      ],
-      "steps": [
-        "Sincronizando Brasileirão Serie A · corte 19 nov 2026, 10:05",
-        "Fuerza ajustada por rival · BAH 1.07 / 0.95 · COR 0.75 / 1.25",
-        "Ponderando 150.7 partidos por antigüedad y calidad del rival",
-        "Proyección de goles 2.21 – 0.86 · total 3.06",
-        "Simulando 121 marcadores con incertidumbre del ajuste",
-        "20 mercados listos · marcador proyectado 2–1"
-      ],
-      "inputsAsOf": "2026-11-19T16:05:39.021Z",
-      "publishedAt": "2026-11-19T16:05:39.021Z",
-      "source": "pitchlab-football-v2",
-      "picks": [
-        {
-          "profile": "conservadora",
-          "market": "double_chance",
-          "selection": "1x",
-          "label": "Bahia o empate",
-          "p": 0.8833154543271867,
-          "fairOdds": 1.1320983858045264
-        },
-        {
-          "profile": "intermedia",
-          "market": "h2h",
-          "selection": "home",
-          "label": "Bahia gana",
-          "p": 0.6646269704423748,
-          "fairOdds": 1.504603400813544
-        },
-        {
-          "profile": "arriesgada",
-          "market": "btts",
-          "selection": "no",
-          "label": "Ambos anotan: No",
-          "p": 0.47139512777040593,
-          "fairOdds": 2.1213626129947025
-        }
-      ],
-      "confidence": {
-        "score": 75,
-        "level": "alta",
-        "reasons": [
-          "Favorito claro",
-          "Muestra suficiente"
-        ]
-      },
-      "projectedScore": {
-        "home": 2,
-        "away": 1,
-        "p": 0.09750511269852002
-      },
-      "insights": {
-        "why": [
-          "Bahia gana en 66% de los escenarios; el empate, en 22%.",
-          "Coritiba anota 25 % menos que la media.",
-          "Coritiba concede 25 % más que la media."
-        ],
-        "restDays": {
-          "home": 2,
-          "away": 3
-        }
-      },
-      "picksAt": "2026-11-19T16:05:39.021Z",
-      "matchContext": {
-        "referee": "Savio Pereira Sampaio",
-        "refereeStats": {
-          "country": "Brazil",
-          "matches": 60,
-          "avgYellow": 4.33,
-          "avgRed": 0.2,
-          "avgFouls": 26.4,
-          "avgGoals": 2.72
-        },
-        "weather": {
-          "description": "clear",
-          "temperatureC": 27,
-          "windSpeedKmh": 129
-        },
-        "travelDistanceKm": 1796,
-        "halfTimeScore": {
-          "home": 0,
-          "away": 0
-        },
-        "stageName": "Regular season",
-        "venueCity": "Salvador",
-        "venueCountry": "Brazil",
-        "venueCapacity": 48902
-      }
-    },
-    "brasileirao-2026-11-22-chapecoense-cruzeiro-gx9qf5": {
-      "game": "brasileirao-2026-11-22-chapecoense-cruzeiro-gx9qf5",
-      "model": {
-        "id": "pitchlab-statistical-brasileirao",
-        "version": "2.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 1.2268457961183958,
-        "away": 2.886027530471494,
-        "total": 4.11287332658989,
-        "margin": -1.6591817343530983
-      },
-      "x12": [
-        0.12390650888442364,
-        0.17179317670597813,
-        0.7043003144095988
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Chapecoense gana",
-          "p": 0.12390650888442364,
-          "fairOdds": 8.070601044314554
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.17179317670597813,
-          "fairOdds": 5.820952957354573
-        },
-        {
-          "market": "h2h",
-          "selection": "Cruzeiro gana",
-          "p": 0.7043003144095988,
-          "fairOdds": 1.4198488621125782
-        },
-        {
-          "market": "double_chance",
-          "selection": "Chapecoense o empate",
-          "p": 0.2956996855904018,
-          "fairOdds": 3.381809480126344
-        },
-        {
-          "market": "double_chance",
-          "selection": "Cruzeiro o empate",
-          "p": 0.876093491115577,
-          "fairOdds": 1.1414306922046027
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.8282068232940225,
-          "fairOdds": 1.2074278693125293
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.9267614649747795,
-          "fairOdds": 1.0790263058976168
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.7779263090458706,
-          "fairOdds": 1.285468801314232
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.22207369095412943,
-          "fairOdds": 4.503009769881096
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.5881777732748636,
-          "fairOdds": 1.7001662514926181
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.41182222672513635,
-          "fairOdds": 2.4282322203736535
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.677768260705774,
-          "fairOdds": 1.4754305534441514
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.322231739294226,
-          "fairOdds": 3.1033566159257573
-        },
-        {
-          "market": "team_totals",
-          "selection": "Chapecoense más de 1.5",
-          "line": 1.5,
-          "p": 0.347053168972848,
-          "fairOdds": 2.8814028782956767
-        },
-        {
-          "market": "team_totals",
-          "selection": "Chapecoense menos de 1.5",
-          "line": 1.5,
-          "p": 0.652946831027152,
-          "fairOdds": 1.531518268381666
-        },
-        {
-          "market": "team_totals",
-          "selection": "Cruzeiro más de 1.5",
-          "line": 1.5,
-          "p": 0.7831238070031864,
-          "fairOdds": 1.2769373004081475
-        },
-        {
-          "market": "team_totals",
-          "selection": "Cruzeiro menos de 1.5",
-          "line": 1.5,
-          "p": 0.2168761929968136,
-          "fairOdds": 4.6109256446358415
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–2",
-          "p": 0.08360930338560679,
-          "fairOdds": 11.960391481651172
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–3",
-          "p": 0.08043291712480156,
-          "fairOdds": 12.432720778339757
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–1",
-          "p": 0.06837008791728189,
-          "fairOdds": 14.62627927595849
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Chapecoense gana",
-              "p": 0.12390650888442364,
-              "fairOdds": 8.070601044314554
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.17179317670597813,
-              "fairOdds": 5.820952957354573
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Cruzeiro gana",
-              "p": 0.7043003144095988,
-              "fairOdds": 1.4198488621125782
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Chapecoense o empate",
-              "p": 0.2956996855904018,
-              "fairOdds": 3.381809480126344
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Cruzeiro o empate",
-              "p": 0.876093491115577,
-              "fairOdds": 1.1414306922046027
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.8282068232940225,
-              "fairOdds": 1.2074278693125293
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.9267614649747795,
-              "fairOdds": 1.0790263058976168
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.7779263090458706,
-              "fairOdds": 1.285468801314232
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.22207369095412943,
-              "fairOdds": 4.503009769881096
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.5881777732748636,
-              "fairOdds": 1.7001662514926181
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.41182222672513635,
-              "fairOdds": 2.4282322203736535
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.677768260705774,
-              "fairOdds": 1.4754305534441514
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.322231739294226,
-              "fairOdds": 3.1033566159257573
-            }
-          ]
-        },
-        {
-          "group": "Goles por equipo (1.5)",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "Chapecoense más de 1.5",
-              "line": 1.5,
-              "p": 0.347053168972848,
-              "fairOdds": 2.8814028782956767
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "Chapecoense menos de 1.5",
-              "line": 1.5,
-              "p": 0.652946831027152,
-              "fairOdds": 1.531518268381666
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "Cruzeiro más de 1.5",
-              "line": 1.5,
-              "p": 0.7831238070031864,
-              "fairOdds": 1.2769373004081475
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "Cruzeiro menos de 1.5",
-              "line": 1.5,
-              "p": 0.2168761929968136,
-              "fairOdds": 4.6109256446358415
-            }
-          ]
-        },
-        {
-          "group": "Marcador exacto (más probables)",
-          "rows": [
-            {
-              "market": "correct_score",
-              "selection": "1-2",
-              "label": "1–2",
-              "p": 0.08360930338560679,
-              "fairOdds": 11.960391481651172
-            },
-            {
-              "market": "correct_score",
-              "selection": "1-3",
-              "label": "1–3",
-              "p": 0.08043291712480156,
-              "fairOdds": 12.432720778339757
-            },
-            {
-              "market": "correct_score",
-              "selection": "1-1",
-              "label": "1–1",
-              "p": 0.06837008791728189,
-              "fairOdds": 14.62627927595849
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 1,
-        "away": 2,
-        "p": 0.08360930338560679
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "0.90 goles/partido",
-          "detail": "24 % menos que la media · 18 partidos"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.19 concedidos/partido",
-          "detail": "en la media de la liga · 17 partidos"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "2.89 goles/partido",
-          "detail": "49 % más que la media · ajustado por rival"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "1.94 concedidos/partido",
-          "detail": "60 % más que la media · ajustado por rival"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "×1.37",
-          "detail": "estimada de 170 partidos"
-        },
-        {
-          "key": "uncertainty",
-          "label": "Intervalo 90%",
-          "value": "goles 3.1–5.8",
-          "detail": "local 4%–30% · 170 partidos"
-        },
-        {
-          "key": "home_position",
-          "label": "Posición local",
-          "value": "20.º · 12 pts",
-          "detail": "de 20 equipos"
-        },
-        {
-          "key": "away_position",
-          "label": "Posición visitante",
-          "value": "2.º · 39 pts",
-          "detail": "de 20 equipos"
-        },
-        {
-          "key": "home_form",
-          "label": "Forma local",
-          "value": "G-P-P-P-P · 3 pts",
-          "detail": "3 goles a favor · 10 en contra"
-        },
-        {
-          "key": "away_form",
-          "label": "Forma visitante",
-          "value": "G-G-G-G-G · 15 pts",
-          "detail": "11 goles a favor · 5 en contra"
-        }
-      ],
-      "steps": [
-        "Sincronizando Brasileirão Serie A · corte 19 nov 2026, 10:05",
-        "Fuerza ajustada por rival · CHA 0.76 / 1.60 · CRU 1.49 / 0.98",
-        "Ponderando 150.7 partidos por antigüedad y calidad del rival",
-        "Proyección de goles 1.23 – 2.89 · total 4.11",
-        "Simulando 121 marcadores con incertidumbre del ajuste",
-        "20 mercados listos · marcador proyectado 1–2"
-      ],
-      "inputsAsOf": "2026-11-19T16:05:39.021Z",
-      "publishedAt": "2026-11-19T16:05:39.021Z",
-      "source": "pitchlab-football-v2",
-      "picks": [
-        {
-          "profile": "conservadora",
-          "market": "totals",
-          "selection": "over_1.5",
-          "label": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.9267614649747795,
-          "fairOdds": 1.0790263058976168
-        },
-        {
-          "profile": "intermedia",
-          "market": "btts",
-          "selection": "yes",
-          "label": "Ambos anotan: Sí",
-          "p": 0.677768260705774,
-          "fairOdds": 1.4754305534441514
-        },
-        {
-          "profile": "arriesgada",
-          "market": "totals",
-          "selection": "under_3.5",
-          "label": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.41182222672513635,
-          "fairOdds": 2.4282322203736535
-        }
-      ],
-      "confidence": {
-        "score": 88,
-        "level": "alta",
-        "reasons": [
-          "Favorito claro",
-          "Muestra suficiente"
-        ]
-      },
-      "projectedScore": {
-        "home": 1,
-        "away": 2,
-        "p": 0.08360930338560679
-      },
-      "insights": {
-        "why": [
-          "Se esperan 4.1 goles: 1.2 de Chapecoense y 2.9 de Cruzeiro.",
-          "Chapecoense concede 60 % más que la media.",
-          "Cruzeiro anota 49 % más que la media."
-        ],
-        "restDays": {
-          "home": 4,
-          "away": 4
-        }
-      },
-      "picksAt": "2026-11-19T16:05:39.021Z",
-      "matchContext": {
-        "referee": "Raphael Claus",
-        "refereeStats": {
-          "country": "Brazil",
-          "matches": 90,
-          "avgYellow": 3.91,
-          "avgRed": 0.21,
-          "avgFouls": 22.5,
-          "avgGoals": 2.22
-        },
-        "weather": {
-          "description": "clear",
-          "temperatureC": 15,
-          "windSpeedKmh": 27
-        },
-        "travelDistanceKm": 1207,
-        "halfTimeScore": {
-          "home": 0,
-          "away": 0
-        },
-        "stageName": "Regular season",
-        "venueCity": "Chapecó",
-        "venueCountry": "Brazil",
-        "venueCapacity": 21000
-      }
-    },
-    "brasileirao-2026-11-22-athletico-remo-bdcdjv": {
-      "game": "brasileirao-2026-11-22-athletico-remo-bdcdjv",
-      "model": {
-        "id": "pitchlab-statistical-brasileirao",
-        "version": "2.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 2.5853278772920065,
-        "away": 1.244385025786529,
-        "total": 3.8297129030785353,
-        "margin": 1.3409428515054775
-      },
-      "x12": [
-        0.6500165924325123,
-        0.1976293328510229,
-        0.152354074716465
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Athletico gana",
-          "p": 0.6500165924325123,
-          "fairOdds": 1.538422267434388
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.1976293328510229,
-          "fairOdds": 5.059977613514593
-        },
-        {
-          "market": "h2h",
-          "selection": "Remo gana",
-          "p": 0.152354074716465,
-          "fairOdds": 6.56365772862345
-        },
-        {
-          "market": "double_chance",
-          "selection": "Athletico o empate",
-          "p": 0.8476459252835352,
-          "fairOdds": 1.1797378718779339
-        },
-        {
-          "market": "double_chance",
-          "selection": "Remo o empate",
-          "p": 0.3499834075674879,
-          "fairOdds": 2.8572783119930287
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.8023706671489773,
-          "fairOdds": 1.246306776833267
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.9076863924547991,
-          "fairOdds": 1.1017020948122211
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.7358469164895499,
-          "fairOdds": 1.3589783113730034
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.2641530835104501,
-          "fairOdds": 3.7856836146318895
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.5325362710269282,
-          "fairOdds": 1.8778063662623912
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.46746372897307176,
-          "fairOdds": 2.139203403431553
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.6707983727123269,
-          "fairOdds": 1.4907609211342732
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.3292016272876731,
-          "fairOdds": 3.0376520560943314
-        },
-        {
-          "market": "team_totals",
-          "selection": "Athletico más de 1.5",
-          "line": 1.5,
-          "p": 0.7297466383765113,
-          "fairOdds": 1.3703386181054964
-        },
-        {
-          "market": "team_totals",
-          "selection": "Athletico menos de 1.5",
-          "line": 1.5,
-          "p": 0.2702533616234887,
-          "fairOdds": 3.700231493857157
-        },
-        {
-          "market": "team_totals",
-          "selection": "Remo más de 1.5",
-          "line": 1.5,
-          "p": 0.353352130367538,
-          "fairOdds": 2.8300381236129906
-        },
-        {
-          "market": "team_totals",
-          "selection": "Remo menos de 1.5",
-          "line": 1.5,
-          "p": 0.646647869632462,
-          "fairOdds": 1.5464367037478592
-        },
-        {
-          "market": "correct_score",
-          "selection": "2–1",
-          "p": 0.09031684424721437,
-          "fairOdds": 11.07213176384695
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–1",
-          "p": 0.08244515300963948,
-          "fairOdds": 12.129275809374509
-        },
-        {
-          "market": "correct_score",
-          "selection": "3–1",
-          "p": 0.07783288507378783,
-          "fairOdds": 12.848039733487601
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Athletico gana",
-              "p": 0.6500165924325123,
-              "fairOdds": 1.538422267434388
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.1976293328510229,
-              "fairOdds": 5.059977613514593
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Remo gana",
-              "p": 0.152354074716465,
-              "fairOdds": 6.56365772862345
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Athletico o empate",
-              "p": 0.8476459252835352,
-              "fairOdds": 1.1797378718779339
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Remo o empate",
-              "p": 0.3499834075674879,
-              "fairOdds": 2.8572783119930287
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.8023706671489773,
-              "fairOdds": 1.246306776833267
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.9076863924547991,
-              "fairOdds": 1.1017020948122211
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.7358469164895499,
-              "fairOdds": 1.3589783113730034
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.2641530835104501,
-              "fairOdds": 3.7856836146318895
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.5325362710269282,
-              "fairOdds": 1.8778063662623912
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.46746372897307176,
-              "fairOdds": 2.139203403431553
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.6707983727123269,
-              "fairOdds": 1.4907609211342732
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.3292016272876731,
-              "fairOdds": 3.0376520560943314
-            }
-          ]
-        },
-        {
-          "group": "Goles por equipo (1.5)",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "Athletico más de 1.5",
-              "line": 1.5,
-              "p": 0.7297466383765113,
-              "fairOdds": 1.3703386181054964
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "Athletico menos de 1.5",
-              "line": 1.5,
-              "p": 0.2702533616234887,
-              "fairOdds": 3.700231493857157
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "Remo más de 1.5",
-              "line": 1.5,
-              "p": 0.353352130367538,
-              "fairOdds": 2.8300381236129906
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "Remo menos de 1.5",
-              "line": 1.5,
-              "p": 0.646647869632462,
-              "fairOdds": 1.5464367037478592
-            }
-          ]
-        },
-        {
-          "group": "Marcador exacto (más probables)",
-          "rows": [
-            {
-              "market": "correct_score",
-              "selection": "2-1",
-              "label": "2–1",
-              "p": 0.09031684424721437,
-              "fairOdds": 11.07213176384695
-            },
-            {
-              "market": "correct_score",
-              "selection": "1-1",
-              "label": "1–1",
-              "p": 0.08244515300963948,
-              "fairOdds": 12.129275809374509
-            },
-            {
-              "market": "correct_score",
-              "selection": "3-1",
-              "label": "3–1",
-              "p": 0.07783288507378783,
-              "fairOdds": 12.848039733487601
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 2,
-        "away": 1,
-        "p": 0.09031684424721437
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "1.89 goles/partido",
-          "detail": "29 % más que la media · 17 partidos"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.46 concedidos/partido",
-          "detail": "21 % más que la media · 17 partidos"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "1.24 goles/partido",
-          "detail": "14 % menos que la media · ajustado por rival"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "1.45 concedidos/partido",
-          "detail": "20 % más que la media · ajustado por rival"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "×1.37",
-          "detail": "estimada de 170 partidos"
-        },
-        {
-          "key": "uncertainty",
-          "label": "Intervalo 90%",
-          "value": "goles 2.7–5.2",
-          "detail": "local 41%–84% · 170 partidos"
-        },
-        {
-          "key": "home_position",
-          "label": "Posición local",
-          "value": "10.º · 24 pts",
-          "detail": "de 20 equipos"
-        },
-        {
-          "key": "away_position",
-          "label": "Posición visitante",
-          "value": "19.º · 14 pts",
-          "detail": "de 20 equipos"
-        },
-        {
-          "key": "home_form",
-          "label": "Forma local",
-          "value": "P-E-P-P-P · 1 pts",
-          "detail": "3 goles a favor · 10 en contra"
-        },
-        {
-          "key": "away_form",
-          "label": "Forma visitante",
-          "value": "E-P-G-P-G · 7 pts",
-          "detail": "6 goles a favor · 9 en contra"
-        }
-      ],
-      "steps": [
-        "Sincronizando Brasileirão Serie A · corte 19 nov 2026, 10:05",
-        "Fuerza ajustada por rival · ATH 1.29 / 1.20 · REM 0.86 / 1.21",
-        "Ponderando 150.7 partidos por antigüedad y calidad del rival",
-        "Proyección de goles 2.59 – 1.24 · total 3.83",
-        "Simulando 121 marcadores con incertidumbre del ajuste",
-        "20 mercados listos · marcador proyectado 2–1"
-      ],
-      "inputsAsOf": "2026-11-19T16:05:39.021Z",
-      "publishedAt": "2026-11-19T16:05:39.021Z",
-      "source": "pitchlab-football-v2",
-      "picks": [
-        {
-          "profile": "conservadora",
-          "market": "totals",
-          "selection": "over_1.5",
-          "label": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.9076863924547991,
-          "fairOdds": 1.1017020948122211
-        },
-        {
-          "profile": "intermedia",
-          "market": "btts",
-          "selection": "yes",
-          "label": "Ambos anotan: Sí",
-          "p": 0.6707983727123269,
-          "fairOdds": 1.4907609211342732
-        },
-        {
-          "profile": "arriesgada",
-          "market": "totals",
-          "selection": "under_3.5",
-          "label": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.46746372897307176,
-          "fairOdds": 2.139203403431553
-        }
-      ],
-      "confidence": {
-        "score": 72,
-        "level": "alta",
-        "reasons": [
-          "Favorito claro",
-          "Muestra suficiente",
-          "Rango de incertidumbre amplio"
-        ]
-      },
-      "projectedScore": {
-        "home": 2,
-        "away": 1,
-        "p": 0.09031684424721437
-      },
-      "insights": {
-        "why": [
-          "Se esperan 3.8 goles: 2.6 de Athletico y 1.2 de Remo.",
-          "Athletico anota 29 % más que la media.",
-          "Remo concede 21 % más que la media."
-        ],
-        "restDays": {
-          "home": 4,
-          "away": 4
-        }
-      },
-      "picksAt": "2026-11-19T16:05:39.021Z",
-      "matchContext": {
-        "referee": "Wilton Pereira Sampaio",
-        "refereeStats": {
-          "country": "Brazil",
-          "matches": 88,
-          "avgYellow": 4.93,
-          "avgRed": 0.2,
-          "avgFouls": 26.7,
-          "avgGoals": 2.45
-        },
-        "halfTimeScore": {
-          "home": 2,
-          "away": 0
-        },
-        "stageName": "Regular season",
-        "venueCity": "Curitiba",
-        "venueCountry": "Brazil",
-        "venueCapacity": 43000
-      }
-    },
     "brasileirao-2026-11-22-fluminense-mirassol-pgk9k7": {
       "game": "brasileirao-2026-11-22-fluminense-mirassol-pgk9k7",
       "model": {
@@ -4635,11 +1540,11 @@
         "referee": "Fernando Antonio Mendes de Salles Nascimento Filho",
         "refereeStats": {
           "country": "Brazil",
-          "matches": 43,
-          "avgYellow": 5,
-          "avgRed": 0.37,
+          "matches": 44,
+          "avgYellow": 4.98,
+          "avgRed": 0.36,
           "avgFouls": 29.2,
-          "avgGoals": 2.23
+          "avgGoals": 2.27
         },
         "weather": {
           "description": "cloudy",
@@ -5607,11 +2512,11 @@
         "referee": "Davi de Oliveira Lacerda",
         "refereeStats": {
           "country": "Brazil",
-          "matches": 82,
-          "avgYellow": 5,
-          "avgRed": 0.24,
+          "matches": 83,
+          "avgYellow": 5.01,
+          "avgRed": 0.25,
           "avgFouls": 24.1,
-          "avgGoals": 2.35
+          "avgGoals": 2.37
         },
         "weather": {
           "description": "clear",
@@ -9501,11 +6406,11 @@
         "referee": "Wilton Pereira Sampaio",
         "refereeStats": {
           "country": "Brazil",
-          "matches": 88,
+          "matches": 89,
           "avgYellow": 4.93,
           "avgRed": 0.2,
-          "avgFouls": 26.7,
-          "avgGoals": 2.45
+          "avgFouls": 26.8,
+          "avgGoals": 2.48
         },
         "weather": {
           "description": "clear",
@@ -9514,8 +6419,8 @@
         },
         "travelDistanceKm": 1486,
         "halfTimeScore": {
-          "home": 0,
-          "away": 0
+          "home": 1,
+          "away": 1
         },
         "stageName": "Regular season",
         "venueCity": "Salvador",
@@ -9988,18 +6893,22 @@
         "referee": "Fernando Antonio Mendes de Salles Nascimento Filho",
         "refereeStats": {
           "country": "Brazil",
-          "matches": 43,
-          "avgYellow": 5,
-          "avgRed": 0.37,
+          "matches": 44,
+          "avgYellow": 4.98,
+          "avgRed": 0.36,
           "avgFouls": 29.2,
-          "avgGoals": 2.23
+          "avgGoals": 2.27
         },
         "weather": {
-          "description": "unknown",
+          "description": "cloudy",
           "temperatureC": 25,
           "windSpeedKmh": 28
         },
         "travelDistanceKm": 674,
+        "halfTimeScore": {
+          "home": 1,
+          "away": 1
+        },
         "stageName": "Regular season",
         "venueCity": "Curitiba",
         "venueCountry": "Brazil",
@@ -10472,16 +7381,20 @@
         "referee": "Savio Pereira Sampaio",
         "refereeStats": {
           "country": "Brazil",
-          "matches": 60,
+          "matches": 61,
           "avgYellow": 4.33,
           "avgRed": 0.2,
-          "avgFouls": 26.4,
+          "avgFouls": 26.3,
           "avgGoals": 2.72
         },
         "weather": {
           "description": "rain",
           "temperatureC": 25,
           "windSpeedKmh": 51
+        },
+        "halfTimeScore": {
+          "home": 2,
+          "away": 0
         },
         "stageName": "Regular season",
         "venueCity": "Mirassol",
@@ -10954,18 +7867,22 @@
         "referee": "Rodrigo Jose Pereira de Lima",
         "refereeStats": {
           "country": "Brazil",
-          "matches": 75,
+          "matches": 76,
           "avgYellow": 4.75,
-          "avgRed": 0.23,
-          "avgFouls": 27.7,
-          "avgGoals": 2.41
+          "avgRed": 0.24,
+          "avgFouls": 27.8,
+          "avgGoals": 2.39
         },
         "weather": {
-          "description": "unknown",
+          "description": "clear",
           "temperatureC": 25,
           "windSpeedKmh": 77
         },
         "travelDistanceKm": 919,
+        "halfTimeScore": {
+          "home": 1,
+          "away": 0
+        },
         "stageName": "Regular season",
         "venueCity": "Porto Alegre",
         "venueCountry": "Brazil",
@@ -11437,18 +8354,22 @@
         "referee": "Davi de Oliveira Lacerda",
         "refereeStats": {
           "country": "Brazil",
-          "matches": 82,
-          "avgYellow": 5,
-          "avgRed": 0.24,
+          "matches": 83,
+          "avgYellow": 5.01,
+          "avgRed": 0.25,
           "avgFouls": 24.1,
-          "avgGoals": 2.35
+          "avgGoals": 2.37
         },
         "weather": {
-          "description": "rain",
+          "description": "clear",
           "temperatureC": 20,
           "windSpeedKmh": 62
         },
         "travelDistanceKm": 853,
+        "halfTimeScore": {
+          "home": 3,
+          "away": 1
+        },
         "stageName": "Regular season",
         "venueCity": "Sao Paulo",
         "venueCountry": "Brazil",
@@ -11922,17 +8843,22 @@
         "referee": "Rafael Rodrigo Klein",
         "refereeStats": {
           "country": "Brazil",
-          "matches": 82,
-          "avgYellow": 4.6,
+          "matches": 83,
+          "avgYellow": 4.59,
           "avgRed": 0.4,
           "avgFouls": 26.3,
           "avgGoals": 2.27
         },
         "weather": {
+          "description": "cloudy",
           "temperatureC": 22,
           "windSpeedKmh": 27
         },
         "travelDistanceKm": 394,
+        "halfTimeScore": {
+          "home": 0,
+          "away": 1
+        },
         "stageName": "Regular season",
         "venueCity": "Belo Horizonte",
         "venueCountry": "Brazil",
@@ -16755,18 +13681,18 @@
       "name": "Flamengo",
       "shortName": "Flamengo",
       "code": "FLA",
-      "played": 19,
+      "played": 20,
       "won": 14,
-      "drawn": 4,
+      "drawn": 5,
       "lost": 1,
-      "goalsFor": 43,
-      "goalsAgainst": 15,
-      "points": 46,
+      "goalsFor": 45,
+      "goalsAgainst": 17,
+      "points": 47,
       "form": [
         "W",
         "W",
         "W",
-        "W",
+        "D",
         "D"
       ]
     },
@@ -16831,6 +13757,26 @@
       ]
     },
     {
+      "teamId": "brasileirao.santos",
+      "name": "Santos",
+      "shortName": "Santos",
+      "code": "SAN",
+      "played": 19,
+      "won": 9,
+      "drawn": 5,
+      "lost": 5,
+      "goalsFor": 28,
+      "goalsAgainst": 24,
+      "points": 32,
+      "form": [
+        "D",
+        "L",
+        "W",
+        "L",
+        "W"
+      ]
+    },
+    {
       "teamId": "brasileirao.bahia",
       "name": "Bahia",
       "shortName": "Bahia",
@@ -16851,23 +13797,23 @@
       ]
     },
     {
-      "teamId": "brasileirao.santos",
-      "name": "Santos",
-      "shortName": "Santos",
-      "code": "SAN",
-      "played": 18,
-      "won": 8,
-      "drawn": 5,
-      "lost": 5,
-      "goalsFor": 25,
-      "goalsAgainst": 22,
-      "points": 29,
+      "teamId": "brasileirao.vasco-gama",
+      "name": "Vasco da Gama",
+      "shortName": "Vasco da Gama",
+      "code": "VAS",
+      "played": 19,
+      "won": 9,
+      "drawn": 3,
+      "lost": 7,
+      "goalsFor": 27,
+      "goalsAgainst": 23,
+      "points": 30,
       "form": [
-        "D",
-        "D",
-        "L",
         "W",
-        "L"
+        "W",
+        "W",
+        "L",
+        "W"
       ]
     },
     {
@@ -16875,58 +13821,18 @@
       "name": "Atlético Mineiro",
       "shortName": "Mineiro",
       "code": "ATL",
-      "played": 18,
+      "played": 19,
       "won": 7,
       "drawn": 7,
-      "lost": 4,
+      "lost": 5,
       "goalsFor": 23,
-      "goalsAgainst": 18,
+      "goalsAgainst": 20,
       "points": 28,
       "form": [
         "L",
         "L",
-        "L",
         "D",
-        "D"
-      ]
-    },
-    {
-      "teamId": "brasileirao.athletico",
-      "name": "Athletico",
-      "shortName": "Athletico",
-      "code": "ATH",
-      "played": 18,
-      "won": 7,
-      "drawn": 6,
-      "lost": 5,
-      "goalsFor": 32,
-      "goalsAgainst": 29,
-      "points": 27,
-      "form": [
         "D",
-        "L",
-        "L",
-        "L",
-        "W"
-      ]
-    },
-    {
-      "teamId": "brasileirao.vasco-gama",
-      "name": "Vasco da Gama",
-      "shortName": "Vasco da Gama",
-      "code": "VAS",
-      "played": 18,
-      "won": 8,
-      "drawn": 3,
-      "lost": 7,
-      "goalsFor": 25,
-      "goalsAgainst": 23,
-      "points": 27,
-      "form": [
-        "L",
-        "W",
-        "W",
-        "W",
         "L"
       ]
     },
@@ -16935,18 +13841,38 @@
       "name": "Mirassol",
       "shortName": "Mirassol",
       "code": "MIR",
-      "played": 19,
-      "won": 6,
+      "played": 20,
+      "won": 7,
       "drawn": 7,
       "lost": 6,
-      "goalsFor": 21,
+      "goalsFor": 24,
       "goalsAgainst": 25,
-      "points": 25,
+      "points": 28,
       "form": [
-        "D",
         "L",
         "W",
         "D",
+        "L",
+        "W"
+      ]
+    },
+    {
+      "teamId": "brasileirao.athletico",
+      "name": "Athletico",
+      "shortName": "Athletico",
+      "code": "ATH",
+      "played": 19,
+      "won": 7,
+      "drawn": 6,
+      "lost": 6,
+      "goalsFor": 32,
+      "goalsAgainst": 32,
+      "points": 27,
+      "form": [
+        "L",
+        "L",
+        "L",
+        "W",
         "L"
       ]
     },
@@ -16975,19 +13901,19 @@
       "name": "Vitória",
       "shortName": "Vitória",
       "code": "VIT",
-      "played": 19,
+      "played": 20,
       "won": 6,
       "drawn": 4,
-      "lost": 9,
-      "goalsFor": 21,
-      "goalsAgainst": 29,
+      "lost": 10,
+      "goalsFor": 23,
+      "goalsAgainst": 32,
       "points": 22,
       "form": [
-        "D",
         "L",
         "L",
         "W",
-        "W"
+        "W",
+        "L"
       ]
     },
     {
@@ -16995,19 +13921,19 @@
       "name": "Red Bull Bragantino",
       "shortName": "Red Bull Bragantino",
       "code": "RED",
-      "played": 18,
+      "played": 19,
       "won": 5,
       "drawn": 6,
-      "lost": 7,
+      "lost": 8,
       "goalsFor": 21,
-      "goalsAgainst": 22,
+      "goalsAgainst": 23,
       "points": 21,
       "form": [
-        "L",
         "W",
         "W",
         "L",
-        "W"
+        "W",
+        "L"
       ]
     },
     {
@@ -17031,22 +13957,62 @@
       ]
     },
     {
+      "teamId": "brasileirao.corinthians",
+      "name": "Corinthians",
+      "shortName": "Corinthians",
+      "code": "COR",
+      "played": 19,
+      "won": 5,
+      "drawn": 5,
+      "lost": 9,
+      "goalsFor": 26,
+      "goalsAgainst": 25,
+      "points": 20,
+      "form": [
+        "W",
+        "D",
+        "W",
+        "D",
+        "W"
+      ]
+    },
+    {
       "teamId": "brasileirao.gremio",
       "name": "Grêmio",
       "shortName": "Grêmio",
       "code": "GRE",
-      "played": 18,
+      "played": 19,
       "won": 5,
       "drawn": 5,
-      "lost": 8,
-      "goalsFor": 20,
-      "goalsAgainst": 24,
+      "lost": 9,
+      "goalsFor": 21,
+      "goalsAgainst": 27,
       "points": 20,
       "form": [
         "W",
-        "W",
         "L",
         "D",
+        "W",
+        "L"
+      ]
+    },
+    {
+      "teamId": "brasileirao.internacional",
+      "name": "Internacional",
+      "shortName": "Internacional",
+      "code": "INT",
+      "played": 19,
+      "won": 5,
+      "drawn": 5,
+      "lost": 9,
+      "goalsFor": 21,
+      "goalsAgainst": 27,
+      "points": 20,
+      "form": [
+        "L",
+        "W",
+        "L",
+        "L",
         "W"
       ]
     },
@@ -17055,59 +14021,19 @@
       "name": "Coritiba",
       "shortName": "Coritiba",
       "code": "COR",
-      "played": 18,
+      "played": 19,
       "won": 5,
-      "drawn": 4,
-      "lost": 9,
-      "goalsFor": 17,
-      "goalsAgainst": 28,
-      "points": 19,
-      "form": [
-        "L",
-        "W",
-        "L",
-        "L",
-        "W"
-      ]
-    },
-    {
-      "teamId": "brasileirao.corinthians",
-      "name": "Corinthians",
-      "shortName": "Corinthians",
-      "code": "COR",
-      "played": 18,
-      "won": 4,
       "drawn": 5,
       "lost": 9,
-      "goalsFor": 23,
-      "goalsAgainst": 24,
-      "points": 17,
+      "goalsFor": 19,
+      "goalsAgainst": 30,
+      "points": 20,
       "form": [
-        "L",
         "W",
-        "D",
+        "L",
+        "L",
         "W",
         "D"
-      ]
-    },
-    {
-      "teamId": "brasileirao.internacional",
-      "name": "Internacional",
-      "shortName": "Internacional",
-      "code": "INT",
-      "played": 18,
-      "won": 4,
-      "drawn": 5,
-      "lost": 9,
-      "goalsFor": 20,
-      "goalsAgainst": 27,
-      "points": 17,
-      "form": [
-        "W",
-        "L",
-        "W",
-        "L",
-        "L"
       ]
     },
     {

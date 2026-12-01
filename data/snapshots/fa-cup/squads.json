@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "fa-cup",
   "seasonLabel": "2026/27",
-  "observedAt": "2026-11-29T19:01:33.588Z",
+  "observedAt": "2026-11-30T23:57:08.487Z",
   "teams": [
     {
       "teamId": "fa-cup.crewe-alexandra",
@@ -17,14 +17,14 @@
         "preferredFormation": "4-2-3-1",
         "styleLabel": "Gegenpressing",
         "careerRecord": {
-          "matches": 82,
-          "wins": 30,
+          "matches": 88,
+          "wins": 34,
           "draws": 25,
-          "losses": 27,
-          "winPct": 36.6
+          "losses": 29,
+          "winPct": 38.6
         }
       },
-      "updatedAt": "2026-11-29T19:01:33.588Z",
+      "updatedAt": "2026-11-30T23:57:08.487Z",
       "players": [
         {
           "id": "fa-cup.crewe-alexandra.adrien-thibaut",
@@ -1222,17 +1222,17 @@
         "shortName": "J. Jackson",
         "photoKey": "pl-m:866",
         "nationality": "England",
-        "preferredFormation": "3-5-2",
+        "preferredFormation": "5-4-1",
         "styleLabel": "Cross & Pray",
         "careerRecord": {
-          "matches": 116,
-          "wins": 41,
-          "draws": 27,
-          "losses": 48,
-          "winPct": 35.3
+          "matches": 121,
+          "wins": 43,
+          "draws": 28,
+          "losses": 50,
+          "winPct": 35.5
         }
       },
-      "updatedAt": "2026-11-29T19:01:33.588Z",
+      "updatedAt": "2026-11-30T23:57:08.487Z",
       "players": [
         {
           "id": "fa-cup.wimbledon.alistair-smith",
@@ -1332,7 +1332,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 0,
+            "shots": 1,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -1341,7 +1341,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 0
+            "goalsConceded": 4
           },
           "candidatePicks": []
         },
@@ -2257,7 +2257,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 1,
+            "shots": 0,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -2266,7 +2266,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 4
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -2303,7 +2303,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 0
+            "goalsConceded": 4
           },
           "candidatePicks": []
         },
@@ -2359,14 +2359,14 @@
         "preferredFormation": "3-1-4-2",
         "styleLabel": "Cross & Pray",
         "careerRecord": {
-          "matches": 115,
-          "wins": 39,
-          "draws": 36,
+          "matches": 122,
+          "wins": 42,
+          "draws": 40,
           "losses": 40,
-          "winPct": 33.9
+          "winPct": 34.4
         }
       },
-      "updatedAt": "2026-11-29T19:01:33.588Z",
+      "updatedAt": "2026-11-30T23:57:08.487Z",
       "players": [
         {
           "id": "fa-cup.fleetwood-town.aaron-loupalo-bi",
@@ -3257,6 +3257,43 @@
           "candidatePicks": []
         },
         {
+          "id": "fa-cup.fleetwood-town.noah-mawene",
+          "slug": "noah-mawene",
+          "name": "Noah Mawene",
+          "shortName": "N. Mawene",
+          "jersey": "7",
+          "positionGroup": "MID",
+          "positionLabel": "Mediocampista",
+          "age": 21,
+          "birthDate": "2005-01-22",
+          "heightCm": 186,
+          "weightKg": null,
+          "preferredFoot": "R",
+          "nationality": "England",
+          "nationalityCode": null,
+          "photoKey": "pl-p:6829",
+          "availability": "available",
+          "injuryDetail": null,
+          "expectedReturn": null,
+          "stats": {
+            "appearances": 0,
+            "subIns": 0,
+            "goals": 0,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsSuffered": 0,
+            "yellowCards": 0,
+            "redCards": 0,
+            "offsides": 0,
+            "saves": 0,
+            "shotsFaced": 0,
+            "goalsConceded": 0
+          },
+          "candidatePicks": []
+        },
+        {
           "id": "fa-cup.fleetwood-town.noah-sawkins",
           "slug": "noah-sawkins",
           "name": "Noah Sawkins",
@@ -3514,43 +3551,6 @@
             "goalsConceded": 0
           },
           "candidatePicks": []
-        },
-        {
-          "id": "fa-cup.fleetwood-town.tom-lonergan",
-          "slug": "tom-lonergan",
-          "name": "Tom Lonergan",
-          "shortName": "T. Lonergan",
-          "jersey": "18",
-          "positionGroup": "FWD",
-          "positionLabel": "Delantero",
-          "age": 22,
-          "birthDate": "2004-01-02",
-          "heightCm": 183,
-          "weightKg": null,
-          "preferredFoot": "R",
-          "nationality": "Ireland",
-          "nationalityCode": null,
-          "photoKey": "pl-p:61007",
-          "availability": "available",
-          "injuryDetail": null,
-          "expectedReturn": null,
-          "stats": {
-            "appearances": 0,
-            "subIns": 0,
-            "goals": 0,
-            "assists": 0,
-            "shots": 0,
-            "shotsOnTarget": 0,
-            "foulsCommitted": 0,
-            "foulsSuffered": 0,
-            "yellowCards": 0,
-            "redCards": 0,
-            "offsides": 0,
-            "saves": 0,
-            "shotsFaced": 0,
-            "goalsConceded": 0
-          },
-          "candidatePicks": []
         }
       ]
     },
@@ -3567,14 +3567,14 @@
         "preferredFormation": "4-2-3-1",
         "styleLabel": "Ball Dominant",
         "careerRecord": {
-          "matches": 97,
-          "wins": 50,
-          "draws": 18,
-          "losses": 29,
-          "winPct": 51.5
+          "matches": 104,
+          "wins": 54,
+          "draws": 19,
+          "losses": 31,
+          "winPct": 51.9
         }
       },
-      "updatedAt": "2026-11-29T19:01:33.588Z",
+      "updatedAt": "2026-11-30T23:57:08.487Z",
       "players": [
         {
           "id": "fa-cup.rochdale.aden-flint",
@@ -4773,16 +4773,16 @@
         "photoKey": "pl-m:883",
         "nationality": "England",
         "preferredFormation": "4-2-3-1",
-        "styleLabel": "Chaos Ball",
+        "styleLabel": "Terrorist Football",
         "careerRecord": {
-          "matches": 39,
+          "matches": 47,
           "wins": 11,
-          "draws": 13,
-          "losses": 15,
-          "winPct": 28.2
+          "draws": 18,
+          "losses": 18,
+          "winPct": 23.4
         }
       },
-      "updatedAt": "2026-11-29T19:01:33.588Z",
+      "updatedAt": "2026-11-30T23:57:08.487Z",
       "players": [
         {
           "id": "fa-cup.bromley.adam-jackson",
@@ -4956,7 +4956,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 0,
+            "shots": 1,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -4965,7 +4965,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 0
+            "goalsConceded": 1
           },
           "candidatePicks": []
         },
@@ -5030,7 +5030,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 0,
+            "shots": 1,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -5039,7 +5039,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 0
+            "goalsConceded": 1
           },
           "candidatePicks": []
         },
@@ -5289,7 +5289,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 2,
+            "shots": 0,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -5474,8 +5474,8 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 3,
-            "shotsOnTarget": 1,
+            "shots": 0,
+            "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -5483,7 +5483,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 3
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -5511,7 +5511,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 0,
+            "shots": 1,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -5983,14 +5983,14 @@
         "preferredFormation": "4-2-3-1",
         "styleLabel": "Gegenpressing",
         "careerRecord": {
-          "matches": 101,
-          "wins": 29,
-          "draws": 26,
-          "losses": 46,
-          "winPct": 28.7
+          "matches": 108,
+          "wins": 32,
+          "draws": 29,
+          "losses": 47,
+          "winPct": 29.6
         }
       },
-      "updatedAt": "2026-11-29T19:01:33.588Z",
+      "updatedAt": "2026-11-30T23:57:08.487Z",
       "players": [
         {
           "id": "fa-cup.rotherham-united.aaron-nemane",
@@ -6082,43 +6082,6 @@
           "nationality": "England",
           "nationalityCode": null,
           "photoKey": "pl-p:6915",
-          "availability": "available",
-          "injuryDetail": null,
-          "expectedReturn": null,
-          "stats": {
-            "appearances": 0,
-            "subIns": 0,
-            "goals": 0,
-            "assists": 0,
-            "shots": 0,
-            "shotsOnTarget": 0,
-            "foulsCommitted": 0,
-            "foulsSuffered": 0,
-            "yellowCards": 0,
-            "redCards": 0,
-            "offsides": 0,
-            "saves": 0,
-            "shotsFaced": 0,
-            "goalsConceded": 0
-          },
-          "candidatePicks": []
-        },
-        {
-          "id": "fa-cup.rotherham-united.dean-gardner",
-          "slug": "dean-gardner",
-          "name": "Dean Gardner",
-          "shortName": "D. Gardner",
-          "jersey": "39",
-          "positionGroup": "FWD",
-          "positionLabel": "Delantero",
-          "age": 18,
-          "birthDate": "2008-07-13",
-          "heightCm": 175,
-          "weightKg": null,
-          "preferredFoot": "R",
-          "nationality": "England",
-          "nationalityCode": null,
-          "photoKey": "pl-p:46456",
           "availability": "available",
           "injuryDetail": null,
           "expectedReturn": null,
@@ -7087,7 +7050,7 @@
           "stats": {
             "appearances": 0,
             "subIns": 0,
-            "goals": 1,
+            "goals": 0,
             "assists": 0,
             "shots": 0,
             "shotsOnTarget": 0,
@@ -7117,14 +7080,14 @@
         "preferredFormation": "3-4-2-1",
         "styleLabel": "Wing Play",
         "careerRecord": {
-          "matches": 106,
-          "wins": 64,
-          "draws": 20,
-          "losses": 22,
-          "winPct": 60.4
+          "matches": 114,
+          "wins": 68,
+          "draws": 23,
+          "losses": 23,
+          "winPct": 59.6
         }
       },
-      "updatedAt": "2026-11-29T19:01:33.588Z",
+      "updatedAt": "2026-11-30T23:57:08.487Z",
       "players": [
         {
           "id": "fa-cup.york-city.alex-hunt",
@@ -7231,7 +7194,7 @@
             "yellowCards": 0,
             "redCards": 0,
             "offsides": 0,
-            "saves": 2,
+            "saves": 1,
             "shotsFaced": 0,
             "goalsConceded": 0
           },
@@ -7668,7 +7631,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 1,
+            "shots": 0,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -7925,10 +7888,10 @@
           "stats": {
             "appearances": 0,
             "subIns": 0,
-            "goals": 1,
+            "goals": 0,
             "assists": 0,
             "shots": 3,
-            "shotsOnTarget": 1,
+            "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -8064,16 +8027,16 @@
         "photoKey": "pl-m:1967",
         "nationality": "England",
         "preferredFormation": "4-4-2",
-        "styleLabel": "Cross & Pray",
+        "styleLabel": "Set-Piece Reliant",
         "careerRecord": {
-          "matches": 108,
-          "wins": 25,
-          "draws": 29,
-          "losses": 54,
-          "winPct": 23.1
+          "matches": 115,
+          "wins": 26,
+          "draws": 30,
+          "losses": 59,
+          "winPct": 22.6
         }
       },
-      "updatedAt": "2026-11-29T19:01:33.588Z",
+      "updatedAt": "2026-11-30T23:57:08.487Z",
       "players": [
         {
           "id": "fa-cup.northampton-town.bobby-ashton",
@@ -8136,7 +8099,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 1,
+            "shots": 0,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -8145,7 +8108,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 1
+            "goalsConceded": 2
           },
           "candidatePicks": []
         },
@@ -8173,7 +8136,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 1,
+            "shots": 0,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -8182,7 +8145,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 2
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -8543,8 +8506,8 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 0,
-            "shotsOnTarget": 0,
+            "shots": 3,
+            "shotsOnTarget": 2,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -8552,7 +8515,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 1
+            "goalsConceded": 2
           },
           "candidatePicks": []
         },
@@ -8578,7 +8541,7 @@
           "stats": {
             "appearances": 0,
             "subIns": 0,
-            "goals": 0,
+            "goals": 1,
             "assists": 0,
             "shots": 1,
             "shotsOnTarget": 1,
@@ -8589,7 +8552,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 2
+            "goalsConceded": 1
           },
           "candidatePicks": []
         },
@@ -8626,7 +8589,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 0
+            "goalsConceded": 1
           },
           "candidatePicks": []
         },
@@ -8802,7 +8765,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 1,
+            "shots": 5,
             "shotsOnTarget": 1,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -8811,7 +8774,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 1
+            "goalsConceded": 2
           },
           "candidatePicks": []
         },

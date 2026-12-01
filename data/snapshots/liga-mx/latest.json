@@ -727,6 +727,7 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/316/?bg=transparent"
       },
       "venue": "Estadio Akron",
+      "referee": "Daniel Quintero Huitrón",
       "neutralSite": false
     },
     {
@@ -754,6 +755,7 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/318/?bg=transparent"
       },
       "venue": "Estadio Banorte",
+      "referee": "Adonai Escobedo Gonzalez",
       "neutralSite": false
     }
   ],
@@ -2257,11 +2259,11 @@
         "referee": "Adonai Escobedo Gonzalez",
         "refereeStats": {
           "country": "Mexico",
-          "matches": 52,
-          "avgYellow": 3.94,
-          "avgRed": 0.48,
+          "matches": 53,
+          "avgYellow": 3.91,
+          "avgRed": 0.49,
           "avgFouls": 21.8,
-          "avgGoals": 2.98
+          "avgGoals": 3
         }
       }
     },
@@ -6563,11 +6565,11 @@
         "referee": "Daniel Quintero Huitrón",
         "refereeStats": {
           "country": "Mexico",
-          "matches": 54,
-          "avgYellow": 4.61,
-          "avgRed": 0.28,
+          "matches": 55,
+          "avgYellow": 4.65,
+          "avgRed": 0.27,
           "avgFouls": 24,
-          "avgGoals": 2.52
+          "avgGoals": 2.56
         }
       }
     },
@@ -12583,7 +12585,18 @@
           "away": 9
         }
       },
-      "picksAt": "2026-11-24T21:08:59.597Z"
+      "picksAt": "2026-11-24T21:08:59.597Z",
+      "matchContext": {
+        "referee": "Daniel Quintero Huitrón",
+        "refereeStats": {
+          "country": "Mexico",
+          "matches": 55,
+          "avgYellow": 4.65,
+          "avgRed": 0.27,
+          "avgFouls": 24,
+          "avgGoals": 2.56
+        }
+      }
     },
     "mx-2026-lg-cruz-azul-leon-401932000": {
       "game": "mx-2026-lg-cruz-azul-leon-401932000",
@@ -13325,7 +13338,18 @@
           "away": 9
         }
       },
-      "picksAt": "2026-11-24T21:08:59.597Z"
+      "picksAt": "2026-11-24T21:08:59.597Z",
+      "matchContext": {
+        "referee": "Adonai Escobedo Gonzalez",
+        "refereeStats": {
+          "country": "Mexico",
+          "matches": 53,
+          "avgYellow": 3.91,
+          "avgRed": 0.49,
+          "avgFouls": 21.8,
+          "avgGoals": 3
+        }
+      }
     }
   },
   "standings": [

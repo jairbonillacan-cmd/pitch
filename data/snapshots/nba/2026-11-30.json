@@ -5,7 +5,7 @@
   "season": "nba-2026-27",
   "seasonLabel": "Temporada 2026-27",
   "periodLabel": "29 nov – 2 dic",
-  "updatedAt": "2026-11-30T15:56:59.858Z",
+  "updatedAt": "2026-11-30T23:56:15.082Z",
   "source": "bzzoiro",
   "provenance": "derived",
   "isDemo": false,
@@ -398,7 +398,7 @@
       "result": {
         "home": 119,
         "away": 124,
-        "observedAt": "2026-11-30T15:56:06.096Z",
+        "observedAt": "2026-11-30T23:55:22.729Z",
         "source": "bzzoiro"
       }
     },
@@ -428,7 +428,7 @@
       "result": {
         "home": 95,
         "away": 103,
-        "observedAt": "2026-11-30T15:56:06.096Z",
+        "observedAt": "2026-11-30T23:55:22.729Z",
         "source": "bzzoiro"
       }
     },
@@ -458,7 +458,7 @@
       "result": {
         "home": 126,
         "away": 105,
-        "observedAt": "2026-11-30T15:56:06.096Z",
+        "observedAt": "2026-11-30T23:55:22.729Z",
         "source": "bzzoiro"
       }
     },
@@ -488,7 +488,7 @@
       "result": {
         "home": 112,
         "away": 105,
-        "observedAt": "2026-11-30T15:56:06.096Z",
+        "observedAt": "2026-11-30T23:55:22.729Z",
         "source": "bzzoiro"
       }
     },
@@ -518,7 +518,7 @@
       "result": {
         "home": 118,
         "away": 105,
-        "observedAt": "2026-11-30T15:56:06.096Z",
+        "observedAt": "2026-11-30T23:55:22.729Z",
         "source": "bzzoiro"
       }
     },
@@ -548,7 +548,7 @@
       "result": {
         "home": 108,
         "away": 132,
-        "observedAt": "2026-11-30T15:56:06.096Z",
+        "observedAt": "2026-11-30T23:55:22.729Z",
         "source": "bzzoiro"
       }
     },
@@ -578,7 +578,7 @@
       "result": {
         "home": 101,
         "away": 108,
-        "observedAt": "2026-11-30T15:56:06.096Z",
+        "observedAt": "2026-11-30T23:55:22.729Z",
         "source": "bzzoiro"
       }
     },
@@ -608,7 +608,7 @@
       "result": {
         "home": 112,
         "away": 109,
-        "observedAt": "2026-11-30T15:56:06.096Z",
+        "observedAt": "2026-11-30T23:55:22.729Z",
         "source": "bzzoiro"
       }
     },
@@ -638,7 +638,7 @@
       "result": {
         "home": 105,
         "away": 103,
-        "observedAt": "2026-11-30T15:56:06.096Z",
+        "observedAt": "2026-11-30T23:55:22.729Z",
         "source": "bzzoiro"
       }
     },
@@ -668,7 +668,7 @@
       "result": {
         "home": 98,
         "away": 116,
-        "observedAt": "2026-11-30T15:56:06.096Z",
+        "observedAt": "2026-11-30T23:55:22.729Z",
         "source": "bzzoiro"
       }
     },
@@ -694,6 +694,7 @@
         "code": "DEN",
         "logoUrl": "https://sports.bzzoiro.com/img/basketball/team/1/?bg=transparent"
       },
+      "referee": "Sean Wright",
       "neutralSite": false
     },
     {
@@ -742,6 +743,7 @@
         "code": "LAL",
         "logoUrl": "https://sports.bzzoiro.com/img/basketball/team/13/?bg=transparent"
       },
+      "referee": "Ben Taylor",
       "neutralSite": false
     },
     {
@@ -766,6 +768,7 @@
         "code": "OKC",
         "logoUrl": "https://sports.bzzoiro.com/img/basketball/team/15/?bg=transparent"
       },
+      "referee": "Marc Davis",
       "neutralSite": false
     },
     {
@@ -790,6 +793,7 @@
         "code": "BOS",
         "logoUrl": "https://sports.bzzoiro.com/img/basketball/team/3/?bg=transparent"
       },
+      "referee": "Jacyn Goble",
       "neutralSite": false
     },
     {
@@ -4061,6 +4065,9 @@
           "Pistons gana en 65 % de los escenarios, por 5.0 puntos en promedio.",
           "Se esperan 225.5 pts: 115.3 de Pistons y 110.2 de Nuggets."
         ]
+      },
+      "matchContext": {
+        "referee": "Sean Wright"
       }
     },
     "nba-2026-12-01-was-cha": {
@@ -4567,6 +4574,9 @@
           "Rockets gana en 63 % de los escenarios, por 4.2 puntos en promedio.",
           "Se esperan 224.8 pts: 114.5 de Rockets y 110.3 de Lakers."
         ]
+      },
+      "matchContext": {
+        "referee": "Ben Taylor"
       }
     },
     "nba-2026-12-01-okc-bkn": {
@@ -4830,6 +4840,9 @@
           "Thunder gana en 81 % de los escenarios, por 11.2 puntos en promedio.",
           "Se esperan 224.2 pts: 106.5 de Nets y 117.7 de Thunder."
         ]
+      },
+      "matchContext": {
+        "referee": "Marc Davis"
       }
     },
     "nba-2026-12-01-bos-dal": {
@@ -5083,6 +5096,9 @@
           "Celtics gana en 64 % de los escenarios, por 4.6 puntos en promedio.",
           "Se esperan 215.0 pts: 105.2 de Mavericks y 109.8 de Celtics."
         ]
+      },
+      "matchContext": {
+        "referee": "Jacyn Goble"
       }
     },
     "nba-2026-12-01-sas-mil": {

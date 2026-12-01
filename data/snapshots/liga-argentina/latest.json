@@ -5,7 +5,7 @@
   "season": "liga-argentina-2026",
   "seasonLabel": "2026",
   "periodLabel": "Clausura, Group A · Matchday 16",
-  "updatedAt": "2026-11-29T19:01:33.588Z",
+  "updatedAt": "2026-11-30T23:57:08.487Z",
   "source": "pitchlab-football-v2",
   "provenance": "derived",
   "isDemo": false,
@@ -18,8 +18,8 @@
       "forPerGame": 1.4375,
       "againstPerGame": 1.5,
       "gamesPlayed": 16,
-      "adjustedFor": 1.1837659883371532,
-      "adjustedAgainst": 1.2310429263971656
+      "adjustedFor": 1.1843242433735643,
+      "adjustedAgainst": 1.231359575685687
     },
     "liga-argentina.argentinos-juniors": {
       "teamId": "liga-argentina.argentinos-juniors",
@@ -29,8 +29,8 @@
       "forPerGame": 1.2352941176470589,
       "againstPerGame": 0.9411764705882353,
       "gamesPlayed": 17,
-      "adjustedFor": 1.0780117403794256,
-      "adjustedAgainst": 0.9265364642101599
+      "adjustedFor": 1.079793349154905,
+      "adjustedAgainst": 0.9266492930361597
     },
     "liga-argentina.atletico-belgrano": {
       "teamId": "liga-argentina.atletico-belgrano",
@@ -40,19 +40,19 @@
       "forPerGame": 1.0588235294117647,
       "againstPerGame": 0.9411764705882353,
       "gamesPlayed": 17,
-      "adjustedFor": 0.9881100817681664,
-      "adjustedAgainst": 0.923358452228592
+      "adjustedFor": 0.9890908944566926,
+      "adjustedAgainst": 0.9241952830788395
     },
     "liga-argentina.rosario-central": {
       "teamId": "liga-argentina.rosario-central",
       "name": "Rosario Central",
       "shortName": "Rosario Central",
       "code": "ROS",
-      "forPerGame": 1.7058823529411764,
-      "againstPerGame": 0.7647058823529411,
-      "gamesPlayed": 17,
-      "adjustedFor": 1.3675684956627925,
-      "adjustedAgainst": 0.8319471061282021
+      "forPerGame": 1.7222222222222223,
+      "againstPerGame": 0.8333333333333334,
+      "gamesPlayed": 18,
+      "adjustedFor": 1.397329173200717,
+      "adjustedAgainst": 0.8779869548776327
     },
     "liga-argentina.defensa-y-justicia": {
       "teamId": "liga-argentina.defensa-y-justicia",
@@ -62,8 +62,8 @@
       "forPerGame": 1.2352941176470589,
       "againstPerGame": 0.9411764705882353,
       "gamesPlayed": 17,
-      "adjustedFor": 1.0971941708155641,
-      "adjustedAgainst": 0.9230916159293321
+      "adjustedFor": 1.0983035049095087,
+      "adjustedAgainst": 0.9249516150437257
     },
     "liga-argentina.aldosivi": {
       "teamId": "liga-argentina.aldosivi",
@@ -73,8 +73,8 @@
       "forPerGame": 1,
       "againstPerGame": 1.625,
       "gamesPlayed": 16,
-      "adjustedFor": 0.9540010086171272,
-      "adjustedAgainst": 1.307329100167385
+      "adjustedFor": 0.9556084636410423,
+      "adjustedAgainst": 1.307159770684086
     },
     "liga-argentina.gimnasia-y-esgrima-mendoza": {
       "teamId": "liga-argentina.gimnasia-y-esgrima-mendoza",
@@ -84,8 +84,8 @@
       "forPerGame": 1.1176470588235294,
       "againstPerGame": 1.1764705882352942,
       "gamesPlayed": 17,
-      "adjustedFor": 1.0239962207625846,
-      "adjustedAgainst": 1.0433804219245904
+      "adjustedFor": 1.0264832698144564,
+      "adjustedAgainst": 1.0468774921174442
     },
     "liga-argentina.central-cordoba": {
       "teamId": "liga-argentina.central-cordoba",
@@ -95,8 +95,8 @@
       "forPerGame": 0.75,
       "againstPerGame": 1.625,
       "gamesPlayed": 16,
-      "adjustedFor": 0.8425220748985472,
-      "adjustedAgainst": 1.3334674178010548
+      "adjustedFor": 0.8443230050218413,
+      "adjustedAgainst": 1.3380575238040446
     },
     "liga-argentina.velez-sarsfield": {
       "teamId": "liga-argentina.velez-sarsfield",
@@ -106,8 +106,8 @@
       "forPerGame": 1.4444444444444444,
       "againstPerGame": 1,
       "gamesPlayed": 18,
-      "adjustedFor": 1.2416474278698895,
-      "adjustedAgainst": 0.9789665101657108
+      "adjustedFor": 1.243978953037701,
+      "adjustedAgainst": 0.9819934389839398
     },
     "liga-argentina.instituto-cordoba": {
       "teamId": "liga-argentina.instituto-cordoba",
@@ -117,8 +117,8 @@
       "forPerGame": 1.5555555555555556,
       "againstPerGame": 0.9444444444444444,
       "gamesPlayed": 18,
-      "adjustedFor": 1.3090609160894426,
-      "adjustedAgainst": 0.963010365016531
+      "adjustedFor": 1.3122738754036694,
+      "adjustedAgainst": 0.965932548613886
     },
     "liga-argentina.racing": {
       "teamId": "liga-argentina.racing",
@@ -128,19 +128,19 @@
       "forPerGame": 1,
       "againstPerGame": 1.5,
       "gamesPlayed": 16,
-      "adjustedFor": 0.9621899812917265,
-      "adjustedAgainst": 1.2456440006722893
+      "adjustedFor": 0.9653723447915449,
+      "adjustedAgainst": 1.247402386487199
     },
     "liga-argentina.gimnasia-y-esgrima": {
       "teamId": "liga-argentina.gimnasia-y-esgrima",
       "name": "Gimnasia y Esgrima",
       "shortName": "Gimnasia y Esgrima",
       "code": "GIM",
-      "forPerGame": 1.588235294117647,
-      "againstPerGame": 1.2941176470588236,
-      "gamesPlayed": 17,
-      "adjustedFor": 1.3055433787940949,
-      "adjustedAgainst": 1.1397781996721792
+      "forPerGame": 1.5,
+      "againstPerGame": 1.2222222222222223,
+      "gamesPlayed": 18,
+      "adjustedFor": 1.2659919125186496,
+      "adjustedAgainst": 1.07953762077022
     },
     "liga-argentina.huracan": {
       "teamId": "liga-argentina.huracan",
@@ -150,8 +150,8 @@
       "forPerGame": 0.8823529411764706,
       "againstPerGame": 1.0588235294117647,
       "gamesPlayed": 17,
-      "adjustedFor": 0.8866569101255348,
-      "adjustedAgainst": 1.0002764893402238
+      "adjustedFor": 0.8881912029190451,
+      "adjustedAgainst": 1.000257664519048
     },
     "liga-argentina.banfield": {
       "teamId": "liga-argentina.banfield",
@@ -161,8 +161,8 @@
       "forPerGame": 1.125,
       "againstPerGame": 1.5625,
       "gamesPlayed": 16,
-      "adjustedFor": 1.0555476175619334,
-      "adjustedAgainst": 1.2900672094989212
+      "adjustedFor": 1.0562176782043262,
+      "adjustedAgainst": 1.2904334128959767
     },
     "liga-argentina.atletico-platense": {
       "teamId": "liga-argentina.atletico-platense",
@@ -172,8 +172,8 @@
       "forPerGame": 1.125,
       "againstPerGame": 1.25,
       "gamesPlayed": 16,
-      "adjustedFor": 1.0617960298560765,
-      "adjustedAgainst": 1.0878882719644545
+      "adjustedFor": 1.0631474573005,
+      "adjustedAgainst": 1.0892479920591858
     },
     "liga-argentina.atletico-union-santa-fe": {
       "teamId": "liga-argentina.atletico-union-santa-fe",
@@ -183,8 +183,8 @@
       "forPerGame": 1.5,
       "againstPerGame": 1.5,
       "gamesPlayed": 16,
-      "adjustedFor": 1.245079613386925,
-      "adjustedAgainst": 1.2463705777515888
+      "adjustedFor": 1.247739191353672,
+      "adjustedAgainst": 1.250727641533534
     },
     "liga-argentina.estudiantes-rio-cuarto": {
       "teamId": "liga-argentina.estudiantes-rio-cuarto",
@@ -194,8 +194,8 @@
       "forPerGame": 0.625,
       "againstPerGame": 1.4375,
       "gamesPlayed": 16,
-      "adjustedFor": 0.7519646450080484,
-      "adjustedAgainst": 1.2016967127143987
+      "adjustedFor": 0.7533551502502821,
+      "adjustedAgainst": 1.201362229118554
     },
     "liga-argentina.tigre": {
       "teamId": "liga-argentina.tigre",
@@ -205,8 +205,8 @@
       "forPerGame": 1,
       "againstPerGame": 1,
       "gamesPlayed": 16,
-      "adjustedFor": 0.9472870215303031,
-      "adjustedAgainst": 0.9619853151772397
+      "adjustedFor": 0.9480712037236655,
+      "adjustedAgainst": 0.9624811632013823
     },
     "liga-argentina.newell-s-old-boys": {
       "teamId": "liga-argentina.newell-s-old-boys",
@@ -216,8 +216,8 @@
       "forPerGame": 1.0588235294117647,
       "againstPerGame": 0.8823529411764706,
       "gamesPlayed": 17,
-      "adjustedFor": 0.9928649405473521,
-      "adjustedAgainst": 0.8684770150557628
+      "adjustedFor": 0.9958404710737118,
+      "adjustedAgainst": 0.8718048448633714
     },
     "liga-argentina.talleres": {
       "teamId": "liga-argentina.talleres",
@@ -227,8 +227,8 @@
       "forPerGame": 1.0625,
       "againstPerGame": 1.4375,
       "gamesPlayed": 16,
-      "adjustedFor": 1.0158592153224622,
-      "adjustedAgainst": 1.1962879014894667
+      "adjustedFor": 1.016344955210561,
+      "adjustedAgainst": 1.1992057756665873
     },
     "liga-argentina.river-plate": {
       "teamId": "liga-argentina.river-plate",
@@ -238,19 +238,19 @@
       "forPerGame": 1.3888888888888888,
       "againstPerGame": 0.8333333333333334,
       "gamesPlayed": 18,
-      "adjustedFor": 1.2074400039627342,
-      "adjustedAgainst": 0.8248180157334207
+      "adjustedFor": 1.2101650335248189,
+      "adjustedAgainst": 0.8274211910125234
     },
     "liga-argentina.barracas-central": {
       "teamId": "liga-argentina.barracas-central",
       "name": "Barracas Central",
       "shortName": "Barracas Central",
       "code": "BAR",
-      "forPerGame": 1.0588235294117647,
-      "againstPerGame": 0.7647058823529411,
-      "gamesPlayed": 17,
-      "adjustedFor": 0.9971797426149498,
-      "adjustedAgainst": 0.823791864524548
+      "forPerGame": 1.1111111111111112,
+      "againstPerGame": 0.8333333333333334,
+      "gamesPlayed": 18,
+      "adjustedFor": 1.0429469668161182,
+      "adjustedAgainst": 0.8517292520986524
     },
     "liga-argentina.lanus": {
       "teamId": "liga-argentina.lanus",
@@ -260,8 +260,8 @@
       "forPerGame": 1.1764705882352942,
       "againstPerGame": 0.8823529411764706,
       "gamesPlayed": 17,
-      "adjustedFor": 1.0739555478366816,
-      "adjustedAgainst": 0.8840375362334296
+      "adjustedFor": 1.0759149774433845,
+      "adjustedAgainst": 0.8870812853843015
     },
     "liga-argentina.san-lorenzo": {
       "teamId": "liga-argentina.san-lorenzo",
@@ -271,8 +271,8 @@
       "forPerGame": 0.5625,
       "againstPerGame": 1,
       "gamesPlayed": 16,
-      "adjustedFor": 0.7205609724816261,
-      "adjustedAgainst": 0.9726660060437963
+      "adjustedFor": 0.7223960133695408,
+      "adjustedAgainst": 0.9757400916140484
     },
     "liga-argentina.atletico-tucuman": {
       "teamId": "liga-argentina.atletico-tucuman",
@@ -282,8 +282,8 @@
       "forPerGame": 1,
       "againstPerGame": 1.0625,
       "gamesPlayed": 16,
-      "adjustedFor": 0.9625616962036772,
-      "adjustedAgainst": 1.0143884916586867
+      "adjustedFor": 0.9632180362540198,
+      "adjustedAgainst": 1.014766215153052
     },
     "liga-argentina.independiente-rivadavia": {
       "teamId": "liga-argentina.independiente-rivadavia",
@@ -293,8 +293,8 @@
       "forPerGame": 1.2352941176470589,
       "againstPerGame": 1.5294117647058822,
       "gamesPlayed": 17,
-      "adjustedFor": 1.111399007032227,
-      "adjustedAgainst": 1.2565364155682572
+      "adjustedFor": 1.1149202846238,
+      "adjustedAgainst": 1.2599725674511089
     },
     "liga-argentina.estudiantes-la-plata": {
       "teamId": "liga-argentina.estudiantes-la-plata",
@@ -304,8 +304,8 @@
       "forPerGame": 1.3125,
       "againstPerGame": 1.375,
       "gamesPlayed": 16,
-      "adjustedFor": 1.1543194115795172,
-      "adjustedAgainst": 1.1742565195229597
+      "adjustedFor": 1.159265336144985,
+      "adjustedAgainst": 1.179844963765701
     },
     "liga-argentina.independiente": {
       "teamId": "liga-argentina.independiente",
@@ -315,8 +315,8 @@
       "forPerGame": 0.9444444444444444,
       "againstPerGame": 0.9444444444444444,
       "gamesPlayed": 18,
-      "adjustedFor": 0.9280794794667987,
-      "adjustedAgainst": 0.906914693833547
+      "adjustedFor": 0.9300451461731172,
+      "adjustedAgainst": 0.9098305797159217
     },
     "liga-argentina.deportivo-riestra": {
       "teamId": "liga-argentina.deportivo-riestra",
@@ -326,92 +326,22 @@
       "forPerGame": 0.6875,
       "againstPerGame": 1.1875,
       "gamesPlayed": 16,
-      "adjustedFor": 0.7826364273995783,
-      "adjustedAgainst": 1.0796194518692115
+      "adjustedFor": 0.7835735236236286,
+      "adjustedAgainst": 1.0811873010742672
     },
     "liga-argentina.boca-juniors": {
       "teamId": "liga-argentina.boca-juniors",
       "name": "Boca Juniors",
       "shortName": "Boca Juniors",
       "code": "BOC",
-      "forPerGame": 1.5294117647058822,
-      "againstPerGame": 0.8235294117647058,
-      "gamesPlayed": 17,
-      "adjustedFor": 1.2622866139390978,
-      "adjustedAgainst": 0.8415573552468825
+      "forPerGame": 1.4444444444444444,
+      "againstPerGame": 0.7777777777777778,
+      "gamesPlayed": 18,
+      "adjustedFor": 1.205780325989464,
+      "adjustedAgainst": 0.8034501196887315
     }
   },
   "games": [
-    {
-      "id": "liga-argentina-2026-11-07-talleres-estudiantes-la-eelr6t",
-      "league": "liga-argentina",
-      "season": "liga-argentina-2026",
-      "week": 16,
-      "round": "Clausura, Group A · Matchday 16",
-      "phase": "Group stage",
-      "startTime": "2026-11-07T18:00:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "liga-argentina.talleres",
-        "league": "liga-argentina",
-        "name": "CA Talleres",
-        "shortName": "Talleres",
-        "code": "TAL",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/2391/?bg=transparent"
-      },
-      "away": {
-        "id": "liga-argentina.estudiantes-la-plata",
-        "league": "liga-argentina",
-        "name": "Estudiantes de La Plata",
-        "shortName": "Estudiantes de La Plat",
-        "code": "EST",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/787/?bg=transparent"
-      },
-      "venue": "Mario Alberto Kempes, Cordoba",
-      "referee": "Maximiliano Macheroni",
-      "neutralSite": false,
-      "result": {
-        "home": 1,
-        "away": 1,
-        "observedAt": "2026-11-29T19:01:33.588Z",
-        "source": "pitchlab-feed"
-      }
-    },
-    {
-      "id": "liga-argentina-2026-11-07-rosario-centra-estudiantes-ri-jl3otv",
-      "league": "liga-argentina",
-      "season": "liga-argentina-2026",
-      "week": 16,
-      "round": "Clausura, Group B · Matchday 16",
-      "phase": "Group stage",
-      "startTime": "2026-11-07T20:30:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "liga-argentina.rosario-central",
-        "league": "liga-argentina",
-        "name": "Rosario Central",
-        "shortName": "Rosario Central",
-        "code": "ROS",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/792/?bg=transparent"
-      },
-      "away": {
-        "id": "liga-argentina.estudiantes-rio-cuarto",
-        "league": "liga-argentina",
-        "name": "Estudiantes de Río Cuarto",
-        "shortName": "Estudiantes de Río Cua",
-        "code": "EST",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/5000/?bg=transparent"
-      },
-      "venue": "Gigante de Arroyito, Rosario",
-      "referee": "Hernan Mastrangelo",
-      "neutralSite": false,
-      "result": {
-        "home": 2,
-        "away": 0,
-        "observedAt": "2026-11-29T19:01:33.588Z",
-        "source": "pitchlab-feed"
-      }
-    },
     {
       "id": "liga-argentina-2026-11-07-boca-juniors-defensa-y-just-vmiubj",
       "league": "liga-argentina",
@@ -443,7 +373,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-11-29T19:01:33.588Z",
+        "observedAt": "2026-11-30T23:57:08.487Z",
         "source": "pitchlab-feed"
       }
     },
@@ -478,7 +408,7 @@
       "result": {
         "home": 0,
         "away": 2,
-        "observedAt": "2026-11-29T19:01:33.588Z",
+        "observedAt": "2026-11-30T23:57:08.487Z",
         "source": "pitchlab-feed"
       }
     },
@@ -513,7 +443,7 @@
       "result": {
         "home": 2,
         "away": 2,
-        "observedAt": "2026-11-29T19:01:33.588Z",
+        "observedAt": "2026-11-30T23:57:08.487Z",
         "source": "pitchlab-feed"
       }
     },
@@ -548,7 +478,7 @@
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-11-29T19:01:33.588Z",
+        "observedAt": "2026-11-30T23:57:08.487Z",
         "source": "pitchlab-feed"
       }
     },
@@ -583,7 +513,7 @@
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-11-29T19:01:33.588Z",
+        "observedAt": "2026-11-30T23:57:08.487Z",
         "source": "pitchlab-feed"
       }
     },
@@ -618,7 +548,7 @@
       "result": {
         "home": 0,
         "away": 1,
-        "observedAt": "2026-11-29T19:01:33.588Z",
+        "observedAt": "2026-11-30T23:57:08.487Z",
         "source": "pitchlab-feed"
       }
     },
@@ -653,7 +583,7 @@
       "result": {
         "home": 1,
         "away": 2,
-        "observedAt": "2026-11-29T19:01:33.588Z",
+        "observedAt": "2026-11-30T23:57:08.487Z",
         "source": "pitchlab-feed"
       }
     },
@@ -688,7 +618,7 @@
       "result": {
         "home": 3,
         "away": 1,
-        "observedAt": "2026-11-29T19:01:33.588Z",
+        "observedAt": "2026-11-30T23:57:08.487Z",
         "source": "pitchlab-feed"
       }
     },
@@ -723,7 +653,7 @@
       "result": {
         "home": 3,
         "away": 1,
-        "observedAt": "2026-11-29T19:01:33.588Z",
+        "observedAt": "2026-11-30T23:57:08.487Z",
         "source": "pitchlab-feed"
       }
     },
@@ -758,7 +688,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-11-29T19:01:33.588Z",
+        "observedAt": "2026-11-30T23:57:08.487Z",
         "source": "pitchlab-feed"
       }
     },
@@ -793,7 +723,7 @@
       "result": {
         "home": 2,
         "away": 2,
-        "observedAt": "2026-11-29T19:01:33.588Z",
+        "observedAt": "2026-11-30T23:57:08.487Z",
         "source": "pitchlab-feed"
       }
     },
@@ -828,7 +758,7 @@
       "result": {
         "home": 2,
         "away": 0,
-        "observedAt": "2026-11-29T19:01:33.588Z",
+        "observedAt": "2026-11-30T23:57:08.487Z",
         "source": "pitchlab-feed"
       }
     },
@@ -863,7 +793,7 @@
       "result": {
         "home": 0,
         "away": 0,
-        "observedAt": "2026-11-29T19:01:33.588Z",
+        "observedAt": "2026-11-30T23:57:08.487Z",
         "source": "pitchlab-feed"
       }
     },
@@ -898,7 +828,7 @@
       "result": {
         "home": 0,
         "away": 1,
-        "observedAt": "2026-11-29T19:01:33.588Z",
+        "observedAt": "2026-11-30T23:57:08.487Z",
         "source": "pitchlab-feed"
       }
     },
@@ -910,7 +840,7 @@
       "round": "Quarterfinals",
       "phase": "Quarterfinals",
       "startTime": "2026-11-29T20:00:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "liga-argentina.rosario-central",
         "league": "liga-argentina",
@@ -929,7 +859,13 @@
       },
       "venue": "Gigante de Arroyito, Rosario",
       "referee": "Pablo Dovalo",
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 2,
+        "away": 2,
+        "observedAt": "2026-11-30T23:57:08.487Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "liga-argentina-2026-11-29-boca-juniors-gimnasia-y-esg-tmdnlb",
@@ -939,7 +875,7 @@
       "round": "Quarterfinals",
       "phase": "Quarterfinals",
       "startTime": "2026-11-29T23:30:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "liga-argentina.boca-juniors",
         "league": "liga-argentina",
@@ -958,913 +894,16 @@
       },
       "venue": "Alberto Jose Armando, Buenos Aires",
       "referee": "Dario Herrera",
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 0,
+        "away": 0,
+        "observedAt": "2026-11-30T23:57:08.487Z",
+        "source": "pitchlab-feed"
+      }
     }
   ],
   "analyses": {
-    "liga-argentina-2026-11-07-talleres-estudiantes-la-eelr6t": {
-      "game": "liga-argentina-2026-11-07-talleres-estudiantes-la-eelr6t",
-      "model": {
-        "id": "pitchlab-statistical-liga-argentina",
-        "version": "2.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 1.482090445067405,
-        "away": 1.4833779469363415,
-        "total": 2.9654683920037463,
-        "margin": -0.001287501868936447
-      },
-      "x12": [
-        0.3791093810268171,
-        0.24121202451360463,
-        0.37967859445957863
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Talleres gana",
-          "p": 0.3791093810268171,
-          "fairOdds": 2.637761158248054
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.24121202451360463,
-          "fairOdds": 4.145730305180532
-        },
-        {
-          "market": "h2h",
-          "selection": "Estudiantes de La Plat gana",
-          "p": 0.37967859445957863,
-          "fairOdds": 2.6338066316942763
-        },
-        {
-          "market": "double_chance",
-          "selection": "Talleres o empate",
-          "p": 0.6203214055404218,
-          "fairOdds": 1.612067536390758
-        },
-        {
-          "market": "double_chance",
-          "selection": "Estudiantes de La Plat o empate",
-          "p": 0.6208906189731833,
-          "fairOdds": 1.6105896424297412
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.7587879754863958,
-          "fairOdds": 1.3178912058523111
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.7939345918759222,
-          "fairOdds": 1.2595496029933435
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.5690286191969925,
-          "fairOdds": 1.7573808526734382
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.43097138080300745,
-          "fairOdds": 2.3203396896952877
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.34503145640867994,
-          "fairOdds": 2.898286464685494
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.6549685435913201,
-          "fairOdds": 1.5267908814624978
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.5958042512141174,
-          "fairOdds": 1.6784035997766398
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.4041957487858826,
-          "fairOdds": 2.4740487820660797
-        },
-        {
-          "market": "team_totals",
-          "selection": "Talleres más de 1.5",
-          "line": 1.5,
-          "p": 0.4361622956676282,
-          "fairOdds": 2.2927245429807552
-        },
-        {
-          "market": "team_totals",
-          "selection": "Talleres menos de 1.5",
-          "line": 1.5,
-          "p": 0.5638377043323718,
-          "fairOdds": 1.7735600019585045
-        },
-        {
-          "market": "team_totals",
-          "selection": "Estudiantes de La Plat más de 1.5",
-          "line": 1.5,
-          "p": 0.43659567256859866,
-          "fairOdds": 2.290448721391938
-        },
-        {
-          "market": "team_totals",
-          "selection": "Estudiantes de La Plat menos de 1.5",
-          "line": 1.5,
-          "p": 0.5634043274314013,
-          "fairOdds": 1.7749242441197923
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–1",
-          "p": 0.11160319446576736,
-          "fairOdds": 8.960316994391547
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–2",
-          "p": 0.08403538958282601,
-          "fairOdds": 11.899748486492006
-        },
-        {
-          "market": "correct_score",
-          "selection": "2–1",
-          "p": 0.08396245084097122,
-          "fairOdds": 11.910085877484049
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Talleres gana",
-              "p": 0.3791093810268171,
-              "fairOdds": 2.637761158248054
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.24121202451360463,
-              "fairOdds": 4.145730305180532
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Estudiantes de La Plat gana",
-              "p": 0.37967859445957863,
-              "fairOdds": 2.6338066316942763
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Talleres o empate",
-              "p": 0.6203214055404218,
-              "fairOdds": 1.612067536390758
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Estudiantes de La Plat o empate",
-              "p": 0.6208906189731833,
-              "fairOdds": 1.6105896424297412
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.7587879754863958,
-              "fairOdds": 1.3178912058523111
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.7939345918759222,
-              "fairOdds": 1.2595496029933435
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.5690286191969925,
-              "fairOdds": 1.7573808526734382
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.43097138080300745,
-              "fairOdds": 2.3203396896952877
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.34503145640867994,
-              "fairOdds": 2.898286464685494
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.6549685435913201,
-              "fairOdds": 1.5267908814624978
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.5958042512141174,
-              "fairOdds": 1.6784035997766398
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.4041957487858826,
-              "fairOdds": 2.4740487820660797
-            }
-          ]
-        },
-        {
-          "group": "Goles por equipo (1.5)",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "Talleres más de 1.5",
-              "line": 1.5,
-              "p": 0.4361622956676282,
-              "fairOdds": 2.2927245429807552
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "Talleres menos de 1.5",
-              "line": 1.5,
-              "p": 0.5638377043323718,
-              "fairOdds": 1.7735600019585045
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "Estudiantes de La Plat más de 1.5",
-              "line": 1.5,
-              "p": 0.43659567256859866,
-              "fairOdds": 2.290448721391938
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "Estudiantes de La Plat menos de 1.5",
-              "line": 1.5,
-              "p": 0.5634043274314013,
-              "fairOdds": 1.7749242441197923
-            }
-          ]
-        },
-        {
-          "group": "Marcador exacto (más probables)",
-          "rows": [
-            {
-              "market": "correct_score",
-              "selection": "1-1",
-              "label": "1–1",
-              "p": 0.11160319446576736,
-              "fairOdds": 8.960316994391547
-            },
-            {
-              "market": "correct_score",
-              "selection": "1-2",
-              "label": "1–2",
-              "p": 0.08403538958282601,
-              "fairOdds": 11.899748486492006
-            },
-            {
-              "market": "correct_score",
-              "selection": "2-1",
-              "label": "2–1",
-              "p": 0.08396245084097122,
-              "fairOdds": 11.910085877484049
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 1,
-        "away": 1,
-        "p": 0.11160319446576736
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "1.25 goles/partido",
-          "detail": "en la media de la liga · 16 partidos"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.26 concedidos/partido",
-          "detail": "16 % más que la media · 16 partidos"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "1.48 goles/partido",
-          "detail": "17 % más que la media · ajustado por rival"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "1.27 concedidos/partido",
-          "detail": "18 % más que la media · ajustado por rival"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "×1.19",
-          "detail": "estimada de 240 partidos"
-        },
-        {
-          "key": "uncertainty",
-          "label": "Intervalo 90%",
-          "value": "goles 2.1–4.2",
-          "detail": "local 18%–63% · 240 partidos"
-        },
-        {
-          "key": "home_position",
-          "label": "Posición local",
-          "value": "26.º · 13 pts",
-          "detail": "de 30 equipos"
-        },
-        {
-          "key": "away_position",
-          "label": "Posición visitante",
-          "value": "23.º · 16 pts",
-          "detail": "de 30 equipos"
-        },
-        {
-          "key": "home_form",
-          "label": "Forma local",
-          "value": "P-E-P-P-G · 4 pts",
-          "detail": "5 goles a favor · 5 en contra"
-        },
-        {
-          "key": "away_form",
-          "label": "Forma visitante",
-          "value": "G-E-P-P-E · 5 pts",
-          "detail": "10 goles a favor · 10 en contra"
-        }
-      ],
-      "steps": [
-        "Sincronizando Liga Profesional Argentina · corte 7 nov 2026, 11:00",
-        "Fuerza ajustada por rival · TAL 0.99 / 1.18 · EST 1.17 / 1.16",
-        "Ponderando 211.6 partidos por antigüedad y calidad del rival",
-        "Proyección de goles 1.48 – 1.48 · total 2.97",
-        "Simulando 121 marcadores con incertidumbre del ajuste",
-        "20 mercados listos · marcador proyectado 1–2"
-      ],
-      "inputsAsOf": "2026-11-07T17:00:00.000Z",
-      "publishedAt": "2026-11-07T17:00:00.000Z",
-      "source": "pitchlab-football-v2",
-      "projectedScore": {
-        "home": 1,
-        "away": 2,
-        "p": 0.08403538958282601
-      },
-      "insights": {
-        "why": [
-          "Se esperan 3.0 goles: 1.5 de Talleres y 1.5 de Estudiantes de La Plat.",
-          "Talleres concede 18 % más que la media.",
-          "Estudiantes de La Plat anota 17 % más que la media."
-        ],
-        "restDays": {
-          "home": 7,
-          "away": 6
-        }
-      },
-      "matchContext": {
-        "referee": "Maximiliano Macheroni",
-        "refereeStats": {
-          "country": "Argentina",
-          "matches": 5,
-          "avgYellow": 5,
-          "avgRed": 0.2,
-          "avgFouls": 24.7,
-          "avgGoals": 2.8
-        },
-        "weather": {
-          "description": "clear",
-          "temperatureC": 32,
-          "windSpeedKmh": 93
-        },
-        "travelDistanceKm": 708,
-        "halfTimeScore": {
-          "home": 0,
-          "away": 1
-        },
-        "groupName": "Clausura, Group A",
-        "stageName": "Group stage",
-        "venueCity": "Cordoba",
-        "venueCountry": "Argentina",
-        "venueCapacity": 57000
-      }
-    },
-    "liga-argentina-2026-11-07-rosario-centra-estudiantes-ri-jl3otv": {
-      "game": "liga-argentina-2026-11-07-rosario-centra-estudiantes-ri-jl3otv",
-      "model": {
-        "id": "pitchlab-statistical-liga-argentina",
-        "version": "2.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 2.08851738853211,
-        "away": 0.5278938381985059,
-        "total": 2.616411226730616,
-        "margin": 1.5606235503336041
-      },
-      "x12": [
-        0.7412008807577041,
-        0.1763241208342213,
-        0.08247499840807483
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Rosario Central gana",
-          "p": 0.7412008807577041,
-          "fairOdds": 1.3491619154280208
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.1763241208342213,
-          "fairOdds": 5.671373804496056
-        },
-        {
-          "market": "h2h",
-          "selection": "Estudiantes de Río Cua gana",
-          "p": 0.08247499840807483,
-          "fairOdds": 12.124886563224154
-        },
-        {
-          "market": "double_chance",
-          "selection": "Rosario Central o empate",
-          "p": 0.9175250015919254,
-          "fairOdds": 1.0898885570038732
-        },
-        {
-          "market": "double_chance",
-          "selection": "Estudiantes de Río Cua o empate",
-          "p": 0.25879911924229615,
-          "fairOdds": 3.8640007853495337
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.8236758791657789,
-          "fairOdds": 1.214069788000594
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.734556740348814,
-          "fairOdds": 1.3613652221408201
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.48567617723105927,
-          "fairOdds": 2.0589850745844847
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.5143238227689407,
-          "fairOdds": 1.9443003721203258
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.2675643745715205,
-          "fairOdds": 3.7374183375548675
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.7324356254284795,
-          "fairOdds": 1.3653077011580281
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.3581390147225617,
-          "fairOdds": 2.7922118476108126
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.6418609852774383,
-          "fairOdds": 1.5579697519202846
-        },
-        {
-          "market": "team_totals",
-          "selection": "Rosario Central más de 1.5",
-          "line": 1.5,
-          "p": 0.6174186129667742,
-          "fairOdds": 1.6196466692101716
-        },
-        {
-          "market": "team_totals",
-          "selection": "Rosario Central menos de 1.5",
-          "line": 1.5,
-          "p": 0.38258138703322575,
-          "fairOdds": 2.613822924723606
-        },
-        {
-          "market": "team_totals",
-          "selection": "Estudiantes de Río Cua más de 1.5",
-          "line": 1.5,
-          "p": 0.09877797174323288,
-          "fairOdds": 10.12371465370272
-        },
-        {
-          "market": "team_totals",
-          "selection": "Estudiantes de Río Cua menos de 1.5",
-          "line": 1.5,
-          "p": 0.9012220282567671,
-          "fairOdds": 1.1096044799684923
-        },
-        {
-          "market": "correct_score",
-          "selection": "2–0",
-          "p": 0.15935239710255675,
-          "fairOdds": 6.275399794308807
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–0",
-          "p": 0.15380692084486938,
-          "fairOdds": 6.50165801712269
-        },
-        {
-          "market": "correct_score",
-          "selection": "3–0",
-          "p": 0.11093675075098786,
-          "fairOdds": 9.014145386722491
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Rosario Central gana",
-              "p": 0.7412008807577041,
-              "fairOdds": 1.3491619154280208
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.1763241208342213,
-              "fairOdds": 5.671373804496056
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Estudiantes de Río Cua gana",
-              "p": 0.08247499840807483,
-              "fairOdds": 12.124886563224154
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Rosario Central o empate",
-              "p": 0.9175250015919254,
-              "fairOdds": 1.0898885570038732
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Estudiantes de Río Cua o empate",
-              "p": 0.25879911924229615,
-              "fairOdds": 3.8640007853495337
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.8236758791657789,
-              "fairOdds": 1.214069788000594
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.734556740348814,
-              "fairOdds": 1.3613652221408201
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.48567617723105927,
-              "fairOdds": 2.0589850745844847
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.5143238227689407,
-              "fairOdds": 1.9443003721203258
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.2675643745715205,
-              "fairOdds": 3.7374183375548675
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.7324356254284795,
-              "fairOdds": 1.3653077011580281
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.3581390147225617,
-              "fairOdds": 2.7922118476108126
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.6418609852774383,
-              "fairOdds": 1.5579697519202846
-            }
-          ]
-        },
-        {
-          "group": "Goles por equipo (1.5)",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "Rosario Central más de 1.5",
-              "line": 1.5,
-              "p": 0.6174186129667742,
-              "fairOdds": 1.6196466692101716
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "Rosario Central menos de 1.5",
-              "line": 1.5,
-              "p": 0.38258138703322575,
-              "fairOdds": 2.613822924723606
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "Estudiantes de Río Cua más de 1.5",
-              "line": 1.5,
-              "p": 0.09877797174323288,
-              "fairOdds": 10.12371465370272
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "Estudiantes de Río Cua menos de 1.5",
-              "line": 1.5,
-              "p": 0.9012220282567671,
-              "fairOdds": 1.1096044799684923
-            }
-          ]
-        },
-        {
-          "group": "Marcador exacto (más probables)",
-          "rows": [
-            {
-              "market": "correct_score",
-              "selection": "2-0",
-              "label": "2–0",
-              "p": 0.15935239710255675,
-              "fairOdds": 6.275399794308807
-            },
-            {
-              "market": "correct_score",
-              "selection": "1-0",
-              "label": "1–0",
-              "p": 0.15380692084486938,
-              "fairOdds": 6.50165801712269
-            },
-            {
-              "market": "correct_score",
-              "selection": "3-0",
-              "label": "3–0",
-              "p": 0.11093675075098786,
-              "fairOdds": 9.014145386722491
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 2,
-        "away": 0,
-        "p": 0.15935239710255675
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "1.76 goles/partido",
-          "detail": "33 % más que la media · 16 partidos"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.32 concedidos/partido",
-          "detail": "22 % más que la media · 16 partidos"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "0.53 goles/partido",
-          "detail": "35 % menos que la media · ajustado por rival"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "0.81 concedidos/partido",
-          "detail": "25 % menos que la media · ajustado por rival"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "×1.19",
-          "detail": "estimada de 240 partidos"
-        },
-        {
-          "key": "uncertainty",
-          "label": "Intervalo 90%",
-          "value": "goles 1.8–3.8",
-          "detail": "local 52%–90% · 240 partidos"
-        },
-        {
-          "key": "home_position",
-          "label": "Posición local",
-          "value": "1.º · 34 pts",
-          "detail": "de 30 equipos"
-        },
-        {
-          "key": "away_position",
-          "label": "Posición visitante",
-          "value": "30.º · 9 pts",
-          "detail": "de 30 equipos"
-        },
-        {
-          "key": "home_form",
-          "label": "Forma local",
-          "value": "E-G-G-G-G · 13 pts",
-          "detail": "13 goles a favor · 4 en contra"
-        },
-        {
-          "key": "away_form",
-          "label": "Forma visitante",
-          "value": "P-P-G-P-P · 3 pts",
-          "detail": "5 goles a favor · 8 en contra"
-        }
-      ],
-      "steps": [
-        "Sincronizando Liga Profesional Argentina · corte 7 nov 2026, 13:30",
-        "Fuerza ajustada por rival · ROS 1.33 / 0.75 · EST 0.65 / 1.22",
-        "Ponderando 211.6 partidos por antigüedad y calidad del rival",
-        "Proyección de goles 2.09 – 0.53 · total 2.62",
-        "Simulando 121 marcadores con incertidumbre del ajuste",
-        "20 mercados listos · marcador proyectado 2–0"
-      ],
-      "inputsAsOf": "2026-11-07T19:30:00.000Z",
-      "publishedAt": "2026-11-07T19:30:00.000Z",
-      "source": "pitchlab-football-v2",
-      "projectedScore": {
-        "home": 2,
-        "away": 0,
-        "p": 0.15935239710255675
-      },
-      "insights": {
-        "why": [
-          "Se esperan 2.6 goles: 2.1 de Rosario Central y 0.5 de Estudiantes de Río Cua.",
-          "Estudiantes de Río Cua anota 35 % menos que la media.",
-          "Rosario Central anota 33 % más que la media."
-        ],
-        "restDays": {
-          "home": 7,
-          "away": 8
-        }
-      },
-      "matchContext": {
-        "referee": "Hernan Mastrangelo",
-        "refereeStats": {
-          "country": "Argentina",
-          "matches": 55,
-          "avgYellow": 4.78,
-          "avgRed": 0.22,
-          "avgFouls": 26.6,
-          "avgGoals": 1.96
-        },
-        "weather": {
-          "description": "clear",
-          "temperatureC": 31,
-          "windSpeedKmh": 64
-        },
-        "halfTimeScore": {
-          "home": 1,
-          "away": 0
-        },
-        "groupName": "Clausura, Group B",
-        "stageName": "Group stage",
-        "venueCity": "Rosario",
-        "venueCountry": "Argentina",
-        "venueCapacity": 50250
-      }
-    },
     "liga-argentina-2026-11-07-boca-juniors-defensa-y-just-vmiubj": {
       "game": "liga-argentina-2026-11-07-boca-juniors-defensa-y-just-vmiubj",
       "model": {
@@ -2746,11 +1785,11 @@
         "referee": "Pablo Dovalo",
         "refereeStats": {
           "country": "Argentina",
-          "matches": 58,
-          "avgYellow": 3.9,
-          "avgRed": 0.4,
-          "avgFouls": 25.6,
-          "avgGoals": 2.24
+          "matches": 59,
+          "avgYellow": 3.95,
+          "avgRed": 0.39,
+          "avgFouls": 25.9,
+          "avgGoals": 2.27
         },
         "weather": {
           "description": "clear",
@@ -3198,8 +2237,8 @@
         "referee": "Leandro Rey Hilfer",
         "refereeStats": {
           "country": "Argentina",
-          "matches": 89,
-          "avgYellow": 4.79,
+          "matches": 90,
+          "avgYellow": 4.82,
           "avgRed": 0.2,
           "avgFouls": 24.4,
           "avgGoals": 2.1
@@ -5609,8 +4648,8 @@
         "referee": "Leandro Rey Hilfer",
         "refereeStats": {
           "country": "Argentina",
-          "matches": 89,
-          "avgYellow": 4.79,
+          "matches": 90,
+          "avgYellow": 4.82,
           "avgRed": 0.2,
           "avgFouls": 24.4,
           "avgGoals": 2.1
@@ -6097,11 +5136,11 @@
         "referee": "Pablo Dovalo",
         "refereeStats": {
           "country": "Argentina",
-          "matches": 58,
-          "avgYellow": 3.9,
-          "avgRed": 0.4,
-          "avgFouls": 25.6,
-          "avgGoals": 2.24
+          "matches": 59,
+          "avgYellow": 3.95,
+          "avgRed": 0.39,
+          "avgFouls": 25.9,
+          "avgGoals": 2.27
         },
         "weather": {
           "description": "clear",
@@ -6585,11 +5624,11 @@
         "referee": "Dario Herrera",
         "refereeStats": {
           "country": "Argentina",
-          "matches": 102,
-          "avgYellow": 5.51,
+          "matches": 103,
+          "avgYellow": 5.5,
           "avgRed": 0.33,
-          "avgFouls": 24.6,
-          "avgGoals": 2.1
+          "avgFouls": 24.7,
+          "avgGoals": 2.09
         },
         "weather": {
           "description": "clear",
@@ -9053,11 +8092,11 @@
         "referee": "Pablo Dovalo",
         "refereeStats": {
           "country": "Argentina",
-          "matches": 58,
-          "avgYellow": 3.9,
-          "avgRed": 0.4,
-          "avgFouls": 25.6,
-          "avgGoals": 2.24
+          "matches": 59,
+          "avgYellow": 3.95,
+          "avgRed": 0.39,
+          "avgFouls": 25.9,
+          "avgGoals": 2.27
         },
         "weather": {
           "description": "clear",
@@ -9065,6 +8104,18 @@
           "windSpeedKmh": 34
         },
         "travelDistanceKm": 286,
+        "halfTimeScore": {
+          "home": 1,
+          "away": 1
+        },
+        "extraTimeScore": {
+          "home": 0,
+          "away": 0
+        },
+        "penaltyShootout": {
+          "home": 3,
+          "away": 2
+        },
         "groupName": "Clausura, Group B",
         "stageName": "Quarterfinals",
         "venueCity": "Rosario",
@@ -9536,18 +8587,26 @@
         "referee": "Dario Herrera",
         "refereeStats": {
           "country": "Argentina",
-          "matches": 102,
-          "avgYellow": 5.51,
+          "matches": 103,
+          "avgYellow": 5.5,
           "avgRed": 0.33,
-          "avgFouls": 24.6,
-          "avgGoals": 2.1
+          "avgFouls": 24.7,
+          "avgGoals": 2.09
         },
         "weather": {
-          "description": "unknown",
+          "description": "clear",
           "temperatureC": 27,
           "windSpeedKmh": 38
         },
         "travelDistanceKm": 50,
+        "halfTimeScore": {
+          "home": 0,
+          "away": 0
+        },
+        "extraTimeScore": {
+          "home": 1,
+          "away": 0
+        },
         "stageName": "Quarterfinals",
         "venueCity": "Buenos Aires",
         "venueCountry": "Argentina",
@@ -9561,19 +8620,39 @@
       "name": "Rosario Central",
       "shortName": "Rosario Central",
       "code": "ROS",
-      "played": 17,
+      "played": 18,
       "won": 11,
-      "drawn": 4,
+      "drawn": 5,
       "lost": 2,
-      "goalsFor": 29,
-      "goalsAgainst": 13,
+      "goalsFor": 31,
+      "goalsAgainst": 15,
+      "points": 38,
+      "form": [
+        "W",
+        "W",
+        "W",
+        "W",
+        "D"
+      ]
+    },
+    {
+      "teamId": "liga-argentina.boca-juniors",
+      "name": "Boca Juniors",
+      "shortName": "Boca Juniors",
+      "code": "BOC",
+      "played": 18,
+      "won": 10,
+      "drawn": 7,
+      "lost": 1,
+      "goalsFor": 26,
+      "goalsAgainst": 14,
       "points": 37,
       "form": [
         "W",
         "W",
         "W",
         "W",
-        "W"
+        "D"
       ]
     },
     {
@@ -9597,23 +8676,23 @@
       ]
     },
     {
-      "teamId": "liga-argentina.boca-juniors",
-      "name": "Boca Juniors",
-      "shortName": "Boca Juniors",
-      "code": "BOC",
-      "played": 17,
-      "won": 10,
+      "teamId": "liga-argentina.gimnasia-y-esgrima",
+      "name": "Gimnasia y Esgrima",
+      "shortName": "Gimnasia y Esgrima",
+      "code": "GIM",
+      "played": 18,
+      "won": 9,
       "drawn": 6,
-      "lost": 1,
-      "goalsFor": 26,
-      "goalsAgainst": 14,
-      "points": 36,
+      "lost": 3,
+      "goalsFor": 27,
+      "goalsAgainst": 22,
+      "points": 33,
       "form": [
         "W",
         "W",
         "W",
-        "W",
-        "W"
+        "D",
+        "D"
       ]
     },
     {
@@ -9634,26 +8713,6 @@
         "W",
         "W",
         "W"
-      ]
-    },
-    {
-      "teamId": "liga-argentina.gimnasia-y-esgrima",
-      "name": "Gimnasia y Esgrima",
-      "shortName": "Gimnasia y Esgrima",
-      "code": "GIM",
-      "played": 17,
-      "won": 9,
-      "drawn": 5,
-      "lost": 3,
-      "goalsFor": 27,
-      "goalsAgainst": 22,
-      "points": 32,
-      "form": [
-        "W",
-        "W",
-        "W",
-        "W",
-        "D"
       ]
     },
     {
@@ -9701,19 +8760,19 @@
       "name": "Barracas Central",
       "shortName": "Barracas Central",
       "code": "BAR",
-      "played": 17,
+      "played": 18,
       "won": 8,
-      "drawn": 5,
+      "drawn": 6,
       "lost": 4,
-      "goalsFor": 18,
-      "goalsAgainst": 13,
-      "points": 29,
+      "goalsFor": 20,
+      "goalsAgainst": 15,
+      "points": 30,
       "form": [
-        "D",
         "W",
         "D",
         "W",
-        "W"
+        "W",
+        "D"
       ]
     },
     {

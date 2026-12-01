@@ -1,238 +1,8 @@
 {
   "schemaVersion": 1,
   "league": "serie-a",
-  "observedAt": "2026-11-30T15:58:31.515Z",
+  "observedAt": "2026-12-01T00:05:25.132Z",
   "entries": [
-    {
-      "gameId": "serie-a-2026-27-md12-atalanta-bc-internazionale-milano",
-      "source": "polymarket",
-      "unit": "usd",
-      "observedAt": "2026-11-22T19:33:43.299Z",
-      "outcomes": [
-        {
-          "side": "home",
-          "volume": 5350.008607,
-          "price": 0.175
-        },
-        {
-          "side": "draw",
-          "volume": 939.789316,
-          "price": 0.205
-        },
-        {
-          "side": "away",
-          "volume": 38494.611112,
-          "price": 0.625
-        }
-      ]
-    },
-    {
-      "gameId": "serie-a-2026-27-md12-bologna-udinese",
-      "source": "polymarket",
-      "unit": "usd",
-      "observedAt": "2026-11-22T12:54:05.884Z",
-      "outcomes": [
-        {
-          "side": "home",
-          "volume": 19942.231518,
-          "price": 0.555
-        },
-        {
-          "side": "draw",
-          "volume": 886.6712819999999,
-          "price": 0.255
-        },
-        {
-          "side": "away",
-          "volume": 1968.9110750000002,
-          "price": 0.185
-        }
-      ]
-    },
-    {
-      "gameId": "serie-a-2026-27-md12-como-cagliari",
-      "source": "polymarket",
-      "unit": "usd",
-      "observedAt": "2026-11-21T13:03:02.160Z",
-      "outcomes": [
-        {
-          "side": "home",
-          "volume": 7458.717204999999,
-          "price": 0.765
-        },
-        {
-          "side": "draw",
-          "volume": 282.37394800000004,
-          "price": 0.155
-        },
-        {
-          "side": "away",
-          "volume": 6899.929432999998,
-          "price": 0.085
-        }
-      ]
-    },
-    {
-      "gameId": "serie-a-2026-27-md12-juventus-venezia",
-      "source": "polymarket",
-      "unit": "usd",
-      "observedAt": "2026-11-21T21:56:14.155Z",
-      "outcomes": [
-        {
-          "side": "home",
-          "volume": 6700.527211,
-          "price": 0.725
-        },
-        {
-          "side": "draw",
-          "volume": 72.818716,
-          "price": 0.175
-        },
-        {
-          "side": "away",
-          "volume": 496.409392,
-          "price": 0.105
-        }
-      ]
-    },
-    {
-      "gameId": "serie-a-2026-27-md12-lazio-lecce",
-      "source": "polymarket",
-      "unit": "usd",
-      "observedAt": "2026-11-21T13:03:02.160Z",
-      "outcomes": [
-        {
-          "side": "home",
-          "volume": 76476.749567,
-          "price": 0.655
-        },
-        {
-          "side": "draw",
-          "volume": 16271.147551,
-          "price": 0.205
-        },
-        {
-          "side": "away",
-          "volume": 11733.628531,
-          "price": 0.135
-        }
-      ]
-    },
-    {
-      "gameId": "serie-a-2026-27-md12-milan-frosinone",
-      "source": "polymarket",
-      "unit": "usd",
-      "observedAt": "2026-11-22T12:54:05.884Z",
-      "outcomes": [
-        {
-          "side": "home",
-          "volume": 100655.17765700001,
-          "price": 0.595
-        },
-        {
-          "side": "draw",
-          "volume": 2078.7150220000003,
-          "price": 0.215
-        },
-        {
-          "side": "away",
-          "volume": 1291.27943,
-          "price": 0.185
-        }
-      ]
-    },
-    {
-      "gameId": "serie-a-2026-27-md12-monza-fiorentina",
-      "source": "polymarket",
-      "unit": "usd",
-      "observedAt": "2026-11-23T15:15:15.858Z",
-      "outcomes": [
-        {
-          "side": "home",
-          "volume": 2351.308442,
-          "price": 0.255
-        },
-        {
-          "side": "draw",
-          "volume": 3270.449247,
-          "price": 0.255
-        },
-        {
-          "side": "away",
-          "volume": 9891.891384,
-          "price": 0.505
-        }
-      ]
-    },
-    {
-      "gameId": "serie-a-2026-27-md12-napoli-torino",
-      "source": "polymarket",
-      "unit": "usd",
-      "observedAt": "2026-11-21T19:09:30.757Z",
-      "outcomes": [
-        {
-          "side": "home",
-          "volume": 57451.82897899999,
-          "price": 0.635
-        },
-        {
-          "side": "draw",
-          "volume": 575.125677,
-          "price": 0.215
-        },
-        {
-          "side": "away",
-          "volume": 1699.427722,
-          "price": 0.145
-        }
-      ]
-    },
-    {
-      "gameId": "serie-a-2026-27-md12-parma-roma",
-      "source": "polymarket",
-      "unit": "usd",
-      "observedAt": "2026-11-21T13:03:02.160Z",
-      "outcomes": [
-        {
-          "side": "home",
-          "volume": 5091.403028999999,
-          "price": 0.065
-        },
-        {
-          "side": "draw",
-          "volume": 171.225884,
-          "price": 0.135
-        },
-        {
-          "side": "away",
-          "volume": 20022.830257,
-          "price": 0.795
-        }
-      ]
-    },
-    {
-      "gameId": "serie-a-2026-27-md12-sassuolo-genoa-cfc",
-      "source": "polymarket",
-      "unit": "usd",
-      "observedAt": "2026-11-22T12:54:05.884Z",
-      "outcomes": [
-        {
-          "side": "home",
-          "volume": 1034.6049050000001,
-          "price": 0.345
-        },
-        {
-          "side": "draw",
-          "volume": 4691.6073639999995,
-          "price": 0.295
-        },
-        {
-          "side": "away",
-          "volume": 6118.862359000001,
-          "price": 0.355
-        }
-      ]
-    },
     {
       "gameId": "serie-a-2026-27-md13-cagliari-milan",
       "source": "polymarket",
@@ -460,6 +230,236 @@
           "side": "away",
           "volume": 47887.579487,
           "price": 0.395
+        }
+      ]
+    },
+    {
+      "gameId": "serie-a-2026-27-md14-bologna-roma",
+      "source": "polymarket",
+      "unit": "usd",
+      "observedAt": "2026-12-01T00:05:25.132Z",
+      "outcomes": [
+        {
+          "side": "home",
+          "volume": 196.798221,
+          "price": 0.195
+        },
+        {
+          "side": "draw",
+          "volume": 4.166667,
+          "price": 0.23
+        },
+        {
+          "side": "away",
+          "volume": 7163.5095280000005,
+          "price": 0.575
+        }
+      ]
+    },
+    {
+      "gameId": "serie-a-2026-27-md14-fiorentina-cagliari",
+      "source": "polymarket",
+      "unit": "usd",
+      "observedAt": "2026-12-01T00:05:25.132Z",
+      "outcomes": [
+        {
+          "side": "home",
+          "volume": 0,
+          "price": 0.585
+        },
+        {
+          "side": "draw",
+          "volume": 4.166667,
+          "price": 0.235
+        },
+        {
+          "side": "away",
+          "volume": 0,
+          "price": 0.185
+        }
+      ]
+    },
+    {
+      "gameId": "serie-a-2026-27-md14-frosinone-internazionale-milano",
+      "source": "polymarket",
+      "unit": "usd",
+      "observedAt": "2026-12-01T00:05:25.132Z",
+      "outcomes": [
+        {
+          "side": "home",
+          "volume": 0,
+          "price": 0.185
+        },
+        {
+          "side": "draw",
+          "volume": 442.10526400000003,
+          "price": 0.18
+        },
+        {
+          "side": "away",
+          "volume": 1574.918803,
+          "price": 0.635
+        }
+      ]
+    },
+    {
+      "gameId": "serie-a-2026-27-md14-genoa-cfc-torino",
+      "source": "polymarket",
+      "unit": "usd",
+      "observedAt": "2026-12-01T00:05:25.132Z",
+      "outcomes": [
+        {
+          "side": "home",
+          "volume": 0,
+          "price": 0.43
+        },
+        {
+          "side": "draw",
+          "volume": 3.225807,
+          "price": 0.305
+        },
+        {
+          "side": "away",
+          "volume": 143.814671,
+          "price": 0.27
+        }
+      ]
+    },
+    {
+      "gameId": "serie-a-2026-27-md14-juventus-udinese",
+      "source": "polymarket",
+      "unit": "usd",
+      "observedAt": "2026-12-01T00:05:25.132Z",
+      "outcomes": [
+        {
+          "side": "home",
+          "volume": 8.108551,
+          "price": 0.68
+        },
+        {
+          "side": "draw",
+          "volume": 4.761905,
+          "price": 0.205
+        },
+        {
+          "side": "away",
+          "volume": 0,
+          "price": 0.115
+        }
+      ]
+    },
+    {
+      "gameId": "serie-a-2026-27-md14-lazio-atalanta-bc",
+      "source": "polymarket",
+      "unit": "usd",
+      "observedAt": "2026-12-01T00:05:25.132Z",
+      "outcomes": [
+        {
+          "side": "home",
+          "volume": 508.600001,
+          "price": 0.48
+        },
+        {
+          "side": "draw",
+          "volume": 20,
+          "price": 0.245
+        },
+        {
+          "side": "away",
+          "volume": 0,
+          "price": 0.28
+        }
+      ]
+    },
+    {
+      "gameId": "serie-a-2026-27-md14-milan-parma",
+      "source": "polymarket",
+      "unit": "usd",
+      "observedAt": "2026-12-01T00:05:25.132Z",
+      "outcomes": [
+        {
+          "side": "home",
+          "volume": 5.996473,
+          "price": 0.795
+        },
+        {
+          "side": "draw",
+          "volume": 6.666667,
+          "price": 0.145
+        },
+        {
+          "side": "away",
+          "volume": 200,
+          "price": 0.065
+        }
+      ]
+    },
+    {
+      "gameId": "serie-a-2026-27-md14-monza-como",
+      "source": "polymarket",
+      "unit": "usd",
+      "observedAt": "2026-12-01T00:05:25.132Z",
+      "outcomes": [
+        {
+          "side": "home",
+          "volume": 24.666667,
+          "price": 0.125
+        },
+        {
+          "side": "draw",
+          "volume": 4.761905,
+          "price": 0.195
+        },
+        {
+          "side": "away",
+          "volume": 165.217388,
+          "price": 0.685
+        }
+      ]
+    },
+    {
+      "gameId": "serie-a-2026-27-md14-napoli-lecce",
+      "source": "polymarket",
+      "unit": "usd",
+      "observedAt": "2026-12-01T00:05:25.132Z",
+      "outcomes": [
+        {
+          "side": "home",
+          "volume": 79.30298099999999,
+          "price": 0.735
+        },
+        {
+          "side": "draw",
+          "volume": 16.666668,
+          "price": 0.165
+        },
+        {
+          "side": "away",
+          "volume": 15,
+          "price": 0.1
+        }
+      ]
+    },
+    {
+      "gameId": "serie-a-2026-27-md14-venezia-sassuolo",
+      "source": "polymarket",
+      "unit": "usd",
+      "observedAt": "2026-12-01T00:05:25.132Z",
+      "outcomes": [
+        {
+          "side": "home",
+          "volume": 0,
+          "price": 0.42
+        },
+        {
+          "side": "draw",
+          "volume": 10.714287,
+          "price": 0.275
+        },
+        {
+          "side": "away",
+          "volume": 10.041667,
+          "price": 0.305
         }
       ]
     }

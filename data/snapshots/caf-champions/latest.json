@@ -5,7 +5,7 @@
   "season": "caf-champions-2026-27",
   "seasonLabel": "2026/27",
   "periodLabel": "Qualification Round 2",
-  "updatedAt": "2026-11-29T19:01:33.588Z",
+  "updatedAt": "2026-11-30T23:57:08.487Z",
   "source": "pitchlab-football-v2",
   "provenance": "derived",
   "isDemo": false,
@@ -18,8 +18,8 @@
       "forPerGame": 1.25,
       "againstPerGame": 0.25,
       "gamesPlayed": 4,
-      "adjustedFor": 0.8496400647046753,
-      "adjustedAgainst": 0.6092983543948801
+      "adjustedFor": 0.8451186050939453,
+      "adjustedAgainst": 0.6056272935991638
     },
     "caf-champions.kvz": {
       "teamId": "caf-champions.kvz",
@@ -29,8 +29,8 @@
       "forPerGame": 0,
       "againstPerGame": 2,
       "gamesPlayed": 2,
-      "adjustedFor": 0.6829519433187825,
-      "adjustedAgainst": 0.9254937731836176
+      "adjustedFor": 0.6777819254326617,
+      "adjustedAgainst": 0.9205666641365242
     },
     "caf-champions.port": {
       "teamId": "caf-champions.port",
@@ -40,8 +40,8 @@
       "forPerGame": 0.5,
       "againstPerGame": 3,
       "gamesPlayed": 2,
-      "adjustedFor": 0.7632450958261604,
-      "adjustedAgainst": 1.0345082098418472
+      "adjustedFor": 0.7578980897583474,
+      "adjustedAgainst": 1.0294081118394158
     },
     "caf-champions.zamalek": {
       "teamId": "caf-champions.zamalek",
@@ -51,8 +51,8 @@
       "forPerGame": 1.8,
       "againstPerGame": 0.2,
       "gamesPlayed": 5,
-      "adjustedFor": 0.9738620783419312,
-      "adjustedAgainst": 0.5733443288535129
+      "adjustedFor": 0.9693795894237234,
+      "adjustedAgainst": 0.5698220614630953
     },
     "caf-champions.js-saoura": {
       "teamId": "caf-champions.js-saoura",
@@ -62,19 +62,19 @@
       "forPerGame": 1,
       "againstPerGame": 1.5,
       "gamesPlayed": 2,
-      "adjustedFor": 0.8067287930534706,
-      "adjustedAgainst": 0.8643926424518323
+      "adjustedFor": 0.817549552917201,
+      "adjustedAgainst": 0.8670271293436066
     },
     "caf-champions.horoya": {
       "teamId": "caf-champions.horoya",
       "name": "Horoya",
       "shortName": "Horoya",
       "code": "HOR",
-      "forPerGame": 1,
-      "againstPerGame": 0.75,
-      "gamesPlayed": 4,
-      "adjustedFor": 0.8055639918836571,
-      "adjustedAgainst": 0.7343405161292422
+      "forPerGame": 0.8,
+      "againstPerGame": 0.6,
+      "gamesPlayed": 5,
+      "adjustedFor": 0.7638554472247387,
+      "adjustedAgainst": 0.6462540267428746
     },
     "caf-champions.el-merriekh-bentiu": {
       "teamId": "caf-champions.el-merriekh-bentiu",
@@ -84,8 +84,8 @@
       "forPerGame": 1,
       "againstPerGame": 1.25,
       "gamesPlayed": 4,
-      "adjustedFor": 0.7992905012394211,
-      "adjustedAgainst": 0.8139237916419819
+      "adjustedFor": 0.7947280383893122,
+      "adjustedAgainst": 0.809997914496521
     },
     "caf-champions.heegan": {
       "teamId": "caf-champions.heegan",
@@ -95,8 +95,8 @@
       "forPerGame": 0,
       "againstPerGame": 2,
       "gamesPlayed": 2,
-      "adjustedFor": 0.6508269355832299,
-      "adjustedAgainst": 0.9358782550575198
+      "adjustedFor": 0.6457919215387231,
+      "adjustedAgainst": 0.9309551750181105
     },
     "caf-champions.aigle-noir-cs": {
       "teamId": "caf-champions.aigle-noir-cs",
@@ -106,19 +106,19 @@
       "forPerGame": 0,
       "againstPerGame": 1.5,
       "gamesPlayed": 2,
-      "adjustedFor": 0.6912335018421164,
-      "adjustedAgainst": 0.8305626388729446
+      "adjustedFor": 0.6922878848761639,
+      "adjustedAgainst": 0.8416460595546565
     },
     "caf-champions.al-hilal-omdurman": {
       "teamId": "caf-champions.al-hilal-omdurman",
       "name": "Al-Hilal Omdurman",
       "shortName": "Al-Hilal Omdurman",
       "code": "ALH",
-      "forPerGame": 1.75,
+      "forPerGame": 1.4,
       "againstPerGame": 0,
-      "gamesPlayed": 4,
-      "adjustedFor": 0.9706712321321309,
-      "adjustedAgainst": 0.5617411945781332
+      "gamesPlayed": 5,
+      "adjustedFor": 0.8815692609608685,
+      "adjustedAgainst": 0.5212021033012927
     },
     "caf-champions.cffa": {
       "teamId": "caf-champions.cffa",
@@ -128,8 +128,8 @@
       "forPerGame": 1,
       "againstPerGame": 2.25,
       "gamesPlayed": 4,
-      "adjustedFor": 0.785757558099592,
-      "adjustedAgainst": 1.073486540420945
+      "adjustedFor": 0.7812193040882206,
+      "adjustedAgainst": 1.0692473135833414
     },
     "caf-champions.lijabatho": {
       "teamId": "caf-champions.lijabatho",
@@ -139,8 +139,8 @@
       "forPerGame": 0.5,
       "againstPerGame": 1.5,
       "gamesPlayed": 2,
-      "adjustedFor": 0.6809268545974749,
-      "adjustedAgainst": 0.8666412518673127
+      "adjustedFor": 0.6759165332497928,
+      "adjustedAgainst": 0.8617979771169079
     },
     "caf-champions.mangasport": {
       "teamId": "caf-champions.mangasport",
@@ -150,8 +150,8 @@
       "forPerGame": 1.5,
       "againstPerGame": 1.5,
       "gamesPlayed": 2,
-      "adjustedFor": 0.8296684463409743,
-      "adjustedAgainst": 0.8771177626542337
+      "adjustedFor": 0.8243098934672347,
+      "adjustedAgainst": 0.8722639170728561
     },
     "caf-champions.african-stars": {
       "teamId": "caf-champions.african-stars",
@@ -161,8 +161,8 @@
       "forPerGame": 0.75,
       "againstPerGame": 2,
       "gamesPlayed": 4,
-      "adjustedFor": 0.7364010199288125,
-      "adjustedAgainst": 0.9777739916224267
+      "adjustedFor": 0.731897870193964,
+      "adjustedAgainst": 0.9736983056900927
     },
     "caf-champions.aiglons-n-djamena": {
       "teamId": "caf-champions.aiglons-n-djamena",
@@ -172,8 +172,8 @@
       "forPerGame": 0,
       "againstPerGame": 1.5,
       "gamesPlayed": 2,
-      "adjustedFor": 0.6543507545958374,
-      "adjustedAgainst": 0.8758981220360188
+      "adjustedFor": 0.6471291191186035,
+      "adjustedAgainst": 0.8697699250625763
     },
     "caf-champions.sidama-bunna": {
       "teamId": "caf-champions.sidama-bunna",
@@ -183,8 +183,8 @@
       "forPerGame": 0.75,
       "againstPerGame": 1,
       "gamesPlayed": 4,
-      "adjustedFor": 0.748093765409719,
-      "adjustedAgainst": 0.7924337371003702
+      "adjustedFor": 0.7498302027214022,
+      "adjustedAgainst": 0.802981408696005
     },
     "caf-champions.canchungo": {
       "teamId": "caf-champions.canchungo",
@@ -194,8 +194,8 @@
       "forPerGame": 0,
       "againstPerGame": 1,
       "gamesPlayed": 2,
-      "adjustedFor": 0.6597401606533292,
-      "adjustedAgainst": 0.8184685018370925
+      "adjustedFor": 0.6546711736868894,
+      "adjustedAgainst": 0.8136590795535082
     },
     "caf-champions.teungueth": {
       "teamId": "caf-champions.teungueth",
@@ -205,8 +205,8 @@
       "forPerGame": 0.5,
       "againstPerGame": 0.75,
       "gamesPlayed": 4,
-      "adjustedFor": 0.6667001662334623,
-      "adjustedAgainst": 0.7570522262489914
+      "adjustedFor": 0.6623287421041585,
+      "adjustedAgainst": 0.7531493654368421
     },
     "caf-champions.san-pedro": {
       "teamId": "caf-champions.san-pedro",
@@ -216,8 +216,8 @@
       "forPerGame": 1.25,
       "againstPerGame": 1.5,
       "gamesPlayed": 4,
-      "adjustedFor": 0.8664482988731519,
-      "adjustedAgainst": 0.9158109917170049
+      "adjustedFor": 0.8617256856112288,
+      "adjustedAgainst": 0.9117907708859118
     },
     "caf-champions.rivers-united": {
       "teamId": "caf-champions.rivers-united",
@@ -227,8 +227,8 @@
       "forPerGame": 1.5,
       "againstPerGame": 1.5,
       "gamesPlayed": 2,
-      "adjustedFor": 0.8425450892756091,
-      "adjustedAgainst": 0.8518433075937082
+      "adjustedFor": 0.8371567910813336,
+      "adjustedAgainst": 0.8470488112198277
     },
     "caf-champions.vipers": {
       "teamId": "caf-champions.vipers",
@@ -238,8 +238,8 @@
       "forPerGame": 0.5,
       "againstPerGame": 0.5,
       "gamesPlayed": 2,
-      "adjustedFor": 0.7490989224066821,
-      "adjustedAgainst": 0.732649753273477
+      "adjustedFor": 0.7437556099348003,
+      "adjustedAgainst": 0.7279241202239152
     },
     "caf-champions.nouadhibou": {
       "teamId": "caf-champions.nouadhibou",
@@ -249,8 +249,8 @@
       "forPerGame": 0.8,
       "againstPerGame": 0.6,
       "gamesPlayed": 5,
-      "adjustedFor": 0.7381876361992934,
-      "adjustedAgainst": 0.6506603375806213
+      "adjustedFor": 0.7339104439711921,
+      "adjustedAgainst": 0.6473077920020391
     },
     "caf-champions.star-sport-academy": {
       "teamId": "caf-champions.star-sport-academy",
@@ -260,8 +260,8 @@
       "forPerGame": 0.25,
       "againstPerGame": 1,
       "gamesPlayed": 4,
-      "adjustedFor": 0.6223664727631841,
-      "adjustedAgainst": 0.7601815507257101
+      "adjustedFor": 0.6181989498483786,
+      "adjustedAgainst": 0.7564080918262946
     },
     "caf-champions.medina-united": {
       "teamId": "caf-champions.medina-united",
@@ -271,8 +271,8 @@
       "forPerGame": 0.5,
       "againstPerGame": 0.5,
       "gamesPlayed": 2,
-      "adjustedFor": 0.7306507678925639,
-      "adjustedAgainst": 0.7545697588587477
+      "adjustedFor": 0.7254306065859146,
+      "adjustedAgainst": 0.7497859681342769
     },
     "caf-champions.al-merrikh-khartoum": {
       "teamId": "caf-champions.al-merrikh-khartoum",
@@ -282,8 +282,8 @@
       "forPerGame": 0.75,
       "againstPerGame": 0.25,
       "gamesPlayed": 4,
-      "adjustedFor": 0.7352297844504719,
-      "adjustedAgainst": 0.6205464757298459
+      "adjustedFor": 0.7444997283575129,
+      "adjustedAgainst": 0.6218433352034739
     },
     "caf-champions.power-dynamos": {
       "teamId": "caf-champions.power-dynamos",
@@ -293,8 +293,8 @@
       "forPerGame": 0,
       "againstPerGame": 1,
       "gamesPlayed": 2,
-      "adjustedFor": 0.6811475597665938,
-      "adjustedAgainst": 0.8057682672415084
+      "adjustedFor": 0.675170219373527,
+      "adjustedAgainst": 0.7984080532309122
     },
     "caf-champions.gaborone-united": {
       "teamId": "caf-champions.gaborone-united",
@@ -304,8 +304,8 @@
       "forPerGame": 1,
       "againstPerGame": 1.5,
       "gamesPlayed": 2,
-      "adjustedFor": 0.8070099517033292,
-      "adjustedAgainst": 0.8122191582055293
+      "adjustedFor": 0.8016185155254089,
+      "adjustedAgainst": 0.8074703615798827
     },
     "caf-champions.young-africans": {
       "teamId": "caf-champions.young-africans",
@@ -315,8 +315,8 @@
       "forPerGame": 2.2,
       "againstPerGame": 0.8,
       "gamesPlayed": 5,
-      "adjustedFor": 1.0773195538308802,
-      "adjustedAgainst": 0.7325209305166963
+      "adjustedFor": 1.0726126285216984,
+      "adjustedAgainst": 0.7288588709350377
     },
     "caf-champions.africain": {
       "teamId": "caf-champions.africain",
@@ -326,8 +326,8 @@
       "forPerGame": 1,
       "againstPerGame": 0.8,
       "gamesPlayed": 5,
-      "adjustedFor": 0.8095140843396095,
-      "adjustedAgainst": 0.6923491618095653
+      "adjustedFor": 0.8051267205813952,
+      "adjustedAgainst": 0.6889847783501055
     },
     "caf-champions.djoliba": {
       "teamId": "caf-champions.djoliba",
@@ -337,8 +337,8 @@
       "forPerGame": 1,
       "againstPerGame": 1.5,
       "gamesPlayed": 2,
-      "adjustedFor": 0.8152108892030149,
-      "adjustedAgainst": 0.862845106140666
+      "adjustedFor": 0.8097497290512801,
+      "adjustedAgainst": 0.8579746965944925
     },
     "caf-champions.la-cure-sylvester": {
       "teamId": "caf-champions.la-cure-sylvester",
@@ -348,8 +348,8 @@
       "forPerGame": 0.5,
       "againstPerGame": 1.5,
       "gamesPlayed": 2,
-      "adjustedFor": 0.7538231707409273,
-      "adjustedAgainst": 0.8144623388506453
+      "adjustedFor": 0.7484512128385473,
+      "adjustedAgainst": 0.8097495266149156
     },
     "caf-champions.orlando-pirates": {
       "teamId": "caf-champions.orlando-pirates",
@@ -359,8 +359,8 @@
       "forPerGame": 2,
       "againstPerGame": 0.6,
       "gamesPlayed": 5,
-      "adjustedFor": 1.0688430253900683,
-      "adjustedAgainst": 0.6295326293202
+      "adjustedFor": 1.0639177163812708,
+      "adjustedAgainst": 0.6262803273657335
     },
     "caf-champions.gor-mahia": {
       "teamId": "caf-champions.gor-mahia",
@@ -370,8 +370,8 @@
       "forPerGame": 0.5,
       "againstPerGame": 3.5,
       "gamesPlayed": 2,
-      "adjustedFor": 0.7659966581676346,
-      "adjustedAgainst": 1.0445986081496255
+      "adjustedFor": 0.7606413333866807,
+      "adjustedAgainst": 1.039534317672221
     },
     "caf-champions.pyramids": {
       "teamId": "caf-champions.pyramids",
@@ -381,8 +381,8 @@
       "forPerGame": 2.8,
       "againstPerGame": 0.2,
       "gamesPlayed": 5,
-      "adjustedFor": 1.2264379273901223,
-      "adjustedAgainst": 0.5636657073577621
+      "adjustedFor": 1.2214629483788364,
+      "adjustedAgainst": 0.5601698616186342
     },
     "caf-champions.scottland": {
       "teamId": "caf-champions.scottland",
@@ -392,8 +392,8 @@
       "forPerGame": 0.75,
       "againstPerGame": 0.75,
       "gamesPlayed": 4,
-      "adjustedFor": 0.7475806757253783,
-      "adjustedAgainst": 0.7496368061310396
+      "adjustedFor": 0.7431004745898946,
+      "adjustedAgainst": 0.7457234094938828
     },
     "caf-champions.nsingizini-hotspur": {
       "teamId": "caf-champions.nsingizini-hotspur",
@@ -403,8 +403,8 @@
       "forPerGame": 0,
       "againstPerGame": 0.5,
       "gamesPlayed": 2,
-      "adjustedFor": 0.6605194339363751,
-      "adjustedAgainst": 0.7315767260071209
+      "adjustedFor": 0.6554530631486745,
+      "adjustedAgainst": 0.7268836589831909
     },
     "caf-champions.les-aigles-congo": {
       "teamId": "caf-champions.les-aigles-congo",
@@ -414,8 +414,8 @@
       "forPerGame": 0.5,
       "againstPerGame": 1.5,
       "gamesPlayed": 2,
-      "adjustedFor": 0.7384415821636533,
-      "adjustedAgainst": 0.8757496131381748
+      "adjustedFor": 0.7332100693573984,
+      "adjustedAgainst": 0.8708894731137641
     },
     "caf-champions.apr": {
       "teamId": "caf-champions.apr",
@@ -425,8 +425,8 @@
       "forPerGame": 0.75,
       "againstPerGame": 0.75,
       "gamesPlayed": 4,
-      "adjustedFor": 0.7460458501998332,
-      "adjustedAgainst": 0.7121158695667174
+      "adjustedFor": 0.7415736940864119,
+      "adjustedAgainst": 0.7082760615925311
     },
     "caf-champions.songo": {
       "teamId": "caf-champions.songo",
@@ -436,8 +436,8 @@
       "forPerGame": 1,
       "againstPerGame": 1.5,
       "gamesPlayed": 2,
-      "adjustedFor": 0.8046807385904995,
-      "adjustedAgainst": 0.8569474464896342
+      "adjustedFor": 0.7992971817716842,
+      "adjustedAgainst": 0.8520579822673365
     },
     "caf-champions.atletico-petroleos-luanda": {
       "teamId": "caf-champions.atletico-petroleos-luanda",
@@ -447,8 +447,8 @@
       "forPerGame": 1.2,
       "againstPerGame": 0.8,
       "gamesPlayed": 5,
-      "adjustedFor": 0.83689696620447,
-      "adjustedAgainst": 0.7490808475624691
+      "adjustedFor": 0.8326618654245027,
+      "adjustedAgainst": 0.7454080169301651
     },
     "caf-champions.mighty-mukuru-wanderers": {
       "teamId": "caf-champions.mighty-mukuru-wanderers",
@@ -458,8 +458,8 @@
       "forPerGame": 0.5,
       "againstPerGame": 3.5,
       "gamesPlayed": 2,
-      "adjustedFor": 0.7365148827667288,
-      "adjustedAgainst": 1.0025299017932392
+      "adjustedFor": 0.7312489839646201,
+      "adjustedAgainst": 0.9975881906708762
     },
     "caf-champions.simba": {
       "teamId": "caf-champions.simba",
@@ -469,8 +469,8 @@
       "forPerGame": 3.6,
       "againstPerGame": 0.8,
       "gamesPlayed": 5,
-      "adjustedFor": 1.429808865618239,
-      "adjustedAgainst": 0.7277157137972313
+      "adjustedFor": 1.4243482751144545,
+      "adjustedAgainst": 0.7241095752705132
     },
     "caf-champions.wiliete": {
       "teamId": "caf-champions.wiliete",
@@ -480,8 +480,8 @@
       "forPerGame": 1.2,
       "againstPerGame": 0.8,
       "gamesPlayed": 5,
-      "adjustedFor": 0.8388669214911122,
-      "adjustedAgainst": 0.751598217265877
+      "adjustedFor": 0.8345986037413927,
+      "adjustedAgainst": 0.7483348899947957
     },
     "caf-champions.foresters": {
       "teamId": "caf-champions.foresters",
@@ -491,8 +491,8 @@
       "forPerGame": 0,
       "againstPerGame": 2.5,
       "gamesPlayed": 2,
-      "adjustedFor": 0.6604897660251288,
-      "adjustedAgainst": 0.9953098788505291
+      "adjustedFor": 0.6553220338465463,
+      "adjustedAgainst": 0.9902398153785169
     },
     "caf-champions.colombe": {
       "teamId": "caf-champions.colombe",
@@ -502,8 +502,8 @@
       "forPerGame": 0.8,
       "againstPerGame": 0.8,
       "gamesPlayed": 5,
-      "adjustedFor": 0.7854262285729791,
-      "adjustedAgainst": 0.7472332529031344
+      "adjustedFor": 0.7811176585193212,
+      "adjustedAgainst": 0.743875763248063
     },
     "caf-champions.stade-malien": {
       "teamId": "caf-champions.stade-malien",
@@ -513,8 +513,8 @@
       "forPerGame": 0,
       "againstPerGame": 0,
       "gamesPlayed": 2,
-      "adjustedFor": 0.6607544681222718,
-      "adjustedAgainst": 0.6546785631866736
+      "adjustedFor": 0.6556024695578264,
+      "adjustedAgainst": 0.650055862618986
     },
     "caf-champions.medeama": {
       "teamId": "caf-champions.medeama",
@@ -524,8 +524,8 @@
       "forPerGame": 0.5,
       "againstPerGame": 2,
       "gamesPlayed": 2,
-      "adjustedFor": 0.7347178004407752,
-      "adjustedAgainst": 0.9262157355261968
+      "adjustedFor": 0.7295001011513085,
+      "adjustedAgainst": 0.9213280912727112
     },
     "caf-champions.tout-puissant-mazembe": {
       "teamId": "caf-champions.tout-puissant-mazembe",
@@ -535,8 +535,8 @@
       "forPerGame": 1.25,
       "againstPerGame": 0.75,
       "gamesPlayed": 4,
-      "adjustedFor": 0.8419427764798323,
-      "adjustedAgainst": 0.7378837263187592
+      "adjustedFor": 0.837264246829081,
+      "adjustedAgainst": 0.7340205216813684
     },
     "caf-champions.enugu-rangers-international": {
       "teamId": "caf-champions.enugu-rangers-international",
@@ -546,8 +546,8 @@
       "forPerGame": 1,
       "againstPerGame": 1.25,
       "gamesPlayed": 4,
-      "adjustedFor": 0.8265485124893536,
-      "adjustedAgainst": 0.8198565060146398
+      "adjustedFor": 0.8218894279507817,
+      "adjustedAgainst": 0.815950650882102
     },
     "caf-champions.sobemap": {
       "teamId": "caf-champions.sobemap",
@@ -557,8 +557,8 @@
       "forPerGame": 1,
       "againstPerGame": 1,
       "gamesPlayed": 2,
-      "adjustedFor": 0.7904489102965786,
-      "adjustedAgainst": 0.788855360857198
+      "adjustedFor": 0.7851404701518453,
+      "adjustedAgainst": 0.784127941207179
     },
     "caf-champions.asc-kara": {
       "teamId": "caf-champions.asc-kara",
@@ -568,8 +568,8 @@
       "forPerGame": 1,
       "againstPerGame": 1.5,
       "gamesPlayed": 2,
-      "adjustedFor": 0.7876127098695702,
-      "adjustedAgainst": 0.8545448610425261
+      "adjustedFor": 0.782315161167969,
+      "adjustedAgainst": 0.8497491835681804
     },
     "caf-champions.asec-mimosas": {
       "teamId": "caf-champions.asec-mimosas",
@@ -579,8 +579,8 @@
       "forPerGame": 1.25,
       "againstPerGame": 1.25,
       "gamesPlayed": 4,
-      "adjustedFor": 0.8495320009170589,
-      "adjustedAgainst": 0.8376643533514094
+      "adjustedFor": 0.8448350081375693,
+      "adjustedAgainst": 0.8337197977408805
     },
     "caf-champions.asn-nigelec": {
       "teamId": "caf-champions.asn-nigelec",
@@ -590,8 +590,8 @@
       "forPerGame": 0,
       "againstPerGame": 2.5,
       "gamesPlayed": 2,
-      "adjustedFor": 0.6860479100045398,
-      "adjustedAgainst": 0.9620122381005807
+      "adjustedFor": 0.6808011082892143,
+      "adjustedAgainst": 0.9570731494310694
     },
     "caf-champions.mc-alger": {
       "teamId": "caf-champions.mc-alger",
@@ -601,8 +601,8 @@
       "forPerGame": 1.8,
       "againstPerGame": 0.4,
       "gamesPlayed": 5,
-      "adjustedFor": 1.0020908876219443,
-      "adjustedAgainst": 0.5920627458618257
+      "adjustedFor": 0.9973120065670458,
+      "adjustedAgainst": 0.5887861167320698
     },
     "caf-champions.maghreb-fes": {
       "teamId": "caf-champions.maghreb-fes",
@@ -612,8 +612,8 @@
       "forPerGame": 1.4,
       "againstPerGame": 1,
       "gamesPlayed": 5,
-      "adjustedFor": 0.9004476613524364,
-      "adjustedAgainst": 0.7420312420568704
+      "adjustedFor": 0.8958859449321076,
+      "adjustedAgainst": 0.7386512036298217
     },
     "caf-champions.rahimo": {
       "teamId": "caf-champions.rahimo",
@@ -623,8 +623,8 @@
       "forPerGame": 0.5,
       "againstPerGame": 2,
       "gamesPlayed": 2,
-      "adjustedFor": 0.7328472544748905,
-      "adjustedAgainst": 0.9121192356866452
+      "adjustedFor": 0.7275540900052141,
+      "adjustedAgainst": 0.9072128982093609
     },
     "caf-champions.fomboni": {
       "teamId": "caf-champions.fomboni",
@@ -634,8 +634,8 @@
       "forPerGame": 0,
       "againstPerGame": 2.5,
       "gamesPlayed": 2,
-      "adjustedFor": 0.5900375117543039,
-      "adjustedAgainst": 1.0287165932150617
+      "adjustedFor": 0.5854655140810755,
+      "adjustedAgainst": 1.0233420053710114
     },
     "caf-champions.agosto-akonibe": {
       "teamId": "caf-champions.agosto-akonibe",
@@ -645,8 +645,8 @@
       "forPerGame": 1.5,
       "againstPerGame": 2.25,
       "gamesPlayed": 4,
-      "adjustedFor": 0.9181836982594938,
-      "adjustedAgainst": 0.9961722885994504
+      "adjustedFor": 0.9131325876618704,
+      "adjustedAgainst": 0.9922539731900855
     },
     "caf-champions.rs-berkane": {
       "teamId": "caf-champions.rs-berkane",
@@ -656,8 +656,8 @@
       "forPerGame": 2.3333333333333335,
       "againstPerGame": 0.3333333333333333,
       "gamesPlayed": 3,
-      "adjustedFor": 1.0716884248409413,
-      "adjustedAgainst": 0.6987849463808927
+      "adjustedFor": 1.0663660313962835,
+      "adjustedAgainst": 0.6943900273161361
     },
     "caf-champions.mamelodi-sundowns": {
       "teamId": "caf-champions.mamelodi-sundowns",
@@ -667,8 +667,8 @@
       "forPerGame": 0.5,
       "againstPerGame": 0.5,
       "gamesPlayed": 2,
-      "adjustedFor": 0.727390506983091,
-      "adjustedAgainst": 0.7115886173826534
+      "adjustedFor": 0.7221418507538819,
+      "adjustedAgainst": 0.7069562067521746
     },
     "caf-champions.esperance-sportive-tunis": {
       "teamId": "caf-champions.esperance-sportive-tunis",
@@ -678,45 +678,11 @@
       "forPerGame": 1.3333333333333333,
       "againstPerGame": 0.3333333333333333,
       "gamesPlayed": 3,
-      "adjustedFor": 0.8937180750757585,
-      "adjustedAgainst": 0.6540960597311803
+      "adjustedFor": 0.8887177609054359,
+      "adjustedAgainst": 0.6498219232492052
     }
   },
   "games": [
-    {
-      "id": "caf-champions-2026-10-24-al-merrikh-kha-horoya-5ka3my",
-      "league": "caf-champions",
-      "season": "caf-champions-2026-27",
-      "week": 2,
-      "round": "Qualification Round 2",
-      "phase": "Qualification Round 2",
-      "startTime": "2026-10-24T17:00:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "caf-champions.al-merrikh-khartoum",
-        "league": "caf-champions",
-        "name": "Al-Merrikh Khartoum Club",
-        "shortName": "Al-Merrikh Khartoum",
-        "code": "ALM",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/616/?bg=transparent"
-      },
-      "away": {
-        "id": "caf-champions.horoya",
-        "league": "caf-champions",
-        "name": "Horoya",
-        "shortName": "Horoya",
-        "code": "HOR",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/611/?bg=transparent"
-      },
-      "venue": "Al Merrikh Stadium, Omdurman",
-      "neutralSite": false,
-      "result": {
-        "home": 1,
-        "away": 0,
-        "observedAt": "2026-11-29T19:01:33.588Z",
-        "source": "pitchlab-feed"
-      }
-    },
     {
       "id": "caf-champions-2026-10-24-zamalek-apr-issozx",
       "league": "caf-champions",
@@ -746,7 +712,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-11-29T19:01:33.588Z",
+        "observedAt": "2026-11-30T23:57:08.487Z",
         "source": "pitchlab-feed"
       }
     },
@@ -780,7 +746,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-11-29T19:01:33.588Z",
+        "observedAt": "2026-11-30T23:57:08.487Z",
         "source": "pitchlab-feed"
       }
     },
@@ -813,7 +779,7 @@
       "result": {
         "home": 3,
         "away": 0,
-        "observedAt": "2026-11-29T19:01:33.588Z",
+        "observedAt": "2026-11-30T23:57:08.487Z",
         "source": "pitchlab-feed"
       }
     },
@@ -847,7 +813,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-11-29T19:01:33.588Z",
+        "observedAt": "2026-11-30T23:57:08.487Z",
         "source": "pitchlab-feed"
       }
     },
@@ -881,7 +847,7 @@
       "result": {
         "home": 1,
         "away": 2,
-        "observedAt": "2026-11-29T19:01:33.588Z",
+        "observedAt": "2026-11-30T23:57:08.487Z",
         "source": "pitchlab-feed"
       }
     },
@@ -915,7 +881,7 @@
       "result": {
         "home": 2,
         "away": 0,
-        "observedAt": "2026-11-29T19:01:33.588Z",
+        "observedAt": "2026-11-30T23:57:08.487Z",
         "source": "pitchlab-feed"
       }
     },
@@ -949,7 +915,7 @@
       "result": {
         "home": 2,
         "away": 0,
-        "observedAt": "2026-11-29T19:01:33.588Z",
+        "observedAt": "2026-11-30T23:57:08.487Z",
         "source": "pitchlab-feed"
       }
     },
@@ -982,7 +948,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-11-29T19:01:33.588Z",
+        "observedAt": "2026-11-30T23:57:08.487Z",
         "source": "pitchlab-feed"
       }
     },
@@ -1016,7 +982,7 @@
       "result": {
         "home": 0,
         "away": 1,
-        "observedAt": "2026-11-29T19:01:33.588Z",
+        "observedAt": "2026-11-30T23:57:08.487Z",
         "source": "pitchlab-feed"
       }
     },
@@ -1049,7 +1015,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-11-29T19:01:33.588Z",
+        "observedAt": "2026-11-30T23:57:08.487Z",
         "source": "pitchlab-feed"
       }
     },
@@ -1083,7 +1049,7 @@
       "result": {
         "home": 2,
         "away": 0,
-        "observedAt": "2026-11-29T19:01:33.588Z",
+        "observedAt": "2026-11-30T23:57:08.487Z",
         "source": "pitchlab-feed"
       }
     },
@@ -1116,7 +1082,7 @@
       "result": {
         "home": 3,
         "away": 0,
-        "observedAt": "2026-11-29T19:01:33.588Z",
+        "observedAt": "2026-11-30T23:57:08.487Z",
         "source": "pitchlab-feed"
       }
     },
@@ -1150,7 +1116,7 @@
       "result": {
         "home": 4,
         "away": 1,
-        "observedAt": "2026-11-29T19:01:33.588Z",
+        "observedAt": "2026-11-30T23:57:08.487Z",
         "source": "pitchlab-feed"
       }
     },
@@ -1183,7 +1149,7 @@
       "result": {
         "home": 2,
         "away": 2,
-        "observedAt": "2026-11-29T19:01:33.588Z",
+        "observedAt": "2026-11-30T23:57:08.487Z",
         "source": "pitchlab-feed"
       }
     },
@@ -1217,7 +1183,7 @@
       "result": {
         "home": 0,
         "away": 0,
-        "observedAt": "2026-11-29T19:01:33.588Z",
+        "observedAt": "2026-11-30T23:57:08.487Z",
         "source": "pitchlab-feed"
       }
     },
@@ -1229,7 +1195,7 @@
       "round": "Group D · Matchday 1",
       "phase": "Group stage",
       "startTime": "2026-11-29T19:00:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "caf-champions.al-hilal-omdurman",
         "league": "caf-champions",
@@ -1247,7 +1213,13 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/611/?bg=transparent"
       },
       "venue": "The Blue Jewel, Omdurman",
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 0,
+        "away": 0,
+        "observedAt": "2026-11-30T23:57:08.487Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "caf-champions-2026-12-04-maghreb-fes-al-hilal-omdur-3fufcj",
@@ -1692,459 +1664,6 @@
     }
   ],
   "analyses": {
-    "caf-champions-2026-10-24-al-merrikh-kha-horoya-5ka3my": {
-      "game": "caf-champions-2026-10-24-al-merrikh-kha-horoya-5ka3my",
-      "model": {
-        "id": "pitchlab-statistical-caf-champions",
-        "version": "2.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 1.0847208110656665,
-        "away": 0.5509715428784847,
-        "total": 1.6356923539441512,
-        "margin": 0.5337492681871818
-      },
-      "x12": [
-        0.48597335116570095,
-        0.32635310629324943,
-        0.18767354254104932
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Al-Merrikh Khartoum gana",
-          "p": 0.48597335116570095,
-          "fairOdds": 2.0577259999983677
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.32635310629324943,
-          "fairOdds": 3.0641657171831396
-        },
-        {
-          "market": "h2h",
-          "selection": "Horoya gana",
-          "p": 0.18767354254104932,
-          "fairOdds": 5.328401576803362
-        },
-        {
-          "market": "double_chance",
-          "selection": "Al-Merrikh Khartoum o empate",
-          "p": 0.8123264574589504,
-          "fairOdds": 1.2310321679391236
-        },
-        {
-          "market": "double_chance",
-          "selection": "Horoya o empate",
-          "p": 0.5140266488342987,
-          "fairOdds": 1.9454244293905456
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.6736468937067502,
-          "fairOdds": 1.4844572272834033
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.4847746555112087,
-          "fairOdds": 2.0628141109098856
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.22590513221104247,
-          "fairOdds": 4.426636925918936
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.7740948677889575,
-          "fairOdds": 1.2918313266386767
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.08380925847346621,
-          "fairOdds": 11.931855957377278
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.9161907415265338,
-          "fairOdds": 1.0914757753760154
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.2786852595209354,
-          "fairOdds": 3.5882773337887213
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.7213147404790645,
-          "fairOdds": 1.3863573609154936
-        },
-        {
-          "market": "team_totals",
-          "selection": "Al-Merrikh Khartoum más de 1.5",
-          "line": 1.5,
-          "p": 0.2953724020504914,
-          "fairOdds": 3.3855566500388834
-        },
-        {
-          "market": "team_totals",
-          "selection": "Al-Merrikh Khartoum menos de 1.5",
-          "line": 1.5,
-          "p": 0.7046275979495086,
-          "fairOdds": 1.4191893745150426
-        },
-        {
-          "market": "team_totals",
-          "selection": "Horoya más de 1.5",
-          "line": 1.5,
-          "p": 0.10603620860753915,
-          "fairOdds": 9.430740811388274
-        },
-        {
-          "market": "team_totals",
-          "selection": "Horoya menos de 1.5",
-          "line": 1.5,
-          "p": 0.8939637913924608,
-          "fairOdds": 1.1186135385219287
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–0",
-          "p": 0.21306902905358086,
-          "fairOdds": 4.69331467103334
-        },
-        {
-          "market": "correct_score",
-          "selection": "0–0",
-          "p": 0.19307095583204611,
-          "fairOdds": 5.179442944644183
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–1",
-          "p": 0.11468621449391399,
-          "fairOdds": 8.719443783307248
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Al-Merrikh Khartoum gana",
-              "p": 0.48597335116570095,
-              "fairOdds": 2.0577259999983677
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.32635310629324943,
-              "fairOdds": 3.0641657171831396
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Horoya gana",
-              "p": 0.18767354254104932,
-              "fairOdds": 5.328401576803362
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Al-Merrikh Khartoum o empate",
-              "p": 0.8123264574589504,
-              "fairOdds": 1.2310321679391236
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Horoya o empate",
-              "p": 0.5140266488342987,
-              "fairOdds": 1.9454244293905456
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.6736468937067502,
-              "fairOdds": 1.4844572272834033
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.4847746555112087,
-              "fairOdds": 2.0628141109098856
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.22590513221104247,
-              "fairOdds": 4.426636925918936
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.7740948677889575,
-              "fairOdds": 1.2918313266386767
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.08380925847346621,
-              "fairOdds": 11.931855957377278
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.9161907415265338,
-              "fairOdds": 1.0914757753760154
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.2786852595209354,
-              "fairOdds": 3.5882773337887213
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.7213147404790645,
-              "fairOdds": 1.3863573609154936
-            }
-          ]
-        },
-        {
-          "group": "Goles por equipo (1.5)",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "Al-Merrikh Khartoum más de 1.5",
-              "line": 1.5,
-              "p": 0.2953724020504914,
-              "fairOdds": 3.3855566500388834
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "Al-Merrikh Khartoum menos de 1.5",
-              "line": 1.5,
-              "p": 0.7046275979495086,
-              "fairOdds": 1.4191893745150426
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "Horoya más de 1.5",
-              "line": 1.5,
-              "p": 0.10603620860753915,
-              "fairOdds": 9.430740811388274
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "Horoya menos de 1.5",
-              "line": 1.5,
-              "p": 0.8939637913924608,
-              "fairOdds": 1.1186135385219287
-            }
-          ]
-        },
-        {
-          "group": "Marcador exacto (más probables)",
-          "rows": [
-            {
-              "market": "correct_score",
-              "selection": "1-0",
-              "label": "1–0",
-              "p": 0.21306902905358086,
-              "fairOdds": 4.69331467103334
-            },
-            {
-              "market": "correct_score",
-              "selection": "0-0",
-              "label": "0–0",
-              "p": 0.19307095583204611,
-              "fairOdds": 5.179442944644183
-            },
-            {
-              "market": "correct_score",
-              "selection": "1-1",
-              "label": "1–1",
-              "p": 0.11468621449391399,
-              "fairOdds": 8.719443783307248
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 1,
-        "away": 0,
-        "p": 0.21306902905358086
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "0.65 goles/partido",
-          "detail": "8 % menos que la media · 4 partidos"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "0.71 concedidos/partido",
-          "detail": "8 % menos que la media · 4 partidos"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "0.55 goles/partido",
-          "detail": "11 % más que la media · ajustado por rival"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "0.50 concedidos/partido",
-          "detail": "35 % menos que la media · ajustado por rival"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "×1.67",
-          "detail": "estimada de 90 partidos"
-        },
-        {
-          "key": "uncertainty",
-          "label": "Intervalo 90%",
-          "value": "goles 0.8–3.6",
-          "detail": "local 18%–85% · 90 partidos"
-        },
-        {
-          "key": "home_position",
-          "label": "Posición local",
-          "value": "8.º · 9 pts",
-          "detail": "de 61 equipos"
-        },
-        {
-          "key": "away_position",
-          "label": "Posición visitante",
-          "value": "18.º · 6 pts",
-          "detail": "de 61 equipos"
-        },
-        {
-          "key": "home_form",
-          "label": "Forma local",
-          "value": "G-G-P · 6 pts",
-          "detail": "2 goles a favor · 1 en contra"
-        },
-        {
-          "key": "away_form",
-          "label": "Forma visitante",
-          "value": "P-G-G · 6 pts",
-          "detail": "4 goles a favor · 2 en contra"
-        }
-      ],
-      "steps": [
-        "Sincronizando CAF Champions League · corte 24 oct 2026, 10:00",
-        "Fuerza ajustada por rival · ALM 0.92 / 0.65 · HOR 1.11 / 0.92",
-        "Ponderando 81.0 partidos por antigüedad y calidad del rival",
-        "Proyección de goles 1.08 – 0.55 · total 1.64",
-        "Simulando 121 marcadores con incertidumbre del ajuste",
-        "20 mercados listos · marcador proyectado 1–0"
-      ],
-      "inputsAsOf": "2026-10-24T16:00:00.000Z",
-      "publishedAt": "2026-10-24T16:00:00.000Z",
-      "source": "pitchlab-football-v2",
-      "projectedScore": {
-        "home": 1,
-        "away": 0,
-        "p": 0.21306902905358086
-      },
-      "insights": {
-        "why": [
-          "Al-Merrikh Khartoum gana en 49% de los escenarios; el empate, en 33%.",
-          "Al-Merrikh Khartoum concede 35 % menos que la media.",
-          "Horoya anota 11 % más que la media."
-        ],
-        "headToHead": [
-          {
-            "date": "2026-10-18",
-            "homeTeamId": "caf-champions.horoya",
-            "awayTeamId": "caf-champions.al-merrikh-khartoum",
-            "homeGoals": 1,
-            "awayGoals": 0
-          }
-        ],
-        "restDays": {
-          "home": 6,
-          "away": 6
-        }
-      },
-      "matchContext": {
-        "halfTimeScore": {
-          "home": 0,
-          "away": 0
-        },
-        "extraTimeScore": {
-          "home": 0,
-          "away": 0
-        },
-        "penaltyShootout": {
-          "home": 3,
-          "away": 5
-        },
-        "stageName": "Qualification Round 2",
-        "venueCity": "Omdurman",
-        "venueCountry": "Sudan",
-        "venueCapacity": 45000
-      }
-    },
     "caf-champions-2026-10-24-zamalek-apr-issozx": {
       "game": "caf-champions-2026-10-24-zamalek-apr-issozx",
       "model": {
@@ -16953,18 +16472,19 @@
       "name": "Al-Hilal Omdurman",
       "shortName": "Al-Hilal Omdurman",
       "code": "ALH",
-      "played": 4,
+      "played": 5,
       "won": 4,
-      "drawn": 0,
+      "drawn": 1,
       "lost": 0,
       "goalsFor": 7,
       "goalsAgainst": 0,
-      "points": 12,
+      "points": 13,
       "form": [
         "W",
         "W",
         "W",
-        "W"
+        "W",
+        "D"
       ]
     },
     {
@@ -17203,6 +16723,26 @@
       ]
     },
     {
+      "teamId": "caf-champions.horoya",
+      "name": "Horoya",
+      "shortName": "Horoya",
+      "code": "HOR",
+      "played": 5,
+      "won": 2,
+      "drawn": 1,
+      "lost": 2,
+      "goalsFor": 4,
+      "goalsAgainst": 3,
+      "points": 7,
+      "form": [
+        "L",
+        "W",
+        "W",
+        "L",
+        "D"
+      ]
+    },
+    {
       "teamId": "caf-champions.scottland",
       "name": "Scottland FC",
       "shortName": "Scottland",
@@ -17257,25 +16797,6 @@
         "L",
         "W",
         "D"
-      ]
-    },
-    {
-      "teamId": "caf-champions.horoya",
-      "name": "Horoya",
-      "shortName": "Horoya",
-      "code": "HOR",
-      "played": 4,
-      "won": 2,
-      "drawn": 0,
-      "lost": 2,
-      "goalsFor": 4,
-      "goalsAgainst": 3,
-      "points": 6,
-      "form": [
-        "L",
-        "W",
-        "W",
-        "L"
       ]
     },
     {
