@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAtUtc": "2026-12-01T12:36:00Z",
+  "updatedAtUtc": "2026-12-01T14:13:54Z",
   "openIncidents": {
     "validation::calendario::liga-mx": {
       "incidentKey": "validation::calendario::liga-mx",
@@ -12,9 +12,22 @@
       "workflowId": "pre-mvp-snapshot",
       "message": "EMPTY_OR_REGRESSED_SNAPSHOT: El candidato perdió marcadores finales en Liguilla (6 < 9).",
       "failingSinceUtc": "2026-11-26T20:07:51.050Z",
-      "lastSeenAtUtc": "2026-12-01T12:36:00Z",
+      "lastSeenAtUtc": "2026-12-01T14:13:54Z",
       "emailedAtUtc": null,
-      "occurrences": 35
+      "occurrences": 36
+    },
+    "stale::momios::liga-mx": {
+      "incidentKey": "stale::momios::liga-mx",
+      "kind": "stale_data",
+      "severity": "warning",
+      "targetLabel": "Liga MX · Momios",
+      "league": "liga-mx",
+      "dataType": "momios",
+      "message": "Última cuota de Liga MX capturada hace 36.6 h (límite alerta 36 h; caduca en app a las 72 h).",
+      "failingSinceUtc": "2026-12-01T14:13:54Z",
+      "lastSeenAtUtc": "2026-12-01T14:13:54Z",
+      "emailedAtUtc": null,
+      "occurrences": 1
     }
   }
 }
