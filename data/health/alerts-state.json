@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAtUtc": "2026-12-02T08:36:31.002Z",
+  "updatedAtUtc": "2026-12-02T14:41:24Z",
   "openIncidents": {
     "validation::calendario::premier-league": {
       "incidentKey": "validation::calendario::premier-league",
@@ -12,9 +12,9 @@
       "workflowId": "pre-mvp-snapshot",
       "message": "EMPTY_OR_REGRESSED_SNAPSHOT: El candidato perdió marcadores finales en Jornada 13 (1 < 10).",
       "failingSinceUtc": "2026-12-01T22:59:21.544Z",
-      "lastSeenAtUtc": "2026-12-02T08:36:31.002Z",
+      "lastSeenAtUtc": "2026-12-02T14:41:24Z",
       "emailedAtUtc": null,
-      "occurrences": 3
+      "occurrences": 4
     },
     "validation::calendario::liga-mx": {
       "incidentKey": "validation::calendario::liga-mx",
@@ -26,9 +26,9 @@
       "workflowId": "pre-mvp-snapshot",
       "message": "EMPTY_OR_REGRESSED_SNAPSHOT: El candidato perdió marcadores finales en Liguilla (4 < 9).",
       "failingSinceUtc": "2026-11-26T20:07:51.050Z",
-      "lastSeenAtUtc": "2026-12-02T08:36:31.002Z",
+      "lastSeenAtUtc": "2026-12-02T14:41:24Z",
       "emailedAtUtc": null,
-      "occurrences": 40
+      "occurrences": 41
     },
     "stale::momios::liga-mx": {
       "incidentKey": "stale::momios::liga-mx",
@@ -37,11 +37,11 @@
       "targetLabel": "Liga MX · Momios",
       "league": "liga-mx",
       "dataType": "momios",
-      "message": "Última cuota de Liga MX capturada hace 55 h (límite alerta 36 h; caduca en app a las 72 h).",
+      "message": "Última cuota de Liga MX capturada hace 61.1 h (límite alerta 36 h; caduca en app a las 72 h).",
       "failingSinceUtc": "2026-12-01T14:13:54Z",
-      "lastSeenAtUtc": "2026-12-02T08:36:31.002Z",
+      "lastSeenAtUtc": "2026-12-02T14:41:24Z",
       "emailedAtUtc": null,
-      "occurrences": 5
+      "occurrences": 6
     }
   }
 }
