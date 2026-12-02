@@ -2,29 +2,29 @@
   "schemaVersion": 1,
   "league": "liga-portugal",
   "seasonLabel": "2026/27",
-  "observedAt": "2026-11-30T23:57:08.487Z",
+  "observedAt": "2026-12-02T08:29:59.019Z",
   "teams": [
     {
       "teamId": "liga-portugal.alverca",
       "teamSlug": "alverca",
       "teamName": "FC Alverca",
-      "coachName": "Sérgio Ricardo Oliveira Ferreira",
+      "coachName": "Sergio Ferreira",
       "coach": {
-        "name": "Sérgio Ricardo Oliveira Ferreira",
-        "shortName": "S. R. O. Ferreira",
-        "photoKey": "pl-m:2023",
+        "name": "Sergio Ferreira",
+        "shortName": "S. Ferreira",
+        "photoKey": "pl-m:3772",
         "nationality": "Portugal",
         "preferredFormation": "3-4-3",
-        "styleLabel": "Park the Bus",
+        "styleLabel": "balanced",
         "careerRecord": {
-          "matches": 48,
-          "wins": 25,
-          "draws": 12,
-          "losses": 11,
-          "winPct": 52.1
+          "matches": 3,
+          "wins": 0,
+          "draws": 2,
+          "losses": 1,
+          "winPct": 0
         }
       },
-      "updatedAt": "2026-11-30T23:57:08.487Z",
+      "updatedAt": "2026-12-02T08:29:59.019Z",
       "players": [
         {
           "id": "liga-portugal.alverca.andre-paulo",
@@ -198,8 +198,8 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 1,
-            "shotsOnTarget": 0,
+            "shots": 2,
+            "shotsOnTarget": 1,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -873,7 +873,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 0
+            "goalsConceded": 1
           },
           "candidatePicks": []
         },
@@ -1195,7 +1195,7 @@
           "winPct": 35.9
         }
       },
-      "updatedAt": "2026-11-30T23:57:08.487Z",
+      "updatedAt": "2026-12-02T08:29:59.019Z",
       "players": [
         {
           "id": "liga-portugal.casa-pia.abdu-conte",
@@ -1341,7 +1341,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 1
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -1554,7 +1554,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 0,
+            "shots": 1,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -1583,16 +1583,16 @@
           "nationality": "Angola",
           "nationalityCode": null,
           "photoKey": "pl-p:4636",
-          "availability": "available",
-          "injuryDetail": null,
+          "availability": "suspended",
+          "injuryDetail": "yellow_or_red_card_suspension",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 1,
-            "shotsOnTarget": 1,
+            "shots": 0,
+            "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -1600,7 +1600,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 1
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -1739,7 +1739,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 2,
+            "shots": 0,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -1748,7 +1748,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 1
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -1887,8 +1887,8 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 1,
-            "shotsOnTarget": 0,
+            "shots": 3,
+            "shotsOnTarget": 1,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -2190,9 +2190,9 @@
             "yellowCards": 0,
             "redCards": 0,
             "offsides": 0,
-            "saves": 4,
+            "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 1
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -2366,7 +2366,7 @@
           "winPct": 57.9
         }
       },
-      "updatedAt": "2026-11-30T23:57:08.487Z",
+      "updatedAt": "2026-12-02T08:29:59.019Z",
       "players": [
         {
           "id": "liga-portugal.sporting-cp.diego-callai",
@@ -2575,9 +2575,9 @@
           "stats": {
             "appearances": 0,
             "subIns": 0,
-            "goals": 0,
+            "goals": 1,
             "assists": 0,
-            "shots": 1,
+            "shots": 0,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -2586,7 +2586,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 2
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -2910,7 +2910,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 0,
+            "shots": 1,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -2919,7 +2919,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 0
+            "goalsConceded": 2
           },
           "candidatePicks": []
         },
@@ -2931,7 +2931,7 @@
           "jersey": "97",
           "positionGroup": "FWD",
           "positionLabel": "Delantero",
-          "age": 28,
+          "age": 29,
           "birthDate": "1997-12-02",
           "heightCm": 185,
           "weightKg": null,
@@ -3326,7 +3326,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 2
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -3426,7 +3426,7 @@
           "winPct": 31.4
         }
       },
-      "updatedAt": "2026-11-30T23:57:08.487Z",
+      "updatedAt": "2026-12-02T08:29:59.019Z",
       "players": [
         {
           "id": "liga-portugal.moreirense.afonso-assis",
@@ -3814,8 +3814,8 @@
           "nationality": "Guinea-Bissau",
           "nationalityCode": null,
           "photoKey": "pl-p:2319",
-          "availability": "available",
-          "injuryDetail": null,
+          "availability": "suspended",
+          "injuryDetail": "yellow_card_accumulation_suspension",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -3999,8 +3999,8 @@
           "nationality": "Portugal",
           "nationalityCode": null,
           "photoKey": "pl-p:2306",
-          "availability": "injured",
-          "injuryDetail": "Muscle Injury",
+          "availability": "available",
+          "injuryDetail": null,
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -4036,8 +4036,8 @@
           "nationality": "Portugal",
           "nationalityCode": null,
           "photoKey": "pl-p:2314",
-          "availability": "injured",
-          "injuryDetail": "Muscle Injury",
+          "availability": "available",
+          "injuryDetail": null,
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -4079,10 +4079,10 @@
           "stats": {
             "appearances": 0,
             "subIns": 0,
-            "goals": 1,
+            "goals": 0,
             "assists": 0,
-            "shots": 1,
-            "shotsOnTarget": 1,
+            "shots": 0,
+            "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -4192,7 +4192,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 4,
+            "shots": 1,
             "shotsOnTarget": 1,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -4523,7 +4523,7 @@
           "winPct": 40.2
         }
       },
-      "updatedAt": "2026-11-30T23:57:08.487Z",
+      "updatedAt": "2026-12-02T08:29:59.019Z",
       "players": [
         {
           "id": "liga-portugal.santa-clara.afonso-duarte",
@@ -4632,7 +4632,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 0
+            "goalsConceded": 2
           },
           "candidatePicks": []
         },
@@ -4919,7 +4919,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 1,
+            "shots": 0,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -4928,7 +4928,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 0
+            "goalsConceded": 1
           },
           "candidatePicks": []
         },
@@ -5067,7 +5067,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 1,
+            "shots": 0,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -5187,7 +5187,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 2
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -5437,7 +5437,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 1,
+            "shots": 0,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -5731,7 +5731,7 @@
           "winPct": 35.2
         }
       },
-      "updatedAt": "2026-11-30T23:57:08.487Z",
+      "updatedAt": "2026-12-02T08:29:59.019Z",
       "players": [
         {
           "id": "liga-portugal.gil-vicente.agustin-moreira",
@@ -5794,7 +5794,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 2,
+            "shots": 0,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -5803,7 +5803,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 1
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -6230,8 +6230,8 @@
           "nationality": "Portugal",
           "nationalityCode": null,
           "photoKey": "pl-p:12080",
-          "availability": "injured",
-          "injuryDetail": "Unknown",
+          "availability": "available",
+          "injuryDetail": null,
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -6378,8 +6378,8 @@
           "nationality": "France",
           "nationalityCode": null,
           "photoKey": "pl-p:1884",
-          "availability": "injured",
-          "injuryDetail": "Unknown",
+          "availability": "available",
+          "injuryDetail": null,
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -6543,7 +6543,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 0
+            "goalsConceded": 1
           },
           "candidatePicks": []
         },
@@ -6865,7 +6865,7 @@
           "winPct": 16.9
         }
       },
-      "updatedAt": "2026-11-30T23:57:08.487Z",
+      "updatedAt": "2026-12-02T08:29:59.019Z",
       "players": [
         {
           "id": "liga-portugal.nacional.abdel-kader-njoya",
@@ -8036,7 +8036,7 @@
           "winPct": 39.3
         }
       },
-      "updatedAt": "2026-11-30T23:57:08.487Z",
+      "updatedAt": "2026-12-02T08:29:59.019Z",
       "players": [
         {
           "id": "liga-portugal.academico-viseu.alejandro-mestanza",
@@ -8365,7 +8365,7 @@
             "yellowCards": 0,
             "redCards": 0,
             "offsides": 0,
-            "saves": 3,
+            "saves": 5,
             "shotsFaced": 0,
             "goalsConceded": 1
           },
@@ -8802,8 +8802,8 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 0,
-            "shotsOnTarget": 0,
+            "shots": 1,
+            "shotsOnTarget": 1,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,

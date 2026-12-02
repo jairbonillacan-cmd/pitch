@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "europa-league",
   "seasonLabel": "2026/27",
-  "observedAt": "2026-11-30T23:57:08.487Z",
+  "observedAt": "2026-12-02T08:29:59.019Z",
   "teams": [
     {
       "teamId": "europa-league.olympique-marseille",
@@ -24,7 +24,7 @@
           "winPct": 53.4
         }
       },
-      "updatedAt": "2026-11-30T23:57:08.487Z",
+      "updatedAt": "2026-12-02T08:29:59.019Z",
       "players": [
         {
           "id": "europa-league.olympique-marseille.alexi-koum",
@@ -1121,7 +1121,7 @@
           "winPct": 59.6
         }
       },
-      "updatedAt": "2026-11-30T23:57:08.487Z",
+      "updatedAt": "2026-12-02T08:29:59.019Z",
       "players": [
         {
           "id": "europa-league.levski-sofia.adrian-raychev",
@@ -1156,7 +1156,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 0
+            "goalsConceded": 1
           },
           "candidatePicks": []
         },
@@ -1324,8 +1324,8 @@
           "nationality": "Bulgaria",
           "nationalityCode": null,
           "photoKey": "pl-p:11271",
-          "availability": "injured",
-          "injuryDetail": "Unknown",
+          "availability": "available",
+          "injuryDetail": null,
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -1378,7 +1378,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 0
+            "goalsConceded": 3
           },
           "candidatePicks": []
         },
@@ -1563,7 +1563,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 1
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -1589,7 +1589,7 @@
           "stats": {
             "appearances": 0,
             "subIns": 0,
-            "goals": 0,
+            "goals": 1,
             "assists": 0,
             "shots": 0,
             "shotsOnTarget": 0,
@@ -1637,7 +1637,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 1
+            "goalsConceded": 3
           },
           "candidatePicks": []
         },
@@ -1859,7 +1859,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 0
+            "goalsConceded": 1
           },
           "candidatePicks": []
         },
@@ -1896,7 +1896,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 0
+            "goalsConceded": 1
           },
           "candidatePicks": []
         },
@@ -2118,7 +2118,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 0
+            "goalsConceded": 3
           },
           "candidatePicks": []
         }
@@ -2144,7 +2144,7 @@
           "winPct": 62.7
         }
       },
-      "updatedAt": "2026-11-30T23:57:08.487Z",
+      "updatedAt": "2026-12-02T08:29:59.019Z",
       "players": [
         {
           "id": "europa-league.olympiacos.armando-gonzalez",
@@ -2168,10 +2168,10 @@
           "stats": {
             "appearances": 0,
             "subIns": 0,
-            "goals": 1,
+            "goals": 0,
             "assists": 0,
-            "shots": 1,
-            "shotsOnTarget": 1,
+            "shots": 0,
+            "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -2179,7 +2179,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 0
+            "goalsConceded": 2
           },
           "candidatePicks": []
         },
@@ -2480,6 +2480,43 @@
           "candidatePicks": []
         },
         {
+          "id": "europa-league.olympiacos.georgios-kouraklis",
+          "slug": "georgios-kouraklis",
+          "name": "Georgios Kouraklis",
+          "shortName": "G. Kouraklis",
+          "jersey": "61",
+          "positionGroup": "GK",
+          "positionLabel": "Portero",
+          "age": 20,
+          "birthDate": "2006-03-18",
+          "heightCm": null,
+          "weightKg": null,
+          "preferredFoot": null,
+          "nationality": "Greece",
+          "nationalityCode": null,
+          "photoKey": "pl-p:4240",
+          "availability": "available",
+          "injuryDetail": null,
+          "expectedReturn": null,
+          "stats": {
+            "appearances": 0,
+            "subIns": 0,
+            "goals": 0,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsSuffered": 0,
+            "yellowCards": 0,
+            "redCards": 0,
+            "offsides": 0,
+            "saves": 0,
+            "shotsFaced": 0,
+            "goalsConceded": 0
+          },
+          "candidatePicks": []
+        },
+        {
           "id": "europa-league.olympiacos.gustavo-puerta",
           "slug": "gustavo-puerta",
           "name": "Gustavo Puerta",
@@ -2723,10 +2760,10 @@
           "stats": {
             "appearances": 0,
             "subIns": 0,
-            "goals": 0,
+            "goals": 2,
             "assists": 0,
-            "shots": 0,
-            "shotsOnTarget": 0,
+            "shots": 3,
+            "shotsOnTarget": 2,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -2734,7 +2771,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 0
+            "goalsConceded": 2
           },
           "candidatePicks": []
         },
@@ -2762,7 +2799,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 0,
+            "shots": 2,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -2771,7 +2808,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 2
+            "goalsConceded": 4
           },
           "candidatePicks": []
         },
@@ -2836,8 +2873,8 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 0,
-            "shotsOnTarget": 0,
+            "shots": 1,
+            "shotsOnTarget": 1,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -2873,8 +2910,8 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 2,
-            "shotsOnTarget": 1,
+            "shots": 0,
+            "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -2882,7 +2919,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 2
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -3104,7 +3141,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 2
+            "goalsConceded": 4
           },
           "candidatePicks": []
         },
@@ -3132,7 +3169,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 2,
+            "shots": 0,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -3141,7 +3178,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 2
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -3292,43 +3329,6 @@
             "goalsConceded": 0
           },
           "candidatePicks": []
-        },
-        {
-          "id": "europa-league.olympiacos.zinedin-smajlovic",
-          "slug": "zinedin-smajlovic",
-          "name": "Zinedin Smajlović",
-          "shortName": "Z. Smajlović",
-          "jersey": "4",
-          "positionGroup": "DEF",
-          "positionLabel": "Defensa",
-          "age": 22,
-          "birthDate": "2003-12-20",
-          "heightCm": 191,
-          "weightKg": null,
-          "preferredFoot": "R",
-          "nationality": "Bosnia & Herzegovina",
-          "nationalityCode": null,
-          "photoKey": "pl-p:50124",
-          "availability": "available",
-          "injuryDetail": null,
-          "expectedReturn": null,
-          "stats": {
-            "appearances": 0,
-            "subIns": 0,
-            "goals": 0,
-            "assists": 0,
-            "shots": 0,
-            "shotsOnTarget": 0,
-            "foulsCommitted": 0,
-            "foulsSuffered": 0,
-            "yellowCards": 0,
-            "redCards": 0,
-            "offsides": 0,
-            "saves": 0,
-            "shotsFaced": 0,
-            "goalsConceded": 4
-          },
-          "candidatePicks": []
         }
       ]
     },
@@ -3352,7 +3352,7 @@
           "winPct": 53.4
         }
       },
-      "updatedAt": "2026-11-30T23:57:08.487Z",
+      "updatedAt": "2026-12-02T08:29:59.019Z",
       "players": [
         {
           "id": "europa-league.milan.adrien-rabiot",
@@ -4560,7 +4560,7 @@
           "winPct": 42.9
         }
       },
-      "updatedAt": "2026-11-30T23:57:08.487Z",
+      "updatedAt": "2026-12-02T08:29:59.019Z",
       "players": [
         {
           "id": "europa-league.gnk-dinamo-zagreb.aleks-stojakovic",
@@ -4852,9 +4852,9 @@
             "yellowCards": 0,
             "redCards": 0,
             "offsides": 0,
-            "saves": 7,
+            "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 0
+            "goalsConceded": 2
           },
           "candidatePicks": []
         },
@@ -5076,7 +5076,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 0
+            "goalsConceded": 2
           },
           "candidatePicks": []
         },
@@ -5731,7 +5731,7 @@
           "stats": {
             "appearances": 0,
             "subIns": 0,
-            "goals": 0,
+            "goals": 1,
             "assists": 0,
             "shots": 0,
             "shotsOnTarget": 0,
@@ -5768,7 +5768,7 @@
           "winPct": 63.4
         }
       },
-      "updatedAt": "2026-11-30T23:57:08.487Z",
+      "updatedAt": "2026-12-02T08:29:59.019Z",
       "players": [
         {
           "id": "europa-league.bayer-leverkusen.afonso-moreira",
@@ -5905,8 +5905,8 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 2,
-            "shotsOnTarget": 1,
+            "shots": 1,
+            "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -6014,10 +6014,10 @@
           "stats": {
             "appearances": 0,
             "subIns": 0,
-            "goals": 0,
+            "goals": 1,
             "assists": 0,
-            "shots": 0,
-            "shotsOnTarget": 0,
+            "shots": 2,
+            "shotsOnTarget": 2,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -6341,8 +6341,8 @@
           "nationality": "Germany",
           "nationalityCode": null,
           "photoKey": "pl-p:41374",
-          "availability": "injured",
-          "injuryDetail": "Illness",
+          "availability": "available",
+          "injuryDetail": null,
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -6682,8 +6682,8 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 0,
-            "shotsOnTarget": 0,
+            "shots": 3,
+            "shotsOnTarget": 1,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -6939,7 +6939,7 @@
           "winPct": 40
         }
       },
-      "updatedAt": "2026-11-30T23:57:08.487Z",
+      "updatedAt": "2026-12-02T08:29:59.019Z",
       "players": [
         {
           "id": "europa-league.viktoria-plzen.adam-gabriel",
@@ -7148,10 +7148,10 @@
           "stats": {
             "appearances": 0,
             "subIns": 0,
-            "goals": 1,
+            "goals": 2,
             "assists": 0,
-            "shots": 4,
-            "shotsOnTarget": 2,
+            "shots": 3,
+            "shotsOnTarget": 3,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -7159,7 +7159,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 1
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -7298,7 +7298,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 0,
+            "shots": 1,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -7307,7 +7307,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 0
+            "goalsConceded": 1
           },
           "candidatePicks": []
         },
@@ -7344,7 +7344,7 @@
             "offsides": 0,
             "saves": 2,
             "shotsFaced": 0,
-            "goalsConceded": 0
+            "goalsConceded": 1
           },
           "candidatePicks": []
         },
@@ -7603,7 +7603,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 1
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -7919,8 +7919,8 @@
           "nationality": "Czechia",
           "nationalityCode": null,
           "photoKey": "pl-p:3220",
-          "availability": "injured",
-          "injuryDetail": "Knee Injury",
+          "availability": "available",
+          "injuryDetail": null,
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -7999,7 +7999,7 @@
           "winPct": 62
         }
       },
-      "updatedAt": "2026-11-30T23:57:08.487Z",
+      "updatedAt": "2026-12-02T08:29:59.019Z",
       "players": [
         {
           "id": "europa-league.benfica.alessandro-circati",

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "laliga",
   "season": "laliga-2026-27",
-  "updatedAt": "2026-12-01T00:04:27.165Z",
+  "updatedAt": "2026-12-02T08:36:31.002Z",
   "matches": [
     {
       "id": "la-liga:2026-27:alaves:getafe",
@@ -203,25 +203,25 @@
       "neutralSite": false
     },
     {
-      "id": "laliga-espn-401882900",
+      "id": "la-liga:2026-27:alaves:villarreal",
       "date": "2026-08-28",
-      "startTime": "2026-08-28T17:00Z",
-      "round": null,
-      "homeTeam": "laliga.racing-santander",
-      "awayTeam": "laliga.elche",
-      "homeScore": 3,
-      "awayScore": 2,
-      "neutralSite": false
-    },
-    {
-      "id": "laliga-espn-401882906",
-      "date": "2026-08-28",
-      "startTime": "2026-08-28T19:30Z",
-      "round": null,
+      "startTime": "2026-08-28T12:00:00Z",
+      "round": "Jornada 3",
       "homeTeam": "laliga.alaves",
       "awayTeam": "laliga.villarreal",
       "homeScore": 1,
       "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "la-liga:2026-27:real-racing-santander:elche",
+      "date": "2026-08-28",
+      "startTime": "2026-08-28T12:00:00Z",
+      "round": "Jornada 3",
+      "homeTeam": "laliga.racing-santander",
+      "awayTeam": "laliga.elche",
+      "homeScore": 3,
+      "awayScore": 2,
       "neutralSite": false
     },
     {

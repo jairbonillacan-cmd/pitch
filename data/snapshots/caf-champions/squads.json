@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "caf-champions",
   "seasonLabel": "2026/27",
-  "observedAt": "2026-11-30T23:57:08.487Z",
+  "observedAt": "2026-12-02T08:29:59.019Z",
   "teams": [
     {
       "teamId": "caf-champions.zamalek",
@@ -24,7 +24,7 @@
           "winPct": 100
         }
       },
-      "updatedAt": "2026-11-30T23:57:08.487Z",
+      "updatedAt": "2026-12-02T08:29:59.019Z",
       "players": [
         {
           "id": "caf-champions.zamalek.abdallah-el-said",
@@ -626,7 +626,7 @@
           "jersey": null,
           "positionGroup": "FWD",
           "positionLabel": "Delantero",
-          "age": 24,
+          "age": 25,
           "birthDate": "2001-12-02",
           "heightCm": 176,
           "weightKg": null,
@@ -827,7 +827,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 0,
+            "shots": 1,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -836,7 +836,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 2
+            "goalsConceded": 3
           },
           "candidatePicks": []
         },
@@ -1167,9 +1167,9 @@
             "yellowCards": 0,
             "redCards": 0,
             "offsides": 0,
-            "saves": 2,
+            "saves": 5,
             "shotsFaced": 0,
-            "goalsConceded": 2
+            "goalsConceded": 3
           },
           "candidatePicks": []
         },
@@ -1218,7 +1218,7 @@
       "teamName": "APR FC",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-11-30T23:57:08.487Z",
+      "updatedAt": "2026-12-02T08:29:59.019Z",
       "players": [
         {
           "id": "caf-champions.apr.adolphe-hakizimana",
@@ -1982,7 +1982,7 @@
           "winPct": 54.3
         }
       },
-      "updatedAt": "2026-11-30T23:57:08.487Z",
+      "updatedAt": "2026-12-02T08:29:59.019Z",
       "players": [
         {
           "id": "caf-champions.rs-berkane.abdelghafour-lamirat",
@@ -2165,7 +2165,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 0
+            "goalsConceded": 2
           },
           "candidatePicks": []
         },
@@ -2276,7 +2276,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 0
+            "goalsConceded": 2
           },
           "candidatePicks": []
         },
@@ -2350,7 +2350,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 0
+            "goalsConceded": 2
           },
           "candidatePicks": []
         },
@@ -2598,7 +2598,7 @@
           "stats": {
             "appearances": 0,
             "subIns": 0,
-            "goals": 1,
+            "goals": 0,
             "assists": 0,
             "shots": 0,
             "shotsOnTarget": 0,
@@ -2683,7 +2683,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 2
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -2746,7 +2746,7 @@
           "stats": {
             "appearances": 0,
             "subIns": 0,
-            "goals": 1,
+            "goals": 0,
             "assists": 0,
             "shots": 0,
             "shotsOnTarget": 0,
@@ -2757,7 +2757,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 2
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -2968,7 +2968,7 @@
           "stats": {
             "appearances": 0,
             "subIns": 0,
-            "goals": 0,
+            "goals": 1,
             "assists": 0,
             "shots": 0,
             "shotsOnTarget": 0,
@@ -2979,7 +2979,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 2
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -3176,7 +3176,7 @@
       "teamName": "Star Sport Academy",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-11-30T23:57:08.487Z",
+      "updatedAt": "2026-12-02T08:29:59.019Z",
       "players": []
     },
     {
@@ -3199,7 +3199,7 @@
           "winPct": 46.7
         }
       },
-      "updatedAt": "2026-11-30T23:57:08.487Z",
+      "updatedAt": "2026-12-02T08:29:59.019Z",
       "players": [
         {
           "id": "caf-champions.simba.abdoul-rafiu-kassali",
@@ -3336,8 +3336,8 @@
             "subIns": 0,
             "goals": 1,
             "assists": 0,
-            "shots": 1,
-            "shotsOnTarget": 1,
+            "shots": 3,
+            "shotsOnTarget": 3,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -3365,8 +3365,8 @@
           "nationality": "Tanzania",
           "nationalityCode": null,
           "photoKey": "pl-p:15161",
-          "availability": "available",
-          "injuryDetail": null,
+          "availability": "injured",
+          "injuryDetail": "Hand Injury",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -3484,8 +3484,8 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 0,
-            "shotsOnTarget": 0,
+            "shots": 2,
+            "shotsOnTarget": 2,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -3565,9 +3565,9 @@
             "yellowCards": 0,
             "redCards": 0,
             "offsides": 0,
-            "saves": 4,
+            "saves": 3,
             "shotsFaced": 0,
-            "goalsConceded": 1
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -4074,10 +4074,10 @@
           "stats": {
             "appearances": 0,
             "subIns": 0,
-            "goals": 1,
+            "goals": 0,
             "assists": 0,
-            "shots": 2,
-            "shotsOnTarget": 1,
+            "shots": 0,
+            "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -4085,7 +4085,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 2
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -4381,7 +4381,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 0
+            "goalsConceded": 1
           },
           "candidatePicks": []
         }
@@ -4407,7 +4407,7 @@
           "winPct": 50
         }
       },
-      "updatedAt": "2026-11-30T23:57:08.487Z",
+      "updatedAt": "2026-12-02T08:29:59.019Z",
       "players": []
     },
     {
@@ -4430,7 +4430,7 @@
           "winPct": 33.3
         }
       },
-      "updatedAt": "2026-11-30T23:57:08.487Z",
+      "updatedAt": "2026-12-02T08:29:59.019Z",
       "players": [
         {
           "id": "caf-champions.colombe.abou-ngoumbe",
@@ -4514,8 +4514,8 @@
           "jersey": "22",
           "positionGroup": "FWD",
           "positionLabel": "Delantero",
-          "age": null,
-          "birthDate": null,
+          "age": 30,
+          "birthDate": "1996-07-16",
           "heightCm": null,
           "weightKg": null,
           "preferredFoot": null,
@@ -4551,8 +4551,8 @@
           "jersey": "11",
           "positionGroup": "MID",
           "positionLabel": "Mediocampista",
-          "age": null,
-          "birthDate": null,
+          "age": 24,
+          "birthDate": "2002-07-01",
           "heightCm": null,
           "weightKg": null,
           "preferredFoot": null,
@@ -4736,8 +4736,8 @@
           "jersey": "2",
           "positionGroup": "DEF",
           "positionLabel": "Defensa",
-          "age": null,
-          "birthDate": null,
+          "age": 22,
+          "birthDate": "2004-04-21",
           "heightCm": null,
           "weightKg": null,
           "preferredFoot": null,
@@ -4847,8 +4847,8 @@
           "jersey": "3",
           "positionGroup": "DEF",
           "positionLabel": "Defensa",
-          "age": null,
-          "birthDate": null,
+          "age": 22,
+          "birthDate": "2004-10-01",
           "heightCm": null,
           "weightKg": null,
           "preferredFoot": null,
@@ -5180,8 +5180,8 @@
           "jersey": "5",
           "positionGroup": "MID",
           "positionLabel": "Mediocampista",
-          "age": null,
-          "birthDate": null,
+          "age": 22,
+          "birthDate": "2004-08-01",
           "heightCm": null,
           "weightKg": null,
           "preferredFoot": null,
@@ -5217,8 +5217,8 @@
           "jersey": "15",
           "positionGroup": "MID",
           "positionLabel": "Mediocampista",
-          "age": null,
-          "birthDate": null,
+          "age": 22,
+          "birthDate": "2004-01-19",
           "heightCm": null,
           "weightKg": null,
           "preferredFoot": null,
@@ -5291,8 +5291,8 @@
           "jersey": "31",
           "positionGroup": "FWD",
           "positionLabel": "Delantero",
-          "age": null,
-          "birthDate": null,
+          "age": 20,
+          "birthDate": "2006-06-08",
           "heightCm": null,
           "weightKg": null,
           "preferredFoot": null,
@@ -5328,8 +5328,8 @@
           "jersey": "18",
           "positionGroup": "MID",
           "positionLabel": "Mediocampista",
-          "age": null,
-          "birthDate": null,
+          "age": 34,
+          "birthDate": "1992-03-29",
           "heightCm": null,
           "weightKg": null,
           "preferredFoot": null,
@@ -5365,8 +5365,8 @@
           "jersey": "28",
           "positionGroup": "DEF",
           "positionLabel": "Defensa",
-          "age": null,
-          "birthDate": null,
+          "age": 22,
+          "birthDate": "2004-01-18",
           "heightCm": null,
           "weightKg": null,
           "preferredFoot": null,
@@ -5476,8 +5476,8 @@
           "jersey": "4",
           "positionGroup": "DEF",
           "positionLabel": "Defensa",
-          "age": null,
-          "birthDate": null,
+          "age": 32,
+          "birthDate": "1994-02-19",
           "heightCm": null,
           "weightKg": null,
           "preferredFoot": null,
@@ -5506,6 +5506,43 @@
           "candidatePicks": []
         },
         {
+          "id": "caf-champions.colombe.zephirin-mvondo",
+          "slug": "zephirin-mvondo",
+          "name": "Zephirin Mvondo",
+          "shortName": "Z. Mvondo",
+          "jersey": null,
+          "positionGroup": "FWD",
+          "positionLabel": "Delantero",
+          "age": 24,
+          "birthDate": "2002-02-04",
+          "heightCm": null,
+          "weightKg": null,
+          "preferredFoot": null,
+          "nationality": "Cameroon",
+          "nationalityCode": null,
+          "photoKey": "pl-p:237966",
+          "availability": "available",
+          "injuryDetail": null,
+          "expectedReturn": null,
+          "stats": {
+            "appearances": 0,
+            "subIns": 0,
+            "goals": 0,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsSuffered": 0,
+            "yellowCards": 0,
+            "redCards": 0,
+            "offsides": 0,
+            "saves": 0,
+            "shotsFaced": 0,
+            "goalsConceded": 0
+          },
+          "candidatePicks": []
+        },
+        {
           "id": "caf-champions.colombe.zephirin-ndzana",
           "slug": "zephirin-ndzana",
           "name": "Zephirin Ndzana",
@@ -5517,7 +5554,7 @@
           "birthDate": null,
           "heightCm": null,
           "weightKg": null,
-          "preferredFoot": null,
+          "preferredFoot": "R",
           "nationality": "Cameroon",
           "nationalityCode": null,
           "photoKey": "pl-p:237506",
@@ -5564,7 +5601,7 @@
           "winPct": 50
         }
       },
-      "updatedAt": "2026-11-30T23:57:08.487Z",
+      "updatedAt": "2026-12-02T08:29:59.019Z",
       "players": [
         {
           "id": "caf-champions.teungueth.abdoul-aziz-cisse",

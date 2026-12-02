@@ -1,10 +1,19 @@
 {
   "schemaVersion": 1,
   "league": "serie-b",
-  "observedAt": "2026-11-30T23:57:08.487Z",
+  "observedAt": "2026-12-02T08:29:59.019Z",
   "source": "pitchlab-availability",
   "coverageStatus": "ok",
   "entries": [
+    {
+      "teamId": "serie-b.ascoli",
+      "player": "Abdoul Guiebre",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "yellow_card_accumulation_suspension",
+      "injuryType": "yellow_card_accumulation_suspension",
+      "reportedAt": "2026-12-02T08:29:59.019Z"
+    },
     {
       "teamId": "serie-b.ascoli",
       "player": "Gennaro Acampora",
@@ -12,16 +21,16 @@
       "status": "Baja",
       "detail": "Unknown",
       "injuryType": "Unknown",
-      "reportedAt": "2026-11-30T23:57:08.487Z"
+      "reportedAt": "2026-12-02T08:29:59.019Z"
     },
     {
-      "teamId": "serie-b.benevento",
-      "player": "Edoardo Pierozzi",
+      "teamId": "serie-b.ascoli",
+      "player": "Nicholas Rizzo",
       "position": "Defensa",
       "status": "Baja",
-      "detail": "Unknown",
-      "injuryType": "Unknown",
-      "reportedAt": "2026-11-30T23:57:08.487Z"
+      "detail": "yellow_card_accumulation_suspension",
+      "injuryType": "yellow_card_accumulation_suspension",
+      "reportedAt": "2026-12-02T08:29:59.019Z"
     },
     {
       "teamId": "serie-b.empoli",
@@ -30,7 +39,7 @@
       "status": "Baja",
       "detail": "Hernia",
       "injuryType": "Hernia",
-      "reportedAt": "2026-11-30T23:57:08.487Z"
+      "reportedAt": "2026-12-02T08:29:59.019Z"
     },
     {
       "teamId": "serie-b.cremonese",
@@ -39,7 +48,7 @@
       "status": "Baja",
       "detail": "Unknown",
       "injuryType": "Unknown",
-      "reportedAt": "2026-11-30T23:57:08.487Z"
+      "reportedAt": "2026-12-02T08:29:59.019Z"
     },
     {
       "teamId": "serie-b.avellino",
@@ -48,7 +57,7 @@
       "status": "Baja",
       "detail": "Unknown",
       "injuryType": "Unknown",
-      "reportedAt": "2026-11-30T23:57:08.487Z"
+      "reportedAt": "2026-12-02T08:29:59.019Z"
     },
     {
       "teamId": "serie-b.avellino",
@@ -57,16 +66,7 @@
       "status": "Baja",
       "detail": "Calf Injury",
       "injuryType": "Calf Injury",
-      "reportedAt": "2026-11-30T23:57:08.487Z"
-    },
-    {
-      "teamId": "serie-b.avellino",
-      "player": "Lorenco Šimić",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "Unknown",
-      "injuryType": "Unknown",
-      "reportedAt": "2026-11-30T23:57:08.487Z"
+      "reportedAt": "2026-12-02T08:29:59.019Z"
     },
     {
       "teamId": "serie-b.avellino",
@@ -75,7 +75,16 @@
       "status": "Baja",
       "detail": "Unknown",
       "injuryType": "Unknown",
-      "reportedAt": "2026-11-30T23:57:08.487Z"
+      "reportedAt": "2026-12-02T08:29:59.019Z"
+    },
+    {
+      "teamId": "serie-b.avellino",
+      "player": "Michele Besaggio",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "yellow_card_accumulation_suspension",
+      "injuryType": "yellow_card_accumulation_suspension",
+      "reportedAt": "2026-12-02T08:29:59.019Z"
     },
     {
       "teamId": "serie-b.modena",
@@ -84,34 +93,7 @@
       "status": "Baja",
       "detail": "Cruciate Ligament Injury",
       "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-11-30T23:57:08.487Z"
-    },
-    {
-      "teamId": "serie-b.modena",
-      "player": "Daniel Tonoli",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "Unknown",
-      "injuryType": "Unknown",
-      "reportedAt": "2026-11-30T23:57:08.487Z"
-    },
-    {
-      "teamId": "serie-b.modena",
-      "player": "Francesco Zampano",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Unknown",
-      "injuryType": "Unknown",
-      "reportedAt": "2026-11-30T23:57:08.487Z"
-    },
-    {
-      "teamId": "serie-b.modena",
-      "player": "Giuseppe Caso",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Unknown",
-      "injuryType": "Unknown",
-      "reportedAt": "2026-11-30T23:57:08.487Z"
+      "reportedAt": "2026-12-02T08:29:59.019Z"
     },
     {
       "teamId": "serie-b.modena",
@@ -120,7 +102,7 @@
       "status": "Baja",
       "detail": "Cruciate Ligament Injury",
       "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-11-30T23:57:08.487Z"
+      "reportedAt": "2026-12-02T08:29:59.019Z"
     }
   ]
 }

@@ -1,62 +1,54 @@
 {
   "schemaVersion": 1,
   "league": "liga-argentina",
-  "observedAt": "2026-11-29T19:01:33.588Z",
+  "observedAt": "2026-12-02T08:29:59.019Z",
   "source": "pitchlab-availability",
   "coverageStatus": "ok",
   "entries": [
     {
-      "teamId": "liga-argentina.talleres",
-      "player": "Matías Gómez",
+      "teamId": "liga-argentina.instituto-cordoba",
+      "player": "Alex Luna",
+      "position": "Delantero",
+      "status": "Duda",
+      "detail": "Leg Injury",
+      "injuryType": "Leg Injury",
+      "reportedAt": "2026-12-02T08:29:59.019Z"
+    },
+    {
+      "teamId": "liga-argentina.instituto-cordoba",
+      "player": "Luca Rafaelli",
+      "position": "Delantero",
+      "status": "Baja",
+      "detail": "Hamstring Injury",
+      "injuryType": "Hamstring Injury",
+      "reportedAt": "2026-12-02T08:29:59.019Z"
+    },
+    {
+      "teamId": "liga-argentina.instituto-cordoba",
+      "player": "Matías Fonseca",
+      "position": "Delantero",
+      "status": "Baja",
+      "detail": "Thigh Injury",
+      "injuryType": "Thigh Injury",
+      "reportedAt": "2026-12-02T08:29:59.019Z"
+    },
+    {
+      "teamId": "liga-argentina.lanus",
+      "player": "Agustín Cardozo",
       "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Ankle Injury",
+      "injuryType": "Ankle Injury",
+      "reportedAt": "2026-12-02T08:29:59.019Z"
+    },
+    {
+      "teamId": "liga-argentina.lanus",
+      "player": "José Canale",
+      "position": "Defensa",
       "status": "Baja",
       "detail": "Sprained Knee Injury",
       "injuryType": "Sprained Knee Injury",
-      "reportedAt": "2026-11-29T19:01:33.588Z"
-    },
-    {
-      "teamId": "liga-argentina.estudiantes-la-plata",
-      "player": "Gabriel Neves",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Lesión reportada",
-      "reportedAt": "2026-11-29T19:01:33.588Z"
-    },
-    {
-      "teamId": "liga-argentina.rosario-central",
-      "player": "Federico Navarro",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Sprained Ankle",
-      "injuryType": "Sprained Ankle",
-      "reportedAt": "2026-11-29T19:01:33.588Z"
-    },
-    {
-      "teamId": "liga-argentina.rosario-central",
-      "player": "Giovanni Cantizano",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Knee Injury",
-      "injuryType": "Knee Injury",
-      "reportedAt": "2026-11-29T19:01:33.588Z"
-    },
-    {
-      "teamId": "liga-argentina.rosario-central",
-      "player": "Pol Fernández",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Unknown",
-      "injuryType": "Unknown",
-      "reportedAt": "2026-11-29T19:01:33.588Z"
-    },
-    {
-      "teamId": "liga-argentina.boca-juniors",
-      "player": "Milton Delgado",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "rested",
-      "injuryType": "rested",
-      "reportedAt": "2026-11-29T19:01:33.588Z"
+      "reportedAt": "2026-12-02T08:29:59.019Z"
     }
   ]
 }

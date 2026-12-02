@@ -1,55 +1,10 @@
 {
   "schemaVersion": 1,
   "league": "coppa-italia",
-  "observedAt": "2026-11-30T23:57:08.487Z",
+  "observedAt": "2026-12-02T08:29:59.019Z",
   "source": "pitchlab-availability",
   "coverageStatus": "ok",
   "entries": [
-    {
-      "teamId": "coppa-italia.frosinone",
-      "player": "Antonio Raimondo",
-      "position": "Delantero",
-      "status": "Baja",
-      "detail": "Ankle Injury",
-      "injuryType": "Ankle Injury",
-      "reportedAt": "2026-11-30T23:57:08.487Z"
-    },
-    {
-      "teamId": "coppa-italia.frosinone",
-      "player": "Daniel Bîrligea",
-      "position": "Delantero",
-      "status": "Baja",
-      "detail": "Thigh Injury",
-      "injuryType": "Thigh Injury",
-      "reportedAt": "2026-11-30T23:57:08.487Z"
-    },
-    {
-      "teamId": "coppa-italia.frosinone",
-      "player": "Florian Grillitsch",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Groin Injury",
-      "injuryType": "Groin Injury",
-      "reportedAt": "2026-11-30T23:57:08.487Z"
-    },
-    {
-      "teamId": "coppa-italia.frosinone",
-      "player": "Giorgi Kvernadze",
-      "position": "Delantero",
-      "status": "Duda",
-      "detail": "Muscle Injury",
-      "injuryType": "Muscle Injury",
-      "reportedAt": "2026-11-30T23:57:08.487Z"
-    },
-    {
-      "teamId": "coppa-italia.juve-stabia",
-      "player": "Nicola Patanè",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Unknown",
-      "injuryType": "Unknown",
-      "reportedAt": "2026-11-30T23:57:08.487Z"
-    },
     {
       "teamId": "coppa-italia.genoa",
       "player": "Leo Østigård",
@@ -57,7 +12,7 @@
       "status": "Baja",
       "detail": "Virus",
       "injuryType": "Virus",
-      "reportedAt": "2026-11-30T23:57:08.487Z"
+      "reportedAt": "2026-12-02T08:29:59.019Z"
     },
     {
       "teamId": "coppa-italia.genoa",
@@ -66,7 +21,7 @@
       "status": "Baja",
       "detail": "Cruciate Ligament Injury",
       "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-11-30T23:57:08.487Z"
+      "reportedAt": "2026-12-02T08:29:59.019Z"
     },
     {
       "teamId": "coppa-italia.genoa",
@@ -75,7 +30,7 @@
       "status": "Duda",
       "detail": "Ankle Injury",
       "injuryType": "Ankle Injury",
-      "reportedAt": "2026-11-30T23:57:08.487Z"
+      "reportedAt": "2026-12-02T08:29:59.019Z"
     },
     {
       "teamId": "coppa-italia.genoa",
@@ -84,7 +39,16 @@
       "status": "Duda",
       "detail": "Illness",
       "injuryType": "Illness",
-      "reportedAt": "2026-11-30T23:57:08.487Z"
+      "reportedAt": "2026-12-02T08:29:59.019Z"
+    },
+    {
+      "teamId": "coppa-italia.ascoli",
+      "player": "Abdoul Guiebre",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "yellow_card_accumulation_suspension",
+      "injuryType": "yellow_card_accumulation_suspension",
+      "reportedAt": "2026-12-02T08:29:59.019Z"
     },
     {
       "teamId": "coppa-italia.ascoli",
@@ -93,7 +57,16 @@
       "status": "Baja",
       "detail": "Unknown",
       "injuryType": "Unknown",
-      "reportedAt": "2026-11-30T23:57:08.487Z"
+      "reportedAt": "2026-12-02T08:29:59.019Z"
+    },
+    {
+      "teamId": "coppa-italia.ascoli",
+      "player": "Nicholas Rizzo",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "yellow_card_accumulation_suspension",
+      "injuryType": "yellow_card_accumulation_suspension",
+      "reportedAt": "2026-12-02T08:29:59.019Z"
     },
     {
       "teamId": "coppa-italia.hellas-verona",
@@ -102,25 +75,7 @@
       "status": "Baja",
       "detail": "Unknown",
       "injuryType": "Unknown",
-      "reportedAt": "2026-11-30T23:57:08.487Z"
-    },
-    {
-      "teamId": "coppa-italia.hellas-verona",
-      "player": "Tomáš Suslov",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Hamstring Injury",
-      "injuryType": "Hamstring Injury",
-      "reportedAt": "2026-11-30T23:57:08.487Z"
-    },
-    {
-      "teamId": "coppa-italia.virtus-entella",
-      "player": "Mattia Alborghetti",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "Muscle Injury",
-      "injuryType": "Muscle Injury",
-      "reportedAt": "2026-11-30T23:57:08.487Z"
+      "reportedAt": "2026-12-02T08:29:59.019Z"
     },
     {
       "teamId": "coppa-italia.lazio",
@@ -129,7 +84,7 @@
       "status": "Baja",
       "detail": "Hamstring Injury",
       "injuryType": "Hamstring Injury",
-      "reportedAt": "2026-11-30T23:57:08.487Z"
+      "reportedAt": "2026-12-02T08:29:59.019Z"
     },
     {
       "teamId": "coppa-italia.lazio",
@@ -138,7 +93,7 @@
       "status": "Baja",
       "detail": "Physical Discomfort",
       "injuryType": "Physical Discomfort",
-      "reportedAt": "2026-11-30T23:57:08.487Z"
+      "reportedAt": "2026-12-02T08:29:59.019Z"
     },
     {
       "teamId": "coppa-italia.lazio",
@@ -147,7 +102,16 @@
       "status": "Baja",
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
-      "reportedAt": "2026-11-30T23:57:08.487Z"
+      "reportedAt": "2026-12-02T08:29:59.019Z"
+    },
+    {
+      "teamId": "coppa-italia.empoli",
+      "player": "Luca Magnino",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Hernia",
+      "injuryType": "Hernia",
+      "reportedAt": "2026-12-02T08:29:59.019Z"
     }
   ]
 }

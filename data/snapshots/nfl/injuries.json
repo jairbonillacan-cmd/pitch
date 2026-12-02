@@ -1,97 +1,149 @@
 {
   "schemaVersion": 1,
   "league": "nfl",
-  "observedAt": "2026-12-01T00:04:27.165Z",
-  "source": "nflverse-cc-by-4.0",
+  "observedAt": "2026-12-02T08:36:31.002Z",
+  "source": "espn-public-nfl",
   "coverageStatus": "ok",
   "entries": [
     {
       "teamId": "nfl.arizona-cardinals",
-      "player": "Hunter Long",
-      "position": "TE",
-      "status": "Duda",
-      "detail": "Tobillo",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
-    },
-    {
-      "teamId": "nfl.arizona-cardinals",
-      "player": "Zachary Carter",
-      "position": "DT",
-      "status": "Baja",
-      "detail": "Rodilla",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
-    },
-    {
-      "teamId": "nfl.arizona-cardinals",
       "player": "Jon Gaines II",
       "position": "G",
-      "status": "Baja",
+      "status": "Duda",
       "detail": "Tobillo",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "injuryType": "Ankle",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-12-01T12:33:00.000Z"
     },
     {
       "teamId": "nfl.arizona-cardinals",
       "player": "Cody Simon",
       "position": "LB",
-      "status": "Duda",
-      "detail": "Gemelo",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "status": "Baja",
+      "detail": "Hombro",
+      "injuryType": "Shoulder",
+      "returnDate": "2026-12-20",
+      "reportedAt": "2026-12-01T01:32:00.000Z"
     },
     {
       "teamId": "nfl.arizona-cardinals",
-      "player": "Karson Sharar",
+      "player": "Zaven Collins",
       "position": "LB",
       "status": "Duda",
       "detail": "Ingle",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "injuryType": "Groin",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-12-01T00:50:00.000Z"
+    },
+    {
+      "teamId": "nfl.arizona-cardinals",
+      "player": "Harrison Wallace III",
+      "position": "WR",
+      "status": "Duda",
+      "detail": "Quadriceps",
+      "injuryType": "Quadriceps",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-11-30T23:12:00.000Z"
+    },
+    {
+      "teamId": "nfl.arizona-cardinals",
+      "player": "Bam Knight",
+      "position": "RB",
+      "status": "Duda",
+      "detail": "Espalda",
+      "injuryType": "Back",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-11-30T22:53:00.000Z"
+    },
+    {
+      "teamId": "nfl.arizona-cardinals",
+      "player": "Jeremiyah Love",
+      "position": "RB",
+      "status": "Baja",
+      "detail": "Tobillo",
+      "injuryType": "Ankle",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-11-30T22:13:00.000Z"
     },
     {
       "teamId": "nfl.arizona-cardinals",
       "player": "Carson Beck",
       "position": "QB",
-      "status": "Baja",
+      "status": "Duda",
       "detail": "Espalda",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "injuryType": "Back",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-11-30T22:06:00.000Z"
     },
     {
       "teamId": "nfl.atlanta-falcons",
       "player": "Jahan Dotson",
       "position": "WR",
-      "status": "Baja",
+      "status": "Duda",
       "detail": "Isquiotibiales",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "injuryType": "Hamstring",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-12-01T12:33:00.000Z"
     },
     {
       "teamId": "nfl.atlanta-falcons",
       "player": "DeMarcco Hellams",
       "position": "S",
-      "status": "Baja",
+      "status": "Duda",
       "detail": "Pie",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "injuryType": "Foot",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-12-01T12:33:00.000Z"
     },
     {
       "teamId": "nfl.atlanta-falcons",
       "player": "Matthew Bergeron",
       "position": "G",
-      "status": "Baja",
+      "status": "Duda",
       "detail": "Espalda",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "injuryType": "Back",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-12-01T12:33:00.000Z"
     },
     {
       "teamId": "nfl.atlanta-falcons",
       "player": "Billy Bowman Jr.",
       "position": "CB",
-      "status": "Baja",
+      "status": "Duda",
       "detail": "Isquiotibiales",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "injuryType": "Hamstring",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-12-01T12:33:00.000Z"
     },
     {
       "teamId": "nfl.atlanta-falcons",
       "player": "Zachariah Branch",
       "position": "WR",
-      "status": "Baja",
+      "status": "Duda",
       "detail": "Isquiotibiales",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "injuryType": "Hamstring",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-12-01T12:33:00.000Z"
+    },
+    {
+      "teamId": "nfl.atlanta-falcons",
+      "player": "Delarrin Turner-Yell",
+      "position": "S",
+      "status": "Baja",
+      "detail": "Muñeca",
+      "injuryType": "Wrist",
+      "returnDate": "2027-01-03",
+      "reportedAt": "2026-12-01T01:27:00.000Z"
+    },
+    {
+      "teamId": "nfl.atlanta-falcons",
+      "player": "Mike Ford Jr.",
+      "position": "CB",
+      "status": "Duda",
+      "detail": "Costillas",
+      "injuryType": "Ribs",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-11-29T18:12:00.000Z"
     },
     {
       "teamId": "nfl.baltimore-ravens",
@@ -99,15 +151,9 @@
       "position": "DT",
       "status": "Baja",
       "detail": "Isquiotibiales",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
-    },
-    {
-      "teamId": "nfl.baltimore-ravens",
-      "player": "Jaylinn Hawkins",
-      "position": "S",
-      "status": "Baja",
-      "detail": "Rodilla",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "injuryType": "Hamstring",
+      "returnDate": "2026-12-13",
+      "reportedAt": "2026-12-01T12:35:00.000Z"
     },
     {
       "teamId": "nfl.baltimore-ravens",
@@ -115,7 +161,39 @@
       "position": "G",
       "status": "Baja",
       "detail": "Hand",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "injuryType": "Hand",
+      "returnDate": "2026-12-13",
+      "reportedAt": "2026-12-01T12:35:00.000Z"
+    },
+    {
+      "teamId": "nfl.baltimore-ravens",
+      "player": "Jaylinn Hawkins",
+      "position": "S",
+      "status": "Baja",
+      "detail": "Rodilla",
+      "injuryType": "Knee",
+      "returnDate": "2026-12-13",
+      "reportedAt": "2026-12-01T12:34:00.000Z"
+    },
+    {
+      "teamId": "nfl.baltimore-ravens",
+      "player": "Tyler Loop",
+      "position": "PK",
+      "status": "Baja",
+      "detail": "Ingle",
+      "injuryType": "Groin",
+      "returnDate": "2026-12-13",
+      "reportedAt": "2026-12-01T00:28:00.000Z"
+    },
+    {
+      "teamId": "nfl.baltimore-ravens",
+      "player": "Lamar Jackson",
+      "position": "QB",
+      "status": "Baja",
+      "detail": "Thumb",
+      "injuryType": "Thumb",
+      "returnDate": "2026-12-27",
+      "reportedAt": "2026-11-30T20:50:00.000Z"
     },
     {
       "teamId": "nfl.buffalo-bills",
@@ -123,135 +201,139 @@
       "position": "CB",
       "status": "Duda",
       "detail": "Ingle",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
-    },
-    {
-      "teamId": "nfl.buffalo-bills",
-      "player": "O'Cyrus Torrence",
-      "position": "G",
-      "status": "Duda",
-      "detail": "Tobillo",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
-    },
-    {
-      "teamId": "nfl.buffalo-bills",
-      "player": "Dorian Williams",
-      "position": "LB",
-      "status": "Duda",
-      "detail": "Gemelo",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
-    },
-    {
-      "teamId": "nfl.buffalo-bills",
-      "player": "Dalton Kincaid",
-      "position": "TE",
-      "status": "Duda",
-      "detail": "Thumb",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
-    },
-    {
-      "teamId": "nfl.buffalo-bills",
-      "player": "T.J. Sanders",
-      "position": "DE",
-      "status": "Duda",
-      "detail": "Hombro",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "injuryType": "Groin",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-12-01T12:33:00.000Z"
     },
     {
       "teamId": "nfl.carolina-panthers",
-      "player": "Bobby Okereke",
-      "position": "LB",
+      "player": "Jaycee Horn",
+      "position": "CB",
       "status": "Baja",
-      "detail": "Pie",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
-    },
-    {
-      "teamId": "nfl.carolina-panthers",
-      "player": "Feleipe Franks",
-      "position": "TE",
-      "status": "Duda",
-      "detail": "Muñeca",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
-    },
-    {
-      "teamId": "nfl.carolina-panthers",
-      "player": "Patrick Jones II",
-      "position": "LB",
-      "status": "Baja",
-      "detail": "Tobillo",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
-    },
-    {
-      "teamId": "nfl.carolina-panthers",
-      "player": "Thomas Incoom",
-      "position": "LB",
-      "status": "Duda",
-      "detail": "Gemelo",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "detail": "Quadriceps",
+      "injuryType": "Quadriceps",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-12-01T20:12:00.000Z"
     },
     {
       "teamId": "nfl.carolina-panthers",
       "player": "Jonathon Brooks",
       "position": "RB",
-      "status": "Duda",
-      "detail": "Ingle",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
-    },
-    {
-      "teamId": "nfl.chicago-bears",
-      "player": "Elijah Hicks",
-      "position": "S",
       "status": "Baja",
-      "detail": "Protocolo de conmoción",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "detail": "Ingle",
+      "injuryType": "Groin",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-12-01T19:22:00.000Z"
     },
     {
-      "teamId": "nfl.chicago-bears",
-      "player": "D'Marco Jackson",
+      "teamId": "nfl.carolina-panthers",
+      "player": "Bobby Okereke",
       "position": "LB",
       "status": "Duda",
-      "detail": "Elbow",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "detail": "Pie",
+      "injuryType": "Foot",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-12-01T12:33:00.000Z"
+    },
+    {
+      "teamId": "nfl.carolina-panthers",
+      "player": "Patrick Jones II",
+      "position": "LB",
+      "status": "Duda",
+      "detail": "Tobillo",
+      "injuryType": "Ankle",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-12-01T12:33:00.000Z"
     },
     {
       "teamId": "nfl.chicago-bears",
-      "player": "Kyler Gordon",
-      "position": "CB",
+      "player": "Hayden Large",
+      "position": "TE",
       "status": "Baja",
-      "detail": "Hombro",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "detail": "Abdomen",
+      "injuryType": "Abdomen",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-12-01T19:07:00.000Z"
+    },
+    {
+      "teamId": "nfl.chicago-bears",
+      "player": "Coby Bryant",
+      "position": "S",
+      "status": "Baja",
+      "detail": "Rodilla",
+      "injuryType": "Knee",
+      "returnDate": "2026-12-19",
+      "reportedAt": "2026-12-01T18:51:00.000Z"
     },
     {
       "teamId": "nfl.chicago-bears",
       "player": "Roschon Johnson",
       "position": "RB",
-      "status": "Baja",
+      "status": "Duda",
       "detail": "Tobillo",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "injuryType": "Ankle",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-12-01T12:33:00.000Z"
     },
     {
       "teamId": "nfl.chicago-bears",
-      "player": "Tyrique Stevenson",
+      "player": "Kyler Gordon",
       "position": "CB",
       "status": "Duda",
-      "detail": "Ingle",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "detail": "Hombro",
+      "injuryType": "Shoulder",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-12-01T12:33:00.000Z"
     },
     {
-      "teamId": "nfl.cincinnati-bengals",
-      "player": "Jalen Davis",
-      "position": "CB",
+      "teamId": "nfl.chicago-bears",
+      "player": "Elijah Hicks",
+      "position": "S",
       "status": "Duda",
-      "detail": "Isquiotibiales",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "detail": "Protocolo de conmoción",
+      "injuryType": "Concussion",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-12-01T12:33:00.000Z"
+    },
+    {
+      "teamId": "nfl.chicago-bears",
+      "player": "Colston Loveland",
+      "position": "TE",
+      "status": "Baja",
+      "detail": "Rodilla",
+      "injuryType": "Knee",
+      "returnDate": "2026-12-25",
+      "reportedAt": "2026-11-30T18:01:00.000Z"
+    },
+    {
+      "teamId": "nfl.chicago-bears",
+      "player": "Caleb Williams",
+      "position": "QB",
+      "status": "Duda",
+      "detail": "Abdomen",
+      "injuryType": "Abdomen",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-11-26T22:41:00.000Z"
     },
     {
       "teamId": "nfl.cincinnati-bengals",
       "player": "Dalton Risner",
       "position": "G",
-      "status": "Baja",
+      "status": "Duda",
       "detail": "Rodilla",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "injuryType": "Knee",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-12-01T12:33:00.000Z"
+    },
+    {
+      "teamId": "nfl.cincinnati-bengals",
+      "player": "Joe Burrow",
+      "position": "QB",
+      "status": "Duda",
+      "detail": "Tobillo",
+      "injuryType": "Ankle",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-11-30T20:26:00.000Z"
     },
     {
       "teamId": "nfl.cincinnati-bengals",
@@ -259,103 +341,149 @@
       "position": "WR",
       "status": "Duda",
       "detail": "Isquiotibiales",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "injuryType": "Hamstring",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-11-30T20:13:00.000Z"
     },
     {
       "teamId": "nfl.cincinnati-bengals",
-      "player": "Andrei Iosivas",
-      "position": "WR",
-      "status": "Duda",
-      "detail": "Thumb",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "player": "Jalen Davis",
+      "position": "CB",
+      "status": "Baja",
+      "detail": "Isquiotibiales",
+      "injuryType": "Hamstring",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-11-29T01:54:00.000Z"
+    },
+    {
+      "teamId": "nfl.cincinnati-bengals",
+      "player": "Oren Burks",
+      "position": "LB",
+      "status": "Baja",
+      "detail": "Ingle",
+      "injuryType": "Groin",
+      "returnDate": "2026-12-20",
+      "reportedAt": "2026-11-21T19:53:00.000Z"
+    },
+    {
+      "teamId": "nfl.cleveland-browns",
+      "player": "Deshaun Watson",
+      "position": "QB",
+      "status": "Baja",
+      "detail": "Knee - ACL",
+      "injuryType": "Knee - ACL",
+      "returnDate": "2027-02-15",
+      "reportedAt": "2026-12-01T20:57:00.000Z"
     },
     {
       "teamId": "nfl.cleveland-browns",
       "player": "Derek Barnett",
       "position": "DE",
-      "status": "Baja",
+      "status": "Duda",
       "detail": "Isquiotibiales",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "injuryType": "Hamstring",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-12-01T12:33:00.000Z"
     },
     {
       "teamId": "nfl.cleveland-browns",
       "player": "Denzel Boston",
       "position": "WR",
       "status": "Duda",
-      "detail": "Cuádriceps",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "detail": "Quadriceps",
+      "injuryType": "Quadriceps",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-12-01T12:33:00.000Z"
     },
     {
       "teamId": "nfl.cleveland-browns",
-      "player": "Austin Barber",
-      "position": "G",
+      "player": "Malachi Corley",
+      "position": "WR",
       "status": "Duda",
-      "detail": "Rodilla",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "detail": "Muslo",
+      "injuryType": "Thigh",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-11-30T06:04:00.000Z"
     },
     {
       "teamId": "nfl.dallas-cowboys",
       "player": "P.J. Locke",
       "position": "S",
-      "status": "Baja",
-      "detail": "Protocolo de conmoción",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
-    },
-    {
-      "teamId": "nfl.dallas-cowboys",
-      "player": "Jalen Thompson",
-      "position": "S",
       "status": "Duda",
-      "detail": "Isquiotibiales",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
-    },
-    {
-      "teamId": "nfl.dallas-cowboys",
-      "player": "Jake Ferguson",
-      "position": "TE",
-      "status": "Baja",
-      "detail": "Rodilla",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "detail": "Protocolo de conmoción",
+      "injuryType": "Concussion",
+      "returnDate": "2026-12-07",
+      "reportedAt": "2026-12-01T12:33:00.000Z"
     },
     {
       "teamId": "nfl.dallas-cowboys",
       "player": "Jonathan Mingo",
       "position": "WR",
-      "status": "Baja",
+      "status": "Duda",
       "detail": "Tobillo",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "injuryType": "Ankle",
+      "returnDate": "2026-12-07",
+      "reportedAt": "2026-12-01T12:33:00.000Z"
     },
     {
       "teamId": "nfl.dallas-cowboys",
       "player": "Tyler Booker",
       "position": "G",
-      "status": "Baja",
+      "status": "Duda",
       "detail": "Tobillo",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "injuryType": "Ankle",
+      "returnDate": "2026-12-07",
+      "reportedAt": "2026-12-01T12:33:00.000Z"
     },
     {
       "teamId": "nfl.dallas-cowboys",
-      "player": "Devin Moore",
-      "position": "CB",
+      "player": "T.J. Bass",
+      "position": "G",
       "status": "Duda",
-      "detail": "Cadera",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "detail": "Rodilla",
+      "injuryType": "Knee",
+      "returnDate": "2026-12-07",
+      "reportedAt": "2026-12-01T01:22:00.000Z"
+    },
+    {
+      "teamId": "nfl.dallas-cowboys",
+      "player": "Malachi Lawrence",
+      "position": "LB",
+      "status": "Baja",
+      "detail": "Tobillo",
+      "injuryType": "Ankle",
+      "returnDate": "2026-12-07",
+      "reportedAt": "2026-11-30T23:40:00.000Z"
+    },
+    {
+      "teamId": "nfl.dallas-cowboys",
+      "player": "Jake Ferguson",
+      "position": "TE",
+      "status": "Duda",
+      "detail": "Rodilla",
+      "injuryType": "Knee",
+      "returnDate": "2026-12-07",
+      "reportedAt": "2026-11-30T19:26:00.000Z"
+    },
+    {
+      "teamId": "nfl.dallas-cowboys",
+      "player": "Quinnen Williams",
+      "position": "DT",
+      "status": "Duda",
+      "detail": "Espalda",
+      "injuryType": "Back",
+      "returnDate": "2026-12-07",
+      "reportedAt": "2026-11-27T23:24:00.000Z"
     },
     {
       "teamId": "nfl.denver-broncos",
       "player": "Taylor Rapp",
       "position": "S",
-      "status": "Baja",
-      "detail": "Cuádriceps",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
-    },
-    {
-      "teamId": "nfl.denver-broncos",
-      "player": "Tyler Badie",
-      "position": "RB",
       "status": "Duda",
-      "detail": "Thumb",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "detail": "Quadriceps",
+      "injuryType": "Quadriceps",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-12-01T12:33:00.000Z"
     },
     {
       "teamId": "nfl.denver-broncos",
@@ -363,7 +491,9 @@
       "position": "DE",
       "status": "Baja",
       "detail": "Isquiotibiales",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "injuryType": "Hamstring",
+      "returnDate": "2026-12-25",
+      "reportedAt": "2026-11-27T02:24:00.000Z"
     },
     {
       "teamId": "nfl.denver-broncos",
@@ -371,7 +501,29 @@
       "position": "TE",
       "status": "Baja",
       "detail": "Pie",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "injuryType": "Foot",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-11-26T23:03:00.000Z"
+    },
+    {
+      "teamId": "nfl.detroit-lions",
+      "player": "DJ Wonnum",
+      "position": "LB",
+      "status": "Duda",
+      "detail": "Espalda",
+      "injuryType": "Back",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-12-01T12:33:00.000Z"
+    },
+    {
+      "teamId": "nfl.detroit-lions",
+      "player": "Ennis Rakestraw Jr.",
+      "position": "CB",
+      "status": "Duda",
+      "detail": "Hombro",
+      "injuryType": "Shoulder",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-12-01T12:33:00.000Z"
     },
     {
       "teamId": "nfl.detroit-lions",
@@ -379,23 +531,29 @@
       "position": "S",
       "status": "Duda",
       "detail": "Isquiotibiales",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "injuryType": "Hamstring",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-12-01T12:33:00.000Z"
     },
     {
       "teamId": "nfl.detroit-lions",
-      "player": "DJ Wonnum",
-      "position": "DE",
+      "player": "Devin White",
+      "position": "LB",
       "status": "Duda",
-      "detail": "Espalda",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "detail": "Forearm",
+      "injuryType": "Forearm",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-12-01T00:44:00.000Z"
     },
     {
       "teamId": "nfl.detroit-lions",
-      "player": "Ennis Rakestraw Jr.",
-      "position": "CB",
+      "player": "Jack Campbell",
+      "position": "LB",
       "status": "Baja",
-      "detail": "Hombro",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "detail": "Cuello",
+      "injuryType": "Neck",
+      "returnDate": "2026-12-28",
+      "reportedAt": "2026-12-01T00:33:00.000Z"
     },
     {
       "teamId": "nfl.detroit-lions",
@@ -403,23 +561,9 @@
       "position": "DT",
       "status": "Baja",
       "detail": "Rodilla",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
-    },
-    {
-      "teamId": "nfl.green-bay-packers",
-      "player": "Kevin Zeitler",
-      "position": "G",
-      "status": "Duda",
-      "detail": "Triceps",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
-    },
-    {
-      "teamId": "nfl.green-bay-packers",
-      "player": "Zaire Franklin",
-      "position": "LB",
-      "status": "Duda",
-      "detail": "Shin",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "injuryType": "Knee",
+      "returnDate": "2027-02-15",
+      "reportedAt": "2026-11-26T03:23:00.000Z"
     },
     {
       "teamId": "nfl.green-bay-packers",
@@ -427,95 +571,129 @@
       "position": "RB",
       "status": "Duda",
       "detail": "Finger",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "injuryType": "Finger",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-12-01T12:33:00.000Z"
     },
     {
       "teamId": "nfl.green-bay-packers",
-      "player": "Micah Parsons",
+      "player": "Zaire Franklin",
       "position": "LB",
       "status": "Duda",
-      "detail": "Rodilla",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "detail": "Shin",
+      "injuryType": "Shin",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-12-01T12:33:00.000Z"
     },
     {
       "teamId": "nfl.green-bay-packers",
-      "player": "Sean Rhyan",
-      "position": "C",
-      "status": "Duda",
-      "detail": "Tobillo",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
-    },
-    {
-      "teamId": "nfl.green-bay-packers",
-      "player": "Bo Melton",
+      "player": "Christian Watson",
       "position": "WR",
       "status": "Duda",
-      "detail": "Muslo",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "detail": "Protocolo de conmoción",
+      "injuryType": "Concussion",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-11-30T22:04:00.000Z"
     },
     {
       "teamId": "nfl.green-bay-packers",
-      "player": "Skyy Moore",
-      "position": "WR",
-      "status": "Duda",
-      "detail": "Tobillo",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
-    },
-    {
-      "teamId": "nfl.green-bay-packers",
-      "player": "Travis Glover",
-      "position": "G",
-      "status": "Duda",
-      "detail": "Hombro",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
-    },
-    {
-      "teamId": "nfl.houston-texans",
-      "player": "Danielle Hunter",
+      "player": "Barryn Sorrell",
       "position": "DE",
-      "status": "Baja",
-      "detail": "Isquiotibiales",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
-    },
-    {
-      "teamId": "nfl.houston-texans",
-      "player": "Brevin Jordan",
-      "position": "TE",
-      "status": "Baja",
-      "detail": "Finger",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
-    },
-    {
-      "teamId": "nfl.houston-texans",
-      "player": "Jacob Hummel",
-      "position": "LB",
       "status": "Duda",
-      "detail": "Abdomen",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
-    },
-    {
-      "teamId": "nfl.houston-texans",
-      "player": "Kayshon Boutte",
-      "position": "WR",
-      "status": "Baja",
-      "detail": "Cadera",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "detail": "Thumb",
+      "injuryType": "Thumb",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-11-26T03:45:00.000Z"
     },
     {
       "teamId": "nfl.houston-texans",
       "player": "Keylan Rutledge",
       "position": "G",
-      "status": "Baja",
+      "status": "Duda",
       "detail": "Cuello",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "injuryType": "Neck",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-12-01T12:33:00.000Z"
     },
     {
-      "teamId": "nfl.indianapolis-colts",
-      "player": "Charvarius Ward",
-      "position": "CB",
+      "teamId": "nfl.houston-texans",
+      "player": "Brevin Jordan",
+      "position": "TE",
+      "status": "Duda",
+      "detail": "Finger",
+      "injuryType": "Finger",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-12-01T12:33:00.000Z"
+    },
+    {
+      "teamId": "nfl.houston-texans",
+      "player": "Kayshon Boutte",
+      "position": "WR",
+      "status": "Duda",
+      "detail": "Cadera",
+      "injuryType": "Hip",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-12-01T12:33:00.000Z"
+    },
+    {
+      "teamId": "nfl.houston-texans",
+      "player": "Azeez Al-Shaair",
+      "position": "LB",
       "status": "Baja",
-      "detail": "Rodilla",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "detail": "Ingle",
+      "injuryType": "Groin",
+      "returnDate": "2027-01-16",
+      "reportedAt": "2026-12-01T00:22:00.000Z"
+    },
+    {
+      "teamId": "nfl.houston-texans",
+      "player": "Danielle Hunter",
+      "position": "DE",
+      "status": "Duda",
+      "detail": "Isquiotibiales",
+      "injuryType": "Hamstring",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-11-30T22:20:00.000Z"
+    },
+    {
+      "teamId": "nfl.houston-texans",
+      "player": "Will Anderson Jr.",
+      "position": "DE",
+      "status": "Duda",
+      "detail": "Eye",
+      "injuryType": "Eye",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-11-30T22:11:00.000Z"
+    },
+    {
+      "teamId": "nfl.houston-texans",
+      "player": "Ed Ingram",
+      "position": "G",
+      "status": "Duda",
+      "detail": "Hombro",
+      "injuryType": "Shoulder",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-11-29T22:42:00.000Z"
+    },
+    {
+      "teamId": "nfl.houston-texans",
+      "player": "Jake Hansen",
+      "position": "LB",
+      "status": "Duda",
+      "detail": "Espalda",
+      "injuryType": "Back",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-11-29T19:43:00.000Z"
+    },
+    {
+      "teamId": "nfl.houston-texans",
+      "player": "Wade Woodaz",
+      "position": "LB",
+      "status": "Duda",
+      "detail": "Tobillo",
+      "injuryType": "Ankle",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-11-29T19:41:00.000Z"
     },
     {
       "teamId": "nfl.indianapolis-colts",
@@ -523,15 +701,29 @@
       "position": "DT",
       "status": "Baja",
       "detail": "Gemelo",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "injuryType": "Calf",
+      "returnDate": "2026-12-13",
+      "reportedAt": "2026-12-01T12:40:00.000Z"
     },
     {
       "teamId": "nfl.indianapolis-colts",
-      "player": "Andrew Ogletree",
-      "position": "TE",
-      "status": "Duda",
+      "player": "Jalen Travis",
+      "position": "OT",
+      "status": "Baja",
       "detail": "Rodilla",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "injuryType": "Knee",
+      "returnDate": "2026-12-13",
+      "reportedAt": "2026-12-01T12:40:00.000Z"
+    },
+    {
+      "teamId": "nfl.indianapolis-colts",
+      "player": "Charvarius Ward",
+      "position": "CB",
+      "status": "Baja",
+      "detail": "Rodilla",
+      "injuryType": "Knee",
+      "returnDate": "2026-12-13",
+      "reportedAt": "2026-12-01T12:40:00.000Z"
     },
     {
       "teamId": "nfl.indianapolis-colts",
@@ -539,15 +731,9 @@
       "position": "TE",
       "status": "Baja",
       "detail": "Isquiotibiales",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
-    },
-    {
-      "teamId": "nfl.indianapolis-colts",
-      "player": "Jalen Travis",
-      "position": "T",
-      "status": "Baja",
-      "detail": "Rodilla",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "injuryType": "Hamstring",
+      "returnDate": "2026-12-13",
+      "reportedAt": "2026-12-01T12:37:00.000Z"
     },
     {
       "teamId": "nfl.indianapolis-colts",
@@ -555,7 +741,109 @@
       "position": "RB",
       "status": "Baja",
       "detail": "Isquiotibiales",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "injuryType": "Hamstring",
+      "returnDate": "2026-12-13",
+      "reportedAt": "2026-12-01T12:37:00.000Z"
+    },
+    {
+      "teamId": "nfl.indianapolis-colts",
+      "player": "Arden Key",
+      "position": "DE",
+      "status": "Duda",
+      "detail": "Gemelo",
+      "injuryType": "Calf",
+      "returnDate": "2026-12-13",
+      "reportedAt": "2026-11-29T20:39:00.000Z"
+    },
+    {
+      "teamId": "nfl.indianapolis-colts",
+      "player": "Caden Curry",
+      "position": "LB",
+      "status": "Baja",
+      "detail": "Muñeca",
+      "injuryType": "Wrist",
+      "returnDate": "2027-02-15",
+      "reportedAt": "2026-11-26T02:48:00.000Z"
+    },
+    {
+      "teamId": "nfl.indianapolis-colts",
+      "player": "Alec Pierce",
+      "position": "WR",
+      "status": "Baja",
+      "detail": "Heel",
+      "injuryType": "Heel",
+      "returnDate": "2027-01-10",
+      "reportedAt": "2026-11-25T18:36:00.000Z"
+    },
+    {
+      "teamId": "nfl.jacksonville-jaguars",
+      "player": "Parker Washington",
+      "position": "WR",
+      "status": "Duda",
+      "detail": "Hombro",
+      "injuryType": "Shoulder",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-12-01T12:33:00.000Z"
+    },
+    {
+      "teamId": "nfl.jacksonville-jaguars",
+      "player": "Bhayshul Tuten",
+      "position": "RB",
+      "status": "Duda",
+      "detail": "Tobillo",
+      "injuryType": "Ankle",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-12-01T12:33:00.000Z"
+    },
+    {
+      "teamId": "nfl.jacksonville-jaguars",
+      "player": "Jarrian Jones",
+      "position": "CB",
+      "status": "Baja",
+      "detail": "Rodilla",
+      "injuryType": "Knee",
+      "returnDate": "2027-02-15",
+      "reportedAt": "2026-11-30T23:33:00.000Z"
+    },
+    {
+      "teamId": "nfl.jacksonville-jaguars",
+      "player": "Walker Little",
+      "position": "OT",
+      "status": "Baja",
+      "detail": "Rodilla",
+      "injuryType": "Knee",
+      "returnDate": "2027-02-15",
+      "reportedAt": "2026-11-30T15:00:00.000Z"
+    },
+    {
+      "teamId": "nfl.jacksonville-jaguars",
+      "player": "Brenton Strange",
+      "position": "TE",
+      "status": "Duda",
+      "detail": "Protocolo de conmoción",
+      "injuryType": "Concussion",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-11-29T21:02:00.000Z"
+    },
+    {
+      "teamId": "nfl.jacksonville-jaguars",
+      "player": "Wyatt Milum",
+      "position": "G",
+      "status": "Duda",
+      "detail": "Protocolo de conmoción",
+      "injuryType": "Concussion",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-11-29T20:00:00.000Z"
+    },
+    {
+      "teamId": "nfl.jacksonville-jaguars",
+      "player": "Kaevon Merriweather",
+      "position": "S",
+      "status": "Duda",
+      "detail": "Pie",
+      "injuryType": "Foot",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-11-29T19:56:00.000Z"
     },
     {
       "teamId": "nfl.jacksonville-jaguars",
@@ -563,183 +851,99 @@
       "position": "G",
       "status": "Baja",
       "detail": "Espalda",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
-    },
-    {
-      "teamId": "nfl.jacksonville-jaguars",
-      "player": "Robert Hainsey",
-      "position": "C",
-      "status": "Duda",
-      "detail": "Rodilla",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
-    },
-    {
-      "teamId": "nfl.jacksonville-jaguars",
-      "player": "Parker Washington",
-      "position": "WR",
-      "status": "Baja",
-      "detail": "Hombro",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
-    },
-    {
-      "teamId": "nfl.jacksonville-jaguars",
-      "player": "BJ Green II",
-      "position": "DE",
-      "status": "Baja",
-      "detail": "Forearm",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
-    },
-    {
-      "teamId": "nfl.jacksonville-jaguars",
-      "player": "Bhayshul Tuten",
-      "position": "RB",
-      "status": "Baja",
-      "detail": "Tobillo",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
-    },
-    {
-      "teamId": "nfl.kansas-city-chiefs",
-      "player": "Jaylon Moore",
-      "position": "T",
-      "status": "Baja",
-      "detail": "Tobillo",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
-    },
-    {
-      "teamId": "nfl.kansas-city-chiefs",
-      "player": "Noah Gray",
-      "position": "TE",
-      "status": "Duda",
-      "detail": "Costillas",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
-    },
-    {
-      "teamId": "nfl.kansas-city-chiefs",
-      "player": "Kenneth Walker III",
-      "position": "RB",
-      "status": "Baja",
-      "detail": "Ingle",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
-    },
-    {
-      "teamId": "nfl.kansas-city-chiefs",
-      "player": "Omarr Norman-Lott",
-      "position": "DT",
-      "status": "Baja",
-      "detail": "Rodilla",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "injuryType": "Back",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-11-28T02:18:00.000Z"
     },
     {
       "teamId": "nfl.kansas-city-chiefs",
       "player": "Peter Woods",
       "position": "DT",
       "status": "Duda",
-      "detail": "Cuello",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
-    },
-    {
-      "teamId": "nfl.los-angeles-rams",
-      "player": "Coleman Shelton",
-      "position": "C",
-      "status": "Baja",
-      "detail": "Isquiotibiales",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
-    },
-    {
-      "teamId": "nfl.los-angeles-rams",
-      "player": "Steve Avila",
-      "position": "G",
-      "status": "Baja",
-      "detail": "Isquiotibiales",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
-    },
-    {
-      "teamId": "nfl.los-angeles-rams",
-      "player": "Terrance Ferguson",
-      "position": "TE",
-      "status": "Baja",
       "detail": "Tobillo",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "injuryType": "Ankle",
+      "returnDate": "2026-12-03",
+      "reportedAt": "2026-12-01T20:21:00.000Z"
     },
     {
-      "teamId": "nfl.los-angeles-chargers",
-      "player": "Dalvin Tomlinson",
+      "teamId": "nfl.kansas-city-chiefs",
+      "player": "Jalen Royals",
+      "position": "WR",
+      "status": "Duda",
+      "detail": "Tobillo",
+      "injuryType": "Ankle",
+      "returnDate": "2026-12-03",
+      "reportedAt": "2026-12-01T18:09:00.000Z"
+    },
+    {
+      "teamId": "nfl.kansas-city-chiefs",
+      "player": "Omarr Norman-Lott",
       "position": "DT",
       "status": "Duda",
       "detail": "Rodilla",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "injuryType": "Knee",
+      "returnDate": "2026-12-03",
+      "reportedAt": "2026-12-01T12:33:00.000Z"
     },
     {
-      "teamId": "nfl.los-angeles-chargers",
-      "player": "David Njoku",
-      "position": "TE",
-      "status": "Duda",
-      "detail": "Hombro",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
-    },
-    {
-      "teamId": "nfl.los-angeles-chargers",
-      "player": "Justin Herbert",
-      "position": "QB",
-      "status": "Baja",
-      "detail": "Protocolo de conmoción",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
-    },
-    {
-      "teamId": "nfl.los-angeles-chargers",
-      "player": "Kendall Williamson",
-      "position": "S",
-      "status": "Duda",
-      "detail": "Gemelo",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
-    },
-    {
-      "teamId": "nfl.los-angeles-chargers",
-      "player": "Keaton Mitchell",
-      "position": "RB",
-      "status": "Baja",
-      "detail": "Rodilla",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
-    },
-    {
-      "teamId": "nfl.los-angeles-chargers",
-      "player": "Daiyan Henley",
-      "position": "LB",
-      "status": "Baja",
-      "detail": "Rodilla",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
-    },
-    {
-      "teamId": "nfl.los-angeles-chargers",
-      "player": "Tuli Tuipulotu",
-      "position": "DE",
+      "teamId": "nfl.kansas-city-chiefs",
+      "player": "Jaylon Moore",
+      "position": "OT",
       "status": "Duda",
       "detail": "Tobillo",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "injuryType": "Ankle",
+      "returnDate": "2026-12-03",
+      "reportedAt": "2026-12-01T01:32:00.000Z"
     },
     {
-      "teamId": "nfl.los-angeles-chargers",
-      "player": "Tarheeb Still",
+      "teamId": "nfl.kansas-city-chiefs",
+      "player": "Joshua Ezeudu",
+      "position": "G",
+      "status": "Duda",
+      "detail": "Pie",
+      "injuryType": "Foot",
+      "returnDate": "2026-12-03",
+      "reportedAt": "2026-11-30T21:51:00.000Z"
+    },
+    {
+      "teamId": "nfl.kansas-city-chiefs",
+      "player": "Trey Smith",
+      "position": "G",
+      "status": "Duda",
+      "detail": "Tobillo",
+      "injuryType": "Ankle",
+      "returnDate": "2026-12-03",
+      "reportedAt": "2026-11-27T05:22:00.000Z"
+    },
+    {
+      "teamId": "nfl.las-vegas-raiders",
+      "player": "Darrell Luter Jr.",
       "position": "CB",
-      "status": "Duda",
-      "detail": "Tobillo",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "status": "Baja",
+      "detail": "Rodilla",
+      "injuryType": "Knee",
+      "returnDate": "2026-12-13",
+      "reportedAt": "2026-12-01T12:35:00.000Z"
     },
     {
-      "teamId": "nfl.los-angeles-chargers",
-      "player": "Akheem Mesidor",
-      "position": "DE",
-      "status": "Duda",
-      "detail": "Tobillo",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "teamId": "nfl.las-vegas-raiders",
+      "player": "JJ Pegues",
+      "position": "DT",
+      "status": "Baja",
+      "detail": "Elbow",
+      "injuryType": "Elbow",
+      "returnDate": "2026-12-13",
+      "reportedAt": "2026-12-01T12:35:00.000Z"
     },
     {
-      "teamId": "nfl.los-angeles-chargers",
-      "player": "Brenen Thompson",
-      "position": "WR",
-      "status": "Duda",
-      "detail": "Isquiotibiales",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "teamId": "nfl.las-vegas-raiders",
+      "player": "Tonka Hemingway",
+      "position": "DT",
+      "status": "Baja",
+      "detail": "Upper Body",
+      "injuryType": "Upper Body",
+      "returnDate": "2026-12-13",
+      "reportedAt": "2026-12-01T12:35:00.000Z"
     },
     {
       "teamId": "nfl.las-vegas-raiders",
@@ -747,31 +951,19 @@
       "position": "DT",
       "status": "Baja",
       "detail": "Protocolo de conmoción",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
-    },
-    {
-      "teamId": "nfl.las-vegas-raiders",
-      "player": "Patrick Johnson",
-      "position": "DE",
-      "status": "Duda",
-      "detail": "Stinger",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
-    },
-    {
-      "teamId": "nfl.las-vegas-raiders",
-      "player": "Darrell Luter Jr.",
-      "position": "CB",
-      "status": "Duda",
-      "detail": "Rodilla",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "injuryType": "Concussion",
+      "returnDate": "2026-12-13",
+      "reportedAt": "2026-12-01T12:35:00.000Z"
     },
     {
       "teamId": "nfl.las-vegas-raiders",
       "player": "Brock Bowers",
       "position": "TE",
-      "status": "Duda",
+      "status": "Baja",
       "detail": "Tobillo",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "injuryType": "Ankle",
+      "returnDate": "2026-12-13",
+      "reportedAt": "2026-12-01T12:34:00.000Z"
     },
     {
       "teamId": "nfl.las-vegas-raiders",
@@ -779,23 +971,29 @@
       "position": "G",
       "status": "Baja",
       "detail": "Tendón de Aquiles",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "injuryType": "Achilles",
+      "returnDate": "2027-02-15",
+      "reportedAt": "2026-12-01T01:51:00.000Z"
     },
     {
       "teamId": "nfl.las-vegas-raiders",
-      "player": "Tonka Hemingway",
-      "position": "DT",
-      "status": "Baja",
-      "detail": "Stinger",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
-    },
-    {
-      "teamId": "nfl.las-vegas-raiders",
-      "player": "JJ Pegues",
-      "position": "DT",
+      "player": "Jermod McCoy",
+      "position": "CB",
       "status": "Duda",
-      "detail": "Elbow",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "detail": "Rodilla",
+      "injuryType": "Knee",
+      "returnDate": "2026-12-13",
+      "reportedAt": "2026-12-01T00:13:00.000Z"
+    },
+    {
+      "teamId": "nfl.las-vegas-raiders",
+      "player": "Ian Thomas",
+      "position": "TE",
+      "status": "Duda",
+      "detail": "Tobillo",
+      "injuryType": "Ankle",
+      "returnDate": "2026-12-13",
+      "reportedAt": "2026-11-30T02:53:00.000Z"
     },
     {
       "teamId": "nfl.las-vegas-raiders",
@@ -803,79 +1001,369 @@
       "position": "DT",
       "status": "Baja",
       "detail": "Rodilla",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "injuryType": "Knee",
+      "returnDate": "2027-01-03",
+      "reportedAt": "2026-11-29T01:46:00.000Z"
     },
     {
-      "teamId": "nfl.miami-dolphins",
-      "player": "Bradley Pinion",
-      "position": "P",
-      "status": "Baja",
-      "detail": "Ingle",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "teamId": "nfl.los-angeles-chargers",
+      "player": "Tarheeb Still",
+      "position": "CB",
+      "status": "Duda",
+      "detail": "Tobillo",
+      "injuryType": "Ankle",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-12-01T12:33:00.000Z"
     },
     {
-      "teamId": "nfl.miami-dolphins",
-      "player": "Ronnie Harrison",
-      "position": "LB",
+      "teamId": "nfl.los-angeles-chargers",
+      "player": "Brenen Thompson",
+      "position": "WR",
       "status": "Duda",
       "detail": "Isquiotibiales",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "injuryType": "Hamstring",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-12-01T12:33:00.000Z"
+    },
+    {
+      "teamId": "nfl.los-angeles-chargers",
+      "player": "Akheem Mesidor",
+      "position": "LB",
+      "status": "Duda",
+      "detail": "Tobillo",
+      "injuryType": "Ankle",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-12-01T12:33:00.000Z"
+    },
+    {
+      "teamId": "nfl.los-angeles-chargers",
+      "player": "Keaton Mitchell",
+      "position": "RB",
+      "status": "Duda",
+      "detail": "Rodilla",
+      "injuryType": "Knee",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-12-01T12:33:00.000Z"
+    },
+    {
+      "teamId": "nfl.los-angeles-chargers",
+      "player": "Daiyan Henley",
+      "position": "LB",
+      "status": "Duda",
+      "detail": "Rodilla",
+      "injuryType": "Knee",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-12-01T12:33:00.000Z"
+    },
+    {
+      "teamId": "nfl.los-angeles-chargers",
+      "player": "Rashawn Slater",
+      "position": "OT",
+      "status": "Baja",
+      "detail": "Tobillo",
+      "injuryType": "Ankle",
+      "returnDate": "2026-12-13",
+      "reportedAt": "2026-12-01T01:45:00.000Z"
+    },
+    {
+      "teamId": "nfl.los-angeles-chargers",
+      "player": "Isas Waxter",
+      "position": "CB",
+      "status": "Baja",
+      "detail": "Personal",
+      "injuryType": "Personal",
+      "returnDate": "2026-12-13",
+      "reportedAt": "2026-12-01T01:40:00.000Z"
+    },
+    {
+      "teamId": "nfl.los-angeles-chargers",
+      "player": "Derwin James Jr.",
+      "position": "S",
+      "status": "Baja",
+      "detail": "Isquiotibiales",
+      "injuryType": "Hamstring",
+      "returnDate": "2026-12-13",
+      "reportedAt": "2026-12-01T00:55:00.000Z"
+    },
+    {
+      "teamId": "nfl.los-angeles-chargers",
+      "player": "Justin Herbert",
+      "position": "QB",
+      "status": "Duda",
+      "detail": "Protocolo de conmoción",
+      "injuryType": "Concussion",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-11-30T23:41:00.000Z"
+    },
+    {
+      "teamId": "nfl.los-angeles-chargers",
+      "player": "Kimani Vidal",
+      "position": "RB",
+      "status": "Duda",
+      "detail": "Rodilla",
+      "injuryType": "Knee",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-11-30T23:22:00.000Z"
+    },
+    {
+      "teamId": "nfl.los-angeles-chargers",
+      "player": "Derius Davis",
+      "position": "WR",
+      "status": "Duda",
+      "detail": "Protocolo de conmoción",
+      "injuryType": "Concussion",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-11-29T22:59:00.000Z"
+    },
+    {
+      "teamId": "nfl.los-angeles-chargers",
+      "player": "Logan Taylor",
+      "position": "G",
+      "status": "Duda",
+      "detail": "Protocolo de conmoción",
+      "injuryType": "Concussion",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-11-29T22:58:00.000Z"
+    },
+    {
+      "teamId": "nfl.los-angeles-rams",
+      "player": "Tyler Higbee",
+      "position": "TE",
+      "status": "Duda",
+      "detail": "Chest",
+      "injuryType": "Chest",
+      "returnDate": "2026-12-03",
+      "reportedAt": "2026-12-01T20:11:00.000Z"
+    },
+    {
+      "teamId": "nfl.los-angeles-rams",
+      "player": "Kyren Williams",
+      "position": "RB",
+      "status": "Duda",
+      "detail": "Toe",
+      "injuryType": "Toe",
+      "returnDate": "2026-12-03",
+      "reportedAt": "2026-12-01T19:52:00.000Z"
+    },
+    {
+      "teamId": "nfl.los-angeles-rams",
+      "player": "Kam Curl",
+      "position": "S",
+      "status": "Duda",
+      "detail": "Toe",
+      "injuryType": "Toe",
+      "returnDate": "2026-12-03",
+      "reportedAt": "2026-12-01T01:11:00.000Z"
+    },
+    {
+      "teamId": "nfl.los-angeles-rams",
+      "player": "Myles Garrett",
+      "position": "DE",
+      "status": "Duda",
+      "detail": "Rodilla",
+      "injuryType": "Knee",
+      "returnDate": "2026-12-03",
+      "reportedAt": "2026-12-01T01:06:00.000Z"
+    },
+    {
+      "teamId": "nfl.los-angeles-rams",
+      "player": "Coleman Shelton",
+      "position": "C",
+      "status": "Baja",
+      "detail": "Isquiotibiales",
+      "injuryType": "Hamstring",
+      "returnDate": "2026-12-13",
+      "reportedAt": "2026-11-30T16:27:00.000Z"
+    },
+    {
+      "teamId": "nfl.los-angeles-rams",
+      "player": "Bill Murray",
+      "position": "G",
+      "status": "Baja",
+      "detail": "Tendón de Aquiles",
+      "injuryType": "Achilles",
+      "returnDate": "2027-02-15",
+      "reportedAt": "2026-11-29T01:39:00.000Z"
+    },
+    {
+      "teamId": "nfl.los-angeles-rams",
+      "player": "Davis Allen",
+      "position": "TE",
+      "status": "Baja",
+      "detail": "Tobillo",
+      "injuryType": "Ankle",
+      "returnDate": "2027-01-03",
+      "reportedAt": "2026-11-28T20:47:00.000Z"
+    },
+    {
+      "teamId": "nfl.los-angeles-rams",
+      "player": "Davante Adams",
+      "position": "WR",
+      "status": "Baja",
+      "detail": "Isquiotibiales",
+      "injuryType": "Hamstring",
+      "returnDate": "2026-12-13",
+      "reportedAt": "2026-11-28T16:40:00.000Z"
+    },
+    {
+      "teamId": "nfl.miami-dolphins",
+      "player": "Ronnie Harrison Jr.",
+      "position": "LB",
+      "status": "Baja",
+      "detail": "Muñeca",
+      "injuryType": "Wrist",
+      "returnDate": "2027-01-03",
+      "reportedAt": "2026-12-01T21:38:00.000Z"
+    },
+    {
+      "teamId": "nfl.miami-dolphins",
+      "player": "Malik Washington",
+      "position": "WR",
+      "status": "Baja",
+      "detail": "Knee - ACL",
+      "injuryType": "Knee - ACL",
+      "returnDate": "2027-02-15",
+      "reportedAt": "2026-12-01T21:10:00.000Z"
     },
     {
       "teamId": "nfl.miami-dolphins",
       "player": "Jared Wayne",
       "position": "WR",
-      "status": "Baja",
-      "detail": "Cuádriceps",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "status": "Duda",
+      "detail": "Quadriceps",
+      "injuryType": "Quadriceps",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-12-01T12:33:00.000Z"
     },
     {
       "teamId": "nfl.miami-dolphins",
-      "player": "Julius Brents",
-      "position": "CB",
-      "status": "Baja",
-      "detail": "Cuello",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "player": "Bradley Pinion",
+      "position": "P",
+      "status": "Duda",
+      "detail": "Ingle",
+      "injuryType": "Groin",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-12-01T12:33:00.000Z"
     },
     {
-      "teamId": "nfl.minnesota-vikings",
-      "player": "Harrison Smith",
-      "position": "S",
+      "teamId": "nfl.miami-dolphins",
+      "player": "JuJu Brents",
+      "position": "CB",
       "status": "Duda",
-      "detail": "Muslo",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "detail": "Cuello",
+      "injuryType": "Neck",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-12-01T12:33:00.000Z"
+    },
+    {
+      "teamId": "nfl.miami-dolphins",
+      "player": "Malik Willis",
+      "position": "QB",
+      "status": "Baja",
+      "detail": "Abdomen",
+      "injuryType": "Abdomen",
+      "returnDate": "2026-12-13",
+      "reportedAt": "2026-11-30T17:26:00.000Z"
+    },
+    {
+      "teamId": "nfl.miami-dolphins",
+      "player": "Willie Gay Jr.",
+      "position": "LB",
+      "status": "Duda",
+      "detail": "Cuello",
+      "injuryType": "Neck",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-11-29T21:21:00.000Z"
+    },
+    {
+      "teamId": "nfl.miami-dolphins",
+      "player": "Austin Jackson",
+      "position": "OT",
+      "status": "Duda",
+      "detail": "Rodilla",
+      "injuryType": "Knee",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-11-29T20:04:00.000Z"
     },
     {
       "teamId": "nfl.minnesota-vikings",
       "player": "Isaiah Rodgers",
       "position": "CB",
-      "status": "Baja",
+      "status": "Duda",
       "detail": "Muslo",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "injuryType": "Thigh",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-12-01T12:33:00.000Z"
+    },
+    {
+      "teamId": "nfl.minnesota-vikings",
+      "player": "Blake Cashman",
+      "position": "LB",
+      "status": "Duda",
+      "detail": "Espalda",
+      "injuryType": "Back",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-12-01T12:33:00.000Z"
     },
     {
       "teamId": "nfl.minnesota-vikings",
       "player": "Christian Darrisaw",
-      "position": "T",
-      "status": "Baja",
+      "position": "OT",
+      "status": "Duda",
       "detail": "Hombro",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "injuryType": "Shoulder",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-12-01T12:33:00.000Z"
     },
     {
       "teamId": "nfl.minnesota-vikings",
       "player": "Jordan Addison",
       "position": "WR",
-      "status": "Baja",
+      "status": "Duda",
       "detail": "Thumb",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "injuryType": "Thumb",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-12-01T12:33:00.000Z"
+    },
+    {
+      "teamId": "nfl.new-england-patriots",
+      "player": "Walter Rouse",
+      "position": "OL",
+      "status": "Duda",
+      "detail": "Protocolo de conmoción",
+      "injuryType": "Concussion",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-12-01T12:33:00.000Z"
     },
     {
       "teamId": "nfl.new-england-patriots",
       "player": "Carlton Davis III",
       "position": "CB",
-      "status": "Baja",
+      "status": "Duda",
       "detail": "Rodilla",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "injuryType": "Knee",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-12-01T12:33:00.000Z"
+    },
+    {
+      "teamId": "nfl.new-england-patriots",
+      "player": "Drake Maye",
+      "position": "QB",
+      "status": "Baja",
+      "detail": "Lower Leg",
+      "injuryType": "Lower Leg",
+      "returnDate": "2026-12-27",
+      "reportedAt": "2026-11-30T16:30:00.000Z"
+    },
+    {
+      "teamId": "nfl.new-england-patriots",
+      "player": "Mack Hollins",
+      "position": "WR",
+      "status": "Duda",
+      "detail": "Tobillo",
+      "injuryType": "Ankle",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-11-30T00:09:00.000Z"
     },
     {
       "teamId": "nfl.new-england-patriots",
@@ -883,31 +1371,9 @@
       "position": "WR",
       "status": "Baja",
       "detail": "Isquiotibiales",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
-    },
-    {
-      "teamId": "nfl.new-england-patriots",
-      "player": "Reggie Gilliam",
-      "position": "FB",
-      "status": "Duda",
-      "detail": "Rodilla",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
-    },
-    {
-      "teamId": "nfl.new-england-patriots",
-      "player": "Alijah Vera-Tucker",
-      "position": "G",
-      "status": "Duda",
-      "detail": "Isquiotibiales",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
-    },
-    {
-      "teamId": "nfl.new-england-patriots",
-      "player": "Christian Barmore",
-      "position": "DT",
-      "status": "Duda",
-      "detail": "Rodilla",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "injuryType": "Hamstring",
+      "returnDate": "2026-12-27",
+      "reportedAt": "2026-11-28T21:12:00.000Z"
     },
     {
       "teamId": "nfl.new-england-patriots",
@@ -915,103 +1381,139 @@
       "position": "WR",
       "status": "Baja",
       "detail": "Hombro",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
-    },
-    {
-      "teamId": "nfl.new-england-patriots",
-      "player": "Walter Rouse",
-      "position": "T",
-      "status": "Duda",
-      "detail": "Protocolo de conmoción",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
-    },
-    {
-      "teamId": "nfl.new-england-patriots",
-      "player": "Drake Maye",
-      "position": "QB",
-      "status": "Baja",
-      "detail": "Fibula",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "injuryType": "Shoulder",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-11-27T19:43:00.000Z"
     },
     {
       "teamId": "nfl.new-orleans-saints",
-      "player": "Noah Fant",
-      "position": "TE",
+      "player": "Tyler Shough",
+      "position": "QB",
+      "status": "Baja",
+      "detail": "Shoulder - AC Joint",
+      "injuryType": "Shoulder - AC Joint",
+      "returnDate": "2027-01-03",
+      "reportedAt": "2026-12-01T19:45:00.000Z"
+    },
+    {
+      "teamId": "nfl.new-orleans-saints",
+      "player": "Asim Richards",
+      "position": "OT",
       "status": "Duda",
-      "detail": "Gemelo",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "detail": "Rodilla",
+      "injuryType": "Knee",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-12-01T12:33:00.000Z"
     },
     {
       "teamId": "nfl.new-orleans-saints",
       "player": "Juwan Johnson",
       "position": "TE",
-      "status": "Baja",
-      "detail": "Isquiotibiales",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
-    },
-    {
-      "teamId": "nfl.new-orleans-saints",
-      "player": "Asim Richards",
-      "position": "T",
       "status": "Duda",
-      "detail": "Rodilla",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "detail": "Isquiotibiales",
+      "injuryType": "Hamstring",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-12-01T12:33:00.000Z"
     },
     {
       "teamId": "nfl.new-orleans-saints",
       "player": "Taliese Fuaga",
-      "position": "T",
+      "position": "OT",
       "status": "Duda",
       "detail": "Rodilla",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "injuryType": "Knee",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-12-01T12:33:00.000Z"
+    },
+    {
+      "teamId": "nfl.new-orleans-saints",
+      "player": "Quincy Riley",
+      "position": "CB",
+      "status": "Duda",
+      "detail": "Espalda",
+      "injuryType": "Back",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-11-29T19:48:00.000Z"
     },
     {
       "teamId": "nfl.new-york-giants",
-      "player": "Shelby Harris",
-      "position": "DT",
-      "status": "Baja",
-      "detail": "Enfermedad",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "player": "Dru Phillips",
+      "position": "CB",
+      "status": "Duda",
+      "detail": "Cuello",
+      "injuryType": "Neck",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-12-01T12:33:00.000Z"
     },
     {
       "teamId": "nfl.new-york-giants",
       "player": "Elijah Campbell",
       "position": "S",
-      "status": "Baja",
+      "status": "Duda",
       "detail": "Isquiotibiales",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "injuryType": "Hamstring",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-12-01T12:33:00.000Z"
     },
     {
       "teamId": "nfl.new-york-giants",
-      "player": "Andru Phillips",
+      "player": "Shelby Harris",
+      "position": "DT",
+      "status": "Duda",
+      "detail": "Enfermedad",
+      "injuryType": "Illness",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-12-01T12:33:00.000Z"
+    },
+    {
+      "teamId": "nfl.new-york-giants",
+      "player": "Francis Mauigoa",
+      "position": "OT",
+      "status": "Duda",
+      "detail": "Hombro",
+      "injuryType": "Shoulder",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-12-01T01:12:00.000Z"
+    },
+    {
+      "teamId": "nfl.new-york-giants",
+      "player": "Tyrone Tracy Jr.",
+      "position": "RB",
+      "status": "Baja",
+      "detail": "Isquiotibiales",
+      "injuryType": "Hamstring",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-11-30T20:42:00.000Z"
+    },
+    {
+      "teamId": "nfl.new-york-giants",
+      "player": "Cam Skattebo",
+      "position": "RB",
+      "status": "Duda",
+      "detail": "Gemelo",
+      "injuryType": "Calf",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-11-29T23:24:00.000Z"
+    },
+    {
+      "teamId": "nfl.new-york-giants",
+      "player": "Tyler Nubin",
+      "position": "S",
+      "status": "Duda",
+      "detail": "Protocolo de conmoción",
+      "injuryType": "Concussion",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-11-29T20:55:00.000Z"
+    },
+    {
+      "teamId": "nfl.new-york-giants",
+      "player": "Colton Hood",
       "position": "CB",
       "status": "Duda",
-      "detail": "Cuello",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
-    },
-    {
-      "teamId": "nfl.new-york-jets",
-      "player": "David Onyemata",
-      "position": "DT",
-      "status": "Baja",
-      "detail": "Abdomen",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
-    },
-    {
-      "teamId": "nfl.new-york-jets",
-      "player": "Harrison Phillips",
-      "position": "DT",
-      "status": "Duda",
       "detail": "Tobillo",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
-    },
-    {
-      "teamId": "nfl.new-york-jets",
-      "player": "T'Vondre Sweat",
-      "position": "DT",
-      "status": "Duda",
-      "detail": "Rodilla",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "injuryType": "Ankle",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-11-29T20:40:00.000Z"
     },
     {
       "teamId": "nfl.new-york-jets",
@@ -1019,23 +1521,129 @@
       "position": "WR",
       "status": "Baja",
       "detail": "Tobillo",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "injuryType": "Ankle",
+      "returnDate": "2026-12-13",
+      "reportedAt": "2026-12-01T12:34:00.000Z"
+    },
+    {
+      "teamId": "nfl.new-york-jets",
+      "player": "David Bailey",
+      "position": "LB",
+      "status": "Duda",
+      "detail": "Rodilla",
+      "injuryType": "Knee",
+      "returnDate": "2026-12-13",
+      "reportedAt": "2026-12-01T00:14:00.000Z"
+    },
+    {
+      "teamId": "nfl.new-york-jets",
+      "player": "David Onyemata",
+      "position": "DT",
+      "status": "Baja",
+      "detail": "Abdomen",
+      "injuryType": "Abdomen",
+      "returnDate": "2026-12-13",
+      "reportedAt": "2026-11-29T00:43:00.000Z"
     },
     {
       "teamId": "nfl.philadelphia-eagles",
       "player": "Jonathan Jones",
       "position": "CB",
-      "status": "Baja",
+      "status": "Duda",
       "detail": "Tobillo",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "injuryType": "Ankle",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-12-01T12:33:00.000Z"
     },
     {
       "teamId": "nfl.philadelphia-eagles",
       "player": "Arnold Ebiketie",
       "position": "LB",
-      "status": "Baja",
+      "status": "Duda",
       "detail": "Oblique",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "injuryType": "Oblique",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-12-01T12:33:00.000Z"
+    },
+    {
+      "teamId": "nfl.philadelphia-eagles",
+      "player": "DeVonta Smith",
+      "position": "WR",
+      "status": "Duda",
+      "detail": "Espalda",
+      "injuryType": "Back",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-11-27T02:39:00.000Z"
+    },
+    {
+      "teamId": "nfl.philadelphia-eagles",
+      "player": "Dallas Goedert",
+      "position": "TE",
+      "status": "Duda",
+      "detail": "Hombro",
+      "injuryType": "Shoulder",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-11-27T02:30:00.000Z"
+    },
+    {
+      "teamId": "nfl.philadelphia-eagles",
+      "player": "Gabe Hall",
+      "position": "DT",
+      "status": "Duda",
+      "detail": "Muñeca",
+      "injuryType": "Wrist",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-11-27T00:46:00.000Z"
+    },
+    {
+      "teamId": "nfl.philadelphia-eagles",
+      "player": "Marcus Epps",
+      "position": "S",
+      "status": "Duda",
+      "detail": "Pie",
+      "injuryType": "Foot",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-11-27T00:13:00.000Z"
+    },
+    {
+      "teamId": "nfl.philadelphia-eagles",
+      "player": "Saquon Barkley",
+      "position": "RB",
+      "status": "Duda",
+      "detail": "Cuello",
+      "injuryType": "Neck",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-11-26T22:49:00.000Z"
+    },
+    {
+      "teamId": "nfl.philadelphia-eagles",
+      "player": "Cooper DeJean",
+      "position": "CB",
+      "status": "Duda",
+      "detail": "Protocolo de conmoción",
+      "injuryType": "Concussion",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-11-26T22:08:00.000Z"
+    },
+    {
+      "teamId": "nfl.pittsburgh-steelers",
+      "player": "Derrick Harmon",
+      "position": "DT",
+      "status": "Baja",
+      "detail": "Pie",
+      "injuryType": "Foot",
+      "returnDate": "2026-01-03",
+      "reportedAt": "2026-12-01T17:40:00.000Z"
+    },
+    {
+      "teamId": "nfl.pittsburgh-steelers",
+      "player": "Alex Highsmith",
+      "position": "LB",
+      "status": "Duda",
+      "detail": "Tobillo",
+      "injuryType": "Ankle",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-12-01T12:33:00.000Z"
     },
     {
       "teamId": "nfl.pittsburgh-steelers",
@@ -1043,127 +1651,139 @@
       "position": "LB",
       "status": "Duda",
       "detail": "Heel",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "injuryType": "Heel",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-12-01T12:33:00.000Z"
     },
     {
       "teamId": "nfl.pittsburgh-steelers",
-      "player": "Alex Highsmith",
-      "position": "LB",
-      "status": "Baja",
-      "detail": "Tobillo",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
-    },
-    {
-      "teamId": "nfl.pittsburgh-steelers",
-      "player": "Ben Skowronek",
-      "position": "WR",
-      "status": "Baja",
-      "detail": "Gemelo",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
-    },
-    {
-      "teamId": "nfl.pittsburgh-steelers",
-      "player": "Gennings Dunker",
-      "position": "G",
-      "status": "Baja",
-      "detail": "Rodilla",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
-    },
-    {
-      "teamId": "nfl.seattle-seahawks",
-      "player": "Jarran Reed",
-      "position": "DT",
-      "status": "Baja",
-      "detail": "Toe",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
-    },
-    {
-      "teamId": "nfl.seattle-seahawks",
-      "player": "Quenton Nelson",
-      "position": "G",
-      "status": "Baja",
-      "detail": "Rodilla",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
-    },
-    {
-      "teamId": "nfl.seattle-seahawks",
-      "player": "Abraham Lucas",
-      "position": "T",
-      "status": "Baja",
-      "detail": "Tobillo",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
-    },
-    {
-      "teamId": "nfl.san-francisco-49ers",
-      "player": "Mike Evans",
-      "position": "WR",
-      "status": "Duda",
-      "detail": "Tendón de Aquiles",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
-    },
-    {
-      "teamId": "nfl.san-francisco-49ers",
-      "player": "Siran Neal",
-      "position": "S",
-      "status": "Duda",
-      "detail": "Rodilla",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
-    },
-    {
-      "teamId": "nfl.san-francisco-49ers",
-      "player": "Dre Greenlaw",
-      "position": "LB",
-      "status": "Duda",
-      "detail": "Cuello",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
-    },
-    {
-      "teamId": "nfl.san-francisco-49ers",
-      "player": "Austen Pleasants",
-      "position": "T",
-      "status": "Duda",
-      "detail": "Rodilla",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
-    },
-    {
-      "teamId": "nfl.san-francisco-49ers",
-      "player": "Brock Purdy",
-      "position": "QB",
-      "status": "Baja",
-      "detail": "Tobillo",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
-    },
-    {
-      "teamId": "nfl.san-francisco-49ers",
-      "player": "Upton Stout",
+      "player": "Brandin Echols",
       "position": "CB",
       "status": "Duda",
-      "detail": "Hombro",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "detail": "Quadriceps",
+      "injuryType": "Quadriceps",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-11-27T22:06:00.000Z"
+    },
+    {
+      "teamId": "nfl.san-francisco-49ers",
+      "player": "Dominick Puni",
+      "position": "G",
+      "status": "Duda",
+      "detail": "Rodilla",
+      "injuryType": "Knee",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-12-01T01:17:00.000Z"
     },
     {
       "teamId": "nfl.san-francisco-49ers",
       "player": "Jordan Watkins",
       "position": "WR",
-      "status": "Baja",
+      "status": "Duda",
       "detail": "Ingle",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "injuryType": "Groin",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-11-30T22:37:00.000Z"
     },
     {
-      "teamId": "nfl.tampa-bay-buccaneers",
-      "player": "Christian Rozeboom",
-      "position": "LB",
+      "teamId": "nfl.san-francisco-49ers",
+      "player": "Brock Purdy",
+      "position": "QB",
       "status": "Duda",
-      "detail": "Finger",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "detail": "Tobillo",
+      "injuryType": "Ankle",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-11-30T21:19:00.000Z"
+    },
+    {
+      "teamId": "nfl.san-francisco-49ers",
+      "player": "Deebo Samuel Sr.",
+      "position": "WR",
+      "status": "Duda",
+      "detail": "Hombro",
+      "injuryType": "Shoulder",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-11-30T21:13:00.000Z"
+    },
+    {
+      "teamId": "nfl.san-francisco-49ers",
+      "player": "Renardo Green",
+      "position": "CB",
+      "status": "Duda",
+      "detail": "Rodilla",
+      "injuryType": "Knee",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-11-29T23:48:00.000Z"
+    },
+    {
+      "teamId": "nfl.seattle-seahawks",
+      "player": "Drew Lock",
+      "position": "QB",
+      "status": "Baja",
+      "detail": "Elbow",
+      "injuryType": "Elbow",
+      "returnDate": "2027-01-03",
+      "reportedAt": "2026-12-01T22:08:00.000Z"
+    },
+    {
+      "teamId": "nfl.seattle-seahawks",
+      "player": "Jarran Reed",
+      "position": "DT",
+      "status": "Duda",
+      "detail": "Toe",
+      "injuryType": "Toe",
+      "returnDate": "2026-12-07",
+      "reportedAt": "2026-12-01T12:33:00.000Z"
+    },
+    {
+      "teamId": "nfl.seattle-seahawks",
+      "player": "Abraham Lucas",
+      "position": "OT",
+      "status": "Duda",
+      "detail": "Tobillo",
+      "injuryType": "Ankle",
+      "returnDate": "2026-12-07",
+      "reportedAt": "2026-12-01T12:33:00.000Z"
+    },
+    {
+      "teamId": "nfl.seattle-seahawks",
+      "player": "Quenton Nelson",
+      "position": "G",
+      "status": "Duda",
+      "detail": "Rodilla",
+      "injuryType": "Knee",
+      "returnDate": "2026-12-07",
+      "reportedAt": "2026-12-01T01:47:00.000Z"
+    },
+    {
+      "teamId": "nfl.seattle-seahawks",
+      "player": "Chris Stoll",
+      "position": "LS",
+      "status": "Duda",
+      "detail": "Cuello",
+      "injuryType": "Neck",
+      "returnDate": "2026-12-07",
+      "reportedAt": "2026-11-29T23:31:00.000Z"
     },
     {
       "teamId": "nfl.tampa-bay-buccaneers",
       "player": "Antoine Winfield Jr.",
       "position": "S",
-      "status": "Baja",
+      "status": "Duda",
       "detail": "Tobillo",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "injuryType": "Ankle",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-12-01T12:33:00.000Z"
+    },
+    {
+      "teamId": "nfl.tampa-bay-buccaneers",
+      "player": "Kenny Gainwell",
+      "position": "RB",
+      "status": "Duda",
+      "detail": "Hombro",
+      "injuryType": "Shoulder",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-12-01T04:16:00.000Z"
     },
     {
       "teamId": "nfl.tampa-bay-buccaneers",
@@ -1171,7 +1791,19 @@
       "position": "LB",
       "status": "Duda",
       "detail": "Espalda",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "injuryType": "Back",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-12-01T00:16:00.000Z"
+    },
+    {
+      "teamId": "nfl.tampa-bay-buccaneers",
+      "player": "Jalen McMillan",
+      "position": "WR",
+      "status": "Baja",
+      "detail": "Knee - PCL",
+      "injuryType": "Knee - PCL",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-11-30T21:31:00.000Z"
     },
     {
       "teamId": "nfl.tampa-bay-buccaneers",
@@ -1179,23 +1811,9 @@
       "position": "CB",
       "status": "Baja",
       "detail": "Rodilla",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
-    },
-    {
-      "teamId": "nfl.tampa-bay-buccaneers",
-      "player": "Jalen McMillan",
-      "position": "WR",
-      "status": "Duda",
-      "detail": "Rodilla",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
-    },
-    {
-      "teamId": "nfl.tampa-bay-buccaneers",
-      "player": "Elijah Simmons",
-      "position": "DT",
-      "status": "Duda",
-      "detail": "Protocolo de conmoción",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "injuryType": "Knee",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-11-29T01:35:00.000Z"
     },
     {
       "teamId": "nfl.tampa-bay-buccaneers",
@@ -1203,47 +1821,119 @@
       "position": "CB",
       "status": "Baja",
       "detail": "Isquiotibiales",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "injuryType": "Hamstring",
+      "returnDate": "2026-12-27",
+      "reportedAt": "2026-11-29T00:07:00.000Z"
     },
     {
       "teamId": "nfl.tennessee-titans",
       "player": "Terrell Burgess",
       "position": "S",
-      "status": "Baja",
-      "detail": "Rodilla",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
-    },
-    {
-      "teamId": "nfl.tennessee-titans",
-      "player": "Dan Moore Jr.",
-      "position": "T",
       "status": "Duda",
       "detail": "Rodilla",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "injuryType": "Knee",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-12-01T12:33:00.000Z"
     },
     {
       "teamId": "nfl.tennessee-titans",
-      "player": "Cordale Flott",
+      "player": "Cor'Dale Flott",
       "position": "CB",
-      "status": "Baja",
+      "status": "Duda",
       "detail": "Cuello",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "injuryType": "Neck",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-12-01T12:33:00.000Z"
+    },
+    {
+      "teamId": "nfl.tennessee-titans",
+      "player": "Chandler Zavala",
+      "position": "G",
+      "status": "Duda",
+      "detail": "Isquiotibiales",
+      "injuryType": "Hamstring",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-11-29T20:44:00.000Z"
+    },
+    {
+      "teamId": "nfl.tennessee-titans",
+      "player": "Alontae Taylor",
+      "position": "CB",
+      "status": "Duda",
+      "detail": "Cuello",
+      "injuryType": "Neck",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-11-29T20:37:00.000Z"
     },
     {
       "teamId": "nfl.tennessee-titans",
       "player": "Fernando Carmona",
       "position": "G",
-      "status": "Duda",
+      "status": "Baja",
       "detail": "Tobillo",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "injuryType": "Ankle",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-11-29T01:56:00.000Z"
+    },
+    {
+      "teamId": "nfl.washington-commanders",
+      "player": "Treylon Burks",
+      "position": "WR",
+      "status": "Duda",
+      "detail": "Cadera",
+      "injuryType": "Hip",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-12-01T16:02:00.000Z"
     },
     {
       "teamId": "nfl.washington-commanders",
       "player": "Amik Robertson",
       "position": "CB",
-      "status": "Baja",
+      "status": "Duda",
       "detail": "Tobillo",
-      "reportedAt": "2026-12-01T00:04:27.165Z"
+      "injuryType": "Ankle",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-12-01T12:33:00.000Z"
+    },
+    {
+      "teamId": "nfl.washington-commanders",
+      "player": "Dyami Brown",
+      "position": "WR",
+      "status": "Baja",
+      "detail": "Gemelo",
+      "injuryType": "Calf",
+      "returnDate": "2026-12-13",
+      "reportedAt": "2026-12-01T00:39:00.000Z"
+    },
+    {
+      "teamId": "nfl.washington-commanders",
+      "player": "Luke McCaffrey",
+      "position": "WR",
+      "status": "Duda",
+      "detail": "Cuello",
+      "injuryType": "Neck",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-12-01T00:36:00.000Z"
+    },
+    {
+      "teamId": "nfl.washington-commanders",
+      "player": "Antonio Williams",
+      "position": "WR",
+      "status": "Duda",
+      "detail": "Knee - Meniscus",
+      "injuryType": "Knee - Meniscus",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-11-30T18:12:00.000Z"
+    },
+    {
+      "teamId": "nfl.washington-commanders",
+      "player": "Ale Kaho",
+      "position": "LB",
+      "status": "Duda",
+      "detail": "Isquiotibiales",
+      "injuryType": "Hamstring",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-11-30T01:38:00.000Z"
     }
   ]
 }

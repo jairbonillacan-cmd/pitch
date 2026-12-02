@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "dfb-pokal",
   "season": "2026/27",
-  "updatedAt": "2026-11-30T23:57:08.487Z",
+  "updatedAt": "2026-12-02T08:29:59.019Z",
   "matches": [
     {
       "id": "dfb-pokal-2026-08-21-waldhof-mannhe-kaiserslautern-6f8hd9",
@@ -319,8 +319,8 @@
       "round": "Round 1",
       "homeTeam": "dfb-pokal.vsg-altglienicke",
       "awayTeam": "dfb-pokal.wolfsburg",
-      "homeScore": 3,
-      "awayScore": 3,
+      "homeScore": 2,
+      "awayScore": 2,
       "neutralSite": false
     },
     {
@@ -528,6 +528,50 @@
       "round": "Round 2",
       "homeTeam": "dfb-pokal.bayern-munchen",
       "awayTeam": "dfb-pokal.magdeburg",
+      "homeScore": 6,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "dfb-pokal-2026-12-01-holstein-kiel-koln-eh2ijd",
+      "date": "2026-12-01",
+      "startTime": "2026-12-01T17:00:00.000Z",
+      "round": "Round of 16",
+      "homeTeam": "dfb-pokal.holstein-kiel",
+      "awayTeam": "dfb-pokal.koln",
+      "homeScore": 5,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "dfb-pokal-2026-12-01-stuttgart-sg-dynamo-dres-1lhil5",
+      "date": "2026-12-01",
+      "startTime": "2026-12-01T17:00:00.000Z",
+      "round": "Round of 16",
+      "homeTeam": "dfb-pokal.stuttgart",
+      "awayTeam": "dfb-pokal.sg-dynamo-dresden",
+      "homeScore": 2,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "dfb-pokal-2026-12-01-borussia-m-gla-darmstadt-iwckug",
+      "date": "2026-12-01",
+      "startTime": "2026-12-01T19:45:00.000Z",
+      "round": "Round of 16",
+      "homeTeam": "dfb-pokal.borussia-m-gladbach",
+      "awayTeam": "dfb-pokal.darmstadt",
+      "homeScore": 1,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "dfb-pokal-2026-12-01-bayern-munchen-hertha-bsc-2pychn",
+      "date": "2026-12-01",
+      "startTime": "2026-12-01T19:45:00.000Z",
+      "round": "Round of 16",
+      "homeTeam": "dfb-pokal.bayern-munchen",
+      "awayTeam": "dfb-pokal.hertha-bsc",
       "homeScore": 6,
       "awayScore": 1,
       "neutralSite": false

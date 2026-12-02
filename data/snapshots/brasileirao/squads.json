@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "brasileirao",
   "seasonLabel": "2026",
-  "observedAt": "2026-11-30T23:57:08.487Z",
+  "observedAt": "2026-12-02T08:29:59.019Z",
   "teams": [
     {
       "teamId": "brasileirao.fluminense",
@@ -24,7 +24,7 @@
           "winPct": 54.1
         }
       },
-      "updatedAt": "2026-11-30T23:57:08.487Z",
+      "updatedAt": "2026-12-02T08:29:59.019Z",
       "players": [
         {
           "id": "brasileirao.fluminense.agustin-canobbio",
@@ -80,7 +80,7 @@
           "nationalityCode": null,
           "photoKey": "pl-p:150",
           "availability": "injured",
-          "injuryDetail": "Hip Injury",
+          "injuryDetail": null,
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -153,8 +153,8 @@
           "nationality": "Brazil",
           "nationalityCode": null,
           "photoKey": "pl-p:630",
-          "availability": "available",
-          "injuryDetail": null,
+          "availability": "injured",
+          "injuryDetail": "rested",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -404,7 +404,7 @@
           "jersey": "4",
           "positionGroup": "DEF",
           "positionLabel": "Defensa",
-          "age": 29,
+          "age": 30,
           "birthDate": "1996-12-01",
           "heightCm": 192,
           "weightKg": null,
@@ -1004,7 +1004,7 @@
           "nationality": "Brazil",
           "nationalityCode": null,
           "photoKey": "pl-p:12194",
-          "availability": "available",
+          "availability": "injured",
           "injuryDetail": null,
           "expectedReturn": null,
           "stats": {
@@ -1232,7 +1232,7 @@
           "winPct": 41.7
         }
       },
-      "updatedAt": "2026-11-30T23:57:08.487Z",
+      "updatedAt": "2026-12-02T08:29:59.019Z",
       "players": [
         {
           "id": "brasileirao.mirassol.alesson",
@@ -1369,7 +1369,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 1,
+            "shots": 0,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -2101,7 +2101,7 @@
           "nationality": "Brazil",
           "nationalityCode": null,
           "photoKey": "pl-p:684",
-          "availability": "available",
+          "availability": "injured",
           "injuryDetail": null,
           "expectedReturn": null,
           "stats": {
@@ -2323,8 +2323,8 @@
           "nationality": "Brazil",
           "nationalityCode": null,
           "photoKey": "pl-p:12208",
-          "availability": "suspended",
-          "injuryDetail": "yellow_card_accumulation_suspension",
+          "availability": "available",
+          "injuryDetail": null,
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -2440,7 +2440,7 @@
           "winPct": 33.9
         }
       },
-      "updatedAt": "2026-11-30T23:57:08.487Z",
+      "updatedAt": "2026-12-02T08:29:59.019Z",
       "players": [
         {
           "id": "brasileirao.red-bull-bragantino.agustin-sant-anna",
@@ -2503,7 +2503,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 1,
+            "shots": 0,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -2643,7 +2643,7 @@
           "nationality": "Brazil",
           "nationalityCode": null,
           "photoKey": "pl-p:3455",
-          "availability": "available",
+          "availability": "injured",
           "injuryDetail": null,
           "expectedReturn": null,
           "stats": {
@@ -2717,16 +2717,16 @@
           "nationality": "Brazil",
           "nationalityCode": null,
           "photoKey": "pl-p:284",
-          "availability": "available",
-          "injuryDetail": null,
+          "availability": "injured",
+          "injuryDetail": "Thigh Injury",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
             "subIns": 0,
-            "goals": 1,
+            "goals": 0,
             "assists": 0,
-            "shots": 5,
-            "shotsOnTarget": 2,
+            "shots": 1,
+            "shotsOnTarget": 1,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -2734,7 +2734,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 0
+            "goalsConceded": 2
           },
           "candidatePicks": []
         },
@@ -3289,7 +3289,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 0
+            "goalsConceded": 2
           },
           "candidatePicks": []
         },
@@ -3648,7 +3648,7 @@
           "winPct": 36.4
         }
       },
-      "updatedAt": "2026-11-30T23:57:08.487Z",
+      "updatedAt": "2026-12-02T08:29:59.019Z",
       "players": [
         {
           "id": "brasileirao.vasco-gama.adson",
@@ -3777,8 +3777,8 @@
           "nationality": "Colombia",
           "nationalityCode": null,
           "photoKey": "pl-p:662",
-          "availability": "available",
-          "injuryDetail": null,
+          "availability": "doubtful",
+          "injuryDetail": "Ankle Injury",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -3925,7 +3925,7 @@
           "nationality": "Brazil",
           "nationalityCode": null,
           "photoKey": "pl-p:658",
-          "availability": "available",
+          "availability": "injured",
           "injuryDetail": null,
           "expectedReturn": null,
           "stats": {
@@ -4591,8 +4591,8 @@
           "nationality": "Brazil",
           "nationalityCode": null,
           "photoKey": "pl-p:672",
-          "availability": "injured",
-          "injuryDetail": "Cruciate Ligament Injury",
+          "availability": "available",
+          "injuryDetail": null,
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -4776,8 +4776,8 @@
           "nationality": "Brazil",
           "nationalityCode": null,
           "photoKey": "pl-p:654",
-          "availability": "suspended",
-          "injuryDetail": "yellow_card_accumulation_suspension",
+          "availability": "available",
+          "injuryDetail": null,
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -4856,7 +4856,7 @@
           "winPct": 48.9
         }
       },
-      "updatedAt": "2026-11-30T23:57:08.487Z",
+      "updatedAt": "2026-12-02T08:29:59.019Z",
       "players": [
         {
           "id": "brasileirao.internacional.alan-patrick",
@@ -4911,8 +4911,8 @@
           "nationality": "Brazil",
           "nationalityCode": null,
           "photoKey": "pl-p:12235",
-          "availability": "suspended",
-          "injuryDetail": "yellow_card_accumulation_suspension",
+          "availability": "available",
+          "injuryDetail": null,
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -5725,8 +5725,8 @@
           "nationality": "Brazil",
           "nationalityCode": null,
           "photoKey": "pl-p:115",
-          "availability": "injured",
-          "injuryDetail": "Ankle Injury",
+          "availability": "available",
+          "injuryDetail": null,
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -5873,7 +5873,7 @@
           "nationality": "Brazil",
           "nationalityCode": null,
           "photoKey": "pl-p:63",
-          "availability": "available",
+          "availability": "injured",
           "injuryDetail": null,
           "expectedReturn": null,
           "stats": {
@@ -6064,7 +6064,7 @@
           "winPct": 38.5
         }
       },
-      "updatedAt": "2026-11-30T23:57:08.487Z",
+      "updatedAt": "2026-12-02T08:29:59.019Z",
       "players": [
         {
           "id": "brasileirao.vitoria.alejandro-almaraz",
@@ -6421,10 +6421,10 @@
           "stats": {
             "appearances": 0,
             "subIns": 0,
-            "goals": 1,
+            "goals": 0,
             "assists": 0,
-            "shots": 2,
-            "shotsOnTarget": 2,
+            "shots": 1,
+            "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -6432,7 +6432,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 2
+            "goalsConceded": 1
           },
           "candidatePicks": []
         },
@@ -6452,7 +6452,7 @@
           "nationality": "Brazil",
           "nationalityCode": null,
           "photoKey": "pl-p:310",
-          "availability": "available",
+          "availability": "injured",
           "injuryDetail": null,
           "expectedReturn": null,
           "stats": {
@@ -6564,7 +6564,7 @@
           "nationalityCode": null,
           "photoKey": "pl-p:2027",
           "availability": "injured",
-          "injuryDetail": "Achilles Tendon Injury",
+          "injuryDetail": null,
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -6606,10 +6606,10 @@
           "stats": {
             "appearances": 0,
             "subIns": 0,
-            "goals": 1,
+            "goals": 0,
             "assists": 0,
             "shots": 1,
-            "shotsOnTarget": 1,
+            "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -6617,7 +6617,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 1
+            "goalsConceded": 2
           },
           "candidatePicks": []
         },
@@ -6645,7 +6645,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 1,
+            "shots": 0,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -6654,7 +6654,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 1
+            "goalsConceded": 2
           },
           "candidatePicks": []
         },
@@ -6691,7 +6691,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 2
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -6839,7 +6839,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 1
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -6941,7 +6941,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 1,
+            "shots": 0,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -6950,7 +6950,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 1
+            "goalsConceded": 2
           },
           "candidatePicks": []
         },
@@ -7272,7 +7272,7 @@
           "winPct": 51.2
         }
       },
-      "updatedAt": "2026-11-30T23:57:08.487Z",
+      "updatedAt": "2026-12-02T08:29:59.019Z",
       "players": [
         {
           "id": "brasileirao.botafogo.alex-telles",
@@ -7446,8 +7446,8 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 2,
-            "shotsOnTarget": 1,
+            "shots": 0,
+            "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -8001,7 +8001,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 1,
+            "shots": 0,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -8010,7 +8010,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 1
+            "goalsConceded": 4
           },
           "candidatePicks": []
         },
@@ -8038,8 +8038,8 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 2,
-            "shotsOnTarget": 0,
+            "shots": 5,
+            "shotsOnTarget": 2,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -8047,7 +8047,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 2
+            "goalsConceded": 1
           },
           "candidatePicks": []
         },
@@ -8223,7 +8223,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 1,
+            "shots": 0,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -8334,7 +8334,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 1,
+            "shots": 0,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -8343,7 +8343,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 2
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -8363,6 +8363,43 @@
           "nationality": "Brazil",
           "nationalityCode": null,
           "photoKey": "pl-p:4936",
+          "availability": "available",
+          "injuryDetail": null,
+          "expectedReturn": null,
+          "stats": {
+            "appearances": 0,
+            "subIns": 0,
+            "goals": 0,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsSuffered": 0,
+            "yellowCards": 0,
+            "redCards": 0,
+            "offsides": 0,
+            "saves": 0,
+            "shotsFaced": 0,
+            "goalsConceded": 0
+          },
+          "candidatePicks": []
+        },
+        {
+          "id": "brasileirao.botafogo.kauan-lindes",
+          "slug": "kauan-lindes",
+          "name": "Kauan Lindes",
+          "shortName": "K. Lindes",
+          "jersey": "77",
+          "positionGroup": "MID",
+          "positionLabel": "Mediocampista",
+          "age": 23,
+          "birthDate": "2003-11-28",
+          "heightCm": 180,
+          "weightKg": null,
+          "preferredFoot": "R",
+          "nationality": "Brazil",
+          "nationalityCode": null,
+          "photoKey": "pl-p:50486",
           "availability": "available",
           "injuryDetail": null,
           "expectedReturn": null,
@@ -8417,43 +8454,6 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 1
-          },
-          "candidatePicks": []
-        },
-        {
-          "id": "brasileirao.botafogo.kawan-thomaz",
-          "slug": "kawan-thomaz",
-          "name": "Kawan Thomaz",
-          "shortName": "Kawan",
-          "jersey": "54",
-          "positionGroup": "DEF",
-          "positionLabel": "Defensa",
-          "age": 23,
-          "birthDate": "2003-04-10",
-          "heightCm": 188,
-          "weightKg": null,
-          "preferredFoot": "R",
-          "nationality": "Brazil",
-          "nationalityCode": null,
-          "photoKey": "pl-p:35428",
-          "availability": "available",
-          "injuryDetail": null,
-          "expectedReturn": null,
-          "stats": {
-            "appearances": 0,
-            "subIns": 0,
-            "goals": 0,
-            "assists": 0,
-            "shots": 0,
-            "shotsOnTarget": 0,
-            "foulsCommitted": 0,
-            "foulsSuffered": 0,
-            "yellowCards": 0,
-            "redCards": 0,
-            "offsides": 0,
-            "saves": 0,
-            "shotsFaced": 0,
             "goalsConceded": 0
           },
           "candidatePicks": []
@@ -8480,7 +8480,7 @@
           "winPct": 37.3
         }
       },
-      "updatedAt": "2026-11-30T23:57:08.487Z",
+      "updatedAt": "2026-12-02T08:29:59.019Z",
       "players": [
         {
           "id": "brasileirao.sao-paulo.andre-silva",
@@ -8573,7 +8573,7 @@
           "nationalityCode": null,
           "photoKey": "pl-p:3526",
           "availability": "injured",
-          "injuryDetail": "Knee Injury",
+          "injuryDetail": null,
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -8720,8 +8720,8 @@
           "nationality": "Paraguay",
           "nationalityCode": null,
           "photoKey": "pl-p:143",
-          "availability": "available",
-          "injuryDetail": null,
+          "availability": "injured",
+          "injuryDetail": "rested",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -8757,8 +8757,8 @@
           "nationality": "Brazil",
           "nationalityCode": null,
           "photoKey": "pl-p:683",
-          "availability": "available",
-          "injuryDetail": null,
+          "availability": "injured",
+          "injuryDetail": "rested",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -8802,8 +8802,8 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 0,
-            "shotsOnTarget": 0,
+            "shots": 2,
+            "shotsOnTarget": 1,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -8811,7 +8811,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 1
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -8987,7 +8987,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 0,
+            "shots": 1,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -9127,8 +9127,8 @@
           "nationality": "Argentina",
           "nationalityCode": null,
           "photoKey": "pl-p:5127",
-          "availability": "available",
-          "injuryDetail": null,
+          "availability": "injured",
+          "injuryDetail": "rested",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -9164,8 +9164,8 @@
           "nationality": "Brazil",
           "nationalityCode": null,
           "photoKey": "pl-p:4041",
-          "availability": "available",
-          "injuryDetail": null,
+          "availability": "injured",
+          "injuryDetail": "rested",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -9246,7 +9246,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 1,
+            "shots": 0,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -9275,8 +9275,8 @@
           "nationality": "Brazil",
           "nationalityCode": null,
           "photoKey": "pl-p:147",
-          "availability": "available",
-          "injuryDetail": null,
+          "availability": "injured",
+          "injuryDetail": "rested",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -9460,7 +9460,7 @@
           "nationality": "Brazil",
           "nationalityCode": null,
           "photoKey": "pl-p:2909",
-          "availability": "available",
+          "availability": "injured",
           "injuryDetail": null,
           "expectedReturn": null,
           "stats": {
@@ -9660,7 +9660,7 @@
             "yellowCards": 0,
             "redCards": 0,
             "offsides": 0,
-            "saves": 6,
+            "saves": 3,
             "shotsFaced": 0,
             "goalsConceded": 1
           },

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "league": "copa-do-brasil",
-  "observedAt": "2026-11-30T23:57:08.487Z",
+  "observedAt": "2026-12-02T08:29:59.019Z",
   "source": "pitchlab-availability",
   "coverageStatus": "ok",
   "entries": [
@@ -10,9 +10,17 @@
       "player": "Alisson",
       "position": "Mediocampista",
       "status": "Baja",
-      "detail": "Hip Injury",
-      "injuryType": "Hip Injury",
-      "reportedAt": "2026-11-30T23:57:08.487Z"
+      "detail": "Lesión reportada",
+      "reportedAt": "2026-12-02T08:29:59.019Z"
+    },
+    {
+      "teamId": "copa-do-brasil.fluminense",
+      "player": "Fábio",
+      "position": "Portero",
+      "status": "Baja",
+      "detail": "rested",
+      "injuryType": "rested",
+      "reportedAt": "2026-12-02T08:29:59.019Z"
     },
     {
       "teamId": "copa-do-brasil.fluminense",
@@ -21,7 +29,7 @@
       "status": "Baja",
       "detail": "Cruciate Ligament Injury",
       "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-11-30T23:57:08.487Z"
+      "reportedAt": "2026-12-02T08:29:59.019Z"
     },
     {
       "teamId": "copa-do-brasil.fluminense",
@@ -30,7 +38,15 @@
       "status": "Baja",
       "detail": "yellow_card_accumulation_suspension",
       "injuryType": "yellow_card_accumulation_suspension",
-      "reportedAt": "2026-11-30T23:57:08.487Z"
+      "reportedAt": "2026-12-02T08:29:59.019Z"
+    },
+    {
+      "teamId": "copa-do-brasil.fluminense",
+      "player": "Matheus Reis",
+      "position": "Delantero",
+      "status": "Baja",
+      "detail": "Lesión reportada",
+      "reportedAt": "2026-12-02T08:29:59.019Z"
     },
     {
       "teamId": "copa-do-brasil.fluminense",
@@ -39,7 +55,7 @@
       "status": "Baja",
       "detail": "yellow_card_accumulation_suspension",
       "injuryType": "yellow_card_accumulation_suspension",
-      "reportedAt": "2026-11-30T23:57:08.487Z"
+      "reportedAt": "2026-12-02T08:29:59.019Z"
     },
     {
       "teamId": "copa-do-brasil.fluminense",
@@ -48,7 +64,7 @@
       "status": "Baja",
       "detail": "yellow_card_accumulation_suspension",
       "injuryType": "yellow_card_accumulation_suspension",
-      "reportedAt": "2026-11-30T23:57:08.487Z"
+      "reportedAt": "2026-12-02T08:29:59.019Z"
     },
     {
       "teamId": "copa-do-brasil.vasco-gama",
@@ -57,7 +73,16 @@
       "status": "Baja",
       "detail": "Physical Discomfort",
       "injuryType": "Physical Discomfort",
-      "reportedAt": "2026-11-30T23:57:08.487Z"
+      "reportedAt": "2026-12-02T08:29:59.019Z"
+    },
+    {
+      "teamId": "copa-do-brasil.vasco-gama",
+      "player": "Andrés Gómez",
+      "position": "Mediocampista",
+      "status": "Duda",
+      "detail": "Ankle Injury",
+      "injuryType": "Ankle Injury",
+      "reportedAt": "2026-12-02T08:29:59.019Z"
     },
     {
       "teamId": "copa-do-brasil.vasco-gama",
@@ -66,7 +91,15 @@
       "status": "Baja",
       "detail": "Hip Injury",
       "injuryType": "Hip Injury",
-      "reportedAt": "2026-11-30T23:57:08.487Z"
+      "reportedAt": "2026-12-02T08:29:59.019Z"
+    },
+    {
+      "teamId": "copa-do-brasil.vasco-gama",
+      "player": "Cauan Barros",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Lesión reportada",
+      "reportedAt": "2026-12-02T08:29:59.019Z"
     },
     {
       "teamId": "copa-do-brasil.vasco-gama",
@@ -75,7 +108,7 @@
       "status": "Baja",
       "detail": "police_investigation",
       "injuryType": "police_investigation",
-      "reportedAt": "2026-11-30T23:57:08.487Z"
+      "reportedAt": "2026-12-02T08:29:59.019Z"
     },
     {
       "teamId": "copa-do-brasil.vasco-gama",
@@ -84,7 +117,7 @@
       "status": "Baja",
       "detail": "Physical Discomfort",
       "injuryType": "Physical Discomfort",
-      "reportedAt": "2026-11-30T23:57:08.487Z"
+      "reportedAt": "2026-12-02T08:29:59.019Z"
     },
     {
       "teamId": "copa-do-brasil.vasco-gama",
@@ -93,16 +126,7 @@
       "status": "Baja",
       "detail": "personal_reason",
       "injuryType": "personal_reason",
-      "reportedAt": "2026-11-30T23:57:08.487Z"
-    },
-    {
-      "teamId": "copa-do-brasil.vasco-gama",
-      "player": "Mateus Carvalho",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Cruciate Ligament Injury",
-      "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-11-30T23:57:08.487Z"
+      "reportedAt": "2026-12-02T08:29:59.019Z"
     },
     {
       "teamId": "copa-do-brasil.vasco-gama",
@@ -111,16 +135,7 @@
       "status": "Baja",
       "detail": "Thigh Injury",
       "injuryType": "Thigh Injury",
-      "reportedAt": "2026-11-30T23:57:08.487Z"
-    },
-    {
-      "teamId": "copa-do-brasil.vasco-gama",
-      "player": "Paulo Henrique",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "yellow_card_accumulation_suspension",
-      "injuryType": "yellow_card_accumulation_suspension",
-      "reportedAt": "2026-11-30T23:57:08.487Z"
+      "reportedAt": "2026-12-02T08:29:59.019Z"
     },
     {
       "teamId": "copa-do-brasil.palmeiras",
@@ -129,16 +144,40 @@
       "status": "Baja",
       "detail": "Meniscus Injury",
       "injuryType": "Meniscus Injury",
-      "reportedAt": "2026-11-30T23:57:08.487Z"
+      "reportedAt": "2026-12-02T08:29:59.019Z"
+    },
+    {
+      "teamId": "copa-do-brasil.palmeiras",
+      "player": "Joaquín Piquerez",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Thigh Injury",
+      "injuryType": "Thigh Injury",
+      "reportedAt": "2026-12-02T08:29:59.019Z"
+    },
+    {
+      "teamId": "copa-do-brasil.palmeiras",
+      "player": "Paulinho",
+      "position": "Delantero",
+      "status": "Baja",
+      "detail": "Lesión reportada",
+      "reportedAt": "2026-12-02T08:29:59.019Z"
+    },
+    {
+      "teamId": "copa-do-brasil.vitoria",
+      "player": "Dudu",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Lesión reportada",
+      "reportedAt": "2026-12-02T08:29:59.019Z"
     },
     {
       "teamId": "copa-do-brasil.vitoria",
       "player": "Edu",
       "position": "Defensa",
       "status": "Baja",
-      "detail": "Achilles Tendon Injury",
-      "injuryType": "Achilles Tendon Injury",
-      "reportedAt": "2026-11-30T23:57:08.487Z"
+      "detail": "Lesión reportada",
+      "reportedAt": "2026-12-02T08:29:59.019Z"
     },
     {
       "teamId": "copa-do-brasil.vitoria",
@@ -147,7 +186,7 @@
       "status": "Baja",
       "detail": "Cruciate Ligament Injury",
       "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-11-30T23:57:08.487Z"
+      "reportedAt": "2026-12-02T08:29:59.019Z"
     },
     {
       "teamId": "copa-do-brasil.vitoria",
@@ -156,7 +195,16 @@
       "status": "Baja",
       "detail": "Cruciate Ligament Injury",
       "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-11-30T23:57:08.487Z"
+      "reportedAt": "2026-12-02T08:29:59.019Z"
+    },
+    {
+      "teamId": "copa-do-brasil.athletico",
+      "player": "Arthur Dias",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Muscle Injury",
+      "injuryType": "Muscle Injury",
+      "reportedAt": "2026-12-02T08:29:59.019Z"
     },
     {
       "teamId": "copa-do-brasil.athletico",
@@ -165,7 +213,7 @@
       "status": "Baja",
       "detail": "club_decision",
       "injuryType": "club_decision",
-      "reportedAt": "2026-11-30T23:57:08.487Z"
+      "reportedAt": "2026-12-02T08:29:59.019Z"
     },
     {
       "teamId": "copa-do-brasil.athletico",
@@ -174,7 +222,16 @@
       "status": "Baja",
       "detail": "Cruciate Ligament Injury",
       "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-11-30T23:57:08.487Z"
+      "reportedAt": "2026-12-02T08:29:59.019Z"
+    },
+    {
+      "teamId": "copa-do-brasil.corinthians",
+      "player": "Fabrizio Angileri",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Muscle Injury",
+      "injuryType": "Muscle Injury",
+      "reportedAt": "2026-12-02T08:29:59.019Z"
     },
     {
       "teamId": "copa-do-brasil.corinthians",
@@ -183,7 +240,24 @@
       "status": "Baja",
       "detail": "Knee Injury",
       "injuryType": "Knee Injury",
-      "reportedAt": "2026-11-30T23:57:08.487Z"
+      "reportedAt": "2026-12-02T08:29:59.019Z"
+    },
+    {
+      "teamId": "copa-do-brasil.corinthians",
+      "player": "Jesse Lingard",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Physical Discomfort",
+      "injuryType": "Physical Discomfort",
+      "reportedAt": "2026-12-02T08:29:59.019Z"
+    },
+    {
+      "teamId": "copa-do-brasil.corinthians",
+      "player": "Kayke Ferrari",
+      "position": "Delantero",
+      "status": "Baja",
+      "detail": "Lesión reportada",
+      "reportedAt": "2026-12-02T08:29:59.019Z"
     },
     {
       "teamId": "copa-do-brasil.corinthians",
@@ -192,16 +266,7 @@
       "status": "Baja",
       "detail": "Thigh Injury",
       "injuryType": "Thigh Injury",
-      "reportedAt": "2026-11-30T23:57:08.487Z"
-    },
-    {
-      "teamId": "copa-do-brasil.internacional",
-      "player": "Alerrandro",
-      "position": "Delantero",
-      "status": "Baja",
-      "detail": "yellow_card_accumulation_suspension",
-      "injuryType": "yellow_card_accumulation_suspension",
-      "reportedAt": "2026-11-30T23:57:08.487Z"
+      "reportedAt": "2026-12-02T08:29:59.019Z"
     },
     {
       "teamId": "copa-do-brasil.internacional",
@@ -210,7 +275,7 @@
       "status": "Baja",
       "detail": "Sprained Knee Injury",
       "injuryType": "Sprained Knee Injury",
-      "reportedAt": "2026-11-30T23:57:08.487Z"
+      "reportedAt": "2026-12-02T08:29:59.019Z"
     },
     {
       "teamId": "copa-do-brasil.internacional",
@@ -219,7 +284,7 @@
       "status": "Baja",
       "detail": "Thigh Injury",
       "injuryType": "Thigh Injury",
-      "reportedAt": "2026-11-30T23:57:08.487Z"
+      "reportedAt": "2026-12-02T08:29:59.019Z"
     },
     {
       "teamId": "copa-do-brasil.internacional",
@@ -228,7 +293,7 @@
       "status": "Baja",
       "detail": "yellow_card_accumulation_suspension",
       "injuryType": "yellow_card_accumulation_suspension",
-      "reportedAt": "2026-11-30T23:57:08.487Z"
+      "reportedAt": "2026-12-02T08:29:59.019Z"
     },
     {
       "teamId": "copa-do-brasil.internacional",
@@ -237,16 +302,15 @@
       "status": "Baja",
       "detail": "yellow_card_accumulation_suspension",
       "injuryType": "yellow_card_accumulation_suspension",
-      "reportedAt": "2026-11-30T23:57:08.487Z"
+      "reportedAt": "2026-12-02T08:29:59.019Z"
     },
     {
       "teamId": "copa-do-brasil.internacional",
-      "player": "Kayky",
-      "position": "Delantero",
+      "player": "Matheus Cunha",
+      "position": "Portero",
       "status": "Baja",
-      "detail": "Ankle Injury",
-      "injuryType": "Ankle Injury",
-      "reportedAt": "2026-11-30T23:57:08.487Z"
+      "detail": "Lesión reportada",
+      "reportedAt": "2026-12-02T08:29:59.019Z"
     }
   ]
 }

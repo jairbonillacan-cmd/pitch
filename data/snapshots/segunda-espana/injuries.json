@@ -1,19 +1,10 @@
 {
   "schemaVersion": 1,
   "league": "segunda-espana",
-  "observedAt": "2026-11-30T23:57:08.487Z",
+  "observedAt": "2026-12-02T08:29:59.019Z",
   "source": "pitchlab-availability",
   "coverageStatus": "ok",
   "entries": [
-    {
-      "teamId": "segunda-espana.sporting-gijon",
-      "player": "Antonio Casas",
-      "position": "Delantero",
-      "status": "Baja",
-      "detail": "Hamstring Injury",
-      "injuryType": "Hamstring Injury",
-      "reportedAt": "2026-11-30T23:57:08.487Z"
-    },
     {
       "teamId": "segunda-espana.las-palmas",
       "player": "Enrique Clemente",
@@ -21,7 +12,7 @@
       "status": "Baja",
       "detail": "Meniscus Injury",
       "injuryType": "Meniscus Injury",
-      "reportedAt": "2026-11-30T23:57:08.487Z"
+      "reportedAt": "2026-12-02T08:29:59.019Z"
     },
     {
       "teamId": "segunda-espana.las-palmas",
@@ -30,7 +21,7 @@
       "status": "Baja",
       "detail": "national_team",
       "injuryType": "national_team",
-      "reportedAt": "2026-11-30T23:57:08.487Z"
+      "reportedAt": "2026-12-02T08:29:59.019Z"
     },
     {
       "teamId": "segunda-espana.las-palmas",
@@ -39,7 +30,7 @@
       "status": "Baja",
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
-      "reportedAt": "2026-11-30T23:57:08.487Z"
+      "reportedAt": "2026-12-02T08:29:59.019Z"
     },
     {
       "teamId": "segunda-espana.girona",
@@ -48,7 +39,7 @@
       "status": "Baja",
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
-      "reportedAt": "2026-11-30T23:57:08.487Z"
+      "reportedAt": "2026-12-02T08:29:59.019Z"
     },
     {
       "teamId": "segunda-espana.girona",
@@ -57,7 +48,16 @@
       "status": "Baja",
       "detail": "Cruciate Ligament Injury",
       "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-11-30T23:57:08.487Z"
+      "reportedAt": "2026-12-02T08:29:59.019Z"
+    },
+    {
+      "teamId": "segunda-espana.girona",
+      "player": "Oleksandr Pyshchur",
+      "position": "Delantero",
+      "status": "Baja",
+      "detail": "red_card_suspension",
+      "injuryType": "red_card_suspension",
+      "reportedAt": "2026-12-02T08:29:59.019Z"
     },
     {
       "teamId": "segunda-espana.celta-fortuna",
@@ -66,7 +66,7 @@
       "status": "Baja",
       "detail": "Ankle Injury",
       "injuryType": "Ankle Injury",
-      "reportedAt": "2026-11-30T23:57:08.487Z"
+      "reportedAt": "2026-12-02T08:29:59.019Z"
     },
     {
       "teamId": "segunda-espana.celta-fortuna",
@@ -75,7 +75,7 @@
       "status": "Baja",
       "detail": "national_team",
       "injuryType": "national_team",
-      "reportedAt": "2026-11-30T23:57:08.487Z"
+      "reportedAt": "2026-12-02T08:29:59.019Z"
     },
     {
       "teamId": "segunda-espana.celta-fortuna",
@@ -84,7 +84,7 @@
       "status": "Baja",
       "detail": "Cruciate Ligament Injury",
       "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-11-30T23:57:08.487Z"
+      "reportedAt": "2026-12-02T08:29:59.019Z"
     },
     {
       "teamId": "segunda-espana.burgos",
@@ -93,7 +93,7 @@
       "status": "Baja",
       "detail": "Thigh Injury",
       "injuryType": "Thigh Injury",
-      "reportedAt": "2026-11-30T23:57:08.487Z"
+      "reportedAt": "2026-12-02T08:29:59.019Z"
     },
     {
       "teamId": "segunda-espana.burgos",
@@ -102,7 +102,7 @@
       "status": "Duda",
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
-      "reportedAt": "2026-11-30T23:57:08.487Z"
+      "reportedAt": "2026-12-02T08:29:59.019Z"
     },
     {
       "teamId": "segunda-espana.albacete-balompie",
@@ -111,25 +111,7 @@
       "status": "Baja",
       "detail": "Cruciate Ligament Injury",
       "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-11-30T23:57:08.487Z"
-    },
-    {
-      "teamId": "segunda-espana.albacete-balompie",
-      "player": "Fran Gámez",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "Muscle Injury",
-      "injuryType": "Muscle Injury",
-      "reportedAt": "2026-11-30T23:57:08.487Z"
-    },
-    {
-      "teamId": "segunda-espana.albacete-balompie",
-      "player": "Javier Moreno",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "Knee Injury",
-      "injuryType": "Knee Injury",
-      "reportedAt": "2026-11-30T23:57:08.487Z"
+      "reportedAt": "2026-12-02T08:29:59.019Z"
     }
   ]
 }

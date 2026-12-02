@@ -5,7 +5,7 @@
   "season": "coppa-italia-2026-27",
   "seasonLabel": "2026/27",
   "periodLabel": "Round of 64",
-  "updatedAt": "2026-11-30T23:57:08.487Z",
+  "updatedAt": "2026-12-02T08:29:59.019Z",
   "source": "pitchlab-football-v2",
   "provenance": "derived",
   "isDemo": false,
@@ -268,11 +268,11 @@
       "name": "Genoa",
       "shortName": "Genoa",
       "code": "GEN",
-      "forPerGame": 2.5,
-      "againstPerGame": 0.5,
-      "gamesPlayed": 2,
-      "adjustedFor": 1.7125,
-      "adjustedAgainst": 1.2125
+      "forPerGame": 1.6666666666666667,
+      "againstPerGame": 0.6666666666666666,
+      "gamesPlayed": 3,
+      "adjustedFor": 1.5222222222222221,
+      "adjustedAgainst": 1.1888888888888889
     },
     "coppa-italia.hellas-verona": {
       "teamId": "coppa-italia.hellas-verona",
@@ -411,11 +411,11 @@
       "name": "Inter",
       "shortName": "Inter",
       "code": "INT",
-      "forPerGame": 1.45,
-      "againstPerGame": 1.45,
-      "gamesPlayed": 0,
-      "adjustedFor": 1.45,
-      "adjustedAgainst": 1.45
+      "forPerGame": 1,
+      "againstPerGame": 0,
+      "gamesPlayed": 1,
+      "adjustedFor": 1.3857142857142857,
+      "adjustedAgainst": 1.2428571428571427
     },
     "coppa-italia.como": {
       "teamId": "coppa-italia.como",
@@ -464,41 +464,6 @@
   },
   "games": [
     {
-      "id": "coppa-italia-2026-08-16-frosinone-juve-stabia-1g4vhi",
-      "league": "coppa-italia",
-      "season": "coppa-italia-2026-27",
-      "week": 32,
-      "round": "Round of 64",
-      "phase": "Round of 64",
-      "startTime": "2026-08-16T16:00:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "coppa-italia.frosinone",
-        "league": "coppa-italia",
-        "name": "Frosinone",
-        "shortName": "Frosinone",
-        "code": "FRO",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/1277/?bg=transparent"
-      },
-      "away": {
-        "id": "coppa-italia.juve-stabia",
-        "league": "coppa-italia",
-        "name": "Juve Stabia",
-        "shortName": "Juve Stabia",
-        "code": "JUV",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/1606/?bg=transparent"
-      },
-      "venue": "Stadio Benito Stirpe, Frosinone",
-      "referee": "Maco Di Loreto",
-      "neutralSite": false,
-      "result": {
-        "home": 4,
-        "away": 1,
-        "observedAt": "2026-11-30T23:57:08.487Z",
-        "source": "pitchlab-feed"
-      }
-    },
-    {
       "id": "coppa-italia-2026-08-16-genoa-ascoli-zbh4d6",
       "league": "coppa-italia",
       "season": "coppa-italia-2026-27",
@@ -529,7 +494,7 @@
       "result": {
         "home": 4,
         "away": 1,
-        "observedAt": "2026-11-30T23:57:08.487Z",
+        "observedAt": "2026-12-02T08:29:59.019Z",
         "source": "pitchlab-feed"
       }
     },
@@ -564,7 +529,7 @@
       "result": {
         "home": 2,
         "away": 2,
-        "observedAt": "2026-11-30T23:57:08.487Z",
+        "observedAt": "2026-12-02T08:29:59.019Z",
         "source": "pitchlab-feed"
       }
     },
@@ -599,7 +564,7 @@
       "result": {
         "home": 0,
         "away": 2,
-        "observedAt": "2026-11-30T23:57:08.487Z",
+        "observedAt": "2026-12-02T08:29:59.019Z",
         "source": "pitchlab-feed"
       }
     },
@@ -634,7 +599,7 @@
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-11-30T23:57:08.487Z",
+        "observedAt": "2026-12-02T08:29:59.019Z",
         "source": "pitchlab-feed"
       }
     },
@@ -669,7 +634,7 @@
       "result": {
         "home": 3,
         "away": 0,
-        "observedAt": "2026-11-30T23:57:08.487Z",
+        "observedAt": "2026-12-02T08:29:59.019Z",
         "source": "pitchlab-feed"
       }
     },
@@ -704,7 +669,7 @@
       "result": {
         "home": 2,
         "away": 0,
-        "observedAt": "2026-11-30T23:57:08.487Z",
+        "observedAt": "2026-12-02T08:29:59.019Z",
         "source": "pitchlab-feed"
       }
     },
@@ -739,7 +704,7 @@
       "result": {
         "home": 2,
         "away": 0,
-        "observedAt": "2026-11-30T23:57:08.487Z",
+        "observedAt": "2026-12-02T08:29:59.019Z",
         "source": "pitchlab-feed"
       }
     },
@@ -774,7 +739,7 @@
       "result": {
         "home": 0,
         "away": 2,
-        "observedAt": "2026-11-30T23:57:08.487Z",
+        "observedAt": "2026-12-02T08:29:59.019Z",
         "source": "pitchlab-feed"
       }
     },
@@ -809,7 +774,7 @@
       "result": {
         "home": 0,
         "away": 1,
-        "observedAt": "2026-11-30T23:57:08.487Z",
+        "observedAt": "2026-12-02T08:29:59.019Z",
         "source": "pitchlab-feed"
       }
     },
@@ -844,7 +809,7 @@
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-11-30T23:57:08.487Z",
+        "observedAt": "2026-12-02T08:29:59.019Z",
         "source": "pitchlab-feed"
       }
     },
@@ -879,7 +844,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-11-30T23:57:08.487Z",
+        "observedAt": "2026-12-02T08:29:59.019Z",
         "source": "pitchlab-feed"
       }
     },
@@ -914,7 +879,7 @@
       "result": {
         "home": 5,
         "away": 2,
-        "observedAt": "2026-11-30T23:57:08.487Z",
+        "observedAt": "2026-12-02T08:29:59.019Z",
         "source": "pitchlab-feed"
       }
     },
@@ -949,7 +914,7 @@
       "result": {
         "home": 1,
         "away": 2,
-        "observedAt": "2026-11-30T23:57:08.487Z",
+        "observedAt": "2026-12-02T08:29:59.019Z",
         "source": "pitchlab-feed"
       }
     },
@@ -984,7 +949,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-11-30T23:57:08.487Z",
+        "observedAt": "2026-12-02T08:29:59.019Z",
         "source": "pitchlab-feed"
       }
     },
@@ -1019,7 +984,7 @@
       "result": {
         "home": 3,
         "away": 0,
-        "observedAt": "2026-11-30T23:57:08.487Z",
+        "observedAt": "2026-12-02T08:29:59.019Z",
         "source": "pitchlab-feed"
       }
     },
@@ -1031,7 +996,7 @@
       "round": "Round of 16",
       "phase": "Round of 16",
       "startTime": "2026-12-01T20:00:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "coppa-italia.inter",
         "league": "coppa-italia",
@@ -1050,7 +1015,13 @@
       },
       "venue": "San Siro/Giuseppe Meazza, Milano",
       "referee": "Valerio Crezzini",
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 1,
+        "away": 0,
+        "observedAt": "2026-12-02T08:29:59.019Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "coppa-italia-2026-12-02-como-cremonese-77v582",
@@ -1078,6 +1049,7 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/64/?bg=transparent"
       },
       "venue": "Stadio Giuseppe Sinigaglia, Como",
+      "referee": "Claudio Giuseppe Allegretta",
       "neutralSite": false
     },
     {
@@ -1166,307 +1138,6 @@
     }
   ],
   "analyses": {
-    "coppa-italia-2026-08-16-frosinone-juve-stabia-1g4vhi": {
-      "game": "coppa-italia-2026-08-16-frosinone-juve-stabia-1g4vhi",
-      "model": {
-        "id": "pitchlab-statistical-coppa-italia",
-        "version": "1.0.0",
-        "status": "reference",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 2.095830103317316,
-        "away": 1.3068076481999873,
-        "total": 3.402637751517303
-      },
-      "x12": [
-        0.5482754118333665,
-        0.22408789868016807,
-        0.22763663769575848
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Frosinone gana",
-          "p": 0.5482754118333665,
-          "fairOdds": 1.8239008688281704
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.22408789868016807,
-          "fairOdds": 4.462534594191814
-        },
-        {
-          "market": "h2h",
-          "selection": "Juve Stabia gana",
-          "p": 0.22763663769575848,
-          "fairOdds": 4.392965957160739
-        },
-        {
-          "market": "double_chance",
-          "selection": "Frosinone o empate",
-          "p": 0.7723633105135346,
-          "fairOdds": 1.2947274765487147
-        },
-        {
-          "market": "double_chance",
-          "selection": "Juve Stabia o empate",
-          "p": 0.4517245363759266,
-          "fairOdds": 2.2137385053792977
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.775912049529125,
-          "fairOdds": 1.2888058647972622
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.8534566370125041,
-          "fairOdds": 1.1717056926295235
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.6607686511554793,
-          "fairOdds": 1.5133889875848534
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.33923134884452066,
-          "fairOdds": 2.9478407682726524
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.44221951284183125,
-          "fairOdds": 2.2613203871844303
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.5577804871581687,
-          "fairOdds": 1.7928199767168118
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.6396344372646603,
-          "fairOdds": 1.5633929972194913
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.3603655627353397,
-          "fairOdds": 2.7749599390395185
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Frosinone gana",
-              "p": 0.5482754118333665,
-              "fairOdds": 1.8239008688281704
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.22408789868016807,
-              "fairOdds": 4.462534594191814
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Juve Stabia gana",
-              "p": 0.22763663769575848,
-              "fairOdds": 4.392965957160739
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Frosinone o empate",
-              "p": 0.7723633105135346,
-              "fairOdds": 1.2947274765487147
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Juve Stabia o empate",
-              "p": 0.4517245363759266,
-              "fairOdds": 2.2137385053792977
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.775912049529125,
-              "fairOdds": 1.2888058647972622
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.8534566370125041,
-              "fairOdds": 1.1717056926295235
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.6607686511554793,
-              "fairOdds": 1.5133889875848534
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.33923134884452066,
-              "fairOdds": 2.9478407682726524
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.44221951284183125,
-              "fairOdds": 2.2613203871844303
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.5577804871581687,
-              "fairOdds": 1.7928199767168118
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.6396344372646603,
-              "fairOdds": 1.5633929972194913
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.3603655627353397,
-              "fairOdds": 2.7749599390395185
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 1,
-        "away": 1,
-        "p": 0.09845656904498015
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "2.50 goles/partido",
-          "detail": "2 partidos · ajustado a 1.71"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "4.00 recibidos/partido",
-          "detail": "ajustado a 1.81"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "1.00 goles/partido",
-          "detail": "ajustado a 1.39"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "1.00 recibidos/partido",
-          "detail": "ajustado a 1.34"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "Incluida",
-          "detail": "Ajuste del modelo PitchLab"
-        },
-        {
-          "key": "sample_size",
-          "label": "Muestra",
-          "value": "2 y 1 partidos",
-          "detail": "Temporada actual"
-        }
-      ],
-      "steps": [
-        "Sincronizando Coppa Italia · corte 16 ago 2026, 09:00",
-        "Fuerza de ataque y defensa · FRO 2.50 / 1.00 · JUV 1.00 / 4.00",
-        "Ajuste por localía y tamaño de muestra (2 partidos)",
-        "Proyección de goles 2.10 – 1.31",
-        "Evaluando 196 marcadores posibles",
-        "13 mercados listos · marcador más probable 1–1"
-      ],
-      "inputsAsOf": "2026-08-16T15:00:00.000Z",
-      "publishedAt": "2026-08-16T15:00:00.000Z",
-      "source": "pitchlab-football-v2",
-      "matchContext": {
-        "referee": "Maco Di Loreto",
-        "refereeStats": {
-          "country": "Italy",
-          "matches": 35,
-          "avgYellow": 1,
-          "avgRed": 0.03,
-          "avgFouls": 30.5,
-          "avgGoals": 2.17
-        },
-        "weather": {
-          "description": "clear",
-          "temperatureC": 30,
-          "windSpeedKmh": 20
-        },
-        "travelDistanceKm": 143,
-        "halfTimeScore": {
-          "home": 3,
-          "away": 0
-        },
-        "stageName": "Round of 64",
-        "venueCity": "Frosinone",
-        "venueCountry": "Italy",
-        "venueCapacity": 16227
-      }
-    },
     "coppa-italia-2026-08-16-genoa-ascoli-zbh4d6": {
       "game": "coppa-italia-2026-08-16-genoa-ascoli-zbh4d6",
       "model": {
@@ -1746,11 +1417,11 @@
         "referee": "Mario Perri",
         "refereeStats": {
           "country": "Italy",
-          "matches": 40,
-          "avgYellow": 0.97,
+          "matches": 42,
+          "avgYellow": 0.93,
           "avgRed": 0.1,
           "avgFouls": 28.8,
-          "avgGoals": 2.92
+          "avgGoals": 2.88
         },
         "weather": {
           "description": "clear"
@@ -2954,11 +2625,11 @@
         "referee": "Niccolo Turrini",
         "refereeStats": {
           "country": "Italy",
-          "matches": 35,
-          "avgYellow": 0.69,
+          "matches": 36,
+          "avgYellow": 0.67,
           "avgRed": 0.03,
           "avgFouls": 23.9,
-          "avgGoals": 2.17
+          "avgGoals": 2.25
         },
         "weather": {
           "description": "rain",
@@ -3254,11 +2925,11 @@
         "referee": "Daniele Perenzoni",
         "refereeStats": {
           "country": "Italy",
-          "matches": 44,
-          "avgYellow": 1.23,
+          "matches": 45,
+          "avgYellow": 1.2,
           "avgRed": 0.09,
           "avgFouls": 27,
-          "avgGoals": 2.16
+          "avgGoals": 2.22
         },
         "halfTimeScore": {
           "home": 1,
@@ -3549,11 +3220,11 @@
         "referee": "Alberto Ruben Arena",
         "refereeStats": {
           "country": "Italy",
-          "matches": 41,
-          "avgYellow": 1.61,
+          "matches": 43,
+          "avgYellow": 1.53,
           "avgRed": 0.05,
           "avgFouls": 22.8,
-          "avgGoals": 2.66
+          "avgGoals": 2.7
         },
         "halfTimeScore": {
           "home": 2,
@@ -3844,11 +3515,11 @@
         "referee": "Kevin Bonacina",
         "refereeStats": {
           "country": "Italy",
-          "matches": 48,
-          "avgYellow": 1.58,
+          "matches": 49,
+          "avgYellow": 1.55,
           "avgRed": 0.08,
           "avgFouls": 27.4,
-          "avgGoals": 2.85
+          "avgGoals": 2.82
         },
         "weather": {
           "description": "cloudy"
@@ -4143,11 +3814,11 @@
         "referee": "Daniele Perenzoni",
         "refereeStats": {
           "country": "Italy",
-          "matches": 44,
-          "avgYellow": 1.23,
+          "matches": 45,
+          "avgYellow": 1.2,
           "avgRed": 0.09,
           "avgFouls": 27,
-          "avgGoals": 2.16
+          "avgGoals": 2.22
         },
         "weather": {
           "description": "cloudy"
@@ -4747,11 +4418,11 @@
         "referee": "Matteo Marchetti",
         "refereeStats": {
           "country": "Italy",
-          "matches": 52,
-          "avgYellow": 2.77,
-          "avgRed": 0.23,
+          "matches": 54,
+          "avgYellow": 2.8,
+          "avgRed": 0.22,
           "avgFouls": 25.7,
-          "avgGoals": 2.35
+          "avgGoals": 2.39
         },
         "weather": {
           "description": "clear",
@@ -5048,11 +4719,11 @@
         "referee": "Davide Di Marco",
         "refereeStats": {
           "country": "Italy",
-          "matches": 33,
-          "avgYellow": 1.64,
+          "matches": 35,
+          "avgYellow": 1.6,
           "avgRed": 0.06,
           "avgFouls": 26.5,
-          "avgGoals": 2.88
+          "avgGoals": 2.77
         },
         "weather": {
           "description": "cloudy",
@@ -5649,11 +5320,11 @@
         "referee": "Gianluca Manganiello",
         "refereeStats": {
           "country": "Italy",
-          "matches": 45,
-          "avgYellow": 2.49,
+          "matches": 47,
+          "avgYellow": 2.38,
           "avgRed": 0.11,
           "avgFouls": 23.7,
-          "avgGoals": 2.42
+          "avgGoals": 2.51
         },
         "weather": {
           "description": "clear",
@@ -5950,11 +5621,11 @@
         "referee": "Livio Marinelli",
         "refereeStats": {
           "country": "Italy",
-          "matches": 50,
-          "avgYellow": 2.28,
+          "matches": 52,
+          "avgYellow": 2.29,
           "avgRed": 0.12,
           "avgFouls": 25.9,
-          "avgGoals": 2.46
+          "avgGoals": 2.4
         },
         "weather": {
           "description": "cloudy",
@@ -6251,18 +5922,22 @@
         "referee": "Valerio Crezzini",
         "refereeStats": {
           "country": "Italy",
-          "matches": 41,
-          "avgYellow": 1.39,
+          "matches": 43,
+          "avgYellow": 1.37,
           "avgRed": 0.05,
           "avgFouls": 25.6,
-          "avgGoals": 2.63
+          "avgGoals": 2.65
         },
         "weather": {
-          "description": "unknown",
+          "description": "cloudy",
           "temperatureC": 3,
           "windSpeedKmh": 8
         },
         "travelDistanceKm": 119,
+        "halfTimeScore": {
+          "home": 1,
+          "away": 0
+        },
         "stageName": "Round of 16",
         "venueCity": "Milano",
         "venueCountry": "Italy",
@@ -6545,6 +6220,16 @@
       "publishedAt": "2026-11-19T16:13:44.585Z",
       "source": "pitchlab-football-v2",
       "matchContext": {
+        "referee": "Claudio Giuseppe Allegretta",
+        "refereeStats": {
+          "country": "Italy",
+          "matches": 40,
+          "avgYellow": 0.72,
+          "avgRed": 0.05,
+          "avgFouls": 25.4,
+          "avgGoals": 2.62
+        },
+        "travelDistanceKm": 106,
         "stageName": "Round of 16",
         "venueCity": "Como",
         "venueCountry": "Italy",
@@ -6827,6 +6512,7 @@
       "publishedAt": "2026-11-19T16:13:44.585Z",
       "source": "pitchlab-football-v2",
       "matchContext": {
+        "travelDistanceKm": 241,
         "stageName": "Round of 16",
         "venueCity": "Turin",
         "venueCountry": "Italy",
@@ -7434,23 +7120,6 @@
       ]
     },
     {
-      "teamId": "coppa-italia.genoa",
-      "name": "Genoa",
-      "shortName": "Genoa",
-      "code": "GEN",
-      "played": 2,
-      "won": 2,
-      "drawn": 0,
-      "lost": 0,
-      "goalsFor": 5,
-      "goalsAgainst": 1,
-      "points": 6,
-      "form": [
-        "W",
-        "W"
-      ]
-    },
-    {
       "teamId": "coppa-italia.cremonese",
       "name": "Cremonese",
       "shortName": "Cremonese",
@@ -7482,6 +7151,24 @@
       "form": [
         "W",
         "W"
+      ]
+    },
+    {
+      "teamId": "coppa-italia.genoa",
+      "name": "Genoa",
+      "shortName": "Genoa",
+      "code": "GEN",
+      "played": 3,
+      "won": 2,
+      "drawn": 0,
+      "lost": 1,
+      "goalsFor": 5,
+      "goalsAgainst": 2,
+      "points": 6,
+      "form": [
+        "W",
+        "W",
+        "L"
       ]
     },
     {
@@ -7567,6 +7254,22 @@
       "form": [
         "W",
         "L"
+      ]
+    },
+    {
+      "teamId": "coppa-italia.inter",
+      "name": "Inter",
+      "shortName": "Inter",
+      "code": "INT",
+      "played": 1,
+      "won": 1,
+      "drawn": 0,
+      "lost": 0,
+      "goalsFor": 1,
+      "goalsAgainst": 0,
+      "points": 3,
+      "form": [
+        "W"
       ]
     },
     {
