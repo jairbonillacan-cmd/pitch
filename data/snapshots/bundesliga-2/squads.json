@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "bundesliga-2",
   "seasonLabel": "2026/27",
-  "observedAt": "2026-12-02T08:29:59.019Z",
+  "observedAt": "2026-12-03T13:08:04.071Z",
   "teams": [
     {
       "teamId": "bundesliga-2.wolfsburg",
@@ -24,7 +24,7 @@
           "winPct": 40.4
         }
       },
-      "updatedAt": "2026-12-02T08:29:59.019Z",
+      "updatedAt": "2026-12-03T13:08:04.071Z",
       "players": [
         {
           "id": "bundesliga-2.wolfsburg.aaron-zehnter",
@@ -782,8 +782,8 @@
           "nationality": "Sweden",
           "nationalityCode": null,
           "photoKey": "pl-p:1377",
-          "availability": "available",
-          "injuryDetail": null,
+          "availability": "injured",
+          "injuryDetail": "Unknown",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -1078,8 +1078,8 @@
           "nationality": "Brazil",
           "nationalityCode": null,
           "photoKey": "pl-p:24012",
-          "availability": "available",
-          "injuryDetail": null,
+          "availability": "injured",
+          "injuryDetail": "Unknown",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -1144,7 +1144,7 @@
           "jersey": "1",
           "positionGroup": "GK",
           "positionLabel": "Portero",
-          "age": 30,
+          "age": 31,
           "birthDate": "1995-12-03",
           "heightCm": 186,
           "weightKg": null,
@@ -1232,7 +1232,7 @@
           "winPct": 36.4
         }
       },
-      "updatedAt": "2026-12-02T08:29:59.019Z",
+      "updatedAt": "2026-12-03T13:08:04.071Z",
       "players": [
         {
           "id": "bundesliga-2.holstein-kiel.adrian-kapralik",
@@ -1785,7 +1785,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 2
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -1822,7 +1822,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 3
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -1887,44 +1887,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 1,
-            "shotsOnTarget": 0,
-            "foulsCommitted": 0,
-            "foulsSuffered": 0,
-            "yellowCards": 0,
-            "redCards": 0,
-            "offsides": 0,
-            "saves": 0,
-            "shotsFaced": 0,
-            "goalsConceded": 3
-          },
-          "candidatePicks": []
-        },
-        {
-          "id": "bundesliga-2.holstein-kiel.kian-tack",
-          "slug": "kian-tack",
-          "name": "Kian Tack",
-          "shortName": "K. Tack",
-          "jersey": null,
-          "positionGroup": "FWD",
-          "positionLabel": "Delantero",
-          "age": 19,
-          "birthDate": "2007-06-11",
-          "heightCm": 182,
-          "weightKg": null,
-          "preferredFoot": null,
-          "nationality": "Germany",
-          "nationalityCode": null,
-          "photoKey": "pl-p:229108",
-          "availability": "available",
-          "injuryDetail": null,
-          "expectedReturn": null,
-          "stats": {
-            "appearances": 0,
-            "subIns": 0,
-            "goals": 0,
-            "assists": 0,
-            "shots": 0,
+            "shots": 2,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -1959,10 +1922,10 @@
           "stats": {
             "appearances": 0,
             "subIns": 0,
-            "goals": 1,
+            "goals": 0,
             "assists": 0,
-            "shots": 1,
-            "shotsOnTarget": 1,
+            "shots": 0,
+            "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -1970,7 +1933,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 0
+            "goalsConceded": 1
           },
           "candidatePicks": []
         },
@@ -2095,7 +2058,7 @@
           "positionLabel": "Delantero",
           "age": 18,
           "birthDate": "2008-08-05",
-          "heightCm": null,
+          "heightCm": 168,
           "weightKg": null,
           "preferredFoot": "L",
           "nationality": "Germany",
@@ -2128,8 +2091,8 @@
           "name": "Moritz Reimers",
           "shortName": "M. Reimers",
           "jersey": "22",
-          "positionGroup": "MID",
-          "positionLabel": "Mediocampista",
+          "positionGroup": "FWD",
+          "positionLabel": "Delantero",
           "age": 19,
           "birthDate": "2007-02-13",
           "heightCm": 182,
@@ -2229,7 +2192,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 3
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -2340,7 +2303,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 0
+            "goalsConceded": 1
           },
           "candidatePicks": []
         },
@@ -2417,6 +2380,43 @@
             "goalsConceded": 0
           },
           "candidatePicks": []
+        },
+        {
+          "id": "bundesliga-2.holstein-kiel.till-wiese",
+          "slug": "till-wiese",
+          "name": "Till Wiese",
+          "shortName": "T. Wiese",
+          "jersey": "43",
+          "positionGroup": "MID",
+          "positionLabel": "Mediocampista",
+          "age": 18,
+          "birthDate": "2008-02-01",
+          "heightCm": 175,
+          "weightKg": null,
+          "preferredFoot": "R",
+          "nationality": "Germany",
+          "nationalityCode": null,
+          "photoKey": "pl-p:66694",
+          "availability": "available",
+          "injuryDetail": null,
+          "expectedReturn": null,
+          "stats": {
+            "appearances": 0,
+            "subIns": 0,
+            "goals": 0,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsSuffered": 0,
+            "yellowCards": 0,
+            "redCards": 0,
+            "offsides": 0,
+            "saves": 0,
+            "shotsFaced": 0,
+            "goalsConceded": 0
+          },
+          "candidatePicks": []
         }
       ]
     },
@@ -2440,7 +2440,7 @@
           "winPct": 48.8
         }
       },
-      "updatedAt": "2026-12-02T08:29:59.019Z",
+      "updatedAt": "2026-12-03T13:08:04.071Z",
       "players": [
         {
           "id": "bundesliga-2.hannover.bastian-allgeier",
@@ -2495,8 +2495,8 @@
           "nationality": "Austria",
           "nationalityCode": null,
           "photoKey": "pl-p:28015",
-          "availability": "available",
-          "injuryDetail": null,
+          "availability": "injured",
+          "injuryDetail": "Unknown",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -2813,43 +2813,6 @@
           "candidatePicks": []
         },
         {
-          "id": "bundesliga-2.hannover.jasper-reinhold",
-          "slug": "jasper-reinhold",
-          "name": "Jasper Reinhold",
-          "shortName": "J. Reinhold",
-          "jersey": "38",
-          "positionGroup": "MID",
-          "positionLabel": "Mediocampista",
-          "age": 18,
-          "birthDate": "2008-06-16",
-          "heightCm": null,
-          "weightKg": null,
-          "preferredFoot": "R",
-          "nationality": "Germany",
-          "nationalityCode": null,
-          "photoKey": "pl-p:66081",
-          "availability": "available",
-          "injuryDetail": null,
-          "expectedReturn": null,
-          "stats": {
-            "appearances": 0,
-            "subIns": 0,
-            "goals": 0,
-            "assists": 0,
-            "shots": 0,
-            "shotsOnTarget": 0,
-            "foulsCommitted": 0,
-            "foulsSuffered": 0,
-            "yellowCards": 0,
-            "redCards": 0,
-            "offsides": 0,
-            "saves": 0,
-            "shotsFaced": 0,
-            "goalsConceded": 0
-          },
-          "candidatePicks": []
-        },
-        {
           "id": "bundesliga-2.hannover.jean-hugonet",
           "slug": "jean-hugonet",
           "name": "Jean Hugonet",
@@ -2883,43 +2846,6 @@
             "saves": 0,
             "shotsFaced": 0,
             "goalsConceded": 1
-          },
-          "candidatePicks": []
-        },
-        {
-          "id": "bundesliga-2.hannover.joschua-siewert",
-          "slug": "joschua-siewert",
-          "name": "Joschua Siewert",
-          "shortName": "J. Siewert",
-          "jersey": "35",
-          "positionGroup": "DEF",
-          "positionLabel": "Defensa",
-          "age": 17,
-          "birthDate": "2009-05-24",
-          "heightCm": null,
-          "weightKg": null,
-          "preferredFoot": "R",
-          "nationality": "Germany",
-          "nationalityCode": null,
-          "photoKey": "pl-p:91989",
-          "availability": "available",
-          "injuryDetail": null,
-          "expectedReturn": null,
-          "stats": {
-            "appearances": 0,
-            "subIns": 0,
-            "goals": 0,
-            "assists": 0,
-            "shots": 0,
-            "shotsOnTarget": 0,
-            "foulsCommitted": 0,
-            "foulsSuffered": 0,
-            "yellowCards": 0,
-            "redCards": 0,
-            "offsides": 0,
-            "saves": 0,
-            "shotsFaced": 0,
-            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -2976,8 +2902,8 @@
           "nationality": "Germany",
           "nationalityCode": null,
           "photoKey": "pl-p:5653",
-          "availability": "available",
-          "injuryDetail": null,
+          "availability": "injured",
+          "injuryDetail": "Unknown",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -3056,9 +2982,9 @@
           "stats": {
             "appearances": 0,
             "subIns": 0,
-            "goals": 1,
+            "goals": 0,
             "assists": 0,
-            "shots": 0,
+            "shots": 1,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -3354,8 +3280,8 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 0,
-            "shotsOnTarget": 0,
+            "shots": 2,
+            "shotsOnTarget": 1,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -3363,7 +3289,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 0
+            "goalsConceded": 1
           },
           "candidatePicks": []
         },
@@ -3420,43 +3346,6 @@
           "nationality": "Germany",
           "nationalityCode": null,
           "photoKey": "pl-p:28027",
-          "availability": "available",
-          "injuryDetail": null,
-          "expectedReturn": null,
-          "stats": {
-            "appearances": 0,
-            "subIns": 0,
-            "goals": 0,
-            "assists": 0,
-            "shots": 0,
-            "shotsOnTarget": 0,
-            "foulsCommitted": 0,
-            "foulsSuffered": 0,
-            "yellowCards": 0,
-            "redCards": 0,
-            "offsides": 0,
-            "saves": 0,
-            "shotsFaced": 0,
-            "goalsConceded": 0
-          },
-          "candidatePicks": []
-        },
-        {
-          "id": "bundesliga-2.hannover.ole-wegner",
-          "slug": "ole-wegner",
-          "name": "Ole Wegner",
-          "shortName": "O. Wegner",
-          "jersey": "13",
-          "positionGroup": "MID",
-          "positionLabel": "Mediocampista",
-          "age": 19,
-          "birthDate": "2007-05-06",
-          "heightCm": null,
-          "weightKg": null,
-          "preferredFoot": null,
-          "nationality": "Germany",
-          "nationalityCode": null,
-          "photoKey": "pl-p:217416",
           "availability": "available",
           "injuryDetail": null,
           "expectedReturn": null,
@@ -3625,6 +3514,117 @@
             "goalsConceded": 0
           },
           "candidatePicks": []
+        },
+        {
+          "id": "bundesliga-2.hannover.virgil-ghita",
+          "slug": "virgil-ghita",
+          "name": "Virgil Ghiță",
+          "shortName": "V. Ghiță",
+          "jersey": "5",
+          "positionGroup": "DEF",
+          "positionLabel": "Defensa",
+          "age": 28,
+          "birthDate": "1998-06-04",
+          "heightCm": 186,
+          "weightKg": null,
+          "preferredFoot": "R",
+          "nationality": "Romania",
+          "nationalityCode": null,
+          "photoKey": "pl-p:17234",
+          "availability": "available",
+          "injuryDetail": null,
+          "expectedReturn": null,
+          "stats": {
+            "appearances": 0,
+            "subIns": 0,
+            "goals": 0,
+            "assists": 0,
+            "shots": 1,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsSuffered": 0,
+            "yellowCards": 0,
+            "redCards": 0,
+            "offsides": 0,
+            "saves": 0,
+            "shotsFaced": 0,
+            "goalsConceded": 1
+          },
+          "candidatePicks": []
+        },
+        {
+          "id": "bundesliga-2.hannover.waniss-taibi",
+          "slug": "waniss-taibi",
+          "name": "Waniss Taibi",
+          "shortName": "W. Taibi",
+          "jersey": "8",
+          "positionGroup": "MID",
+          "positionLabel": "Mediocampista",
+          "age": 24,
+          "birthDate": "2002-02-07",
+          "heightCm": 184,
+          "weightKg": null,
+          "preferredFoot": "B",
+          "nationality": "France",
+          "nationalityCode": null,
+          "photoKey": "pl-p:28021",
+          "availability": "available",
+          "injuryDetail": null,
+          "expectedReturn": null,
+          "stats": {
+            "appearances": 0,
+            "subIns": 0,
+            "goals": 1,
+            "assists": 0,
+            "shots": 1,
+            "shotsOnTarget": 1,
+            "foulsCommitted": 0,
+            "foulsSuffered": 0,
+            "yellowCards": 0,
+            "redCards": 0,
+            "offsides": 0,
+            "saves": 0,
+            "shotsFaced": 0,
+            "goalsConceded": 0
+          },
+          "candidatePicks": []
+        },
+        {
+          "id": "bundesliga-2.hannover.yunus-unal",
+          "slug": "yunus-unal",
+          "name": "Yunus Unal",
+          "shortName": "Y. Ünal",
+          "jersey": "24",
+          "positionGroup": "DEF",
+          "positionLabel": "Defensa",
+          "age": 18,
+          "birthDate": "2008-05-12",
+          "heightCm": 180,
+          "weightKg": null,
+          "preferredFoot": "L",
+          "nationality": "Türkiye",
+          "nationalityCode": null,
+          "photoKey": "pl-p:64620",
+          "availability": "available",
+          "injuryDetail": null,
+          "expectedReturn": null,
+          "stats": {
+            "appearances": 0,
+            "subIns": 0,
+            "goals": 0,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsSuffered": 0,
+            "yellowCards": 0,
+            "redCards": 0,
+            "offsides": 0,
+            "saves": 0,
+            "shotsFaced": 0,
+            "goalsConceded": 0
+          },
+          "candidatePicks": []
         }
       ]
     },
@@ -3648,7 +3648,7 @@
           "winPct": 31.2
         }
       },
-      "updatedAt": "2026-12-02T08:29:59.019Z",
+      "updatedAt": "2026-12-03T13:08:04.071Z",
       "players": [
         {
           "id": "bundesliga-2.greuther-furth.aaron-keller",
@@ -4118,7 +4118,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 0,
+            "shots": 1,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -4127,7 +4127,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 3
+            "goalsConceded": 1
           },
           "candidatePicks": []
         },
@@ -4303,7 +4303,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 3,
+            "shots": 0,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -4312,7 +4312,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 3
+            "goalsConceded": 2
           },
           "candidatePicks": []
         },
@@ -4369,8 +4369,8 @@
           "nationality": "Germany",
           "nationalityCode": null,
           "photoKey": "pl-p:21434",
-          "availability": "available",
-          "injuryDetail": null,
+          "availability": "injured",
+          "injuryDetail": "Shoulder Injury",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -4486,9 +4486,9 @@
           "stats": {
             "appearances": 0,
             "subIns": 0,
-            "goals": 1,
+            "goals": 0,
             "assists": 0,
-            "shots": 1,
+            "shots": 2,
             "shotsOnTarget": 1,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -4497,7 +4497,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 1
+            "goalsConceded": 3
           },
           "candidatePicks": []
         },
@@ -4599,8 +4599,8 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 1,
-            "shotsOnTarget": 0,
+            "shots": 3,
+            "shotsOnTarget": 1,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -4608,7 +4608,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 1
+            "goalsConceded": 3
           },
           "candidatePicks": []
         },
@@ -4796,43 +4796,6 @@
             "goalsConceded": 0
           },
           "candidatePicks": []
-        },
-        {
-          "id": "bundesliga-2.greuther-furth.theo-menapace",
-          "slug": "theo-menapace",
-          "name": "Theo Menapace",
-          "shortName": "T. Menapace",
-          "jersey": "41",
-          "positionGroup": "GK",
-          "positionLabel": "Portero",
-          "age": 18,
-          "birthDate": "2008-08-19",
-          "heightCm": 191,
-          "weightKg": null,
-          "preferredFoot": "B",
-          "nationality": "Germany",
-          "nationalityCode": null,
-          "photoKey": "pl-p:152595",
-          "availability": "available",
-          "injuryDetail": null,
-          "expectedReturn": null,
-          "stats": {
-            "appearances": 0,
-            "subIns": 0,
-            "goals": 0,
-            "assists": 0,
-            "shots": 0,
-            "shotsOnTarget": 0,
-            "foulsCommitted": 0,
-            "foulsSuffered": 0,
-            "yellowCards": 0,
-            "redCards": 0,
-            "offsides": 0,
-            "saves": 0,
-            "shotsFaced": 0,
-            "goalsConceded": 0
-          },
-          "candidatePicks": []
         }
       ]
     },
@@ -4856,7 +4819,7 @@
           "winPct": 42.5
         }
       },
-      "updatedAt": "2026-12-02T08:29:59.019Z",
+      "updatedAt": "2026-12-03T13:08:04.071Z",
       "players": [
         {
           "id": "bundesliga-2.nurnberg.adam-markhiev",
@@ -4891,7 +4854,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 2
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -4993,8 +4956,8 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 2,
-            "shotsOnTarget": 1,
+            "shots": 0,
+            "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -5133,8 +5096,8 @@
           "nationality": "Germany",
           "nationalityCode": null,
           "photoKey": "pl-p:26317",
-          "availability": "available",
-          "injuryDetail": null,
+          "availability": "injured",
+          "injuryDetail": "Unknown",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -5259,9 +5222,9 @@
             "yellowCards": 0,
             "redCards": 0,
             "offsides": 0,
-            "saves": 2,
+            "saves": 5,
             "shotsFaced": 0,
-            "goalsConceded": 0
+            "goalsConceded": 2
           },
           "candidatePicks": []
         },
@@ -5392,8 +5355,8 @@
           "nationality": "Croatia",
           "nationalityCode": null,
           "photoKey": "pl-p:35162",
-          "availability": "available",
-          "injuryDetail": null,
+          "availability": "injured",
+          "injuryDetail": "Unknown",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -5659,8 +5622,8 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 0,
-            "shotsOnTarget": 0,
+            "shots": 2,
+            "shotsOnTarget": 1,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -5668,7 +5631,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 0
+            "goalsConceded": 1
           },
           "candidatePicks": []
         },
@@ -5696,7 +5659,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 4,
+            "shots": 2,
             "shotsOnTarget": 1,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -5705,7 +5668,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 0
+            "goalsConceded": 1
           },
           "candidatePicks": []
         },
@@ -5770,8 +5733,8 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 2,
-            "shotsOnTarget": 1,
+            "shots": 0,
+            "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -5779,7 +5742,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 0
+            "goalsConceded": 1
           },
           "candidatePicks": []
         },
@@ -5853,7 +5816,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 0
+            "goalsConceded": 2
           },
           "candidatePicks": []
         },
@@ -5953,7 +5916,7 @@
           "winPct": 28.3
         }
       },
-      "updatedAt": "2026-12-02T08:29:59.019Z",
+      "updatedAt": "2026-12-03T13:08:04.071Z",
       "players": [
         {
           "id": "bundesliga-2.eintracht-braunschweig.aaron-opoku",
@@ -5980,7 +5943,7 @@
             "goals": 0,
             "assists": 0,
             "shots": 2,
-            "shotsOnTarget": 0,
+            "shotsOnTarget": 1,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -5988,7 +5951,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 0
+            "goalsConceded": 1
           },
           "candidatePicks": []
         },
@@ -6164,7 +6127,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 1,
+            "shots": 2,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -6173,7 +6136,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 0
+            "goalsConceded": 1
           },
           "candidatePicks": []
         },
@@ -6210,7 +6173,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 0
+            "goalsConceded": 1
           },
           "candidatePicks": []
         },
@@ -6386,8 +6349,8 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 0,
-            "shotsOnTarget": 0,
+            "shots": 1,
+            "shotsOnTarget": 1,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -6460,7 +6423,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 1,
+            "shots": 0,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -6469,7 +6432,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 0
+            "goalsConceded": 1
           },
           "candidatePicks": []
         },
@@ -6571,8 +6534,8 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 0,
-            "shotsOnTarget": 0,
+            "shots": 1,
+            "shotsOnTarget": 1,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -6580,7 +6543,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 0
+            "goalsConceded": 1
           },
           "candidatePicks": []
         },
@@ -6645,7 +6608,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 2,
+            "shots": 0,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -6654,7 +6617,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 0
+            "goalsConceded": 1
           },
           "candidatePicks": []
         },
@@ -6682,7 +6645,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 1,
+            "shots": 0,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -6691,7 +6654,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 0
+            "goalsConceded": 1
           },
           "candidatePicks": []
         },
@@ -6793,8 +6756,8 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 0,
-            "shotsOnTarget": 0,
+            "shots": 1,
+            "shotsOnTarget": 1,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -6802,7 +6765,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 0
+            "goalsConceded": 1
           },
           "candidatePicks": []
         },
@@ -6837,9 +6800,9 @@
             "yellowCards": 0,
             "redCards": 0,
             "offsides": 0,
-            "saves": 2,
+            "saves": 5,
             "shotsFaced": 0,
-            "goalsConceded": 0
+            "goalsConceded": 1
           },
           "candidatePicks": []
         },
@@ -6859,8 +6822,8 @@
           "nationality": "Germany",
           "nationalityCode": null,
           "photoKey": "pl-p:63835",
-          "availability": "available",
-          "injuryDetail": null,
+          "availability": "injured",
+          "injuryDetail": "Ligament Injury",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -7013,10 +6976,10 @@
           "stats": {
             "appearances": 0,
             "subIns": 0,
-            "goals": 1,
+            "goals": 0,
             "assists": 0,
-            "shots": 2,
-            "shotsOnTarget": 1,
+            "shots": 0,
+            "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -7024,7 +6987,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 1
+            "goalsConceded": 0
           },
           "candidatePicks": []
         }
@@ -7050,7 +7013,7 @@
           "winPct": 27.3
         }
       },
-      "updatedAt": "2026-12-02T08:29:59.019Z",
+      "updatedAt": "2026-12-03T13:08:04.071Z",
       "players": [
         {
           "id": "bundesliga-2.st-pauli.abdoulie-ceesay",
@@ -7194,9 +7157,9 @@
             "yellowCards": 0,
             "redCards": 0,
             "offsides": 0,
-            "saves": 4,
+            "saves": 2,
             "shotsFaced": 0,
-            "goalsConceded": 0
+            "goalsConceded": 4
           },
           "candidatePicks": []
         },
@@ -7224,8 +7187,8 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 3,
-            "shotsOnTarget": 1,
+            "shots": 0,
+            "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -7233,7 +7196,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 2
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -7307,7 +7270,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 0
+            "goalsConceded": 4
           },
           "candidatePicks": []
         },
@@ -7370,10 +7333,10 @@
           "stats": {
             "appearances": 0,
             "subIns": 0,
-            "goals": 1,
+            "goals": 0,
             "assists": 0,
             "shots": 1,
-            "shotsOnTarget": 1,
+            "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -7381,7 +7344,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 4
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -7460,6 +7423,43 @@
           "candidatePicks": []
         },
         {
+          "id": "bundesliga-2.st-pauli.jannik-westphal",
+          "slug": "jannik-westphal",
+          "name": "Jannik Westphal",
+          "shortName": "J. Westphal",
+          "jersey": "41",
+          "positionGroup": "DEF",
+          "positionLabel": "Defensa",
+          "age": 22,
+          "birthDate": "2004-07-24",
+          "heightCm": 192,
+          "weightKg": null,
+          "preferredFoot": "B",
+          "nationality": "Germany",
+          "nationalityCode": null,
+          "photoKey": "pl-p:65821",
+          "availability": "available",
+          "injuryDetail": null,
+          "expectedReturn": null,
+          "stats": {
+            "appearances": 0,
+            "subIns": 0,
+            "goals": 0,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsSuffered": 0,
+            "yellowCards": 0,
+            "redCards": 0,
+            "offsides": 0,
+            "saves": 0,
+            "shotsFaced": 0,
+            "goalsConceded": 0
+          },
+          "candidatePicks": []
+        },
+        {
           "id": "bundesliga-2.st-pauli.joel-chima-fujita",
           "slug": "joel-chima-fujita",
           "name": "Joel Chima Fujita",
@@ -7483,8 +7483,8 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 0,
-            "shotsOnTarget": 0,
+            "shots": 1,
+            "shotsOnTarget": 1,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -7492,7 +7492,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 2
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -7557,7 +7557,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 0,
+            "shots": 2,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -7566,7 +7566,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 0
+            "goalsConceded": 4
           },
           "candidatePicks": []
         },
@@ -7714,7 +7714,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 1
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -8036,7 +8036,7 @@
           "winPct": 34
         }
       },
-      "updatedAt": "2026-12-02T08:29:59.019Z",
+      "updatedAt": "2026-12-03T13:08:04.071Z",
       "players": [
         {
           "id": "bundesliga-2.bochum.alessandro-crimaldi",
@@ -8128,8 +8128,8 @@
           "nationality": "Germany",
           "nationalityCode": null,
           "photoKey": "pl-p:64558",
-          "availability": "available",
-          "injuryDetail": null,
+          "availability": "injured",
+          "injuryDetail": "Unknown",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -8208,10 +8208,10 @@
           "stats": {
             "appearances": 0,
             "subIns": 0,
-            "goals": 1,
+            "goals": 0,
             "assists": 0,
-            "shots": 5,
-            "shotsOnTarget": 2,
+            "shots": 2,
+            "shotsOnTarget": 1,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -8396,7 +8396,7 @@
             "goals": 0,
             "assists": 0,
             "shots": 1,
-            "shotsOnTarget": 1,
+            "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -8404,7 +8404,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 2
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -8469,7 +8469,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 1,
+            "shots": 0,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -8478,7 +8478,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 2
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -8506,8 +8506,8 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 1,
-            "shotsOnTarget": 0,
+            "shots": 2,
+            "shotsOnTarget": 2,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -8594,6 +8594,43 @@
           "candidatePicks": []
         },
         {
+          "id": "bundesliga-2.bochum.luis-pick",
+          "slug": "luis-pick",
+          "name": "Luis Pick",
+          "shortName": "L. Pick",
+          "jersey": "36",
+          "positionGroup": "FWD",
+          "positionLabel": "Delantero",
+          "age": 19,
+          "birthDate": "2007-11-05",
+          "heightCm": 185,
+          "weightKg": null,
+          "preferredFoot": "B",
+          "nationality": "Germany",
+          "nationalityCode": null,
+          "photoKey": "pl-p:64559",
+          "availability": "available",
+          "injuryDetail": null,
+          "expectedReturn": null,
+          "stats": {
+            "appearances": 0,
+            "subIns": 0,
+            "goals": 0,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsSuffered": 0,
+            "yellowCards": 0,
+            "redCards": 0,
+            "offsides": 0,
+            "saves": 0,
+            "shotsFaced": 0,
+            "goalsConceded": 0
+          },
+          "candidatePicks": []
+        },
+        {
           "id": "bundesliga-2.bochum.mansour-ouro-tagba",
           "slug": "mansour-ouro-tagba",
           "name": "Mansour Ouro-Tagba",
@@ -8617,7 +8654,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 0,
+            "shots": 1,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -8654,7 +8691,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 0,
+            "shots": 1,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -8663,7 +8700,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 2
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -8737,7 +8774,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 2
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -8765,7 +8802,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 1,
+            "shots": 0,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -8800,10 +8837,10 @@
           "stats": {
             "appearances": 0,
             "subIns": 0,
-            "goals": 0,
+            "goals": 1,
             "assists": 0,
-            "shots": 3,
-            "shotsOnTarget": 1,
+            "shots": 2,
+            "shotsOnTarget": 2,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -8811,7 +8848,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 2
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -8839,7 +8876,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 0,
+            "shots": 1,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -8848,7 +8885,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 0
+            "goalsConceded": 1
           },
           "candidatePicks": []
         },
@@ -8876,7 +8913,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 3,
+            "shots": 0,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,

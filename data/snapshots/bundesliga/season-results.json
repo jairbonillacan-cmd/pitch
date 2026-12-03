@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "bundesliga",
   "season": "bundesliga-2026-27",
-  "updatedAt": "2026-12-02T08:36:31.002Z",
+  "updatedAt": "2026-12-03T13:14:42.451Z",
   "matches": [
     {
       "id": "bundesliga:2026-27:bayern-munchen:stuttgart",
@@ -13,6 +13,28 @@
       "awayTeam": "bundesliga.stuttgart",
       "homeScore": 5,
       "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "bundesliga:2026-27:borussia-dortmund:hamburger",
+      "date": "2026-08-29",
+      "startTime": "2026-08-29T12:00:00Z",
+      "round": "Jornada 1",
+      "homeTeam": "bundesliga.borussia-dortmund",
+      "awayTeam": "bundesliga.hamburger",
+      "homeScore": 2,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "bundesliga:2026-27:elversberg:bayer-leverkusen",
+      "date": "2026-08-29",
+      "startTime": "2026-08-29T12:00:00Z",
+      "round": "Jornada 1",
+      "homeTeam": "bundesliga.elversberg",
+      "awayTeam": "bundesliga.bayer-leverkusen",
+      "homeScore": 3,
+      "awayScore": 2,
       "neutralSite": false
     },
     {
@@ -27,21 +49,10 @@
       "neutralSite": false
     },
     {
-      "id": "bundesliga-espn-401884809",
+      "id": "bundesliga:2026-27:rb-leipzig:borussia-monchengladbach",
       "date": "2026-08-29",
-      "startTime": "2026-08-29T13:30Z",
-      "round": null,
-      "homeTeam": "bundesliga.elversberg",
-      "awayTeam": "bundesliga.bayer-leverkusen",
-      "homeScore": 3,
-      "awayScore": 2,
-      "neutralSite": false
-    },
-    {
-      "id": "bundesliga-espn-401884815",
-      "date": "2026-08-29",
-      "startTime": "2026-08-29T13:30Z",
-      "round": null,
+      "startTime": "2026-08-29T12:00:00Z",
+      "round": "Jornada 1",
       "homeTeam": "bundesliga.rb-leipzig",
       "awayTeam": "bundesliga.borussia-monchengladbach",
       "homeScore": 3,
@@ -49,36 +60,14 @@
       "neutralSite": false
     },
     {
-      "id": "bundesliga-espn-401884811",
+      "id": "bundesliga:2026-27:union-berlin:eintracht-frankfurt",
       "date": "2026-08-29",
-      "startTime": "2026-08-29T13:30Z",
-      "round": null,
+      "startTime": "2026-08-29T12:00:00Z",
+      "round": "Jornada 1",
       "homeTeam": "bundesliga.union-berlin",
       "awayTeam": "bundesliga.eintracht-frankfurt",
       "homeScore": 3,
       "awayScore": 3,
-      "neutralSite": false
-    },
-    {
-      "id": "bundesliga-espn-401884812",
-      "date": "2026-08-29",
-      "startTime": "2026-08-29T13:30Z",
-      "round": null,
-      "homeTeam": "bundesliga.mainz",
-      "awayTeam": "bundesliga.paderborn",
-      "homeScore": 0,
-      "awayScore": 0,
-      "neutralSite": false
-    },
-    {
-      "id": "bundesliga-espn-401884816",
-      "date": "2026-08-29",
-      "startTime": "2026-08-29T16:30Z",
-      "round": null,
-      "homeTeam": "bundesliga.borussia-dortmund",
-      "awayTeam": "bundesliga.hamburger",
-      "homeScore": 2,
-      "awayScore": 0,
       "neutralSite": false
     },
     {

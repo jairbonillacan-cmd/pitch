@@ -1,10 +1,19 @@
 {
   "schemaVersion": 1,
   "league": "copa-colombia",
-  "observedAt": "2026-12-02T08:29:59.019Z",
+  "observedAt": "2026-12-03T13:08:04.071Z",
   "source": "pitchlab-availability",
   "coverageStatus": "ok",
   "entries": [
+    {
+      "teamId": "copa-colombia.atletico-nacional",
+      "player": "Ian Poveda",
+      "position": "Delantero",
+      "status": "Baja",
+      "detail": "Physical Discomfort",
+      "injuryType": "Physical Discomfort",
+      "reportedAt": "2026-12-03T13:08:04.071Z"
+    },
     {
       "teamId": "copa-colombia.atletico-nacional",
       "player": "Neider Parra",
@@ -12,7 +21,7 @@
       "status": "Baja",
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
-      "reportedAt": "2026-12-02T08:29:59.019Z"
+      "reportedAt": "2026-12-03T13:08:04.071Z"
     },
     {
       "teamId": "copa-colombia.deportivo-cali",
@@ -21,16 +30,7 @@
       "status": "Baja",
       "detail": "Cruciate Ligament Injury",
       "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-12-02T08:29:59.019Z"
-    },
-    {
-      "teamId": "copa-colombia.america-cali",
-      "player": "Dany Rosero",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "yellow_or_red_card_suspension",
-      "injuryType": "yellow_or_red_card_suspension",
-      "reportedAt": "2026-12-02T08:29:59.019Z"
+      "reportedAt": "2026-12-03T13:08:04.071Z"
     },
     {
       "teamId": "copa-colombia.america-cali",
@@ -39,7 +39,7 @@
       "status": "Baja",
       "detail": "Knock Injury",
       "injuryType": "Knock Injury",
-      "reportedAt": "2026-12-02T08:29:59.019Z"
+      "reportedAt": "2026-12-03T13:08:04.071Z"
     },
     {
       "teamId": "copa-colombia.america-cali",
@@ -48,25 +48,7 @@
       "status": "Baja",
       "detail": "Ligament Injury",
       "injuryType": "Ligament Injury",
-      "reportedAt": "2026-12-02T08:29:59.019Z"
-    },
-    {
-      "teamId": "copa-colombia.america-cali",
-      "player": "Rafael Carrascal",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "yellow_card_accumulation_suspension",
-      "injuryType": "yellow_card_accumulation_suspension",
-      "reportedAt": "2026-12-02T08:29:59.019Z"
-    },
-    {
-      "teamId": "copa-colombia.once-caldas",
-      "player": "Pipe Gómez",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Knock Injury",
-      "injuryType": "Knock Injury",
-      "reportedAt": "2026-12-02T08:29:59.019Z"
+      "reportedAt": "2026-12-03T13:08:04.071Z"
     }
   ]
 }

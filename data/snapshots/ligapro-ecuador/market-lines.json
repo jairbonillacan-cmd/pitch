@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "league": "ligapro-ecuador",
-  "updatedAt": "2026-12-02T08:29:59.019Z",
+  "updatedAt": "2026-12-03T13:08:04.071Z",
   "lines": [
     {
       "gameId": "ligapro-ecuador-2026-12-05-manta-mushuc-runa-rd9sb1",
@@ -784,6 +784,606 @@
       "capturedAtUtc": "2026-11-30T22:52:28Z"
     },
     {
+      "gameId": "ligapro-ecuador-2026-12-06-tecnico-univer-orense-mt9i6p",
+      "homeName": "Técnico Universitario",
+      "awayName": "Orense SC",
+      "market": "1x2",
+      "outcome": "HOME",
+      "line": null,
+      "book": "bet365",
+      "decimal": 2.05,
+      "openingDecimal": 2.05,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-02T20:52:41Z"
+    },
+    {
+      "gameId": "ligapro-ecuador-2026-12-06-tecnico-univer-orense-mt9i6p",
+      "homeName": "Técnico Universitario",
+      "awayName": "Orense SC",
+      "market": "1x2",
+      "outcome": "DRAW",
+      "line": null,
+      "book": "bet365",
+      "decimal": 3.2,
+      "openingDecimal": 3.2,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-02T20:52:41Z"
+    },
+    {
+      "gameId": "ligapro-ecuador-2026-12-06-tecnico-univer-orense-mt9i6p",
+      "homeName": "Técnico Universitario",
+      "awayName": "Orense SC",
+      "market": "1x2",
+      "outcome": "AWAY",
+      "line": null,
+      "book": "bet365",
+      "decimal": 3.5,
+      "openingDecimal": 3.5,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-02T20:52:41Z"
+    },
+    {
+      "gameId": "ligapro-ecuador-2026-12-06-tecnico-univer-orense-mt9i6p",
+      "homeName": "Técnico Universitario",
+      "awayName": "Orense SC",
+      "market": "double_chance",
+      "outcome": "1X",
+      "line": null,
+      "book": "bet365",
+      "decimal": 1.286,
+      "openingDecimal": 1.286,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-02T20:52:41Z"
+    },
+    {
+      "gameId": "ligapro-ecuador-2026-12-06-tecnico-univer-orense-mt9i6p",
+      "homeName": "Técnico Universitario",
+      "awayName": "Orense SC",
+      "market": "double_chance",
+      "outcome": "X2",
+      "line": null,
+      "book": "bet365",
+      "decimal": 1.7,
+      "openingDecimal": 1.7,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-02T20:52:41Z"
+    },
+    {
+      "gameId": "ligapro-ecuador-2026-12-06-tecnico-univer-orense-mt9i6p",
+      "homeName": "Técnico Universitario",
+      "awayName": "Orense SC",
+      "market": "double_chance",
+      "outcome": "12",
+      "line": null,
+      "book": "bet365",
+      "decimal": 1.364,
+      "openingDecimal": 1.364,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-02T20:52:41Z"
+    },
+    {
+      "gameId": "ligapro-ecuador-2026-12-06-tecnico-univer-orense-mt9i6p",
+      "homeName": "Técnico Universitario",
+      "awayName": "Orense SC",
+      "market": "over_under_15",
+      "outcome": "over",
+      "line": 1.5,
+      "book": "bet365",
+      "decimal": 1.364,
+      "openingDecimal": 1.364,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-02T20:52:41Z"
+    },
+    {
+      "gameId": "ligapro-ecuador-2026-12-06-tecnico-univer-orense-mt9i6p",
+      "homeName": "Técnico Universitario",
+      "awayName": "Orense SC",
+      "market": "over_under_15",
+      "outcome": "under",
+      "line": 1.5,
+      "book": "bet365",
+      "decimal": 3,
+      "openingDecimal": 3,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-02T20:52:41Z"
+    },
+    {
+      "gameId": "ligapro-ecuador-2026-12-06-tecnico-univer-orense-mt9i6p",
+      "homeName": "Técnico Universitario",
+      "awayName": "Orense SC",
+      "market": "over_under_25",
+      "outcome": "over",
+      "line": 2.5,
+      "book": "bet365",
+      "decimal": 2.15,
+      "openingDecimal": 2.15,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-02T20:52:41Z"
+    },
+    {
+      "gameId": "ligapro-ecuador-2026-12-06-tecnico-univer-orense-mt9i6p",
+      "homeName": "Técnico Universitario",
+      "awayName": "Orense SC",
+      "market": "over_under_25",
+      "outcome": "under",
+      "line": 2.5,
+      "book": "bet365",
+      "decimal": 1.667,
+      "openingDecimal": 1.667,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-02T20:52:41Z"
+    },
+    {
+      "gameId": "ligapro-ecuador-2026-12-06-tecnico-univer-orense-mt9i6p",
+      "homeName": "Técnico Universitario",
+      "awayName": "Orense SC",
+      "market": "over_under_35",
+      "outcome": "over",
+      "line": 3.5,
+      "book": "bet365",
+      "decimal": 3.75,
+      "openingDecimal": 3.75,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-02T20:52:41Z"
+    },
+    {
+      "gameId": "ligapro-ecuador-2026-12-06-tecnico-univer-orense-mt9i6p",
+      "homeName": "Técnico Universitario",
+      "awayName": "Orense SC",
+      "market": "over_under_35",
+      "outcome": "under",
+      "line": 3.5,
+      "book": "bet365",
+      "decimal": 1.25,
+      "openingDecimal": 1.25,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-02T20:52:41Z"
+    },
+    {
+      "gameId": "ligapro-ecuador-2026-12-06-tecnico-univer-orense-mt9i6p",
+      "homeName": "Técnico Universitario",
+      "awayName": "Orense SC",
+      "market": "btts",
+      "outcome": "yes",
+      "line": null,
+      "book": "bet365",
+      "decimal": 1.833,
+      "openingDecimal": 1.833,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-02T20:52:41Z"
+    },
+    {
+      "gameId": "ligapro-ecuador-2026-12-06-tecnico-univer-orense-mt9i6p",
+      "homeName": "Técnico Universitario",
+      "awayName": "Orense SC",
+      "market": "draw_no_bet",
+      "outcome": "HOME",
+      "line": null,
+      "book": "bet365",
+      "decimal": 1.5,
+      "openingDecimal": 1.5,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-02T20:52:41Z"
+    },
+    {
+      "gameId": "ligapro-ecuador-2026-12-06-tecnico-univer-orense-mt9i6p",
+      "homeName": "Técnico Universitario",
+      "awayName": "Orense SC",
+      "market": "draw_no_bet",
+      "outcome": "AWAY",
+      "line": null,
+      "book": "bet365",
+      "decimal": 2.5,
+      "openingDecimal": 2.5,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-02T20:52:41Z"
+    },
+    {
+      "gameId": "ligapro-ecuador-2026-12-06-tecnico-univer-orense-mt9i6p",
+      "homeName": "Técnico Universitario",
+      "awayName": "Orense SC",
+      "market": "btts",
+      "outcome": "no",
+      "line": null,
+      "book": "bet365",
+      "decimal": 1.833,
+      "openingDecimal": 1.833,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-02T20:52:41Z"
+    },
+    {
+      "gameId": "ligapro-ecuador-2026-12-06-tecnico-univer-orense-mt9i6p",
+      "homeName": "Técnico Universitario",
+      "awayName": "Orense SC",
+      "market": "over_under_05",
+      "outcome": "over",
+      "line": 0.5,
+      "book": "bet365",
+      "decimal": 1.071,
+      "openingDecimal": 1.071,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-02T20:52:41Z"
+    },
+    {
+      "gameId": "ligapro-ecuador-2026-12-06-tecnico-univer-orense-mt9i6p",
+      "homeName": "Técnico Universitario",
+      "awayName": "Orense SC",
+      "market": "over_under_05",
+      "outcome": "under",
+      "line": 0.5,
+      "book": "bet365",
+      "decimal": 8.5,
+      "openingDecimal": 8.5,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-02T20:52:41Z"
+    },
+    {
+      "gameId": "ligapro-ecuador-2026-12-06-tecnico-univer-orense-mt9i6p",
+      "homeName": "Técnico Universitario",
+      "awayName": "Orense SC",
+      "market": "total_corners",
+      "outcome": "over",
+      "line": 9.5,
+      "book": "bet365",
+      "decimal": 1.909,
+      "openingDecimal": 1.909,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-02T20:52:41Z"
+    },
+    {
+      "gameId": "ligapro-ecuador-2026-12-06-tecnico-univer-orense-mt9i6p",
+      "homeName": "Técnico Universitario",
+      "awayName": "Orense SC",
+      "market": "total_corners",
+      "outcome": "under",
+      "line": 9.5,
+      "book": "bet365",
+      "decimal": 1.8,
+      "openingDecimal": 1.8,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-02T20:52:41Z"
+    },
+    {
+      "gameId": "ligapro-ecuador-2026-12-06-deportivo-cuen-delfin-9gva35",
+      "homeName": "Deportivo Cuenca",
+      "awayName": "Delfín",
+      "market": "1x2",
+      "outcome": "HOME",
+      "line": null,
+      "book": "bet365",
+      "decimal": 1.91,
+      "openingDecimal": 1.91,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-02T20:52:39Z"
+    },
+    {
+      "gameId": "ligapro-ecuador-2026-12-06-deportivo-cuen-delfin-9gva35",
+      "homeName": "Deportivo Cuenca",
+      "awayName": "Delfín",
+      "market": "1x2",
+      "outcome": "DRAW",
+      "line": null,
+      "book": "bet365",
+      "decimal": 3.1,
+      "openingDecimal": 3.1,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-02T20:52:39Z"
+    },
+    {
+      "gameId": "ligapro-ecuador-2026-12-06-deportivo-cuen-delfin-9gva35",
+      "homeName": "Deportivo Cuenca",
+      "awayName": "Delfín",
+      "market": "1x2",
+      "outcome": "AWAY",
+      "line": null,
+      "book": "bet365",
+      "decimal": 3.8,
+      "openingDecimal": 3.8,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-02T20:52:39Z"
+    },
+    {
+      "gameId": "ligapro-ecuador-2026-12-06-deportivo-cuen-delfin-9gva35",
+      "homeName": "Deportivo Cuenca",
+      "awayName": "Delfín",
+      "market": "double_chance",
+      "outcome": "1X",
+      "line": null,
+      "book": "bet365",
+      "decimal": 1.222,
+      "openingDecimal": 1.222,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-02T20:52:39Z"
+    },
+    {
+      "gameId": "ligapro-ecuador-2026-12-06-deportivo-cuen-delfin-9gva35",
+      "homeName": "Deportivo Cuenca",
+      "awayName": "Delfín",
+      "market": "double_chance",
+      "outcome": "X2",
+      "line": null,
+      "book": "bet365",
+      "decimal": 1.727,
+      "openingDecimal": 1.727,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-02T20:52:39Z"
+    },
+    {
+      "gameId": "ligapro-ecuador-2026-12-06-deportivo-cuen-delfin-9gva35",
+      "homeName": "Deportivo Cuenca",
+      "awayName": "Delfín",
+      "market": "double_chance",
+      "outcome": "12",
+      "line": null,
+      "book": "bet365",
+      "decimal": 1.333,
+      "openingDecimal": 1.333,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-02T20:52:39Z"
+    },
+    {
+      "gameId": "ligapro-ecuador-2026-12-06-deportivo-cuen-delfin-9gva35",
+      "homeName": "Deportivo Cuenca",
+      "awayName": "Delfín",
+      "market": "over_under_15",
+      "outcome": "over",
+      "line": 1.5,
+      "book": "bet365",
+      "decimal": 1.333,
+      "openingDecimal": 1.333,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-02T20:52:39Z"
+    },
+    {
+      "gameId": "ligapro-ecuador-2026-12-06-deportivo-cuen-delfin-9gva35",
+      "homeName": "Deportivo Cuenca",
+      "awayName": "Delfín",
+      "market": "over_under_15",
+      "outcome": "under",
+      "line": 1.5,
+      "book": "bet365",
+      "decimal": 3.25,
+      "openingDecimal": 3.25,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-02T20:52:39Z"
+    },
+    {
+      "gameId": "ligapro-ecuador-2026-12-06-deportivo-cuen-delfin-9gva35",
+      "homeName": "Deportivo Cuenca",
+      "awayName": "Delfín",
+      "market": "over_under_25",
+      "outcome": "over",
+      "line": 2.5,
+      "book": "bet365",
+      "decimal": 2.1,
+      "openingDecimal": 2.1,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-02T20:52:39Z"
+    },
+    {
+      "gameId": "ligapro-ecuador-2026-12-06-deportivo-cuen-delfin-9gva35",
+      "homeName": "Deportivo Cuenca",
+      "awayName": "Delfín",
+      "market": "over_under_25",
+      "outcome": "under",
+      "line": 2.5,
+      "book": "bet365",
+      "decimal": 1.7,
+      "openingDecimal": 1.7,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-02T20:52:39Z"
+    },
+    {
+      "gameId": "ligapro-ecuador-2026-12-06-deportivo-cuen-delfin-9gva35",
+      "homeName": "Deportivo Cuenca",
+      "awayName": "Delfín",
+      "market": "over_under_35",
+      "outcome": "over",
+      "line": 3.5,
+      "book": "bet365",
+      "decimal": 3.75,
+      "openingDecimal": 3.75,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-02T20:52:39Z"
+    },
+    {
+      "gameId": "ligapro-ecuador-2026-12-06-deportivo-cuen-delfin-9gva35",
+      "homeName": "Deportivo Cuenca",
+      "awayName": "Delfín",
+      "market": "over_under_35",
+      "outcome": "under",
+      "line": 3.5,
+      "book": "bet365",
+      "decimal": 1.25,
+      "openingDecimal": 1.25,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-02T20:52:39Z"
+    },
+    {
+      "gameId": "ligapro-ecuador-2026-12-06-deportivo-cuen-delfin-9gva35",
+      "homeName": "Deportivo Cuenca",
+      "awayName": "Delfín",
+      "market": "btts",
+      "outcome": "yes",
+      "line": null,
+      "book": "bet365",
+      "decimal": 1.833,
+      "openingDecimal": 1.833,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-02T20:52:39Z"
+    },
+    {
+      "gameId": "ligapro-ecuador-2026-12-06-deportivo-cuen-delfin-9gva35",
+      "homeName": "Deportivo Cuenca",
+      "awayName": "Delfín",
+      "market": "draw_no_bet",
+      "outcome": "HOME",
+      "line": null,
+      "book": "bet365",
+      "decimal": 1.4,
+      "openingDecimal": 1.4,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-02T20:52:39Z"
+    },
+    {
+      "gameId": "ligapro-ecuador-2026-12-06-deportivo-cuen-delfin-9gva35",
+      "homeName": "Deportivo Cuenca",
+      "awayName": "Delfín",
+      "market": "draw_no_bet",
+      "outcome": "AWAY",
+      "line": null,
+      "book": "bet365",
+      "decimal": 2.75,
+      "openingDecimal": 2.75,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-02T20:52:39Z"
+    },
+    {
+      "gameId": "ligapro-ecuador-2026-12-06-deportivo-cuen-delfin-9gva35",
+      "homeName": "Deportivo Cuenca",
+      "awayName": "Delfín",
+      "market": "btts",
+      "outcome": "no",
+      "line": null,
+      "book": "bet365",
+      "decimal": 1.833,
+      "openingDecimal": 1.833,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-02T20:52:39Z"
+    },
+    {
+      "gameId": "ligapro-ecuador-2026-12-06-deportivo-cuen-delfin-9gva35",
+      "homeName": "Deportivo Cuenca",
+      "awayName": "Delfín",
+      "market": "over_under_05",
+      "outcome": "over",
+      "line": 0.5,
+      "book": "bet365",
+      "decimal": 1.071,
+      "openingDecimal": 1.071,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-02T20:52:39Z"
+    },
+    {
+      "gameId": "ligapro-ecuador-2026-12-06-deportivo-cuen-delfin-9gva35",
+      "homeName": "Deportivo Cuenca",
+      "awayName": "Delfín",
+      "market": "over_under_05",
+      "outcome": "under",
+      "line": 0.5,
+      "book": "bet365",
+      "decimal": 8.5,
+      "openingDecimal": 8.5,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-02T20:52:39Z"
+    },
+    {
+      "gameId": "ligapro-ecuador-2026-12-06-deportivo-cuen-delfin-9gva35",
+      "homeName": "Deportivo Cuenca",
+      "awayName": "Delfín",
+      "market": "total_corners",
+      "outcome": "over",
+      "line": 9.5,
+      "book": "bet365",
+      "decimal": 1.909,
+      "openingDecimal": 1.909,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-02T20:52:39Z"
+    },
+    {
+      "gameId": "ligapro-ecuador-2026-12-06-deportivo-cuen-delfin-9gva35",
+      "homeName": "Deportivo Cuenca",
+      "awayName": "Delfín",
+      "market": "total_corners",
+      "outcome": "under",
+      "line": 9.5,
+      "book": "bet365",
+      "decimal": 1.8,
+      "openingDecimal": 1.8,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-02T20:52:39Z"
+    },
+    {
       "gameId": "ligapro-ecuador-2026-12-06-barcelona-guay-macara-fahfqb",
       "homeName": "Barcelona SC Guayaquil",
       "awayName": "Macará",
@@ -796,7 +1396,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-02T08:20:06Z"
+      "capturedAtUtc": "2026-12-03T13:05:06Z"
     },
     {
       "gameId": "ligapro-ecuador-2026-12-06-barcelona-guay-macara-fahfqb",
@@ -811,7 +1411,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-02T08:20:06Z"
+      "capturedAtUtc": "2026-12-03T13:05:06Z"
     },
     {
       "gameId": "ligapro-ecuador-2026-12-06-barcelona-guay-macara-fahfqb",
@@ -826,7 +1426,22 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-02T08:20:06Z"
+      "capturedAtUtc": "2026-12-03T13:05:06Z"
+    },
+    {
+      "gameId": "ligapro-ecuador-2026-12-06-barcelona-guay-macara-fahfqb",
+      "homeName": "Barcelona SC Guayaquil",
+      "awayName": "Macará",
+      "market": "1x2",
+      "outcome": "HOME",
+      "line": null,
+      "book": "bwin",
+      "decimal": 1.95,
+      "openingDecimal": 1.95,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-03T13:05:06Z"
     },
     {
       "gameId": "ligapro-ecuador-2026-12-06-barcelona-guay-macara-fahfqb",
@@ -841,7 +1456,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-02T08:20:06Z"
+      "capturedAtUtc": "2026-12-03T13:05:06Z"
     },
     {
       "gameId": "ligapro-ecuador-2026-12-06-barcelona-guay-macara-fahfqb",
@@ -856,7 +1471,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-02T08:20:06Z"
+      "capturedAtUtc": "2026-12-03T13:05:06Z"
     },
     {
       "gameId": "ligapro-ecuador-2026-12-06-barcelona-guay-macara-fahfqb",
@@ -871,7 +1486,82 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-02T08:20:06Z"
+      "capturedAtUtc": "2026-12-03T13:05:06Z"
+    },
+    {
+      "gameId": "ligapro-ecuador-2026-12-06-barcelona-guay-macara-fahfqb",
+      "homeName": "Barcelona SC Guayaquil",
+      "awayName": "Macará",
+      "market": "1x2",
+      "outcome": "HOME",
+      "line": null,
+      "book": "coral",
+      "decimal": 1.95,
+      "openingDecimal": 1.95,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-03T13:05:06Z"
+    },
+    {
+      "gameId": "ligapro-ecuador-2026-12-06-barcelona-guay-macara-fahfqb",
+      "homeName": "Barcelona SC Guayaquil",
+      "awayName": "Macará",
+      "market": "1x2",
+      "outcome": "HOME",
+      "line": null,
+      "book": "ladbrokes",
+      "decimal": 1.95,
+      "openingDecimal": 1.95,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-03T13:05:06Z"
+    },
+    {
+      "gameId": "ligapro-ecuador-2026-12-06-barcelona-guay-macara-fahfqb",
+      "homeName": "Barcelona SC Guayaquil",
+      "awayName": "Macará",
+      "market": "1x2",
+      "outcome": "HOME",
+      "line": null,
+      "book": "mansionbet",
+      "decimal": 1.91,
+      "openingDecimal": 1.91,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-03T13:05:06Z"
+    },
+    {
+      "gameId": "ligapro-ecuador-2026-12-06-barcelona-guay-macara-fahfqb",
+      "homeName": "Barcelona SC Guayaquil",
+      "awayName": "Macará",
+      "market": "1x2",
+      "outcome": "HOME",
+      "line": null,
+      "book": "sbo",
+      "decimal": 1.91,
+      "openingDecimal": 1.91,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-03T13:05:06Z"
+    },
+    {
+      "gameId": "ligapro-ecuador-2026-12-06-barcelona-guay-macara-fahfqb",
+      "homeName": "Barcelona SC Guayaquil",
+      "awayName": "Macará",
+      "market": "1x2",
+      "outcome": "HOME",
+      "line": null,
+      "book": "macauslot",
+      "decimal": 1.92,
+      "openingDecimal": 1.93,
+      "deltaPct": -0.52,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-03T13:05:06Z"
     },
     {
       "gameId": "ligapro-ecuador-2026-12-06-barcelona-guay-macara-fahfqb",
@@ -886,7 +1576,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-02T08:20:06Z"
+      "capturedAtUtc": "2026-12-03T13:05:06Z"
     },
     {
       "gameId": "ligapro-ecuador-2026-12-06-barcelona-guay-macara-fahfqb",
@@ -901,7 +1591,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-02T08:20:06Z"
+      "capturedAtUtc": "2026-12-03T13:05:06Z"
     },
     {
       "gameId": "ligapro-ecuador-2026-12-06-barcelona-guay-macara-fahfqb",
@@ -916,7 +1606,22 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-02T08:20:06Z"
+      "capturedAtUtc": "2026-12-03T13:05:06Z"
+    },
+    {
+      "gameId": "ligapro-ecuador-2026-12-06-barcelona-guay-macara-fahfqb",
+      "homeName": "Barcelona SC Guayaquil",
+      "awayName": "Macará",
+      "market": "1x2",
+      "outcome": "DRAW",
+      "line": null,
+      "book": "bwin",
+      "decimal": 3.25,
+      "openingDecimal": 3.25,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-03T13:05:06Z"
     },
     {
       "gameId": "ligapro-ecuador-2026-12-06-barcelona-guay-macara-fahfqb",
@@ -931,7 +1636,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-02T08:20:06Z"
+      "capturedAtUtc": "2026-12-03T13:05:06Z"
     },
     {
       "gameId": "ligapro-ecuador-2026-12-06-barcelona-guay-macara-fahfqb",
@@ -941,12 +1646,12 @@
       "outcome": "DRAW",
       "line": null,
       "book": "bet365",
-      "decimal": 3.4,
+      "decimal": 3.25,
       "openingDecimal": 3.4,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-02T08:20:06Z"
+      "deltaPct": -4.41,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-03T13:05:06Z"
     },
     {
       "gameId": "ligapro-ecuador-2026-12-06-barcelona-guay-macara-fahfqb",
@@ -961,7 +1666,82 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-02T08:20:06Z"
+      "capturedAtUtc": "2026-12-03T13:05:06Z"
+    },
+    {
+      "gameId": "ligapro-ecuador-2026-12-06-barcelona-guay-macara-fahfqb",
+      "homeName": "Barcelona SC Guayaquil",
+      "awayName": "Macará",
+      "market": "1x2",
+      "outcome": "DRAW",
+      "line": null,
+      "book": "coral",
+      "decimal": 3.25,
+      "openingDecimal": 3.25,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-03T13:05:06Z"
+    },
+    {
+      "gameId": "ligapro-ecuador-2026-12-06-barcelona-guay-macara-fahfqb",
+      "homeName": "Barcelona SC Guayaquil",
+      "awayName": "Macará",
+      "market": "1x2",
+      "outcome": "DRAW",
+      "line": null,
+      "book": "ladbrokes",
+      "decimal": 3.25,
+      "openingDecimal": 3.25,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-03T13:05:06Z"
+    },
+    {
+      "gameId": "ligapro-ecuador-2026-12-06-barcelona-guay-macara-fahfqb",
+      "homeName": "Barcelona SC Guayaquil",
+      "awayName": "Macará",
+      "market": "1x2",
+      "outcome": "DRAW",
+      "line": null,
+      "book": "mansionbet",
+      "decimal": 3.3,
+      "openingDecimal": 3.3,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-03T13:05:06Z"
+    },
+    {
+      "gameId": "ligapro-ecuador-2026-12-06-barcelona-guay-macara-fahfqb",
+      "homeName": "Barcelona SC Guayaquil",
+      "awayName": "Macará",
+      "market": "1x2",
+      "outcome": "DRAW",
+      "line": null,
+      "book": "sbo",
+      "decimal": 2.98,
+      "openingDecimal": 2.98,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-03T13:05:06Z"
+    },
+    {
+      "gameId": "ligapro-ecuador-2026-12-06-barcelona-guay-macara-fahfqb",
+      "homeName": "Barcelona SC Guayaquil",
+      "awayName": "Macará",
+      "market": "1x2",
+      "outcome": "DRAW",
+      "line": null,
+      "book": "macauslot",
+      "decimal": 3.1,
+      "openingDecimal": 3.08,
+      "deltaPct": 0.65,
+      "movement": "drifting",
+      "movementSignal": "DRIFTING",
+      "capturedAtUtc": "2026-12-03T13:05:06Z"
     },
     {
       "gameId": "ligapro-ecuador-2026-12-06-barcelona-guay-macara-fahfqb",
@@ -976,7 +1756,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-02T08:20:06Z"
+      "capturedAtUtc": "2026-12-03T13:05:06Z"
     },
     {
       "gameId": "ligapro-ecuador-2026-12-06-barcelona-guay-macara-fahfqb",
@@ -991,7 +1771,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-02T08:20:06Z"
+      "capturedAtUtc": "2026-12-03T13:05:06Z"
     },
     {
       "gameId": "ligapro-ecuador-2026-12-06-barcelona-guay-macara-fahfqb",
@@ -1006,7 +1786,22 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-02T08:20:06Z"
+      "capturedAtUtc": "2026-12-03T13:05:06Z"
+    },
+    {
+      "gameId": "ligapro-ecuador-2026-12-06-barcelona-guay-macara-fahfqb",
+      "homeName": "Barcelona SC Guayaquil",
+      "awayName": "Macará",
+      "market": "1x2",
+      "outcome": "AWAY",
+      "line": null,
+      "book": "bwin",
+      "decimal": 3.3,
+      "openingDecimal": 3.3,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-03T13:05:06Z"
     },
     {
       "gameId": "ligapro-ecuador-2026-12-06-barcelona-guay-macara-fahfqb",
@@ -1021,7 +1816,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-02T08:20:06Z"
+      "capturedAtUtc": "2026-12-03T13:05:06Z"
     },
     {
       "gameId": "ligapro-ecuador-2026-12-06-barcelona-guay-macara-fahfqb",
@@ -1031,12 +1826,12 @@
       "outcome": "AWAY",
       "line": null,
       "book": "bet365",
-      "decimal": 3.6,
+      "decimal": 3.7,
       "openingDecimal": 3.6,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-02T08:20:06Z"
+      "deltaPct": 2.78,
+      "movement": "drifting",
+      "movementSignal": "DRIFTING",
+      "capturedAtUtc": "2026-12-03T13:05:06Z"
     },
     {
       "gameId": "ligapro-ecuador-2026-12-06-barcelona-guay-macara-fahfqb",
@@ -1051,7 +1846,82 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-02T08:20:06Z"
+      "capturedAtUtc": "2026-12-03T13:05:06Z"
+    },
+    {
+      "gameId": "ligapro-ecuador-2026-12-06-barcelona-guay-macara-fahfqb",
+      "homeName": "Barcelona SC Guayaquil",
+      "awayName": "Macará",
+      "market": "1x2",
+      "outcome": "AWAY",
+      "line": null,
+      "book": "coral",
+      "decimal": 3.3,
+      "openingDecimal": 3.3,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-03T13:05:06Z"
+    },
+    {
+      "gameId": "ligapro-ecuador-2026-12-06-barcelona-guay-macara-fahfqb",
+      "homeName": "Barcelona SC Guayaquil",
+      "awayName": "Macará",
+      "market": "1x2",
+      "outcome": "AWAY",
+      "line": null,
+      "book": "ladbrokes",
+      "decimal": 3.3,
+      "openingDecimal": 3.3,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-03T13:05:06Z"
+    },
+    {
+      "gameId": "ligapro-ecuador-2026-12-06-barcelona-guay-macara-fahfqb",
+      "homeName": "Barcelona SC Guayaquil",
+      "awayName": "Macará",
+      "market": "1x2",
+      "outcome": "AWAY",
+      "line": null,
+      "book": "mansionbet",
+      "decimal": 3.45,
+      "openingDecimal": 3.45,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-03T13:05:06Z"
+    },
+    {
+      "gameId": "ligapro-ecuador-2026-12-06-barcelona-guay-macara-fahfqb",
+      "homeName": "Barcelona SC Guayaquil",
+      "awayName": "Macará",
+      "market": "1x2",
+      "outcome": "AWAY",
+      "line": null,
+      "book": "sbo",
+      "decimal": 3.2,
+      "openingDecimal": 3.2,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-03T13:05:06Z"
+    },
+    {
+      "gameId": "ligapro-ecuador-2026-12-06-barcelona-guay-macara-fahfqb",
+      "homeName": "Barcelona SC Guayaquil",
+      "awayName": "Macará",
+      "market": "1x2",
+      "outcome": "AWAY",
+      "line": null,
+      "book": "macauslot",
+      "decimal": 2.98,
+      "openingDecimal": 2.95,
+      "deltaPct": 1.02,
+      "movement": "drifting",
+      "movementSignal": "DRIFTING",
+      "capturedAtUtc": "2026-12-03T13:05:06Z"
     },
     {
       "gameId": "ligapro-ecuador-2026-12-06-barcelona-guay-macara-fahfqb",
@@ -1066,7 +1936,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-02T08:20:06Z"
+      "capturedAtUtc": "2026-12-03T13:05:06Z"
     },
     {
       "gameId": "ligapro-ecuador-2026-12-06-barcelona-guay-macara-fahfqb",
@@ -1081,7 +1951,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-02T08:20:06Z"
+      "capturedAtUtc": "2026-12-03T13:05:06Z"
     },
     {
       "gameId": "ligapro-ecuador-2026-12-06-barcelona-guay-macara-fahfqb",
@@ -1096,7 +1966,22 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-02T08:20:06Z"
+      "capturedAtUtc": "2026-12-03T13:05:06Z"
+    },
+    {
+      "gameId": "ligapro-ecuador-2026-12-06-barcelona-guay-macara-fahfqb",
+      "homeName": "Barcelona SC Guayaquil",
+      "awayName": "Macará",
+      "market": "double_chance",
+      "outcome": "1X",
+      "line": null,
+      "book": "sbo",
+      "decimal": 1.21,
+      "openingDecimal": 1.21,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-03T13:05:06Z"
     },
     {
       "gameId": "ligapro-ecuador-2026-12-06-barcelona-guay-macara-fahfqb",
@@ -1111,7 +1996,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-02T08:20:06Z"
+      "capturedAtUtc": "2026-12-03T13:05:06Z"
     },
     {
       "gameId": "ligapro-ecuador-2026-12-06-barcelona-guay-macara-fahfqb",
@@ -1126,7 +2011,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-02T08:20:06Z"
+      "capturedAtUtc": "2026-12-03T13:05:06Z"
     },
     {
       "gameId": "ligapro-ecuador-2026-12-06-barcelona-guay-macara-fahfqb",
@@ -1141,7 +2026,22 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-02T08:20:06Z"
+      "capturedAtUtc": "2026-12-03T13:05:06Z"
+    },
+    {
+      "gameId": "ligapro-ecuador-2026-12-06-barcelona-guay-macara-fahfqb",
+      "homeName": "Barcelona SC Guayaquil",
+      "awayName": "Macará",
+      "market": "double_chance",
+      "outcome": "X2",
+      "line": null,
+      "book": "sbo",
+      "decimal": 1.63,
+      "openingDecimal": 1.63,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-03T13:05:06Z"
     },
     {
       "gameId": "ligapro-ecuador-2026-12-06-barcelona-guay-macara-fahfqb",
@@ -1156,7 +2056,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-02T08:20:06Z"
+      "capturedAtUtc": "2026-12-03T13:05:06Z"
     },
     {
       "gameId": "ligapro-ecuador-2026-12-06-barcelona-guay-macara-fahfqb",
@@ -1171,7 +2071,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-02T08:20:06Z"
+      "capturedAtUtc": "2026-12-03T13:05:06Z"
     },
     {
       "gameId": "ligapro-ecuador-2026-12-06-barcelona-guay-macara-fahfqb",
@@ -1186,7 +2086,22 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-02T08:20:06Z"
+      "capturedAtUtc": "2026-12-03T13:05:06Z"
+    },
+    {
+      "gameId": "ligapro-ecuador-2026-12-06-barcelona-guay-macara-fahfqb",
+      "homeName": "Barcelona SC Guayaquil",
+      "awayName": "Macará",
+      "market": "double_chance",
+      "outcome": "12",
+      "line": null,
+      "book": "sbo",
+      "decimal": 1.25,
+      "openingDecimal": 1.25,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-03T13:05:06Z"
     },
     {
       "gameId": "ligapro-ecuador-2026-12-06-barcelona-guay-macara-fahfqb",
@@ -1201,7 +2116,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-02T08:20:06Z"
+      "capturedAtUtc": "2026-12-03T13:05:06Z"
     },
     {
       "gameId": "ligapro-ecuador-2026-12-06-barcelona-guay-macara-fahfqb",
@@ -1216,7 +2131,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-02T08:20:06Z"
+      "capturedAtUtc": "2026-12-03T13:05:06Z"
     },
     {
       "gameId": "ligapro-ecuador-2026-12-06-barcelona-guay-macara-fahfqb",
@@ -1231,7 +2146,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-02T08:20:06Z"
+      "capturedAtUtc": "2026-12-03T13:05:06Z"
     },
     {
       "gameId": "ligapro-ecuador-2026-12-06-barcelona-guay-macara-fahfqb",
@@ -1246,7 +2161,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-02T08:20:06Z"
+      "capturedAtUtc": "2026-12-03T13:05:06Z"
     },
     {
       "gameId": "ligapro-ecuador-2026-12-06-barcelona-guay-macara-fahfqb",
@@ -1261,7 +2176,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-02T08:20:06Z"
+      "capturedAtUtc": "2026-12-03T13:05:06Z"
     },
     {
       "gameId": "ligapro-ecuador-2026-12-06-barcelona-guay-macara-fahfqb",
@@ -1276,7 +2191,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-02T08:20:06Z"
+      "capturedAtUtc": "2026-12-03T13:05:06Z"
     },
     {
       "gameId": "ligapro-ecuador-2026-12-06-barcelona-guay-macara-fahfqb",
@@ -1286,12 +2201,12 @@
       "outcome": "over",
       "line": 2.5,
       "book": "bet365",
-      "decimal": 1.85,
+      "decimal": 2.1,
       "openingDecimal": 1.85,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-02T08:20:06Z"
+      "deltaPct": 13.51,
+      "movement": "drifting",
+      "movementSignal": "DRIFTING",
+      "capturedAtUtc": "2026-12-03T13:05:06Z"
     },
     {
       "gameId": "ligapro-ecuador-2026-12-06-barcelona-guay-macara-fahfqb",
@@ -1306,7 +2221,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-02T08:20:06Z"
+      "capturedAtUtc": "2026-12-03T13:05:06Z"
     },
     {
       "gameId": "ligapro-ecuador-2026-12-06-barcelona-guay-macara-fahfqb",
@@ -1321,7 +2236,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-02T08:20:06Z"
+      "capturedAtUtc": "2026-12-03T13:05:06Z"
     },
     {
       "gameId": "ligapro-ecuador-2026-12-06-barcelona-guay-macara-fahfqb",
@@ -1331,12 +2246,12 @@
       "outcome": "under",
       "line": 2.5,
       "book": "bet365",
-      "decimal": 1.95,
+      "decimal": 1.7,
       "openingDecimal": 1.95,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-02T08:20:06Z"
+      "deltaPct": -12.82,
+      "movement": "shortening",
+      "movementSignal": "STEAM",
+      "capturedAtUtc": "2026-12-03T13:05:06Z"
     },
     {
       "gameId": "ligapro-ecuador-2026-12-06-barcelona-guay-macara-fahfqb",
@@ -1351,7 +2266,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-02T08:20:06Z"
+      "capturedAtUtc": "2026-12-03T13:05:06Z"
     },
     {
       "gameId": "ligapro-ecuador-2026-12-06-barcelona-guay-macara-fahfqb",
@@ -1366,7 +2281,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-02T08:20:06Z"
+      "capturedAtUtc": "2026-12-03T13:05:06Z"
     },
     {
       "gameId": "ligapro-ecuador-2026-12-06-barcelona-guay-macara-fahfqb",
@@ -1381,7 +2296,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-02T08:20:06Z"
+      "capturedAtUtc": "2026-12-03T13:05:06Z"
     },
     {
       "gameId": "ligapro-ecuador-2026-12-06-barcelona-guay-macara-fahfqb",
@@ -1396,7 +2311,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-02T08:20:06Z"
+      "capturedAtUtc": "2026-12-03T13:05:06Z"
     },
     {
       "gameId": "ligapro-ecuador-2026-12-06-barcelona-guay-macara-fahfqb",
@@ -1411,7 +2326,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-02T08:20:06Z"
+      "capturedAtUtc": "2026-12-03T13:05:06Z"
     },
     {
       "gameId": "ligapro-ecuador-2026-12-06-barcelona-guay-macara-fahfqb",
@@ -1426,7 +2341,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-02T08:20:06Z"
+      "capturedAtUtc": "2026-12-03T13:05:06Z"
     },
     {
       "gameId": "ligapro-ecuador-2026-12-06-barcelona-guay-macara-fahfqb",
@@ -1436,12 +2351,12 @@
       "outcome": "yes",
       "line": null,
       "book": "bet365",
-      "decimal": 1.72,
+      "decimal": 1.83,
       "openingDecimal": 1.72,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-02T08:20:06Z"
+      "deltaPct": 6.4,
+      "movement": "drifting",
+      "movementSignal": "DRIFTING",
+      "capturedAtUtc": "2026-12-03T13:05:06Z"
     },
     {
       "gameId": "ligapro-ecuador-2026-12-06-barcelona-guay-macara-fahfqb",
@@ -1456,7 +2371,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-02T08:20:06Z"
+      "capturedAtUtc": "2026-12-03T13:05:06Z"
     },
     {
       "gameId": "ligapro-ecuador-2026-12-06-barcelona-guay-macara-fahfqb",
@@ -1471,7 +2386,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-02T08:20:06Z"
+      "capturedAtUtc": "2026-12-03T13:05:06Z"
     },
     {
       "gameId": "ligapro-ecuador-2026-12-06-barcelona-guay-macara-fahfqb",
@@ -1481,12 +2396,12 @@
       "outcome": "no",
       "line": null,
       "book": "bet365",
-      "decimal": 2,
+      "decimal": 1.83,
       "openingDecimal": 2,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-02T08:20:06Z"
+      "deltaPct": -8.5,
+      "movement": "shortening",
+      "movementSignal": "STEAM",
+      "capturedAtUtc": "2026-12-03T13:05:06Z"
     },
     {
       "gameId": "ligapro-ecuador-2026-12-06-barcelona-guay-macara-fahfqb",
@@ -1501,7 +2416,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-02T08:20:06Z"
+      "capturedAtUtc": "2026-12-03T13:05:06Z"
     },
     {
       "gameId": "ligapro-ecuador-2026-12-06-barcelona-guay-macara-fahfqb",
@@ -1516,7 +2431,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-02T08:20:06Z"
+      "capturedAtUtc": "2026-12-03T13:05:06Z"
     },
     {
       "gameId": "ligapro-ecuador-2026-12-06-barcelona-guay-macara-fahfqb",
@@ -1531,7 +2446,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-02T08:20:06Z"
+      "capturedAtUtc": "2026-12-03T13:05:06Z"
     },
     {
       "gameId": "ligapro-ecuador-2026-12-06-barcelona-guay-macara-fahfqb",
@@ -1546,7 +2461,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-02T08:20:06Z"
+      "capturedAtUtc": "2026-12-03T13:05:06Z"
     },
     {
       "gameId": "ligapro-ecuador-2026-12-06-barcelona-guay-macara-fahfqb",
@@ -1561,7 +2476,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-02T08:20:06Z"
+      "capturedAtUtc": "2026-12-03T13:05:06Z"
     },
     {
       "gameId": "ligapro-ecuador-2026-12-06-barcelona-guay-macara-fahfqb",
@@ -1576,7 +2491,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-02T08:20:06Z"
+      "capturedAtUtc": "2026-12-03T13:05:06Z"
     },
     {
       "gameId": "ligapro-ecuador-2026-12-06-barcelona-guay-macara-fahfqb",
@@ -1591,7 +2506,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-02T08:20:06Z"
+      "capturedAtUtc": "2026-12-03T13:05:06Z"
     },
     {
       "gameId": "ligapro-ecuador-2026-12-06-barcelona-guay-macara-fahfqb",
@@ -1606,7 +2521,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-02T08:20:06Z"
+      "capturedAtUtc": "2026-12-03T13:05:06Z"
     },
     {
       "gameId": "ligapro-ecuador-2026-12-06-barcelona-guay-macara-fahfqb",
@@ -1621,7 +2536,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-02T08:20:06Z"
+      "capturedAtUtc": "2026-12-03T13:05:06Z"
     },
     {
       "gameId": "ligapro-ecuador-2026-12-06-barcelona-guay-macara-fahfqb",
@@ -1636,7 +2551,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-02T08:20:06Z"
+      "capturedAtUtc": "2026-12-03T13:05:06Z"
     },
     {
       "gameId": "ligapro-ecuador-2026-12-06-barcelona-guay-macara-fahfqb",
@@ -1651,7 +2566,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-02T08:20:06Z"
+      "capturedAtUtc": "2026-12-03T13:05:06Z"
     }
   ]
 }

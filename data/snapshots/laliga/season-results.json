@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "laliga",
   "season": "laliga-2026-27",
-  "updatedAt": "2026-12-02T08:36:31.002Z",
+  "updatedAt": "2026-12-03T13:14:42.451Z",
   "matches": [
     {
       "id": "la-liga:2026-27:alaves:getafe",
@@ -225,6 +225,17 @@
       "neutralSite": false
     },
     {
+      "id": "la-liga:2026-27:levante:real-betis",
+      "date": "2026-08-29",
+      "startTime": "2026-08-29T12:00:00Z",
+      "round": "Jornada 3",
+      "homeTeam": "laliga.levante",
+      "awayTeam": "laliga.real-betis",
+      "homeScore": 5,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
       "id": "la-liga:2026-27:real-sociedad:espanyol-barcelona",
       "date": "2026-08-29",
       "startTime": "2026-08-29T12:00:00Z",
@@ -236,32 +247,10 @@
       "neutralSite": false
     },
     {
-      "id": "laliga-espn-401882902",
+      "id": "la-liga:2026-27:sevilla:atletico-madrid",
       "date": "2026-08-29",
-      "startTime": "2026-08-29T15:00Z",
-      "round": null,
-      "homeTeam": "laliga.levante",
-      "awayTeam": "laliga.real-betis",
-      "homeScore": 5,
-      "awayScore": 2,
-      "neutralSite": false
-    },
-    {
-      "id": "laliga-espn-401882898",
-      "date": "2026-08-29",
-      "startTime": "2026-08-29T17:00Z",
-      "round": null,
-      "homeTeam": "laliga.real-sociedad",
-      "awayTeam": "laliga.espanyol",
-      "homeScore": 2,
-      "awayScore": 1,
-      "neutralSite": false
-    },
-    {
-      "id": "laliga-espn-401882897",
-      "date": "2026-08-29",
-      "startTime": "2026-08-29T19:30Z",
-      "round": null,
+      "startTime": "2026-08-29T12:00:00Z",
+      "round": "Jornada 3",
       "homeTeam": "laliga.sevilla",
       "awayTeam": "laliga.atletico-madrid",
       "homeScore": 1,
@@ -1630,6 +1619,28 @@
       "awayTeam": "laliga.getafe",
       "homeScore": 0,
       "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "laliga-espn-401882698",
+      "date": "2026-12-02",
+      "startTime": "2026-12-02T18:00Z",
+      "round": null,
+      "homeTeam": "laliga.real-sociedad",
+      "awayTeam": "laliga.real-madrid",
+      "homeScore": 0,
+      "awayScore": 4,
+      "neutralSite": false
+    },
+    {
+      "id": "laliga-espn-401882700",
+      "date": "2026-12-02",
+      "startTime": "2026-12-02T20:30Z",
+      "round": null,
+      "homeTeam": "laliga.barcelona",
+      "awayTeam": "laliga.atletico-madrid",
+      "homeScore": 2,
+      "awayScore": 1,
       "neutralSite": false
     }
   ]

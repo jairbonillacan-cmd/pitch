@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "league": "mlb",
-  "observedAt": "2026-12-02T08:29:05.285Z",
+  "observedAt": "2026-12-03T13:07:09.634Z",
   "source": "espn-public-mlb",
   "coverageStatus": "ok",
   "entries": [
@@ -1294,6 +1294,16 @@
       "injuryType": "Shoulder",
       "returnDate": "2027-02-01",
       "reportedAt": "2026-10-02T18:55:00.000Z"
+    },
+    {
+      "teamId": "mlb.st-louis-cardinals",
+      "player": "Pete Fairbanks",
+      "position": "RP",
+      "status": "Baja",
+      "detail": "Hombro",
+      "injuryType": "Shoulder",
+      "returnDate": "2027-06-01",
+      "reportedAt": "2026-12-01T22:58:00.000Z"
     },
     {
       "teamId": "mlb.st-louis-cardinals",

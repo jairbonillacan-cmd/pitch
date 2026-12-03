@@ -5,7 +5,7 @@
   "season": "leagues-cup-2026",
   "seasonLabel": "2026",
   "periodLabel": "Fase de grupos y KO",
-  "updatedAt": "2026-12-02T08:29:59.019Z",
+  "updatedAt": "2026-12-03T13:08:04.071Z",
   "source": "pitchlab-concacaf-v1",
   "provenance": "derived",
   "isDemo": false,
@@ -18,8 +18,8 @@
       "forPerGame": 1,
       "againstPerGame": 0,
       "gamesPlayed": 1,
-      "adjustedFor": 0.6467426961959394,
-      "adjustedAgainst": 0.5880620887748016
+      "adjustedFor": 0.6468416216982537,
+      "adjustedAgainst": 0.5882475001165525
     },
     "leagues-cup.america": {
       "teamId": "leagues-cup.america",
@@ -29,8 +29,8 @@
       "forPerGame": 0,
       "againstPerGame": 1,
       "gamesPlayed": 1,
-      "adjustedFor": 0.5880620887748016,
-      "adjustedAgainst": 0.6467426961959394
+      "adjustedFor": 0.5882475001165525,
+      "adjustedAgainst": 0.6468416216982537
     },
     "leagues-cup.toluca": {
       "teamId": "leagues-cup.toluca",
@@ -40,8 +40,8 @@
       "forPerGame": 2,
       "againstPerGame": 0,
       "gamesPlayed": 1,
-      "adjustedFor": 0.7156135891246714,
-      "adjustedAgainst": 0.5879859687959376
+      "adjustedFor": 0.7156102780167511,
+      "adjustedAgainst": 0.5881714730831772
     },
     "leagues-cup.monterrey": {
       "teamId": "leagues-cup.monterrey",
@@ -51,8 +51,8 @@
       "forPerGame": 0,
       "againstPerGame": 2,
       "gamesPlayed": 1,
-      "adjustedFor": 0.5879859687959376,
-      "adjustedAgainst": 0.7156135891246714
+      "adjustedFor": 0.5881714730831772,
+      "adjustedAgainst": 0.7156102780167511
     }
   },
   "games": [
@@ -83,7 +83,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-12-02T08:29:59.019Z",
+        "observedAt": "2026-12-03T13:08:04.071Z",
         "source": "pitchlab-concacaf"
       }
     },
@@ -114,7 +114,7 @@
       "result": {
         "home": 2,
         "away": 0,
-        "observedAt": "2026-12-02T08:29:59.019Z",
+        "observedAt": "2026-12-03T13:08:04.071Z",
         "source": "pitchlab-concacaf"
       }
     }

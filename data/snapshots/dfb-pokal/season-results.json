@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "dfb-pokal",
   "season": "2026/27",
-  "updatedAt": "2026-12-02T08:29:59.019Z",
+  "updatedAt": "2026-12-03T13:08:04.071Z",
   "matches": [
     {
       "id": "dfb-pokal-2026-08-21-waldhof-mannhe-kaiserslautern-6f8hd9",
@@ -574,6 +574,50 @@
       "awayTeam": "dfb-pokal.hertha-bsc",
       "homeScore": 6,
       "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "dfb-pokal-2026-12-02-kaiserslautern-freiburg-krk019",
+      "date": "2026-12-02",
+      "startTime": "2026-12-02T17:00:00.000Z",
+      "round": "Round of 16",
+      "homeTeam": "dfb-pokal.kaiserslautern",
+      "awayTeam": "dfb-pokal.freiburg",
+      "homeScore": 1,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "dfb-pokal-2026-12-02-bayer-leverkus-rb-leipzig-ocf0y5",
+      "date": "2026-12-02",
+      "startTime": "2026-12-02T17:00:00.000Z",
+      "round": "Round of 16",
+      "homeTeam": "dfb-pokal.bayer-leverkusen",
+      "awayTeam": "dfb-pokal.rb-leipzig",
+      "homeScore": 3,
+      "awayScore": 3,
+      "neutralSite": false
+    },
+    {
+      "id": "dfb-pokal-2026-12-02-bochum-augsburg-01xfr4",
+      "date": "2026-12-02",
+      "startTime": "2026-12-02T19:45:00.000Z",
+      "round": "Round of 16",
+      "homeTeam": "dfb-pokal.bochum",
+      "awayTeam": "dfb-pokal.augsburg",
+      "homeScore": 1,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "dfb-pokal-2026-12-02-eintracht-fran-borussia-dortm-f93cdq",
+      "date": "2026-12-02",
+      "startTime": "2026-12-02T19:45:00.000Z",
+      "round": "Round of 16",
+      "homeTeam": "dfb-pokal.eintracht-frankfurt",
+      "awayTeam": "dfb-pokal.borussia-dortmund",
+      "homeScore": 5,
+      "awayScore": 2,
       "neutralSite": false
     }
   ]

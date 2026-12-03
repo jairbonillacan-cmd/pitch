@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "ligue-1",
   "season": "ligue-1-2026-27",
-  "updatedAt": "2026-12-02T08:36:31.002Z",
+  "updatedAt": "2026-12-03T13:14:42.451Z",
   "matches": [
     {
       "id": "ligue-1:2026-27:olympique-marseille:strasbourg",
@@ -93,21 +93,10 @@
       "neutralSite": false
     },
     {
-      "id": "ligue-1-espn-401876477",
+      "id": "ligue-1:2026-27:aj-auxerre:angers-sco",
       "date": "2026-08-29",
-      "startTime": "2026-08-29T15:15Z",
-      "round": null,
-      "homeTeam": "ligue-1.strasbourg-alsace",
-      "awayTeam": "ligue-1.racing-lens",
-      "homeScore": 2,
-      "awayScore": 1,
-      "neutralSite": false
-    },
-    {
-      "id": "ligue-1-espn-401876484",
-      "date": "2026-08-29",
-      "startTime": "2026-08-29T18:45Z",
-      "round": null,
+      "startTime": "2026-08-29T12:00:00Z",
+      "round": "Jornada 2",
       "homeTeam": "ligue-1.aj-auxerre",
       "awayTeam": "ligue-1.angers-sco",
       "homeScore": 1,
@@ -115,10 +104,10 @@
       "neutralSite": false
     },
     {
-      "id": "ligue-1-espn-401876482",
+      "id": "ligue-1:2026-27:lorient:estac-troyes",
       "date": "2026-08-29",
-      "startTime": "2026-08-29T18:45Z",
-      "round": null,
+      "startTime": "2026-08-29T12:00:00Z",
+      "round": "Jornada 2",
       "homeTeam": "ligue-1.lorient",
       "awayTeam": "ligue-1.es-troyes",
       "homeScore": 1,
@@ -126,10 +115,10 @@
       "neutralSite": false
     },
     {
-      "id": "ligue-1-espn-401876481",
+      "id": "ligue-1:2026-27:olympique-lyonnais:le-havre",
       "date": "2026-08-29",
-      "startTime": "2026-08-29T18:45Z",
-      "round": null,
+      "startTime": "2026-08-29T12:00:00Z",
+      "round": "Jornada 2",
       "homeTeam": "ligue-1.olympique-lyonnais",
       "awayTeam": "ligue-1.le-havre",
       "homeScore": 1,
@@ -137,14 +126,25 @@
       "neutralSite": false
     },
     {
-      "id": "ligue-1-espn-401876483",
+      "id": "ligue-1:2026-27:stade-brestois:toulouse",
       "date": "2026-08-29",
-      "startTime": "2026-08-29T18:45Z",
-      "round": null,
+      "startTime": "2026-08-29T12:00:00Z",
+      "round": "Jornada 2",
       "homeTeam": "ligue-1.stade-brestois",
       "awayTeam": "ligue-1.toulouse",
       "homeScore": 2,
       "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "ligue-1:2026-27:strasbourg:lens",
+      "date": "2026-08-29",
+      "startTime": "2026-08-29T12:00:00Z",
+      "round": "Jornada 2",
+      "homeTeam": "ligue-1.strasbourg-alsace",
+      "awayTeam": "ligue-1.racing-lens",
+      "homeScore": 2,
+      "awayScore": 1,
       "neutralSite": false
     },
     {

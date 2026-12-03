@@ -2,29 +2,29 @@
   "schemaVersion": 1,
   "league": "championship",
   "seasonLabel": "2026/27",
-  "observedAt": "2026-12-02T08:29:59.019Z",
+  "observedAt": "2026-12-03T13:08:04.071Z",
   "teams": [
     {
       "teamId": "championship.watford",
       "teamSlug": "watford",
       "teamName": "Watford",
-      "coachName": "Alessio Dionisi",
+      "coachName": "Edward Iordănescu",
       "coach": {
-        "name": "Alessio Dionisi",
-        "shortName": "A. Dionisi",
-        "photoKey": "pl-m:1814",
-        "nationality": "Italy",
-        "preferredFormation": "4-2-3-1",
-        "styleLabel": "Chaos Ball",
+        "name": "Edward Iordănescu",
+        "shortName": "E. Iordănescu",
+        "photoKey": "pl-m:5298",
+        "nationality": "Romania",
+        "preferredFormation": "4-3-3",
+        "styleLabel": "defensive",
         "careerRecord": {
-          "matches": 62,
-          "wins": 18,
-          "draws": 12,
-          "losses": 32,
-          "winPct": 29
+          "matches": 6,
+          "wins": 1,
+          "draws": 2,
+          "losses": 3,
+          "winPct": 16.7
         }
       },
-      "updatedAt": "2026-12-02T08:29:59.019Z",
+      "updatedAt": "2026-12-03T13:08:04.071Z",
       "players": [
         {
           "id": "championship.watford.albert-eames",
@@ -282,6 +282,43 @@
             "saves": 4,
             "shotsFaced": 0,
             "goalsConceded": 1
+          },
+          "candidatePicks": []
+        },
+        {
+          "id": "championship.watford.gabriel-ortelli",
+          "slug": "gabriel-ortelli",
+          "name": "Gabriel Ortelli",
+          "shortName": "G. Ortelli",
+          "jersey": null,
+          "positionGroup": "GK",
+          "positionLabel": "Portero",
+          "age": 20,
+          "birthDate": "2006-06-19",
+          "heightCm": 188,
+          "weightKg": null,
+          "preferredFoot": "R",
+          "nationality": "Cyprus",
+          "nationalityCode": null,
+          "photoKey": "pl-p:45693",
+          "availability": "available",
+          "injuryDetail": null,
+          "expectedReturn": null,
+          "stats": {
+            "appearances": 0,
+            "subIns": 0,
+            "goals": 0,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsSuffered": 0,
+            "yellowCards": 0,
+            "redCards": 0,
+            "offsides": 0,
+            "saves": 0,
+            "shotsFaced": 0,
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -550,8 +587,8 @@
           "name": "Krépin Diatta",
           "shortName": "K. Diatta",
           "jersey": "15",
-          "positionGroup": "MID",
-          "positionLabel": "Mediocampista",
+          "positionGroup": "DEF",
+          "positionLabel": "Defensa",
           "age": 27,
           "birthDate": "1999-02-25",
           "heightCm": 173,
@@ -956,7 +993,7 @@
           "slug": "othmane-maamma",
           "name": "Othmane Maamma",
           "shortName": "O. Maamma",
-          "jersey": "7",
+          "jersey": "42",
           "positionGroup": "MID",
           "positionLabel": "Mediocampista",
           "age": 21,
@@ -1179,23 +1216,23 @@
       "teamId": "championship.blackburn-rovers",
       "teamSlug": "blackburn-rovers",
       "teamName": "Blackburn Rovers",
-      "coachName": "Tony Mowbray",
+      "coachName": "Damien Johnson",
       "coach": {
-        "name": "Tony Mowbray",
-        "shortName": "T. Mowbray",
-        "photoKey": "pl-m:1949",
-        "nationality": "England",
+        "name": "Damien Johnson",
+        "shortName": "D. Johnson",
+        "photoKey": "pl-m:5115",
+        "nationality": "Northern Ireland",
         "preferredFormation": "4-2-3-1",
-        "styleLabel": "Ball Dominant",
+        "styleLabel": "Set-Piece Reliant",
         "careerRecord": {
-          "matches": 58,
-          "wins": 23,
-          "draws": 9,
-          "losses": 26,
-          "winPct": 39.7
+          "matches": 10,
+          "wins": 5,
+          "draws": 4,
+          "losses": 1,
+          "winPct": 50
         }
       },
-      "updatedAt": "2026-12-02T08:29:59.019Z",
+      "updatedAt": "2026-12-03T13:08:04.071Z",
       "players": [
         {
           "id": "championship.blackburn-rovers.adam-forshaw",
@@ -2292,7 +2329,7 @@
           "winPct": 43.8
         }
       },
-      "updatedAt": "2026-12-02T08:29:59.019Z",
+      "updatedAt": "2026-12-03T13:08:04.071Z",
       "players": [
         {
           "id": "championship.burnley.aaron-ramsey",
@@ -2643,6 +2680,43 @@
           "nationality": "Angola",
           "nationalityCode": null,
           "photoKey": "pl-p:231740",
+          "availability": "available",
+          "injuryDetail": null,
+          "expectedReturn": null,
+          "stats": {
+            "appearances": 0,
+            "subIns": 0,
+            "goals": 0,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsSuffered": 0,
+            "yellowCards": 0,
+            "redCards": 0,
+            "offsides": 0,
+            "saves": 0,
+            "shotsFaced": 0,
+            "goalsConceded": 0
+          },
+          "candidatePicks": []
+        },
+        {
+          "id": "championship.burnley.enock-agyei",
+          "slug": "enock-agyei",
+          "name": "Enock Agyei",
+          "shortName": "E. Agyei",
+          "jersey": "48",
+          "positionGroup": "FWD",
+          "positionLabel": "Delantero",
+          "age": 21,
+          "birthDate": "2005-01-13",
+          "heightCm": 172,
+          "weightKg": null,
+          "preferredFoot": "L",
+          "nationality": "Belgium",
+          "nationalityCode": null,
+          "photoKey": "pl-p:8435",
           "availability": "available",
           "injuryDetail": null,
           "expectedReturn": null,
@@ -3190,7 +3264,7 @@
           "jersey": "10",
           "positionGroup": "FWD",
           "positionLabel": "Delantero",
-          "age": 27,
+          "age": 28,
           "birthDate": "1998-12-03",
           "heightCm": 167,
           "weightKg": null,
@@ -3440,43 +3514,6 @@
             "goalsConceded": 2
           },
           "candidatePicks": []
-        },
-        {
-          "id": "championship.burnley.shurandy-sambo",
-          "slug": "shurandy-sambo",
-          "name": "Shurandy Sambo",
-          "shortName": "S. Sambo",
-          "jersey": "20",
-          "positionGroup": "DEF",
-          "positionLabel": "Defensa",
-          "age": 25,
-          "birthDate": "2001-08-19",
-          "heightCm": 174,
-          "weightKg": null,
-          "preferredFoot": "R",
-          "nationality": "Curacao",
-          "nationalityCode": null,
-          "photoKey": "pl-p:5279",
-          "availability": "available",
-          "injuryDetail": null,
-          "expectedReturn": null,
-          "stats": {
-            "appearances": 0,
-            "subIns": 0,
-            "goals": 0,
-            "assists": 0,
-            "shots": 0,
-            "shotsOnTarget": 0,
-            "foulsCommitted": 0,
-            "foulsSuffered": 0,
-            "yellowCards": 0,
-            "redCards": 0,
-            "offsides": 0,
-            "saves": 0,
-            "shotsFaced": 0,
-            "goalsConceded": 0
-          },
-          "candidatePicks": []
         }
       ]
     },
@@ -3500,7 +3537,7 @@
           "winPct": 54.9
         }
       },
-      "updatedAt": "2026-12-02T08:29:59.019Z",
+      "updatedAt": "2026-12-03T13:08:04.071Z",
       "players": [
         {
           "id": "championship.birmingham-city.alex-cochrane",
@@ -3535,7 +3572,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 1
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -3561,10 +3598,10 @@
           "stats": {
             "appearances": 0,
             "subIns": 0,
-            "goals": 0,
+            "goals": 1,
             "assists": 0,
-            "shots": 0,
-            "shotsOnTarget": 0,
+            "shots": 3,
+            "shotsOnTarget": 2,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -3572,7 +3609,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 1
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -3637,7 +3674,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 0,
+            "shots": 1,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -3709,10 +3746,10 @@
           "stats": {
             "appearances": 0,
             "subIns": 0,
-            "goals": 0,
+            "goals": 1,
             "assists": 0,
-            "shots": 0,
-            "shotsOnTarget": 0,
+            "shots": 1,
+            "shotsOnTarget": 1,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -3720,7 +3757,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 1
+            "goalsConceded": 4
           },
           "candidatePicks": []
         },
@@ -3785,8 +3822,8 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 3,
-            "shotsOnTarget": 2,
+            "shots": 1,
+            "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -3822,8 +3859,8 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 1,
-            "shotsOnTarget": 0,
+            "shots": 3,
+            "shotsOnTarget": 1,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -3831,7 +3868,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 2
+            "goalsConceded": 1
           },
           "candidatePicks": []
         },
@@ -3868,7 +3905,7 @@
             "offsides": 0,
             "saves": 4,
             "shotsFaced": 0,
-            "goalsConceded": 0
+            "goalsConceded": 1
           },
           "candidatePicks": []
         },
@@ -3905,7 +3942,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 0
+            "goalsConceded": 1
           },
           "candidatePicks": []
         },
@@ -4044,8 +4081,8 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 0,
-            "shotsOnTarget": 0,
+            "shots": 1,
+            "shotsOnTarget": 1,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -4053,7 +4090,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 1
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -4155,7 +4192,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 0,
+            "shots": 3,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -4229,8 +4266,8 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 0,
-            "shotsOnTarget": 0,
+            "shots": 1,
+            "shotsOnTarget": 1,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -4238,7 +4275,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 0
+            "goalsConceded": 1
           },
           "candidatePicks": []
         },
@@ -4386,7 +4423,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 0
+            "goalsConceded": 1
           },
           "candidatePicks": []
         },
@@ -4451,7 +4488,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 0,
+            "shots": 1,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -4460,7 +4497,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 1
+            "goalsConceded": 0
           },
           "candidatePicks": []
         }
@@ -4486,7 +4523,7 @@
           "winPct": 41.7
         }
       },
-      "updatedAt": "2026-12-02T08:29:59.019Z",
+      "updatedAt": "2026-12-03T13:08:04.071Z",
       "players": [
         {
           "id": "championship.bolton-wanderers.akin-famewo",
@@ -4512,7 +4549,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 2,
+            "shots": 0,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -4549,7 +4586,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 0,
+            "shots": 1,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -4558,7 +4595,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 0
+            "goalsConceded": 3
           },
           "candidatePicks": []
         },
@@ -4623,8 +4660,8 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 0,
-            "shotsOnTarget": 0,
+            "shots": 2,
+            "shotsOnTarget": 2,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -4632,7 +4669,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 2
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -5178,7 +5215,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 0,
+            "shots": 1,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -5207,43 +5244,6 @@
           "nationality": "England",
           "nationalityCode": null,
           "photoKey": "pl-p:224634",
-          "availability": "available",
-          "injuryDetail": null,
-          "expectedReturn": null,
-          "stats": {
-            "appearances": 0,
-            "subIns": 0,
-            "goals": 0,
-            "assists": 0,
-            "shots": 0,
-            "shotsOnTarget": 0,
-            "foulsCommitted": 0,
-            "foulsSuffered": 0,
-            "yellowCards": 0,
-            "redCards": 0,
-            "offsides": 0,
-            "saves": 0,
-            "shotsFaced": 0,
-            "goalsConceded": 0
-          },
-          "candidatePicks": []
-        },
-        {
-          "id": "championship.bolton-wanderers.nathan-broome",
-          "slug": "nathan-broome",
-          "name": "Nathan Broome",
-          "shortName": "N. Broome",
-          "jersey": "13",
-          "positionGroup": "GK",
-          "positionLabel": "Portero",
-          "age": 24,
-          "birthDate": "2002-01-03",
-          "heightCm": 188,
-          "weightKg": null,
-          "preferredFoot": "R",
-          "nationality": "England",
-          "nationalityCode": null,
-          "photoKey": "pl-p:26776",
           "availability": "available",
           "injuryDetail": null,
           "expectedReturn": null,
@@ -5474,7 +5474,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 1,
+            "shots": 0,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -5534,19 +5534,19 @@
       "coach": {
         "name": "James Morrison",
         "shortName": "J. Morrison",
-        "photoKey": "pl-m:174",
-        "nationality": "England",
-        "preferredFormation": "4-4-2",
-        "styleLabel": "Cross & Pray",
+        "photoKey": "pl-m:1411",
+        "nationality": "Scotland",
+        "preferredFormation": "4-2-3-1",
+        "styleLabel": "balanced",
         "careerRecord": {
-          "matches": 112,
-          "wins": 38,
-          "draws": 37,
-          "losses": 37,
-          "winPct": 33.9
+          "matches": 4,
+          "wins": 2,
+          "draws": 2,
+          "losses": 0,
+          "winPct": 50
         }
       },
-      "updatedAt": "2026-12-02T08:29:59.019Z",
+      "updatedAt": "2026-12-03T13:08:04.071Z",
       "players": [
         {
           "id": "championship.west-bromwich-albion.alfie-maughan",
@@ -6495,7 +6495,7 @@
           "winPct": 33.9
         }
       },
-      "updatedAt": "2026-12-02T08:29:59.019Z",
+      "updatedAt": "2026-12-03T13:08:04.071Z",
       "players": [
         {
           "id": "championship.stoke-city.aaron-cresswell",
@@ -7555,7 +7555,7 @@
           "winPct": 44.3
         }
       },
-      "updatedAt": "2026-12-02T08:29:59.019Z",
+      "updatedAt": "2026-12-03T13:08:04.071Z",
       "players": [
         {
           "id": "championship.millwall.alfie-doughty",
@@ -7928,43 +7928,6 @@
           "candidatePicks": []
         },
         {
-          "id": "championship.millwall.jack-howland",
-          "slug": "jack-howland",
-          "name": "Jack Howland",
-          "shortName": "J. Howland",
-          "jersey": "47",
-          "positionGroup": "FWD",
-          "positionLabel": "Delantero",
-          "age": 20,
-          "birthDate": "2006-02-16",
-          "heightCm": 175,
-          "weightKg": null,
-          "preferredFoot": "L",
-          "nationality": "England",
-          "nationalityCode": null,
-          "photoKey": "pl-p:6705",
-          "availability": "available",
-          "injuryDetail": null,
-          "expectedReturn": null,
-          "stats": {
-            "appearances": 0,
-            "subIns": 0,
-            "goals": 0,
-            "assists": 0,
-            "shots": 0,
-            "shotsOnTarget": 0,
-            "foulsCommitted": 0,
-            "foulsSuffered": 0,
-            "yellowCards": 0,
-            "redCards": 0,
-            "offsides": 0,
-            "saves": 0,
-            "shotsFaced": 0,
-            "goalsConceded": 0
-          },
-          "candidatePicks": []
-        },
-        {
           "id": "championship.millwall.jake-cooper",
           "slug": "jake-cooper",
           "name": "Jake Cooper",
@@ -8035,43 +7998,6 @@
             "saves": 0,
             "shotsFaced": 0,
             "goalsConceded": 1
-          },
-          "candidatePicks": []
-        },
-        {
-          "id": "championship.millwall.joel-coleman",
-          "slug": "joel-coleman",
-          "name": "Joel Coleman",
-          "shortName": "J. Coleman",
-          "jersey": "43",
-          "positionGroup": "GK",
-          "positionLabel": "Portero",
-          "age": 31,
-          "birthDate": "1995-09-26",
-          "heightCm": 198,
-          "weightKg": null,
-          "preferredFoot": "R",
-          "nationality": "England",
-          "nationalityCode": null,
-          "photoKey": "pl-p:6942",
-          "availability": "available",
-          "injuryDetail": null,
-          "expectedReturn": null,
-          "stats": {
-            "appearances": 0,
-            "subIns": 0,
-            "goals": 0,
-            "assists": 0,
-            "shots": 0,
-            "shotsOnTarget": 0,
-            "foulsCommitted": 0,
-            "foulsSuffered": 0,
-            "yellowCards": 0,
-            "redCards": 0,
-            "offsides": 0,
-            "saves": 0,
-            "shotsFaced": 0,
-            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -8738,6 +8664,80 @@
             "saves": 0,
             "shotsFaced": 0,
             "goalsConceded": 0
+          },
+          "candidatePicks": []
+        },
+        {
+          "id": "championship.millwall.zak-lovelace",
+          "slug": "zak-lovelace",
+          "name": "Zak Lovelace",
+          "shortName": "Z. Lovelace",
+          "jersey": "29",
+          "positionGroup": "FWD",
+          "positionLabel": "Delantero",
+          "age": 20,
+          "birthDate": "2006-01-23",
+          "heightCm": 182,
+          "weightKg": null,
+          "preferredFoot": "R",
+          "nationality": "England",
+          "nationalityCode": null,
+          "photoKey": "pl-p:6830",
+          "availability": "available",
+          "injuryDetail": null,
+          "expectedReturn": null,
+          "stats": {
+            "appearances": 0,
+            "subIns": 0,
+            "goals": 0,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsSuffered": 0,
+            "yellowCards": 0,
+            "redCards": 0,
+            "offsides": 0,
+            "saves": 0,
+            "shotsFaced": 0,
+            "goalsConceded": 0
+          },
+          "candidatePicks": []
+        },
+        {
+          "id": "championship.millwall.zak-sturge",
+          "slug": "zak-sturge",
+          "name": "Zak Sturge",
+          "shortName": "Z. Sturge",
+          "jersey": "3",
+          "positionGroup": "DEF",
+          "positionLabel": "Defensa",
+          "age": 22,
+          "birthDate": "2004-06-15",
+          "heightCm": 188,
+          "weightKg": null,
+          "preferredFoot": "L",
+          "nationality": "England",
+          "nationalityCode": null,
+          "photoKey": "pl-p:6464",
+          "availability": "available",
+          "injuryDetail": null,
+          "expectedReturn": null,
+          "stats": {
+            "appearances": 0,
+            "subIns": 0,
+            "goals": 0,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsSuffered": 0,
+            "yellowCards": 0,
+            "redCards": 0,
+            "offsides": 0,
+            "saves": 0,
+            "shotsFaced": 0,
+            "goalsConceded": 1
           },
           "candidatePicks": []
         }

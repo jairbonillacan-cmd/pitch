@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "mls",
   "season": "2026",
-  "updatedAt": "2026-12-02T08:29:59.019Z",
+  "updatedAt": "2026-12-03T13:08:04.071Z",
   "matches": [
     {
       "id": "mls-2026-07-16-montreal-toronto-uyevum",
@@ -3412,6 +3412,39 @@
       "awayTeam": "mls.dallas",
       "homeScore": 2,
       "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "mls-2026-12-03-new-england-re-philadelphia-u-9vrixv",
+      "date": "2026-12-03",
+      "startTime": "2026-12-03T00:00:00.000Z",
+      "round": "League phase",
+      "homeTeam": "mls.new-england-revolution",
+      "awayTeam": "mls.philadelphia-union",
+      "homeScore": 2,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "mls-2026-12-03-st-louis-city-los-angeles-y5b3ll",
+      "date": "2026-12-03",
+      "startTime": "2026-12-03T01:30:00.000Z",
+      "round": "League phase",
+      "homeTeam": "mls.st-louis-city",
+      "awayTeam": "mls.los-angeles",
+      "homeScore": 1,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "mls-2026-12-03-san-jose-earth-houston-dynamo-k1hobb",
+      "date": "2026-12-03",
+      "startTime": "2026-12-03T03:00:00.000Z",
+      "round": "Round 1",
+      "homeTeam": "mls.san-jose-earthquakes",
+      "awayTeam": "mls.houston-dynamo",
+      "homeScore": 3,
+      "awayScore": 1,
       "neutralSite": false
     }
   ]

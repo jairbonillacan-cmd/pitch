@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "serie-a",
   "season": "serie-a-2026-27",
-  "updatedAt": "2026-12-02T08:36:31.002Z",
+  "updatedAt": "2026-12-03T13:14:42.451Z",
   "matches": [
     {
       "id": "serie-a:2026-27:genoa-cfc:napoli",
@@ -126,10 +126,10 @@
       "neutralSite": false
     },
     {
-      "id": "serie-a-espn-401874942",
+      "id": "serie-a:2026-27:fiorentina:frosinone",
       "date": "2026-08-29",
-      "startTime": "2026-08-29T16:30Z",
-      "round": null,
+      "startTime": "2026-08-29T12:00:00Z",
+      "round": "Jornada 2",
       "homeTeam": "serie-a.fiorentina",
       "awayTeam": "serie-a.frosinone",
       "homeScore": 0,
@@ -137,10 +137,21 @@
       "neutralSite": false
     },
     {
-      "id": "serie-a-espn-401874749",
+      "id": "serie-a:2026-27:juventus:parma",
       "date": "2026-08-29",
-      "startTime": "2026-08-29T16:30Z",
-      "round": null,
+      "startTime": "2026-08-29T12:00:00Z",
+      "round": "Jornada 2",
+      "homeTeam": "serie-a.juventus",
+      "awayTeam": "serie-a.parma",
+      "homeScore": 2,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "serie-a:2026-27:monza:udinese",
+      "date": "2026-08-29",
+      "startTime": "2026-08-29T12:00:00Z",
+      "round": "Jornada 2",
       "homeTeam": "serie-a.monza",
       "awayTeam": "serie-a.udinese",
       "homeScore": 2,
@@ -148,25 +159,14 @@
       "neutralSite": false
     },
     {
-      "id": "serie-a-espn-401874743",
+      "id": "serie-a:2026-27:sassuolo:torino",
       "date": "2026-08-29",
-      "startTime": "2026-08-29T16:30Z",
-      "round": null,
+      "startTime": "2026-08-29T12:00:00Z",
+      "round": "Jornada 2",
       "homeTeam": "serie-a.sassuolo",
       "awayTeam": "serie-a.torino",
       "homeScore": 2,
       "awayScore": 1,
-      "neutralSite": false
-    },
-    {
-      "id": "serie-a-espn-401874746",
-      "date": "2026-08-29",
-      "startTime": "2026-08-29T18:45Z",
-      "round": null,
-      "homeTeam": "serie-a.juventus",
-      "awayTeam": "serie-a.parma",
-      "homeScore": 2,
-      "awayScore": 0,
       "neutralSite": false
     },
     {

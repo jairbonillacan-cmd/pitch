@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "copa-del-rey",
   "season": "2026/27",
-  "updatedAt": "2026-12-02T08:29:59.019Z",
+  "updatedAt": "2026-12-03T13:08:04.071Z",
   "matches": [
     {
       "id": "copa-del-rey-2026-09-26-ub-lebrijana-junio-ly4zr6",
@@ -60,12 +60,12 @@
       "neutralSite": false
     },
     {
-      "id": "copa-del-rey-2026-09-27-auriense-cente-c-d-san-jose-s-ybwfx7",
+      "id": "copa-del-rey-2026-09-27-auriense-cente-c-d-san-jose-h4rozd",
       "date": "2026-09-27",
       "startTime": "2026-09-27T10:00:00.000Z",
       "round": "Preliminary",
       "homeTeam": "copa-del-rey.auriense-cented-academy",
-      "awayTeam": "copa-del-rey.c-d-san-jose-soria",
+      "awayTeam": "copa-del-rey.c-d-san-jose",
       "homeScore": 2,
       "awayScore": 0,
       "neutralSite": false
@@ -148,11 +148,11 @@
       "neutralSite": false
     },
     {
-      "id": "copa-del-rey-2026-10-04-c-d-san-jose-s-auriense-cente-ool3w8",
+      "id": "copa-del-rey-2026-10-04-c-d-san-jose-auriense-cente-uz27cq",
       "date": "2026-10-04",
       "startTime": "2026-10-04T14:00:00.000Z",
       "round": "Preliminary",
-      "homeTeam": "copa-del-rey.c-d-san-jose-soria",
+      "homeTeam": "copa-del-rey.c-d-san-jose",
       "awayTeam": "copa-del-rey.auriense-cented-academy",
       "homeScore": 1,
       "awayScore": 0,
@@ -948,6 +948,138 @@
       "awayTeam": "copa-del-rey.real-betis",
       "homeScore": 1,
       "awayScore": 3,
+      "neutralSite": false
+    },
+    {
+      "id": "copa-del-rey-2026-12-02-ad-ceuta-cadiz-2b5zow",
+      "date": "2026-12-02",
+      "startTime": "2026-12-02T17:30:00.000Z",
+      "round": "Round 2",
+      "homeTeam": "copa-del-rey.ad-ceuta",
+      "awayTeam": "copa-del-rey.cadiz",
+      "homeScore": 1,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "copa-del-rey-2026-12-02-ue-sant-andreu-eibar-hxvpao",
+      "date": "2026-12-02",
+      "startTime": "2026-12-02T18:00:00.000Z",
+      "round": "Round 2",
+      "homeTeam": "copa-del-rey.ue-sant-andreu",
+      "awayTeam": "copa-del-rey.eibar",
+      "homeScore": 3,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "copa-del-rey-2026-12-02-portugalete-deportivo-a-co-delzz3",
+      "date": "2026-12-02",
+      "startTime": "2026-12-02T18:00:00.000Z",
+      "round": "Round 2",
+      "homeTeam": "copa-del-rey.portugalete",
+      "awayTeam": "copa-del-rey.deportivo-a-coruna",
+      "homeScore": 2,
+      "awayScore": 3,
+      "neutralSite": false
+    },
+    {
+      "id": "copa-del-rey-2026-12-02-eldense-tenerife-gx8mo8",
+      "date": "2026-12-02",
+      "startTime": "2026-12-02T19:00:00.000Z",
+      "round": "Round 2",
+      "homeTeam": "copa-del-rey.eldense",
+      "awayTeam": "copa-del-rey.tenerife",
+      "homeScore": 1,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "copa-del-rey-2026-12-02-ce-sabadell-sporting-gijon-v7nklh",
+      "date": "2026-12-02",
+      "startTime": "2026-12-02T19:00:00.000Z",
+      "round": "Round 2",
+      "homeTeam": "copa-del-rey.ce-sabadell",
+      "awayTeam": "copa-del-rey.sporting-gijon",
+      "homeScore": 0,
+      "awayScore": 3,
+      "neutralSite": false
+    },
+    {
+      "id": "copa-del-rey-2026-12-02-cultural-leone-castellon-ojzxve",
+      "date": "2026-12-02",
+      "startTime": "2026-12-02T19:00:00.000Z",
+      "round": "Round 2",
+      "homeTeam": "copa-del-rey.cultural-leonesa",
+      "awayTeam": "copa-del-rey.castellon",
+      "homeScore": 0,
+      "awayScore": 4,
+      "neutralSite": false
+    },
+    {
+      "id": "copa-del-rey-2026-12-02-zamora-real-valladoli-1syf14",
+      "date": "2026-12-02",
+      "startTime": "2026-12-02T19:00:00.000Z",
+      "round": "Round 2",
+      "homeTeam": "copa-del-rey.zamora",
+      "awayTeam": "copa-del-rey.real-valladolid",
+      "homeScore": 0,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "copa-del-rey-2026-12-02-mirandes-leganes-deltkt",
+      "date": "2026-12-02",
+      "startTime": "2026-12-02T19:00:00.000Z",
+      "round": "Round 2",
+      "homeTeam": "copa-del-rey.mirandes",
+      "awayTeam": "copa-del-rey.leganes",
+      "homeScore": 4,
+      "awayScore": 4,
+      "neutralSite": false
+    },
+    {
+      "id": "copa-del-rey-2026-12-02-almeria-granada-d9ykww",
+      "date": "2026-12-02",
+      "startTime": "2026-12-02T19:00:00.000Z",
+      "round": "Round 2",
+      "homeTeam": "copa-del-rey.almeria",
+      "awayTeam": "copa-del-rey.granada",
+      "homeScore": 0,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "copa-del-rey-2026-12-02-arosa-celta-vigo-cvn4ib",
+      "date": "2026-12-02",
+      "startTime": "2026-12-02T20:00:00.000Z",
+      "round": "Round 2",
+      "homeTeam": "copa-del-rey.arosa",
+      "awayTeam": "copa-del-rey.celta-vigo",
+      "homeScore": 1,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "copa-del-rey-2026-12-02-sestao-river-villarreal-gamm1m",
+      "date": "2026-12-02",
+      "startTime": "2026-12-02T20:00:00.000Z",
+      "round": "Round 2",
+      "homeTeam": "copa-del-rey.sestao-river",
+      "awayTeam": "copa-del-rey.villarreal",
+      "homeScore": 1,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "copa-del-rey-2026-12-02-rayo-majadahon-mallorca-6ufh8e",
+      "date": "2026-12-02",
+      "startTime": "2026-12-02T20:00:00.000Z",
+      "round": "Round 2",
+      "homeTeam": "copa-del-rey.rayo-majadahonda",
+      "awayTeam": "copa-del-rey.mallorca",
+      "homeScore": 0,
+      "awayScore": 0,
       "neutralSite": false
     }
   ]

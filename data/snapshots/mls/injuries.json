@@ -1,28 +1,10 @@
 {
   "schemaVersion": 1,
   "league": "mls",
-  "observedAt": "2026-12-02T08:29:59.019Z",
+  "observedAt": "2026-12-03T13:08:04.071Z",
   "source": "pitchlab-availability",
   "coverageStatus": "ok",
   "entries": [
-    {
-      "teamId": "mls.new-england-revolution",
-      "player": "Leonardo Campana",
-      "position": "Delantero",
-      "status": "Baja",
-      "detail": "Knock Injury",
-      "injuryType": "Knock Injury",
-      "reportedAt": "2026-12-02T08:29:59.019Z"
-    },
-    {
-      "teamId": "mls.inter-miami",
-      "player": "Ezequiel Abadia-Reda",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "Groin Injury",
-      "injuryType": "Groin Injury",
-      "reportedAt": "2026-12-02T08:29:59.019Z"
-    },
     {
       "teamId": "mls.cincinnati",
       "player": "Tah Anunga",
@@ -30,7 +12,7 @@
       "status": "Baja",
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
-      "reportedAt": "2026-12-02T08:29:59.019Z"
+      "reportedAt": "2026-12-03T13:08:04.071Z"
     },
     {
       "teamId": "mls.cincinnati",
@@ -39,7 +21,61 @@
       "status": "Baja",
       "detail": "Leg Injury",
       "injuryType": "Leg Injury",
-      "reportedAt": "2026-12-02T08:29:59.019Z"
+      "reportedAt": "2026-12-03T13:08:04.071Z"
+    },
+    {
+      "teamId": "mls.charlotte",
+      "player": "Aron John",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Shoulder Injury",
+      "injuryType": "Shoulder Injury",
+      "reportedAt": "2026-12-03T13:08:04.071Z"
+    },
+    {
+      "teamId": "mls.charlotte",
+      "player": "Nimfasha Berchimas",
+      "position": "Delantero",
+      "status": "Baja",
+      "detail": "Broken Foot",
+      "injuryType": "Broken Foot",
+      "reportedAt": "2026-12-03T13:08:04.071Z"
+    },
+    {
+      "teamId": "mls.los-angeles",
+      "player": "Cabral Carter",
+      "position": "Portero",
+      "status": "Baja",
+      "detail": "Head Injury",
+      "injuryType": "Head Injury",
+      "reportedAt": "2026-12-03T13:08:04.071Z"
+    },
+    {
+      "teamId": "mls.los-angeles",
+      "player": "Jacob Shaffelburg",
+      "position": "Delantero",
+      "status": "Baja",
+      "detail": "Chest Injury",
+      "injuryType": "Chest Injury",
+      "reportedAt": "2026-12-03T13:08:04.071Z"
+    },
+    {
+      "teamId": "mls.los-angeles",
+      "player": "Thayllon Roberth",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Leg Injury",
+      "injuryType": "Leg Injury",
+      "reportedAt": "2026-12-03T13:08:04.071Z"
+    },
+    {
+      "teamId": "mls.los-angeles",
+      "player": "Tyler Boyd",
+      "position": "Delantero",
+      "status": "Baja",
+      "detail": "Leg Injury",
+      "injuryType": "Leg Injury",
+      "reportedAt": "2026-12-03T13:08:04.071Z"
     }
   ]
 }

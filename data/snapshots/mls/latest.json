@@ -5,7 +5,7 @@
   "season": "mls-2026",
   "seasonLabel": "2026",
   "periodLabel": "League phase",
-  "updatedAt": "2026-12-02T08:29:59.019Z",
+  "updatedAt": "2026-12-03T13:08:04.071Z",
   "source": "pitchlab-football-v2",
   "provenance": "derived",
   "isDemo": false,
@@ -18,8 +18,8 @@
       "forPerGame": 0.75,
       "againstPerGame": 1.9,
       "gamesPlayed": 20,
-      "adjustedFor": 0.909020993485267,
-      "adjustedAgainst": 1.5498482473823405
+      "adjustedFor": 0.9031868615915911,
+      "adjustedAgainst": 1.5429456918921458
     },
     "mls.toronto": {
       "teamId": "mls.toronto",
@@ -29,19 +29,19 @@
       "forPerGame": 1.5,
       "againstPerGame": 1.9,
       "gamesPlayed": 20,
-      "adjustedFor": 1.4185312072121503,
-      "adjustedAgainst": 1.5729112242527776
+      "adjustedFor": 1.4144771156661293,
+      "adjustedAgainst": 1.5656255254606077
     },
     "mls.st-louis-city": {
       "teamId": "mls.st-louis-city",
       "name": "St.Louis City",
       "shortName": "St.Louis City",
       "code": "STL",
-      "forPerGame": 2.1363636363636362,
-      "againstPerGame": 1.5454545454545454,
-      "gamesPlayed": 22,
-      "adjustedFor": 1.702059795246682,
-      "adjustedAgainst": 1.4237013150119013
+      "forPerGame": 2.0869565217391304,
+      "againstPerGame": 1.4782608695652173,
+      "gamesPlayed": 23,
+      "adjustedFor": 1.6637056330192592,
+      "adjustedAgainst": 1.3728164813024466
     },
     "mls.sporting-kansas-city": {
       "teamId": "mls.sporting-kansas-city",
@@ -51,8 +51,8 @@
       "forPerGame": 1.3,
       "againstPerGame": 2.25,
       "gamesPlayed": 20,
-      "adjustedFor": 1.2581252692417637,
-      "adjustedAgainst": 1.7840663095476217
+      "adjustedFor": 1.2521779887160225,
+      "adjustedAgainst": 1.78349563565104
     },
     "mls.chicago-fire": {
       "teamId": "mls.chicago-fire",
@@ -62,8 +62,8 @@
       "forPerGame": 1.7727272727272727,
       "againstPerGame": 1.9090909090909092,
       "gamesPlayed": 22,
-      "adjustedFor": 1.6055724864193912,
-      "adjustedAgainst": 1.5071113709928143
+      "adjustedFor": 1.5990996161184787,
+      "adjustedAgainst": 1.4992113045804845
     },
     "mls.vancouver-whitecaps": {
       "teamId": "mls.vancouver-whitecaps",
@@ -73,8 +73,8 @@
       "forPerGame": 1.9545454545454546,
       "againstPerGame": 1,
       "gamesPlayed": 22,
-      "adjustedFor": 1.6074005869986436,
-      "adjustedAgainst": 1.0509445467301157
+      "adjustedFor": 1.6033048461615318,
+      "adjustedAgainst": 1.0485131556052258
     },
     "mls.seattle-sounders": {
       "teamId": "mls.seattle-sounders",
@@ -84,8 +84,8 @@
       "forPerGame": 1.2727272727272727,
       "againstPerGame": 1.6363636363636365,
       "gamesPlayed": 22,
-      "adjustedFor": 1.1960676035466562,
-      "adjustedAgainst": 1.4415013076043703
+      "adjustedFor": 1.188036763262957,
+      "adjustedAgainst": 1.435814306828331
     },
     "mls.portland-timbers": {
       "teamId": "mls.portland-timbers",
@@ -95,8 +95,8 @@
       "forPerGame": 1.9090909090909092,
       "againstPerGame": 1.7272727272727273,
       "gamesPlayed": 22,
-      "adjustedFor": 1.5504676759049563,
-      "adjustedAgainst": 1.5101976741001688
+      "adjustedFor": 1.5446260296545546,
+      "adjustedAgainst": 1.5052235698277312
     },
     "mls.nashville": {
       "teamId": "mls.nashville",
@@ -106,8 +106,8 @@
       "forPerGame": 1.8181818181818181,
       "againstPerGame": 0.7272727272727273,
       "gamesPlayed": 22,
-      "adjustedFor": 1.4882431650381043,
-      "adjustedAgainst": 0.8523382048819981
+      "adjustedFor": 1.480084357725354,
+      "adjustedAgainst": 0.8462129818324133
     },
     "mls.atlanta-united": {
       "teamId": "mls.atlanta-united",
@@ -117,8 +117,8 @@
       "forPerGame": 1.45,
       "againstPerGame": 1.85,
       "gamesPlayed": 20,
-      "adjustedFor": 1.3224566790545147,
-      "adjustedAgainst": 1.5159465731525148
+      "adjustedFor": 1.3153664303462431,
+      "adjustedAgainst": 1.5083615108305375
     },
     "mls.la-galaxy": {
       "teamId": "mls.la-galaxy",
@@ -128,41 +128,41 @@
       "forPerGame": 1.4736842105263157,
       "againstPerGame": 1.8421052631578947,
       "gamesPlayed": 19,
-      "adjustedFor": 1.3368927801187083,
-      "adjustedAgainst": 1.5985876028525259
+      "adjustedFor": 1.3342628928258555,
+      "adjustedAgainst": 1.59294314115164
     },
     "mls.los-angeles": {
       "teamId": "mls.los-angeles",
       "name": "Los Angeles FC",
       "shortName": "Los Angeles",
       "code": "LOS",
-      "forPerGame": 1.619047619047619,
-      "againstPerGame": 1.2857142857142858,
-      "gamesPlayed": 21,
-      "adjustedFor": 1.3836267961754474,
-      "adjustedAgainst": 1.2570654469837488
+      "forPerGame": 1.5454545454545454,
+      "againstPerGame": 1.2727272727272727,
+      "gamesPlayed": 22,
+      "adjustedFor": 1.3345107774124458,
+      "adjustedAgainst": 1.220182889463618
     },
     "mls.new-england-revolution": {
       "teamId": "mls.new-england-revolution",
       "name": "New England Revolution",
       "shortName": "New England Revolution",
       "code": "NEW",
-      "forPerGame": 1.5909090909090908,
-      "againstPerGame": 1.3636363636363635,
-      "gamesPlayed": 22,
-      "adjustedFor": 1.4072805656248788,
-      "adjustedAgainst": 1.2147376334836655
+      "forPerGame": 1.608695652173913,
+      "againstPerGame": 1.3478260869565217,
+      "gamesPlayed": 23,
+      "adjustedFor": 1.4145032111233835,
+      "adjustedAgainst": 1.1915253278219844
     },
     "mls.philadelphia-union": {
       "teamId": "mls.philadelphia-union",
       "name": "Philadelphia Union",
       "shortName": "Philadelphia Union",
       "code": "PHI",
-      "forPerGame": 2.3333333333333335,
-      "againstPerGame": 1.1428571428571428,
-      "gamesPlayed": 21,
-      "adjustedFor": 1.823858567585151,
-      "adjustedAgainst": 1.1361046232894976
+      "forPerGame": 2.272727272727273,
+      "againstPerGame": 1.1818181818181819,
+      "gamesPlayed": 22,
+      "adjustedFor": 1.7982037614366826,
+      "adjustedAgainst": 1.147130950302123
     },
     "mls.new-york-red-bulls": {
       "teamId": "mls.new-york-red-bulls",
@@ -172,8 +172,8 @@
       "forPerGame": 1.2105263157894737,
       "againstPerGame": 1.5789473684210527,
       "gamesPlayed": 19,
-      "adjustedFor": 1.215296937638831,
-      "adjustedAgainst": 1.3395049797333742
+      "adjustedFor": 1.2106621697076585,
+      "adjustedAgainst": 1.3361982357546516
     },
     "mls.columbus-crew": {
       "teamId": "mls.columbus-crew",
@@ -183,8 +183,8 @@
       "forPerGame": 2,
       "againstPerGame": 1.380952380952381,
       "gamesPlayed": 21,
-      "adjustedFor": 1.6760087009143283,
-      "adjustedAgainst": 1.229741663641147
+      "adjustedFor": 1.6687141019920622,
+      "adjustedAgainst": 1.2230529797283196
     },
     "mls.new-york-city": {
       "teamId": "mls.new-york-city",
@@ -194,8 +194,8 @@
       "forPerGame": 1.263157894736842,
       "againstPerGame": 1.263157894736842,
       "gamesPlayed": 19,
-      "adjustedFor": 1.2047421744353488,
-      "adjustedAgainst": 1.1759130369830355
+      "adjustedFor": 1.2002991834797825,
+      "adjustedAgainst": 1.1698970184562003
     },
     "mls.cincinnati": {
       "teamId": "mls.cincinnati",
@@ -205,8 +205,8 @@
       "forPerGame": 1.6363636363636365,
       "againstPerGame": 1.7727272727272727,
       "gamesPlayed": 22,
-      "adjustedFor": 1.5314534155837207,
-      "adjustedAgainst": 1.4487716075926567
+      "adjustedFor": 1.5226143214772523,
+      "adjustedAgainst": 1.4414000493397743
     },
     "mls.inter-miami": {
       "teamId": "mls.inter-miami",
@@ -216,8 +216,8 @@
       "forPerGame": 1.9523809523809523,
       "againstPerGame": 1.6666666666666667,
       "gamesPlayed": 21,
-      "adjustedFor": 1.6428352624013356,
-      "adjustedAgainst": 1.4303818433563877
+      "adjustedFor": 1.6345639554852391,
+      "adjustedAgainst": 1.4238392841742997
     },
     "mls.charlotte": {
       "teamId": "mls.charlotte",
@@ -227,19 +227,19 @@
       "forPerGame": 2.1904761904761907,
       "againstPerGame": 1.4285714285714286,
       "gamesPlayed": 21,
-      "adjustedFor": 1.772407768646771,
-      "adjustedAgainst": 1.2643417577430025
+      "adjustedFor": 1.7620921740007485,
+      "adjustedAgainst": 1.2577784050965195
     },
     "mls.houston-dynamo": {
       "teamId": "mls.houston-dynamo",
       "name": "Houston Dynamo",
       "shortName": "Houston Dynamo",
       "code": "HOU",
-      "forPerGame": 1.2727272727272727,
-      "againstPerGame": 1.0909090909090908,
-      "gamesPlayed": 22,
-      "adjustedFor": 1.1281511203257666,
-      "adjustedAgainst": 1.100858626976639
+      "forPerGame": 1.2608695652173914,
+      "againstPerGame": 1.173913043478261,
+      "gamesPlayed": 23,
+      "adjustedFor": 1.1147505450177226,
+      "adjustedAgainst": 1.1443046471482485
     },
     "mls.dc-united": {
       "teamId": "mls.dc-united",
@@ -249,8 +249,8 @@
       "forPerGame": 0.9473684210526315,
       "againstPerGame": 1.894736842105263,
       "gamesPlayed": 19,
-      "adjustedFor": 1.032386285242465,
-      "adjustedAgainst": 1.5458621783013666
+      "adjustedFor": 1.0267055237378475,
+      "adjustedAgainst": 1.5396291837620446
     },
     "mls.minnesota-united": {
       "teamId": "mls.minnesota-united",
@@ -260,8 +260,8 @@
       "forPerGame": 2,
       "againstPerGame": 1.894736842105263,
       "gamesPlayed": 19,
-      "adjustedFor": 1.6194445872791114,
-      "adjustedAgainst": 1.6226258987360915
+      "adjustedFor": 1.6119449939435622,
+      "adjustedAgainst": 1.6160117036911081
     },
     "mls.colorado-rapids": {
       "teamId": "mls.colorado-rapids",
@@ -271,8 +271,8 @@
       "forPerGame": 1.1578947368421053,
       "againstPerGame": 1.368421052631579,
       "gamesPlayed": 19,
-      "adjustedFor": 1.0844498182084248,
-      "adjustedAgainst": 1.312548366820647
+      "adjustedFor": 1.079550861855899,
+      "adjustedAgainst": 1.3043450719181717
     },
     "mls.san-diego": {
       "teamId": "mls.san-diego",
@@ -282,8 +282,8 @@
       "forPerGame": 1.4210526315789473,
       "againstPerGame": 1.894736842105263,
       "gamesPlayed": 19,
-      "adjustedFor": 1.29966575720508,
-      "adjustedAgainst": 1.576429990466704
+      "adjustedFor": 1.2928594899937023,
+      "adjustedAgainst": 1.5698426739087978
     },
     "mls.austin": {
       "teamId": "mls.austin",
@@ -293,8 +293,8 @@
       "forPerGame": 1.2105263157894737,
       "againstPerGame": 1.7894736842105263,
       "gamesPlayed": 19,
-      "adjustedFor": 1.1888958435539423,
-      "adjustedAgainst": 1.5638804003314195
+      "adjustedFor": 1.1811712868033104,
+      "adjustedAgainst": 1.5573019363488132
     },
     "mls.dallas": {
       "teamId": "mls.dallas",
@@ -304,19 +304,19 @@
       "forPerGame": 1.7619047619047619,
       "againstPerGame": 1.4761904761904763,
       "gamesPlayed": 21,
-      "adjustedFor": 1.4829742936671102,
-      "adjustedAgainst": 1.2967785653998385
+      "adjustedFor": 1.4762952899602273,
+      "adjustedAgainst": 1.2901759411706148
     },
     "mls.san-jose-earthquakes": {
       "teamId": "mls.san-jose-earthquakes",
       "name": "San Jose Earthquakes",
       "shortName": "San Jose Earthquakes",
       "code": "SAN",
-      "forPerGame": 1.2857142857142858,
-      "againstPerGame": 1.9047619047619047,
-      "gamesPlayed": 21,
-      "adjustedFor": 1.2413153833369668,
-      "adjustedAgainst": 1.6405140335344162
+      "forPerGame": 1.3636363636363635,
+      "againstPerGame": 1.8636363636363635,
+      "gamesPlayed": 22,
+      "adjustedFor": 1.2881514967801582,
+      "adjustedAgainst": 1.6254656783159
     },
     "mls.orlando-city": {
       "teamId": "mls.orlando-city",
@@ -326,8 +326,8 @@
       "forPerGame": 2.05,
       "againstPerGame": 1.85,
       "gamesPlayed": 20,
-      "adjustedFor": 1.6733533225692665,
-      "adjustedAgainst": 1.5484314848211929
+      "adjustedFor": 1.6662593239816863,
+      "adjustedAgainst": 1.538672027452357
     },
     "mls.real-salt-lake": {
       "teamId": "mls.real-salt-lake",
@@ -337,113 +337,11 @@
       "forPerGame": 1.2173913043478262,
       "againstPerGame": 1.608695652173913,
       "gamesPlayed": 23,
-      "adjustedFor": 1.1875186263358466,
-      "adjustedAgainst": 1.3669582573301906
+      "adjustedFor": 1.1844978198230067,
+      "adjustedAgainst": 1.3605604574935992
     }
   },
   "games": [
-    {
-      "id": "mls-2026-11-21-new-england-re-philadelphia-u-er171r",
-      "league": "mls",
-      "season": "mls-2026",
-      "round": "League phase",
-      "phase": "League phase",
-      "startTime": "2026-11-21T19:00:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "mls.new-england-revolution",
-        "league": "mls",
-        "name": "New England Revolution",
-        "shortName": "New England Revolution",
-        "code": "NEW",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/285/?bg=transparent"
-      },
-      "away": {
-        "id": "mls.philadelphia-union",
-        "league": "mls",
-        "name": "Philadelphia Union",
-        "shortName": "Philadelphia Union",
-        "code": "PHI",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/283/?bg=transparent"
-      },
-      "venue": "Gillette Stadium, Foxborough",
-      "referee": "Lorenzo Hernandez",
-      "neutralSite": false,
-      "result": {
-        "home": 2,
-        "away": 0,
-        "observedAt": "2026-12-02T08:29:59.019Z",
-        "source": "pitchlab-feed"
-      }
-    },
-    {
-      "id": "mls-2026-11-21-dallas-portland-timbe-3lxmia",
-      "league": "mls",
-      "season": "mls-2026",
-      "round": "League phase",
-      "phase": "League phase",
-      "startTime": "2026-11-21T21:00:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "mls.dallas",
-        "league": "mls",
-        "name": "FC Dallas",
-        "shortName": "Dallas",
-        "code": "DAL",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/286/?bg=transparent"
-      },
-      "away": {
-        "id": "mls.portland-timbers",
-        "league": "mls",
-        "name": "Portland Timbers",
-        "shortName": "Portland Timbers",
-        "code": "POR",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/294/?bg=transparent"
-      },
-      "venue": "Toyota Stadium, Frisco",
-      "referee": "Alexis Da Silva",
-      "neutralSite": false,
-      "result": {
-        "home": 3,
-        "away": 0,
-        "observedAt": "2026-12-02T08:29:59.019Z",
-        "source": "pitchlab-feed"
-      }
-    },
-    {
-      "id": "mls-2026-11-21-inter-miami-columbus-crew-2poqfc",
-      "league": "mls",
-      "season": "mls-2026",
-      "round": "League phase",
-      "phase": "League phase",
-      "startTime": "2026-11-21T23:00:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "mls.inter-miami",
-        "league": "mls",
-        "name": "Inter Miami CF",
-        "shortName": "Inter Miami",
-        "code": "INT",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/293/?bg=transparent"
-      },
-      "away": {
-        "id": "mls.columbus-crew",
-        "league": "mls",
-        "name": "Columbus Crew",
-        "shortName": "Columbus Crew",
-        "code": "COL",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/295/?bg=transparent"
-      },
-      "venue": "Nu Stadium, Miami",
-      "referee": "Allen Chapman",
-      "neutralSite": false,
-      "result": {
-        "home": 0,
-        "away": 3,
-        "observedAt": "2026-12-02T08:29:59.019Z",
-        "source": "pitchlab-feed"
-      }
-    },
     {
       "id": "mls-2026-11-22-nashville-cincinnati-ck4xwp",
       "league": "mls",
@@ -474,7 +372,7 @@
       "result": {
         "home": 0,
         "away": 1,
-        "observedAt": "2026-12-02T08:29:59.019Z",
+        "observedAt": "2026-12-03T13:08:04.071Z",
         "source": "pitchlab-feed"
       }
     },
@@ -508,7 +406,7 @@
       "result": {
         "home": 1,
         "away": 2,
-        "observedAt": "2026-12-02T08:29:59.019Z",
+        "observedAt": "2026-12-03T13:08:04.071Z",
         "source": "pitchlab-feed"
       }
     },
@@ -542,7 +440,7 @@
       "result": {
         "home": 2,
         "away": 0,
-        "observedAt": "2026-12-02T08:29:59.019Z",
+        "observedAt": "2026-12-03T13:08:04.071Z",
         "source": "pitchlab-feed"
       }
     },
@@ -576,7 +474,7 @@
       "result": {
         "home": 3,
         "away": 2,
-        "observedAt": "2026-12-02T08:29:59.019Z",
+        "observedAt": "2026-12-03T13:08:04.071Z",
         "source": "pitchlab-feed"
       }
     },
@@ -610,7 +508,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-02T08:29:59.019Z",
+        "observedAt": "2026-12-03T13:08:04.071Z",
         "source": "pitchlab-feed"
       }
     },
@@ -644,7 +542,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-12-02T08:29:59.019Z",
+        "observedAt": "2026-12-03T13:08:04.071Z",
         "source": "pitchlab-feed"
       }
     },
@@ -678,7 +576,7 @@
       "result": {
         "home": 0,
         "away": 1,
-        "observedAt": "2026-12-02T08:29:59.019Z",
+        "observedAt": "2026-12-03T13:08:04.071Z",
         "source": "pitchlab-feed"
       }
     },
@@ -712,7 +610,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-02T08:29:59.019Z",
+        "observedAt": "2026-12-03T13:08:04.071Z",
         "source": "pitchlab-feed"
       }
     },
@@ -746,7 +644,7 @@
       "result": {
         "home": 3,
         "away": 2,
-        "observedAt": "2026-12-02T08:29:59.019Z",
+        "observedAt": "2026-12-03T13:08:04.071Z",
         "source": "pitchlab-feed"
       }
     },
@@ -780,7 +678,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-12-02T08:29:59.019Z",
+        "observedAt": "2026-12-03T13:08:04.071Z",
         "source": "pitchlab-feed"
       }
     },
@@ -814,7 +712,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-12-02T08:29:59.019Z",
+        "observedAt": "2026-12-03T13:08:04.071Z",
         "source": "pitchlab-feed"
       }
     },
@@ -848,7 +746,7 @@
       "result": {
         "home": 4,
         "away": 1,
-        "observedAt": "2026-12-02T08:29:59.019Z",
+        "observedAt": "2026-12-03T13:08:04.071Z",
         "source": "pitchlab-feed"
       }
     },
@@ -882,7 +780,7 @@
       "result": {
         "home": 2,
         "away": 2,
-        "observedAt": "2026-12-02T08:29:59.019Z",
+        "observedAt": "2026-12-03T13:08:04.071Z",
         "source": "pitchlab-feed"
       }
     },
@@ -893,7 +791,7 @@
       "round": "League phase",
       "phase": "League phase",
       "startTime": "2026-12-03T00:00:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "mls.new-england-revolution",
         "league": "mls",
@@ -912,7 +810,13 @@
       },
       "venue": "Gillette Stadium, Foxborough",
       "referee": "Guido Gonzales Jr",
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 2,
+        "away": 1,
+        "observedAt": "2026-12-03T13:08:04.071Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "mls-2026-12-03-st-louis-city-los-angeles-y5b3ll",
@@ -921,7 +825,7 @@
       "round": "League phase",
       "phase": "League phase",
       "startTime": "2026-12-03T01:30:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "mls.st-louis-city",
         "league": "mls",
@@ -940,16 +844,22 @@
       },
       "venue": "Energizer Park, St. Louis",
       "referee": "Allen Chapman",
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 1,
+        "away": 0,
+        "observedAt": "2026-12-03T13:08:04.071Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "mls-2026-12-03-san-jose-earth-houston-dynamo-k1hobb",
       "league": "mls",
       "season": "mls-2026",
-      "round": "League phase",
-      "phase": "League phase",
+      "round": "Round 1",
+      "phase": "Round 1",
       "startTime": "2026-12-03T03:00:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "mls.san-jose-earthquakes",
         "league": "mls",
@@ -968,7 +878,13 @@
       },
       "venue": "PayPal Park, San Jose",
       "referee": "Pierre-Luc Lauziere",
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 3,
+        "away": 1,
+        "observedAt": "2026-12-03T13:08:04.071Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "mls-2026-12-06-charlotte-cincinnati-6by90p",
@@ -1000,1240 +916,6 @@
     }
   ],
   "analyses": {
-    "mls-2026-11-21-new-england-re-philadelphia-u-er171r": {
-      "game": "mls-2026-11-21-new-england-re-philadelphia-u-er171r",
-      "model": {
-        "id": "pitchlab-statistical-mls",
-        "version": "1.0.0",
-        "status": "reference",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 1.4942862998913524,
-        "away": 2.0615900385937542,
-        "total": 3.5558763384851066
-      },
-      "x12": [
-        0.27246437744999336,
-        0.2266091771358019,
-        0.5009264022949387
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "New England Revolution gana",
-          "p": 0.27246437744999336,
-          "fairOdds": 3.670204557964773
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.2266091771358019,
-          "fairOdds": 4.41288394688765
-        },
-        {
-          "market": "h2h",
-          "selection": "Philadelphia Union gana",
-          "p": 0.5009264022949387,
-          "fairOdds": 1.996301243892538
-        },
-        {
-          "market": "double_chance",
-          "selection": "New England Revolution o empate",
-          "p": 0.4990735545857953,
-          "fairOdds": 2.0037126608119866
-        },
-        {
-          "market": "double_chance",
-          "selection": "Philadelphia Union o empate",
-          "p": 0.7275355794307405,
-          "fairOdds": 1.374503224684144
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.773390779744932,
-          "fairOdds": 1.2930073983165469
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.8699008511592132,
-          "fairOdds": 1.149556295602446
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.6893640136050605,
-          "fairOdds": 1.4506124199469805
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.3106359863949395,
-          "fairOdds": 3.219202036458873
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.47537512397714676,
-          "fairOdds": 2.1036018705263047
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.5246248760228532,
-          "fairOdds": 1.9061238719386209
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.6768961566244743,
-          "fairOdds": 1.477331478711255
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.32310384337552567,
-          "fairOdds": 3.0949802068363375
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "New England Revolution gana",
-              "p": 0.27246437744999336,
-              "fairOdds": 3.670204557964773
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.2266091771358019,
-              "fairOdds": 4.41288394688765
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Philadelphia Union gana",
-              "p": 0.5009264022949387,
-              "fairOdds": 1.996301243892538
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "New England Revolution o empate",
-              "p": 0.4990735545857953,
-              "fairOdds": 2.0037126608119866
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Philadelphia Union o empate",
-              "p": 0.7275355794307405,
-              "fairOdds": 1.374503224684144
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.773390779744932,
-              "fairOdds": 1.2930073983165469
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.8699008511592132,
-              "fairOdds": 1.149556295602446
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.6893640136050605,
-              "fairOdds": 1.4506124199469805
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.3106359863949395,
-              "fairOdds": 3.219202036458873
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.47537512397714676,
-              "fairOdds": 2.1036018705263047
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.5246248760228532,
-              "fairOdds": 1.9061238719386209
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.6768961566244743,
-              "fairOdds": 1.477331478711255
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.32310384337552567,
-              "fairOdds": 3.0949802068363375
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 1,
-        "away": 1,
-        "p": 0.09500848767665597
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "1.65 goles/partido",
-          "detail": "20 partidos · ajustado a 1.60"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.16 recibidos/partido",
-          "detail": "ajustado a 1.23"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "2.53 goles/partido",
-          "detail": "ajustado a 2.27"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "1.45 recibidos/partido",
-          "detail": "ajustado a 1.45"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "Incluida",
-          "detail": "Ajuste del modelo PitchLab"
-        },
-        {
-          "key": "sample_size",
-          "label": "Muestra",
-          "value": "20 y 19 partidos",
-          "detail": "Temporada actual"
-        }
-      ],
-      "steps": [
-        "Sincronizando MLS · corte 19 nov 2026, 10:13",
-        "Fuerza de ataque y defensa · NEW 1.65 / 1.45 · PHI 2.53 / 1.16",
-        "Ajuste por localía y tamaño de muestra (20 partidos)",
-        "Proyección de goles 1.49 – 2.06",
-        "Evaluando 196 marcadores posibles",
-        "13 mercados listos · marcador más probable 1–1"
-      ],
-      "inputsAsOf": "2026-11-19T16:13:44.585Z",
-      "publishedAt": "2026-11-19T16:13:44.585Z",
-      "source": "pitchlab-football-v1",
-      "picks": [
-        {
-          "profile": "conservadora",
-          "market": "totals",
-          "selection": "over_1.5",
-          "label": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.8699008511592132,
-          "fairOdds": 1.149556295602446
-        },
-        {
-          "profile": "intermedia",
-          "market": "totals",
-          "selection": "over_2.5",
-          "label": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.6893640136050605,
-          "fairOdds": 1.4506124199469805
-        },
-        {
-          "profile": "arriesgada",
-          "market": "h2h",
-          "selection": "away",
-          "label": "Philadelphia Union gana",
-          "p": 0.5009264022949387,
-          "fairOdds": 1.996301243892538
-        }
-      ],
-      "confidence": {
-        "score": 57,
-        "level": "media",
-        "reasons": [
-          "Muestra suficiente"
-        ]
-      },
-      "projectedScore": {
-        "home": 1,
-        "away": 2,
-        "p": 0.09021531347432071
-      },
-      "insights": {
-        "why": [
-          "Se esperan 3.6 goles: 1.5 de New England Revolution y 2.1 de Philadelphia Union.",
-          "Philadelphia Union anota 45 % más que la media.",
-          "Philadelphia Union concede 22 % menos que la media."
-        ],
-        "headToHead": [
-          {
-            "date": "2026-10-24",
-            "homeTeamId": "mls.philadelphia-union",
-            "awayTeamId": "mls.new-england-revolution",
-            "homeGoals": 1,
-            "awayGoals": 2
-          }
-        ],
-        "restDays": {
-          "home": 14,
-          "away": 14
-        }
-      },
-      "picksAt": "2026-11-20T13:22:46.169Z",
-      "matchContext": {
-        "referee": "Lorenzo Hernandez",
-        "refereeStats": {
-          "country": "USA",
-          "matches": 34,
-          "avgYellow": 4.21,
-          "avgRed": 0.18,
-          "avgFouls": 23,
-          "avgGoals": 3.12
-        },
-        "weather": {
-          "description": "clear",
-          "temperatureC": 14,
-          "windSpeedKmh": 63
-        },
-        "travelDistanceKm": 428,
-        "halfTimeScore": {
-          "home": 1,
-          "away": 0
-        },
-        "stageName": "League phase",
-        "venueCity": "Foxborough",
-        "venueCountry": "USA",
-        "venueCapacity": 66829
-      }
-    },
-    "mls-2026-11-21-dallas-portland-timbe-3lxmia": {
-      "game": "mls-2026-11-21-dallas-portland-timbe-3lxmia",
-      "model": {
-        "id": "pitchlab-statistical-mls",
-        "version": "1.0.0",
-        "status": "reference",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 1.8841730365951694,
-        "away": 1.8617324703652482,
-        "total": 3.7459055069604177
-      },
-      "x12": [
-        0.39054771057634446,
-        0.22782733881310774,
-        0.3816249242449563
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Dallas gana",
-          "p": 0.39054771057634446,
-          "fairOdds": 2.5605066242080032
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.22782733881310774,
-          "fairOdds": 4.389288858877134
-        },
-        {
-          "market": "h2h",
-          "selection": "Portland Timbers gana",
-          "p": 0.3816249242449563,
-          "fairOdds": 2.620373923371218
-        },
-        {
-          "market": "double_chance",
-          "selection": "Dallas o empate",
-          "p": 0.6183750493894522,
-          "fairOdds": 1.61714157288096
-        },
-        {
-          "market": "double_chance",
-          "selection": "Portland Timbers o empate",
-          "p": 0.6094522630580641,
-          "fairOdds": 1.6408176006801165
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.7721726348213007,
-          "fairOdds": 1.2950471888082695
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.887929064913683,
-          "fairOdds": 1.126216090355384
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.722253847747787,
-          "fairOdds": 1.3845547560851523
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.277746152252213,
-          "fairOdds": 3.600409913480745
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.5153859449649227,
-          "fairOdds": 1.9402935019271048
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.48461405503507726,
-          "fairOdds": 2.0634977248598747
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.7162564024364003,
-          "fairOdds": 1.396148078535039
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.2837435975635997,
-          "fairOdds": 3.5243085961643774
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Dallas gana",
-              "p": 0.39054771057634446,
-              "fairOdds": 2.5605066242080032
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.22782733881310774,
-              "fairOdds": 4.389288858877134
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Portland Timbers gana",
-              "p": 0.3816249242449563,
-              "fairOdds": 2.620373923371218
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Dallas o empate",
-              "p": 0.6183750493894522,
-              "fairOdds": 1.61714157288096
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Portland Timbers o empate",
-              "p": 0.6094522630580641,
-              "fairOdds": 1.6408176006801165
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.7721726348213007,
-              "fairOdds": 1.2950471888082695
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.887929064913683,
-              "fairOdds": 1.126216090355384
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.722253847747787,
-              "fairOdds": 1.3845547560851523
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.277746152252213,
-              "fairOdds": 3.600409913480745
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.5153859449649227,
-              "fairOdds": 1.9402935019271048
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.48461405503507726,
-              "fairOdds": 2.0634977248598747
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.7162564024364003,
-              "fairOdds": 1.396148078535039
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.2837435975635997,
-              "fairOdds": 3.5243085961643774
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 1,
-        "away": 1,
-        "p": 0.08946140652842896
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "1.68 goles/partido",
-          "detail": "19 partidos · ajustado a 1.63"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.65 recibidos/partido",
-          "detail": "ajustado a 1.60"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "2.00 goles/partido",
-          "detail": "ajustado a 1.87"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "1.53 recibidos/partido",
-          "detail": "ajustado a 1.51"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "Incluida",
-          "detail": "Ajuste del modelo PitchLab"
-        },
-        {
-          "key": "sample_size",
-          "label": "Muestra",
-          "value": "19 y 20 partidos",
-          "detail": "Temporada actual"
-        }
-      ],
-      "steps": [
-        "Sincronizando MLS · corte 19 nov 2026, 10:13",
-        "Fuerza de ataque y defensa · DAL 1.68 / 1.53 · POR 2.00 / 1.65",
-        "Ajuste por localía y tamaño de muestra (19 partidos)",
-        "Proyección de goles 1.88 – 1.86",
-        "Evaluando 196 marcadores posibles",
-        "13 mercados listos · marcador más probable 1–1"
-      ],
-      "inputsAsOf": "2026-11-19T16:13:44.585Z",
-      "publishedAt": "2026-11-19T16:13:44.585Z",
-      "source": "pitchlab-football-v1",
-      "picks": [
-        {
-          "profile": "conservadora",
-          "market": "totals",
-          "selection": "over_1.5",
-          "label": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.887929064913683,
-          "fairOdds": 1.126216090355384
-        },
-        {
-          "profile": "intermedia",
-          "market": "double_chance",
-          "selection": "1x",
-          "label": "Dallas o empate",
-          "p": 0.6183750493894522,
-          "fairOdds": 1.61714157288096
-        },
-        {
-          "profile": "arriesgada",
-          "market": "totals",
-          "selection": "over_3.5",
-          "label": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.5153859449649227,
-          "fairOdds": 1.9402935019271048
-        }
-      ],
-      "confidence": {
-        "score": 37,
-        "level": "baja",
-        "reasons": [
-          "Partido parejo",
-          "Muestra suficiente"
-        ]
-      },
-      "projectedScore": {
-        "home": 2,
-        "away": 1,
-        "p": 0.07754958491504098
-      },
-      "insights": {
-        "why": [
-          "Dallas gana en 39 % de los escenarios; el empate, en 23 %.",
-          "Portland Timbers anota 18 % más que la media."
-        ],
-        "headToHead": [
-          {
-            "date": "2026-09-13",
-            "homeTeamId": "mls.dallas",
-            "awayTeamId": "mls.portland-timbers",
-            "homeGoals": 2,
-            "awayGoals": 1
-          },
-          {
-            "date": "2026-07-23",
-            "homeTeamId": "mls.portland-timbers",
-            "awayTeamId": "mls.dallas",
-            "homeGoals": 2,
-            "awayGoals": 2
-          }
-        ],
-        "restDays": {
-          "home": 13,
-          "away": 13
-        }
-      },
-      "picksAt": "2026-11-20T13:22:46.169Z",
-      "matchContext": {
-        "referee": "Alexis Da Silva",
-        "refereeStats": {
-          "country": "USA",
-          "matches": 47,
-          "avgYellow": 4.51,
-          "avgRed": 0.09,
-          "avgFouls": 25.7,
-          "avgGoals": 3.02
-        },
-        "weather": {
-          "description": "cloudy",
-          "temperatureC": 14,
-          "windSpeedKmh": 93
-        },
-        "travelDistanceKm": 2602,
-        "halfTimeScore": {
-          "home": 0,
-          "away": 0
-        },
-        "stageName": "League phase",
-        "venueCity": "Frisco",
-        "venueCountry": "USA",
-        "venueCapacity": 20500
-      }
-    },
-    "mls-2026-11-21-inter-miami-columbus-crew-2poqfc": {
-      "game": "mls-2026-11-21-inter-miami-columbus-crew-2poqfc",
-      "model": {
-        "id": "pitchlab-statistical-mls",
-        "version": "2.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 2.368214117632364,
-        "away": 1.901325335001956,
-        "total": 4.26953945263432,
-        "margin": 0.4668887826304078
-      },
-      "x12": [
-        0.48530086625980773,
-        0.2029428806342024,
-        0.31175625310598903
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Inter Miami gana",
-          "p": 0.48530086625980773,
-          "fairOdds": 2.06057740573792
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.2029428806342024,
-          "fairOdds": 4.927494854093777
-        },
-        {
-          "market": "h2h",
-          "selection": "Columbus Crew gana",
-          "p": 0.31175625310598903,
-          "fairOdds": 3.2076341373657256
-        },
-        {
-          "market": "double_chance",
-          "selection": "Inter Miami o empate",
-          "p": 0.6882437468940101,
-          "fairOdds": 1.452973607843037
-        },
-        {
-          "market": "double_chance",
-          "selection": "Columbus Crew o empate",
-          "p": 0.5146991337401914,
-          "fairOdds": 1.9428826171383797
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.7970571193657967,
-          "fairOdds": 1.2546152285744354
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.9300645882149483,
-          "fairOdds": 1.0751941453004648
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.7987843222509141,
-          "fairOdds": 1.251902387345404
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.20121567774908589,
-          "fairOdds": 4.96979167422029
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.6173275050469247,
-          "fairOdds": 1.6198857038193808
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.3826724949530753,
-          "fairOdds": 2.613200617208257
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.7747454183188688,
-          "fairOdds": 1.290746581205881
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.22525458168113122,
-          "fairOdds": 4.439421353993114
-        },
-        {
-          "market": "team_totals",
-          "selection": "Inter Miami más de 1.5",
-          "line": 1.5,
-          "p": 0.6845620232866712,
-          "fairOdds": 1.4607880162543492
-        },
-        {
-          "market": "team_totals",
-          "selection": "Inter Miami menos de 1.5",
-          "line": 1.5,
-          "p": 0.31543797671332885,
-          "fairOdds": 3.170195327840324
-        },
-        {
-          "market": "team_totals",
-          "selection": "Columbus Crew más de 1.5",
-          "line": 1.5,
-          "p": 0.5666252639539103,
-          "fairOdds": 1.7648348275578136
-        },
-        {
-          "market": "team_totals",
-          "selection": "Columbus Crew menos de 1.5",
-          "line": 1.5,
-          "p": 0.43337473604608967,
-          "fairOdds": 2.30747184093733
-        },
-        {
-          "market": "correct_score",
-          "selection": "2–1",
-          "p": 0.0745847120448034,
-          "fairOdds": 13.407573383125689
-        },
-        {
-          "market": "correct_score",
-          "selection": "2–2",
-          "p": 0.07090490130730513,
-          "fairOdds": 14.103397389497147
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–1",
-          "p": 0.06676743811199987,
-          "fairOdds": 14.977360645806682
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Inter Miami gana",
-              "p": 0.48530086625980773,
-              "fairOdds": 2.06057740573792
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.2029428806342024,
-              "fairOdds": 4.927494854093777
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Columbus Crew gana",
-              "p": 0.31175625310598903,
-              "fairOdds": 3.2076341373657256
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Inter Miami o empate",
-              "p": 0.6882437468940101,
-              "fairOdds": 1.452973607843037
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Columbus Crew o empate",
-              "p": 0.5146991337401914,
-              "fairOdds": 1.9428826171383797
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.7970571193657967,
-              "fairOdds": 1.2546152285744354
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.9300645882149483,
-              "fairOdds": 1.0751941453004648
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.7987843222509141,
-              "fairOdds": 1.251902387345404
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.20121567774908589,
-              "fairOdds": 4.96979167422029
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.6173275050469247,
-              "fairOdds": 1.6198857038193808
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.3826724949530753,
-              "fairOdds": 2.613200617208257
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.7747454183188688,
-              "fairOdds": 1.290746581205881
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.22525458168113122,
-              "fairOdds": 4.439421353993114
-            }
-          ]
-        },
-        {
-          "group": "Goles por equipo (1.5)",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "Inter Miami más de 1.5",
-              "line": 1.5,
-              "p": 0.6845620232866712,
-              "fairOdds": 1.4607880162543492
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "Inter Miami menos de 1.5",
-              "line": 1.5,
-              "p": 0.31543797671332885,
-              "fairOdds": 3.170195327840324
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "Columbus Crew más de 1.5",
-              "line": 1.5,
-              "p": 0.5666252639539103,
-              "fairOdds": 1.7648348275578136
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "Columbus Crew menos de 1.5",
-              "line": 1.5,
-              "p": 0.43337473604608967,
-              "fairOdds": 2.30747184093733
-            }
-          ]
-        },
-        {
-          "group": "Marcador exacto (más probables)",
-          "rows": [
-            {
-              "market": "correct_score",
-              "selection": "2-1",
-              "label": "2–1",
-              "p": 0.0745847120448034,
-              "fairOdds": 13.407573383125689
-            },
-            {
-              "market": "correct_score",
-              "selection": "2-2",
-              "label": "2–2",
-              "p": 0.07090490130730513,
-              "fairOdds": 14.103397389497147
-            },
-            {
-              "market": "correct_score",
-              "selection": "1-1",
-              "label": "1–1",
-              "p": 0.06676743811199987,
-              "fairOdds": 14.977360645806682
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 2,
-        "away": 1,
-        "p": 0.0745847120448034
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "1.93 goles/partido",
-          "detail": "33 % más que la media · 19 partidos"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.45 concedidos/partido",
-          "detail": "4 % menos que la media · 19 partidos"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "1.90 goles/partido",
-          "detail": "25 % más que la media · ajustado por rival"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "1.52 concedidos/partido",
-          "detail": "en la media de la liga · ajustado por rival"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "×1.23",
-          "detail": "estimada de 294 partidos"
-        },
-        {
-          "key": "uncertainty",
-          "label": "Intervalo 90%",
-          "value": "goles 3.4–5.7",
-          "detail": "local 30%–74% · 294 partidos"
-        },
-        {
-          "key": "home_position",
-          "label": "Posición local",
-          "value": "11.º · 29 pts",
-          "detail": "de 30 equipos"
-        },
-        {
-          "key": "away_position",
-          "label": "Posición visitante",
-          "value": "10.º · 31 pts",
-          "detail": "de 30 equipos"
-        },
-        {
-          "key": "home_form",
-          "label": "Forma local",
-          "value": "G-P-E-G-E · 8 pts",
-          "detail": "10 goles a favor · 9 en contra"
-        },
-        {
-          "key": "away_form",
-          "label": "Forma visitante",
-          "value": "G-G-G-G-G · 15 pts",
-          "detail": "15 goles a favor · 5 en contra"
-        }
-      ],
-      "steps": [
-        "Sincronizando MLS · corte 21 nov 2026, 04:14",
-        "Fuerza ajustada por rival · INT 1.33 / 1.01 · COL 1.25 / 0.96",
-        "Ponderando 259.8 partidos por antigüedad y calidad del rival",
-        "Proyección de goles 2.37 – 1.90 · total 4.27",
-        "Simulando 121 marcadores con incertidumbre del ajuste",
-        "20 mercados listos · marcador proyectado 2–1"
-      ],
-      "inputsAsOf": "2026-11-21T04:14:45.246Z",
-      "publishedAt": "2026-11-21T04:14:45.246Z",
-      "source": "pitchlab-football-v2",
-      "picks": [
-        {
-          "profile": "conservadora",
-          "market": "totals",
-          "selection": "over_1.5",
-          "label": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.9300645882149483,
-          "fairOdds": 1.0751941453004648
-        },
-        {
-          "profile": "intermedia",
-          "market": "double_chance",
-          "selection": "1x",
-          "label": "Inter Miami o empate",
-          "p": 0.6882437468940101,
-          "fairOdds": 1.452973607843037
-        },
-        {
-          "profile": "arriesgada",
-          "market": "double_chance",
-          "selection": "x2",
-          "label": "Columbus Crew o empate",
-          "p": 0.5146991337401914,
-          "fairOdds": 1.9428826171383797
-        }
-      ],
-      "confidence": {
-        "score": 47,
-        "level": "media",
-        "reasons": [
-          "Muestra suficiente",
-          "Rango de incertidumbre amplio"
-        ]
-      },
-      "projectedScore": {
-        "home": 2,
-        "away": 1,
-        "p": 0.0745847120448034
-      },
-      "insights": {
-        "why": [
-          "Inter Miami gana en 49% de los escenarios; el empate, en 20%.",
-          "Inter Miami anota 33 % más que la media.",
-          "Columbus Crew anota 25 % más que la media."
-        ],
-        "headToHead": [
-          {
-            "date": "2026-09-27",
-            "homeTeamId": "mls.columbus-crew",
-            "awayTeamId": "mls.inter-miami",
-            "homeGoals": 2,
-            "awayGoals": 1
-          },
-          {
-            "date": "2026-08-02",
-            "homeTeamId": "mls.inter-miami",
-            "awayTeamId": "mls.columbus-crew",
-            "homeGoals": 2,
-            "awayGoals": 2
-          }
-        ],
-        "restDays": {
-          "home": 14,
-          "away": 14
-        }
-      },
-      "picksAt": "2026-11-21T04:14:45.246Z",
-      "matchContext": {
-        "referee": "Allen Chapman",
-        "refereeStats": {
-          "country": "USA",
-          "matches": 59,
-          "avgYellow": 3.41,
-          "avgRed": 0.14,
-          "avgFouls": 20,
-          "avgGoals": 3.08
-        },
-        "weather": {
-          "description": "clear",
-          "temperatureC": 26,
-          "windSpeedKmh": 92
-        },
-        "travelDistanceKm": 1558,
-        "halfTimeScore": {
-          "home": 0,
-          "away": 1
-        },
-        "stageName": "League phase",
-        "venueCity": "Miami",
-        "venueCountry": "USA",
-        "venueCapacity": 26700
-      }
-    },
     "mls-2026-11-22-nashville-cincinnati-ck4xwp": {
       "game": "mls-2026-11-22-nashville-cincinnati-ck4xwp",
       "model": {
@@ -3934,10 +2616,10 @@
         "referee": "Guido Gonzales Jr",
         "refereeStats": {
           "country": "USA",
-          "matches": 55,
-          "avgYellow": 4.38,
-          "avgRed": 0.24,
-          "avgFouls": 24.2,
+          "matches": 56,
+          "avgYellow": 4.41,
+          "avgRed": 0.23,
+          "avgFouls": 24.4,
           "avgGoals": 2.89
         },
         "weather": {
@@ -6903,11 +5585,11 @@
         "referee": "Pierre-Luc Lauziere",
         "refereeStats": {
           "country": "USA",
-          "matches": 54,
-          "avgYellow": 3.7,
+          "matches": 55,
+          "avgYellow": 3.67,
           "avgRed": 0.07,
-          "avgFouls": 24.1,
-          "avgGoals": 2.96
+          "avgFouls": 24.2,
+          "avgGoals": 2.98
         },
         "weather": {
           "description": "cloudy",
@@ -8138,18 +6820,22 @@
         "referee": "Guido Gonzales Jr",
         "refereeStats": {
           "country": "USA",
-          "matches": 55,
-          "avgYellow": 4.38,
-          "avgRed": 0.24,
-          "avgFouls": 24.2,
+          "matches": 56,
+          "avgYellow": 4.41,
+          "avgRed": 0.23,
+          "avgFouls": 24.4,
           "avgGoals": 2.89
         },
         "weather": {
-          "description": "rain",
+          "description": "clear",
           "temperatureC": 4,
           "windSpeedKmh": 28
         },
         "travelDistanceKm": 428,
+        "halfTimeScore": {
+          "home": 1,
+          "away": 1
+        },
         "stageName": "League phase",
         "venueCity": "Foxborough",
         "venueCountry": "USA",
@@ -8637,16 +7323,20 @@
         "referee": "Allen Chapman",
         "refereeStats": {
           "country": "USA",
-          "matches": 59,
-          "avgYellow": 3.41,
-          "avgRed": 0.14,
-          "avgFouls": 20,
-          "avgGoals": 3.08
+          "matches": 60,
+          "avgYellow": 3.37,
+          "avgRed": 0.13,
+          "avgFouls": 20.1,
+          "avgGoals": 3.05
         },
         "weather": {
           "description": "clear",
           "temperatureC": 12,
           "windSpeedKmh": 49
+        },
+        "halfTimeScore": {
+          "home": 0,
+          "away": 0
         },
         "stageName": "League phase",
         "venueCity": "St. Louis",
@@ -9150,19 +7840,23 @@
         "referee": "Pierre-Luc Lauziere",
         "refereeStats": {
           "country": "USA",
-          "matches": 54,
-          "avgYellow": 3.7,
+          "matches": 55,
+          "avgYellow": 3.67,
           "avgRed": 0.07,
-          "avgFouls": 24.1,
-          "avgGoals": 2.96
+          "avgFouls": 24.2,
+          "avgGoals": 2.98
         },
         "weather": {
-          "description": "unknown",
+          "description": "clear",
           "temperatureC": 14,
           "windSpeedKmh": 8
         },
         "travelDistanceKm": 2599,
-        "stageName": "League phase",
+        "halfTimeScore": {
+          "home": 1,
+          "away": 1
+        },
+        "stageName": "Round 1",
         "venueCity": "San Jose",
         "venueCountry": "USA",
         "venueCapacity": 18000
@@ -9657,19 +8351,19 @@
       "name": "Philadelphia Union",
       "shortName": "Philadelphia Union",
       "code": "PHI",
-      "played": 21,
+      "played": 22,
       "won": 14,
       "drawn": 4,
-      "lost": 3,
-      "goalsFor": 49,
-      "goalsAgainst": 24,
+      "lost": 4,
+      "goalsFor": 50,
+      "goalsAgainst": 26,
       "points": 46,
       "form": [
-        "D",
         "L",
         "W",
         "L",
-        "W"
+        "W",
+        "L"
       ]
     },
     {
@@ -9697,19 +8391,19 @@
       "name": "St.Louis City",
       "shortName": "St.Louis City",
       "code": "STL",
-      "played": 22,
-      "won": 12,
+      "played": 23,
+      "won": 13,
       "drawn": 5,
       "lost": 5,
-      "goalsFor": 47,
+      "goalsFor": 48,
       "goalsAgainst": 34,
-      "points": 41,
+      "points": 44,
       "form": [
         "L",
+        "W",
+        "W",
         "L",
-        "W",
-        "W",
-        "L"
+        "W"
       ]
     },
     {
@@ -9729,6 +8423,26 @@
         "W",
         "D",
         "W",
+        "W"
+      ]
+    },
+    {
+      "teamId": "mls.new-england-revolution",
+      "name": "New England Revolution",
+      "shortName": "New England Revolution",
+      "code": "NEW",
+      "played": 23,
+      "won": 12,
+      "drawn": 3,
+      "lost": 8,
+      "goalsFor": 37,
+      "goalsAgainst": 31,
+      "points": 39,
+      "form": [
+        "L",
+        "L",
+        "W",
+        "L",
         "W"
       ]
     },
@@ -9790,26 +8504,6 @@
         "W",
         "W",
         "D"
-      ]
-    },
-    {
-      "teamId": "mls.new-england-revolution",
-      "name": "New England Revolution",
-      "shortName": "New England Revolution",
-      "code": "NEW",
-      "played": 22,
-      "won": 11,
-      "drawn": 3,
-      "lost": 8,
-      "goalsFor": 35,
-      "goalsAgainst": 30,
-      "points": 36,
-      "form": [
-        "W",
-        "L",
-        "L",
-        "W",
-        "L"
       ]
     },
     {
@@ -9877,19 +8571,19 @@
       "name": "Houston Dynamo",
       "shortName": "Houston Dynamo",
       "code": "HOU",
-      "played": 22,
+      "played": 23,
       "won": 8,
       "drawn": 8,
-      "lost": 6,
-      "goalsFor": 28,
-      "goalsAgainst": 24,
+      "lost": 7,
+      "goalsFor": 29,
+      "goalsAgainst": 27,
       "points": 32,
       "form": [
+        "L",
+        "L",
+        "L",
         "W",
-        "L",
-        "L",
-        "L",
-        "W"
+        "L"
       ]
     },
     {
@@ -9957,17 +8651,37 @@
       "name": "Los Angeles FC",
       "shortName": "Los Angeles",
       "code": "LOS",
-      "played": 21,
+      "played": 22,
       "won": 6,
       "drawn": 8,
-      "lost": 7,
+      "lost": 8,
       "goalsFor": 34,
-      "goalsAgainst": 27,
+      "goalsAgainst": 28,
       "points": 26,
       "form": [
-        "D",
         "L",
         "L",
+        "L",
+        "W",
+        "L"
+      ]
+    },
+    {
+      "teamId": "mls.san-jose-earthquakes",
+      "name": "San Jose Earthquakes",
+      "shortName": "San Jose Earthquakes",
+      "code": "SAN",
+      "played": 22,
+      "won": 6,
+      "drawn": 8,
+      "lost": 8,
+      "goalsFor": 30,
+      "goalsAgainst": 41,
+      "points": 26,
+      "form": [
+        "W",
+        "L",
+        "W",
         "L",
         "W"
       ]
@@ -10050,26 +8764,6 @@
         "L",
         "W",
         "D"
-      ]
-    },
-    {
-      "teamId": "mls.san-jose-earthquakes",
-      "name": "San Jose Earthquakes",
-      "shortName": "San Jose Earthquakes",
-      "code": "SAN",
-      "played": 21,
-      "won": 5,
-      "drawn": 8,
-      "lost": 8,
-      "goalsFor": 27,
-      "goalsAgainst": 40,
-      "points": 23,
-      "form": [
-        "D",
-        "W",
-        "L",
-        "W",
-        "L"
       ]
     },
     {

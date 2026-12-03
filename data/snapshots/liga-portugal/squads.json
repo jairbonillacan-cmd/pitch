@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "liga-portugal",
   "seasonLabel": "2026/27",
-  "observedAt": "2026-12-02T08:29:59.019Z",
+  "observedAt": "2026-12-03T13:08:04.071Z",
   "teams": [
     {
       "teamId": "liga-portugal.alverca",
@@ -24,7 +24,7 @@
           "winPct": 0
         }
       },
-      "updatedAt": "2026-12-02T08:29:59.019Z",
+      "updatedAt": "2026-12-03T13:08:04.071Z",
       "players": [
         {
           "id": "liga-portugal.alverca.andre-paulo",
@@ -198,8 +198,8 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 2,
-            "shotsOnTarget": 1,
+            "shots": 1,
+            "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -347,7 +347,7 @@
             "goals": 0,
             "assists": 0,
             "shots": 2,
-            "shotsOnTarget": 1,
+            "shotsOnTarget": 2,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -1195,7 +1195,7 @@
           "winPct": 35.9
         }
       },
-      "updatedAt": "2026-12-02T08:29:59.019Z",
+      "updatedAt": "2026-12-03T13:08:04.071Z",
       "players": [
         {
           "id": "liga-portugal.casa-pia.abdu-conte",
@@ -1739,7 +1739,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 0,
+            "shots": 2,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -1748,7 +1748,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 0
+            "goalsConceded": 1
           },
           "candidatePicks": []
         },
@@ -2366,7 +2366,7 @@
           "winPct": 57.9
         }
       },
-      "updatedAt": "2026-12-02T08:29:59.019Z",
+      "updatedAt": "2026-12-03T13:08:04.071Z",
       "players": [
         {
           "id": "liga-portugal.sporting-cp.diego-callai",
@@ -2575,9 +2575,9 @@
           "stats": {
             "appearances": 0,
             "subIns": 0,
-            "goals": 1,
+            "goals": 0,
             "assists": 0,
-            "shots": 0,
+            "shots": 1,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -2586,7 +2586,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 0
+            "goalsConceded": 2
           },
           "candidatePicks": []
         },
@@ -2945,10 +2945,10 @@
           "stats": {
             "appearances": 0,
             "subIns": 0,
-            "goals": 2,
+            "goals": 0,
             "assists": 0,
-            "shots": 3,
-            "shotsOnTarget": 3,
+            "shots": 0,
+            "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -2956,7 +2956,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 2
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -3002,7 +3002,7 @@
           "slug": "moncef-zekri",
           "name": "Moncef Zekri",
           "shortName": "M. Zekri",
-          "jersey": "5",
+          "jersey": "18",
           "positionGroup": "DEF",
           "positionLabel": "Defensa",
           "age": 18,
@@ -3039,7 +3039,7 @@
           "slug": "nestory-irankunda",
           "name": "Nestory Irankunda",
           "shortName": "N. Irankunda",
-          "jersey": "19",
+          "jersey": "66",
           "positionGroup": "FWD",
           "positionLabel": "Delantero",
           "age": 20,
@@ -3426,7 +3426,7 @@
           "winPct": 31.4
         }
       },
-      "updatedAt": "2026-12-02T08:29:59.019Z",
+      "updatedAt": "2026-12-03T13:08:04.071Z",
       "players": [
         {
           "id": "liga-portugal.moreirense.afonso-assis",
@@ -3688,6 +3688,43 @@
           "candidatePicks": []
         },
         {
+          "id": "liga-portugal.moreirense.dante",
+          "slug": "dante",
+          "name": "Dante",
+          "shortName": "Dante",
+          "jersey": "35",
+          "positionGroup": "FWD",
+          "positionLabel": "Delantero",
+          "age": 18,
+          "birthDate": "2008-04-13",
+          "heightCm": null,
+          "weightKg": null,
+          "preferredFoot": "L",
+          "nationality": "Brazil",
+          "nationalityCode": null,
+          "photoKey": "pl-p:238456",
+          "availability": "available",
+          "injuryDetail": null,
+          "expectedReturn": null,
+          "stats": {
+            "appearances": 0,
+            "subIns": 0,
+            "goals": 0,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsSuffered": 0,
+            "yellowCards": 0,
+            "redCards": 0,
+            "offsides": 0,
+            "saves": 0,
+            "shotsFaced": 0,
+            "goalsConceded": 0
+          },
+          "candidatePicks": []
+        },
+        {
           "id": "liga-portugal.moreirense.dante-dias-de-brito",
           "slug": "dante-dias-de-brito",
           "name": "Dante Dias de Brito",
@@ -3888,6 +3925,43 @@
           "nationality": "Brazil",
           "nationalityCode": null,
           "photoKey": "pl-p:5108",
+          "availability": "available",
+          "injuryDetail": null,
+          "expectedReturn": null,
+          "stats": {
+            "appearances": 0,
+            "subIns": 0,
+            "goals": 0,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsSuffered": 0,
+            "yellowCards": 0,
+            "redCards": 0,
+            "offsides": 0,
+            "saves": 0,
+            "shotsFaced": 0,
+            "goalsConceded": 0
+          },
+          "candidatePicks": []
+        },
+        {
+          "id": "liga-portugal.moreirense.jimi-gower",
+          "slug": "jimi-gower",
+          "name": "Jimi Gower",
+          "shortName": "J. Gower",
+          "jersey": "30",
+          "positionGroup": "MID",
+          "positionLabel": "Mediocampista",
+          "age": 22,
+          "birthDate": "2004-10-01",
+          "heightCm": 181,
+          "weightKg": null,
+          "preferredFoot": "R",
+          "nationality": "England",
+          "nationalityCode": null,
+          "photoKey": "pl-p:3973",
           "availability": "available",
           "injuryDetail": null,
           "expectedReturn": null,
@@ -4155,7 +4229,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 1,
+            "shots": 0,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -4164,7 +4238,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 0
+            "goalsConceded": 1
           },
           "candidatePicks": []
         },
@@ -4258,6 +4332,43 @@
           "nationality": "Serbia",
           "nationalityCode": null,
           "photoKey": "pl-p:2308",
+          "availability": "available",
+          "injuryDetail": null,
+          "expectedReturn": null,
+          "stats": {
+            "appearances": 0,
+            "subIns": 0,
+            "goals": 0,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsSuffered": 0,
+            "yellowCards": 0,
+            "redCards": 0,
+            "offsides": 0,
+            "saves": 0,
+            "shotsFaced": 0,
+            "goalsConceded": 0
+          },
+          "candidatePicks": []
+        },
+        {
+          "id": "liga-portugal.moreirense.michael-dacosta-gonzalez",
+          "slug": "michael-dacosta-gonzalez",
+          "name": "Michael Dacosta Gonzalez",
+          "shortName": "M. D. Gonzalez",
+          "jersey": "44",
+          "positionGroup": "MID",
+          "positionLabel": "Mediocampista",
+          "age": 21,
+          "birthDate": "2005-03-05",
+          "heightCm": 186,
+          "weightKg": null,
+          "preferredFoot": "L",
+          "nationality": "Spain",
+          "nationalityCode": null,
+          "photoKey": "pl-p:22861",
           "availability": "available",
           "injuryDetail": null,
           "expectedReturn": null,
@@ -4451,7 +4562,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 1,
+            "shots": 3,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -4460,7 +4571,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 2
+            "goalsConceded": 1
           },
           "candidatePicks": []
         },
@@ -4523,7 +4634,7 @@
           "winPct": 40.2
         }
       },
-      "updatedAt": "2026-12-02T08:29:59.019Z",
+      "updatedAt": "2026-12-03T13:08:04.071Z",
       "players": [
         {
           "id": "liga-portugal.santa-clara.afonso-duarte",
@@ -4584,10 +4695,10 @@
           "stats": {
             "appearances": 0,
             "subIns": 0,
-            "goals": 0,
+            "goals": 1,
             "assists": 0,
-            "shots": 2,
-            "shotsOnTarget": 0,
+            "shots": 3,
+            "shotsOnTarget": 2,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -4595,7 +4706,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 2
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -4678,7 +4789,7 @@
           "slug": "doque-seydou-fofana",
           "name": "Doque Seydou Fofana",
           "shortName": "D. S. Fofana",
-          "jersey": "81",
+          "jersey": null,
           "positionGroup": "MID",
           "positionLabel": "Mediocampista",
           "age": 19,
@@ -5039,7 +5150,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 2
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -5067,7 +5178,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 0,
+            "shots": 1,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -5187,7 +5298,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 0
+            "goalsConceded": 2
           },
           "candidatePicks": []
         },
@@ -5215,8 +5326,8 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 1,
-            "shotsOnTarget": 0,
+            "shots": 2,
+            "shotsOnTarget": 1,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -5224,7 +5335,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 2
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -5296,9 +5407,9 @@
             "yellowCards": 0,
             "redCards": 0,
             "offsides": 0,
-            "saves": 0,
+            "saves": 2,
             "shotsFaced": 0,
-            "goalsConceded": 0
+            "goalsConceded": 2
           },
           "candidatePicks": []
         },
@@ -5437,7 +5548,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 0,
+            "shots": 1,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -5456,8 +5567,8 @@
           "name": "Tiago Duarte",
           "shortName": "T. Duarte",
           "jersey": "80",
-          "positionGroup": "FWD",
-          "positionLabel": "Delantero",
+          "positionGroup": "DEF",
+          "positionLabel": "Defensa",
           "age": 22,
           "birthDate": "2004-05-01",
           "heightCm": 180,
@@ -5731,7 +5842,7 @@
           "winPct": 35.2
         }
       },
-      "updatedAt": "2026-12-02T08:29:59.019Z",
+      "updatedAt": "2026-12-03T13:08:04.071Z",
       "players": [
         {
           "id": "liga-portugal.gil-vicente.agustin-moreira",
@@ -5897,6 +6008,43 @@
           "nationality": "France",
           "nationalityCode": null,
           "photoKey": "pl-p:4843",
+          "availability": "available",
+          "injuryDetail": null,
+          "expectedReturn": null,
+          "stats": {
+            "appearances": 0,
+            "subIns": 0,
+            "goals": 0,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsSuffered": 0,
+            "yellowCards": 0,
+            "redCards": 0,
+            "offsides": 0,
+            "saves": 0,
+            "shotsFaced": 0,
+            "goalsConceded": 0
+          },
+          "candidatePicks": []
+        },
+        {
+          "id": "liga-portugal.gil-vicente.bassco-soyer",
+          "slug": "bassco-soyer",
+          "name": "Bassco Soyer",
+          "shortName": "B. Soyer",
+          "jersey": "88",
+          "positionGroup": "MID",
+          "positionLabel": "Mediocampista",
+          "age": 20,
+          "birthDate": "2006-10-17",
+          "heightCm": 167,
+          "weightKg": null,
+          "preferredFoot": "R",
+          "nationality": "Peru",
+          "nationalityCode": null,
+          "photoKey": "pl-p:4254",
           "availability": "available",
           "injuryDetail": null,
           "expectedReturn": null,
@@ -6543,7 +6691,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 1
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -6865,7 +7013,7 @@
           "winPct": 16.9
         }
       },
-      "updatedAt": "2026-12-02T08:29:59.019Z",
+      "updatedAt": "2026-12-03T13:08:04.071Z",
       "players": [
         {
           "id": "liga-portugal.nacional.abdel-kader-njoya",
@@ -7002,7 +7150,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 1,
+            "shots": 0,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -8036,7 +8184,7 @@
           "winPct": 39.3
         }
       },
-      "updatedAt": "2026-12-02T08:29:59.019Z",
+      "updatedAt": "2026-12-03T13:08:04.071Z",
       "players": [
         {
           "id": "liga-portugal.academico-viseu.alejandro-mestanza",
@@ -8365,7 +8513,7 @@
             "yellowCards": 0,
             "redCards": 0,
             "offsides": 0,
-            "saves": 5,
+            "saves": 3,
             "shotsFaced": 0,
             "goalsConceded": 1
           },
@@ -8617,8 +8765,8 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 2,
-            "shotsOnTarget": 1,
+            "shots": 0,
+            "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -8950,7 +9098,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 2,
+            "shots": 0,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,

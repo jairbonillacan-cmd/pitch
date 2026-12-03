@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "coppa-italia",
   "season": "2026/27",
-  "updatedAt": "2026-12-02T08:29:59.019Z",
+  "updatedAt": "2026-12-03T13:08:04.071Z",
   "matches": [
     {
       "id": "coppa-italia-2026-08-08-l-r-vicenza-catania-ebh5yz",
@@ -321,6 +321,17 @@
       "awayTeam": "coppa-italia.genoa",
       "homeScore": 1,
       "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "coppa-italia-2026-12-02-como-cremonese-77v582",
+      "date": "2026-12-02",
+      "startTime": "2026-12-02T20:00:00.000Z",
+      "round": "Round of 16",
+      "homeTeam": "coppa-italia.como",
+      "awayTeam": "coppa-italia.cremonese",
+      "homeScore": 0,
+      "awayScore": 2,
       "neutralSite": false
     }
   ]
