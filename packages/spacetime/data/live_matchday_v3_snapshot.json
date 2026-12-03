@@ -1,7 +1,7 @@
 {
   "schema_version": "3.2.0",
   "suite_codename": "PitchLab Spacetime Suite v3.2",
-  "generated_at": "2026-12-02T14:41:24Z",
+  "generated_at": "2026-12-03T19:08:20Z",
   "n_matchups": 242,
   "n_teams": 376,
   "python_total_latency_ms": 110.5195,
@@ -24,7 +24,7 @@
   "institutionally_confirmed_count": 0,
   "outlooks_meta": {
     "schema_version": "match_outlook_v3.2.0",
-    "generated_at_utc": "2026-12-02T14:41:24Z",
+    "generated_at_utc": "2026-12-03T19:08:20Z",
     "max_quote_age_hours": 72,
     "n_outlooks_total": 130,
     "n_football": 84,
@@ -38,14 +38,14 @@
       "nfl": 46,
       "serie-a": 17
     },
-    "n_with_fresh_sharp_quotes_lt_72h": 3,
-    "n_with_any_fresh_quotes_lt_72h": 3,
+    "n_with_fresh_sharp_quotes_lt_72h": 0,
+    "n_with_any_fresh_quotes_lt_72h": 0,
     "timeseries_files_scanned": 1,
-    "timeseries_rows_validated": 2943,
-    "timeseries_rows_fresh_lt_72h": 2943,
-    "capture_status": "active_permitted_capture",
-    "health_generated_at_utc": "2026-12-02T14:41:24Z",
-    "regeneration_latency_ms": 460.6823,
+    "timeseries_rows_validated": 2578,
+    "timeseries_rows_fresh_lt_72h": 2578,
+    "capture_status": "active_no_matching_events",
+    "health_generated_at_utc": "2026-12-03T19:08:20Z",
+    "regeneration_latency_ms": 357.8072,
     "active_sources": [
       "bzzoiro_odds"
     ]
@@ -60,7 +60,7 @@
       "homeTeam": "Buffalo Bills",
       "awayTeam": "Minnesota Vikings",
       "kickoffUtc": null,
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -240,7 +240,7 @@
       "homeTeam": "Buffalo Bills",
       "awayTeam": "New York Jets",
       "kickoffUtc": null,
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -420,7 +420,7 @@
       "homeTeam": "Carolina Panthers",
       "awayTeam": "New Orleans Saints",
       "kickoffUtc": null,
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -600,7 +600,7 @@
       "homeTeam": "Houston Texans",
       "awayTeam": "Cleveland Browns",
       "kickoffUtc": null,
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -780,7 +780,7 @@
       "homeTeam": "Jacksonville Jaguars",
       "awayTeam": "Tennessee Titans",
       "kickoffUtc": "2026-11-29T18:00:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -960,7 +960,7 @@
       "homeTeam": "Kansas City Chiefs",
       "awayTeam": "Atlanta Falcons",
       "kickoffUtc": null,
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -1140,7 +1140,7 @@
       "homeTeam": "Los Angeles Chargers",
       "awayTeam": "Baltimore Ravens",
       "kickoffUtc": null,
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -1320,7 +1320,7 @@
       "homeTeam": "Los Angeles Rams",
       "awayTeam": "Arizona Cardinals",
       "kickoffUtc": null,
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -1500,7 +1500,7 @@
       "homeTeam": "Miami Dolphins",
       "awayTeam": "Indianapolis Colts",
       "kickoffUtc": null,
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -1680,7 +1680,7 @@
       "homeTeam": "Minnesota Vikings",
       "awayTeam": "Green Bay Packers",
       "kickoffUtc": null,
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -1860,7 +1860,7 @@
       "homeTeam": "New England Patriots",
       "awayTeam": "Detroit Lions",
       "kickoffUtc": null,
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -2040,7 +2040,7 @@
       "homeTeam": "Pittsburgh Steelers",
       "awayTeam": "Cincinnati Bengals",
       "kickoffUtc": null,
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -2220,7 +2220,7 @@
       "homeTeam": "San Francisco 49ers",
       "awayTeam": "Dallas Cowboys",
       "kickoffUtc": null,
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -2400,7 +2400,7 @@
       "homeTeam": "Seattle Seahawks",
       "awayTeam": "Las Vegas Raiders",
       "kickoffUtc": null,
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -2580,7 +2580,7 @@
       "homeTeam": "Washington Commanders",
       "awayTeam": "New York Giants",
       "kickoffUtc": null,
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -2760,7 +2760,7 @@
       "homeTeam": "Baltimore Ravens",
       "awayTeam": "Jacksonville Jaguars",
       "kickoffUtc": "2026-11-06T01:15:00Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -2940,7 +2940,7 @@
       "homeTeam": "Atlanta Falcons",
       "awayTeam": "Cincinnati Bengals",
       "kickoffUtc": "2026-11-08T14:30:00Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -3120,7 +3120,7 @@
       "homeTeam": "Arizona Cardinals",
       "awayTeam": "Atlanta Falcons",
       "kickoffUtc": "2026-11-08T14:32:00Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -3300,7 +3300,7 @@
       "homeTeam": "Baltimore Ravens",
       "awayTeam": "Buffalo Bills",
       "kickoffUtc": "2026-11-08T14:32:00Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -3480,7 +3480,7 @@
       "homeTeam": "Carolina Panthers",
       "awayTeam": "Denver Broncos",
       "kickoffUtc": "2026-11-08T18:00:00Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -3660,7 +3660,7 @@
       "homeTeam": "Indianapolis Colts",
       "awayTeam": "Dallas Cowboys",
       "kickoffUtc": "2026-11-08T18:00:00Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -3840,7 +3840,7 @@
       "homeTeam": "Kansas City Chiefs",
       "awayTeam": "New York Jets",
       "kickoffUtc": "2026-11-08T18:00:00Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -4020,7 +4020,7 @@
       "homeTeam": "Miami Dolphins",
       "awayTeam": "Detroit Lions",
       "kickoffUtc": "2026-11-08T18:00:00Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -4200,7 +4200,7 @@
       "homeTeam": "New Orleans Saints",
       "awayTeam": "Cleveland Browns",
       "kickoffUtc": "2026-11-08T18:00:00Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -4380,7 +4380,7 @@
       "homeTeam": "Philadelphia Eagles",
       "awayTeam": "New York Giants",
       "kickoffUtc": "2026-11-08T18:00:00Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -4560,7 +4560,7 @@
       "homeTeam": "Washington Commanders",
       "awayTeam": "Los Angeles Rams",
       "kickoffUtc": "2026-11-08T18:00:00Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -4740,7 +4740,7 @@
       "homeTeam": "Los Angeles Chargers",
       "awayTeam": "Houston Texans",
       "kickoffUtc": "2026-11-08T21:05:00Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -4920,7 +4920,7 @@
       "homeTeam": "New England Patriots",
       "awayTeam": "Green Bay Packers",
       "kickoffUtc": "2026-11-08T21:25:00Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -5100,7 +5100,7 @@
       "homeTeam": "San Francisco 49ers",
       "awayTeam": "Las Vegas Raiders",
       "kickoffUtc": "2026-11-08T21:25:00Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -5280,7 +5280,7 @@
       "homeTeam": "Seattle Seahawks",
       "awayTeam": "Arizona Cardinals",
       "kickoffUtc": "2026-11-08T21:25:00Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -5460,7 +5460,7 @@
       "homeTeam": "Chicago Bears",
       "awayTeam": "Tampa Bay Buccaneers",
       "kickoffUtc": "2026-11-09T01:20:00Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -5640,7 +5640,7 @@
       "homeTeam": "Minnesota Vikings",
       "awayTeam": "Buffalo Bills",
       "kickoffUtc": "2026-11-10T01:15:00Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -5820,7 +5820,7 @@
       "homeTeam": "New York Giants",
       "awayTeam": "Washington Commanders",
       "kickoffUtc": "2026-11-13T01:15:00Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -6000,7 +6000,7 @@
       "homeTeam": "Detroit Lions",
       "awayTeam": "New England Patriots",
       "kickoffUtc": "2026-11-15T14:30:00Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -6180,7 +6180,7 @@
       "homeTeam": "Green Bay Packers",
       "awayTeam": "Minnesota Vikings",
       "kickoffUtc": "2026-11-15T18:00:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -6360,7 +6360,7 @@
       "homeTeam": "New York Jets",
       "awayTeam": "Buffalo Bills",
       "kickoffUtc": "2026-11-15T18:00:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -6540,7 +6540,7 @@
       "homeTeam": "Atlanta Falcons",
       "awayTeam": "Kansas City Chiefs",
       "kickoffUtc": "2026-11-15T18:00:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -6720,7 +6720,7 @@
       "homeTeam": "Cleveland Browns",
       "awayTeam": "Houston Texans",
       "kickoffUtc": "2026-11-15T18:00:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -6900,7 +6900,7 @@
       "homeTeam": "Indianapolis Colts",
       "awayTeam": "Miami Dolphins",
       "kickoffUtc": "2026-11-15T18:00:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -7080,7 +7080,7 @@
       "homeTeam": "New Orleans Saints",
       "awayTeam": "Carolina Panthers",
       "kickoffUtc": "2026-11-15T18:00:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -7260,7 +7260,7 @@
       "homeTeam": "Tennessee Titans",
       "awayTeam": "Jacksonville Jaguars",
       "kickoffUtc": "2026-11-15T18:00:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -7440,7 +7440,7 @@
       "homeTeam": "Arizona Cardinals",
       "awayTeam": "Los Angeles Rams",
       "kickoffUtc": "2026-11-15T21:05:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -7620,7 +7620,7 @@
       "homeTeam": "Las Vegas Raiders",
       "awayTeam": "Seattle Seahawks",
       "kickoffUtc": "2026-11-15T21:05:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -7800,7 +7800,7 @@
       "homeTeam": "Dallas Cowboys",
       "awayTeam": "San Francisco 49ers",
       "kickoffUtc": "2026-11-15T21:25:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -7980,7 +7980,7 @@
       "homeTeam": "Cincinnati Bengals",
       "awayTeam": "Pittsburgh Steelers",
       "kickoffUtc": "2026-11-16T01:20:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -8160,7 +8160,7 @@
       "homeTeam": "Baltimore Ravens",
       "awayTeam": "Los Angeles Chargers",
       "kickoffUtc": "2026-11-17T01:15:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "moneyline",
@@ -8340,7 +8340,7 @@
       "homeTeam": "1.FC Unión Berlín",
       "awayTeam": "RB Leipzig",
       "kickoffUtc": "2026-11-21T14:30:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -10245,7 +10245,7 @@
       "homeTeam": "1.FSV Mainz 05",
       "awayTeam": "1.FC Unión Berlín",
       "kickoffUtc": "2026-11-28T14:30:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -12150,7 +12150,7 @@
       "homeTeam": "Bayer 04 Leverkusen",
       "awayTeam": "SC Paderborn 07",
       "kickoffUtc": "2026-11-21T14:30:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -14055,7 +14055,7 @@
       "homeTeam": "Borussia Dortmund",
       "awayTeam": "Bayer 04 Leverkusen",
       "kickoffUtc": "2026-11-29T18:30:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -14066,26 +14066,26 @@
             "selection": "home",
             "label": "Borussia Dortmund (1)",
             "line": null,
-            "p": 0.45588075633989766,
+            "p": 0.4068355788159507,
             "fairOdds": {
-              "decimal": 2.19,
-              "american": 119
+              "decimal": 2.46,
+              "american": 146
             },
-            "pSource": "market_sharp_novig"
+            "pSource": "model"
           },
           "selections": [
             {
               "selection": "home",
               "label": "Borussia Dortmund (1)",
               "line": null,
-              "p": 0.45588075633989766,
+              "p": 0.4068355788159507,
               "fairOdds": {
-                "decimal": 2.19,
-                "american": 119
+                "decimal": 2.46,
+                "american": 146
               },
               "rank": 1,
               "isMostLikely": true,
-              "pSource": "market_sharp_novig",
+              "pSource": "model",
               "calibrationBucket": {
                 "segmentKey": "D1::1x2",
                 "binIndex": 4,
@@ -14100,21 +14100,21 @@
               "dataQuality": {
                 "coverageRatio": 0.336283185840708,
                 "flag": "low_coverage",
-                "sharpMarketAvailable": true
+                "sharpMarketAvailable": false
               }
             },
             {
               "selection": "draw",
               "label": "Empate (X)",
               "line": null,
-              "p": 0.24208060014078933,
+              "p": 0.27959646519423936,
               "fairOdds": {
-                "decimal": 4.13,
-                "american": 313
+                "decimal": 3.58,
+                "american": 258
               },
               "rank": 3,
               "isMostLikely": false,
-              "pSource": "market_sharp_novig",
+              "pSource": "model",
               "calibrationBucket": {
                 "segmentKey": "D1::1x2",
                 "binIndex": 2,
@@ -14129,21 +14129,21 @@
               "dataQuality": {
                 "coverageRatio": 0.336283185840708,
                 "flag": "low_coverage",
-                "sharpMarketAvailable": true
+                "sharpMarketAvailable": false
               }
             },
             {
               "selection": "away",
               "label": "Bayer 04 Leverkusen (2)",
               "line": null,
-              "p": 0.30203864351931303,
+              "p": 0.3135679559898099,
               "fairOdds": {
-                "decimal": 3.31,
-                "american": 231
+                "decimal": 3.19,
+                "american": 219
               },
               "rank": 2,
               "isMostLikely": false,
-              "pSource": "market_sharp_novig",
+              "pSource": "model",
               "calibrationBucket": {
                 "segmentKey": "D1::1x2",
                 "binIndex": 3,
@@ -14158,20 +14158,11 @@
               "dataQuality": {
                 "coverageRatio": 0.336283185840708,
                 "flag": "low_coverage",
-                "sharpMarketAvailable": true
+                "sharpMarketAvailable": false
               }
             }
           ],
-          "market": {
-            "book": "pinnacle",
-            "tsCaptured": "2026-11-29T16:43:39Z",
-            "overround": 0.02502620066235961,
-            "oddsBySelection": {
-              "away": 3.23,
-              "draw": 4.03,
-              "home": 2.14
-            }
-          }
+          "market": null
         },
         {
           "marketKey": "double_chance",
@@ -14182,26 +14173,26 @@
             "selection": "12",
             "label": "Borussia Dortmund o Bayer 04 Leverkusen (12)",
             "line": null,
-            "p": 0.7579193998592106,
+            "p": 0.7204035348057607,
             "fairOdds": {
-              "decimal": 1.32,
-              "american": -312
+              "decimal": 1.39,
+              "american": -256
             },
-            "pSource": "market_sharp_novig"
+            "pSource": "model"
           },
           "selections": [
             {
               "selection": "1X",
               "label": "Borussia Dortmund o Empate (1X)",
               "line": null,
-              "p": 0.697961356480687,
+              "p": 0.6864320440101901,
               "fairOdds": {
-                "decimal": 1.43,
-                "american": -233
+                "decimal": 1.46,
+                "american": -217
               },
               "rank": 2,
               "isMostLikely": false,
-              "pSource": "market_sharp_novig",
+              "pSource": "model",
               "calibrationBucket": {
                 "segmentKey": "THEORETICAL_FALLBACK",
                 "binIndex": 6,
@@ -14216,21 +14207,21 @@
               "dataQuality": {
                 "coverageRatio": 0.336283185840708,
                 "flag": "low_coverage",
-                "sharpMarketAvailable": true
+                "sharpMarketAvailable": false
               }
             },
             {
               "selection": "12",
               "label": "Borussia Dortmund o Bayer 04 Leverkusen (12)",
               "line": null,
-              "p": 0.7579193998592106,
+              "p": 0.7204035348057607,
               "fairOdds": {
-                "decimal": 1.32,
-                "american": -312
+                "decimal": 1.39,
+                "american": -256
               },
               "rank": 1,
               "isMostLikely": true,
-              "pSource": "market_sharp_novig",
+              "pSource": "model",
               "calibrationBucket": {
                 "segmentKey": "THEORETICAL_FALLBACK",
                 "binIndex": 7,
@@ -14245,21 +14236,21 @@
               "dataQuality": {
                 "coverageRatio": 0.336283185840708,
                 "flag": "low_coverage",
-                "sharpMarketAvailable": true
+                "sharpMarketAvailable": false
               }
             },
             {
               "selection": "X2",
               "label": "Empate o Bayer 04 Leverkusen (X2)",
               "line": null,
-              "p": 0.5441192436601023,
+              "p": 0.5931644211840492,
               "fairOdds": {
-                "decimal": 1.84,
-                "american": -119
+                "decimal": 1.69,
+                "american": -145
               },
               "rank": 3,
               "isMostLikely": false,
-              "pSource": "market_sharp_novig",
+              "pSource": "model",
               "calibrationBucket": {
                 "segmentKey": "THEORETICAL_FALLBACK",
                 "binIndex": 5,
@@ -14274,20 +14265,11 @@
               "dataQuality": {
                 "coverageRatio": 0.336283185840708,
                 "flag": "low_coverage",
-                "sharpMarketAvailable": true
+                "sharpMarketAvailable": false
               }
             }
           ],
-          "market": {
-            "book": "william_hill",
-            "tsCaptured": "2026-11-29T16:43:39Z",
-            "overround": 0.12352941176470589,
-            "oddsBySelection": {
-              "12": 1.25,
-              "1X": 1.36,
-              "X2": 1.7
-            }
-          }
+          "market": null
         },
         {
           "marketKey": "totals_1_5",
@@ -14376,141 +14358,26 @@
             "selection": "over",
             "label": "Más de 2.5 goles",
             "line": 2.5,
-            "p": 0.6617665640254269,
+            "p": 0.5496495722292614,
             "fairOdds": {
-              "decimal": 1.51,
-              "american": -196
+              "decimal": 1.82,
+              "american": -122
             },
-            "pSource": "market_sharp_novig"
+            "pSource": "model"
           },
           "selections": [
             {
               "selection": "over",
               "label": "Más de 2.5 goles",
               "line": 2.5,
-              "p": 0.6617665640254269,
+              "p": 0.5496495722292614,
               "fairOdds": {
-                "decimal": 1.51,
-                "american": -196
+                "decimal": 1.82,
+                "american": -122
               },
               "rank": 1,
               "isMostLikely": true,
-              "pSource": "market_sharp_novig",
-              "calibrationBucket": {
-                "segmentKey": "D1::totals",
-                "binIndex": 6,
-                "pMin": 0.6,
-                "pMax": 0.7,
-                "empiricalFreq": 0.6827956989247311,
-                "meanPred": 0.6429315896919843,
-                "n": 558,
-                "eceSegment": 0.01941792183681342,
-                "benchmarkNote": "pinnacle_sharp_open_novig"
-              },
-              "dataQuality": {
-                "coverageRatio": 0.336283185840708,
-                "flag": "low_coverage",
-                "sharpMarketAvailable": true
-              }
-            },
-            {
-              "selection": "under",
-              "label": "Menos de 2.5 goles",
-              "line": 2.5,
-              "p": 0.33823343597457306,
-              "fairOdds": {
-                "decimal": 2.96,
-                "american": 196
-              },
-              "rank": 2,
-              "isMostLikely": false,
-              "pSource": "market_sharp_novig",
-              "calibrationBucket": {
-                "segmentKey": "D1::totals",
-                "binIndex": 3,
-                "pMin": 0.3,
-                "pMax": 0.4,
-                "empiricalFreq": 0.3172043010752688,
-                "meanPred": 0.3570684103080163,
-                "n": 558,
-                "eceSegment": 0.01941792183681342,
-                "benchmarkNote": "pinnacle_sharp_open_novig"
-              },
-              "dataQuality": {
-                "coverageRatio": 0.336283185840708,
-                "flag": "low_coverage",
-                "sharpMarketAvailable": true
-              }
-            }
-          ],
-          "market": {
-            "book": "pinnacle",
-            "tsCaptured": "2026-11-29T16:43:39Z",
-            "overround": 0.04390847247990104,
-            "oddsBySelection": {
-              "over": 1.47,
-              "under": 2.75
-            }
-          }
-        },
-        {
-          "marketKey": "totals_3_5",
-          "line": 3.5,
-          "isOverlappingMarket": false,
-          "expectedProbabilitySum": 1,
-          "headline": {
-            "selection": "under",
-            "label": "Menos de 3.5 goles",
-            "line": 3.5,
-            "p": 0.5561452687831745,
-            "fairOdds": {
-              "decimal": 1.8,
-              "american": -125
-            },
-            "pSource": "market_sharp_novig"
-          },
-          "selections": [
-            {
-              "selection": "over",
-              "label": "Más de 3.5 goles",
-              "line": 3.5,
-              "p": 0.44385473121682556,
-              "fairOdds": {
-                "decimal": 2.25,
-                "american": 125
-              },
-              "rank": 2,
-              "isMostLikely": false,
-              "pSource": "market_sharp_novig",
-              "calibrationBucket": {
-                "segmentKey": "D1::totals",
-                "binIndex": 4,
-                "pMin": 0.4,
-                "pMax": 0.5,
-                "empiricalFreq": 0.4401330376940133,
-                "meanPred": 0.44855872444125106,
-                "n": 902,
-                "eceSegment": 0.01941792183681342,
-                "benchmarkNote": "pinnacle_sharp_open_novig"
-              },
-              "dataQuality": {
-                "coverageRatio": 0.336283185840708,
-                "flag": "low_coverage",
-                "sharpMarketAvailable": true
-              }
-            },
-            {
-              "selection": "under",
-              "label": "Menos de 3.5 goles",
-              "line": 3.5,
-              "p": 0.5561452687831745,
-              "fairOdds": {
-                "decimal": 1.8,
-                "american": -125
-              },
-              "rank": 1,
-              "isMostLikely": true,
-              "pSource": "market_sharp_novig",
+              "pSource": "model",
               "calibrationBucket": {
                 "segmentKey": "D1::totals",
                 "binIndex": 5,
@@ -14525,19 +14392,118 @@
               "dataQuality": {
                 "coverageRatio": 0.336283185840708,
                 "flag": "low_coverage",
-                "sharpMarketAvailable": true
+                "sharpMarketAvailable": false
+              }
+            },
+            {
+              "selection": "under",
+              "label": "Menos de 2.5 goles",
+              "line": 2.5,
+              "p": 0.4503504277707387,
+              "fairOdds": {
+                "decimal": 2.22,
+                "american": 122
+              },
+              "rank": 2,
+              "isMostLikely": false,
+              "pSource": "model",
+              "calibrationBucket": {
+                "segmentKey": "D1::totals",
+                "binIndex": 4,
+                "pMin": 0.4,
+                "pMax": 0.5,
+                "empiricalFreq": 0.4401330376940133,
+                "meanPred": 0.44855872444125106,
+                "n": 902,
+                "eceSegment": 0.01941792183681342,
+                "benchmarkNote": "pinnacle_sharp_open_novig"
+              },
+              "dataQuality": {
+                "coverageRatio": 0.336283185840708,
+                "flag": "low_coverage",
+                "sharpMarketAvailable": false
               }
             }
           ],
-          "market": {
-            "book": "pinnacle",
-            "tsCaptured": "2026-11-29T16:43:39Z",
-            "overround": 0.032258064516129004,
-            "oddsBySelection": {
-              "over": 2.17,
-              "under": 1.75
+          "market": null
+        },
+        {
+          "marketKey": "totals_3_5",
+          "line": 3.5,
+          "isOverlappingMarket": false,
+          "expectedProbabilitySum": 1,
+          "headline": {
+            "selection": "under",
+            "label": "Menos de 3.5 goles",
+            "line": 3.5,
+            "p": 0.6738505710254423,
+            "fairOdds": {
+              "decimal": 1.48,
+              "american": -208
+            },
+            "pSource": "model"
+          },
+          "selections": [
+            {
+              "selection": "over",
+              "label": "Más de 3.5 goles",
+              "line": 3.5,
+              "p": 0.3261494289745577,
+              "fairOdds": {
+                "decimal": 3.07,
+                "american": 207
+              },
+              "rank": 2,
+              "isMostLikely": false,
+              "pSource": "model",
+              "calibrationBucket": {
+                "segmentKey": "D1::totals",
+                "binIndex": 3,
+                "pMin": 0.3,
+                "pMax": 0.4,
+                "empiricalFreq": 0.3172043010752688,
+                "meanPred": 0.3570684103080163,
+                "n": 558,
+                "eceSegment": 0.01941792183681342,
+                "benchmarkNote": "pinnacle_sharp_open_novig"
+              },
+              "dataQuality": {
+                "coverageRatio": 0.336283185840708,
+                "flag": "low_coverage",
+                "sharpMarketAvailable": false
+              }
+            },
+            {
+              "selection": "under",
+              "label": "Menos de 3.5 goles",
+              "line": 3.5,
+              "p": 0.6738505710254423,
+              "fairOdds": {
+                "decimal": 1.48,
+                "american": -208
+              },
+              "rank": 1,
+              "isMostLikely": true,
+              "pSource": "model",
+              "calibrationBucket": {
+                "segmentKey": "D1::totals",
+                "binIndex": 6,
+                "pMin": 0.6,
+                "pMax": 0.7,
+                "empiricalFreq": 0.6827956989247311,
+                "meanPred": 0.6429315896919843,
+                "n": 558,
+                "eceSegment": 0.01941792183681342,
+                "benchmarkNote": "pinnacle_sharp_open_novig"
+              },
+              "dataQuality": {
+                "coverageRatio": 0.336283185840708,
+                "flag": "low_coverage",
+                "sharpMarketAvailable": false
+              }
             }
-          }
+          ],
+          "market": null
         },
         {
           "marketKey": "btts",
@@ -14615,15 +14581,7 @@
               }
             }
           ],
-          "market": {
-            "book": "bwin",
-            "tsCaptured": "2026-11-29T16:43:39Z",
-            "overround": 0.06481481481481488,
-            "oddsBySelection": {
-              "no": 2.7,
-              "yes": 1.44
-            }
-          }
+          "market": null
         },
         {
           "marketKey": "dnb",
@@ -14702,15 +14660,7 @@
               }
             }
           ],
-          "market": {
-            "book": "unibet",
-            "tsCaptured": "2026-11-29T16:43:39Z",
-            "overround": 0.06769400110071544,
-            "oddsBySelection": {
-              "away": 2.3,
-              "home": 1.58
-            }
-          }
+          "market": null
         },
         {
           "marketKey": "ah_-1_0",
@@ -14789,15 +14739,7 @@
               }
             }
           ],
-          "market": {
-            "book": "unibet",
-            "tsCaptured": "2026-11-29T16:43:39Z",
-            "overround": 0.06326034063260333,
-            "oddsBySelection": {
-              "home": 3,
-              "away": 1.37
-            }
-          }
+          "market": null
         },
         {
           "marketKey": "ah_-0_5",
@@ -14875,15 +14817,7 @@
               }
             }
           ],
-          "market": {
-            "book": "bet365",
-            "tsCaptured": "2026-11-29T16:43:39Z",
-            "overround": 0.059233449477351874,
-            "oddsBySelection": {
-              "home": 2.05,
-              "away": 1.75
-            }
-          }
+          "market": null
         },
         {
           "marketKey": "ah_0_5",
@@ -14961,15 +14895,7 @@
               }
             }
           ],
-          "market": {
-            "book": "bet365",
-            "tsCaptured": "2026-11-29T16:43:39Z",
-            "overround": 0.06060606060606055,
-            "oddsBySelection": {
-              "home": 1.375,
-              "away": 3
-            }
-          }
+          "market": null
         },
         {
           "marketKey": "ah_1_0",
@@ -15048,15 +14974,7 @@
               }
             }
           ],
-          "market": {
-            "book": "bet365",
-            "tsCaptured": "2026-11-29T16:43:39Z",
-            "overround": 0.05254515599343179,
-            "oddsBySelection": {
-              "home": 1.16,
-              "away": 5.25
-            }
-          }
+          "market": null
         }
       ],
       "marketsByKey": {
@@ -15069,26 +14987,26 @@
             "selection": "home",
             "label": "Borussia Dortmund (1)",
             "line": null,
-            "p": 0.45588075633989766,
+            "p": 0.4068355788159507,
             "fairOdds": {
-              "decimal": 2.19,
-              "american": 119
+              "decimal": 2.46,
+              "american": 146
             },
-            "pSource": "market_sharp_novig"
+            "pSource": "model"
           },
           "selections": [
             {
               "selection": "home",
               "label": "Borussia Dortmund (1)",
               "line": null,
-              "p": 0.45588075633989766,
+              "p": 0.4068355788159507,
               "fairOdds": {
-                "decimal": 2.19,
-                "american": 119
+                "decimal": 2.46,
+                "american": 146
               },
               "rank": 1,
               "isMostLikely": true,
-              "pSource": "market_sharp_novig",
+              "pSource": "model",
               "calibrationBucket": {
                 "segmentKey": "D1::1x2",
                 "binIndex": 4,
@@ -15103,21 +15021,21 @@
               "dataQuality": {
                 "coverageRatio": 0.336283185840708,
                 "flag": "low_coverage",
-                "sharpMarketAvailable": true
+                "sharpMarketAvailable": false
               }
             },
             {
               "selection": "draw",
               "label": "Empate (X)",
               "line": null,
-              "p": 0.24208060014078933,
+              "p": 0.27959646519423936,
               "fairOdds": {
-                "decimal": 4.13,
-                "american": 313
+                "decimal": 3.58,
+                "american": 258
               },
               "rank": 3,
               "isMostLikely": false,
-              "pSource": "market_sharp_novig",
+              "pSource": "model",
               "calibrationBucket": {
                 "segmentKey": "D1::1x2",
                 "binIndex": 2,
@@ -15132,21 +15050,21 @@
               "dataQuality": {
                 "coverageRatio": 0.336283185840708,
                 "flag": "low_coverage",
-                "sharpMarketAvailable": true
+                "sharpMarketAvailable": false
               }
             },
             {
               "selection": "away",
               "label": "Bayer 04 Leverkusen (2)",
               "line": null,
-              "p": 0.30203864351931303,
+              "p": 0.3135679559898099,
               "fairOdds": {
-                "decimal": 3.31,
-                "american": 231
+                "decimal": 3.19,
+                "american": 219
               },
               "rank": 2,
               "isMostLikely": false,
-              "pSource": "market_sharp_novig",
+              "pSource": "model",
               "calibrationBucket": {
                 "segmentKey": "D1::1x2",
                 "binIndex": 3,
@@ -15161,20 +15079,11 @@
               "dataQuality": {
                 "coverageRatio": 0.336283185840708,
                 "flag": "low_coverage",
-                "sharpMarketAvailable": true
+                "sharpMarketAvailable": false
               }
             }
           ],
-          "market": {
-            "book": "pinnacle",
-            "tsCaptured": "2026-11-29T16:43:39Z",
-            "overround": 0.02502620066235961,
-            "oddsBySelection": {
-              "away": 3.23,
-              "draw": 4.03,
-              "home": 2.14
-            }
-          }
+          "market": null
         },
         "double_chance": {
           "marketKey": "double_chance",
@@ -15185,26 +15094,26 @@
             "selection": "12",
             "label": "Borussia Dortmund o Bayer 04 Leverkusen (12)",
             "line": null,
-            "p": 0.7579193998592106,
+            "p": 0.7204035348057607,
             "fairOdds": {
-              "decimal": 1.32,
-              "american": -312
+              "decimal": 1.39,
+              "american": -256
             },
-            "pSource": "market_sharp_novig"
+            "pSource": "model"
           },
           "selections": [
             {
               "selection": "1X",
               "label": "Borussia Dortmund o Empate (1X)",
               "line": null,
-              "p": 0.697961356480687,
+              "p": 0.6864320440101901,
               "fairOdds": {
-                "decimal": 1.43,
-                "american": -233
+                "decimal": 1.46,
+                "american": -217
               },
               "rank": 2,
               "isMostLikely": false,
-              "pSource": "market_sharp_novig",
+              "pSource": "model",
               "calibrationBucket": {
                 "segmentKey": "THEORETICAL_FALLBACK",
                 "binIndex": 6,
@@ -15219,21 +15128,21 @@
               "dataQuality": {
                 "coverageRatio": 0.336283185840708,
                 "flag": "low_coverage",
-                "sharpMarketAvailable": true
+                "sharpMarketAvailable": false
               }
             },
             {
               "selection": "12",
               "label": "Borussia Dortmund o Bayer 04 Leverkusen (12)",
               "line": null,
-              "p": 0.7579193998592106,
+              "p": 0.7204035348057607,
               "fairOdds": {
-                "decimal": 1.32,
-                "american": -312
+                "decimal": 1.39,
+                "american": -256
               },
               "rank": 1,
               "isMostLikely": true,
-              "pSource": "market_sharp_novig",
+              "pSource": "model",
               "calibrationBucket": {
                 "segmentKey": "THEORETICAL_FALLBACK",
                 "binIndex": 7,
@@ -15248,21 +15157,21 @@
               "dataQuality": {
                 "coverageRatio": 0.336283185840708,
                 "flag": "low_coverage",
-                "sharpMarketAvailable": true
+                "sharpMarketAvailable": false
               }
             },
             {
               "selection": "X2",
               "label": "Empate o Bayer 04 Leverkusen (X2)",
               "line": null,
-              "p": 0.5441192436601023,
+              "p": 0.5931644211840492,
               "fairOdds": {
-                "decimal": 1.84,
-                "american": -119
+                "decimal": 1.69,
+                "american": -145
               },
               "rank": 3,
               "isMostLikely": false,
-              "pSource": "market_sharp_novig",
+              "pSource": "model",
               "calibrationBucket": {
                 "segmentKey": "THEORETICAL_FALLBACK",
                 "binIndex": 5,
@@ -15277,20 +15186,11 @@
               "dataQuality": {
                 "coverageRatio": 0.336283185840708,
                 "flag": "low_coverage",
-                "sharpMarketAvailable": true
+                "sharpMarketAvailable": false
               }
             }
           ],
-          "market": {
-            "book": "william_hill",
-            "tsCaptured": "2026-11-29T16:43:39Z",
-            "overround": 0.12352941176470589,
-            "oddsBySelection": {
-              "12": 1.25,
-              "1X": 1.36,
-              "X2": 1.7
-            }
-          }
+          "market": null
         },
         "totals_1_5": {
           "marketKey": "totals_1_5",
@@ -15379,141 +15279,26 @@
             "selection": "over",
             "label": "Más de 2.5 goles",
             "line": 2.5,
-            "p": 0.6617665640254269,
+            "p": 0.5496495722292614,
             "fairOdds": {
-              "decimal": 1.51,
-              "american": -196
+              "decimal": 1.82,
+              "american": -122
             },
-            "pSource": "market_sharp_novig"
+            "pSource": "model"
           },
           "selections": [
             {
               "selection": "over",
               "label": "Más de 2.5 goles",
               "line": 2.5,
-              "p": 0.6617665640254269,
+              "p": 0.5496495722292614,
               "fairOdds": {
-                "decimal": 1.51,
-                "american": -196
+                "decimal": 1.82,
+                "american": -122
               },
               "rank": 1,
               "isMostLikely": true,
-              "pSource": "market_sharp_novig",
-              "calibrationBucket": {
-                "segmentKey": "D1::totals",
-                "binIndex": 6,
-                "pMin": 0.6,
-                "pMax": 0.7,
-                "empiricalFreq": 0.6827956989247311,
-                "meanPred": 0.6429315896919843,
-                "n": 558,
-                "eceSegment": 0.01941792183681342,
-                "benchmarkNote": "pinnacle_sharp_open_novig"
-              },
-              "dataQuality": {
-                "coverageRatio": 0.336283185840708,
-                "flag": "low_coverage",
-                "sharpMarketAvailable": true
-              }
-            },
-            {
-              "selection": "under",
-              "label": "Menos de 2.5 goles",
-              "line": 2.5,
-              "p": 0.33823343597457306,
-              "fairOdds": {
-                "decimal": 2.96,
-                "american": 196
-              },
-              "rank": 2,
-              "isMostLikely": false,
-              "pSource": "market_sharp_novig",
-              "calibrationBucket": {
-                "segmentKey": "D1::totals",
-                "binIndex": 3,
-                "pMin": 0.3,
-                "pMax": 0.4,
-                "empiricalFreq": 0.3172043010752688,
-                "meanPred": 0.3570684103080163,
-                "n": 558,
-                "eceSegment": 0.01941792183681342,
-                "benchmarkNote": "pinnacle_sharp_open_novig"
-              },
-              "dataQuality": {
-                "coverageRatio": 0.336283185840708,
-                "flag": "low_coverage",
-                "sharpMarketAvailable": true
-              }
-            }
-          ],
-          "market": {
-            "book": "pinnacle",
-            "tsCaptured": "2026-11-29T16:43:39Z",
-            "overround": 0.04390847247990104,
-            "oddsBySelection": {
-              "over": 1.47,
-              "under": 2.75
-            }
-          }
-        },
-        "totals_3_5": {
-          "marketKey": "totals_3_5",
-          "line": 3.5,
-          "isOverlappingMarket": false,
-          "expectedProbabilitySum": 1,
-          "headline": {
-            "selection": "under",
-            "label": "Menos de 3.5 goles",
-            "line": 3.5,
-            "p": 0.5561452687831745,
-            "fairOdds": {
-              "decimal": 1.8,
-              "american": -125
-            },
-            "pSource": "market_sharp_novig"
-          },
-          "selections": [
-            {
-              "selection": "over",
-              "label": "Más de 3.5 goles",
-              "line": 3.5,
-              "p": 0.44385473121682556,
-              "fairOdds": {
-                "decimal": 2.25,
-                "american": 125
-              },
-              "rank": 2,
-              "isMostLikely": false,
-              "pSource": "market_sharp_novig",
-              "calibrationBucket": {
-                "segmentKey": "D1::totals",
-                "binIndex": 4,
-                "pMin": 0.4,
-                "pMax": 0.5,
-                "empiricalFreq": 0.4401330376940133,
-                "meanPred": 0.44855872444125106,
-                "n": 902,
-                "eceSegment": 0.01941792183681342,
-                "benchmarkNote": "pinnacle_sharp_open_novig"
-              },
-              "dataQuality": {
-                "coverageRatio": 0.336283185840708,
-                "flag": "low_coverage",
-                "sharpMarketAvailable": true
-              }
-            },
-            {
-              "selection": "under",
-              "label": "Menos de 3.5 goles",
-              "line": 3.5,
-              "p": 0.5561452687831745,
-              "fairOdds": {
-                "decimal": 1.8,
-                "american": -125
-              },
-              "rank": 1,
-              "isMostLikely": true,
-              "pSource": "market_sharp_novig",
+              "pSource": "model",
               "calibrationBucket": {
                 "segmentKey": "D1::totals",
                 "binIndex": 5,
@@ -15528,19 +15313,118 @@
               "dataQuality": {
                 "coverageRatio": 0.336283185840708,
                 "flag": "low_coverage",
-                "sharpMarketAvailable": true
+                "sharpMarketAvailable": false
+              }
+            },
+            {
+              "selection": "under",
+              "label": "Menos de 2.5 goles",
+              "line": 2.5,
+              "p": 0.4503504277707387,
+              "fairOdds": {
+                "decimal": 2.22,
+                "american": 122
+              },
+              "rank": 2,
+              "isMostLikely": false,
+              "pSource": "model",
+              "calibrationBucket": {
+                "segmentKey": "D1::totals",
+                "binIndex": 4,
+                "pMin": 0.4,
+                "pMax": 0.5,
+                "empiricalFreq": 0.4401330376940133,
+                "meanPred": 0.44855872444125106,
+                "n": 902,
+                "eceSegment": 0.01941792183681342,
+                "benchmarkNote": "pinnacle_sharp_open_novig"
+              },
+              "dataQuality": {
+                "coverageRatio": 0.336283185840708,
+                "flag": "low_coverage",
+                "sharpMarketAvailable": false
               }
             }
           ],
-          "market": {
-            "book": "pinnacle",
-            "tsCaptured": "2026-11-29T16:43:39Z",
-            "overround": 0.032258064516129004,
-            "oddsBySelection": {
-              "over": 2.17,
-              "under": 1.75
+          "market": null
+        },
+        "totals_3_5": {
+          "marketKey": "totals_3_5",
+          "line": 3.5,
+          "isOverlappingMarket": false,
+          "expectedProbabilitySum": 1,
+          "headline": {
+            "selection": "under",
+            "label": "Menos de 3.5 goles",
+            "line": 3.5,
+            "p": 0.6738505710254423,
+            "fairOdds": {
+              "decimal": 1.48,
+              "american": -208
+            },
+            "pSource": "model"
+          },
+          "selections": [
+            {
+              "selection": "over",
+              "label": "Más de 3.5 goles",
+              "line": 3.5,
+              "p": 0.3261494289745577,
+              "fairOdds": {
+                "decimal": 3.07,
+                "american": 207
+              },
+              "rank": 2,
+              "isMostLikely": false,
+              "pSource": "model",
+              "calibrationBucket": {
+                "segmentKey": "D1::totals",
+                "binIndex": 3,
+                "pMin": 0.3,
+                "pMax": 0.4,
+                "empiricalFreq": 0.3172043010752688,
+                "meanPred": 0.3570684103080163,
+                "n": 558,
+                "eceSegment": 0.01941792183681342,
+                "benchmarkNote": "pinnacle_sharp_open_novig"
+              },
+              "dataQuality": {
+                "coverageRatio": 0.336283185840708,
+                "flag": "low_coverage",
+                "sharpMarketAvailable": false
+              }
+            },
+            {
+              "selection": "under",
+              "label": "Menos de 3.5 goles",
+              "line": 3.5,
+              "p": 0.6738505710254423,
+              "fairOdds": {
+                "decimal": 1.48,
+                "american": -208
+              },
+              "rank": 1,
+              "isMostLikely": true,
+              "pSource": "model",
+              "calibrationBucket": {
+                "segmentKey": "D1::totals",
+                "binIndex": 6,
+                "pMin": 0.6,
+                "pMax": 0.7,
+                "empiricalFreq": 0.6827956989247311,
+                "meanPred": 0.6429315896919843,
+                "n": 558,
+                "eceSegment": 0.01941792183681342,
+                "benchmarkNote": "pinnacle_sharp_open_novig"
+              },
+              "dataQuality": {
+                "coverageRatio": 0.336283185840708,
+                "flag": "low_coverage",
+                "sharpMarketAvailable": false
+              }
             }
-          }
+          ],
+          "market": null
         },
         "btts": {
           "marketKey": "btts",
@@ -15618,15 +15502,7 @@
               }
             }
           ],
-          "market": {
-            "book": "bwin",
-            "tsCaptured": "2026-11-29T16:43:39Z",
-            "overround": 0.06481481481481488,
-            "oddsBySelection": {
-              "no": 2.7,
-              "yes": 1.44
-            }
-          }
+          "market": null
         },
         "dnb": {
           "marketKey": "dnb",
@@ -15705,15 +15581,7 @@
               }
             }
           ],
-          "market": {
-            "book": "unibet",
-            "tsCaptured": "2026-11-29T16:43:39Z",
-            "overround": 0.06769400110071544,
-            "oddsBySelection": {
-              "away": 2.3,
-              "home": 1.58
-            }
-          }
+          "market": null
         },
         "ah_-1_0": {
           "marketKey": "ah_-1_0",
@@ -15792,15 +15660,7 @@
               }
             }
           ],
-          "market": {
-            "book": "unibet",
-            "tsCaptured": "2026-11-29T16:43:39Z",
-            "overround": 0.06326034063260333,
-            "oddsBySelection": {
-              "home": 3,
-              "away": 1.37
-            }
-          }
+          "market": null
         },
         "ah_-0_5": {
           "marketKey": "ah_-0_5",
@@ -15878,15 +15738,7 @@
               }
             }
           ],
-          "market": {
-            "book": "bet365",
-            "tsCaptured": "2026-11-29T16:43:39Z",
-            "overround": 0.059233449477351874,
-            "oddsBySelection": {
-              "home": 2.05,
-              "away": 1.75
-            }
-          }
+          "market": null
         },
         "ah_0_5": {
           "marketKey": "ah_0_5",
@@ -15964,15 +15816,7 @@
               }
             }
           ],
-          "market": {
-            "book": "bet365",
-            "tsCaptured": "2026-11-29T16:43:39Z",
-            "overround": 0.06060606060606055,
-            "oddsBySelection": {
-              "home": 1.375,
-              "away": 3
-            }
-          }
+          "market": null
         },
         "ah_1_0": {
           "marketKey": "ah_1_0",
@@ -16051,15 +15895,7 @@
               }
             }
           ],
-          "market": {
-            "book": "bet365",
-            "tsCaptured": "2026-11-29T16:43:39Z",
-            "overround": 0.05254515599343179,
-            "oddsBySelection": {
-              "home": 1.16,
-              "away": 5.25
-            }
-          }
+          "market": null
         }
       },
       "topScorelines": [
@@ -16112,7 +15948,7 @@
       "dataQuality": {
         "coverageRatio": 0.336283185840708,
         "flag": "low_coverage",
-        "sharpMarketAvailable": true
+        "sharpMarketAvailable": false
       }
     },
     {
@@ -16124,7 +15960,7 @@
       "homeTeam": "Borussia Mönchengladbach",
       "awayTeam": "Borussia Dortmund",
       "kickoffUtc": "2026-11-21T14:30:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -18029,7 +17865,7 @@
       "homeTeam": "Eintracht Fráncfort",
       "awayTeam": "TSG 1899 Hoffenheim",
       "kickoffUtc": "2026-11-21T14:30:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -19934,7 +19770,7 @@
       "homeTeam": "FC Augsburgo",
       "awayTeam": "1.FSV Mainz 05",
       "kickoffUtc": "2026-11-22T14:30:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -21839,7 +21675,7 @@
       "homeTeam": "FC Schalke 04",
       "awayTeam": "VfB Stuttgart",
       "kickoffUtc": "2026-11-21T17:30:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -23744,7 +23580,7 @@
       "homeTeam": "Hamburgo SV",
       "awayTeam": "Bayern Múnich",
       "kickoffUtc": "2026-11-28T14:30:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -25649,7 +25485,7 @@
       "homeTeam": "RB Leipzig",
       "awayTeam": "RC Lens",
       "kickoffUtc": null,
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -27554,7 +27390,7 @@
       "homeTeam": "SC Friburgo",
       "awayTeam": "RB Leipzig",
       "kickoffUtc": "2026-11-29T14:30:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -29459,7 +29295,7 @@
       "homeTeam": "SC Paderborn 07",
       "awayTeam": "FC Schalke 04",
       "kickoffUtc": "2026-11-28T14:30:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -31364,7 +31200,7 @@
       "homeTeam": "SV 07 Elversberg",
       "awayTeam": "SC Friburgo",
       "kickoffUtc": "2026-11-21T14:30:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -33269,7 +33105,7 @@
       "homeTeam": "SV Werder Bremen",
       "awayTeam": "Hamburgo SV",
       "kickoffUtc": "2026-11-22T16:30:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -35174,7 +35010,7 @@
       "homeTeam": "SV Werder Bremen",
       "awayTeam": "Borussia Mönchengladbach",
       "kickoffUtc": "2026-11-27T19:30:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -37079,7 +36915,7 @@
       "homeTeam": "TSG 1899 Hoffenheim",
       "awayTeam": "FC Augsburgo",
       "kickoffUtc": "2026-11-29T16:30:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -38984,7 +38820,7 @@
       "homeTeam": "VfB Stuttgart",
       "awayTeam": "Eintracht Fráncfort",
       "kickoffUtc": "2026-11-28T17:30:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -40889,7 +40725,7 @@
       "homeTeam": "AFC Bournemouth",
       "awayTeam": "Nottingham Forest",
       "kickoffUtc": "2026-11-21T15:00:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -42794,7 +42630,7 @@
       "homeTeam": "Arsenal FC",
       "awayTeam": "Borussia Dortmund",
       "kickoffUtc": null,
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -44699,7 +44535,7 @@
       "homeTeam": "Arsenal FC",
       "awayTeam": "Manchester City",
       "kickoffUtc": "2026-11-29T16:30:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -46604,7 +46440,7 @@
       "homeTeam": "Aston Villa",
       "awayTeam": "Sunderland AFC",
       "kickoffUtc": "2026-11-21T15:00:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -48509,7 +48345,7 @@
       "homeTeam": "Brentford FC",
       "awayTeam": "Everton FC",
       "kickoffUtc": "2026-11-23T20:00:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -50414,7 +50250,7 @@
       "homeTeam": "Brighton & Hove Albion",
       "awayTeam": "Newcastle United",
       "kickoffUtc": "2026-11-29T14:05:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -52319,7 +52155,7 @@
       "homeTeam": "Chelsea FC",
       "awayTeam": "Leeds United",
       "kickoffUtc": "2026-11-21T15:00:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -54224,7 +54060,7 @@
       "homeTeam": "Coventry City",
       "awayTeam": "Crystal Palace",
       "kickoffUtc": "2026-11-21T15:00:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -56129,7 +55965,7 @@
       "homeTeam": "Crystal Palace",
       "awayTeam": "Hull City",
       "kickoffUtc": "2026-11-29T14:05:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -58034,7 +57870,7 @@
       "homeTeam": "Everton FC",
       "awayTeam": "Liverpool FC",
       "kickoffUtc": "2026-11-29T12:00:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -59939,7 +59775,7 @@
       "homeTeam": "Fulham FC",
       "awayTeam": "AFC Bournemouth",
       "kickoffUtc": "2026-11-29T14:05:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -61844,7 +61680,7 @@
       "homeTeam": "Hull City",
       "awayTeam": "Brighton & Hove Albion",
       "kickoffUtc": "2026-11-22T14:00:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -63749,7 +63585,7 @@
       "homeTeam": "Ipswich Town",
       "awayTeam": "Aston Villa",
       "kickoffUtc": "2026-11-28T17:30:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -65654,7 +65490,7 @@
       "homeTeam": "Leeds United",
       "awayTeam": "Coventry City",
       "kickoffUtc": "2026-11-28T15:00:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -67559,7 +67395,7 @@
       "homeTeam": "Manchester City",
       "awayTeam": "SSC Nápoles",
       "kickoffUtc": null,
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -69464,7 +69300,7 @@
       "homeTeam": "Manchester City",
       "awayTeam": "Fulham FC",
       "kickoffUtc": "2026-11-21T12:30:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -71369,7 +71205,7 @@
       "homeTeam": "Manchester United",
       "awayTeam": "Brentford FC",
       "kickoffUtc": "2026-11-28T15:00:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -73274,7 +73110,7 @@
       "homeTeam": "Newcastle United",
       "awayTeam": "Arsenal FC",
       "kickoffUtc": "2026-11-21T17:30:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -75179,7 +75015,7 @@
       "homeTeam": "Nottingham Forest",
       "awayTeam": "Chelsea FC",
       "kickoffUtc": "2026-11-27T20:00:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -77084,7 +76920,7 @@
       "homeTeam": "Sunderland AFC",
       "awayTeam": "Tottenham Hotspur",
       "kickoffUtc": "2026-11-29T14:05:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -78989,7 +78825,7 @@
       "homeTeam": "Tottenham Hotspur",
       "awayTeam": "Ipswich Town",
       "kickoffUtc": "2026-11-21T15:00:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -80894,7 +80730,7 @@
       "homeTeam": "Liverpool FC",
       "awayTeam": "Manchester United",
       "kickoffUtc": "2026-11-22T16:30:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -82799,7 +82635,7 @@
       "homeTeam": "Crystal Palace",
       "awayTeam": "Sunderland AFC",
       "kickoffUtc": "2026-12-16T19:30:00Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -84704,7 +84540,7 @@
       "homeTeam": "Liverpool FC",
       "awayTeam": "AFC Bournemouth",
       "kickoffUtc": "2026-12-16T20:00:00Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -86609,7 +86445,7 @@
       "homeTeam": "Athletic Club",
       "awayTeam": "RCD Espanyol",
       "kickoffUtc": "2026-11-20T20:00:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -88514,7 +88350,7 @@
       "homeTeam": "Deportivo Alavés",
       "awayTeam": "RC Deportivo A Coruña",
       "kickoffUtc": "2026-11-21T13:00:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -90419,7 +90255,7 @@
       "homeTeam": "Rayo Vallecano",
       "awayTeam": "Valencia CF",
       "kickoffUtc": "2026-11-21T15:15:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -92324,7 +92160,7 @@
       "homeTeam": "Real Madrid CF",
       "awayTeam": "RC Celta de Vigo",
       "kickoffUtc": "2026-11-21T20:00:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -94229,7 +94065,7 @@
       "homeTeam": "Sevilla FC",
       "awayTeam": "Real Betis Balompié",
       "kickoffUtc": "2026-11-21T17:30:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -96134,7 +95970,7 @@
       "homeTeam": "CD Guadalajara",
       "awayTeam": "CD Cruz Azul",
       "kickoffUtc": "2026-11-22T23:07:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -98039,7 +97875,7 @@
       "homeTeam": "CF Pachuca",
       "awayTeam": "Deportivo Toluca FC",
       "kickoffUtc": "2026-11-21T22:50:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -99944,7 +99780,7 @@
       "homeTeam": "Club Puebla",
       "awayTeam": "Atlético de San Luis",
       "kickoffUtc": "2026-11-21T01:00:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -101849,7 +101685,7 @@
       "homeTeam": "Club Tijuana",
       "awayTeam": "CF Atlante",
       "kickoffUtc": "2026-11-21T03:00:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -103754,7 +103590,7 @@
       "homeTeam": "FC Juárez",
       "awayTeam": "Atlas Guadalajara",
       "kickoffUtc": "2026-11-21T03:00:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -105659,7 +105495,7 @@
       "homeTeam": "Pumas UNAM",
       "awayTeam": "CF Monterrey",
       "kickoffUtc": "2026-11-22T01:00:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -107564,7 +107400,7 @@
       "homeTeam": "Querétaro FC",
       "awayTeam": "CF Monterrey",
       "kickoffUtc": null,
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -109469,7 +109305,7 @@
       "homeTeam": "Querétaro FC",
       "awayTeam": "Club Necaxa",
       "kickoffUtc": "2026-11-23T01:10:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -111374,7 +111210,7 @@
       "homeTeam": "Santos Laguna",
       "awayTeam": "Club León FC",
       "kickoffUtc": "2026-11-21T23:00:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -113279,7 +113115,7 @@
       "homeTeam": "Tigres UANL",
       "awayTeam": "CF América",
       "kickoffUtc": "2026-11-22T03:00:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -115184,7 +115020,7 @@
       "homeTeam": "AS Mónaco",
       "awayTeam": "AJ Auxerre",
       "kickoffUtc": "2026-11-21T19:45:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -117089,7 +116925,7 @@
       "homeTeam": "ESTAC Troyes",
       "awayTeam": "Le Havre AC",
       "kickoffUtc": "2026-11-20T19:45:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -118994,7 +118830,7 @@
       "homeTeam": "FC Lorient",
       "awayTeam": "Stade Rennais FC",
       "kickoffUtc": "2026-11-22T16:15:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -120899,7 +120735,7 @@
       "homeTeam": "LOSC Lille",
       "awayTeam": "Bayern Múnich",
       "kickoffUtc": null,
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -122804,7 +122640,7 @@
       "homeTeam": "LOSC Lille",
       "awayTeam": "Olympique de Lyon",
       "kickoffUtc": "2026-11-21T19:45:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -124709,7 +124545,7 @@
       "homeTeam": "OGC Niza",
       "awayTeam": "París Saint-Germain",
       "kickoffUtc": "2026-11-21T16:15:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -126614,7 +126450,7 @@
       "homeTeam": "Olympique de Marsella",
       "awayTeam": "Le Mans FC",
       "kickoffUtc": "2026-11-22T19:45:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -128519,7 +128355,7 @@
       "homeTeam": "Paris FC",
       "awayTeam": "Angers SCO",
       "kickoffUtc": "2026-11-22T14:00:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -130424,7 +130260,7 @@
       "homeTeam": "París Saint-Germain",
       "awayTeam": "AS Roma",
       "kickoffUtc": null,
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -132329,7 +132165,7 @@
       "homeTeam": "RC Lens",
       "awayTeam": "Toulouse FC",
       "kickoffUtc": "2026-11-21T19:45:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -134234,7 +134070,7 @@
       "homeTeam": "Racing Club de Estrasburgo",
       "awayTeam": "Stade Brestois 29",
       "kickoffUtc": "2026-11-21T19:45:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -136139,7 +135975,7 @@
       "homeTeam": "AC Milan",
       "awayTeam": "Frosinone Calcio",
       "kickoffUtc": "2026-11-22T17:00:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -138044,7 +137880,7 @@
       "homeTeam": "AC Monza",
       "awayTeam": "Fiorentina",
       "kickoffUtc": "2026-11-23T19:45:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -139949,7 +139785,7 @@
       "homeTeam": "AS Roma",
       "awayTeam": "AC Monza",
       "kickoffUtc": "2026-11-29T17:00:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -139960,55 +139796,55 @@
             "selection": "home",
             "label": "AS Roma (1)",
             "line": null,
-            "p": 0.8044743131309037,
+            "p": 0.6258348303714177,
             "fairOdds": {
-              "decimal": 1.24,
-              "american": -417
+              "decimal": 1.6,
+              "american": -167
             },
-            "pSource": "market_sharp_novig"
+            "pSource": "model"
           },
           "selections": [
             {
               "selection": "home",
               "label": "AS Roma (1)",
               "line": null,
-              "p": 0.8044743131309037,
+              "p": 0.6258348303714177,
               "fairOdds": {
-                "decimal": 1.24,
-                "american": -417
+                "decimal": 1.6,
+                "american": -167
               },
               "rank": 1,
               "isMostLikely": true,
-              "pSource": "market_sharp_novig",
+              "pSource": "model",
               "calibrationBucket": {
                 "segmentKey": "I1::1x2",
-                "binIndex": 8,
-                "pMin": 0.8,
-                "pMax": 0.9,
-                "empiricalFreq": 0.7951807228915663,
-                "meanPred": 0.8327251065069801,
-                "n": 83,
+                "binIndex": 6,
+                "pMin": 0.6,
+                "pMax": 0.7,
+                "empiricalFreq": 0.6498800959232613,
+                "meanPred": 0.6489624399912808,
+                "n": 417,
                 "eceSegment": 0.007923628623640601,
                 "benchmarkNote": "pinnacle_sharp_open_novig"
               },
               "dataQuality": {
                 "coverageRatio": 0.336283185840708,
                 "flag": "low_coverage",
-                "sharpMarketAvailable": true
+                "sharpMarketAvailable": false
               }
             },
             {
               "selection": "draw",
               "label": "Empate (X)",
               "line": null,
-              "p": 0.12099719758168435,
+              "p": 0.19687901091729026,
               "fairOdds": {
-                "decimal": 8.26,
-                "american": 726
+                "decimal": 5.08,
+                "american": 408
               },
               "rank": 2,
               "isMostLikely": false,
-              "pSource": "market_sharp_novig",
+              "pSource": "model",
               "calibrationBucket": {
                 "segmentKey": "I1::1x2",
                 "binIndex": 1,
@@ -140023,49 +139859,40 @@
               "dataQuality": {
                 "coverageRatio": 0.336283185840708,
                 "flag": "low_coverage",
-                "sharpMarketAvailable": true
+                "sharpMarketAvailable": false
               }
             },
             {
               "selection": "away",
               "label": "AC Monza (2)",
               "line": null,
-              "p": 0.07452848928741204,
+              "p": 0.177286158711292,
               "fairOdds": {
-                "decimal": 13.42,
-                "american": 1242
+                "decimal": 5.64,
+                "american": 464
               },
               "rank": 3,
               "isMostLikely": false,
-              "pSource": "market_sharp_novig",
+              "pSource": "model",
               "calibrationBucket": {
                 "segmentKey": "I1::1x2",
-                "binIndex": 0,
-                "pMin": 0,
-                "pMax": 0.1,
-                "empiricalFreq": 0.0821917808219178,
-                "meanPred": 0.0749864710960271,
-                "n": 292,
+                "binIndex": 1,
+                "pMin": 0.1,
+                "pMax": 0.2,
+                "empiricalFreq": 0.14908802537668517,
+                "meanPred": 0.15735384143962602,
+                "n": 1261,
                 "eceSegment": 0.007923628623640601,
                 "benchmarkNote": "pinnacle_sharp_open_novig"
               },
               "dataQuality": {
                 "coverageRatio": 0.336283185840708,
                 "flag": "low_coverage",
-                "sharpMarketAvailable": true
+                "sharpMarketAvailable": false
               }
             }
           ],
-          "market": {
-            "book": "pinnacle",
-            "tsCaptured": "2026-11-29T16:43:39Z",
-            "overround": 0.03158724121557799,
-            "oddsBySelection": {
-              "away": 11.83,
-              "draw": 7.46,
-              "home": 1.23
-            }
-          }
+          "market": null
         },
         {
           "marketKey": "double_chance",
@@ -140076,55 +139903,26 @@
             "selection": "1X",
             "label": "AS Roma o Empate (1X)",
             "line": null,
-            "p": 0.925471510712588,
+            "p": 0.8227138412887081,
             "fairOdds": {
-              "decimal": 1.08,
-              "american": -1250
+              "decimal": 1.22,
+              "american": -455
             },
-            "pSource": "market_sharp_novig"
+            "pSource": "model"
           },
           "selections": [
             {
               "selection": "1X",
               "label": "AS Roma o Empate (1X)",
               "line": null,
-              "p": 0.925471510712588,
+              "p": 0.8227138412887081,
               "fairOdds": {
-                "decimal": 1.08,
-                "american": -1250
+                "decimal": 1.22,
+                "american": -455
               },
               "rank": 1,
               "isMostLikely": true,
-              "pSource": "market_sharp_novig",
-              "calibrationBucket": {
-                "segmentKey": "THEORETICAL_FALLBACK",
-                "binIndex": 9,
-                "pMin": 0.9,
-                "pMax": 1,
-                "empiricalFreq": null,
-                "meanPred": null,
-                "n": 0,
-                "eceSegment": null,
-                "benchmarkNote": null
-              },
-              "dataQuality": {
-                "coverageRatio": 0.336283185840708,
-                "flag": "low_coverage",
-                "sharpMarketAvailable": true
-              }
-            },
-            {
-              "selection": "12",
-              "label": "AS Roma o AC Monza (12)",
-              "line": null,
-              "p": 0.8790028024183157,
-              "fairOdds": {
-                "decimal": 1.14,
-                "american": -714
-              },
-              "rank": 2,
-              "isMostLikely": false,
-              "pSource": "market_sharp_novig",
+              "pSource": "model",
               "calibrationBucket": {
                 "segmentKey": "THEORETICAL_FALLBACK",
                 "binIndex": 8,
@@ -140139,26 +139937,26 @@
               "dataQuality": {
                 "coverageRatio": 0.336283185840708,
                 "flag": "low_coverage",
-                "sharpMarketAvailable": true
+                "sharpMarketAvailable": false
               }
             },
             {
-              "selection": "X2",
-              "label": "Empate o AC Monza (X2)",
+              "selection": "12",
+              "label": "AS Roma o AC Monza (12)",
               "line": null,
-              "p": 0.19552568686909638,
+              "p": 0.8031209890827098,
               "fairOdds": {
-                "decimal": 5.11,
-                "american": 411
+                "decimal": 1.25,
+                "american": -400
               },
-              "rank": 3,
+              "rank": 2,
               "isMostLikely": false,
-              "pSource": "market_sharp_novig",
+              "pSource": "model",
               "calibrationBucket": {
                 "segmentKey": "THEORETICAL_FALLBACK",
-                "binIndex": 1,
-                "pMin": 0.1,
-                "pMax": 0.2,
+                "binIndex": 8,
+                "pMin": 0.8,
+                "pMax": 0.9,
                 "empiricalFreq": null,
                 "meanPred": null,
                 "n": 0,
@@ -140168,20 +139966,40 @@
               "dataQuality": {
                 "coverageRatio": 0.336283185840708,
                 "flag": "low_coverage",
-                "sharpMarketAvailable": true
+                "sharpMarketAvailable": false
+              }
+            },
+            {
+              "selection": "X2",
+              "label": "Empate o AC Monza (X2)",
+              "line": null,
+              "p": 0.37416516962858226,
+              "fairOdds": {
+                "decimal": 2.67,
+                "american": 167
+              },
+              "rank": 3,
+              "isMostLikely": false,
+              "pSource": "model",
+              "calibrationBucket": {
+                "segmentKey": "THEORETICAL_FALLBACK",
+                "binIndex": 3,
+                "pMin": 0.3,
+                "pMax": 0.4,
+                "empiricalFreq": null,
+                "meanPred": null,
+                "n": 0,
+                "eceSegment": null,
+                "benchmarkNote": null
+              },
+              "dataQuality": {
+                "coverageRatio": 0.336283185840708,
+                "flag": "low_coverage",
+                "sharpMarketAvailable": false
               }
             }
           ],
-          "market": {
-            "book": "william_hill",
-            "tsCaptured": "2026-11-29T16:43:39Z",
-            "overround": 0.09137709137709127,
-            "oddsBySelection": {
-              "12": 1.11,
-              "1X": 1.05,
-              "X2": 4.2
-            }
-          }
+          "market": null
         },
         {
           "marketKey": "totals_1_5",
@@ -140270,26 +140088,26 @@
             "selection": "over",
             "label": "Más de 2.5 goles",
             "line": 2.5,
-            "p": 0.7404364514598222,
+            "p": 0.709645516149092,
             "fairOdds": {
-              "decimal": 1.35,
-              "american": -286
+              "decimal": 1.41,
+              "american": -244
             },
-            "pSource": "market_sharp_novig"
+            "pSource": "model"
           },
           "selections": [
             {
               "selection": "over",
               "label": "Más de 2.5 goles",
               "line": 2.5,
-              "p": 0.7404364514598222,
+              "p": 0.709645516149092,
               "fairOdds": {
-                "decimal": 1.35,
-                "american": -286
+                "decimal": 1.41,
+                "american": -244
               },
               "rank": 1,
               "isMostLikely": true,
-              "pSource": "market_sharp_novig",
+              "pSource": "model",
               "calibrationBucket": {
                 "segmentKey": "I1::totals",
                 "binIndex": 7,
@@ -140304,21 +140122,21 @@
               "dataQuality": {
                 "coverageRatio": 0.336283185840708,
                 "flag": "low_coverage",
-                "sharpMarketAvailable": true
+                "sharpMarketAvailable": false
               }
             },
             {
               "selection": "under",
               "label": "Menos de 2.5 goles",
               "line": 2.5,
-              "p": 0.25956354854017794,
+              "p": 0.290354483850908,
               "fairOdds": {
-                "decimal": 3.85,
-                "american": 285
+                "decimal": 3.44,
+                "american": 244
               },
               "rank": 2,
               "isMostLikely": false,
-              "pSource": "market_sharp_novig",
+              "pSource": "model",
               "calibrationBucket": {
                 "segmentKey": "I1::totals",
                 "binIndex": 2,
@@ -140333,19 +140151,11 @@
               "dataQuality": {
                 "coverageRatio": 0.336283185840708,
                 "flag": "low_coverage",
-                "sharpMarketAvailable": true
+                "sharpMarketAvailable": false
               }
             }
           ],
-          "market": {
-            "book": "pinnacle",
-            "tsCaptured": "2026-11-29T16:43:39Z",
-            "overround": 0.04584465433216889,
-            "oddsBySelection": {
-              "over": 1.31,
-              "under": 3.54
-            }
-          }
+          "market": null
         },
         {
           "marketKey": "totals_3_5",
@@ -140353,58 +140163,29 @@
           "isOverlappingMarket": false,
           "expectedProbabilitySum": 1,
           "headline": {
-            "selection": "over",
-            "label": "Más de 3.5 goles",
+            "selection": "under",
+            "label": "Menos de 3.5 goles",
             "line": 3.5,
-            "p": 0.5278366914103833,
+            "p": 0.5001994319309133,
             "fairOdds": {
-              "decimal": 1.89,
-              "american": -112
+              "decimal": 2,
+              "american": 100
             },
-            "pSource": "market_sharp_novig"
+            "pSource": "model"
           },
           "selections": [
             {
               "selection": "over",
               "label": "Más de 3.5 goles",
               "line": 3.5,
-              "p": 0.5278366914103833,
+              "p": 0.49980056806908674,
               "fairOdds": {
-                "decimal": 1.89,
-                "american": -112
-              },
-              "rank": 1,
-              "isMostLikely": true,
-              "pSource": "market_sharp_novig",
-              "calibrationBucket": {
-                "segmentKey": "I1::totals",
-                "binIndex": 5,
-                "pMin": 0.5,
-                "pMax": 0.6,
-                "empiricalFreq": 0.5729230769230769,
-                "meanPred": 0.5455731267183782,
-                "n": 1625,
-                "eceSegment": 0.025119392079428943,
-                "benchmarkNote": "pinnacle_sharp_open_novig"
-              },
-              "dataQuality": {
-                "coverageRatio": 0.336283185840708,
-                "flag": "low_coverage",
-                "sharpMarketAvailable": true
-              }
-            },
-            {
-              "selection": "under",
-              "label": "Menos de 3.5 goles",
-              "line": 3.5,
-              "p": 0.47216330858961686,
-              "fairOdds": {
-                "decimal": 2.12,
-                "american": 112
+                "decimal": 2,
+                "american": 100
               },
               "rank": 2,
               "isMostLikely": false,
-              "pSource": "market_sharp_novig",
+              "pSource": "model",
               "calibrationBucket": {
                 "segmentKey": "I1::totals",
                 "binIndex": 4,
@@ -140419,19 +140200,40 @@
               "dataQuality": {
                 "coverageRatio": 0.336283185840708,
                 "flag": "low_coverage",
-                "sharpMarketAvailable": true
+                "sharpMarketAvailable": false
+              }
+            },
+            {
+              "selection": "under",
+              "label": "Menos de 3.5 goles",
+              "line": 3.5,
+              "p": 0.5001994319309133,
+              "fairOdds": {
+                "decimal": 2,
+                "american": 100
+              },
+              "rank": 1,
+              "isMostLikely": true,
+              "pSource": "model",
+              "calibrationBucket": {
+                "segmentKey": "I1::totals",
+                "binIndex": 5,
+                "pMin": 0.5,
+                "pMax": 0.6,
+                "empiricalFreq": 0.5729230769230769,
+                "meanPred": 0.5455731267183782,
+                "n": 1625,
+                "eceSegment": 0.025119392079428943,
+                "benchmarkNote": "pinnacle_sharp_open_novig"
+              },
+              "dataQuality": {
+                "coverageRatio": 0.336283185840708,
+                "flag": "low_coverage",
+                "sharpMarketAvailable": false
               }
             }
           ],
-          "market": {
-            "book": "pinnacle",
-            "tsCaptured": "2026-11-29T16:43:39Z",
-            "overround": 0.031283138918345665,
-            "oddsBySelection": {
-              "over": 1.84,
-              "under": 2.05
-            }
-          }
+          "market": null
         },
         {
           "marketKey": "btts",
@@ -140509,15 +140311,7 @@
               }
             }
           ],
-          "market": {
-            "book": "unibet",
-            "tsCaptured": "2026-11-29T16:43:39Z",
-            "overround": 0.06442577030812324,
-            "oddsBySelection": {
-              "no": 2.1,
-              "yes": 1.7
-            }
-          }
+          "market": null
         },
         {
           "marketKey": "dnb",
@@ -140596,15 +140390,7 @@
               }
             }
           ],
-          "market": {
-            "book": "bet365",
-            "tsCaptured": "2026-11-29T16:43:39Z",
-            "overround": 0.04836103416435833,
-            "oddsBySelection": {
-              "away": 8,
-              "home": 1.083
-            }
-          }
+          "market": null
         },
         {
           "marketKey": "ah_-1_0",
@@ -140683,15 +140469,7 @@
               }
             }
           ],
-          "market": {
-            "book": "bet365",
-            "tsCaptured": "2026-11-29T16:43:39Z",
-            "overround": 0.05774728416237851,
-            "oddsBySelection": {
-              "home": 1.325,
-              "away": 3.3
-            }
-          }
+          "market": null
         },
         {
           "marketKey": "ah_-0_5",
@@ -140769,15 +140547,7 @@
               }
             }
           ],
-          "market": {
-            "book": "bet365",
-            "tsCaptured": "2026-11-29T16:43:39Z",
-            "overround": 0.0630081300813008,
-            "oddsBySelection": {
-              "home": 1.23,
-              "away": 4
-            }
-          }
+          "market": null
         },
         {
           "marketKey": "ah_0_5",
@@ -140947,55 +140717,55 @@
             "selection": "home",
             "label": "AS Roma (1)",
             "line": null,
-            "p": 0.8044743131309037,
+            "p": 0.6258348303714177,
             "fairOdds": {
-              "decimal": 1.24,
-              "american": -417
+              "decimal": 1.6,
+              "american": -167
             },
-            "pSource": "market_sharp_novig"
+            "pSource": "model"
           },
           "selections": [
             {
               "selection": "home",
               "label": "AS Roma (1)",
               "line": null,
-              "p": 0.8044743131309037,
+              "p": 0.6258348303714177,
               "fairOdds": {
-                "decimal": 1.24,
-                "american": -417
+                "decimal": 1.6,
+                "american": -167
               },
               "rank": 1,
               "isMostLikely": true,
-              "pSource": "market_sharp_novig",
+              "pSource": "model",
               "calibrationBucket": {
                 "segmentKey": "I1::1x2",
-                "binIndex": 8,
-                "pMin": 0.8,
-                "pMax": 0.9,
-                "empiricalFreq": 0.7951807228915663,
-                "meanPred": 0.8327251065069801,
-                "n": 83,
+                "binIndex": 6,
+                "pMin": 0.6,
+                "pMax": 0.7,
+                "empiricalFreq": 0.6498800959232613,
+                "meanPred": 0.6489624399912808,
+                "n": 417,
                 "eceSegment": 0.007923628623640601,
                 "benchmarkNote": "pinnacle_sharp_open_novig"
               },
               "dataQuality": {
                 "coverageRatio": 0.336283185840708,
                 "flag": "low_coverage",
-                "sharpMarketAvailable": true
+                "sharpMarketAvailable": false
               }
             },
             {
               "selection": "draw",
               "label": "Empate (X)",
               "line": null,
-              "p": 0.12099719758168435,
+              "p": 0.19687901091729026,
               "fairOdds": {
-                "decimal": 8.26,
-                "american": 726
+                "decimal": 5.08,
+                "american": 408
               },
               "rank": 2,
               "isMostLikely": false,
-              "pSource": "market_sharp_novig",
+              "pSource": "model",
               "calibrationBucket": {
                 "segmentKey": "I1::1x2",
                 "binIndex": 1,
@@ -141010,49 +140780,40 @@
               "dataQuality": {
                 "coverageRatio": 0.336283185840708,
                 "flag": "low_coverage",
-                "sharpMarketAvailable": true
+                "sharpMarketAvailable": false
               }
             },
             {
               "selection": "away",
               "label": "AC Monza (2)",
               "line": null,
-              "p": 0.07452848928741204,
+              "p": 0.177286158711292,
               "fairOdds": {
-                "decimal": 13.42,
-                "american": 1242
+                "decimal": 5.64,
+                "american": 464
               },
               "rank": 3,
               "isMostLikely": false,
-              "pSource": "market_sharp_novig",
+              "pSource": "model",
               "calibrationBucket": {
                 "segmentKey": "I1::1x2",
-                "binIndex": 0,
-                "pMin": 0,
-                "pMax": 0.1,
-                "empiricalFreq": 0.0821917808219178,
-                "meanPred": 0.0749864710960271,
-                "n": 292,
+                "binIndex": 1,
+                "pMin": 0.1,
+                "pMax": 0.2,
+                "empiricalFreq": 0.14908802537668517,
+                "meanPred": 0.15735384143962602,
+                "n": 1261,
                 "eceSegment": 0.007923628623640601,
                 "benchmarkNote": "pinnacle_sharp_open_novig"
               },
               "dataQuality": {
                 "coverageRatio": 0.336283185840708,
                 "flag": "low_coverage",
-                "sharpMarketAvailable": true
+                "sharpMarketAvailable": false
               }
             }
           ],
-          "market": {
-            "book": "pinnacle",
-            "tsCaptured": "2026-11-29T16:43:39Z",
-            "overround": 0.03158724121557799,
-            "oddsBySelection": {
-              "away": 11.83,
-              "draw": 7.46,
-              "home": 1.23
-            }
-          }
+          "market": null
         },
         "double_chance": {
           "marketKey": "double_chance",
@@ -141063,55 +140824,26 @@
             "selection": "1X",
             "label": "AS Roma o Empate (1X)",
             "line": null,
-            "p": 0.925471510712588,
+            "p": 0.8227138412887081,
             "fairOdds": {
-              "decimal": 1.08,
-              "american": -1250
+              "decimal": 1.22,
+              "american": -455
             },
-            "pSource": "market_sharp_novig"
+            "pSource": "model"
           },
           "selections": [
             {
               "selection": "1X",
               "label": "AS Roma o Empate (1X)",
               "line": null,
-              "p": 0.925471510712588,
+              "p": 0.8227138412887081,
               "fairOdds": {
-                "decimal": 1.08,
-                "american": -1250
+                "decimal": 1.22,
+                "american": -455
               },
               "rank": 1,
               "isMostLikely": true,
-              "pSource": "market_sharp_novig",
-              "calibrationBucket": {
-                "segmentKey": "THEORETICAL_FALLBACK",
-                "binIndex": 9,
-                "pMin": 0.9,
-                "pMax": 1,
-                "empiricalFreq": null,
-                "meanPred": null,
-                "n": 0,
-                "eceSegment": null,
-                "benchmarkNote": null
-              },
-              "dataQuality": {
-                "coverageRatio": 0.336283185840708,
-                "flag": "low_coverage",
-                "sharpMarketAvailable": true
-              }
-            },
-            {
-              "selection": "12",
-              "label": "AS Roma o AC Monza (12)",
-              "line": null,
-              "p": 0.8790028024183157,
-              "fairOdds": {
-                "decimal": 1.14,
-                "american": -714
-              },
-              "rank": 2,
-              "isMostLikely": false,
-              "pSource": "market_sharp_novig",
+              "pSource": "model",
               "calibrationBucket": {
                 "segmentKey": "THEORETICAL_FALLBACK",
                 "binIndex": 8,
@@ -141126,26 +140858,26 @@
               "dataQuality": {
                 "coverageRatio": 0.336283185840708,
                 "flag": "low_coverage",
-                "sharpMarketAvailable": true
+                "sharpMarketAvailable": false
               }
             },
             {
-              "selection": "X2",
-              "label": "Empate o AC Monza (X2)",
+              "selection": "12",
+              "label": "AS Roma o AC Monza (12)",
               "line": null,
-              "p": 0.19552568686909638,
+              "p": 0.8031209890827098,
               "fairOdds": {
-                "decimal": 5.11,
-                "american": 411
+                "decimal": 1.25,
+                "american": -400
               },
-              "rank": 3,
+              "rank": 2,
               "isMostLikely": false,
-              "pSource": "market_sharp_novig",
+              "pSource": "model",
               "calibrationBucket": {
                 "segmentKey": "THEORETICAL_FALLBACK",
-                "binIndex": 1,
-                "pMin": 0.1,
-                "pMax": 0.2,
+                "binIndex": 8,
+                "pMin": 0.8,
+                "pMax": 0.9,
                 "empiricalFreq": null,
                 "meanPred": null,
                 "n": 0,
@@ -141155,20 +140887,40 @@
               "dataQuality": {
                 "coverageRatio": 0.336283185840708,
                 "flag": "low_coverage",
-                "sharpMarketAvailable": true
+                "sharpMarketAvailable": false
+              }
+            },
+            {
+              "selection": "X2",
+              "label": "Empate o AC Monza (X2)",
+              "line": null,
+              "p": 0.37416516962858226,
+              "fairOdds": {
+                "decimal": 2.67,
+                "american": 167
+              },
+              "rank": 3,
+              "isMostLikely": false,
+              "pSource": "model",
+              "calibrationBucket": {
+                "segmentKey": "THEORETICAL_FALLBACK",
+                "binIndex": 3,
+                "pMin": 0.3,
+                "pMax": 0.4,
+                "empiricalFreq": null,
+                "meanPred": null,
+                "n": 0,
+                "eceSegment": null,
+                "benchmarkNote": null
+              },
+              "dataQuality": {
+                "coverageRatio": 0.336283185840708,
+                "flag": "low_coverage",
+                "sharpMarketAvailable": false
               }
             }
           ],
-          "market": {
-            "book": "william_hill",
-            "tsCaptured": "2026-11-29T16:43:39Z",
-            "overround": 0.09137709137709127,
-            "oddsBySelection": {
-              "12": 1.11,
-              "1X": 1.05,
-              "X2": 4.2
-            }
-          }
+          "market": null
         },
         "totals_1_5": {
           "marketKey": "totals_1_5",
@@ -141257,26 +141009,26 @@
             "selection": "over",
             "label": "Más de 2.5 goles",
             "line": 2.5,
-            "p": 0.7404364514598222,
+            "p": 0.709645516149092,
             "fairOdds": {
-              "decimal": 1.35,
-              "american": -286
+              "decimal": 1.41,
+              "american": -244
             },
-            "pSource": "market_sharp_novig"
+            "pSource": "model"
           },
           "selections": [
             {
               "selection": "over",
               "label": "Más de 2.5 goles",
               "line": 2.5,
-              "p": 0.7404364514598222,
+              "p": 0.709645516149092,
               "fairOdds": {
-                "decimal": 1.35,
-                "american": -286
+                "decimal": 1.41,
+                "american": -244
               },
               "rank": 1,
               "isMostLikely": true,
-              "pSource": "market_sharp_novig",
+              "pSource": "model",
               "calibrationBucket": {
                 "segmentKey": "I1::totals",
                 "binIndex": 7,
@@ -141291,21 +141043,21 @@
               "dataQuality": {
                 "coverageRatio": 0.336283185840708,
                 "flag": "low_coverage",
-                "sharpMarketAvailable": true
+                "sharpMarketAvailable": false
               }
             },
             {
               "selection": "under",
               "label": "Menos de 2.5 goles",
               "line": 2.5,
-              "p": 0.25956354854017794,
+              "p": 0.290354483850908,
               "fairOdds": {
-                "decimal": 3.85,
-                "american": 285
+                "decimal": 3.44,
+                "american": 244
               },
               "rank": 2,
               "isMostLikely": false,
-              "pSource": "market_sharp_novig",
+              "pSource": "model",
               "calibrationBucket": {
                 "segmentKey": "I1::totals",
                 "binIndex": 2,
@@ -141320,19 +141072,11 @@
               "dataQuality": {
                 "coverageRatio": 0.336283185840708,
                 "flag": "low_coverage",
-                "sharpMarketAvailable": true
+                "sharpMarketAvailable": false
               }
             }
           ],
-          "market": {
-            "book": "pinnacle",
-            "tsCaptured": "2026-11-29T16:43:39Z",
-            "overround": 0.04584465433216889,
-            "oddsBySelection": {
-              "over": 1.31,
-              "under": 3.54
-            }
-          }
+          "market": null
         },
         "totals_3_5": {
           "marketKey": "totals_3_5",
@@ -141340,58 +141084,29 @@
           "isOverlappingMarket": false,
           "expectedProbabilitySum": 1,
           "headline": {
-            "selection": "over",
-            "label": "Más de 3.5 goles",
+            "selection": "under",
+            "label": "Menos de 3.5 goles",
             "line": 3.5,
-            "p": 0.5278366914103833,
+            "p": 0.5001994319309133,
             "fairOdds": {
-              "decimal": 1.89,
-              "american": -112
+              "decimal": 2,
+              "american": 100
             },
-            "pSource": "market_sharp_novig"
+            "pSource": "model"
           },
           "selections": [
             {
               "selection": "over",
               "label": "Más de 3.5 goles",
               "line": 3.5,
-              "p": 0.5278366914103833,
+              "p": 0.49980056806908674,
               "fairOdds": {
-                "decimal": 1.89,
-                "american": -112
-              },
-              "rank": 1,
-              "isMostLikely": true,
-              "pSource": "market_sharp_novig",
-              "calibrationBucket": {
-                "segmentKey": "I1::totals",
-                "binIndex": 5,
-                "pMin": 0.5,
-                "pMax": 0.6,
-                "empiricalFreq": 0.5729230769230769,
-                "meanPred": 0.5455731267183782,
-                "n": 1625,
-                "eceSegment": 0.025119392079428943,
-                "benchmarkNote": "pinnacle_sharp_open_novig"
-              },
-              "dataQuality": {
-                "coverageRatio": 0.336283185840708,
-                "flag": "low_coverage",
-                "sharpMarketAvailable": true
-              }
-            },
-            {
-              "selection": "under",
-              "label": "Menos de 3.5 goles",
-              "line": 3.5,
-              "p": 0.47216330858961686,
-              "fairOdds": {
-                "decimal": 2.12,
-                "american": 112
+                "decimal": 2,
+                "american": 100
               },
               "rank": 2,
               "isMostLikely": false,
-              "pSource": "market_sharp_novig",
+              "pSource": "model",
               "calibrationBucket": {
                 "segmentKey": "I1::totals",
                 "binIndex": 4,
@@ -141406,19 +141121,40 @@
               "dataQuality": {
                 "coverageRatio": 0.336283185840708,
                 "flag": "low_coverage",
-                "sharpMarketAvailable": true
+                "sharpMarketAvailable": false
+              }
+            },
+            {
+              "selection": "under",
+              "label": "Menos de 3.5 goles",
+              "line": 3.5,
+              "p": 0.5001994319309133,
+              "fairOdds": {
+                "decimal": 2,
+                "american": 100
+              },
+              "rank": 1,
+              "isMostLikely": true,
+              "pSource": "model",
+              "calibrationBucket": {
+                "segmentKey": "I1::totals",
+                "binIndex": 5,
+                "pMin": 0.5,
+                "pMax": 0.6,
+                "empiricalFreq": 0.5729230769230769,
+                "meanPred": 0.5455731267183782,
+                "n": 1625,
+                "eceSegment": 0.025119392079428943,
+                "benchmarkNote": "pinnacle_sharp_open_novig"
+              },
+              "dataQuality": {
+                "coverageRatio": 0.336283185840708,
+                "flag": "low_coverage",
+                "sharpMarketAvailable": false
               }
             }
           ],
-          "market": {
-            "book": "pinnacle",
-            "tsCaptured": "2026-11-29T16:43:39Z",
-            "overround": 0.031283138918345665,
-            "oddsBySelection": {
-              "over": 1.84,
-              "under": 2.05
-            }
-          }
+          "market": null
         },
         "btts": {
           "marketKey": "btts",
@@ -141496,15 +141232,7 @@
               }
             }
           ],
-          "market": {
-            "book": "unibet",
-            "tsCaptured": "2026-11-29T16:43:39Z",
-            "overround": 0.06442577030812324,
-            "oddsBySelection": {
-              "no": 2.1,
-              "yes": 1.7
-            }
-          }
+          "market": null
         },
         "dnb": {
           "marketKey": "dnb",
@@ -141583,15 +141311,7 @@
               }
             }
           ],
-          "market": {
-            "book": "bet365",
-            "tsCaptured": "2026-11-29T16:43:39Z",
-            "overround": 0.04836103416435833,
-            "oddsBySelection": {
-              "away": 8,
-              "home": 1.083
-            }
-          }
+          "market": null
         },
         "ah_-1_0": {
           "marketKey": "ah_-1_0",
@@ -141670,15 +141390,7 @@
               }
             }
           ],
-          "market": {
-            "book": "bet365",
-            "tsCaptured": "2026-11-29T16:43:39Z",
-            "overround": 0.05774728416237851,
-            "oddsBySelection": {
-              "home": 1.325,
-              "away": 3.3
-            }
-          }
+          "market": null
         },
         "ah_-0_5": {
           "marketKey": "ah_-0_5",
@@ -141756,15 +141468,7 @@
               }
             }
           ],
-          "market": {
-            "book": "bet365",
-            "tsCaptured": "2026-11-29T16:43:39Z",
-            "overround": 0.0630081300813008,
-            "oddsBySelection": {
-              "home": 1.23,
-              "away": 4
-            }
-          }
+          "market": null
         },
         "ah_0_5": {
           "marketKey": "ah_0_5",
@@ -141974,7 +141678,7 @@
       "dataQuality": {
         "coverageRatio": 0.336283185840708,
         "flag": "low_coverage",
-        "sharpMarketAvailable": true
+        "sharpMarketAvailable": false
       }
     },
     {
@@ -141986,7 +141690,7 @@
       "homeTeam": "Atalanta de Bérgamo",
       "awayTeam": "Inter de Milán",
       "kickoffUtc": "2026-11-22T19:45:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -143891,7 +143595,7 @@
       "homeTeam": "Bolonia",
       "awayTeam": "Udinese",
       "kickoffUtc": "2026-11-22T14:00:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -145796,7 +145500,7 @@
       "homeTeam": "Como 1907",
       "awayTeam": "Cagliari",
       "kickoffUtc": "2026-11-21T14:00:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -147701,7 +147405,7 @@
       "homeTeam": "Como 1907",
       "awayTeam": "Juventus de Turín",
       "kickoffUtc": "2026-11-29T19:45:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -147709,58 +147413,58 @@
           "isOverlappingMarket": false,
           "expectedProbabilitySum": 1,
           "headline": {
-            "selection": "home",
-            "label": "Como 1907 (1)",
+            "selection": "away",
+            "label": "Juventus de Turín (2)",
             "line": null,
-            "p": 0.4992581119456753,
+            "p": 0.37880728310901784,
             "fairOdds": {
-              "decimal": 2,
-              "american": 100
+              "decimal": 2.64,
+              "american": 164
             },
-            "pSource": "market_sharp_novig"
+            "pSource": "model"
           },
           "selections": [
             {
               "selection": "home",
               "label": "Como 1907 (1)",
               "line": null,
-              "p": 0.4992581119456753,
+              "p": 0.33462907716811185,
               "fairOdds": {
-                "decimal": 2,
-                "american": 100
+                "decimal": 2.99,
+                "american": 199
               },
-              "rank": 1,
-              "isMostLikely": true,
-              "pSource": "market_sharp_novig",
+              "rank": 2,
+              "isMostLikely": false,
+              "pSource": "model",
               "calibrationBucket": {
                 "segmentKey": "I1::1x2",
-                "binIndex": 4,
-                "pMin": 0.4,
-                "pMax": 0.5,
-                "empiricalFreq": 0.44308943089430897,
-                "meanPred": 0.4464342282822065,
-                "n": 738,
+                "binIndex": 3,
+                "pMin": 0.3,
+                "pMax": 0.4,
+                "empiricalFreq": 0.32922535211267606,
+                "meanPred": 0.3413216772004773,
+                "n": 1136,
                 "eceSegment": 0.007923628623640601,
                 "benchmarkNote": "pinnacle_sharp_open_novig"
               },
               "dataQuality": {
                 "coverageRatio": 0.336283185840708,
                 "flag": "low_coverage",
-                "sharpMarketAvailable": true
+                "sharpMarketAvailable": false
               }
             },
             {
               "selection": "draw",
               "label": "Empate (X)",
               "line": null,
-              "p": 0.2730875179221891,
+              "p": 0.28656363972287036,
               "fairOdds": {
-                "decimal": 3.66,
-                "american": 266
+                "decimal": 3.49,
+                "american": 249
               },
-              "rank": 2,
+              "rank": 3,
               "isMostLikely": false,
-              "pSource": "market_sharp_novig",
+              "pSource": "model",
               "calibrationBucket": {
                 "segmentKey": "I1::1x2",
                 "binIndex": 2,
@@ -147775,49 +147479,40 @@
               "dataQuality": {
                 "coverageRatio": 0.336283185840708,
                 "flag": "low_coverage",
-                "sharpMarketAvailable": true
+                "sharpMarketAvailable": false
               }
             },
             {
               "selection": "away",
               "label": "Juventus de Turín (2)",
               "line": null,
-              "p": 0.22765437013213555,
+              "p": 0.37880728310901784,
               "fairOdds": {
-                "decimal": 4.39,
-                "american": 339
+                "decimal": 2.64,
+                "american": 164
               },
-              "rank": 3,
-              "isMostLikely": false,
-              "pSource": "market_sharp_novig",
+              "rank": 1,
+              "isMostLikely": true,
+              "pSource": "model",
               "calibrationBucket": {
                 "segmentKey": "I1::1x2",
-                "binIndex": 2,
-                "pMin": 0.2,
-                "pMax": 0.3,
-                "empiricalFreq": 0.2570902394106814,
-                "meanPred": 0.2562632397335781,
-                "n": 2715,
+                "binIndex": 3,
+                "pMin": 0.3,
+                "pMax": 0.4,
+                "empiricalFreq": 0.32922535211267606,
+                "meanPred": 0.3413216772004773,
+                "n": 1136,
                 "eceSegment": 0.007923628623640601,
                 "benchmarkNote": "pinnacle_sharp_open_novig"
               },
               "dataQuality": {
                 "coverageRatio": 0.336283185840708,
                 "flag": "low_coverage",
-                "sharpMarketAvailable": true
+                "sharpMarketAvailable": false
               }
             }
           ],
-          "market": {
-            "book": "pinnacle",
-            "tsCaptured": "2026-11-29T19:29:48Z",
-            "overround": 0.025153410646813645,
-            "oddsBySelection": {
-              "away": 4.24,
-              "draw": 3.55,
-              "home": 1.97
-            }
-          }
+          "market": null
         },
         {
           "marketKey": "double_chance",
@@ -147825,34 +147520,34 @@
           "isOverlappingMarket": true,
           "expectedProbabilitySum": 2,
           "headline": {
-            "selection": "1X",
-            "label": "Como 1907 o Empate (1X)",
+            "selection": "12",
+            "label": "Como 1907 o Juventus de Turín (12)",
             "line": null,
-            "p": 0.7723456298678644,
+            "p": 0.7134363602771296,
             "fairOdds": {
-              "decimal": 1.29,
-              "american": -345
+              "decimal": 1.4,
+              "american": -250
             },
-            "pSource": "market_sharp_novig"
+            "pSource": "model"
           },
           "selections": [
             {
               "selection": "1X",
               "label": "Como 1907 o Empate (1X)",
               "line": null,
-              "p": 0.7723456298678644,
+              "p": 0.6211927168909822,
               "fairOdds": {
-                "decimal": 1.29,
-                "american": -345
+                "decimal": 1.61,
+                "american": -164
               },
-              "rank": 1,
-              "isMostLikely": true,
-              "pSource": "market_sharp_novig",
+              "rank": 3,
+              "isMostLikely": false,
+              "pSource": "model",
               "calibrationBucket": {
                 "segmentKey": "THEORETICAL_FALLBACK",
-                "binIndex": 7,
-                "pMin": 0.7,
-                "pMax": 0.8,
+                "binIndex": 6,
+                "pMin": 0.6,
+                "pMax": 0.7,
                 "empiricalFreq": null,
                 "meanPred": null,
                 "n": 0,
@@ -147862,21 +147557,21 @@
               "dataQuality": {
                 "coverageRatio": 0.336283185840708,
                 "flag": "low_coverage",
-                "sharpMarketAvailable": true
+                "sharpMarketAvailable": false
               }
             },
             {
               "selection": "12",
               "label": "Como 1907 o Juventus de Turín (12)",
               "line": null,
-              "p": 0.7269124820778109,
+              "p": 0.7134363602771296,
               "fairOdds": {
-                "decimal": 1.38,
-                "american": -263
+                "decimal": 1.4,
+                "american": -250
               },
-              "rank": 2,
-              "isMostLikely": false,
-              "pSource": "market_sharp_novig",
+              "rank": 1,
+              "isMostLikely": true,
+              "pSource": "model",
               "calibrationBucket": {
                 "segmentKey": "THEORETICAL_FALLBACK",
                 "binIndex": 7,
@@ -147891,26 +147586,26 @@
               "dataQuality": {
                 "coverageRatio": 0.336283185840708,
                 "flag": "low_coverage",
-                "sharpMarketAvailable": true
+                "sharpMarketAvailable": false
               }
             },
             {
               "selection": "X2",
               "label": "Empate o Juventus de Turín (X2)",
               "line": null,
-              "p": 0.5007418880543246,
+              "p": 0.6653709228318883,
               "fairOdds": {
-                "decimal": 2,
-                "american": 100
+                "decimal": 1.5,
+                "american": -200
               },
-              "rank": 3,
+              "rank": 2,
               "isMostLikely": false,
-              "pSource": "market_sharp_novig",
+              "pSource": "model",
               "calibrationBucket": {
                 "segmentKey": "THEORETICAL_FALLBACK",
-                "binIndex": 5,
-                "pMin": 0.5,
-                "pMax": 0.6,
+                "binIndex": 6,
+                "pMin": 0.6,
+                "pMax": 0.7,
                 "empiricalFreq": null,
                 "meanPred": null,
                 "n": 0,
@@ -147920,20 +147615,11 @@
               "dataQuality": {
                 "coverageRatio": 0.336283185840708,
                 "flag": "low_coverage",
-                "sharpMarketAvailable": true
+                "sharpMarketAvailable": false
               }
             }
           ],
-          "market": {
-            "book": "william_hill",
-            "tsCaptured": "2026-11-29T19:29:48Z",
-            "overround": 0.11573433899015262,
-            "oddsBySelection": {
-              "12": 1.29,
-              "1X": 1.25,
-              "X2": 1.85
-            }
-          }
+          "market": null
         },
         {
           "marketKey": "totals_1_5",
@@ -147944,26 +147630,26 @@
             "selection": "over",
             "label": "Más de 1.5 goles",
             "line": 1.5,
-            "p": 0.7640427215191277,
+            "p": 0.7338311062829669,
             "fairOdds": {
-              "decimal": 1.31,
-              "american": -323
+              "decimal": 1.36,
+              "american": -278
             },
-            "pSource": "market_sharp_novig"
+            "pSource": "model"
           },
           "selections": [
             {
               "selection": "over",
               "label": "Más de 1.5 goles",
               "line": 1.5,
-              "p": 0.7640427215191277,
+              "p": 0.7338311062829669,
               "fairOdds": {
-                "decimal": 1.31,
-                "american": -323
+                "decimal": 1.36,
+                "american": -278
               },
               "rank": 1,
               "isMostLikely": true,
-              "pSource": "market_sharp_novig",
+              "pSource": "model",
               "calibrationBucket": {
                 "segmentKey": "I1::totals",
                 "binIndex": 7,
@@ -147978,21 +147664,21 @@
               "dataQuality": {
                 "coverageRatio": 0.336283185840708,
                 "flag": "low_coverage",
-                "sharpMarketAvailable": true
+                "sharpMarketAvailable": false
               }
             },
             {
               "selection": "under",
               "label": "Menos de 1.5 goles",
               "line": 1.5,
-              "p": 0.23595727848087242,
+              "p": 0.2661688937170332,
               "fairOdds": {
-                "decimal": 4.24,
-                "american": 324
+                "decimal": 3.76,
+                "american": 276
               },
               "rank": 2,
               "isMostLikely": false,
-              "pSource": "market_sharp_novig",
+              "pSource": "model",
               "calibrationBucket": {
                 "segmentKey": "I1::totals",
                 "binIndex": 2,
@@ -148007,19 +147693,11 @@
               "dataQuality": {
                 "coverageRatio": 0.336283185840708,
                 "flag": "low_coverage",
-                "sharpMarketAvailable": true
+                "sharpMarketAvailable": false
               }
             }
           ],
-          "market": {
-            "book": "pinnacle",
-            "tsCaptured": "2026-11-29T19:29:48Z",
-            "overround": 0.03441455696202533,
-            "oddsBySelection": {
-              "over": 1.28,
-              "under": 3.95
-            }
-          }
+          "market": null
         },
         {
           "marketKey": "totals_2_5",
@@ -148027,58 +147705,29 @@
           "isOverlappingMarket": false,
           "expectedProbabilitySum": 1,
           "headline": {
-            "selection": "over",
-            "label": "Más de 2.5 goles",
+            "selection": "under",
+            "label": "Menos de 2.5 goles",
             "line": 2.5,
-            "p": 0.514401675831387,
+            "p": 0.5299172520512673,
             "fairOdds": {
-              "decimal": 1.94,
-              "american": -106
+              "decimal": 1.89,
+              "american": -112
             },
-            "pSource": "market_sharp_novig"
+            "pSource": "model"
           },
           "selections": [
             {
               "selection": "over",
               "label": "Más de 2.5 goles",
               "line": 2.5,
-              "p": 0.514401675831387,
+              "p": 0.47008274794873267,
               "fairOdds": {
-                "decimal": 1.94,
-                "american": -106
-              },
-              "rank": 1,
-              "isMostLikely": true,
-              "pSource": "market_sharp_novig",
-              "calibrationBucket": {
-                "segmentKey": "I1::totals",
-                "binIndex": 5,
-                "pMin": 0.5,
-                "pMax": 0.6,
-                "empiricalFreq": 0.5729230769230769,
-                "meanPred": 0.5455731267183782,
-                "n": 1625,
-                "eceSegment": 0.025119392079428943,
-                "benchmarkNote": "pinnacle_sharp_open_novig"
-              },
-              "dataQuality": {
-                "coverageRatio": 0.336283185840708,
-                "flag": "low_coverage",
-                "sharpMarketAvailable": true
-              }
-            },
-            {
-              "selection": "under",
-              "label": "Menos de 2.5 goles",
-              "line": 2.5,
-              "p": 0.48559832416861304,
-              "fairOdds": {
-                "decimal": 2.06,
-                "american": 106
+                "decimal": 2.13,
+                "american": 113
               },
               "rank": 2,
               "isMostLikely": false,
-              "pSource": "market_sharp_novig",
+              "pSource": "model",
               "calibrationBucket": {
                 "segmentKey": "I1::totals",
                 "binIndex": 4,
@@ -148093,19 +147742,40 @@
               "dataQuality": {
                 "coverageRatio": 0.336283185840708,
                 "flag": "low_coverage",
-                "sharpMarketAvailable": true
+                "sharpMarketAvailable": false
+              }
+            },
+            {
+              "selection": "under",
+              "label": "Menos de 2.5 goles",
+              "line": 2.5,
+              "p": 0.5299172520512673,
+              "fairOdds": {
+                "decimal": 1.89,
+                "american": -112
+              },
+              "rank": 1,
+              "isMostLikely": true,
+              "pSource": "model",
+              "calibrationBucket": {
+                "segmentKey": "I1::totals",
+                "binIndex": 5,
+                "pMin": 0.5,
+                "pMax": 0.6,
+                "empiricalFreq": 0.5729230769230769,
+                "meanPred": 0.5455731267183782,
+                "n": 1625,
+                "eceSegment": 0.025119392079428943,
+                "benchmarkNote": "pinnacle_sharp_open_novig"
+              },
+              "dataQuality": {
+                "coverageRatio": 0.336283185840708,
+                "flag": "low_coverage",
+                "sharpMarketAvailable": false
               }
             }
           ],
-          "market": {
-            "book": "pinnacle",
-            "tsCaptured": "2026-11-29T19:29:48Z",
-            "overround": 0.023828227284629522,
-            "oddsBySelection": {
-              "over": 1.9,
-              "under": 2.01
-            }
-          }
+          "market": null
         },
         {
           "marketKey": "totals_3_5",
@@ -148116,26 +147786,26 @@
             "selection": "under",
             "label": "Menos de 3.5 goles",
             "line": 3.5,
-            "p": 0.7014843821144772,
+            "p": 0.7458703217008935,
             "fairOdds": {
-              "decimal": 1.43,
-              "american": -233
+              "decimal": 1.34,
+              "american": -294
             },
-            "pSource": "market_sharp_novig"
+            "pSource": "model"
           },
           "selections": [
             {
               "selection": "over",
               "label": "Más de 3.5 goles",
               "line": 3.5,
-              "p": 0.2985156178855229,
+              "p": 0.25412967829910654,
               "fairOdds": {
-                "decimal": 3.35,
-                "american": 235
+                "decimal": 3.93,
+                "american": 293
               },
               "rank": 2,
               "isMostLikely": false,
-              "pSource": "market_sharp_novig",
+              "pSource": "model",
               "calibrationBucket": {
                 "segmentKey": "I1::totals",
                 "binIndex": 2,
@@ -148150,21 +147820,21 @@
               "dataQuality": {
                 "coverageRatio": 0.336283185840708,
                 "flag": "low_coverage",
-                "sharpMarketAvailable": true
+                "sharpMarketAvailable": false
               }
             },
             {
               "selection": "under",
               "label": "Menos de 3.5 goles",
               "line": 3.5,
-              "p": 0.7014843821144772,
+              "p": 0.7458703217008935,
               "fairOdds": {
-                "decimal": 1.43,
-                "american": -233
+                "decimal": 1.34,
+                "american": -294
               },
               "rank": 1,
               "isMostLikely": true,
-              "pSource": "market_sharp_novig",
+              "pSource": "model",
               "calibrationBucket": {
                 "segmentKey": "I1::totals",
                 "binIndex": 7,
@@ -148179,19 +147849,11 @@
               "dataQuality": {
                 "coverageRatio": 0.336283185840708,
                 "flag": "low_coverage",
-                "sharpMarketAvailable": true
+                "sharpMarketAvailable": false
               }
             }
           ],
-          "market": {
-            "book": "pinnacle",
-            "tsCaptured": "2026-11-29T19:29:48Z",
-            "overround": 0.03588015663418642,
-            "oddsBySelection": {
-              "over": 3.16,
-              "under": 1.39
-            }
-          }
+          "market": null
         },
         {
           "marketKey": "btts",
@@ -148269,15 +147931,7 @@
               }
             }
           ],
-          "market": {
-            "book": "bwin",
-            "tsCaptured": "2026-11-29T19:29:48Z",
-            "overround": 0.06583956012970549,
-            "oddsBySelection": {
-              "no": 2.05,
-              "yes": 1.73
-            }
-          }
+          "market": null
         },
         {
           "marketKey": "dnb",
@@ -148356,15 +148010,7 @@
               }
             }
           ],
-          "market": {
-            "book": "william_hill",
-            "tsCaptured": "2026-11-29T19:29:48Z",
-            "overround": 0.0714285714285714,
-            "oddsBySelection": {
-              "away": 2.8,
-              "home": 1.4
-            }
-          }
+          "market": null
         },
         {
           "marketKey": "ah_-1_0",
@@ -148443,15 +148089,7 @@
               }
             }
           ],
-          "market": {
-            "book": "bet365",
-            "tsCaptured": "2026-11-29T19:29:48Z",
-            "overround": 0.0625814863102998,
-            "oddsBySelection": {
-              "home": 2.6,
-              "away": 1.475
-            }
-          }
+          "market": null
         },
         {
           "marketKey": "ah_-0_5",
@@ -148529,15 +148167,7 @@
               }
             }
           ],
-          "market": {
-            "book": "bet365",
-            "tsCaptured": "2026-11-29T19:29:48Z",
-            "overround": 0.03896103896103886,
-            "oddsBySelection": {
-              "home": 1.925,
-              "away": 1.925
-            }
-          }
+          "market": null
         },
         {
           "marketKey": "ah_0_5",
@@ -148615,15 +148245,7 @@
               }
             }
           ],
-          "market": {
-            "book": "unibet",
-            "tsCaptured": "2026-11-29T19:29:48Z",
-            "overround": 0.05406824146981615,
-            "oddsBySelection": {
-              "home": 1.27,
-              "away": 3.75
-            }
-          }
+          "market": null
         },
         {
           "marketKey": "ah_1_0",
@@ -148702,15 +148324,7 @@
               }
             }
           ],
-          "market": {
-            "book": "unibet",
-            "tsCaptured": "2026-11-29T19:29:48Z",
-            "overround": 0.05957943925233655,
-            "oddsBySelection": {
-              "home": 1.07,
-              "away": 8
-            }
-          }
+          "market": null
         }
       ],
       "marketsByKey": {
@@ -148720,58 +148334,58 @@
           "isOverlappingMarket": false,
           "expectedProbabilitySum": 1,
           "headline": {
-            "selection": "home",
-            "label": "Como 1907 (1)",
+            "selection": "away",
+            "label": "Juventus de Turín (2)",
             "line": null,
-            "p": 0.4992581119456753,
+            "p": 0.37880728310901784,
             "fairOdds": {
-              "decimal": 2,
-              "american": 100
+              "decimal": 2.64,
+              "american": 164
             },
-            "pSource": "market_sharp_novig"
+            "pSource": "model"
           },
           "selections": [
             {
               "selection": "home",
               "label": "Como 1907 (1)",
               "line": null,
-              "p": 0.4992581119456753,
+              "p": 0.33462907716811185,
               "fairOdds": {
-                "decimal": 2,
-                "american": 100
+                "decimal": 2.99,
+                "american": 199
               },
-              "rank": 1,
-              "isMostLikely": true,
-              "pSource": "market_sharp_novig",
+              "rank": 2,
+              "isMostLikely": false,
+              "pSource": "model",
               "calibrationBucket": {
                 "segmentKey": "I1::1x2",
-                "binIndex": 4,
-                "pMin": 0.4,
-                "pMax": 0.5,
-                "empiricalFreq": 0.44308943089430897,
-                "meanPred": 0.4464342282822065,
-                "n": 738,
+                "binIndex": 3,
+                "pMin": 0.3,
+                "pMax": 0.4,
+                "empiricalFreq": 0.32922535211267606,
+                "meanPred": 0.3413216772004773,
+                "n": 1136,
                 "eceSegment": 0.007923628623640601,
                 "benchmarkNote": "pinnacle_sharp_open_novig"
               },
               "dataQuality": {
                 "coverageRatio": 0.336283185840708,
                 "flag": "low_coverage",
-                "sharpMarketAvailable": true
+                "sharpMarketAvailable": false
               }
             },
             {
               "selection": "draw",
               "label": "Empate (X)",
               "line": null,
-              "p": 0.2730875179221891,
+              "p": 0.28656363972287036,
               "fairOdds": {
-                "decimal": 3.66,
-                "american": 266
+                "decimal": 3.49,
+                "american": 249
               },
-              "rank": 2,
+              "rank": 3,
               "isMostLikely": false,
-              "pSource": "market_sharp_novig",
+              "pSource": "model",
               "calibrationBucket": {
                 "segmentKey": "I1::1x2",
                 "binIndex": 2,
@@ -148786,49 +148400,40 @@
               "dataQuality": {
                 "coverageRatio": 0.336283185840708,
                 "flag": "low_coverage",
-                "sharpMarketAvailable": true
+                "sharpMarketAvailable": false
               }
             },
             {
               "selection": "away",
               "label": "Juventus de Turín (2)",
               "line": null,
-              "p": 0.22765437013213555,
+              "p": 0.37880728310901784,
               "fairOdds": {
-                "decimal": 4.39,
-                "american": 339
+                "decimal": 2.64,
+                "american": 164
               },
-              "rank": 3,
-              "isMostLikely": false,
-              "pSource": "market_sharp_novig",
+              "rank": 1,
+              "isMostLikely": true,
+              "pSource": "model",
               "calibrationBucket": {
                 "segmentKey": "I1::1x2",
-                "binIndex": 2,
-                "pMin": 0.2,
-                "pMax": 0.3,
-                "empiricalFreq": 0.2570902394106814,
-                "meanPred": 0.2562632397335781,
-                "n": 2715,
+                "binIndex": 3,
+                "pMin": 0.3,
+                "pMax": 0.4,
+                "empiricalFreq": 0.32922535211267606,
+                "meanPred": 0.3413216772004773,
+                "n": 1136,
                 "eceSegment": 0.007923628623640601,
                 "benchmarkNote": "pinnacle_sharp_open_novig"
               },
               "dataQuality": {
                 "coverageRatio": 0.336283185840708,
                 "flag": "low_coverage",
-                "sharpMarketAvailable": true
+                "sharpMarketAvailable": false
               }
             }
           ],
-          "market": {
-            "book": "pinnacle",
-            "tsCaptured": "2026-11-29T19:29:48Z",
-            "overround": 0.025153410646813645,
-            "oddsBySelection": {
-              "away": 4.24,
-              "draw": 3.55,
-              "home": 1.97
-            }
-          }
+          "market": null
         },
         "double_chance": {
           "marketKey": "double_chance",
@@ -148836,34 +148441,34 @@
           "isOverlappingMarket": true,
           "expectedProbabilitySum": 2,
           "headline": {
-            "selection": "1X",
-            "label": "Como 1907 o Empate (1X)",
+            "selection": "12",
+            "label": "Como 1907 o Juventus de Turín (12)",
             "line": null,
-            "p": 0.7723456298678644,
+            "p": 0.7134363602771296,
             "fairOdds": {
-              "decimal": 1.29,
-              "american": -345
+              "decimal": 1.4,
+              "american": -250
             },
-            "pSource": "market_sharp_novig"
+            "pSource": "model"
           },
           "selections": [
             {
               "selection": "1X",
               "label": "Como 1907 o Empate (1X)",
               "line": null,
-              "p": 0.7723456298678644,
+              "p": 0.6211927168909822,
               "fairOdds": {
-                "decimal": 1.29,
-                "american": -345
+                "decimal": 1.61,
+                "american": -164
               },
-              "rank": 1,
-              "isMostLikely": true,
-              "pSource": "market_sharp_novig",
+              "rank": 3,
+              "isMostLikely": false,
+              "pSource": "model",
               "calibrationBucket": {
                 "segmentKey": "THEORETICAL_FALLBACK",
-                "binIndex": 7,
-                "pMin": 0.7,
-                "pMax": 0.8,
+                "binIndex": 6,
+                "pMin": 0.6,
+                "pMax": 0.7,
                 "empiricalFreq": null,
                 "meanPred": null,
                 "n": 0,
@@ -148873,21 +148478,21 @@
               "dataQuality": {
                 "coverageRatio": 0.336283185840708,
                 "flag": "low_coverage",
-                "sharpMarketAvailable": true
+                "sharpMarketAvailable": false
               }
             },
             {
               "selection": "12",
               "label": "Como 1907 o Juventus de Turín (12)",
               "line": null,
-              "p": 0.7269124820778109,
+              "p": 0.7134363602771296,
               "fairOdds": {
-                "decimal": 1.38,
-                "american": -263
+                "decimal": 1.4,
+                "american": -250
               },
-              "rank": 2,
-              "isMostLikely": false,
-              "pSource": "market_sharp_novig",
+              "rank": 1,
+              "isMostLikely": true,
+              "pSource": "model",
               "calibrationBucket": {
                 "segmentKey": "THEORETICAL_FALLBACK",
                 "binIndex": 7,
@@ -148902,26 +148507,26 @@
               "dataQuality": {
                 "coverageRatio": 0.336283185840708,
                 "flag": "low_coverage",
-                "sharpMarketAvailable": true
+                "sharpMarketAvailable": false
               }
             },
             {
               "selection": "X2",
               "label": "Empate o Juventus de Turín (X2)",
               "line": null,
-              "p": 0.5007418880543246,
+              "p": 0.6653709228318883,
               "fairOdds": {
-                "decimal": 2,
-                "american": 100
+                "decimal": 1.5,
+                "american": -200
               },
-              "rank": 3,
+              "rank": 2,
               "isMostLikely": false,
-              "pSource": "market_sharp_novig",
+              "pSource": "model",
               "calibrationBucket": {
                 "segmentKey": "THEORETICAL_FALLBACK",
-                "binIndex": 5,
-                "pMin": 0.5,
-                "pMax": 0.6,
+                "binIndex": 6,
+                "pMin": 0.6,
+                "pMax": 0.7,
                 "empiricalFreq": null,
                 "meanPred": null,
                 "n": 0,
@@ -148931,20 +148536,11 @@
               "dataQuality": {
                 "coverageRatio": 0.336283185840708,
                 "flag": "low_coverage",
-                "sharpMarketAvailable": true
+                "sharpMarketAvailable": false
               }
             }
           ],
-          "market": {
-            "book": "william_hill",
-            "tsCaptured": "2026-11-29T19:29:48Z",
-            "overround": 0.11573433899015262,
-            "oddsBySelection": {
-              "12": 1.29,
-              "1X": 1.25,
-              "X2": 1.85
-            }
-          }
+          "market": null
         },
         "totals_1_5": {
           "marketKey": "totals_1_5",
@@ -148955,26 +148551,26 @@
             "selection": "over",
             "label": "Más de 1.5 goles",
             "line": 1.5,
-            "p": 0.7640427215191277,
+            "p": 0.7338311062829669,
             "fairOdds": {
-              "decimal": 1.31,
-              "american": -323
+              "decimal": 1.36,
+              "american": -278
             },
-            "pSource": "market_sharp_novig"
+            "pSource": "model"
           },
           "selections": [
             {
               "selection": "over",
               "label": "Más de 1.5 goles",
               "line": 1.5,
-              "p": 0.7640427215191277,
+              "p": 0.7338311062829669,
               "fairOdds": {
-                "decimal": 1.31,
-                "american": -323
+                "decimal": 1.36,
+                "american": -278
               },
               "rank": 1,
               "isMostLikely": true,
-              "pSource": "market_sharp_novig",
+              "pSource": "model",
               "calibrationBucket": {
                 "segmentKey": "I1::totals",
                 "binIndex": 7,
@@ -148989,21 +148585,21 @@
               "dataQuality": {
                 "coverageRatio": 0.336283185840708,
                 "flag": "low_coverage",
-                "sharpMarketAvailable": true
+                "sharpMarketAvailable": false
               }
             },
             {
               "selection": "under",
               "label": "Menos de 1.5 goles",
               "line": 1.5,
-              "p": 0.23595727848087242,
+              "p": 0.2661688937170332,
               "fairOdds": {
-                "decimal": 4.24,
-                "american": 324
+                "decimal": 3.76,
+                "american": 276
               },
               "rank": 2,
               "isMostLikely": false,
-              "pSource": "market_sharp_novig",
+              "pSource": "model",
               "calibrationBucket": {
                 "segmentKey": "I1::totals",
                 "binIndex": 2,
@@ -149018,19 +148614,11 @@
               "dataQuality": {
                 "coverageRatio": 0.336283185840708,
                 "flag": "low_coverage",
-                "sharpMarketAvailable": true
+                "sharpMarketAvailable": false
               }
             }
           ],
-          "market": {
-            "book": "pinnacle",
-            "tsCaptured": "2026-11-29T19:29:48Z",
-            "overround": 0.03441455696202533,
-            "oddsBySelection": {
-              "over": 1.28,
-              "under": 3.95
-            }
-          }
+          "market": null
         },
         "totals_2_5": {
           "marketKey": "totals_2_5",
@@ -149038,58 +148626,29 @@
           "isOverlappingMarket": false,
           "expectedProbabilitySum": 1,
           "headline": {
-            "selection": "over",
-            "label": "Más de 2.5 goles",
+            "selection": "under",
+            "label": "Menos de 2.5 goles",
             "line": 2.5,
-            "p": 0.514401675831387,
+            "p": 0.5299172520512673,
             "fairOdds": {
-              "decimal": 1.94,
-              "american": -106
+              "decimal": 1.89,
+              "american": -112
             },
-            "pSource": "market_sharp_novig"
+            "pSource": "model"
           },
           "selections": [
             {
               "selection": "over",
               "label": "Más de 2.5 goles",
               "line": 2.5,
-              "p": 0.514401675831387,
+              "p": 0.47008274794873267,
               "fairOdds": {
-                "decimal": 1.94,
-                "american": -106
-              },
-              "rank": 1,
-              "isMostLikely": true,
-              "pSource": "market_sharp_novig",
-              "calibrationBucket": {
-                "segmentKey": "I1::totals",
-                "binIndex": 5,
-                "pMin": 0.5,
-                "pMax": 0.6,
-                "empiricalFreq": 0.5729230769230769,
-                "meanPred": 0.5455731267183782,
-                "n": 1625,
-                "eceSegment": 0.025119392079428943,
-                "benchmarkNote": "pinnacle_sharp_open_novig"
-              },
-              "dataQuality": {
-                "coverageRatio": 0.336283185840708,
-                "flag": "low_coverage",
-                "sharpMarketAvailable": true
-              }
-            },
-            {
-              "selection": "under",
-              "label": "Menos de 2.5 goles",
-              "line": 2.5,
-              "p": 0.48559832416861304,
-              "fairOdds": {
-                "decimal": 2.06,
-                "american": 106
+                "decimal": 2.13,
+                "american": 113
               },
               "rank": 2,
               "isMostLikely": false,
-              "pSource": "market_sharp_novig",
+              "pSource": "model",
               "calibrationBucket": {
                 "segmentKey": "I1::totals",
                 "binIndex": 4,
@@ -149104,19 +148663,40 @@
               "dataQuality": {
                 "coverageRatio": 0.336283185840708,
                 "flag": "low_coverage",
-                "sharpMarketAvailable": true
+                "sharpMarketAvailable": false
+              }
+            },
+            {
+              "selection": "under",
+              "label": "Menos de 2.5 goles",
+              "line": 2.5,
+              "p": 0.5299172520512673,
+              "fairOdds": {
+                "decimal": 1.89,
+                "american": -112
+              },
+              "rank": 1,
+              "isMostLikely": true,
+              "pSource": "model",
+              "calibrationBucket": {
+                "segmentKey": "I1::totals",
+                "binIndex": 5,
+                "pMin": 0.5,
+                "pMax": 0.6,
+                "empiricalFreq": 0.5729230769230769,
+                "meanPred": 0.5455731267183782,
+                "n": 1625,
+                "eceSegment": 0.025119392079428943,
+                "benchmarkNote": "pinnacle_sharp_open_novig"
+              },
+              "dataQuality": {
+                "coverageRatio": 0.336283185840708,
+                "flag": "low_coverage",
+                "sharpMarketAvailable": false
               }
             }
           ],
-          "market": {
-            "book": "pinnacle",
-            "tsCaptured": "2026-11-29T19:29:48Z",
-            "overround": 0.023828227284629522,
-            "oddsBySelection": {
-              "over": 1.9,
-              "under": 2.01
-            }
-          }
+          "market": null
         },
         "totals_3_5": {
           "marketKey": "totals_3_5",
@@ -149127,26 +148707,26 @@
             "selection": "under",
             "label": "Menos de 3.5 goles",
             "line": 3.5,
-            "p": 0.7014843821144772,
+            "p": 0.7458703217008935,
             "fairOdds": {
-              "decimal": 1.43,
-              "american": -233
+              "decimal": 1.34,
+              "american": -294
             },
-            "pSource": "market_sharp_novig"
+            "pSource": "model"
           },
           "selections": [
             {
               "selection": "over",
               "label": "Más de 3.5 goles",
               "line": 3.5,
-              "p": 0.2985156178855229,
+              "p": 0.25412967829910654,
               "fairOdds": {
-                "decimal": 3.35,
-                "american": 235
+                "decimal": 3.93,
+                "american": 293
               },
               "rank": 2,
               "isMostLikely": false,
-              "pSource": "market_sharp_novig",
+              "pSource": "model",
               "calibrationBucket": {
                 "segmentKey": "I1::totals",
                 "binIndex": 2,
@@ -149161,21 +148741,21 @@
               "dataQuality": {
                 "coverageRatio": 0.336283185840708,
                 "flag": "low_coverage",
-                "sharpMarketAvailable": true
+                "sharpMarketAvailable": false
               }
             },
             {
               "selection": "under",
               "label": "Menos de 3.5 goles",
               "line": 3.5,
-              "p": 0.7014843821144772,
+              "p": 0.7458703217008935,
               "fairOdds": {
-                "decimal": 1.43,
-                "american": -233
+                "decimal": 1.34,
+                "american": -294
               },
               "rank": 1,
               "isMostLikely": true,
-              "pSource": "market_sharp_novig",
+              "pSource": "model",
               "calibrationBucket": {
                 "segmentKey": "I1::totals",
                 "binIndex": 7,
@@ -149190,19 +148770,11 @@
               "dataQuality": {
                 "coverageRatio": 0.336283185840708,
                 "flag": "low_coverage",
-                "sharpMarketAvailable": true
+                "sharpMarketAvailable": false
               }
             }
           ],
-          "market": {
-            "book": "pinnacle",
-            "tsCaptured": "2026-11-29T19:29:48Z",
-            "overround": 0.03588015663418642,
-            "oddsBySelection": {
-              "over": 3.16,
-              "under": 1.39
-            }
-          }
+          "market": null
         },
         "btts": {
           "marketKey": "btts",
@@ -149280,15 +148852,7 @@
               }
             }
           ],
-          "market": {
-            "book": "bwin",
-            "tsCaptured": "2026-11-29T19:29:48Z",
-            "overround": 0.06583956012970549,
-            "oddsBySelection": {
-              "no": 2.05,
-              "yes": 1.73
-            }
-          }
+          "market": null
         },
         "dnb": {
           "marketKey": "dnb",
@@ -149367,15 +148931,7 @@
               }
             }
           ],
-          "market": {
-            "book": "william_hill",
-            "tsCaptured": "2026-11-29T19:29:48Z",
-            "overround": 0.0714285714285714,
-            "oddsBySelection": {
-              "away": 2.8,
-              "home": 1.4
-            }
-          }
+          "market": null
         },
         "ah_-1_0": {
           "marketKey": "ah_-1_0",
@@ -149454,15 +149010,7 @@
               }
             }
           ],
-          "market": {
-            "book": "bet365",
-            "tsCaptured": "2026-11-29T19:29:48Z",
-            "overround": 0.0625814863102998,
-            "oddsBySelection": {
-              "home": 2.6,
-              "away": 1.475
-            }
-          }
+          "market": null
         },
         "ah_-0_5": {
           "marketKey": "ah_-0_5",
@@ -149540,15 +149088,7 @@
               }
             }
           ],
-          "market": {
-            "book": "bet365",
-            "tsCaptured": "2026-11-29T19:29:48Z",
-            "overround": 0.03896103896103886,
-            "oddsBySelection": {
-              "home": 1.925,
-              "away": 1.925
-            }
-          }
+          "market": null
         },
         "ah_0_5": {
           "marketKey": "ah_0_5",
@@ -149626,15 +149166,7 @@
               }
             }
           ],
-          "market": {
-            "book": "unibet",
-            "tsCaptured": "2026-11-29T19:29:48Z",
-            "overround": 0.05406824146981615,
-            "oddsBySelection": {
-              "home": 1.27,
-              "away": 3.75
-            }
-          }
+          "market": null
         },
         "ah_1_0": {
           "marketKey": "ah_1_0",
@@ -149713,15 +149245,7 @@
               }
             }
           ],
-          "market": {
-            "book": "unibet",
-            "tsCaptured": "2026-11-29T19:29:48Z",
-            "overround": 0.05957943925233655,
-            "oddsBySelection": {
-              "home": 1.07,
-              "away": 8
-            }
-          }
+          "market": null
         }
       },
       "topScorelines": [
@@ -149774,7 +149298,7 @@
       "dataQuality": {
         "coverageRatio": 0.336283185840708,
         "flag": "low_coverage",
-        "sharpMarketAvailable": true
+        "sharpMarketAvailable": false
       }
     },
     {
@@ -149786,7 +149310,7 @@
       "homeTeam": "Frosinone Calcio",
       "awayTeam": "Parma",
       "kickoffUtc": "2026-11-28T14:00:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -151691,7 +151215,7 @@
       "homeTeam": "Inter de Milán",
       "awayTeam": "VfB Stuttgart",
       "kickoffUtc": null,
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -153596,7 +153120,7 @@
       "homeTeam": "Juventus de Turín",
       "awayTeam": "Venezia FC",
       "kickoffUtc": "2026-11-22T11:30:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -155501,7 +155025,7 @@
       "homeTeam": "Parma",
       "awayTeam": "AS Roma",
       "kickoffUtc": "2026-11-21T17:00:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -157406,7 +156930,7 @@
       "homeTeam": "SS Lazio",
       "awayTeam": "US Lecce",
       "kickoffUtc": "2026-11-21T14:00:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -159311,7 +158835,7 @@
       "homeTeam": "SSC Nápoles",
       "awayTeam": "Torino FC",
       "kickoffUtc": "2026-11-21T19:45:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -161216,7 +160740,7 @@
       "homeTeam": "Torino FC",
       "awayTeam": "SS Lazio",
       "kickoffUtc": "2026-11-28T17:00:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -163121,7 +162645,7 @@
       "homeTeam": "US Sassuolo",
       "awayTeam": "SSC Nápoles",
       "kickoffUtc": "2026-11-29T14:00:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -165026,7 +164550,7 @@
       "homeTeam": "Udinese",
       "awayTeam": "Fiorentina",
       "kickoffUtc": "2026-11-29T11:30:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "1x2",
@@ -166931,7 +166455,7 @@
       "homeTeam": "Venezia FC",
       "awayTeam": "Bolonia",
       "kickoffUtc": "2026-11-27T19:45:00.000Z",
-      "tsDecision": "2026-12-02T14:41:24Z",
+      "tsDecision": "2026-12-03T19:08:20Z",
       "markets": [
         {
           "marketKey": "1x2",
