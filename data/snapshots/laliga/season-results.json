@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "laliga",
   "season": "laliga-2026-27",
-  "updatedAt": "2026-12-03T13:14:42.451Z",
+  "updatedAt": "2026-12-04T13:58:39.848Z",
   "matches": [
     {
       "id": "la-liga:2026-27:alaves:getafe",
@@ -258,6 +258,17 @@
       "neutralSite": false
     },
     {
+      "id": "la-liga:2026-27:celta:athletic",
+      "date": "2026-08-30",
+      "startTime": "2026-08-30T12:00:00Z",
+      "round": "Jornada 3",
+      "homeTeam": "laliga.celta-vigo",
+      "awayTeam": "laliga.athletic-club",
+      "homeScore": 0,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
       "id": "la-liga:2026-27:deportivo-la-coruna:valencia",
       "date": "2026-08-30",
       "startTime": "2026-08-30T12:00:00Z",
@@ -269,36 +280,14 @@
       "neutralSite": false
     },
     {
-      "id": "laliga-espn-401882899",
+      "id": "la-liga:2026-27:real-madrid:malaga",
       "date": "2026-08-30",
-      "startTime": "2026-08-30T15:00Z",
-      "round": null,
+      "startTime": "2026-08-30T12:00:00Z",
+      "round": "Jornada 3",
       "homeTeam": "laliga.real-madrid",
       "awayTeam": "laliga.malaga",
       "homeScore": 4,
       "awayScore": 0,
-      "neutralSite": false
-    },
-    {
-      "id": "laliga-espn-401882904",
-      "date": "2026-08-30",
-      "startTime": "2026-08-30T17:30Z",
-      "round": null,
-      "homeTeam": "laliga.alaves",
-      "awayTeam": "laliga.valencia",
-      "homeScore": 3,
-      "awayScore": 1,
-      "neutralSite": false
-    },
-    {
-      "id": "laliga-espn-401882905",
-      "date": "2026-08-30",
-      "startTime": "2026-08-30T19:30Z",
-      "round": null,
-      "homeTeam": "laliga.celta-vigo",
-      "awayTeam": "laliga.athletic-club",
-      "homeScore": 0,
-      "awayScore": 2,
       "neutralSite": false
     },
     {

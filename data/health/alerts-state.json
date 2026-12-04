@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAtUtc": "2026-12-04T13:36:19Z",
+  "updatedAtUtc": "2026-12-04T13:58:39.848Z",
   "openIncidents": {
     "validation::calendario::premier-league": {
       "incidentKey": "validation::calendario::premier-league",
@@ -12,9 +12,9 @@
       "workflowId": "pre-mvp-snapshot",
       "message": "EMPTY_OR_REGRESSED_SNAPSHOT: El candidato perdió marcadores finales en Jornada 13 (9 < 10).",
       "failingSinceUtc": "2026-12-01T22:59:21.544Z",
-      "lastSeenAtUtc": "2026-12-04T13:36:19Z",
+      "lastSeenAtUtc": "2026-12-04T13:58:39.848Z",
       "emailedAtUtc": null,
-      "occurrences": 11
+      "occurrences": 12
     },
     "validation::calendario::liga-mx": {
       "incidentKey": "validation::calendario::liga-mx",
@@ -26,9 +26,9 @@
       "workflowId": "pre-mvp-snapshot",
       "message": "EMPTY_OR_REGRESSED_SNAPSHOT: El candidato perdió marcadores finales en Liguilla (4 < 9).",
       "failingSinceUtc": "2026-11-26T20:07:51.050Z",
-      "lastSeenAtUtc": "2026-12-04T13:36:19Z",
+      "lastSeenAtUtc": "2026-12-04T13:58:39.848Z",
       "emailedAtUtc": null,
-      "occurrences": 48
+      "occurrences": 49
     }
   }
 }

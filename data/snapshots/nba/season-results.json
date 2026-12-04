@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "nba",
   "season": "nba-2026-27",
-  "updatedAt": "2026-12-04T09:17:13.281Z",
+  "updatedAt": "2026-12-04T13:57:37.063Z",
   "matches": [
     {
       "id": "nba-2026-10-20-boston-celtics-detroit-pistons",
@@ -60,17 +60,6 @@
       "neutralSite": false
     },
     {
-      "id": "nba-2026-10-21-charlotte-hornets-brooklyn-nets",
-      "date": "2026-10-21",
-      "startTime": "2026-10-21T23:30:00.000Z",
-      "round": "Temporada regular",
-      "homeTeam": "nba.brooklyn-nets",
-      "awayTeam": "nba.charlotte-hornets",
-      "homeScore": 103,
-      "awayScore": 110,
-      "neutralSite": false
-    },
-    {
       "id": "nba-2026-10-21-chicago-bulls-toronto-raptors",
       "date": "2026-10-21",
       "startTime": "2026-10-21T23:30:00.000Z",
@@ -79,6 +68,17 @@
       "awayTeam": "nba.chicago-bulls",
       "homeScore": 135,
       "awayScore": 92,
+      "neutralSite": false
+    },
+    {
+      "id": "nba-2026-10-21-charlotte-hornets-brooklyn-nets",
+      "date": "2026-10-21",
+      "startTime": "2026-10-21T23:30:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "nba.brooklyn-nets",
+      "awayTeam": "nba.charlotte-hornets",
+      "homeScore": 103,
+      "awayScore": 110,
       "neutralSite": false
     },
     {
@@ -643,17 +643,6 @@
       "neutralSite": false
     },
     {
-      "id": "nba-2026-10-28-philadelphia-76ers-indiana-pacers",
-      "date": "2026-10-28",
-      "startTime": "2026-10-28T23:00:00.000Z",
-      "round": "Temporada regular",
-      "homeTeam": "nba.indiana-pacers",
-      "awayTeam": "nba.philadelphia-76ers",
-      "homeScore": 109,
-      "awayScore": 114,
-      "neutralSite": false
-    },
-    {
       "id": "nba-2026-10-28-washington-wizards-cleveland-cavaliers",
       "date": "2026-10-28",
       "startTime": "2026-10-28T23:00:00.000Z",
@@ -662,6 +651,17 @@
       "awayTeam": "nba.washington-wizards",
       "homeScore": 121,
       "awayScore": 111,
+      "neutralSite": false
+    },
+    {
+      "id": "nba-2026-10-28-philadelphia-76ers-indiana-pacers",
+      "date": "2026-10-28",
+      "startTime": "2026-10-28T23:00:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "nba.indiana-pacers",
+      "awayTeam": "nba.philadelphia-76ers",
+      "homeScore": 109,
+      "awayScore": 114,
       "neutralSite": false
     },
     {
@@ -676,17 +676,6 @@
       "neutralSite": false
     },
     {
-      "id": "nba-2026-10-29-denver-nuggets-new-orleans-pelicans",
-      "date": "2026-10-29",
-      "startTime": "2026-10-29T00:00:00.000Z",
-      "round": "Temporada regular",
-      "homeTeam": "nba.new-orleans-pelicans",
-      "awayTeam": "nba.denver-nuggets",
-      "homeScore": 91,
-      "awayScore": 104,
-      "neutralSite": false
-    },
-    {
       "id": "nba-2026-10-29-new-york-knicks-chicago-bulls",
       "date": "2026-10-29",
       "startTime": "2026-10-29T00:00:00.000Z",
@@ -695,6 +684,17 @@
       "awayTeam": "nba.new-york-knicks",
       "homeScore": 127,
       "awayScore": 133,
+      "neutralSite": false
+    },
+    {
+      "id": "nba-2026-10-29-denver-nuggets-new-orleans-pelicans",
+      "date": "2026-10-29",
+      "startTime": "2026-10-29T00:00:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "nba.new-orleans-pelicans",
+      "awayTeam": "nba.denver-nuggets",
+      "homeScore": 91,
+      "awayScore": 104,
       "neutralSite": false
     },
     {
@@ -929,17 +929,6 @@
       "neutralSite": false
     },
     {
-      "id": "nba-2026-11-01-sacramento-kings-memphis-grizzlies",
-      "date": "2026-11-01",
-      "startTime": "2026-11-01T00:00:00.000Z",
-      "round": "Temporada regular",
-      "homeTeam": "nba.memphis-grizzlies",
-      "awayTeam": "nba.sacramento-kings",
-      "homeScore": 136,
-      "awayScore": 105,
-      "neutralSite": false
-    },
-    {
       "id": "nba-2026-11-01-cleveland-cavaliers-milwaukee-bucks",
       "date": "2026-11-01",
       "startTime": "2026-11-01T00:00:00.000Z",
@@ -948,6 +937,17 @@
       "awayTeam": "nba.cleveland-cavaliers",
       "homeScore": 111,
       "awayScore": 136,
+      "neutralSite": false
+    },
+    {
+      "id": "nba-2026-11-01-sacramento-kings-memphis-grizzlies",
+      "date": "2026-11-01",
+      "startTime": "2026-11-01T00:00:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "nba.memphis-grizzlies",
+      "awayTeam": "nba.sacramento-kings",
+      "homeScore": 136,
+      "awayScore": 105,
       "neutralSite": false
     },
     {
@@ -1039,17 +1039,6 @@
       "neutralSite": false
     },
     {
-      "id": "nba-2026-11-03-brooklyn-nets-new-york-knicks",
-      "date": "2026-11-03",
-      "startTime": "2026-11-03T00:30:00.000Z",
-      "round": "Temporada regular",
-      "homeTeam": "nba.new-york-knicks",
-      "awayTeam": "nba.brooklyn-nets",
-      "homeScore": 103,
-      "awayScore": 90,
-      "neutralSite": false
-    },
-    {
       "id": "nba-2026-11-03-chicago-bulls-philadelphia-76ers",
       "date": "2026-11-03",
       "startTime": "2026-11-03T00:30:00.000Z",
@@ -1058,6 +1047,17 @@
       "awayTeam": "nba.chicago-bulls",
       "homeScore": 126,
       "awayScore": 107,
+      "neutralSite": false
+    },
+    {
+      "id": "nba-2026-11-03-brooklyn-nets-new-york-knicks",
+      "date": "2026-11-03",
+      "startTime": "2026-11-03T00:30:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "nba.new-york-knicks",
+      "awayTeam": "nba.brooklyn-nets",
+      "homeScore": 103,
+      "awayScore": 90,
       "neutralSite": false
     },
     {
@@ -1215,17 +1215,6 @@
       "neutralSite": false
     },
     {
-      "id": "nba-2026-11-05-charlotte-hornets-brooklyn-nets",
-      "date": "2026-11-05",
-      "startTime": "2026-11-05T00:30:00.000Z",
-      "round": "Temporada regular",
-      "homeTeam": "nba.brooklyn-nets",
-      "awayTeam": "nba.charlotte-hornets",
-      "homeScore": 114,
-      "awayScore": 104,
-      "neutralSite": false
-    },
-    {
       "id": "nba-2026-11-05-chicago-bulls-new-york-knicks",
       "date": "2026-11-05",
       "startTime": "2026-11-05T00:30:00.000Z",
@@ -1237,14 +1226,14 @@
       "neutralSite": false
     },
     {
-      "id": "nba-2026-11-05-indiana-pacers-memphis-grizzlies",
+      "id": "nba-2026-11-05-charlotte-hornets-brooklyn-nets",
       "date": "2026-11-05",
-      "startTime": "2026-11-05T01:00:00.000Z",
+      "startTime": "2026-11-05T00:30:00.000Z",
       "round": "Temporada regular",
-      "homeTeam": "nba.memphis-grizzlies",
-      "awayTeam": "nba.indiana-pacers",
-      "homeScore": 103,
-      "awayScore": 107,
+      "homeTeam": "nba.brooklyn-nets",
+      "awayTeam": "nba.charlotte-hornets",
+      "homeScore": 114,
+      "awayScore": 104,
       "neutralSite": false
     },
     {
@@ -1256,6 +1245,17 @@
       "awayTeam": "nba.cleveland-cavaliers",
       "homeScore": 124,
       "awayScore": 116,
+      "neutralSite": false
+    },
+    {
+      "id": "nba-2026-11-05-indiana-pacers-memphis-grizzlies",
+      "date": "2026-11-05",
+      "startTime": "2026-11-05T01:00:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "nba.memphis-grizzlies",
+      "awayTeam": "nba.indiana-pacers",
+      "homeScore": 103,
+      "awayScore": 107,
       "neutralSite": false
     },
     {
@@ -1413,17 +1413,6 @@
       "neutralSite": false
     },
     {
-      "id": "nba-2026-11-07-toronto-raptors-milwaukee-bucks",
-      "date": "2026-11-07",
-      "startTime": "2026-11-07T01:00:00.000Z",
-      "round": "Temporada regular",
-      "homeTeam": "nba.milwaukee-bucks",
-      "awayTeam": "nba.toronto-raptors",
-      "homeScore": 107,
-      "awayScore": 121,
-      "neutralSite": false
-    },
-    {
       "id": "nba-2026-11-07-minnesota-timberwolves-new-orleans-pelicans",
       "date": "2026-11-07",
       "startTime": "2026-11-07T01:00:00.000Z",
@@ -1432,6 +1421,17 @@
       "awayTeam": "nba.minnesota-timberwolves",
       "homeScore": 109,
       "awayScore": 115,
+      "neutralSite": false
+    },
+    {
+      "id": "nba-2026-11-07-toronto-raptors-milwaukee-bucks",
+      "date": "2026-11-07",
+      "startTime": "2026-11-07T01:00:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "nba.milwaukee-bucks",
+      "awayTeam": "nba.toronto-raptors",
+      "homeScore": 107,
+      "awayScore": 121,
       "neutralSite": false
     },
     {
@@ -1776,6 +1776,17 @@
       "neutralSite": false
     },
     {
+      "id": "nba-2026-11-12-cleveland-cavaliers-new-york-knicks",
+      "date": "2026-11-12",
+      "startTime": "2026-11-12T00:00:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "nba.new-york-knicks",
+      "awayTeam": "nba.cleveland-cavaliers",
+      "homeScore": 107,
+      "awayScore": 115,
+      "neutralSite": false
+    },
+    {
       "id": "nba-2026-11-12-washington-wizards-indiana-pacers",
       "date": "2026-11-12",
       "startTime": "2026-11-12T00:00:00.000Z",
@@ -1787,14 +1798,14 @@
       "neutralSite": false
     },
     {
-      "id": "nba-2026-11-12-cleveland-cavaliers-new-york-knicks",
+      "id": "nba-2026-11-12-san-antonio-spurs-chicago-bulls",
       "date": "2026-11-12",
-      "startTime": "2026-11-12T00:00:00.000Z",
+      "startTime": "2026-11-12T01:00:00.000Z",
       "round": "Temporada regular",
-      "homeTeam": "nba.new-york-knicks",
-      "awayTeam": "nba.cleveland-cavaliers",
-      "homeScore": 107,
-      "awayScore": 115,
+      "homeTeam": "nba.chicago-bulls",
+      "awayTeam": "nba.san-antonio-spurs",
+      "homeScore": 119,
+      "awayScore": 124,
       "neutralSite": false
     },
     {
@@ -1817,17 +1828,6 @@
       "awayTeam": "nba.denver-nuggets",
       "homeScore": 118,
       "awayScore": 123,
-      "neutralSite": false
-    },
-    {
-      "id": "nba-2026-11-12-san-antonio-spurs-chicago-bulls",
-      "date": "2026-11-12",
-      "startTime": "2026-11-12T01:00:00.000Z",
-      "round": "Temporada regular",
-      "homeTeam": "nba.chicago-bulls",
-      "awayTeam": "nba.san-antonio-spurs",
-      "homeScore": 119,
-      "awayScore": 124,
       "neutralSite": false
     },
     {
@@ -1952,17 +1952,6 @@
       "neutralSite": false
     },
     {
-      "id": "nba-2026-11-14-memphis-grizzlies-new-orleans-pelicans",
-      "date": "2026-11-14",
-      "startTime": "2026-11-14T01:00:00.000Z",
-      "round": "Temporada regular",
-      "homeTeam": "nba.new-orleans-pelicans",
-      "awayTeam": "nba.memphis-grizzlies",
-      "homeScore": 111,
-      "awayScore": 142,
-      "neutralSite": false
-    },
-    {
       "id": "nba-2026-11-14-cleveland-cavaliers-miami-heat",
       "date": "2026-11-14",
       "startTime": "2026-11-14T01:00:00.000Z",
@@ -1971,6 +1960,17 @@
       "awayTeam": "nba.cleveland-cavaliers",
       "homeScore": 133,
       "awayScore": 121,
+      "neutralSite": false
+    },
+    {
+      "id": "nba-2026-11-14-memphis-grizzlies-new-orleans-pelicans",
+      "date": "2026-11-14",
+      "startTime": "2026-11-14T01:00:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "nba.new-orleans-pelicans",
+      "awayTeam": "nba.memphis-grizzlies",
+      "homeScore": 111,
+      "awayScore": 142,
       "neutralSite": false
     },
     {
@@ -2040,17 +2040,6 @@
       "neutralSite": false
     },
     {
-      "id": "nba-2026-11-15-brooklyn-nets-memphis-grizzlies",
-      "date": "2026-11-15",
-      "startTime": "2026-11-15T01:00:00.000Z",
-      "round": "Temporada regular",
-      "homeTeam": "nba.memphis-grizzlies",
-      "awayTeam": "nba.brooklyn-nets",
-      "homeScore": 129,
-      "awayScore": 110,
-      "neutralSite": false
-    },
-    {
       "id": "nba-2026-11-15-chicago-bulls-minnesota-timberwolves",
       "date": "2026-11-15",
       "startTime": "2026-11-15T01:00:00.000Z",
@@ -2059,6 +2048,17 @@
       "awayTeam": "nba.chicago-bulls",
       "homeScore": 106,
       "awayScore": 117,
+      "neutralSite": false
+    },
+    {
+      "id": "nba-2026-11-15-brooklyn-nets-memphis-grizzlies",
+      "date": "2026-11-15",
+      "startTime": "2026-11-15T01:00:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "nba.memphis-grizzlies",
+      "awayTeam": "nba.brooklyn-nets",
+      "homeScore": 129,
+      "awayScore": 110,
       "neutralSite": false
     },
     {
@@ -2315,17 +2315,6 @@
       "neutralSite": false
     },
     {
-      "id": "nba-2026-11-19-houston-rockets-indiana-pacers",
-      "date": "2026-11-19",
-      "startTime": "2026-11-19T00:00:00.000Z",
-      "round": "Temporada regular",
-      "homeTeam": "nba.indiana-pacers",
-      "awayTeam": "nba.houston-rockets",
-      "homeScore": 104,
-      "awayScore": 119,
-      "neutralSite": false
-    },
-    {
       "id": "nba-2026-11-19-memphis-grizzlies-cleveland-cavaliers",
       "date": "2026-11-19",
       "startTime": "2026-11-19T00:00:00.000Z",
@@ -2334,6 +2323,17 @@
       "awayTeam": "nba.memphis-grizzlies",
       "homeScore": 121,
       "awayScore": 124,
+      "neutralSite": false
+    },
+    {
+      "id": "nba-2026-11-19-houston-rockets-indiana-pacers",
+      "date": "2026-11-19",
+      "startTime": "2026-11-19T00:00:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "nba.indiana-pacers",
+      "awayTeam": "nba.houston-rockets",
+      "homeScore": 104,
+      "awayScore": 119,
       "neutralSite": false
     },
     {
@@ -2469,17 +2469,6 @@
       "neutralSite": false
     },
     {
-      "id": "nba-2026-11-20-portland-trail-blazers-milwaukee-bucks",
-      "date": "2026-11-20",
-      "startTime": "2026-11-20T01:00:00.000Z",
-      "round": "Temporada regular",
-      "homeTeam": "nba.milwaukee-bucks",
-      "awayTeam": "nba.portland-trail-blazers",
-      "homeScore": 114,
-      "awayScore": 124,
-      "neutralSite": false
-    },
-    {
       "id": "nba-2026-11-20-new-york-knicks-minnesota-timberwolves",
       "date": "2026-11-20",
       "startTime": "2026-11-20T01:00:00.000Z",
@@ -2488,6 +2477,17 @@
       "awayTeam": "nba.new-york-knicks",
       "homeScore": 99,
       "awayScore": 102,
+      "neutralSite": false
+    },
+    {
+      "id": "nba-2026-11-20-portland-trail-blazers-milwaukee-bucks",
+      "date": "2026-11-20",
+      "startTime": "2026-11-20T01:00:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "nba.milwaukee-bucks",
+      "awayTeam": "nba.portland-trail-blazers",
+      "homeScore": 114,
+      "awayScore": 124,
       "neutralSite": false
     },
     {
@@ -2513,17 +2513,6 @@
       "neutralSite": false
     },
     {
-      "id": "nba-2026-11-21-toronto-raptors-detroit-pistons",
-      "date": "2026-11-21",
-      "startTime": "2026-11-21T00:30:00.000Z",
-      "round": "Temporada regular",
-      "homeTeam": "nba.detroit-pistons",
-      "awayTeam": "nba.toronto-raptors",
-      "homeScore": 102,
-      "awayScore": 105,
-      "neutralSite": false
-    },
-    {
       "id": "nba-2026-11-21-indiana-pacers-cleveland-cavaliers",
       "date": "2026-11-21",
       "startTime": "2026-11-21T00:30:00.000Z",
@@ -2532,6 +2521,17 @@
       "awayTeam": "nba.indiana-pacers",
       "homeScore": 128,
       "awayScore": 119,
+      "neutralSite": false
+    },
+    {
+      "id": "nba-2026-11-21-toronto-raptors-detroit-pistons",
+      "date": "2026-11-21",
+      "startTime": "2026-11-21T00:30:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "nba.detroit-pistons",
+      "awayTeam": "nba.toronto-raptors",
+      "homeScore": 102,
+      "awayScore": 105,
       "neutralSite": false
     },
     {
@@ -3261,17 +3261,6 @@
       "neutralSite": false
     },
     {
-      "id": "nba-2026-12-01-denver-nuggets-detroit-pistons",
-      "date": "2026-12-01",
-      "startTime": "2026-12-01T00:00:00.000Z",
-      "round": "Temporada regular",
-      "homeTeam": "nba.detroit-pistons",
-      "awayTeam": "nba.denver-nuggets",
-      "homeScore": 112,
-      "awayScore": 99,
-      "neutralSite": false
-    },
-    {
       "id": "nba-2026-12-01-washington-wizards-charlotte-hornets",
       "date": "2026-12-01",
       "startTime": "2026-12-01T00:00:00.000Z",
@@ -3280,6 +3269,17 @@
       "awayTeam": "nba.washington-wizards",
       "homeScore": 115,
       "awayScore": 103,
+      "neutralSite": false
+    },
+    {
+      "id": "nba-2026-12-01-denver-nuggets-detroit-pistons",
+      "date": "2026-12-01",
+      "startTime": "2026-12-01T00:00:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "nba.detroit-pistons",
+      "awayTeam": "nba.denver-nuggets",
+      "homeScore": 112,
+      "awayScore": 99,
       "neutralSite": false
     },
     {

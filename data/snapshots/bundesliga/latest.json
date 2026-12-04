@@ -5,7 +5,7 @@
   "season": "bundesliga-2026-27",
   "seasonLabel": "2026/27",
   "periodLabel": "Jornada 12",
-  "updatedAt": "2026-12-04T09:18:14.592Z",
+  "updatedAt": "2026-12-04T13:58:39.848Z",
   "source": "openfootball+football-data",
   "provenance": "derived",
   "isDemo": false,
@@ -257,7 +257,7 @@
       "result": {
         "home": 3,
         "away": 3,
-        "observedAt": "2026-12-04T09:18:16.492Z",
+        "observedAt": "2026-12-04T13:58:42.529Z",
         "source": "football-data"
       }
     },
@@ -290,7 +290,7 @@
       "result": {
         "home": 5,
         "away": 0,
-        "observedAt": "2026-12-04T09:18:16.492Z",
+        "observedAt": "2026-12-04T13:58:42.529Z",
         "source": "football-data"
       }
     },
@@ -323,7 +323,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-04T09:18:16.492Z",
+        "observedAt": "2026-12-04T13:58:42.529Z",
         "source": "football-data"
       }
     },
@@ -356,7 +356,7 @@
       "result": {
         "home": 8,
         "away": 1,
-        "observedAt": "2026-12-04T09:18:16.492Z",
+        "observedAt": "2026-12-04T13:58:42.529Z",
         "source": "football-data"
       }
     },
@@ -389,7 +389,7 @@
       "result": {
         "home": 0,
         "away": 0,
-        "observedAt": "2026-12-04T09:18:16.492Z",
+        "observedAt": "2026-12-04T13:58:42.529Z",
         "source": "football-data"
       }
     },
@@ -422,7 +422,7 @@
       "result": {
         "home": 2,
         "away": 2,
-        "observedAt": "2026-12-04T09:18:16.492Z",
+        "observedAt": "2026-12-04T13:58:42.529Z",
         "source": "football-data"
       }
     },
@@ -455,7 +455,7 @@
       "result": {
         "home": 2,
         "away": 2,
-        "observedAt": "2026-12-04T09:18:16.492Z",
+        "observedAt": "2026-12-04T13:58:42.529Z",
         "source": "football-data"
       }
     },
@@ -488,7 +488,7 @@
       "result": {
         "home": 0,
         "away": 4,
-        "observedAt": "2026-12-04T09:18:16.492Z",
+        "observedAt": "2026-12-04T13:58:42.529Z",
         "source": "football-data"
       }
     },
@@ -521,7 +521,7 @@
       "result": {
         "home": 1,
         "away": 2,
-        "observedAt": "2026-12-04T09:18:16.492Z",
+        "observedAt": "2026-12-04T13:58:42.529Z",
         "source": "football-data"
       }
     },
@@ -11244,6 +11244,84 @@
     },
     "bundesliga-2026-27-md12-augsburg-koln": {
       "game": "bundesliga-2026-27-md12-augsburg-koln",
+      "cortex": {
+        "headline": "Augsburg manda en casa y el partido apunta a goles",
+        "headlineOrigin": "ia",
+        "sections": [
+          {
+            "key": "lectura",
+            "title": "La lectura",
+            "text": "El Augsburg llega con 55 % de probabilidad y una diferencia de +6 en la tabla frente al +1 del Köln. La ventaja de jugar en casa sostiene esa condición de favorito, aunque el Köln tuvo un día más de descanso.",
+            "origin": "ia"
+          },
+          {
+            "key": "goles",
+            "title": "Goles",
+            "text": "Se espera un total de 3.36 goles, con 85 % de superar 1.5 y 65 % de pasar 2.5. El Augsburg aporta 2.01 y el Köln 1.35, y el 64 % de ambos anotan abre el marcador por los dos lados.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Goles esperados",
+                "home": 2.01,
+                "away": 1.35
+              },
+              {
+                "label": "Ambos anotan",
+                "value": "64 %"
+              },
+              {
+                "label": "Más de 2.5 goles",
+                "value": "65 %"
+              }
+            ]
+          },
+          {
+            "key": "ritmo",
+            "title": "Ritmo del partido",
+            "text": "El Augsburg empuja con 5.8 tiros de esquina por 4.6 del Köln, 10.4 en total. Las faltas están parejas, 9.6 y 9.7, con 19.2 en conjunto: un partido de contacto repartido y pocas pausas largas.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Tiros de esquina",
+                "home": 5.8,
+                "away": 4.6
+              },
+              {
+                "label": "Faltas",
+                "home": 9.6,
+                "away": 9.7
+              },
+              {
+                "label": "Amarillas",
+                "home": 1.9,
+                "away": 1.9
+              }
+            ]
+          },
+          {
+            "key": "tabla",
+            "title": "Tabla y descanso",
+            "text": "El Augsburg es octavo con 15 puntos en 11 partidos y diferencia de +6. El Köln es décimo con 13 puntos y +1. El visitante descansó 7 días por 6 del local.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Puntos",
+                "home": 15,
+                "away": 13
+              }
+            ]
+          },
+          {
+            "key": "cambia",
+            "title": "Qué podría cambiarlo",
+            "text": "Las alineaciones de última hora, el criterio del árbitro con las amarillas y quién anota primero pueden mover la lectura. Un gol temprano del Augsburg empujaría el ritmo; uno del Köln obligaría al local a abrirse.",
+            "origin": "ia"
+          }
+        ],
+        "fingerprint": "0fa695636414b045",
+        "generatedAt": "2026-12-04T13:59:17.122Z",
+        "version": "2"
+      },
       "counts": {
         "corners": {
           "home": 5.82,

@@ -5,7 +5,7 @@
   "season": "premier-league-2026-27",
   "seasonLabel": "2026/27",
   "periodLabel": "Jornada 14",
-  "updatedAt": "2026-12-04T09:18:14.592Z",
+  "updatedAt": "2026-12-04T13:58:39.848Z",
   "source": "football-data",
   "provenance": "derived",
   "isDemo": false,
@@ -9060,6 +9060,84 @@
     },
     "pl-2026-27-md14-manchester-united-coventry-city": {
       "game": "pl-2026-27-md14-manchester-united-coventry-city",
+      "cortex": {
+        "headline": "United favorito en casa pese a estar debajo en la tabla",
+        "headlineOrigin": "ia",
+        "sections": [
+          {
+            "key": "lectura",
+            "title": "La lectura",
+            "text": "Coventry llega mejor clasificado: 14º con 15 puntos, mientras el United es 19º con 8 y una diferencia de -14. Aun así, el local tiene 56 % de probabilidad y el empate y la visita quedan igualados en 22 %.",
+            "origin": "ia"
+          },
+          {
+            "key": "goles",
+            "title": "Goles",
+            "text": "El total esperado es 3.33, con 65 % de más de 2.5 y 64 % de ambos anotan. El United aporta más en la proyección, 1.96 frente a 1.37 del Coventry, así que el peso ofensivo se inclina al local.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Goles esperados",
+                "home": 1.96,
+                "away": 1.37
+              },
+              {
+                "label": "Ambos anotan",
+                "value": "64 %"
+              },
+              {
+                "label": "Más de 2.5 goles",
+                "value": "65 %"
+              }
+            ]
+          },
+          {
+            "key": "ritmo",
+            "title": "Ritmo del partido",
+            "text": "El United empuja más desde las bandas con 5.7 tiros de esquina por 4.2 del Coventry, 9.8 en total. Las faltas van parejas, 10.8 y 11.7 para un total de 22.6, con 3.8 amarillas: partido cortado pero no roto.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Tiros de esquina",
+                "home": 5.7,
+                "away": 4.2
+              },
+              {
+                "label": "Faltas",
+                "home": 10.8,
+                "away": 11.7
+              },
+              {
+                "label": "Amarillas",
+                "home": 1.7,
+                "away": 2
+              }
+            ]
+          },
+          {
+            "key": "tabla",
+            "title": "Tabla y descanso",
+            "text": "El United es 19º con 8 puntos en 13 jornadas y diferencia de -14, con 3 días de descanso. El Coventry es 14º con 15 puntos y -9, y llega con 4 días, un día más de recuperación.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Puntos",
+                "home": 8,
+                "away": 15
+              }
+            ]
+          },
+          {
+            "key": "cambia",
+            "title": "Qué podría cambiarlo",
+            "text": "Las alineaciones pueden ajustar el peso ofensivo del local, y el criterio del árbitro define cuánto se corta un partido con faltas parejas. Un primer gol temprano del United abriría el ritmo; uno del Coventry lo cerraría.",
+            "origin": "ia"
+          }
+        ],
+        "fingerprint": "21b7473e2c0e838d",
+        "generatedAt": "2026-12-04T13:59:01.546Z",
+        "version": "2"
+      },
       "counts": {
         "corners": {
           "home": 5.68,
@@ -12597,6 +12675,84 @@
     },
     "pl-2026-27-md14-brentford-manchester-city": {
       "game": "pl-2026-27-md14-brentford-manchester-city",
+      "cortex": {
+        "headline": "Manchester City, favorito leve en casa del Brentford",
+        "headlineOrigin": "ia",
+        "sections": [
+          {
+            "key": "lectura",
+            "title": "La lectura",
+            "text": "El Manchester City llega mejor: segundo con 26 puntos, por delante del Brentford, sexto con 21. Aun así la ventaja es corta, con 44 % frente al 32 % del local, y ambos descansan los mismos 3 días.",
+            "origin": "ia"
+          },
+          {
+            "key": "goles",
+            "title": "Goles",
+            "text": "Se espera un partido abierto, con 3.03 goles de proyección y 58 % de superar los 2.5. El Brentford aporta más en la proyección, con 1.60 por 1.43 del City, y el 61 % apunta a que ambos anotan.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Goles esperados",
+                "home": 1.6,
+                "away": 1.43
+              },
+              {
+                "label": "Ambos anotan",
+                "value": "61 %"
+              },
+              {
+                "label": "Más de 2.5 goles",
+                "value": "58 %"
+              }
+            ]
+          },
+          {
+            "key": "ritmo",
+            "title": "Ritmo del partido",
+            "text": "El City empuja más desde los costados, con 5.5 tiros de esquina por 4.3 del Brentford. Las 22.3 faltas totales, con 12.6 del local, anticipan un juego cortado por el equipo de casa.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Tiros de esquina",
+                "home": 4.3,
+                "away": 5.5
+              },
+              {
+                "label": "Faltas",
+                "home": 12.6,
+                "away": 9.7
+              },
+              {
+                "label": "Amarillas",
+                "home": 1.9,
+                "away": 2.1
+              }
+            ]
+          },
+          {
+            "key": "tabla",
+            "title": "Tabla y descanso",
+            "text": "El Brentford es sexto con 21 puntos en 13 jornadas y diferencia de 13. El Manchester City es segundo con 26 puntos y diferencia de 10. Los dos llegan con 3 días de descanso.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Puntos",
+                "home": 21,
+                "away": 26
+              }
+            ]
+          },
+          {
+            "key": "cambia",
+            "title": "Qué podría cambiarlo",
+            "text": "Las alineaciones pueden ajustar el peso ofensivo de cada lado. El criterio del árbitro influye en un partido con muchas faltas, y el primer gol definiría si el Brentford se estira o se repliega.",
+            "origin": "ia"
+          }
+        ],
+        "fingerprint": "92742ceaae6f3981",
+        "generatedAt": "2026-12-04T13:59:06.967Z",
+        "version": "2"
+      },
       "counts": {
         "corners": {
           "home": 4.31,
@@ -13262,6 +13418,84 @@
     },
     "pl-2026-27-md14-newcastle-united-sunderland": {
       "game": "pl-2026-27-md14-newcastle-united-sunderland",
+      "cortex": {
+        "headline": "Newcastle manda en casa y Sunderland llega con la tabla en contra",
+        "headlineOrigin": "ia",
+        "sections": [
+          {
+            "key": "lectura",
+            "title": "La lectura",
+            "text": "Newcastle llega mejor: 59 % de probabilidad frente al 19 % de Sunderland, y una diferencia de goles de -1 contra -12. Sunderland visita con 9 puntos y la posición 18, así que el partido se le plantea cuesta arriba desde el arranque.",
+            "origin": "ia"
+          },
+          {
+            "key": "goles",
+            "title": "Goles",
+            "text": "Se espera un total de 2.69 goles, con 75 % de más de 1.5 y 51 % de más de 2.5. Newcastle aporta 1.70 y Sunderland 0.99; ambos anotan aparece en 51 %, así que el arco visitante es el que más se mueve.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Goles esperados",
+                "home": 1.7,
+                "away": 0.99
+              },
+              {
+                "label": "Ambos anotan",
+                "value": "51 %"
+              },
+              {
+                "label": "Más de 2.5 goles",
+                "value": "51 %"
+              }
+            ]
+          },
+          {
+            "key": "ritmo",
+            "title": "Ritmo del partido",
+            "text": "Newcastle empuja con 5.6 tiros de esquina por 3.9 de Sunderland, 9.5 en total. Las faltas van parejas, 12.8 y 12.2 para 25.0, con 4.5 amarillas: juego cortado pero con un local que insiste por los costados.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Tiros de esquina",
+                "home": 5.6,
+                "away": 3.9
+              },
+              {
+                "label": "Faltas",
+                "home": 12.8,
+                "away": 12.2
+              },
+              {
+                "label": "Amarillas",
+                "home": 2,
+                "away": 2.5
+              }
+            ]
+          },
+          {
+            "key": "tabla",
+            "title": "Tabla y descanso",
+            "text": "Newcastle es 10º con 19 puntos en 13 partidos y diferencia de -1. Sunderland es 18º con 9 puntos y -12. Los dos llegan con 4 días de descanso, sin ventaja física de ningún lado.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Puntos",
+                "home": 19,
+                "away": 9
+              }
+            ]
+          },
+          {
+            "key": "cambia",
+            "title": "Qué podría cambiarlo",
+            "text": "La lectura no incluye árbitro ni alineaciones confirmadas. Una baja importante del favorito o una expulsión temprana pueden cambiarla.",
+            "origin": "plantilla"
+          }
+        ],
+        "fingerprint": "d4ba7153d5b3aba7",
+        "generatedAt": "2026-12-04T13:59:13.050Z",
+        "version": "2"
+      },
       "counts": {
         "corners": {
           "home": 5.62,
