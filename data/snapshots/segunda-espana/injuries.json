@@ -1,10 +1,37 @@
 {
   "schemaVersion": 1,
   "league": "segunda-espana",
-  "observedAt": "2026-12-03T13:08:04.071Z",
+  "observedAt": "2026-12-04T19:37:36.155Z",
   "source": "pitchlab-availability",
   "coverageStatus": "ok",
   "entries": [
+    {
+      "teamId": "segunda-espana.sporting-gijon",
+      "player": "Aimar Duñabeitia",
+      "position": "Defensa",
+      "status": "Duda",
+      "detail": "Muscle Injury",
+      "injuryType": "Muscle Injury",
+      "reportedAt": "2026-12-04T19:37:36.155Z"
+    },
+    {
+      "teamId": "segunda-espana.las-palmas",
+      "player": "Aboubacar Bassinga",
+      "position": "Mediocampista",
+      "status": "Duda",
+      "detail": "Physical Discomfort",
+      "injuryType": "Physical Discomfort",
+      "reportedAt": "2026-12-04T19:37:36.155Z"
+    },
+    {
+      "teamId": "segunda-espana.las-palmas",
+      "player": "Edward Cedeño",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Muscle Injury",
+      "injuryType": "Muscle Injury",
+      "reportedAt": "2026-12-04T19:37:36.155Z"
+    },
     {
       "teamId": "segunda-espana.las-palmas",
       "player": "Enrique Clemente",
@@ -12,7 +39,16 @@
       "status": "Baja",
       "detail": "Meniscus Injury",
       "injuryType": "Meniscus Injury",
-      "reportedAt": "2026-12-03T13:08:04.071Z"
+      "reportedAt": "2026-12-04T19:37:36.155Z"
+    },
+    {
+      "teamId": "segunda-espana.las-palmas",
+      "player": "Nicholas Opoku",
+      "position": "Defensa",
+      "status": "Duda",
+      "detail": "Physical Discomfort",
+      "injuryType": "Physical Discomfort",
+      "reportedAt": "2026-12-04T19:37:36.155Z"
     },
     {
       "teamId": "segunda-espana.las-palmas",
@@ -21,7 +57,7 @@
       "status": "Baja",
       "detail": "national_team",
       "injuryType": "national_team",
-      "reportedAt": "2026-12-03T13:08:04.071Z"
+      "reportedAt": "2026-12-04T19:37:36.155Z"
     },
     {
       "teamId": "segunda-espana.girona",
@@ -30,7 +66,7 @@
       "status": "Baja",
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
-      "reportedAt": "2026-12-03T13:08:04.071Z"
+      "reportedAt": "2026-12-04T19:37:36.155Z"
     },
     {
       "teamId": "segunda-espana.girona",
@@ -39,7 +75,7 @@
       "status": "Baja",
       "detail": "Cruciate Ligament Injury",
       "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-12-03T13:08:04.071Z"
+      "reportedAt": "2026-12-04T19:37:36.155Z"
     },
     {
       "teamId": "segunda-espana.girona",
@@ -48,7 +84,25 @@
       "status": "Baja",
       "detail": "red_card_suspension",
       "injuryType": "red_card_suspension",
-      "reportedAt": "2026-12-03T13:08:04.071Z"
+      "reportedAt": "2026-12-04T19:37:36.155Z"
+    },
+    {
+      "teamId": "segunda-espana.eibar",
+      "player": "Elijah Gift",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Muscle Injury",
+      "injuryType": "Muscle Injury",
+      "reportedAt": "2026-12-04T19:37:36.155Z"
+    },
+    {
+      "teamId": "segunda-espana.eibar",
+      "player": "Imanol García de Albéniz",
+      "position": "Defensa",
+      "status": "Duda",
+      "detail": "Muscle Injury",
+      "injuryType": "Muscle Injury",
+      "reportedAt": "2026-12-04T19:37:36.155Z"
     },
     {
       "teamId": "segunda-espana.celta-fortuna",
@@ -57,7 +111,7 @@
       "status": "Baja",
       "detail": "Ankle Injury",
       "injuryType": "Ankle Injury",
-      "reportedAt": "2026-12-03T13:08:04.071Z"
+      "reportedAt": "2026-12-04T19:37:36.155Z"
     },
     {
       "teamId": "segunda-espana.celta-fortuna",
@@ -66,7 +120,7 @@
       "status": "Baja",
       "detail": "national_team",
       "injuryType": "national_team",
-      "reportedAt": "2026-12-03T13:08:04.071Z"
+      "reportedAt": "2026-12-04T19:37:36.155Z"
     },
     {
       "teamId": "segunda-espana.celta-fortuna",
@@ -75,7 +129,7 @@
       "status": "Baja",
       "detail": "Cruciate Ligament Injury",
       "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-12-03T13:08:04.071Z"
+      "reportedAt": "2026-12-04T19:37:36.155Z"
     },
     {
       "teamId": "segunda-espana.burgos",
@@ -84,7 +138,7 @@
       "status": "Baja",
       "detail": "Thigh Injury",
       "injuryType": "Thigh Injury",
-      "reportedAt": "2026-12-03T13:08:04.071Z"
+      "reportedAt": "2026-12-04T19:37:36.155Z"
     },
     {
       "teamId": "segunda-espana.burgos",
@@ -93,7 +147,7 @@
       "status": "Duda",
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
-      "reportedAt": "2026-12-03T13:08:04.071Z"
+      "reportedAt": "2026-12-04T19:37:36.155Z"
     },
     {
       "teamId": "segunda-espana.burgos",
@@ -102,7 +156,7 @@
       "status": "Baja",
       "detail": "red_card_suspension",
       "injuryType": "red_card_suspension",
-      "reportedAt": "2026-12-03T13:08:04.071Z"
+      "reportedAt": "2026-12-04T19:37:36.155Z"
     },
     {
       "teamId": "segunda-espana.albacete-balompie",
@@ -111,7 +165,16 @@
       "status": "Baja",
       "detail": "Cruciate Ligament Injury",
       "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-12-03T13:08:04.071Z"
+      "reportedAt": "2026-12-04T19:37:36.155Z"
+    },
+    {
+      "teamId": "segunda-espana.albacete-balompie",
+      "player": "Victor San Bartolome",
+      "position": "Mediocampista",
+      "status": "Duda",
+      "detail": "Physical Discomfort",
+      "injuryType": "Physical Discomfort",
+      "reportedAt": "2026-12-04T19:37:36.155Z"
     }
   ]
 }

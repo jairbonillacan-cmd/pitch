@@ -5,7 +5,7 @@
   "season": "nfl-2026",
   "seasonLabel": "2026",
   "periodLabel": "Semana 13",
-  "updatedAt": "2026-12-04T13:58:39.848Z",
+  "updatedAt": "2026-12-04T19:36:42.258Z",
   "source": "nflverse",
   "provenance": "derived",
   "isDemo": false,
@@ -389,6 +389,7 @@
         "logoUrl": "/brand/official/nfl/kansas-city-chiefs.png"
       },
       "venue": "SoFi Stadium",
+      "referee": "Carl Cheffers",
       "neutralSite": false,
       "result": {
         "home": 10,
@@ -1154,7 +1155,10 @@
           "away": 7
         }
       },
-      "picksAt": "2026-12-01T07:54:53.452Z"
+      "picksAt": "2026-12-01T07:54:53.452Z",
+      "matchContext": {
+        "referee": "Carl Cheffers"
+      }
     },
     "nfl-2026-w13-detroit-lions-atlanta-falcons": {
       "game": "nfl-2026-w13-detroit-lions-atlanta-falcons",

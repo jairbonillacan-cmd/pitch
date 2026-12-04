@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "coppa-italia",
   "season": "2026/27",
-  "updatedAt": "2026-12-03T13:08:04.071Z",
+  "updatedAt": "2026-12-04T19:37:36.155Z",
   "matches": [
     {
       "id": "coppa-italia-2026-08-08-l-r-vicenza-catania-ebh5yz",
@@ -332,6 +332,17 @@
       "awayTeam": "coppa-italia.cremonese",
       "homeScore": 0,
       "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "coppa-italia-2026-12-03-juventus-sassuolo-ssj9cf",
+      "date": "2026-12-03",
+      "startTime": "2026-12-03T20:00:00.000Z",
+      "round": "Round of 16",
+      "homeTeam": "coppa-italia.juventus",
+      "awayTeam": "coppa-italia.sassuolo",
+      "homeScore": 2,
+      "awayScore": 1,
       "neutralSite": false
     }
   ]

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "coupe-de-france",
   "seasonLabel": "2026/27",
-  "observedAt": "2026-12-03T13:08:04.071Z",
+  "observedAt": "2026-12-04T19:37:36.155Z",
   "teams": [
     {
       "teamId": "coupe-de-france.massay",
@@ -10,30 +10,16 @@
       "teamName": "SC Massay",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-03T13:08:04.071Z",
+      "updatedAt": "2026-12-04T19:37:36.155Z",
       "players": []
     },
     {
       "teamId": "coupe-de-france.orleans",
       "teamSlug": "orleans",
       "teamName": "US Orléans",
-      "coachName": "Herve Della Maggiore",
-      "coach": {
-        "name": "Herve Della Maggiore",
-        "shortName": "H. D. Maggiore",
-        "photoKey": "pl-m:1047",
-        "nationality": "France",
-        "preferredFormation": "4-3-3",
-        "styleLabel": "Territory Control",
-        "careerRecord": {
-          "matches": 39,
-          "wins": 12,
-          "draws": 9,
-          "losses": 18,
-          "winPct": 30.8
-        }
-      },
-      "updatedAt": "2026-12-03T13:08:04.071Z",
+      "coachName": null,
+      "coach": null,
+      "updatedAt": "2026-12-04T19:37:36.155Z",
       "players": [
         {
           "id": "coupe-de-france.orleans.abou-ba",
@@ -327,7 +313,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 1
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -401,7 +387,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 1
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -427,7 +413,7 @@
           "stats": {
             "appearances": 0,
             "subIns": 0,
-            "goals": 1,
+            "goals": 0,
             "assists": 0,
             "shots": 0,
             "shotsOnTarget": 0,
@@ -512,7 +498,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 2
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -549,7 +535,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 1
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -697,7 +683,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 1
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -734,7 +720,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 1
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -771,7 +757,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 1
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -808,7 +794,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 1
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -919,7 +905,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 1
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -993,7 +979,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 1
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -1104,7 +1090,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 1
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -1190,7 +1176,7 @@
       "teamName": "AS Furiani Agliani",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-03T13:08:04.071Z",
+      "updatedAt": "2026-12-04T19:37:36.155Z",
       "players": [
         {
           "id": "coupe-de-france.furiani-agliani.adrien-pianelli-balisoni",
@@ -2197,23 +2183,9 @@
       "teamId": "coupe-de-france.nancy",
       "teamSlug": "nancy",
       "teamName": "Nancy",
-      "coachName": "Oswald Tanchot",
-      "coach": {
-        "name": "Oswald Tanchot",
-        "shortName": "O. Tanchot",
-        "photoKey": "pl-m:1986",
-        "nationality": "France",
-        "preferredFormation": "4-2-3-1",
-        "styleLabel": "Set-Piece Reliant",
-        "careerRecord": {
-          "matches": 61,
-          "wins": 24,
-          "draws": 16,
-          "losses": 21,
-          "winPct": 39.3
-        }
-      },
-      "updatedAt": "2026-12-03T13:08:04.071Z",
+      "coachName": null,
+      "coach": null,
+      "updatedAt": "2026-12-04T19:37:36.155Z",
       "players": [
         {
           "id": "coupe-de-france.nancy.adrian-dabasse",
@@ -2350,8 +2322,8 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 1,
-            "shotsOnTarget": 1,
+            "shots": 0,
+            "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -2387,7 +2359,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 1,
+            "shots": 0,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -2431,7 +2403,7 @@
             "yellowCards": 0,
             "redCards": 0,
             "offsides": 0,
-            "saves": 2,
+            "saves": 0,
             "shotsFaced": 0,
             "goalsConceded": 0
           },
@@ -2646,8 +2618,8 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 2,
-            "shotsOnTarget": 1,
+            "shots": 0,
+            "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -2720,7 +2692,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 1,
+            "shots": 0,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -2979,7 +2951,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 1,
+            "shots": 0,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -3127,8 +3099,8 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 1,
-            "shotsOnTarget": 1,
+            "shots": 0,
+            "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -3136,7 +3108,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 1
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -3395,7 +3367,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 1
+            "goalsConceded": 0
           },
           "candidatePicks": []
         }
@@ -3407,7 +3379,7 @@
       "teamName": "FC Bressuire",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-03T13:08:04.071Z",
+      "updatedAt": "2026-12-04T19:37:36.155Z",
       "players": []
     },
     {
@@ -3416,7 +3388,7 @@
       "teamName": "La Baule Le Pouliguen",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-03T13:08:04.071Z",
+      "updatedAt": "2026-12-04T19:37:36.155Z",
       "players": []
     },
     {
@@ -3425,24 +3397,16 @@
       "teamName": "Puissalicon Magalas",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-03T13:08:04.071Z",
+      "updatedAt": "2026-12-04T19:37:36.155Z",
       "players": []
     },
     {
       "teamId": "coupe-de-france.riviera",
       "teamSlug": "riviera",
       "teamName": "Riviera FC",
-      "coachName": "Hervé Berni",
-      "coach": {
-        "name": "Hervé Berni",
-        "shortName": "H. Berni",
-        "photoKey": "pl-m:4983",
-        "nationality": "France",
-        "preferredFormation": "",
-        "styleLabel": "",
-        "careerRecord": null
-      },
-      "updatedAt": "2026-12-03T13:08:04.071Z",
+      "coachName": null,
+      "coach": null,
+      "updatedAt": "2026-12-04T19:37:36.155Z",
       "players": [
         {
           "id": "coupe-de-france.riviera.akram-el-mardi",
@@ -3978,43 +3942,6 @@
           "nationality": "France",
           "nationalityCode": null,
           "photoKey": "pl-p:230139",
-          "availability": "available",
-          "injuryDetail": null,
-          "expectedReturn": null,
-          "stats": {
-            "appearances": 0,
-            "subIns": 0,
-            "goals": 0,
-            "assists": 0,
-            "shots": 0,
-            "shotsOnTarget": 0,
-            "foulsCommitted": 0,
-            "foulsSuffered": 0,
-            "yellowCards": 0,
-            "redCards": 0,
-            "offsides": 0,
-            "saves": 0,
-            "shotsFaced": 0,
-            "goalsConceded": 0
-          },
-          "candidatePicks": []
-        },
-        {
-          "id": "coupe-de-france.riviera.iheb-lahouel",
-          "slug": "iheb-lahouel",
-          "name": "Iheb Lahouel",
-          "shortName": "I. Lahouel",
-          "jersey": "5",
-          "positionGroup": "DEF",
-          "positionLabel": "Defensa",
-          "age": 31,
-          "birthDate": "1995-08-08",
-          "heightCm": null,
-          "weightKg": null,
-          "preferredFoot": null,
-          "nationality": "France",
-          "nationalityCode": null,
-          "photoKey": "pl-p:103084",
           "availability": "available",
           "injuryDetail": null,
           "expectedReturn": null,

@@ -1,55 +1,10 @@
 {
   "schemaVersion": 1,
   "league": "bundesliga-2",
-  "observedAt": "2026-12-03T13:08:04.071Z",
+  "observedAt": "2026-12-04T19:37:36.155Z",
   "source": "pitchlab-availability",
   "coverageStatus": "ok",
   "entries": [
-    {
-      "teamId": "bundesliga-2.wolfsburg",
-      "player": "Mattias Svanberg",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Unknown",
-      "injuryType": "Unknown",
-      "reportedAt": "2026-12-03T13:08:04.071Z"
-    },
-    {
-      "teamId": "bundesliga-2.wolfsburg",
-      "player": "Rogério",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "Unknown",
-      "injuryType": "Unknown",
-      "reportedAt": "2026-12-03T13:08:04.071Z"
-    },
-    {
-      "teamId": "bundesliga-2.hannover",
-      "player": "Benedikt Pichler",
-      "position": "Delantero",
-      "status": "Baja",
-      "detail": "Unknown",
-      "injuryType": "Unknown",
-      "reportedAt": "2026-12-03T13:08:04.071Z"
-    },
-    {
-      "teamId": "bundesliga-2.hannover",
-      "player": "Karl Steinmann",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "Unknown",
-      "injuryType": "Unknown",
-      "reportedAt": "2026-12-03T13:08:04.071Z"
-    },
-    {
-      "teamId": "bundesliga-2.greuther-furth",
-      "player": "Maxim Dal",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "Shoulder Injury",
-      "injuryType": "Shoulder Injury",
-      "reportedAt": "2026-12-03T13:08:04.071Z"
-    },
     {
       "teamId": "bundesliga-2.nurnberg",
       "player": "Finn Ole Becker",
@@ -57,7 +12,7 @@
       "status": "Baja",
       "detail": "Unknown",
       "injuryType": "Unknown",
-      "reportedAt": "2026-12-03T13:08:04.071Z"
+      "reportedAt": "2026-12-04T19:37:36.155Z"
     },
     {
       "teamId": "bundesliga-2.nurnberg",
@@ -66,7 +21,7 @@
       "status": "Baja",
       "detail": "Unknown",
       "injuryType": "Unknown",
-      "reportedAt": "2026-12-03T13:08:04.071Z"
+      "reportedAt": "2026-12-04T19:37:36.155Z"
     },
     {
       "teamId": "bundesliga-2.nurnberg",
@@ -75,7 +30,7 @@
       "status": "Baja",
       "detail": "Dislocated Shoulder",
       "injuryType": "Dislocated Shoulder",
-      "reportedAt": "2026-12-03T13:08:04.071Z"
+      "reportedAt": "2026-12-04T19:37:36.155Z"
     },
     {
       "teamId": "bundesliga-2.eintracht-braunschweig",
@@ -84,7 +39,7 @@
       "status": "Baja",
       "detail": "Cruciate Ligament Injury",
       "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-12-03T13:08:04.071Z"
+      "reportedAt": "2026-12-04T19:37:36.155Z"
     },
     {
       "teamId": "bundesliga-2.eintracht-braunschweig",
@@ -93,7 +48,7 @@
       "status": "Baja",
       "detail": "Ligament Injury",
       "injuryType": "Ligament Injury",
-      "reportedAt": "2026-12-03T13:08:04.071Z"
+      "reportedAt": "2026-12-04T19:37:36.155Z"
     },
     {
       "teamId": "bundesliga-2.bochum",
@@ -102,7 +57,34 @@
       "status": "Baja",
       "detail": "Unknown",
       "injuryType": "Unknown",
-      "reportedAt": "2026-12-03T13:08:04.071Z"
+      "reportedAt": "2026-12-04T19:37:36.155Z"
+    },
+    {
+      "teamId": "bundesliga-2.karlsruher",
+      "player": "Lilian Egloff",
+      "position": "Mediocampista",
+      "status": "Duda",
+      "detail": "Calf Injury",
+      "injuryType": "Calf Injury",
+      "reportedAt": "2026-12-04T19:37:36.155Z"
+    },
+    {
+      "teamId": "bundesliga-2.karlsruher",
+      "player": "Louey Ben Farhat",
+      "position": "Delantero",
+      "status": "Duda",
+      "detail": "Back Injury",
+      "injuryType": "Back Injury",
+      "reportedAt": "2026-12-04T19:37:36.155Z"
+    },
+    {
+      "teamId": "bundesliga-2.karlsruher",
+      "player": "Moritz Broschinski",
+      "position": "Delantero",
+      "status": "Baja",
+      "detail": "Ankle Injury",
+      "injuryType": "Ankle Injury",
+      "reportedAt": "2026-12-04T19:37:36.155Z"
     }
   ]
 }

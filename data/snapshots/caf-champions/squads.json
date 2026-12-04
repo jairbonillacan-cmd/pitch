@@ -2,29 +2,15 @@
   "schemaVersion": 1,
   "league": "caf-champions",
   "seasonLabel": "2026/27",
-  "observedAt": "2026-12-03T13:08:04.071Z",
+  "observedAt": "2026-12-04T19:37:36.155Z",
   "teams": [
     {
       "teamId": "caf-champions.zamalek",
       "teamSlug": "zamalek",
       "teamName": "Zamalek SC",
-      "coachName": "Mu'tamed Gamal",
-      "coach": {
-        "name": "Mu'tamed Gamal",
-        "shortName": "M. Gamal",
-        "photoKey": "pl-m:3434",
-        "nationality": "Egypt",
-        "preferredFormation": "4-2-3-1",
-        "styleLabel": "attacking",
-        "careerRecord": {
-          "matches": 5,
-          "wins": 5,
-          "draws": 0,
-          "losses": 0,
-          "winPct": 100
-        }
-      },
-      "updatedAt": "2026-12-03T13:08:04.071Z",
+      "coachName": null,
+      "coach": null,
+      "updatedAt": "2026-12-04T19:37:36.155Z",
       "players": [
         {
           "id": "caf-champions.zamalek.abdallah-el-said",
@@ -50,7 +36,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 1,
+            "shots": 0,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -79,16 +65,16 @@
           "nationality": "Palestine",
           "nationalityCode": null,
           "photoKey": "pl-p:55305",
-          "availability": "available",
-          "injuryDetail": null,
+          "availability": "injured",
+          "injuryDetail": "Muscle Injury",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 2,
-            "shotsOnTarget": 1,
+            "shots": 0,
+            "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -235,7 +221,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 1,
+            "shots": 0,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -244,7 +230,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 2
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -457,8 +443,8 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 4,
-            "shotsOnTarget": 3,
+            "shots": 0,
+            "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -529,10 +515,10 @@
           "stats": {
             "appearances": 0,
             "subIns": 0,
-            "goals": 1,
+            "goals": 0,
             "assists": 0,
-            "shots": 2,
-            "shotsOnTarget": 1,
+            "shots": 0,
+            "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -836,7 +822,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 2
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -1123,8 +1109,8 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 1,
-            "shotsOnTarget": 1,
+            "shots": 0,
+            "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -1167,9 +1153,9 @@
             "yellowCards": 0,
             "redCards": 0,
             "offsides": 0,
-            "saves": 2,
+            "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 2
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -1218,7 +1204,7 @@
       "teamName": "APR FC",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-03T13:08:04.071Z",
+      "updatedAt": "2026-12-04T19:37:36.155Z",
       "players": [
         {
           "id": "caf-champions.apr.adolphe-hakizimana",
@@ -2003,23 +1989,9 @@
       "teamId": "caf-champions.rs-berkane",
       "teamSlug": "rs-berkane",
       "teamName": "RS Berkane",
-      "coachName": "Bubista",
-      "coach": {
-        "name": "Bubista",
-        "shortName": "Bubista",
-        "photoKey": "pl-m:1445",
-        "nationality": "Cape Verde",
-        "preferredFormation": "4-2-3-1",
-        "styleLabel": "Tiki-Taka",
-        "careerRecord": {
-          "matches": 92,
-          "wins": 50,
-          "draws": 30,
-          "losses": 12,
-          "winPct": 54.3
-        }
-      },
-      "updatedAt": "2026-12-03T13:08:04.071Z",
+      "coachName": null,
+      "coach": null,
+      "updatedAt": "2026-12-04T19:37:36.155Z",
       "players": [
         {
           "id": "caf-champions.rs-berkane.abdelghafour-lamirat",
@@ -2054,7 +2026,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 2
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -2635,7 +2607,7 @@
           "stats": {
             "appearances": 0,
             "subIns": 0,
-            "goals": 1,
+            "goals": 0,
             "assists": 0,
             "shots": 0,
             "shotsOnTarget": 0,
@@ -2683,7 +2655,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 2
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -2720,7 +2692,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 2
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -3005,7 +2977,7 @@
           "stats": {
             "appearances": 0,
             "subIns": 0,
-            "goals": 1,
+            "goals": 0,
             "assists": 0,
             "shots": 0,
             "shotsOnTarget": 0,
@@ -3090,7 +3062,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 1
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -3153,7 +3125,7 @@
           "stats": {
             "appearances": 0,
             "subIns": 0,
-            "goals": 1,
+            "goals": 0,
             "assists": 0,
             "shots": 0,
             "shotsOnTarget": 0,
@@ -3213,30 +3185,16 @@
       "teamName": "Star Sport Academy",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-03T13:08:04.071Z",
+      "updatedAt": "2026-12-04T19:37:36.155Z",
       "players": []
     },
     {
       "teamId": "caf-champions.simba",
       "teamSlug": "simba",
       "teamName": "Simba SC",
-      "coachName": "Steve Barker",
-      "coach": {
-        "name": "Steve Barker",
-        "shortName": "S. Barker",
-        "photoKey": "pl-m:670",
-        "nationality": "South Africa",
-        "preferredFormation": "4-2-3-1",
-        "styleLabel": "High Press",
-        "careerRecord": {
-          "matches": 15,
-          "wins": 7,
-          "draws": 5,
-          "losses": 3,
-          "winPct": 46.7
-        }
-      },
-      "updatedAt": "2026-12-03T13:08:04.071Z",
+      "coachName": null,
+      "coach": null,
+      "updatedAt": "2026-12-04T19:37:36.155Z",
       "players": [
         {
           "id": "caf-champions.simba.abdoul-rafiu-kassali",
@@ -3371,10 +3329,10 @@
           "stats": {
             "appearances": 0,
             "subIns": 0,
-            "goals": 1,
+            "goals": 0,
             "assists": 0,
-            "shots": 3,
-            "shotsOnTarget": 3,
+            "shots": 0,
+            "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -3521,8 +3479,8 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 2,
-            "shotsOnTarget": 2,
+            "shots": 0,
+            "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -3602,9 +3560,9 @@
             "yellowCards": 0,
             "redCards": 0,
             "offsides": 0,
-            "saves": 4,
+            "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 1
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -3826,7 +3784,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 2
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -3891,7 +3849,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 2,
+            "shots": 0,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -3974,7 +3932,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 1
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -4335,7 +4293,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 1,
+            "shots": 0,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -4428,46 +4386,18 @@
       "teamId": "caf-champions.agosto-akonibe",
       "teamSlug": "agosto-akonibe",
       "teamName": "FC 15 de Agosto de Akonibe",
-      "coachName": "Felipe Essono Moreno Nzang",
-      "coach": {
-        "name": "Felipe Essono Moreno Nzang",
-        "shortName": "F. E. M. Nzang",
-        "photoKey": "pl-m:3433",
-        "nationality": "Equatorial Guinea",
-        "preferredFormation": "",
-        "styleLabel": "balanced",
-        "careerRecord": {
-          "matches": 4,
-          "wins": 2,
-          "draws": 0,
-          "losses": 2,
-          "winPct": 50
-        }
-      },
-      "updatedAt": "2026-12-03T13:08:04.071Z",
+      "coachName": null,
+      "coach": null,
+      "updatedAt": "2026-12-04T19:37:36.155Z",
       "players": []
     },
     {
       "teamId": "caf-champions.colombe",
       "teamSlug": "colombe",
       "teamName": "Colombe FC",
-      "coachName": "Richard Towa",
-      "coach": {
-        "name": "Richard Towa",
-        "shortName": "R. Towa",
-        "photoKey": "pl-m:1519",
-        "nationality": "Cameroon",
-        "preferredFormation": "4-4-2",
-        "styleLabel": "defensive",
-        "careerRecord": {
-          "matches": 9,
-          "wins": 3,
-          "draws": 5,
-          "losses": 1,
-          "winPct": 33.3
-        }
-      },
-      "updatedAt": "2026-12-03T13:08:04.071Z",
+      "coachName": null,
+      "coach": null,
+      "updatedAt": "2026-12-04T19:37:36.155Z",
       "players": [
         {
           "id": "caf-champions.colombe.abou-ngoumbe",
@@ -4493,7 +4423,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 1,
+            "shots": 0,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -4530,7 +4460,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 2,
+            "shots": 0,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -4539,7 +4469,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 1
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -4576,7 +4506,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 4
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -4650,7 +4580,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 4
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -4798,7 +4728,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 4
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -4981,9 +4911,9 @@
             "yellowCards": 0,
             "redCards": 0,
             "offsides": 0,
-            "saves": 3,
+            "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 4
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -5094,7 +5024,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 4
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -5205,7 +5135,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 4
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -5233,8 +5163,8 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 1,
-            "shotsOnTarget": 1,
+            "shots": 0,
+            "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
             "yellowCards": 0,
@@ -5279,7 +5209,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 4
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -5381,7 +5311,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 2,
+            "shots": 0,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -5390,7 +5320,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 4
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -5492,7 +5422,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 1,
+            "shots": 0,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -5501,7 +5431,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 4
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -5538,7 +5468,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 4
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -5612,7 +5542,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 3
+            "goalsConceded": 0
           },
           "candidatePicks": []
         }
@@ -5622,23 +5552,9 @@
       "teamId": "caf-champions.teungueth",
       "teamSlug": "teungueth",
       "teamName": "Teungueth FC",
-      "coachName": "Malick Daf",
-      "coach": {
-        "name": "Malick Daf",
-        "shortName": "M. Daf",
-        "photoKey": "pl-m:3440",
-        "nationality": "Senegal",
-        "preferredFormation": "",
-        "styleLabel": "defensive",
-        "careerRecord": {
-          "matches": 4,
-          "wins": 2,
-          "draws": 0,
-          "losses": 2,
-          "winPct": 50
-        }
-      },
-      "updatedAt": "2026-12-03T13:08:04.071Z",
+      "coachName": null,
+      "coach": null,
+      "updatedAt": "2026-12-04T19:37:36.155Z",
       "players": [
         {
           "id": "caf-champions.teungueth.abdoul-aziz-cisse",
@@ -5812,7 +5728,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 1,
+            "shots": 0,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -5821,7 +5737,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 1
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -5886,7 +5802,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 1,
+            "shots": 0,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -5895,7 +5811,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 1
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -6006,7 +5922,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 1
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },
@@ -6108,7 +6024,7 @@
             "subIns": 0,
             "goals": 0,
             "assists": 0,
-            "shots": 1,
+            "shots": 0,
             "shotsOnTarget": 0,
             "foulsCommitted": 0,
             "foulsSuffered": 0,
@@ -6117,7 +6033,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 1
+            "goalsConceded": 0
           },
           "candidatePicks": []
         },

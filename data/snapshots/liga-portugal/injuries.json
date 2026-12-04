@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "league": "liga-portugal",
-  "observedAt": "2026-12-03T13:08:04.071Z",
+  "observedAt": "2026-12-04T19:37:36.155Z",
   "source": "pitchlab-availability",
   "coverageStatus": "ok",
   "entries": [
@@ -12,7 +12,7 @@
       "status": "Baja",
       "detail": "Unknown",
       "injuryType": "Unknown",
-      "reportedAt": "2026-12-03T13:08:04.071Z"
+      "reportedAt": "2026-12-04T19:37:36.155Z"
     },
     {
       "teamId": "liga-portugal.casa-pia",
@@ -21,7 +21,16 @@
       "status": "Baja",
       "detail": "yellow_or_red_card_suspension",
       "injuryType": "yellow_or_red_card_suspension",
-      "reportedAt": "2026-12-03T13:08:04.071Z"
+      "reportedAt": "2026-12-04T19:37:36.155Z"
+    },
+    {
+      "teamId": "liga-portugal.sporting-cp",
+      "player": "Fotis Ioannidis",
+      "position": "Delantero",
+      "status": "Baja",
+      "detail": "Unknown",
+      "injuryType": "Unknown",
+      "reportedAt": "2026-12-04T19:37:36.155Z"
     },
     {
       "teamId": "liga-portugal.moreirense",
@@ -30,7 +39,7 @@
       "status": "Baja",
       "detail": "yellow_card_accumulation_suspension",
       "injuryType": "yellow_card_accumulation_suspension",
-      "reportedAt": "2026-12-03T13:08:04.071Z"
+      "reportedAt": "2026-12-04T19:37:36.155Z"
     },
     {
       "teamId": "liga-portugal.nacional",
@@ -39,7 +48,7 @@
       "status": "Baja",
       "detail": "Broken Ankle",
       "injuryType": "Broken Ankle",
-      "reportedAt": "2026-12-03T13:08:04.071Z"
+      "reportedAt": "2026-12-04T19:37:36.155Z"
     }
   ]
 }

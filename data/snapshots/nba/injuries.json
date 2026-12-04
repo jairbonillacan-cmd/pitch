@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "league": "nba",
-  "observedAt": "2026-12-04T13:57:37.063Z",
+  "observedAt": "2026-12-04T19:36:42.258Z",
   "source": "espn-public-nba",
   "coverageStatus": "ok",
   "entries": [
@@ -272,7 +272,7 @@
       "status": "Baja",
       "detail": "Rodilla",
       "injuryType": "Knee",
-      "returnDate": "2026-12-07",
+      "returnDate": "2026-12-30",
       "reportedAt": "2026-10-16T16:14:00.000Z"
     },
     {
@@ -309,11 +309,11 @@
       "teamId": "nba.indiana-pacers",
       "player": "Quenton Jackson",
       "position": "G",
-      "status": "Duda",
+      "status": "Baja",
       "detail": "Pie",
       "injuryType": "Foot",
-      "returnDate": "2026-12-07",
-      "reportedAt": "2026-12-03T15:09:00.000Z"
+      "returnDate": "2027-02-26",
+      "reportedAt": "2026-12-04T18:42:00.000Z"
     },
     {
       "teamId": "nba.indiana-pacers",
@@ -607,6 +607,16 @@
     },
     {
       "teamId": "nba.new-york-knicks",
+      "player": "Andre Drummond",
+      "position": "C",
+      "status": "Baja",
+      "detail": "Protocolo de conmoción",
+      "injuryType": "Concussion",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-12-04T15:10:00.000Z"
+    },
+    {
+      "teamId": "nba.new-york-knicks",
       "player": "Karl-Anthony Towns",
       "position": "C",
       "status": "Duda",
@@ -624,16 +634,6 @@
       "injuryType": "Foot",
       "returnDate": "2026-12-06",
       "reportedAt": "2026-12-03T05:42:00.000Z"
-    },
-    {
-      "teamId": "nba.new-york-knicks",
-      "player": "Andre Drummond",
-      "position": "C",
-      "status": "Baja",
-      "detail": "Protocolo de conmoción",
-      "injuryType": "Concussion",
-      "returnDate": "2026-12-06",
-      "reportedAt": "2026-12-02T18:56:00.000Z"
     },
     {
       "teamId": "nba.oklahoma-city-thunder",
@@ -702,8 +702,8 @@
       "status": "Baja",
       "detail": "Tobillo",
       "injuryType": "Ankle",
-      "returnDate": "2026-12-06",
-      "reportedAt": "2026-11-29T18:55:00.000Z"
+      "returnDate": "2026-12-14",
+      "reportedAt": "2026-12-04T17:10:00.000Z"
     },
     {
       "teamId": "nba.orlando-magic",
@@ -857,6 +857,16 @@
     },
     {
       "teamId": "nba.san-antonio-spurs",
+      "player": "Tobias Harris",
+      "position": "F",
+      "status": "Baja",
+      "detail": "Gemelo",
+      "injuryType": "Calf",
+      "returnDate": "2026-12-13",
+      "reportedAt": "2026-12-04T15:06:00.000Z"
+    },
+    {
+      "teamId": "nba.san-antonio-spurs",
       "player": "Jayden Quaintance",
       "position": "F",
       "status": "Baja",
@@ -864,16 +874,6 @@
       "injuryType": "Knee",
       "returnDate": "2026-12-13",
       "reportedAt": "2026-12-03T23:20:00.000Z"
-    },
-    {
-      "teamId": "nba.san-antonio-spurs",
-      "player": "Tobias Harris",
-      "position": "F",
-      "status": "Baja",
-      "detail": "Gemelo",
-      "injuryType": "Calf",
-      "returnDate": "2026-12-13",
-      "reportedAt": "2026-12-03T23:19:00.000Z"
     },
     {
       "teamId": "nba.toronto-raptors",

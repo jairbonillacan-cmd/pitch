@@ -1,19 +1,10 @@
 {
   "schemaVersion": 1,
   "league": "coppa-italia",
-  "observedAt": "2026-12-03T13:08:04.071Z",
+  "observedAt": "2026-12-04T19:37:36.155Z",
   "source": "pitchlab-availability",
   "coverageStatus": "ok",
   "entries": [
-    {
-      "teamId": "coppa-italia.hellas-verona",
-      "player": "Davide De Battisti",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Unknown",
-      "injuryType": "Unknown",
-      "reportedAt": "2026-12-03T13:08:04.071Z"
-    },
     {
       "teamId": "coppa-italia.lazio",
       "player": "Josip Šutalo",
@@ -21,7 +12,7 @@
       "status": "Baja",
       "detail": "Hamstring Injury",
       "injuryType": "Hamstring Injury",
-      "reportedAt": "2026-12-03T13:08:04.071Z"
+      "reportedAt": "2026-12-04T19:37:36.155Z"
     },
     {
       "teamId": "coppa-italia.lazio",
@@ -30,7 +21,7 @@
       "status": "Baja",
       "detail": "Physical Discomfort",
       "injuryType": "Physical Discomfort",
-      "reportedAt": "2026-12-03T13:08:04.071Z"
+      "reportedAt": "2026-12-04T19:37:36.155Z"
     },
     {
       "teamId": "coppa-italia.lazio",
@@ -39,7 +30,34 @@
       "status": "Baja",
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
-      "reportedAt": "2026-12-03T13:08:04.071Z"
+      "reportedAt": "2026-12-04T19:37:36.155Z"
+    },
+    {
+      "teamId": "coppa-italia.pisa",
+      "player": "Andrea Petagna",
+      "position": "Delantero",
+      "status": "Baja",
+      "detail": "Unknown",
+      "injuryType": "Unknown",
+      "reportedAt": "2026-12-04T19:37:36.155Z"
+    },
+    {
+      "teamId": "coppa-italia.pisa",
+      "player": "Felipe Loyola",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Unknown",
+      "injuryType": "Unknown",
+      "reportedAt": "2026-12-04T19:37:36.155Z"
+    },
+    {
+      "teamId": "coppa-italia.pisa",
+      "player": "Samuele Angori",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Unknown",
+      "injuryType": "Unknown",
+      "reportedAt": "2026-12-04T19:37:36.155Z"
     },
     {
       "teamId": "coppa-italia.empoli",
@@ -48,7 +66,7 @@
       "status": "Baja",
       "detail": "Hernia",
       "injuryType": "Hernia",
-      "reportedAt": "2026-12-03T13:08:04.071Z"
+      "reportedAt": "2026-12-04T19:37:36.155Z"
     },
     {
       "teamId": "coppa-italia.sassuolo",
@@ -57,7 +75,7 @@
       "status": "Duda",
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
-      "reportedAt": "2026-12-03T13:08:04.071Z"
+      "reportedAt": "2026-12-04T19:37:36.155Z"
     },
     {
       "teamId": "coppa-italia.sassuolo",
@@ -66,16 +84,43 @@
       "status": "Baja",
       "detail": "Cruciate Ligament Injury",
       "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-12-03T13:08:04.071Z"
+      "reportedAt": "2026-12-04T19:37:36.155Z"
     },
     {
-      "teamId": "coppa-italia.sassuolo",
-      "player": "Vasilije Adžić",
+      "teamId": "coppa-italia.cremonese",
+      "player": "Salvatore Elia",
       "position": "Mediocampista",
       "status": "Baja",
-      "detail": "Knee Injury",
-      "injuryType": "Knee Injury",
-      "reportedAt": "2026-12-03T13:08:04.071Z"
+      "detail": "Unknown",
+      "injuryType": "Unknown",
+      "reportedAt": "2026-12-04T19:37:36.155Z"
+    },
+    {
+      "teamId": "coppa-italia.sampdoria",
+      "player": "Filippo Delli Carri",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "red_card_suspension",
+      "injuryType": "red_card_suspension",
+      "reportedAt": "2026-12-04T19:37:36.155Z"
+    },
+    {
+      "teamId": "coppa-italia.sampdoria",
+      "player": "Karim Diop",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Unknown",
+      "injuryType": "Unknown",
+      "reportedAt": "2026-12-04T19:37:36.155Z"
+    },
+    {
+      "teamId": "coppa-italia.sampdoria",
+      "player": "Manuel Cicconi",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Unknown",
+      "injuryType": "Unknown",
+      "reportedAt": "2026-12-04T19:37:36.155Z"
     }
   ]
 }

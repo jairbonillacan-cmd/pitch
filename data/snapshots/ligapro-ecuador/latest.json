@@ -5,33 +5,11 @@
   "season": "ligapro-ecuador-2026",
   "seasonLabel": "2026",
   "periodLabel": "Regular season · Matchday 6",
-  "updatedAt": "2026-12-03T13:08:04.071Z",
+  "updatedAt": "2026-12-04T19:37:36.155Z",
   "source": "pitchlab-football-v2",
   "provenance": "derived",
   "isDemo": false,
   "teamRates": {
-    "ligapro-ecuador.universidad-catolica-ecuador": {
-      "teamId": "ligapro-ecuador.universidad-catolica-ecuador",
-      "name": "Universidad Católica del Ecuador",
-      "shortName": "Universidad Católica d",
-      "code": "UNI",
-      "forPerGame": 1.4090909090909092,
-      "againstPerGame": 1.0454545454545454,
-      "gamesPlayed": 22,
-      "adjustedFor": 1.2543066126318194,
-      "adjustedAgainst": 0.9468785455398336
-    },
-    "ligapro-ecuador.mushuc-runa": {
-      "teamId": "ligapro-ecuador.mushuc-runa",
-      "name": "Mushuc Runa SC",
-      "shortName": "Mushuc Runa",
-      "code": "MUS",
-      "forPerGame": 1.2727272727272727,
-      "againstPerGame": 1.5454545454545454,
-      "gamesPlayed": 22,
-      "adjustedFor": 1.1082082508177082,
-      "adjustedAgainst": 1.379521465866412
-    },
     "ligapro-ecuador.orense": {
       "teamId": "ligapro-ecuador.orense",
       "name": "Orense SC",
@@ -40,8 +18,8 @@
       "forPerGame": 1.2272727272727273,
       "againstPerGame": 1.5454545454545454,
       "gamesPlayed": 22,
-      "adjustedFor": 1.0933933466615418,
-      "adjustedAgainst": 1.3511949914139196
+      "adjustedFor": 1.0855363940321876,
+      "adjustedAgainst": 1.3480952695119421
     },
     "ligapro-ecuador.tecnico-universitario": {
       "teamId": "ligapro-ecuador.tecnico-universitario",
@@ -51,8 +29,8 @@
       "forPerGame": 1.0454545454545454,
       "againstPerGame": 1.5454545454545454,
       "gamesPlayed": 22,
-      "adjustedFor": 0.9845245452864246,
-      "adjustedAgainst": 1.33451179248563
+      "adjustedFor": 0.9772076730876168,
+      "adjustedAgainst": 1.3311081513838632
     },
     "ligapro-ecuador.aucas": {
       "teamId": "ligapro-ecuador.aucas",
@@ -62,8 +40,8 @@
       "forPerGame": 1.1363636363636365,
       "againstPerGame": 1.2272727272727273,
       "gamesPlayed": 22,
-      "adjustedFor": 1.1342488456363342,
-      "adjustedAgainst": 1.0884469014927787
+      "adjustedFor": 1.1283621475553094,
+      "adjustedAgainst": 1.0791314461093424
     },
     "ligapro-ecuador.guayaquil-city": {
       "teamId": "ligapro-ecuador.guayaquil-city",
@@ -73,8 +51,8 @@
       "forPerGame": 1.25,
       "againstPerGame": 1.25,
       "gamesPlayed": 20,
-      "adjustedFor": 1.1487892896784349,
-      "adjustedAgainst": 1.172968294328295
+      "adjustedFor": 1.141007945918003,
+      "adjustedAgainst": 1.16576155318887
     },
     "ligapro-ecuador.leones-norte": {
       "teamId": "ligapro-ecuador.leones-norte",
@@ -84,8 +62,19 @@
       "forPerGame": 1.1578947368421053,
       "againstPerGame": 1.1578947368421053,
       "gamesPlayed": 19,
-      "adjustedFor": 1.0801057362443205,
-      "adjustedAgainst": 1.108739592725216
+      "adjustedFor": 1.0725057002845744,
+      "adjustedAgainst": 1.102432419582956
+    },
+    "ligapro-ecuador.universidad-catolica-ecuador": {
+      "teamId": "ligapro-ecuador.universidad-catolica-ecuador",
+      "name": "Universidad Católica del Ecuador",
+      "shortName": "Universidad Católica d",
+      "code": "UNI",
+      "forPerGame": 1.380952380952381,
+      "againstPerGame": 0.9523809523809523,
+      "gamesPlayed": 21,
+      "adjustedFor": 1.2386921740102805,
+      "adjustedAgainst": 0.8861624441872762
     },
     "ligapro-ecuador.macara": {
       "teamId": "ligapro-ecuador.macara",
@@ -95,8 +84,8 @@
       "forPerGame": 1.7619047619047619,
       "againstPerGame": 1,
       "gamesPlayed": 21,
-      "adjustedFor": 1.4898499562423937,
-      "adjustedAgainst": 0.931016809513189
+      "adjustedFor": 1.4860609576960957,
+      "adjustedAgainst": 0.9240091925200401
     },
     "ligapro-ecuador.manta": {
       "teamId": "ligapro-ecuador.manta",
@@ -106,8 +95,19 @@
       "forPerGame": 1.0476190476190477,
       "againstPerGame": 1.619047619047619,
       "gamesPlayed": 21,
-      "adjustedFor": 0.9829091961094417,
-      "adjustedAgainst": 1.4625630009442676
+      "adjustedFor": 0.9750145882234383,
+      "adjustedAgainst": 1.457013994956734
+    },
+    "ligapro-ecuador.mushuc-runa": {
+      "teamId": "ligapro-ecuador.mushuc-runa",
+      "name": "Mushuc Runa SC",
+      "shortName": "Mushuc Runa",
+      "code": "MUS",
+      "forPerGame": 1.1904761904761905,
+      "againstPerGame": 1.5238095238095237,
+      "gamesPlayed": 21,
+      "adjustedFor": 1.045124793419757,
+      "adjustedAgainst": 1.3637957914540728
     },
     "ligapro-ecuador.independiente-valle": {
       "teamId": "ligapro-ecuador.independiente-valle",
@@ -117,8 +117,8 @@
       "forPerGame": 2.238095238095238,
       "againstPerGame": 1.0476190476190477,
       "gamesPlayed": 21,
-      "adjustedFor": 1.8084795236944269,
-      "adjustedAgainst": 0.98955201807763
+      "adjustedFor": 1.8050356296660865,
+      "adjustedAgainst": 0.9826952252607956
     },
     "ligapro-ecuador.delfin": {
       "teamId": "ligapro-ecuador.delfin",
@@ -128,8 +128,8 @@
       "forPerGame": 1.1428571428571428,
       "againstPerGame": 1.5238095238095237,
       "gamesPlayed": 21,
-      "adjustedFor": 1.0317886148036024,
-      "adjustedAgainst": 1.3419427117101326
+      "adjustedFor": 1.024527907693559,
+      "adjustedAgainst": 1.338430785234049
     },
     "ligapro-ecuador.ldu": {
       "teamId": "ligapro-ecuador.ldu",
@@ -139,8 +139,8 @@
       "forPerGame": 1,
       "againstPerGame": 0.9047619047619048,
       "gamesPlayed": 21,
-      "adjustedFor": 1.0071518814581013,
-      "adjustedAgainst": 0.885498024348156
+      "adjustedFor": 1.0018753706678332,
+      "adjustedAgainst": 0.878758648398132
     },
     "ligapro-ecuador.libertad": {
       "teamId": "ligapro-ecuador.libertad",
@@ -150,8 +150,8 @@
       "forPerGame": 1.368421052631579,
       "againstPerGame": 0.7894736842105263,
       "gamesPlayed": 19,
-      "adjustedFor": 1.2023152068106675,
-      "adjustedAgainst": 0.8741939157787803
+      "adjustedFor": 1.1941476062996859,
+      "adjustedAgainst": 0.8685442515667808
     },
     "ligapro-ecuador.deportivo-cuenca": {
       "teamId": "ligapro-ecuador.deportivo-cuenca",
@@ -161,8 +161,8 @@
       "forPerGame": 0.8571428571428571,
       "againstPerGame": 1.1904761904761905,
       "gamesPlayed": 21,
-      "adjustedFor": 0.85026951907888,
-      "adjustedAgainst": 1.0953991942484862
+      "adjustedFor": 0.8433128623906403,
+      "adjustedAgainst": 1.0899979136539917
     },
     "ligapro-ecuador.emelec": {
       "teamId": "ligapro-ecuador.emelec",
@@ -172,8 +172,8 @@
       "forPerGame": 0.9473684210526315,
       "againstPerGame": 1.368421052631579,
       "gamesPlayed": 19,
-      "adjustedFor": 0.9682439197038758,
-      "adjustedAgainst": 1.1823608417466536
+      "adjustedFor": 0.9597232812564167,
+      "adjustedAgainst": 1.173841479879109
     },
     "ligapro-ecuador.barcelona-guayaquil": {
       "teamId": "ligapro-ecuador.barcelona-guayaquil",
@@ -183,8 +183,8 @@
       "forPerGame": 1.0476190476190477,
       "againstPerGame": 1.0952380952380953,
       "gamesPlayed": 21,
-      "adjustedFor": 1.0565814792662531,
-      "adjustedAgainst": 1.0027951208580228
+      "adjustedFor": 1.053222910484419,
+      "adjustedAgainst": 0.9963215782865786
     }
   },
   "games": [
@@ -213,13 +213,12 @@
         "code": "LDU",
         "logoUrl": "https://sports.bzzoiro.com/img/team/778/?bg=transparent"
       },
-      "venue": "Estadio Monumental Banco Pichincha, Guayaquil",
       "referee": "Gabriel Ismael Gonzalez Cordero",
       "neutralSite": false,
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-12-03T13:08:04.071Z",
+        "observedAt": "2026-12-04T19:37:36.155Z",
         "source": "pitchlab-feed"
       }
     },
@@ -248,13 +247,12 @@
         "code": "DEL",
         "logoUrl": "https://sports.bzzoiro.com/img/team/5269/?bg=transparent"
       },
-      "venue": "Estadio COAC Mushuc Runa, Ambato",
       "referee": "Robert Cabrera",
       "neutralSite": false,
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-03T13:08:04.071Z",
+        "observedAt": "2026-12-04T19:37:36.155Z",
         "source": "pitchlab-feed"
       }
     },
@@ -283,13 +281,12 @@
         "code": "MAN",
         "logoUrl": "https://sports.bzzoiro.com/img/team/9437/?bg=transparent"
       },
-      "venue": "Estadio Bellavista, Ambato",
       "referee": "Parra Leon Patricio Javier",
       "neutralSite": false,
       "result": {
         "home": 1,
         "away": 2,
-        "observedAt": "2026-12-03T13:08:04.071Z",
+        "observedAt": "2026-12-04T19:37:36.155Z",
         "source": "pitchlab-feed"
       }
     },
@@ -318,13 +315,12 @@
         "code": "MAC",
         "logoUrl": "https://sports.bzzoiro.com/img/team/752/?bg=transparent"
       },
-      "venue": "Estadio Banco Guayaquil, Sangolqui",
       "referee": "Gorky Stalin Araujo Zambrano",
       "neutralSite": false,
       "result": {
         "home": 0,
         "away": 1,
-        "observedAt": "2026-12-03T13:08:04.071Z",
+        "observedAt": "2026-12-04T19:37:36.155Z",
         "source": "pitchlab-feed"
       }
     },
@@ -353,13 +349,12 @@
         "code": "DEP",
         "logoUrl": "https://sports.bzzoiro.com/img/team/740/?bg=transparent"
       },
-      "venue": "Estadio Bellavista, Ambato",
       "referee": "Augusto Bergelio Aragon Bautista",
       "neutralSite": false,
       "result": {
         "home": 2,
         "away": 0,
-        "observedAt": "2026-12-03T13:08:04.071Z",
+        "observedAt": "2026-12-04T19:37:36.155Z",
         "source": "pitchlab-feed"
       }
     },
@@ -388,13 +383,12 @@
         "code": "BAR",
         "logoUrl": "https://sports.bzzoiro.com/img/team/776/?bg=transparent"
       },
-      "venue": "Olimpico Atahualpa, Quito",
       "referee": "Yerson Zambrano",
       "neutralSite": false,
       "result": {
         "home": 0,
         "away": 1,
-        "observedAt": "2026-12-03T13:08:04.071Z",
+        "observedAt": "2026-12-04T19:37:36.155Z",
         "source": "pitchlab-feed"
       }
     },
@@ -423,13 +417,12 @@
         "code": "DEL",
         "logoUrl": "https://sports.bzzoiro.com/img/team/5269/?bg=transparent"
       },
-      "venue": "Estadio Jocay, Manta",
       "referee": "Bryan Loayza",
       "neutralSite": false,
       "result": {
         "home": 2,
         "away": 2,
-        "observedAt": "2026-12-03T13:08:04.071Z",
+        "observedAt": "2026-12-04T19:37:36.155Z",
         "source": "pitchlab-feed"
       }
     },
@@ -458,13 +451,12 @@
         "code": "MUS",
         "logoUrl": "https://sports.bzzoiro.com/img/team/5100/?bg=transparent"
       },
-      "venue": "Estadio 9 de Mayo, Machala",
       "referee": "Russell Macario Teran Leon",
       "neutralSite": false,
       "result": {
         "home": 2,
         "away": 3,
-        "observedAt": "2026-12-03T13:08:04.071Z",
+        "observedAt": "2026-12-04T19:37:36.155Z",
         "source": "pitchlab-feed"
       }
     },
@@ -493,13 +485,12 @@
         "code": "AUC",
         "logoUrl": "https://sports.bzzoiro.com/img/team/2687/?bg=transparent"
       },
-      "venue": "Estadio Rodrigo Paz Delgado, Quito",
       "referee": "Robert Cabrera",
       "neutralSite": false,
       "result": {
         "home": 0,
         "away": 1,
-        "observedAt": "2026-12-03T13:08:04.071Z",
+        "observedAt": "2026-12-04T19:37:36.155Z",
         "source": "pitchlab-feed"
       }
     },
@@ -528,13 +519,12 @@
         "code": "IND",
         "logoUrl": "https://sports.bzzoiro.com/img/team/793/?bg=transparent"
       },
-      "venue": "Estadio Monumental Banco Pichincha, Guayaquil",
       "referee": "Guillermo Enrique Guerrero Alcivar",
       "neutralSite": false,
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-12-03T13:08:04.071Z",
+        "observedAt": "2026-12-04T19:37:36.155Z",
         "source": "pitchlab-feed"
       }
     },
@@ -563,13 +553,12 @@
         "code": "ORE",
         "logoUrl": "https://sports.bzzoiro.com/img/team/772/?bg=transparent"
       },
-      "venue": "Estadio Jocay, Manta",
       "referee": "Guillermo Enrique Guerrero Alcivar",
       "neutralSite": false,
       "result": {
         "home": 0,
         "away": 3,
-        "observedAt": "2026-12-03T13:08:04.071Z",
+        "observedAt": "2026-12-04T19:37:36.155Z",
         "source": "pitchlab-feed"
       }
     },
@@ -598,13 +587,12 @@
         "code": "MAN",
         "logoUrl": "https://sports.bzzoiro.com/img/team/9437/?bg=transparent"
       },
-      "venue": "Alejandro Serrano Aguilar, Cuenca",
       "referee": "Robert Cabrera",
       "neutralSite": false,
       "result": {
         "home": 3,
         "away": 0,
-        "observedAt": "2026-12-03T13:08:04.071Z",
+        "observedAt": "2026-12-04T19:37:36.155Z",
         "source": "pitchlab-feed"
       }
     },
@@ -633,13 +621,12 @@
         "code": "IND",
         "logoUrl": "https://sports.bzzoiro.com/img/team/793/?bg=transparent"
       },
-      "venue": "Olimpico Atahualpa, Quito",
       "referee": "Augusto Bergelio Aragon Bautista",
       "neutralSite": false,
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-12-03T13:08:04.071Z",
+        "observedAt": "2026-12-04T19:37:36.155Z",
         "source": "pitchlab-feed"
       }
     },
@@ -668,13 +655,12 @@
         "code": "LDU",
         "logoUrl": "https://sports.bzzoiro.com/img/team/778/?bg=transparent"
       },
-      "venue": "Estadio Bellavista, Ambato",
       "referee": "Anthony Diaz",
       "neutralSite": false,
       "result": {
         "home": 0,
         "away": 2,
-        "observedAt": "2026-12-03T13:08:04.071Z",
+        "observedAt": "2026-12-04T19:37:36.155Z",
         "source": "pitchlab-feed"
       }
     },
@@ -703,13 +689,12 @@
         "code": "AUC",
         "logoUrl": "https://sports.bzzoiro.com/img/team/2687/?bg=transparent"
       },
-      "venue": "Estadio Monumental Banco Pichincha, Guayaquil",
       "referee": "Juan Carlos Andrade Arreaga",
       "neutralSite": false,
       "result": {
         "home": 1,
         "away": 3,
-        "observedAt": "2026-12-03T13:08:04.071Z",
+        "observedAt": "2026-12-04T19:37:36.155Z",
         "source": "pitchlab-feed"
       }
     },
@@ -738,13 +723,12 @@
         "code": "TEC",
         "logoUrl": "https://sports.bzzoiro.com/img/team/5271/?bg=transparent"
       },
-      "venue": "Estadio COAC Mushuc Runa, Ambato",
       "referee": "Bryan Loayza",
       "neutralSite": false,
       "result": {
         "home": 1,
         "away": 3,
-        "observedAt": "2026-12-03T13:08:04.071Z",
+        "observedAt": "2026-12-04T19:37:36.155Z",
         "source": "pitchlab-feed"
       }
     },
@@ -773,7 +757,6 @@
         "code": "MUS",
         "logoUrl": "https://sports.bzzoiro.com/img/team/5100/?bg=transparent"
       },
-      "venue": "Estadio Jocay, Manta",
       "referee": "Jennifer Mishel Canchingre Preciado",
       "neutralSite": false
     },
@@ -802,7 +785,6 @@
         "code": "IND",
         "logoUrl": "https://sports.bzzoiro.com/img/team/793/?bg=transparent"
       },
-      "venue": "Estadio Rodrigo Paz Delgado, Quito",
       "referee": "Bryan Loayza",
       "neutralSite": false
     },
@@ -831,7 +813,6 @@
         "code": "UNI",
         "logoUrl": "https://sports.bzzoiro.com/img/team/803/?bg=transparent"
       },
-      "venue": "Estadio Gonzalo Pozo Ripalda, Quito",
       "referee": "Anthony Diaz",
       "neutralSite": false
     },
@@ -860,7 +841,7 @@
         "code": "ORE",
         "logoUrl": "https://sports.bzzoiro.com/img/team/772/?bg=transparent"
       },
-      "venue": "Estadio Bellavista, Ambato",
+      "referee": "Robert Cabrera",
       "neutralSite": false
     },
     {
@@ -888,7 +869,7 @@
         "code": "DEL",
         "logoUrl": "https://sports.bzzoiro.com/img/team/5269/?bg=transparent"
       },
-      "venue": "Alejandro Serrano Aguilar, Cuenca",
+      "referee": "Gorky Stalin Araujo Zambrano",
       "neutralSite": false
     },
     {
@@ -916,7 +897,7 @@
         "code": "MAC",
         "logoUrl": "https://sports.bzzoiro.com/img/team/752/?bg=transparent"
       },
-      "venue": "Estadio Monumental Banco Pichincha, Guayaquil",
+      "referee": "Augusto Bergelio Aragon Bautista",
       "neutralSite": false
     },
     {
@@ -944,7 +925,6 @@
         "code": "MAN",
         "logoUrl": "https://sports.bzzoiro.com/img/team/9437/?bg=transparent"
       },
-      "venue": "Estadio 9 de Mayo, Machala",
       "neutralSite": false
     },
     {
@@ -972,7 +952,6 @@
         "code": "DEP",
         "logoUrl": "https://sports.bzzoiro.com/img/team/740/?bg=transparent"
       },
-      "venue": "Estadio COAC Mushuc Runa, Ambato",
       "neutralSite": false
     },
     {
@@ -1000,7 +979,6 @@
         "code": "TEC",
         "logoUrl": "https://sports.bzzoiro.com/img/team/5271/?bg=transparent"
       },
-      "venue": "Estadio Jocay, Manta",
       "neutralSite": false
     },
     {
@@ -1028,7 +1006,6 @@
         "code": "LDU",
         "logoUrl": "https://sports.bzzoiro.com/img/team/778/?bg=transparent"
       },
-      "venue": "Olimpico Atahualpa, Quito",
       "neutralSite": false
     },
     {
@@ -1056,7 +1033,6 @@
         "code": "AUC",
         "logoUrl": "https://sports.bzzoiro.com/img/team/2687/?bg=transparent"
       },
-      "venue": "Estadio Bellavista, Ambato",
       "neutralSite": false
     },
     {
@@ -1084,7 +1060,6 @@
         "code": "BAR",
         "logoUrl": "https://sports.bzzoiro.com/img/team/776/?bg=transparent"
       },
-      "venue": "Estadio Banco Guayaquil, Sangolqui",
       "neutralSite": false
     }
   ],
@@ -9476,6 +9451,7 @@
           "temperatureC": 29,
           "windSpeedKmh": 50
         },
+        "travelDistanceKm": 234,
         "stageName": "Regular season",
         "venueCity": "Manta",
         "venueCountry": "Ecuador",
@@ -10950,6 +10926,15 @@
       },
       "picksAt": "2026-11-19T16:05:39.021Z",
       "matchContext": {
+        "referee": "Robert Cabrera",
+        "refereeStats": {
+          "country": "Ecuador",
+          "matches": 24,
+          "avgYellow": 6.21,
+          "avgRed": 0.38,
+          "avgFouls": 24.2,
+          "avgGoals": 2.25
+        },
         "weather": {
           "temperatureC": 20,
           "windSpeedKmh": 62
@@ -11431,6 +11416,15 @@
       },
       "picksAt": "2026-11-19T16:05:39.021Z",
       "matchContext": {
+        "referee": "Gorky Stalin Araujo Zambrano",
+        "refereeStats": {
+          "country": "Ecuador",
+          "matches": 21,
+          "avgYellow": 4.76,
+          "avgRed": 0.29,
+          "avgFouls": 21.9,
+          "avgGoals": 2.14
+        },
         "weather": {
           "temperatureC": 18,
           "windSpeedKmh": 32
@@ -11920,6 +11914,15 @@
       },
       "picksAt": "2026-11-19T16:05:39.021Z",
       "matchContext": {
+        "referee": "Augusto Bergelio Aragon Bautista",
+        "refereeStats": {
+          "country": "Ecuador",
+          "matches": 44,
+          "avgYellow": 4.41,
+          "avgRed": 0.23,
+          "avgFouls": 23.4,
+          "avgGoals": 2.34
+        },
         "weather": {
           "temperatureC": 31,
           "windSpeedKmh": 28
@@ -14936,12 +14939,12 @@
       "name": "Universidad Católica del Ecuador",
       "shortName": "Universidad Católica d",
       "code": "UNI",
-      "played": 22,
+      "played": 21,
       "won": 7,
       "drawn": 8,
-      "lost": 7,
-      "goalsFor": 31,
-      "goalsAgainst": 23,
+      "lost": 6,
+      "goalsFor": 29,
+      "goalsAgainst": 20,
       "points": 29,
       "form": [
         "D",
@@ -14972,26 +14975,6 @@
       ]
     },
     {
-      "teamId": "ligapro-ecuador.mushuc-runa",
-      "name": "Mushuc Runa SC",
-      "shortName": "Mushuc Runa",
-      "code": "MUS",
-      "played": 22,
-      "won": 7,
-      "drawn": 7,
-      "lost": 8,
-      "goalsFor": 28,
-      "goalsAgainst": 34,
-      "points": 28,
-      "form": [
-        "L",
-        "L",
-        "W",
-        "W",
-        "L"
-      ]
-    },
-    {
       "teamId": "ligapro-ecuador.leones-norte",
       "name": "Leones del Norte",
       "shortName": "Leones del Norte",
@@ -15009,6 +14992,26 @@
         "W",
         "W",
         "D"
+      ]
+    },
+    {
+      "teamId": "ligapro-ecuador.mushuc-runa",
+      "name": "Mushuc Runa SC",
+      "shortName": "Mushuc Runa",
+      "code": "MUS",
+      "played": 21,
+      "won": 6,
+      "drawn": 7,
+      "lost": 8,
+      "goalsFor": 25,
+      "goalsAgainst": 32,
+      "points": 25,
+      "form": [
+        "L",
+        "L",
+        "W",
+        "W",
+        "L"
       ]
     },
     {

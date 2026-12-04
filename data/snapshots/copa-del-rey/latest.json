@@ -5,7 +5,7 @@
   "season": "copa-del-rey-2026-27",
   "seasonLabel": "2026/27",
   "periodLabel": "Round 2",
-  "updatedAt": "2026-12-03T13:08:04.071Z",
+  "updatedAt": "2026-12-04T19:37:36.155Z",
   "source": "pitchlab-football-v2",
   "provenance": "derived",
   "isDemo": false,
@@ -510,11 +510,11 @@
       "name": "CD Atlético Paso",
       "shortName": "Paso",
       "code": "ATL",
-      "forPerGame": 3,
-      "againstPerGame": 1,
-      "gamesPlayed": 1,
-      "adjustedFor": 1.6714285714285713,
-      "adjustedAgainst": 1.3857142857142857
+      "forPerGame": 2,
+      "againstPerGame": 4.5,
+      "gamesPlayed": 2,
+      "adjustedFor": 1.5875,
+      "adjustedAgainst": 2.2125
     },
     "copa-del-rey.cordoba": {
       "teamId": "copa-del-rey.cordoba",
@@ -543,22 +543,22 @@
       "name": "Real Zaragoza",
       "shortName": "Real Zaragoza",
       "code": "REA",
-      "forPerGame": 4,
+      "forPerGame": 4.5,
       "againstPerGame": 0,
-      "gamesPlayed": 1,
-      "adjustedFor": 1.8142857142857143,
-      "adjustedAgainst": 1.2428571428571427
+      "gamesPlayed": 2,
+      "adjustedFor": 2.2125,
+      "adjustedAgainst": 1.0875
     },
     "copa-del-rey.malaga": {
       "teamId": "copa-del-rey.malaga",
       "name": "Málaga CF",
       "shortName": "Málaga",
       "code": "MAL",
-      "forPerGame": 3,
+      "forPerGame": 2.5,
       "againstPerGame": 0,
-      "gamesPlayed": 1,
-      "adjustedFor": 1.6714285714285713,
-      "adjustedAgainst": 1.2428571428571427
+      "gamesPlayed": 2,
+      "adjustedFor": 1.7125,
+      "adjustedAgainst": 1.0875
     },
     "copa-del-rey.recreativo-huelva": {
       "teamId": "copa-del-rey.recreativo-huelva",
@@ -708,11 +708,11 @@
       "name": "SD Amorebieta",
       "shortName": "Amorebieta",
       "code": "SDA",
-      "forPerGame": 1,
-      "againstPerGame": 0,
-      "gamesPlayed": 1,
-      "adjustedFor": 1.3857142857142857,
-      "adjustedAgainst": 1.2428571428571427
+      "forPerGame": 0.5,
+      "againstPerGame": 1.5,
+      "gamesPlayed": 2,
+      "adjustedFor": 1.2125,
+      "adjustedAgainst": 1.4625
     },
     "copa-del-rey.logrones": {
       "teamId": "copa-del-rey.logrones",
@@ -884,11 +884,11 @@
       "name": "Valencia",
       "shortName": "Valencia",
       "code": "VAL",
-      "forPerGame": 6,
+      "forPerGame": 4,
       "againstPerGame": 0,
-      "gamesPlayed": 1,
-      "adjustedFor": 2.1,
-      "adjustedAgainst": 1.2428571428571427
+      "gamesPlayed": 2,
+      "adjustedFor": 2.0875,
+      "adjustedAgainst": 1.0875
     },
     "copa-del-rey.cda-navalcarnero": {
       "teamId": "copa-del-rey.cda-navalcarnero",
@@ -972,11 +972,11 @@
       "name": "CD Coria",
       "shortName": "Coria",
       "code": "COR",
-      "forPerGame": 1,
-      "againstPerGame": 1,
-      "gamesPlayed": 1,
-      "adjustedFor": 1.3857142857142857,
-      "adjustedAgainst": 1.3857142857142857
+      "forPerGame": 0.5,
+      "againstPerGame": 1.5,
+      "gamesPlayed": 2,
+      "adjustedFor": 1.2125,
+      "adjustedAgainst": 1.4625
     },
     "copa-del-rey.coruxo": {
       "teamId": "copa-del-rey.coruxo",
@@ -1049,22 +1049,22 @@
       "name": "Osasuna",
       "shortName": "Osasuna",
       "code": "OSA",
-      "forPerGame": 6,
+      "forPerGame": 4.5,
       "againstPerGame": 0,
-      "gamesPlayed": 1,
-      "adjustedFor": 2.1,
-      "adjustedAgainst": 1.2428571428571427
+      "gamesPlayed": 2,
+      "adjustedFor": 2.2125,
+      "adjustedAgainst": 1.0875
     },
     "copa-del-rey.getafe": {
       "teamId": "copa-del-rey.getafe",
       "name": "Getafe",
       "shortName": "Getafe",
       "code": "GET",
-      "forPerGame": 3,
-      "againstPerGame": 2,
-      "gamesPlayed": 1,
-      "adjustedFor": 1.6714285714285713,
-      "adjustedAgainst": 1.5285714285714285
+      "forPerGame": 1.5,
+      "againstPerGame": 1.5,
+      "gamesPlayed": 2,
+      "adjustedFor": 1.4625,
+      "adjustedAgainst": 1.4625
     },
     "copa-del-rey.cieza": {
       "teamId": "copa-del-rey.cieza",
@@ -1126,22 +1126,22 @@
       "name": "Real Jaén",
       "shortName": "Real Jaén",
       "code": "REA",
-      "forPerGame": 2,
-      "againstPerGame": 1,
-      "gamesPlayed": 1,
-      "adjustedFor": 1.5285714285714285,
-      "adjustedAgainst": 1.3857142857142857
+      "forPerGame": 1,
+      "againstPerGame": 1.5,
+      "gamesPlayed": 2,
+      "adjustedFor": 1.3375,
+      "adjustedAgainst": 1.4625
     },
     "copa-del-rey.real-avila": {
       "teamId": "copa-del-rey.real-avila",
       "name": "Real Ávila CF",
       "shortName": "Real Ávila",
       "code": "REA",
-      "forPerGame": 0,
+      "forPerGame": 0.5,
       "againstPerGame": 0,
-      "gamesPlayed": 1,
-      "adjustedFor": 1.2428571428571427,
-      "adjustedAgainst": 1.2428571428571427
+      "gamesPlayed": 2,
+      "adjustedFor": 1.2125,
+      "adjustedAgainst": 1.0875
     },
     "copa-del-rey.unionistas-salamanca": {
       "teamId": "copa-del-rey.unionistas-salamanca",
@@ -1192,11 +1192,11 @@
       "name": "Burgos Club de Fútbol",
       "shortName": "Burgos de Fútbol",
       "code": "BUR",
-      "forPerGame": 4,
-      "againstPerGame": 2,
-      "gamesPlayed": 1,
-      "adjustedFor": 1.8142857142857143,
-      "adjustedAgainst": 1.5285714285714285
+      "forPerGame": 2,
+      "againstPerGame": 3.5,
+      "gamesPlayed": 2,
+      "adjustedFor": 1.5875,
+      "adjustedAgainst": 1.9625
     },
     "copa-del-rey.conquense": {
       "teamId": "copa-del-rey.conquense",
@@ -1291,11 +1291,11 @@
       "name": "Sevilla",
       "shortName": "Sevilla",
       "code": "SEV",
-      "forPerGame": 3,
-      "againstPerGame": 0,
-      "gamesPlayed": 1,
-      "adjustedFor": 1.6714285714285713,
-      "adjustedAgainst": 1.2428571428571427
+      "forPerGame": 5.5,
+      "againstPerGame": 0.5,
+      "gamesPlayed": 2,
+      "adjustedFor": 2.4625,
+      "adjustedAgainst": 1.2125
     },
     "copa-del-rey.athletic": {
       "teamId": "copa-del-rey.athletic",
@@ -1355,211 +1355,6 @@
   },
   "games": [
     {
-      "id": "copa-del-rey-2026-12-01-gimnastica-tor-deportivo-alav-prqo3c",
-      "league": "copa-del-rey",
-      "season": "copa-del-rey-2026-27",
-      "week": 2,
-      "round": "Round 2",
-      "phase": "Round 2",
-      "startTime": "2026-12-01T20:00:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "copa-del-rey.gimnastica-torrelavega",
-        "league": "copa-del-rey",
-        "name": "Gimnástica Torrelavega",
-        "shortName": "Gimnástica Torrelavega",
-        "code": "GIM",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/2697/?bg=transparent"
-      },
-      "away": {
-        "id": "copa-del-rey.deportivo-alaves",
-        "league": "copa-del-rey",
-        "name": "Deportivo Alavés",
-        "shortName": "Alavés",
-        "code": "DEP",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/45/?bg=transparent"
-      },
-      "neutralSite": false,
-      "result": {
-        "home": 0,
-        "away": 2,
-        "observedAt": "2026-12-03T13:08:04.071Z",
-        "source": "pitchlab-feed"
-      }
-    },
-    {
-      "id": "copa-del-rey-2026-12-01-ce-europa-rayo-vallecano-0ck900",
-      "league": "copa-del-rey",
-      "season": "copa-del-rey-2026-27",
-      "week": 2,
-      "round": "Round 2",
-      "phase": "Round 2",
-      "startTime": "2026-12-01T20:00:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "copa-del-rey.ce-europa",
-        "league": "copa-del-rey",
-        "name": "CE Europa",
-        "shortName": "CE Europa",
-        "code": "CEE",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/1480/?bg=transparent"
-      },
-      "away": {
-        "id": "copa-del-rey.rayo-vallecano",
-        "league": "copa-del-rey",
-        "name": "Rayo Vallecano",
-        "shortName": "Rayo Vallecano",
-        "code": "RAY",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/40/?bg=transparent"
-      },
-      "venue": "Nou Sardenya, Barcelona",
-      "neutralSite": false,
-      "result": {
-        "home": 4,
-        "away": 4,
-        "observedAt": "2026-12-03T13:08:04.071Z",
-        "source": "pitchlab-feed"
-      }
-    },
-    {
-      "id": "copa-del-rey-2026-12-01-numancia-athletic-cn4cig",
-      "league": "copa-del-rey",
-      "season": "copa-del-rey-2026-27",
-      "week": 2,
-      "round": "Round 2",
-      "phase": "Round 2",
-      "startTime": "2026-12-01T20:00:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "copa-del-rey.numancia",
-        "league": "copa-del-rey",
-        "name": "Numancia",
-        "shortName": "Numancia",
-        "code": "NUM",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/1457/?bg=transparent"
-      },
-      "away": {
-        "id": "copa-del-rey.athletic",
-        "league": "copa-del-rey",
-        "name": "Athletic Club",
-        "shortName": "Athletic",
-        "code": "ATH",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/51/?bg=transparent"
-      },
-      "venue": "Nuevo Estadio Los Pajaritos, Soria",
-      "neutralSite": false,
-      "result": {
-        "home": 0,
-        "away": 2,
-        "observedAt": "2026-12-03T13:08:04.071Z",
-        "source": "pitchlab-feed"
-      }
-    },
-    {
-      "id": "copa-del-rey-2026-12-01-extremadura-real-betis-tk2hca",
-      "league": "copa-del-rey",
-      "season": "copa-del-rey-2026-27",
-      "week": 2,
-      "round": "Round 2",
-      "phase": "Round 2",
-      "startTime": "2026-12-01T20:00:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "copa-del-rey.extremadura",
-        "league": "copa-del-rey",
-        "name": "CD Extremadura",
-        "shortName": "Extremadura",
-        "code": "EXT",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/1471/?bg=transparent"
-      },
-      "away": {
-        "id": "copa-del-rey.real-betis",
-        "league": "copa-del-rey",
-        "name": "Real Betis",
-        "shortName": "Real Betis",
-        "code": "REA",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/56/?bg=transparent"
-      },
-      "venue": "Estadio Francisco de la Hera, Almendralejo",
-      "neutralSite": false,
-      "result": {
-        "home": 1,
-        "away": 3,
-        "observedAt": "2026-12-03T13:08:04.071Z",
-        "source": "pitchlab-feed"
-      }
-    },
-    {
-      "id": "copa-del-rey-2026-12-02-ad-ceuta-cadiz-2b5zow",
-      "league": "copa-del-rey",
-      "season": "copa-del-rey-2026-27",
-      "week": 2,
-      "round": "Round 2",
-      "phase": "Round 2",
-      "startTime": "2026-12-02T17:30:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "copa-del-rey.ad-ceuta",
-        "league": "copa-del-rey",
-        "name": "AD Ceuta",
-        "shortName": "AD Ceuta",
-        "code": "ADC",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/1458/?bg=transparent"
-      },
-      "away": {
-        "id": "copa-del-rey.cadiz",
-        "league": "copa-del-rey",
-        "name": "Cádiz",
-        "shortName": "Cádiz",
-        "code": "CAD",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/1270/?bg=transparent"
-      },
-      "venue": "Estadio Municipal Alfonso Murube, Ceuta",
-      "referee": "Gonzalo Romero Freixas",
-      "neutralSite": false,
-      "result": {
-        "home": 1,
-        "away": 1,
-        "observedAt": "2026-12-03T13:08:04.071Z",
-        "source": "pitchlab-feed"
-      }
-    },
-    {
-      "id": "copa-del-rey-2026-12-02-ue-sant-andreu-eibar-hxvpao",
-      "league": "copa-del-rey",
-      "season": "copa-del-rey-2026-27",
-      "week": 2,
-      "round": "Round 2",
-      "phase": "Round 2",
-      "startTime": "2026-12-02T18:00:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "copa-del-rey.ue-sant-andreu",
-        "league": "copa-del-rey",
-        "name": "UE Sant Andreu",
-        "shortName": "UE Sant Andreu",
-        "code": "UES",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/1470/?bg=transparent"
-      },
-      "away": {
-        "id": "copa-del-rey.eibar",
-        "league": "copa-del-rey",
-        "name": "Eibar",
-        "shortName": "Eibar",
-        "code": "EIB",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/1397/?bg=transparent"
-      },
-      "venue": "Estadi Narcís Sala, Barcelona",
-      "referee": "Marta Huerta de Aza",
-      "neutralSite": false,
-      "result": {
-        "home": 3,
-        "away": 0,
-        "observedAt": "2026-12-03T13:08:04.071Z",
-        "source": "pitchlab-feed"
-      }
-    },
-    {
       "id": "copa-del-rey-2026-12-02-portugalete-deportivo-a-co-delzz3",
       "league": "copa-del-rey",
       "season": "copa-del-rey-2026-27",
@@ -1584,13 +1379,12 @@
         "code": "DEP",
         "logoUrl": "https://sports.bzzoiro.com/img/team/1260/?bg=transparent"
       },
-      "venue": "Estadio La Florida, Portugalete",
       "referee": "Francisco Hernandez Maeso",
       "neutralSite": false,
       "result": {
         "home": 2,
         "away": 3,
-        "observedAt": "2026-12-03T13:08:04.071Z",
+        "observedAt": "2026-12-04T19:37:36.155Z",
         "source": "pitchlab-feed"
       }
     },
@@ -1619,13 +1413,12 @@
         "code": "TEN",
         "logoUrl": "https://sports.bzzoiro.com/img/team/1388/?bg=transparent"
       },
-      "venue": "Estadio Viejo Pepico Amat, Elda",
       "referee": "Alejandro Morilla Turrion",
       "neutralSite": false,
       "result": {
         "home": 1,
         "away": 2,
-        "observedAt": "2026-12-03T13:08:04.071Z",
+        "observedAt": "2026-12-04T19:37:36.155Z",
         "source": "pitchlab-feed"
       }
     },
@@ -1654,13 +1447,12 @@
         "code": "SPO",
         "logoUrl": "https://sports.bzzoiro.com/img/team/1267/?bg=transparent"
       },
-      "venue": "Nova Creu Alta, Sabadell",
       "referee": "Manuel Angel Perez Hernandez",
       "neutralSite": false,
       "result": {
         "home": 0,
         "away": 3,
-        "observedAt": "2026-12-03T13:08:04.071Z",
+        "observedAt": "2026-12-04T19:37:36.155Z",
         "source": "pitchlab-feed"
       }
     },
@@ -1689,13 +1481,12 @@
         "code": "CAS",
         "logoUrl": "https://sports.bzzoiro.com/img/team/1398/?bg=transparent"
       },
-      "venue": "Estadio Reino de León, Leon",
       "referee": "Daniel Miranda Bolano",
       "neutralSite": false,
       "result": {
         "home": 0,
         "away": 4,
-        "observedAt": "2026-12-03T13:08:04.071Z",
+        "observedAt": "2026-12-04T19:37:36.155Z",
         "source": "pitchlab-feed"
       }
     },
@@ -1724,13 +1515,12 @@
         "code": "REA",
         "logoUrl": "https://sports.bzzoiro.com/img/team/1263/?bg=transparent"
       },
-      "venue": "Anexos E.M. Ruta de la Plata 1, Zamora",
       "referee": "Andres Fuentes Molina",
       "neutralSite": false,
       "result": {
         "home": 0,
         "away": 0,
-        "observedAt": "2026-12-03T13:08:04.071Z",
+        "observedAt": "2026-12-04T19:37:36.155Z",
         "source": "pitchlab-feed"
       }
     },
@@ -1759,13 +1549,12 @@
         "code": "LEG",
         "logoUrl": "https://sports.bzzoiro.com/img/team/1268/?bg=transparent"
       },
-      "venue": "Estadio Municipal de Anduva, Miranda de Ebro",
       "referee": "Iosu Galech Apezteguia",
       "neutralSite": false,
       "result": {
         "home": 4,
         "away": 4,
-        "observedAt": "2026-12-03T13:08:04.071Z",
+        "observedAt": "2026-12-04T19:37:36.155Z",
         "source": "pitchlab-feed"
       }
     },
@@ -1794,13 +1583,12 @@
         "code": "GRA",
         "logoUrl": "https://sports.bzzoiro.com/img/team/1261/?bg=transparent"
       },
-      "venue": "UD Almeria Stadium, Almeria",
       "referee": "Jose Luis Guzman Mansilla",
       "neutralSite": false,
       "result": {
         "home": 0,
         "away": 2,
-        "observedAt": "2026-12-03T13:08:04.071Z",
+        "observedAt": "2026-12-04T19:37:36.155Z",
         "source": "pitchlab-feed"
       }
     },
@@ -1829,13 +1617,12 @@
         "code": "CEL",
         "logoUrl": "https://sports.bzzoiro.com/img/team/49/?bg=transparent"
       },
-      "venue": "Estadio Municipal da Lomba, Pontevedra",
       "referee": "Luis Bestard Servera",
       "neutralSite": false,
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-12-03T13:08:04.071Z",
+        "observedAt": "2026-12-04T19:37:36.155Z",
         "source": "pitchlab-feed"
       }
     },
@@ -1864,13 +1651,12 @@
         "code": "VIL",
         "logoUrl": "https://sports.bzzoiro.com/img/team/41/?bg=transparent"
       },
-      "venue": "Estadio Las Llanas, Sestao",
       "referee": "Manuel Jesus Orellana Cid",
       "neutralSite": false,
       "result": {
         "home": 1,
         "away": 2,
-        "observedAt": "2026-12-03T13:08:04.071Z",
+        "observedAt": "2026-12-04T19:37:36.155Z",
         "source": "pitchlab-feed"
       }
     },
@@ -1899,13 +1685,12 @@
         "code": "MAL",
         "logoUrl": "https://sports.bzzoiro.com/img/team/43/?bg=transparent"
       },
-      "venue": "Estadio Cerro del Espino, Majadahonda",
       "referee": "Alejandro Ojaos Valera",
       "neutralSite": false,
       "result": {
         "home": 0,
         "away": 0,
-        "observedAt": "2026-12-03T13:08:04.071Z",
+        "observedAt": "2026-12-04T19:37:36.155Z",
         "source": "pitchlab-feed"
       }
     },
@@ -1917,7 +1702,7 @@
       "round": "Round 2",
       "phase": "Round 2",
       "startTime": "2026-12-03T18:00:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "copa-del-rey.real-avila",
         "league": "copa-del-rey",
@@ -1934,9 +1719,14 @@
         "code": "GET",
         "logoUrl": "https://sports.bzzoiro.com/img/team/50/?bg=transparent"
       },
-      "venue": "Estadio Adolfo Suarez, Avila",
       "referee": "Mateo Busquets Ferrer",
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 1,
+        "away": 0,
+        "observedAt": "2026-12-04T19:37:36.155Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "copa-del-rey-2026-12-03-atletico-paso-sevilla-jzdsc7",
@@ -1946,7 +1736,7 @@
       "round": "Round 2",
       "phase": "Round 2",
       "startTime": "2026-12-03T18:00:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "copa-del-rey.atletico-paso",
         "league": "copa-del-rey",
@@ -1963,9 +1753,14 @@
         "code": "SEV",
         "logoUrl": "https://sports.bzzoiro.com/img/team/52/?bg=transparent"
       },
-      "venue": "Estadio Municipal de El Paso, El Paso",
       "referee": "Jon Ander Gonzalez Esteban",
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 1,
+        "away": 8,
+        "observedAt": "2026-12-04T19:37:36.155Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "copa-del-rey-2026-12-03-real-zaragoza-burgos-njgh8o",
@@ -1975,7 +1770,7 @@
       "round": "Round 2",
       "phase": "Round 2",
       "startTime": "2026-12-03T20:00:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "copa-del-rey.real-zaragoza",
         "league": "copa-del-rey",
@@ -1992,9 +1787,14 @@
         "code": "BUR",
         "logoUrl": "https://sports.bzzoiro.com/img/team/1401/?bg=transparent"
       },
-      "venue": "Ibercaja Estadio, Zaragoza",
       "referee": "Saul Ais Reig",
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 5,
+        "away": 0,
+        "observedAt": "2026-12-04T19:37:36.155Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "copa-del-rey-2026-12-03-coria-malaga-jxh3eh",
@@ -2004,7 +1804,7 @@
       "round": "Round 2",
       "phase": "Round 2",
       "startTime": "2026-12-03T20:00:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "copa-del-rey.coria",
         "league": "copa-del-rey",
@@ -2021,9 +1821,14 @@
         "code": "MAL",
         "logoUrl": "https://sports.bzzoiro.com/img/team/1259/?bg=transparent"
       },
-      "venue": "Estadio La Isla, Coria",
       "referee": "Victor Garcia Maqueda",
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 0,
+        "away": 2,
+        "observedAt": "2026-12-04T19:37:36.155Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "copa-del-rey-2026-12-03-sd-amorebieta-osasuna-4d5mr8",
@@ -2033,7 +1838,7 @@
       "round": "Round 2",
       "phase": "Round 2",
       "startTime": "2026-12-03T20:00:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "copa-del-rey.sd-amorebieta",
         "league": "copa-del-rey",
@@ -2050,9 +1855,14 @@
         "code": "OSA",
         "logoUrl": "https://sports.bzzoiro.com/img/team/58/?bg=transparent"
       },
-      "venue": "Campo Municipal Nuevo Urritxe, Amorebieta-Etxano",
       "referee": "Isidro Diaz de Mera Escuderos",
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 0,
+        "away": 3,
+        "observedAt": "2026-12-04T19:37:36.155Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "copa-del-rey-2026-12-03-real-jaen-valencia-4i9kov",
@@ -2062,7 +1872,7 @@
       "round": "Round 2",
       "phase": "Round 2",
       "startTime": "2026-12-03T20:00:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "copa-del-rey.real-jaen",
         "league": "copa-del-rey",
@@ -2079,1776 +1889,17 @@
         "code": "VAL",
         "logoUrl": "https://sports.bzzoiro.com/img/team/47/?bg=transparent"
       },
-      "venue": "Nuevo Estadio de La Victoria, Jaen",
       "referee": "Ricardo De Burgos Bengoetxea",
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 0,
+        "away": 2,
+        "observedAt": "2026-12-04T19:37:36.155Z",
+        "source": "pitchlab-feed"
+      }
     }
   ],
   "analyses": {
-    "copa-del-rey-2026-12-01-gimnastica-tor-deportivo-alav-prqo3c": {
-      "game": "copa-del-rey-2026-12-01-gimnastica-tor-deportivo-alav-prqo3c",
-      "model": {
-        "id": "pitchlab-statistical-copa-del-rey",
-        "version": "1.0.0",
-        "status": "reference",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 1.4344343142600007,
-        "away": 1.8527793736865183,
-        "total": 3.287213687946519
-      },
-      "x12": [
-        0.2914856884899495,
-        0.24158311785086528,
-        0.46693118167412745
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Gimnástica Torrelavega gana",
-          "p": 0.2914856884899495,
-          "fairOdds": 3.4307001663804852
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.24158311785086528,
-          "fairOdds": 4.139362091590036
-        },
-        {
-          "market": "h2h",
-          "selection": "Alavés gana",
-          "p": 0.46693118167412745,
-          "fairOdds": 2.1416432212014977
-        },
-        {
-          "market": "double_chance",
-          "selection": "Gimnástica Torrelavega o empate",
-          "p": 0.5330688063408148,
-          "fairOdds": 1.8759304391948517
-        },
-        {
-          "market": "double_chance",
-          "selection": "Alavés o empate",
-          "p": 0.7085142995249927,
-          "fairOdds": 1.4114041179838253
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.758416870164077,
-          "fairOdds": 1.3185360707807812
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.8398391499630414,
-          "fairOdds": 1.1907041962071032
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.6379992082286957,
-          "fairOdds": 1.567400064298422
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.3620007917713043,
-          "fairOdds": 2.7624248972133594
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.41683553514753935,
-          "fairOdds": 2.399027711603448
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.5831644648524607,
-          "fairOdds": 1.7147821245469712
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.6423069421738593,
-          "fairOdds": 1.556888045792475
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.3576930578261407,
-          "fairOdds": 2.79569306174809
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Gimnástica Torrelavega gana",
-              "p": 0.2914856884899495,
-              "fairOdds": 3.4307001663804852
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.24158311785086528,
-              "fairOdds": 4.139362091590036
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Alavés gana",
-              "p": 0.46693118167412745,
-              "fairOdds": 2.1416432212014977
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Gimnástica Torrelavega o empate",
-              "p": 0.5330688063408148,
-              "fairOdds": 1.8759304391948517
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Alavés o empate",
-              "p": 0.7085142995249927,
-              "fairOdds": 1.4114041179838253
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.758416870164077,
-              "fairOdds": 1.3185360707807812
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.8398391499630414,
-              "fairOdds": 1.1907041962071032
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.6379992082286957,
-              "fairOdds": 1.567400064298422
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.3620007917713043,
-              "fairOdds": 2.7624248972133594
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.41683553514753935,
-              "fairOdds": 2.399027711603448
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.5831644648524607,
-              "fairOdds": 1.7147821245469712
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.6423069421738593,
-              "fairOdds": 1.556888045792475
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.3576930578261407,
-              "fairOdds": 2.79569306174809
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 1,
-        "away": 1,
-        "p": 0.10722828574551171
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "1.00 goles/partido",
-          "detail": "1 partidos · ajustado a 1.39"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.00 recibidos/partido",
-          "detail": "ajustado a 1.39"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "6.00 goles/partido",
-          "detail": "ajustado a 2.10"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "1.00 recibidos/partido",
-          "detail": "ajustado a 1.39"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "Incluida",
-          "detail": "Ajuste del modelo PitchLab"
-        },
-        {
-          "key": "sample_size",
-          "label": "Muestra",
-          "value": "1 y 1 partidos",
-          "detail": "Temporada actual"
-        }
-      ],
-      "steps": [
-        "Sincronizando Copa del Rey · corte 25 nov 2026, 20:23",
-        "Fuerza de ataque y defensa · GIM 1.00 / 1.00 · DEP 6.00 / 1.00",
-        "Ajuste por localía y tamaño de muestra (1 partidos)",
-        "Proyección de goles 1.43 – 1.85",
-        "Evaluando 196 marcadores posibles",
-        "13 mercados listos · marcador más probable 1–1"
-      ],
-      "inputsAsOf": "2026-11-25T20:23:50.754Z",
-      "publishedAt": "2026-11-25T20:23:50.754Z",
-      "source": "pitchlab-football-v2",
-      "matchContext": {
-        "weather": {
-          "description": "cloudy"
-        },
-        "travelDistanceKm": 126,
-        "halfTimeScore": {
-          "home": 0,
-          "away": 1
-        },
-        "stageName": "Round 2"
-      }
-    },
-    "copa-del-rey-2026-12-01-ce-europa-rayo-vallecano-0ck900": {
-      "game": "copa-del-rey-2026-12-01-ce-europa-rayo-vallecano-0ck900",
-      "model": {
-        "id": "pitchlab-statistical-copa-del-rey",
-        "version": "1.0.0",
-        "status": "reference",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 1.6242015783067352,
-        "away": 1.1681012540814868,
-        "total": 2.7923028323882217
-      },
-      "x12": [
-        0.4704822669705897,
-        0.26440156881337756,
-        0.2651161619300739
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "CE Europa gana",
-          "p": 0.4704822669705897,
-          "fairOdds": 2.1254786209880914
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.26440156881337756,
-          "fairOdds": 3.7821258190257923
-        },
-        {
-          "market": "h2h",
-          "selection": "Rayo Vallecano gana",
-          "p": 0.2651161619300739,
-          "fairOdds": 3.7719314911618116
-        },
-        {
-          "market": "double_chance",
-          "selection": "CE Europa o empate",
-          "p": 0.7348838357839673,
-          "fairOdds": 1.360759281000118
-        },
-        {
-          "market": "double_chance",
-          "selection": "Rayo Vallecano o empate",
-          "p": 0.5295177307434515,
-          "fairOdds": 1.8885108881925137
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.7355984289006636,
-          "fairOdds": 1.359437378753621
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.7676079331448753,
-          "fairOdds": 1.3027483912301672
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.5287094863759703,
-          "fairOdds": 1.891397876846285
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.47129051362402974,
-          "fairOdds": 2.1218334999158213
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.30635054985398347,
-          "fairOdds": 3.264234389253201
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.6936494501460165,
-          "fairOdds": 1.4416503895296036
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.553254168295658,
-          "fairOdds": 1.8074875117174027
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.446745831704342,
-          "fairOdds": 2.238409245330807
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "CE Europa gana",
-              "p": 0.4704822669705897,
-              "fairOdds": 2.1254786209880914
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.26440156881337756,
-              "fairOdds": 3.7821258190257923
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Rayo Vallecano gana",
-              "p": 0.2651161619300739,
-              "fairOdds": 3.7719314911618116
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "CE Europa o empate",
-              "p": 0.7348838357839673,
-              "fairOdds": 1.360759281000118
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Rayo Vallecano o empate",
-              "p": 0.5295177307434515,
-              "fairOdds": 1.8885108881925137
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.7355984289006636,
-              "fairOdds": 1.359437378753621
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.7676079331448753,
-              "fairOdds": 1.3027483912301672
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.5287094863759703,
-              "fairOdds": 1.891397876846285
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.47129051362402974,
-              "fairOdds": 2.1218334999158213
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.30635054985398347,
-              "fairOdds": 3.264234389253201
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.6936494501460165,
-              "fairOdds": 1.4416503895296036
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.553254168295658,
-              "fairOdds": 1.8074875117174027
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.446745831704342,
-              "fairOdds": 2.238409245330807
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 1,
-        "away": 1,
-        "p": 0.1255632250692279
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "3.00 goles/partido",
-          "detail": "1 partidos · ajustado a 1.67"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.00 recibidos/partido",
-          "detail": "ajustado a 1.39"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "1.00 goles/partido",
-          "detail": "ajustado a 1.39"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "0.00 recibidos/partido",
-          "detail": "ajustado a 1.24"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "Incluida",
-          "detail": "Ajuste del modelo PitchLab"
-        },
-        {
-          "key": "sample_size",
-          "label": "Muestra",
-          "value": "1 y 1 partidos",
-          "detail": "Temporada actual"
-        }
-      ],
-      "steps": [
-        "Sincronizando Copa del Rey · corte 25 nov 2026, 20:23",
-        "Fuerza de ataque y defensa · CEE 3.00 / 0.00 · RAY 1.00 / 1.00",
-        "Ajuste por localía y tamaño de muestra (1 partidos)",
-        "Proyección de goles 1.62 – 1.17",
-        "Evaluando 196 marcadores posibles",
-        "13 mercados listos · marcador más probable 1–1"
-      ],
-      "inputsAsOf": "2026-11-25T20:23:50.754Z",
-      "publishedAt": "2026-11-25T20:23:50.754Z",
-      "source": "pitchlab-football-v2",
-      "matchContext": {
-        "weather": {
-          "description": "cloudy"
-        },
-        "halfTimeScore": {
-          "home": 1,
-          "away": 2
-        },
-        "extraTimeScore": {
-          "home": 0,
-          "away": 0
-        },
-        "penaltyShootout": {
-          "home": 4,
-          "away": 3
-        },
-        "stageName": "Round 2",
-        "venueCity": "Barcelona",
-        "venueCountry": "Spain",
-        "venueCapacity": 4000
-      }
-    },
-    "copa-del-rey-2026-12-01-numancia-athletic-cn4cig": {
-      "game": "copa-del-rey-2026-12-01-numancia-athletic-cn4cig",
-      "model": {
-        "id": "pitchlab-statistical-copa-del-rey",
-        "version": "1.0.0",
-        "status": "reference",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 1.7457074924708975,
-        "away": 2.2149358479302017,
-        "total": 3.9606433404010994
-      },
-      "x12": [
-        0.30223986937229386,
-        0.21496772240678153,
-        0.4827923023913644
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Numancia gana",
-          "p": 0.30223986937229386,
-          "fairOdds": 3.3086303341675194
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.21496772240678153,
-          "fairOdds": 4.651861166895134
-        },
-        {
-          "market": "h2h",
-          "selection": "Athletic gana",
-          "p": 0.4827923023913644,
-          "fairOdds": 2.0712840595154582
-        },
-        {
-          "market": "double_chance",
-          "selection": "Numancia o empate",
-          "p": 0.5172075917790754,
-          "fairOdds": 1.9334596318670219
-        },
-        {
-          "market": "double_chance",
-          "selection": "Athletic o empate",
-          "p": 0.6977600247981459,
-          "fairOdds": 1.433157481742077
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.7850321717636582,
-          "fairOdds": 1.273833144638383
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.9054955071616191,
-          "fairOdds": 1.1043677103761853
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.7560730313995725,
-          "fairOdds": 1.3226235541676343
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.2439269686004275,
-          "fairOdds": 4.099587699292416
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.5588033202218409,
-          "fairOdds": 1.7895384007435877
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.44119667977815913,
-          "fairOdds": 2.266562841095759
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.7353688646165931,
-          "fairOdds": 1.3598617620578488
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.2646311353834069,
-          "fairOdds": 3.7788448383111266
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Numancia gana",
-              "p": 0.30223986937229386,
-              "fairOdds": 3.3086303341675194
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.21496772240678153,
-              "fairOdds": 4.651861166895134
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Athletic gana",
-              "p": 0.4827923023913644,
-              "fairOdds": 2.0712840595154582
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Numancia o empate",
-              "p": 0.5172075917790754,
-              "fairOdds": 1.9334596318670219
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Athletic o empate",
-              "p": 0.6977600247981459,
-              "fairOdds": 1.433157481742077
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.7850321717636582,
-              "fairOdds": 1.273833144638383
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.9054955071616191,
-              "fairOdds": 1.1043677103761853
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.7560730313995725,
-              "fairOdds": 1.3226235541676343
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.2439269686004275,
-              "fairOdds": 4.099587699292416
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.5588033202218409,
-              "fairOdds": 1.7895384007435877
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.44119667977815913,
-              "fairOdds": 2.266562841095759
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.7353688646165931,
-              "fairOdds": 1.3598617620578488
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.2646311353834069,
-              "fairOdds": 3.7788448383111266
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 1,
-        "away": 2,
-        "p": 0.08157897360481983
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "3.00 goles/partido",
-          "detail": "1 partidos · ajustado a 1.67"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.00 recibidos/partido",
-          "detail": "ajustado a 1.39"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "6.00 goles/partido",
-          "detail": "ajustado a 2.10"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "3.00 recibidos/partido",
-          "detail": "ajustado a 1.67"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "Incluida",
-          "detail": "Ajuste del modelo PitchLab"
-        },
-        {
-          "key": "sample_size",
-          "label": "Muestra",
-          "value": "1 y 1 partidos",
-          "detail": "Temporada actual"
-        }
-      ],
-      "steps": [
-        "Sincronizando Copa del Rey · corte 25 nov 2026, 20:23",
-        "Fuerza de ataque y defensa · NUM 3.00 / 3.00 · ATH 6.00 / 1.00",
-        "Ajuste por localía y tamaño de muestra (1 partidos)",
-        "Proyección de goles 1.75 – 2.21",
-        "Evaluando 196 marcadores posibles",
-        "13 mercados listos · marcador más probable 1–2"
-      ],
-      "inputsAsOf": "2026-11-25T20:23:50.754Z",
-      "publishedAt": "2026-11-25T20:23:50.754Z",
-      "source": "pitchlab-football-v2",
-      "matchContext": {
-        "halfTimeScore": {
-          "home": 0,
-          "away": 1
-        },
-        "stageName": "Round 2",
-        "venueCity": "Soria",
-        "venueCountry": "Spain",
-        "venueCapacity": 8261
-      }
-    },
-    "copa-del-rey-2026-12-01-extremadura-real-betis-tk2hca": {
-      "game": "copa-del-rey-2026-12-01-extremadura-real-betis-tk2hca",
-      "model": {
-        "id": "pitchlab-statistical-copa-del-rey",
-        "version": "1.0.0",
-        "status": "reference",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 1.6738408591705276,
-        "away": 1.5512892438741797,
-        "total": 3.225130103044707
-      },
-      "x12": [
-        0.4014204929427292,
-        0.24930497183404643,
-        0.3492745306785496
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Extremadura gana",
-          "p": 0.4014204929427292,
-          "fairOdds": 2.4911533356685664
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.24930497183404643,
-          "fairOdds": 4.011151452950826
-        },
-        {
-          "market": "h2h",
-          "selection": "Real Betis gana",
-          "p": 0.3492745306785496,
-          "fairOdds": 2.8630773565345864
-        },
-        {
-          "market": "double_chance",
-          "selection": "Extremadura o empate",
-          "p": 0.6507254647767756,
-          "fairOdds": 1.5367463763586373
-        },
-        {
-          "market": "double_chance",
-          "selection": "Real Betis o empate",
-          "p": 0.598579502512596,
-          "fairOdds": 1.6706218569169213
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.7506950236212788,
-          "fairOdds": 1.3320988797502593
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.8320485029148736,
-          "fairOdds": 1.201853012771191
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.6253162321248796,
-          "fairOdds": 1.5991908551644531
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.37468376787512037,
-          "fairOdds": 2.668917326392675
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.40307007552634644,
-          "fairOdds": 2.48095817754309
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.5969299244736536,
-          "fairOdds": 1.6752385146074824
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.640250676896132,
-          "fairOdds": 1.5618882354766026
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.359749323103868,
-          "fairOdds": 2.779713360881785
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Extremadura gana",
-              "p": 0.4014204929427292,
-              "fairOdds": 2.4911533356685664
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.24930497183404643,
-              "fairOdds": 4.011151452950826
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Real Betis gana",
-              "p": 0.3492745306785496,
-              "fairOdds": 2.8630773565345864
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Extremadura o empate",
-              "p": 0.6507254647767756,
-              "fairOdds": 1.5367463763586373
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Real Betis o empate",
-              "p": 0.598579502512596,
-              "fairOdds": 1.6706218569169213
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.7506950236212788,
-              "fairOdds": 1.3320988797502593
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.8320485029148736,
-              "fairOdds": 1.201853012771191
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.6253162321248796,
-              "fairOdds": 1.5991908551644531
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.37468376787512037,
-              "fairOdds": 2.668917326392675
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.40307007552634644,
-              "fairOdds": 2.48095817754309
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.5969299244736536,
-              "fairOdds": 1.6752385146074824
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.640250676896132,
-              "fairOdds": 1.5618882354766026
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.359749323103868,
-              "fairOdds": 2.779713360881785
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 1,
-        "away": 1,
-        "p": 0.11147423342754638
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "2.00 goles/partido",
-          "detail": "1 partidos · ajustado a 1.53"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "2.00 recibidos/partido",
-          "detail": "ajustado a 1.53"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "2.00 goles/partido",
-          "detail": "ajustado a 1.53"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "2.00 recibidos/partido",
-          "detail": "ajustado a 1.53"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "Incluida",
-          "detail": "Ajuste del modelo PitchLab"
-        },
-        {
-          "key": "sample_size",
-          "label": "Muestra",
-          "value": "1 y 1 partidos",
-          "detail": "Temporada actual"
-        }
-      ],
-      "steps": [
-        "Sincronizando Copa del Rey · corte 24 nov 2026, 21:01",
-        "Fuerza de ataque y defensa · EXT 2.00 / 2.00 · REA 2.00 / 2.00",
-        "Ajuste por localía y tamaño de muestra (1 partidos)",
-        "Proyección de goles 1.67 – 1.55",
-        "Evaluando 196 marcadores posibles",
-        "13 mercados listos · marcador más probable 1–1"
-      ],
-      "inputsAsOf": "2026-11-24T21:01:09.804Z",
-      "publishedAt": "2026-11-24T21:01:09.804Z",
-      "source": "pitchlab-football-v2",
-      "matchContext": {
-        "weather": {
-          "description": "cloudy"
-        },
-        "halfTimeScore": {
-          "home": 1,
-          "away": 1
-        },
-        "stageName": "Round 2",
-        "venueCity": "Almendralejo",
-        "venueCountry": "Spain",
-        "venueCapacity": 11580
-      }
-    },
-    "copa-del-rey-2026-12-02-ad-ceuta-cadiz-2b5zow": {
-      "game": "copa-del-rey-2026-12-02-ad-ceuta-cadiz-2b5zow",
-      "model": {
-        "id": "pitchlab-statistical-copa-del-rey",
-        "version": "1.0.0",
-        "status": "reference",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 1.5306623575395895,
-        "away": 1.5244231711133052,
-        "total": 3.055085528652895
-      },
-      "x12": [
-        0.3723175388456469,
-        0.25808679511379234,
-        0.36959566395337434
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "AD Ceuta gana",
-          "p": 0.3723175388456469,
-          "fairOdds": 2.685879378931364
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.25808679511379234,
-          "fairOdds": 3.874665495997549
-        },
-        {
-          "market": "h2h",
-          "selection": "Cádiz gana",
-          "p": 0.36959566395337434,
-          "fairOdds": 2.705659447688091
-        },
-        {
-          "market": "double_chance",
-          "selection": "AD Ceuta o empate",
-          "p": 0.6304043339594392,
-          "fairOdds": 1.586283510646583
-        },
-        {
-          "market": "double_chance",
-          "selection": "Cádiz o empate",
-          "p": 0.6276824590671667,
-          "fairOdds": 1.5931622519548416
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.7419132027990212,
-          "fairOdds": 1.3478665647508266
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.8089296796194764,
-          "fairOdds": 1.236201396974832
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.5890374091350083,
-          "fairOdds": 1.6976850442631197
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.41096259086499165,
-          "fairOdds": 2.4333115038407898
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.3651075113284329,
-          "fairOdds": 2.7389192743844943
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.6348924886715671,
-          "fairOdds": 1.5750698233843883
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.6129797766383249,
-          "fairOdds": 1.6313751906859852
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.3870202233616751,
-          "fairOdds": 2.583844304863335
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "AD Ceuta gana",
-              "p": 0.3723175388456469,
-              "fairOdds": 2.685879378931364
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.25808679511379234,
-              "fairOdds": 3.874665495997549
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Cádiz gana",
-              "p": 0.36959566395337434,
-              "fairOdds": 2.705659447688091
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "AD Ceuta o empate",
-              "p": 0.6304043339594392,
-              "fairOdds": 1.586283510646583
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Cádiz o empate",
-              "p": 0.6276824590671667,
-              "fairOdds": 1.5931622519548416
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.7419132027990212,
-              "fairOdds": 1.3478665647508266
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.8089296796194764,
-              "fairOdds": 1.236201396974832
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.5890374091350083,
-              "fairOdds": 1.6976850442631197
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.41096259086499165,
-              "fairOdds": 2.4333115038407898
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.3651075113284329,
-              "fairOdds": 2.7389192743844943
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.6348924886715671,
-              "fairOdds": 1.5750698233843883
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.6129797766383249,
-              "fairOdds": 1.6313751906859852
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.3870202233616751,
-              "fairOdds": 2.583844304863335
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 1,
-        "away": 1,
-        "p": 0.11874133082482005
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "2.00 goles/partido",
-          "detail": "1 partidos · ajustado a 1.53"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.00 recibidos/partido",
-          "detail": "ajustado a 1.39"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "3.00 goles/partido",
-          "detail": "ajustado a 1.67"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "1.00 recibidos/partido",
-          "detail": "ajustado a 1.39"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "Incluida",
-          "detail": "Ajuste del modelo PitchLab"
-        },
-        {
-          "key": "sample_size",
-          "label": "Muestra",
-          "value": "1 y 1 partidos",
-          "detail": "Temporada actual"
-        }
-      ],
-      "steps": [
-        "Sincronizando Copa del Rey · corte 24 nov 2026, 21:01",
-        "Fuerza de ataque y defensa · ADC 2.00 / 1.00 · CAD 3.00 / 1.00",
-        "Ajuste por localía y tamaño de muestra (1 partidos)",
-        "Proyección de goles 1.53 – 1.52",
-        "Evaluando 196 marcadores posibles",
-        "13 mercados listos · marcador más probable 1–1"
-      ],
-      "inputsAsOf": "2026-11-24T21:01:09.804Z",
-      "publishedAt": "2026-11-24T21:01:09.804Z",
-      "source": "pitchlab-football-v2",
-      "matchContext": {
-        "referee": "Gonzalo Romero Freixas",
-        "refereeStats": {
-          "country": "Spain",
-          "matches": 10,
-          "avgYellow": 5.3,
-          "avgRed": 0.2,
-          "avgFouls": 30.8,
-          "avgGoals": 2.8
-        },
-        "weather": {
-          "description": "cloudy",
-          "temperatureC": 17,
-          "windSpeedKmh": 78
-        },
-        "travelDistanceKm": 109,
-        "halfTimeScore": {
-          "home": 1,
-          "away": 0
-        },
-        "extraTimeScore": {
-          "home": 0,
-          "away": 1
-        },
-        "stageName": "Round 2",
-        "venueCity": "Ceuta",
-        "venueCountry": "Spain",
-        "venueCapacity": 6500
-      }
-    },
-    "copa-del-rey-2026-12-02-ue-sant-andreu-eibar-hxvpao": {
-      "game": "copa-del-rey-2026-12-02-ue-sant-andreu-eibar-hxvpao",
-      "model": {
-        "id": "pitchlab-statistical-copa-del-rey",
-        "version": "1.0.0",
-        "status": "reference",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 1.1297206476536672,
-        "away": 1.3509659052771466,
-        "total": 2.4806865529308135
-      },
-      "x12": [
-        0.3023699285570948,
-        0.28967924765446057,
-        0.40795082354624185
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "UE Sant Andreu gana",
-          "p": 0.3023699285570948,
-          "fairOdds": 3.307207184166714
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.28967924765446057,
-          "fairOdds": 3.4520940250191297
-        },
-        {
-          "market": "h2h",
-          "selection": "Eibar gana",
-          "p": 0.40795082354624185,
-          "fairOdds": 2.4512758457188126
-        },
-        {
-          "market": "double_chance",
-          "selection": "UE Sant Andreu o empate",
-          "p": 0.5920491762115554,
-          "fairOdds": 1.6890488834033486
-        },
-        {
-          "market": "double_chance",
-          "selection": "Eibar o empate",
-          "p": 0.6976300712007024,
-          "fairOdds": 1.4334244484026955
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.7103207521033367,
-          "fairOdds": 1.4078147048905607
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.7087161312407437,
-          "fairOdds": 1.4110021712773884
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.4512232018784441,
-          "fairOdds": 2.2161980940629733
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.5487767981215559,
-          "fairOdds": 1.8222344738752907
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.23830345276383724,
-          "fairOdds": 4.1963303024023615
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.7616965472361628,
-          "fairOdds": 1.3128587803483263
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.5015722620379213,
-          "fairOdds": 1.993730665920268
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.49842773796207873,
-          "fairOdds": 2.0063088865974827
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "UE Sant Andreu gana",
-              "p": 0.3023699285570948,
-              "fairOdds": 3.307207184166714
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.28967924765446057,
-              "fairOdds": 3.4520940250191297
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Eibar gana",
-              "p": 0.40795082354624185,
-              "fairOdds": 2.4512758457188126
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "UE Sant Andreu o empate",
-              "p": 0.5920491762115554,
-              "fairOdds": 1.6890488834033486
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Eibar o empate",
-              "p": 0.6976300712007024,
-              "fairOdds": 1.4334244484026955
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.7103207521033367,
-              "fairOdds": 1.4078147048905607
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.7087161312407437,
-              "fairOdds": 1.4110021712773884
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.4512232018784441,
-              "fairOdds": 2.2161980940629733
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.5487767981215559,
-              "fairOdds": 1.8222344738752907
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.23830345276383724,
-              "fairOdds": 4.1963303024023615
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.7616965472361628,
-              "fairOdds": 1.3128587803483263
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.5015722620379213,
-              "fairOdds": 1.993730665920268
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.49842773796207873,
-              "fairOdds": 2.0063088865974827
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 1,
-        "away": 1,
-        "p": 0.13794016123587197
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "0.00 goles/partido",
-          "detail": "1 partidos · ajustado a 1.24"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "0.00 recibidos/partido",
-          "detail": "ajustado a 1.24"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "3.00 goles/partido",
-          "detail": "ajustado a 1.67"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "0.00 recibidos/partido",
-          "detail": "ajustado a 1.24"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "Incluida",
-          "detail": "Ajuste del modelo PitchLab"
-        },
-        {
-          "key": "sample_size",
-          "label": "Muestra",
-          "value": "1 y 1 partidos",
-          "detail": "Temporada actual"
-        }
-      ],
-      "steps": [
-        "Sincronizando Copa del Rey · corte 24 nov 2026, 21:01",
-        "Fuerza de ataque y defensa · UES 0.00 / 0.00 · EIB 3.00 / 0.00",
-        "Ajuste por localía y tamaño de muestra (1 partidos)",
-        "Proyección de goles 1.13 – 1.35",
-        "Evaluando 196 marcadores posibles",
-        "13 mercados listos · marcador más probable 1–1"
-      ],
-      "inputsAsOf": "2026-11-24T21:01:09.804Z",
-      "publishedAt": "2026-11-24T21:01:09.804Z",
-      "source": "pitchlab-football-v2",
-      "matchContext": {
-        "referee": "Marta Huerta de Aza",
-        "refereeStats": {
-          "country": "Spain",
-          "matches": 51,
-          "avgYellow": 4.49,
-          "avgRed": 0.27,
-          "avgFouls": 25.4,
-          "avgGoals": 2.33
-        },
-        "weather": {
-          "description": "cloudy",
-          "temperatureC": 13,
-          "windSpeedKmh": 14
-        },
-        "halfTimeScore": {
-          "home": 2,
-          "away": 0
-        },
-        "stageName": "Round 2",
-        "venueCity": "Barcelona",
-        "venueCountry": "Spain",
-        "venueCapacity": 6557
-      }
-    },
     "copa-del-rey-2026-12-02-portugalete-deportivo-a-co-delzz3": {
       "game": "copa-del-rey-2026-12-02-portugalete-deportivo-a-co-delzz3",
       "model": {
@@ -7142,11 +5193,20 @@
         "referee": "Mateo Busquets Ferrer",
         "refereeStats": {
           "country": "Spain",
-          "matches": 54,
-          "avgYellow": 5.41,
+          "matches": 55,
+          "avgYellow": 5.42,
           "avgRed": 0.31,
-          "avgFouls": 24.4,
-          "avgGoals": 2.8
+          "avgFouls": 24.6,
+          "avgGoals": 2.76
+        },
+        "weather": {
+          "description": "rain",
+          "temperatureC": 5,
+          "windSpeedKmh": 13
+        },
+        "halfTimeScore": {
+          "home": 0,
+          "away": 0
         },
         "stageName": "Round 2",
         "venueCity": "Avila",
@@ -7433,11 +5493,20 @@
         "referee": "Jon Ander Gonzalez Esteban",
         "refereeStats": {
           "country": "Spain",
-          "matches": 56,
-          "avgYellow": 4.5,
+          "matches": 57,
+          "avgYellow": 4.54,
           "avgRed": 0.32,
-          "avgFouls": 24.5,
-          "avgGoals": 2.8
+          "avgFouls": 24.6,
+          "avgGoals": 2.91
+        },
+        "weather": {
+          "description": "cloudy",
+          "temperatureC": 16,
+          "windSpeedKmh": 13
+        },
+        "halfTimeScore": {
+          "home": 1,
+          "away": 3
         },
         "stageName": "Round 2",
         "venueCity": "El Paso",
@@ -7723,13 +5792,21 @@
         "referee": "Saul Ais Reig",
         "refereeStats": {
           "country": "Spain",
-          "matches": 55,
-          "avgYellow": 5.25,
+          "matches": 56,
+          "avgYellow": 5.2,
           "avgRed": 0.36,
           "avgFouls": 21.9,
-          "avgGoals": 1.98
+          "avgGoals": 2.04
+        },
+        "weather": {
+          "temperatureC": 8,
+          "windSpeedKmh": 12
         },
         "travelDistanceKm": 243,
+        "halfTimeScore": {
+          "home": 3,
+          "away": 0
+        },
         "stageName": "Round 2",
         "venueCity": "Zaragoza",
         "venueCountry": "Spain",
@@ -8013,7 +6090,22 @@
       "source": "pitchlab-football-v2",
       "matchContext": {
         "referee": "Victor Garcia Maqueda",
-        "refereeStats": {},
+        "refereeStats": {
+          "matches": 1,
+          "avgYellow": 0,
+          "avgRed": 0,
+          "avgFouls": 15,
+          "avgGoals": 2
+        },
+        "weather": {
+          "description": "rain",
+          "temperatureC": 8,
+          "windSpeedKmh": 20
+        },
+        "halfTimeScore": {
+          "home": 0,
+          "away": 0
+        },
         "stageName": "Round 2",
         "venueCity": "Coria",
         "venueCountry": "Spain"
@@ -8298,11 +6390,20 @@
         "referee": "Isidro Diaz de Mera Escuderos",
         "refereeStats": {
           "country": "Spain",
-          "matches": 51,
-          "avgYellow": 5.08,
-          "avgRed": 0.39,
-          "avgFouls": 23.5,
+          "matches": 52,
+          "avgYellow": 5.04,
+          "avgRed": 0.38,
+          "avgFouls": 23.7,
           "avgGoals": 2.92
+        },
+        "weather": {
+          "description": "unknown",
+          "temperatureC": 6,
+          "windSpeedKmh": 19
+        },
+        "halfTimeScore": {
+          "home": 0,
+          "away": 1
         },
         "stageName": "Round 2",
         "venueCity": "Amorebieta-Etxano",
@@ -8589,11 +6690,20 @@
         "referee": "Ricardo De Burgos Bengoetxea",
         "refereeStats": {
           "country": "Spain",
-          "matches": 74,
-          "avgYellow": 3.68,
+          "matches": 75,
+          "avgYellow": 3.65,
           "avgRed": 0.27,
           "avgFouls": 22.9,
-          "avgGoals": 3.09
+          "avgGoals": 3.08
+        },
+        "weather": {
+          "description": "rain",
+          "temperatureC": 11,
+          "windSpeedKmh": 22
+        },
+        "halfTimeScore": {
+          "home": 0,
+          "away": 0
         },
         "stageName": "Round 2",
         "venueCity": "Jaen",
@@ -8623,6 +6733,23 @@
       ]
     },
     {
+      "teamId": "copa-del-rey.sevilla",
+      "name": "Sevilla",
+      "shortName": "Sevilla",
+      "code": "SEV",
+      "played": 2,
+      "won": 2,
+      "drawn": 0,
+      "lost": 0,
+      "goalsFor": 11,
+      "goalsAgainst": 1,
+      "points": 6,
+      "form": [
+        "W",
+        "W"
+      ]
+    },
+    {
       "teamId": "copa-del-rey.pinatar",
       "name": "UD Pinatar",
       "shortName": "Pinatar",
@@ -8638,6 +6765,57 @@
         "W",
         "W",
         "L"
+      ]
+    },
+    {
+      "teamId": "copa-del-rey.osasuna",
+      "name": "Osasuna",
+      "shortName": "Osasuna",
+      "code": "OSA",
+      "played": 2,
+      "won": 2,
+      "drawn": 0,
+      "lost": 0,
+      "goalsFor": 9,
+      "goalsAgainst": 0,
+      "points": 6,
+      "form": [
+        "W",
+        "W"
+      ]
+    },
+    {
+      "teamId": "copa-del-rey.real-zaragoza",
+      "name": "Real Zaragoza",
+      "shortName": "Real Zaragoza",
+      "code": "REA",
+      "played": 2,
+      "won": 2,
+      "drawn": 0,
+      "lost": 0,
+      "goalsFor": 9,
+      "goalsAgainst": 0,
+      "points": 6,
+      "form": [
+        "W",
+        "W"
+      ]
+    },
+    {
+      "teamId": "copa-del-rey.valencia",
+      "name": "Valencia",
+      "shortName": "Valencia",
+      "code": "VAL",
+      "played": 2,
+      "won": 2,
+      "drawn": 0,
+      "lost": 0,
+      "goalsFor": 8,
+      "goalsAgainst": 0,
+      "points": 6,
+      "form": [
+        "W",
+        "W"
       ]
     },
     {
@@ -8748,6 +6926,23 @@
       "name": "Granada",
       "shortName": "Granada",
       "code": "GRA",
+      "played": 2,
+      "won": 2,
+      "drawn": 0,
+      "lost": 0,
+      "goalsFor": 5,
+      "goalsAgainst": 0,
+      "points": 6,
+      "form": [
+        "W",
+        "W"
+      ]
+    },
+    {
+      "teamId": "copa-del-rey.malaga",
+      "name": "Málaga CF",
+      "shortName": "Málaga",
+      "code": "MAL",
       "played": 2,
       "won": 2,
       "drawn": 0,
@@ -9104,6 +7299,23 @@
       ]
     },
     {
+      "teamId": "copa-del-rey.real-avila",
+      "name": "Real Ávila CF",
+      "shortName": "Real Ávila",
+      "code": "REA",
+      "played": 2,
+      "won": 1,
+      "drawn": 1,
+      "lost": 0,
+      "goalsFor": 1,
+      "goalsAgainst": 0,
+      "points": 4,
+      "form": [
+        "D",
+        "W"
+      ]
+    },
+    {
       "teamId": "copa-del-rey.real-valladolid",
       "name": "Real Valladolid",
       "shortName": "Real Valladolid",
@@ -9139,38 +7351,6 @@
       ]
     },
     {
-      "teamId": "copa-del-rey.osasuna",
-      "name": "Osasuna",
-      "shortName": "Osasuna",
-      "code": "OSA",
-      "played": 1,
-      "won": 1,
-      "drawn": 0,
-      "lost": 0,
-      "goalsFor": 6,
-      "goalsAgainst": 0,
-      "points": 3,
-      "form": [
-        "W"
-      ]
-    },
-    {
-      "teamId": "copa-del-rey.valencia",
-      "name": "Valencia",
-      "shortName": "Valencia",
-      "code": "VAL",
-      "played": 1,
-      "won": 1,
-      "drawn": 0,
-      "lost": 0,
-      "goalsFor": 6,
-      "goalsAgainst": 0,
-      "points": 3,
-      "form": [
-        "W"
-      ]
-    },
-    {
       "teamId": "copa-del-rey.celta-vigo",
       "name": "Celta Vigo",
       "shortName": "Celta Vigo",
@@ -9188,22 +7368,6 @@
       ]
     },
     {
-      "teamId": "copa-del-rey.real-zaragoza",
-      "name": "Real Zaragoza",
-      "shortName": "Real Zaragoza",
-      "code": "REA",
-      "played": 1,
-      "won": 1,
-      "drawn": 0,
-      "lost": 0,
-      "goalsFor": 4,
-      "goalsAgainst": 0,
-      "points": 3,
-      "form": [
-        "W"
-      ]
-    },
-    {
       "teamId": "copa-del-rey.huesca",
       "name": "Huesca",
       "shortName": "Huesca",
@@ -9218,118 +7382,6 @@
       "form": [
         "W",
         "L"
-      ]
-    },
-    {
-      "teamId": "copa-del-rey.malaga",
-      "name": "Málaga CF",
-      "shortName": "Málaga",
-      "code": "MAL",
-      "played": 1,
-      "won": 1,
-      "drawn": 0,
-      "lost": 0,
-      "goalsFor": 3,
-      "goalsAgainst": 0,
-      "points": 3,
-      "form": [
-        "W"
-      ]
-    },
-    {
-      "teamId": "copa-del-rey.sevilla",
-      "name": "Sevilla",
-      "shortName": "Sevilla",
-      "code": "SEV",
-      "played": 1,
-      "won": 1,
-      "drawn": 0,
-      "lost": 0,
-      "goalsFor": 3,
-      "goalsAgainst": 0,
-      "points": 3,
-      "form": [
-        "W"
-      ]
-    },
-    {
-      "teamId": "copa-del-rey.burgos",
-      "name": "Burgos Club de Fútbol",
-      "shortName": "Burgos de Fútbol",
-      "code": "BUR",
-      "played": 1,
-      "won": 1,
-      "drawn": 0,
-      "lost": 0,
-      "goalsFor": 4,
-      "goalsAgainst": 2,
-      "points": 3,
-      "form": [
-        "W"
-      ]
-    },
-    {
-      "teamId": "copa-del-rey.atletico-paso",
-      "name": "CD Atlético Paso",
-      "shortName": "Paso",
-      "code": "ATL",
-      "played": 1,
-      "won": 1,
-      "drawn": 0,
-      "lost": 0,
-      "goalsFor": 3,
-      "goalsAgainst": 1,
-      "points": 3,
-      "form": [
-        "W"
-      ]
-    },
-    {
-      "teamId": "copa-del-rey.getafe",
-      "name": "Getafe",
-      "shortName": "Getafe",
-      "code": "GET",
-      "played": 1,
-      "won": 1,
-      "drawn": 0,
-      "lost": 0,
-      "goalsFor": 3,
-      "goalsAgainst": 2,
-      "points": 3,
-      "form": [
-        "W"
-      ]
-    },
-    {
-      "teamId": "copa-del-rey.real-jaen",
-      "name": "Real Jaén",
-      "shortName": "Real Jaén",
-      "code": "REA",
-      "played": 1,
-      "won": 1,
-      "drawn": 0,
-      "lost": 0,
-      "goalsFor": 2,
-      "goalsAgainst": 1,
-      "points": 3,
-      "form": [
-        "W"
-      ]
-    },
-    {
-      "teamId": "copa-del-rey.sd-amorebieta",
-      "name": "SD Amorebieta",
-      "shortName": "Amorebieta",
-      "code": "SDA",
-      "played": 1,
-      "won": 1,
-      "drawn": 0,
-      "lost": 0,
-      "goalsFor": 1,
-      "goalsAgainst": 0,
-      "points": 3,
-      "form": [
-        "W"
       ]
     },
     {
@@ -9384,6 +7436,23 @@
       ]
     },
     {
+      "teamId": "copa-del-rey.getafe",
+      "name": "Getafe",
+      "shortName": "Getafe",
+      "code": "GET",
+      "played": 2,
+      "won": 1,
+      "drawn": 0,
+      "lost": 1,
+      "goalsFor": 3,
+      "goalsAgainst": 3,
+      "points": 3,
+      "form": [
+        "W",
+        "L"
+      ]
+    },
+    {
       "teamId": "copa-del-rey.real-racing",
       "name": "Real Racing Club",
       "shortName": "Real Racing",
@@ -9411,6 +7480,23 @@
       "lost": 1,
       "goalsFor": 2,
       "goalsAgainst": 2,
+      "points": 3,
+      "form": [
+        "W",
+        "L"
+      ]
+    },
+    {
+      "teamId": "copa-del-rey.real-jaen",
+      "name": "Real Jaén",
+      "shortName": "Real Jaén",
+      "code": "REA",
+      "played": 2,
+      "won": 1,
+      "drawn": 0,
+      "lost": 1,
+      "goalsFor": 2,
+      "goalsAgainst": 3,
       "points": 3,
       "form": [
         "W",
@@ -9453,6 +7539,40 @@
       ]
     },
     {
+      "teamId": "copa-del-rey.sd-amorebieta",
+      "name": "SD Amorebieta",
+      "shortName": "Amorebieta",
+      "code": "SDA",
+      "played": 2,
+      "won": 1,
+      "drawn": 0,
+      "lost": 1,
+      "goalsFor": 1,
+      "goalsAgainst": 3,
+      "points": 3,
+      "form": [
+        "W",
+        "L"
+      ]
+    },
+    {
+      "teamId": "copa-del-rey.burgos",
+      "name": "Burgos Club de Fútbol",
+      "shortName": "Burgos de Fútbol",
+      "code": "BUR",
+      "played": 2,
+      "won": 1,
+      "drawn": 0,
+      "lost": 1,
+      "goalsFor": 4,
+      "goalsAgainst": 7,
+      "points": 3,
+      "form": [
+        "W",
+        "L"
+      ]
+    },
+    {
       "teamId": "copa-del-rey.sporting-hortaleza",
       "name": "Sporting Hortaleza",
       "shortName": "Sporting Hortaleza",
@@ -9481,6 +7601,23 @@
       "lost": 1,
       "goalsFor": 1,
       "goalsAgainst": 4,
+      "points": 3,
+      "form": [
+        "W",
+        "L"
+      ]
+    },
+    {
+      "teamId": "copa-del-rey.atletico-paso",
+      "name": "CD Atlético Paso",
+      "shortName": "Paso",
+      "code": "ATL",
+      "played": 2,
+      "won": 1,
+      "drawn": 0,
+      "lost": 1,
+      "goalsFor": 4,
+      "goalsAgainst": 9,
       "points": 3,
       "form": [
         "W",
@@ -9720,22 +7857,6 @@
       ]
     },
     {
-      "teamId": "copa-del-rey.coria",
-      "name": "CD Coria",
-      "shortName": "Coria",
-      "code": "COR",
-      "played": 1,
-      "won": 0,
-      "drawn": 1,
-      "lost": 0,
-      "goalsFor": 1,
-      "goalsAgainst": 1,
-      "points": 1,
-      "form": [
-        "D"
-      ]
-    },
-    {
       "teamId": "copa-del-rey.tarancon",
       "name": "CD Tarancón",
       "shortName": "Tarancón",
@@ -9852,22 +7973,6 @@
       "name": "CE Manresa",
       "shortName": "CE Manresa",
       "code": "CEM",
-      "played": 1,
-      "won": 0,
-      "drawn": 1,
-      "lost": 0,
-      "goalsFor": 0,
-      "goalsAgainst": 0,
-      "points": 1,
-      "form": [
-        "D"
-      ]
-    },
-    {
-      "teamId": "copa-del-rey.real-avila",
-      "name": "Real Ávila CF",
-      "shortName": "Real Ávila",
-      "code": "REA",
       "played": 1,
       "won": 0,
       "drawn": 1,
@@ -10023,6 +8128,23 @@
       "lost": 1,
       "goalsFor": 3,
       "goalsAgainst": 5,
+      "points": 1,
+      "form": [
+        "D",
+        "L"
+      ]
+    },
+    {
+      "teamId": "copa-del-rey.coria",
+      "name": "CD Coria",
+      "shortName": "Coria",
+      "code": "COR",
+      "played": 2,
+      "won": 0,
+      "drawn": 1,
+      "lost": 1,
+      "goalsFor": 1,
+      "goalsAgainst": 3,
       "points": 1,
       "form": [
         "D",

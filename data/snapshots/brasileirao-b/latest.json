@@ -5,55 +5,11 @@
   "season": "brasileirao-b-2026",
   "seasonLabel": "2026",
   "periodLabel": "League phase · Matchday 37",
-  "updatedAt": "2026-12-03T13:08:04.071Z",
+  "updatedAt": "2026-12-04T19:37:36.155Z",
   "source": "pitchlab-football-v2",
   "provenance": "derived",
   "isDemo": false,
   "teamRates": {
-    "brasileirao-b.vila-nova": {
-      "teamId": "brasileirao-b.vila-nova",
-      "name": "Vila Nova FC",
-      "shortName": "Vila Nova",
-      "code": "VIL",
-      "forPerGame": 1.32,
-      "againstPerGame": 0.92,
-      "gamesPlayed": 25,
-      "adjustedFor": 1.0908185288162942,
-      "adjustedAgainst": 0.8041738220394087
-    },
-    "brasileirao-b.sao-bernardo": {
-      "teamId": "brasileirao-b.sao-bernardo",
-      "name": "São Bernardo",
-      "shortName": "São Bernardo",
-      "code": "SAO",
-      "forPerGame": 1.4782608695652173,
-      "againstPerGame": 1.391304347826087,
-      "gamesPlayed": 23,
-      "adjustedFor": 1.183759746165406,
-      "adjustedAgainst": 1.1011014371901267
-    },
-    "brasileirao-b.botafogo-sp": {
-      "teamId": "brasileirao-b.botafogo-sp",
-      "name": "Botafogo-SP",
-      "shortName": "Botafogo-SP",
-      "code": "BOT",
-      "forPerGame": 1.3478260869565217,
-      "againstPerGame": 1.173913043478261,
-      "gamesPlayed": 23,
-      "adjustedFor": 1.0600306134974644,
-      "adjustedAgainst": 0.9507964451240676
-    },
-    "brasileirao-b.avai": {
-      "teamId": "brasileirao-b.avai",
-      "name": "Avaí",
-      "shortName": "Avaí",
-      "code": "AVA",
-      "forPerGame": 0.9565217391304348,
-      "againstPerGame": 1.1304347826086956,
-      "gamesPlayed": 23,
-      "adjustedFor": 0.8232039185551803,
-      "adjustedAgainst": 0.9406956082296081
-    },
     "brasileirao-b.athletic": {
       "teamId": "brasileirao-b.athletic",
       "name": "Athletic Club",
@@ -62,8 +18,8 @@
       "forPerGame": 1.3043478260869565,
       "againstPerGame": 1.3478260869565217,
       "gamesPlayed": 23,
-      "adjustedFor": 1.0736289857025225,
-      "adjustedAgainst": 1.0904461433077546
+      "adjustedFor": 1.0749125831138249,
+      "adjustedAgainst": 1.0916828808872758
     },
     "brasileirao-b.operario-pr": {
       "teamId": "brasileirao-b.operario-pr",
@@ -73,8 +29,8 @@
       "forPerGame": 1.391304347826087,
       "againstPerGame": 1.434782608695652,
       "gamesPlayed": 23,
-      "adjustedFor": 1.0902104549672647,
-      "adjustedAgainst": 1.121684347876233
+      "adjustedFor": 1.0915521579154743,
+      "adjustedAgainst": 1.1229139882510988
     },
     "brasileirao-b.ponte-preta": {
       "teamId": "brasileirao-b.ponte-preta",
@@ -84,8 +40,8 @@
       "forPerGame": 0.5,
       "againstPerGame": 2.272727272727273,
       "gamesPlayed": 22,
-      "adjustedFor": 0.5702112001239515,
-      "adjustedAgainst": 1.6245803211898822
+      "adjustedFor": 0.5716724729854334,
+      "adjustedAgainst": 1.626589582737769
     },
     "brasileirao-b.criciuma": {
       "teamId": "brasileirao-b.criciuma",
@@ -95,8 +51,8 @@
       "forPerGame": 0.875,
       "againstPerGame": 0.9583333333333334,
       "gamesPlayed": 24,
-      "adjustedFor": 0.7848631115953719,
-      "adjustedAgainst": 0.8254747226532089
+      "adjustedFor": 0.7862252361341526,
+      "adjustedAgainst": 0.8272418874211256
     },
     "brasileirao-b.juventude": {
       "teamId": "brasileirao-b.juventude",
@@ -106,8 +62,19 @@
       "forPerGame": 1.5909090909090908,
       "againstPerGame": 0.8181818181818182,
       "gamesPlayed": 22,
-      "adjustedFor": 1.2500795330623846,
-      "adjustedAgainst": 0.7658873498012748
+      "adjustedFor": 1.25180587060458,
+      "adjustedAgainst": 0.7685491909763923
+    },
+    "brasileirao-b.vila-nova": {
+      "teamId": "brasileirao-b.vila-nova",
+      "name": "Vila Nova FC",
+      "shortName": "Vila Nova",
+      "code": "VIL",
+      "forPerGame": 1.2916666666666667,
+      "againstPerGame": 0.9166666666666666,
+      "gamesPlayed": 24,
+      "adjustedFor": 1.0848244376944476,
+      "adjustedAgainst": 0.8052074304717776
     },
     "brasileirao-b.sport-recife": {
       "teamId": "brasileirao-b.sport-recife",
@@ -117,8 +84,19 @@
       "forPerGame": 1.5909090909090908,
       "againstPerGame": 1.3636363636363635,
       "gamesPlayed": 22,
-      "adjustedFor": 1.2279003459777662,
-      "adjustedAgainst": 1.0833004519516536
+      "adjustedFor": 1.22924063986432,
+      "adjustedAgainst": 1.086445320975345
+    },
+    "brasileirao-b.botafogo-sp": {
+      "teamId": "brasileirao-b.botafogo-sp",
+      "name": "Botafogo-SP",
+      "shortName": "Botafogo-SP",
+      "code": "BOT",
+      "forPerGame": 1.2727272727272727,
+      "againstPerGame": 1.1818181818181819,
+      "gamesPlayed": 22,
+      "adjustedFor": 1.0225752953554808,
+      "adjustedAgainst": 0.9465078678035544
     },
     "brasileirao-b.gremio-novorizontino": {
       "teamId": "brasileirao-b.gremio-novorizontino",
@@ -128,8 +106,19 @@
       "forPerGame": 1.8181818181818181,
       "againstPerGame": 0.8181818181818182,
       "gamesPlayed": 22,
-      "adjustedFor": 1.3749087428323454,
-      "adjustedAgainst": 0.75940963534965
+      "adjustedFor": 1.3765192162996815,
+      "adjustedAgainst": 0.76113679007432
+    },
+    "brasileirao-b.sao-bernardo": {
+      "teamId": "brasileirao-b.sao-bernardo",
+      "name": "São Bernardo",
+      "shortName": "São Bernardo",
+      "code": "SAO",
+      "forPerGame": 1.5,
+      "againstPerGame": 1.3636363636363635,
+      "gamesPlayed": 22,
+      "adjustedFor": 1.1857882119122458,
+      "adjustedAgainst": 1.0953450183989906
     },
     "brasileirao-b.cuiaba": {
       "teamId": "brasileirao-b.cuiaba",
@@ -139,8 +128,19 @@
       "forPerGame": 1,
       "againstPerGame": 1.0909090909090908,
       "gamesPlayed": 22,
-      "adjustedFor": 0.8653844376988398,
-      "adjustedAgainst": 0.8896525240872832
+      "adjustedFor": 0.8670976726483219,
+      "adjustedAgainst": 0.8914958425004834
+    },
+    "brasileirao-b.avai": {
+      "teamId": "brasileirao-b.avai",
+      "name": "Avaí",
+      "shortName": "Avaí",
+      "code": "AVA",
+      "forPerGame": 0.9545454545454546,
+      "againstPerGame": 1.0454545454545454,
+      "gamesPlayed": 22,
+      "adjustedFor": 0.8190376195048037,
+      "adjustedAgainst": 0.9028262725911285
     },
     "brasileirao-b.nautico": {
       "teamId": "brasileirao-b.nautico",
@@ -150,8 +150,8 @@
       "forPerGame": 0.9090909090909091,
       "againstPerGame": 1.4545454545454546,
       "gamesPlayed": 22,
-      "adjustedFor": 0.8054531218778986,
-      "adjustedAgainst": 1.1595673672331035
+      "adjustedFor": 0.8078137183098301,
+      "adjustedAgainst": 1.160923251175446
     },
     "brasileirao-b.atletico-goianiense": {
       "teamId": "brasileirao-b.atletico-goianiense",
@@ -161,8 +161,8 @@
       "forPerGame": 1.2083333333333333,
       "againstPerGame": 0.7916666666666666,
       "gamesPlayed": 24,
-      "adjustedFor": 1.007769738633923,
-      "adjustedAgainst": 0.7414724788564632
+      "adjustedFor": 1.0086928146962026,
+      "adjustedAgainst": 0.7430469378199709
     },
     "brasileirao-b.fortaleza": {
       "teamId": "brasileirao-b.fortaleza",
@@ -172,8 +172,8 @@
       "forPerGame": 1.125,
       "againstPerGame": 0.75,
       "gamesPlayed": 24,
-      "adjustedFor": 0.9675960487612354,
-      "adjustedAgainst": 0.7101970389448335
+      "adjustedFor": 0.9690314480521833,
+      "adjustedAgainst": 0.7115032319401291
     },
     "brasileirao-b.crb": {
       "teamId": "brasileirao-b.crb",
@@ -183,8 +183,8 @@
       "forPerGame": 1.5454545454545454,
       "againstPerGame": 1.0454545454545454,
       "gamesPlayed": 22,
-      "adjustedFor": 1.1860403615231843,
-      "adjustedAgainst": 0.9288644804416535
+      "adjustedFor": 1.1870170586030107,
+      "adjustedAgainst": 0.930072714362804
     },
     "brasileirao-b.goias": {
       "teamId": "brasileirao-b.goias",
@@ -194,8 +194,8 @@
       "forPerGame": 1.0454545454545454,
       "againstPerGame": 1.0454545454545454,
       "gamesPlayed": 22,
-      "adjustedFor": 0.8667671890766218,
-      "adjustedAgainst": 0.8863868015135764
+      "adjustedFor": 0.8682693789858541,
+      "adjustedAgainst": 0.8881170332949615
     },
     "brasileirao-b.america-mineiro": {
       "teamId": "brasileirao-b.america-mineiro",
@@ -205,8 +205,8 @@
       "forPerGame": 0.7727272727272727,
       "againstPerGame": 1.3636363636363635,
       "gamesPlayed": 22,
-      "adjustedFor": 0.7099649225341133,
-      "adjustedAgainst": 1.0824789108103292
+      "adjustedFor": 0.7123840080867834,
+      "adjustedAgainst": 1.0844092322955061
     },
     "brasileirao-b.londrina": {
       "teamId": "brasileirao-b.londrina",
@@ -216,8 +216,8 @@
       "forPerGame": 1.0454545454545454,
       "againstPerGame": 1.5909090909090908,
       "gamesPlayed": 22,
-      "adjustedFor": 0.9015392816037233,
-      "adjustedAgainst": 1.2479770750997319
+      "adjustedFor": 0.9028844441817986,
+      "adjustedAgainst": 1.2513412590177018
     },
     "brasileirao-b.ceara": {
       "teamId": "brasileirao-b.ceara",
@@ -227,8 +227,8 @@
       "forPerGame": 1.0909090909090908,
       "againstPerGame": 1.2727272727272727,
       "gamesPlayed": 22,
-      "adjustedFor": 0.9113632690590936,
-      "adjustedAgainst": 1.026632128246864
+      "adjustedFor": 0.9124604943036485,
+      "adjustedAgainst": 1.0285532607788774
     }
   },
   "games": [
@@ -257,13 +257,12 @@
         "code": "PON",
         "logoUrl": "https://sports.bzzoiro.com/img/team/844/?bg=transparent"
       },
-      "venue": "Estádio da Serrinha, Goiânia",
       "referee": "Wagner do Nascimento Magalhaes",
       "neutralSite": false,
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-12-03T13:08:04.071Z",
+        "observedAt": "2026-12-04T19:37:36.155Z",
         "source": "pitchlab-feed"
       }
     },
@@ -292,13 +291,12 @@
         "code": "AME",
         "logoUrl": "https://sports.bzzoiro.com/img/team/838/?bg=transparent"
       },
-      "venue": "Estádio Governador Plácido Castelo, Fortaleza",
       "referee": "Edina Alves Batista",
       "neutralSite": false,
       "result": {
         "home": 0,
         "away": 1,
-        "observedAt": "2026-12-03T13:08:04.071Z",
+        "observedAt": "2026-12-04T19:37:36.155Z",
         "source": "pitchlab-feed"
       }
     },
@@ -327,13 +325,12 @@
         "code": "NAU",
         "logoUrl": "https://sports.bzzoiro.com/img/team/928/?bg=transparent"
       },
-      "venue": "Estadio Vitorino Goncalves Dias, Londrina",
       "referee": "Andreza Helena de Siqueira",
       "neutralSite": false,
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-03T13:08:04.071Z",
+        "observedAt": "2026-12-04T19:37:36.155Z",
         "source": "pitchlab-feed"
       }
     },
@@ -362,12 +359,11 @@
         "code": "OPE",
         "logoUrl": "https://sports.bzzoiro.com/img/team/828/?bg=transparent"
       },
-      "venue": "Moisés Lucarelli, Campinas",
       "neutralSite": false,
       "result": {
         "home": 0,
         "away": 2,
-        "observedAt": "2026-12-03T13:08:04.071Z",
+        "observedAt": "2026-12-04T19:37:36.155Z",
         "source": "pitchlab-feed"
       }
     },
@@ -396,12 +392,11 @@
         "code": "ATH",
         "logoUrl": "https://sports.bzzoiro.com/img/team/843/?bg=transparent"
       },
-      "venue": "Estádio Primeiro de Maio, Sao Bernardo do Campo",
       "neutralSite": false,
       "result": {
         "home": 2,
         "away": 2,
-        "observedAt": "2026-12-03T13:08:04.071Z",
+        "observedAt": "2026-12-04T19:37:36.155Z",
         "source": "pitchlab-feed"
       }
     },
@@ -430,13 +425,12 @@
         "code": "GOI",
         "logoUrl": "https://sports.bzzoiro.com/img/team/809/?bg=transparent"
       },
-      "venue": "Ilha do Retiro, Recife",
       "referee": "Anderson Daronco",
       "neutralSite": false,
       "result": {
         "home": 3,
         "away": 0,
-        "observedAt": "2026-12-03T13:08:04.071Z",
+        "observedAt": "2026-12-04T19:37:36.155Z",
         "source": "pitchlab-feed"
       }
     },
@@ -465,13 +459,12 @@
         "code": "BOT",
         "logoUrl": "https://sports.bzzoiro.com/img/team/927/?bg=transparent"
       },
-      "venue": "Estádio Alfredo Jaconi, Caxias do Sul",
       "referee": "Davi de Oliveira Lacerda",
       "neutralSite": false,
       "result": {
         "home": 2,
         "away": 0,
-        "observedAt": "2026-12-03T13:08:04.071Z",
+        "observedAt": "2026-12-04T19:37:36.155Z",
         "source": "pitchlab-feed"
       }
     },
@@ -500,13 +493,12 @@
         "code": "VIL",
         "logoUrl": "https://sports.bzzoiro.com/img/team/826/?bg=transparent"
       },
-      "venue": "Estádio Governador Plácido Castelo, Fortaleza",
       "referee": "Raphael Claus",
       "neutralSite": false,
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-12-03T13:08:04.071Z",
+        "observedAt": "2026-12-04T19:37:36.155Z",
         "source": "pitchlab-feed"
       }
     },
@@ -535,13 +527,12 @@
         "code": "GRE",
         "logoUrl": "https://sports.bzzoiro.com/img/team/836/?bg=transparent"
       },
-      "venue": "Estádio Heriberto Hülse, Criciúma",
       "referee": "Wilton Pereira Sampaio",
       "neutralSite": false,
       "result": {
         "home": 0,
         "away": 1,
-        "observedAt": "2026-12-03T13:08:04.071Z",
+        "observedAt": "2026-12-04T19:37:36.155Z",
         "source": "pitchlab-feed"
       }
     },
@@ -570,13 +561,12 @@
         "code": "CEA",
         "logoUrl": "https://sports.bzzoiro.com/img/team/169/?bg=transparent"
       },
-      "venue": "Estádio Rei Pelé, Maceio",
       "referee": "Paulo Cesar Zanovelli da Silva",
       "neutralSite": false,
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-12-03T13:08:04.071Z",
+        "observedAt": "2026-12-04T19:37:36.155Z",
         "source": "pitchlab-feed"
       }
     },
@@ -605,13 +595,12 @@
         "code": "CUI",
         "logoUrl": "https://sports.bzzoiro.com/img/team/863/?bg=transparent"
       },
-      "venue": "Estádio Antônio Accioly, Goiânia",
       "referee": "Braulio Da Silva Machado",
       "neutralSite": false,
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-12-03T13:08:04.071Z",
+        "observedAt": "2026-12-04T19:37:36.155Z",
         "source": "pitchlab-feed"
       }
     },
@@ -640,13 +629,12 @@
         "code": "AVA",
         "logoUrl": "https://sports.bzzoiro.com/img/team/860/?bg=transparent"
       },
-      "venue": "Arena Independência, Belo Horizonte",
       "referee": "Matheus Delgado Candançan",
       "neutralSite": false,
       "result": {
         "home": 0,
         "away": 2,
-        "observedAt": "2026-12-03T13:08:04.071Z",
+        "observedAt": "2026-12-04T19:37:36.155Z",
         "source": "pitchlab-feed"
       }
     },
@@ -675,13 +663,12 @@
         "code": "FOR",
         "logoUrl": "https://sports.bzzoiro.com/img/team/152/?bg=transparent"
       },
-      "venue": "Estádio Heriberto Hülse, Criciúma",
       "referee": "Rafael Rodrigo Klein",
       "neutralSite": false,
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-12-03T13:08:04.071Z",
+        "observedAt": "2026-12-04T19:37:36.155Z",
         "source": "pitchlab-feed"
       }
     },
@@ -710,13 +697,12 @@
         "code": "VIL",
         "logoUrl": "https://sports.bzzoiro.com/img/team/826/?bg=transparent"
       },
-      "venue": "Estádio Antônio Accioly, Goiânia",
       "referee": "Flavio Rodrigues De Souza",
       "neutralSite": false,
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-12-03T13:08:04.071Z",
+        "observedAt": "2026-12-04T19:37:36.155Z",
         "source": "pitchlab-feed"
       }
     },
@@ -745,13 +731,12 @@
         "code": "ATL",
         "logoUrl": "https://sports.bzzoiro.com/img/team/819/?bg=transparent"
       },
-      "venue": "Estádio Onésio Brasileiro Alvarenga, Goiânia",
       "referee": "Anderson Daronco",
       "neutralSite": false,
       "result": {
         "home": 2,
         "away": 0,
-        "observedAt": "2026-12-03T13:08:04.071Z",
+        "observedAt": "2026-12-04T19:37:36.155Z",
         "source": "pitchlab-feed"
       }
     },
@@ -780,13 +765,12 @@
         "code": "CRI",
         "logoUrl": "https://sports.bzzoiro.com/img/team/929/?bg=transparent"
       },
-      "venue": "Estádio Governador Plácido Castelo, Fortaleza",
       "referee": "Raphael Claus",
       "neutralSite": false,
       "result": {
         "home": 2,
         "away": 0,
-        "observedAt": "2026-12-03T13:08:04.071Z",
+        "observedAt": "2026-12-04T19:37:36.155Z",
         "source": "pitchlab-feed"
       }
     }
@@ -1230,11 +1214,11 @@
         "referee": "Wagner do Nascimento Magalhaes",
         "refereeStats": {
           "country": "Brazil",
-          "matches": 63,
-          "avgYellow": 5.17,
+          "matches": 66,
+          "avgYellow": 5.12,
           "avgRed": 0.17,
           "avgFouls": 27.4,
-          "avgGoals": 2.78
+          "avgGoals": 2.74
         },
         "weather": {
           "description": "cloudy",
@@ -3970,11 +3954,11 @@
         "referee": "Davi de Oliveira Lacerda",
         "refereeStats": {
           "country": "Brazil",
-          "matches": 86,
-          "avgYellow": 5.01,
-          "avgRed": 0.24,
+          "matches": 88,
+          "avgYellow": 5.05,
+          "avgRed": 0.25,
           "avgFouls": 24.1,
-          "avgGoals": 2.38
+          "avgGoals": 2.35
         },
         "weather": {
           "description": "clear",
@@ -4430,11 +4414,11 @@
         "referee": "Raphael Claus",
         "refereeStats": {
           "country": "Brazil",
-          "matches": 96,
-          "avgYellow": 3.94,
+          "matches": 97,
+          "avgYellow": 3.92,
           "avgRed": 0.24,
           "avgFouls": 22.5,
-          "avgGoals": 2.26
+          "avgGoals": 2.27
         },
         "weather": {
           "description": "clear",
@@ -4890,11 +4874,11 @@
         "referee": "Wilton Pereira Sampaio",
         "refereeStats": {
           "country": "Brazil",
-          "matches": 95,
-          "avgYellow": 4.97,
+          "matches": 97,
+          "avgYellow": 4.98,
           "avgRed": 0.21,
           "avgFouls": 26.9,
-          "avgGoals": 2.48
+          "avgGoals": 2.47
         },
         "weather": {
           "description": "clear",
@@ -5350,11 +5334,11 @@
         "referee": "Paulo Cesar Zanovelli da Silva",
         "refereeStats": {
           "country": "Brazil",
-          "matches": 69,
-          "avgYellow": 5.1,
-          "avgRed": 0.42,
+          "matches": 71,
+          "avgYellow": 5.13,
+          "avgRed": 0.41,
           "avgFouls": 29,
-          "avgGoals": 2.41
+          "avgGoals": 2.38
         },
         "weather": {
           "description": "clear",
@@ -5809,11 +5793,11 @@
         "referee": "Braulio Da Silva Machado",
         "refereeStats": {
           "country": "Brazil",
-          "matches": 39,
-          "avgYellow": 5.36,
-          "avgRed": 0.21,
+          "matches": 41,
+          "avgYellow": 5.32,
+          "avgRed": 0.22,
           "avgFouls": 24.6,
-          "avgGoals": 2.26
+          "avgGoals": 2.17
         },
         "weather": {
           "description": "cloudy",
@@ -6269,11 +6253,11 @@
         "referee": "Matheus Delgado Candançan",
         "refereeStats": {
           "country": "Brazil",
-          "matches": 63,
-          "avgYellow": 4.03,
-          "avgRed": 0.32,
+          "matches": 65,
+          "avgYellow": 4,
+          "avgRed": 0.31,
           "avgFouls": 25.3,
-          "avgGoals": 2.67
+          "avgGoals": 2.65
         },
         "weather": {
           "description": "clear",
@@ -6766,11 +6750,11 @@
         "referee": "Rafael Rodrigo Klein",
         "refereeStats": {
           "country": "Brazil",
-          "matches": 86,
-          "avgYellow": 4.63,
+          "matches": 88,
+          "avgYellow": 4.65,
           "avgRed": 0.41,
           "avgFouls": 26.3,
-          "avgGoals": 2.23
+          "avgGoals": 2.22
         },
         "weather": {
           "description": "clear",
@@ -7262,11 +7246,11 @@
         "referee": "Flavio Rodrigues De Souza",
         "refereeStats": {
           "country": "Brazil",
-          "matches": 69,
-          "avgYellow": 5.32,
-          "avgRed": 0.28,
+          "matches": 71,
+          "avgYellow": 5.25,
+          "avgRed": 0.27,
           "avgFouls": 25.4,
-          "avgGoals": 2.25
+          "avgGoals": 2.27
         },
         "weather": {
           "description": "clear",
@@ -8253,11 +8237,11 @@
         "referee": "Raphael Claus",
         "refereeStats": {
           "country": "Brazil",
-          "matches": 96,
-          "avgYellow": 3.94,
+          "matches": 97,
+          "avgYellow": 3.92,
           "avgRed": 0.24,
           "avgFouls": 22.5,
-          "avgGoals": 2.26
+          "avgGoals": 2.27
         },
         "weather": {
           "description": "cloudy",
@@ -8314,26 +8298,6 @@
         "W",
         "W",
         "W",
-        "W"
-      ]
-    },
-    {
-      "teamId": "brasileirao-b.vila-nova",
-      "name": "Vila Nova FC",
-      "shortName": "Vila Nova",
-      "code": "VIL",
-      "played": 25,
-      "won": 12,
-      "drawn": 6,
-      "lost": 7,
-      "goalsFor": 33,
-      "goalsAgainst": 23,
-      "points": 42,
-      "form": [
-        "D",
-        "W",
-        "L",
-        "D",
         "W"
       ]
     },
@@ -8398,23 +8362,23 @@
       ]
     },
     {
-      "teamId": "brasileirao-b.botafogo-sp",
-      "name": "Botafogo-SP",
-      "shortName": "Botafogo-SP",
-      "code": "BOT",
-      "played": 23,
-      "won": 10,
-      "drawn": 5,
-      "lost": 8,
+      "teamId": "brasileirao-b.vila-nova",
+      "name": "Vila Nova FC",
+      "shortName": "Vila Nova",
+      "code": "VIL",
+      "played": 24,
+      "won": 11,
+      "drawn": 6,
+      "lost": 7,
       "goalsFor": 31,
-      "goalsAgainst": 27,
-      "points": 35,
+      "goalsAgainst": 22,
+      "points": 39,
       "form": [
-        "W",
-        "W",
         "D",
         "W",
-        "L"
+        "L",
+        "D",
+        "W"
       ]
     },
     {
@@ -8478,6 +8442,26 @@
       ]
     },
     {
+      "teamId": "brasileirao-b.botafogo-sp",
+      "name": "Botafogo-SP",
+      "shortName": "Botafogo-SP",
+      "code": "BOT",
+      "played": 22,
+      "won": 9,
+      "drawn": 5,
+      "lost": 8,
+      "goalsFor": 28,
+      "goalsAgainst": 26,
+      "points": 32,
+      "form": [
+        "W",
+        "W",
+        "D",
+        "W",
+        "L"
+      ]
+    },
+    {
       "teamId": "brasileirao-b.operario-pr",
       "name": "Operário-PR",
       "shortName": "Operário-PR",
@@ -8502,12 +8486,12 @@
       "name": "Avaí",
       "shortName": "Avaí",
       "code": "AVA",
-      "played": 23,
+      "played": 22,
       "won": 9,
       "drawn": 3,
-      "lost": 11,
-      "goalsFor": 22,
-      "goalsAgainst": 26,
+      "lost": 10,
+      "goalsFor": 21,
+      "goalsAgainst": 23,
       "points": 30,
       "form": [
         "D",
@@ -8522,12 +8506,12 @@
       "name": "São Bernardo",
       "shortName": "São Bernardo",
       "code": "SAO",
-      "played": 23,
+      "played": 22,
       "won": 7,
       "drawn": 7,
-      "lost": 9,
-      "goalsFor": 34,
-      "goalsAgainst": 32,
+      "lost": 8,
+      "goalsFor": 33,
+      "goalsAgainst": 30,
       "points": 28,
       "form": [
         "L",

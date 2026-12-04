@@ -5,7 +5,7 @@
   "season": "coppa-italia-2026-27",
   "seasonLabel": "2026/27",
   "periodLabel": "Round of 64",
-  "updatedAt": "2026-12-03T13:08:04.071Z",
+  "updatedAt": "2026-12-04T19:37:36.155Z",
   "source": "pitchlab-football-v2",
   "provenance": "derived",
   "isDemo": false,
@@ -345,11 +345,11 @@
       "name": "Sassuolo",
       "shortName": "Sassuolo",
       "code": "SAS",
-      "forPerGame": 2,
-      "againstPerGame": 0.5,
-      "gamesPlayed": 2,
-      "adjustedFor": 1.5875,
-      "adjustedAgainst": 1.2125
+      "forPerGame": 1.6666666666666667,
+      "againstPerGame": 1,
+      "gamesPlayed": 3,
+      "adjustedFor": 1.5222222222222221,
+      "adjustedAgainst": 1.2999999999999998
     },
     "coppa-italia.cesena": {
       "teamId": "coppa-italia.cesena",
@@ -433,11 +433,11 @@
       "name": "Juventus",
       "shortName": "Juventus",
       "code": "JUV",
-      "forPerGame": 1.45,
-      "againstPerGame": 1.45,
-      "gamesPlayed": 0,
-      "adjustedFor": 1.45,
-      "adjustedAgainst": 1.45
+      "forPerGame": 2,
+      "againstPerGame": 1,
+      "gamesPlayed": 1,
+      "adjustedFor": 1.5285714285714285,
+      "adjustedAgainst": 1.3857142857142857
     },
     "coppa-italia.bologna": {
       "teamId": "coppa-italia.bologna",
@@ -464,41 +464,6 @@
   },
   "games": [
     {
-      "id": "coppa-italia-2026-08-16-hellas-verona-virtus-entella-ikn855",
-      "league": "coppa-italia",
-      "season": "coppa-italia-2026-27",
-      "week": 32,
-      "round": "Round of 64",
-      "phase": "Round of 64",
-      "startTime": "2026-08-16T18:45:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "coppa-italia.hellas-verona",
-        "league": "coppa-italia",
-        "name": "Hellas Verona",
-        "shortName": "Hellas Verona",
-        "code": "HEL",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/76/?bg=transparent"
-      },
-      "away": {
-        "id": "coppa-italia.virtus-entella",
-        "league": "coppa-italia",
-        "name": "Virtus Entella",
-        "shortName": "Virtus Entella",
-        "code": "VIR",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/1598/?bg=transparent"
-      },
-      "venue": "Stadio Marcantonio Bentegodi, Verona",
-      "referee": "Edoardo Manedo Mazzoni",
-      "neutralSite": false,
-      "result": {
-        "home": 2,
-        "away": 2,
-        "observedAt": "2026-12-03T13:08:04.071Z",
-        "source": "pitchlab-feed"
-      }
-    },
-    {
       "id": "coppa-italia-2026-08-16-lazio-mantova-x2cntf",
       "league": "coppa-italia",
       "season": "coppa-italia-2026-27",
@@ -523,13 +488,12 @@
         "code": "MAN",
         "logoUrl": "https://sports.bzzoiro.com/img/team/1607/?bg=transparent"
       },
-      "venue": "Stadio Olimpico, Rome",
       "referee": "Giuseppe Mucera",
       "neutralSite": false,
       "result": {
         "home": 0,
         "away": 2,
-        "observedAt": "2026-12-03T13:08:04.071Z",
+        "observedAt": "2026-12-04T19:37:36.155Z",
         "source": "pitchlab-feed"
       }
     },
@@ -558,13 +522,12 @@
         "code": "EMP",
         "logoUrl": "https://sports.bzzoiro.com/img/team/1276/?bg=transparent"
       },
-      "venue": "Arena Garibaldi-Romeo Anconetani, Pisa",
       "referee": "Andrea Zanotti",
       "neutralSite": false,
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-12-03T13:08:04.071Z",
+        "observedAt": "2026-12-04T19:37:36.155Z",
         "source": "pitchlab-feed"
       }
     },
@@ -593,13 +556,12 @@
         "code": "CES",
         "logoUrl": "https://sports.bzzoiro.com/img/team/1275/?bg=transparent"
       },
-      "venue": "Mapei Stadium, Reggio Emilia",
       "referee": "Niccolo Turrini",
       "neutralSite": false,
       "result": {
         "home": 3,
         "away": 0,
-        "observedAt": "2026-12-03T13:08:04.071Z",
+        "observedAt": "2026-12-04T19:37:36.155Z",
         "source": "pitchlab-feed"
       }
     },
@@ -628,13 +590,12 @@
         "code": "SAM",
         "logoUrl": "https://sports.bzzoiro.com/img/team/1271/?bg=transparent"
       },
-      "venue": "Stadio Druso, Bozen",
       "referee": "Daniele Perenzoni",
       "neutralSite": false,
       "result": {
         "home": 2,
         "away": 0,
-        "observedAt": "2026-12-03T13:08:04.071Z",
+        "observedAt": "2026-12-04T19:37:36.155Z",
         "source": "pitchlab-feed"
       }
     },
@@ -663,13 +624,12 @@
         "code": "LEC",
         "logoUrl": "https://sports.bzzoiro.com/img/team/60/?bg=transparent"
       },
-      "venue": "Renzo Barbera, Palermo",
       "referee": "Alberto Ruben Arena",
       "neutralSite": false,
       "result": {
         "home": 2,
         "away": 0,
-        "observedAt": "2026-12-03T13:08:04.071Z",
+        "observedAt": "2026-12-04T19:37:36.155Z",
         "source": "pitchlab-feed"
       }
     },
@@ -698,13 +658,12 @@
         "code": "CRE",
         "logoUrl": "https://sports.bzzoiro.com/img/team/64/?bg=transparent"
       },
-      "venue": "Ennio Tardini, Parma",
       "referee": "Kevin Bonacina",
       "neutralSite": false,
       "result": {
         "home": 0,
         "away": 2,
-        "observedAt": "2026-12-03T13:08:04.071Z",
+        "observedAt": "2026-12-04T19:37:36.155Z",
         "source": "pitchlab-feed"
       }
     },
@@ -733,13 +692,12 @@
         "code": "MON",
         "logoUrl": "https://sports.bzzoiro.com/img/team/1286/?bg=transparent"
       },
-      "venue": "Stadio Olimpico Grande Torino, Turin",
       "referee": "Daniele Perenzoni",
       "neutralSite": false,
       "result": {
         "home": 0,
         "away": 1,
-        "observedAt": "2026-12-03T13:08:04.071Z",
+        "observedAt": "2026-12-04T19:37:36.155Z",
         "source": "pitchlab-feed"
       }
     },
@@ -768,13 +726,12 @@
         "code": "FRO",
         "logoUrl": "https://sports.bzzoiro.com/img/team/1277/?bg=transparent"
       },
-      "venue": "Mapei Stadium, Reggio Emilia",
       "referee": "Andrea Calzavara",
       "neutralSite": false,
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-12-03T13:08:04.071Z",
+        "observedAt": "2026-12-04T19:37:36.155Z",
         "source": "pitchlab-feed"
       }
     },
@@ -803,13 +760,12 @@
         "code": "VEN",
         "logoUrl": "https://sports.bzzoiro.com/img/team/1285/?bg=transparent"
       },
-      "venue": "Bluenergy Stadium, Udine",
       "referee": "Matteo Marchetti",
       "neutralSite": false,
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-03T13:08:04.071Z",
+        "observedAt": "2026-12-04T19:37:36.155Z",
         "source": "pitchlab-feed"
       }
     },
@@ -838,13 +794,12 @@
         "code": "MAN",
         "logoUrl": "https://sports.bzzoiro.com/img/team/1607/?bg=transparent"
       },
-      "venue": "Renzo Barbera, Palermo",
       "referee": "Davide Di Marco",
       "neutralSite": false,
       "result": {
         "home": 5,
         "away": 2,
-        "observedAt": "2026-12-03T13:08:04.071Z",
+        "observedAt": "2026-12-04T19:37:36.155Z",
         "source": "pitchlab-feed"
       }
     },
@@ -873,13 +828,12 @@
         "code": "HEL",
         "logoUrl": "https://sports.bzzoiro.com/img/team/76/?bg=transparent"
       },
-      "venue": "Unipol Domus, Cagliari",
       "referee": "Andrea Zanotti",
       "neutralSite": false,
       "result": {
         "home": 1,
         "away": 2,
-        "observedAt": "2026-12-03T13:08:04.071Z",
+        "observedAt": "2026-12-04T19:37:36.155Z",
         "source": "pitchlab-feed"
       }
     },
@@ -908,13 +862,12 @@
         "code": "SUD",
         "logoUrl": "https://sports.bzzoiro.com/img/team/1608/?bg=transparent"
       },
-      "venue": "Luigi Ferraris, Genoa",
       "referee": "Gianluca Manganiello",
       "neutralSite": false,
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-12-03T13:08:04.071Z",
+        "observedAt": "2026-12-04T19:37:36.155Z",
         "source": "pitchlab-feed"
       }
     },
@@ -943,13 +896,12 @@
         "code": "PIS",
         "logoUrl": "https://sports.bzzoiro.com/img/team/72/?bg=transparent"
       },
-      "venue": "Stadio Artemio Franchi, Florence",
       "referee": "Livio Marinelli",
       "neutralSite": false,
       "result": {
         "home": 3,
         "away": 0,
-        "observedAt": "2026-12-03T13:08:04.071Z",
+        "observedAt": "2026-12-04T19:37:36.155Z",
         "source": "pitchlab-feed"
       }
     },
@@ -978,13 +930,12 @@
         "code": "GEN",
         "logoUrl": "https://sports.bzzoiro.com/img/team/59/?bg=transparent"
       },
-      "venue": "San Siro/Giuseppe Meazza, Milano",
       "referee": "Valerio Crezzini",
       "neutralSite": false,
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-12-03T13:08:04.071Z",
+        "observedAt": "2026-12-04T19:37:36.155Z",
         "source": "pitchlab-feed"
       }
     },
@@ -1013,13 +964,12 @@
         "code": "CRE",
         "logoUrl": "https://sports.bzzoiro.com/img/team/64/?bg=transparent"
       },
-      "venue": "Stadio Giuseppe Sinigaglia, Como",
       "referee": "Claudio Giuseppe Allegretta",
       "neutralSite": false,
       "result": {
         "home": 0,
         "away": 2,
-        "observedAt": "2026-12-03T13:08:04.071Z",
+        "observedAt": "2026-12-04T19:37:36.155Z",
         "source": "pitchlab-feed"
       }
     },
@@ -1031,7 +981,7 @@
       "round": "Round of 16",
       "phase": "Round of 16",
       "startTime": "2026-12-03T20:00:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "coppa-italia.juventus",
         "league": "coppa-italia",
@@ -1048,9 +998,14 @@
         "code": "SAS",
         "logoUrl": "https://sports.bzzoiro.com/img/team/61/?bg=transparent"
       },
-      "venue": "Allianz Stadium, Turin",
       "referee": "Davide Di Marco",
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 2,
+        "away": 1,
+        "observedAt": "2026-12-04T19:37:36.155Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "coppa-italia-2026-12-15-bologna-palermo-rgfb24",
@@ -1077,7 +1032,6 @@
         "code": "PAL",
         "logoUrl": "https://sports.bzzoiro.com/img/team/1393/?bg=transparent"
       },
-      "venue": "Renato Dall'Ara, Bologna",
       "neutralSite": false
     },
     {
@@ -1105,316 +1059,10 @@
         "code": "FIO",
         "logoUrl": "https://sports.bzzoiro.com/img/team/68/?bg=transparent"
       },
-      "venue": "Stadio Diego Armando Maradona, Naples",
       "neutralSite": false
     }
   ],
   "analyses": {
-    "coppa-italia-2026-08-16-hellas-verona-virtus-entella-ikn855": {
-      "game": "coppa-italia-2026-08-16-hellas-verona-virtus-entella-ikn855",
-      "model": {
-        "id": "pitchlab-statistical-coppa-italia",
-        "version": "1.0.0",
-        "status": "reference",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 1.7245785000412612,
-        "away": 1.4961051298473893,
-        "total": 3.2206836298886508
-      },
-      "x12": [
-        0.4243981499662469,
-        0.24834571553100007,
-        0.32725612894901446
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Hellas Verona gana",
-          "p": 0.4243981499662469,
-          "fairOdds": 2.356277943434795
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.24834571553100007,
-          "fairOdds": 4.026644864244392
-        },
-        {
-          "market": "h2h",
-          "selection": "Virtus Entella gana",
-          "p": 0.32725612894901446,
-          "fairOdds": 3.055710532332909
-        },
-        {
-          "market": "double_chance",
-          "selection": "Hellas Verona o empate",
-          "p": 0.672743865497247,
-          "fairOdds": 1.4864498233081134
-        },
-        {
-          "market": "double_chance",
-          "selection": "Virtus Entella o empate",
-          "p": 0.5756018444800145,
-          "fairOdds": 1.7373120145286836
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.7516542789152614,
-          "fairOdds": 1.330398865610311
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.8314775860155537,
-          "fairOdds": 1.2026782403023115
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.6243962264517686,
-          "fairOdds": 1.6015471548933917
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.3756037735482314,
-          "fairOdds": 2.6623800675729625
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.40208171151771266,
-          "fairOdds": 2.4870566637446965
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.5979182884822873,
-          "fairOdds": 1.672469331116009
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.6376786677940542,
-          "fairOdds": 1.5681879455985843
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.36232133220594576,
-          "fairOdds": 2.7599810199185115
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Hellas Verona gana",
-              "p": 0.4243981499662469,
-              "fairOdds": 2.356277943434795
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.24834571553100007,
-              "fairOdds": 4.026644864244392
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Virtus Entella gana",
-              "p": 0.32725612894901446,
-              "fairOdds": 3.055710532332909
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Hellas Verona o empate",
-              "p": 0.672743865497247,
-              "fairOdds": 1.4864498233081134
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Virtus Entella o empate",
-              "p": 0.5756018444800145,
-              "fairOdds": 1.7373120145286836
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.7516542789152614,
-              "fairOdds": 1.330398865610311
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.8314775860155537,
-              "fairOdds": 1.2026782403023115
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.6243962264517686,
-              "fairOdds": 1.6015471548933917
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.3756037735482314,
-              "fairOdds": 2.6623800675729625
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.40208171151771266,
-              "fairOdds": 2.4870566637446965
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.5979182884822873,
-              "fairOdds": 1.672469331116009
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.6376786677940542,
-              "fairOdds": 1.5681879455985843
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.36232133220594576,
-              "fairOdds": 2.7599810199185115
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 1,
-        "away": 1,
-        "p": 0.11126119153991867
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "2.00 goles/partido",
-          "detail": "2 partidos · ajustado a 1.59"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "2.00 recibidos/partido",
-          "detail": "ajustado a 1.53"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "2.00 goles/partido",
-          "detail": "ajustado a 1.53"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "1.50 recibidos/partido",
-          "detail": "ajustado a 1.46"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "Incluida",
-          "detail": "Ajuste del modelo PitchLab"
-        },
-        {
-          "key": "sample_size",
-          "label": "Muestra",
-          "value": "2 y 1 partidos",
-          "detail": "Temporada actual"
-        }
-      ],
-      "steps": [
-        "Sincronizando Coppa Italia · corte 16 ago 2026, 11:45",
-        "Fuerza de ataque y defensa · HEL 2.00 / 1.50 · VIR 2.00 / 2.00",
-        "Ajuste por localía y tamaño de muestra (2 partidos)",
-        "Proyección de goles 1.72 – 1.50",
-        "Evaluando 196 marcadores posibles",
-        "13 mercados listos · marcador más probable 1–1"
-      ],
-      "inputsAsOf": "2026-08-16T17:45:00.000Z",
-      "publishedAt": "2026-08-16T17:45:00.000Z",
-      "source": "pitchlab-football-v2",
-      "matchContext": {
-        "referee": "Edoardo Manedo Mazzoni",
-        "refereeStats": {
-          "country": "Italy",
-          "matches": 38,
-          "avgYellow": 0.66,
-          "avgRed": 0,
-          "avgFouls": 27.1,
-          "avgGoals": 2.5
-        },
-        "weather": {
-          "description": "rain",
-          "temperatureC": 32,
-          "windSpeedKmh": 4
-        },
-        "travelDistanceKm": 180,
-        "halfTimeScore": {
-          "home": 2,
-          "away": 1
-        },
-        "penaltyShootout": {
-          "home": 3,
-          "away": 2
-        },
-        "stageName": "Round of 64",
-        "venueCity": "Verona",
-        "venueCountry": "Italy",
-        "venueCapacity": 39045
-      }
-    },
     "coppa-italia-2026-08-16-lazio-mantova-x2cntf": {
       "game": "coppa-italia-2026-08-16-lazio-mantova-x2cntf",
       "model": {
@@ -4392,11 +4040,11 @@
         "referee": "Davide Di Marco",
         "refereeStats": {
           "country": "Italy",
-          "matches": 36,
-          "avgYellow": 1.69,
-          "avgRed": 0.06,
-          "avgFouls": 26.5,
-          "avgGoals": 2.72
+          "matches": 37,
+          "avgYellow": 1.73,
+          "avgRed": 0.05,
+          "avgFouls": 26.3,
+          "avgGoals": 2.73
         },
         "weather": {
           "description": "cloudy",
@@ -6197,13 +5845,22 @@
         "referee": "Davide Di Marco",
         "refereeStats": {
           "country": "Italy",
-          "matches": 36,
-          "avgYellow": 1.69,
-          "avgRed": 0.06,
-          "avgFouls": 26.5,
-          "avgGoals": 2.72
+          "matches": 37,
+          "avgYellow": 1.73,
+          "avgRed": 0.05,
+          "avgFouls": 26.3,
+          "avgGoals": 2.73
+        },
+        "weather": {
+          "description": "cloudy",
+          "temperatureC": 2,
+          "windSpeedKmh": 10
         },
         "travelDistanceKm": 241,
+        "halfTimeScore": {
+          "home": 2,
+          "away": 1
+        },
         "stageName": "Round of 16",
         "venueCity": "Turin",
         "venueCountry": "Italy",
@@ -6902,16 +6559,17 @@
       "name": "Sassuolo",
       "shortName": "Sassuolo",
       "code": "SAS",
-      "played": 2,
+      "played": 3,
       "won": 1,
       "drawn": 1,
-      "lost": 0,
-      "goalsFor": 4,
-      "goalsAgainst": 1,
+      "lost": 1,
+      "goalsFor": 5,
+      "goalsAgainst": 3,
       "points": 4,
       "form": [
         "W",
-        "D"
+        "D",
+        "L"
       ]
     },
     {
@@ -6946,6 +6604,22 @@
       "form": [
         "W",
         "L"
+      ]
+    },
+    {
+      "teamId": "coppa-italia.juventus",
+      "name": "Juventus",
+      "shortName": "Juventus",
+      "code": "JUV",
+      "played": 1,
+      "won": 1,
+      "drawn": 0,
+      "lost": 0,
+      "goalsFor": 2,
+      "goalsAgainst": 1,
+      "points": 3,
+      "form": [
+        "W"
       ]
     },
     {

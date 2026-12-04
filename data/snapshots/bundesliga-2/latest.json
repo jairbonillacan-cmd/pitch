@@ -5,7 +5,7 @@
   "season": "bundesliga-2-2026-27",
   "seasonLabel": "2026/27",
   "periodLabel": "Regular season · Matchday 12",
-  "updatedAt": "2026-12-03T13:08:04.071Z",
+  "updatedAt": "2026-12-04T19:37:36.155Z",
   "source": "pitchlab-football-v2",
   "provenance": "derived",
   "isDemo": false,
@@ -18,8 +18,8 @@
       "forPerGame": 1,
       "againstPerGame": 1.1538461538461537,
       "gamesPlayed": 13,
-      "adjustedFor": 0.953245202584907,
-      "adjustedAgainst": 1.0599486895661456
+      "adjustedFor": 0.9485065880430464,
+      "adjustedAgainst": 1.055396365953332
     },
     "bundesliga-2.hertha-bsc": {
       "teamId": "bundesliga-2.hertha-bsc",
@@ -29,8 +29,8 @@
       "forPerGame": 2.5384615384615383,
       "againstPerGame": 0.6923076923076923,
       "gamesPlayed": 13,
-      "adjustedFor": 1.6975888286777259,
-      "adjustedAgainst": 0.797227958398859
+      "adjustedFor": 1.6940648836209335,
+      "adjustedAgainst": 0.7923121731408496
     },
     "bundesliga-2.karlsruher": {
       "teamId": "bundesliga-2.karlsruher",
@@ -40,19 +40,19 @@
       "forPerGame": 1.1538461538461537,
       "againstPerGame": 2.1538461538461537,
       "gamesPlayed": 13,
-      "adjustedFor": 1.0287292671661694,
-      "adjustedAgainst": 1.4968959028629103
+      "adjustedFor": 1.0211496742162294,
+      "adjustedAgainst": 1.4884870084566013
     },
     "bundesliga-2.arminia-bielefeld": {
       "teamId": "bundesliga-2.arminia-bielefeld",
       "name": "Arminia Bielefeld",
       "shortName": "Arminia Bielefeld",
       "code": "ARM",
-      "forPerGame": 1.4615384615384615,
-      "againstPerGame": 1.3846153846153846,
-      "gamesPlayed": 13,
-      "adjustedFor": 1.1720943788057965,
-      "adjustedAgainst": 1.1153649956719274
+      "forPerGame": 1.3571428571428572,
+      "againstPerGame": 1.2857142857142858,
+      "gamesPlayed": 14,
+      "adjustedFor": 1.0906287099595058,
+      "adjustedAgainst": 1.060217135227688
     },
     "bundesliga-2.darmstadt": {
       "teamId": "bundesliga-2.darmstadt",
@@ -62,8 +62,8 @@
       "forPerGame": 0.9230769230769231,
       "againstPerGame": 1.8461538461538463,
       "gamesPlayed": 13,
-      "adjustedFor": 0.9065085739494073,
-      "adjustedAgainst": 1.3541860464659072
+      "adjustedFor": 0.9019090171849892,
+      "adjustedAgainst": 1.3493733868083566
     },
     "bundesliga-2.holstein-kiel": {
       "teamId": "bundesliga-2.holstein-kiel",
@@ -73,8 +73,8 @@
       "forPerGame": 1.0769230769230769,
       "againstPerGame": 1.3076923076923077,
       "gamesPlayed": 13,
-      "adjustedFor": 1.0042062645796974,
-      "adjustedAgainst": 1.0663354011243464
+      "adjustedFor": 1.0006173159149974,
+      "adjustedAgainst": 1.0611743713818658
     },
     "bundesliga-2.magdeburg": {
       "teamId": "bundesliga-2.magdeburg",
@@ -84,8 +84,8 @@
       "forPerGame": 2.230769230769231,
       "againstPerGame": 1.2307692307692308,
       "gamesPlayed": 13,
-      "adjustedFor": 1.5425717977901934,
-      "adjustedAgainst": 1.091933902169167
+      "adjustedFor": 1.5380886384473367,
+      "adjustedAgainst": 1.0891558666647059
     },
     "bundesliga-2.eintracht-braunschweig": {
       "teamId": "bundesliga-2.eintracht-braunschweig",
@@ -95,8 +95,8 @@
       "forPerGame": 1.4615384615384615,
       "againstPerGame": 1.5384615384615385,
       "gamesPlayed": 13,
-      "adjustedFor": 1.1808684059797712,
-      "adjustedAgainst": 1.187519509734416
+      "adjustedFor": 1.177507897658289,
+      "adjustedAgainst": 1.1834948808620247
     },
     "bundesliga-2.heidenheim": {
       "teamId": "bundesliga-2.heidenheim",
@@ -106,19 +106,19 @@
       "forPerGame": 1.7692307692307692,
       "againstPerGame": 1.8461538461538463,
       "gamesPlayed": 13,
-      "adjustedFor": 1.3054998325116294,
-      "adjustedAgainst": 1.3636548946206284
+      "adjustedFor": 1.3018242309441808,
+      "adjustedAgainst": 1.3598110887509967
     },
     "bundesliga-2.osnabruck": {
       "teamId": "bundesliga-2.osnabruck",
       "name": "VfL Osnabrück",
       "shortName": "Osnabrück",
       "code": "OSN",
-      "forPerGame": 1.0769230769230769,
-      "againstPerGame": 1.4615384615384615,
-      "gamesPlayed": 13,
-      "adjustedFor": 0.9864469874368971,
-      "adjustedAgainst": 1.1527939693405873
+      "forPerGame": 1.0714285714285714,
+      "againstPerGame": 1.5,
+      "gamesPlayed": 14,
+      "adjustedFor": 0.9762534095361091,
+      "adjustedAgainst": 1.1606303390198276
     },
     "bundesliga-2.wolfsburg": {
       "teamId": "bundesliga-2.wolfsburg",
@@ -128,8 +128,8 @@
       "forPerGame": 2.3076923076923075,
       "againstPerGame": 1.3076923076923077,
       "gamesPlayed": 13,
-      "adjustedFor": 1.6012371630201792,
-      "adjustedAgainst": 1.1014902126640411
+      "adjustedFor": 1.5894788086691298,
+      "adjustedAgainst": 1.0910859658680903
     },
     "bundesliga-2.kaiserslautern": {
       "teamId": "bundesliga-2.kaiserslautern",
@@ -139,8 +139,8 @@
       "forPerGame": 0.9230769230769231,
       "againstPerGame": 0.9230769230769231,
       "gamesPlayed": 13,
-      "adjustedFor": 0.9241392286780862,
-      "adjustedAgainst": 0.8965360261095374
+      "adjustedFor": 0.918263045497457,
+      "adjustedAgainst": 0.8889743415118871
     },
     "bundesliga-2.st-pauli": {
       "teamId": "bundesliga-2.st-pauli",
@@ -150,8 +150,8 @@
       "forPerGame": 1.2307692307692308,
       "againstPerGame": 1.3846153846153846,
       "gamesPlayed": 13,
-      "adjustedFor": 1.068629511614072,
-      "adjustedAgainst": 1.1413827090212625
+      "adjustedFor": 1.0643641467952254,
+      "adjustedAgainst": 1.1378719466798248
     },
     "bundesliga-2.greuther-furth": {
       "teamId": "bundesliga-2.greuther-furth",
@@ -161,19 +161,19 @@
       "forPerGame": 1.0769230769230769,
       "againstPerGame": 1.6153846153846154,
       "gamesPlayed": 13,
-      "adjustedFor": 0.9942828458094163,
-      "adjustedAgainst": 1.2119240870237342
+      "adjustedFor": 0.9898538055103976,
+      "adjustedAgainst": 1.2072633440583669
     },
     "bundesliga-2.energie-cottbus": {
       "teamId": "bundesliga-2.energie-cottbus",
       "name": "Energie Cottbus",
       "shortName": "Energie Cottbus",
       "code": "ENE",
-      "forPerGame": 1.4615384615384615,
-      "againstPerGame": 2,
-      "gamesPlayed": 13,
-      "adjustedFor": 1.176440375672481,
-      "adjustedAgainst": 1.375815435141516
+      "forPerGame": 1.5,
+      "againstPerGame": 1.9285714285714286,
+      "gamesPlayed": 14,
+      "adjustedFor": 1.1803976703028256,
+      "adjustedAgainst": 1.3626859158266809
     },
     "bundesliga-2.hannover": {
       "teamId": "bundesliga-2.hannover",
@@ -183,8 +183,8 @@
       "forPerGame": 1.1538461538461537,
       "againstPerGame": 1.4615384615384615,
       "gamesPlayed": 13,
-      "adjustedFor": 1.0159377769566578,
-      "adjustedAgainst": 1.1472361509408167
+      "adjustedFor": 1.0100325727307105,
+      "adjustedAgainst": 1.1387822088189596
     },
     "bundesliga-2.nurnberg": {
       "teamId": "bundesliga-2.nurnberg",
@@ -194,92 +194,22 @@
       "forPerGame": 2.1538461538461537,
       "againstPerGame": 1.3846153846153846,
       "gamesPlayed": 13,
-      "adjustedFor": 1.458777628703838,
-      "adjustedAgainst": 1.189294435184445
+      "adjustedFor": 1.456289679199948,
+      "adjustedAgainst": 1.1834869045955794
     },
     "bundesliga-2.sg-dynamo-dresden": {
       "teamId": "bundesliga-2.sg-dynamo-dresden",
       "name": "SG Dynamo Dresden",
       "shortName": "SG Dynamo Dresden",
       "code": "SGD",
-      "forPerGame": 1.4615384615384615,
-      "againstPerGame": 1.7692307692307692,
-      "gamesPlayed": 13,
-      "adjustedFor": 1.231041543697547,
-      "adjustedAgainst": 1.3204538843972058
+      "forPerGame": 1.3571428571428572,
+      "againstPerGame": 1.6428571428571428,
+      "gamesPlayed": 14,
+      "adjustedFor": 1.1736700150492936,
+      "adjustedAgainst": 1.238297855496191
     }
   },
   "games": [
-    {
-      "id": "bundesliga-2-2026-11-21-wolfsburg-holstein-kiel-ijzdjy",
-      "league": "bundesliga-2",
-      "season": "bundesliga-2-2026-27",
-      "week": 12,
-      "round": "Regular season · Matchday 12",
-      "phase": "Regular season",
-      "startTime": "2026-11-21T12:00:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "bundesliga-2.wolfsburg",
-        "league": "bundesliga-2",
-        "name": "VfL Wolfsburg",
-        "shortName": "Wolfsburg",
-        "code": "WOL",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/82/?bg=transparent"
-      },
-      "away": {
-        "id": "bundesliga-2.holstein-kiel",
-        "league": "bundesliga-2",
-        "name": "Holstein Kiel",
-        "shortName": "Holstein Kiel",
-        "code": "HOL",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/1296/?bg=transparent"
-      },
-      "venue": "Volkswagen Arena, Wolfsburg",
-      "referee": "Felix Prigan",
-      "neutralSite": false,
-      "result": {
-        "home": 3,
-        "away": 0,
-        "observedAt": "2026-12-03T13:08:04.071Z",
-        "source": "pitchlab-feed"
-      }
-    },
-    {
-      "id": "bundesliga-2-2026-11-21-hannover-greuther-furth-yu7vad",
-      "league": "bundesliga-2",
-      "season": "bundesliga-2-2026-27",
-      "week": 12,
-      "round": "Regular season · Matchday 12",
-      "phase": "Regular season",
-      "startTime": "2026-11-21T12:00:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "bundesliga-2.hannover",
-        "league": "bundesliga-2",
-        "name": "Hannover 96",
-        "shortName": "Hannover 96",
-        "code": "HAN",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/1289/?bg=transparent"
-      },
-      "away": {
-        "id": "bundesliga-2.greuther-furth",
-        "league": "bundesliga-2",
-        "name": "SpVgg Greuther Fürth",
-        "shortName": "SpVgg Greuther Fürth",
-        "code": "GRE",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/1292/?bg=transparent"
-      },
-      "venue": "Heinz-von-Heiden-Arena, Hannover",
-      "referee": "Marc Philip Eckermann",
-      "neutralSite": false,
-      "result": {
-        "home": 2,
-        "away": 1,
-        "observedAt": "2026-12-03T13:08:04.071Z",
-        "source": "pitchlab-feed"
-      }
-    },
     {
       "id": "bundesliga-2-2026-11-21-nurnberg-eintracht-brau-7m8g5d",
       "league": "bundesliga-2",
@@ -305,13 +235,12 @@
         "code": "EIN",
         "logoUrl": "https://sports.bzzoiro.com/img/team/1830/?bg=transparent"
       },
-      "venue": "Max-Morlock-Stadion, Nuremberg",
       "referee": "Justin Joel Hasmann",
       "neutralSite": false,
       "result": {
         "home": 1,
         "away": 2,
-        "observedAt": "2026-12-03T13:08:04.071Z",
+        "observedAt": "2026-12-04T19:37:36.155Z",
         "source": "pitchlab-feed"
       }
     },
@@ -340,13 +269,12 @@
         "code": "BOC",
         "logoUrl": "https://sports.bzzoiro.com/img/team/1834/?bg=transparent"
       },
-      "venue": "Millerntor-Stadion, Hamburg",
       "referee": "Daniel Schlager",
       "neutralSite": false,
       "result": {
         "home": 2,
         "away": 0,
-        "observedAt": "2026-12-03T13:08:04.071Z",
+        "observedAt": "2026-12-04T19:37:36.155Z",
         "source": "pitchlab-feed"
       }
     },
@@ -375,13 +303,12 @@
         "code": "OSN",
         "logoUrl": "https://sports.bzzoiro.com/img/team/3853/?bg=transparent"
       },
-      "venue": "Wildparkstadion, Karlsruhe",
       "referee": "Cristian Ballweg",
       "neutralSite": false,
       "result": {
         "home": 0,
         "away": 0,
-        "observedAt": "2026-12-03T13:08:04.071Z",
+        "observedAt": "2026-12-04T19:37:36.155Z",
         "source": "pitchlab-feed"
       }
     },
@@ -410,13 +337,12 @@
         "code": "HER",
         "logoUrl": "https://sports.bzzoiro.com/img/team/1832/?bg=transparent"
       },
-      "venue": "Stadion der Freundschaft, Cottbus",
       "referee": "Florian Exner",
       "neutralSite": false,
       "result": {
         "home": 0,
         "away": 4,
-        "observedAt": "2026-12-03T13:08:04.071Z",
+        "observedAt": "2026-12-04T19:37:36.155Z",
         "source": "pitchlab-feed"
       }
     },
@@ -445,13 +371,12 @@
         "code": "SGD",
         "logoUrl": "https://sports.bzzoiro.com/img/team/1865/?bg=transparent"
       },
-      "venue": "Fritz-Walter-Stadion, Kaiserslautern",
       "referee": "Lars Erbst",
       "neutralSite": false,
       "result": {
         "home": 2,
         "away": 2,
-        "observedAt": "2026-12-03T13:08:04.071Z",
+        "observedAt": "2026-12-04T19:37:36.155Z",
         "source": "pitchlab-feed"
       }
     },
@@ -480,13 +405,12 @@
         "code": "DAR",
         "logoUrl": "https://sports.bzzoiro.com/img/team/1295/?bg=transparent"
       },
-      "venue": "Vonovia Ruhrstadion, Bochum",
       "referee": "Tom Bauer",
       "neutralSite": false,
       "result": {
         "home": 2,
         "away": 0,
-        "observedAt": "2026-12-03T13:08:04.071Z",
+        "observedAt": "2026-12-04T19:37:36.155Z",
         "source": "pitchlab-feed"
       }
     },
@@ -515,13 +439,12 @@
         "code": "NUR",
         "logoUrl": "https://sports.bzzoiro.com/img/team/1287/?bg=transparent"
       },
-      "venue": "Voith-Arena, Heidenheim",
       "referee": "Felix Weller",
       "neutralSite": false,
       "result": {
         "home": 3,
         "away": 1,
-        "observedAt": "2026-12-03T13:08:04.071Z",
+        "observedAt": "2026-12-04T19:37:36.155Z",
         "source": "pitchlab-feed"
       }
     },
@@ -550,13 +473,12 @@
         "code": "STP",
         "logoUrl": "https://sports.bzzoiro.com/img/team/91/?bg=transparent"
       },
-      "venue": "Rudolf-Harbig-Stadion, Dresden",
       "referee": "Robert Schröder",
       "neutralSite": false,
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-03T13:08:04.071Z",
+        "observedAt": "2026-12-04T19:37:36.155Z",
         "source": "pitchlab-feed"
       }
     },
@@ -585,13 +507,12 @@
         "code": "KAI",
         "logoUrl": "https://sports.bzzoiro.com/img/team/1288/?bg=transparent"
       },
-      "venue": "Holstein-Stadion, Kiel",
       "referee": "Timo Gansloweit",
       "neutralSite": false,
       "result": {
         "home": 3,
         "away": 0,
-        "observedAt": "2026-12-03T13:08:04.071Z",
+        "observedAt": "2026-12-04T19:37:36.155Z",
         "source": "pitchlab-feed"
       }
     },
@@ -620,13 +541,12 @@
         "code": "KAR",
         "logoUrl": "https://sports.bzzoiro.com/img/team/1835/?bg=transparent"
       },
-      "venue": "Olympiastadion, Berlin",
       "referee": "Konrad Oldhafer",
       "neutralSite": false,
       "result": {
         "home": 4,
         "away": 0,
-        "observedAt": "2026-12-03T13:08:04.071Z",
+        "observedAt": "2026-12-04T19:37:36.155Z",
         "source": "pitchlab-feed"
       }
     },
@@ -655,13 +575,12 @@
         "code": "HAN",
         "logoUrl": "https://sports.bzzoiro.com/img/team/1289/?bg=transparent"
       },
-      "venue": "Bremer Brücke, Osnabruck",
       "referee": "Michael Bacher",
       "neutralSite": false,
       "result": {
         "home": 0,
         "away": 1,
-        "observedAt": "2026-12-03T13:08:04.071Z",
+        "observedAt": "2026-12-04T19:37:36.155Z",
         "source": "pitchlab-feed"
       }
     },
@@ -690,13 +609,12 @@
         "code": "ARM",
         "logoUrl": "https://sports.bzzoiro.com/img/team/1839/?bg=transparent"
       },
-      "venue": "Sportpark Ronhof Thomas Sommer, Fürth",
       "referee": "Felix Bickel",
       "neutralSite": false,
       "result": {
         "home": 0,
         "away": 0,
-        "observedAt": "2026-12-03T13:08:04.071Z",
+        "observedAt": "2026-12-04T19:37:36.155Z",
         "source": "pitchlab-feed"
       }
     },
@@ -725,13 +643,12 @@
         "code": "WOL",
         "logoUrl": "https://sports.bzzoiro.com/img/team/82/?bg=transparent"
       },
-      "venue": "Eintracht-Stadion, Braunschweig",
       "referee": "Sven Jablonski",
       "neutralSite": false,
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-12-03T13:08:04.071Z",
+        "observedAt": "2026-12-04T19:37:36.155Z",
         "source": "pitchlab-feed"
       }
     },
@@ -760,13 +677,12 @@
         "code": "ENE",
         "logoUrl": "https://sports.bzzoiro.com/img/team/1836/?bg=transparent"
       },
-      "venue": "Avnet Arena, Magdeburg",
       "referee": "Jarno Wienefeld",
       "neutralSite": false,
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-03T13:08:04.071Z",
+        "observedAt": "2026-12-04T19:37:36.155Z",
         "source": "pitchlab-feed"
       }
     },
@@ -778,7 +694,7 @@
       "round": "Regular season · Matchday 14",
       "phase": "Regular season",
       "startTime": "2026-12-04T17:30:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "bundesliga-2.energie-cottbus",
         "league": "bundesliga-2",
@@ -795,9 +711,14 @@
         "code": "OSN",
         "logoUrl": "https://sports.bzzoiro.com/img/team/3853/?bg=transparent"
       },
-      "venue": "Stadion der Freundschaft, Cottbus",
       "referee": "Eric-Dominic Weisbach",
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 2,
+        "away": 1,
+        "observedAt": "2026-12-04T19:37:36.155Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "bundesliga-2-2026-12-04-arminia-bielef-sg-dynamo-dres-0v946w",
@@ -807,7 +728,7 @@
       "round": "Regular season · Matchday 14",
       "phase": "Regular season",
       "startTime": "2026-12-04T17:30:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "bundesliga-2.arminia-bielefeld",
         "league": "bundesliga-2",
@@ -824,9 +745,14 @@
         "code": "SGD",
         "logoUrl": "https://sports.bzzoiro.com/img/team/1865/?bg=transparent"
       },
-      "venue": "Schüco-Arena, Bielefeld",
       "referee": "Martin Petersen",
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 0,
+        "away": 0,
+        "observedAt": "2026-12-04T19:37:36.155Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "bundesliga-2-2026-12-05-karlsruher-holstein-kiel-k8gfa3",
@@ -853,7 +779,6 @@
         "code": "HOL",
         "logoUrl": "https://sports.bzzoiro.com/img/team/1296/?bg=transparent"
       },
-      "venue": "Wildparkstadion, Karlsruhe",
       "referee": "Richard Hempel",
       "neutralSite": false
     },
@@ -882,7 +807,6 @@
         "code": "BOC",
         "logoUrl": "https://sports.bzzoiro.com/img/team/1834/?bg=transparent"
       },
-      "venue": "Max-Morlock-Stadion, Nuremberg",
       "referee": "Lukas Benen",
       "neutralSite": false
     },
@@ -911,7 +835,6 @@
         "code": "GRE",
         "logoUrl": "https://sports.bzzoiro.com/img/team/1292/?bg=transparent"
       },
-      "venue": "Fritz-Walter-Stadion, Kaiserslautern",
       "referee": "Florian Lechner",
       "neutralSite": false
     },
@@ -940,7 +863,6 @@
         "code": "HER",
         "logoUrl": "https://sports.bzzoiro.com/img/team/1832/?bg=transparent"
       },
-      "venue": "Heinz-von-Heiden-Arena, Hannover",
       "referee": "Robert Hartmann",
       "neutralSite": false
     },
@@ -969,7 +891,6 @@
         "code": "MAG",
         "logoUrl": "https://sports.bzzoiro.com/img/team/1838/?bg=transparent"
       },
-      "venue": "Volkswagen Arena, Wolfsburg",
       "referee": "Patrick Schwengers",
       "neutralSite": false
     },
@@ -998,7 +919,6 @@
         "code": "HEI",
         "logoUrl": "https://sports.bzzoiro.com/img/team/81/?bg=transparent"
       },
-      "venue": "Millerntor-Stadion, Hamburg",
       "referee": "Cristian Ballweg",
       "neutralSite": false
     },
@@ -1027,7 +947,6 @@
         "code": "EIN",
         "logoUrl": "https://sports.bzzoiro.com/img/team/1830/?bg=transparent"
       },
-      "venue": "Merck-Stadion am Böllenfalltor, Darmstadt",
       "referee": "Lars Erbst",
       "neutralSite": false
     },
@@ -1056,7 +975,6 @@
         "code": "KAI",
         "logoUrl": "https://sports.bzzoiro.com/img/team/1288/?bg=transparent"
       },
-      "venue": "Schüco-Arena, Bielefeld",
       "neutralSite": false
     },
     {
@@ -1084,7 +1002,6 @@
         "code": "NUR",
         "logoUrl": "https://sports.bzzoiro.com/img/team/1287/?bg=transparent"
       },
-      "venue": "Avnet Arena, Magdeburg",
       "neutralSite": false
     },
     {
@@ -1112,7 +1029,6 @@
         "code": "HAN",
         "logoUrl": "https://sports.bzzoiro.com/img/team/1289/?bg=transparent"
       },
-      "venue": "Holstein-Stadion, Kiel",
       "neutralSite": false
     },
     {
@@ -1140,7 +1056,6 @@
         "code": "DAR",
         "logoUrl": "https://sports.bzzoiro.com/img/team/1295/?bg=transparent"
       },
-      "venue": "Olympiastadion, Berlin",
       "neutralSite": false
     },
     {
@@ -1168,7 +1083,6 @@
         "code": "KAR",
         "logoUrl": "https://sports.bzzoiro.com/img/team/1835/?bg=transparent"
       },
-      "venue": "Eintracht-Stadion, Braunschweig",
       "neutralSite": false
     },
     {
@@ -1196,7 +1110,6 @@
         "code": "ENE",
         "logoUrl": "https://sports.bzzoiro.com/img/team/1836/?bg=transparent"
       },
-      "venue": "Rudolf-Harbig-Stadion, Dresden",
       "neutralSite": false
     },
     {
@@ -1224,7 +1137,6 @@
         "code": "STP",
         "logoUrl": "https://sports.bzzoiro.com/img/team/91/?bg=transparent"
       },
-      "venue": "Bremer Brücke, Osnabruck",
       "neutralSite": false
     },
     {
@@ -1252,7 +1164,6 @@
         "code": "HEI",
         "logoUrl": "https://sports.bzzoiro.com/img/team/81/?bg=transparent"
       },
-      "venue": "Vonovia Ruhrstadion, Bochum",
       "neutralSite": false
     },
     {
@@ -1280,7 +1191,6 @@
         "code": "WOL",
         "logoUrl": "https://sports.bzzoiro.com/img/team/82/?bg=transparent"
       },
-      "venue": "Sportpark Ronhof Thomas Sommer, Fürth",
       "neutralSite": false
     },
     {
@@ -1308,7 +1218,6 @@
         "code": "HOL",
         "logoUrl": "https://sports.bzzoiro.com/img/team/1296/?bg=transparent"
       },
-      "venue": "Stadion der Freundschaft, Cottbus",
       "neutralSite": false
     },
     {
@@ -1336,7 +1245,6 @@
         "code": "OSN",
         "logoUrl": "https://sports.bzzoiro.com/img/team/3853/?bg=transparent"
       },
-      "venue": "Max-Morlock-Stadion, Nuremberg",
       "neutralSite": false
     },
     {
@@ -1364,7 +1272,6 @@
         "code": "ARM",
         "logoUrl": "https://sports.bzzoiro.com/img/team/1839/?bg=transparent"
       },
-      "venue": "Volkswagen Arena, Wolfsburg",
       "neutralSite": false
     },
     {
@@ -1392,7 +1299,6 @@
         "code": "SGD",
         "logoUrl": "https://sports.bzzoiro.com/img/team/1865/?bg=transparent"
       },
-      "venue": "Wildparkstadion, Karlsruhe",
       "neutralSite": false
     },
     {
@@ -1420,7 +1326,6 @@
         "code": "HER",
         "logoUrl": "https://sports.bzzoiro.com/img/team/1832/?bg=transparent"
       },
-      "venue": "Millerntor-Stadion, Hamburg",
       "neutralSite": false
     },
     {
@@ -1448,7 +1353,6 @@
         "code": "MAG",
         "logoUrl": "https://sports.bzzoiro.com/img/team/1838/?bg=transparent"
       },
-      "venue": "Vonovia Ruhrstadion, Bochum",
       "neutralSite": false
     },
     {
@@ -1476,7 +1380,6 @@
         "code": "KAI",
         "logoUrl": "https://sports.bzzoiro.com/img/team/1288/?bg=transparent"
       },
-      "venue": "Heinz-von-Heiden-Arena, Hannover",
       "neutralSite": false
     },
     {
@@ -1504,7 +1407,6 @@
         "code": "GRE",
         "logoUrl": "https://sports.bzzoiro.com/img/team/1292/?bg=transparent"
       },
-      "venue": "Merck-Stadion am Böllenfalltor, Darmstadt",
       "neutralSite": false
     },
     {
@@ -1532,988 +1434,10 @@
         "code": "EIN",
         "logoUrl": "https://sports.bzzoiro.com/img/team/1830/?bg=transparent"
       },
-      "venue": "Voith-Arena, Heidenheim",
       "neutralSite": false
     }
   ],
   "analyses": {
-    "bundesliga-2-2026-11-21-wolfsburg-holstein-kiel-ijzdjy": {
-      "game": "bundesliga-2-2026-11-21-wolfsburg-holstein-kiel-ijzdjy",
-      "model": {
-        "id": "pitchlab-statistical-bundesliga-2",
-        "version": "2.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 2.481585500245601,
-        "away": 1.034988514034492,
-        "total": 3.516574014280093,
-        "margin": 1.4465969862111088
-      },
-      "x12": [
-        0.689654311587548,
-        0.17144825715966083,
-        0.13889743125279164
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Wolfsburg gana",
-          "p": 0.689654311587548,
-          "fairOdds": 1.4500018098894394
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.17144825715966083,
-          "fairOdds": 5.832663548564113
-        },
-        {
-          "market": "h2h",
-          "selection": "Holstein Kiel gana",
-          "p": 0.13889743125279164,
-          "fairOdds": 7.1995571910902525
-        },
-        {
-          "market": "double_chance",
-          "selection": "Wolfsburg o empate",
-          "p": 0.8611025687472088,
-          "fairOdds": 1.1613018428859976
-        },
-        {
-          "market": "double_chance",
-          "selection": "Holstein Kiel o empate",
-          "p": 0.31034568841245247,
-          "fairOdds": 3.2222132845325375
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.8285517428403396,
-          "fairOdds": 1.2069252266272743
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.8658454104851836,
-          "fairOdds": 1.1549405793346432
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.6821890673279156,
-          "fairOdds": 1.4658692844740628
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.3178109326720844,
-          "fairOdds": 3.146524858639129
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.4669086926930637,
-          "fairOdds": 2.141746374932839
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.5330913073069363,
-          "fairOdds": 1.8758512590493868
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.5908568806073204,
-          "fairOdds": 1.6924572308815904
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.40914311939267956,
-          "fairOdds": 2.4441325115875627
-        },
-        {
-          "market": "team_totals",
-          "selection": "Wolfsburg más de 1.5",
-          "line": 1.5,
-          "p": 0.7088858854644275,
-          "fairOdds": 1.410664283920463
-        },
-        {
-          "market": "team_totals",
-          "selection": "Wolfsburg menos de 1.5",
-          "line": 1.5,
-          "p": 0.29111411453557245,
-          "fairOdds": 3.4350790637387862
-        },
-        {
-          "market": "team_totals",
-          "selection": "Holstein Kiel más de 1.5",
-          "line": 1.5,
-          "p": 0.2771100816241141,
-          "fairOdds": 3.6086741923610335
-        },
-        {
-          "market": "team_totals",
-          "selection": "Holstein Kiel menos de 1.5",
-          "line": 1.5,
-          "p": 0.7228899183758859,
-          "fairOdds": 1.3833364867595557
-        },
-        {
-          "market": "correct_score",
-          "selection": "2–1",
-          "p": 0.09465867554529309,
-          "fairOdds": 10.56427204626914
-        },
-        {
-          "market": "correct_score",
-          "selection": "2–0",
-          "p": 0.0914586724989863,
-          "fairOdds": 10.93390022702422
-        },
-        {
-          "market": "correct_score",
-          "selection": "3–1",
-          "p": 0.07830119890188406,
-          "fairOdds": 12.771196533696221
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Wolfsburg gana",
-              "p": 0.689654311587548,
-              "fairOdds": 1.4500018098894394
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.17144825715966083,
-              "fairOdds": 5.832663548564113
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Holstein Kiel gana",
-              "p": 0.13889743125279164,
-              "fairOdds": 7.1995571910902525
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Wolfsburg o empate",
-              "p": 0.8611025687472088,
-              "fairOdds": 1.1613018428859976
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Holstein Kiel o empate",
-              "p": 0.31034568841245247,
-              "fairOdds": 3.2222132845325375
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.8285517428403396,
-              "fairOdds": 1.2069252266272743
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.8658454104851836,
-              "fairOdds": 1.1549405793346432
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.6821890673279156,
-              "fairOdds": 1.4658692844740628
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.3178109326720844,
-              "fairOdds": 3.146524858639129
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.4669086926930637,
-              "fairOdds": 2.141746374932839
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.5330913073069363,
-              "fairOdds": 1.8758512590493868
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.5908568806073204,
-              "fairOdds": 1.6924572308815904
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.40914311939267956,
-              "fairOdds": 2.4441325115875627
-            }
-          ]
-        },
-        {
-          "group": "Goles por equipo (1.5)",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "Wolfsburg más de 1.5",
-              "line": 1.5,
-              "p": 0.7088858854644275,
-              "fairOdds": 1.410664283920463
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "Wolfsburg menos de 1.5",
-              "line": 1.5,
-              "p": 0.29111411453557245,
-              "fairOdds": 3.4350790637387862
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "Holstein Kiel más de 1.5",
-              "line": 1.5,
-              "p": 0.2771100816241141,
-              "fairOdds": 3.6086741923610335
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "Holstein Kiel menos de 1.5",
-              "line": 1.5,
-              "p": 0.7228899183758859,
-              "fairOdds": 1.3833364867595557
-            }
-          ]
-        },
-        {
-          "group": "Marcador exacto (más probables)",
-          "rows": [
-            {
-              "market": "correct_score",
-              "selection": "2-1",
-              "label": "2–1",
-              "p": 0.09465867554529309,
-              "fairOdds": 10.56427204626914
-            },
-            {
-              "market": "correct_score",
-              "selection": "2-0",
-              "label": "2–0",
-              "p": 0.0914586724989863,
-              "fairOdds": 10.93390022702422
-            },
-            {
-              "market": "correct_score",
-              "selection": "3-1",
-              "label": "3–1",
-              "p": 0.07830119890188406,
-              "fairOdds": 12.771196533696221
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 2,
-        "away": 1,
-        "p": 0.09465867554529309
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "1.74 goles/partido",
-          "detail": "52 % más que la media · 11 partidos"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.14 concedidos/partido",
-          "detail": "14 % menos que la media · 11 partidos"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "1.03 goles/partido",
-          "detail": "25 % menos que la media · ajustado por rival"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "1.37 concedidos/partido",
-          "detail": "4 % más que la media · ajustado por rival"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "×1.43",
-          "detail": "estimada de 99 partidos"
-        },
-        {
-          "key": "uncertainty",
-          "label": "Intervalo 90%",
-          "value": "goles 2.3–5.5",
-          "detail": "local 41%–89% · 99 partidos"
-        },
-        {
-          "key": "home_position",
-          "label": "Posición local",
-          "value": "5.º · 19 pts",
-          "detail": "de 18 equipos"
-        },
-        {
-          "key": "away_position",
-          "label": "Posición visitante",
-          "value": "18.º · 8 pts",
-          "detail": "de 18 equipos"
-        },
-        {
-          "key": "home_form",
-          "label": "Forma local",
-          "value": "E-G-E-G-P · 8 pts",
-          "detail": "11 goles a favor · 8 en contra"
-        },
-        {
-          "key": "away_form",
-          "label": "Forma visitante",
-          "value": "P-E-G-P-P · 4 pts",
-          "detail": "4 goles a favor · 4 en contra"
-        }
-      ],
-      "steps": [
-        "Sincronizando 2. Bundesliga · corte 19 nov 2026, 10:05",
-        "Fuerza ajustada por rival · WOL 1.52 / 1.04 · HOL 0.75 / 0.86",
-        "Ponderando 89.2 partidos por antigüedad y calidad del rival",
-        "Proyección de goles 2.48 – 1.03 · total 3.52",
-        "Simulando 121 marcadores con incertidumbre del ajuste",
-        "20 mercados listos · marcador proyectado 2–1"
-      ],
-      "inputsAsOf": "2026-11-19T16:05:39.021Z",
-      "publishedAt": "2026-11-19T16:05:39.021Z",
-      "source": "pitchlab-football-v2",
-      "picks": [
-        {
-          "profile": "conservadora",
-          "market": "totals",
-          "selection": "over_1.5",
-          "label": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.8658454104851836,
-          "fairOdds": 1.1549405793346432
-        },
-        {
-          "profile": "intermedia",
-          "market": "h2h",
-          "selection": "home",
-          "label": "Wolfsburg gana",
-          "p": 0.689654311587548,
-          "fairOdds": 1.4500018098894394
-        },
-        {
-          "profile": "arriesgada",
-          "market": "totals",
-          "selection": "over_3.5",
-          "label": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.4669086926930637,
-          "fairOdds": 2.141746374932839
-        }
-      ],
-      "confidence": {
-        "score": 75,
-        "level": "alta",
-        "reasons": [
-          "Favorito claro",
-          "Muestra suficiente",
-          "Rango de incertidumbre amplio"
-        ]
-      },
-      "projectedScore": {
-        "home": 2,
-        "away": 1,
-        "p": 0.09465867554529309
-      },
-      "insights": {
-        "why": [
-          "Wolfsburg gana en 69% de los escenarios; el empate, en 17%.",
-          "Wolfsburg anota 52 % más que la media.",
-          "Holstein Kiel anota 25 % menos que la media."
-        ],
-        "restDays": {
-          "home": 14,
-          "away": 14
-        }
-      },
-      "picksAt": "2026-11-19T16:05:39.021Z",
-      "matchContext": {
-        "referee": "Felix Prigan",
-        "refereeStats": {
-          "country": "Germany",
-          "matches": 34,
-          "avgYellow": 0.88,
-          "avgRed": 0.03,
-          "avgFouls": 24.3,
-          "avgGoals": 3.12
-        },
-        "weather": {
-          "description": "clear",
-          "temperatureC": 8,
-          "windSpeedKmh": 100
-        },
-        "halfTimeScore": {
-          "home": 0,
-          "away": 0
-        },
-        "stageName": "Regular season",
-        "venueCity": "Wolfsburg",
-        "venueCountry": "Germany",
-        "venueCapacity": 30000
-      }
-    },
-    "bundesliga-2-2026-11-21-hannover-greuther-furth-yu7vad": {
-      "game": "bundesliga-2-2026-11-21-hannover-greuther-furth-yu7vad",
-      "model": {
-        "id": "pitchlab-statistical-bundesliga-2",
-        "version": "2.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 1.657092594730403,
-        "away": 1.2369325770142519,
-        "total": 2.894025171744655,
-        "margin": 0.4201600177161511
-      },
-      "x12": [
-        0.4722181921729848,
-        0.2420342493941622,
-        0.28574755843285377
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Hannover 96 gana",
-          "p": 0.4722181921729848,
-          "fairOdds": 2.117665131447702
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.2420342493941622,
-          "fairOdds": 4.131646667788165
-        },
-        {
-          "market": "h2h",
-          "selection": "SpVgg Greuther Fürth gana",
-          "p": 0.28574755843285377,
-          "fairOdds": 3.499592456657804
-        },
-        {
-          "market": "double_chance",
-          "selection": "Hannover 96 o empate",
-          "p": 0.714252441567147,
-          "fairOdds": 1.400065217566344
-        },
-        {
-          "market": "double_chance",
-          "selection": "SpVgg Greuther Fürth o empate",
-          "p": 0.527781807827016,
-          "fairOdds": 1.8947223742273371
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.7579657506058386,
-          "fairOdds": 1.3193208257770281
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.7844538599364325,
-          "fairOdds": 1.2747722346359978
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.5526524313081443,
-          "fairOdds": 1.809455533621685
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.44734756869185566,
-          "fairOdds": 2.235398312154068
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.3290393748759317,
-          "fairOdds": 3.0391499509050006
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.6709606251240683,
-          "fairOdds": 1.4904004237433286
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.574386904862291,
-          "fairOdds": 1.7409867661236975
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.42561309513770895,
-          "fairOdds": 2.3495517676128967
-        },
-        {
-          "market": "team_totals",
-          "selection": "Hannover 96 más de 1.5",
-          "line": 1.5,
-          "p": 0.4933113912285929,
-          "fairOdds": 2.0271171876033476
-        },
-        {
-          "market": "team_totals",
-          "selection": "Hannover 96 menos de 1.5",
-          "line": 1.5,
-          "p": 0.5066886087714071,
-          "fairOdds": 1.973598740308667
-        },
-        {
-          "market": "team_totals",
-          "selection": "SpVgg Greuther Fürth más de 1.5",
-          "line": 1.5,
-          "p": 0.3506782684785972,
-          "fairOdds": 2.8516166808352787
-        },
-        {
-          "market": "team_totals",
-          "selection": "SpVgg Greuther Fürth menos de 1.5",
-          "line": 1.5,
-          "p": 0.6493217315214028,
-          "fairOdds": 1.5400685845781494
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–1",
-          "p": 0.11345778472605302,
-          "fairOdds": 8.813850917453816
-        },
-        {
-          "market": "correct_score",
-          "selection": "2–1",
-          "p": 0.09400502744202932,
-          "fairOdds": 10.637728930154044
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–0",
-          "p": 0.09172511649739318,
-          "fairOdds": 10.902139328745578
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Hannover 96 gana",
-              "p": 0.4722181921729848,
-              "fairOdds": 2.117665131447702
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.2420342493941622,
-              "fairOdds": 4.131646667788165
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "SpVgg Greuther Fürth gana",
-              "p": 0.28574755843285377,
-              "fairOdds": 3.499592456657804
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Hannover 96 o empate",
-              "p": 0.714252441567147,
-              "fairOdds": 1.400065217566344
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "SpVgg Greuther Fürth o empate",
-              "p": 0.527781807827016,
-              "fairOdds": 1.8947223742273371
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.7579657506058386,
-              "fairOdds": 1.3193208257770281
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.7844538599364325,
-              "fairOdds": 1.2747722346359978
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.5526524313081443,
-              "fairOdds": 1.809455533621685
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.44734756869185566,
-              "fairOdds": 2.235398312154068
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.3290393748759317,
-              "fairOdds": 3.0391499509050006
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.6709606251240683,
-              "fairOdds": 1.4904004237433286
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.574386904862291,
-              "fairOdds": 1.7409867661236975
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.42561309513770895,
-              "fairOdds": 2.3495517676128967
-            }
-          ]
-        },
-        {
-          "group": "Goles por equipo (1.5)",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "Hannover 96 más de 1.5",
-              "line": 1.5,
-              "p": 0.4933113912285929,
-              "fairOdds": 2.0271171876033476
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "Hannover 96 menos de 1.5",
-              "line": 1.5,
-              "p": 0.5066886087714071,
-              "fairOdds": 1.973598740308667
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "SpVgg Greuther Fürth más de 1.5",
-              "line": 1.5,
-              "p": 0.3506782684785972,
-              "fairOdds": 2.8516166808352787
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "SpVgg Greuther Fürth menos de 1.5",
-              "line": 1.5,
-              "p": 0.6493217315214028,
-              "fairOdds": 1.5400685845781494
-            }
-          ]
-        },
-        {
-          "group": "Marcador exacto (más probables)",
-          "rows": [
-            {
-              "market": "correct_score",
-              "selection": "1-1",
-              "label": "1–1",
-              "p": 0.11345778472605302,
-              "fairOdds": 8.813850917453816
-            },
-            {
-              "market": "correct_score",
-              "selection": "2-1",
-              "label": "2–1",
-              "p": 0.09400502744202932,
-              "fairOdds": 10.637728930154044
-            },
-            {
-              "market": "correct_score",
-              "selection": "1-0",
-              "label": "1–0",
-              "p": 0.09172511649739318,
-              "fairOdds": 10.902139328745578
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 1,
-        "away": 1,
-        "p": 0.11345778472605302
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "1.16 goles/partido",
-          "detail": "21 % menos que la media · 11 partidos"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.46 concedidos/partido",
-          "detail": "10 % más que la media · 11 partidos"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "1.24 goles/partido",
-          "detail": "12 % menos que la media · ajustado por rival"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "1.41 concedidos/partido",
-          "detail": "6 % más que la media · ajustado por rival"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "×1.43",
-          "detail": "estimada de 99 partidos"
-        },
-        {
-          "key": "uncertainty",
-          "label": "Intervalo 90%",
-          "value": "goles 2.0–4.6",
-          "detail": "local 23%–75% · 99 partidos"
-        },
-        {
-          "key": "home_position",
-          "label": "Posición local",
-          "value": "11.º · 12 pts",
-          "detail": "de 18 equipos"
-        },
-        {
-          "key": "away_position",
-          "label": "Posición visitante",
-          "value": "10.º · 12 pts",
-          "detail": "de 18 equipos"
-        },
-        {
-          "key": "home_form",
-          "label": "Forma local",
-          "value": "P-E-P-G-E · 5 pts",
-          "detail": "5 goles a favor · 9 en contra"
-        },
-        {
-          "key": "away_form",
-          "label": "Forma visitante",
-          "value": "P-G-P-G-P · 6 pts",
-          "detail": "4 goles a favor · 8 en contra"
-        }
-      ],
-      "steps": [
-        "Sincronizando 2. Bundesliga · corte 19 nov 2026, 10:05",
-        "Fuerza ajustada por rival · HAN 0.79 / 1.06 · GRE 0.88 / 1.10",
-        "Ponderando 89.2 partidos por antigüedad y calidad del rival",
-        "Proyección de goles 1.66 – 1.24 · total 2.89",
-        "Simulando 121 marcadores con incertidumbre del ajuste",
-        "20 mercados listos · marcador proyectado 2–1"
-      ],
-      "inputsAsOf": "2026-11-19T16:05:39.021Z",
-      "publishedAt": "2026-11-19T16:05:39.021Z",
-      "source": "pitchlab-football-v2",
-      "picks": [
-        {
-          "profile": "conservadora",
-          "market": "totals",
-          "selection": "over_1.5",
-          "label": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.7844538599364325,
-          "fairOdds": 1.2747722346359978
-        },
-        {
-          "profile": "intermedia",
-          "market": "totals",
-          "selection": "under_3.5",
-          "label": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.6709606251240683,
-          "fairOdds": 1.4904004237433286
-        },
-        {
-          "profile": "arriesgada",
-          "market": "team_totals",
-          "selection": "home_under",
-          "label": "Hannover 96 menos de 1.5",
-          "line": 1.5,
-          "p": 0.5066886087714071,
-          "fairOdds": 1.973598740308667
-        }
-      ],
-      "confidence": {
-        "score": 42,
-        "level": "baja",
-        "reasons": [
-          "Muestra suficiente",
-          "Rango de incertidumbre amplio"
-        ]
-      },
-      "projectedScore": {
-        "home": 2,
-        "away": 1,
-        "p": 0.09400502744202932
-      },
-      "insights": {
-        "why": [
-          "Se esperan 2.9 goles: 1.7 de Hannover 96 y 1.2 de SpVgg Greuther Fürth.",
-          "Hannover 96 anota 21 % menos que la media.",
-          "SpVgg Greuther Fürth anota 12 % menos que la media."
-        ],
-        "restDays": {
-          "home": 13,
-          "away": 15
-        }
-      },
-      "picksAt": "2026-11-19T16:05:39.021Z",
-      "matchContext": {
-        "referee": "Marc Philip Eckermann",
-        "refereeStats": {
-          "country": "Germany",
-          "matches": 16,
-          "avgYellow": 1.81,
-          "avgRed": 0.06,
-          "avgFouls": 23,
-          "avgGoals": 2.94
-        },
-        "weather": {
-          "description": "clear",
-          "temperatureC": 8,
-          "windSpeedKmh": 99
-        },
-        "travelDistanceKm": 332,
-        "halfTimeScore": {
-          "home": 0,
-          "away": 1
-        },
-        "stageName": "Regular season",
-        "venueCity": "Hannover",
-        "venueCountry": "Germany",
-        "venueCapacity": 49200
-      }
-    },
     "bundesliga-2-2026-11-21-nurnberg-eintracht-brau-7m8g5d": {
       "game": "bundesliga-2-2026-11-21-nurnberg-eintracht-brau-7m8g5d",
       "model": {
@@ -3469,11 +2393,11 @@
         "referee": "Daniel Schlager",
         "refereeStats": {
           "country": "Germany",
-          "matches": 66,
-          "avgYellow": 3.45,
+          "matches": 67,
+          "avgYellow": 3.48,
           "avgRed": 0.18,
           "avgFouls": 21.3,
-          "avgGoals": 3.12
+          "avgGoals": 3.13
         },
         "weather": {
           "description": "cloudy",
@@ -6399,11 +5323,11 @@
         "referee": "Robert Schröder",
         "refereeStats": {
           "country": "Germany",
-          "matches": 33,
-          "avgYellow": 3.42,
-          "avgRed": 0.18,
+          "matches": 35,
+          "avgYellow": 3.43,
+          "avgRed": 0.17,
           "avgFouls": 23.7,
-          "avgGoals": 3.06
+          "avgGoals": 3
         },
         "weather": {
           "description": "clear",
@@ -7862,11 +6786,11 @@
         "referee": "Michael Bacher",
         "refereeStats": {
           "country": "Germany",
-          "matches": 36,
-          "avgYellow": 1.08,
+          "matches": 37,
+          "avgYellow": 1.05,
           "avgRed": 0.11,
           "avgFouls": 24.9,
-          "avgGoals": 2.47
+          "avgGoals": 2.46
         },
         "weather": {
           "description": "cloudy",
@@ -9817,18 +8741,22 @@
         "referee": "Eric-Dominic Weisbach",
         "refereeStats": {
           "country": "Germany",
-          "matches": 34,
-          "avgYellow": 1.26,
+          "matches": 35,
+          "avgYellow": 1.31,
           "avgRed": 0,
-          "avgFouls": 25.2,
+          "avgFouls": 24.9,
           "avgGoals": 2.91
         },
         "weather": {
-          "description": "rain",
+          "description": "cloudy",
           "temperatureC": -8,
           "windSpeedKmh": 23
         },
         "travelDistanceKm": 434,
+        "halfTimeScore": {
+          "home": 1,
+          "away": 1
+        },
         "stageName": "Regular season",
         "venueCity": "Cottbus",
         "venueCountry": "Germany",
@@ -10302,17 +9230,21 @@
         "referee": "Martin Petersen",
         "refereeStats": {
           "country": "Germany",
-          "matches": 45,
-          "avgYellow": 3.33,
-          "avgRed": 0.18,
-          "avgFouls": 23.3,
-          "avgGoals": 3.13
+          "matches": 46,
+          "avgYellow": 3.3,
+          "avgRed": 0.17,
+          "avgFouls": 23.1,
+          "avgGoals": 3.07
         },
         "weather": {
           "temperatureC": -1,
           "windSpeedKmh": 68
         },
         "travelDistanceKm": 379,
+        "halfTimeScore": {
+          "home": 0,
+          "away": 0
+        },
         "stageName": "Regular season",
         "venueCity": "Bielefeld",
         "venueCountry": "Germany",
@@ -10786,17 +9718,18 @@
         "referee": "Richard Hempel",
         "refereeStats": {
           "country": "Germany",
-          "matches": 34,
-          "avgYellow": 1.15,
+          "matches": 35,
+          "avgYellow": 1.11,
           "avgRed": 0.03,
           "avgFouls": 24.8,
-          "avgGoals": 3.06
+          "avgGoals": 3.09
         },
         "weather": {
           "description": "cloudy",
           "temperatureC": 5,
           "windSpeedKmh": 9
         },
+        "travelDistanceKm": 605,
         "stageName": "Regular season",
         "venueCity": "Karlsruhe",
         "venueCountry": "Germany",
@@ -11279,6 +10212,7 @@
           "temperatureC": 4,
           "windSpeedKmh": 23
         },
+        "travelDistanceKm": 359,
         "stageName": "Regular season",
         "venueCity": "Nuremberg",
         "venueCountry": "Germany",
@@ -11764,6 +10698,7 @@
           "temperatureC": 5,
           "windSpeedKmh": 27
         },
+        "travelDistanceKm": 233,
         "stageName": "Regular season",
         "venueCity": "Kaiserslautern",
         "venueCountry": "Germany",
@@ -12246,6 +11181,7 @@
           "temperatureC": 3,
           "windSpeedKmh": 99
         },
+        "travelDistanceKm": 239,
         "stageName": "Regular season",
         "venueCity": "Hannover",
         "venueCountry": "Germany",
@@ -18395,6 +17331,11 @@
       },
       "picksAt": "2026-11-21T17:52:46.097Z",
       "matchContext": {
+        "weather": {
+          "description": "cloudy",
+          "temperatureC": 2,
+          "windSpeedKmh": 68
+        },
         "stageName": "Regular season",
         "venueCity": "Cottbus",
         "venueCountry": "Germany",
@@ -18864,6 +17805,11 @@
       },
       "picksAt": "2026-11-21T21:48:13.141Z",
       "matchContext": {
+        "weather": {
+          "description": "rain",
+          "temperatureC": 1,
+          "windSpeedKmh": 35
+        },
         "stageName": "Regular season",
         "venueCity": "Nuremberg",
         "venueCountry": "Germany",
@@ -19333,6 +18279,11 @@
       },
       "picksAt": "2026-11-22T18:13:11.873Z",
       "matchContext": {
+        "weather": {
+          "description": "clear",
+          "temperatureC": 6,
+          "windSpeedKmh": 22
+        },
         "stageName": "Regular season",
         "venueCity": "Wolfsburg",
         "venueCountry": "Germany",
@@ -19802,6 +18753,11 @@
       },
       "picksAt": "2026-11-22T18:13:11.873Z",
       "matchContext": {
+        "weather": {
+          "description": "unknown",
+          "temperatureC": 5,
+          "windSpeedKmh": 5
+        },
         "stageName": "Regular season",
         "venueCity": "Karlsruhe",
         "venueCountry": "Germany",
@@ -20270,6 +19226,11 @@
       },
       "picksAt": "2026-11-22T18:13:11.873Z",
       "matchContext": {
+        "weather": {
+          "description": "clear",
+          "temperatureC": 4,
+          "windSpeedKmh": 26
+        },
         "stageName": "Regular season",
         "venueCity": "Hamburg",
         "venueCountry": "Germany",
@@ -22254,6 +21215,26 @@
       ]
     },
     {
+      "teamId": "bundesliga-2.arminia-bielefeld",
+      "name": "Arminia Bielefeld",
+      "shortName": "Arminia Bielefeld",
+      "code": "ARM",
+      "played": 14,
+      "won": 5,
+      "drawn": 4,
+      "lost": 5,
+      "goalsFor": 19,
+      "goalsAgainst": 18,
+      "points": 19,
+      "form": [
+        "W",
+        "W",
+        "L",
+        "D",
+        "D"
+      ]
+    },
+    {
       "teamId": "bundesliga-2.heidenheim",
       "name": "1. FC Heidenheim",
       "shortName": "1. Heidenheim",
@@ -22271,26 +21252,6 @@
         "D",
         "L",
         "W"
-      ]
-    },
-    {
-      "teamId": "bundesliga-2.arminia-bielefeld",
-      "name": "Arminia Bielefeld",
-      "shortName": "Arminia Bielefeld",
-      "code": "ARM",
-      "played": 13,
-      "won": 5,
-      "drawn": 3,
-      "lost": 5,
-      "goalsFor": 19,
-      "goalsAgainst": 18,
-      "points": 18,
-      "form": [
-        "L",
-        "W",
-        "W",
-        "L",
-        "D"
       ]
     },
     {
@@ -22334,6 +21295,26 @@
       ]
     },
     {
+      "teamId": "bundesliga-2.sg-dynamo-dresden",
+      "name": "SG Dynamo Dresden",
+      "shortName": "SG Dynamo Dresden",
+      "code": "SGD",
+      "played": 14,
+      "won": 4,
+      "drawn": 4,
+      "lost": 6,
+      "goalsFor": 19,
+      "goalsAgainst": 23,
+      "points": 16,
+      "form": [
+        "L",
+        "W",
+        "D",
+        "W",
+        "D"
+      ]
+    },
+    {
       "teamId": "bundesliga-2.eintracht-braunschweig",
       "name": "Eintracht Braunschweig",
       "shortName": "Eintracht Braunschweig",
@@ -22374,22 +21355,22 @@
       ]
     },
     {
-      "teamId": "bundesliga-2.sg-dynamo-dresden",
-      "name": "SG Dynamo Dresden",
-      "shortName": "SG Dynamo Dresden",
-      "code": "SGD",
-      "played": 13,
-      "won": 4,
-      "drawn": 3,
+      "teamId": "bundesliga-2.energie-cottbus",
+      "name": "Energie Cottbus",
+      "shortName": "Energie Cottbus",
+      "code": "ENE",
+      "played": 14,
+      "won": 3,
+      "drawn": 5,
       "lost": 6,
-      "goalsFor": 19,
-      "goalsAgainst": 23,
-      "points": 15,
+      "goalsFor": 21,
+      "goalsAgainst": 27,
+      "points": 14,
       "form": [
         "L",
-        "L",
-        "W",
         "D",
+        "L",
+        "L",
         "W"
       ]
     },
@@ -22418,18 +21399,18 @@
       "name": "VfL Osnabrück",
       "shortName": "Osnabrück",
       "code": "OSN",
-      "played": 13,
+      "played": 14,
       "won": 3,
       "drawn": 3,
-      "lost": 7,
-      "goalsFor": 14,
-      "goalsAgainst": 19,
+      "lost": 8,
+      "goalsFor": 15,
+      "goalsAgainst": 21,
       "points": 12,
       "form": [
-        "W",
         "L",
         "L",
         "D",
+        "L",
         "L"
       ]
     },
@@ -22491,26 +21472,6 @@
         "L",
         "L",
         "W"
-      ]
-    },
-    {
-      "teamId": "bundesliga-2.energie-cottbus",
-      "name": "Energie Cottbus",
-      "shortName": "Energie Cottbus",
-      "code": "ENE",
-      "played": 13,
-      "won": 2,
-      "drawn": 5,
-      "lost": 6,
-      "goalsFor": 19,
-      "goalsAgainst": 26,
-      "points": 11,
-      "form": [
-        "D",
-        "L",
-        "D",
-        "L",
-        "L"
       ]
     }
   ]

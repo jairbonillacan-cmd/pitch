@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "bundesliga-2",
   "season": "2026/27",
-  "updatedAt": "2026-12-03T13:08:04.071Z",
+  "updatedAt": "2026-12-04T19:37:36.155Z",
   "matches": [
     {
       "id": "bundesliga-2-2026-08-07-bochum-hertha-bsc-1qv1vj",
@@ -1289,6 +1289,28 @@
       "awayTeam": "bundesliga-2.energie-cottbus",
       "homeScore": 2,
       "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "bundesliga-2-2026-12-04-energie-cottbu-osnabruck-qrmnba",
+      "date": "2026-12-04",
+      "startTime": "2026-12-04T17:30:00.000Z",
+      "round": "Regular season · Matchday 14",
+      "homeTeam": "bundesliga-2.energie-cottbus",
+      "awayTeam": "bundesliga-2.osnabruck",
+      "homeScore": 2,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "bundesliga-2-2026-12-04-arminia-bielef-sg-dynamo-dres-0v946w",
+      "date": "2026-12-04",
+      "startTime": "2026-12-04T17:30:00.000Z",
+      "round": "Regular season · Matchday 14",
+      "homeTeam": "bundesliga-2.arminia-bielefeld",
+      "awayTeam": "bundesliga-2.sg-dynamo-dresden",
+      "homeScore": 0,
+      "awayScore": 0,
       "neutralSite": false
     }
   ]
