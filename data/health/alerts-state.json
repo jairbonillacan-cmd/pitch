@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAtUtc": "2026-12-04T07:26:50Z",
+  "updatedAtUtc": "2026-12-04T09:18:14.592Z",
   "openIncidents": {
     "validation::calendario::premier-league": {
       "incidentKey": "validation::calendario::premier-league",
@@ -12,9 +12,9 @@
       "workflowId": "pre-mvp-snapshot",
       "message": "EMPTY_OR_REGRESSED_SNAPSHOT: El candidato perdió marcadores finales en Jornada 13 (9 < 10).",
       "failingSinceUtc": "2026-12-01T22:59:21.544Z",
-      "lastSeenAtUtc": "2026-12-04T07:26:50Z",
+      "lastSeenAtUtc": "2026-12-04T09:18:14.592Z",
       "emailedAtUtc": null,
-      "occurrences": 7
+      "occurrences": 8
     },
     "validation::calendario::liga-mx": {
       "incidentKey": "validation::calendario::liga-mx",
@@ -24,24 +24,11 @@
       "league": "liga-mx",
       "dataType": "calendario",
       "workflowId": "pre-mvp-snapshot",
-      "message": "EMPTY_OR_REGRESSED_SNAPSHOT: El candidato perdió marcadores finales en Liguilla (5 < 9).",
+      "message": "EMPTY_OR_REGRESSED_SNAPSHOT: El candidato perdió marcadores finales en Liguilla (4 < 9).",
       "failingSinceUtc": "2026-11-26T20:07:51.050Z",
-      "lastSeenAtUtc": "2026-12-04T07:26:50Z",
+      "lastSeenAtUtc": "2026-12-04T09:18:14.592Z",
       "emailedAtUtc": null,
-      "occurrences": 44
-    },
-    "stale::calendario::nfl": {
-      "incidentKey": "stale::calendario::nfl",
-      "kind": "stale_data",
-      "severity": "critical",
-      "targetLabel": "NFL · Calendario y resultados",
-      "league": "nfl",
-      "dataType": "calendario",
-      "message": "Partidos ya jugados siguen sin marcador final tras 18.2 h (umbral jornada: 12 h).",
-      "failingSinceUtc": "2026-12-04T07:26:50Z",
-      "lastSeenAtUtc": "2026-12-04T07:26:50Z",
-      "emailedAtUtc": null,
-      "occurrences": 1
+      "occurrences": 45
     }
   }
 }

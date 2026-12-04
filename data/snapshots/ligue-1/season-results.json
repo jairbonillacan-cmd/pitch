@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "ligue-1",
   "season": "ligue-1-2026-27",
-  "updatedAt": "2026-12-03T13:14:42.451Z",
+  "updatedAt": "2026-12-04T09:18:14.592Z",
   "matches": [
     {
       "id": "ligue-1:2026-27:olympique-marseille:strasbourg",
@@ -148,10 +148,21 @@
       "neutralSite": false
     },
     {
-      "id": "ligue-1-espn-401876479",
+      "id": "ligue-1:2026-27:monaco:olympique-marseille",
       "date": "2026-08-30",
-      "startTime": "2026-08-30T13:00Z",
-      "round": null,
+      "startTime": "2026-08-30T12:00:00Z",
+      "round": "Jornada 2",
+      "homeTeam": "ligue-1.monaco",
+      "awayTeam": "ligue-1.olympique-marseille",
+      "homeScore": 2,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "ligue-1:2026-27:paris:ogc-nice",
+      "date": "2026-08-30",
+      "startTime": "2026-08-30T12:00:00Z",
+      "round": "Jornada 2",
       "homeTeam": "ligue-1.paris",
       "awayTeam": "ligue-1.ogc-nice",
       "homeScore": 3,
@@ -159,25 +170,14 @@
       "neutralSite": false
     },
     {
-      "id": "ligue-1-espn-401876478",
+      "id": "ligue-1:2026-27:stade-rennais:le-mans",
       "date": "2026-08-30",
-      "startTime": "2026-08-30T15:15Z",
-      "round": null,
+      "startTime": "2026-08-30T12:00:00Z",
+      "round": "Jornada 2",
       "homeTeam": "ligue-1.stade-rennais",
       "awayTeam": "ligue-1.le-mans",
       "homeScore": 3,
       "awayScore": 2,
-      "neutralSite": false
-    },
-    {
-      "id": "ligue-1-espn-401876480",
-      "date": "2026-08-30",
-      "startTime": "2026-08-30T18:45Z",
-      "round": null,
-      "homeTeam": "ligue-1.monaco",
-      "awayTeam": "ligue-1.olympique-marseille",
-      "homeScore": 2,
-      "awayScore": 0,
       "neutralSite": false
     },
     {

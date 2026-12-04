@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "bundesliga",
   "season": "bundesliga-2026-27",
-  "updatedAt": "2026-12-03T13:14:42.451Z",
+  "updatedAt": "2026-12-04T09:18:14.592Z",
   "matches": [
     {
       "id": "bundesliga:2026-27:bayern-munchen:stuttgart",
@@ -71,25 +71,25 @@
       "neutralSite": false
     },
     {
-      "id": "bundesliga-espn-401884814",
+      "id": "bundesliga:2026-27:augsburg:schalke",
       "date": "2026-08-30",
-      "startTime": "2026-08-30T13:30Z",
-      "round": null,
-      "homeTeam": "bundesliga.freiburg",
-      "awayTeam": "bundesliga.werder-bremen",
-      "homeScore": 4,
-      "awayScore": 1,
-      "neutralSite": false
-    },
-    {
-      "id": "bundesliga-espn-401884813",
-      "date": "2026-08-30",
-      "startTime": "2026-08-30T15:30Z",
-      "round": null,
+      "startTime": "2026-08-30T12:00:00Z",
+      "round": "Jornada 1",
       "homeTeam": "bundesliga.augsburg",
       "awayTeam": "bundesliga.schalke",
       "homeScore": 3,
       "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "bundesliga:2026-27:freiburg:werder-bremen",
+      "date": "2026-08-30",
+      "startTime": "2026-08-30T12:00:00Z",
+      "round": "Jornada 1",
+      "homeTeam": "bundesliga.freiburg",
+      "awayTeam": "bundesliga.werder-bremen",
+      "homeScore": 4,
+      "awayScore": 1,
       "neutralSite": false
     },
     {

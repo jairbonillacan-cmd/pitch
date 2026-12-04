@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "serie-a",
   "season": "serie-a-2026-27",
-  "updatedAt": "2026-12-03T13:14:42.451Z",
+  "updatedAt": "2026-12-04T09:18:14.592Z",
   "matches": [
     {
       "id": "serie-a:2026-27:genoa-cfc:napoli",
@@ -170,21 +170,10 @@
       "neutralSite": false
     },
     {
-      "id": "serie-a-espn-401874755",
+      "id": "serie-a:2026-27:cagliari:inter",
       "date": "2026-08-30",
-      "startTime": "2026-08-30T16:30Z",
-      "round": null,
-      "homeTeam": "serie-a.napoli",
-      "awayTeam": "serie-a.como",
-      "homeScore": 1,
-      "awayScore": 2,
-      "neutralSite": false
-    },
-    {
-      "id": "serie-a-espn-401874938",
-      "date": "2026-08-30",
-      "startTime": "2026-08-30T18:45Z",
-      "round": null,
+      "startTime": "2026-08-30T12:00:00Z",
+      "round": "Jornada 2",
       "homeTeam": "serie-a.cagliari",
       "awayTeam": "serie-a.internazionale-milano",
       "homeScore": 0,
@@ -192,14 +181,25 @@
       "neutralSite": false
     },
     {
-      "id": "serie-a-espn-401874742",
+      "id": "serie-a:2026-27:lazio:genoa-cfc",
       "date": "2026-08-30",
-      "startTime": "2026-08-30T18:45Z",
-      "round": null,
+      "startTime": "2026-08-30T12:00:00Z",
+      "round": "Jornada 2",
       "homeTeam": "serie-a.lazio",
       "awayTeam": "serie-a.genoa-cfc",
       "homeScore": 1,
       "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "serie-a:2026-27:napoli:como",
+      "date": "2026-08-30",
+      "startTime": "2026-08-30T12:00:00Z",
+      "round": "Jornada 2",
+      "homeTeam": "serie-a.napoli",
+      "awayTeam": "serie-a.como",
+      "homeScore": 1,
+      "awayScore": 2,
       "neutralSite": false
     },
     {

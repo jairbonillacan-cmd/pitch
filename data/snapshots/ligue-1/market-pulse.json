@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "league": "ligue-1",
-  "observedAt": "2026-12-03T13:17:07.718Z",
+  "observedAt": "2026-12-04T09:19:55.848Z",
   "entries": [
     {
       "gameId": "ligue-1-2026-27-md12-aj-auxerre-olympique-marseille",
@@ -214,12 +214,12 @@
       "gameId": "ligue-1-2026-27-md13-es-troyes-olympique-lyonnais",
       "source": "polymarket",
       "unit": "usd",
-      "observedAt": "2026-12-03T13:17:07.718Z",
+      "observedAt": "2026-12-04T09:19:55.848Z",
       "outcomes": [
         {
           "side": "home",
-          "volume": 0,
-          "price": 0.24
+          "volume": 6.2,
+          "price": 0.255
         },
         {
           "side": "draw",
@@ -228,8 +228,8 @@
         },
         {
           "side": "away",
-          "volume": 308.408824,
-          "price": 0.495
+          "volume": 603.408824,
+          "price": 0.485
         }
       ]
     },
@@ -237,22 +237,22 @@
       "gameId": "ligue-1-2026-27-md13-lille-osc-aj-auxerre",
       "source": "polymarket",
       "unit": "usd",
-      "observedAt": "2026-12-03T13:17:07.718Z",
+      "observedAt": "2026-12-04T09:19:55.848Z",
       "outcomes": [
         {
           "side": "home",
-          "volume": 47.528845,
-          "price": 0.635
+          "volume": 366.374736,
+          "price": 0.675
         },
         {
           "side": "draw",
-          "volume": 0,
-          "price": 0.225
+          "volume": 598.1644249999999,
+          "price": 0.205
         },
         {
           "side": "away",
-          "volume": 102.851628,
-          "price": 0.145
+          "volume": 1574.055539,
+          "price": 0.125
         }
       ]
     },
@@ -260,11 +260,11 @@
       "gameId": "ligue-1-2026-27-md13-monaco-angers-sco",
       "source": "polymarket",
       "unit": "usd",
-      "observedAt": "2026-12-03T13:17:07.718Z",
+      "observedAt": "2026-12-04T09:19:55.848Z",
       "outcomes": [
         {
           "side": "home",
-          "volume": 12.486735,
+          "volume": 395.59890300000006,
           "price": 0.775
         },
         {
@@ -274,8 +274,8 @@
         },
         {
           "side": "away",
-          "volume": 11.111112,
-          "price": 0.085
+          "volume": 1189.363797,
+          "price": 0.075
         }
       ]
     },
@@ -283,7 +283,7 @@
       "gameId": "ligue-1-2026-27-md13-olympique-marseille-ogc-nice",
       "source": "polymarket",
       "unit": "usd",
-      "observedAt": "2026-12-03T13:17:07.718Z",
+      "observedAt": "2026-12-04T09:19:55.848Z",
       "outcomes": [
         {
           "side": "home",
@@ -292,12 +292,12 @@
         },
         {
           "side": "draw",
-          "volume": 0,
+          "volume": 78.06,
           "price": 0.245
         },
         {
           "side": "away",
-          "volume": 24.13,
+          "volume": 25.499862,
           "price": 0.275
         }
       ]
@@ -306,12 +306,12 @@
       "gameId": "ligue-1-2026-27-md13-paris-le-mans",
       "source": "polymarket",
       "unit": "usd",
-      "observedAt": "2026-12-03T13:17:07.718Z",
+      "observedAt": "2026-12-04T09:19:55.848Z",
       "outcomes": [
         {
           "side": "home",
-          "volume": 341.97511799999995,
-          "price": 0.655
+          "volume": 540.495663,
+          "price": 0.665
         },
         {
           "side": "draw",
@@ -320,7 +320,7 @@
         },
         {
           "side": "away",
-          "volume": 20.476192,
+          "volume": 1123.8868839999998,
           "price": 0.145
         }
       ]
@@ -329,12 +329,12 @@
       "gameId": "ligue-1-2026-27-md13-racing-lens-le-havre",
       "source": "polymarket",
       "unit": "usd",
-      "observedAt": "2026-12-03T13:17:07.718Z",
+      "observedAt": "2026-12-04T09:19:55.848Z",
       "outcomes": [
         {
           "side": "home",
-          "volume": 158.18217099999998,
-          "price": 0.725
+          "volume": 373.175183,
+          "price": 0.735
         },
         {
           "side": "draw",
@@ -343,7 +343,7 @@
         },
         {
           "side": "away",
-          "volume": 0,
+          "volume": 81,
           "price": 0.105
         }
       ]
@@ -352,12 +352,12 @@
       "gameId": "ligue-1-2026-27-md13-stade-rennais-stade-brestois",
       "source": "polymarket",
       "unit": "usd",
-      "observedAt": "2026-12-03T13:17:07.718Z",
+      "observedAt": "2026-12-04T09:19:55.848Z",
       "outcomes": [
         {
           "side": "home",
-          "volume": 1.886793,
-          "price": 0.48
+          "volume": 12.303460000000001,
+          "price": 0.475
         },
         {
           "side": "draw",
@@ -375,17 +375,17 @@
       "gameId": "ligue-1-2026-27-md13-strasbourg-alsace-lorient",
       "source": "polymarket",
       "unit": "usd",
-      "observedAt": "2026-12-03T13:17:07.718Z",
+      "observedAt": "2026-12-04T09:19:55.848Z",
       "outcomes": [
         {
           "side": "home",
           "volume": 2.12766,
-          "price": 0.47
+          "price": 0.475
         },
         {
           "side": "draw",
           "volume": 0,
-          "price": 0.285
+          "price": 0.275
         },
         {
           "side": "away",
@@ -398,22 +398,22 @@
       "gameId": "ligue-1-2026-27-md13-toulouse-paris-saint-germain",
       "source": "polymarket",
       "unit": "usd",
-      "observedAt": "2026-12-03T13:17:07.718Z",
+      "observedAt": "2026-12-04T09:19:55.848Z",
       "outcomes": [
         {
           "side": "home",
-          "volume": 38.00230500000001,
-          "price": 0.145
+          "volume": 2211.3109929999996,
+          "price": 0.135
         },
         {
           "side": "draw",
-          "volume": 20,
-          "price": 0.195
+          "volume": 142.050001,
+          "price": 0.185
         },
         {
           "side": "away",
-          "volume": 6323.346327,
-          "price": 0.665
+          "volume": 14904.983634,
+          "price": 0.685
         }
       ]
     }

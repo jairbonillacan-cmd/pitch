@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "nfl",
   "season": "nfl-2026",
-  "updatedAt": "2026-12-03T13:14:42.451Z",
+  "updatedAt": "2026-12-04T09:18:14.592Z",
   "matches": [
     {
       "id": "nfl-2026-w1-new-england-patriots-seattle-seahawks",
@@ -1971,6 +1971,17 @@
       "awayTeam": "nfl.carolina-panthers",
       "homeScore": 20,
       "awayScore": 38,
+      "neutralSite": false
+    },
+    {
+      "id": "nfl-2026-w13-kansas-city-chiefs-los-angeles-rams",
+      "date": "2026-12-04",
+      "startTime": "2026-12-04T01:15:00.000Z",
+      "round": "Semana 13",
+      "homeTeam": "nfl.los-angeles-rams",
+      "awayTeam": "nfl.kansas-city-chiefs",
+      "homeScore": 10,
+      "awayScore": 17,
       "neutralSite": false
     }
   ]
