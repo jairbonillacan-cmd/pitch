@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "league": "nba",
-  "observedAt": "2026-12-05T20:19:38.269Z",
+  "observedAt": "2026-12-05T22:46:31.063Z",
   "source": "espn-public-nba",
   "coverageStatus": "ok",
   "entries": [
@@ -114,6 +114,16 @@
       "injuryType": "Hand",
       "returnDate": "2026-12-13",
       "reportedAt": "2026-11-12T21:35:00.000Z"
+    },
+    {
+      "teamId": "nba.cleveland-cavaliers",
+      "player": "Jarrett Allen",
+      "position": "C",
+      "status": "Duda",
+      "detail": "Oblique",
+      "injuryType": "Oblique",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-12-05T22:07:00.000Z"
     },
     {
       "teamId": "nba.cleveland-cavaliers",
@@ -243,7 +253,7 @@
       "detail": "Abdomen",
       "injuryType": "Abdomen",
       "returnDate": "2026-12-07",
-      "reportedAt": "2026-11-30T20:31:00.000Z"
+      "reportedAt": "2026-12-05T21:07:00.000Z"
     },
     {
       "teamId": "nba.golden-state-warriors",
@@ -477,23 +487,13 @@
     },
     {
       "teamId": "nba.minnesota-timberwolves",
-      "player": "Rudy Gobert",
-      "position": "C",
-      "status": "Duda",
-      "detail": "Pie",
-      "injuryType": "Foot",
-      "returnDate": "2026-12-06",
-      "reportedAt": "2026-12-03T06:04:00.000Z"
-    },
-    {
-      "teamId": "nba.minnesota-timberwolves",
       "player": "LaMelo Ball",
       "position": "G",
       "status": "Baja",
       "detail": "Tobillo",
       "injuryType": "Ankle",
-      "returnDate": "2026-12-06",
-      "reportedAt": "2026-12-02T15:51:00.000Z"
+      "returnDate": "2026-12-10",
+      "reportedAt": "2026-12-05T22:10:00.000Z"
     },
     {
       "teamId": "nba.minnesota-timberwolves",
@@ -569,31 +569,21 @@
       "teamId": "nba.new-york-knicks",
       "player": "Jordan Clarkson",
       "position": "G",
-      "status": "Duda",
+      "status": "Baja",
       "detail": "Pie",
       "injuryType": "Foot",
-      "returnDate": "2026-12-06",
-      "reportedAt": "2026-12-05T18:38:00.000Z"
+      "returnDate": "2026-12-10",
+      "reportedAt": "2026-12-05T22:13:00.000Z"
     },
     {
       "teamId": "nba.new-york-knicks",
-      "player": "Karl-Anthony Towns",
-      "position": "C",
+      "player": "OG Anunoby",
+      "position": "F",
       "status": "Duda",
-      "detail": "Tendón de Aquiles",
-      "injuryType": "Achilles",
+      "detail": "Isquiotibiales",
+      "injuryType": "Hamstring",
       "returnDate": "2026-12-06",
-      "reportedAt": "2026-12-05T18:36:00.000Z"
-    },
-    {
-      "teamId": "nba.new-york-knicks",
-      "player": "Andre Drummond",
-      "position": "C",
-      "status": "Baja",
-      "detail": "Protocolo de conmoción",
-      "injuryType": "Concussion",
-      "returnDate": "2026-12-06",
-      "reportedAt": "2026-12-05T18:36:00.000Z"
+      "reportedAt": "2026-12-05T22:06:00.000Z"
     },
     {
       "teamId": "nba.new-york-knicks",
@@ -757,6 +747,16 @@
     },
     {
       "teamId": "nba.portland-trail-blazers",
+      "player": "Jrue Holiday",
+      "position": "G",
+      "status": "Baja",
+      "detail": "Hombro",
+      "injuryType": "Shoulder",
+      "returnDate": "2026-12-08",
+      "reportedAt": "2026-12-05T21:00:00.000Z"
+    },
+    {
+      "teamId": "nba.portland-trail-blazers",
       "player": "Yang Hansen",
       "position": "C",
       "status": "Baja",
@@ -764,26 +764,6 @@
       "injuryType": "Ankle",
       "returnDate": "2026-12-12",
       "reportedAt": "2026-12-05T01:11:00.000Z"
-    },
-    {
-      "teamId": "nba.portland-trail-blazers",
-      "player": "Robert Williams III",
-      "position": "C",
-      "status": "Baja",
-      "detail": "Enfermedad",
-      "injuryType": "Illness",
-      "returnDate": "2026-12-05",
-      "reportedAt": "2026-12-05T01:10:00.000Z"
-    },
-    {
-      "teamId": "nba.portland-trail-blazers",
-      "player": "Jrue Holiday",
-      "position": "G",
-      "status": "Duda",
-      "detail": "Hombro",
-      "injuryType": "Shoulder",
-      "returnDate": "2026-12-05",
-      "reportedAt": "2026-12-05T01:09:00.000Z"
     },
     {
       "teamId": "nba.portland-trail-blazers",
@@ -889,11 +869,11 @@
       "teamId": "nba.utah-jazz",
       "player": "Josh Green",
       "position": "G",
-      "status": "Duda",
+      "status": "Baja",
       "detail": "Tobillo",
       "injuryType": "Ankle",
-      "returnDate": "2026-12-06",
-      "reportedAt": "2026-12-04T05:50:00.000Z"
+      "returnDate": "2026-12-16",
+      "reportedAt": "2026-12-05T21:34:00.000Z"
     },
     {
       "teamId": "nba.utah-jazz",
@@ -924,6 +904,16 @@
       "injuryType": "Knee",
       "returnDate": "2026-12-14",
       "reportedAt": "2026-10-27T19:25:00.000Z"
+    },
+    {
+      "teamId": "nba.washington-wizards",
+      "player": "Deandre Ayton",
+      "position": "C",
+      "status": "Duda",
+      "detail": "Enfermedad",
+      "injuryType": "Illness",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-12-05T21:48:00.000Z"
     },
     {
       "teamId": "nba.washington-wizards",
