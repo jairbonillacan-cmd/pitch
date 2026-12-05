@@ -5,7 +5,7 @@
   "season": "copa-do-brasil-2026",
   "seasonLabel": "2026",
   "periodLabel": "Round of 16",
-  "updatedAt": "2026-12-04T19:37:36.155Z",
+  "updatedAt": "2026-12-05T19:05:45.802Z",
   "source": "pitchlab-football-v2",
   "provenance": "derived",
   "isDemo": false,
@@ -218,7 +218,7 @@
       "result": {
         "home": 1,
         "away": 3,
-        "observedAt": "2026-12-04T19:37:36.155Z",
+        "observedAt": "2026-12-05T19:05:45.802Z",
         "source": "pitchlab-feed"
       }
     },
@@ -252,7 +252,7 @@
       "result": {
         "home": 3,
         "away": 2,
-        "observedAt": "2026-12-04T19:37:36.155Z",
+        "observedAt": "2026-12-05T19:05:45.802Z",
         "source": "pitchlab-feed"
       }
     },
@@ -286,7 +286,7 @@
       "result": {
         "home": 4,
         "away": 0,
-        "observedAt": "2026-12-04T19:37:36.155Z",
+        "observedAt": "2026-12-05T19:05:45.802Z",
         "source": "pitchlab-feed"
       }
     },
@@ -320,7 +320,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-04T19:37:36.155Z",
+        "observedAt": "2026-12-05T19:05:45.802Z",
         "source": "pitchlab-feed"
       }
     },
@@ -354,7 +354,7 @@
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-12-04T19:37:36.155Z",
+        "observedAt": "2026-12-05T19:05:45.802Z",
         "source": "pitchlab-feed"
       }
     },
@@ -388,7 +388,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-12-04T19:37:36.155Z",
+        "observedAt": "2026-12-05T19:05:45.802Z",
         "source": "pitchlab-feed"
       }
     },
@@ -422,7 +422,7 @@
       "result": {
         "home": 3,
         "away": 0,
-        "observedAt": "2026-12-04T19:37:36.155Z",
+        "observedAt": "2026-12-05T19:05:45.802Z",
         "source": "pitchlab-feed"
       }
     },
@@ -456,7 +456,7 @@
       "result": {
         "home": 0,
         "away": 0,
-        "observedAt": "2026-12-04T19:37:36.155Z",
+        "observedAt": "2026-12-05T19:05:45.802Z",
         "source": "pitchlab-feed"
       }
     },
@@ -490,7 +490,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-04T19:37:36.155Z",
+        "observedAt": "2026-12-05T19:05:45.802Z",
         "source": "pitchlab-feed"
       }
     },
@@ -524,7 +524,7 @@
       "result": {
         "home": 0,
         "away": 0,
-        "observedAt": "2026-12-04T19:37:36.155Z",
+        "observedAt": "2026-12-05T19:05:45.802Z",
         "source": "pitchlab-feed"
       }
     },
@@ -558,7 +558,7 @@
       "result": {
         "home": 0,
         "away": 2,
-        "observedAt": "2026-12-04T19:37:36.155Z",
+        "observedAt": "2026-12-05T19:05:45.802Z",
         "source": "pitchlab-feed"
       }
     },
@@ -592,7 +592,7 @@
       "result": {
         "home": 3,
         "away": 1,
-        "observedAt": "2026-12-04T19:37:36.155Z",
+        "observedAt": "2026-12-05T19:05:45.802Z",
         "source": "pitchlab-feed"
       }
     },
@@ -626,7 +626,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-12-04T19:37:36.155Z",
+        "observedAt": "2026-12-05T19:05:45.802Z",
         "source": "pitchlab-feed"
       }
     },
@@ -660,7 +660,7 @@
       "result": {
         "home": 2,
         "away": 0,
-        "observedAt": "2026-12-04T19:37:36.155Z",
+        "observedAt": "2026-12-05T19:05:45.802Z",
         "source": "pitchlab-feed"
       }
     },
@@ -694,7 +694,7 @@
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-12-04T19:37:36.155Z",
+        "observedAt": "2026-12-05T19:05:45.802Z",
         "source": "pitchlab-feed"
       }
     },
@@ -728,7 +728,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-04T19:37:36.155Z",
+        "observedAt": "2026-12-05T19:05:45.802Z",
         "source": "pitchlab-feed"
       }
     },
@@ -757,6 +757,7 @@
         "code": "PAL",
         "logoUrl": "https://sports.bzzoiro.com/img/team/162/?bg=transparent"
       },
+      "referee": "Bruno Arleu de Araujo",
       "neutralSite": false
     }
   ],
@@ -1199,11 +1200,11 @@
         "referee": "Wilton Pereira Sampaio",
         "refereeStats": {
           "country": "Brazil",
-          "matches": 97,
-          "avgYellow": 4.98,
-          "avgRed": 0.21,
+          "matches": 98,
+          "avgYellow": 5,
+          "avgRed": 0.2,
           "avgFouls": 26.9,
-          "avgGoals": 2.47
+          "avgGoals": 2.45
         },
         "weather": {
           "description": "cloudy",
@@ -1659,11 +1660,11 @@
         "referee": "Rafael Rodrigo Klein",
         "refereeStats": {
           "country": "Brazil",
-          "matches": 88,
-          "avgYellow": 4.65,
-          "avgRed": 0.41,
+          "matches": 92,
+          "avgYellow": 4.67,
+          "avgRed": 0.4,
           "avgFouls": 26.3,
-          "avgGoals": 2.22
+          "avgGoals": 2.25
         },
         "weather": {
           "description": "unknown",
@@ -2119,11 +2120,11 @@
         "referee": "Braulio Da Silva Machado",
         "refereeStats": {
           "country": "Brazil",
-          "matches": 41,
-          "avgYellow": 5.32,
-          "avgRed": 0.22,
+          "matches": 42,
+          "avgYellow": 5.29,
+          "avgRed": 0.21,
           "avgFouls": 24.6,
-          "avgGoals": 2.17
+          "avgGoals": 2.19
         },
         "halfTimeScore": {
           "home": 2,
@@ -2573,9 +2574,9 @@
         "referee": "Felipe Fernandes de Lima",
         "refereeStats": {
           "country": "Brazil",
-          "matches": 61,
-          "avgYellow": 5.23,
-          "avgRed": 0.33,
+          "matches": 65,
+          "avgYellow": 5.43,
+          "avgRed": 0.32,
           "avgFouls": 30,
           "avgGoals": 2.23
         },
@@ -3024,11 +3025,11 @@
         "referee": "Flavio Rodrigues De Souza",
         "refereeStats": {
           "country": "Brazil",
-          "matches": 71,
-          "avgYellow": 5.25,
-          "avgRed": 0.27,
+          "matches": 76,
+          "avgYellow": 5.3,
+          "avgRed": 0.26,
           "avgFouls": 25.4,
-          "avgGoals": 2.27
+          "avgGoals": 2.25
         },
         "weather": {
           "description": "rain",
@@ -3475,11 +3476,11 @@
         "referee": "Matheus Delgado Candançan",
         "refereeStats": {
           "country": "Brazil",
-          "matches": 65,
-          "avgYellow": 4,
-          "avgRed": 0.31,
+          "matches": 69,
+          "avgYellow": 4.04,
+          "avgRed": 0.3,
           "avgFouls": 25.3,
-          "avgGoals": 2.65
+          "avgGoals": 2.62
         },
         "weather": {
           "temperatureC": 21,
@@ -3925,11 +3926,11 @@
         "referee": "Bruno Arleu de Araujo",
         "refereeStats": {
           "country": "Brazil",
-          "matches": 82,
-          "avgYellow": 5.46,
+          "matches": 85,
+          "avgYellow": 5.48,
           "avgRed": 0.2,
           "avgFouls": 27.9,
-          "avgGoals": 2.4
+          "avgGoals": 2.38
         },
         "weather": {
           "description": "rain",
@@ -4376,11 +4377,11 @@
         "referee": "Ramon Abatti Abel",
         "refereeStats": {
           "country": "Brazil",
-          "matches": 72,
-          "avgYellow": 4.97,
+          "matches": 75,
+          "avgYellow": 5.03,
           "avgRed": 0.29,
           "avgFouls": 30.4,
-          "avgGoals": 2.19
+          "avgGoals": 2.23
         },
         "weather": {
           "description": "rain",
@@ -4836,9 +4837,9 @@
         "referee": "Raphael Claus",
         "refereeStats": {
           "country": "Brazil",
-          "matches": 97,
-          "avgYellow": 3.92,
-          "avgRed": 0.24,
+          "matches": 98,
+          "avgYellow": 3.9,
+          "avgRed": 0.23,
           "avgFouls": 22.5,
           "avgGoals": 2.27
         },
@@ -5296,9 +5297,9 @@
         "referee": "Davi de Oliveira Lacerda",
         "refereeStats": {
           "country": "Brazil",
-          "matches": 88,
+          "matches": 93,
           "avgYellow": 5.05,
-          "avgRed": 0.25,
+          "avgRed": 0.24,
           "avgFouls": 24.1,
           "avgGoals": 2.35
         },
@@ -5756,11 +5757,11 @@
         "referee": "Rafael Rodrigo Klein",
         "refereeStats": {
           "country": "Brazil",
-          "matches": 88,
-          "avgYellow": 4.65,
-          "avgRed": 0.41,
+          "matches": 92,
+          "avgYellow": 4.67,
+          "avgRed": 0.4,
           "avgFouls": 26.3,
-          "avgGoals": 2.22
+          "avgGoals": 2.25
         },
         "weather": {
           "description": "unknown",
@@ -6216,11 +6217,11 @@
         "referee": "Bruno Arleu de Araujo",
         "refereeStats": {
           "country": "Brazil",
-          "matches": 82,
-          "avgYellow": 5.46,
+          "matches": 85,
+          "avgYellow": 5.48,
           "avgRed": 0.2,
           "avgFouls": 27.9,
-          "avgGoals": 2.4
+          "avgGoals": 2.38
         },
         "weather": {
           "temperatureC": 15,
@@ -6662,11 +6663,11 @@
         "referee": "Anderson Daronco",
         "refereeStats": {
           "country": "Brazil",
-          "matches": 100,
-          "avgYellow": 4.81,
-          "avgRed": 0.29,
+          "matches": 104,
+          "avgYellow": 4.79,
+          "avgRed": 0.3,
           "avgFouls": 26.7,
-          "avgGoals": 2.33
+          "avgGoals": 2.3
         },
         "weather": {
           "description": "cloudy",
@@ -7109,9 +7110,9 @@
         "referee": "Davi de Oliveira Lacerda",
         "refereeStats": {
           "country": "Brazil",
-          "matches": 88,
+          "matches": 93,
           "avgYellow": 5.05,
-          "avgRed": 0.25,
+          "avgRed": 0.24,
           "avgFouls": 24.1,
           "avgGoals": 2.35
         },
@@ -7569,11 +7570,11 @@
         "referee": "Ramon Abatti Abel",
         "refereeStats": {
           "country": "Brazil",
-          "matches": 72,
-          "avgYellow": 4.97,
+          "matches": 75,
+          "avgYellow": 5.03,
           "avgRed": 0.29,
           "avgFouls": 30.4,
-          "avgGoals": 2.19
+          "avgGoals": 2.23
         },
         "weather": {
           "temperatureC": 22,
@@ -8028,11 +8029,11 @@
         "referee": "Braulio Da Silva Machado",
         "refereeStats": {
           "country": "Brazil",
-          "matches": 41,
-          "avgYellow": 5.32,
-          "avgRed": 0.22,
+          "matches": 42,
+          "avgYellow": 5.29,
+          "avgRed": 0.21,
           "avgFouls": 24.6,
-          "avgGoals": 2.17
+          "avgGoals": 2.19
         },
         "weather": {
           "temperatureC": 20,
@@ -8514,6 +8515,16 @@
       },
       "picksAt": "2026-11-19T16:05:39.021Z",
       "matchContext": {
+        "referee": "Bruno Arleu de Araujo",
+        "refereeStats": {
+          "country": "Brazil",
+          "matches": 85,
+          "avgYellow": 5.48,
+          "avgRed": 0.2,
+          "avgFouls": 27.9,
+          "avgGoals": 2.38
+        },
+        "travelDistanceKm": 847,
         "stageName": "Final",
         "venueCity": "Porto Alegre",
         "venueCountry": "Brazil",

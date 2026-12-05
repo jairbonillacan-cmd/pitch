@@ -1,36 +1,18 @@
 {
   "schemaVersion": 1,
   "league": "serie-b",
-  "observedAt": "2026-12-04T19:37:36.155Z",
+  "observedAt": "2026-12-05T19:05:45.802Z",
   "source": "pitchlab-availability",
   "coverageStatus": "ok",
   "entries": [
     {
-      "teamId": "serie-b.ascoli",
-      "player": "Abdoul Guiebre",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "yellow_card_accumulation_suspension",
-      "injuryType": "yellow_card_accumulation_suspension",
-      "reportedAt": "2026-12-04T19:37:36.155Z"
-    },
-    {
-      "teamId": "serie-b.ascoli",
-      "player": "Gennaro Acampora",
+      "teamId": "serie-b.arezzo",
+      "player": "Luca Chierico",
       "position": "Mediocampista",
       "status": "Baja",
-      "detail": "Unknown",
-      "injuryType": "Unknown",
-      "reportedAt": "2026-12-04T19:37:36.155Z"
-    },
-    {
-      "teamId": "serie-b.ascoli",
-      "player": "Nicholas Rizzo",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "yellow_card_accumulation_suspension",
-      "injuryType": "yellow_card_accumulation_suspension",
-      "reportedAt": "2026-12-04T19:37:36.155Z"
+      "detail": "Knee Injury",
+      "injuryType": "Knee Injury",
+      "reportedAt": "2026-12-05T19:05:45.802Z"
     },
     {
       "teamId": "serie-b.empoli",
@@ -39,97 +21,79 @@
       "status": "Baja",
       "detail": "Hernia",
       "injuryType": "Hernia",
-      "reportedAt": "2026-12-04T19:37:36.155Z"
+      "reportedAt": "2026-12-05T19:05:45.802Z"
     },
     {
-      "teamId": "serie-b.cremonese",
-      "player": "Salvatore Elia",
+      "teamId": "serie-b.hellas-verona",
+      "player": "Davide De Battisti",
       "position": "Mediocampista",
       "status": "Baja",
       "detail": "Unknown",
       "injuryType": "Unknown",
-      "reportedAt": "2026-12-04T19:37:36.155Z"
+      "reportedAt": "2026-12-05T19:05:45.802Z"
     },
     {
-      "teamId": "serie-b.avellino",
-      "player": "Andrea Favilli",
-      "position": "Delantero",
+      "teamId": "serie-b.juve-stabia",
+      "player": "Marco Bellich",
+      "position": "Defensa",
       "status": "Baja",
-      "detail": "Unknown",
-      "injuryType": "Unknown",
-      "reportedAt": "2026-12-04T19:37:36.155Z"
+      "detail": "yellow_or_red_card_suspension",
+      "injuryType": "yellow_or_red_card_suspension",
+      "reportedAt": "2026-12-05T19:05:45.802Z"
     },
     {
-      "teamId": "serie-b.avellino",
-      "player": "Antony Iannarilli",
-      "position": "Portero",
-      "status": "Baja",
-      "detail": "Calf Injury",
-      "injuryType": "Calf Injury",
-      "reportedAt": "2026-12-04T19:37:36.155Z"
-    },
-    {
-      "teamId": "serie-b.avellino",
-      "player": "Luca Di Maggio",
+      "teamId": "serie-b.juve-stabia",
+      "player": "Nicola Patanè",
       "position": "Mediocampista",
       "status": "Baja",
       "detail": "Unknown",
       "injuryType": "Unknown",
-      "reportedAt": "2026-12-04T19:37:36.155Z"
+      "reportedAt": "2026-12-05T19:05:45.802Z"
     },
     {
-      "teamId": "serie-b.avellino",
-      "player": "Michele Besaggio",
+      "teamId": "serie-b.juve-stabia",
+      "player": "Terrence Douglas",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Unknown",
+      "injuryType": "Unknown",
+      "reportedAt": "2026-12-05T19:05:45.802Z"
+    },
+    {
+      "teamId": "serie-b.juve-stabia",
+      "player": "Thomas Battistella",
       "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "yellow_or_red_card_suspension",
+      "injuryType": "yellow_or_red_card_suspension",
+      "reportedAt": "2026-12-05T19:05:45.802Z"
+    },
+    {
+      "teamId": "serie-b.ascoli",
+      "player": "Abdoul Guiebre",
+      "position": "Defensa",
       "status": "Baja",
       "detail": "yellow_card_accumulation_suspension",
       "injuryType": "yellow_card_accumulation_suspension",
-      "reportedAt": "2026-12-04T19:37:36.155Z"
+      "reportedAt": "2026-12-05T19:05:45.802Z"
     },
     {
-      "teamId": "serie-b.pisa",
-      "player": "Andrea Petagna",
-      "position": "Delantero",
-      "status": "Baja",
-      "detail": "Unknown",
-      "injuryType": "Unknown",
-      "reportedAt": "2026-12-04T19:37:36.155Z"
-    },
-    {
-      "teamId": "serie-b.pisa",
-      "player": "Felipe Loyola",
+      "teamId": "serie-b.ascoli",
+      "player": "Gennaro Acampora",
       "position": "Mediocampista",
       "status": "Baja",
       "detail": "Unknown",
       "injuryType": "Unknown",
-      "reportedAt": "2026-12-04T19:37:36.155Z"
+      "reportedAt": "2026-12-05T19:05:45.802Z"
     },
     {
-      "teamId": "serie-b.pisa",
-      "player": "Samuele Angori",
-      "position": "Mediocampista",
+      "teamId": "serie-b.ascoli",
+      "player": "Nicholas Rizzo",
+      "position": "Defensa",
       "status": "Baja",
-      "detail": "Unknown",
-      "injuryType": "Unknown",
-      "reportedAt": "2026-12-04T19:37:36.155Z"
-    },
-    {
-      "teamId": "serie-b.modena",
-      "player": "Alessandro Sersanti",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Cruciate Ligament Injury",
-      "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-12-04T19:37:36.155Z"
-    },
-    {
-      "teamId": "serie-b.modena",
-      "player": "Joris Manquant",
-      "position": "Delantero",
-      "status": "Baja",
-      "detail": "Cruciate Ligament Injury",
-      "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-12-04T19:37:36.155Z"
+      "detail": "yellow_card_accumulation_suspension",
+      "injuryType": "yellow_card_accumulation_suspension",
+      "reportedAt": "2026-12-05T19:05:45.802Z"
     }
   ]
 }

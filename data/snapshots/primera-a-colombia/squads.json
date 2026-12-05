@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "primera-a-colombia",
   "seasonLabel": "2026",
-  "observedAt": "2026-12-04T19:37:36.155Z",
+  "observedAt": "2026-12-05T19:05:45.802Z",
   "teams": [
     {
       "teamId": "primera-a-colombia.independiente-medellin",
@@ -10,7 +10,7 @@
       "teamName": "Independiente Medellín",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-04T19:37:36.155Z",
+      "updatedAt": "2026-12-05T19:05:45.802Z",
       "players": [
         {
           "id": "primera-a-colombia.independiente-medellin.agustin-martegani",
@@ -1204,7 +1204,7 @@
       "teamName": "Independiente Santa Fe",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-04T19:37:36.155Z",
+      "updatedAt": "2026-12-05T19:05:45.802Z",
       "players": [
         {
           "id": "primera-a-colombia.independiente-santa-fe.alexis-zapata",
@@ -1880,14 +1880,14 @@
           "jersey": "7",
           "positionGroup": "MID",
           "positionLabel": "Mediocampista",
-          "age": null,
-          "birthDate": null,
-          "heightCm": null,
+          "age": 22,
+          "birthDate": "2004-09-07",
+          "heightCm": 178,
           "weightKg": null,
           "preferredFoot": "R",
           "nationality": "Colombia",
           "nationalityCode": null,
-          "photoKey": "pl-p:36290",
+          "photoKey": "pl-p:23850",
           "availability": "available",
           "injuryDetail": null,
           "expectedReturn": null,
@@ -1910,21 +1910,21 @@
           "candidatePicks": []
         },
         {
-          "id": "primera-a-colombia.independiente-santa-fe.jhojan-torres-85",
-          "slug": "jhojan-torres-85",
+          "id": "primera-a-colombia.independiente-santa-fe.jhojan-torres-12",
+          "slug": "jhojan-torres-12",
           "name": "Jhojan Torres",
           "shortName": "J. Torres",
           "jersey": "7",
           "positionGroup": "MID",
           "positionLabel": "Mediocampista",
-          "age": 22,
-          "birthDate": "2004-09-07",
-          "heightCm": 178,
+          "age": null,
+          "birthDate": null,
+          "heightCm": null,
           "weightKg": null,
           "preferredFoot": "R",
           "nationality": "Colombia",
           "nationalityCode": null,
-          "photoKey": "pl-p:23850",
+          "photoKey": "pl-p:36290",
           "availability": "available",
           "injuryDetail": null,
           "expectedReturn": null,
@@ -2398,7 +2398,7 @@
       "teamName": "Atlético Bucaramanga",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-04T19:37:36.155Z",
+      "updatedAt": "2026-12-05T19:05:45.802Z",
       "players": [
         {
           "id": "primera-a-colombia.atletico-bucaramanga.adrian-murillo",
@@ -3592,7 +3592,7 @@
       "teamName": "América de Cali",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-04T19:37:36.155Z",
+      "updatedAt": "2026-12-05T19:05:45.802Z",
       "players": [
         {
           "id": "primera-a-colombia.america-cali.adrian-ramos",
@@ -4424,8 +4424,8 @@
           "nationality": "Colombia",
           "nationalityCode": null,
           "photoKey": "pl-p:10030",
-          "availability": "available",
-          "injuryDetail": null,
+          "availability": "injured",
+          "injuryDetail": "Muscle Injury",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -4461,8 +4461,8 @@
           "nationality": "Colombia",
           "nationalityCode": null,
           "photoKey": "pl-p:23080",
-          "availability": "available",
-          "injuryDetail": null,
+          "availability": "injured",
+          "injuryDetail": "Muscle Injury",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -4786,7 +4786,7 @@
       "teamName": "Deportivo Cali",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-04T19:37:36.155Z",
+      "updatedAt": "2026-12-05T19:05:45.802Z",
       "players": [
         {
           "id": "primera-a-colombia.deportivo-cali.alejandro-rodriguez",
@@ -5980,7 +5980,7 @@
       "teamName": "Millonarios",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-04T19:37:36.155Z",
+      "updatedAt": "2026-12-05T19:05:45.802Z",
       "players": [
         {
           "id": "primera-a-colombia.millonarios.alex-moreno",
@@ -6072,8 +6072,8 @@
           "nationality": "Colombia",
           "nationalityCode": null,
           "photoKey": "pl-p:65462",
-          "availability": "available",
-          "injuryDetail": null,
+          "availability": "doubtful",
+          "injuryDetail": "Muscle Injury",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -6775,8 +6775,8 @@
           "nationality": "Argentina",
           "nationalityCode": null,
           "photoKey": "pl-p:19447",
-          "availability": "available",
-          "injuryDetail": null,
+          "availability": "suspended",
+          "injuryDetail": "red_card_suspension",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -6812,8 +6812,8 @@
           "nationality": "Chile",
           "nationalityCode": null,
           "photoKey": "pl-p:19444",
-          "availability": "available",
-          "injuryDetail": null,
+          "availability": "injured",
+          "injuryDetail": "Calf Injury",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -7137,7 +7137,7 @@
       "teamName": "Once Caldas",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-04T19:37:36.155Z",
+      "updatedAt": "2026-12-05T19:05:45.802Z",
       "players": [
         {
           "id": "primera-a-colombia.once-caldas.andres-colorado",
@@ -8294,7 +8294,7 @@
       "teamName": "Atlético Nacional",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-04T19:37:36.155Z",
+      "updatedAt": "2026-12-05T19:05:45.802Z",
       "players": [
         {
           "id": "primera-a-colombia.atletico-nacional.alfredo-morelos",

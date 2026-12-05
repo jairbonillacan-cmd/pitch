@@ -4,8 +4,8 @@
   "logoUrl": "https://sports.bzzoiro.com/img/basketball/league/1/?bg=transparent",
   "season": "nba-2026-27",
   "seasonLabel": "Temporada 2026-27",
-  "periodLabel": "3 dic – 7 dic",
-  "updatedAt": "2026-12-05T13:36:55.108Z",
+  "periodLabel": "4 dic – 7 dic",
+  "updatedAt": "2026-12-05T19:04:52.096Z",
   "source": "bzzoiro",
   "provenance": "derived",
   "isDemo": false,
@@ -373,36 +373,6 @@
   },
   "games": [
     {
-      "id": "nba-2026-12-04-uta-por",
-      "league": "nba",
-      "season": "nba-2026-27",
-      "startTime": "2026-12-04T03:00:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "nba.portland-trail-blazers",
-        "league": "nba",
-        "name": "Portland Trail Blazers",
-        "shortName": "Trail Blazers",
-        "code": "POR",
-        "logoUrl": "https://sports.bzzoiro.com/img/basketball/team/8/?bg=transparent"
-      },
-      "away": {
-        "id": "nba.utah-jazz",
-        "league": "nba",
-        "name": "Utah Jazz",
-        "shortName": "Jazz",
-        "code": "UTA",
-        "logoUrl": "https://sports.bzzoiro.com/img/basketball/team/18/?bg=transparent"
-      },
-      "neutralSite": false,
-      "result": {
-        "home": 118,
-        "away": 109,
-        "observedAt": "2026-12-05T13:36:02.465Z",
-        "source": "bzzoiro"
-      }
-    },
-    {
       "id": "nba-2026-12-05-phi-atl",
       "league": "nba",
       "season": "nba-2026-27",
@@ -428,7 +398,7 @@
       "result": {
         "home": 107,
         "away": 98,
-        "observedAt": "2026-12-05T13:36:02.465Z",
+        "observedAt": "2026-12-05T19:03:59.706Z",
         "source": "bzzoiro"
       }
     },
@@ -458,7 +428,7 @@
       "result": {
         "home": 122,
         "away": 129,
-        "observedAt": "2026-12-05T13:36:02.465Z",
+        "observedAt": "2026-12-05T19:03:59.706Z",
         "source": "bzzoiro"
       }
     },
@@ -776,260 +746,6 @@
     }
   ],
   "analyses": {
-    "nba-2026-12-04-uta-por": {
-      "game": "nba-2026-12-04-uta-por",
-      "model": {
-        "id": "pitchlab-ratings-nba",
-        "version": "1.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 118.21105041818518,
-        "away": 105.64480618016276,
-        "total": 223.85585659834794,
-        "margin": 12.56624423802242
-      },
-      "x12": [
-        0.8331365348941464,
-        0,
-        0.1668634651058536
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Trail Blazers gana",
-          "p": 0.8331365348941464,
-          "fairOdds": 1.200283456693031
-        },
-        {
-          "market": "h2h",
-          "selection": "Jazz gana",
-          "p": 0.1668634651058536,
-          "fairOdds": 5.992923611922044
-        },
-        {
-          "market": "spreads",
-          "selection": "POR cubre",
-          "line": -12.5,
-          "p": 0.5020328984470643,
-          "fairOdds": 1.9919013337438536
-        },
-        {
-          "market": "spreads",
-          "selection": "UTA cubre",
-          "line": 12.5,
-          "p": 0.49796710155293566,
-          "fairOdds": 2.0081647901667585
-        },
-        {
-          "market": "totals",
-          "selection": "Más",
-          "line": 224.5,
-          "p": 0.48611215094814986,
-          "fairOdds": 2.0571384567316913
-        },
-        {
-          "market": "totals",
-          "selection": "Menos",
-          "line": 224.5,
-          "p": 0.5138878490518501,
-          "fairOdds": 1.9459498835106768
-        },
-        {
-          "market": "team_totals",
-          "selection": "POR más de 118.5",
-          "line": 118.5,
-          "p": 0.49118865397774125,
-          "fairOdds": 2.035877644774173
-        },
-        {
-          "market": "team_totals",
-          "selection": "POR menos de 118.5",
-          "line": 118.5,
-          "p": 0.5088113460222587,
-          "fairOdds": 1.965364978233511
-        },
-        {
-          "market": "team_totals",
-          "selection": "UTA más de 105.5",
-          "line": 105.5,
-          "p": 0.504416050832725,
-          "fairOdds": 1.982490442857896
-        },
-        {
-          "market": "team_totals",
-          "selection": "UTA menos de 105.5",
-          "line": 105.5,
-          "p": 0.495583949167275,
-          "fairOdds": 2.0178216055630744
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Ganador",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Trail Blazers gana",
-              "p": 0.8331365348941464,
-              "fairOdds": 1.200283456693031
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Jazz gana",
-              "p": 0.1668634651058536,
-              "fairOdds": 5.992923611922044
-            }
-          ]
-        },
-        {
-          "group": "Spread POR -12.5",
-          "rows": [
-            {
-              "market": "spreads",
-              "selection": "home",
-              "label": "POR cubre",
-              "line": -12.5,
-              "p": 0.5020328984470643,
-              "fairOdds": 1.9919013337438536
-            },
-            {
-              "market": "spreads",
-              "selection": "away",
-              "label": "UTA cubre",
-              "line": 12.5,
-              "p": 0.49796710155293566,
-              "fairOdds": 2.0081647901667585
-            }
-          ]
-        },
-        {
-          "group": "Total 224.5",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over",
-              "label": "Más",
-              "line": 224.5,
-              "p": 0.48611215094814986,
-              "fairOdds": 2.0571384567316913
-            },
-            {
-              "market": "totals",
-              "selection": "under",
-              "label": "Menos",
-              "line": 224.5,
-              "p": 0.5138878490518501,
-              "fairOdds": 1.9459498835106768
-            }
-          ]
-        },
-        {
-          "group": "Puntos por equipo",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "POR más de 118.5",
-              "line": 118.5,
-              "p": 0.49118865397774125,
-              "fairOdds": 2.035877644774173
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "POR menos de 118.5",
-              "line": 118.5,
-              "p": 0.5088113460222587,
-              "fairOdds": 1.965364978233511
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "UTA más de 105.5",
-              "line": 105.5,
-              "p": 0.504416050832725,
-              "fairOdds": 1.982490442857896
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "UTA menos de 105.5",
-              "line": 105.5,
-              "p": 0.495583949167275,
-              "fairOdds": 2.0178216055630744
-            }
-          ]
-        }
-      ],
-      "factors": [
-        {
-          "key": "home_projection",
-          "label": "Local",
-          "value": "118.2 pts proyectados",
-          "detail": "20 partidos esta temporada"
-        },
-        {
-          "key": "away_projection",
-          "label": "Visitante",
-          "value": "105.6 pts proyectados",
-          "detail": "21 partidos esta temporada"
-        },
-        {
-          "key": "rest",
-          "label": "Descanso",
-          "value": "POR: 4 días de descanso",
-          "detail": "UTA: 4 días de descanso"
-        }
-      ],
-      "steps": [
-        "Sincronizando NBA · corte 1 dic 2026, 07:54",
-        "Ataque y defensa actualizados partido a partido (2945 partidos)",
-        "Localía y altitud incluidas",
-        "Proyección 118.2 – 105.6 · margen +12.6",
-        "Simulando escenarios de margen y total",
-        "10 mercados listos"
-      ],
-      "inputsAsOf": "2026-12-01T07:54:00.848Z",
-      "publishedAt": "2026-12-01T07:54:00.848Z",
-      "source": "bzzoiro",
-      "picks": [
-        {
-          "profile": "conservadora",
-          "market": "h2h",
-          "selection": "home",
-          "label": "Trail Blazers gana",
-          "p": 0.8331365348941464,
-          "fairOdds": 1.200283456693031
-        },
-        {
-          "profile": "arriesgada",
-          "market": "totals",
-          "selection": "under",
-          "label": "Menos de 224.5 puntos",
-          "line": 224.5,
-          "p": 0.5138878490518501,
-          "fairOdds": 1.9459498835106768
-        }
-      ],
-      "confidence": {
-        "score": 97,
-        "level": "alta",
-        "reasons": [
-          "Favorito claro",
-          "Muestra suficiente"
-        ]
-      },
-      "insights": {
-        "why": [
-          "Trail Blazers gana en 83 % de los escenarios, por 12.6 puntos en promedio.",
-          "Se esperan 223.9 pts: 118.2 de Trail Blazers y 105.6 de Jazz."
-        ]
-      }
-    },
     "nba-2026-12-05-phi-atl": {
       "game": "nba-2026-12-05-phi-atl",
       "model": {

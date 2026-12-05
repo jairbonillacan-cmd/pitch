@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "bundesliga-2",
   "season": "2026/27",
-  "updatedAt": "2026-12-04T19:37:36.155Z",
+  "updatedAt": "2026-12-05T19:05:45.802Z",
   "matches": [
     {
       "id": "bundesliga-2-2026-08-07-bochum-hertha-bsc-1qv1vj",
@@ -1311,6 +1311,39 @@
       "awayTeam": "bundesliga-2.sg-dynamo-dresden",
       "homeScore": 0,
       "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "bundesliga-2-2026-12-05-karlsruher-holstein-kiel-k8gfa3",
+      "date": "2026-12-05",
+      "startTime": "2026-12-05T12:00:00.000Z",
+      "round": "Regular season · Matchday 14",
+      "homeTeam": "bundesliga-2.karlsruher",
+      "awayTeam": "bundesliga-2.holstein-kiel",
+      "homeScore": 0,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "bundesliga-2-2026-12-05-nurnberg-bochum-iebola",
+      "date": "2026-12-05",
+      "startTime": "2026-12-05T12:00:00.000Z",
+      "round": "Regular season · Matchday 14",
+      "homeTeam": "bundesliga-2.nurnberg",
+      "awayTeam": "bundesliga-2.bochum",
+      "homeScore": 1,
+      "awayScore": 3,
+      "neutralSite": false
+    },
+    {
+      "id": "bundesliga-2-2026-12-05-kaiserslautern-greuther-furth-t4uosw",
+      "date": "2026-12-05",
+      "startTime": "2026-12-05T12:00:00.000Z",
+      "round": "Regular season · Matchday 14",
+      "homeTeam": "bundesliga-2.kaiserslautern",
+      "awayTeam": "bundesliga-2.greuther-furth",
+      "homeScore": 3,
+      "awayScore": 2,
       "neutralSite": false
     }
   ]

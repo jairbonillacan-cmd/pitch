@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "serie-b",
   "season": "2026/27",
-  "updatedAt": "2026-12-04T19:37:36.155Z",
+  "updatedAt": "2026-12-05T19:05:45.802Z",
   "matches": [
     {
       "id": "serie-b-2026-08-21-l-r-vicenza-catanzaro-j05jn1",
@@ -1541,6 +1541,61 @@
       "homeTeam": "serie-b.catanzaro",
       "awayTeam": "serie-b.avellino",
       "homeScore": 2,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "serie-b-2026-12-04-pisa-sampdoria-ayp9dx",
+      "date": "2026-12-04",
+      "startTime": "2026-12-04T19:30:00.000Z",
+      "round": "Regular season · Matchday 15",
+      "homeTeam": "serie-b.pisa",
+      "awayTeam": "serie-b.sampdoria",
+      "homeScore": 2,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "serie-b-2026-12-05-modena-arezzo-se8i8c",
+      "date": "2026-12-05",
+      "startTime": "2026-12-05T14:00:00.000Z",
+      "round": "Regular season · Matchday 15",
+      "homeTeam": "serie-b.modena",
+      "awayTeam": "serie-b.arezzo",
+      "homeScore": 3,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "serie-b-2026-12-05-mantova-ascoli-rcaquj",
+      "date": "2026-12-05",
+      "startTime": "2026-12-05T14:00:00.000Z",
+      "round": "Regular season · Matchday 15",
+      "homeTeam": "serie-b.mantova",
+      "awayTeam": "serie-b.ascoli",
+      "homeScore": 2,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "serie-b-2026-12-05-cesena-carrarese-pidlwq",
+      "date": "2026-12-05",
+      "startTime": "2026-12-05T14:00:00.000Z",
+      "round": "Regular season · Matchday 15",
+      "homeTeam": "serie-b.cesena",
+      "awayTeam": "serie-b.carrarese",
+      "homeScore": 0,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "serie-b-2026-12-05-padova-l-r-vicenza-tomvmr",
+      "date": "2026-12-05",
+      "startTime": "2026-12-05T16:15:00.000Z",
+      "round": "Regular season · Matchday 15",
+      "homeTeam": "serie-b.padova",
+      "awayTeam": "serie-b.l-r-vicenza",
+      "homeScore": 1,
       "awayScore": 1,
       "neutralSite": false
     }

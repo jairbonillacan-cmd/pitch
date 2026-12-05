@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "caf-champions",
   "season": "2026/27",
-  "updatedAt": "2026-12-04T19:37:36.155Z",
+  "updatedAt": "2026-12-05T19:05:45.802Z",
   "matches": [
     {
       "id": "caf-champions-2026-09-04-swehly-kvz-u51eqt",
@@ -1079,6 +1079,39 @@
       "homeTeam": "caf-champions.al-hilal-omdurman",
       "awayTeam": "caf-champions.horoya",
       "homeScore": 0,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "caf-champions-2026-12-04-mc-alger-zamalek-nqrod1",
+      "date": "2026-12-04",
+      "startTime": "2026-12-04T19:00:00.000Z",
+      "round": "Group B · Matchday 2",
+      "homeTeam": "caf-champions.mc-alger",
+      "awayTeam": "caf-champions.zamalek",
+      "homeScore": 0,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "caf-champions-2026-12-05-orlando-pirate-rs-berkane-uzinte",
+      "date": "2026-12-05",
+      "startTime": "2026-12-05T13:00:00.000Z",
+      "round": "Group C · Matchday 2",
+      "homeTeam": "caf-champions.orlando-pirates",
+      "awayTeam": "caf-champions.rs-berkane",
+      "homeScore": 0,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "caf-champions-2026-12-05-africain-young-africans-szolfz",
+      "date": "2026-12-05",
+      "startTime": "2026-12-05T16:00:00.000Z",
+      "round": "Group B · Matchday 2",
+      "homeTeam": "caf-champions.africain",
+      "awayTeam": "caf-champions.young-africans",
+      "homeScore": 1,
       "awayScore": 0,
       "neutralSite": false
     }
