@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "league": "nhl",
-  "observedAt": "2026-12-05T19:04:52.096Z",
+  "observedAt": "2026-12-05T20:19:38.269Z",
   "source": "espn-public-nhl",
   "coverageStatus": "ok",
   "entries": [
@@ -59,11 +59,11 @@
       "teamId": "nhl.calgary-flames",
       "player": "Brennan Othmann",
       "position": "LW",
-      "status": "Duda",
+      "status": "Baja",
       "detail": "Upper Body",
       "injuryType": "Upper Body",
-      "returnDate": "2026-12-05",
-      "reportedAt": "2026-12-04T14:31:00.000Z"
+      "returnDate": "2026-12-08",
+      "reportedAt": "2026-12-05T20:12:00.000Z"
     },
     {
       "teamId": "nhl.calgary-flames",
@@ -397,6 +397,16 @@
     },
     {
       "teamId": "nhl.new-jersey-devils",
+      "player": "Amadeus Lombardi",
+      "position": "C",
+      "status": "Baja",
+      "detail": "Protocolo de conmoción",
+      "injuryType": "Concussion",
+      "returnDate": "2026-12-12",
+      "reportedAt": "2026-12-05T19:20:00.000Z"
+    },
+    {
+      "teamId": "nhl.new-jersey-devils",
       "player": "Jesper Bratt",
       "position": "LW",
       "status": "Baja",
@@ -414,16 +424,6 @@
       "injuryType": "Ankle",
       "returnDate": "2026-12-26",
       "reportedAt": "2026-12-04T17:06:00.000Z"
-    },
-    {
-      "teamId": "nhl.new-jersey-devils",
-      "player": "Amadeus Lombardi",
-      "position": "C",
-      "status": "Baja",
-      "detail": "Head",
-      "injuryType": "Head",
-      "returnDate": "2026-12-07",
-      "reportedAt": "2026-12-04T03:02:00.000Z"
     },
     {
       "teamId": "nhl.new-york-islanders",
@@ -912,7 +912,7 @@
       "status": "Baja",
       "detail": "Rodilla",
       "injuryType": "Knee",
-      "returnDate": "2026-12-05",
+      "returnDate": "2026-12-07",
       "reportedAt": "2026-12-01T16:33:00.000Z"
     },
     {
@@ -934,16 +934,6 @@
       "injuryType": "Upper Body",
       "returnDate": "2026-12-10",
       "reportedAt": "2026-11-27T15:11:00.000Z"
-    },
-    {
-      "teamId": "nhl.winnipeg-jets",
-      "player": "Isak Rosen",
-      "position": "RW",
-      "status": "Baja",
-      "detail": "Upper Body",
-      "injuryType": "Upper Body",
-      "returnDate": "2026-12-05",
-      "reportedAt": "2026-12-04T21:12:00.000Z"
     }
   ]
 }

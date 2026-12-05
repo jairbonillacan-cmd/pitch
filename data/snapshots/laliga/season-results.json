@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "laliga",
   "season": "laliga-2026-27",
-  "updatedAt": "2026-12-04T13:58:39.848Z",
+  "updatedAt": "2026-12-05T20:20:47.441Z",
   "matches": [
     {
       "id": "la-liga:2026-27:alaves:getafe",
@@ -291,25 +291,25 @@
       "neutralSite": false
     },
     {
-      "id": "laliga-espn-401882901",
+      "id": "la-liga:2026-27:barcelona:rayo-vallecano",
       "date": "2026-08-31",
-      "startTime": "2026-08-31T17:30Z",
-      "round": null,
-      "homeTeam": "laliga.osasuna",
-      "awayTeam": "laliga.getafe",
-      "homeScore": 1,
-      "awayScore": 0,
-      "neutralSite": false
-    },
-    {
-      "id": "laliga-espn-401882903",
-      "date": "2026-08-31",
-      "startTime": "2026-08-31T19:30Z",
-      "round": null,
+      "startTime": "2026-08-31T12:00:00Z",
+      "round": "Jornada 3",
       "homeTeam": "laliga.barcelona",
       "awayTeam": "laliga.rayo-vallecano",
       "homeScore": 5,
       "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "la-liga:2026-27:osasuna:getafe",
+      "date": "2026-08-31",
+      "startTime": "2026-08-31T12:00:00Z",
+      "round": "Jornada 3",
+      "homeTeam": "laliga.osasuna",
+      "awayTeam": "laliga.getafe",
+      "homeScore": 1,
+      "awayScore": 0,
       "neutralSite": false
     },
     {
@@ -1641,6 +1641,39 @@
       "awayTeam": "laliga.espanyol",
       "homeScore": 2,
       "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "laliga-espn-401882780",
+      "date": "2026-12-05",
+      "startTime": "2026-12-05T13:00Z",
+      "round": null,
+      "homeTeam": "laliga.racing-santander",
+      "awayTeam": "laliga.alaves",
+      "homeScore": 1,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "laliga-espn-401882779",
+      "date": "2026-12-05",
+      "startTime": "2026-12-05T15:15Z",
+      "round": null,
+      "homeTeam": "laliga.rayo-vallecano",
+      "awayTeam": "laliga.levante",
+      "homeScore": 2,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "laliga-espn-401882777",
+      "date": "2026-12-05",
+      "startTime": "2026-12-05T17:30Z",
+      "round": null,
+      "homeTeam": "laliga.villarreal",
+      "awayTeam": "laliga.real-sociedad",
+      "homeScore": 3,
+      "awayScore": 1,
       "neutralSite": false
     }
   ]

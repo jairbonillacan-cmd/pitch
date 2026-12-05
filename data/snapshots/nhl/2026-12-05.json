@@ -5,7 +5,7 @@
   "season": "nhl-2026-27",
   "seasonLabel": "Temporada 2026-27",
   "periodLabel": "4 dic – 7 dic",
-  "updatedAt": "2026-12-05T19:04:52.096Z",
+  "updatedAt": "2026-12-05T20:19:38.269Z",
   "source": "bzzoiro",
   "provenance": "derived",
   "isDemo": false,
@@ -388,7 +388,7 @@
       "result": {
         "home": 2,
         "away": 3,
-        "observedAt": "2026-12-05T19:03:59.706Z",
+        "observedAt": "2026-12-05T20:18:45.511Z",
         "source": "bzzoiro"
       }
     },
@@ -416,7 +416,7 @@
       "result": {
         "home": 3,
         "away": 0,
-        "observedAt": "2026-12-05T19:03:59.706Z",
+        "observedAt": "2026-12-05T20:18:45.511Z",
         "source": "bzzoiro"
       }
     },
@@ -444,7 +444,7 @@
       "result": {
         "home": 4,
         "away": 6,
-        "observedAt": "2026-12-05T19:03:59.706Z",
+        "observedAt": "2026-12-05T20:18:45.511Z",
         "source": "bzzoiro"
       }
     },
@@ -472,7 +472,7 @@
       "result": {
         "home": 7,
         "away": 4,
-        "observedAt": "2026-12-05T19:03:59.706Z",
+        "observedAt": "2026-12-05T20:18:45.511Z",
         "source": "bzzoiro"
       }
     },
@@ -496,7 +496,6 @@
         "shortName": "Panthers",
         "code": "FLA"
       },
-      "referee": "Jon McIsaac",
       "neutralSite": false
     },
     {
@@ -519,7 +518,6 @@
         "shortName": "Red Wings",
         "code": "DET"
       },
-      "referee": "Kelly Sutherland",
       "neutralSite": false
     },
     {
@@ -527,7 +525,7 @@
       "league": "nhl",
       "season": "nhl-2026-27",
       "startTime": "2026-12-05T19:00:00.000Z",
-      "status": "scheduled",
+      "status": "in_progress",
       "home": {
         "id": "nhl.nashville-predators",
         "league": "nhl",
@@ -542,7 +540,6 @@
         "shortName": "Blue Jackets",
         "code": "CBJ"
       },
-      "referee": "Justin Kea",
       "neutralSite": false
     },
     {
@@ -550,7 +547,7 @@
       "league": "nhl",
       "season": "nhl-2026-27",
       "startTime": "2026-12-05T20:00:00.000Z",
-      "status": "scheduled",
+      "status": "in_progress",
       "home": {
         "id": "nhl.pittsburgh-penguins",
         "league": "nhl",
@@ -587,7 +584,6 @@
         "shortName": "Capitals",
         "code": "WSH"
       },
-      "referee": "Pierre Lambert",
       "neutralSite": false
     },
     {

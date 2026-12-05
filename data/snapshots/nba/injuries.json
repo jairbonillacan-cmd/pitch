@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "league": "nba",
-  "observedAt": "2026-12-05T19:04:52.096Z",
+  "observedAt": "2026-12-05T20:19:38.269Z",
   "source": "espn-public-nba",
   "coverageStatus": "ok",
   "entries": [
@@ -527,6 +527,16 @@
     },
     {
       "teamId": "nba.new-orleans-pelicans",
+      "player": "Jalen Green",
+      "position": "G",
+      "status": "Duda",
+      "detail": "Enfermedad",
+      "injuryType": "Illness",
+      "returnDate": "2026-12-07",
+      "reportedAt": "2026-12-05T19:31:00.000Z"
+    },
+    {
+      "teamId": "nba.new-orleans-pelicans",
       "player": "Herbert Jones",
       "position": "F",
       "status": "Duda",
@@ -542,16 +552,6 @@
       "status": "Duda",
       "detail": "Pie",
       "injuryType": "Foot",
-      "returnDate": "2026-12-07",
-      "reportedAt": "2026-12-03T05:51:00.000Z"
-    },
-    {
-      "teamId": "nba.new-orleans-pelicans",
-      "player": "Jalen Green",
-      "position": "G",
-      "status": "Duda",
-      "detail": "Enfermedad",
-      "injuryType": "Illness",
       "returnDate": "2026-12-07",
       "reportedAt": "2026-12-03T05:51:00.000Z"
     },
