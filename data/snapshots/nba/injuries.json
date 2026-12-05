@@ -1,10 +1,20 @@
 {
   "schemaVersion": 1,
   "league": "nba",
-  "observedAt": "2026-12-05T00:07:44.749Z",
+  "observedAt": "2026-12-05T13:36:55.108Z",
   "source": "espn-public-nba",
   "coverageStatus": "ok",
   "entries": [
+    {
+      "teamId": "nba.atlanta-hawks",
+      "player": "Luguentz Dort",
+      "position": "G",
+      "status": "Duda",
+      "detail": "Hombro",
+      "injuryType": "Shoulder",
+      "returnDate": "2026-12-12",
+      "reportedAt": "2026-12-05T07:00:00.000Z"
+    },
     {
       "teamId": "nba.atlanta-hawks",
       "player": "Asa Newell",
@@ -139,31 +149,21 @@
       "teamId": "nba.dallas-mavericks",
       "player": "Marcus Sasser",
       "position": "G",
-      "status": "Duda",
+      "status": "Baja",
       "detail": "Leg",
       "injuryType": "Leg",
-      "returnDate": "2026-12-04",
-      "reportedAt": "2026-12-03T22:51:00.000Z"
+      "returnDate": "2026-12-14",
+      "reportedAt": "2026-12-05T01:44:00.000Z"
     },
     {
       "teamId": "nba.dallas-mavericks",
       "player": "Caleb Martin",
       "position": "F",
-      "status": "Duda",
+      "status": "Baja",
       "detail": "Tobillo",
       "injuryType": "Ankle",
-      "returnDate": "2026-12-04",
-      "reportedAt": "2026-12-03T22:50:00.000Z"
-    },
-    {
-      "teamId": "nba.dallas-mavericks",
-      "player": "Tobi Lawal",
-      "position": "F",
-      "status": "Baja",
-      "detail": "Ingle",
-      "injuryType": "Groin",
-      "returnDate": "2026-12-04",
-      "reportedAt": "2026-12-03T22:48:00.000Z"
+      "returnDate": "2026-12-14",
+      "reportedAt": "2026-12-05T01:43:00.000Z"
     },
     {
       "teamId": "nba.dallas-mavericks",
@@ -767,23 +767,33 @@
     },
     {
       "teamId": "nba.portland-trail-blazers",
+      "player": "Yang Hansen",
+      "position": "C",
+      "status": "Baja",
+      "detail": "Tobillo",
+      "injuryType": "Ankle",
+      "returnDate": "2026-12-12",
+      "reportedAt": "2026-12-05T01:11:00.000Z"
+    },
+    {
+      "teamId": "nba.portland-trail-blazers",
       "player": "Robert Williams III",
       "position": "C",
       "status": "Baja",
       "detail": "Enfermedad",
       "injuryType": "Illness",
       "returnDate": "2026-12-05",
-      "reportedAt": "2026-12-03T21:05:00.000Z"
+      "reportedAt": "2026-12-05T01:10:00.000Z"
     },
     {
       "teamId": "nba.portland-trail-blazers",
-      "player": "Yang Hansen",
-      "position": "C",
-      "status": "Baja",
-      "detail": "Tobillo",
-      "injuryType": "Ankle",
+      "player": "Jrue Holiday",
+      "position": "G",
+      "status": "Duda",
+      "detail": "Hombro",
+      "injuryType": "Shoulder",
       "returnDate": "2026-12-05",
-      "reportedAt": "2026-12-03T01:15:00.000Z"
+      "reportedAt": "2026-12-05T01:09:00.000Z"
     },
     {
       "teamId": "nba.portland-trail-blazers",
@@ -792,8 +802,8 @@
       "status": "Baja",
       "detail": "Gemelo",
       "injuryType": "Calf",
-      "returnDate": "2026-12-05",
-      "reportedAt": "2026-12-03T01:11:00.000Z"
+      "returnDate": "2026-12-12",
+      "reportedAt": "2026-12-05T01:06:00.000Z"
     },
     {
       "teamId": "nba.portland-trail-blazers",
