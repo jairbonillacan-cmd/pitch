@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "league": "nba",
-  "observedAt": "2026-12-04T19:36:42.258Z",
+  "observedAt": "2026-12-05T00:07:44.749Z",
   "source": "espn-public-nba",
   "coverageStatus": "ok",
   "entries": [
@@ -207,13 +207,13 @@
     },
     {
       "teamId": "nba.detroit-pistons",
-      "player": "Jalen Duren",
-      "position": "C",
+      "player": "Ebuka Okorie",
+      "position": "G",
       "status": "Baja",
-      "detail": "Tobillo",
-      "injuryType": "Ankle",
-      "returnDate": "2026-12-13",
-      "reportedAt": "2026-12-02T20:03:00.000Z"
+      "detail": "Oblique",
+      "injuryType": "Oblique",
+      "returnDate": "2026-12-05",
+      "reportedAt": "2026-12-04T22:19:00.000Z"
     },
     {
       "teamId": "nba.detroit-pistons",
@@ -222,18 +222,18 @@
       "status": "Baja",
       "detail": "Rodilla",
       "injuryType": "Knee",
-      "returnDate": "2026-12-05",
-      "reportedAt": "2026-12-02T18:05:00.000Z"
+      "returnDate": "2026-12-13",
+      "reportedAt": "2026-12-04T22:19:00.000Z"
     },
     {
       "teamId": "nba.detroit-pistons",
-      "player": "Ebuka Okorie",
-      "position": "G",
+      "player": "Jalen Duren",
+      "position": "C",
       "status": "Baja",
-      "detail": "Oblique",
-      "injuryType": "Oblique",
+      "detail": "Tobillo",
+      "injuryType": "Ankle",
       "returnDate": "2026-12-13",
-      "reportedAt": "2026-11-24T18:37:00.000Z"
+      "reportedAt": "2026-12-02T20:03:00.000Z"
     },
     {
       "teamId": "nba.detroit-pistons",
@@ -284,26 +284,6 @@
       "injuryType": "Knee",
       "returnDate": "2027-01-02",
       "reportedAt": "2026-10-16T16:11:00.000Z"
-    },
-    {
-      "teamId": "nba.houston-rockets",
-      "player": "Fred VanVleet",
-      "position": "G",
-      "status": "Duda",
-      "detail": "Rest",
-      "injuryType": "Rest",
-      "returnDate": "2026-12-06",
-      "reportedAt": "2026-12-02T14:57:00.000Z"
-    },
-    {
-      "teamId": "nba.houston-rockets",
-      "player": "Isaiah Crawford",
-      "position": "F",
-      "status": "Duda",
-      "detail": "Rodilla",
-      "injuryType": "Knee",
-      "returnDate": "2026-12-06",
-      "reportedAt": "2026-12-02T14:57:00.000Z"
     },
     {
       "teamId": "nba.indiana-pacers",
@@ -357,6 +337,16 @@
     },
     {
       "teamId": "nba.los-angeles-clippers",
+      "player": "Yanic Konan Niederhauser",
+      "position": "C",
+      "status": "Baja",
+      "detail": "Toe",
+      "injuryType": "Toe",
+      "returnDate": "2026-12-10",
+      "reportedAt": "2026-12-04T20:51:00.000Z"
+    },
+    {
+      "teamId": "nba.los-angeles-clippers",
       "player": "Darius Garland",
       "position": "G",
       "status": "Duda",
@@ -384,16 +374,6 @@
       "injuryType": "Hamstring",
       "returnDate": "2026-12-06",
       "reportedAt": "2026-12-03T06:04:00.000Z"
-    },
-    {
-      "teamId": "nba.los-angeles-clippers",
-      "player": "Yanic Konan Niederhauser",
-      "position": "C",
-      "status": "Baja",
-      "detail": "Toe",
-      "injuryType": "Toe",
-      "returnDate": "2026-12-06",
-      "reportedAt": "2026-12-02T21:23:00.000Z"
     },
     {
       "teamId": "nba.los-angeles-clippers",
@@ -877,6 +857,16 @@
     },
     {
       "teamId": "nba.toronto-raptors",
+      "player": "Kawhi Leonard",
+      "position": "F",
+      "status": "Baja",
+      "detail": "Rodilla",
+      "injuryType": "Knee",
+      "returnDate": "2026-12-13",
+      "reportedAt": "2026-12-04T20:43:00.000Z"
+    },
+    {
+      "teamId": "nba.toronto-raptors",
       "player": "Collin Murray-Boyles",
       "position": "F",
       "status": "Duda",
@@ -914,16 +904,6 @@
       "injuryType": "Foot",
       "returnDate": "2026-12-07",
       "reportedAt": "2026-12-03T05:53:00.000Z"
-    },
-    {
-      "teamId": "nba.toronto-raptors",
-      "player": "Kawhi Leonard",
-      "position": "F",
-      "status": "Baja",
-      "detail": "Rodilla",
-      "injuryType": "Knee",
-      "returnDate": "2026-12-07",
-      "reportedAt": "2026-12-02T00:22:00.000Z"
     },
     {
       "teamId": "nba.toronto-raptors",

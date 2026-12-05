@@ -13518,6 +13518,84 @@
     },
     "bundesliga-2026-27-md12-elversberg-stuttgart": {
       "game": "bundesliga-2026-27-md12-elversberg-stuttgart",
+      "cortex": {
+        "headline": "Stuttgart con más probabilidad, pero el margen ante Elversberg es corto",
+        "headlineOrigin": "ia",
+        "sections": [
+          {
+            "key": "lectura",
+            "title": "La lectura",
+            "text": "Stuttgart llega con 43 % de probabilidad frente al 32 % de Elversberg, y sostiene esa ventaja con una diferencia de goles de 0 contra -7 del local. Elversberg suma 13 puntos por 14 del visitante, así que la distancia en la tabla es mínima y juega en casa.",
+            "origin": "ia"
+          },
+          {
+            "key": "goles",
+            "title": "Goles",
+            "text": "El total esperado es 3.49, con 67 % de más de 2.5 y 69 % de ambos anotan. El reparto es casi parejo: 1.69 para Elversberg y 1.80 para Stuttgart, sin un lado que cargue claramente el peso del gol.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Goles esperados",
+                "home": 1.69,
+                "away": 1.8
+              },
+              {
+                "label": "Ambos anotan",
+                "value": "69 %"
+              },
+              {
+                "label": "Más de 2.5 goles",
+                "value": "67 %"
+              }
+            ]
+          },
+          {
+            "key": "ritmo",
+            "title": "Ritmo del partido",
+            "text": "Los tiros de esquina vienen equilibrados, 5.4 de Elversberg y 5.2 de Stuttgart para un total de 10.6. Las faltas son idénticas, 11.4 por lado y 22.8 en conjunto, con 3.7 amarillas: un partido cortado pero sin un dominador claro del empuje.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Tiros de esquina",
+                "home": 5.4,
+                "away": 5.2
+              },
+              {
+                "label": "Faltas",
+                "home": 11.4,
+                "away": 11.4
+              },
+              {
+                "label": "Amarillas",
+                "home": 1.8,
+                "away": 1.9
+              }
+            ]
+          },
+          {
+            "key": "tabla",
+            "title": "Tabla y descanso",
+            "text": "Elversberg es 13 con 13 puntos y diferencia de -7 tras 11 jornadas. Stuttgart es 9 con 14 puntos y diferencia de 0. Ambos llegan con 8 días de descanso, sin ventaja física de un lado.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Puntos",
+                "home": 13,
+                "away": 14
+              }
+            ]
+          },
+          {
+            "key": "cambia",
+            "title": "Qué podría cambiarlo",
+            "text": "Las alineaciones pueden ajustar el peso ofensivo de cada lado. El criterio del árbitro define cuánto se corta el juego con 22.8 faltas proyectadas. El primer gol cambia quién empuja y quién espera.",
+            "origin": "ia"
+          }
+        ],
+        "fingerprint": "db7c04783947c959",
+        "generatedAt": "2026-12-05T00:09:18.186Z",
+        "version": "2"
+      },
       "counts": {
         "corners": {
           "home": 5.39,
@@ -14192,10 +14270,10 @@
       "points": 23,
       "form": [
         "W",
-        "W",
         "D",
         "W",
-        "D"
+        "D",
+        "W"
       ]
     },
     {
@@ -14380,11 +14458,11 @@
       "goalsAgainst": 16,
       "points": 13,
       "form": [
-        "W",
         "D",
         "D",
         "L",
-        "W"
+        "W",
+        "L"
       ]
     },
     {

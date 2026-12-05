@@ -4,8 +4,8 @@
   "logoUrl": "https://sports.bzzoiro.com/img/basketball/league/1/?bg=transparent",
   "season": "nba-2026-27",
   "seasonLabel": "Temporada 2026-27",
-  "periodLabel": "3 dic – 6 dic",
-  "updatedAt": "2026-12-04T19:36:42.258Z",
+  "periodLabel": "3 dic – 7 dic",
+  "updatedAt": "2026-12-05T00:07:44.749Z",
   "source": "bzzoiro",
   "provenance": "derived",
   "isDemo": false,
@@ -398,7 +398,7 @@
       "result": {
         "home": 125,
         "away": 121,
-        "observedAt": "2026-12-04T19:35:49.753Z",
+        "observedAt": "2026-12-05T00:06:52.116Z",
         "source": "bzzoiro"
       }
     },
@@ -428,7 +428,7 @@
       "result": {
         "home": 104,
         "away": 116,
-        "observedAt": "2026-12-04T19:35:49.753Z",
+        "observedAt": "2026-12-05T00:06:52.116Z",
         "source": "bzzoiro"
       }
     },
@@ -458,7 +458,7 @@
       "result": {
         "home": 118,
         "away": 109,
-        "observedAt": "2026-12-04T19:35:49.753Z",
+        "observedAt": "2026-12-05T00:06:52.116Z",
         "source": "bzzoiro"
       }
     },
@@ -723,6 +723,30 @@
         "shortName": "Kings",
         "code": "SAC",
         "logoUrl": "https://sports.bzzoiro.com/img/basketball/team/21/?bg=transparent"
+      },
+      "neutralSite": false
+    },
+    {
+      "id": "nba-2026-12-08-mia-ind",
+      "league": "nba",
+      "season": "nba-2026-27",
+      "startTime": "2026-12-08T00:00:00.000Z",
+      "status": "scheduled",
+      "home": {
+        "id": "nba.indiana-pacers",
+        "league": "nba",
+        "name": "Indiana Pacers",
+        "shortName": "Pacers",
+        "code": "IND",
+        "logoUrl": "https://sports.bzzoiro.com/img/basketball/team/25/?bg=transparent"
+      },
+      "away": {
+        "id": "nba.miami-heat",
+        "league": "nba",
+        "name": "Miami Heat",
+        "shortName": "Heat",
+        "code": "MIA",
+        "logoUrl": "https://sports.bzzoiro.com/img/basketball/team/26/?bg=transparent"
       },
       "neutralSite": false
     }
@@ -4289,6 +4313,259 @@
         "why": [
           "Nuggets gana en 81 % de los escenarios, por 11.4 puntos en promedio.",
           "Se esperan 229.9 pts: 120.7 de Nuggets y 109.2 de Kings."
+        ]
+      }
+    },
+    "nba-2026-12-08-mia-ind": {
+      "game": "nba-2026-12-08-mia-ind",
+      "model": {
+        "id": "pitchlab-ratings-nba",
+        "version": "1.0.0",
+        "status": "candidate",
+        "label": "Modelo PitchLab · en validación"
+      },
+      "projection": {
+        "home": 117.0827414422539,
+        "away": 120.22557291264104,
+        "total": 237.30831435489495,
+        "margin": -3.1428314703871365
+      },
+      "x12": [
+        0.40448456139650907,
+        0,
+        0.5955154386034909
+      ],
+      "probabilities": [
+        {
+          "market": "h2h",
+          "selection": "Pacers gana",
+          "p": 0.40448456139650907,
+          "fairOdds": 2.4722822461936134
+        },
+        {
+          "market": "h2h",
+          "selection": "Heat gana",
+          "p": 0.5955154386034909,
+          "fairOdds": 1.6792175906388636
+        },
+        {
+          "market": "spreads",
+          "selection": "IND cubre",
+          "line": 2.5,
+          "p": 0.4802808412727321,
+          "fairOdds": 2.0821151169595384
+        },
+        {
+          "market": "spreads",
+          "selection": "MIA cubre",
+          "line": -2.5,
+          "p": 0.5197191587272679,
+          "fairOdds": 1.9241160984884302
+        },
+        {
+          "market": "totals",
+          "selection": "Más",
+          "line": 237.5,
+          "p": 0.4958664548823497,
+          "fairOdds": 2.0166720094773543
+        },
+        {
+          "market": "totals",
+          "selection": "Menos",
+          "line": 237.5,
+          "p": 0.5041335451176503,
+          "fairOdds": 1.9836013883317936
+        },
+        {
+          "market": "team_totals",
+          "selection": "IND más de 117.5",
+          "line": 117.5,
+          "p": 0.4872770782892719,
+          "fairOdds": 2.052220481026506
+        },
+        {
+          "market": "team_totals",
+          "selection": "IND menos de 117.5",
+          "line": 117.5,
+          "p": 0.5127229217107281,
+          "fairOdds": 1.950371160827851
+        },
+        {
+          "market": "team_totals",
+          "selection": "MIA más de 120.5",
+          "line": 120.5,
+          "p": 0.4916314415447529,
+          "fairOdds": 2.034044032777693
+        },
+        {
+          "market": "team_totals",
+          "selection": "MIA menos de 120.5",
+          "line": 120.5,
+          "p": 0.5083685584552471,
+          "fairOdds": 1.9670768055338583
+        }
+      ],
+      "marketGroups": [
+        {
+          "group": "Ganador",
+          "rows": [
+            {
+              "market": "h2h",
+              "selection": "home",
+              "label": "Pacers gana",
+              "p": 0.40448456139650907,
+              "fairOdds": 2.4722822461936134
+            },
+            {
+              "market": "h2h",
+              "selection": "away",
+              "label": "Heat gana",
+              "p": 0.5955154386034909,
+              "fairOdds": 1.6792175906388636
+            }
+          ]
+        },
+        {
+          "group": "Spread IND +2.5",
+          "rows": [
+            {
+              "market": "spreads",
+              "selection": "home",
+              "label": "IND cubre",
+              "line": 2.5,
+              "p": 0.4802808412727321,
+              "fairOdds": 2.0821151169595384
+            },
+            {
+              "market": "spreads",
+              "selection": "away",
+              "label": "MIA cubre",
+              "line": -2.5,
+              "p": 0.5197191587272679,
+              "fairOdds": 1.9241160984884302
+            }
+          ]
+        },
+        {
+          "group": "Total 237.5",
+          "rows": [
+            {
+              "market": "totals",
+              "selection": "over",
+              "label": "Más",
+              "line": 237.5,
+              "p": 0.4958664548823497,
+              "fairOdds": 2.0166720094773543
+            },
+            {
+              "market": "totals",
+              "selection": "under",
+              "label": "Menos",
+              "line": 237.5,
+              "p": 0.5041335451176503,
+              "fairOdds": 1.9836013883317936
+            }
+          ]
+        },
+        {
+          "group": "Puntos por equipo",
+          "rows": [
+            {
+              "market": "team_totals",
+              "selection": "home_over",
+              "label": "IND más de 117.5",
+              "line": 117.5,
+              "p": 0.4872770782892719,
+              "fairOdds": 2.052220481026506
+            },
+            {
+              "market": "team_totals",
+              "selection": "home_under",
+              "label": "IND menos de 117.5",
+              "line": 117.5,
+              "p": 0.5127229217107281,
+              "fairOdds": 1.950371160827851
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_over",
+              "label": "MIA más de 120.5",
+              "line": 120.5,
+              "p": 0.4916314415447529,
+              "fairOdds": 2.034044032777693
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_under",
+              "label": "MIA menos de 120.5",
+              "line": 120.5,
+              "p": 0.5083685584552471,
+              "fairOdds": 1.9670768055338583
+            }
+          ]
+        }
+      ],
+      "factors": [
+        {
+          "key": "home_projection",
+          "label": "Local",
+          "value": "117.1 pts proyectados",
+          "detail": "22 partidos esta temporada"
+        },
+        {
+          "key": "away_projection",
+          "label": "Visitante",
+          "value": "120.2 pts proyectados",
+          "detail": "21 partidos esta temporada"
+        },
+        {
+          "key": "rest",
+          "label": "Descanso",
+          "value": "IND: 4 días de descanso",
+          "detail": "MIA: 3 días de descanso"
+        }
+      ],
+      "steps": [
+        "Sincronizando NBA · corte 5 dic 2026, 00:06",
+        "Ataque y defensa actualizados partido a partido (2967 partidos)",
+        "Localía y altitud incluidas",
+        "Proyección 117.1 – 120.2 · margen -3.1",
+        "Simulando escenarios de margen y total",
+        "10 mercados listos"
+      ],
+      "inputsAsOf": "2026-12-05T00:06:52.116Z",
+      "publishedAt": "2026-12-05T00:06:52.116Z",
+      "source": "bzzoiro",
+      "picks": [
+        {
+          "profile": "intermedia",
+          "market": "h2h",
+          "selection": "away",
+          "label": "Heat gana",
+          "p": 0.5955154386034909,
+          "fairOdds": 1.6792175906388636
+        },
+        {
+          "profile": "arriesgada",
+          "market": "spreads",
+          "selection": "away",
+          "label": "MIA cubre",
+          "line": -2.5,
+          "p": 0.5197191587272679,
+          "fairOdds": 1.9241160984884302
+        }
+      ],
+      "confidence": {
+        "score": 48,
+        "level": "media",
+        "reasons": [
+          "Muestra suficiente"
+        ]
+      },
+      "insights": {
+        "why": [
+          "Heat gana en 60 % de los escenarios, por 3.1 puntos en promedio.",
+          "Se esperan 237.3 pts: 117.1 de Pacers y 120.2 de Heat."
         ]
       }
     }
