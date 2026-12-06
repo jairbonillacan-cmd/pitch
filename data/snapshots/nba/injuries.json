@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "league": "nba",
-  "observedAt": "2026-12-06T19:03:16.041Z",
+  "observedAt": "2026-12-06T20:20:33.641Z",
   "source": "espn-public-nba",
   "coverageStatus": "ok",
   "entries": [
@@ -102,8 +102,8 @@
       "status": "Baja",
       "detail": "Isquiotibiales",
       "injuryType": "Hamstring",
-      "returnDate": "2026-12-10",
-      "reportedAt": "2026-12-05T18:26:00.000Z"
+      "returnDate": "2026-12-07",
+      "reportedAt": "2026-12-06T19:08:00.000Z"
     },
     {
       "teamId": "nba.chicago-bulls",
@@ -169,11 +169,11 @@
       "teamId": "nba.dallas-mavericks",
       "player": "Marcus Sasser",
       "position": "G",
-      "status": "Baja",
+      "status": "Duda",
       "detail": "Leg",
       "injuryType": "Leg",
-      "returnDate": "2026-12-14",
-      "reportedAt": "2026-12-05T01:44:00.000Z"
+      "returnDate": "2026-12-10",
+      "reportedAt": "2026-12-06T19:01:00.000Z"
     },
     {
       "teamId": "nba.dallas-mavericks",
@@ -182,7 +182,7 @@
       "status": "Baja",
       "detail": "Tobillo",
       "injuryType": "Ankle",
-      "returnDate": "2026-12-14",
+      "returnDate": "2026-12-10",
       "reportedAt": "2026-12-05T01:43:00.000Z"
     },
     {
@@ -314,26 +314,6 @@
       "injuryType": "Knee",
       "returnDate": "2027-01-02",
       "reportedAt": "2026-10-16T16:11:00.000Z"
-    },
-    {
-      "teamId": "nba.houston-rockets",
-      "player": "Tari Eason",
-      "position": "F",
-      "status": "Duda",
-      "detail": "Enfermedad",
-      "injuryType": "Illness",
-      "returnDate": "2026-12-06",
-      "reportedAt": "2026-12-05T23:21:00.000Z"
-    },
-    {
-      "teamId": "nba.houston-rockets",
-      "player": "Isaiah Crawford",
-      "position": "F",
-      "status": "Duda",
-      "detail": "Rodilla",
-      "injuryType": "Knee",
-      "returnDate": "2026-12-06",
-      "reportedAt": "2026-12-05T23:18:00.000Z"
     },
     {
       "teamId": "nba.indiana-pacers",
@@ -712,7 +692,7 @@
       "status": "Baja",
       "detail": "Isquiotibiales",
       "injuryType": "Hamstring",
-      "returnDate": "2026-12-12",
+      "returnDate": "2026-12-10",
       "reportedAt": "2026-12-03T22:04:00.000Z"
     },
     {
@@ -732,8 +712,8 @@
       "status": "Baja",
       "detail": "Not Injury Related",
       "injuryType": "Not Injury Related",
-      "returnDate": "2026-12-06",
-      "reportedAt": "2026-12-05T23:29:00.000Z"
+      "returnDate": "2026-12-10",
+      "reportedAt": "2026-12-06T19:12:00.000Z"
     },
     {
       "teamId": "nba.phoenix-suns",
