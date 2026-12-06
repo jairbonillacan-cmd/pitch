@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "nfl",
   "season": "nfl-2026",
-  "updatedAt": "2026-12-06T20:21:36.633Z",
+  "updatedAt": "2026-12-06T22:53:55.946Z",
   "matches": [
     {
       "id": "nfl-2026-w1-new-england-patriots-seattle-seahawks",
@@ -1982,6 +1982,83 @@
       "awayTeam": "nfl.kansas-city-chiefs",
       "homeScore": 10,
       "awayScore": 17,
+      "neutralSite": false
+    },
+    {
+      "id": "nfl-2026-w13-detroit-lions-atlanta-falcons",
+      "date": "2026-12-06",
+      "startTime": "2026-12-06T18:00:00.000Z",
+      "round": "Semana 13",
+      "homeTeam": "nfl.atlanta-falcons",
+      "awayTeam": "nfl.detroit-lions",
+      "homeScore": 12,
+      "awayScore": 20,
+      "neutralSite": false
+    },
+    {
+      "id": "nfl-2026-w13-jacksonville-jaguars-chicago-bears",
+      "date": "2026-12-06",
+      "startTime": "2026-12-06T18:00:00.000Z",
+      "round": "Semana 13",
+      "homeTeam": "nfl.chicago-bears",
+      "awayTeam": "nfl.jacksonville-jaguars",
+      "homeScore": 27,
+      "awayScore": 9,
+      "neutralSite": false
+    },
+    {
+      "id": "nfl-2026-w13-cincinnati-bengals-cleveland-browns",
+      "date": "2026-12-06",
+      "startTime": "2026-12-06T18:00:00.000Z",
+      "round": "Semana 13",
+      "homeTeam": "nfl.cleveland-browns",
+      "awayTeam": "nfl.cincinnati-bengals",
+      "homeScore": 27,
+      "awayScore": 10,
+      "neutralSite": false
+    },
+    {
+      "id": "nfl-2026-w13-green-bay-packers-new-orleans-saints",
+      "date": "2026-12-06",
+      "startTime": "2026-12-06T18:00:00.000Z",
+      "round": "Semana 13",
+      "homeTeam": "nfl.new-orleans-saints",
+      "awayTeam": "nfl.green-bay-packers",
+      "homeScore": 20,
+      "awayScore": 33,
+      "neutralSite": false
+    },
+    {
+      "id": "nfl-2026-w13-san-francisco-49ers-new-york-giants",
+      "date": "2026-12-06",
+      "startTime": "2026-12-06T18:00:00.000Z",
+      "round": "Semana 13",
+      "homeTeam": "nfl.new-york-giants",
+      "awayTeam": "nfl.san-francisco-49ers",
+      "homeScore": 23,
+      "awayScore": 33,
+      "neutralSite": false
+    },
+    {
+      "id": "nfl-2026-w13-los-angeles-chargers-tampa-bay-buccaneers",
+      "date": "2026-12-06",
+      "startTime": "2026-12-06T18:00:00.000Z",
+      "round": "Semana 13",
+      "homeTeam": "nfl.tampa-bay-buccaneers",
+      "awayTeam": "nfl.los-angeles-chargers",
+      "homeScore": 20,
+      "awayScore": 12,
+      "neutralSite": false
+    },
+    {
+      "id": "nfl-2026-w13-washington-commanders-tennessee-titans",
+      "date": "2026-12-06",
+      "startTime": "2026-12-06T18:00:00.000Z",
+      "round": "Semana 13",
+      "homeTeam": "nfl.tennessee-titans",
+      "awayTeam": "nfl.washington-commanders",
+      "homeScore": 27,
+      "awayScore": 20,
       "neutralSite": false
     }
   ]

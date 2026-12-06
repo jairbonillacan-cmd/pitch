@@ -5,7 +5,7 @@
   "season": "nhl-2026-27",
   "seasonLabel": "Temporada 2026-27",
   "periodLabel": "5 dic – 8 dic",
-  "updatedAt": "2026-12-06T20:20:33.641Z",
+  "updatedAt": "2026-12-06T22:52:46.847Z",
   "source": "bzzoiro",
   "provenance": "derived",
   "isDemo": false,
@@ -388,7 +388,7 @@
       "result": {
         "home": 4,
         "away": 2,
-        "observedAt": "2026-12-06T20:19:20.837Z",
+        "observedAt": "2026-12-06T22:51:51.709Z",
         "source": "bzzoiro"
       }
     },
@@ -416,7 +416,7 @@
       "result": {
         "home": 6,
         "away": 3,
-        "observedAt": "2026-12-06T20:19:20.837Z",
+        "observedAt": "2026-12-06T22:51:51.709Z",
         "source": "bzzoiro"
       }
     },
@@ -444,7 +444,7 @@
       "result": {
         "home": 1,
         "away": 2,
-        "observedAt": "2026-12-06T20:19:20.837Z",
+        "observedAt": "2026-12-06T22:51:51.709Z",
         "source": "bzzoiro"
       }
     },
@@ -472,7 +472,7 @@
       "result": {
         "home": 4,
         "away": 7,
-        "observedAt": "2026-12-06T20:19:20.837Z",
+        "observedAt": "2026-12-06T22:51:51.709Z",
         "source": "bzzoiro"
       }
     },
@@ -500,7 +500,7 @@
       "result": {
         "home": 3,
         "away": 10,
-        "observedAt": "2026-12-06T20:19:20.837Z",
+        "observedAt": "2026-12-06T22:51:51.709Z",
         "source": "bzzoiro"
       }
     },
@@ -528,7 +528,7 @@
       "result": {
         "home": 4,
         "away": 3,
-        "observedAt": "2026-12-06T20:19:20.837Z",
+        "observedAt": "2026-12-06T22:51:51.709Z",
         "source": "bzzoiro"
       }
     },
@@ -556,7 +556,7 @@
       "result": {
         "home": 3,
         "away": 4,
-        "observedAt": "2026-12-06T20:19:20.837Z",
+        "observedAt": "2026-12-06T22:51:51.709Z",
         "source": "bzzoiro"
       }
     },
@@ -584,7 +584,7 @@
       "result": {
         "home": 3,
         "away": 2,
-        "observedAt": "2026-12-06T20:19:20.837Z",
+        "observedAt": "2026-12-06T22:51:51.709Z",
         "source": "bzzoiro"
       }
     },
@@ -612,7 +612,7 @@
       "result": {
         "home": 4,
         "away": 0,
-        "observedAt": "2026-12-06T20:19:20.837Z",
+        "observedAt": "2026-12-06T22:51:51.709Z",
         "source": "bzzoiro"
       }
     },
@@ -640,7 +640,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-06T20:19:20.837Z",
+        "observedAt": "2026-12-06T22:51:51.709Z",
         "source": "bzzoiro"
       }
     },
@@ -668,7 +668,7 @@
       "result": {
         "home": 2,
         "away": 5,
-        "observedAt": "2026-12-06T20:19:20.837Z",
+        "observedAt": "2026-12-06T22:51:51.709Z",
         "source": "bzzoiro"
       }
     },
@@ -696,7 +696,7 @@
       "result": {
         "home": 4,
         "away": 1,
-        "observedAt": "2026-12-06T20:19:20.837Z",
+        "observedAt": "2026-12-06T22:51:51.709Z",
         "source": "bzzoiro"
       }
     },
@@ -727,7 +727,7 @@
       "league": "nhl",
       "season": "nhl-2026-27",
       "startTime": "2026-12-06T22:00:00.000Z",
-      "status": "scheduled",
+      "status": "in_progress",
       "home": {
         "id": "nhl.st-louis-blues",
         "league": "nhl",
@@ -10085,6 +10085,32 @@
       ]
     },
     {
+      "teamId": "nhl.san-jose-sharks",
+      "name": "San Jose Sharks",
+      "shortName": "Sharks",
+      "code": "SJS",
+      "logoUrl": "/brand/official/nhl/san-jose-sharks.png",
+      "played": 33,
+      "won": 13,
+      "drawn": 0,
+      "lost": 17,
+      "goalsFor": 88,
+      "goalsAgainst": 128,
+      "points": 29,
+      "conference": "Oeste",
+      "division": "Pacífico",
+      "otLosses": 3,
+      "winPct": 0.394,
+      "seed": 10,
+      "form": [
+        "L",
+        "L",
+        "L",
+        "W",
+        "L"
+      ]
+    },
+    {
       "teamId": "nhl.washington-capitals",
       "name": "Washington Capitals",
       "shortName": "Capitals",
@@ -10127,7 +10153,7 @@
       "division": "Pacífico",
       "otLosses": 2,
       "winPct": 0.481,
-      "seed": 10,
+      "seed": 11,
       "form": [
         "W",
         "L",
@@ -10153,32 +10179,6 @@
       "division": "Pacífico",
       "otLosses": 2,
       "winPct": 0.433,
-      "seed": 11,
-      "form": [
-        "W",
-        "L",
-        "L",
-        "L",
-        "W"
-      ]
-    },
-    {
-      "teamId": "nhl.san-jose-sharks",
-      "name": "San Jose Sharks",
-      "shortName": "Sharks",
-      "code": "SJS",
-      "logoUrl": "/brand/official/nhl/san-jose-sharks.png",
-      "played": 32,
-      "won": 13,
-      "drawn": 0,
-      "lost": 17,
-      "goalsFor": 86,
-      "goalsAgainst": 125,
-      "points": 28,
-      "conference": "Oeste",
-      "division": "Pacífico",
-      "otLosses": 2,
-      "winPct": 0.406,
       "seed": 12,
       "form": [
         "W",
@@ -10345,6 +10345,32 @@
       ]
     },
     {
+      "teamId": "nhl.pittsburgh-penguins",
+      "name": "Pittsburgh Penguins",
+      "shortName": "Penguins",
+      "code": "PIT",
+      "logoUrl": "/brand/official/nhl/pittsburgh-penguins.png",
+      "played": 30,
+      "won": 11,
+      "drawn": 0,
+      "lost": 17,
+      "goalsFor": 92,
+      "goalsAgainst": 108,
+      "points": 24,
+      "conference": "Este",
+      "division": "Metropolitana",
+      "otLosses": 2,
+      "winPct": 0.367,
+      "seed": 15,
+      "form": [
+        "W",
+        "L",
+        "W",
+        "L",
+        "W"
+      ]
+    },
+    {
       "teamId": "nhl.detroit-red-wings",
       "name": "Detroit Red Wings",
       "shortName": "Red Wings",
@@ -10361,38 +10387,12 @@
       "division": "Atlántico",
       "otLosses": 3,
       "winPct": 0.345,
-      "seed": 15,
-      "form": [
-        "W",
-        "L",
-        "L",
-        "L",
-        "L"
-      ]
-    },
-    {
-      "teamId": "nhl.pittsburgh-penguins",
-      "name": "Pittsburgh Penguins",
-      "shortName": "Penguins",
-      "code": "PIT",
-      "logoUrl": "/brand/official/nhl/pittsburgh-penguins.png",
-      "played": 29,
-      "won": 10,
-      "drawn": 0,
-      "lost": 17,
-      "goalsFor": 89,
-      "goalsAgainst": 106,
-      "points": 22,
-      "conference": "Este",
-      "division": "Metropolitana",
-      "otLosses": 2,
-      "winPct": 0.345,
       "seed": 16,
       "form": [
         "W",
-        "W",
         "L",
-        "W",
+        "L",
+        "L",
         "L"
       ]
     },
