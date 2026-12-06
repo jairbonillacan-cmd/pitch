@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "league": "bundesliga",
-  "observedAt": "2026-12-05T22:48:07.707Z",
+  "observedAt": "2026-12-06T13:51:08.208Z",
   "entries": [
     {
       "gameId": "bundesliga-2026-27-md11-borussia-dortmund-bayer-leverkusen",
@@ -306,22 +306,22 @@
       "gameId": "bundesliga-2026-27-md12-elversberg-stuttgart",
       "source": "polymarket",
       "unit": "usd",
-      "observedAt": "2026-12-05T22:48:07.707Z",
+      "observedAt": "2026-12-06T13:51:08.208Z",
       "outcomes": [
         {
           "side": "home",
-          "volume": 15,
-          "price": 0.265
+          "volume": 313.81489,
+          "price": 0.295
         },
         {
           "side": "draw",
-          "volume": 13.636364999999998,
-          "price": 0.215
+          "volume": 2250.430379,
+          "price": 0.235
         },
         {
           "side": "away",
-          "volume": 312.02154,
-          "price": 0.515
+          "volume": 7698.566677,
+          "price": 0.475
         }
       ]
     },
@@ -375,22 +375,22 @@
       "gameId": "bundesliga-2026-27-md12-schalke-borussia-dortmund",
       "source": "polymarket",
       "unit": "usd",
-      "observedAt": "2026-12-05T22:48:07.707Z",
+      "observedAt": "2026-12-06T13:51:08.208Z",
       "outcomes": [
         {
           "side": "home",
-          "volume": 213.75417099999999,
-          "price": 0.185
+          "volume": 6575.651401000001,
+          "price": 0.175
         },
         {
           "side": "draw",
-          "volume": 78.787273,
-          "price": 0.225
+          "volume": 1015.306006,
+          "price": 0.235
         },
         {
           "side": "away",
-          "volume": 12264.357421,
-          "price": 0.595
+          "volume": 26776.031148000002,
+          "price": 0.585
         }
       ]
     },

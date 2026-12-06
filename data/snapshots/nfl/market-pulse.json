@@ -1,22 +1,22 @@
 {
   "schemaVersion": 1,
   "league": "nfl",
-  "observedAt": "2026-12-05T22:48:07.707Z",
+  "observedAt": "2026-12-06T13:51:08.208Z",
   "entries": [
     {
       "gameId": "nfl-2026-w13-buffalo-bills-new-england-patriots",
       "source": "kalshi",
       "unit": "contracts",
-      "observedAt": "2026-12-05T22:48:07.707Z",
+      "observedAt": "2026-12-06T13:51:08.208Z",
       "outcomes": [
         {
           "side": "home",
-          "volume": 251694.35,
-          "price": 0.2
+          "volume": 328447.13,
+          "price": 0.21
         },
         {
           "side": "away",
-          "volume": 121516.72,
+          "volume": 196612.4,
           "price": 0.8
         }
       ]
@@ -25,16 +25,16 @@
       "gameId": "nfl-2026-w13-carolina-panthers-minnesota-vikings",
       "source": "kalshi",
       "unit": "contracts",
-      "observedAt": "2026-12-05T22:48:07.707Z",
+      "observedAt": "2026-12-06T13:51:08.208Z",
       "outcomes": [
         {
           "side": "home",
-          "volume": 56084.78,
+          "volume": 84212.71,
           "price": 0.74
         },
         {
           "side": "away",
-          "volume": 208230.36,
+          "volume": 311003.63,
           "price": 0.27
         }
       ]
@@ -43,16 +43,16 @@
       "gameId": "nfl-2026-w13-cincinnati-bengals-cleveland-browns",
       "source": "kalshi",
       "unit": "contracts",
-      "observedAt": "2026-12-05T22:48:07.707Z",
+      "observedAt": "2026-12-06T13:51:08.208Z",
       "outcomes": [
         {
           "side": "home",
-          "volume": 247547.6,
+          "volume": 394290.86,
           "price": 0.25
         },
         {
           "side": "away",
-          "volume": 142212.08,
+          "volume": 221431.43,
           "price": 0.76
         }
       ]
@@ -61,16 +61,16 @@
       "gameId": "nfl-2026-w13-dallas-cowboys-seattle-seahawks",
       "source": "kalshi",
       "unit": "contracts",
-      "observedAt": "2026-12-05T22:48:07.707Z",
+      "observedAt": "2026-12-06T13:51:08.208Z",
       "outcomes": [
         {
           "side": "home",
-          "volume": 53904.7,
+          "volume": 63118.33,
           "price": 0.74
         },
         {
           "side": "away",
-          "volume": 322922.25,
+          "volume": 428403.63,
           "price": 0.28
         }
       ]
@@ -79,17 +79,17 @@
       "gameId": "nfl-2026-w13-detroit-lions-atlanta-falcons",
       "source": "kalshi",
       "unit": "contracts",
-      "observedAt": "2026-12-05T22:48:07.707Z",
+      "observedAt": "2026-12-06T13:51:08.208Z",
       "outcomes": [
         {
           "side": "home",
-          "volume": 82149.56,
-          "price": 0.26
+          "volume": 1117677.87,
+          "price": 0.27
         },
         {
           "side": "away",
-          "volume": 343176.34,
-          "price": 0.75
+          "volume": 696058.78,
+          "price": 0.74
         }
       ]
     },
@@ -97,16 +97,16 @@
       "gameId": "nfl-2026-w13-green-bay-packers-new-orleans-saints",
       "source": "kalshi",
       "unit": "contracts",
-      "observedAt": "2026-12-05T22:48:07.707Z",
+      "observedAt": "2026-12-06T13:51:08.208Z",
       "outcomes": [
         {
           "side": "home",
-          "volume": 117963.03,
+          "volume": 151494.12,
           "price": 0.28
         },
         {
           "side": "away",
-          "volume": 168894.35,
+          "volume": 246453.42,
           "price": 0.73
         }
       ]
@@ -115,16 +115,16 @@
       "gameId": "nfl-2026-w13-houston-texans-pittsburgh-steelers",
       "source": "kalshi",
       "unit": "contracts",
-      "observedAt": "2026-12-05T22:48:07.707Z",
+      "observedAt": "2026-12-06T13:51:08.208Z",
       "outcomes": [
         {
           "side": "home",
-          "volume": 211547.95,
+          "volume": 273093.47,
           "price": 0.46
         },
         {
           "side": "away",
-          "volume": 384958.8,
+          "volume": 460237.28,
           "price": 0.55
         }
       ]
@@ -133,16 +133,16 @@
       "gameId": "nfl-2026-w13-jacksonville-jaguars-chicago-bears",
       "source": "kalshi",
       "unit": "contracts",
-      "observedAt": "2026-12-05T22:48:07.707Z",
+      "observedAt": "2026-12-06T13:51:08.208Z",
       "outcomes": [
         {
           "side": "home",
-          "volume": 335457.15,
+          "volume": 661568.39,
           "price": 0.61
         },
         {
           "side": "away",
-          "volume": 221779.74,
+          "volume": 398447.15,
           "price": 0.4
         }
       ]
@@ -169,17 +169,17 @@
       "gameId": "nfl-2026-w13-los-angeles-chargers-tampa-bay-buccaneers",
       "source": "kalshi",
       "unit": "contracts",
-      "observedAt": "2026-12-05T22:48:07.707Z",
+      "observedAt": "2026-12-06T13:51:08.208Z",
       "outcomes": [
         {
           "side": "home",
-          "volume": 239386.5,
+          "volume": 265725.83,
           "price": 0.72
         },
         {
           "side": "away",
-          "volume": 265350.73,
-          "price": 0.28
+          "volume": 403702.83,
+          "price": 0.29
         }
       ]
     },
@@ -187,16 +187,16 @@
       "gameId": "nfl-2026-w13-miami-dolphins-denver-broncos",
       "source": "kalshi",
       "unit": "contracts",
-      "observedAt": "2026-12-05T22:48:07.707Z",
+      "observedAt": "2026-12-06T13:51:08.208Z",
       "outcomes": [
         {
           "side": "home",
-          "volume": 194767.55,
+          "volume": 242377.79,
           "price": 0.92
         },
         {
           "side": "away",
-          "volume": 959143.6,
+          "volume": 1221131.58,
           "price": 0.09
         }
       ]
@@ -205,16 +205,16 @@
       "gameId": "nfl-2026-w13-philadelphia-eagles-arizona-cardinals",
       "source": "kalshi",
       "unit": "contracts",
-      "observedAt": "2026-12-05T22:48:07.707Z",
+      "observedAt": "2026-12-06T13:51:08.208Z",
       "outcomes": [
         {
           "side": "home",
-          "volume": 89119.36,
-          "price": 0.36
+          "volume": 118348.52,
+          "price": 0.35
         },
         {
           "side": "away",
-          "volume": 71824.83,
+          "volume": 101245.01,
           "price": 0.66
         }
       ]
@@ -223,17 +223,17 @@
       "gameId": "nfl-2026-w13-san-francisco-49ers-new-york-giants",
       "source": "kalshi",
       "unit": "contracts",
-      "observedAt": "2026-12-05T22:48:07.707Z",
+      "observedAt": "2026-12-06T13:51:08.208Z",
       "outcomes": [
         {
           "side": "home",
-          "volume": 1112055.27,
-          "price": 0.27
+          "volume": 1702157.95,
+          "price": 0.24
         },
         {
           "side": "away",
-          "volume": 754308.94,
-          "price": 0.75
+          "volume": 1025139.23,
+          "price": 0.77
         }
       ]
     },
@@ -241,16 +241,16 @@
       "gameId": "nfl-2026-w13-washington-commanders-tennessee-titans",
       "source": "kalshi",
       "unit": "contracts",
-      "observedAt": "2026-12-05T22:48:07.707Z",
+      "observedAt": "2026-12-06T13:51:08.208Z",
       "outcomes": [
         {
           "side": "home",
-          "volume": 32405.76,
+          "volume": 58688.89,
           "price": 0.35
         },
         {
           "side": "away",
-          "volume": 96497.35,
+          "volume": 207501.98,
           "price": 0.66
         }
       ]

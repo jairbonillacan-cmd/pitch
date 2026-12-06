@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "league": "nba",
-  "observedAt": "2026-12-05T22:46:31.063Z",
+  "observedAt": "2026-12-06T13:49:43.469Z",
   "source": "espn-public-nba",
   "coverageStatus": "ok",
   "entries": [
@@ -217,6 +217,26 @@
     },
     {
       "teamId": "nba.detroit-pistons",
+      "player": "Paul Reed",
+      "position": "F",
+      "status": "Duda",
+      "detail": "Tobillo",
+      "injuryType": "Ankle",
+      "returnDate": "2026-12-10",
+      "reportedAt": "2026-12-06T04:12:00.000Z"
+    },
+    {
+      "teamId": "nba.detroit-pistons",
+      "player": "Javonte Green",
+      "position": "G",
+      "status": "Baja",
+      "detail": "Ingle",
+      "injuryType": "Groin",
+      "returnDate": "2026-12-13",
+      "reportedAt": "2026-12-06T02:03:00.000Z"
+    },
+    {
+      "teamId": "nba.detroit-pistons",
       "player": "Cade Cunningham",
       "position": "G",
       "status": "Baja",
@@ -286,6 +306,26 @@
       "reportedAt": "2026-10-16T16:11:00.000Z"
     },
     {
+      "teamId": "nba.houston-rockets",
+      "player": "Tari Eason",
+      "position": "F",
+      "status": "Duda",
+      "detail": "Enfermedad",
+      "injuryType": "Illness",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-12-05T23:21:00.000Z"
+    },
+    {
+      "teamId": "nba.houston-rockets",
+      "player": "Isaiah Crawford",
+      "position": "F",
+      "status": "Duda",
+      "detail": "Rodilla",
+      "injuryType": "Knee",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-12-05T23:18:00.000Z"
+    },
+    {
       "teamId": "nba.indiana-pacers",
       "player": "Quenton Jackson",
       "position": "G",
@@ -337,42 +377,12 @@
     },
     {
       "teamId": "nba.los-angeles-clippers",
-      "player": "Darius Garland",
-      "position": "G",
-      "status": "Duda",
-      "detail": "Ingle",
-      "injuryType": "Groin",
-      "returnDate": "2026-12-06",
-      "reportedAt": "2026-12-03T15:05:00.000Z"
-    },
-    {
-      "teamId": "nba.los-angeles-clippers",
-      "player": "Brandon Ingram",
-      "position": "F",
-      "status": "Duda",
-      "detail": "Tendón de Aquiles",
-      "injuryType": "Achilles",
-      "returnDate": "2026-12-06",
-      "reportedAt": "2026-12-03T06:04:00.000Z"
-    },
-    {
-      "teamId": "nba.los-angeles-clippers",
-      "player": "Rui Hachimura",
-      "position": "F",
-      "status": "Duda",
-      "detail": "Isquiotibiales",
-      "injuryType": "Hamstring",
-      "returnDate": "2026-12-06",
-      "reportedAt": "2026-12-03T06:04:00.000Z"
-    },
-    {
-      "teamId": "nba.los-angeles-clippers",
       "player": "Bradley Beal",
       "position": "G",
       "status": "Baja",
       "detail": "Rodilla",
       "injuryType": "Knee",
-      "returnDate": "2026-12-06",
+      "returnDate": "2026-12-10",
       "reportedAt": "2026-10-15T01:03:00.000Z"
     },
     {
@@ -384,16 +394,6 @@
       "injuryType": "Shoulder",
       "returnDate": "2027-03-02",
       "reportedAt": "2026-08-26T20:04:00.000Z"
-    },
-    {
-      "teamId": "nba.los-angeles-lakers",
-      "player": "Matisse Thybulle",
-      "position": "G",
-      "status": "Duda",
-      "detail": "Costillas",
-      "injuryType": "Ribs",
-      "returnDate": "2026-12-06",
-      "reportedAt": "2026-12-03T05:42:00.000Z"
     },
     {
       "teamId": "nba.memphis-grizzlies",
@@ -463,17 +463,7 @@
       "detail": "Coach's Decision",
       "injuryType": "Coach's Decision",
       "returnDate": "2026-12-06",
-      "reportedAt": "2026-12-03T15:34:00.000Z"
-    },
-    {
-      "teamId": "nba.milwaukee-bucks",
-      "player": "Cormac Ryan",
-      "position": "G",
-      "status": "Duda",
-      "detail": "Tobillo",
-      "injuryType": "Ankle",
-      "returnDate": "2026-12-05",
-      "reportedAt": "2026-12-02T16:01:00.000Z"
+      "reportedAt": "2026-12-05T23:55:00.000Z"
     },
     {
       "teamId": "nba.milwaukee-bucks",
@@ -594,16 +584,6 @@
       "injuryType": "Ankle",
       "returnDate": "2026-12-06",
       "reportedAt": "2026-12-05T16:09:00.000Z"
-    },
-    {
-      "teamId": "nba.oklahoma-city-thunder",
-      "player": "Ajay Mitchell",
-      "position": "G",
-      "status": "Duda",
-      "detail": "Parte médico reservado",
-      "injuryType": "Undisclosed",
-      "returnDate": "2026-12-06",
-      "reportedAt": "2026-12-03T04:05:00.000Z"
     },
     {
       "teamId": "nba.oklahoma-city-thunder",
@@ -730,10 +710,10 @@
       "player": "Dejounte Murray",
       "position": "G",
       "status": "Baja",
-      "detail": "Tobillo",
-      "injuryType": "Ankle",
+      "detail": "Not Injury Related",
+      "injuryType": "Not Injury Related",
       "returnDate": "2026-12-06",
-      "reportedAt": "2026-12-03T05:32:00.000Z"
+      "reportedAt": "2026-12-05T23:29:00.000Z"
     },
     {
       "teamId": "nba.phoenix-suns",
@@ -867,6 +847,16 @@
     },
     {
       "teamId": "nba.utah-jazz",
+      "player": "Svi Mykhailiuk",
+      "position": "G",
+      "status": "Baja",
+      "detail": "Gemelo",
+      "injuryType": "Calf",
+      "returnDate": "2026-12-10",
+      "reportedAt": "2026-12-06T00:07:00.000Z"
+    },
+    {
+      "teamId": "nba.utah-jazz",
       "player": "Josh Green",
       "position": "G",
       "status": "Baja",
@@ -874,16 +864,6 @@
       "injuryType": "Ankle",
       "returnDate": "2026-12-16",
       "reportedAt": "2026-12-05T21:34:00.000Z"
-    },
-    {
-      "teamId": "nba.utah-jazz",
-      "player": "Svi Mykhailiuk",
-      "position": "G",
-      "status": "Baja",
-      "detail": "Gemelo",
-      "injuryType": "Calf",
-      "returnDate": "2026-12-06",
-      "reportedAt": "2026-12-03T01:05:00.000Z"
     },
     {
       "teamId": "nba.utah-jazz",
