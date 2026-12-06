@@ -1,2633 +1,8 @@
 {
   "schemaVersion": 1,
   "league": "mls",
-  "updatedAt": "2026-12-06T19:04:09.802Z",
+  "updatedAt": "2026-12-06T19:29:37.333Z",
   "lines": [
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "pinnacle",
-      "decimal": 2.39,
-      "openingDecimal": 2.36,
-      "deltaPct": 1.27,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T16:45:33Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "unibet",
-      "decimal": 1.26,
-      "openingDecimal": 2.28,
-      "deltaPct": -44.74,
-      "movement": "shortening",
-      "movementSignal": "STEAM",
-      "capturedAtUtc": "2026-12-06T18:48:49Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "betway",
-      "decimal": 1.25,
-      "openingDecimal": 2.25,
-      "deltaPct": -44.44,
-      "movement": "shortening",
-      "movementSignal": "STEAM",
-      "capturedAtUtc": "2026-12-06T18:48:49Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "888sport",
-      "decimal": 2.3,
-      "openingDecimal": 2.2,
-      "deltaPct": 4.55,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T16:58:01Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "william-hill",
-      "decimal": 2.3,
-      "openingDecimal": 2.15,
-      "deltaPct": 6.98,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T16:58:01Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "betfair",
-      "decimal": 2.3,
-      "openingDecimal": 2.2,
-      "deltaPct": 4.55,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T16:45:33Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "hardrock",
-      "decimal": 2.25,
-      "openingDecimal": 2.2,
-      "deltaPct": 2.27,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T16:45:33Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "betuk",
-      "decimal": 2.35,
-      "openingDecimal": 2.25,
-      "deltaPct": 4.44,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T16:58:01Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "ggbet",
-      "decimal": 1.29,
-      "openingDecimal": 2.21,
-      "deltaPct": -41.63,
-      "movement": "shortening",
-      "movementSignal": "STEAM",
-      "capturedAtUtc": "2026-12-06T18:48:49Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "coral",
-      "decimal": 2.3,
-      "openingDecimal": 2.2,
-      "deltaPct": 4.55,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T16:45:33Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "pmu",
-      "decimal": 2.1,
-      "openingDecimal": 2.08,
-      "deltaPct": 0.96,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T16:45:33Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "draftkings",
-      "decimal": 1.1,
-      "openingDecimal": 2.3,
-      "deltaPct": -52.17,
-      "movement": "shortening",
-      "movementSignal": "STEAM",
-      "capturedAtUtc": "2026-12-06T18:48:49Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "goldbet",
-      "decimal": 1.1,
-      "openingDecimal": 2.2,
-      "deltaPct": -50,
-      "movement": "shortening",
-      "movementSignal": "STEAM",
-      "capturedAtUtc": "2026-12-06T18:48:49Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "marathonbet",
-      "decimal": 2.32,
-      "openingDecimal": 2.2,
-      "deltaPct": 5.45,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T16:45:33Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "ladbrokes",
-      "decimal": 2.3,
-      "openingDecimal": 2.2,
-      "deltaPct": 4.55,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T16:45:33Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "paddypower",
-      "decimal": 2.25,
-      "openingDecimal": 2.2,
-      "deltaPct": 2.27,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T16:45:33Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "betmgm-uk",
-      "decimal": 1.12,
-      "openingDecimal": 2.25,
-      "deltaPct": -50.22,
-      "movement": "shortening",
-      "movementSignal": "STEAM",
-      "capturedAtUtc": "2026-12-06T18:48:49Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "10bet",
-      "decimal": 1.29,
-      "openingDecimal": 2.25,
-      "deltaPct": -42.67,
-      "movement": "shortening",
-      "movementSignal": "STEAM",
-      "capturedAtUtc": "2026-12-06T18:48:49Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "boylesports",
-      "decimal": 2.2,
-      "openingDecimal": 2.15,
-      "deltaPct": 2.33,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T16:45:33Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "bovada",
-      "decimal": 2.33,
-      "openingDecimal": 2.3,
-      "deltaPct": 1.3,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T16:45:33Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "codere",
-      "decimal": 1.22,
-      "openingDecimal": 2.15,
-      "deltaPct": -43.26,
-      "movement": "shortening",
-      "movementSignal": "STEAM",
-      "capturedAtUtc": "2026-12-06T18:48:49Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "bet-at-home",
-      "decimal": 2.35,
-      "openingDecimal": 2.35,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T16:49:25Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "betonline",
-      "decimal": 2.36,
-      "openingDecimal": 2.36,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T16:45:33Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "betvictor",
-      "decimal": 2.1,
-      "openingDecimal": 2.15,
-      "deltaPct": -2.33,
-      "movement": "shortening",
-      "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T16:45:33Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "cloudbet",
-      "decimal": 1.26,
-      "openingDecimal": 2.25,
-      "deltaPct": -44,
-      "movement": "shortening",
-      "movementSignal": "STEAM",
-      "capturedAtUtc": "2026-12-06T18:48:49Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "sisal",
-      "decimal": 1.27,
-      "openingDecimal": 2.25,
-      "deltaPct": -43.56,
-      "movement": "shortening",
-      "movementSignal": "STEAM",
-      "capturedAtUtc": "2026-12-06T18:48:49Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "pafes",
-      "decimal": 1.07,
-      "openingDecimal": 2.2,
-      "deltaPct": -51.36,
-      "movement": "shortening",
-      "movementSignal": "STEAM",
-      "capturedAtUtc": "2026-12-06T18:48:49Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "speedybetes",
-      "decimal": 1.16,
-      "openingDecimal": 2.2,
-      "deltaPct": -47.27,
-      "movement": "shortening",
-      "movementSignal": "STEAM",
-      "capturedAtUtc": "2026-12-06T18:48:49Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "unibetfr",
-      "decimal": 1.08,
-      "openingDecimal": 2.05,
-      "deltaPct": -47.32,
-      "movement": "shortening",
-      "movementSignal": "STEAM",
-      "capturedAtUtc": "2026-12-06T18:48:49Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "betsio",
-      "decimal": 1.25,
-      "openingDecimal": 2.29,
-      "deltaPct": -45.41,
-      "movement": "shortening",
-      "movementSignal": "STEAM",
-      "capturedAtUtc": "2026-12-06T18:48:49Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "versuses",
-      "decimal": 1.11,
-      "openingDecimal": 2.25,
-      "deltaPct": -50.67,
-      "movement": "shortening",
-      "movementSignal": "STEAM",
-      "capturedAtUtc": "2026-12-06T18:48:49Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "sportiumes",
-      "decimal": 1.28,
-      "openingDecimal": 2.2,
-      "deltaPct": -41.82,
-      "movement": "shortening",
-      "movementSignal": "STEAM",
-      "capturedAtUtc": "2026-12-06T18:48:49Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "unibetuk",
-      "decimal": 1.25,
-      "openingDecimal": 2.25,
-      "deltaPct": -44.44,
-      "movement": "shortening",
-      "movementSignal": "STEAM",
-      "capturedAtUtc": "2026-12-06T18:48:49Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "7betuk",
-      "decimal": 1.25,
-      "openingDecimal": 2.25,
-      "deltaPct": -44.44,
-      "movement": "shortening",
-      "movementSignal": "STEAM",
-      "capturedAtUtc": "2026-12-06T18:48:49Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "allbritishcasino",
-      "decimal": 1.11,
-      "openingDecimal": 2.2,
-      "deltaPct": -49.55,
-      "movement": "shortening",
-      "movementSignal": "STEAM",
-      "capturedAtUtc": "2026-12-06T18:48:49Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "rainbet",
-      "decimal": 1.25,
-      "openingDecimal": 2.25,
-      "deltaPct": -44.44,
-      "movement": "shortening",
-      "movementSignal": "STEAM",
-      "capturedAtUtc": "2026-12-06T18:48:49Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "bet105",
-      "decimal": 2.14,
-      "openingDecimal": 2.26,
-      "deltaPct": -5.31,
-      "movement": "shortening",
-      "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:48:49Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "luckiaes",
-      "decimal": 2.3,
-      "openingDecimal": 2.22,
-      "deltaPct": 3.6,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T16:58:01Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "williamhillit",
-      "decimal": 2.3,
-      "openingDecimal": 2.15,
-      "deltaPct": 6.98,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T16:58:01Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "planetwin365",
-      "decimal": 1.1,
-      "openingDecimal": 2.2,
-      "deltaPct": -50,
-      "movement": "shortening",
-      "movementSignal": "STEAM",
-      "capturedAtUtc": "2026-12-06T18:48:49Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "lottomatica",
-      "decimal": 1.1,
-      "openingDecimal": 2.2,
-      "deltaPct": -50,
-      "movement": "shortening",
-      "movementSignal": "STEAM",
-      "capturedAtUtc": "2026-12-06T18:48:49Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "bwinfr",
-      "decimal": 2.1,
-      "openingDecimal": 2,
-      "deltaPct": 5,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T16:58:01Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "spreadex",
-      "decimal": 2.3,
-      "openingDecimal": 2.2,
-      "deltaPct": 4.55,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T16:58:01Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "skybet",
-      "decimal": 2.2,
-      "openingDecimal": 2.2,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T16:58:01Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "betfairexchange",
-      "decimal": 2.4,
-      "openingDecimal": 2.32,
-      "deltaPct": 3.45,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T16:58:01Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "netwin",
-      "decimal": 2.37,
-      "openingDecimal": 2.26,
-      "deltaPct": 4.87,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T16:58:01Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "betflagit",
-      "decimal": 1.1,
-      "openingDecimal": 2.2,
-      "deltaPct": -50,
-      "movement": "shortening",
-      "movementSignal": "STEAM",
-      "capturedAtUtc": "2026-12-06T18:48:49Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "bwinit",
-      "decimal": 2.35,
-      "openingDecimal": 2.2,
-      "deltaPct": 6.82,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T16:58:01Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "stakecom",
-      "decimal": 1.12,
-      "openingDecimal": 2.25,
-      "deltaPct": -50.22,
-      "movement": "shortening",
-      "movementSignal": "STEAM",
-      "capturedAtUtc": "2026-12-06T18:48:49Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "roobet",
-      "decimal": 2.28,
-      "openingDecimal": 2.24,
-      "deltaPct": 1.79,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T16:58:01Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "betfury",
-      "decimal": 2.32,
-      "openingDecimal": 2.24,
-      "deltaPct": 3.57,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T16:49:25Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "bwinpt",
-      "decimal": 2.2,
-      "openingDecimal": 2.05,
-      "deltaPct": 7.32,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T16:58:01Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "betclicpt",
-      "decimal": 2.2,
-      "openingDecimal": 2.15,
-      "deltaPct": 2.33,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T16:58:01Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "betanopt",
-      "decimal": 2.35,
-      "openingDecimal": 2.25,
-      "deltaPct": 4.44,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T16:58:01Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "winamaxde",
-      "decimal": 2.3,
-      "openingDecimal": 2.25,
-      "deltaPct": 2.22,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T16:45:33Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "nordicbet",
-      "decimal": 2.35,
-      "openingDecimal": 2.35,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T16:45:33Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "bally-bet",
-      "decimal": 2.23,
-      "openingDecimal": 2.2,
-      "deltaPct": 1.36,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T16:45:33Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "betanything",
-      "decimal": 2.35,
-      "openingDecimal": 2.3,
-      "deltaPct": 2.17,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T16:45:33Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "betfair-eu",
-      "decimal": 2.42,
-      "openingDecimal": 2.38,
-      "deltaPct": 1.68,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T16:45:33Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "betfair-au",
-      "decimal": 2.4,
-      "openingDecimal": 2.38,
-      "deltaPct": 0.84,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T16:45:33Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "betparx",
-      "decimal": 2.23,
-      "openingDecimal": 2.2,
-      "deltaPct": 1.36,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T16:45:33Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "betr",
-      "decimal": 2.35,
-      "openingDecimal": 2.3,
-      "deltaPct": 2.17,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T16:45:33Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "bet-right",
-      "decimal": 2.3,
-      "openingDecimal": 2.25,
-      "deltaPct": 2.22,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T16:45:33Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "betrivers",
-      "decimal": 2.23,
-      "openingDecimal": 2.2,
-      "deltaPct": 1.36,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T16:45:33Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "betus",
-      "decimal": 2.35,
-      "openingDecimal": 2.3,
-      "deltaPct": 2.17,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T16:45:33Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "betwhale",
-      "decimal": 2.34,
-      "openingDecimal": 2.26,
-      "deltaPct": 3.54,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T16:45:33Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "caesars",
-      "decimal": 2.3,
-      "openingDecimal": 2.22,
-      "deltaPct": 3.6,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T16:45:33Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "casumo",
-      "decimal": 2.35,
-      "openingDecimal": 2.2,
-      "deltaPct": 6.82,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T16:45:33Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "coolbet",
-      "decimal": 2.35,
-      "openingDecimal": 2.25,
-      "deltaPct": 4.44,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T16:45:33Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "grosvenor",
-      "decimal": 2.2,
-      "openingDecimal": 2.17,
-      "deltaPct": 1.38,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T16:45:33Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "gtbets",
-      "decimal": 2.39,
-      "openingDecimal": 2.27,
-      "deltaPct": 5.29,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T16:45:33Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "leovegas",
-      "decimal": 2.35,
-      "openingDecimal": 2.25,
-      "deltaPct": 4.44,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T16:45:33Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "livescore-bet",
-      "decimal": 2.2,
-      "openingDecimal": 2.18,
-      "deltaPct": 0.92,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T16:45:33Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "lowvigag",
-      "decimal": 2.36,
-      "openingDecimal": 2.36,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T16:45:33Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "matchbook",
-      "decimal": 2.42,
-      "openingDecimal": 2.38,
-      "deltaPct": 1.68,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T16:45:33Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "mybookieag",
-      "decimal": 2.38,
-      "openingDecimal": 2.33,
-      "deltaPct": 2.15,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T16:45:33Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "neds",
-      "decimal": 2.3,
-      "openingDecimal": 2.2,
-      "deltaPct": 4.55,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T16:45:33Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "picklebet-au",
-      "decimal": 2.4,
-      "openingDecimal": 2.3,
-      "deltaPct": 4.35,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T16:45:33Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "playup",
-      "decimal": 2.3,
-      "openingDecimal": 2.3,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T16:45:33Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "rebet",
-      "decimal": 2.43,
-      "openingDecimal": 2.35,
-      "deltaPct": 3.4,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T16:45:33Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "smarkets",
-      "decimal": 2.4,
-      "openingDecimal": 2.38,
-      "deltaPct": 0.84,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T16:45:33Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "sportsbet",
-      "decimal": 2.3,
-      "openingDecimal": 2.3,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T16:45:33Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "swiftbet",
-      "decimal": 2.3,
-      "openingDecimal": 2.25,
-      "deltaPct": 2.22,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T16:45:33Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "tab",
-      "decimal": 2.3,
-      "openingDecimal": 2.3,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T16:45:33Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "tabtouch",
-      "decimal": 2.16,
-      "openingDecimal": 2.14,
-      "deltaPct": 0.93,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T16:45:33Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "thescore-bet",
-      "decimal": 2.35,
-      "openingDecimal": 2.3,
-      "deltaPct": 2.17,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T16:45:33Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "unibet-nl",
-      "decimal": 2.23,
-      "openingDecimal": 2.2,
-      "deltaPct": 1.36,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T16:45:33Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "unibet-se",
-      "decimal": 2.23,
-      "openingDecimal": 2.2,
-      "deltaPct": 1.36,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T16:45:33Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "virgin-bet",
-      "decimal": 2.2,
-      "openingDecimal": 2.17,
-      "deltaPct": 1.38,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T16:45:33Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "winamax-fr",
-      "decimal": 2.2,
-      "openingDecimal": 2.15,
-      "deltaPct": 2.33,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T16:45:33Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "ladbrokes-au",
-      "decimal": 2.3,
-      "openingDecimal": 2.2,
-      "deltaPct": 4.55,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T16:45:33Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "codere-it",
-      "decimal": 2.39,
-      "openingDecimal": 2.33,
-      "deltaPct": 2.58,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T16:45:33Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "leovegas-se",
-      "decimal": 2.3,
-      "openingDecimal": 2.28,
-      "deltaPct": 0.88,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T16:45:33Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "1xbet",
-      "decimal": 26,
-      "openingDecimal": 3.81,
-      "deltaPct": 582.41,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:48:49Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "pinnacle",
-      "decimal": 3.67,
-      "openingDecimal": 3.77,
-      "deltaPct": -2.65,
-      "movement": "shortening",
-      "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T16:45:33Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "unibet",
-      "decimal": 4.5,
-      "openingDecimal": 3.9,
-      "deltaPct": 15.38,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:48:49Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "bwin",
-      "decimal": 41,
-      "openingDecimal": 3.6,
-      "deltaPct": 1038.89,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:48:49Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "betway",
-      "decimal": 4.5,
-      "openingDecimal": 3.8,
-      "deltaPct": 18.42,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:48:49Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "888sport",
-      "decimal": 3.4,
-      "openingDecimal": 3.6,
-      "deltaPct": -5.56,
-      "movement": "shortening",
-      "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T16:58:01Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "william-hill",
-      "decimal": 3.4,
-      "openingDecimal": 3.5,
-      "deltaPct": -2.86,
-      "movement": "shortening",
-      "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T16:58:01Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "bet365",
-      "decimal": 41,
-      "openingDecimal": 3.75,
-      "deltaPct": 993.33,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:48:49Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "betsson",
-      "decimal": 19,
-      "openingDecimal": 3.15,
-      "deltaPct": 503.17,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:48:49Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "betfair",
-      "decimal": 3.6,
-      "openingDecimal": 3.75,
-      "deltaPct": -4,
-      "movement": "shortening",
-      "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T16:45:33Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "hardrock",
-      "decimal": 3.6,
-      "openingDecimal": 3.75,
-      "deltaPct": -4,
-      "movement": "shortening",
-      "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T16:45:33Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "betuk",
-      "decimal": 3.65,
-      "openingDecimal": 3.7,
-      "deltaPct": -1.35,
-      "movement": "shortening",
-      "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T16:58:01Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "ggbet",
-      "decimal": 4.42,
-      "openingDecimal": 3.43,
-      "deltaPct": 28.86,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:48:49Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "coral",
-      "decimal": 3.4,
-      "openingDecimal": 3.5,
-      "deltaPct": -2.86,
-      "movement": "shortening",
-      "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T16:45:33Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "pmu",
-      "decimal": 3.4,
-      "openingDecimal": 3.45,
-      "deltaPct": -1.45,
-      "movement": "shortening",
-      "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T16:45:33Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "draftkings",
-      "decimal": 7.5,
-      "openingDecimal": 3.7,
-      "deltaPct": 102.7,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:48:49Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "goldbet",
-      "decimal": 5.5,
-      "openingDecimal": 3.5,
-      "deltaPct": 57.14,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:48:49Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "marathonbet",
-      "decimal": 3.54,
-      "openingDecimal": 3.72,
-      "deltaPct": -4.84,
-      "movement": "shortening",
-      "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T16:45:33Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "ladbrokes",
-      "decimal": 3.4,
-      "openingDecimal": 3.5,
-      "deltaPct": -2.86,
-      "movement": "shortening",
-      "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T16:45:33Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "fanduel",
-      "decimal": 76,
-      "openingDecimal": 3.9,
-      "deltaPct": 1848.72,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:48:49Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "paddypower",
-      "decimal": 3.6,
-      "openingDecimal": 3.75,
-      "deltaPct": -4,
-      "movement": "shortening",
-      "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T16:58:01Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "betfred",
-      "decimal": 67,
-      "openingDecimal": 3.5,
-      "deltaPct": 1814.29,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:48:49Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "betmgm-uk",
-      "decimal": 10.5,
-      "openingDecimal": 3.6,
-      "deltaPct": 191.67,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:48:49Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "fanatics",
-      "decimal": 61,
-      "openingDecimal": 3.4,
-      "deltaPct": 1694.12,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:48:49Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "10bet",
-      "decimal": 4.33,
-      "openingDecimal": 3.55,
-      "deltaPct": 21.97,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:48:49Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "boylesports",
-      "decimal": 3.4,
-      "openingDecimal": 3.5,
-      "deltaPct": -2.86,
-      "movement": "shortening",
-      "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T16:45:33Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "midnite",
-      "decimal": 51,
-      "openingDecimal": 3.6,
-      "deltaPct": 1316.67,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:48:49Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "bovada",
-      "decimal": 3.5,
-      "openingDecimal": 3.65,
-      "deltaPct": -4.11,
-      "movement": "shortening",
-      "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T16:45:33Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "codere",
-      "decimal": 4.1,
-      "openingDecimal": 3.45,
-      "deltaPct": 18.84,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:48:49Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "betclic-fr",
-      "decimal": 6.1,
-      "openingDecimal": 3.25,
-      "deltaPct": 87.69,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:48:49Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "bet-at-home",
-      "decimal": 3.5,
-      "openingDecimal": 3.5,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T16:49:25Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "betonline",
-      "decimal": 3.78,
-      "openingDecimal": 3.78,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T16:45:33Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "betvictor",
-      "decimal": 3.6,
-      "openingDecimal": 3.75,
-      "deltaPct": -4,
-      "movement": "shortening",
-      "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T16:45:33Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "melbet",
-      "decimal": 20,
-      "openingDecimal": 3.36,
-      "deltaPct": 495.24,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:48:49Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "cloudbet",
-      "decimal": 4.55,
-      "openingDecimal": 3.55,
-      "deltaPct": 28.17,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:48:49Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "sisal",
-      "decimal": 4.5,
-      "openingDecimal": 3.6,
-      "deltaPct": 25,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:48:49Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "snai",
-      "decimal": 50,
-      "openingDecimal": 3.6,
-      "deltaPct": 1288.89,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:48:49Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "pafes",
-      "decimal": 7,
-      "openingDecimal": 3.65,
-      "deltaPct": 91.78,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:48:49Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "speedybetes",
-      "decimal": 4.7,
-      "openingDecimal": 3.65,
-      "deltaPct": 28.77,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:48:49Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "unibetfr",
-      "decimal": 4.5,
-      "openingDecimal": 3.3,
-      "deltaPct": 36.36,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:48:49Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "betsio",
-      "decimal": 4.6,
-      "openingDecimal": 3.47,
-      "deltaPct": 32.56,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:48:49Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "bet365it",
-      "decimal": 41,
-      "openingDecimal": 3.75,
-      "deltaPct": 993.33,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:48:49Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "versuses",
-      "decimal": 6.6,
-      "openingDecimal": 3.6,
-      "deltaPct": 83.33,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:48:49Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "1xbetes",
-      "decimal": 20,
-      "openingDecimal": 3.76,
-      "deltaPct": 431.91,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:48:49Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "sportiumes",
-      "decimal": 3.8,
-      "openingDecimal": 3.4,
-      "deltaPct": 11.76,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:48:49Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "retabet",
-      "decimal": 15,
-      "openingDecimal": 3.62,
-      "deltaPct": 314.36,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:48:49Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "unibetuk",
-      "decimal": 4.4,
-      "openingDecimal": 3.75,
-      "deltaPct": 17.33,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:48:49Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "betanocouk",
-      "decimal": 15,
-      "openingDecimal": 3.75,
-      "deltaPct": 300,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:48:49Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "7betuk",
-      "decimal": 4.2,
-      "openingDecimal": 3.33,
-      "deltaPct": 26.13,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:48:49Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "allbritishcasino",
-      "decimal": 5.67,
-      "openingDecimal": 3.5,
-      "deltaPct": 62,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:48:49Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "rainbet",
-      "decimal": 4.6,
-      "openingDecimal": 3.7,
-      "deltaPct": 24.32,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:48:49Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "bet105",
-      "decimal": 3.15,
-      "openingDecimal": 3.55,
-      "deltaPct": -11.27,
-      "movement": "shortening",
-      "movementSignal": "STEAM",
-      "capturedAtUtc": "2026-12-06T18:48:49Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "luckiaes",
-      "decimal": 3.6,
-      "openingDecimal": 3.6,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T16:58:01Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "bwines",
-      "decimal": 36,
-      "openingDecimal": 3.4,
-      "deltaPct": 958.82,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:48:49Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "betssonit",
-      "decimal": 26,
-      "openingDecimal": 3.75,
-      "deltaPct": 593.33,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:48:49Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "williamhillit",
-      "decimal": 3.4,
-      "openingDecimal": 3.5,
-      "deltaPct": -2.86,
-      "movement": "shortening",
-      "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T16:58:01Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "planetwin365",
-      "decimal": 5.5,
-      "openingDecimal": 3.5,
-      "deltaPct": 57.14,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:48:49Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "lottomatica",
-      "decimal": 5.5,
-      "openingDecimal": 3.5,
-      "deltaPct": 57.14,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:48:49Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "bet365us",
-      "decimal": 41,
-      "openingDecimal": 3.75,
-      "deltaPct": 993.33,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:48:49Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "winamaxes",
-      "decimal": 38,
-      "openingDecimal": 3.4,
-      "deltaPct": 1017.65,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:48:49Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "winamax",
-      "decimal": 38,
-      "openingDecimal": 3.1,
-      "deltaPct": 1125.81,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:48:49Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "bwinfr",
-      "decimal": 3.2,
-      "openingDecimal": 3.25,
-      "deltaPct": -1.54,
-      "movement": "shortening",
-      "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T16:58:01Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "spreadex",
-      "decimal": 3.6,
-      "openingDecimal": 3.6,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T16:58:01Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "skybet",
-      "decimal": 3.75,
-      "openingDecimal": 3.6,
-      "deltaPct": 4.17,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T16:45:33Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "betfairexchange",
-      "decimal": 3.85,
-      "openingDecimal": 3.9,
-      "deltaPct": -1.28,
-      "movement": "shortening",
-      "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T16:58:01Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "netwin",
-      "decimal": 3.6,
-      "openingDecimal": 3.7,
-      "deltaPct": -2.7,
-      "movement": "shortening",
-      "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T16:58:01Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "betflagit",
-      "decimal": 5.5,
-      "openingDecimal": 3.5,
-      "deltaPct": 57.14,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:48:49Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "bwinit",
-      "decimal": 3.5,
-      "openingDecimal": 3.7,
-      "deltaPct": -5.41,
-      "movement": "shortening",
-      "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T16:58:01Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "betmgmus",
-      "decimal": 36,
-      "openingDecimal": 3.4,
-      "deltaPct": 958.82,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:48:49Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "stakecom",
-      "decimal": 6.25,
-      "openingDecimal": 3.65,
-      "deltaPct": 71.23,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:48:49Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "roobet",
-      "decimal": 3.6,
-      "openingDecimal": 3.7,
-      "deltaPct": -2.7,
-      "movement": "shortening",
-      "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T16:58:01Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "betfury",
-      "decimal": 3.6,
-      "openingDecimal": 3.75,
-      "deltaPct": -4,
-      "movement": "shortening",
-      "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T16:49:25Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "eurobetit",
-      "decimal": 35,
-      "openingDecimal": 3.55,
-      "deltaPct": 885.92,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:48:49Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "bwinpt",
-      "decimal": 3.25,
-      "openingDecimal": 3.4,
-      "deltaPct": -4.41,
-      "movement": "shortening",
-      "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T16:58:01Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "betclicpt",
-      "decimal": 3.5,
-      "openingDecimal": 3.65,
-      "deltaPct": -4.11,
-      "movement": "shortening",
-      "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T16:58:01Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "betanopt",
-      "decimal": 3.55,
-      "openingDecimal": 3.65,
-      "deltaPct": -2.74,
-      "movement": "shortening",
-      "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T16:58:01Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "1xbetbrazil",
-      "decimal": 22,
-      "openingDecimal": 3.76,
-      "deltaPct": 485.11,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:48:49Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "22bet",
-      "decimal": 22,
-      "openingDecimal": 3.36,
-      "deltaPct": 554.76,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:48:49Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "megapari",
-      "decimal": 20,
-      "openingDecimal": 3.36,
-      "deltaPct": 495.24,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:48:49Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "winamaxde",
-      "decimal": 3.6,
-      "openingDecimal": 3.7,
-      "deltaPct": -2.7,
-      "movement": "shortening",
-      "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T16:45:33Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "nordicbet",
-      "decimal": 3.6,
-      "openingDecimal": 3.6,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T16:45:33Z"
-    },
-    {
-      "gameId": "mls-2026-12-06-charlotte-cincinnati-6by90p",
-      "homeName": "Charlotte FC",
-      "awayName": "FC Cincinnati",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "bally-bet",
-      "decimal": 3.65,
-      "openingDecimal": 3.7,
-      "deltaPct": -1.35,
-      "movement": "shortening",
-      "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T16:45:33Z"
-    },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
       "homeName": "FC Dallas",
@@ -2641,7 +16,7 @@
       "deltaPct": 1.53,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -2651,12 +26,12 @@
       "outcome": "HOME",
       "line": null,
       "book": "pinnacle",
-      "decimal": 1.98,
+      "decimal": 2,
       "openingDecimal": 1.97,
-      "deltaPct": 0.51,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "deltaPct": 1.52,
+      "movement": "drifting",
+      "movementSignal": "DRIFTING",
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -2671,7 +46,7 @@
       "deltaPct": 2.04,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -2686,7 +61,7 @@
       "deltaPct": 1.04,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -2696,12 +71,12 @@
       "outcome": "HOME",
       "line": null,
       "book": "betway",
-      "decimal": 1.91,
+      "decimal": 1.95,
       "openingDecimal": 1.91,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "deltaPct": 2.09,
+      "movement": "drifting",
+      "movementSignal": "DRIFTING",
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -2716,7 +91,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -2731,7 +106,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -2746,7 +121,7 @@
       "deltaPct": -2.11,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -2756,12 +131,12 @@
       "outcome": "HOME",
       "line": null,
       "book": "betsson",
-      "decimal": 1.92,
+      "decimal": 1.98,
       "openingDecimal": 1.95,
-      "deltaPct": -1.54,
-      "movement": "shortening",
-      "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "deltaPct": 1.54,
+      "movement": "drifting",
+      "movementSignal": "DRIFTING",
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -2776,7 +151,7 @@
       "deltaPct": -2.05,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -2791,7 +166,7 @@
       "deltaPct": 2.56,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -2806,7 +181,7 @@
       "deltaPct": 0.52,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -2836,7 +211,7 @@
       "deltaPct": -3.14,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -2851,7 +226,7 @@
       "deltaPct": 1.62,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -2866,7 +241,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -2881,7 +256,7 @@
       "deltaPct": -2.56,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -2896,7 +271,7 @@
       "deltaPct": -0.52,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -2911,7 +286,7 @@
       "deltaPct": -3.14,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -2926,7 +301,7 @@
       "deltaPct": -2.05,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -2941,7 +316,7 @@
       "deltaPct": -2.05,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -2956,7 +331,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -2971,7 +346,7 @@
       "deltaPct": 1.05,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -2986,7 +361,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -3001,7 +376,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -3016,7 +391,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -3031,7 +406,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -3046,7 +421,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -3061,7 +436,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -3076,7 +451,7 @@
       "deltaPct": 2.2,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -3106,7 +481,7 @@
       "deltaPct": 1.03,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -3116,12 +491,12 @@
       "outcome": "HOME",
       "line": null,
       "book": "betvictor",
-      "decimal": 1.83,
+      "decimal": 1.8,
       "openingDecimal": 1.87,
-      "deltaPct": -2.14,
+      "deltaPct": -3.74,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -3146,12 +521,12 @@
       "outcome": "HOME",
       "line": null,
       "book": "cloudbet",
-      "decimal": 1.91,
+      "decimal": 1.94,
       "openingDecimal": 1.93,
-      "deltaPct": -1.04,
-      "movement": "shortening",
-      "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:35:15Z"
+      "deltaPct": 0.52,
+      "movement": "drifting",
+      "movementSignal": "DRIFTING",
+      "capturedAtUtc": "2026-12-06T19:10:41Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -3166,7 +541,7 @@
       "deltaPct": -2.56,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -3181,7 +556,7 @@
       "deltaPct": -2.56,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -3196,7 +571,7 @@
       "deltaPct": 1.01,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -3211,7 +586,7 @@
       "deltaPct": 1.01,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -3226,7 +601,7 @@
       "deltaPct": 1.73,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -3241,7 +616,7 @@
       "deltaPct": -1.05,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -3256,7 +631,7 @@
       "deltaPct": -2.05,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -3271,7 +646,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -3286,7 +661,7 @@
       "deltaPct": 1.56,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -3301,7 +676,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -3316,7 +691,7 @@
       "deltaPct": 1.03,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -3331,7 +706,7 @@
       "deltaPct": 1.04,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -3341,12 +716,12 @@
       "outcome": "HOME",
       "line": null,
       "book": "betanocouk",
-      "decimal": 1.83,
+      "decimal": 1.8,
       "openingDecimal": 1.87,
-      "deltaPct": -2.14,
+      "deltaPct": -3.74,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -3361,7 +736,7 @@
       "deltaPct": 1.07,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -3376,7 +751,7 @@
       "deltaPct": 1.08,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -3391,7 +766,7 @@
       "deltaPct": 0.53,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -3401,12 +776,12 @@
       "outcome": "HOME",
       "line": null,
       "book": "bet105",
-      "decimal": 1.95,
+      "decimal": 1.98,
       "openingDecimal": 1.97,
-      "deltaPct": -1.02,
-      "movement": "shortening",
-      "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:35:15Z"
+      "deltaPct": 0.51,
+      "movement": "drifting",
+      "movementSignal": "DRIFTING",
+      "capturedAtUtc": "2026-12-06T19:10:41Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -3421,7 +796,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -3436,7 +811,7 @@
       "deltaPct": 1.04,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -3451,7 +826,7 @@
       "deltaPct": 1.57,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -3466,7 +841,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -3481,7 +856,7 @@
       "deltaPct": -2.56,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -3496,7 +871,7 @@
       "deltaPct": -2.56,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -3511,7 +886,7 @@
       "deltaPct": -2.05,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -3526,7 +901,7 @@
       "deltaPct": 2.15,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -3541,7 +916,7 @@
       "deltaPct": 1.1,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -3556,7 +931,7 @@
       "deltaPct": 1.12,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -3571,7 +946,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -3586,7 +961,7 @@
       "deltaPct": -0.52,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -3601,7 +976,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -3616,7 +991,7 @@
       "deltaPct": 0.52,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -3631,7 +1006,7 @@
       "deltaPct": -2.56,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -3646,7 +1021,7 @@
       "deltaPct": 1.04,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -3661,7 +1036,7 @@
       "deltaPct": -1.03,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -3671,12 +1046,12 @@
       "outcome": "HOME",
       "line": null,
       "book": "stakecom",
-      "decimal": 1.92,
+      "decimal": 1.91,
       "openingDecimal": 1.89,
-      "deltaPct": 1.59,
+      "deltaPct": 1.06,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -3686,12 +1061,12 @@
       "outcome": "HOME",
       "line": null,
       "book": "roobet",
-      "decimal": 1.88,
+      "decimal": 1.89,
       "openingDecimal": 1.89,
-      "deltaPct": -0.53,
-      "movement": "shortening",
-      "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -3701,12 +1076,12 @@
       "outcome": "HOME",
       "line": null,
       "book": "betfury",
-      "decimal": 1.9,
+      "decimal": 1.91,
       "openingDecimal": 1.9,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:35:15Z"
+      "deltaPct": 0.53,
+      "movement": "drifting",
+      "movementSignal": "DRIFTING",
+      "capturedAtUtc": "2026-12-06T19:10:41Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -3721,7 +1096,7 @@
       "deltaPct": 1.09,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -3736,7 +1111,7 @@
       "deltaPct": 1.08,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -3751,7 +1126,7 @@
       "deltaPct": 1.58,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -3766,7 +1141,7 @@
       "deltaPct": 1.56,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:35:15Z"
+      "capturedAtUtc": "2026-12-06T19:10:41Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -3811,7 +1186,7 @@
       "deltaPct": -1.04,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -3821,12 +1196,12 @@
       "outcome": "HOME",
       "line": null,
       "book": "nordicbet",
-      "decimal": 1.92,
+      "decimal": 1.98,
       "openingDecimal": 1.98,
-      "deltaPct": -3.03,
-      "movement": "shortening",
-      "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -3841,7 +1216,7 @@
       "deltaPct": 2.56,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -3856,7 +1231,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -3871,7 +1246,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -3886,7 +1261,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -3901,7 +1276,7 @@
       "deltaPct": 2.56,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -3916,7 +1291,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -3931,7 +1306,7 @@
       "deltaPct": -0.52,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -3946,7 +1321,7 @@
       "deltaPct": 2.56,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -3961,7 +1336,7 @@
       "deltaPct": 0.52,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -3976,7 +1351,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -3991,7 +1366,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -4006,7 +1381,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -4021,7 +1396,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -4036,7 +1411,7 @@
       "deltaPct": 2.08,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -4051,7 +1426,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -4066,7 +1441,7 @@
       "deltaPct": -1.54,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -4081,7 +1456,7 @@
       "deltaPct": 2.59,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -4096,7 +1471,7 @@
       "deltaPct": 1.03,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -4111,7 +1486,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -4126,7 +1501,7 @@
       "deltaPct": -0.51,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -4141,7 +1516,7 @@
       "deltaPct": -3.14,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -4156,7 +1531,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -4166,12 +1541,12 @@
       "outcome": "HOME",
       "line": null,
       "book": "playup",
-      "decimal": 1.92,
+      "decimal": 1.95,
       "openingDecimal": 1.95,
-      "deltaPct": -1.54,
-      "movement": "shortening",
-      "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -4186,7 +1561,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -4201,7 +1576,7 @@
       "deltaPct": 0.5,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -4216,7 +1591,7 @@
       "deltaPct": -0.51,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -4231,7 +1606,7 @@
       "deltaPct": -2.56,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -4246,7 +1621,7 @@
       "deltaPct": -1.54,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -4261,7 +1636,7 @@
       "deltaPct": 2.66,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -4276,7 +1651,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -4291,7 +1666,7 @@
       "deltaPct": 2.56,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -4306,7 +1681,7 @@
       "deltaPct": 2.56,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -4321,7 +1696,7 @@
       "deltaPct": 2.6,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -4336,7 +1711,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -4351,7 +1726,7 @@
       "deltaPct": -3.14,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -4366,7 +1741,7 @@
       "deltaPct": -0.51,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -4381,7 +1756,7 @@
       "deltaPct": 2.48,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -4396,7 +1771,7 @@
       "deltaPct": -2.86,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -4406,12 +1781,12 @@
       "outcome": "DRAW",
       "line": null,
       "book": "pinnacle",
-      "decimal": 3.6,
+      "decimal": 3.55,
       "openingDecimal": 3.63,
-      "deltaPct": -0.83,
+      "deltaPct": -2.2,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -4426,7 +1801,7 @@
       "deltaPct": -1.39,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -4441,7 +1816,7 @@
       "deltaPct": -2.86,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -4456,7 +1831,7 @@
       "deltaPct": -2.78,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -4471,7 +1846,7 @@
       "deltaPct": -2.86,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -4486,7 +1861,7 @@
       "deltaPct": -5.71,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -4501,7 +1876,7 @@
       "deltaPct": -1.33,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -4516,7 +1891,7 @@
       "deltaPct": -4.17,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -4531,7 +1906,7 @@
       "deltaPct": -2.78,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -4546,7 +1921,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -4561,7 +1936,7 @@
       "deltaPct": -2.78,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -4591,7 +1966,7 @@
       "deltaPct": 3.03,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -4606,7 +1981,7 @@
       "deltaPct": -2.94,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -4621,7 +1996,7 @@
       "deltaPct": -2.82,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -4636,7 +2011,7 @@
       "deltaPct": -1.41,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -4651,7 +2026,7 @@
       "deltaPct": -1.1,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -4666,7 +2041,7 @@
       "deltaPct": 3.03,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -4681,7 +2056,7 @@
       "deltaPct": -2.78,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -4696,7 +2071,7 @@
       "deltaPct": -2.78,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -4711,7 +2086,7 @@
       "deltaPct": -2.86,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -4726,7 +2101,7 @@
       "deltaPct": -2.82,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -4741,7 +2116,7 @@
       "deltaPct": -2.86,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -4756,7 +2131,7 @@
       "deltaPct": -2.74,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -4771,7 +2146,7 @@
       "deltaPct": -2.86,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -4786,7 +2161,7 @@
       "deltaPct": -2.78,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -4801,7 +2176,7 @@
       "deltaPct": -1.43,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -4816,7 +2191,7 @@
       "deltaPct": -2.86,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -4831,7 +2206,7 @@
       "deltaPct": -2.63,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -4861,7 +2236,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -4876,7 +2251,7 @@
       "deltaPct": -2.78,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -4901,12 +2276,12 @@
       "outcome": "DRAW",
       "line": null,
       "book": "cloudbet",
-      "decimal": 3.55,
+      "decimal": 3.5,
       "openingDecimal": 3.55,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:35:15Z"
+      "deltaPct": -1.41,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T19:10:41Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -4921,7 +2296,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -4936,7 +2311,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -4951,7 +2326,7 @@
       "deltaPct": -4.05,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -4966,7 +2341,7 @@
       "deltaPct": -4.05,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -4981,7 +2356,7 @@
       "deltaPct": -1.47,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -4996,7 +2371,7 @@
       "deltaPct": -2.25,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -5011,7 +2386,7 @@
       "deltaPct": -1.33,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -5026,7 +2401,7 @@
       "deltaPct": -2.63,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -5041,7 +2416,7 @@
       "deltaPct": -2.67,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -5056,7 +2431,7 @@
       "deltaPct": -2.63,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -5071,7 +2446,7 @@
       "deltaPct": -3.57,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -5086,7 +2461,7 @@
       "deltaPct": -2.78,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -5101,7 +2476,7 @@
       "deltaPct": -2.78,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -5116,7 +2491,7 @@
       "deltaPct": -2.4,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -5131,7 +2506,7 @@
       "deltaPct": -2.4,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -5146,7 +2521,7 @@
       "deltaPct": -2.74,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -5156,12 +2531,12 @@
       "outcome": "DRAW",
       "line": null,
       "book": "bet105",
-      "decimal": 3.67,
+      "decimal": 3.59,
       "openingDecimal": 3.65,
-      "deltaPct": 0.55,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:35:15Z"
+      "deltaPct": -1.64,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T19:10:41Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -5176,7 +2551,7 @@
       "deltaPct": -1.41,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -5191,7 +2566,7 @@
       "deltaPct": -2.86,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -5206,7 +2581,7 @@
       "deltaPct": -4.11,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -5221,7 +2596,7 @@
       "deltaPct": -5.71,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -5236,7 +2611,7 @@
       "deltaPct": -1.41,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -5251,7 +2626,7 @@
       "deltaPct": -1.41,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -5266,7 +2641,7 @@
       "deltaPct": -1.33,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -5281,7 +2656,7 @@
       "deltaPct": -2.78,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -5296,7 +2671,7 @@
       "deltaPct": -4.35,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -5311,7 +2686,7 @@
       "deltaPct": -3.23,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -5326,7 +2701,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -5341,7 +2716,7 @@
       "deltaPct": 5.71,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -5351,12 +2726,12 @@
       "outcome": "DRAW",
       "line": null,
       "book": "betfairexchange",
-      "decimal": 3.7,
+      "decimal": 3.75,
       "openingDecimal": 3.85,
-      "deltaPct": -3.9,
+      "deltaPct": -2.6,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -5371,7 +2746,7 @@
       "deltaPct": -2.74,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -5386,7 +2761,7 @@
       "deltaPct": -1.41,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -5401,7 +2776,7 @@
       "deltaPct": -2.86,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -5416,7 +2791,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -5426,12 +2801,12 @@
       "outcome": "DRAW",
       "line": null,
       "book": "stakecom",
-      "decimal": 3.5,
+      "decimal": 3.55,
       "openingDecimal": 3.6,
-      "deltaPct": -2.78,
+      "deltaPct": -1.39,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -5441,12 +2816,12 @@
       "outcome": "DRAW",
       "line": null,
       "book": "roobet",
-      "decimal": 3.55,
+      "decimal": 3.5,
       "openingDecimal": 3.65,
-      "deltaPct": -2.74,
+      "deltaPct": -4.11,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -5456,12 +2831,12 @@
       "outcome": "DRAW",
       "line": null,
       "book": "betfury",
-      "decimal": 3.6,
+      "decimal": 3.55,
       "openingDecimal": 3.65,
-      "deltaPct": -1.37,
+      "deltaPct": -2.74,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:35:15Z"
+      "capturedAtUtc": "2026-12-06T19:10:41Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -5476,7 +2851,7 @@
       "deltaPct": -3.13,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -5491,7 +2866,7 @@
       "deltaPct": -3.38,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -5506,7 +2881,7 @@
       "deltaPct": -6.94,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -5521,7 +2896,7 @@
       "deltaPct": -2.67,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:35:15Z"
+      "capturedAtUtc": "2026-12-06T19:10:41Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -5566,7 +2941,7 @@
       "deltaPct": -1.41,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -5581,7 +2956,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -5596,7 +2971,7 @@
       "deltaPct": -1.39,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -5611,7 +2986,7 @@
       "deltaPct": -1.37,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -5621,12 +2996,12 @@
       "outcome": "DRAW",
       "line": null,
       "book": "betfair-eu",
-      "decimal": 3.7,
+      "decimal": 3.75,
       "openingDecimal": 3.75,
-      "deltaPct": -1.33,
-      "movement": "shortening",
-      "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:20Z"
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-06T19:12:17Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -5641,7 +3016,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:10:57Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -5656,7 +3031,7 @@
       "deltaPct": -0.71,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:37:46Z"
+      "capturedAtUtc": "2026-12-06T19:10:57Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -5671,7 +3046,7 @@
       "deltaPct": -1.4,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:10:57Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -5686,7 +3061,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -5696,12 +3071,12 @@
       "outcome": "HOME",
       "line": null,
       "book": "betway",
-      "decimal": 1.36,
+      "decimal": 1.38,
       "openingDecimal": 1.38,
-      "deltaPct": -1.45,
-      "movement": "shortening",
-      "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-06T19:10:57Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -5716,7 +3091,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -5731,7 +3106,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -5746,7 +3121,7 @@
       "deltaPct": -1.44,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -5761,7 +3136,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:37:46Z"
+      "capturedAtUtc": "2026-12-06T19:10:57Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -5776,7 +3151,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:10:57Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -5791,7 +3166,7 @@
       "deltaPct": -0.7,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:37:46Z"
+      "capturedAtUtc": "2026-12-06T19:10:57Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -5806,7 +3181,7 @@
       "deltaPct": -1.45,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -5836,7 +3211,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:37:46Z"
+      "capturedAtUtc": "2026-12-06T19:10:57Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -5851,7 +3226,7 @@
       "deltaPct": -0.74,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:37:46Z"
+      "capturedAtUtc": "2026-12-06T19:10:57Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -5866,7 +3241,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -5881,7 +3256,7 @@
       "deltaPct": -0.72,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -5896,7 +3271,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:37:46Z"
+      "capturedAtUtc": "2026-12-06T19:10:57Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -5911,7 +3286,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:37:46Z"
+      "capturedAtUtc": "2026-12-06T19:10:57Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -5926,7 +3301,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -5941,7 +3316,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -5956,7 +3331,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -5971,7 +3346,7 @@
       "deltaPct": -2.17,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -5986,7 +3361,7 @@
       "deltaPct": -1.45,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -6001,7 +3376,7 @@
       "deltaPct": 3.68,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -6031,7 +3406,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -6046,7 +3421,7 @@
       "deltaPct": -0.72,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:37:46Z"
+      "capturedAtUtc": "2026-12-06T19:10:57Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -6061,7 +3436,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -6076,7 +3451,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -6106,7 +3481,7 @@
       "deltaPct": -1.41,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:37:46Z"
+      "capturedAtUtc": "2026-12-06T19:10:57Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -6116,12 +3491,12 @@
       "outcome": "HOME",
       "line": null,
       "book": "betvictor",
-      "decimal": 1.3,
+      "decimal": 1.33,
       "openingDecimal": 1.36,
-      "deltaPct": -4.41,
+      "deltaPct": -2.21,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:37:46Z"
+      "capturedAtUtc": "2026-12-06T19:10:57Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -6151,7 +3526,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:03:57Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -6166,7 +3541,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -6181,7 +3556,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -6196,7 +3571,7 @@
       "deltaPct": -1.4,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -6211,7 +3586,7 @@
       "deltaPct": -1.4,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -6226,7 +3601,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -6241,7 +3616,7 @@
       "deltaPct": -0.73,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -6256,7 +3631,7 @@
       "deltaPct": -1.41,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -6271,7 +3646,7 @@
       "deltaPct": 4.38,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -6286,7 +3661,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -6301,7 +3676,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -6316,7 +3691,7 @@
       "deltaPct": -0.71,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -6331,7 +3706,7 @@
       "deltaPct": -2.14,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -6341,12 +3716,12 @@
       "outcome": "HOME",
       "line": null,
       "book": "betanocouk",
-      "decimal": 1.3,
+      "decimal": 1.33,
       "openingDecimal": 1.36,
-      "deltaPct": -4.41,
+      "deltaPct": -2.21,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:37:46Z"
+      "capturedAtUtc": "2026-12-06T19:10:57Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -6361,7 +3736,7 @@
       "deltaPct": 1.5,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -6376,7 +3751,7 @@
       "deltaPct": 1.5,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -6391,7 +3766,7 @@
       "deltaPct": -1.43,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -6406,7 +3781,7 @@
       "deltaPct": -0.71,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:03:57Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -6421,7 +3796,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -6436,7 +3811,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -6451,7 +3826,7 @@
       "deltaPct": -0.72,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -6466,7 +3841,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -6481,7 +3856,7 @@
       "deltaPct": -0.72,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -6496,7 +3871,7 @@
       "deltaPct": -0.72,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -6511,7 +3886,7 @@
       "deltaPct": -1.41,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -6526,7 +3901,7 @@
       "deltaPct": -0.74,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -6541,7 +3916,7 @@
       "deltaPct": -0.75,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -6556,7 +3931,7 @@
       "deltaPct": 0.75,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -6571,7 +3946,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -6586,7 +3961,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -6596,12 +3971,12 @@
       "outcome": "HOME",
       "line": null,
       "book": "betfairexchange",
-      "decimal": 1.42,
+      "decimal": 1.41,
       "openingDecimal": 1.43,
-      "deltaPct": -0.7,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "deltaPct": -1.4,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T19:10:57Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -6616,7 +3991,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -6631,7 +4006,7 @@
       "deltaPct": -0.72,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -6646,7 +4021,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -6661,7 +4036,7 @@
       "deltaPct": 1.42,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:37:46Z"
+      "capturedAtUtc": "2026-12-06T19:10:57Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -6676,7 +4051,7 @@
       "deltaPct": -0.73,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -6691,7 +4066,7 @@
       "deltaPct": -1.44,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -6706,7 +4081,7 @@
       "deltaPct": -1.43,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:03:57Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -6721,7 +4096,7 @@
       "deltaPct": 0.74,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -6736,7 +4111,7 @@
       "deltaPct": -0.74,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -6751,7 +4126,7 @@
       "deltaPct": -0.71,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -6766,7 +4141,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:03:57Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -6811,7 +4186,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:37:46Z"
+      "capturedAtUtc": "2026-12-06T19:10:57Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -6826,7 +4201,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:37:46Z"
+      "capturedAtUtc": "2026-12-06T19:10:57Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -6841,7 +4216,7 @@
       "deltaPct": -1.4,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:37:46Z"
+      "capturedAtUtc": "2026-12-06T19:10:57Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -6856,7 +4231,7 @@
       "deltaPct": -1.41,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:37:46Z"
+      "capturedAtUtc": "2026-12-06T19:10:57Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -6866,12 +4241,12 @@
       "outcome": "HOME",
       "line": null,
       "book": "betfair-eu",
-      "decimal": 1.42,
+      "decimal": 1.41,
       "openingDecimal": 1.43,
-      "deltaPct": -0.7,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:37:46Z"
+      "deltaPct": -1.4,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T19:10:57Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -6881,12 +4256,12 @@
       "outcome": "HOME",
       "line": null,
       "book": "betfair-au",
-      "decimal": 1.42,
+      "decimal": 1.41,
       "openingDecimal": 1.43,
-      "deltaPct": -0.7,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:37:46Z"
+      "deltaPct": -1.4,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T19:10:57Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -6901,7 +4276,7 @@
       "deltaPct": -1.4,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:37:46Z"
+      "capturedAtUtc": "2026-12-06T19:10:57Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -6916,7 +4291,7 @@
       "deltaPct": -1.43,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:37:46Z"
+      "capturedAtUtc": "2026-12-06T19:10:57Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -6931,7 +4306,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:37:46Z"
+      "capturedAtUtc": "2026-12-06T19:10:57Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -6946,7 +4321,7 @@
       "deltaPct": -1.4,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:37:46Z"
+      "capturedAtUtc": "2026-12-06T19:10:57Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -6961,7 +4336,7 @@
       "deltaPct": 0.71,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:37:46Z"
+      "capturedAtUtc": "2026-12-06T19:10:57Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -6976,7 +4351,7 @@
       "deltaPct": -1.43,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:37:46Z"
+      "capturedAtUtc": "2026-12-06T19:10:57Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -6991,7 +4366,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:37:46Z"
+      "capturedAtUtc": "2026-12-06T19:10:57Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -7006,7 +4381,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:37:46Z"
+      "capturedAtUtc": "2026-12-06T19:10:57Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -7021,7 +4396,7 @@
       "deltaPct": -1.43,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:37:46Z"
+      "capturedAtUtc": "2026-12-06T19:10:57Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -7036,7 +4411,7 @@
       "deltaPct": -1.41,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:37:46Z"
+      "capturedAtUtc": "2026-12-06T19:10:57Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -7051,7 +4426,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:37:46Z"
+      "capturedAtUtc": "2026-12-06T19:10:57Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -7066,7 +4441,7 @@
       "deltaPct": -0.74,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:37:46Z"
+      "capturedAtUtc": "2026-12-06T19:10:57Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -7081,7 +4456,7 @@
       "deltaPct": -1.41,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:37:46Z"
+      "capturedAtUtc": "2026-12-06T19:10:57Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -7096,7 +4471,7 @@
       "deltaPct": -1.41,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:37:46Z"
+      "capturedAtUtc": "2026-12-06T19:10:57Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -7111,7 +4486,7 @@
       "deltaPct": -0.7,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:37:46Z"
+      "capturedAtUtc": "2026-12-06T19:10:57Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -7126,7 +4501,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:37:46Z"
+      "capturedAtUtc": "2026-12-06T19:10:57Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -7141,7 +4516,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:37:46Z"
+      "capturedAtUtc": "2026-12-06T19:10:57Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -7156,7 +4531,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:37:46Z"
+      "capturedAtUtc": "2026-12-06T19:10:57Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -7171,7 +4546,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:37:46Z"
+      "capturedAtUtc": "2026-12-06T19:10:57Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -7186,7 +4561,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:37:46Z"
+      "capturedAtUtc": "2026-12-06T19:10:57Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -7201,7 +4576,7 @@
       "deltaPct": -1.4,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:37:46Z"
+      "capturedAtUtc": "2026-12-06T19:10:57Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -7216,7 +4591,7 @@
       "deltaPct": -0.72,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:37:46Z"
+      "capturedAtUtc": "2026-12-06T19:10:57Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -7231,7 +4606,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:37:46Z"
+      "capturedAtUtc": "2026-12-06T19:10:57Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -7246,7 +4621,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:37:46Z"
+      "capturedAtUtc": "2026-12-06T19:10:57Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -7261,7 +4636,7 @@
       "deltaPct": -1.43,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:37:46Z"
+      "capturedAtUtc": "2026-12-06T19:10:57Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -7276,7 +4651,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:37:46Z"
+      "capturedAtUtc": "2026-12-06T19:10:57Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -7291,7 +4666,7 @@
       "deltaPct": -1.4,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:37:46Z"
+      "capturedAtUtc": "2026-12-06T19:10:57Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -7306,7 +4681,7 @@
       "deltaPct": -1.4,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:37:46Z"
+      "capturedAtUtc": "2026-12-06T19:10:57Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -7321,7 +4696,7 @@
       "deltaPct": -1.41,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:37:46Z"
+      "capturedAtUtc": "2026-12-06T19:10:57Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -7336,7 +4711,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:37:46Z"
+      "capturedAtUtc": "2026-12-06T19:10:57Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -7351,7 +4726,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:37:46Z"
+      "capturedAtUtc": "2026-12-06T19:10:57Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -7366,7 +4741,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:37:46Z"
+      "capturedAtUtc": "2026-12-06T19:10:57Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -7381,7 +4756,7 @@
       "deltaPct": -2.04,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:37:46Z"
+      "capturedAtUtc": "2026-12-06T19:10:57Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -7396,7 +4771,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:10:57Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -7411,7 +4786,7 @@
       "deltaPct": 1.89,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:37:46Z"
+      "capturedAtUtc": "2026-12-06T19:10:57Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -7426,7 +4801,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:10:57Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -7441,7 +4816,7 @@
       "deltaPct": 1.05,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -7456,7 +4831,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -7471,7 +4846,7 @@
       "deltaPct": 1.05,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -7486,7 +4861,7 @@
       "deltaPct": 4.35,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -7501,7 +4876,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -7516,7 +4891,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:37:46Z"
+      "capturedAtUtc": "2026-12-06T19:10:57Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -7531,7 +4906,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:10:57Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -7546,7 +4921,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:37:46Z"
+      "capturedAtUtc": "2026-12-06T19:10:57Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -7561,7 +4936,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -7591,7 +4966,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:37:46Z"
+      "capturedAtUtc": "2026-12-06T19:10:57Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -7606,7 +4981,7 @@
       "deltaPct": 2.33,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:37:46Z"
+      "capturedAtUtc": "2026-12-06T19:10:57Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -7621,7 +4996,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -7636,7 +5011,7 @@
       "deltaPct": 5,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -7651,7 +5026,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:37:46Z"
+      "capturedAtUtc": "2026-12-06T19:10:57Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -7666,7 +5041,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:37:46Z"
+      "capturedAtUtc": "2026-12-06T19:10:57Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -7681,7 +5056,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -7696,7 +5071,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -7711,7 +5086,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -7726,7 +5101,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -7741,7 +5116,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -7756,7 +5131,7 @@
       "deltaPct": 6.25,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -7786,7 +5161,7 @@
       "deltaPct": 5.26,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -7801,7 +5176,7 @@
       "deltaPct": 0.98,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:37:46Z"
+      "capturedAtUtc": "2026-12-06T19:10:57Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -7816,7 +5191,7 @@
       "deltaPct": 4.35,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -7831,7 +5206,7 @@
       "deltaPct": 1.06,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -7861,7 +5236,7 @@
       "deltaPct": 2.26,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:37:46Z"
+      "capturedAtUtc": "2026-12-06T19:10:57Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -7871,12 +5246,12 @@
       "outcome": "DRAW",
       "line": null,
       "book": "betvictor",
-      "decimal": 4.8,
+      "decimal": 4.75,
       "openingDecimal": 4.75,
-      "deltaPct": 1.05,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:37:46Z"
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -7906,7 +5281,7 @@
       "deltaPct": 1.92,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:03:57Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -7921,7 +5296,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -7936,7 +5311,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -7951,7 +5326,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -7966,7 +5341,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -7981,7 +5356,7 @@
       "deltaPct": 1.06,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -7996,7 +5371,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -8011,7 +5386,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -8026,7 +5401,7 @@
       "deltaPct": 5.88,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -8041,7 +5416,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -8056,7 +5431,7 @@
       "deltaPct": -4.55,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -8071,7 +5446,7 @@
       "deltaPct": -0.97,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -8086,7 +5461,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -8096,12 +5471,12 @@
       "outcome": "DRAW",
       "line": null,
       "book": "betanocouk",
-      "decimal": 4.8,
+      "decimal": 4.75,
       "openingDecimal": 4.75,
-      "deltaPct": 1.05,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:37:46Z"
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -8116,7 +5491,7 @@
       "deltaPct": -5.26,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -8131,7 +5506,7 @@
       "deltaPct": -5.26,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -8146,7 +5521,7 @@
       "deltaPct": 2.04,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -8161,7 +5536,7 @@
       "deltaPct": 1.31,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:03:57Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -8176,7 +5551,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -8191,7 +5566,7 @@
       "deltaPct": 1.05,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -8206,7 +5581,7 @@
       "deltaPct": -0.97,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -8221,7 +5596,7 @@
       "deltaPct": 4.35,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -8236,7 +5611,7 @@
       "deltaPct": 5,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -8251,7 +5626,7 @@
       "deltaPct": 5,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -8266,7 +5641,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -8281,7 +5656,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -8296,7 +5671,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -8311,7 +5686,7 @@
       "deltaPct": 2.5,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -8326,7 +5701,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -8341,7 +5716,7 @@
       "deltaPct": 10,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -8356,7 +5731,7 @@
       "deltaPct": 1.85,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -8371,7 +5746,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -8386,7 +5761,7 @@
       "deltaPct": 5,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -8401,7 +5776,7 @@
       "deltaPct": 1.05,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -8416,7 +5791,7 @@
       "deltaPct": 1.05,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -8431,7 +5806,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -8446,7 +5821,7 @@
       "deltaPct": 2.08,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -8461,7 +5836,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:03:57Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -8476,7 +5851,7 @@
       "deltaPct": 3.1,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -8491,7 +5866,7 @@
       "deltaPct": -1,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -8506,7 +5881,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:12:16Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -8521,7 +5896,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:49:04Z"
+      "capturedAtUtc": "2026-12-06T19:03:57Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -8566,7 +5941,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:37:46Z"
+      "capturedAtUtc": "2026-12-06T19:10:57Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -8581,7 +5956,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-06T18:37:46Z"
+      "capturedAtUtc": "2026-12-06T19:10:57Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -8596,7 +5971,7 @@
       "deltaPct": 1.06,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:37:46Z"
+      "capturedAtUtc": "2026-12-06T19:10:57Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -8611,7 +5986,7 @@
       "deltaPct": 2.26,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:37:46Z"
+      "capturedAtUtc": "2026-12-06T19:10:57Z"
     },
     {
       "gameId": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -8626,7 +6001,7 @@
       "deltaPct": 3.77,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-06T18:37:46Z"
+      "capturedAtUtc": "2026-12-06T19:10:57Z"
     }
   ]
 }
