@@ -4,8 +4,8 @@
   "logoUrl": "https://sports.bzzoiro.com/img/basketball/league/1/?bg=transparent",
   "season": "nba-2026-27",
   "seasonLabel": "Temporada 2026-27",
-  "periodLabel": "4 dic – 8 dic",
-  "updatedAt": "2026-12-06T13:49:43.469Z",
+  "periodLabel": "5 dic – 8 dic",
+  "updatedAt": "2026-12-06T19:03:16.041Z",
   "source": "bzzoiro",
   "provenance": "derived",
   "isDemo": false,
@@ -373,36 +373,6 @@
   },
   "games": [
     {
-      "id": "nba-2026-12-05-sas-dal",
-      "league": "nba",
-      "season": "nba-2026-27",
-      "startTime": "2026-12-05T02:30:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "nba.dallas-mavericks",
-        "league": "nba",
-        "name": "Dallas Mavericks",
-        "shortName": "Mavericks",
-        "code": "DAL",
-        "logoUrl": "https://sports.bzzoiro.com/img/basketball/team/17/?bg=transparent"
-      },
-      "away": {
-        "id": "nba.san-antonio-spurs",
-        "league": "nba",
-        "name": "San Antonio Spurs",
-        "shortName": "Spurs",
-        "code": "SAS",
-        "logoUrl": "https://sports.bzzoiro.com/img/basketball/team/7/?bg=transparent"
-      },
-      "neutralSite": false,
-      "result": {
-        "home": 122,
-        "away": 129,
-        "observedAt": "2026-12-06T13:48:50.543Z",
-        "source": "bzzoiro"
-      }
-    },
-    {
       "id": "nba-2026-12-06-bos-det",
       "league": "nba",
       "season": "nba-2026-27",
@@ -428,7 +398,7 @@
       "result": {
         "home": 103,
         "away": 117,
-        "observedAt": "2026-12-06T13:48:50.543Z",
+        "observedAt": "2026-12-06T19:02:18.390Z",
         "source": "bzzoiro"
       }
     },
@@ -458,7 +428,7 @@
       "result": {
         "home": 88,
         "away": 102,
-        "observedAt": "2026-12-06T13:48:50.543Z",
+        "observedAt": "2026-12-06T19:02:18.390Z",
         "source": "bzzoiro"
       }
     },
@@ -776,260 +746,6 @@
     }
   ],
   "analyses": {
-    "nba-2026-12-05-sas-dal": {
-      "game": "nba-2026-12-05-sas-dal",
-      "model": {
-        "id": "pitchlab-ratings-nba",
-        "version": "1.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 107.9192003459339,
-        "away": 116.46663486906931,
-        "total": 224.38583521500323,
-        "margin": -8.547434523135408
-      },
-      "x12": [
-        0.2554312852846125,
-        0,
-        0.7445687147153874
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Mavericks gana",
-          "p": 0.2554312852846125,
-          "fairOdds": 3.914947219115141
-        },
-        {
-          "market": "h2h",
-          "selection": "Spurs gana",
-          "p": 0.7445687147153874,
-          "fairOdds": 1.343059384898077
-        },
-        {
-          "market": "spreads",
-          "selection": "DAL cubre",
-          "line": 8.5,
-          "p": 0.4985443293711269,
-          "fairOdds": 2.005839683827953
-        },
-        {
-          "market": "spreads",
-          "selection": "SAS cubre",
-          "line": -8.5,
-          "p": 0.5014556706288731,
-          "fairOdds": 1.9941942200910898
-        },
-        {
-          "market": "totals",
-          "selection": "Más",
-          "line": 224.5,
-          "p": 0.49753809986264685,
-          "fairOdds": 2.0098963280923923
-        },
-        {
-          "market": "totals",
-          "selection": "Menos",
-          "line": 224.5,
-          "p": 0.5024619001373531,
-          "fairOdds": 1.9902006494952944
-        },
-        {
-          "market": "team_totals",
-          "selection": "DAL más de 108.5",
-          "line": 108.5,
-          "p": 0.4822932592920608,
-          "fairOdds": 2.0734272783904557
-        },
-        {
-          "market": "team_totals",
-          "selection": "DAL menos de 108.5",
-          "line": 108.5,
-          "p": 0.5177067407079392,
-          "fairOdds": 1.9315954793877086
-        },
-        {
-          "market": "team_totals",
-          "selection": "SAS más de 116.5",
-          "line": 116.5,
-          "p": 0.4989824667015341,
-          "fairOdds": 2.004078433076786
-        },
-        {
-          "market": "team_totals",
-          "selection": "SAS menos de 116.5",
-          "line": 116.5,
-          "p": 0.5010175332984659,
-          "fairOdds": 1.9959381329760382
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Ganador",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Mavericks gana",
-              "p": 0.2554312852846125,
-              "fairOdds": 3.914947219115141
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Spurs gana",
-              "p": 0.7445687147153874,
-              "fairOdds": 1.343059384898077
-            }
-          ]
-        },
-        {
-          "group": "Spread DAL +8.5",
-          "rows": [
-            {
-              "market": "spreads",
-              "selection": "home",
-              "label": "DAL cubre",
-              "line": 8.5,
-              "p": 0.4985443293711269,
-              "fairOdds": 2.005839683827953
-            },
-            {
-              "market": "spreads",
-              "selection": "away",
-              "label": "SAS cubre",
-              "line": -8.5,
-              "p": 0.5014556706288731,
-              "fairOdds": 1.9941942200910898
-            }
-          ]
-        },
-        {
-          "group": "Total 224.5",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over",
-              "label": "Más",
-              "line": 224.5,
-              "p": 0.49753809986264685,
-              "fairOdds": 2.0098963280923923
-            },
-            {
-              "market": "totals",
-              "selection": "under",
-              "label": "Menos",
-              "line": 224.5,
-              "p": 0.5024619001373531,
-              "fairOdds": 1.9902006494952944
-            }
-          ]
-        },
-        {
-          "group": "Puntos por equipo",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "DAL más de 108.5",
-              "line": 108.5,
-              "p": 0.4822932592920608,
-              "fairOdds": 2.0734272783904557
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "DAL menos de 108.5",
-              "line": 108.5,
-              "p": 0.5177067407079392,
-              "fairOdds": 1.9315954793877086
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "SAS más de 116.5",
-              "line": 116.5,
-              "p": 0.4989824667015341,
-              "fairOdds": 2.004078433076786
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "SAS menos de 116.5",
-              "line": 116.5,
-              "p": 0.5010175332984659,
-              "fairOdds": 1.9959381329760382
-            }
-          ]
-        }
-      ],
-      "factors": [
-        {
-          "key": "home_projection",
-          "label": "Local",
-          "value": "107.9 pts proyectados",
-          "detail": "20 partidos esta temporada"
-        },
-        {
-          "key": "away_projection",
-          "label": "Visitante",
-          "value": "116.5 pts proyectados",
-          "detail": "22 partidos esta temporada"
-        },
-        {
-          "key": "rest",
-          "label": "Descanso",
-          "value": "DAL: 3 días de descanso",
-          "detail": "SAS: 3 días de descanso"
-        }
-      ],
-      "steps": [
-        "Sincronizando NBA · corte 2 dic 2026, 08:28",
-        "Ataque y defensa actualizados partido a partido (2953 partidos)",
-        "Localía y altitud incluidas",
-        "Proyección 107.9 – 116.5 · margen -8.5",
-        "Simulando escenarios de margen y total",
-        "10 mercados listos"
-      ],
-      "inputsAsOf": "2026-12-02T08:28:12.793Z",
-      "publishedAt": "2026-12-02T08:28:12.793Z",
-      "source": "bzzoiro",
-      "picks": [
-        {
-          "profile": "conservadora",
-          "market": "h2h",
-          "selection": "away",
-          "label": "Spurs gana",
-          "p": 0.7445687147153874,
-          "fairOdds": 1.343059384898077
-        },
-        {
-          "profile": "arriesgada",
-          "market": "team_totals",
-          "selection": "home_under",
-          "label": "DAL menos de 108.5 puntos",
-          "line": 108.5,
-          "p": 0.5177067407079392,
-          "fairOdds": 1.9315954793877086
-        }
-      ],
-      "confidence": {
-        "score": 78,
-        "level": "alta",
-        "reasons": [
-          "Favorito claro",
-          "Muestra suficiente"
-        ]
-      },
-      "insights": {
-        "why": [
-          "Spurs gana en 74 % de los escenarios, por 8.5 puntos en promedio.",
-          "Se esperan 224.4 pts: 107.9 de Mavericks y 116.5 de Spurs."
-        ]
-      }
-    },
     "nba-2026-12-06-bos-det": {
       "game": "nba-2026-12-06-bos-det",
       "model": {

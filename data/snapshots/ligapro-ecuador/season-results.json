@@ -2,19 +2,8 @@
   "schemaVersion": 1,
   "league": "ligapro-ecuador",
   "season": "2026",
-  "updatedAt": "2026-12-05T19:05:45.802Z",
+  "updatedAt": "2026-12-06T19:04:09.802Z",
   "matches": [
-    {
-      "id": "ligapro-ecuador-2026-07-08-aucas-guayaquil-city-335ekb",
-      "date": "2026-07-08",
-      "startTime": "2026-07-08T00:00:00.000Z",
-      "round": "Regular season · Matchday 17",
-      "homeTeam": "ligapro-ecuador.aucas",
-      "awayTeam": "ligapro-ecuador.guayaquil-city",
-      "homeScore": 1,
-      "awayScore": 0,
-      "neutralSite": false
-    },
     {
       "id": "ligapro-ecuador-2026-07-10-leones-norte-universidad-ca-6wybs1",
       "date": "2026-07-10",
@@ -1817,6 +1806,39 @@
       "awayTeam": "ligapro-ecuador.tecnico-universitario",
       "homeScore": 1,
       "awayScore": 3,
+      "neutralSite": false
+    },
+    {
+      "id": "ligapro-ecuador-2026-12-05-manta-mushuc-runa-rd9sb1",
+      "date": "2026-12-05",
+      "startTime": "2026-12-05T19:00:00.000Z",
+      "round": "Regular season · Matchday 9",
+      "homeTeam": "ligapro-ecuador.manta",
+      "awayTeam": "ligapro-ecuador.mushuc-runa",
+      "homeScore": 3,
+      "awayScore": 4,
+      "neutralSite": false
+    },
+    {
+      "id": "ligapro-ecuador-2026-12-05-ldu-independiente--d8vfe1",
+      "date": "2026-12-05",
+      "startTime": "2026-12-05T21:30:00.000Z",
+      "round": "Regular season · Matchday 9",
+      "homeTeam": "ligapro-ecuador.ldu",
+      "awayTeam": "ligapro-ecuador.independiente-valle",
+      "homeScore": 2,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "ligapro-ecuador-2026-12-05-aucas-universidad-ca-57xmmm",
+      "date": "2026-12-05",
+      "startTime": "2026-12-05T21:30:00.000Z",
+      "round": "Regular season · Matchday 9",
+      "homeTeam": "ligapro-ecuador.aucas",
+      "awayTeam": "ligapro-ecuador.universidad-catolica-ecuador",
+      "homeScore": 0,
+      "awayScore": 0,
       "neutralSite": false
     }
   ]

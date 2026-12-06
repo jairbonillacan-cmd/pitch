@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "champions-league",
   "seasonLabel": "2026/27",
-  "observedAt": "2026-12-05T19:05:45.802Z",
+  "observedAt": "2026-12-06T19:04:09.802Z",
   "teams": [
     {
       "teamId": "champions-league.slovan-bratislava",
@@ -10,7 +10,7 @@
       "teamName": "ŠK Slovan Bratislava",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-05T19:05:45.802Z",
+      "updatedAt": "2026-12-06T19:04:09.802Z",
       "players": [
         {
           "id": "champions-league.slovan-bratislava.adam-griger",
@@ -250,8 +250,8 @@
           "nationality": "Slovakia",
           "nationalityCode": null,
           "photoKey": "pl-p:25897",
-          "availability": "doubtful",
-          "injuryDetail": "Knock Injury",
+          "availability": "available",
+          "injuryDetail": null,
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -1167,7 +1167,7 @@
       "teamName": "Real Betis",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-05T19:05:45.802Z",
+      "updatedAt": "2026-12-06T19:04:09.802Z",
       "players": [
         {
           "id": "champions-league.real-betis.abdessamad-ezzalzouli",
@@ -2250,7 +2250,7 @@
       "teamName": "RB Leipzig",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-05T19:05:45.802Z",
+      "updatedAt": "2026-12-06T19:04:09.802Z",
       "players": [
         {
           "id": "champions-league.rb-leipzig.abdoul-kone",
@@ -3444,7 +3444,7 @@
       "teamName": "RC Lens",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-05T19:05:45.802Z",
+      "updatedAt": "2026-12-06T19:04:09.802Z",
       "players": [
         {
           "id": "champions-league.lens.abdallah-sima",
@@ -4601,7 +4601,7 @@
       "teamName": "Feyenoord",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-05T19:05:45.802Z",
+      "updatedAt": "2026-12-06T19:04:09.802Z",
       "players": [
         {
           "id": "champions-league.feyenoord.anis-hadj-moussa",
@@ -5795,7 +5795,7 @@
       "teamName": "FC Porto",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-05T19:05:45.802Z",
+      "updatedAt": "2026-12-06T19:04:09.802Z",
       "players": [
         {
           "id": "champions-league.porto.alan-varela",
@@ -6111,6 +6111,43 @@
           "photoKey": "pl-p:1000",
           "availability": "available",
           "injuryDetail": null,
+          "expectedReturn": null,
+          "stats": {
+            "appearances": 0,
+            "subIns": 0,
+            "goals": 0,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsSuffered": 0,
+            "yellowCards": 0,
+            "redCards": 0,
+            "offsides": 0,
+            "saves": 0,
+            "shotsFaced": 0,
+            "goalsConceded": 0
+          },
+          "candidatePicks": []
+        },
+        {
+          "id": "champions-league.porto.gabriel-mec",
+          "slug": "gabriel-mec",
+          "name": "Gabriel Mec",
+          "shortName": "G. Mec",
+          "jersey": "37",
+          "positionGroup": "MID",
+          "positionLabel": "Mediocampista",
+          "age": 18,
+          "birthDate": "2008-04-11",
+          "heightCm": 173,
+          "weightKg": null,
+          "preferredFoot": "B",
+          "nationality": "Brazil",
+          "nationalityCode": null,
+          "photoKey": "pl-p:4527",
+          "availability": "injured",
+          "injuryDetail": "Unknown",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -6804,7 +6841,7 @@
       "teamName": "Como",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-05T19:05:45.802Z",
+      "updatedAt": "2026-12-06T19:04:09.802Z",
       "players": [
         {
           "id": "champions-league.como.adrian-lahdo",
@@ -6896,8 +6933,8 @@
           "nationality": "Spain",
           "nationalityCode": null,
           "photoKey": "pl-p:2839",
-          "availability": "doubtful",
-          "injuryDetail": "Muscle Injury",
+          "availability": "available",
+          "injuryDetail": null,
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -7599,8 +7636,8 @@
           "nationality": "Croatia",
           "nationalityCode": null,
           "photoKey": "pl-p:2833",
-          "availability": "injured",
-          "injuryDetail": "Physical Discomfort",
+          "availability": "available",
+          "injuryDetail": null,
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -7998,7 +8035,7 @@
       "teamName": "AEK Athens",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-05T19:05:45.802Z",
+      "updatedAt": "2026-12-06T19:04:09.802Z",
       "players": [
         {
           "id": "champions-league.aek-athens.aboubakary-koita",
@@ -8230,7 +8267,7 @@
           "jersey": "7",
           "positionGroup": "MID",
           "positionLabel": "Mediocampista",
-          "age": 28,
+          "age": 29,
           "birthDate": "1997-12-06",
           "heightCm": 176,
           "weightKg": null,

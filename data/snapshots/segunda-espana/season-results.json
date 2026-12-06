@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "segunda-espana",
   "season": "2026/27",
-  "updatedAt": "2026-12-05T19:05:45.802Z",
+  "updatedAt": "2026-12-06T19:04:09.802Z",
   "matches": [
     {
       "id": "segunda-espana-2026-08-14-real-sociedad--castellon-ifica8",
@@ -1926,6 +1926,50 @@
       "homeTeam": "segunda-espana.ce-sabadell",
       "awayTeam": "segunda-espana.eibar",
       "homeScore": 0,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "segunda-espana-2026-12-05-andorra-real-oviedo-k8m6se",
+      "date": "2026-12-05",
+      "startTime": "2026-12-05T17:30:00.000Z",
+      "round": "Regular season · Matchday 17",
+      "homeTeam": "segunda-espana.andorra",
+      "awayTeam": "segunda-espana.real-oviedo",
+      "homeScore": 1,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "segunda-espana-2026-12-05-tenerife-eldense-x6nzp9",
+      "date": "2026-12-05",
+      "startTime": "2026-12-05T20:00:00.000Z",
+      "round": "Regular season · Matchday 17",
+      "homeTeam": "segunda-espana.tenerife",
+      "awayTeam": "segunda-espana.eldense",
+      "homeScore": 1,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "segunda-espana-2026-12-06-celta-fortuna-mallorca-7ok7qv",
+      "date": "2026-12-06",
+      "startTime": "2026-12-06T13:00:00.000Z",
+      "round": "Regular season · Matchday 17",
+      "homeTeam": "segunda-espana.celta-fortuna",
+      "awayTeam": "segunda-espana.mallorca",
+      "homeScore": 0,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "segunda-espana-2026-12-06-castellon-almeria-u61fmn",
+      "date": "2026-12-06",
+      "startTime": "2026-12-06T15:15:00.000Z",
+      "round": "Regular season · Matchday 17",
+      "homeTeam": "segunda-espana.castellon",
+      "awayTeam": "segunda-espana.almeria",
+      "homeScore": 2,
       "awayScore": 0,
       "neutralSite": false
     }

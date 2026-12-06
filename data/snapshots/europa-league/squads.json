@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "europa-league",
   "seasonLabel": "2026/27",
-  "observedAt": "2026-12-05T19:05:45.802Z",
+  "observedAt": "2026-12-06T19:04:09.802Z",
   "teams": [
     {
       "teamId": "europa-league.olympique-marseille",
@@ -10,7 +10,7 @@
       "teamName": "Olympique de Marseille",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-05T19:05:45.802Z",
+      "updatedAt": "2026-12-06T19:04:09.802Z",
       "players": [
         {
           "id": "europa-league.olympique-marseille.alexi-koum",
@@ -1093,7 +1093,7 @@
       "teamName": "Levski Sofia",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-05T19:05:45.802Z",
+      "updatedAt": "2026-12-06T19:04:09.802Z",
       "players": [
         {
           "id": "europa-league.levski-sofia.adrian-raychev",
@@ -2102,7 +2102,7 @@
       "teamName": "Olympiacos FC",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-05T19:05:45.802Z",
+      "updatedAt": "2026-12-06T19:04:09.802Z",
       "players": [
         {
           "id": "europa-league.olympiacos.armando-gonzalez",
@@ -3296,7 +3296,7 @@
       "teamName": "AC Milan",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-05T19:05:45.802Z",
+      "updatedAt": "2026-12-06T19:04:09.802Z",
       "players": [
         {
           "id": "europa-league.milan.adrien-rabiot",
@@ -3936,13 +3936,13 @@
           "positionGroup": "FWD",
           "positionLabel": "Delantero",
           "age": 17,
-          "birthDate": "2009-03-07",
-          "heightCm": 179,
+          "birthDate": "2009-03-06",
+          "heightCm": 160,
           "weightKg": null,
-          "preferredFoot": "R",
+          "preferredFoot": "L",
           "nationality": "Italy",
           "nationalityCode": null,
-          "photoKey": "pl-p:224977",
+          "photoKey": "pl-p:219068",
           "availability": "available",
           "injuryDetail": null,
           "expectedReturn": null,
@@ -3965,21 +3965,21 @@
           "candidatePicks": []
         },
         {
-          "id": "europa-league.milan.luca-menon-42",
-          "slug": "luca-menon-42",
+          "id": "europa-league.milan.luca-menon-34",
+          "slug": "luca-menon-34",
           "name": "Luca Menon",
           "shortName": "L. Menon",
           "jersey": "49",
           "positionGroup": "FWD",
           "positionLabel": "Delantero",
           "age": 17,
-          "birthDate": "2009-03-06",
-          "heightCm": 160,
+          "birthDate": "2009-03-07",
+          "heightCm": 179,
           "weightKg": null,
-          "preferredFoot": "L",
+          "preferredFoot": "R",
           "nationality": "Italy",
           "nationalityCode": null,
-          "photoKey": "pl-p:219068",
+          "photoKey": "pl-p:224977",
           "availability": "available",
           "injuryDetail": null,
           "expectedReturn": null,
@@ -4054,8 +4054,8 @@
           "nationality": "Spain",
           "nationalityCode": null,
           "photoKey": "pl-p:2008",
-          "availability": "available",
-          "injuryDetail": null,
+          "availability": "injured",
+          "injuryDetail": "Knee Injury",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -4490,7 +4490,7 @@
       "teamName": "GNK Dinamo Zagreb",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-05T19:05:45.802Z",
+      "updatedAt": "2026-12-06T19:04:09.802Z",
       "players": [
         {
           "id": "europa-league.gnk-dinamo-zagreb.aleks-stojakovic",
@@ -5684,7 +5684,7 @@
       "teamName": "Bayer 04 Leverkusen",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-05T19:05:45.802Z",
+      "updatedAt": "2026-12-06T19:04:09.802Z",
       "players": [
         {
           "id": "europa-league.bayer-leverkusen.afonso-moreira",
@@ -6804,7 +6804,7 @@
       "teamName": "FC Viktoria Plzeň",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-05T19:05:45.802Z",
+      "updatedAt": "2026-12-06T19:04:09.802Z",
       "players": [
         {
           "id": "europa-league.viktoria-plzen.adam-gabriel",
@@ -7443,7 +7443,7 @@
           "jersey": "14",
           "positionGroup": "DEF",
           "positionLabel": "Defensa",
-          "age": 26,
+          "age": 27,
           "birthDate": "1999-12-07",
           "heightCm": 173,
           "weightKg": null,
@@ -7850,7 +7850,7 @@
       "teamName": "Benfica",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-05T19:05:45.802Z",
+      "updatedAt": "2026-12-06T19:04:09.802Z",
       "players": [
         {
           "id": "europa-league.benfica.alessandro-circati",

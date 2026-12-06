@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "caf-champions",
   "season": "2026/27",
-  "updatedAt": "2026-12-05T19:05:45.802Z",
+  "updatedAt": "2026-12-06T19:04:09.802Z",
   "matches": [
     {
       "id": "caf-champions-2026-09-04-swehly-kvz-u51eqt",
@@ -1113,6 +1113,50 @@
       "awayTeam": "caf-champions.young-africans",
       "homeScore": 1,
       "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "caf-champions-2026-12-05-maghreb-fes-al-hilal-omdur-fg7qfe",
+      "date": "2026-12-05",
+      "startTime": "2026-12-05T19:00:00.000Z",
+      "round": "Group D · Matchday 2",
+      "homeTeam": "caf-champions.maghreb-fes",
+      "awayTeam": "caf-champions.al-hilal-omdurman",
+      "homeScore": 2,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "caf-champions-2026-12-06-horoya-pyramids-c4dco8",
+      "date": "2026-12-06",
+      "startTime": "2026-12-06T16:00:00.000Z",
+      "round": "Group D · Matchday 2",
+      "homeTeam": "caf-champions.horoya",
+      "awayTeam": "caf-champions.pyramids",
+      "homeScore": 0,
+      "awayScore": 3,
+      "neutralSite": false
+    },
+    {
+      "id": "caf-champions-2026-12-06-colombe-simba-sedm85",
+      "date": "2026-12-06",
+      "startTime": "2026-12-06T16:00:00.000Z",
+      "round": "Group C · Matchday 2",
+      "homeTeam": "caf-champions.colombe",
+      "awayTeam": "caf-champions.simba",
+      "homeScore": 0,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "caf-champions-2026-12-06-wiliete-atletico-petro-gjng0l",
+      "date": "2026-12-06",
+      "startTime": "2026-12-06T16:00:00.000Z",
+      "round": "Group A · Matchday 2",
+      "homeTeam": "caf-champions.wiliete",
+      "awayTeam": "caf-champions.atletico-petroleos-luanda",
+      "homeScore": 1,
+      "awayScore": 2,
       "neutralSite": false
     }
   ]

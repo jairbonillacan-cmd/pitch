@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "league": "copa-del-rey",
-  "observedAt": "2026-12-05T19:05:45.802Z",
+  "observedAt": "2026-12-06T19:04:09.802Z",
   "source": "pitchlab-availability",
   "coverageStatus": "ok",
   "entries": [
@@ -12,7 +12,7 @@
       "status": "Baja",
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
-      "reportedAt": "2026-12-05T19:05:45.802Z"
+      "reportedAt": "2026-12-06T19:04:09.802Z"
     },
     {
       "teamId": "copa-del-rey.eldense",
@@ -21,7 +21,7 @@
       "status": "Duda",
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
-      "reportedAt": "2026-12-05T19:05:45.802Z"
+      "reportedAt": "2026-12-06T19:04:09.802Z"
     },
     {
       "teamId": "copa-del-rey.eldense",
@@ -30,16 +30,16 @@
       "status": "Baja",
       "detail": "Knee Injury",
       "injuryType": "Knee Injury",
-      "reportedAt": "2026-12-05T19:05:45.802Z"
+      "reportedAt": "2026-12-06T19:04:09.802Z"
     },
     {
       "teamId": "copa-del-rey.eldense",
       "player": "Jesús Clemente",
       "position": "Defensa",
       "status": "Baja",
-      "detail": "yellow_card_accumulation_suspension",
-      "injuryType": "yellow_card_accumulation_suspension",
-      "reportedAt": "2026-12-05T19:05:45.802Z"
+      "detail": "Shoulder Injury",
+      "injuryType": "Shoulder Injury",
+      "reportedAt": "2026-12-06T19:04:09.802Z"
     },
     {
       "teamId": "copa-del-rey.eldense",
@@ -48,7 +48,7 @@
       "status": "Duda",
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
-      "reportedAt": "2026-12-05T19:05:45.802Z"
+      "reportedAt": "2026-12-06T19:04:09.802Z"
     },
     {
       "teamId": "copa-del-rey.tenerife",
@@ -57,7 +57,25 @@
       "status": "Duda",
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
-      "reportedAt": "2026-12-05T19:05:45.802Z"
+      "reportedAt": "2026-12-06T19:04:09.802Z"
+    },
+    {
+      "teamId": "copa-del-rey.tenerife",
+      "player": "Enric Gallego",
+      "position": "Delantero",
+      "status": "Baja",
+      "detail": "red_card_suspension",
+      "injuryType": "red_card_suspension",
+      "reportedAt": "2026-12-06T19:04:09.802Z"
+    },
+    {
+      "teamId": "copa-del-rey.tenerife",
+      "player": "Juanjo Sánchez",
+      "position": "Mediocampista",
+      "status": "Duda",
+      "detail": "Muscle Injury",
+      "injuryType": "Muscle Injury",
+      "reportedAt": "2026-12-06T19:04:09.802Z"
     },
     {
       "teamId": "copa-del-rey.tenerife",
@@ -66,16 +84,16 @@
       "status": "Duda",
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
-      "reportedAt": "2026-12-05T19:05:45.802Z"
+      "reportedAt": "2026-12-06T19:04:09.802Z"
     },
     {
       "teamId": "copa-del-rey.ce-sabadell",
       "player": "Albert Orriols",
       "position": "Mediocampista",
-      "status": "Duda",
-      "detail": "Muscle Injury",
-      "injuryType": "Muscle Injury",
-      "reportedAt": "2026-12-05T19:05:45.802Z"
+      "status": "Baja",
+      "detail": "red_card_suspension",
+      "injuryType": "red_card_suspension",
+      "reportedAt": "2026-12-06T19:04:09.802Z"
     },
     {
       "teamId": "copa-del-rey.ce-sabadell",
@@ -84,7 +102,7 @@
       "status": "Baja",
       "detail": "Cruciate Ligament Injury",
       "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-12-05T19:05:45.802Z"
+      "reportedAt": "2026-12-06T19:04:09.802Z"
     },
     {
       "teamId": "copa-del-rey.ce-sabadell",
@@ -93,7 +111,7 @@
       "status": "Baja",
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
-      "reportedAt": "2026-12-05T19:05:45.802Z"
+      "reportedAt": "2026-12-06T19:04:09.802Z"
     },
     {
       "teamId": "copa-del-rey.sporting-gijon",
@@ -102,7 +120,7 @@
       "status": "Duda",
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
-      "reportedAt": "2026-12-05T19:05:45.802Z"
+      "reportedAt": "2026-12-06T19:04:09.802Z"
     },
     {
       "teamId": "copa-del-rey.castellon",
@@ -111,7 +129,7 @@
       "status": "Baja",
       "detail": "Cruciate Ligament Injury",
       "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-12-05T19:05:45.802Z"
+      "reportedAt": "2026-12-06T19:04:09.802Z"
     },
     {
       "teamId": "copa-del-rey.castellon",
@@ -120,7 +138,7 @@
       "status": "Baja",
       "detail": "Hamstring Injury",
       "injuryType": "Hamstring Injury",
-      "reportedAt": "2026-12-05T19:05:45.802Z"
+      "reportedAt": "2026-12-06T19:04:09.802Z"
     },
     {
       "teamId": "copa-del-rey.castellon",
@@ -129,7 +147,7 @@
       "status": "Duda",
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
-      "reportedAt": "2026-12-05T19:05:45.802Z"
+      "reportedAt": "2026-12-06T19:04:09.802Z"
     }
   ]
 }

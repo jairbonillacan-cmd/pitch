@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "mls",
   "season": "2026",
-  "updatedAt": "2026-12-05T19:05:45.802Z",
+  "updatedAt": "2026-12-06T19:04:09.802Z",
   "matches": [
     {
       "id": "mls-2026-07-16-montreal-toronto-uyevum",
@@ -3444,6 +3444,17 @@
       "homeTeam": "mls.san-jose-earthquakes",
       "awayTeam": "mls.houston-dynamo",
       "homeScore": 3,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "mls-2026-12-06-new-england-re-columbus-crew-l4bkpl",
+      "date": "2026-12-06",
+      "startTime": "2026-12-06T00:30:00.000Z",
+      "round": "Eastern conference semifinals",
+      "homeTeam": "mls.new-england-revolution",
+      "awayTeam": "mls.columbus-crew",
+      "homeScore": 2,
       "awayScore": 1,
       "neutralSite": false
     }

@@ -4,8 +4,8 @@
   "logoUrl": "https://sports.bzzoiro.com/img/league/39/?bg=transparent",
   "season": "fa-cup-2026-27",
   "seasonLabel": "2026/27",
-  "periodLabel": "Round 1",
-  "updatedAt": "2026-12-05T19:05:45.802Z",
+  "periodLabel": "Round 2",
+  "updatedAt": "2026-12-06T19:04:09.802Z",
   "source": "pitchlab-football-v2",
   "provenance": "derived",
   "isDemo": false,
@@ -2732,11 +2732,11 @@
       "name": "Salisbury",
       "shortName": "Salisbury",
       "code": "SAL",
-      "forPerGame": 4.5,
-      "againstPerGame": 0.25,
-      "gamesPlayed": 4,
-      "adjustedFor": 2.67,
-      "adjustedAgainst": 0.97
+      "forPerGame": 3.6,
+      "againstPerGame": 0.8,
+      "gamesPlayed": 5,
+      "adjustedFor": 2.4272727272727272,
+      "adjustedAgainst": 1.1545454545454545
     },
     "fa-cup.hereford": {
       "teamId": "fa-cup.hereford",
@@ -3095,11 +3095,11 @@
       "name": "AFC Fylde",
       "shortName": "AFC Fylde",
       "code": "FYL",
-      "forPerGame": 4.5,
-      "againstPerGame": 0.5,
-      "gamesPlayed": 2,
-      "adjustedFor": 2.2125,
-      "adjustedAgainst": 1.2125
+      "forPerGame": 3.6666666666666665,
+      "againstPerGame": 1.6666666666666667,
+      "gamesPlayed": 3,
+      "adjustedFor": 2.1888888888888887,
+      "adjustedAgainst": 1.5222222222222221
     },
     "fa-cup.altrincham": {
       "teamId": "fa-cup.altrincham",
@@ -3117,11 +3117,11 @@
       "name": "Kidderminster Harriers",
       "shortName": "Kidderminster Harriers",
       "code": "KID",
-      "forPerGame": 2.5,
-      "againstPerGame": 0.5,
-      "gamesPlayed": 2,
-      "adjustedFor": 1.7125,
-      "adjustedAgainst": 1.2125
+      "forPerGame": 2.3333333333333335,
+      "againstPerGame": 1,
+      "gamesPlayed": 3,
+      "adjustedFor": 1.7444444444444445,
+      "adjustedAgainst": 1.2999999999999998
     },
     "fa-cup.solihull-moors": {
       "teamId": "fa-cup.solihull-moors",
@@ -3172,11 +3172,11 @@
       "name": "Barrow AFC",
       "shortName": "Barrow AFC",
       "code": "BAR",
-      "forPerGame": 1,
-      "againstPerGame": 0,
-      "gamesPlayed": 3,
-      "adjustedFor": 1.2999999999999998,
-      "adjustedAgainst": 0.9666666666666666
+      "forPerGame": 1.25,
+      "againstPerGame": 0.5,
+      "gamesPlayed": 4,
+      "adjustedFor": 1.3699999999999999,
+      "adjustedAgainst": 1.0699999999999998
     },
     "fa-cup.halifax-town": {
       "teamId": "fa-cup.halifax-town",
@@ -3370,22 +3370,22 @@
       "name": "Plymouth Argyle",
       "shortName": "Plymouth Argyle",
       "code": "PLY",
-      "forPerGame": 4,
-      "againstPerGame": 0,
-      "gamesPlayed": 1,
-      "adjustedFor": 1.8142857142857143,
-      "adjustedAgainst": 1.2428571428571427
+      "forPerGame": 3,
+      "againstPerGame": 1.5,
+      "gamesPlayed": 2,
+      "adjustedFor": 1.8375,
+      "adjustedAgainst": 1.4625
     },
     "fa-cup.luton-town": {
       "teamId": "fa-cup.luton-town",
       "name": "Luton Town",
       "shortName": "Luton Town",
       "code": "LUT",
-      "forPerGame": 2,
-      "againstPerGame": 0,
-      "gamesPlayed": 1,
-      "adjustedFor": 1.5285714285714285,
-      "adjustedAgainst": 1.2428571428571427
+      "forPerGame": 3,
+      "againstPerGame": 1,
+      "gamesPlayed": 2,
+      "adjustedFor": 1.8375,
+      "adjustedAgainst": 1.3375
     },
     "fa-cup.shrewsbury-town": {
       "teamId": "fa-cup.shrewsbury-town",
@@ -3436,11 +3436,11 @@
       "name": "Blackpool",
       "shortName": "Blackpool",
       "code": "BLA",
-      "forPerGame": 1,
-      "againstPerGame": 1,
-      "gamesPlayed": 1,
-      "adjustedFor": 1.3857142857142857,
-      "adjustedAgainst": 1.3857142857142857
+      "forPerGame": 2,
+      "againstPerGame": 0.5,
+      "gamesPlayed": 2,
+      "adjustedFor": 1.5875,
+      "adjustedAgainst": 1.2125
     },
     "fa-cup.barnet": {
       "teamId": "fa-cup.barnet",
@@ -3480,10 +3480,10 @@
       "name": "Newport County",
       "shortName": "Newport County",
       "code": "NEW",
-      "forPerGame": 3,
+      "forPerGame": 2.5,
       "againstPerGame": 1.5,
       "gamesPlayed": 2,
-      "adjustedFor": 1.8375,
+      "adjustedFor": 1.7125,
       "adjustedAgainst": 1.4625
     },
     "fa-cup.walsall": {
@@ -3557,11 +3557,11 @@
       "name": "Crewe Alexandra",
       "shortName": "Crewe Alexandra",
       "code": "CRE",
-      "forPerGame": 2,
-      "againstPerGame": 1,
-      "gamesPlayed": 1,
-      "adjustedFor": 1.5285714285714285,
-      "adjustedAgainst": 1.3857142857142857
+      "forPerGame": 2.5,
+      "againstPerGame": 1.5,
+      "gamesPlayed": 2,
+      "adjustedFor": 1.7125,
+      "adjustedAgainst": 1.4625
     },
     "fa-cup.wimbledon": {
       "teamId": "fa-cup.wimbledon",
@@ -3591,10 +3591,10 @@
       "shortName": "Rochdale",
       "code": "ROC",
       "forPerGame": 1.5,
-      "againstPerGame": 2,
+      "againstPerGame": 1.5,
       "gamesPlayed": 2,
       "adjustedFor": 1.4625,
-      "adjustedAgainst": 1.5875
+      "adjustedAgainst": 1.4625
     },
     "fa-cup.bromley": {
       "teamId": "fa-cup.bromley",
@@ -3797,139 +3797,6 @@
   },
   "games": [
     {
-      "id": "fa-cup-2026-11-08-oldham-athleti-sheffield-wedn-uhjqiu",
-      "league": "fa-cup",
-      "season": "fa-cup-2026-27",
-      "week": 1,
-      "round": "Round 1",
-      "phase": "Round 1",
-      "startTime": "2026-11-08T17:15:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "fa-cup.oldham-athletic",
-        "league": "fa-cup",
-        "name": "Oldham Athletic",
-        "shortName": "Oldham Athletic",
-        "code": "OLD",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/1446/?bg=transparent"
-      },
-      "away": {
-        "id": "fa-cup.sheffield-wednesday",
-        "league": "fa-cup",
-        "name": "Sheffield Wednesday",
-        "shortName": "Sheffield Wednesday",
-        "code": "SHE",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/222/?bg=transparent"
-      },
-      "referee": "Martin Woods",
-      "neutralSite": false,
-      "result": {
-        "home": 1,
-        "away": 1,
-        "observedAt": "2026-12-05T19:05:45.802Z",
-        "source": "pitchlab-feed"
-      }
-    },
-    {
-      "id": "fa-cup-2026-11-09-plymouth-parkw-berkhamsted-to-225f65",
-      "league": "fa-cup",
-      "season": "fa-cup-2026-27",
-      "week": 1,
-      "round": "Round 1",
-      "phase": "Round 1",
-      "startTime": "2026-11-09T19:30:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "fa-cup.plymouth-parkway",
-        "league": "fa-cup",
-        "name": "Plymouth Parkway",
-        "shortName": "Plymouth Parkway",
-        "code": "PLY",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/4104/?bg=transparent"
-      },
-      "away": {
-        "id": "fa-cup.berkhamsted-town",
-        "league": "fa-cup",
-        "name": "Berkhamsted Town",
-        "shortName": "Berkhamsted Town",
-        "code": "BER",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/2777/?bg=transparent"
-      },
-      "neutralSite": false,
-      "result": {
-        "home": 1,
-        "away": 1,
-        "observedAt": "2026-12-05T19:05:45.802Z",
-        "source": "pitchlab-feed"
-      }
-    },
-    {
-      "id": "fa-cup-2026-12-04-wimborne-town-bradford-city-oc9yid",
-      "league": "fa-cup",
-      "season": "fa-cup-2026-27",
-      "week": 2,
-      "round": "Round 2",
-      "phase": "Round 2",
-      "startTime": "2026-12-04T19:30:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "fa-cup.wimborne-town",
-        "league": "fa-cup",
-        "name": "Wimborne Town",
-        "shortName": "Wimborne Town",
-        "code": "WIM",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/3344/?bg=transparent"
-      },
-      "away": {
-        "id": "fa-cup.bradford-city",
-        "league": "fa-cup",
-        "name": "Bradford City",
-        "shortName": "Bradford City",
-        "code": "BRA",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/1416/?bg=transparent"
-      },
-      "neutralSite": false,
-      "result": {
-        "home": 0,
-        "away": 2,
-        "observedAt": "2026-12-05T19:05:45.802Z",
-        "source": "pitchlab-feed"
-      }
-    },
-    {
-      "id": "fa-cup-2026-12-04-wycombe-wander-milton-keynes--nnem2v",
-      "league": "fa-cup",
-      "season": "fa-cup-2026-27",
-      "week": 2,
-      "round": "Round 2",
-      "phase": "Round 2",
-      "startTime": "2026-12-04T19:45:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "fa-cup.wycombe-wanderers",
-        "league": "fa-cup",
-        "name": "Wycombe Wanderers",
-        "shortName": "Wycombe Wanderers",
-        "code": "WYC",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/1257/?bg=transparent"
-      },
-      "away": {
-        "id": "fa-cup.milton-keynes-dons",
-        "league": "fa-cup",
-        "name": "Milton Keynes Dons",
-        "shortName": "Milton Keynes Dons",
-        "code": "MIL",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/1256/?bg=transparent"
-      },
-      "neutralSite": false,
-      "result": {
-        "home": 0,
-        "away": 2,
-        "observedAt": "2026-12-05T19:05:45.802Z",
-        "source": "pitchlab-feed"
-      }
-    },
-    {
       "id": "fa-cup-2026-12-05-colchester-uni-mansfield-town-fdhe2s",
       "league": "fa-cup",
       "season": "fa-cup-2026-27",
@@ -3958,7 +3825,7 @@
       "result": {
         "home": 0,
         "away": 1,
-        "observedAt": "2026-12-05T19:05:45.802Z",
+        "observedAt": "2026-12-06T19:04:09.802Z",
         "source": "pitchlab-feed"
       }
     },
@@ -3990,8 +3857,8 @@
       "neutralSite": false,
       "result": {
         "home": 2,
-        "away": 3,
-        "observedAt": "2026-12-05T19:05:45.802Z",
+        "away": 2,
+        "observedAt": "2026-12-06T19:04:09.802Z",
         "source": "pitchlab-feed"
       }
     },
@@ -4024,7 +3891,7 @@
       "result": {
         "home": 3,
         "away": 2,
-        "observedAt": "2026-12-05T19:05:45.802Z",
+        "observedAt": "2026-12-06T19:04:09.802Z",
         "source": "pitchlab-feed"
       }
     },
@@ -4057,7 +3924,7 @@
       "result": {
         "home": 3,
         "away": 0,
-        "observedAt": "2026-12-05T19:05:45.802Z",
+        "observedAt": "2026-12-06T19:04:09.802Z",
         "source": "pitchlab-feed"
       }
     },
@@ -4090,7 +3957,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-05T19:05:45.802Z",
+        "observedAt": "2026-12-06T19:04:09.802Z",
         "source": "pitchlab-feed"
       }
     },
@@ -4123,7 +3990,7 @@
       "result": {
         "home": 3,
         "away": 2,
-        "observedAt": "2026-12-05T19:05:45.802Z",
+        "observedAt": "2026-12-06T19:04:09.802Z",
         "source": "pitchlab-feed"
       }
     },
@@ -4156,7 +4023,7 @@
       "result": {
         "home": 2,
         "away": 2,
-        "observedAt": "2026-12-05T19:05:45.802Z",
+        "observedAt": "2026-12-06T19:04:09.802Z",
         "source": "pitchlab-feed"
       }
     },
@@ -4189,7 +4056,7 @@
       "result": {
         "home": 6,
         "away": 2,
-        "observedAt": "2026-12-05T19:05:45.802Z",
+        "observedAt": "2026-12-06T19:04:09.802Z",
         "source": "pitchlab-feed"
       }
     },
@@ -4222,7 +4089,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-05T19:05:45.802Z",
+        "observedAt": "2026-12-06T19:04:09.802Z",
         "source": "pitchlab-feed"
       }
     },
@@ -4255,7 +4122,7 @@
       "result": {
         "home": 3,
         "away": 1,
-        "observedAt": "2026-12-05T19:05:45.802Z",
+        "observedAt": "2026-12-06T19:04:09.802Z",
         "source": "pitchlab-feed"
       }
     },
@@ -4288,7 +4155,7 @@
       "result": {
         "home": 3,
         "away": 1,
-        "observedAt": "2026-12-05T19:05:45.802Z",
+        "observedAt": "2026-12-06T19:04:09.802Z",
         "source": "pitchlab-feed"
       }
     },
@@ -4321,7 +4188,7 @@
       "result": {
         "home": 0,
         "away": 5,
-        "observedAt": "2026-12-05T19:05:45.802Z",
+        "observedAt": "2026-12-06T19:04:09.802Z",
         "source": "pitchlab-feed"
       }
     },
@@ -4333,7 +4200,7 @@
       "round": "Round 2",
       "phase": "Round 2",
       "startTime": "2026-12-05T20:00:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "fa-cup.barrow",
         "league": "fa-cup",
@@ -4350,7 +4217,13 @@
         "code": "KID",
         "logoUrl": "https://sports.bzzoiro.com/img/team/5632/?bg=transparent"
       },
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 2,
+        "away": 2,
+        "observedAt": "2026-12-06T19:04:09.802Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "fa-cup-2026-12-06-salisbury-blackpool-57j3k8",
@@ -4360,7 +4233,7 @@
       "round": "Round 2",
       "phase": "Round 2",
       "startTime": "2026-12-06T12:15:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "fa-cup.salisbury",
         "league": "fa-cup",
@@ -4377,7 +4250,13 @@
         "code": "BLA",
         "logoUrl": "https://sports.bzzoiro.com/img/team/1246/?bg=transparent"
       },
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 0,
+        "away": 3,
+        "observedAt": "2026-12-06T19:04:09.802Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "fa-cup-2026-12-06-fylde-luton-town-ww3kke",
@@ -4387,7 +4266,7 @@
       "round": "Round 2",
       "phase": "Round 2",
       "startTime": "2026-12-06T14:30:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "fa-cup.fylde",
         "league": "fa-cup",
@@ -4404,7 +4283,13 @@
         "code": "LUT",
         "logoUrl": "https://sports.bzzoiro.com/img/team/1251/?bg=transparent"
       },
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 2,
+        "away": 4,
+        "observedAt": "2026-12-06T19:04:09.802Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "fa-cup-2026-12-06-crewe-alexandr-plymouth-argyl-pexo9n",
@@ -4414,7 +4299,7 @@
       "round": "Round 2",
       "phase": "Round 2",
       "startTime": "2026-12-06T15:15:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "fa-cup.crewe-alexandra",
         "league": "fa-cup",
@@ -4431,7 +4316,13 @@
         "code": "PLY",
         "logoUrl": "https://sports.bzzoiro.com/img/team/1258/?bg=transparent"
       },
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 3,
+        "away": 2,
+        "observedAt": "2026-12-06T19:04:09.802Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "fa-cup-2026-12-06-plymouth-parkw-barnet-ocsns2",
@@ -4489,1832 +4380,6 @@
     }
   ],
   "analyses": {
-    "fa-cup-2026-11-08-oldham-athleti-sheffield-wedn-uhjqiu": {
-      "game": "fa-cup-2026-11-08-oldham-athleti-sheffield-wedn-uhjqiu",
-      "model": {
-        "id": "pitchlab-statistical-fa-cup",
-        "version": "2.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 1.5184952365802122,
-        "away": 1.289263160729885,
-        "total": 2.8077583973100975,
-        "margin": 0.22923207585032723
-      },
-      "x12": [
-        0.41000522375743287,
-        0.2836070253108461,
-        0.3063877509317212
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Oldham Athletic gana",
-          "p": 0.41000522375743287,
-          "fairOdds": 2.438993315342781
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.2836070253108461,
-          "fairOdds": 3.5260057429958054
-        },
-        {
-          "market": "h2h",
-          "selection": "Sheffield Wednesday gana",
-          "p": 0.3063877509317212,
-          "fairOdds": 3.2638380514854552
-        },
-        {
-          "market": "double_chance",
-          "selection": "Oldham Athletic o empate",
-          "p": 0.693612249068279,
-          "fairOdds": 1.4417277107537936
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sheffield Wednesday o empate",
-          "p": 0.5899947762425672,
-          "fairOdds": 1.6949302608551664
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.7163929746891541,
-          "fairOdds": 1.3958819186269997
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.7867775517596195,
-          "fairOdds": 1.2710072850496443
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.53239332555492,
-          "fairOdds": 1.8783105497381807
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.46760667444508,
-          "fairOdds": 2.1385494575900226
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.3097886407369601,
-          "fairOdds": 3.2280073201557276
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.6902113592630399,
-          "fairOdds": 1.448831559462787
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.5823632849916133,
-          "fairOdds": 1.7171412171260096
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.4176367150083867,
-          "fairOdds": 2.394425499635296
-        },
-        {
-          "market": "team_totals",
-          "selection": "Oldham Athletic más de 1.5",
-          "line": 1.5,
-          "p": 0.44834532700796126,
-          "fairOdds": 2.230423603773265
-        },
-        {
-          "market": "team_totals",
-          "selection": "Oldham Athletic menos de 1.5",
-          "line": 1.5,
-          "p": 0.5516546729920387,
-          "fairOdds": 1.812728231914083
-        },
-        {
-          "market": "team_totals",
-          "selection": "Sheffield Wednesday más de 1.5",
-          "line": 1.5,
-          "p": 0.36936815426967473,
-          "fairOdds": 2.707325979353116
-        },
-        {
-          "market": "team_totals",
-          "selection": "Sheffield Wednesday menos de 1.5",
-          "line": 1.5,
-          "p": 0.6306318457303253,
-          "fairOdds": 1.5857112303643897
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–1",
-          "p": 0.13466855639434774,
-          "fairOdds": 7.425638373012006
-        },
-        {
-          "market": "correct_score",
-          "selection": "2–1",
-          "p": 0.0896901585096275,
-          "fairOdds": 11.149495291533666
-        },
-        {
-          "market": "correct_score",
-          "selection": "0–0",
-          "p": 0.07687838829223681,
-          "fairOdds": 13.007556768733407
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Oldham Athletic gana",
-              "p": 0.41000522375743287,
-              "fairOdds": 2.438993315342781
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.2836070253108461,
-              "fairOdds": 3.5260057429958054
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Sheffield Wednesday gana",
-              "p": 0.3063877509317212,
-              "fairOdds": 3.2638380514854552
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Oldham Athletic o empate",
-              "p": 0.693612249068279,
-              "fairOdds": 1.4417277107537936
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Sheffield Wednesday o empate",
-              "p": 0.5899947762425672,
-              "fairOdds": 1.6949302608551664
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.7163929746891541,
-              "fairOdds": 1.3958819186269997
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.7867775517596195,
-              "fairOdds": 1.2710072850496443
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.53239332555492,
-              "fairOdds": 1.8783105497381807
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.46760667444508,
-              "fairOdds": 2.1385494575900226
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.3097886407369601,
-              "fairOdds": 3.2280073201557276
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.6902113592630399,
-              "fairOdds": 1.448831559462787
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.5823632849916133,
-              "fairOdds": 1.7171412171260096
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.4176367150083867,
-              "fairOdds": 2.394425499635296
-            }
-          ]
-        },
-        {
-          "group": "Goles por equipo (1.5)",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "Oldham Athletic más de 1.5",
-              "line": 1.5,
-              "p": 0.44834532700796126,
-              "fairOdds": 2.230423603773265
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "Oldham Athletic menos de 1.5",
-              "line": 1.5,
-              "p": 0.5516546729920387,
-              "fairOdds": 1.812728231914083
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "Sheffield Wednesday más de 1.5",
-              "line": 1.5,
-              "p": 0.36936815426967473,
-              "fairOdds": 2.707325979353116
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "Sheffield Wednesday menos de 1.5",
-              "line": 1.5,
-              "p": 0.6306318457303253,
-              "fairOdds": 1.5857112303643897
-            }
-          ]
-        },
-        {
-          "group": "Marcador exacto (más probables)",
-          "rows": [
-            {
-              "market": "correct_score",
-              "selection": "1-1",
-              "label": "1–1",
-              "p": 0.13466855639434774,
-              "fairOdds": 7.425638373012006
-            },
-            {
-              "market": "correct_score",
-              "selection": "2-1",
-              "label": "2–1",
-              "p": 0.0896901585096275,
-              "fairOdds": 11.149495291533666
-            },
-            {
-              "market": "correct_score",
-              "selection": "0-0",
-              "label": "0–0",
-              "p": 0.07687838829223681,
-              "fairOdds": 13.007556768733407
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 1,
-        "away": 1,
-        "p": 0.13466855639434774
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "1.25 goles/partido",
-          "detail": "7 % menos que la media · 1 partidos"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.35 concedidos/partido",
-          "detail": "7 % menos que la media · 1 partidos"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "1.29 goles/partido",
-          "detail": "3 % menos que la media · ajustado por rival"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "1.34 concedidos/partido",
-          "detail": "8 % menos que la media · ajustado por rival"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "×1.22",
-          "detail": "estimada de 366 partidos"
-        },
-        {
-          "key": "uncertainty",
-          "label": "Intervalo 90%",
-          "value": "goles 1.6–5.8",
-          "detail": "local 10%–86% · 366 partidos"
-        },
-        {
-          "key": "home_position",
-          "label": "Posición local",
-          "value": "187.º · 1 pts",
-          "detail": "de 344 equipos"
-        },
-        {
-          "key": "away_position",
-          "label": "Posición visitante",
-          "value": "189.º · 1 pts",
-          "detail": "de 344 equipos"
-        }
-      ],
-      "steps": [
-        "Sincronizando FA Cup · corte 8 nov 2026, 10:15",
-        "Fuerza ajustada por rival · OLD 0.93 / 0.92 · SHE 0.97 / 0.93",
-        "Ponderando 329.6 partidos por antigüedad y calidad del rival",
-        "Proyección de goles 1.52 – 1.29 · total 2.81",
-        "Simulando 121 marcadores con incertidumbre del ajuste",
-        "20 mercados listos · marcador proyectado 2–1"
-      ],
-      "inputsAsOf": "2026-11-08T16:15:00.000Z",
-      "publishedAt": "2026-11-08T16:15:00.000Z",
-      "source": "pitchlab-football-v2",
-      "projectedScore": {
-        "home": 2,
-        "away": 1,
-        "p": 0.0896901585096275
-      },
-      "insights": {
-        "why": [
-          "Oldham Athletic gana en 41% de los escenarios; el empate, en 28%."
-        ]
-      },
-      "matchContext": {
-        "referee": "Martin Woods",
-        "refereeStats": {
-          "country": "England",
-          "matches": 59,
-          "avgYellow": 3.85,
-          "avgRed": 0.19,
-          "avgFouls": 23.7,
-          "avgGoals": 2.25
-        },
-        "weather": {
-          "description": "cloudy"
-        },
-        "travelDistanceKm": 45,
-        "halfTimeScore": {
-          "home": 0,
-          "away": 0
-        },
-        "extraTimeScore": {
-          "home": 1,
-          "away": 0
-        },
-        "stageName": "Round 1",
-        "venueCity": "Oldham",
-        "venueCountry": "England",
-        "venueCapacity": 13512
-      }
-    },
-    "fa-cup-2026-11-09-plymouth-parkw-berkhamsted-to-225f65": {
-      "game": "fa-cup-2026-11-09-plymouth-parkw-berkhamsted-to-225f65",
-      "model": {
-        "id": "pitchlab-statistical-fa-cup",
-        "version": "2.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 1.577425593868119,
-        "away": 1.233441247998567,
-        "total": 2.810866841866686,
-        "margin": 0.34398434586955196
-      },
-      "x12": [
-        0.4370908965467429,
-        0.2808158798591885,
-        0.28209322359406935
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Plymouth Parkway gana",
-          "p": 0.4370908965467429,
-          "fairOdds": 2.287853643030653
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.2808158798591885,
-          "fairOdds": 3.5610521759005835
-        },
-        {
-          "market": "h2h",
-          "selection": "Berkhamsted Town gana",
-          "p": 0.28209322359406935,
-          "fairOdds": 3.5449274082492486
-        },
-        {
-          "market": "double_chance",
-          "selection": "Plymouth Parkway o empate",
-          "p": 0.7179067764059314,
-          "fairOdds": 1.3929385163437469
-        },
-        {
-          "market": "double_chance",
-          "selection": "Berkhamsted Town o empate",
-          "p": 0.5629091034532578,
-          "fairOdds": 1.7764857485255374
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.7191841201408122,
-          "fairOdds": 1.3904645166584122
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.78715056704369,
-          "fairOdds": 1.2704049795145431
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.5331322188234147,
-          "fairOdds": 1.875707309918222
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.46686778117658534,
-          "fairOdds": 2.14193405567596
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.3104805102444239,
-          "fairOdds": 3.22081408334699
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.6895194897555761,
-          "fairOdds": 1.4502853289244724
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.5787433808831993,
-          "fairOdds": 1.7278815326992356
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.4212566191168007,
-          "fairOdds": 2.3738499399643445
-        },
-        {
-          "market": "team_totals",
-          "selection": "Plymouth Parkway más de 1.5",
-          "line": 1.5,
-          "p": 0.46774555835549125,
-          "fairOdds": 2.1379144753737886
-        },
-        {
-          "market": "team_totals",
-          "selection": "Plymouth Parkway menos de 1.5",
-          "line": 1.5,
-          "p": 0.5322544416445087,
-          "fairOdds": 1.8788006670461892
-        },
-        {
-          "market": "team_totals",
-          "selection": "Berkhamsted Town más de 1.5",
-          "line": 1.5,
-          "p": 0.3494242960785594,
-          "fairOdds": 2.8618502239900763
-        },
-        {
-          "market": "team_totals",
-          "selection": "Berkhamsted Town menos de 1.5",
-          "line": 1.5,
-          "p": 0.6505757039214406,
-          "fairOdds": 1.5371001314256791
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–1",
-          "p": 0.13342237508187937,
-          "fairOdds": 7.494994744219735
-        },
-        {
-          "market": "correct_score",
-          "selection": "2–1",
-          "p": 0.09230871458281949,
-          "fairOdds": 10.833213359317217
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–0",
-          "p": 0.0785014972246268,
-          "fairOdds": 12.738610540618946
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Plymouth Parkway gana",
-              "p": 0.4370908965467429,
-              "fairOdds": 2.287853643030653
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.2808158798591885,
-              "fairOdds": 3.5610521759005835
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Berkhamsted Town gana",
-              "p": 0.28209322359406935,
-              "fairOdds": 3.5449274082492486
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Plymouth Parkway o empate",
-              "p": 0.7179067764059314,
-              "fairOdds": 1.3929385163437469
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Berkhamsted Town o empate",
-              "p": 0.5629091034532578,
-              "fairOdds": 1.7764857485255374
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.7191841201408122,
-              "fairOdds": 1.3904645166584122
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.78715056704369,
-              "fairOdds": 1.2704049795145431
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.5331322188234147,
-              "fairOdds": 1.875707309918222
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.46686778117658534,
-              "fairOdds": 2.14193405567596
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.3104805102444239,
-              "fairOdds": 3.22081408334699
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.6895194897555761,
-              "fairOdds": 1.4502853289244724
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.5787433808831993,
-              "fairOdds": 1.7278815326992356
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.4212566191168007,
-              "fairOdds": 2.3738499399643445
-            }
-          ]
-        },
-        {
-          "group": "Goles por equipo (1.5)",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "Plymouth Parkway más de 1.5",
-              "line": 1.5,
-              "p": 0.46774555835549125,
-              "fairOdds": 2.1379144753737886
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "Plymouth Parkway menos de 1.5",
-              "line": 1.5,
-              "p": 0.5322544416445087,
-              "fairOdds": 1.8788006670461892
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "Berkhamsted Town más de 1.5",
-              "line": 1.5,
-              "p": 0.3494242960785594,
-              "fairOdds": 2.8618502239900763
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "Berkhamsted Town menos de 1.5",
-              "line": 1.5,
-              "p": 0.6505757039214406,
-              "fairOdds": 1.5371001314256791
-            }
-          ]
-        },
-        {
-          "group": "Marcador exacto (más probables)",
-          "rows": [
-            {
-              "market": "correct_score",
-              "selection": "1-1",
-              "label": "1–1",
-              "p": 0.13342237508187937,
-              "fairOdds": 7.494994744219735
-            },
-            {
-              "market": "correct_score",
-              "selection": "2-1",
-              "label": "2–1",
-              "p": 0.09230871458281949,
-              "fairOdds": 10.833213359317217
-            },
-            {
-              "market": "correct_score",
-              "selection": "1-0",
-              "label": "1–0",
-              "p": 0.0785014972246268,
-              "fairOdds": 12.738610540618946
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 1,
-        "away": 1,
-        "p": 0.13342237508187937
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "1.30 goles/partido",
-          "detail": "19 % más que la media · 5 partidos"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.09 concedidos/partido",
-          "detail": "25 % menos que la media · 5 partidos"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "1.23 goles/partido",
-          "detail": "37 % más que la media · ajustado por rival"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "0.90 concedidos/partido",
-          "detail": "38 % menos que la media · ajustado por rival"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "×1.22",
-          "detail": "estimada de 366 partidos"
-        },
-        {
-          "key": "uncertainty",
-          "label": "Intervalo 90%",
-          "value": "goles 1.8–4.7",
-          "detail": "local 17%–79% · 366 partidos"
-        },
-        {
-          "key": "home_position",
-          "label": "Posición local",
-          "value": "7.º · 13 pts",
-          "detail": "de 344 equipos"
-        },
-        {
-          "key": "away_position",
-          "label": "Posición visitante",
-          "value": "6.º · 13 pts",
-          "detail": "de 344 equipos"
-        },
-        {
-          "key": "home_form",
-          "label": "Forma local",
-          "value": "G-G-G-G · 12 pts",
-          "detail": "9 goles a favor · 2 en contra"
-        },
-        {
-          "key": "away_form",
-          "label": "Forma visitante",
-          "value": "G-G-G-G · 12 pts",
-          "detail": "11 goles a favor · 4 en contra"
-        }
-      ],
-      "steps": [
-        "Sincronizando FA Cup · corte 9 nov 2026, 12:30",
-        "Fuerza ajustada por rival · PLY 1.19 / 0.62 · BER 1.37 / 0.75",
-        "Ponderando 329.6 partidos por antigüedad y calidad del rival",
-        "Proyección de goles 1.58 – 1.23 · total 2.81",
-        "Simulando 121 marcadores con incertidumbre del ajuste",
-        "20 mercados listos · marcador proyectado 2–1"
-      ],
-      "inputsAsOf": "2026-11-09T18:30:00.000Z",
-      "publishedAt": "2026-11-09T18:30:00.000Z",
-      "source": "pitchlab-football-v2",
-      "projectedScore": {
-        "home": 2,
-        "away": 1,
-        "p": 0.09230871458281949
-      },
-      "insights": {
-        "why": [
-          "Se esperan 2.8 goles: 1.6 de Plymouth Parkway y 1.2 de Berkhamsted Town.",
-          "Plymouth Parkway concede 38 % menos que la media.",
-          "Berkhamsted Town anota 37 % más que la media."
-        ],
-        "restDays": {
-          "home": 23,
-          "away": 23
-        }
-      },
-      "matchContext": {
-        "weather": {
-          "description": "cloudy"
-        },
-        "halfTimeScore": {
-          "home": 0,
-          "away": 0
-        },
-        "extraTimeScore": {
-          "home": 1,
-          "away": 0
-        },
-        "stageName": "Round 1"
-      }
-    },
-    "fa-cup-2026-12-04-wimborne-town-bradford-city-oc9yid": {
-      "game": "fa-cup-2026-12-04-wimborne-town-bradford-city-oc9yid",
-      "model": {
-        "id": "pitchlab-statistical-fa-cup",
-        "version": "2.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 1.2594911447803787,
-        "away": 1.3452844424056942,
-        "total": 2.604775587186073,
-        "margin": -0.08579329762531551
-      },
-      "x12": [
-        0.3307165308085612,
-        0.2984119554703076,
-        0.3708715137211305
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Wimborne Town gana",
-          "p": 0.3307165308085612,
-          "fairOdds": 3.023737572340648
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.2984119554703076,
-          "fairOdds": 3.3510721727752677
-        },
-        {
-          "market": "h2h",
-          "selection": "Bradford City gana",
-          "p": 0.3708715137211305,
-          "fairOdds": 2.696351601573612
-        },
-        {
-          "market": "double_chance",
-          "selection": "Wimborne Town o empate",
-          "p": 0.6291284862788689,
-          "fairOdds": 1.5895004308495702
-        },
-        {
-          "market": "double_chance",
-          "selection": "Bradford City o empate",
-          "p": 0.669283469191438,
-          "fairOdds": 1.4941352147963567
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.7015880445296917,
-          "fairOdds": 1.425337857161389
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.7510705817852066,
-          "fairOdds": 1.3314327897427662
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.4827684970717896,
-          "fairOdds": 2.0713861945538175
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.5172315029282104,
-          "fairOdds": 1.933370249759895
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.26503755533398166,
-          "fairOdds": 3.773050195621788
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.7349624446660183,
-          "fairOdds": 1.3606137391882929
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.5471903307553388,
-          "fairOdds": 1.8275176730911982
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.45280966924466115,
-          "fairOdds": 2.2084334057356054
-        },
-        {
-          "market": "team_totals",
-          "selection": "Wimborne Town más de 1.5",
-          "line": 1.5,
-          "p": 0.3587599592612356,
-          "fairOdds": 2.7873790655434805
-        },
-        {
-          "market": "team_totals",
-          "selection": "Wimborne Town menos de 1.5",
-          "line": 1.5,
-          "p": 0.6412400407387644,
-          "fairOdds": 1.5594784113105489
-        },
-        {
-          "market": "team_totals",
-          "selection": "Bradford City más de 1.5",
-          "line": 1.5,
-          "p": 0.38913394030185544,
-          "fairOdds": 2.5698092518588562
-        },
-        {
-          "market": "team_totals",
-          "selection": "Bradford City menos de 1.5",
-          "line": 1.5,
-          "p": 0.6108660596981446,
-          "fairOdds": 1.6370200703148303
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–1",
-          "p": 0.1427823587919736,
-          "fairOdds": 7.003666338479164
-        },
-        {
-          "market": "correct_score",
-          "selection": "0–0",
-          "p": 0.09145442110408686,
-          "fairOdds": 10.934408505651922
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–2",
-          "p": 0.08424687979510086,
-          "fairOdds": 11.869875803497143
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Wimborne Town gana",
-              "p": 0.3307165308085612,
-              "fairOdds": 3.023737572340648
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.2984119554703076,
-              "fairOdds": 3.3510721727752677
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Bradford City gana",
-              "p": 0.3708715137211305,
-              "fairOdds": 2.696351601573612
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Wimborne Town o empate",
-              "p": 0.6291284862788689,
-              "fairOdds": 1.5895004308495702
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Bradford City o empate",
-              "p": 0.669283469191438,
-              "fairOdds": 1.4941352147963567
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.7015880445296917,
-              "fairOdds": 1.425337857161389
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.7510705817852066,
-              "fairOdds": 1.3314327897427662
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.4827684970717896,
-              "fairOdds": 2.0713861945538175
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.5172315029282104,
-              "fairOdds": 1.933370249759895
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.26503755533398166,
-              "fairOdds": 3.773050195621788
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.7349624446660183,
-              "fairOdds": 1.3606137391882929
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.5471903307553388,
-              "fairOdds": 1.8275176730911982
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.45280966924466115,
-              "fairOdds": 2.2084334057356054
-            }
-          ]
-        },
-        {
-          "group": "Goles por equipo (1.5)",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "Wimborne Town más de 1.5",
-              "line": 1.5,
-              "p": 0.3587599592612356,
-              "fairOdds": 2.7873790655434805
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "Wimborne Town menos de 1.5",
-              "line": 1.5,
-              "p": 0.6412400407387644,
-              "fairOdds": 1.5594784113105489
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "Bradford City más de 1.5",
-              "line": 1.5,
-              "p": 0.38913394030185544,
-              "fairOdds": 2.5698092518588562
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "Bradford City menos de 1.5",
-              "line": 1.5,
-              "p": 0.6108660596981446,
-              "fairOdds": 1.6370200703148303
-            }
-          ]
-        },
-        {
-          "group": "Marcador exacto (más probables)",
-          "rows": [
-            {
-              "market": "correct_score",
-              "selection": "1-1",
-              "label": "1–1",
-              "p": 0.1427823587919736,
-              "fairOdds": 7.003666338479164
-            },
-            {
-              "market": "correct_score",
-              "selection": "0-0",
-              "label": "0–0",
-              "p": 0.09145442110408686,
-              "fairOdds": 10.934408505651922
-            },
-            {
-              "market": "correct_score",
-              "selection": "1-2",
-              "label": "1–2",
-              "p": 0.08424687979510086,
-              "fairOdds": 11.869875803497143
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 1,
-        "away": 1,
-        "p": 0.1427823587919736
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "1.03 goles/partido",
-          "detail": "7 % menos que la media · 7 partidos"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.11 concedidos/partido",
-          "detail": "23 % menos que la media · 1 partidos"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "1.35 goles/partido",
-          "detail": "64 % más que la media · ajustado por rival"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "0.82 concedidos/partido",
-          "detail": "43 % menos que la media · ajustado por rival"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "×1.22",
-          "detail": "estimada de 366 partidos"
-        },
-        {
-          "key": "uncertainty",
-          "label": "Intervalo 90%",
-          "value": "goles 1.6–4.9",
-          "detail": "local 9%–70% · 366 partidos"
-        },
-        {
-          "key": "home_position",
-          "label": "Posición local",
-          "value": "3.º · 15 pts",
-          "detail": "de 344 equipos"
-        },
-        {
-          "key": "away_position",
-          "label": "Posición visitante",
-          "value": "103.º · 3 pts",
-          "detail": "de 344 equipos"
-        },
-        {
-          "key": "home_form",
-          "label": "Forma local",
-          "value": "E-E-G-G-G · 11 pts",
-          "detail": "6 goles a favor · 2 en contra"
-        },
-        {
-          "key": "away_form",
-          "label": "Forma visitante",
-          "value": "G · 3 pts",
-          "detail": "7 goles a favor · 0 en contra"
-        }
-      ],
-      "steps": [
-        "Sincronizando FA Cup · corte 19 nov 2026, 10:05",
-        "Fuerza ajustada por rival · WIM 0.93 / 0.57 · BRA 1.64 / 0.77",
-        "Ponderando 329.6 partidos por antigüedad y calidad del rival",
-        "Proyección de goles 1.26 – 1.35 · total 2.60",
-        "Simulando 121 marcadores con incertidumbre del ajuste",
-        "20 mercados listos · marcador proyectado 0–1"
-      ],
-      "inputsAsOf": "2026-11-19T16:05:39.021Z",
-      "publishedAt": "2026-11-19T16:05:39.021Z",
-      "source": "pitchlab-football-v2",
-      "picks": [
-        {
-          "profile": "conservadora",
-          "market": "totals",
-          "selection": "over_1.5",
-          "label": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.7510705817852066,
-          "fairOdds": 1.3314327897427662
-        },
-        {
-          "profile": "intermedia",
-          "market": "double_chance",
-          "selection": "x2",
-          "label": "Bradford City o empate",
-          "p": 0.669283469191438,
-          "fairOdds": 1.4941352147963567
-        },
-        {
-          "profile": "arriesgada",
-          "market": "totals",
-          "selection": "under_2.5",
-          "label": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.5172315029282104,
-          "fairOdds": 1.933370249759895
-        }
-      ],
-      "confidence": {
-        "score": 7,
-        "level": "baja",
-        "reasons": [
-          "Partido parejo",
-          "Poca muestra esta temporada",
-          "Rango de incertidumbre amplio"
-        ]
-      },
-      "projectedScore": {
-        "home": 0,
-        "away": 1,
-        "p": 0.08190840791679924
-      },
-      "insights": {
-        "why": [
-          "Bradford City gana en 37% de los escenarios; el empate, en 30%.",
-          "Wimborne Town concede 43 % menos que la media.",
-          "Bradford City anota 64 % más que la media."
-        ],
-        "restDays": {
-          "home": 26,
-          "away": 27
-        }
-      },
-      "picksAt": "2026-11-19T16:05:39.021Z",
-      "matchContext": {
-        "weather": {
-          "description": "cloudy"
-        },
-        "halfTimeScore": {
-          "home": 0,
-          "away": 1
-        },
-        "stageName": "Round 2"
-      }
-    },
-    "fa-cup-2026-12-04-wycombe-wander-milton-keynes--nnem2v": {
-      "game": "fa-cup-2026-12-04-wycombe-wander-milton-keynes--nnem2v",
-      "model": {
-        "id": "pitchlab-statistical-fa-cup",
-        "version": "2.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 1.7611971004986073,
-        "away": 1.216363638765513,
-        "total": 2.9775607392641206,
-        "margin": 0.5448334617330943
-      },
-      "x12": [
-        0.48638619449260845,
-        0.2648901586604418,
-        0.24872364684694986
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Wycombe Wanderers gana",
-          "p": 0.48638619449260845,
-          "fairOdds": 2.0559794075635445
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.2648901586604418,
-          "fairOdds": 3.7751496886748557
-        },
-        {
-          "market": "h2h",
-          "selection": "Milton Keynes Dons gana",
-          "p": 0.24872364684694986,
-          "fairOdds": 4.020526446427276
-        },
-        {
-          "market": "double_chance",
-          "selection": "Wycombe Wanderers o empate",
-          "p": 0.7512763531530502,
-          "fairOdds": 1.3310681160175952
-        },
-        {
-          "market": "double_chance",
-          "selection": "Milton Keynes Dons o empate",
-          "p": 0.5136138055073917,
-          "fairOdds": 1.9469881636302873
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.7351098413395583,
-          "fairOdds": 1.3603409228990107
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.8127452991460336,
-          "fairOdds": 1.2303977655124163
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.5717627116608299,
-          "fairOdds": 1.7489772935616004
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.4282372883391701,
-          "fairOdds": 2.335153960735866
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.34773921280428266,
-          "fairOdds": 2.8757182485566504
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.6522607871957173,
-          "fairOdds": 1.533129109752753
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.5980426601523375,
-          "fairOdds": 1.6721215167915833
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.40195733984766246,
-          "fairOdds": 2.4878261966282027
-        },
-        {
-          "market": "team_totals",
-          "selection": "Wycombe Wanderers más de 1.5",
-          "line": 1.5,
-          "p": 0.5255173549338262,
-          "fairOdds": 1.9028867279291304
-        },
-        {
-          "market": "team_totals",
-          "selection": "Wycombe Wanderers menos de 1.5",
-          "line": 1.5,
-          "p": 0.47448264506617377,
-          "fairOdds": 2.107558643921602
-        },
-        {
-          "market": "team_totals",
-          "selection": "Milton Keynes Dons más de 1.5",
-          "line": 1.5,
-          "p": 0.3432788076033052,
-          "fairOdds": 2.9130839942662736
-        },
-        {
-          "market": "team_totals",
-          "selection": "Milton Keynes Dons menos de 1.5",
-          "line": 1.5,
-          "p": 0.6567211923966948,
-          "fairOdds": 1.5227162022143887
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–1",
-          "p": 0.12434810758542879,
-          "fairOdds": 8.041939836623463
-        },
-        {
-          "market": "correct_score",
-          "selection": "2–1",
-          "p": 0.09605330111050264,
-          "fairOdds": 10.410886335385491
-        },
-        {
-          "market": "correct_score",
-          "selection": "2–0",
-          "p": 0.07896758670621484,
-          "fairOdds": 12.663423585683654
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Wycombe Wanderers gana",
-              "p": 0.48638619449260845,
-              "fairOdds": 2.0559794075635445
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.2648901586604418,
-              "fairOdds": 3.7751496886748557
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Milton Keynes Dons gana",
-              "p": 0.24872364684694986,
-              "fairOdds": 4.020526446427276
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Wycombe Wanderers o empate",
-              "p": 0.7512763531530502,
-              "fairOdds": 1.3310681160175952
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Milton Keynes Dons o empate",
-              "p": 0.5136138055073917,
-              "fairOdds": 1.9469881636302873
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.7351098413395583,
-              "fairOdds": 1.3603409228990107
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.8127452991460336,
-              "fairOdds": 1.2303977655124163
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.5717627116608299,
-              "fairOdds": 1.7489772935616004
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.4282372883391701,
-              "fairOdds": 2.335153960735866
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.34773921280428266,
-              "fairOdds": 2.8757182485566504
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.6522607871957173,
-              "fairOdds": 1.533129109752753
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.5980426601523375,
-              "fairOdds": 1.6721215167915833
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.40195733984766246,
-              "fairOdds": 2.4878261966282027
-            }
-          ]
-        },
-        {
-          "group": "Goles por equipo (1.5)",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "Wycombe Wanderers más de 1.5",
-              "line": 1.5,
-              "p": 0.5255173549338262,
-              "fairOdds": 1.9028867279291304
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "Wycombe Wanderers menos de 1.5",
-              "line": 1.5,
-              "p": 0.47448264506617377,
-              "fairOdds": 2.107558643921602
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "Milton Keynes Dons más de 1.5",
-              "line": 1.5,
-              "p": 0.3432788076033052,
-              "fairOdds": 2.9130839942662736
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "Milton Keynes Dons menos de 1.5",
-              "line": 1.5,
-              "p": 0.6567211923966948,
-              "fairOdds": 1.5227162022143887
-            }
-          ]
-        },
-        {
-          "group": "Marcador exacto (más probables)",
-          "rows": [
-            {
-              "market": "correct_score",
-              "selection": "1-1",
-              "label": "1–1",
-              "p": 0.12434810758542879,
-              "fairOdds": 8.041939836623463
-            },
-            {
-              "market": "correct_score",
-              "selection": "2-1",
-              "label": "2–1",
-              "p": 0.09605330111050264,
-              "fairOdds": 10.410886335385491
-            },
-            {
-              "market": "correct_score",
-              "selection": "2-0",
-              "label": "2–0",
-              "p": 0.07896758670621484,
-              "fairOdds": 12.663423585683654
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 1,
-        "away": 1,
-        "p": 0.12434810758542879
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "1.45 goles/partido",
-          "detail": "8 % más que la media · 1 partidos"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.34 concedidos/partido",
-          "detail": "8 % menos que la media · 1 partidos"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "1.22 goles/partido",
-          "detail": "4 % más que la media · ajustado por rival"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "1.17 concedidos/partido",
-          "detail": "19 % menos que la media · ajustado por rival"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "×1.22",
-          "detail": "estimada de 366 partidos"
-        },
-        {
-          "key": "uncertainty",
-          "label": "Intervalo 90%",
-          "value": "goles 1.6–6.2",
-          "detail": "local 16%–89% · 366 partidos"
-        },
-        {
-          "key": "home_position",
-          "label": "Posición local",
-          "value": "128.º · 3 pts",
-          "detail": "de 344 equipos"
-        },
-        {
-          "key": "away_position",
-          "label": "Posición visitante",
-          "value": "145.º · 3 pts",
-          "detail": "de 344 equipos"
-        },
-        {
-          "key": "home_form",
-          "label": "Forma local",
-          "value": "G · 3 pts",
-          "detail": "2 goles a favor · 0 en contra"
-        },
-        {
-          "key": "away_form",
-          "label": "Forma visitante",
-          "value": "G · 3 pts",
-          "detail": "2 goles a favor · 1 en contra"
-        }
-      ],
-      "steps": [
-        "Sincronizando FA Cup · corte 19 nov 2026, 10:05",
-        "Fuerza ajustada por rival · WYC 1.08 / 0.81 · MIL 1.04 / 0.92",
-        "Ponderando 329.6 partidos por antigüedad y calidad del rival",
-        "Proyección de goles 1.76 – 1.22 · total 2.98",
-        "Simulando 121 marcadores con incertidumbre del ajuste",
-        "20 mercados listos · marcador proyectado 2–1"
-      ],
-      "inputsAsOf": "2026-11-19T16:05:39.021Z",
-      "publishedAt": "2026-11-19T16:05:39.021Z",
-      "source": "pitchlab-football-v2",
-      "picks": [
-        {
-          "profile": "conservadora",
-          "market": "totals",
-          "selection": "over_1.5",
-          "label": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.8127452991460336,
-          "fairOdds": 1.2303977655124163
-        },
-        {
-          "profile": "intermedia",
-          "market": "team_totals",
-          "selection": "away_under",
-          "label": "Milton Keynes Dons menos de 1.5",
-          "line": 1.5,
-          "p": 0.6567211923966948,
-          "fairOdds": 1.5227162022143887
-        },
-        {
-          "profile": "arriesgada",
-          "market": "double_chance",
-          "selection": "x2",
-          "label": "Milton Keynes Dons o empate",
-          "p": 0.5136138055073917,
-          "fairOdds": 1.9469881636302873
-        }
-      ],
-      "confidence": {
-        "score": 23,
-        "level": "baja",
-        "reasons": [
-          "Poca muestra esta temporada",
-          "Rango de incertidumbre amplio"
-        ]
-      },
-      "projectedScore": {
-        "home": 2,
-        "away": 1,
-        "p": 0.09605330111050264
-      },
-      "insights": {
-        "why": [
-          "Se esperan 3.0 goles: 1.8 de Wycombe Wanderers y 1.2 de Milton Keynes Dons.",
-          "Wycombe Wanderers concede 19 % menos que la media.",
-          "Wycombe Wanderers anota 8 % más que la media."
-        ],
-        "restDays": {
-          "home": 27,
-          "away": 27
-        }
-      },
-      "picksAt": "2026-11-19T16:05:39.021Z",
-      "matchContext": {
-        "weather": {
-          "description": "rain"
-        },
-        "travelDistanceKm": 42,
-        "halfTimeScore": {
-          "home": 0,
-          "away": 1
-        },
-        "stageName": "Round 2",
-        "venueCity": "Wycombe",
-        "venueCountry": "England",
-        "venueCapacity": 10137
-      }
-    },
     "fa-cup-2026-12-05-colchester-uni-mansfield-town-fdhe2s": {
       "game": "fa-cup-2026-12-05-colchester-uni-mansfield-town-fdhe2s",
       "model": {
@@ -7262,6 +5327,10 @@
         "travelDistanceKm": 233,
         "halfTimeScore": {
           "home": 1,
+          "away": 1
+        },
+        "extraTimeScore": {
+          "home": 0,
           "away": 1
         },
         "stageName": "Round 2"
@@ -9643,6 +7712,10 @@
         "halfTimeScore": {
           "home": 2,
           "away": 0
+        },
+        "penaltyShootout": {
+          "home": 3,
+          "away": 5
         },
         "stageName": "Round 2",
         "venueCity": "Stoke",
@@ -12493,7 +10566,22 @@
       },
       "picksAt": "2026-11-19T16:05:39.021Z",
       "matchContext": {
+        "weather": {
+          "description": "cloudy"
+        },
         "travelDistanceKm": 205,
+        "halfTimeScore": {
+          "home": 1,
+          "away": 0
+        },
+        "extraTimeScore": {
+          "home": 1,
+          "away": 1
+        },
+        "penaltyShootout": {
+          "home": 5,
+          "away": 3
+        },
         "stageName": "Round 2",
         "venueCity": "Barrow-in-Furness",
         "venueCountry": "England",
@@ -12963,6 +11051,13 @@
       },
       "picksAt": "2026-11-19T16:05:39.021Z",
       "matchContext": {
+        "weather": {
+          "description": "cloudy"
+        },
+        "halfTimeScore": {
+          "home": 0,
+          "away": 1
+        },
         "stageName": "Round 2"
       }
     },
@@ -13431,6 +11526,13 @@
       },
       "picksAt": "2026-11-19T16:05:39.021Z",
       "matchContext": {
+        "weather": {
+          "description": "clear"
+        },
+        "halfTimeScore": {
+          "home": 1,
+          "away": 2
+        },
         "stageName": "Round 2"
       }
     },
@@ -13896,7 +11998,14 @@
       },
       "picksAt": "2026-11-19T16:05:39.021Z",
       "matchContext": {
+        "weather": {
+          "description": "cloudy"
+        },
         "travelDistanceKm": 323,
+        "halfTimeScore": {
+          "home": 1,
+          "away": 0
+        },
         "stageName": "Round 2",
         "venueCity": "Crewe",
         "venueCountry": "England",
@@ -14364,6 +12473,10 @@
       },
       "picksAt": "2026-11-19T16:05:39.021Z",
       "matchContext": {
+        "halfTimeScore": {
+          "home": 0,
+          "away": 0
+        },
         "stageName": "Round 2"
       }
     },
@@ -15002,18 +13115,19 @@
       "name": "Salisbury",
       "shortName": "Salisbury",
       "code": "SAL",
-      "played": 4,
+      "played": 5,
       "won": 4,
       "drawn": 0,
-      "lost": 0,
+      "lost": 1,
       "goalsFor": 18,
-      "goalsAgainst": 1,
+      "goalsAgainst": 4,
       "points": 12,
       "form": [
         "W",
         "W",
         "W",
-        "W"
+        "W",
+        "L"
       ]
     },
     {
@@ -15452,6 +13566,25 @@
       ]
     },
     {
+      "teamId": "fa-cup.barrow",
+      "name": "Barrow AFC",
+      "shortName": "Barrow AFC",
+      "code": "BAR",
+      "played": 4,
+      "won": 2,
+      "drawn": 2,
+      "lost": 0,
+      "goalsFor": 5,
+      "goalsAgainst": 2,
+      "points": 8,
+      "form": [
+        "D",
+        "W",
+        "W",
+        "D"
+      ]
+    },
+    {
       "teamId": "fa-cup.crowborough-athletic",
       "name": "Crowborough Athletic",
       "shortName": "Crowborough Athletic",
@@ -15568,6 +13701,24 @@
       ]
     },
     {
+      "teamId": "fa-cup.kidderminster-harriers",
+      "name": "Kidderminster Harriers",
+      "shortName": "Kidderminster Harriers",
+      "code": "KID",
+      "played": 3,
+      "won": 2,
+      "drawn": 1,
+      "lost": 0,
+      "goalsFor": 7,
+      "goalsAgainst": 3,
+      "points": 7,
+      "form": [
+        "W",
+        "W",
+        "D"
+      ]
+    },
+    {
       "teamId": "fa-cup.st-albans-city",
       "name": "St Albans City",
       "shortName": "St Albans City",
@@ -15641,24 +13792,6 @@
         "W",
         "D",
         "L"
-      ]
-    },
-    {
-      "teamId": "fa-cup.barrow",
-      "name": "Barrow AFC",
-      "shortName": "Barrow AFC",
-      "code": "BAR",
-      "played": 3,
-      "won": 2,
-      "drawn": 1,
-      "lost": 0,
-      "goalsFor": 3,
-      "goalsAgainst": 0,
-      "points": 7,
-      "form": [
-        "D",
-        "W",
-        "W"
       ]
     },
     {
@@ -15865,23 +13998,6 @@
       ]
     },
     {
-      "teamId": "fa-cup.fylde",
-      "name": "AFC Fylde",
-      "shortName": "AFC Fylde",
-      "code": "FYL",
-      "played": 2,
-      "won": 2,
-      "drawn": 0,
-      "lost": 0,
-      "goalsFor": 9,
-      "goalsAgainst": 1,
-      "points": 6,
-      "form": [
-        "W",
-        "W"
-      ]
-    },
-    {
       "teamId": "fa-cup.leicester-city",
       "name": "Leicester City",
       "shortName": "Leicester City",
@@ -15896,6 +14012,24 @@
       "form": [
         "W",
         "W"
+      ]
+    },
+    {
+      "teamId": "fa-cup.fylde",
+      "name": "AFC Fylde",
+      "shortName": "AFC Fylde",
+      "code": "FYL",
+      "played": 3,
+      "won": 2,
+      "drawn": 0,
+      "lost": 1,
+      "goalsFor": 11,
+      "goalsAgainst": 5,
+      "points": 6,
+      "form": [
+        "W",
+        "W",
+        "L"
       ]
     },
     {
@@ -16005,6 +14139,23 @@
       ]
     },
     {
+      "teamId": "fa-cup.luton-town",
+      "name": "Luton Town",
+      "shortName": "Luton Town",
+      "code": "LUT",
+      "played": 2,
+      "won": 2,
+      "drawn": 0,
+      "lost": 0,
+      "goalsFor": 6,
+      "goalsAgainst": 2,
+      "points": 6,
+      "form": [
+        "W",
+        "W"
+      ]
+    },
+    {
       "teamId": "fa-cup.morecambe",
       "name": "Morecambe",
       "shortName": "Morecambe",
@@ -16038,23 +14189,6 @@
         "W",
         "W",
         "L"
-      ]
-    },
-    {
-      "teamId": "fa-cup.kidderminster-harriers",
-      "name": "Kidderminster Harriers",
-      "shortName": "Kidderminster Harriers",
-      "code": "KID",
-      "played": 2,
-      "won": 2,
-      "drawn": 0,
-      "lost": 0,
-      "goalsFor": 5,
-      "goalsAgainst": 1,
-      "points": 6,
-      "form": [
-        "W",
-        "W"
       ]
     },
     {
@@ -16145,23 +14279,6 @@
       ]
     },
     {
-      "teamId": "fa-cup.newport-county",
-      "name": "Newport County",
-      "shortName": "Newport County",
-      "code": "NEW",
-      "played": 2,
-      "won": 2,
-      "drawn": 0,
-      "lost": 0,
-      "goalsFor": 6,
-      "goalsAgainst": 3,
-      "points": 6,
-      "form": [
-        "W",
-        "W"
-      ]
-    },
-    {
       "teamId": "fa-cup.exeter-city",
       "name": "Exeter City",
       "shortName": "Exeter City",
@@ -16229,6 +14346,23 @@
         "W",
         "W",
         "L"
+      ]
+    },
+    {
+      "teamId": "fa-cup.crewe-alexandra",
+      "name": "Crewe Alexandra",
+      "shortName": "Crewe Alexandra",
+      "code": "CRE",
+      "played": 2,
+      "won": 2,
+      "drawn": 0,
+      "lost": 0,
+      "goalsFor": 5,
+      "goalsAgainst": 3,
+      "points": 6,
+      "form": [
+        "W",
+        "W"
       ]
     },
     {
@@ -16612,6 +14746,23 @@
       ]
     },
     {
+      "teamId": "fa-cup.blackpool",
+      "name": "Blackpool",
+      "shortName": "Blackpool",
+      "code": "BLA",
+      "played": 2,
+      "won": 1,
+      "drawn": 1,
+      "lost": 0,
+      "goalsFor": 4,
+      "goalsAgainst": 1,
+      "points": 4,
+      "form": [
+        "D",
+        "W"
+      ]
+    },
+    {
       "teamId": "fa-cup.yeovil-town",
       "name": "Yeovil Town",
       "shortName": "Yeovil Town",
@@ -16680,6 +14831,23 @@
         "D",
         "W",
         "L"
+      ]
+    },
+    {
+      "teamId": "fa-cup.newport-county",
+      "name": "Newport County",
+      "shortName": "Newport County",
+      "code": "NEW",
+      "played": 2,
+      "won": 1,
+      "drawn": 1,
+      "lost": 0,
+      "goalsFor": 5,
+      "goalsAgainst": 3,
+      "points": 4,
+      "form": [
+        "W",
+        "D"
       ]
     },
     {
@@ -17004,22 +15172,6 @@
       ]
     },
     {
-      "teamId": "fa-cup.plymouth-argyle",
-      "name": "Plymouth Argyle",
-      "shortName": "Plymouth Argyle",
-      "code": "PLY",
-      "played": 1,
-      "won": 1,
-      "drawn": 0,
-      "lost": 0,
-      "goalsFor": 4,
-      "goalsAgainst": 0,
-      "points": 3,
-      "form": [
-        "W"
-      ]
-    },
-    {
       "teamId": "fa-cup.burton-albion",
       "name": "Burton Albion",
       "shortName": "Burton Albion",
@@ -17041,6 +15193,23 @@
       "name": "Lower Breck FC",
       "shortName": "Lower Breck",
       "code": "LOW",
+      "played": 2,
+      "won": 1,
+      "drawn": 0,
+      "lost": 1,
+      "goalsFor": 6,
+      "goalsAgainst": 3,
+      "points": 3,
+      "form": [
+        "W",
+        "L"
+      ]
+    },
+    {
+      "teamId": "fa-cup.plymouth-argyle",
+      "name": "Plymouth Argyle",
+      "shortName": "Plymouth Argyle",
+      "code": "PLY",
       "played": 2,
       "won": 1,
       "drawn": 0,
@@ -17169,22 +15338,6 @@
       "form": [
         "W",
         "L"
-      ]
-    },
-    {
-      "teamId": "fa-cup.luton-town",
-      "name": "Luton Town",
-      "shortName": "Luton Town",
-      "code": "LUT",
-      "played": 1,
-      "won": 1,
-      "drawn": 0,
-      "lost": 0,
-      "goalsFor": 2,
-      "goalsAgainst": 0,
-      "points": 3,
-      "form": [
-        "W"
       ]
     },
     {
@@ -17406,22 +15559,6 @@
       "form": [
         "W",
         "L"
-      ]
-    },
-    {
-      "teamId": "fa-cup.crewe-alexandra",
-      "name": "Crewe Alexandra",
-      "shortName": "Crewe Alexandra",
-      "code": "CRE",
-      "played": 1,
-      "won": 1,
-      "drawn": 0,
-      "lost": 0,
-      "goalsFor": 2,
-      "goalsAgainst": 1,
-      "points": 3,
-      "form": [
-        "W"
       ]
     },
     {
@@ -18071,6 +16208,23 @@
       ]
     },
     {
+      "teamId": "fa-cup.rochdale",
+      "name": "Rochdale",
+      "shortName": "Rochdale",
+      "code": "ROC",
+      "played": 2,
+      "won": 0,
+      "drawn": 2,
+      "lost": 0,
+      "goalsFor": 3,
+      "goalsAgainst": 3,
+      "points": 2,
+      "form": [
+        "D",
+        "D"
+      ]
+    },
+    {
       "teamId": "fa-cup.bishop-auckland",
       "name": "Bishop Auckland",
       "shortName": "Bishop Auckland",
@@ -18151,22 +16305,6 @@
       "lost": 0,
       "goalsFor": 2,
       "goalsAgainst": 2,
-      "points": 1,
-      "form": [
-        "D"
-      ]
-    },
-    {
-      "teamId": "fa-cup.blackpool",
-      "name": "Blackpool",
-      "shortName": "Blackpool",
-      "code": "BLA",
-      "played": 1,
-      "won": 0,
-      "drawn": 1,
-      "lost": 0,
-      "goalsFor": 1,
-      "goalsAgainst": 1,
       "points": 1,
       "form": [
         "D"
@@ -18276,23 +16414,6 @@
       "name": "Prestwich Heys AFC",
       "shortName": "Prestwich Heys AFC",
       "code": "PRE",
-      "played": 2,
-      "won": 0,
-      "drawn": 1,
-      "lost": 1,
-      "goalsFor": 3,
-      "goalsAgainst": 4,
-      "points": 1,
-      "form": [
-        "D",
-        "L"
-      ]
-    },
-    {
-      "teamId": "fa-cup.rochdale",
-      "name": "Rochdale",
-      "shortName": "Rochdale",
-      "code": "ROC",
       "played": 2,
       "won": 0,
       "drawn": 1,

@@ -5,7 +5,7 @@
   "season": "nfl-2026",
   "seasonLabel": "2026",
   "periodLabel": "Semana 13",
-  "updatedAt": "2026-12-06T13:50:46.167Z",
+  "updatedAt": "2026-12-06T19:03:16.041Z",
   "source": "nflverse",
   "provenance": "derived",
   "isDemo": false,
@@ -389,6 +389,7 @@
         "logoUrl": "/brand/official/nfl/kansas-city-chiefs.png"
       },
       "venue": "SoFi Stadium",
+      "referee": "Carl Cheffers",
       "neutralSite": false,
       "result": {
         "home": 10,
@@ -422,6 +423,7 @@
         "logoUrl": "/brand/official/nfl/detroit-lions.png"
       },
       "venue": "Mercedes-Benz Stadium",
+      "referee": "Bill Vinovich",
       "neutralSite": false
     },
     {
@@ -449,6 +451,7 @@
         "logoUrl": "/brand/official/nfl/jacksonville-jaguars.png"
       },
       "venue": "Soldier Field",
+      "referee": "Alex Kemp",
       "neutralSite": false
     },
     {
@@ -476,6 +479,7 @@
         "logoUrl": "/brand/official/nfl/cincinnati-bengals.png"
       },
       "venue": "Huntington Bank Field",
+      "referee": "Alex Moore",
       "neutralSite": false
     },
     {
@@ -503,6 +507,7 @@
         "logoUrl": "/brand/official/nfl/green-bay-packers.png"
       },
       "venue": "Caesars Superdome",
+      "referee": "Craig Wrolstad",
       "neutralSite": false
     },
     {
@@ -530,6 +535,7 @@
         "logoUrl": "/brand/official/nfl/san-francisco-49ers.png"
       },
       "venue": "MetLife Stadium",
+      "referee": "Land Clark",
       "neutralSite": false
     },
     {
@@ -557,6 +563,7 @@
         "logoUrl": "/brand/official/nfl/los-angeles-chargers.png"
       },
       "venue": "Raymond James Stadium",
+      "referee": "Clay Martin",
       "neutralSite": false
     },
     {
@@ -611,6 +618,7 @@
         "logoUrl": "/brand/official/nfl/philadelphia-eagles.png"
       },
       "venue": "State Farm Stadium",
+      "referee": "John Hussey",
       "neutralSite": false
     },
     {
@@ -638,6 +646,7 @@
         "logoUrl": "/brand/official/nfl/miami-dolphins.png"
       },
       "venue": "Empower Field at Mile High",
+      "referee": "Shawn Smith",
       "neutralSite": false
     },
     {
@@ -665,6 +674,7 @@
         "logoUrl": "/brand/official/nfl/carolina-panthers.png"
       },
       "venue": "U.S. Bank Stadium",
+      "referee": "Ronald Torbert",
       "neutralSite": false
     },
     {
@@ -692,6 +702,7 @@
         "logoUrl": "/brand/official/nfl/buffalo-bills.png"
       },
       "venue": "Gillette Stadium",
+      "referee": "Alan Eck",
       "neutralSite": false
     },
     {
@@ -1552,7 +1563,10 @@
           "away": 10
         }
       },
-      "picksAt": "2026-12-01T07:54:53.452Z"
+      "picksAt": "2026-12-01T07:54:53.452Z",
+      "matchContext": {
+        "referee": "Bill Vinovich"
+      }
     },
     "nfl-2026-w13-jacksonville-jaguars-chicago-bears": {
       "game": "nfl-2026-w13-jacksonville-jaguars-chicago-bears",
@@ -1948,7 +1962,10 @@
           "away": 7
         }
       },
-      "picksAt": "2026-12-01T07:54:53.452Z"
+      "picksAt": "2026-12-01T07:54:53.452Z",
+      "matchContext": {
+        "referee": "Alex Kemp"
+      }
     },
     "nfl-2026-w13-cincinnati-bengals-cleveland-browns": {
       "game": "nfl-2026-w13-cincinnati-bengals-cleveland-browns",
@@ -2353,7 +2370,10 @@
           "away": 7
         }
       },
-      "picksAt": "2026-12-01T07:54:53.452Z"
+      "picksAt": "2026-12-01T07:54:53.452Z",
+      "matchContext": {
+        "referee": "Alex Moore"
+      }
     },
     "nfl-2026-w13-green-bay-packers-new-orleans-saints": {
       "game": "nfl-2026-w13-green-bay-packers-new-orleans-saints",
@@ -2749,7 +2769,10 @@
           "away": 10
         }
       },
-      "picksAt": "2026-12-01T07:54:53.452Z"
+      "picksAt": "2026-12-01T07:54:53.452Z",
+      "matchContext": {
+        "referee": "Craig Wrolstad"
+      }
     },
     "nfl-2026-w13-san-francisco-49ers-new-york-giants": {
       "game": "nfl-2026-w13-san-francisco-49ers-new-york-giants",
@@ -3144,7 +3167,10 @@
           "away": 7
         }
       },
-      "picksAt": "2026-12-01T07:54:53.452Z"
+      "picksAt": "2026-12-01T07:54:53.452Z",
+      "matchContext": {
+        "referee": "Land Clark"
+      }
     },
     "nfl-2026-w13-los-angeles-chargers-tampa-bay-buccaneers": {
       "game": "nfl-2026-w13-los-angeles-chargers-tampa-bay-buccaneers",
@@ -3549,7 +3575,10 @@
           "away": 7
         }
       },
-      "picksAt": "2026-12-01T07:54:53.452Z"
+      "picksAt": "2026-12-01T07:54:53.452Z",
+      "matchContext": {
+        "referee": "Clay Martin"
+      }
     },
     "nfl-2026-w13-washington-commanders-tennessee-titans": {
       "game": "nfl-2026-w13-washington-commanders-tennessee-titans",
@@ -4340,7 +4369,10 @@
           "away": 10
         }
       },
-      "picksAt": "2026-12-01T07:54:53.452Z"
+      "picksAt": "2026-12-01T07:54:53.452Z",
+      "matchContext": {
+        "referee": "John Hussey"
+      }
     },
     "nfl-2026-w13-miami-dolphins-denver-broncos": {
       "game": "nfl-2026-w13-miami-dolphins-denver-broncos",
@@ -4744,7 +4776,10 @@
           "away": 7
         }
       },
-      "picksAt": "2026-12-01T07:54:53.452Z"
+      "picksAt": "2026-12-01T07:54:53.452Z",
+      "matchContext": {
+        "referee": "Shawn Smith"
+      }
     },
     "nfl-2026-w13-carolina-panthers-minnesota-vikings": {
       "game": "nfl-2026-w13-carolina-panthers-minnesota-vikings",
@@ -5140,7 +5175,10 @@
           "away": 5
         }
       },
-      "picksAt": "2026-12-01T07:54:53.452Z"
+      "picksAt": "2026-12-01T07:54:53.452Z",
+      "matchContext": {
+        "referee": "Ronald Torbert"
+      }
     },
     "nfl-2026-w13-buffalo-bills-new-england-patriots": {
       "game": "nfl-2026-w13-buffalo-bills-new-england-patriots",
@@ -5535,7 +5573,10 @@
           "away": 9
         }
       },
-      "picksAt": "2026-12-01T07:54:53.452Z"
+      "picksAt": "2026-12-01T07:54:53.452Z",
+      "matchContext": {
+        "referee": "Alan Eck"
+      }
     },
     "nfl-2026-w13-houston-texans-pittsburgh-steelers": {
       "game": "nfl-2026-w13-houston-texans-pittsburgh-steelers",

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "league": "nba",
-  "observedAt": "2026-12-06T13:49:43.469Z",
+  "observedAt": "2026-12-06T19:03:16.041Z",
   "source": "espn-public-nba",
   "coverageStatus": "ok",
   "entries": [
@@ -117,6 +117,16 @@
     },
     {
       "teamId": "nba.cleveland-cavaliers",
+      "player": "Meleek Thomas",
+      "position": "G",
+      "status": "Duda",
+      "detail": "Enfermedad",
+      "injuryType": "Illness",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-12-06T17:49:00.000Z"
+    },
+    {
+      "teamId": "nba.cleveland-cavaliers",
       "player": "Jarrett Allen",
       "position": "C",
       "status": "Duda",
@@ -217,6 +227,16 @@
     },
     {
       "teamId": "nba.detroit-pistons",
+      "player": "Javonte Green",
+      "position": "G",
+      "status": "Duda",
+      "detail": "Ingle",
+      "injuryType": "Groin",
+      "returnDate": "2026-12-10",
+      "reportedAt": "2026-12-06T14:59:00.000Z"
+    },
+    {
+      "teamId": "nba.detroit-pistons",
       "player": "Paul Reed",
       "position": "F",
       "status": "Duda",
@@ -227,22 +247,12 @@
     },
     {
       "teamId": "nba.detroit-pistons",
-      "player": "Javonte Green",
-      "position": "G",
-      "status": "Baja",
-      "detail": "Ingle",
-      "injuryType": "Groin",
-      "returnDate": "2026-12-13",
-      "reportedAt": "2026-12-06T02:03:00.000Z"
-    },
-    {
-      "teamId": "nba.detroit-pistons",
       "player": "Cade Cunningham",
       "position": "G",
       "status": "Baja",
       "detail": "Rodilla",
       "injuryType": "Knee",
-      "returnDate": "2026-12-13",
+      "returnDate": "2026-12-10",
       "reportedAt": "2026-12-04T22:19:00.000Z"
     },
     {
@@ -252,7 +262,7 @@
       "status": "Baja",
       "detail": "Tobillo",
       "injuryType": "Ankle",
-      "returnDate": "2026-12-13",
+      "returnDate": "2026-12-10",
       "reportedAt": "2026-12-02T20:03:00.000Z"
     },
     {
@@ -402,7 +412,7 @@
       "status": "Baja",
       "detail": "Espalda",
       "injuryType": "Back",
-      "returnDate": "2026-12-12",
+      "returnDate": "2026-12-08",
       "reportedAt": "2026-11-24T23:04:00.000Z"
     },
     {
@@ -422,7 +432,7 @@
       "status": "Baja",
       "detail": "Gemelo",
       "injuryType": "Calf",
-      "returnDate": "2026-12-12",
+      "returnDate": "2026-12-08",
       "reportedAt": "2026-11-23T04:04:00.000Z"
     },
     {
@@ -474,6 +484,16 @@
       "injuryType": "Knee",
       "returnDate": "2027-01-12",
       "reportedAt": "2026-11-30T19:18:00.000Z"
+    },
+    {
+      "teamId": "nba.minnesota-timberwolves",
+      "player": "Jaden McDaniels",
+      "position": "F",
+      "status": "Duda",
+      "detail": "Enfermedad",
+      "injuryType": "Illness",
+      "returnDate": "2026-12-06",
+      "reportedAt": "2026-12-06T17:27:00.000Z"
     },
     {
       "teamId": "nba.minnesota-timberwolves",
@@ -682,7 +702,7 @@
       "status": "Baja",
       "detail": "Isquiotibiales",
       "injuryType": "Hamstring",
-      "returnDate": "2026-12-12",
+      "returnDate": "2026-12-10",
       "reportedAt": "2026-12-03T22:07:00.000Z"
     },
     {
@@ -729,11 +749,11 @@
       "teamId": "nba.portland-trail-blazers",
       "player": "Jrue Holiday",
       "position": "G",
-      "status": "Baja",
+      "status": "Duda",
       "detail": "Hombro",
       "injuryType": "Shoulder",
-      "returnDate": "2026-12-08",
-      "reportedAt": "2026-12-05T21:00:00.000Z"
+      "returnDate": "2026-12-10",
+      "reportedAt": "2026-12-06T15:16:00.000Z"
     },
     {
       "teamId": "nba.portland-trail-blazers",
@@ -742,7 +762,7 @@
       "status": "Baja",
       "detail": "Tobillo",
       "injuryType": "Ankle",
-      "returnDate": "2026-12-12",
+      "returnDate": "2026-12-10",
       "reportedAt": "2026-12-05T01:11:00.000Z"
     },
     {
@@ -752,7 +772,7 @@
       "status": "Baja",
       "detail": "Gemelo",
       "injuryType": "Calf",
-      "returnDate": "2026-12-12",
+      "returnDate": "2026-12-10",
       "reportedAt": "2026-12-05T01:06:00.000Z"
     },
     {
@@ -803,7 +823,7 @@
       "detail": "Gemelo",
       "injuryType": "Calf",
       "returnDate": "2026-12-08",
-      "reportedAt": "2026-12-04T15:06:00.000Z"
+      "reportedAt": "2026-12-06T18:52:00.000Z"
     },
     {
       "teamId": "nba.san-antonio-spurs",
@@ -889,11 +909,11 @@
       "teamId": "nba.washington-wizards",
       "player": "Deandre Ayton",
       "position": "C",
-      "status": "Duda",
+      "status": "Baja",
       "detail": "Enfermedad",
       "injuryType": "Illness",
-      "returnDate": "2026-12-06",
-      "reportedAt": "2026-12-05T21:48:00.000Z"
+      "returnDate": "2026-12-10",
+      "reportedAt": "2026-12-06T17:18:00.000Z"
     },
     {
       "teamId": "nba.washington-wizards",

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "liga-argentina",
   "seasonLabel": "2026",
-  "observedAt": "2026-12-05T19:05:45.802Z",
+  "observedAt": "2026-12-06T19:04:09.802Z",
   "teams": [
     {
       "teamId": "liga-argentina.boca-juniors",
@@ -10,7 +10,7 @@
       "teamName": "Boca Juniors",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-05T19:05:45.802Z",
+      "updatedAt": "2026-12-06T19:04:09.802Z",
       "players": [
         {
           "id": "liga-argentina.boca-juniors.adam-bareiro",
@@ -1204,7 +1204,7 @@
       "teamName": "Defensa y Justicia",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-05T19:05:45.802Z",
+      "updatedAt": "2026-12-06T19:04:09.802Z",
       "players": [
         {
           "id": "liga-argentina.defensa-y-justicia.aaron-molinas",
@@ -2398,7 +2398,7 @@
       "teamName": "Argentinos Juniors",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-05T19:05:45.802Z",
+      "updatedAt": "2026-12-06T19:04:09.802Z",
       "players": [
         {
           "id": "liga-argentina.argentinos-juniors.agustin-mangiaut",
@@ -3592,7 +3592,7 @@
       "teamName": "Huracán",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-05T19:05:45.802Z",
+      "updatedAt": "2026-12-06T19:04:09.802Z",
       "players": [
         {
           "id": "liga-argentina.huracan.bruno-barticciotto",
@@ -4749,7 +4749,7 @@
       "teamName": "Instituto De Córdoba",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-05T19:05:45.802Z",
+      "updatedAt": "2026-12-06T19:04:09.802Z",
       "players": [
         {
           "id": "liga-argentina.instituto-cordoba.agustin-bravo",
@@ -5795,7 +5795,7 @@
       "teamName": "Newell's Old Boys",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-05T19:05:45.802Z",
+      "updatedAt": "2026-12-06T19:04:09.802Z",
       "players": [
         {
           "id": "liga-argentina.newell-s-old-boys.alan-mereles",
@@ -6989,7 +6989,7 @@
       "teamName": "Central Córdoba",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-05T19:05:45.802Z",
+      "updatedAt": "2026-12-06T19:04:09.802Z",
       "players": [
         {
           "id": "liga-argentina.central-cordoba.alan-aguerre",
@@ -7297,12 +7297,12 @@
           "positionLabel": "Mediocampista",
           "age": null,
           "birthDate": null,
-          "heightCm": null,
+          "heightCm": 182,
           "weightKg": null,
-          "preferredFoot": "R",
+          "preferredFoot": null,
           "nationality": "Argentina",
           "nationalityCode": null,
-          "photoKey": "pl-p:142858",
+          "photoKey": "pl-p:90542",
           "availability": "available",
           "injuryDetail": null,
           "expectedReturn": null,
@@ -7325,8 +7325,8 @@
           "candidatePicks": []
         },
         {
-          "id": "liga-argentina.central-cordoba.federico-rodriguez-41",
-          "slug": "federico-rodriguez-41",
+          "id": "liga-argentina.central-cordoba.federico-rodriguez-74",
+          "slug": "federico-rodriguez-74",
           "name": "Federico Rodriguez",
           "shortName": "F. Rodriguez",
           "jersey": "30",
@@ -7334,12 +7334,12 @@
           "positionLabel": "Mediocampista",
           "age": null,
           "birthDate": null,
-          "heightCm": 182,
+          "heightCm": null,
           "weightKg": null,
-          "preferredFoot": null,
+          "preferredFoot": "R",
           "nationality": "Argentina",
           "nationalityCode": null,
-          "photoKey": "pl-p:90542",
+          "photoKey": "pl-p:142858",
           "availability": "available",
           "injuryDetail": null,
           "expectedReturn": null,
@@ -8183,7 +8183,7 @@
       "teamName": "CA Lanús",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-05T19:05:45.802Z",
+      "updatedAt": "2026-12-06T19:04:09.802Z",
       "players": [
         {
           "id": "liga-argentina.lanus.agustin-cardozo",

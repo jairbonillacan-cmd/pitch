@@ -1,28 +1,10 @@
 {
   "schemaVersion": 1,
   "league": "mls",
-  "observedAt": "2026-12-05T19:05:45.802Z",
+  "observedAt": "2026-12-06T19:04:09.802Z",
   "source": "pitchlab-availability",
   "coverageStatus": "ok",
   "entries": [
-    {
-      "teamId": "mls.cincinnati",
-      "player": "Tah Anunga",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Muscle Injury",
-      "injuryType": "Muscle Injury",
-      "reportedAt": "2026-12-05T19:05:45.802Z"
-    },
-    {
-      "teamId": "mls.cincinnati",
-      "player": "Teenage Hadebe",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "Leg Injury",
-      "injuryType": "Leg Injury",
-      "reportedAt": "2026-12-05T19:05:45.802Z"
-    },
     {
       "teamId": "mls.charlotte",
       "player": "Aron John",
@@ -30,7 +12,7 @@
       "status": "Baja",
       "detail": "Shoulder Injury",
       "injuryType": "Shoulder Injury",
-      "reportedAt": "2026-12-05T19:05:45.802Z"
+      "reportedAt": "2026-12-06T19:04:09.802Z"
     },
     {
       "teamId": "mls.charlotte",
@@ -39,7 +21,7 @@
       "status": "Baja",
       "detail": "Broken Foot",
       "injuryType": "Broken Foot",
-      "reportedAt": "2026-12-05T19:05:45.802Z"
+      "reportedAt": "2026-12-06T19:04:09.802Z"
     },
     {
       "teamId": "mls.los-angeles",
@@ -48,7 +30,7 @@
       "status": "Baja",
       "detail": "Head Injury",
       "injuryType": "Head Injury",
-      "reportedAt": "2026-12-05T19:05:45.802Z"
+      "reportedAt": "2026-12-06T19:04:09.802Z"
     },
     {
       "teamId": "mls.los-angeles",
@@ -57,7 +39,7 @@
       "status": "Baja",
       "detail": "Chest Injury",
       "injuryType": "Chest Injury",
-      "reportedAt": "2026-12-05T19:05:45.802Z"
+      "reportedAt": "2026-12-06T19:04:09.802Z"
     },
     {
       "teamId": "mls.los-angeles",
@@ -66,7 +48,7 @@
       "status": "Baja",
       "detail": "Leg Injury",
       "injuryType": "Leg Injury",
-      "reportedAt": "2026-12-05T19:05:45.802Z"
+      "reportedAt": "2026-12-06T19:04:09.802Z"
     },
     {
       "teamId": "mls.los-angeles",
@@ -75,7 +57,43 @@
       "status": "Baja",
       "detail": "Leg Injury",
       "injuryType": "Leg Injury",
-      "reportedAt": "2026-12-05T19:05:45.802Z"
+      "reportedAt": "2026-12-06T19:04:09.802Z"
+    },
+    {
+      "teamId": "mls.san-jose-earthquakes",
+      "player": "DeJuan Jones",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Achilles Tendon Injury",
+      "injuryType": "Achilles Tendon Injury",
+      "reportedAt": "2026-12-06T19:04:09.802Z"
+    },
+    {
+      "teamId": "mls.san-jose-earthquakes",
+      "player": "Jonathan Gonzalez",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Knock Injury",
+      "injuryType": "Knock Injury",
+      "reportedAt": "2026-12-06T19:04:09.802Z"
+    },
+    {
+      "teamId": "mls.san-jose-earthquakes",
+      "player": "Nonso Adimabua",
+      "position": "Delantero",
+      "status": "Baja",
+      "detail": "Knock Injury",
+      "injuryType": "Knock Injury",
+      "reportedAt": "2026-12-06T19:04:09.802Z"
+    },
+    {
+      "teamId": "mls.houston-dynamo",
+      "player": "Jimmy Maurer",
+      "position": "Portero",
+      "status": "Baja",
+      "detail": "Back Injury",
+      "injuryType": "Back Injury",
+      "reportedAt": "2026-12-06T19:04:09.802Z"
     }
   ]
 }

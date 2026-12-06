@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "bundesliga-2",
   "season": "2026/27",
-  "updatedAt": "2026-12-05T19:05:45.802Z",
+  "updatedAt": "2026-12-06T19:04:09.802Z",
   "matches": [
     {
       "id": "bundesliga-2-2026-08-07-bochum-hertha-bsc-1qv1vj",
@@ -1344,6 +1344,50 @@
       "awayTeam": "bundesliga-2.greuther-furth",
       "homeScore": 3,
       "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "bundesliga-2-2026-12-05-hannover-hertha-bsc-6zfa04",
+      "date": "2026-12-05",
+      "startTime": "2026-12-05T19:30:00.000Z",
+      "round": "Regular season · Matchday 14",
+      "homeTeam": "bundesliga-2.hannover",
+      "awayTeam": "bundesliga-2.hertha-bsc",
+      "homeScore": 3,
+      "awayScore": 3,
+      "neutralSite": false
+    },
+    {
+      "id": "bundesliga-2-2026-12-06-wolfsburg-magdeburg-b5n3ss",
+      "date": "2026-12-06",
+      "startTime": "2026-12-06T12:30:00.000Z",
+      "round": "Regular season · Matchday 14",
+      "homeTeam": "bundesliga-2.wolfsburg",
+      "awayTeam": "bundesliga-2.magdeburg",
+      "homeScore": 0,
+      "awayScore": 3,
+      "neutralSite": false
+    },
+    {
+      "id": "bundesliga-2-2026-12-06-st-pauli-heidenheim-ijnyfd",
+      "date": "2026-12-06",
+      "startTime": "2026-12-06T12:30:00.000Z",
+      "round": "Regular season · Matchday 14",
+      "homeTeam": "bundesliga-2.st-pauli",
+      "awayTeam": "bundesliga-2.heidenheim",
+      "homeScore": 2,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "bundesliga-2-2026-12-06-darmstadt-eintracht-brau-crh0ze",
+      "date": "2026-12-06",
+      "startTime": "2026-12-06T12:30:00.000Z",
+      "round": "Regular season · Matchday 14",
+      "homeTeam": "bundesliga-2.darmstadt",
+      "awayTeam": "bundesliga-2.eintracht-braunschweig",
+      "homeScore": 1,
+      "awayScore": 0,
       "neutralSite": false
     }
   ]

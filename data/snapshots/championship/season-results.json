@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "championship",
   "season": "2026/27",
-  "updatedAt": "2026-12-05T19:05:45.802Z",
+  "updatedAt": "2026-12-06T19:04:09.802Z",
   "matches": [
     {
       "id": "championship-2026-08-14-wolverhampton-blackburn-rove-i5q670",
@@ -2499,6 +2499,17 @@
       "awayTeam": "championship.lincoln-city",
       "homeScore": 3,
       "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "championship-2026-12-06-burnley-preston-north--rfvx42",
+      "date": "2026-12-06",
+      "startTime": "2026-12-06T12:00:00.000Z",
+      "round": "Regular season · Matchday 19",
+      "homeTeam": "championship.burnley",
+      "awayTeam": "championship.preston-north-end",
+      "homeScore": 1,
+      "awayScore": 1,
       "neutralSite": false
     }
   ]

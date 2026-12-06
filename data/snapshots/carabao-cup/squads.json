@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "carabao-cup",
   "seasonLabel": "2026/27",
-  "observedAt": "2026-12-05T19:05:45.802Z",
+  "observedAt": "2026-12-06T19:04:09.802Z",
   "teams": [
     {
       "teamId": "carabao-cup.liverpool",
@@ -10,7 +10,7 @@
       "teamName": "Liverpool FC",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-05T19:05:45.802Z",
+      "updatedAt": "2026-12-06T19:04:09.802Z",
       "players": [
         {
           "id": "carabao-cup.liverpool.alexander-isak",
@@ -139,8 +139,8 @@
           "nationality": "France",
           "nationalityCode": null,
           "photoKey": "pl-p:2261",
-          "availability": "available",
-          "injuryDetail": null,
+          "availability": "suspended",
+          "injuryDetail": "yellow_or_red_card_suspension",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -620,8 +620,8 @@
           "nationality": "Netherlands",
           "nationalityCode": null,
           "photoKey": "pl-p:4429",
-          "availability": "available",
-          "injuryDetail": null,
+          "availability": "injured",
+          "injuryDetail": "Illness",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -1167,7 +1167,7 @@
       "teamName": "Tottenham Hotspur",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-05T19:05:45.802Z",
+      "updatedAt": "2026-12-06T19:04:09.802Z",
       "players": [
         {
           "id": "carabao-cup.tottenham-hotspur.andy-robertson",
@@ -2147,8 +2147,8 @@
           "nationality": "England",
           "nationalityCode": null,
           "photoKey": "pl-p:384",
-          "availability": "doubtful",
-          "injuryDetail": "Knock Injury",
+          "availability": "available",
+          "injuryDetail": null,
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -2250,7 +2250,7 @@
       "teamName": "Reading",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-05T19:05:45.802Z",
+      "updatedAt": "2026-12-06T19:04:09.802Z",
       "players": [
         {
           "id": "carabao-cup.reading.andy-rinomhota",
@@ -3067,43 +3067,6 @@
           "candidatePicks": []
         },
         {
-          "id": "carabao-cup.reading.matt-rowley",
-          "slug": "matt-rowley",
-          "name": "Matt Rowley",
-          "shortName": "M. Rowley",
-          "jersey": "48",
-          "positionGroup": "GK",
-          "positionLabel": "Portero",
-          "age": 22,
-          "birthDate": "2004-07-30",
-          "heightCm": 182,
-          "weightKg": null,
-          "preferredFoot": "R",
-          "nationality": "England",
-          "nationalityCode": null,
-          "photoKey": "pl-p:29025",
-          "availability": "available",
-          "injuryDetail": null,
-          "expectedReturn": null,
-          "stats": {
-            "appearances": 0,
-            "subIns": 0,
-            "goals": 0,
-            "assists": 0,
-            "shots": 0,
-            "shotsOnTarget": 0,
-            "foulsCommitted": 0,
-            "foulsSuffered": 0,
-            "yellowCards": 0,
-            "redCards": 0,
-            "offsides": 0,
-            "saves": 0,
-            "shotsFaced": 0,
-            "goalsConceded": 0
-          },
-          "candidatePicks": []
-        },
-        {
           "id": "carabao-cup.reading.paddy-lane",
           "slug": "paddy-lane",
           "name": "Paddy Lane",
@@ -3259,7 +3222,7 @@
       "teamName": "Brentford",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-05T19:05:45.802Z",
+      "updatedAt": "2026-12-06T19:04:09.802Z",
       "players": [
         {
           "id": "carabao-cup.brentford.aaron-hickey",
@@ -4342,7 +4305,7 @@
       "teamName": "Ipswich Town",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-05T19:05:45.802Z",
+      "updatedAt": "2026-12-06T19:04:09.802Z",
       "players": [
         {
           "id": "carabao-cup.ipswich-town.abdoul-ouattara",
@@ -5388,7 +5351,7 @@
       "teamName": "Arsenal",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-05T19:05:45.802Z",
+      "updatedAt": "2026-12-06T19:04:09.802Z",
       "players": [
         {
           "id": "carabao-cup.arsenal.ben-white",
@@ -6360,7 +6323,7 @@
       "teamName": "Everton",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-05T19:05:45.802Z",
+      "updatedAt": "2026-12-06T19:04:09.802Z",
       "players": [
         {
           "id": "carabao-cup.everton.ainsley-maitland-niles",
@@ -7184,7 +7147,7 @@
       "teamName": "Wolverhampton",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-05T19:05:45.802Z",
+      "updatedAt": "2026-12-06T19:04:09.802Z",
       "players": [
         {
           "id": "carabao-cup.wolverhampton.adam-armstrong",
@@ -7831,8 +7794,8 @@
           "nationality": "Portugal",
           "nationalityCode": null,
           "photoKey": "pl-p:536",
-          "availability": "available",
-          "injuryDetail": null,
+          "availability": "injured",
+          "injuryDetail": "Muscle Injury",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -8090,8 +8053,8 @@
           "nationality": "Zimbabwe",
           "nationalityCode": null,
           "photoKey": "pl-p:541",
-          "availability": "doubtful",
-          "injuryDetail": "Physical Discomfort",
+          "availability": "available",
+          "injuryDetail": null,
           "expectedReturn": null,
           "stats": {
             "appearances": 0,

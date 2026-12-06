@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "copa-do-brasil",
   "seasonLabel": "2026",
-  "observedAt": "2026-12-05T19:05:45.802Z",
+  "observedAt": "2026-12-06T19:04:09.802Z",
   "teams": [
     {
       "teamId": "copa-do-brasil.fluminense",
@@ -10,7 +10,7 @@
       "teamName": "Fluminense",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-05T19:05:45.802Z",
+      "updatedAt": "2026-12-06T19:04:09.802Z",
       "players": [
         {
           "id": "copa-do-brasil.fluminense.agustin-canobbio",
@@ -1204,7 +1204,7 @@
       "teamName": "Vasco da Gama",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-05T19:05:45.802Z",
+      "updatedAt": "2026-12-06T19:04:09.802Z",
       "players": [
         {
           "id": "copa-do-brasil.vasco-gama.adson",
@@ -2398,7 +2398,7 @@
       "teamName": "Fortaleza",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-05T19:05:45.802Z",
+      "updatedAt": "2026-12-06T19:04:09.802Z",
       "players": [
         {
           "id": "copa-do-brasil.fortaleza.bastos",
@@ -3592,7 +3592,7 @@
       "teamName": "Palmeiras",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-05T19:05:45.802Z",
+      "updatedAt": "2026-12-06T19:04:09.802Z",
       "players": [
         {
           "id": "copa-do-brasil.palmeiras.agustin-giay",
@@ -4305,7 +4305,7 @@
           "jersey": "42",
           "positionGroup": "FWD",
           "positionLabel": "Delantero",
-          "age": 25,
+          "age": 26,
           "birthDate": "2000-12-06",
           "heightCm": 188,
           "weightKg": null,
@@ -4786,7 +4786,7 @@
       "teamName": "Vitória",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-05T19:05:45.802Z",
+      "updatedAt": "2026-12-06T19:04:09.802Z",
       "players": [
         {
           "id": "copa-do-brasil.vitoria.alejandro-almaraz",
@@ -4796,14 +4796,14 @@
           "jersey": "46",
           "positionGroup": "MID",
           "positionLabel": "Mediocampista",
-          "age": 20,
-          "birthDate": "2006-12-02",
-          "heightCm": null,
+          "age": null,
+          "birthDate": null,
+          "heightCm": 181,
           "weightKg": null,
-          "preferredFoot": "R",
+          "preferredFoot": null,
           "nationality": "Argentina",
           "nationalityCode": null,
-          "photoKey": "pl-p:238718",
+          "photoKey": "pl-p:231312",
           "availability": "available",
           "injuryDetail": null,
           "expectedReturn": null,
@@ -4826,21 +4826,21 @@
           "candidatePicks": []
         },
         {
-          "id": "copa-do-brasil.vitoria.alejandro-almaraz-64",
-          "slug": "alejandro-almaraz-64",
+          "id": "copa-do-brasil.vitoria.alejandro-almaraz-1",
+          "slug": "alejandro-almaraz-1",
           "name": "Alejandro Almaraz",
           "shortName": "A. Almaraz",
           "jersey": "46",
           "positionGroup": "MID",
           "positionLabel": "Mediocampista",
-          "age": null,
-          "birthDate": null,
-          "heightCm": 181,
+          "age": 20,
+          "birthDate": "2006-12-02",
+          "heightCm": null,
           "weightKg": null,
-          "preferredFoot": null,
+          "preferredFoot": "R",
           "nationality": "Argentina",
           "nationalityCode": null,
-          "photoKey": "pl-p:231312",
+          "photoKey": "pl-p:238718",
           "availability": "available",
           "injuryDetail": null,
           "expectedReturn": null,
@@ -5980,7 +5980,7 @@
       "teamName": "Athletico",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-05T19:05:45.802Z",
+      "updatedAt": "2026-12-06T19:04:09.802Z",
       "players": [
         {
           "id": "copa-do-brasil.athletico.alejandro-garcia",
@@ -7174,7 +7174,7 @@
       "teamName": "Corinthians",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-05T19:05:45.802Z",
+      "updatedAt": "2026-12-06T19:04:09.802Z",
       "players": [
         {
           "id": "copa-do-brasil.corinthians.alex-santana",
@@ -8368,7 +8368,7 @@
       "teamName": "Internacional",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-05T19:05:45.802Z",
+      "updatedAt": "2026-12-06T19:04:09.802Z",
       "players": [
         {
           "id": "copa-do-brasil.internacional.alan-patrick",
@@ -9377,7 +9377,7 @@
           "jersey": "17",
           "positionGroup": "MID",
           "positionLabel": "Mediocampista",
-          "age": 30,
+          "age": 31,
           "birthDate": "1995-12-07",
           "heightCm": 179,
           "weightKg": null,

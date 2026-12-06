@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "league": "copa-do-brasil",
-  "updatedAt": "2026-12-05T19:05:45.802Z",
+  "updatedAt": "2026-12-06T19:04:09.802Z",
   "lines": [
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -11,12 +11,42 @@
       "outcome": "HOME",
       "line": null,
       "book": "1xbet",
-      "decimal": 6.89,
+      "decimal": 6.08,
       "openingDecimal": 6.89,
+      "deltaPct": -11.76,
+      "movement": "shortening",
+      "movementSignal": "STEAM",
+      "capturedAtUtc": "2026-12-06T18:50:37Z"
+    },
+    {
+      "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
+      "homeName": "Grêmio",
+      "awayName": "Palmeiras",
+      "market": "1x2",
+      "outcome": "HOME",
+      "line": null,
+      "book": "pinnacle",
+      "decimal": 7.62,
+      "openingDecimal": 7.62,
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "capturedAtUtc": "2026-12-06T18:50:16Z"
+    },
+    {
+      "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
+      "homeName": "Grêmio",
+      "awayName": "Palmeiras",
+      "market": "1x2",
+      "outcome": "HOME",
+      "line": null,
+      "book": "interwetten",
+      "decimal": 6,
+      "openingDecimal": 6,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-06T18:50:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -26,12 +56,12 @@
       "outcome": "HOME",
       "line": null,
       "book": "unibet",
-      "decimal": 6.25,
+      "decimal": 5.8,
       "openingDecimal": 6.25,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -7.2,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:50:37Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -41,12 +71,12 @@
       "outcome": "HOME",
       "line": null,
       "book": "bwin",
-      "decimal": 5.75,
+      "decimal": 5,
       "openingDecimal": 5.75,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -13.04,
+      "movement": "shortening",
+      "movementSignal": "STEAM",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -56,12 +86,12 @@
       "outcome": "HOME",
       "line": null,
       "book": "betway",
-      "decimal": 7,
+      "decimal": 6,
       "openingDecimal": 7,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -14.29,
+      "movement": "shortening",
+      "movementSignal": "STEAM",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -71,12 +101,12 @@
       "outcome": "HOME",
       "line": null,
       "book": "888sport",
-      "decimal": 6,
+      "decimal": 5.5,
       "openingDecimal": 6,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -8.33,
+      "movement": "shortening",
+      "movementSignal": "STEAM",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -86,12 +116,12 @@
       "outcome": "HOME",
       "line": null,
       "book": "william-hill",
-      "decimal": 6,
+      "decimal": 5.5,
       "openingDecimal": 6,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -8.33,
+      "movement": "shortening",
+      "movementSignal": "STEAM",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -101,12 +131,27 @@
       "outcome": "HOME",
       "line": null,
       "book": "bet365",
-      "decimal": 7,
+      "decimal": 6,
       "openingDecimal": 6.25,
-      "deltaPct": 12,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -4,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
+    },
+    {
+      "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
+      "homeName": "Grêmio",
+      "awayName": "Palmeiras",
+      "market": "1x2",
+      "outcome": "HOME",
+      "line": null,
+      "book": "betsson",
+      "decimal": 5.4,
+      "openingDecimal": 5.4,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-06T18:43:58Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -116,12 +161,12 @@
       "outcome": "HOME",
       "line": null,
       "book": "betfair",
-      "decimal": 7,
-      "openingDecimal": 7,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "decimal": 6.5,
+      "openingDecimal": 6,
+      "deltaPct": 8.33,
+      "movement": "drifting",
+      "movementSignal": "DRIFTING",
+      "capturedAtUtc": "2026-12-06T18:54:57Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -131,12 +176,27 @@
       "outcome": "HOME",
       "line": null,
       "book": "betuk",
-      "decimal": 6,
+      "decimal": 5.75,
       "openingDecimal": 6,
+      "deltaPct": -4.17,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
+    },
+    {
+      "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
+      "homeName": "Grêmio",
+      "awayName": "Palmeiras",
+      "market": "1x2",
+      "outcome": "HOME",
+      "line": null,
+      "book": "ggbet",
+      "decimal": 6.2,
+      "openingDecimal": 6.2,
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "capturedAtUtc": "2026-12-06T18:43:58Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -151,7 +211,22 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "capturedAtUtc": "2026-12-06T18:50:37Z"
+    },
+    {
+      "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
+      "homeName": "Grêmio",
+      "awayName": "Palmeiras",
+      "market": "1x2",
+      "outcome": "HOME",
+      "line": null,
+      "book": "coral",
+      "decimal": 5.75,
+      "openingDecimal": 5.75,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-06T18:50:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -161,12 +236,12 @@
       "outcome": "HOME",
       "line": null,
       "book": "draftkings",
-      "decimal": 6.5,
+      "decimal": 6,
       "openingDecimal": 6.5,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -7.69,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -176,12 +251,27 @@
       "outcome": "HOME",
       "line": null,
       "book": "goldbet",
-      "decimal": 7,
+      "decimal": 6.5,
       "openingDecimal": 7,
+      "deltaPct": -7.14,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
+    },
+    {
+      "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
+      "homeName": "Grêmio",
+      "awayName": "Palmeiras",
+      "market": "1x2",
+      "outcome": "HOME",
+      "line": null,
+      "book": "ladbrokes",
+      "decimal": 5.75,
+      "openingDecimal": 5.75,
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "capturedAtUtc": "2026-12-06T18:50:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -191,12 +281,12 @@
       "outcome": "HOME",
       "line": null,
       "book": "paddypower",
-      "decimal": 6.5,
+      "decimal": 6,
       "openingDecimal": 6.5,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -7.69,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -206,12 +296,12 @@
       "outcome": "HOME",
       "line": null,
       "book": "betfred",
-      "decimal": 5.5,
+      "decimal": 5,
       "openingDecimal": 5.5,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -9.09,
+      "movement": "shortening",
+      "movementSignal": "STEAM",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -221,12 +311,12 @@
       "outcome": "HOME",
       "line": null,
       "book": "betmgm-uk",
-      "decimal": 6,
+      "decimal": 5.75,
       "openingDecimal": 6,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -4.17,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -236,12 +326,12 @@
       "outcome": "HOME",
       "line": null,
       "book": "fanatics",
-      "decimal": 5.75,
+      "decimal": 5.5,
       "openingDecimal": 5.75,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -4.35,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -251,12 +341,12 @@
       "outcome": "HOME",
       "line": null,
       "book": "10bet",
-      "decimal": 7.1,
+      "decimal": 5.8,
       "openingDecimal": 7.1,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -18.31,
+      "movement": "shortening",
+      "movementSignal": "STEAM",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -266,12 +356,12 @@
       "outcome": "HOME",
       "line": null,
       "book": "midnite",
-      "decimal": 6,
+      "decimal": 5.25,
       "openingDecimal": 6,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -12.5,
+      "movement": "shortening",
+      "movementSignal": "STEAM",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -281,12 +371,27 @@
       "outcome": "HOME",
       "line": null,
       "book": "betclic-fr",
-      "decimal": 5.4,
+      "decimal": 5.25,
       "openingDecimal": 5.4,
+      "deltaPct": -2.78,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
+    },
+    {
+      "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
+      "homeName": "Grêmio",
+      "awayName": "Palmeiras",
+      "market": "1x2",
+      "outcome": "HOME",
+      "line": null,
+      "book": "bet-at-home",
+      "decimal": 5.75,
+      "openingDecimal": 5.75,
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "capturedAtUtc": "2026-12-06T18:43:58Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -296,12 +401,27 @@
       "outcome": "HOME",
       "line": null,
       "book": "betvictor",
-      "decimal": 6,
+      "decimal": 5.25,
       "openingDecimal": 6,
+      "deltaPct": -12.5,
+      "movement": "shortening",
+      "movementSignal": "STEAM",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
+    },
+    {
+      "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
+      "homeName": "Grêmio",
+      "awayName": "Palmeiras",
+      "market": "1x2",
+      "outcome": "HOME",
+      "line": null,
+      "book": "melbet",
+      "decimal": 6.08,
+      "openingDecimal": 6.08,
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "capturedAtUtc": "2026-12-06T18:43:58Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -311,12 +431,42 @@
       "outcome": "HOME",
       "line": null,
       "book": "cloudbet",
-      "decimal": 7.25,
+      "decimal": 6.75,
       "openingDecimal": 7.25,
+      "deltaPct": -6.9,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:50:37Z"
+    },
+    {
+      "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
+      "homeName": "Grêmio",
+      "awayName": "Palmeiras",
+      "market": "1x2",
+      "outcome": "HOME",
+      "line": null,
+      "book": "mansionbet",
+      "decimal": 6.3,
+      "openingDecimal": 6.3,
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "capturedAtUtc": "2026-12-06T18:50:16Z"
+    },
+    {
+      "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
+      "homeName": "Grêmio",
+      "awayName": "Palmeiras",
+      "market": "1x2",
+      "outcome": "HOME",
+      "line": null,
+      "book": "sbo",
+      "decimal": 5.42,
+      "openingDecimal": 5.42,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-06T18:50:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -326,12 +476,12 @@
       "outcome": "HOME",
       "line": null,
       "book": "sisal",
-      "decimal": 6.5,
+      "decimal": 6,
       "openingDecimal": 6.5,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -7.69,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -341,12 +491,12 @@
       "outcome": "HOME",
       "line": null,
       "book": "snai",
-      "decimal": 6.5,
+      "decimal": 6,
       "openingDecimal": 6.5,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -7.69,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -356,12 +506,12 @@
       "outcome": "HOME",
       "line": null,
       "book": "pafes",
-      "decimal": 6.25,
+      "decimal": 5.8,
       "openingDecimal": 6.25,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -7.2,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -371,12 +521,12 @@
       "outcome": "HOME",
       "line": null,
       "book": "speedybetes",
-      "decimal": 6.25,
+      "decimal": 5.8,
       "openingDecimal": 6.25,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -7.2,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -386,12 +536,12 @@
       "outcome": "HOME",
       "line": null,
       "book": "unibetfr",
-      "decimal": 5.4,
+      "decimal": 5.2,
       "openingDecimal": 5.4,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -3.7,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -401,12 +551,12 @@
       "outcome": "HOME",
       "line": null,
       "book": "betsio",
-      "decimal": 6.6,
+      "decimal": 6.2,
       "openingDecimal": 6.6,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -6.06,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -416,12 +566,12 @@
       "outcome": "HOME",
       "line": null,
       "book": "bet365it",
-      "decimal": 7,
+      "decimal": 6.25,
       "openingDecimal": 7,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -10.71,
+      "movement": "shortening",
+      "movementSignal": "STEAM",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -431,12 +581,12 @@
       "outcome": "HOME",
       "line": null,
       "book": "versuses",
-      "decimal": 7.6,
+      "decimal": 6.75,
       "openingDecimal": 7.6,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -11.18,
+      "movement": "shortening",
+      "movementSignal": "STEAM",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -446,12 +596,12 @@
       "outcome": "HOME",
       "line": null,
       "book": "1xbetes",
-      "decimal": 6.89,
+      "decimal": 6.08,
       "openingDecimal": 6.89,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -11.76,
+      "movement": "shortening",
+      "movementSignal": "STEAM",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -461,12 +611,12 @@
       "outcome": "HOME",
       "line": null,
       "book": "sportiumes",
-      "decimal": 5.5,
+      "decimal": 5.25,
       "openingDecimal": 5.5,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -4.55,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -476,12 +626,12 @@
       "outcome": "HOME",
       "line": null,
       "book": "retabet",
-      "decimal": 6,
+      "decimal": 5.65,
       "openingDecimal": 6,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -5.83,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -491,12 +641,12 @@
       "outcome": "HOME",
       "line": null,
       "book": "unibetuk",
-      "decimal": 6,
+      "decimal": 5.75,
       "openingDecimal": 6,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -4.17,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -506,12 +656,12 @@
       "outcome": "HOME",
       "line": null,
       "book": "betanocouk",
-      "decimal": 6,
+      "decimal": 5.25,
       "openingDecimal": 6,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -12.5,
+      "movement": "shortening",
+      "movementSignal": "STEAM",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -521,12 +671,12 @@
       "outcome": "HOME",
       "line": null,
       "book": "7betuk",
-      "decimal": 6.5,
+      "decimal": 6,
       "openingDecimal": 6.5,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -7.69,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -536,12 +686,12 @@
       "outcome": "HOME",
       "line": null,
       "book": "allbritishcasino",
-      "decimal": 6.5,
+      "decimal": 6,
       "openingDecimal": 6.5,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -7.69,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -551,12 +701,12 @@
       "outcome": "HOME",
       "line": null,
       "book": "rainbet",
-      "decimal": 7,
+      "decimal": 6.4,
       "openingDecimal": 7,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -8.57,
+      "movement": "shortening",
+      "movementSignal": "STEAM",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -566,12 +716,12 @@
       "outcome": "HOME",
       "line": null,
       "book": "bet105",
-      "decimal": 7.38,
+      "decimal": 6.86,
       "openingDecimal": 7.38,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -7.05,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:50:37Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -581,12 +731,12 @@
       "outcome": "HOME",
       "line": null,
       "book": "luckiaes",
-      "decimal": 6.4,
+      "decimal": 6.5,
       "openingDecimal": 6.4,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": 1.56,
+      "movement": "drifting",
+      "movementSignal": "DRIFTING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -596,12 +746,12 @@
       "outcome": "HOME",
       "line": null,
       "book": "bwines",
-      "decimal": 6,
+      "decimal": 5.25,
       "openingDecimal": 6,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -12.5,
+      "movement": "shortening",
+      "movementSignal": "STEAM",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -611,12 +761,12 @@
       "outcome": "HOME",
       "line": null,
       "book": "betssonit",
-      "decimal": 5.6,
+      "decimal": 5.5,
       "openingDecimal": 5.6,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -1.79,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -626,12 +776,12 @@
       "outcome": "HOME",
       "line": null,
       "book": "williamhillit",
-      "decimal": 6,
+      "decimal": 5.5,
       "openingDecimal": 6,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -8.33,
+      "movement": "shortening",
+      "movementSignal": "STEAM",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -641,12 +791,12 @@
       "outcome": "HOME",
       "line": null,
       "book": "planetwin365",
-      "decimal": 7,
+      "decimal": 6.5,
       "openingDecimal": 7,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -7.14,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -656,12 +806,12 @@
       "outcome": "HOME",
       "line": null,
       "book": "lottomatica",
-      "decimal": 7,
+      "decimal": 6.5,
       "openingDecimal": 7,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -7.14,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -671,12 +821,12 @@
       "outcome": "HOME",
       "line": null,
       "book": "bet365us",
-      "decimal": 7,
+      "decimal": 6.25,
       "openingDecimal": 7,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -10.71,
+      "movement": "shortening",
+      "movementSignal": "STEAM",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -686,12 +836,12 @@
       "outcome": "HOME",
       "line": null,
       "book": "winamaxes",
-      "decimal": 5.4,
+      "decimal": 5.2,
       "openingDecimal": 5.4,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -3.7,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -701,12 +851,12 @@
       "outcome": "HOME",
       "line": null,
       "book": "winamax",
-      "decimal": 5.1,
+      "decimal": 4.9,
       "openingDecimal": 5.1,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -3.92,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -716,12 +866,12 @@
       "outcome": "HOME",
       "line": null,
       "book": "bwinfr",
-      "decimal": 5,
+      "decimal": 4.5,
       "openingDecimal": 5,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -10,
+      "movement": "shortening",
+      "movementSignal": "STEAM",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -731,12 +881,12 @@
       "outcome": "HOME",
       "line": null,
       "book": "spreadex",
-      "decimal": 6.5,
+      "decimal": 6,
       "openingDecimal": 6.5,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -7.69,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -746,12 +896,12 @@
       "outcome": "HOME",
       "line": null,
       "book": "skybet",
-      "decimal": 6,
+      "decimal": 5.75,
       "openingDecimal": 6,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -4.17,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -761,12 +911,12 @@
       "outcome": "HOME",
       "line": null,
       "book": "betfairexchange",
-      "decimal": 7.6,
+      "decimal": 7,
       "openingDecimal": 7.6,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -7.89,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -776,12 +926,12 @@
       "outcome": "HOME",
       "line": null,
       "book": "netwin",
-      "decimal": 5.9,
+      "decimal": 5.6,
       "openingDecimal": 5.9,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -5.08,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -791,12 +941,12 @@
       "outcome": "HOME",
       "line": null,
       "book": "betflagit",
-      "decimal": 7,
+      "decimal": 6.5,
       "openingDecimal": 7,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -7.14,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -806,12 +956,12 @@
       "outcome": "HOME",
       "line": null,
       "book": "bwinit",
-      "decimal": 5.75,
+      "decimal": 5,
       "openingDecimal": 5.75,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -13.04,
+      "movement": "shortening",
+      "movementSignal": "STEAM",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -821,12 +971,12 @@
       "outcome": "HOME",
       "line": null,
       "book": "betmgmus",
-      "decimal": 5.75,
+      "decimal": 5,
       "openingDecimal": 5.75,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -13.04,
+      "movement": "shortening",
+      "movementSignal": "STEAM",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -836,12 +986,12 @@
       "outcome": "HOME",
       "line": null,
       "book": "stakecom",
-      "decimal": 6,
+      "decimal": 5.8,
       "openingDecimal": 6,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -3.33,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -851,12 +1001,12 @@
       "outcome": "HOME",
       "line": null,
       "book": "roobet",
-      "decimal": 7,
+      "decimal": 6.4,
       "openingDecimal": 7,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -8.57,
+      "movement": "shortening",
+      "movementSignal": "STEAM",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -866,12 +1016,12 @@
       "outcome": "HOME",
       "line": null,
       "book": "betfury",
-      "decimal": 7,
+      "decimal": 6.6,
       "openingDecimal": 7,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -5.71,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:50:37Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -881,12 +1031,12 @@
       "outcome": "HOME",
       "line": null,
       "book": "bwinpt",
-      "decimal": 5,
+      "decimal": 4.5,
       "openingDecimal": 5,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -10,
+      "movement": "shortening",
+      "movementSignal": "STEAM",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -896,12 +1046,12 @@
       "outcome": "HOME",
       "line": null,
       "book": "betclicpt",
-      "decimal": 5.9,
+      "decimal": 5.5,
       "openingDecimal": 5.9,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -6.78,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -911,12 +1061,12 @@
       "outcome": "HOME",
       "line": null,
       "book": "betanopt",
-      "decimal": 6.6,
+      "decimal": 5.9,
       "openingDecimal": 6.6,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -10.61,
+      "movement": "shortening",
+      "movementSignal": "STEAM",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -926,12 +1076,57 @@
       "outcome": "HOME",
       "line": null,
       "book": "1xbetbrazil",
-      "decimal": 6.89,
-      "openingDecimal": 6.89,
+      "decimal": 6.08,
+      "openingDecimal": 6.28,
+      "deltaPct": -3.18,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:54:57Z"
+    },
+    {
+      "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
+      "homeName": "Grêmio",
+      "awayName": "Palmeiras",
+      "market": "1x2",
+      "outcome": "HOME",
+      "line": null,
+      "book": "22bet",
+      "decimal": 6.08,
+      "openingDecimal": 6.08,
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "capturedAtUtc": "2026-12-06T18:43:58Z"
+    },
+    {
+      "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
+      "homeName": "Grêmio",
+      "awayName": "Palmeiras",
+      "market": "1x2",
+      "outcome": "HOME",
+      "line": null,
+      "book": "megapari",
+      "decimal": 6.08,
+      "openingDecimal": 6.08,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-06T18:43:58Z"
+    },
+    {
+      "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
+      "homeName": "Grêmio",
+      "awayName": "Palmeiras",
+      "market": "1x2",
+      "outcome": "HOME",
+      "line": null,
+      "book": "betfair-eu",
+      "decimal": 7,
+      "openingDecimal": 7,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-06T18:50:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -941,12 +1136,42 @@
       "outcome": "DRAW",
       "line": null,
       "book": "1xbet",
-      "decimal": 3.47,
+      "decimal": 3.27,
       "openingDecimal": 3.47,
+      "deltaPct": -5.76,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:50:37Z"
+    },
+    {
+      "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
+      "homeName": "Grêmio",
+      "awayName": "Palmeiras",
+      "market": "1x2",
+      "outcome": "DRAW",
+      "line": null,
+      "book": "pinnacle",
+      "decimal": 3.56,
+      "openingDecimal": 3.56,
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "capturedAtUtc": "2026-12-06T18:50:16Z"
+    },
+    {
+      "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
+      "homeName": "Grêmio",
+      "awayName": "Palmeiras",
+      "market": "1x2",
+      "outcome": "DRAW",
+      "line": null,
+      "book": "interwetten",
+      "decimal": 3.5,
+      "openingDecimal": 3.5,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-06T18:50:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -956,12 +1181,12 @@
       "outcome": "DRAW",
       "line": null,
       "book": "unibet",
-      "decimal": 3.7,
+      "decimal": 3.6,
       "openingDecimal": 3.7,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -2.7,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:50:37Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -971,12 +1196,12 @@
       "outcome": "DRAW",
       "line": null,
       "book": "bwin",
-      "decimal": 3.3,
+      "decimal": 3.25,
       "openingDecimal": 3.3,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -1.52,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -986,12 +1211,12 @@
       "outcome": "DRAW",
       "line": null,
       "book": "betway",
-      "decimal": 3.5,
+      "decimal": 3.25,
       "openingDecimal": 3.5,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -7.14,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -1001,12 +1226,12 @@
       "outcome": "DRAW",
       "line": null,
       "book": "888sport",
-      "decimal": 3.5,
+      "decimal": 3.2,
       "openingDecimal": 3.5,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -8.57,
+      "movement": "shortening",
+      "movementSignal": "STEAM",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -1016,12 +1241,12 @@
       "outcome": "DRAW",
       "line": null,
       "book": "william-hill",
-      "decimal": 3.5,
+      "decimal": 3.2,
       "openingDecimal": 3.5,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -8.57,
+      "movement": "shortening",
+      "movementSignal": "STEAM",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -1031,12 +1256,27 @@
       "outcome": "DRAW",
       "line": null,
       "book": "bet365",
-      "decimal": 3.6,
+      "decimal": 3.4,
       "openingDecimal": 3.6,
+      "deltaPct": -5.56,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
+    },
+    {
+      "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
+      "homeName": "Grêmio",
+      "awayName": "Palmeiras",
+      "market": "1x2",
+      "outcome": "DRAW",
+      "line": null,
+      "book": "betsson",
+      "decimal": 3.2,
+      "openingDecimal": 3.2,
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "capturedAtUtc": "2026-12-06T18:43:58Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -1046,12 +1286,12 @@
       "outcome": "DRAW",
       "line": null,
       "book": "betfair",
-      "decimal": 3.5,
-      "openingDecimal": 3.5,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "decimal": 3.2,
+      "openingDecimal": 3.4,
+      "deltaPct": -5.88,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:54:57Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -1061,12 +1301,27 @@
       "outcome": "DRAW",
       "line": null,
       "book": "betuk",
-      "decimal": 3.7,
+      "decimal": 3.55,
       "openingDecimal": 3.7,
+      "deltaPct": -4.05,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
+    },
+    {
+      "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
+      "homeName": "Grêmio",
+      "awayName": "Palmeiras",
+      "market": "1x2",
+      "outcome": "DRAW",
+      "line": null,
+      "book": "ggbet",
+      "decimal": 3.38,
+      "openingDecimal": 3.38,
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "capturedAtUtc": "2026-12-06T18:43:58Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -1081,7 +1336,22 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "capturedAtUtc": "2026-12-06T18:50:37Z"
+    },
+    {
+      "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
+      "homeName": "Grêmio",
+      "awayName": "Palmeiras",
+      "market": "1x2",
+      "outcome": "DRAW",
+      "line": null,
+      "book": "coral",
+      "decimal": 3.4,
+      "openingDecimal": 3.4,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-06T18:50:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -1091,12 +1361,12 @@
       "outcome": "DRAW",
       "line": null,
       "book": "draftkings",
-      "decimal": 3.5,
+      "decimal": 3.4,
       "openingDecimal": 3.5,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -2.86,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -1106,12 +1376,27 @@
       "outcome": "DRAW",
       "line": null,
       "book": "goldbet",
+      "decimal": 3.2,
+      "openingDecimal": 3.4,
+      "deltaPct": -5.88,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
+    },
+    {
+      "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
+      "homeName": "Grêmio",
+      "awayName": "Palmeiras",
+      "market": "1x2",
+      "outcome": "DRAW",
+      "line": null,
+      "book": "ladbrokes",
       "decimal": 3.4,
       "openingDecimal": 3.4,
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "capturedAtUtc": "2026-12-06T18:50:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -1121,12 +1406,12 @@
       "outcome": "DRAW",
       "line": null,
       "book": "paddypower",
-      "decimal": 3.4,
+      "decimal": 3.1,
       "openingDecimal": 3.4,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -8.82,
+      "movement": "shortening",
+      "movementSignal": "STEAM",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -1136,12 +1421,12 @@
       "outcome": "DRAW",
       "line": null,
       "book": "betfred",
-      "decimal": 3.4,
+      "decimal": 3.2,
       "openingDecimal": 3.4,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -5.88,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -1151,12 +1436,12 @@
       "outcome": "DRAW",
       "line": null,
       "book": "betmgm-uk",
-      "decimal": 3.7,
+      "decimal": 3.55,
       "openingDecimal": 3.7,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -4.05,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -1166,12 +1451,12 @@
       "outcome": "DRAW",
       "line": null,
       "book": "fanatics",
-      "decimal": 3.4,
+      "decimal": 3.2,
       "openingDecimal": 3.4,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -5.88,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -1181,12 +1466,12 @@
       "outcome": "DRAW",
       "line": null,
       "book": "10bet",
-      "decimal": 3.55,
+      "decimal": 3.3,
       "openingDecimal": 3.55,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -7.04,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -1196,12 +1481,12 @@
       "outcome": "DRAW",
       "line": null,
       "book": "midnite",
-      "decimal": 3.4,
+      "decimal": 3.25,
       "openingDecimal": 3.4,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -4.41,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -1211,12 +1496,27 @@
       "outcome": "DRAW",
       "line": null,
       "book": "betclic-fr",
-      "decimal": 3.28,
+      "decimal": 3.2,
       "openingDecimal": 3.28,
+      "deltaPct": -2.44,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
+    },
+    {
+      "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
+      "homeName": "Grêmio",
+      "awayName": "Palmeiras",
+      "market": "1x2",
+      "outcome": "DRAW",
+      "line": null,
+      "book": "bet-at-home",
+      "decimal": 3.25,
+      "openingDecimal": 3.25,
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "capturedAtUtc": "2026-12-06T18:43:58Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -1226,12 +1526,27 @@
       "outcome": "DRAW",
       "line": null,
       "book": "betvictor",
-      "decimal": 3.6,
+      "decimal": 3.3,
       "openingDecimal": 3.6,
+      "deltaPct": -8.33,
+      "movement": "shortening",
+      "movementSignal": "STEAM",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
+    },
+    {
+      "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
+      "homeName": "Grêmio",
+      "awayName": "Palmeiras",
+      "market": "1x2",
+      "outcome": "DRAW",
+      "line": null,
+      "book": "melbet",
+      "decimal": 3.27,
+      "openingDecimal": 3.27,
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "capturedAtUtc": "2026-12-06T18:43:58Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -1241,12 +1556,42 @@
       "outcome": "DRAW",
       "line": null,
       "book": "cloudbet",
-      "decimal": 3.4,
+      "decimal": 3.25,
       "openingDecimal": 3.4,
+      "deltaPct": -4.41,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:50:37Z"
+    },
+    {
+      "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
+      "homeName": "Grêmio",
+      "awayName": "Palmeiras",
+      "market": "1x2",
+      "outcome": "DRAW",
+      "line": null,
+      "book": "mansionbet",
+      "decimal": 3.5,
+      "openingDecimal": 3.5,
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "capturedAtUtc": "2026-12-06T18:50:16Z"
+    },
+    {
+      "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
+      "homeName": "Grêmio",
+      "awayName": "Palmeiras",
+      "market": "1x2",
+      "outcome": "DRAW",
+      "line": null,
+      "book": "sbo",
+      "decimal": 3.41,
+      "openingDecimal": 3.41,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-06T18:50:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -1256,12 +1601,12 @@
       "outcome": "DRAW",
       "line": null,
       "book": "sisal",
-      "decimal": 3.5,
+      "decimal": 3.25,
       "openingDecimal": 3.5,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -7.14,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -1271,12 +1616,12 @@
       "outcome": "DRAW",
       "line": null,
       "book": "snai",
-      "decimal": 3.5,
+      "decimal": 3.25,
       "openingDecimal": 3.5,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -7.14,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -1286,12 +1631,12 @@
       "outcome": "DRAW",
       "line": null,
       "book": "pafes",
-      "decimal": 3.7,
+      "decimal": 3.6,
       "openingDecimal": 3.7,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -2.7,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -1301,12 +1646,12 @@
       "outcome": "DRAW",
       "line": null,
       "book": "speedybetes",
-      "decimal": 3.7,
+      "decimal": 3.6,
       "openingDecimal": 3.7,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -2.7,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -1316,12 +1661,12 @@
       "outcome": "DRAW",
       "line": null,
       "book": "unibetfr",
-      "decimal": 3.35,
+      "decimal": 3.2,
       "openingDecimal": 3.35,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -4.48,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -1331,12 +1676,12 @@
       "outcome": "DRAW",
       "line": null,
       "book": "betsio",
-      "decimal": 3.16,
+      "decimal": 2.97,
       "openingDecimal": 3.16,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -6.01,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -1346,12 +1691,12 @@
       "outcome": "DRAW",
       "line": null,
       "book": "bet365it",
-      "decimal": 3.6,
+      "decimal": 3.4,
       "openingDecimal": 3.6,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -5.56,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -1361,12 +1706,12 @@
       "outcome": "DRAW",
       "line": null,
       "book": "versuses",
-      "decimal": 3.7,
+      "decimal": 3.45,
       "openingDecimal": 3.7,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -6.76,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -1376,12 +1721,12 @@
       "outcome": "DRAW",
       "line": null,
       "book": "1xbetes",
-      "decimal": 3.47,
+      "decimal": 3.27,
       "openingDecimal": 3.47,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -5.76,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -1391,12 +1736,12 @@
       "outcome": "DRAW",
       "line": null,
       "book": "sportiumes",
-      "decimal": 3.4,
+      "decimal": 3.2,
       "openingDecimal": 3.4,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -5.88,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -1406,12 +1751,12 @@
       "outcome": "DRAW",
       "line": null,
       "book": "retabet",
-      "decimal": 3.64,
+      "decimal": 3.45,
       "openingDecimal": 3.64,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -5.22,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -1421,12 +1766,12 @@
       "outcome": "DRAW",
       "line": null,
       "book": "unibetuk",
-      "decimal": 3.6,
+      "decimal": 3.4,
       "openingDecimal": 3.6,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -5.56,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -1436,12 +1781,12 @@
       "outcome": "DRAW",
       "line": null,
       "book": "betanocouk",
-      "decimal": 3.6,
+      "decimal": 3.3,
       "openingDecimal": 3.6,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -8.33,
+      "movement": "shortening",
+      "movementSignal": "STEAM",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -1451,12 +1796,12 @@
       "outcome": "DRAW",
       "line": null,
       "book": "7betuk",
-      "decimal": 3.33,
+      "decimal": 3.2,
       "openingDecimal": 3.33,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -3.9,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -1466,12 +1811,12 @@
       "outcome": "DRAW",
       "line": null,
       "book": "allbritishcasino",
-      "decimal": 3.33,
+      "decimal": 3.2,
       "openingDecimal": 3.33,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -3.9,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -1481,12 +1826,12 @@
       "outcome": "DRAW",
       "line": null,
       "book": "rainbet",
-      "decimal": 3.55,
+      "decimal": 3.3,
       "openingDecimal": 3.55,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -7.04,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -1496,12 +1841,12 @@
       "outcome": "DRAW",
       "line": null,
       "book": "bet105",
-      "decimal": 3.47,
+      "decimal": 3.34,
       "openingDecimal": 3.47,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -3.75,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:50:37Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -1511,12 +1856,12 @@
       "outcome": "DRAW",
       "line": null,
       "book": "luckiaes",
-      "decimal": 3.6,
+      "decimal": 3.3,
       "openingDecimal": 3.6,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -8.33,
+      "movement": "shortening",
+      "movementSignal": "STEAM",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -1526,12 +1871,12 @@
       "outcome": "DRAW",
       "line": null,
       "book": "bwines",
-      "decimal": 3.6,
+      "decimal": 3.5,
       "openingDecimal": 3.6,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -2.78,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -1541,12 +1886,12 @@
       "outcome": "DRAW",
       "line": null,
       "book": "betssonit",
-      "decimal": 3.45,
+      "decimal": 3.35,
       "openingDecimal": 3.45,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -2.9,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -1556,12 +1901,12 @@
       "outcome": "DRAW",
       "line": null,
       "book": "williamhillit",
-      "decimal": 3.5,
+      "decimal": 3.2,
       "openingDecimal": 3.5,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -8.57,
+      "movement": "shortening",
+      "movementSignal": "STEAM",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -1571,12 +1916,12 @@
       "outcome": "DRAW",
       "line": null,
       "book": "planetwin365",
-      "decimal": 3.4,
+      "decimal": 3.2,
       "openingDecimal": 3.4,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -5.88,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -1586,12 +1931,12 @@
       "outcome": "DRAW",
       "line": null,
       "book": "lottomatica",
-      "decimal": 3.4,
+      "decimal": 3.2,
       "openingDecimal": 3.4,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -5.88,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -1601,12 +1946,12 @@
       "outcome": "DRAW",
       "line": null,
       "book": "bet365us",
-      "decimal": 3.6,
+      "decimal": 3.4,
       "openingDecimal": 3.6,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -5.56,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -1616,12 +1961,12 @@
       "outcome": "DRAW",
       "line": null,
       "book": "winamaxes",
-      "decimal": 3.6,
+      "decimal": 3.45,
       "openingDecimal": 3.6,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -4.17,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -1631,12 +1976,12 @@
       "outcome": "DRAW",
       "line": null,
       "book": "winamax",
-      "decimal": 3.4,
+      "decimal": 3.25,
       "openingDecimal": 3.4,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -4.41,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -1651,7 +1996,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -1661,12 +2006,12 @@
       "outcome": "DRAW",
       "line": null,
       "book": "spreadex",
-      "decimal": 3.3,
+      "decimal": 3.1,
       "openingDecimal": 3.3,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -6.06,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -1676,12 +2021,12 @@
       "outcome": "DRAW",
       "line": null,
       "book": "skybet",
-      "decimal": 3.25,
+      "decimal": 3,
       "openingDecimal": 3.25,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -7.69,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -1691,12 +2036,12 @@
       "outcome": "DRAW",
       "line": null,
       "book": "betfairexchange",
-      "decimal": 3.8,
+      "decimal": 3.4,
       "openingDecimal": 3.8,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -10.53,
+      "movement": "shortening",
+      "movementSignal": "STEAM",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -1706,12 +2051,12 @@
       "outcome": "DRAW",
       "line": null,
       "book": "netwin",
-      "decimal": 3.6,
+      "decimal": 3.4,
       "openingDecimal": 3.6,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -5.56,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -1721,12 +2066,12 @@
       "outcome": "DRAW",
       "line": null,
       "book": "betflagit",
-      "decimal": 3.4,
+      "decimal": 3.2,
       "openingDecimal": 3.4,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -5.88,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -1736,12 +2081,12 @@
       "outcome": "DRAW",
       "line": null,
       "book": "bwinit",
-      "decimal": 3.3,
+      "decimal": 3.25,
       "openingDecimal": 3.3,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -1.52,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -1751,12 +2096,12 @@
       "outcome": "DRAW",
       "line": null,
       "book": "betmgmus",
-      "decimal": 3.3,
+      "decimal": 3.25,
       "openingDecimal": 3.3,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -1.52,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -1766,12 +2111,12 @@
       "outcome": "DRAW",
       "line": null,
       "book": "stakecom",
-      "decimal": 3.6,
+      "decimal": 3.5,
       "openingDecimal": 3.6,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -2.78,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -1781,12 +2126,12 @@
       "outcome": "DRAW",
       "line": null,
       "book": "roobet",
-      "decimal": 3.55,
+      "decimal": 3.3,
       "openingDecimal": 3.55,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -7.04,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -1796,12 +2141,12 @@
       "outcome": "DRAW",
       "line": null,
       "book": "betfury",
-      "decimal": 3.55,
+      "decimal": 3.35,
       "openingDecimal": 3.55,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -5.63,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:50:37Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -1811,12 +2156,12 @@
       "outcome": "DRAW",
       "line": null,
       "book": "bwinpt",
-      "decimal": 3.2,
+      "decimal": 3.1,
       "openingDecimal": 3.2,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -3.13,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -1826,12 +2171,12 @@
       "outcome": "DRAW",
       "line": null,
       "book": "betclicpt",
-      "decimal": 3.55,
+      "decimal": 3.37,
       "openingDecimal": 3.55,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -5.07,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -1841,12 +2186,12 @@
       "outcome": "DRAW",
       "line": null,
       "book": "betanopt",
-      "decimal": 3.4,
+      "decimal": 3.2,
       "openingDecimal": 3.4,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": -5.88,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -1856,12 +2201,57 @@
       "outcome": "DRAW",
       "line": null,
       "book": "1xbetbrazil",
-      "decimal": 3.47,
-      "openingDecimal": 3.47,
+      "decimal": 3.27,
+      "openingDecimal": 3.37,
+      "deltaPct": -2.97,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-06T18:54:57Z"
+    },
+    {
+      "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
+      "homeName": "Grêmio",
+      "awayName": "Palmeiras",
+      "market": "1x2",
+      "outcome": "DRAW",
+      "line": null,
+      "book": "22bet",
+      "decimal": 3.27,
+      "openingDecimal": 3.27,
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "capturedAtUtc": "2026-12-06T18:43:58Z"
+    },
+    {
+      "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
+      "homeName": "Grêmio",
+      "awayName": "Palmeiras",
+      "market": "1x2",
+      "outcome": "DRAW",
+      "line": null,
+      "book": "megapari",
+      "decimal": 3.27,
+      "openingDecimal": 3.27,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-06T18:43:58Z"
+    },
+    {
+      "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
+      "homeName": "Grêmio",
+      "awayName": "Palmeiras",
+      "market": "1x2",
+      "outcome": "DRAW",
+      "line": null,
+      "book": "betfair-eu",
+      "decimal": 3.5,
+      "openingDecimal": 3.5,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-06T18:50:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -1871,12 +2261,42 @@
       "outcome": "AWAY",
       "line": null,
       "book": "1xbet",
-      "decimal": 1.61,
+      "decimal": 1.72,
       "openingDecimal": 1.61,
+      "deltaPct": 6.83,
+      "movement": "drifting",
+      "movementSignal": "DRIFTING",
+      "capturedAtUtc": "2026-12-06T18:50:37Z"
+    },
+    {
+      "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
+      "homeName": "Grêmio",
+      "awayName": "Palmeiras",
+      "market": "1x2",
+      "outcome": "AWAY",
+      "line": null,
+      "book": "pinnacle",
+      "decimal": 1.57,
+      "openingDecimal": 1.57,
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "capturedAtUtc": "2026-12-06T18:50:16Z"
+    },
+    {
+      "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
+      "homeName": "Grêmio",
+      "awayName": "Palmeiras",
+      "market": "1x2",
+      "outcome": "AWAY",
+      "line": null,
+      "book": "interwetten",
+      "decimal": 1.6,
+      "openingDecimal": 1.6,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-06T18:50:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -1886,12 +2306,12 @@
       "outcome": "AWAY",
       "line": null,
       "book": "unibet",
-      "decimal": 1.54,
+      "decimal": 1.58,
       "openingDecimal": 1.54,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": 2.6,
+      "movement": "drifting",
+      "movementSignal": "DRIFTING",
+      "capturedAtUtc": "2026-12-06T18:50:37Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -1901,12 +2321,12 @@
       "outcome": "AWAY",
       "line": null,
       "book": "bwin",
-      "decimal": 1.58,
+      "decimal": 1.65,
       "openingDecimal": 1.58,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": 4.43,
+      "movement": "drifting",
+      "movementSignal": "DRIFTING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -1916,12 +2336,12 @@
       "outcome": "AWAY",
       "line": null,
       "book": "betway",
-      "decimal": 1.57,
+      "decimal": 1.67,
       "openingDecimal": 1.57,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": 6.37,
+      "movement": "drifting",
+      "movementSignal": "DRIFTING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -1931,12 +2351,12 @@
       "outcome": "AWAY",
       "line": null,
       "book": "888sport",
-      "decimal": 1.57,
+      "decimal": 1.67,
       "openingDecimal": 1.57,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": 6.37,
+      "movement": "drifting",
+      "movementSignal": "DRIFTING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -1946,12 +2366,12 @@
       "outcome": "AWAY",
       "line": null,
       "book": "william-hill",
-      "decimal": 1.57,
+      "decimal": 1.67,
       "openingDecimal": 1.57,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": 6.37,
+      "movement": "drifting",
+      "movementSignal": "DRIFTING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -1961,12 +2381,27 @@
       "outcome": "AWAY",
       "line": null,
       "book": "bet365",
-      "decimal": 1.53,
+      "decimal": 1.66,
       "openingDecimal": 1.575,
-      "deltaPct": -2.86,
-      "movement": "shortening",
-      "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": 5.4,
+      "movement": "drifting",
+      "movementSignal": "DRIFTING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
+    },
+    {
+      "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
+      "homeName": "Grêmio",
+      "awayName": "Palmeiras",
+      "market": "1x2",
+      "outcome": "AWAY",
+      "line": null,
+      "book": "betsson",
+      "decimal": 1.68,
+      "openingDecimal": 1.68,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-06T18:43:58Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -1976,12 +2411,12 @@
       "outcome": "AWAY",
       "line": null,
       "book": "betfair",
-      "decimal": 1.57,
-      "openingDecimal": 1.57,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "decimal": 1.67,
+      "openingDecimal": 1.62,
+      "deltaPct": 3.09,
+      "movement": "drifting",
+      "movementSignal": "DRIFTING",
+      "capturedAtUtc": "2026-12-06T18:54:57Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -1991,12 +2426,27 @@
       "outcome": "AWAY",
       "line": null,
       "book": "betuk",
-      "decimal": 1.62,
+      "decimal": 1.67,
       "openingDecimal": 1.62,
+      "deltaPct": 3.09,
+      "movement": "drifting",
+      "movementSignal": "DRIFTING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
+    },
+    {
+      "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
+      "homeName": "Grêmio",
+      "awayName": "Palmeiras",
+      "market": "1x2",
+      "outcome": "AWAY",
+      "line": null,
+      "book": "ggbet",
+      "decimal": 1.69,
+      "openingDecimal": 1.69,
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "capturedAtUtc": "2026-12-06T18:43:58Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -2011,7 +2461,22 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "capturedAtUtc": "2026-12-06T18:50:37Z"
+    },
+    {
+      "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
+      "homeName": "Grêmio",
+      "awayName": "Palmeiras",
+      "market": "1x2",
+      "outcome": "AWAY",
+      "line": null,
+      "book": "coral",
+      "decimal": 1.55,
+      "openingDecimal": 1.55,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-06T18:50:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -2021,12 +2486,12 @@
       "outcome": "AWAY",
       "line": null,
       "book": "draftkings",
-      "decimal": 1.55,
+      "decimal": 1.66,
       "openingDecimal": 1.55,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": 7.1,
+      "movement": "drifting",
+      "movementSignal": "DRIFTING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -2036,12 +2501,27 @@
       "outcome": "AWAY",
       "line": null,
       "book": "goldbet",
+      "decimal": 1.62,
+      "openingDecimal": 1.55,
+      "deltaPct": 4.52,
+      "movement": "drifting",
+      "movementSignal": "DRIFTING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
+    },
+    {
+      "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
+      "homeName": "Grêmio",
+      "awayName": "Palmeiras",
+      "market": "1x2",
+      "outcome": "AWAY",
+      "line": null,
+      "book": "ladbrokes",
       "decimal": 1.55,
       "openingDecimal": 1.55,
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "capturedAtUtc": "2026-12-06T18:50:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -2051,12 +2531,12 @@
       "outcome": "AWAY",
       "line": null,
       "book": "paddypower",
-      "decimal": 1.53,
+      "decimal": 1.62,
       "openingDecimal": 1.53,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": 5.88,
+      "movement": "drifting",
+      "movementSignal": "DRIFTING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -2066,12 +2546,12 @@
       "outcome": "AWAY",
       "line": null,
       "book": "betfred",
-      "decimal": 1.53,
+      "decimal": 1.67,
       "openingDecimal": 1.53,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": 9.15,
+      "movement": "drifting",
+      "movementSignal": "DRIFTING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -2081,12 +2561,12 @@
       "outcome": "AWAY",
       "line": null,
       "book": "betmgm-uk",
-      "decimal": 1.62,
+      "decimal": 1.67,
       "openingDecimal": 1.62,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": 3.09,
+      "movement": "drifting",
+      "movementSignal": "DRIFTING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -2096,12 +2576,12 @@
       "outcome": "AWAY",
       "line": null,
       "book": "fanatics",
-      "decimal": 1.62,
+      "decimal": 1.68,
       "openingDecimal": 1.62,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": 3.7,
+      "movement": "drifting",
+      "movementSignal": "DRIFTING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -2111,12 +2591,12 @@
       "outcome": "AWAY",
       "line": null,
       "book": "10bet",
-      "decimal": 1.55,
+      "decimal": 1.68,
       "openingDecimal": 1.55,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": 8.39,
+      "movement": "drifting",
+      "movementSignal": "DRIFTING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -2126,12 +2606,12 @@
       "outcome": "AWAY",
       "line": null,
       "book": "midnite",
-      "decimal": 1.57,
+      "decimal": 1.67,
       "openingDecimal": 1.57,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": 6.37,
+      "movement": "drifting",
+      "movementSignal": "DRIFTING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -2141,12 +2621,27 @@
       "outcome": "AWAY",
       "line": null,
       "book": "betclic-fr",
-      "decimal": 1.5,
+      "decimal": 1.57,
       "openingDecimal": 1.5,
+      "deltaPct": 4.67,
+      "movement": "drifting",
+      "movementSignal": "DRIFTING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
+    },
+    {
+      "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
+      "homeName": "Grêmio",
+      "awayName": "Palmeiras",
+      "market": "1x2",
+      "outcome": "AWAY",
+      "line": null,
+      "book": "bet-at-home",
+      "decimal": 1.6,
+      "openingDecimal": 1.6,
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "capturedAtUtc": "2026-12-06T18:43:58Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -2156,12 +2651,27 @@
       "outcome": "AWAY",
       "line": null,
       "book": "betvictor",
-      "decimal": 1.53,
+      "decimal": 1.65,
       "openingDecimal": 1.53,
+      "deltaPct": 7.84,
+      "movement": "drifting",
+      "movementSignal": "DRIFTING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
+    },
+    {
+      "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
+      "homeName": "Grêmio",
+      "awayName": "Palmeiras",
+      "market": "1x2",
+      "outcome": "AWAY",
+      "line": null,
+      "book": "melbet",
+      "decimal": 1.72,
+      "openingDecimal": 1.72,
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "capturedAtUtc": "2026-12-06T18:43:58Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -2171,12 +2681,42 @@
       "outcome": "AWAY",
       "line": null,
       "book": "cloudbet",
+      "decimal": 1.63,
+      "openingDecimal": 1.53,
+      "deltaPct": 6.54,
+      "movement": "drifting",
+      "movementSignal": "DRIFTING",
+      "capturedAtUtc": "2026-12-06T18:50:37Z"
+    },
+    {
+      "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
+      "homeName": "Grêmio",
+      "awayName": "Palmeiras",
+      "market": "1x2",
+      "outcome": "AWAY",
+      "line": null,
+      "book": "mansionbet",
       "decimal": 1.53,
       "openingDecimal": 1.53,
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "capturedAtUtc": "2026-12-06T18:50:16Z"
+    },
+    {
+      "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
+      "homeName": "Grêmio",
+      "awayName": "Palmeiras",
+      "market": "1x2",
+      "outcome": "AWAY",
+      "line": null,
+      "book": "sbo",
+      "decimal": 1.49,
+      "openingDecimal": 1.49,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-06T18:50:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -2186,12 +2726,12 @@
       "outcome": "AWAY",
       "line": null,
       "book": "sisal",
-      "decimal": 1.57,
+      "decimal": 1.67,
       "openingDecimal": 1.57,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": 6.37,
+      "movement": "drifting",
+      "movementSignal": "DRIFTING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -2201,12 +2741,12 @@
       "outcome": "AWAY",
       "line": null,
       "book": "snai",
-      "decimal": 1.57,
+      "decimal": 1.67,
       "openingDecimal": 1.57,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": 6.37,
+      "movement": "drifting",
+      "movementSignal": "DRIFTING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -2216,12 +2756,12 @@
       "outcome": "AWAY",
       "line": null,
       "book": "pafes",
-      "decimal": 1.54,
+      "decimal": 1.58,
       "openingDecimal": 1.54,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": 2.6,
+      "movement": "drifting",
+      "movementSignal": "DRIFTING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -2231,12 +2771,12 @@
       "outcome": "AWAY",
       "line": null,
       "book": "speedybetes",
-      "decimal": 1.54,
+      "decimal": 1.58,
       "openingDecimal": 1.54,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": 2.6,
+      "movement": "drifting",
+      "movementSignal": "DRIFTING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -2246,12 +2786,12 @@
       "outcome": "AWAY",
       "line": null,
       "book": "unibetfr",
-      "decimal": 1.45,
+      "decimal": 1.52,
       "openingDecimal": 1.45,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": 4.83,
+      "movement": "drifting",
+      "movementSignal": "DRIFTING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -2261,12 +2801,12 @@
       "outcome": "AWAY",
       "line": null,
       "book": "betsio",
-      "decimal": 1.49,
+      "decimal": 1.61,
       "openingDecimal": 1.49,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": 8.05,
+      "movement": "drifting",
+      "movementSignal": "DRIFTING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -2276,12 +2816,12 @@
       "outcome": "AWAY",
       "line": null,
       "book": "bet365it",
-      "decimal": 1.57,
+      "decimal": 1.67,
       "openingDecimal": 1.57,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": 6.37,
+      "movement": "drifting",
+      "movementSignal": "DRIFTING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -2291,12 +2831,12 @@
       "outcome": "AWAY",
       "line": null,
       "book": "versuses",
-      "decimal": 1.57,
+      "decimal": 1.66,
       "openingDecimal": 1.57,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": 5.73,
+      "movement": "drifting",
+      "movementSignal": "DRIFTING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -2306,12 +2846,12 @@
       "outcome": "AWAY",
       "line": null,
       "book": "1xbetes",
-      "decimal": 1.61,
+      "decimal": 1.72,
       "openingDecimal": 1.61,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": 6.83,
+      "movement": "drifting",
+      "movementSignal": "DRIFTING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -2321,12 +2861,12 @@
       "outcome": "AWAY",
       "line": null,
       "book": "sportiumes",
-      "decimal": 1.55,
+      "decimal": 1.6,
       "openingDecimal": 1.55,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": 3.23,
+      "movement": "drifting",
+      "movementSignal": "DRIFTING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -2336,12 +2876,12 @@
       "outcome": "AWAY",
       "line": null,
       "book": "retabet",
-      "decimal": 1.61,
+      "decimal": 1.68,
       "openingDecimal": 1.61,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": 4.35,
+      "movement": "drifting",
+      "movementSignal": "DRIFTING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -2351,12 +2891,12 @@
       "outcome": "AWAY",
       "line": null,
       "book": "unibetuk",
-      "decimal": 1.6,
+      "decimal": 1.67,
       "openingDecimal": 1.6,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": 4.37,
+      "movement": "drifting",
+      "movementSignal": "DRIFTING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -2366,12 +2906,12 @@
       "outcome": "AWAY",
       "line": null,
       "book": "betanocouk",
-      "decimal": 1.53,
+      "decimal": 1.65,
       "openingDecimal": 1.53,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": 7.84,
+      "movement": "drifting",
+      "movementSignal": "DRIFTING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -2381,12 +2921,12 @@
       "outcome": "AWAY",
       "line": null,
       "book": "7betuk",
-      "decimal": 1.57,
+      "decimal": 1.67,
       "openingDecimal": 1.57,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": 6.37,
+      "movement": "drifting",
+      "movementSignal": "DRIFTING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -2396,12 +2936,12 @@
       "outcome": "AWAY",
       "line": null,
       "book": "allbritishcasino",
-      "decimal": 1.57,
+      "decimal": 1.66,
       "openingDecimal": 1.57,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": 5.73,
+      "movement": "drifting",
+      "movementSignal": "DRIFTING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -2411,12 +2951,12 @@
       "outcome": "AWAY",
       "line": null,
       "book": "rainbet",
-      "decimal": 1.58,
+      "decimal": 1.68,
       "openingDecimal": 1.58,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": 6.33,
+      "movement": "drifting",
+      "movementSignal": "DRIFTING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -2426,12 +2966,12 @@
       "outcome": "AWAY",
       "line": null,
       "book": "bet105",
-      "decimal": 1.56,
+      "decimal": 1.66,
       "openingDecimal": 1.56,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": 6.41,
+      "movement": "drifting",
+      "movementSignal": "DRIFTING",
+      "capturedAtUtc": "2026-12-06T18:50:37Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -2441,12 +2981,12 @@
       "outcome": "AWAY",
       "line": null,
       "book": "luckiaes",
-      "decimal": 1.55,
+      "decimal": 1.63,
       "openingDecimal": 1.55,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": 5.16,
+      "movement": "drifting",
+      "movementSignal": "DRIFTING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     },
     {
       "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
@@ -2456,552 +2996,12 @@
       "outcome": "AWAY",
       "line": null,
       "book": "bwines",
-      "decimal": 1.62,
+      "decimal": 1.7,
       "openingDecimal": 1.62,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
-    },
-    {
-      "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
-      "homeName": "Grêmio",
-      "awayName": "Palmeiras",
-      "market": "1x2",
-      "outcome": "AWAY",
-      "line": null,
-      "book": "betssonit",
-      "decimal": 1.56,
-      "openingDecimal": 1.56,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
-    },
-    {
-      "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
-      "homeName": "Grêmio",
-      "awayName": "Palmeiras",
-      "market": "1x2",
-      "outcome": "AWAY",
-      "line": null,
-      "book": "williamhillit",
-      "decimal": 1.57,
-      "openingDecimal": 1.57,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
-    },
-    {
-      "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
-      "homeName": "Grêmio",
-      "awayName": "Palmeiras",
-      "market": "1x2",
-      "outcome": "AWAY",
-      "line": null,
-      "book": "planetwin365",
-      "decimal": 1.55,
-      "openingDecimal": 1.55,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
-    },
-    {
-      "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
-      "homeName": "Grêmio",
-      "awayName": "Palmeiras",
-      "market": "1x2",
-      "outcome": "AWAY",
-      "line": null,
-      "book": "lottomatica",
-      "decimal": 1.55,
-      "openingDecimal": 1.55,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
-    },
-    {
-      "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
-      "homeName": "Grêmio",
-      "awayName": "Palmeiras",
-      "market": "1x2",
-      "outcome": "AWAY",
-      "line": null,
-      "book": "bet365us",
-      "decimal": 1.53,
-      "openingDecimal": 1.53,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
-    },
-    {
-      "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
-      "homeName": "Grêmio",
-      "awayName": "Palmeiras",
-      "market": "1x2",
-      "outcome": "AWAY",
-      "line": null,
-      "book": "winamaxes",
-      "decimal": 1.56,
-      "openingDecimal": 1.56,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
-    },
-    {
-      "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
-      "homeName": "Grêmio",
-      "awayName": "Palmeiras",
-      "market": "1x2",
-      "outcome": "AWAY",
-      "line": null,
-      "book": "winamax",
-      "decimal": 1.52,
-      "openingDecimal": 1.52,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
-    },
-    {
-      "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
-      "homeName": "Grêmio",
-      "awayName": "Palmeiras",
-      "market": "1x2",
-      "outcome": "AWAY",
-      "line": null,
-      "book": "bwinfr",
-      "decimal": 1.52,
-      "openingDecimal": 1.52,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
-    },
-    {
-      "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
-      "homeName": "Grêmio",
-      "awayName": "Palmeiras",
-      "market": "1x2",
-      "outcome": "AWAY",
-      "line": null,
-      "book": "spreadex",
-      "decimal": 1.5,
-      "openingDecimal": 1.5,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
-    },
-    {
-      "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
-      "homeName": "Grêmio",
-      "awayName": "Palmeiras",
-      "market": "1x2",
-      "outcome": "AWAY",
-      "line": null,
-      "book": "skybet",
-      "decimal": 1.53,
-      "openingDecimal": 1.53,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
-    },
-    {
-      "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
-      "homeName": "Grêmio",
-      "awayName": "Palmeiras",
-      "market": "1x2",
-      "outcome": "AWAY",
-      "line": null,
-      "book": "betfairexchange",
-      "decimal": 1.59,
-      "openingDecimal": 1.59,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
-    },
-    {
-      "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
-      "homeName": "Grêmio",
-      "awayName": "Palmeiras",
-      "market": "1x2",
-      "outcome": "AWAY",
-      "line": null,
-      "book": "netwin",
-      "decimal": 1.6,
-      "openingDecimal": 1.6,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
-    },
-    {
-      "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
-      "homeName": "Grêmio",
-      "awayName": "Palmeiras",
-      "market": "1x2",
-      "outcome": "AWAY",
-      "line": null,
-      "book": "betflagit",
-      "decimal": 1.55,
-      "openingDecimal": 1.55,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
-    },
-    {
-      "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
-      "homeName": "Grêmio",
-      "awayName": "Palmeiras",
-      "market": "1x2",
-      "outcome": "AWAY",
-      "line": null,
-      "book": "bwinit",
-      "decimal": 1.58,
-      "openingDecimal": 1.58,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
-    },
-    {
-      "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
-      "homeName": "Grêmio",
-      "awayName": "Palmeiras",
-      "market": "1x2",
-      "outcome": "AWAY",
-      "line": null,
-      "book": "betmgmus",
-      "decimal": 1.58,
-      "openingDecimal": 1.58,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
-    },
-    {
-      "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
-      "homeName": "Grêmio",
-      "awayName": "Palmeiras",
-      "market": "1x2",
-      "outcome": "AWAY",
-      "line": null,
-      "book": "stakecom",
-      "decimal": 1.57,
-      "openingDecimal": 1.57,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
-    },
-    {
-      "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
-      "homeName": "Grêmio",
-      "awayName": "Palmeiras",
-      "market": "1x2",
-      "outcome": "AWAY",
-      "line": null,
-      "book": "roobet",
-      "decimal": 1.58,
-      "openingDecimal": 1.58,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
-    },
-    {
-      "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
-      "homeName": "Grêmio",
-      "awayName": "Palmeiras",
-      "market": "1x2",
-      "outcome": "AWAY",
-      "line": null,
-      "book": "betfury",
-      "decimal": 1.58,
-      "openingDecimal": 1.58,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
-    },
-    {
-      "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
-      "homeName": "Grêmio",
-      "awayName": "Palmeiras",
-      "market": "1x2",
-      "outcome": "AWAY",
-      "line": null,
-      "book": "bwinpt",
-      "decimal": 1.53,
-      "openingDecimal": 1.53,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
-    },
-    {
-      "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
-      "homeName": "Grêmio",
-      "awayName": "Palmeiras",
-      "market": "1x2",
-      "outcome": "AWAY",
-      "line": null,
-      "book": "betclicpt",
-      "decimal": 1.54,
-      "openingDecimal": 1.54,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
-    },
-    {
-      "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
-      "homeName": "Grêmio",
-      "awayName": "Palmeiras",
-      "market": "1x2",
-      "outcome": "AWAY",
-      "line": null,
-      "book": "betanopt",
-      "decimal": 1.57,
-      "openingDecimal": 1.57,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
-    },
-    {
-      "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
-      "homeName": "Grêmio",
-      "awayName": "Palmeiras",
-      "market": "1x2",
-      "outcome": "AWAY",
-      "line": null,
-      "book": "1xbetbrazil",
-      "decimal": 1.61,
-      "openingDecimal": 1.61,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
-    },
-    {
-      "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
-      "homeName": "Grêmio",
-      "awayName": "Palmeiras",
-      "market": "over_under_15",
-      "outcome": "over",
-      "line": 1.5,
-      "book": "1xbet",
-      "decimal": 1.37,
-      "openingDecimal": 1.37,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
-    },
-    {
-      "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
-      "homeName": "Grêmio",
-      "awayName": "Palmeiras",
-      "market": "over_under_15",
-      "outcome": "over",
-      "line": 1.5,
-      "book": "unibet",
-      "decimal": 1.35,
-      "openingDecimal": 1.35,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
-    },
-    {
-      "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
-      "homeName": "Grêmio",
-      "awayName": "Palmeiras",
-      "market": "over_under_15",
-      "outcome": "over",
-      "line": 1.5,
-      "book": "bwin",
-      "decimal": 1.38,
-      "openingDecimal": 1.38,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
-    },
-    {
-      "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
-      "homeName": "Grêmio",
-      "awayName": "Palmeiras",
-      "market": "over_under_15",
-      "outcome": "over",
-      "line": 1.5,
-      "book": "betway",
-      "decimal": 1.35,
-      "openingDecimal": 1.35,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
-    },
-    {
-      "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
-      "homeName": "Grêmio",
-      "awayName": "Palmeiras",
-      "market": "over_under_15",
-      "outcome": "over",
-      "line": 1.5,
-      "book": "888sport",
-      "decimal": 1.36,
-      "openingDecimal": 1.36,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
-    },
-    {
-      "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
-      "homeName": "Grêmio",
-      "awayName": "Palmeiras",
-      "market": "over_under_15",
-      "outcome": "over",
-      "line": 1.5,
-      "book": "william-hill",
-      "decimal": 1.36,
-      "openingDecimal": 1.36,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
-    },
-    {
-      "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
-      "homeName": "Grêmio",
-      "awayName": "Palmeiras",
-      "market": "over_under_15",
-      "outcome": "over",
-      "line": 1.5,
-      "book": "bet365",
-      "decimal": 1.36,
-      "openingDecimal": 1.4,
-      "deltaPct": -2.86,
-      "movement": "shortening",
-      "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
-    },
-    {
-      "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
-      "homeName": "Grêmio",
-      "awayName": "Palmeiras",
-      "market": "over_under_15",
-      "outcome": "over",
-      "line": 1.5,
-      "book": "betsson",
-      "decimal": 1.39,
-      "openingDecimal": 1.39,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
-    },
-    {
-      "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
-      "homeName": "Grêmio",
-      "awayName": "Palmeiras",
-      "market": "over_under_15",
-      "outcome": "over",
-      "line": 1.5,
-      "book": "betfair",
-      "decimal": 1.4,
-      "openingDecimal": 1.4,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
-    },
-    {
-      "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
-      "homeName": "Grêmio",
-      "awayName": "Palmeiras",
-      "market": "over_under_15",
-      "outcome": "over",
-      "line": 1.5,
-      "book": "betuk",
-      "decimal": 1.38,
-      "openingDecimal": 1.38,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
-    },
-    {
-      "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
-      "homeName": "Grêmio",
-      "awayName": "Palmeiras",
-      "market": "over_under_15",
-      "outcome": "over",
-      "line": 1.5,
-      "book": "ggbet",
-      "decimal": 1.38,
-      "openingDecimal": 1.38,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
-    },
-    {
-      "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
-      "homeName": "Grêmio",
-      "awayName": "Palmeiras",
-      "market": "over_under_15",
-      "outcome": "over",
-      "line": 1.5,
-      "book": "betinasia",
-      "decimal": 1.39,
-      "openingDecimal": 1.39,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
-    },
-    {
-      "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
-      "homeName": "Grêmio",
-      "awayName": "Palmeiras",
-      "market": "over_under_15",
-      "outcome": "over",
-      "line": 1.5,
-      "book": "draftkings",
-      "decimal": 1.37,
-      "openingDecimal": 1.37,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
-    },
-    {
-      "gameId": "copa-do-brasil-2026-12-06-gremio-palmeiras-5m0p3l",
-      "homeName": "Grêmio",
-      "awayName": "Palmeiras",
-      "market": "over_under_15",
-      "outcome": "over",
-      "line": 1.5,
-      "book": "goldbet",
-      "decimal": 1.35,
-      "openingDecimal": 1.35,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-05T19:02:06Z"
+      "deltaPct": 4.94,
+      "movement": "drifting",
+      "movementSignal": "DRIFTING",
+      "capturedAtUtc": "2026-12-06T18:56:16Z"
     }
   ]
 }
