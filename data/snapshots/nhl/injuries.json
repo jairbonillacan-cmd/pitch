@@ -1,10 +1,20 @@
 {
   "schemaVersion": 1,
   "league": "nhl",
-  "observedAt": "2026-12-06T22:52:46.847Z",
+  "observedAt": "2026-12-07T15:56:25.073Z",
   "source": "espn-public-nhl",
   "coverageStatus": "ok",
   "entries": [
+    {
+      "teamId": "nhl.anaheim-ducks",
+      "player": "Tim Washe",
+      "position": "C",
+      "status": "Duda",
+      "detail": "Leg",
+      "injuryType": "Leg",
+      "returnDate": "2026-12-08",
+      "reportedAt": "2026-12-07T03:56:00.000Z"
+    },
     {
       "teamId": "nhl.boston-bruins",
       "player": "Elias Lindholm",
@@ -14,6 +24,16 @@
       "injuryType": "Wrist",
       "returnDate": "2027-04-01",
       "reportedAt": "2026-12-01T19:48:00.000Z"
+    },
+    {
+      "teamId": "nhl.buffalo-sabres",
+      "player": "Josh Norris",
+      "position": "C",
+      "status": "Duda",
+      "detail": "Enfermedad",
+      "injuryType": "Illness",
+      "returnDate": "2026-12-10",
+      "reportedAt": "2026-12-07T04:06:00.000Z"
     },
     {
       "teamId": "nhl.buffalo-sabres",
@@ -109,11 +129,11 @@
       "teamId": "nhl.chicago-blackhawks",
       "player": "Ryan Greene",
       "position": "C",
-      "status": "Baja",
+      "status": "Duda",
       "detail": "Enfermedad",
       "injuryType": "Illness",
       "returnDate": "2026-12-08",
-      "reportedAt": "2026-12-06T17:02:00.000Z"
+      "reportedAt": "2026-12-07T14:11:00.000Z"
     },
     {
       "teamId": "nhl.chicago-blackhawks",
@@ -397,23 +417,33 @@
     },
     {
       "teamId": "nhl.montreal-canadiens",
+      "player": "Ivan Demidov",
+      "position": "RW",
+      "status": "Duda",
+      "detail": "Parte médico reservado",
+      "injuryType": "Undisclosed",
+      "returnDate": "2026-12-08",
+      "reportedAt": "2026-12-07T14:11:00.000Z"
+    },
+    {
+      "teamId": "nhl.montreal-canadiens",
       "player": "Kaiden Guhle",
       "position": "D",
-      "status": "Baja",
+      "status": "Duda",
       "detail": "Upper Body",
       "injuryType": "Upper Body",
       "returnDate": "2026-12-08",
-      "reportedAt": "2026-12-06T16:21:00.000Z"
+      "reportedAt": "2026-12-07T14:11:00.000Z"
     },
     {
       "teamId": "nhl.montreal-canadiens",
       "player": "Zack Bolduc",
       "position": "RW",
-      "status": "Duda",
+      "status": "Baja",
       "detail": "Parte médico reservado",
       "injuryType": "Undisclosed",
-      "returnDate": "2026-12-06",
-      "reportedAt": "2026-12-06T13:46:00.000Z"
+      "returnDate": "2026-12-14",
+      "reportedAt": "2026-12-06T23:44:00.000Z"
     },
     {
       "teamId": "nhl.montreal-canadiens",
@@ -439,11 +469,11 @@
       "teamId": "nhl.nashville-predators",
       "player": "Nino Niederreiter",
       "position": "RW",
-      "status": "Baja",
+      "status": "Duda",
       "detail": "Not Injury Related",
       "injuryType": "Not Injury Related",
       "returnDate": "2026-12-08",
-      "reportedAt": "2026-12-06T21:18:00.000Z"
+      "reportedAt": "2026-12-07T14:11:00.000Z"
     },
     {
       "teamId": "nhl.new-jersey-devils",
@@ -689,11 +719,11 @@
       "teamId": "nhl.pittsburgh-penguins",
       "player": "Hendrix Lapierre",
       "position": "C",
-      "status": "Baja",
+      "status": "Duda",
       "detail": "Parte médico reservado",
       "injuryType": "Undisclosed",
       "returnDate": "2026-12-08",
-      "reportedAt": "2026-12-06T18:14:00.000Z"
+      "reportedAt": "2026-12-07T14:11:00.000Z"
     },
     {
       "teamId": "nhl.pittsburgh-penguins",
@@ -739,11 +769,11 @@
       "teamId": "nhl.san-jose-sharks",
       "player": "Mason Marchment",
       "position": "LW",
-      "status": "Baja",
+      "status": "Duda",
       "detail": "Lower Body",
       "injuryType": "Lower Body",
       "returnDate": "2026-12-08",
-      "reportedAt": "2026-12-06T20:00:00.000Z"
+      "reportedAt": "2026-12-07T14:11:00.000Z"
     },
     {
       "teamId": "nhl.san-jose-sharks",
@@ -819,11 +849,11 @@
       "teamId": "nhl.st-louis-blues",
       "player": "Pavel Buchnevich",
       "position": "LW",
-      "status": "Baja",
+      "status": "Duda",
       "detail": "Upper Body",
       "injuryType": "Upper Body",
       "returnDate": "2026-12-08",
-      "reportedAt": "2026-12-06T20:56:00.000Z"
+      "reportedAt": "2026-12-07T14:11:00.000Z"
     },
     {
       "teamId": "nhl.st-louis-blues",
@@ -857,6 +887,16 @@
     },
     {
       "teamId": "nhl.tampa-bay-lightning",
+      "player": "Emil Lilleberg",
+      "position": "D",
+      "status": "Baja",
+      "detail": "Lower Body",
+      "injuryType": "Lower Body",
+      "returnDate": "2027-01-26",
+      "reportedAt": "2026-12-07T15:36:00.000Z"
+    },
+    {
+      "teamId": "nhl.tampa-bay-lightning",
       "player": "Nikita Kucherov",
       "position": "RW",
       "status": "Duda",
@@ -887,16 +927,6 @@
     },
     {
       "teamId": "nhl.tampa-bay-lightning",
-      "player": "Emil Lilleberg",
-      "position": "D",
-      "status": "Baja",
-      "detail": "Parte médico reservado",
-      "injuryType": "Undisclosed",
-      "returnDate": "2026-12-12",
-      "reportedAt": "2026-12-06T03:11:00.000Z"
-    },
-    {
-      "teamId": "nhl.tampa-bay-lightning",
       "player": "Victor Hedman",
       "position": "D",
       "status": "Baja",
@@ -912,7 +942,7 @@
       "status": "Baja",
       "detail": "Lower Body",
       "injuryType": "Lower Body",
-      "returnDate": "2026-12-07",
+      "returnDate": "2026-12-10",
       "reportedAt": "2026-12-05T16:12:00.000Z"
     },
     {
@@ -1162,7 +1192,7 @@
       "status": "Baja",
       "detail": "Parte médico reservado",
       "injuryType": "Undisclosed",
-      "returnDate": "2026-12-07",
+      "returnDate": "2026-12-26",
       "reportedAt": "2026-11-13T22:59:00.000Z"
     },
     {

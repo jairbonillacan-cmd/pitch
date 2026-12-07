@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "nfl",
   "season": "nfl-2026",
-  "updatedAt": "2026-12-06T22:53:55.946Z",
+  "updatedAt": "2026-12-07T15:57:35.075Z",
   "matches": [
     {
       "id": "nfl-2026-w1-new-england-patriots-seattle-seahawks",
@@ -2059,6 +2059,61 @@
       "awayTeam": "nfl.washington-commanders",
       "homeScore": 27,
       "awayScore": 20,
+      "neutralSite": false
+    },
+    {
+      "id": "nfl-2026-w13-philadelphia-eagles-arizona-cardinals",
+      "date": "2026-12-06",
+      "startTime": "2026-12-06T21:05:00.000Z",
+      "round": "Semana 13",
+      "homeTeam": "nfl.arizona-cardinals",
+      "awayTeam": "nfl.philadelphia-eagles",
+      "homeScore": 39,
+      "awayScore": 38,
+      "neutralSite": false
+    },
+    {
+      "id": "nfl-2026-w13-miami-dolphins-denver-broncos",
+      "date": "2026-12-06",
+      "startTime": "2026-12-06T21:05:00.000Z",
+      "round": "Semana 13",
+      "homeTeam": "nfl.denver-broncos",
+      "awayTeam": "nfl.miami-dolphins",
+      "homeScore": 41,
+      "awayScore": 10,
+      "neutralSite": false
+    },
+    {
+      "id": "nfl-2026-w13-carolina-panthers-minnesota-vikings",
+      "date": "2026-12-06",
+      "startTime": "2026-12-06T21:25:00.000Z",
+      "round": "Semana 13",
+      "homeTeam": "nfl.minnesota-vikings",
+      "awayTeam": "nfl.carolina-panthers",
+      "homeScore": 30,
+      "awayScore": 17,
+      "neutralSite": false
+    },
+    {
+      "id": "nfl-2026-w13-buffalo-bills-new-england-patriots",
+      "date": "2026-12-06",
+      "startTime": "2026-12-06T21:25:00.000Z",
+      "round": "Semana 13",
+      "homeTeam": "nfl.new-england-patriots",
+      "awayTeam": "nfl.buffalo-bills",
+      "homeScore": 26,
+      "awayScore": 24,
+      "neutralSite": false
+    },
+    {
+      "id": "nfl-2026-w13-houston-texans-pittsburgh-steelers",
+      "date": "2026-12-07",
+      "startTime": "2026-12-07T01:20:00.000Z",
+      "round": "Semana 13",
+      "homeTeam": "nfl.pittsburgh-steelers",
+      "awayTeam": "nfl.houston-texans",
+      "homeScore": 13,
+      "awayScore": 10,
       "neutralSite": false
     }
   ]
