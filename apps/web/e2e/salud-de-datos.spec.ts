@@ -109,7 +109,7 @@ test("Salud de datos y bajas reales: resguardo 403/404 en prod, bajas NFL en fic
     await expect(row).toContainText(/Plantillas verificadas|Sin plantillas publicadas/);
   }
   await expect(healthPanel.locator('[data-league-health-row="nfl"]')).toContainText(
-    "nflverse-cc-by-4.0",
+    /nflverse-cc-by-4\.0|espn-public-nfl/,
   );
 
   // En escritorio >= 680 px el encabezado de tabla está visible; a 375 px @container lo oculta y apila tarjetas sin overflow

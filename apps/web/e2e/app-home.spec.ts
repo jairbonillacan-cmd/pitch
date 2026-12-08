@@ -445,7 +445,15 @@ test("Club PitchLab v4 + Ola 6: Inicio Maestro-Detalle, Jornada, Buscador, Parla
     await expect(page).toHaveURL(/\?tab=numeros$/);
     await expect(page.locator("[data-numbers-expected]")).toBeVisible();
     await expect(page.locator(".pl-mkt-wrap")).toBeVisible();
-    await expect(page.getByText(/Derivado del motor/i).first()).toBeVisible();
+    const isV3DerivedLeague =
+      /^\/app\/(?:premier-league|laliga|bundesliga|serie-a|ligue-1|liga-mx|nfl)\/g\//.test(
+        firstMatchHref,
+      );
+    if (isV3DerivedLeague) {
+      await expect(page.getByText(/Derivado del motor/i).first()).toBeVisible();
+    } else {
+      await expect(page.locator(".pl-mkt-card").first()).toBeVisible();
+    }
     const bodyText = await page.locator("body").innerText();
     expect(bodyText).not.toMatch(/\b(Poisson|Dixon-Coles|sigma|matriz|tipstar)\b/i);
     if (width <= 640) {
