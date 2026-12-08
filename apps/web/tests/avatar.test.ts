@@ -136,6 +136,7 @@ describe("foto de perfil (/api/me/avatar)", () => {
   });
 
   it("DELETE quita la foto en base y limpia el blob anterior", async () => {
+    vi.stubEnv("BLOB_READ_WRITE_TOKEN", "stub-token-solo-prueba");
     mocks.requireMember.mockResolvedValue(fakeMember);
     const removedUrls: string[] = [];
     setAvatarUploaderForTests({

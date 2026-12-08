@@ -6,7 +6,7 @@
 import { readdirSync, readFileSync, existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { LeagueSnapshotSchema } from "@pitchlab/contracts";
+import { LeagueSnapshotSchema, getLeagueCapability } from "@pitchlab/contracts";
 import { PICK_PROFILES, picksCompatible } from "@pitchlab/models";
 
 const SNAPSHOTS = resolve(import.meta.dirname, "..", "..", "..", "data", "snapshots");
@@ -20,7 +20,7 @@ describe("congruencia de los snapshots publicados", () => {
       const snap = LeagueSnapshotSchema.parse(
         JSON.parse(readFileSync(resolve(SNAPSHOTS, league, "latest.json"), "utf8")),
       );
-      const football = league !== "nfl";
+      const football = (getLeagueCapability(league)?.sport ?? "football") === "football";
       for (const analysis of Object.values(snap.analyses)) {
         const picks = analysis.picks ?? [];
         expect(picksCompatible(picks, football ? 10 : 70), `${analysis.game} picks`).toBe(true);

@@ -11,6 +11,8 @@ import React, {
   useState,
 } from "react";
 import {
+  getAvatarPreset,
+  parseAvatarPresetRef,
   canonicalGameHref,
   competitionPrestigeScore,
   isNationalCompetition,
@@ -1190,7 +1192,10 @@ function ClubWorkspaceShellImpl({
   const profileHandle = `@${ownHandle}`;
   const profileAvatarUrl = viewerIdentity?.avatarUrl ?? null;
   const [brokenAvatarUrl, setBrokenAvatarUrl] = useState<string | null>(null);
-  const showProfileAvatarImg = Boolean(profileAvatarUrl && brokenAvatarUrl !== profileAvatarUrl);
+  const profileAvatarPreset = parseAvatarPresetRef(profileAvatarUrl);
+  const showProfileAvatarImg = Boolean(
+    profileAvatarUrl && !profileAvatarPreset && brokenAvatarUrl !== profileAvatarUrl,
+  );
   const roleLabel = viewerRole === "tipster" ? "Tipster verificado" : viewerRole === "admin" ? "Admin" : "Socio";
   const profileSubline = viewerIdentity
     ? `${viewerIdentity.displayName} · ${roleLabel}`
@@ -1198,8 +1203,11 @@ function ClubWorkspaceShellImpl({
       ? "Sofía Méndez · Tipster verificado"
       : roleLabel;
   const profileInitials = viewerIdentity?.initials ?? (viewerRole === "tipster" ? "SM" : "SP");
-  const profileGrad =
-    viewerRole === "tipster" ? "var(--avatar-grad-1)" : "var(--avatar-grad-2)";
+  const profileGrad = profileAvatarPreset
+    ? getAvatarPreset(profileAvatarPreset).background
+    : viewerRole === "tipster"
+      ? "var(--avatar-grad-1)"
+      : "var(--avatar-grad-2)";
 
   const todayGamesByLeague = useMemo(() => {
     const refDay = homeActiveDay || homeToday;

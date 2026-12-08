@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useCallback, useId, useMemo, useRef, useState } from "react";
-import { LEAGUE_CATALOG, type LeagueId } from "@pitchlab/contracts";
+import { getAvatarPreset, LEAGUE_CATALOG, parseAvatarPresetRef, type LeagueId } from "@pitchlab/contracts";
 import { Button, SofascoreCard } from "../../components/ui/primitives";
 import {
   exampleLeaderboardRows,
@@ -236,14 +236,16 @@ export function Avatar({
   className?: string;
 }): React.JSX.Element {
   const [brokenUrl, setBrokenUrl] = useState<string | null>(null);
-  const showImage = Boolean(avatarUrl && brokenUrl !== avatarUrl);
+  const preset = parseAvatarPresetRef(avatarUrl);
+  const showImage = Boolean(avatarUrl && !preset && brokenUrl !== avatarUrl);
   return (
     <span
       className={["pl-avatar", className].filter(Boolean).join(" ")}
+      data-avatar-preset={preset ?? undefined}
       style={{
         width: size,
         height: size,
-        background: gradVar,
+        background: preset ? getAvatarPreset(preset).background : gradVar,
         fontSize: Math.round(size * 0.34),
       }}
       aria-hidden="true"
@@ -1069,10 +1071,12 @@ export interface SocialReportTarget {
 export function SocialReportMenu({
   triggerLabel,
   onReport,
+  onBlock,
   compact = false,
 }: {
   triggerLabel: string;
   onReport: () => void;
+  onBlock?: (() => void) | undefined;
   compact?: boolean;
 }): React.JSX.Element {
   const rawId = useId();
@@ -1167,6 +1171,15 @@ export function SocialReportMenu({
     };
   }, []);
 
+  const closeMenuForDialog = (): void => {
+    openingDialogRef.current = true;
+    if (typeof menuRef.current?.hidePopover === "function" && menuRef.current.matches(":popover-open")) {
+      menuRef.current.hidePopover();
+    } else {
+      setOpen(false);
+    }
+  };
+
   return (
     <span className="pl-com-more-wrap">
       <button
@@ -1196,21 +1209,27 @@ export function SocialReportMenu({
           type="button"
           className="pl-com-menu-item"
           onClick={() => {
-            openingDialogRef.current = true;
-            if (
-              typeof menuRef.current?.hidePopover === "function" &&
-              menuRef.current.matches(":popover-open")
-            ) {
-              menuRef.current.hidePopover();
-            } else {
-              setOpen(false);
-            }
+            closeMenuForDialog();
             onReport();
           }}
         >
           <MaestroIcon name="flag" size={14} />
           <span>Reportar</span>
         </button>
+        {onBlock ? (
+          <button
+            type="button"
+            className="pl-com-menu-item"
+            data-social-block-item=""
+            onClick={() => {
+              closeMenuForDialog();
+              onBlock();
+            }}
+          >
+            <MaestroIcon name="shield" size={14} />
+            <span>Bloquear usuario</span>
+          </button>
+        ) : null}
       </div>
     </span>
   );

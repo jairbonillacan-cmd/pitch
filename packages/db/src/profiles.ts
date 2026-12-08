@@ -89,7 +89,6 @@ export async function disconnectX(db: Db, userId: string): Promise<void> {
   });
 }
 
-/** Actualiza o quita la foto de perfil (`avatar_url`); devuelve la URL anterior para limpiar el blob. */
 export async function setMemberAvatarUrl(
   db: Db,
   userId: string,
@@ -100,7 +99,7 @@ export async function setMemberAvatarUrl(
     if (!prev) return { status: "missing" } as const;
     const [updated] = await tx
       .update(users)
-      .set({ avatarUrl })
+      .set({ avatarUrl, avatarPreset: null })
       .where(eq(users.id, userId))
       .returning({ avatarUrl: users.avatarUrl });
     if (!updated) return { status: "missing" } as const;
@@ -108,6 +107,41 @@ export async function setMemberAvatarUrl(
       status: "saved",
       previousAvatarUrl: prev.avatarUrl,
       avatarUrl: updated.avatarUrl,
+    } as const;
+  });
+}
+
+const AVATAR_PRESET_ID_PATTERN = /^pl-(0[1-9]|1[0-2])$/;
+
+export function isStoredAvatarPresetRef(value: string | null | undefined): boolean {
+  return typeof value === "string" && value.startsWith("preset:") && AVATAR_PRESET_ID_PATTERN.test(value.slice(7));
+}
+
+export async function setMemberAvatarPreset(
+  db: Db,
+  userId: string,
+  presetId: string,
+): Promise<
+  | { status: "saved"; previousAvatarUrl: string | null; avatarUrl: string; avatarPreset: string }
+  | { status: "missing" }
+  | { status: "invalid" }
+> {
+  if (!AVATAR_PRESET_ID_PATTERN.test(presetId)) return { status: "invalid" };
+  const ref = `preset:${presetId}`;
+  return db.transaction(async (tx) => {
+    const [prev] = await tx.select({ avatarUrl: users.avatarUrl }).from(users).where(eq(users.id, userId));
+    if (!prev) return { status: "missing" } as const;
+    const [updated] = await tx
+      .update(users)
+      .set({ avatarUrl: ref, avatarPreset: presetId })
+      .where(eq(users.id, userId))
+      .returning({ avatarUrl: users.avatarUrl });
+    if (!updated) return { status: "missing" } as const;
+    return {
+      status: "saved",
+      previousAvatarUrl: prev.avatarUrl,
+      avatarUrl: ref,
+      avatarPreset: presetId,
     } as const;
   });
 }

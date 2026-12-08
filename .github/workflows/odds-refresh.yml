@@ -147,8 +147,20 @@ jobs:
             git add packages/spacetime/data/live_matchday_v3_snapshot.json data/odds_timeseries data/snapshots data/health
             if ! git diff --staged --quiet; then
               git commit -m "datos(momios): actualizar cuotas verificadas, copas Tier 1, NBA rich y salud"
-              git pull --rebase origin main
-              git push
+              PUSHED="false"
+              for attempt in 1 2 3; do
+                if git pull --rebase origin main && git push; then
+                  PUSHED="true"
+                  break
+                fi
+                git rebase --abort 2>/dev/null || true
+                echo "::warning title=Push concurrente::Intento $attempt de 3 falló; reintentando."
+                sleep $((attempt * 7))
+              done
+              if [ "$PUSHED" != "true" ]; then
+                echo "::error title=Push fallido::No se pudo publicar el corte tras 3 intentos."
+                exit 1
+              fi
             fi
           else
             echo "Sin cambios en cuotas ni alertas nuevas; se omite commit."

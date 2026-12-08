@@ -1,23 +1,23 @@
-/**
- * Parte 4 · Monitor central de «Salud de datos» y alertas deduplicadas por correo (Resend).
- *
- * - Calcula frescura por liga y tipo de dato (`calendario`, `bajas`, `momios`, `alineaciones`)
- *   contra `DATA_FRESHNESS_THRESHOLDS_HOURS`.
- * - Registra el estado de cada workflow (`odds-refresh` y `pre-mvp-snapshot`) y su último error.
- * - Persiste `data/health/data-health.json` (leído por la Consola del fundador) y
- *   `data/health/alerts-state.json` (libro mayor de incidencias abiertas para no repetir el mismo
- *   correo en cada corrida mientras la falla siga activa).
- */
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import {
   AlertLedgerStateSchema,
+  COMPETITION_BY_ID,
   DATA_FRESHNESS_THRESHOLDS_HOURS,
   DataHealthReportSchema,
+  LeagueIdSchema,
+  LINEUP_ENRICHMENT_FRESHNESS_HOURS,
+  TIER1_LEAGUE_IDS,
+  TIER2_LEAGUE_IDS,
   asLeagueId,
+  buildLineupEnrichmentCell,
   computeDataAgeHours,
   evaluateFreshnessStatus,
   formatOddsCaptureEs,
+  getLeagueCapability,
+  readMarketLinesOddsInput,
+  readSquadsObservation,
+  summarizeTier2LeagueHealth,
   type AlertLedgerState,
   type DataHealthCellStatus,
   type DataHealthDataType,
@@ -34,8 +34,6 @@ import {
   type LeagueSnapshot,
 } from "@pitchlab/contracts";
 import { renderEmail, supportEmail, type DataHealthAlertProps } from "@pitchlab/emails";
-import type { CanonicalLeague } from "../mappings.js";
-import { ACTIVE_APP_LEAGUES } from "../odds/cadence-scheduler.js";
 import {
   extractRowMatchMeta,
   loadQuotesLatestLedger,
@@ -62,12 +60,86 @@ const APP_LEAGUE_TO_V3: Readonly<Record<string, string>> = {
   "liga-mx": "liga-mx",
 };
 
+export const HEALTH_MONITOR_DEFAULT_LEAGUES: readonly string[] = Object.freeze([...TIER1_LEAGUE_IDS]);
+
+export function resolveLeagueDisplayLabel(league: string): string {
+  return LEAGUE_DISPLAY_LABELS[league] ?? COMPETITION_BY_ID[league]?.label ?? league;
+}
+
+function readJsonFileOrNull(filePath: string): unknown {
+  if (!existsSync(filePath)) return null;
+  try {
+    return JSON.parse(readFileSync(filePath, "utf8"));
+  } catch (err) {
+    void err;
+    return null;
+  }
+}
+
+function supportsProbableLineups(league: string): boolean {
+  return getLeagueCapability(league)?.sport === "football";
+}
+
+export function buildTier2CalendarioRows(
+  snapshotsRoot: string,
+  nowMs: number,
+): LeagueDataHealthRow[] {
+  const rows: LeagueDataHealthRow[] = [];
+  for (const league of TIER2_LEAGUE_IDS) {
+    const capability = getLeagueCapability(league);
+    if (!capability) continue;
+    const raw = readJsonFileOrNull(resolve(snapshotsRoot, league, "latest.json"));
+    const updatedAt =
+      typeof raw === "object" && raw !== null && "updatedAt" in raw && typeof raw.updatedAt === "string"
+        ? raw.updatedAt
+        : null;
+    const gamesCount =
+      typeof raw === "object" && raw !== null && "games" in raw && Array.isArray(raw.games) ? raw.games.length : 0;
+    const ageHours = computeDataAgeHours(updatedAt, nowMs);
+    const staleHours = Math.max(DATA_FRESHNESS_THRESHOLDS_HOURS.calendario.staleHours, capability.minFreshnessHours);
+    const pendingCell = (dataType: "bajas" | "momios" | "alineaciones"): LeagueDataTypeCell => ({
+      dataType,
+      status: "pending_source",
+      updatedAtUtc: null,
+      ageHours: null,
+      maxHours: null,
+      sourceLabel: "Resumen Tier 2",
+      recordsCount: 0,
+      lastError: null,
+    });
+    rows.push({
+      league: asLeagueId(league),
+      leagueLabel: resolveLeagueDisplayLabel(league),
+      cells: {
+        calendario: {
+          dataType: "calendario",
+          status: evaluateFreshnessStatus({
+            ageHours,
+            warningHours: Math.round(staleHours * 0.75),
+            staleHours,
+          }),
+          updatedAtUtc: updatedAt,
+          ageHours,
+          maxHours: staleHours,
+          sourceLabel: "Snapshot Tier 2",
+          recordsCount: gamesCount,
+          lastError: null,
+        },
+        bajas: pendingCell("bajas"),
+        momios: pendingCell("momios"),
+        alineaciones: pendingCell("alineaciones"),
+      },
+    });
+  }
+  return rows;
+}
+
 export interface RuntimeIncidentInput {
   readonly incidentKey: string;
   readonly kind: DataIncidentKind;
   readonly severity: "warning" | "critical";
   readonly targetLabel: string;
-  readonly league?: CanonicalLeague;
+  readonly league?: string;
   readonly dataType?: DataHealthDataType;
   readonly workflowId?: DataWorkflowId;
   readonly message: string;
@@ -235,10 +307,9 @@ export function createResendAlertSender(
 export interface EvaluateDataHealthOptions {
   readonly rootDir: string;
   readonly nowIso?: string;
-  readonly leagues?: readonly CanonicalLeague[];
+  readonly leagues?: readonly string[];
   readonly workflowUpdate?: WorkflowTelemetryUpdate;
   readonly runtimeIncidents?: readonly RuntimeIncidentInput[];
-  /** Qué prefijos de incidencias transitorias pueden limpiarse en esta corrida si ya no fallaron. */
   readonly clearTransientScopes?: readonly ("odds" | "schedule" | "injuries")[];
   readonly env?: Readonly<Record<string, string | undefined>>;
   readonly sendEmailFn?: SendAlertEmailFn;
@@ -252,18 +323,13 @@ export interface EvaluateDataHealthResult {
   readonly emailSent: boolean;
 }
 
-/**
- * Inspecciona el estado real en disco de las 7 ligas activas, reconcilia incidencias contra el
- * ledger de alertas (`alerts-state.json`) y envía correo por Resend solo cuando aparece una
- * incidencia nueva aún no notificada.
- */
 export async function evaluateAndReportDataHealth(
   options: EvaluateDataHealthOptions,
 ): Promise<EvaluateDataHealthResult> {
   const env = options.env ?? process.env;
   const nowIso = options.nowIso ?? new Date().toISOString();
   const nowMs = parseStrictIsoMs(nowIso, { requireTimezone: true }) ?? Date.now();
-  const leagues = options.leagues ?? ACTIVE_APP_LEAGUES;
+  const leagues = options.leagues ?? HEALTH_MONITOR_DEFAULT_LEAGUES;
 
   const snapshotsRoot = resolve(options.rootDir, "data", "snapshots");
   const quotesLatestPath = resolve(options.rootDir, "data", "odds_timeseries", "quotes_latest.json");
@@ -290,9 +356,8 @@ export async function evaluateAndReportDataHealth(
     }
   }
 
-  // Indexar última cuota por liga (tanto de quotes_latest.json como de outlooks publicados)
   const latestOddsByLeague = new Map<
-    CanonicalLeague,
+    string,
     { capturedAtUtc: string; capturedMs: number; count: number; books: Set<string> }
   >();
 
@@ -318,8 +383,7 @@ export async function evaluateAndReportDataHealth(
 
   for (const outlook of liveSnapshot?.outlooks ?? []) {
     const v3Lg = String(outlook.league ?? "").toLowerCase();
-    const appLg = (Object.entries(APP_LEAGUE_TO_V3).find(([, v]) => v === v3Lg)?.[0] ??
-      null) as CanonicalLeague | null;
+    const appLg = Object.entries(APP_LEAGUE_TO_V3).find(([, v]) => v === v3Lg)?.[0] ?? null;
     if (!appLg) continue;
     for (const mkt of outlook.markets) {
       if (!mkt.market) continue;
@@ -347,7 +411,6 @@ export async function evaluateAndReportDataHealth(
       (env.BETFAIR_APP_KEY?.trim() && env.BETFAIR_SESSION_TOKEN?.trim()),
   );
 
-  // Mapa de errores transitorios reportados en esta corrida
   const runtimeIncidents = options.runtimeIncidents ?? [];
   const runtimeByCell = new Map<string, RuntimeIncidentInput>();
   for (const inc of runtimeIncidents) {
@@ -356,7 +419,6 @@ export async function evaluateAndReportDataHealth(
     }
   }
 
-  // Conservar incidencias transitorias previas de ámbitos que NO corrieron en esta ejecución
   const clearedScopes = new Set(options.clearTransientScopes ?? []);
   const candidateIncidents = new Map<string, RuntimeIncidentInput>();
 
@@ -383,7 +445,7 @@ export async function evaluateAndReportDataHealth(
       kind: prevInc.kind,
       severity: prevInc.severity,
       targetLabel: prevInc.targetLabel,
-      league: prevInc.league as CanonicalLeague | undefined,
+      league: prevInc.league,
       dataType: prevInc.dataType,
       workflowId: prevInc.workflowId,
       message: prevInc.message,
@@ -411,9 +473,10 @@ export async function evaluateAndReportDataHealth(
   const leagueRows: LeagueDataHealthRow[] = [];
 
   for (const league of leagues) {
-    const leagueLabel = LEAGUE_DISPLAY_LABELS[league] ?? league;
+    const parsedLeagueId = LeagueIdSchema.safeParse(league);
+    if (!parsedLeagueId.success) continue;
+    const leagueLabel = resolveLeagueDisplayLabel(league);
 
-    // 1. Calendario y resultados
     const latestPath = resolve(snapshotsRoot, league, "latest.json");
     let snap: LeagueSnapshot | null = null;
     if (existsSync(latestPath)) {
@@ -484,7 +547,7 @@ export async function evaluateAndReportDataHealth(
       lastError: calErrorInfo,
     };
 
-    // 2. Bajas y lesiones
+    const isLegacyOddsLeague = Object.prototype.hasOwnProperty.call(APP_LEAGUE_TO_V3, league);
     const injuriesPath = resolve(snapshotsRoot, league, "injuries.json");
     let injuriesFile: LeagueInjuriesFile | null = null;
     if (existsSync(injuriesPath)) {
@@ -502,10 +565,15 @@ export async function evaluateAndReportDataHealth(
     const injUpdated = injuriesFile?.observedAt ?? null;
     const injAge = computeDataAgeHours(injUpdated, nowMs);
     const injMaxHours = DATA_FRESHNESS_THRESHOLDS_HOURS.bajas.staleHours;
+    const noPublicInjuriesFeed = injuriesFile?.coverageStatus === "no_public_feed";
+    const missingNonLegacyInjuries = !injuriesFile && !isLegacyOddsLeague;
     const injStatus = evaluateFreshnessStatus({
       ageHours: injAge,
       warningHours: DATA_FRESHNESS_THRESHOLDS_HOURS.bajas.warningHours,
       staleHours: injMaxHours,
+      pendingSource:
+        missingNonLegacyInjuries ||
+        (noPublicInjuriesFeed && injAge !== null && injAge <= injMaxHours),
       hasError: Boolean(injRuntimeErr),
     });
 
@@ -531,14 +599,16 @@ export async function evaluateAndReportDataHealth(
       updatedAtUtc: injUpdated,
       ageHours: injAge,
       maxHours: injMaxHours,
-      sourceLabel: injuriesFile?.source ?? "pendiente",
+      sourceLabel: injuriesFile?.source ?? (missingNonLegacyInjuries ? "solo snapshot (latest.json)" : "pendiente"),
       recordsCount: injuriesFile?.entries.length ?? 0,
       note:
         injuriesFile?.coverageStatus === "no_public_feed"
           ? "Sin bajas públicas reportadas"
           : injuriesFile
             ? `${injuriesFile.entries.length} jugadores reportados`
-            : "Sin corte registrado",
+            : missingNonLegacyInjuries
+              ? "Liga cubierta por snapshot (latest.json); sin pipeline separado de bajas todavía."
+              : "Sin corte registrado",
       lastError: injRuntimeErr
         ? {
             message: injRuntimeErr.message,
@@ -549,15 +619,28 @@ export async function evaluateAndReportDataHealth(
         : null,
     };
 
-    // 3. Momios
-    const leagueOdds = latestOddsByLeague.get(league) ?? null;
+    const marketLines = readMarketLinesOddsInput(
+      readJsonFileOrNull(resolve(snapshotsRoot, league, "market-lines.json")),
+    );
+    const marketLinesMs = marketLines ? parseStrictIsoMs(marketLines.updatedAtUtc, { requireTimezone: true }) : null;
+    const ledgerOdds = latestOddsByLeague.get(league) ?? null;
+    const leagueOdds =
+      marketLines && marketLines.updatedAtUtc && marketLinesMs !== null && (!ledgerOdds || marketLinesMs > ledgerOdds.capturedMs)
+        ? {
+            capturedAtUtc: marketLines.updatedAtUtc,
+            capturedMs: marketLinesMs,
+            count: marketLines.linesCount,
+            books: new Set<string>(["Bzzoiro multi-casa"]),
+          }
+        : ledgerOdds;
     const oddsRuntimeErr =
       runtimeByCell.get(`${league}::momios`) ??
       ([...candidateIncidents.values()].find(
         (i) => i.league === league && i.dataType === "momios",
       ) ?? null);
-    const fallbackOddsUpdated =
-      liveSnapshot?.outlooks_meta?.generated_at_utc ?? liveSnapshot?.generated_at ?? null;
+    const fallbackOddsUpdated = isLegacyOddsLeague
+      ? (liveSnapshot?.outlooks_meta?.generated_at_utc ?? liveSnapshot?.generated_at ?? null)
+      : null;
     const oddsUpdated = leagueOdds?.capturedAtUtc ?? fallbackOddsUpdated;
     const oddsAge = computeDataAgeHours(oddsUpdated, nowMs);
     const oddsMaxHours = DATA_FRESHNESS_THRESHOLDS_HOURS.momios.staleHours;
@@ -573,6 +656,8 @@ export async function evaluateAndReportDataHealth(
         warningHours: DATA_FRESHNESS_THRESHOLDS_HOURS.momios.warningHours,
         staleHours: oddsMaxHours,
       });
+    } else if (!isLegacyOddsLeague) {
+      oddsStatus = "pending_source";
     } else if (!hasOddsApiCredentials && oddsAge !== null && oddsAge <= oddsMaxHours) {
       oddsStatus = "pending_source";
     } else if (upcomingInLeague === 0 && oddsAge !== null && oddsAge <= oddsMaxHours) {
@@ -616,9 +701,11 @@ export async function evaluateAndReportDataHealth(
       note:
         leagueOdds !== null
           ? `${leagueOdds.count} cuotas vigentes (< 72 h)`
-          : hasOddsApiCredentials
-            ? "Sin cuotas en ventana actual"
-            : "Configura BZZOIRO_API_KEY, THE_ODDS_API_KEY o BETFAIR_*",
+          : !isLegacyOddsLeague
+            ? "Sin archivo de momios publicado para esta liga"
+            : hasOddsApiCredentials
+              ? "Sin cuotas en ventana actual"
+              : "Configura BZZOIRO_API_KEY, THE_ODDS_API_KEY o BETFAIR_*",
       lastError: oddsRuntimeErr
         ? {
             message: oddsRuntimeErr.message,
@@ -628,21 +715,16 @@ export async function evaluateAndReportDataHealth(
         : null,
     };
 
-    // 4. Alineaciones confirmadas (preparadas pero APAGADAS)
-    const alineacionesCell: LeagueDataTypeCell = {
-      dataType: "alineaciones",
-      status: "disabled",
-      updatedAtUtc: null,
-      ageHours: null,
-      maxHours: DATA_FRESHNESS_THRESHOLDS_HOURS.alineaciones.staleHours,
-      sourceLabel: "Apagado (sin fuente verificada)",
-      recordsCount: 0,
-      note: "Ranura preparada · apagada hasta verificar fuente oficial",
-      lastError: null,
-    };
+    const squads = readSquadsObservation(readJsonFileOrNull(resolve(snapshotsRoot, league, "squads.json")));
+    const alineacionesCell = buildLineupEnrichmentCell({
+      observedAtUtc: squads.observedAtUtc,
+      teamsCount: squads.teamsCount,
+      supportsLineups: supportsProbableLineups(league),
+      nowMs,
+    });
 
     leagueRows.push({
-      league: asLeagueId(league),
+      league: parsedLeagueId.data,
       leagueLabel,
       cells: {
         calendario: calendarioCell,
@@ -653,18 +735,18 @@ export async function evaluateAndReportDataHealth(
     });
   }
 
-  // Reconciliar ledger de incidencias abiertas (deduplicación estricta)
   const nextOpenIncidents: Record<string, DataHealthIncident> = {};
   const toNotifyIncidents: DataHealthIncident[] = [];
 
   for (const [key, cand] of candidateIncidents.entries()) {
     const existing = prevLedger.openIncidents[key];
+    const parsedIncidentLeague = cand.league ? LeagueIdSchema.safeParse(cand.league) : null;
     const incident: DataHealthIncident = {
       incidentKey: key,
       kind: cand.kind,
       severity: cand.severity,
       targetLabel: cand.targetLabel,
-      ...(cand.league ? { league: asLeagueId(cand.league) } : {}),
+      ...(parsedIncidentLeague?.success ? { league: parsedIncidentLeague.data } : {}),
       ...(cand.dataType ? { dataType: cand.dataType } : {}),
       ...(cand.workflowId ? { workflowId: cand.workflowId } : {}),
       message: cand.message,
@@ -679,7 +761,6 @@ export async function evaluateAndReportDataHealth(
     }
   }
 
-  // Enviar correo al fundador por Resend únicamente si hay incidencias nuevas sin notificar
   const adminRecipients = parseAdminRecipientEmails(env.PITCHLAB_ADMIN_EMAILS);
   const fromAddress = env.EMAIL_FROM?.trim() || "PitchLab <avisos@pitchlab.app>";
   let emailSent = false;
@@ -742,7 +823,6 @@ export async function evaluateAndReportDataHealth(
     }
   }
 
-  // Construir estado de los dos workflows
   const prevWfMap = new Map(
     (prevReport?.workflows ?? []).map((wf) => [wf.workflowId, wf]),
   );
@@ -769,7 +849,6 @@ export async function evaluateAndReportDataHealth(
       };
     }
 
-    // Si no hubo update explícito en esta corrida, inferir estado inicial cuando nunca ha corrido
     if (base.lastRunAtUtc === null) {
       if (workflowId === "odds-refresh") {
         const refTs =
@@ -831,11 +910,12 @@ export async function evaluateAndReportDataHealth(
       bajas: DATA_FRESHNESS_THRESHOLDS_HOURS.bajas.staleHours,
       momios: DATA_FRESHNESS_THRESHOLDS_HOURS.momios.staleHours,
       momiosHardExpire: DATA_FRESHNESS_THRESHOLDS_HOURS.momios.appHardExpireHours,
-      alineaciones: DATA_FRESHNESS_THRESHOLDS_HOURS.alineaciones.staleHours,
+      alineaciones: LINEUP_ENRICHMENT_FRESHNESS_HOURS.staleHours,
     },
     workflows,
     leagues: leagueRows,
     activeIncidents,
+    tier2Summary: summarizeTier2LeagueHealth(buildTier2CalendarioRows(snapshotsRoot, nowMs)),
   };
 
   const ledger: AlertLedgerState = {

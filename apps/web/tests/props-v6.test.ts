@@ -1268,6 +1268,15 @@ describe("Spacetime v6.0 Props Engine · Lossless US normalization, Hard Block, 
       catalog: null,
       homeSquad: aliasedHomeSquad,
       awaySquad: aliasedAwaySquad,
+      leagueInjuries: [
+        {
+          teamId: asTeamId("nba.golden-state-warriors"),
+          player: "Stephen Curry",
+          status: "Baja",
+          detail: "Tobillo",
+          reportedAt: "2026-11-22T18:00:00Z",
+        },
+      ],
       sanitizePhotoKey: (raw) => raw ?? null,
     });
     expect(aliasedPicks.some((p) => p.playerName === "Jayson Tatum")).toBe(false);

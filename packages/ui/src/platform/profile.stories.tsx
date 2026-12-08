@@ -1,6 +1,6 @@
 import React from "react";
 import type { Meta } from "@storybook/react-vite";
-import type { PublicMemberProfile } from "@pitchlab/contracts";
+import { avatarPresetRef, type PublicMemberProfile } from "@pitchlab/contracts";
 import { badgeFactsFromEntries, computeBadges, publicBadges } from "./badges";
 import { AnalystProfileClubView } from "./club/AnalystProfileClubView";
 import { EditProfileDialog } from "./club/EditProfileDialog";
@@ -74,12 +74,14 @@ const member: PublicMemberProfile = {
 
 const dataset = buildPlatformDataset([]);
 
-function EditorStory({ linked, withAvatar = false }: { linked: boolean; withAvatar?: boolean }) {
+const PRESET_AVATAR_URL = avatarPresetRef("pl-03");
+
+function EditorStory({ linked, withAvatar = false, withPreset = false }: { linked: boolean; withAvatar?: boolean; withPreset?: boolean }) {
   return (
     <EditProfileDialog
       profile={{
         ...member,
-        avatarUrl: withAvatar ? SAMPLE_AVATAR_URI : null,
+        avatarUrl: withAvatar ? SAMPLE_AVATAR_URI : withPreset ? PRESET_AVATAR_URL : null,
         xUsername: linked ? member.xUsername : null,
       }}
       avatarEnabled={withAvatar}
@@ -91,13 +93,13 @@ function EditorStory({ linked, withAvatar = false }: { linked: boolean; withAvat
   );
 }
 
-function PublicProfileStory({ withAvatar = false }: { withAvatar?: boolean }) {
+function PublicProfileStory({ withAvatar = false, withPreset = false }: { withAvatar?: boolean; withPreset?: boolean }) {
   return (
     <PlatformProvider dataset={dataset} initialRole="member">
       <div style={{ padding: 20, background: "var(--pl-stage-bg)", minHeight: "100vh" }}>
         <AnalystProfileClubView
           handle={member.handle}
-          memberProfile={{ ...member, avatarUrl: withAvatar ? SAMPLE_AVATAR_URI : null }}
+          memberProfile={{ ...member, avatarUrl: withAvatar ? SAMPLE_AVATAR_URI : withPreset ? PRESET_AVATAR_URL : null }}
           avatarEnabled={withAvatar}
           publicRecord={{
             hidden: false,
@@ -140,3 +142,7 @@ export const PerfilPublicoConFotoOscuro = { globals: { theme: "dark" }, render: 
 export const PerfilPublicoConFotoClaro = { globals: { theme: "light" }, render: () => <PublicProfileStory withAvatar /> };
 export const PerfilTipsterConReciboOscuro = { globals: { theme: "dark" }, render: () => <TipsterExampleStory /> };
 export const PerfilTipsterConReciboClaro = { globals: { theme: "light" }, render: () => <TipsterExampleStory /> };
+export const EditarPerfilAvatarEditorialOscuro = { globals: { theme: "dark" }, render: () => <EditorStory linked={false} withPreset /> };
+export const EditarPerfilAvatarEditorialClaro = { globals: { theme: "light" }, render: () => <EditorStory linked={false} withPreset /> };
+export const PerfilPublicoAvatarEditorialOscuro = { globals: { theme: "dark" }, render: () => <PublicProfileStory withPreset /> };
+export const PerfilPublicoAvatarEditorialClaro = { globals: { theme: "light" }, render: () => <PublicProfileStory withPreset /> };

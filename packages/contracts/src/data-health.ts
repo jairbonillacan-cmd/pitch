@@ -120,6 +120,18 @@ export const DataHealthIncidentSchema = z.object({
 });
 export type DataHealthIncident = z.infer<typeof DataHealthIncidentSchema>;
 
+export const LINEUP_ENRICHMENT_FRESHNESS_HOURS = {
+  warningHours: 168,
+  staleHours: 504,
+} as const;
+
+export const DataHealthTier2SummarySchema = z.object({
+  totalLeagues: z.number().int().nonnegative(),
+  healthyLeagues: z.number().int().nonnegative(),
+  hiddenLeagues: z.array(LeagueIdSchema).max(64),
+});
+export type DataHealthTier2Summary = z.infer<typeof DataHealthTier2SummarySchema>;
+
 export const DataHealthReportSchema = z.object({
   schemaVersion: z.literal(1),
   generatedAtUtc: z.string().min(10),
@@ -130,11 +142,12 @@ export const DataHealthReportSchema = z.object({
     bajas: z.number().positive(),
     momios: z.number().positive(),
     momiosHardExpire: z.number().positive(),
-    alineaciones: z.null(),
+    alineaciones: z.number().positive().nullable(),
   }),
   workflows: z.array(DataHealthWorkflowStatusSchema),
   leagues: z.array(LeagueDataHealthRowSchema),
   activeIncidents: z.array(DataHealthIncidentSchema),
+  tier2Summary: DataHealthTier2SummarySchema.optional(),
 });
 export type DataHealthReport = z.infer<typeof DataHealthReportSchema>;
 
@@ -173,6 +186,78 @@ export function evaluateFreshnessStatus(params: {
     return "warning";
   }
   return "ok";
+}
+
+export interface LineupEnrichmentCellInput {
+  readonly observedAtUtc: string | null;
+  readonly teamsCount: number;
+  readonly supportsLineups: boolean;
+  readonly nowMs: number;
+}
+
+export function buildLineupEnrichmentCell(input: LineupEnrichmentCellInput): LeagueDataTypeCell {
+  if (!input.supportsLineups) {
+    return {
+      dataType: "alineaciones",
+      status: "disabled",
+      updatedAtUtc: null,
+      ageHours: null,
+      maxHours: null,
+      sourceLabel: "No aplica",
+      recordsCount: 0,
+      note: "XI probable disponible solo en fútbol",
+      lastError: null,
+    };
+  }
+  if (input.observedAtUtc === null || input.teamsCount <= 0) {
+    return {
+      dataType: "alineaciones",
+      status: "pending_source",
+      updatedAtUtc: null,
+      ageHours: null,
+      maxHours: LINEUP_ENRICHMENT_FRESHNESS_HOURS.staleHours,
+      sourceLabel: "Sin plantillas publicadas",
+      recordsCount: 0,
+      note: "XI probable pendiente de primera hidratación de plantillas",
+      lastError: null,
+    };
+  }
+  const ageHours = computeDataAgeHours(input.observedAtUtc, input.nowMs);
+  return {
+    dataType: "alineaciones",
+    status: evaluateFreshnessStatus({
+      ageHours,
+      warningHours: LINEUP_ENRICHMENT_FRESHNESS_HOURS.warningHours,
+      staleHours: LINEUP_ENRICHMENT_FRESHNESS_HOURS.staleHours,
+    }),
+    updatedAtUtc: input.observedAtUtc,
+    ageHours,
+    maxHours: LINEUP_ENRICHMENT_FRESHNESS_HOURS.staleHours,
+    sourceLabel: "Plantillas verificadas",
+    recordsCount: input.teamsCount,
+    note: `XI probable desde ${input.teamsCount} plantillas`,
+    lastError: null,
+  };
+}
+
+export interface MarketLinesOddsInput {
+  readonly updatedAtUtc: string | null;
+  readonly linesCount: number;
+}
+
+export function readMarketLinesOddsInput(raw: unknown): MarketLinesOddsInput | null {
+  if (typeof raw !== "object" || raw === null) return null;
+  const updatedAt = "updatedAt" in raw && typeof raw.updatedAt === "string" ? raw.updatedAt : null;
+  const lines = "lines" in raw && Array.isArray(raw.lines) ? raw.lines.length : 0;
+  if (updatedAt === null || lines === 0) return null;
+  return { updatedAtUtc: updatedAt, linesCount: lines };
+}
+
+export function readSquadsObservation(raw: unknown): { readonly observedAtUtc: string | null; readonly teamsCount: number } {
+  if (typeof raw !== "object" || raw === null) return { observedAtUtc: null, teamsCount: 0 };
+  const observedAt = "observedAt" in raw && typeof raw.observedAt === "string" ? raw.observedAt : null;
+  const teams = "teams" in raw && Array.isArray(raw.teams) ? raw.teams.length : 0;
+  return { observedAtUtc: observedAt, teamsCount: teams };
 }
 
 export interface DataHealthSummaryCounts {

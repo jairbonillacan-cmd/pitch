@@ -1,6 +1,7 @@
 import { parseStrictFiniteNumber } from "@pitchlab/contracts";
 import {
   and,
+  createPlatformNotification,
   eq,
   getEmailPreferences,
   sealedPicks,
@@ -157,6 +158,23 @@ export async function settleAndNotify(
       : pick.status === "lost"
         ? "Pick calificado como perdido"
         : "Pick calificado como nulo (push)";
+  try {
+    await createPlatformNotification(db, {
+      userId: pick.userId,
+      kind: "pick_settled",
+      dedupeKey: `pick:${pick.id}:${pick.status}`,
+      meta: {
+        title: pushTitle,
+        body: `${pick.pickLabel} · ${pick.matchLabel}`,
+        href: "/app/lab",
+        tone: pick.status === "won" ? "won" : pick.status === "lost" ? "lost" : "void",
+      },
+      now: input.now,
+    });
+  } catch (error) {
+    logSecurityEvent("warn", "pick_settled_inbox_failed", { pickId: pick.id, userId: pick.userId, error });
+  }
+
   await sendPushToUsers(db, [pick.userId], "picks", {
     title: pushTitle,
     body: `${pick.pickLabel} · ${pick.matchLabel}`,

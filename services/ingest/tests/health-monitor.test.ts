@@ -5,7 +5,10 @@ import { afterEach, describe, expect, it } from "vitest";
 import {
   computeDataAgeHours,
   DATA_FRESHNESS_THRESHOLDS_HOURS,
+  DataHealthReportSchema,
   evaluateFreshnessStatus,
+  TIER1_LEAGUE_IDS,
+  TIER2_LEAGUE_IDS,
 } from "@pitchlab/contracts";
 import {
   collectAndWriteLeagueInjuries,
@@ -323,5 +326,92 @@ describe("Parte 2 y Parte 4 · Bajas grabadas, alineaciones apagadas, frescura y
     expect(run4.emailSent).toBe(true);
     expect(sentEmails).toHaveLength(2);
     expect(run4.report.leagues[0]?.cells.calendario.status).toBe("stale");
+  });
+});
+
+describe("Salud de datos · 15 ligas Tier 1, resumen Tier 2 y alineaciones reales", () => {
+  function seedLeague(root: string, league: string, files: Record<string, unknown>): void {
+    const dir = join(root, "data", "snapshots", league);
+    mkdirSync(dir, { recursive: true });
+    for (const [name, payload] of Object.entries(files)) {
+      writeFileSync(join(dir, name), JSON.stringify(payload));
+    }
+  }
+
+  it("cubre por defecto las 15 ligas Tier 1 del contrato de capacidades", async () => {
+    const tmp = mkdtempSync(join(tmpdir(), "pl-health-t1-"));
+    tempDirs.push(tmp);
+    const result = await evaluateAndReportDataHealth({
+      rootDir: tmp,
+      nowIso: "2026-12-08T12:00:00Z",
+      env: {},
+      persistFiles: false,
+    });
+    const ids = result.report.leagues.map((row) => row.league);
+    expect(ids).toHaveLength(TIER1_LEAGUE_IDS.length);
+    expect(ids).toEqual([...TIER1_LEAGUE_IDS]);
+    for (const required of ["nba", "nhl", "mlb", "champions-league", "europa-league", "libertadores"]) {
+      expect(ids).toContain(required);
+    }
+    const nba = result.report.leagues.find((row) => row.league === "nba");
+    expect(nba?.leagueLabel).not.toBe("nba");
+    expect(nba?.cells.bajas.status).toBe("pending_source");
+    expect(nba?.cells.alineaciones.status).toBe("disabled");
+    expect(result.report.activeIncidents.some((inc) => inc.dataType === "bajas" && inc.league === "nba")).toBe(false);
+    expect(result.report.activeIncidents.some((inc) => inc.dataType === "momios" && inc.league === "nba")).toBe(false);
+    expect(result.report.tier2Summary?.totalLeagues).toBe(TIER2_LEAGUE_IDS.length);
+    expect(result.report.tier2Summary?.healthyLeagues).toBe(0);
+  });
+
+  it("evalúa alineaciones desde squads.json y momios desde market-lines.json", async () => {
+    const tmp = mkdtempSync(join(tmpdir(), "pl-health-lineups-"));
+    tempDirs.push(tmp);
+    seedLeague(tmp, "champions-league", {
+      "squads.json": { observedAt: "2026-12-07T12:00:00Z", teams: [{}, {}, {}] },
+      "market-lines.json": { updatedAt: "2026-12-08T10:00:00Z", lines: [{}, {}] },
+    });
+    seedLeague(tmp, "premier-league", {
+      "squads.json": { observedAt: "2026-11-01T12:00:00Z", teams: [{}] },
+    });
+    const result = await evaluateAndReportDataHealth({
+      rootDir: tmp,
+      leagues: ["champions-league", "premier-league"],
+      nowIso: "2026-12-08T12:00:00Z",
+      env: {},
+      persistFiles: false,
+    });
+    const ucl = result.report.leagues.find((row) => row.league === "champions-league");
+    expect(ucl?.cells.alineaciones.status).toBe("ok");
+    expect(ucl?.cells.alineaciones.recordsCount).toBe(3);
+    expect(ucl?.cells.momios.status).toBe("ok");
+    expect(ucl?.cells.momios.recordsCount).toBe(2);
+    const epl = result.report.leagues.find((row) => row.league === "premier-league");
+    expect(epl?.cells.alineaciones.status).toBe("stale");
+    expect(result.report.thresholdsHours.alineaciones).toBeGreaterThan(0);
+  });
+
+  it("cuenta Tier 2 saludables sin generar incidencias ni correos", async () => {
+    const tmp = mkdtempSync(join(tmpdir(), "pl-health-t2-"));
+    tempDirs.push(tmp);
+    const [healthy, stale] = TIER2_LEAGUE_IDS;
+    seedLeague(tmp, healthy!, { "latest.json": { updatedAt: "2026-12-08T08:00:00Z", games: [{}, {}] } });
+    seedLeague(tmp, stale!, { "latest.json": { updatedAt: "2026-11-01T08:00:00Z", games: [{}] } });
+    const sent: AlertEmailPayload[] = [];
+    const result = await evaluateAndReportDataHealth({
+      rootDir: tmp,
+      leagues: [],
+      nowIso: "2026-12-08T12:00:00Z",
+      env: { PITCHLAB_ADMIN_EMAILS: "ops@example.com" },
+      sendEmailFn: async (payload) => {
+        sent.push(payload);
+        return { sent: true };
+      },
+      persistFiles: false,
+    });
+    expect(result.report.tier2Summary?.healthyLeagues).toBe(1);
+    expect(result.report.tier2Summary?.hiddenLeagues).toContain(stale);
+    expect(result.report.tier2Summary?.hiddenLeagues).not.toContain(healthy);
+    expect(sent).toHaveLength(0);
+    expect(DataHealthReportSchema.safeParse(result.report).success).toBe(true);
   });
 });

@@ -4,7 +4,6 @@ import React, { Suspense, lazy, useCallback, useMemo, useRef, useState } from "r
 import { Button, SofascoreCard } from "../../components/ui/primitives";
 import { MaestroIcon, type MaestroIconName } from "../components/MaestroPrimitives";
 import { AtmosphereStage, ClubWorkspaceShell } from "../components/ShellChrome";
-import { WinningTicketDialog } from "../components/WinningTicketDialog";
 import {
   useAbortableJson,
   useSafeEffect,
@@ -50,6 +49,10 @@ const loadRecordPrivacyTab = () =>
     default: mod.RecordPrivacyTab,
   }));
 const LazyRecordPrivacyTab = lazy(loadRecordPrivacyTab);
+
+const LazyWinningTicketDialog = lazy(() =>
+  import("../components/WinningTicketDialog").then((mod) => ({ default: mod.WinningTicketDialog })),
+);
 
 function prefetchRecordTab(key: RecordTabKey): void {
   if (key === "banca") {
@@ -858,7 +861,11 @@ export function BitacoraClubView({
           </div>
         </div>
 
-        <WinningTicketDialog entry={winningEntry} onClose={handleCloseWinningEntry} />
+        {winningEntry ? (
+          <Suspense fallback={null}>
+            <LazyWinningTicketDialog entry={winningEntry} onClose={handleCloseWinningEntry} />
+          </Suspense>
+        ) : null}
       </ClubWorkspaceShell>
     </AtmosphereStage>
   );

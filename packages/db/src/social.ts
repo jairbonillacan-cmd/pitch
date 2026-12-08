@@ -1,4 +1,5 @@
-import { and, asc, desc, eq, gte, inArray, isNotNull, isNull, lt, ne, or, sql } from "drizzle-orm";
+import { and, asc, desc, eq, gte, inArray, isNotNull, isNull, lt, ne, or, sql, type SQL } from "drizzle-orm";
+import type { AnyPgColumn } from "drizzle-orm/pg-core";
 import type { Db } from "./billing";
 import { withDbTransaction } from "./client";
 import { sanitizeFollowedTopics } from "./preferences";
@@ -10,6 +11,7 @@ import {
   socialFollows,
   socialLikes,
   socialModerationLogs,
+  socialBlocks,
   socialPosts,
   socialReports,
   tipsterProfiles,
@@ -122,6 +124,11 @@ function parseDecimalField(raw: string | number | null | undefined): number {
   if (typeof raw !== "string") return 0;
   const parsed = Number.parseFloat(raw.trim());
   return Number.isFinite(parsed) ? parsed : 0;
+}
+
+function notBlockedByViewer(viewerUserId: string | null, authorColumn: AnyPgColumn): SQL | undefined {
+  if (!viewerUserId) return undefined;
+  return sql`not exists (select 1 from ${socialBlocks} where ${socialBlocks.blockerUserId} = ${viewerUserId} and ${socialBlocks.blockedUserId} = ${authorColumn})`;
 }
 
 function clampPageLimit(raw: number | undefined, fallback: number, max: number): number {
@@ -341,6 +348,8 @@ export async function addSocialComment(
 
   const commentId = row!.id;
   const notifiedUsers = new Set<string>([userId]);
+  const blockers = await recipientsBlockingActor(db, userId, [parentAuthorUserId, post.authorUserId]);
+  for (const blockerId of blockers) notifiedUsers.add(blockerId);
 
   if (parentAuthorUserId && !notifiedUsers.has(parentAuthorUserId)) {
     await db.insert(notifications).values({
@@ -372,8 +381,9 @@ export async function addSocialComment(
       .select({ id: users.id })
       .from(users)
       .where(and(inArray(users.handle, mentionedHandles), eq(users.socialPauseEnabled, false)));
+    const mentionBlockers = await recipientsBlockingActor(db, userId, mentionedUsers.map((target) => target.id));
     for (const target of mentionedUsers) {
-      if (notifiedUsers.has(target.id)) continue;
+      if (notifiedUsers.has(target.id) || mentionBlockers.has(target.id)) continue;
       notifiedUsers.add(target.id);
       await db.insert(notifications).values({
         userId: target.id,
@@ -388,7 +398,7 @@ export async function addSocialComment(
 
   return {
     ok: true,
-    notifiedUserIds: [...notifiedUsers].filter((id) => id !== userId),
+    notifiedUserIds: [...notifiedUsers].filter((id) => id !== userId && !blockers.has(id)),
     comment: {
       id: commentId,
       parentCommentId: resolvedParentId,
@@ -523,7 +533,8 @@ export async function setSocialLike(
       .values({ postId, userId, createdAt: now })
       .onConflictDoNothing()
       .returning({ postId: socialLikes.postId });
-    if (inserted.length > 0 && post.authorUserId !== userId) {
+    const likeBlocked = (await recipientsBlockingActor(db, userId, [post.authorUserId])).size > 0;
+    if (inserted.length > 0 && post.authorUserId !== userId && !likeBlocked) {
       await db
         .insert(notifications)
         .values({
@@ -553,7 +564,13 @@ export async function setSocialLike(
       const [latestRemaining] = await db
         .select({ userId: socialLikes.userId })
         .from(socialLikes)
-        .where(and(eq(socialLikes.postId, postId), ne(socialLikes.userId, post.authorUserId)))
+        .where(
+          and(
+            eq(socialLikes.postId, postId),
+            ne(socialLikes.userId, post.authorUserId),
+            notBlockedByViewer(post.authorUserId, socialLikes.userId),
+          ),
+        )
         .orderBy(desc(socialLikes.createdAt))
         .limit(1);
       if (!latestRemaining) {
@@ -807,6 +824,7 @@ async function loadFeedCommentsForPosts(
     eq(socialComments.isHiddenByModeration, false),
     isNotNull(users.handle),
     notPausedForViewer,
+    notBlockedByViewer(viewerUserId, socialComments.authorUserId),
   );
 
   const ranked = db
@@ -891,6 +909,7 @@ export async function listPostComments(
     eq(socialComments.isHiddenByModeration, false),
     isNotNull(users.handle),
     notPausedForViewer,
+    notBlockedByViewer(viewerUserId, socialComments.authorUserId),
   );
 
   const [countRows, newestComments] = await Promise.all([
@@ -939,6 +958,8 @@ export async function listSocialFeed(db: Db, viewerUserId: string | null, query:
     ? or(eq(users.socialPauseEnabled, false), eq(users.id, viewerUserId))!
     : eq(users.socialPauseEnabled, false);
   const conditions = [eq(socialPosts.isHiddenByModeration, false), isNotNull(users.handle), notPausedForViewer];
+  const blockedFilter = notBlockedByViewer(viewerUserId, socialPosts.authorUserId);
+  if (blockedFilter) conditions.push(blockedFilter);
   if (query.postId) conditions.push(eq(socialPosts.id, query.postId));
   if (query.before) conditions.push(lt(socialPosts.createdAt, query.before));
   if (query.authorHandle) conditions.push(eq(users.handle, query.authorHandle.toLowerCase()));
@@ -1010,7 +1031,9 @@ export async function listSocialFeed(db: Db, viewerUserId: string | null, query:
     conditions.push(or(...followingOr)!);
   }
 
-  const commentCountExpr = sql<number>`(select count(*)::int from ${socialComments} where ${socialComments.postId} = ${socialPosts.id} and ${socialComments.isHiddenByModeration} = false)`;
+  const commentCountExpr = viewerUserId
+    ? sql<number>`(select count(*)::int from ${socialComments} where ${socialComments.postId} = ${socialPosts.id} and ${socialComments.isHiddenByModeration} = false and not exists (select 1 from ${socialBlocks} where ${socialBlocks.blockerUserId} = ${viewerUserId} and ${socialBlocks.blockedUserId} = ${socialComments.authorUserId}))`
+    : sql<number>`(select count(*)::int from ${socialComments} where ${socialComments.postId} = ${socialPosts.id} and ${socialComments.isHiddenByModeration} = false)`;
   const orderByClauses =
     query.sort === "most_commented"
       ? [desc(commentCountExpr), desc(socialPosts.createdAt), desc(socialPosts.id)]
@@ -1089,7 +1112,7 @@ export async function listSocialFeed(db: Db, viewerUserId: string | null, query:
 
 export type FollowResult =
   | { ok: true; following: boolean }
-  | { ok: false; reason: "no_existe" | "propio" };
+  | { ok: false; reason: "no_existe" | "propio" | "bloqueado" };
 
 export async function setSocialFollow(
   db: Db,
@@ -1104,6 +1127,7 @@ export async function setSocialFollow(
     .where(and(eq(users.handle, handle.trim().toLowerCase()), isNotNull(users.authUserId)));
   if (!target) return { ok: false, reason: "no_existe" };
   if (target.id === followerUserId) return { ok: false, reason: "propio" };
+  if (follow && (await isSocialBlockBetween(db, followerUserId, target.id))) return { ok: false, reason: "bloqueado" };
   if (follow) {
     const inserted = await db
       .insert(socialFollows)
@@ -1132,6 +1156,165 @@ export async function setSocialFollow(
   return { ok: true, following: follow };
 }
 
+export const SOCIAL_BLOCK_LIMITS = {
+  pageMax: 40,
+  totalMax: 500,
+} as const;
+
+export interface BlockedSocialUser {
+  userId: string;
+  handle: string;
+  displayName: string;
+  avatarUrl: string | null;
+  blockedAt: string;
+}
+
+export type BlockSocialUserResult =
+  | { ok: true; blocked: true; created: boolean; user: BlockedSocialUser }
+  | { ok: false; reason: "no_existe" | "propio" | "limite" };
+
+export type UnblockSocialUserResult = { ok: true; removed: boolean } | { ok: false; reason: "no_existe" };
+
+async function recipientsBlockingActor(
+  db: Db,
+  actorUserId: string,
+  recipientIds: readonly (string | null | undefined)[],
+): Promise<Set<string>> {
+  const ids = Array.from(new Set(recipientIds.filter((id): id is string => typeof id === "string" && id !== actorUserId)));
+  if (ids.length === 0) return new Set();
+  const rows = await db
+    .select({ blockerUserId: socialBlocks.blockerUserId })
+    .from(socialBlocks)
+    .where(and(eq(socialBlocks.blockedUserId, actorUserId), inArray(socialBlocks.blockerUserId, ids)));
+  return new Set(rows.map((r) => r.blockerUserId));
+}
+
+export async function isSocialBlockBetween(db: Db, userA: string, userB: string): Promise<boolean> {
+  if (userA === userB) return false;
+  const [row] = await db
+    .select({ blockerUserId: socialBlocks.blockerUserId })
+    .from(socialBlocks)
+    .where(
+      or(
+        and(eq(socialBlocks.blockerUserId, userA), eq(socialBlocks.blockedUserId, userB)),
+        and(eq(socialBlocks.blockerUserId, userB), eq(socialBlocks.blockedUserId, userA)),
+      ),
+    )
+    .limit(1);
+  return Boolean(row);
+}
+
+export async function blockSocialUser(
+  db: Db,
+  blockerUserId: string,
+  targetHandle: string,
+  now: Date = new Date(),
+): Promise<BlockSocialUserResult> {
+  const handle = targetHandle.trim().replace(/^@/, "").toLowerCase();
+  if (!/^[a-z][a-z0-9_]{2,19}$/.test(handle)) return { ok: false, reason: "no_existe" };
+  const [target] = await db
+    .select({ id: users.id, handle: users.handle, displayName: users.displayName, avatarUrl: users.avatarUrl })
+    .from(users)
+    .where(and(eq(users.handle, handle), isNotNull(users.authUserId)))
+    .limit(1);
+  if (!target?.handle) return { ok: false, reason: "no_existe" };
+  if (target.id === blockerUserId) return { ok: false, reason: "propio" };
+
+  return withDbTransaction(db, async (tx): Promise<BlockSocialUserResult> => {
+    const [{ count }] = await tx
+      .select({ count: sql<number>`count(*)::int` })
+      .from(socialBlocks)
+      .where(eq(socialBlocks.blockerUserId, blockerUserId));
+    const inserted = await tx
+      .insert(socialBlocks)
+      .values({ blockerUserId, blockedUserId: target.id, createdAt: now })
+      .onConflictDoNothing()
+      .returning({ createdAt: socialBlocks.createdAt });
+    if (inserted.length > 0 && count >= SOCIAL_BLOCK_LIMITS.totalMax) {
+      await tx
+        .delete(socialBlocks)
+        .where(and(eq(socialBlocks.blockerUserId, blockerUserId), eq(socialBlocks.blockedUserId, target.id)));
+      return { ok: false, reason: "limite" };
+    }
+    await tx
+      .delete(socialFollows)
+      .where(
+        or(
+          and(eq(socialFollows.followerUserId, blockerUserId), eq(socialFollows.followedUserId, target.id)),
+          and(eq(socialFollows.followerUserId, target.id), eq(socialFollows.followedUserId, blockerUserId)),
+        ),
+      );
+    await tx
+      .delete(notifications)
+      .where(
+        and(
+          eq(notifications.userId, blockerUserId),
+          eq(notifications.actorUserId, target.id),
+          inArray(notifications.kind, [...SOCIAL_NOTIFICATION_KINDS]),
+        ),
+      );
+    const [existing] = inserted.length > 0
+      ? [{ createdAt: inserted[0]!.createdAt }]
+      : await tx
+          .select({ createdAt: socialBlocks.createdAt })
+          .from(socialBlocks)
+          .where(and(eq(socialBlocks.blockerUserId, blockerUserId), eq(socialBlocks.blockedUserId, target.id)));
+    return {
+      ok: true,
+      blocked: true,
+      created: inserted.length > 0,
+      user: {
+        userId: target.id,
+        handle: target.handle!,
+        displayName: target.displayName ?? target.handle!,
+        avatarUrl: target.avatarUrl ?? null,
+        blockedAt: (existing?.createdAt ?? now).toISOString(),
+      },
+    };
+  });
+}
+
+export async function unblockSocialUser(
+  db: Db,
+  blockerUserId: string,
+  targetUserId: string,
+): Promise<UnblockSocialUserResult> {
+  if (!UUID_PATTERN.test(targetUserId)) return { ok: false, reason: "no_existe" };
+  const removed = await db
+    .delete(socialBlocks)
+    .where(and(eq(socialBlocks.blockerUserId, blockerUserId), eq(socialBlocks.blockedUserId, targetUserId)))
+    .returning({ blockedUserId: socialBlocks.blockedUserId });
+  return { ok: true, removed: removed.length > 0 };
+}
+
+export async function listBlockedSocialUsers(
+  db: Db,
+  blockerUserId: string,
+  limit: number = SOCIAL_BLOCK_LIMITS.pageMax,
+): Promise<BlockedSocialUser[]> {
+  const safeLimit = clampPageLimit(limit, SOCIAL_BLOCK_LIMITS.pageMax, SOCIAL_BLOCK_LIMITS.pageMax);
+  const rows = await db
+    .select({
+      userId: socialBlocks.blockedUserId,
+      handle: users.handle,
+      displayName: users.displayName,
+      avatarUrl: users.avatarUrl,
+      createdAt: socialBlocks.createdAt,
+    })
+    .from(socialBlocks)
+    .innerJoin(users, eq(users.id, socialBlocks.blockedUserId))
+    .where(and(eq(socialBlocks.blockerUserId, blockerUserId), isNotNull(users.handle)))
+    .orderBy(desc(socialBlocks.createdAt))
+    .limit(safeLimit);
+  return rows.map((r) => ({
+    userId: r.userId,
+    handle: r.handle!,
+    displayName: r.displayName ?? r.handle!,
+    avatarUrl: r.avatarUrl ?? null,
+    blockedAt: r.createdAt.toISOString(),
+  }));
+}
+
 export async function getSocialPostById(
   db: Db,
   viewerUserId: string | null,
@@ -1146,18 +1329,40 @@ export async function getSocialPostById(
 }
 
 export type SocialNotificationKind = "comment" | "comment_reply" | "mention" | "follow" | "like";
+export type PlatformNotificationKind = "pick_settled" | "market_alert";
+export type InboxNotificationKind = SocialNotificationKind | PlatformNotificationKind;
+export type InboxNotificationFilter = "all" | "picks" | "community";
+
+export const INBOX_NOTIFICATION_FILTERS: readonly InboxNotificationFilter[] = ["all", "picks", "community"];
+export const PLATFORM_NOTIFICATION_KINDS: readonly PlatformNotificationKind[] = ["pick_settled", "market_alert"];
+const SOCIAL_NOTIFICATION_KINDS: readonly SocialNotificationKind[] = ["comment", "comment_reply", "mention", "follow", "like"];
+
+export function isInboxNotificationFilter(value: unknown): value is InboxNotificationFilter {
+  return typeof value === "string" && (INBOX_NOTIFICATION_FILTERS as readonly string[]).includes(value);
+}
 
 export interface SocialNotificationRow {
   id: string;
-  kind: SocialNotificationKind;
-  actorHandle: string;
-  actorName: string;
+  kind: InboxNotificationKind;
+  actorHandle: string | null;
+  actorName: string | null;
   postId: string | null;
   commentId: string | null;
   postExcerpt: string | null;
   likeCount: number;
   createdAt: string;
   readAt: string | null;
+  title?: string;
+  body?: string;
+  href?: string;
+  tone?: "won" | "lost" | "void" | "alert";
+}
+
+export interface ListInboxOptions {
+  filter?: InboxNotificationFilter;
+  before?: Date | null;
+  beforeId?: string | null;
+  includeMarketAlerts?: boolean;
 }
 
 function excerptOf(body: string | null): string | null {
@@ -1171,8 +1376,28 @@ export async function listSocialNotifications(
   db: Db,
   userId: string,
   limit: number = SOCIAL_LIMITS.notificationsPageMax,
+  options: ListInboxOptions = {},
 ): Promise<SocialNotificationRow[]> {
   const safeLimit = clampPageLimit(limit, SOCIAL_LIMITS.notificationsPageMax, SOCIAL_LIMITS.notificationsPageMax);
+  const filter = options.filter ?? "all";
+  const includeMarketAlerts = options.includeMarketAlerts !== false;
+  const rawKinds: readonly InboxNotificationKind[] =
+    filter === "picks"
+      ? PLATFORM_NOTIFICATION_KINDS
+      : filter === "community"
+        ? SOCIAL_NOTIFICATION_KINDS
+        : [...SOCIAL_NOTIFICATION_KINDS, ...PLATFORM_NOTIFICATION_KINDS];
+  const kinds = includeMarketAlerts ? rawKinds : rawKinds.filter((kind) => kind !== "market_alert");
+  if (kinds.length === 0) return [];
+  const before = options.before instanceof Date && Number.isFinite(options.before.getTime()) ? options.before : null;
+  const beforeId =
+    typeof options.beforeId === "string" && UUID_PATTERN.test(options.beforeId) ? options.beforeId : null;
+  const cursorCondition =
+    before && beforeId
+      ? or(lt(notifications.createdAt, before), and(eq(notifications.createdAt, before), lt(notifications.id, beforeId)))
+      : before
+        ? lt(notifications.createdAt, before)
+        : undefined;
   const rows = await db
     .select({
       id: notifications.id,
@@ -1181,45 +1406,65 @@ export async function listSocialNotifications(
       actorName: users.displayName,
       postId: notifications.postId,
       commentId: notifications.commentId,
+      meta: notifications.meta,
       postBody: socialPosts.body,
       commentBody: socialComments.body,
-      likeCount: sql<number>`case when ${notifications.kind} = 'like' and ${notifications.postId} is not null then (select count(*)::int from ${socialLikes} where ${socialLikes.postId} = ${notifications.postId} and ${socialLikes.userId} <> ${notifications.userId}) else 0 end`,
+      likeCount: sql<number>`case when ${notifications.kind} = 'like' and ${notifications.postId} is not null then (select count(*)::int from ${socialLikes} where ${socialLikes.postId} = ${notifications.postId} and ${socialLikes.userId} <> ${notifications.userId} and not exists (select 1 from ${socialBlocks} where ${socialBlocks.blockerUserId} = ${notifications.userId} and ${socialBlocks.blockedUserId} = ${socialLikes.userId})) else 0 end`,
       createdAt: notifications.createdAt,
       readAt: notifications.readAt,
     })
     .from(notifications)
-    .innerJoin(users, eq(users.id, notifications.actorUserId))
+    .leftJoin(users, eq(users.id, notifications.actorUserId))
     .leftJoin(socialPosts, eq(socialPosts.id, notifications.postId))
     .leftJoin(socialComments, eq(socialComments.id, notifications.commentId))
     .where(
       and(
         eq(notifications.userId, userId),
-        isNotNull(users.handle),
-        eq(users.socialPauseEnabled, false),
+        inArray(notifications.kind, [...kinds]),
+        cursorCondition,
+        sql`(${notifications.kind} in ('pick_settled', 'market_alert') or (${users.handle} is not null and ${users.socialPauseEnabled} = false and not exists (select 1 from ${socialBlocks} where ${socialBlocks.blockerUserId} = ${notifications.userId} and ${socialBlocks.blockedUserId} = ${notifications.actorUserId})))`,
         sql`(${notifications.postId} is null or (${socialPosts.id} is not null and ${socialPosts.isHiddenByModeration} = false))`,
         sql`(${notifications.commentId} is null or (${socialComments.id} is not null and ${socialComments.isHiddenByModeration} = false))`,
       ),
     )
-    .orderBy(desc(notifications.createdAt))
+    .orderBy(desc(notifications.createdAt), desc(notifications.id))
     .limit(safeLimit);
 
   return rows
     .filter((r) => r.kind !== "like" || r.likeCount > 0)
-    .map((r) => ({
-      id: r.id,
-      kind: r.kind as SocialNotificationKind,
-      actorHandle: r.actorHandle!,
-      actorName: r.actorName ?? r.actorHandle!,
-      postId: r.postId,
-      commentId: r.commentId ?? null,
-      postExcerpt:
-        r.kind === "comment_reply" || r.kind === "mention"
-          ? excerptOf(r.commentBody ?? r.postBody)
-          : excerptOf(r.postBody),
-      likeCount: r.likeCount,
-      createdAt: r.createdAt.toISOString(),
-      readAt: r.readAt ? r.readAt.toISOString() : null,
-    }));
+    .map((r): SocialNotificationRow => {
+      const base = {
+        id: r.id,
+        kind: r.kind as InboxNotificationKind,
+        postId: r.postId,
+        commentId: r.commentId ?? null,
+        likeCount: r.likeCount,
+        createdAt: r.createdAt.toISOString(),
+        readAt: r.readAt ? r.readAt.toISOString() : null,
+      };
+      if (r.kind === "pick_settled" || r.kind === "market_alert") {
+        const meta = r.meta;
+        return {
+          ...base,
+          actorHandle: null,
+          actorName: null,
+          postExcerpt: meta?.body ?? null,
+          title: meta?.title ?? "",
+          body: meta?.body ?? "",
+          href: meta?.href ?? "/app",
+          ...(meta?.tone ? { tone: meta.tone } : {}),
+        };
+      }
+      return {
+        ...base,
+        actorHandle: r.actorHandle,
+        actorName: r.actorName ?? r.actorHandle,
+        postExcerpt:
+          r.kind === "comment_reply" || r.kind === "mention"
+            ? excerptOf(r.commentBody ?? r.postBody)
+            : excerptOf(r.postBody),
+      };
+    });
 }
 
 export async function markSocialNotificationsRead(

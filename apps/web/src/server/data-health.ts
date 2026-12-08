@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import {
   asLeagueId,
+  buildLineupEnrichmentCell,
   computeDataAgeHours,
   DATA_FRESHNESS_THRESHOLDS_HOURS,
   DataHealthReportSchema,
@@ -11,8 +12,11 @@ import {
   isTier1League,
   LeagueInjuriesFileSchema,
   LeagueSnapshotSchema,
-  LINEUPS_COLLECTION_ENABLED,
+  LINEUP_ENRICHMENT_FRESHNESS_HOURS,
+  readMarketLinesOddsInput,
+  readSquadsObservation,
   summarizeDataHealthCells,
+  summarizeTier2LeagueHealth,
   type DataHealthReport,
   type DataHealthWorkflowStatus,
   type LeagueDataHealthRow,
@@ -175,6 +179,14 @@ function defaultWorkflows(): DataHealthWorkflowStatus[] {
       lastError: null,
     },
   ];
+}
+
+function withoutLineupEscalation(row: LeagueDataHealthRow): LeagueDataHealthRow {
+  if (row.cells.alineaciones.status !== "stale") return row;
+  return {
+    ...row,
+    cells: { ...row.cells, alineaciones: { ...row.cells.alineaciones, status: "warning" } },
+  };
 }
 
 export function loadServerDataHealthReport(nowMs: number = Date.now()): DataHealthReport {
@@ -362,7 +374,19 @@ export function loadServerDataHealthReport(nowMs: number = Date.now()): DataHeal
     }
 
     const v3League = APP_LEAGUE_TO_V3[leagueKey];
-    const oddsEntry = latestOddsByV3.get(v3League);
+    const ledgerOdds = latestOddsByV3.get(v3League);
+    const marketLines = readMarketLinesOddsInput(
+      readJsonIfExists<unknown>(path.join(snapshotsRoot, leagueKey, "market-lines.json")),
+    );
+    const oddsEntry =
+      marketLines?.updatedAtUtc &&
+      (!ledgerOdds || Date.parse(marketLines.updatedAtUtc) > Date.parse(ledgerOdds.updatedAtUtc))
+        ? {
+            updatedAtUtc: marketLines.updatedAtUtc,
+            sourceLabel: "Bzzoiro multi-casa",
+            count: marketLines.linesCount,
+          }
+        : ledgerOdds;
     const prevOddsErr = prevRow?.cells.momios.lastError ?? null;
     const momiosThresholds = resolveTierMomiosThresholds(leagueKey);
     let momiosCell: LeagueDataTypeCell;
@@ -430,17 +454,15 @@ export function loadServerDataHealthReport(nowMs: number = Date.now()): DataHeal
       };
     }
 
-    const alineacionesCell: LeagueDataTypeCell = {
-      dataType: "alineaciones",
-      status: LINEUPS_COLLECTION_ENABLED ? "pending_source" : "disabled",
-      updatedAtUtc: null,
-      ageHours: null,
-      maxHours: DATA_FRESHNESS_THRESHOLDS_HOURS.alineaciones.staleHours,
-      sourceLabel: "Apagado (sin fuente verificada)",
-      recordsCount: 0,
-      note: "Ranura lista; permanecerá apagada hasta contar con una fuente oficial verificada.",
-      lastError: null,
-    };
+    const squads = readSquadsObservation(
+      readJsonIfExists<unknown>(path.join(snapshotsRoot, leagueKey, "squads.json")),
+    );
+    const alineacionesCell = buildLineupEnrichmentCell({
+      observedAtUtc: squads.observedAtUtc,
+      teamsCount: squads.teamsCount,
+      supportsLineups: capability.sport === "football",
+      nowMs,
+    });
 
     const row: LeagueDataHealthRow = {
       league,
@@ -476,7 +498,7 @@ export function loadServerDataHealthReport(nowMs: number = Date.now()): DataHeal
   const workflows = persisted?.workflows?.length ? persisted.workflows : defaultWorkflows();
   const activeIncidents = persisted?.activeIncidents ?? [];
   const tier1Counts = summarizeDataHealthCells(
-    leagues.filter((row) => isTier1League(row.league)),
+    leagues.filter((row) => isTier1League(row.league)).map(withoutLineupEscalation),
   );
   const allCounts = summarizeDataHealthCells(leagues);
   const hasFailedWorkflow = workflows.some((w) => w.status === "failed");
@@ -502,11 +524,12 @@ export function loadServerDataHealthReport(nowMs: number = Date.now()): DataHeal
       bajas: DATA_FRESHNESS_THRESHOLDS_HOURS.bajas.staleHours,
       momios: DATA_FRESHNESS_THRESHOLDS_HOURS.momios.staleHours,
       momiosHardExpire: DATA_FRESHNESS_THRESHOLDS_HOURS.momios.appHardExpireHours,
-      alineaciones: DATA_FRESHNESS_THRESHOLDS_HOURS.alineaciones.staleHours,
+      alineaciones: LINEUP_ENRICHMENT_FRESHNESS_HOURS.staleHours,
     },
     workflows,
     leagues,
     activeIncidents,
+    tier2Summary: summarizeTier2LeagueHealth(leagues),
   };
 }
 

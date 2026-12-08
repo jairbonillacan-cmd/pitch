@@ -98,7 +98,13 @@ import {
   type SavedScreenerView,
 } from "./screener-views";
 import { triggerHaptic } from "./navigation-helpers";
-import { clearClientJsonCache, setClientJsonCacheScope } from "./hooks/useClientJsonCache";
+import { clearClientJsonCache, invalidateClientJsonCache, setClientJsonCacheScope } from "./hooks/useClientJsonCache";
+import {
+  refreshInboxServerRows,
+  resetNotificationInboxStore,
+  setNotificationInboxScope,
+} from "./notification-inbox-store";
+import { requestBlockSocialUser } from "./social-blocks-client";
 import type {
   JournalEntry,
   MatchPick,
@@ -173,6 +179,7 @@ const PRIVATE_SESSION_STORAGE_KEYS = [
 
 export function clearClientSessionArtifacts(): void {
   clearClientJsonCache();
+  resetNotificationInboxStore();
   if (typeof window === "undefined") return;
   try {
     const ls = window.localStorage;
@@ -305,6 +312,7 @@ export interface PlatformContextValue {
   recordSocialPostCopy: (postId: string) => void;
   toggleSocialLike: (postId: string) => void;
   deleteSocialPost: (postId: string) => void;
+  blockSocialAuthor: (handle: string) => Promise<boolean>;
   refreshSocialFeed: (scope?: SocialFeedScope) => void;
   loadFollowingSocialPosts: () => void;
   loadSocialPostsByAuthor: (handle: string) => void;
@@ -731,9 +739,13 @@ export function PlatformProvider({
   const [viewerIdentity, setViewerIdentity] = useState(initialViewerIdentity);
   const [clientSupplement, setClientSupplement] = useState<ScopedPlatformSupplement | null>(null);
   const currentScopeKey = `${viewerRole}:${viewerIdentity?.handle ?? "anon"}:${incomingRawDataset.isServerRedactedForVisitor ? "1" : "0"}`;
+  const inboxScopeKey = viewerIdentity?.handle ? `${viewerRole}:${viewerIdentity.handle}` : null;
   useLayoutEffect(() => {
     setClientJsonCacheScope(currentScopeKey);
   }, [currentScopeKey]);
+  useLayoutEffect(() => {
+    setNotificationInboxScope(inboxScopeKey);
+  }, [inboxScopeKey]);
   const registerClientSupplement = useCallback((payload: ScopedPlatformSupplement) => {
     startTransition(() => {
       setClientSupplement((prev) => {
@@ -2343,6 +2355,32 @@ export function PlatformProvider({
     [socialPosts, pushToast],
   );
 
+  const blockSocialAuthor = useCallback(
+    async (handle: string): Promise<boolean> => {
+      const clean = handle.replace(/^@/, "").trim().toLowerCase();
+      if (!clean) return false;
+      const result = await requestBlockSocialUser(clean);
+      if (!result.ok) {
+        pushToast(result.error, "warning");
+        return false;
+      }
+      setSocialPosts((prev) =>
+        prev
+          .filter((p) => p.authorHandle.toLowerCase() !== clean)
+          .map((p) =>
+            p.comments.some((c) => c.authorHandle.toLowerCase() === clean)
+              ? { ...p, comments: p.comments.filter((c) => c.authorHandle.toLowerCase() !== clean) }
+              : p,
+          ),
+      );
+      invalidateClientJsonCache("/api/social/blocks");
+      void refreshInboxServerRows();
+      pushToast(`Bloqueaste a @${clean}. Ya no verás su actividad.`, "default");
+      return true;
+    },
+    [pushToast],
+  );
+
   const buildFeedParams = useCallback(
     (limit: number, scope?: SocialFeedScope, before?: string | null) =>
       buildSocialFeedQueryParams(limit, scope, before),
@@ -2827,6 +2865,7 @@ export function PlatformProvider({
       recordSocialPostCopy,
       toggleSocialLike,
       deleteSocialPost,
+      blockSocialAuthor,
       refreshSocialFeed,
       loadFollowingSocialPosts,
       loadSocialPostsByAuthor,
@@ -2930,6 +2969,7 @@ export function PlatformProvider({
       recordSocialPostCopy,
       toggleSocialLike,
       deleteSocialPost,
+      blockSocialAuthor,
       refreshSocialFeed,
       loadFollowingSocialPosts,
       loadSocialPostsByAuthor,
@@ -3014,6 +3054,7 @@ export function PlatformProvider({
       recordSocialPostCopy: (...args) => latestRef.current.recordSocialPostCopy(...args),
       toggleSocialLike: (...args) => latestRef.current.toggleSocialLike(...args),
       deleteSocialPost: (...args) => latestRef.current.deleteSocialPost(...args),
+      blockSocialAuthor: (...args) => latestRef.current.blockSocialAuthor(...args),
       refreshSocialFeed: (...args) => latestRef.current.refreshSocialFeed(...args),
       loadFollowingSocialPosts: (...args) => latestRef.current.loadFollowingSocialPosts(...args),
       loadSocialPostsByAuthor: (...args) => latestRef.current.loadSocialPostsByAuthor(...args),

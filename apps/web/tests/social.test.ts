@@ -169,11 +169,44 @@ describe("comunidad: rutas de avisos sociales", () => {
     expect(getRes.status).toBe(200);
     expect(getRes.headers.get("cache-control")).toBe("private, no-store");
     expect(getRes.headers.get("x-content-type-options")).toBe("nosniff");
-    expect(await getRes.json()).toMatchObject({ notifications: [{ id: n1, actorHandle: "ana_mx" }] });
-    expect(mocks.listSocialNotifications).toHaveBeenCalledWith({}, "u1", 40);
+    expect(await getRes.json()).toMatchObject({ notifications: [{ id: n1, actorHandle: "ana_mx" }], nextCursor: null });
+    expect(mocks.listSocialNotifications).toHaveBeenCalledWith({}, "u1", 40, {
+      filter: "all",
+      before: null,
+      beforeId: null,
+      includeMarketAlerts: false,
+    });
 
     await getMyNotifications(new Request("http://localhost:9990/api/me/notifications?limit=200"));
-    expect(mocks.listSocialNotifications).toHaveBeenLastCalledWith({}, "u1", 40);
+    expect(mocks.listSocialNotifications).toHaveBeenLastCalledWith({}, "u1", 40, {
+      filter: "all",
+      before: null,
+      beforeId: null,
+      includeMarketAlerts: false,
+    });
+
+    const compositeRes = await getMyNotifications(
+      new Request(
+        `http://localhost:9990/api/me/notifications?filter=picks&before=${encodeURIComponent(`2026-11-12T12:00:00.000Z|${n1}`)}&limit=1`,
+      ),
+    );
+    expect(await compositeRes.json()).toMatchObject({ nextCursor: `2026-11-12T12:00:00.000Z|${n1}` });
+    expect(mocks.listSocialNotifications).toHaveBeenLastCalledWith({}, "u1", 1, {
+      filter: "picks",
+      before: new Date("2026-11-12T12:00:00.000Z"),
+      beforeId: n1,
+      includeMarketAlerts: false,
+    });
+
+    await getMyNotifications(
+      new Request("http://localhost:9990/api/me/notifications?filter=evil&before=not-a-date"),
+    );
+    expect(mocks.listSocialNotifications).toHaveBeenLastCalledWith({}, "u1", 40, {
+      filter: "all",
+      before: null,
+      beforeId: null,
+      includeMarketAlerts: false,
+    });
 
     mocks.markSocialNotificationsRead.mockResolvedValue(2);
     const readIdsRes = await postReadNotifications(

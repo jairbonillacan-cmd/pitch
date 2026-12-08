@@ -2,13 +2,14 @@ import { NextResponse } from "next/server";
 import { createSanitizedErrorPayload } from "@pitchlab/contracts";
 import { markSocialNotificationsRead } from "@pitchlab/db";
 import { z } from "zod";
-import { withMemberMutation } from "../../../../../src/server/api-guards";
+import { readBoundedJson, withMemberMutation } from "../../../../../src/server/api-guards";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const MAX_NOTIFICATION_IDS = 100;
+const MAX_BODY_BYTES = 8_192;
 
 const MarkNotificationsReadSchema = z
   .object({
@@ -24,17 +25,9 @@ export const POST = withMemberMutation(
     requireJson: false,
   },
   async ({ request, user }) => {
-    const rawText = await request.text();
+    const parsedJson = await readBoundedJson(request, MAX_BODY_BYTES, { allowEmpty: true });
     let ids: string[] | undefined;
-    if (rawText.trim().length > 0) {
-      let parsedJson: unknown;
-      try {
-        parsedJson = JSON.parse(rawText);
-      } catch (err) {
-        void err;
-        const payload = createSanitizedErrorPayload("INVALID_JSON", "Cuerpo JSON inválido.");
-        return NextResponse.json({ ok: false, error: payload.message, code: payload.code }, { status: 400 });
-      }
+    if (parsedJson !== undefined) {
       const parsed = MarkNotificationsReadSchema.safeParse(parsedJson);
       if (!parsed.success) {
         const payload = createSanitizedErrorPayload("INVALID_INPUT", "Lista de avisos inválida.");

@@ -1,12 +1,27 @@
 import { NextResponse } from "next/server";
 import { parseStrictFiniteNumber } from "@pitchlab/contracts";
-import { listSocialNotifications } from "@pitchlab/db";
+import { isInboxNotificationFilter, listSocialNotifications } from "@pitchlab/db";
 import { withSessionRead } from "../../../../src/server/api-guards";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const NOTIFICATIONS_LIMIT_MAX = 40;
+const ISO_CURSOR = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?Z$/;
+const UUID_CURSOR = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+function parseBeforeCursor(raw: string | null): { before: Date | null; beforeId: string | null } {
+  if (raw === null) return { before: null, beforeId: null };
+  const [isoPart, idPart, extra] = raw.split("|");
+  if (extra !== undefined || !isoPart || !ISO_CURSOR.test(isoPart)) return { before: null, beforeId: null };
+  const parsed = new Date(isoPart);
+  if (!Number.isFinite(parsed.getTime())) return { before: null, beforeId: null };
+  if (idPart !== undefined) {
+    if (!UUID_CURSOR.test(idPart)) return { before: null, beforeId: null };
+    return { before: parsed, beforeId: idPart };
+  }
+  return { before: parsed, beforeId: null };
+}
 
 export const GET = withSessionRead(
   {
@@ -15,14 +30,25 @@ export const GET = withSessionRead(
     windowMs: 60_000,
     allowBeta: false,
   },
-  async ({ request, user }) => {
-    const rawLimit = new URL(request.url).searchParams.get("limit");
+  async ({ request, user, access }) => {
+    const params = new URL(request.url).searchParams;
+    const rawLimit = params.get("limit");
     const parsedLimit = rawLimit === null ? null : parseStrictFiniteNumber(rawLimit);
     const limit =
       parsedLimit !== null && parsedLimit >= 1
         ? Math.min(Math.trunc(parsedLimit), NOTIFICATIONS_LIMIT_MAX)
         : NOTIFICATIONS_LIMIT_MAX;
-    const notifications = await listSocialNotifications(user.db, user.userId, limit);
-    return NextResponse.json({ notifications });
+    const rawFilter = params.get("filter");
+    const filter = isInboxNotificationFilter(rawFilter) ? rawFilter : "all";
+    const { before, beforeId } = parseBeforeCursor(params.get("before"));
+    const notifications = await listSocialNotifications(user.db, user.userId, limit, {
+      filter,
+      before,
+      beforeId,
+      includeMarketAlerts: access.fullAccess,
+    });
+    const last = notifications.length === limit ? notifications[notifications.length - 1] : undefined;
+    const nextCursor = last ? `${last.createdAt}|${last.id}` : null;
+    return NextResponse.json({ notifications, nextCursor });
   },
 );

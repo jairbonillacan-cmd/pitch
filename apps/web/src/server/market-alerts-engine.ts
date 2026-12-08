@@ -23,6 +23,8 @@ import type {
   MarketAlertRow,
   MarketAlertTrigger,
 } from "@pitchlab/db/market-alerts";
+import type { Db } from "@pitchlab/db";
+import { recordMarketAlertFired } from "@pitchlab/db/market-alerts";
 import { PRODUCT_LEAGUES } from "./snapshots";
 
 export const ALERT_TRIGGERS = [
@@ -1453,4 +1455,34 @@ export function evaluateMarketAlertTrigger(
       },
     },
   };
+}
+
+export type FireMarketAlertOutcome =
+  | { readonly fired: true; readonly payload: MarketAlertFiredPayload }
+  | { readonly fired: false; readonly reason: string };
+
+export async function fireMarketAlertForEvent(
+  db: Db,
+  row: MarketAlertRow,
+  event: MarketAlertCandidateEvent,
+  nowMs: number = Date.now(),
+): Promise<FireMarketAlertOutcome> {
+  const evaluation = evaluateMarketAlertTrigger(dbRowToEvaluatableRule(row), event, nowMs);
+  if (!evaluation.matched || !evaluation.payload) {
+    return { fired: false, reason: evaluation.reason };
+  }
+  const payload = evaluation.payload;
+  const recorded = await recordMarketAlertFired(db, {
+    alertId: row.id,
+    userId: row.userId,
+    eventHash: evaluation.dedupeHash,
+    now: new Date(nowMs),
+    notification: {
+      title: payload.title,
+      body: payload.body,
+      href: "/app/alertas",
+    },
+  });
+  if (!recorded.ok) return { fired: false, reason: recorded.reason };
+  return { fired: true, payload };
 }

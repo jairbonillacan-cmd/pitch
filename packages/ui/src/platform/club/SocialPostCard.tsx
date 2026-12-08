@@ -146,6 +146,7 @@ export interface SocialPostCardProps {
   onLoadAllComments?: (postId: string) => Promise<void>;
   onDeletePost?: (postId: string) => void;
   onOpenReport?: (target: SocialReportTarget) => void;
+  onBlockAuthor?: (handle: string) => void;
   onNavigate?: (href: string) => void;
   goProfile: (handle: string) => (e: React.MouseEvent<HTMLAnchorElement>) => void;
   highlighted?: boolean;
@@ -252,6 +253,7 @@ export const SocialPostCard = React.memo(function SocialPostCard({
   onLoadAllComments,
   onDeletePost,
   onOpenReport,
+  onBlockAuthor,
   onNavigate,
   goProfile,
   highlighted = false,
@@ -456,6 +458,7 @@ export const SocialPostCard = React.memo(function SocialPostCard({
                 <SocialReportMenu
                   compact
                   triggerLabel={`Más opciones del comentario de ${comment.authorName}`}
+                  onBlock={onBlockAuthor ? () => onBlockAuthor(comment.authorHandle) : undefined}
                   onReport={() =>
                     onOpenReport!({
                       kind: "comment",
@@ -707,6 +710,7 @@ export const SocialPostCard = React.memo(function SocialPostCard({
               <SocialReportMenu
                 compact
                 triggerLabel={`Más opciones de la publicación de @${post.authorHandle}`}
+                onBlock={onBlockAuthor ? () => onBlockAuthor(post.authorHandle) : undefined}
                 onReport={() =>
                   onOpenReport!({
                     kind: "post",
@@ -772,6 +776,7 @@ export const SocialPostCard = React.memo(function SocialPostCard({
             <SocialReportMenu
               compact={variant === "compact"}
               triggerLabel={`Más opciones de la publicación de ${author.name}`}
+              onBlock={onBlockAuthor ? () => onBlockAuthor(post.authorHandle) : undefined}
               onReport={() =>
                 onOpenReport!({
                   kind: "post",
@@ -932,6 +937,7 @@ export const SocialPostCard = React.memo(function SocialPostCard({
                   <SocialReportMenu
                     compact
                     triggerLabel={`Más opciones del comentario de ${previewComment.authorName}`}
+                    onBlock={onBlockAuthor ? () => onBlockAuthor(previewComment.authorHandle) : undefined}
                     onReport={() =>
                       onOpenReport({
                         kind: "comment",

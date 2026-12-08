@@ -72,10 +72,10 @@ async function expectTriggerRejects(promise: Promise<unknown>, codePattern: RegE
   expect(detail).toMatch(codePattern);
 }
 
-describe("paridad de migraciones 0000..0027 y triggers PGlite", () => {
-  it("mantiene paridad 1:1 entre meta/_journal.json y los 28 archivos SQL en disco", () => {
+describe("paridad de migraciones 0000..0028 y triggers PGlite", () => {
+  it("mantiene paridad 1:1 entre meta/_journal.json y los 29 archivos SQL en disco", () => {
     const entries = readMigrationJournal();
-    expect(entries).toHaveLength(28);
+    expect(entries).toHaveLength(29);
 
     const expectedTags = new Set<string>();
     entries.forEach((entry, position) => {
@@ -86,7 +86,7 @@ describe("paridad de migraciones 0000..0027 y triggers PGlite", () => {
     });
 
     expect(entries[0]?.tag).toBe("0000_inicial");
-    expect(entries[entries.length - 1]?.tag).toBe("0027_sealed_picks_insert_status_guard");
+    expect(entries[entries.length - 1]?.tag).toBe("0028_notifications_blocks_avatar_presets");
 
     const diskSqlFiles = readdirSync(MIGRATIONS_DIR)
       .filter((name) => name.endsWith(".sql"))
@@ -97,7 +97,7 @@ describe("paridad de migraciones 0000..0027 y triggers PGlite", () => {
     }
   });
 
-  it("aplica las 28 migraciones desde cero en PGlite con paridad de tablas y UNLOGGED rate buckets", async () => {
+  it("aplica las 29 migraciones desde cero en PGlite con paridad de tablas y UNLOGGED rate buckets", async () => {
     const client = new PGlite();
     try {
       const db = drizzle(client);
@@ -106,7 +106,7 @@ describe("paridad de migraciones 0000..0027 y triggers PGlite", () => {
       const appliedCountRes = await client.query<{ count: string }>(
         "SELECT count(*)::text AS count FROM drizzle.__drizzle_migrations",
       );
-      expect(appliedCountRes.rows[0]?.count).toBe("28");
+      expect(appliedCountRes.rows[0]?.count).toBe("29");
 
       const pgTablesRes = await client.query<{ table_name: string }>(
         `SELECT table_name
@@ -118,7 +118,7 @@ describe("paridad de migraciones 0000..0027 y triggers PGlite", () => {
       const expectedTables = readSchemaTableNames();
 
       for (const tableName of expectedTables) {
-        expect(actualTables.has(tableName), `Falta tabla ${tableName} tras 0000..0027`).toBe(true);
+        expect(actualTables.has(tableName), `Falta tabla ${tableName} tras 0000..0028`).toBe(true);
       }
 
       const relRes = await client.query<{ relpersistence: string }>(

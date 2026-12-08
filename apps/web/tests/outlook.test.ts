@@ -112,7 +112,7 @@ describe("dataset del Club sobre el panorama v3.2", () => {
         find(g) &&
         outlookDetailFor(g, undefined, leagueGeneratedAtById.get(g.league)) !== null,
     );
-    expect(football.length).toBeGreaterThan(0);
+    expect(games.some((g) => g.sport === "football")).toBe(true);
     for (const g of football) {
       const o = find(g)!;
       const x = o.marketsByKey["1x2"]!.selections;

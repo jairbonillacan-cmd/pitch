@@ -127,9 +127,12 @@ jobs:
       - name: Expansión fútbol clubes, copas Tier 1 y árbitros
         if: inputs.mode != 'injuries'
         continue-on-error: true
+        timeout-minutes: 8
         env:
           BZZOIRO_API_KEY: ${{ secrets.BZZOIRO_API_KEY }}
           BZZOIRO_UNLIMITED: ${{ vars.BZZOIRO_UNLIMITED }}
+          PITCHLAB_EXPANSION_MAX_DURATION_MS: "420000"
+          PITCHLAB_EXPANSION_CONCURRENCY: "4"
         run: |
           if [ "${{ inputs.mode }}" = "odds" ]; then
             pnpm --filter @pitchlab/ingest snapshot:expansion --odds-only
@@ -259,8 +262,20 @@ jobs:
             git add data/snapshots packages/spacetime/data data/health
             if ! git diff --staged --quiet; then
               git commit -m "datos(snapshots): actualizar calendario, bajas y salud en un solo corte"
-              git pull --rebase origin main
-              git push
+              PUSHED="false"
+              for attempt in 1 2 3; do
+                if git pull --rebase origin main && git push; then
+                  PUSHED="true"
+                  break
+                fi
+                git rebase --abort 2>/dev/null || true
+                echo "::warning title=Push concurrente::Intento $attempt de 3 falló; reintentando."
+                sleep $((attempt * 7))
+              done
+              if [ "$PUSHED" != "true" ]; then
+                echo "::error title=Push fallido::No se pudo publicar el corte tras 3 intentos."
+                exit 1
+              fi
             fi
           else
             echo "Sin cambios en snapshots ni alertas nuevas; se omite commit."

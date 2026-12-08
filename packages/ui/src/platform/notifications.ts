@@ -6,7 +6,7 @@ import type { JournalEntry, OddsFormat, PlatformGame } from "./types";
 export type NotificationKind = "partidos" | "cuotas" | "picks" | "comunidad" | "resumen";
 export type NotificationPriority = "urgent" | "normal" | "digest";
 
-export type SocialNotificationIcon = "message" | "users-plus" | "heart";
+export type SocialNotificationIcon = "message" | "users-plus" | "heart" | "trophy" | "bell";
 
 export interface PlatformNotification {
   id: string;
@@ -22,17 +22,42 @@ export interface PlatformNotification {
   serverId?: string;
 }
 
+export type ServerSocialNotificationKind = "comment" | "comment_reply" | "mention" | "follow" | "like";
+export type ServerPlatformNotificationKind = "pick_settled" | "market_alert";
+export type InboxFilter = "all" | "picks" | "community";
+
+export const INBOX_FILTERS: readonly { id: InboxFilter; label: string }[] = [
+  { id: "all", label: "Todas" },
+  { id: "picks", label: "Picks y alertas" },
+  { id: "community", label: "Comunidad" },
+];
+
 export interface ServerSocialNotification {
   id: string;
-  kind: "comment" | "comment_reply" | "mention" | "follow" | "like";
-  actorHandle: string;
-  actorName: string;
+  kind: ServerSocialNotificationKind | ServerPlatformNotificationKind;
+  actorHandle: string | null;
+  actorName: string | null;
   postId: string | null;
   commentId?: string | null;
   postExcerpt: string | null;
   likeCount: number;
   createdAt: string;
   readAt: string | null;
+  title?: string;
+  body?: string;
+  href?: string;
+  tone?: "won" | "lost" | "void" | "alert";
+}
+
+const SAFE_INTERNAL_HREF = /^\/app(?:\/[A-Za-z0-9._~\-/]*)?(?:\?[A-Za-z0-9._~\-=&%]*)?$/;
+
+export function safeInboxHref(href: string | undefined): string {
+  if (!href || href.includes("//") || href.includes("..")) return "/app";
+  return SAFE_INTERNAL_HREF.test(href) ? href : "/app";
+}
+
+export function isPlatformServerNotification(row: ServerSocialNotification): boolean {
+  return row.kind === "pick_settled" || row.kind === "market_alert";
 }
 
 export interface BuildNotificationsInput {
@@ -342,7 +367,26 @@ export function fromServerSocialNotification(
 ): PlatformNotification {
   const parsedMs = Date.parse(row.createdAt);
   const atIso = clampToNow(Number.isNaN(parsedMs) ? now.getTime() : parsedMs, now.getTime());
-  const source = row.actorName && row.actorName !== row.actorHandle ? row.actorName : undefined;
+
+  if (row.kind === "pick_settled" || row.kind === "market_alert") {
+    const isPick = row.kind === "pick_settled";
+    return {
+      id: `social:${row.id}`,
+      serverId: row.id,
+      kind: isPick ? "picks" : "cuotas",
+      icon: isPick ? "trophy" : "bell",
+      priority: isPick ? "normal" : "urgent",
+      title: row.title || (isPick ? "Pick calificado" : "Alerta de mercado"),
+      context: { text: row.body || row.postExcerpt || "" },
+      atIso,
+      actionLabel: isPick ? "Ver bitácora" : "Ver alertas",
+      href: safeInboxHref(row.href),
+    };
+  }
+
+  const actorHandle = row.actorHandle ?? "socio";
+  const actorName = row.actorName ?? actorHandle;
+  const source = actorName !== actorHandle ? actorName : undefined;
   const postHref = row.postId ? `/app/social?post=${encodeURIComponent(row.postId)}` : "/app/social";
 
   if (row.kind === "follow") {
@@ -352,11 +396,11 @@ export function fromServerSocialNotification(
       kind: "comunidad",
       icon: "users-plus",
       priority: "normal",
-      title: `@${row.actorHandle} empezó a seguirte`,
-      context: { text: `${row.actorName} te sigue en Comunidad.` },
+      title: `@${actorHandle} empezó a seguirte`,
+      context: { text: `${actorName} te sigue en Comunidad.` },
       atIso,
       actionLabel: "Ver perfil",
-      href: `/app/u/${encodeURIComponent(row.actorHandle)}`,
+      href: `/app/u/${encodeURIComponent(actorHandle)}`,
     };
   }
 
@@ -364,8 +408,8 @@ export function fromServerSocialNotification(
     const others = Math.max(0, (row.likeCount || 1) - 1);
     const title =
       others > 0
-        ? `A @${row.actorHandle} y ${others} más les gustó tu publicación`
-        : `A @${row.actorHandle} le gustó tu publicación`;
+        ? `A @${actorHandle} y ${others} más les gustó tu publicación`
+        : `A @${actorHandle} le gustó tu publicación`;
     return {
       id: `social:${row.id}`,
       serverId: row.id,
@@ -383,16 +427,16 @@ export function fromServerSocialNotification(
 
   const title =
     row.kind === "comment_reply"
-      ? `@${row.actorHandle} respondió tu comentario`
+      ? `@${actorHandle} respondió tu comentario`
       : row.kind === "mention"
-        ? `@${row.actorHandle} te mencionó en un comentario`
-        : `@${row.actorHandle} comentó tu publicación`;
+        ? `@${actorHandle} te mencionó en un comentario`
+        : `@${actorHandle} comentó tu publicación`;
   const contextText =
     row.postExcerpt
       ? `«${row.postExcerpt}»`
       : row.kind === "mention"
-        ? `${row.actorName} te mencionó en un hilo.`
-        : `${row.actorName} dejó un comentario.`;
+        ? `${actorName} te mencionó en un hilo.`
+        : `${actorName} dejó un comentario.`;
 
   return {
     id: `social:${row.id}`,

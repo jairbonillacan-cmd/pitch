@@ -2,7 +2,8 @@ import { randomUUID } from "node:crypto";
 import { and, count, desc, eq, sql } from "drizzle-orm";
 import type { Db } from "./billing";
 import { withDbTransaction, type DbExecutor } from "./client";
-import { marketAlerts, users, type MarketAlertRow, type NewMarketAlertRow } from "./schema";
+import { createPlatformNotification } from "./notifications";
+import { marketAlerts, users, type MarketAlertRow, type NewMarketAlertRow, type PlatformNotificationMeta } from "./schema";
 
 export type { MarketAlertRow, NewMarketAlertRow };
 
@@ -149,6 +150,7 @@ export interface RecordMarketAlertFiredInput {
   readonly userId?: string;
   readonly eventHash: string;
   readonly now?: Date;
+  readonly notification?: PlatformNotificationMeta;
 }
 
 export type MarketAlertMergedValidator = (merged: {
@@ -757,6 +759,15 @@ export async function recordMarketAlertFired(
 
     if (!updated) {
       return { ok: false, reason: "not_found" } as const;
+    }
+    if (params.notification) {
+      await createPlatformNotification(tx, {
+        userId: updated.userId,
+        kind: "market_alert",
+        dedupeKey: `alert:${updated.id}:${cleanHash}`,
+        meta: { ...params.notification, tone: "alert" },
+        now,
+      });
     }
     return { ok: true, alert: updated } as const;
   });

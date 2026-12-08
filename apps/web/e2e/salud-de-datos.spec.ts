@@ -99,18 +99,14 @@ test("Salud de datos y bajas reales: resguardo 403/404 en prod, bajas NFL en fic
   await expect(healthPanel).toContainText(".github/workflows/odds-refresh.yml");
   await expect(healthPanel).toContainText(".github/workflows/pre-mvp-snapshot.yml");
 
-  for (const league of [
-    "nfl",
-    "premier-league",
-    "laliga",
-    "bundesliga",
-    "serie-a",
-    "ligue-1",
-    "liga-mx",
-  ]) {
+  const nflRow = healthPanel.locator('[data-league-health-row="nfl"]');
+  await expect(nflRow).toBeVisible();
+  await expect(nflRow.locator('[data-cell-status="disabled"]')).toContainText("Apagado");
+  for (const league of ["premier-league", "laliga", "bundesliga", "serie-a", "ligue-1", "liga-mx"]) {
     const row = healthPanel.locator(`[data-league-health-row="${league}"]`);
     await expect(row).toBeVisible();
-    await expect(row.locator('[data-cell-status="disabled"]')).toContainText("Apagado");
+    await expect(row.locator('[data-cell-status="disabled"]')).toHaveCount(0);
+    await expect(row).toContainText(/Plantillas verificadas|Sin plantillas publicadas/);
   }
   await expect(healthPanel.locator('[data-league-health-row="nfl"]')).toContainText(
     "nflverse-cc-by-4.0",

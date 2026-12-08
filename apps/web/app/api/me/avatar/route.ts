@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { isAvatarPresetRef } from "@pitchlab/contracts";
 import { setMemberAvatarUrl } from "@pitchlab/db";
 import { withMemberMutation } from "../../../../src/server/api-guards";
 import {
@@ -48,7 +49,7 @@ export const POST = withMemberMutation(
       return NextResponse.json({ error: "perfil_no_encontrado" }, { status: 404 });
     }
 
-    if (saved.previousAvatarUrl && saved.previousAvatarUrl !== uploadedUrl && uploader.remove) {
+    if (saved.previousAvatarUrl && saved.previousAvatarUrl !== uploadedUrl && !isAvatarPresetRef(saved.previousAvatarUrl) && uploader.remove) {
       await uploader.remove(saved.previousAvatarUrl);
     }
 
@@ -65,7 +66,7 @@ export const DELETE = withMemberMutation(
     }
 
     const uploader = getAvatarUploader();
-    if (saved.previousAvatarUrl && uploader.remove) {
+    if (saved.previousAvatarUrl && !isAvatarPresetRef(saved.previousAvatarUrl) && isAvatarStorageEnabled() && uploader.remove) {
       await uploader.remove(saved.previousAvatarUrl);
     }
 

@@ -19,7 +19,7 @@ export const GET = withSessionRead(
     const upcoming = buildServerRawPlatformDataset()
       .games.filter((g) => g.status === "NS")
       .map((g) => g.id);
-    const tallies = await winnerVoteTallies(user.db, upcoming);
+    const tallies = await winnerVoteTallies(user.db, upcoming, user.userId);
     return NextResponse.json({ ok: true, tallies });
   },
 );
