@@ -15,6 +15,7 @@ const STATIC_CLUB_SEGMENTS = new Set([
   "juego-responsable",
   "lab",
   "momios",
+  "notifications",
   "parlays",
   "picks",
   "props",

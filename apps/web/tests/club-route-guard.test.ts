@@ -22,6 +22,11 @@ const opts = {
 };
 
 describe("resolveClubRoute", () => {
+  it("permite la bandeja completa de notificaciones como sección estática del Club", () => {
+    expect(resolveClubRoute("/app/notifications", opts)).toEqual({ kind: "ok", pathname: "/app/notifications" });
+    expect(resolveClubRoute("/app/notifications/", opts)).toEqual({ kind: "ok", pathname: "/app/notifications" });
+  });
+
   it("redirige alias legados conservando parámetros de consulta", () => {
     expect(resolveClubRoute("/app/account/referrals", opts)).toEqual({
       kind: "redirect",

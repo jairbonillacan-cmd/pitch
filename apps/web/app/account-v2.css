@@ -1412,7 +1412,7 @@ html[data-theme="light"] .pl-acct-status-pill--warn {
 .pl-acct-search-input {
   flex: 1 1 0%;
   min-width: 0;
-  min-height: 42px;
+  min-height: 44px;
   border: 0;
   background: transparent;
   color: var(--pl-text);
