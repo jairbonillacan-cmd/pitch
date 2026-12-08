@@ -273,8 +273,23 @@ async function main(): Promise<void> {
       });
     } else {
       console.log(
-        `[odds:refresh] Resultado: validTicks=${regen.validTicksCount}, conCuotaVigente=${regen.nWithFreshQuotesLt72h}/${regen.nOutlooksTotal}, wroteSnapshot=${regen.wroteLiveSnapshot}, wroteQuotes=${regen.wroteQuotesLedger}`,
+        `[odds:refresh] Resultado: validTicks=${regen.validTicksCount}, conCuotaVigente=${regen.nWithFreshQuotesLt72h}/${regen.nOutlooksTotal} (cobertura=${regen.nUpcomingFixturesCovered}/${regen.nUpcomingFixturesSeen}, status=${regen.captureStatus}), wroteSnapshot=${regen.wroteLiveSnapshot}, wroteQuotes=${regen.wroteQuotesLedger}`,
       );
+      if (
+        regen.validTicksCount > 0 &&
+        regen.nUpcomingFixturesCovered > 0 &&
+        regen.nWithFreshQuotesLt72h === 0
+      ) {
+        runtimeIncidents.push({
+          incidentKey: "odds::live_outlooks::zero_matched_quotes",
+          kind: "stale_data",
+          severity: "warning",
+          targetLabel: "Panorama vivo Spacetime (live-outlooks.json)",
+          dataType: "momios",
+          workflowId: "odds-refresh",
+          message: `Hay ${regen.validTicksCount} cuotas frescas (< 72 h) y ${regen.nUpcomingFixturesCovered} partidos abiertos, pero 0 partidos emparejaron cuotas.`,
+        });
+      }
     }
 
     allAdaptersFailed =

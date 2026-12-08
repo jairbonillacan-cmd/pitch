@@ -1,39 +1,25 @@
-/**
- * Parte 1 + Parte 3 · Ensamblador y regenerador seguro de:
- *   - `data/odds_timeseries/quotes_latest.json` (serie viva `< 72 h` de cuotas auditadas)
- *   - `packages/spacetime/data/live_matchday_v3_snapshot.json` (`MatchOutlook[]` consumido por la app)
- *
- * Regla innegociable: si la validación común (Parte 3) rechaza el candidato o un lote falla,
- * se conserva intacto el archivo anterior en disco.
- */
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { getTeamAsset } from "@pitchlab/sports-assets";
-import {
-  OUTLOOK_SCHEMA_VERSION,
-  SERVICE_CONSTANTS_V3_2,
-  SHARP_SCRAPED_FALLBACK_ORDER,
-  buildMatchOutlook,
-  buildTeamMasterIndex,
-  synthesizeFootballSnapshotRowFromMaster,
-  synthesizeNflSnapshotRowFromMaster,
-  type LiveMatchupEdgeRecord,
-  type MatchOutlook,
-  type ModelArtifact,
-  type NFLLiveArtifactConfig,
-  type NFLModelArtifact,
-  type OddsSnapshotRow,
-  type TeamMasterFeatureRecord,
+import type {
+  ModelArtifact,
+  NFLLiveArtifactConfig,
+  NFLModelArtifact,
+  OddsSnapshotRow,
+  TeamMasterFeatureRecord,
 } from "@pitchlab/spacetime";
 import type { CanonicalLeague } from "../mappings.js";
 import {
+  LIVE_OUTLOOKS_FILENAME,
+  LIVE_OUTLOOKS_SCHEMA_VERSION,
   parseStrictIsoMs,
-  validateLiveOddsSnapshotCandidate,
+  validateLiveOutlooksCandidate,
   validateOddsTickBatch,
   type LiveMatchdaySnapshotPayload,
+  type LiveOutlooksSnapshotPayload,
   type ValidationIssue,
 } from "../validation/snapshot-validator.js";
-import { loadUpcomingMatchesFromSnapshots, type UpcomingLeagueMatchInfo } from "./cadence-scheduler.js";
+import { buildLiveOutlooksSnapshot } from "./live-outlooks-builder.js";
 
 export const QUOTES_LATEST_SCHEMA_VERSION = "quotes_latest_v1.0.0";
 export const DEFAULT_MAX_QUOTE_AGE_HOURS = 72;
@@ -78,22 +64,13 @@ const V3_LEAGUE_TO_APP: Readonly<Record<string, CanonicalLeague>> = {
   NFL: "nfl",
 };
 
-const SOCCER_V3_TO_DIV: Readonly<Record<string, string>> = {
-  bundesliga: "D1",
-  epl: "E0",
-  laliga: "SP1",
-  "liga-mx": "MEX",
-  "ligue-1": "F1",
-  "serie-a": "I1",
-};
-
-const SHARP_BOOKS_SET = new Set<string>(SHARP_SCRAPED_FALLBACK_ORDER);
-
 const TEAM_ALIASES: Readonly<Record<string, string>> = {
   "chivas guadalajara": "guadalajara",
   chivas: "guadalajara",
   "xolos tijuana": "tijuana",
   "racing santander": "real racing",
+  "borussia m gladbach": "borussia monchengladbach",
+  "m gladbach": "monchengladbach",
 };
 
 const TOKEN_ALIASES: Readonly<Record<string, string>> = {
@@ -184,10 +161,6 @@ function aliasTokens(raw: string): string[] {
   return alias ? normalizeTokens(alias) : base;
 }
 
-/**
- * Similitud determinista de nombres entre los catálogos en español de `edge_matrix_records`
- * y los nombres canónicos de `mappings.ts`.
- */
 export function teamSimilarityScore(a: string, b: string): number {
   const ta = aliasTokens(a);
   const tb = aliasTokens(b);
@@ -195,15 +168,6 @@ export function teamSimilarityScore(a: string, b: string): number {
   const [shorter, longer] = ta.length <= tb.length ? [ta, tb] : [tb, ta];
   const longSet = new Set(longer);
   return shorter.every((tok) => longSet.has(tok)) ? shorter.length / longer.length : 0;
-}
-
-function slugToken(raw: string | null | undefined): string {
-  return String(raw ?? "")
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, " ")
-    .trim();
 }
 
 export function extractRowMatchMeta(row: OddsSnapshotRow): {
@@ -233,9 +197,13 @@ export function extractRowMatchMeta(row: OddsSnapshotRow): {
   };
 }
 
-function writeJsonAtomicPreservingEol(filePath: string, payload: unknown): void {
+function writeJsonAtomicPreservingEol(
+  filePath: string,
+  payload: unknown,
+  compact = false,
+): void {
   let eol = "\n";
-  if (existsSync(filePath)) {
+  if (!compact && existsSync(filePath)) {
     try {
       const sample = readFileSync(filePath, "utf8").slice(0, 4096);
       if (sample.includes("\r\n")) eol = "\r\n";
@@ -244,10 +212,30 @@ function writeJsonAtomicPreservingEol(filePath: string, payload: unknown): void 
     }
   }
   mkdirSync(dirname(filePath), { recursive: true });
-  const serialized = `${JSON.stringify(payload, null, 2)}\n`.replace(/\r?\n/g, eol);
+  const serialized = compact
+    ? `${JSON.stringify(payload)}\n`
+    : `${JSON.stringify(payload, null, 2)}\n`.replace(/\r?\n/g, eol);
   const tmpPath = `${filePath}.tmp-${process.pid}-${Date.now()}`;
   writeFileSync(tmpPath, serialized, "utf8");
   renameSync(tmpPath, filePath);
+}
+
+export function resolveLiveOutlooksPath(rootDir: string): string {
+  return resolve(rootDir, "data", "snapshots", LIVE_OUTLOOKS_FILENAME);
+}
+
+export function loadLiveOutlooksSnapshot(filePath: string): LiveOutlooksSnapshotPayload | null {
+  if (!existsSync(filePath)) return null;
+  try {
+    const raw = JSON.parse(readFileSync(filePath, "utf8")) as LiveOutlooksSnapshotPayload;
+    if (raw.schema_version !== LIVE_OUTLOOKS_SCHEMA_VERSION || !Array.isArray(raw.outlooks)) {
+      return null;
+    }
+    return raw;
+  } catch (err) {
+    void err;
+    return null;
+  }
 }
 
 export function loadQuotesLatestLedger(quotesFilePath: string): QuotesTimeseriesLedger | null {
@@ -262,10 +250,6 @@ export function loadQuotesLatestLedger(quotesFilePath: string): QuotesTimeseries
   }
 }
 
-/**
- * Filtra, valida (Parte 3) y fusiona ticks nuevos con los ticks vigentes (`< maxQuoteAgeHours`)
- * conservando únicamente la captura más reciente por clave natural.
- */
 export function mergeAndValidateOddsTicks(params: {
   readonly incomingTicks: readonly OddsSnapshotRow[];
   readonly existingTicks: readonly OddsSnapshotRow[];
@@ -279,7 +263,6 @@ export function mergeAndValidateOddsTicks(params: {
   const nowMs = params.nowMs ?? Date.now();
   const maxAgeMs = (params.maxQuoteAgeHours ?? DEFAULT_MAX_QUOTE_AGE_HOURS) * 3_600_000;
 
-  // 1. Revalidar y filtrar ticks existentes que sigan dentro de la ventana de 72 h y pre-kickoff
   const unexpiredExistingRaw = params.existingTicks.filter((t) => {
     const capMs = parseStrictIsoMs(t.ts_captured, { requireTimezone: true });
     const startMs = parseStrictIsoMs(t.ts_event_start, { requireTimezone: true });
@@ -290,14 +273,12 @@ export function mergeAndValidateOddsTicks(params: {
   });
   const unexpiredExisting = validateOddsTickBatch(unexpiredExistingRaw, { nowMs }).acceptedRows;
 
-  // 2. Validar ticks entrantes con el validador común de Parte 3
   const batchValidation = validateOddsTickBatch(params.incomingTicks, { nowMs });
   const acceptedIncoming = batchValidation.acceptedRows.filter((row) => {
     const capMs = parseStrictIsoMs(row.ts_captured, { requireTimezone: true });
     return capMs !== null && nowMs - capMs <= maxAgeMs;
   });
 
-  // 3. Deduplicar por partido + mercado + línea + selección + casa quedándonos con la captura más nueva
   const mergedMap = new Map<string, OddsSnapshotRow>();
   for (const tick of [...unexpiredExisting, ...acceptedIncoming]) {
     const meta = extractRowMatchMeta(tick);
@@ -306,6 +287,7 @@ export function mergeAndValidateOddsTicks(params: {
       meta.appLeague,
       meta.homeTeamId,
       meta.awayTeamId,
+      tick.ts_event_start,
       tick.market.toLowerCase(),
       tick.line === null || tick.line === undefined ? "null" : String(tick.line),
       tick.selection.toLowerCase(),
@@ -350,81 +332,37 @@ export function mergeAndValidateOddsTicks(params: {
   };
 }
 
-function groupTicksIntoOddsSnapshots(
-  ticks: readonly OddsSnapshotRow[],
-  matchupId: string,
-): OddsSnapshotRow[] {
-  return ticks.map((t) => ({
-    ...t,
-    event_id: matchupId,
-  }));
-}
-
-function findMatchingUpcomingFixture(
-  rec: LiveMatchupEdgeRecord,
-  upcomingByAppLeague: ReadonlyMap<CanonicalLeague, readonly UpcomingLeagueMatchInfo[]>,
-): UpcomingLeagueMatchInfo | null {
-  const appLeague = V3_LEAGUE_TO_APP[String(rec.league ?? "").trim().toLowerCase()];
-  if (!appLeague) return null;
-  const list = upcomingByAppLeague.get(appLeague) ?? [];
-  let best: UpcomingLeagueMatchInfo | null = null;
-  let bestScore = 0;
-  for (const item of list) {
-    const h = teamSimilarityScore(rec.home_team, item.homeTeam);
-    const a = teamSimilarityScore(rec.away_team, item.awayTeam);
-    const score = h > 0 && a > 0 ? h + a : 0;
-    if (score > bestScore) {
-      best = item;
-      bestScore = score;
-    }
-  }
-  return best;
-}
-
-interface EnrichedTick {
-  readonly row: OddsSnapshotRow;
-  readonly homeTeamName: string;
-  readonly awayTeamName: string;
-}
-
-function findMatchingTicksForRecord(
-  rec: LiveMatchupEdgeRecord,
-  ticksByAppLeague: ReadonlyMap<CanonicalLeague, readonly EnrichedTick[]>,
-  kickoffMs: number | null,
-  decisionMs: number,
-): OddsSnapshotRow[] {
-  const appLeague = V3_LEAGUE_TO_APP[String(rec.league ?? "").trim().toLowerCase()];
-  if (!appLeague) return [];
-  const candidates = ticksByAppLeague.get(appLeague) ?? [];
-  return candidates
-    .filter((entry) => {
-      const h = teamSimilarityScore(rec.home_team, entry.homeTeamName);
-      const a = teamSimilarityScore(rec.away_team, entry.awayTeamName);
-      if (h <= 0 || a <= 0) return false;
-      const capMs = parseStrictIsoMs(entry.row.ts_captured, { requireTimezone: true });
-      if (capMs === null || capMs > decisionMs) return false;
-      if (kickoffMs !== null && capMs > kickoffMs) return false;
-      return true;
+function liveOutlooksSignature(snapshot: LiveOutlooksSnapshotPayload | null): string {
+  if (!snapshot) return "";
+  return snapshot.outlooks
+    .map((o) => {
+      const mktParts = o.markets
+        .filter((m) => m.market !== null)
+        .map((m) => `${m.marketKey}:${m.market?.book}:${m.market?.tsCaptured}`)
+        .sort()
+        .join(",");
+      return `${o.matchId}|${o.kickoffUtc ?? ""}|${mktParts}`;
     })
-    .map((entry) => entry.row);
+    .sort()
+    .join("\n");
 }
 
 export interface RegenerateLiveOddsResult {
   readonly ok: boolean;
   readonly wroteLiveSnapshot: boolean;
   readonly wroteQuotesLedger: boolean;
+  readonly liveOutlooksPath: string;
   readonly generatedAtUtc: string;
   readonly validTicksCount: number;
   readonly rejectedIssues: readonly ValidationIssue[];
   readonly nOutlooksTotal: number;
+  readonly nUpcomingFixturesSeen: number;
+  readonly nUpcomingFixturesCovered: number;
   readonly nWithFreshQuotesLt72h: number;
   readonly nWithFreshSharpQuotesLt72h: number;
+  readonly captureStatus: string;
 }
 
-/**
- * Regenera `quotes_latest.json` y `live_matchday_v3_snapshot.json` validando extremo a extremo
- * con Parte 3. Si el candidato falla validación, deja intacto el snapshot previo en disco.
- */
 export function regenerateLiveMatchdaySnapshot(params: {
   readonly rootDir: string;
   readonly incomingTicks: readonly OddsSnapshotRow[];
@@ -440,11 +378,12 @@ export function regenerateLiveMatchdaySnapshot(params: {
   const maxQuoteAgeHours = params.maxQuoteAgeHours ?? DEFAULT_MAX_QUOTE_AGE_HOURS;
 
   const spacetimeDataDir = resolve(params.rootDir, "packages", "spacetime", "data");
-  const liveSnapshotPath = resolve(spacetimeDataDir, "live_matchday_v3_snapshot.json");
+  const fixtureSnapshotPath = resolve(spacetimeDataDir, "live_matchday_v3_snapshot.json");
   const footballModelPath = resolve(spacetimeDataDir, "model_motor_a.json");
   const nflModelPath = resolve(spacetimeDataDir, "model_nfl.json");
   const quotesLatestPath = resolve(params.rootDir, "data", "odds_timeseries", "quotes_latest.json");
   const snapshotsRoot = resolve(params.rootDir, "data", "snapshots");
+  const liveOutlooksPath = resolveLiveOutlooksPath(params.rootDir);
 
   const existingLedger = loadQuotesLatestLedger(quotesLatestPath);
   const merged = mergeAndValidateOddsTicks({
@@ -454,182 +393,34 @@ export function regenerateLiveMatchdaySnapshot(params: {
     maxQuoteAgeHours,
   });
 
-  const previousLive = JSON.parse(
-    readFileSync(liveSnapshotPath, "utf8"),
+  const baseFixture = JSON.parse(
+    readFileSync(fixtureSnapshotPath, "utf8"),
   ) as LiveMatchdaySnapshotPayload;
+  const previousLiveOutlooks = loadLiveOutlooksSnapshot(liveOutlooksPath);
   const footballModel = JSON.parse(readFileSync(footballModelPath, "utf8")) as ModelArtifact;
   const nflModel = JSON.parse(readFileSync(nflModelPath, "utf8")) as NFLModelArtifact &
     NFLLiveArtifactConfig;
+  const teamMasterRecords = baseFixture.team_master_records as TeamMasterFeatureRecord[];
 
-  const teamMasterRecords = previousLive.team_master_records as TeamMasterFeatureRecord[];
-  const edgeMatrixRecords = previousLive.edge_matrix_records as LiveMatchupEdgeRecord[];
-  const previousOutlooksById = new Map(
-    (previousLive.outlooks ?? []).map((o) => [o.matchId, o]),
-  );
-
-  const teamIndex = buildTeamMasterIndex(teamMasterRecords, nflModel);
-
-  const upcomingMatches = loadUpcomingMatchesFromSnapshots(snapshotsRoot, nowMs);
-  const upcomingByLeague = new Map<CanonicalLeague, UpcomingLeagueMatchInfo[]>();
-  for (const m of upcomingMatches) {
-    const list = upcomingByLeague.get(m.league) ?? [];
-    list.push(m);
-    upcomingByLeague.set(m.league, list);
-  }
-
-  const ticksByLeague = new Map<CanonicalLeague, EnrichedTick[]>();
-  for (const row of merged.validTicks) {
-    const meta = extractRowMatchMeta(row);
-    if (!meta) continue;
-    const list = ticksByLeague.get(meta.appLeague) ?? [];
-    list.push({
-      row,
-      homeTeamName: meta.homeTeamName,
-      awayTeamName: meta.awayTeamName,
-    });
-    ticksByLeague.set(meta.appLeague, list);
-  }
-
-  const outlooks: MatchOutlook[] = [];
-  const countsByLeague: Record<string, number> = {};
-  let nFootball = 0;
-  let nNfl = 0;
-  let nWithFreshSharp = 0;
-  let nWithAnyFresh = 0;
-
-  for (const rec of edgeMatrixRecords) {
-    const leagueRaw = String(rec.league ?? "").trim().toLowerCase();
-    const sportRaw = String(rec.sport ?? "").trim().toLowerCase();
-    const isNfl = leagueRaw === "nfl";
-    const soccerDiv = SOCCER_V3_TO_DIV[leagueRaw];
-    if (!isNfl && !soccerDiv) continue;
-
-    const prevOutlook = previousOutlooksById.get(rec.matchup_id);
-    const matchedUpcoming = findMatchingUpcomingFixture(rec, upcomingByLeague);
-    const kickoffUtc = matchedUpcoming?.kickoffUtc ?? prevOutlook?.kickoffUtc ?? rec.kickoff_utc ?? null;
-    const kickoffMs = kickoffUtc ? parseStrictIsoMs(kickoffUtc, { requireTimezone: true }) : null;
-
-    const matchedTicks = findMatchingTicksForRecord(rec, ticksByLeague, kickoffMs, nowMs);
-    const oddsSnapshots = groupTicksIntoOddsSnapshots(matchedTicks, rec.matchup_id);
-
-    const sHome = slugToken(rec.home_team);
-    const sAway = slugToken(rec.away_team);
-    const homeMaster =
-      teamIndex.byLeagueSlug.get(`${leagueRaw}::${sHome}`) ??
-      teamIndex.bySportSlug.get(`${sportRaw}::${sHome}`) ??
-      null;
-    const awayMaster =
-      teamIndex.byLeagueSlug.get(`${leagueRaw}::${sAway}`) ??
-      teamIndex.bySportSlug.get(`${sportRaw}::${sAway}`) ??
-      null;
-
-    const outlook = isNfl
-      ? (() => {
-          const homeAbbr = teamIndex.nflSlugToAbbr.get(sHome) ?? "";
-          const awayAbbr = teamIndex.nflSlugToAbbr.get(sAway) ?? "";
-          const synthNfl = synthesizeNflSnapshotRowFromMaster(
-            homeAbbr,
-            awayAbbr,
-            homeMaster,
-            awayMaster,
-            rec,
-            nflModel,
-            SERVICE_CONSTANTS_V3_2,
-          );
-          return buildMatchOutlook({
-            matchId: rec.matchup_id,
-            sport: "nfl",
-            league: rec.league,
-            homeTeam: rec.home_team,
-            awayTeam: rec.away_team,
-            tsDecision: nowIso,
-            kickoffUtc,
-            nfl: {
-              nflRow: synthNfl.row,
-              nflModel,
-              liveContext: synthNfl.liveContext,
-              liveConfig: nflModel,
-            },
-            oddsSnapshots,
-            maxQuoteAgeMinutes: maxQuoteAgeHours * 60,
-          });
-        })()
-      : (() => {
-          const synth = synthesizeFootballSnapshotRowFromMaster(
-            soccerDiv!,
-            homeMaster,
-            awayMaster,
-            rec,
-            footballModel,
-            SERVICE_CONSTANTS_V3_2,
-          );
-          return buildMatchOutlook({
-            matchId: rec.matchup_id,
-            sport: "football",
-            league: rec.league,
-            homeTeam: rec.home_team,
-            awayTeam: rec.away_team,
-            tsDecision: nowIso,
-            kickoffUtc,
-            football: {
-              footballRow: synth.row,
-              footballModel,
-            },
-            oddsSnapshots,
-            maxQuoteAgeMinutes: maxQuoteAgeHours * 60,
-          });
-        })();
-
-    outlooks.push(outlook);
-    countsByLeague[leagueRaw] = (countsByLeague[leagueRaw] ?? 0) + 1;
-    if (outlook.sport === "football") nFootball += 1;
-    else nNfl += 1;
-
-    if (outlook.dataQuality.sharpMarketAvailable) {
-      nWithFreshSharp += 1;
-    }
-    if (outlook.markets.some((m) => m.market !== null)) {
-      nWithAnyFresh += 1;
-    }
-  }
-
-  const orderedCounts: Record<string, number> = {};
-  for (const key of Object.keys(countsByLeague).sort()) {
-    orderedCounts[key] = countsByLeague[key]!;
-  }
-
-  const elapsedMs = Number.parseFloat((performance.now() - startedAt).toFixed(4));
-  const candidateSnapshot: LiveMatchdaySnapshotPayload = {
-    ...previousLive,
-    generated_at: nowIso,
-    outlooks_meta: {
-      schema_version: OUTLOOK_SCHEMA_VERSION,
-      generated_at_utc: nowIso,
-      max_quote_age_hours: maxQuoteAgeHours,
-      n_outlooks_total: outlooks.length,
-      n_football: nFootball,
-      n_nfl: nNfl,
-      counts_by_league: orderedCounts,
-      n_with_fresh_sharp_quotes_lt_72h: nWithFreshSharp,
-      n_with_any_fresh_quotes_lt_72h: nWithAnyFresh,
-      timeseries_files_scanned: existingLedger ? 1 : 0,
-      timeseries_rows_validated: merged.validTicks.length,
-      timeseries_rows_fresh_lt_72h: merged.validTicks.length,
-      capture_status:
-        nWithAnyFresh > 0
-          ? "active_permitted_capture"
-          : params.activeSources.length > 0
-            ? "active_no_matching_events"
-            : "prospective_capture_pending",
-      health_generated_at_utc: nowIso,
-      regeneration_latency_ms: elapsedMs,
-      active_sources: [...params.activeSources],
-    },
-    outlooks,
-  };
-
-  const validation = validateLiveOddsSnapshotCandidate(candidateSnapshot, previousLive, {
+  const built = buildLiveOutlooksSnapshot({
+    snapshotsRoot,
+    teamMasterRecords,
+    footballModel,
+    nflModel,
+    validTicks: merged.validTicks,
+    activeSources: params.activeSources,
+    nowIso,
     nowMs,
+    maxQuoteAgeHours,
+    timeseriesFilesScanned: existingLedger ? 1 : 0,
+    startedAtMs: startedAt,
+    extractRowMatchMeta,
+    teamSimilarityScore,
+  });
+
+  const validation = validateLiveOutlooksCandidate(built.payload, previousLiveOutlooks, {
+    nowMs,
+    upcomingCount: built.upcomingFixturesSeen,
   });
 
   if (!validation.ok) {
@@ -637,24 +428,32 @@ export function regenerateLiveMatchdaySnapshot(params: {
       ok: false,
       wroteLiveSnapshot: false,
       wroteQuotesLedger: false,
-      generatedAtUtc: previousLive.generated_at,
-      validTicksCount: merged.validTicks.length,
+      liveOutlooksPath,
+      generatedAtUtc: previousLiveOutlooks?.generated_at ?? baseFixture.generated_at,
+      validTicksCount: built.totalFreshTicksUsed,
       rejectedIssues: [...merged.rejectedIssues, ...validation.issues],
-      nOutlooksTotal: previousLive.outlooks.length,
-      nWithFreshQuotesLt72h: previousLive.outlooks_meta?.n_with_any_fresh_quotes_lt_72h ?? 0,
+      nOutlooksTotal: previousLiveOutlooks?.outlooks.length ?? 0,
+      nUpcomingFixturesSeen: built.upcomingFixturesSeen,
+      nUpcomingFixturesCovered: previousLiveOutlooks?.outlooks.length ?? 0,
+      nWithFreshQuotesLt72h: previousLiveOutlooks?.outlooks_meta.n_with_any_fresh_quotes_lt_72h ?? 0,
       nWithFreshSharpQuotesLt72h:
-        previousLive.outlooks_meta?.n_with_fresh_sharp_quotes_lt_72h ?? 0,
+        previousLiveOutlooks?.outlooks_meta.n_with_fresh_sharp_quotes_lt_72h ?? 0,
+      captureStatus: previousLiveOutlooks?.outlooks_meta.capture_status ?? "validation_rejected",
     };
   }
 
-  const prevFreshCount = previousLive.outlooks_meta?.n_with_any_fresh_quotes_lt_72h ?? 0;
+  const prevFreshCount = previousLiveOutlooks?.outlooks_meta.n_with_any_fresh_quotes_lt_72h ?? -1;
+  const outlooksChanged =
+    liveOutlooksSignature(previousLiveOutlooks) !== liveOutlooksSignature(built.payload);
   const shouldWriteQuotes =
     !params.dryRun && (merged.changed || (!existingLedger && merged.validTicks.length > 0));
   const shouldWriteSnapshot =
     !params.dryRun &&
     (Boolean(params.forceSnapshotWrite) ||
+      !previousLiveOutlooks ||
+      outlooksChanged ||
       merged.changed ||
-      prevFreshCount !== nWithAnyFresh);
+      prevFreshCount !== built.nWithAnyFresh);
 
   if (shouldWriteQuotes) {
     const ledgerPayload: QuotesTimeseriesLedger = {
@@ -668,18 +467,24 @@ export function regenerateLiveMatchdaySnapshot(params: {
   }
 
   if (shouldWriteSnapshot) {
-    writeJsonAtomicPreservingEol(liveSnapshotPath, candidateSnapshot);
+    writeJsonAtomicPreservingEol(liveOutlooksPath, built.payload, true);
   }
 
   return {
     ok: true,
     wroteLiveSnapshot: shouldWriteSnapshot,
     wroteQuotesLedger: shouldWriteQuotes,
-    generatedAtUtc: shouldWriteSnapshot ? nowIso : previousLive.generated_at,
-    validTicksCount: merged.validTicks.length,
+    liveOutlooksPath,
+    generatedAtUtc: shouldWriteSnapshot
+      ? nowIso
+      : (previousLiveOutlooks?.generated_at ?? nowIso),
+    validTicksCount: built.totalFreshTicksUsed,
     rejectedIssues: merged.rejectedIssues,
-    nOutlooksTotal: outlooks.length,
-    nWithFreshQuotesLt72h: nWithAnyFresh,
-    nWithFreshSharpQuotesLt72h: nWithFreshSharp,
+    nOutlooksTotal: built.payload.outlooks.length,
+    nUpcomingFixturesSeen: built.upcomingFixturesSeen,
+    nUpcomingFixturesCovered: built.upcomingFixturesCovered,
+    nWithFreshQuotesLt72h: built.nWithAnyFresh,
+    nWithFreshSharpQuotesLt72h: built.nWithFreshSharp,
+    captureStatus: built.payload.outlooks_meta.capture_status,
   };
 }

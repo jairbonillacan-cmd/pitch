@@ -36,9 +36,15 @@ import {
 import { renderEmail, supportEmail, type DataHealthAlertProps } from "@pitchlab/emails";
 import {
   extractRowMatchMeta,
+  loadLiveOutlooksSnapshot,
   loadQuotesLatestLedger,
+  resolveLiveOutlooksPath,
 } from "../odds/regenerate-live-snapshot.js";
-import { parseStrictIsoMs, type LiveMatchdaySnapshotPayload } from "../validation/snapshot-validator.js";
+import {
+  parseStrictIsoMs,
+  type LiveMatchdaySnapshotPayload,
+  type LiveOutlooksSnapshotPayload,
+} from "../validation/snapshot-validator.js";
 
 export const LEAGUE_DISPLAY_LABELS: Readonly<Record<string, string>> = {
   nfl: "NFL",
@@ -347,8 +353,11 @@ export async function evaluateAndReportDataHealth(
   const prevLedger = loadExistingAlertLedger(alertLedgerPath);
 
   const quotesLedger = loadQuotesLatestLedger(quotesLatestPath);
-  let liveSnapshot: LiveMatchdaySnapshotPayload | null = null;
-  if (existsSync(liveSnapshotPath)) {
+  const liveOutlooks: LiveOutlooksSnapshotPayload | null = loadLiveOutlooksSnapshot(
+    resolveLiveOutlooksPath(options.rootDir),
+  );
+  let liveSnapshot: LiveMatchdaySnapshotPayload | LiveOutlooksSnapshotPayload | null = liveOutlooks;
+  if (!liveSnapshot && existsSync(liveSnapshotPath)) {
     try {
       liveSnapshot = JSON.parse(readFileSync(liveSnapshotPath, "utf8")) as LiveMatchdaySnapshotPayload;
     } catch (err) {

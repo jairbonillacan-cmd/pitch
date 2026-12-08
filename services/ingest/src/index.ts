@@ -28,6 +28,7 @@ export * from "./odds/legal-registry.js";
 export * from "./odds/the-odds-api.js";
 export * from "./odds/betfair-exchange.js";
 export * from "./odds/cadence-scheduler.js";
+export * from "./odds/live-outlooks-builder.js";
 export * from "./odds/regenerate-live-snapshot.js";
 export * from "./adapters/injuries.js";
 export * from "./adapters/lineups.js";
