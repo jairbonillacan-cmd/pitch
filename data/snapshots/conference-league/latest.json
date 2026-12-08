@@ -5,473 +5,11 @@
   "season": "conference-league-2026-27",
   "seasonLabel": "2026/27",
   "periodLabel": "League phase · Matchday 4",
-  "updatedAt": "2026-12-06T19:04:09.802Z",
+  "updatedAt": "2026-12-08T00:20:18.371Z",
   "source": "pitchlab-football-v2",
   "provenance": "derived",
   "isDemo": false,
   "teamRates": {
-    "conference-league.atletic-escaldes": {
-      "teamId": "conference-league.atletic-escaldes",
-      "name": "Atlètic Club Escaldes",
-      "shortName": "Atlètic Escaldes",
-      "code": "ATL",
-      "forPerGame": 1,
-      "againstPerGame": 2,
-      "gamesPlayed": 4,
-      "adjustedFor": 1.1125509668074673,
-      "adjustedAgainst": 1.3275984719216538
-    },
-    "conference-league.mornar-bar": {
-      "teamId": "conference-league.mornar-bar",
-      "name": "FK Mornar Bar",
-      "shortName": "FK Mornar Bar",
-      "code": "MOR",
-      "forPerGame": 1,
-      "againstPerGame": 2,
-      "gamesPlayed": 2,
-      "adjustedFor": 1.139328630473357,
-      "adjustedAgainst": 1.300990958379493
-    },
-    "conference-league.nomme-kalju": {
-      "teamId": "conference-league.nomme-kalju",
-      "name": "Nõmme Kalju",
-      "shortName": "Nõmme Kalju",
-      "code": "NOM",
-      "forPerGame": 1.75,
-      "againstPerGame": 2,
-      "gamesPlayed": 4,
-      "adjustedFor": 1.279278123516442,
-      "adjustedAgainst": 1.3272577946395767
-    },
-    "conference-league.linfield": {
-      "teamId": "conference-league.linfield",
-      "name": "Linfield",
-      "shortName": "Linfield",
-      "code": "LIN",
-      "forPerGame": 1,
-      "againstPerGame": 1.5,
-      "gamesPlayed": 2,
-      "adjustedFor": 1.1402240249852094,
-      "adjustedAgainst": 1.2105695723187162
-    },
-    "conference-league.hegelmann": {
-      "teamId": "conference-league.hegelmann",
-      "name": "FC Hegelmann",
-      "shortName": "Hegelmann",
-      "code": "HEG",
-      "forPerGame": 0.5,
-      "againstPerGame": 2,
-      "gamesPlayed": 2,
-      "adjustedFor": 1.0990151740377059,
-      "adjustedAgainst": 1.2960539247300393
-    },
-    "conference-league.paide-linnameeskond": {
-      "teamId": "conference-league.paide-linnameeskond",
-      "name": "Paide Linnameeskond",
-      "shortName": "Paide Linnameeskond",
-      "code": "PAI",
-      "forPerGame": 1.1666666666666667,
-      "againstPerGame": 1.3333333333333333,
-      "gamesPlayed": 6,
-      "adjustedFor": 1.1460314042526472,
-      "adjustedAgainst": 1.152877940948983
-    },
-    "conference-league.dila-gori": {
-      "teamId": "conference-league.dila-gori",
-      "name": "FC Dila Gori",
-      "shortName": "Dila Gori",
-      "code": "DIL",
-      "forPerGame": 0.75,
-      "againstPerGame": 2.25,
-      "gamesPlayed": 4,
-      "adjustedFor": 1.079632253648748,
-      "adjustedAgainst": 1.3905766944923055
-    },
-    "conference-league.virtus": {
-      "teamId": "conference-league.virtus",
-      "name": "SS Virtus",
-      "shortName": "SS Virtus",
-      "code": "VIR",
-      "forPerGame": 1,
-      "againstPerGame": 1.5,
-      "gamesPlayed": 2,
-      "adjustedFor": 1.1305917189603187,
-      "adjustedAgainst": 1.239358695353702
-    },
-    "conference-league.liepaja": {
-      "teamId": "conference-league.liepaja",
-      "name": "FK Liepaja",
-      "shortName": "FK Liepaja",
-      "code": "LIE",
-      "forPerGame": 1,
-      "againstPerGame": 1.5,
-      "gamesPlayed": 4,
-      "adjustedFor": 1.1287230385321705,
-      "adjustedAgainst": 1.2468443961778712
-    },
-    "conference-league.decic-tuzi": {
-      "teamId": "conference-league.decic-tuzi",
-      "name": "FK Dečić Tuzi",
-      "shortName": "FK Dečić Tuzi",
-      "code": "DEC",
-      "forPerGame": 0.5,
-      "againstPerGame": 1.5,
-      "gamesPlayed": 2,
-      "adjustedFor": 1.0868409528559309,
-      "adjustedAgainst": 1.2333504814968024
-    },
-    "conference-league.alashkert": {
-      "teamId": "conference-league.alashkert",
-      "name": "FC Alashkert",
-      "shortName": "Alashkert",
-      "code": "ALA",
-      "forPerGame": 0.75,
-      "againstPerGame": 1.5,
-      "gamesPlayed": 4,
-      "adjustedFor": 1.0454931333586528,
-      "adjustedAgainst": 1.2441744834888593
-    },
-    "conference-league.yelimay-semey": {
-      "teamId": "conference-league.yelimay-semey",
-      "name": "Yelimay Semey",
-      "shortName": "Yelimay Semey",
-      "code": "YEL",
-      "forPerGame": 1,
-      "againstPerGame": 1,
-      "gamesPlayed": 2,
-      "adjustedFor": 1.1511120309007359,
-      "adjustedAgainst": 1.1800279296567873
-    },
-    "conference-league.dinamo-minsk": {
-      "teamId": "conference-league.dinamo-minsk",
-      "name": "Dinamo Minsk",
-      "shortName": "Dinamo Minsk",
-      "code": "DIN",
-      "forPerGame": 0.8333333333333334,
-      "againstPerGame": 0.8333333333333334,
-      "gamesPlayed": 6,
-      "adjustedFor": 1.0819307382943704,
-      "adjustedAgainst": 1.0344569889575645
-    },
-    "conference-league.sileks-kratovo": {
-      "teamId": "conference-league.sileks-kratovo",
-      "name": "FK Sileks Kratovo",
-      "shortName": "FK Sileks Kratovo",
-      "code": "SIL",
-      "forPerGame": 0.5,
-      "againstPerGame": 0.5,
-      "gamesPlayed": 2,
-      "adjustedFor": 1.1152812557811218,
-      "adjustedAgainst": 1.1093205223257412
-    },
-    "conference-league.bohemian": {
-      "teamId": "conference-league.bohemian",
-      "name": "Bohemian FC",
-      "shortName": "Bohemian",
-      "code": "BOH",
-      "forPerGame": 1.3333333333333333,
-      "againstPerGame": 1.5,
-      "gamesPlayed": 6,
-      "adjustedFor": 1.1797644979050812,
-      "adjustedAgainst": 1.2243588855179883
-    },
-    "conference-league.st-joseph-s": {
-      "teamId": "conference-league.st-joseph-s",
-      "name": "St Joseph's FC",
-      "shortName": "St Joseph's",
-      "code": "STJ",
-      "forPerGame": 0,
-      "againstPerGame": 1,
-      "gamesPlayed": 2,
-      "adjustedFor": 1.0248310643238703,
-      "adjustedAgainst": 1.1593949313865208
-    },
-    "conference-league.marsaxlokk": {
-      "teamId": "conference-league.marsaxlokk",
-      "name": "Marsaxlokk FC",
-      "shortName": "Marsaxlokk",
-      "code": "MAR",
-      "forPerGame": 0,
-      "againstPerGame": 2,
-      "gamesPlayed": 2,
-      "adjustedFor": 1.057056161618278,
-      "adjustedAgainst": 1.303467054475703
-    },
-    "conference-league.pyunik-yerevan": {
-      "teamId": "conference-league.pyunik-yerevan",
-      "name": "Pyunik Yerevan",
-      "shortName": "Pyunik Yerevan",
-      "code": "PYU",
-      "forPerGame": 1,
-      "againstPerGame": 0.25,
-      "gamesPlayed": 4,
-      "adjustedFor": 1.090118559125085,
-      "adjustedAgainst": 0.9808798905944492
-    },
-    "conference-league.velez-mostar": {
-      "teamId": "conference-league.velez-mostar",
-      "name": "FK Velež Mostar",
-      "shortName": "FK Velež Mostar",
-      "code": "VEL",
-      "forPerGame": 0.5,
-      "againstPerGame": 1.25,
-      "gamesPlayed": 4,
-      "adjustedFor": 0.9849555671167922,
-      "adjustedAgainst": 1.1767913788350308
-    },
-    "conference-league.milsami-orhei": {
-      "teamId": "conference-league.milsami-orhei",
-      "name": "FC Milsami Orhei",
-      "shortName": "Milsami Orhei",
-      "code": "MIL",
-      "forPerGame": 0.5,
-      "againstPerGame": 1,
-      "gamesPlayed": 2,
-      "adjustedFor": 1.095435483705088,
-      "adjustedAgainst": 1.1891633455934503
-    },
-    "conference-league.mondorf-les-bains": {
-      "teamId": "conference-league.mondorf-les-bains",
-      "name": "US Mondorf-Les-Bains",
-      "shortName": "US Mondorf-Les-Bains",
-      "code": "MON",
-      "forPerGame": 1,
-      "againstPerGame": 1,
-      "gamesPlayed": 2,
-      "adjustedFor": 1.1326567577255775,
-      "adjustedAgainst": 1.1496689766448442
-    },
-    "conference-league.dinamo-tbilisi": {
-      "teamId": "conference-league.dinamo-tbilisi",
-      "name": "Dinamo Tbilisi",
-      "shortName": "Dinamo Tbilisi",
-      "code": "DIN",
-      "forPerGame": 1.75,
-      "againstPerGame": 2.25,
-      "gamesPlayed": 4,
-      "adjustedFor": 1.2452493527379167,
-      "adjustedAgainst": 1.3781620245399315
-    },
-    "conference-league.caernarfon-town": {
-      "teamId": "conference-league.caernarfon-town",
-      "name": "Caernarfon Town",
-      "shortName": "Caernarfon Town",
-      "code": "CAE",
-      "forPerGame": 0,
-      "againstPerGame": 5,
-      "gamesPlayed": 2,
-      "adjustedFor": 1.050132940419288,
-      "adjustedAgainst": 1.6116369679687075
-    },
-    "conference-league.fci-levadia-tallinn": {
-      "teamId": "conference-league.fci-levadia-tallinn",
-      "name": "FCI Levadia Tallinn",
-      "shortName": "FCI Levadia Tallinn",
-      "code": "FCI",
-      "forPerGame": 3,
-      "againstPerGame": 0.5,
-      "gamesPlayed": 4,
-      "adjustedFor": 1.5146515984625042,
-      "adjustedAgainst": 1.032405882762481
-    },
-    "conference-league.europa": {
-      "teamId": "conference-league.europa",
-      "name": "Europa FC",
-      "shortName": "Europa",
-      "code": "EUR",
-      "forPerGame": 0,
-      "againstPerGame": 3,
-      "gamesPlayed": 2,
-      "adjustedFor": 1.048436109759129,
-      "adjustedAgainst": 1.3952305213808867
-    },
-    "conference-league.kf-shkendija": {
-      "teamId": "conference-league.kf-shkendija",
-      "name": "KF Shkëndija",
-      "shortName": "KF Shkëndija",
-      "code": "KFS",
-      "forPerGame": 1.8333333333333333,
-      "againstPerGame": 0.8333333333333334,
-      "gamesPlayed": 6,
-      "adjustedFor": 1.3091305238947735,
-      "adjustedAgainst": 1.0451383506948213
-    },
-    "conference-league.kf-vllaznia": {
-      "teamId": "conference-league.kf-vllaznia",
-      "name": "KF Vllaznia",
-      "shortName": "KF Vllaznia",
-      "code": "KFV",
-      "forPerGame": 1,
-      "againstPerGame": 3,
-      "gamesPlayed": 2,
-      "adjustedFor": 1.1520203887549392,
-      "adjustedAgainst": 1.3855004187754905
-    },
-    "conference-league.malisheva": {
-      "teamId": "conference-league.malisheva",
-      "name": "FC Malisheva",
-      "shortName": "Malisheva",
-      "code": "MAL",
-      "forPerGame": 2.25,
-      "againstPerGame": 1.5,
-      "gamesPlayed": 4,
-      "adjustedFor": 1.3840973506136167,
-      "adjustedAgainst": 1.2351244444803258
-    },
-    "conference-league.glentoran": {
-      "teamId": "conference-league.glentoran",
-      "name": "Glentoran",
-      "shortName": "Glentoran",
-      "code": "GLE",
-      "forPerGame": 0.5,
-      "againstPerGame": 2,
-      "gamesPlayed": 2,
-      "adjustedFor": 1.099308314722967,
-      "adjustedAgainst": 1.2718060505429718
-    },
-    "conference-league.rfs": {
-      "teamId": "conference-league.rfs",
-      "name": "RFS",
-      "shortName": "RFS",
-      "code": "RFS",
-      "forPerGame": 1.6666666666666667,
-      "againstPerGame": 1.1666666666666667,
-      "gamesPlayed": 6,
-      "adjustedFor": 1.2925180067734547,
-      "adjustedAgainst": 1.150748017382538
-    },
-    "conference-league.ofk-petrovac": {
-      "teamId": "conference-league.ofk-petrovac",
-      "name": "OFK Petrovac",
-      "shortName": "OFK Petrovac",
-      "code": "OFK",
-      "forPerGame": 1,
-      "againstPerGame": 2.5,
-      "gamesPlayed": 2,
-      "adjustedFor": 1.1056512133769614,
-      "adjustedAgainst": 1.306924658555425
-    },
-    "conference-league.zalgiris": {
-      "teamId": "conference-league.zalgiris",
-      "name": "FK Žalgiris",
-      "shortName": "FK Žalgiris",
-      "code": "ZAL",
-      "forPerGame": 2.3333333333333335,
-      "againstPerGame": 2.6666666666666665,
-      "gamesPlayed": 6,
-      "adjustedFor": 1.469144540026872,
-      "adjustedAgainst": 1.578761828314044
-    },
-    "conference-league.nsi-runavik": {
-      "teamId": "conference-league.nsi-runavik",
-      "name": "NSÍ Runavík",
-      "shortName": "NSÍ Runavík",
-      "code": "NSI",
-      "forPerGame": 1.1666666666666667,
-      "againstPerGame": 1.3333333333333333,
-      "gamesPlayed": 6,
-      "adjustedFor": 1.151560089526248,
-      "adjustedAgainst": 1.151317166660165
-    },
-    "conference-league.amrun-spartans": {
-      "teamId": "conference-league.amrun-spartans",
-      "name": "Ħamrun Spartans FC",
-      "shortName": "Ħamrun Spartans",
-      "code": "AMR",
-      "forPerGame": 1,
-      "againstPerGame": 1.5,
-      "gamesPlayed": 2,
-      "adjustedFor": 1.1645178267488694,
-      "adjustedAgainst": 1.2299292111209565
-    },
-    "conference-league.penybont": {
-      "teamId": "conference-league.penybont",
-      "name": "Penybont",
-      "shortName": "Penybont",
-      "code": "PEN",
-      "forPerGame": 0,
-      "againstPerGame": 2,
-      "gamesPlayed": 2,
-      "adjustedFor": 1.0070210800083956,
-      "adjustedAgainst": 1.2732794376666932
-    },
-    "conference-league.santa-coloma": {
-      "teamId": "conference-league.santa-coloma",
-      "name": "FC Santa Coloma",
-      "shortName": "Santa Coloma",
-      "code": "SAN",
-      "forPerGame": 1.75,
-      "againstPerGame": 2.25,
-      "gamesPlayed": 4,
-      "adjustedFor": 1.2885520410957068,
-      "adjustedAgainst": 1.369207696668619
-    },
-    "conference-league.sarajevo": {
-      "teamId": "conference-league.sarajevo",
-      "name": "FK Sarajevo",
-      "shortName": "FK Sarajevo",
-      "code": "SAR",
-      "forPerGame": 1,
-      "againstPerGame": 1.5,
-      "gamesPlayed": 2,
-      "adjustedFor": 1.171259694870981,
-      "adjustedAgainst": 1.219684266450359
-    },
-    "conference-league.inter-turku": {
-      "teamId": "conference-league.inter-turku",
-      "name": "Inter Turku",
-      "shortName": "Inter Turku",
-      "code": "INT",
-      "forPerGame": 1.375,
-      "againstPerGame": 1.25,
-      "gamesPlayed": 8,
-      "adjustedFor": 1.216379935908242,
-      "adjustedAgainst": 1.1074777933357023
-    },
-    "conference-league.dinamo-city": {
-      "teamId": "conference-league.dinamo-city",
-      "name": "Dinamo City",
-      "shortName": "Dinamo City",
-      "code": "DIN",
-      "forPerGame": 1.625,
-      "againstPerGame": 0.875,
-      "gamesPlayed": 8,
-      "adjustedFor": 1.2659657821133439,
-      "adjustedAgainst": 1.0253021805338836
-    },
-    "conference-league.astana": {
-      "teamId": "conference-league.astana",
-      "name": "Astana",
-      "shortName": "Astana",
-      "code": "AST",
-      "forPerGame": 1,
-      "againstPerGame": 1,
-      "gamesPlayed": 2,
-      "adjustedFor": 1.183218024709045,
-      "adjustedAgainst": 1.1487657799580877
-    },
-    "conference-league.stjarnan-gar-ab-r": {
-      "teamId": "conference-league.stjarnan-gar-ab-r",
-      "name": "Stjarnan Garðabær",
-      "shortName": "Stjarnan Garðabær",
-      "code": "STJ",
-      "forPerGame": 1.5,
-      "againstPerGame": 1,
-      "gamesPlayed": 4,
-      "adjustedFor": 1.2273927986811797,
-      "adjustedAgainst": 1.126321303878752
-    },
-    "conference-league.vikingur-g-ta": {
-      "teamId": "conference-league.vikingur-g-ta",
-      "name": "Víkingur Gøta",
-      "shortName": "Víkingur Gøta",
-      "code": "VIK",
-      "forPerGame": 1.5,
-      "againstPerGame": 2.5,
-      "gamesPlayed": 2,
-      "adjustedFor": 1.2339687499120622,
-      "adjustedAgainst": 1.3465572296292887
-    },
     "conference-league.la-fiorita": {
       "teamId": "conference-league.la-fiorita",
       "name": "La Fiorita",
@@ -480,8 +18,8 @@
       "forPerGame": 0,
       "againstPerGame": 2,
       "gamesPlayed": 1,
-      "adjustedFor": 1.096412746791454,
-      "adjustedAgainst": 1.272744004805209
+      "adjustedFor": 1.0811379433526116,
+      "adjustedAgainst": 1.2597537615578178
     },
     "conference-league.una-strassen": {
       "teamId": "conference-league.una-strassen",
@@ -491,8 +29,118 @@
       "forPerGame": 0.6666666666666666,
       "againstPerGame": 1.6666666666666667,
       "gamesPlayed": 3,
-      "adjustedFor": 1.0972569124292861,
-      "adjustedAgainst": 1.2243564549693664
+      "adjustedFor": 1.084032567679334,
+      "adjustedAgainst": 1.2080292185517583
+    },
+    "conference-league.malisheva": {
+      "teamId": "conference-league.malisheva",
+      "name": "FC Malisheva",
+      "shortName": "Malisheva",
+      "code": "MAL",
+      "forPerGame": 2.6666666666666665,
+      "againstPerGame": 1.3333333333333333,
+      "gamesPlayed": 3,
+      "adjustedFor": 1.3939104411106211,
+      "adjustedAgainst": 1.1973790417082053
+    },
+    "conference-league.kf-vllaznia": {
+      "teamId": "conference-league.kf-vllaznia",
+      "name": "KF Vllaznia",
+      "shortName": "KF Vllaznia",
+      "code": "KFV",
+      "forPerGame": 0,
+      "againstPerGame": 5,
+      "gamesPlayed": 1,
+      "adjustedFor": 1.1100388546596551,
+      "adjustedAgainst": 1.4047821808976377
+    },
+    "conference-league.decic-tuzi": {
+      "teamId": "conference-league.decic-tuzi",
+      "name": "FK Dečić Tuzi",
+      "shortName": "FK Dečić Tuzi",
+      "code": "DEC",
+      "forPerGame": 1,
+      "againstPerGame": 2,
+      "gamesPlayed": 1,
+      "adjustedFor": 1.142376788897928,
+      "adjustedAgainst": 1.255258250329895
+    },
+    "conference-league.liepaja": {
+      "teamId": "conference-league.liepaja",
+      "name": "FK Liepaja",
+      "shortName": "FK Liepaja",
+      "code": "LIE",
+      "forPerGame": 1,
+      "againstPerGame": 2,
+      "gamesPlayed": 3,
+      "adjustedFor": 1.1456189439473707,
+      "adjustedAgainst": 1.2912790756481316
+    },
+    "conference-league.astana": {
+      "teamId": "conference-league.astana",
+      "name": "Astana",
+      "shortName": "Astana",
+      "code": "AST",
+      "forPerGame": 1,
+      "againstPerGame": 2,
+      "gamesPlayed": 1,
+      "adjustedFor": 1.1680662541831481,
+      "adjustedAgainst": 1.2425211483009162
+    },
+    "conference-league.dinamo-city": {
+      "teamId": "conference-league.dinamo-city",
+      "name": "Dinamo City",
+      "shortName": "Dinamo City",
+      "code": "DIN",
+      "forPerGame": 1.8571428571428572,
+      "againstPerGame": 0.8571428571428571,
+      "gamesPlayed": 7,
+      "adjustedFor": 1.3192486447948013,
+      "adjustedAgainst": 1.0101555554327888
+    },
+    "conference-league.yelimay-semey": {
+      "teamId": "conference-league.yelimay-semey",
+      "name": "Yelimay Semey",
+      "shortName": "Yelimay Semey",
+      "code": "YEL",
+      "forPerGame": 1,
+      "againstPerGame": 1,
+      "gamesPlayed": 1,
+      "adjustedFor": 1.1470996920321346,
+      "adjustedAgainst": 1.1908767105155353
+    },
+    "conference-league.alashkert": {
+      "teamId": "conference-league.alashkert",
+      "name": "FC Alashkert",
+      "shortName": "Alashkert",
+      "code": "ALA",
+      "forPerGame": 0.6666666666666666,
+      "againstPerGame": 1.6666666666666667,
+      "gamesPlayed": 3,
+      "adjustedFor": 1.0520430203988518,
+      "adjustedAgainst": 1.2378389775512368
+    },
+    "conference-league.inter-turku": {
+      "teamId": "conference-league.inter-turku",
+      "name": "Inter Turku",
+      "shortName": "Inter Turku",
+      "code": "INT",
+      "forPerGame": 1.4285714285714286,
+      "againstPerGame": 1.2857142857142858,
+      "gamesPlayed": 7,
+      "adjustedFor": 1.2085128758572388,
+      "adjustedAgainst": 1.1111489851907057
+    },
+    "conference-league.sarajevo": {
+      "teamId": "conference-league.sarajevo",
+      "name": "FK Sarajevo",
+      "shortName": "FK Sarajevo",
+      "code": "SAR",
+      "forPerGame": 1,
+      "againstPerGame": 2,
+      "gamesPlayed": 1,
+      "adjustedFor": 1.1868811985199639,
+      "adjustedAgainst": 1.218601271988159
     },
     "conference-league.ilves": {
       "teamId": "conference-league.ilves",
@@ -502,8 +150,8 @@
       "forPerGame": 1,
       "againstPerGame": 0.8,
       "gamesPlayed": 5,
-      "adjustedFor": 1.0957923565636063,
-      "adjustedAgainst": 1.0705812675170667
+      "adjustedFor": 1.0787081376562104,
+      "adjustedAgainst": 1.0650063793876825
     },
     "conference-league.differdange": {
       "teamId": "conference-league.differdange",
@@ -513,8 +161,8 @@
       "forPerGame": 1,
       "againstPerGame": 3,
       "gamesPlayed": 1,
-      "adjustedFor": 1.2036926794172245,
-      "adjustedAgainst": 1.3169358419547925
+      "adjustedFor": 1.1901575616727897,
+      "adjustedAgainst": 1.3009864448763742
     },
     "conference-league.torpedo-kutaisi": {
       "teamId": "conference-league.torpedo-kutaisi",
@@ -524,8 +172,8 @@
       "forPerGame": 0,
       "againstPerGame": 3,
       "gamesPlayed": 1,
-      "adjustedFor": 1.1083388962578535,
-      "adjustedAgainst": 1.3359999943791718
+      "adjustedFor": 1.093357566323391,
+      "adjustedAgainst": 1.3230767856293981
     },
     "conference-league.zir": {
       "teamId": "conference-league.zir",
@@ -535,8 +183,162 @@
       "forPerGame": 1.3333333333333333,
       "againstPerGame": 0.6666666666666666,
       "gamesPlayed": 3,
-      "adjustedFor": 1.205964879639015,
-      "adjustedAgainst": 1.0785022149832457
+      "adjustedFor": 1.1889423992562076,
+      "adjustedAgainst": 1.0620673702734433
+    },
+    "conference-league.paide-linnameeskond": {
+      "teamId": "conference-league.paide-linnameeskond",
+      "name": "Paide Linnameeskond",
+      "shortName": "Paide Linnameeskond",
+      "code": "PAI",
+      "forPerGame": 1.2,
+      "againstPerGame": 1.4,
+      "gamesPlayed": 5,
+      "adjustedFor": 1.1411373607099193,
+      "adjustedAgainst": 1.1585900833599367
+    },
+    "conference-league.hegelmann": {
+      "teamId": "conference-league.hegelmann",
+      "name": "FC Hegelmann",
+      "shortName": "Hegelmann",
+      "code": "HEG",
+      "forPerGame": 0,
+      "againstPerGame": 3,
+      "gamesPlayed": 1,
+      "adjustedFor": 1.1124503102559136,
+      "adjustedAgainst": 1.2945341753089437
+    },
+    "conference-league.st-joseph-s": {
+      "teamId": "conference-league.st-joseph-s",
+      "name": "St Joseph's FC",
+      "shortName": "St Joseph's",
+      "code": "STJ",
+      "forPerGame": 0,
+      "againstPerGame": 0,
+      "gamesPlayed": 1,
+      "adjustedFor": 1.0766588631885223,
+      "adjustedAgainst": 1.1135054407061324
+    },
+    "conference-league.bohemian": {
+      "teamId": "conference-league.bohemian",
+      "name": "Bohemian FC",
+      "shortName": "Bohemian",
+      "code": "BOH",
+      "forPerGame": 1.2,
+      "againstPerGame": 1.8,
+      "gamesPlayed": 5,
+      "adjustedFor": 1.139778030415301,
+      "adjustedAgainst": 1.2560737532907562
+    },
+    "conference-league.pyunik-yerevan": {
+      "teamId": "conference-league.pyunik-yerevan",
+      "name": "Pyunik Yerevan",
+      "shortName": "Pyunik Yerevan",
+      "code": "PYU",
+      "forPerGame": 0.3333333333333333,
+      "againstPerGame": 0.3333333333333333,
+      "gamesPlayed": 3,
+      "adjustedFor": 0.9752242618489886,
+      "adjustedAgainst": 1.0352607347595155
+    },
+    "conference-league.marsaxlokk": {
+      "teamId": "conference-league.marsaxlokk",
+      "name": "Marsaxlokk FC",
+      "shortName": "Marsaxlokk",
+      "code": "MAR",
+      "forPerGame": 0,
+      "againstPerGame": 1,
+      "gamesPlayed": 1,
+      "adjustedFor": 1.1206727881106193,
+      "adjustedAgainst": 1.1711497727103442
+    },
+    "conference-league.rfs": {
+      "teamId": "conference-league.rfs",
+      "name": "RFS",
+      "shortName": "RFS",
+      "code": "RFS",
+      "forPerGame": 1.6,
+      "againstPerGame": 1.2,
+      "gamesPlayed": 5,
+      "adjustedFor": 1.243644031223055,
+      "adjustedAgainst": 1.1560381530497439
+    },
+    "conference-league.glentoran": {
+      "teamId": "conference-league.glentoran",
+      "name": "Glentoran",
+      "shortName": "Glentoran",
+      "code": "GLE",
+      "forPerGame": 0,
+      "againstPerGame": 2,
+      "gamesPlayed": 1,
+      "adjustedFor": 1.1126192293248827,
+      "adjustedAgainst": 1.215227746893202
+    },
+    "conference-league.fci-levadia-tallinn": {
+      "teamId": "conference-league.fci-levadia-tallinn",
+      "name": "FCI Levadia Tallinn",
+      "shortName": "FCI Levadia Tallinn",
+      "code": "FCI",
+      "forPerGame": 2.3333333333333335,
+      "againstPerGame": 0.6666666666666666,
+      "gamesPlayed": 3,
+      "adjustedFor": 1.3361524109112028,
+      "adjustedAgainst": 1.0887856216642624
+    },
+    "conference-league.caernarfon-town": {
+      "teamId": "conference-league.caernarfon-town",
+      "name": "Caernarfon Town",
+      "shortName": "Caernarfon Town",
+      "code": "CAE",
+      "forPerGame": 0,
+      "againstPerGame": 5,
+      "gamesPlayed": 1,
+      "adjustedFor": 1.1170893560620692,
+      "adjustedAgainst": 1.4114875365093429
+    },
+    "conference-league.zalgiris": {
+      "teamId": "conference-league.zalgiris",
+      "name": "FK Žalgiris",
+      "shortName": "FK Žalgiris",
+      "code": "ZAL",
+      "forPerGame": 2.2,
+      "againstPerGame": 3,
+      "gamesPlayed": 5,
+      "adjustedFor": 1.3768571056791872,
+      "adjustedAgainst": 1.6133179425041877
+    },
+    "conference-league.ofk-petrovac": {
+      "teamId": "conference-league.ofk-petrovac",
+      "name": "OFK Petrovac",
+      "shortName": "OFK Petrovac",
+      "code": "OFK",
+      "forPerGame": 1,
+      "againstPerGame": 2,
+      "gamesPlayed": 1,
+      "adjustedFor": 1.152357156755153,
+      "adjustedAgainst": 1.2026036851684354
+    },
+    "conference-league.vikingur-g-ta": {
+      "teamId": "conference-league.vikingur-g-ta",
+      "name": "Víkingur Gøta",
+      "shortName": "Víkingur Gøta",
+      "code": "VIK",
+      "forPerGame": 2,
+      "againstPerGame": 2,
+      "gamesPlayed": 1,
+      "adjustedFor": 1.2274779751832592,
+      "adjustedAgainst": 1.2554100171094802
+    },
+    "conference-league.stjarnan-gar-ab-r": {
+      "teamId": "conference-league.stjarnan-gar-ab-r",
+      "name": "Stjarnan Garðabær",
+      "shortName": "Stjarnan Garðabær",
+      "code": "STJ",
+      "forPerGame": 1,
+      "againstPerGame": 1,
+      "gamesPlayed": 3,
+      "adjustedFor": 1.1450265962282284,
+      "adjustedAgainst": 1.1191534796328277
     },
     "conference-league.bate-borisov": {
       "teamId": "conference-league.bate-borisov",
@@ -546,8 +348,8 @@
       "forPerGame": 0.3333333333333333,
       "againstPerGame": 1.6666666666666667,
       "gamesPlayed": 3,
-      "adjustedFor": 0.9907388442933163,
-      "adjustedAgainst": 1.2324687620640649
+      "adjustedFor": 0.9759294074446214,
+      "adjustedAgainst": 1.2181643527823558
     },
     "conference-league.af-elbasani": {
       "teamId": "conference-league.af-elbasani",
@@ -557,8 +359,118 @@
       "forPerGame": 0,
       "againstPerGame": 0,
       "gamesPlayed": 1,
-      "adjustedFor": 1.1211374255603501,
-      "adjustedAgainst": 1.1154623121056175
+      "adjustedFor": 1.1085215086327347,
+      "adjustedAgainst": 1.1007498230097323
+    },
+    "conference-league.milsami-orhei": {
+      "teamId": "conference-league.milsami-orhei",
+      "name": "FC Milsami Orhei",
+      "shortName": "Milsami Orhei",
+      "code": "MIL",
+      "forPerGame": 0,
+      "againstPerGame": 1,
+      "gamesPlayed": 1,
+      "adjustedFor": 1.084487347394947,
+      "adjustedAgainst": 1.1954658942680152
+    },
+    "conference-league.velez-mostar": {
+      "teamId": "conference-league.velez-mostar",
+      "name": "FK Velež Mostar",
+      "shortName": "FK Velež Mostar",
+      "code": "VEL",
+      "forPerGame": 0.3333333333333333,
+      "againstPerGame": 1.3333333333333333,
+      "gamesPlayed": 3,
+      "adjustedFor": 0.987925101160751,
+      "adjustedAgainst": 1.1643781097424466
+    },
+    "conference-league.santa-coloma": {
+      "teamId": "conference-league.santa-coloma",
+      "name": "FC Santa Coloma",
+      "shortName": "Santa Coloma",
+      "code": "SAN",
+      "forPerGame": 2,
+      "againstPerGame": 3,
+      "gamesPlayed": 3,
+      "adjustedFor": 1.2908830636111381,
+      "adjustedAgainst": 1.4362808955538375
+    },
+    "conference-league.penybont": {
+      "teamId": "conference-league.penybont",
+      "name": "Penybont",
+      "shortName": "Penybont",
+      "code": "PEN",
+      "forPerGame": 0,
+      "againstPerGame": 3,
+      "gamesPlayed": 1,
+      "adjustedFor": 1.0943709403599151,
+      "adjustedAgainst": 1.2793152528947602
+    },
+    "conference-league.dinamo-tbilisi": {
+      "teamId": "conference-league.dinamo-tbilisi",
+      "name": "Dinamo Tbilisi",
+      "shortName": "Dinamo Tbilisi",
+      "code": "DIN",
+      "forPerGame": 1.6666666666666667,
+      "againstPerGame": 2.6666666666666665,
+      "gamesPlayed": 3,
+      "adjustedFor": 1.178954544302292,
+      "adjustedAgainst": 1.413673046379969
+    },
+    "conference-league.mondorf-les-bains": {
+      "teamId": "conference-league.mondorf-les-bains",
+      "name": "US Mondorf-Les-Bains",
+      "shortName": "US Mondorf-Les-Bains",
+      "code": "MON",
+      "forPerGame": 1,
+      "againstPerGame": 0,
+      "gamesPlayed": 1,
+      "adjustedFor": 1.1658393810762713,
+      "adjustedAgainst": 1.0830492370476
+    },
+    "conference-league.amrun-spartans": {
+      "teamId": "conference-league.amrun-spartans",
+      "name": "Ħamrun Spartans FC",
+      "shortName": "Ħamrun Spartans",
+      "code": "AMR",
+      "forPerGame": 1,
+      "againstPerGame": 2,
+      "gamesPlayed": 1,
+      "adjustedFor": 1.1559984651546575,
+      "adjustedAgainst": 1.2538890371875913
+    },
+    "conference-league.nsi-runavik": {
+      "teamId": "conference-league.nsi-runavik",
+      "name": "NSÍ Runavík",
+      "shortName": "NSÍ Runavík",
+      "code": "NSI",
+      "forPerGame": 1.2,
+      "againstPerGame": 1.4,
+      "gamesPlayed": 5,
+      "adjustedFor": 1.1653996899005015,
+      "adjustedAgainst": 1.140195169301325
+    },
+    "conference-league.sileks-kratovo": {
+      "teamId": "conference-league.sileks-kratovo",
+      "name": "FK Sileks Kratovo",
+      "shortName": "FK Sileks Kratovo",
+      "code": "SIL",
+      "forPerGame": 0,
+      "againstPerGame": 1,
+      "gamesPlayed": 1,
+      "adjustedFor": 1.0973030752460058,
+      "adjustedAgainst": 1.1848469761067255
+    },
+    "conference-league.dinamo-minsk": {
+      "teamId": "conference-league.dinamo-minsk",
+      "name": "Dinamo Minsk",
+      "shortName": "Dinamo Minsk",
+      "code": "DIN",
+      "forPerGame": 1,
+      "againstPerGame": 0.8,
+      "gamesPlayed": 5,
+      "adjustedFor": 1.1370427213921657,
+      "adjustedAgainst": 1.0170906199368297
     },
     "conference-league.kf-ballkani": {
       "teamId": "conference-league.kf-ballkani",
@@ -568,8 +480,8 @@
       "forPerGame": 2.3333333333333335,
       "againstPerGame": 2,
       "gamesPlayed": 3,
-      "adjustedFor": 1.3556821734905693,
-      "adjustedAgainst": 1.3319756692966473
+      "adjustedFor": 1.3301687512413325,
+      "adjustedAgainst": 1.3215748625226793
     },
     "conference-league.connah-s-quay-nomads": {
       "teamId": "conference-league.connah-s-quay-nomads",
@@ -579,8 +491,96 @@
       "forPerGame": 2,
       "againstPerGame": 3,
       "gamesPlayed": 1,
-      "adjustedFor": 1.2559751752516652,
-      "adjustedAgainst": 1.2911228751894717
+      "adjustedFor": 1.2425642611541756,
+      "adjustedAgainst": 1.2753816507872089
+    },
+    "conference-league.kf-shkendija": {
+      "teamId": "conference-league.kf-shkendija",
+      "name": "KF Shkëndija",
+      "shortName": "KF Shkëndija",
+      "code": "KFS",
+      "forPerGame": 1.2,
+      "againstPerGame": 1,
+      "gamesPlayed": 5,
+      "adjustedFor": 1.1239074870464767,
+      "adjustedAgainst": 1.0917645396802609
+    },
+    "conference-league.europa": {
+      "teamId": "conference-league.europa",
+      "name": "Europa FC",
+      "shortName": "Europa",
+      "code": "EUR",
+      "forPerGame": 0,
+      "againstPerGame": 1,
+      "gamesPlayed": 1,
+      "adjustedFor": 1.1168905930703894,
+      "adjustedAgainst": 1.1572974970251573
+    },
+    "conference-league.linfield": {
+      "teamId": "conference-league.linfield",
+      "name": "Linfield",
+      "shortName": "Linfield",
+      "code": "LIN",
+      "forPerGame": 2,
+      "againstPerGame": 2,
+      "gamesPlayed": 1,
+      "adjustedFor": 1.2028605377823776,
+      "adjustedAgainst": 1.2436447287475412
+    },
+    "conference-league.nomme-kalju": {
+      "teamId": "conference-league.nomme-kalju",
+      "name": "Nõmme Kalju",
+      "shortName": "Nõmme Kalju",
+      "code": "NOM",
+      "forPerGame": 2,
+      "againstPerGame": 2.6666666666666665,
+      "gamesPlayed": 3,
+      "adjustedFor": 1.3039173079815338,
+      "adjustedAgainst": 1.37632121450524
+    },
+    "conference-league.mornar-bar": {
+      "teamId": "conference-league.mornar-bar",
+      "name": "FK Mornar Bar",
+      "shortName": "FK Mornar Bar",
+      "code": "MOR",
+      "forPerGame": 1,
+      "againstPerGame": 2,
+      "gamesPlayed": 1,
+      "adjustedFor": 1.1393485015511966,
+      "adjustedAgainst": 1.2606278519647804
+    },
+    "conference-league.atletic-escaldes": {
+      "teamId": "conference-league.atletic-escaldes",
+      "name": "Atlètic Club Escaldes",
+      "shortName": "Atlètic Escaldes",
+      "code": "ATL",
+      "forPerGame": 0.6666666666666666,
+      "againstPerGame": 2.3333333333333335,
+      "gamesPlayed": 3,
+      "adjustedFor": 1.0755088608715153,
+      "adjustedAgainst": 1.3241335322840388
+    },
+    "conference-league.virtus": {
+      "teamId": "conference-league.virtus",
+      "name": "SS Virtus",
+      "shortName": "SS Virtus",
+      "code": "VIR",
+      "forPerGame": 1,
+      "againstPerGame": 0,
+      "gamesPlayed": 1,
+      "adjustedFor": 1.1336049439624027,
+      "adjustedAgainst": 1.124440328301052
+    },
+    "conference-league.dila-gori": {
+      "teamId": "conference-league.dila-gori",
+      "name": "FC Dila Gori",
+      "shortName": "Dila Gori",
+      "code": "DIL",
+      "forPerGame": 0,
+      "againstPerGame": 2.6666666666666665,
+      "gamesPlayed": 3,
+      "adjustedFor": 0.9764975781260038,
+      "adjustedAgainst": 1.3888382090122504
     },
     "conference-league.ifk-goteborg": {
       "teamId": "conference-league.ifk-goteborg",
@@ -590,8 +590,8 @@
       "forPerGame": 0.75,
       "againstPerGame": 1,
       "gamesPlayed": 4,
-      "adjustedFor": 1.1196450600450552,
-      "adjustedAgainst": 1.109174695201982
+      "adjustedFor": 1.0959799339780407,
+      "adjustedAgainst": 1.1149350365915376
     },
     "conference-league.floriana": {
       "teamId": "conference-league.floriana",
@@ -601,8 +601,8 @@
       "forPerGame": 1,
       "againstPerGame": 1,
       "gamesPlayed": 2,
-      "adjustedFor": 1.180996348907642,
-      "adjustedAgainst": 1.1245097222207114
+      "adjustedFor": 1.1665553165766271,
+      "adjustedAgainst": 1.1102311838780141
     },
     "conference-league.drita": {
       "teamId": "conference-league.drita",
@@ -612,8 +612,8 @@
       "forPerGame": 2.1666666666666665,
       "againstPerGame": 0.8333333333333334,
       "gamesPlayed": 6,
-      "adjustedFor": 1.4204251895743008,
-      "adjustedAgainst": 1.0383770538634562
+      "adjustedFor": 1.401950205430891,
+      "adjustedAgainst": 1.0239014091792766
     },
     "conference-league.atert-bissen": {
       "teamId": "conference-league.atert-bissen",
@@ -623,8 +623,8 @@
       "forPerGame": 1.5,
       "againstPerGame": 3.5,
       "gamesPlayed": 2,
-      "adjustedFor": 1.2237904573258749,
-      "adjustedAgainst": 1.46106823075112
+      "adjustedFor": 1.2087867333049807,
+      "adjustedAgainst": 1.444760216246281
     },
     "conference-league.eto-gyor": {
       "teamId": "conference-league.eto-gyor",
@@ -634,8 +634,8 @@
       "forPerGame": 2,
       "againstPerGame": 1.25,
       "gamesPlayed": 4,
-      "adjustedFor": 1.3208494393571273,
-      "adjustedAgainst": 1.1905475950307292
+      "adjustedFor": 1.304121733572423,
+      "adjustedAgainst": 1.17551588348796
     },
     "conference-league.neftci-pfk": {
       "teamId": "conference-league.neftci-pfk",
@@ -645,8 +645,8 @@
       "forPerGame": 1.5,
       "againstPerGame": 2,
       "gamesPlayed": 2,
-      "adjustedFor": 1.248659755746399,
-      "adjustedAgainst": 1.3058018761450363
+      "adjustedFor": 1.2343291730525625,
+      "adjustedAgainst": 1.2789644615447884
     },
     "conference-league.basaksehir": {
       "teamId": "conference-league.basaksehir",
@@ -656,8 +656,8 @@
       "forPerGame": 0.5,
       "againstPerGame": 1.5,
       "gamesPlayed": 2,
-      "adjustedFor": 1.1029492064853803,
-      "adjustedAgainst": 1.2199719954696464
+      "adjustedFor": 1.086180267569125,
+      "adjustedAgainst": 1.2039990287098532
     },
     "conference-league.vardar-skopje": {
       "teamId": "conference-league.vardar-skopje",
@@ -667,8 +667,8 @@
       "forPerGame": 2,
       "againstPerGame": 2,
       "gamesPlayed": 2,
-      "adjustedFor": 1.307857159307121,
-      "adjustedAgainst": 1.3120470407687772
+      "adjustedFor": 1.2927141997295826,
+      "adjustedAgainst": 1.2971575803975763
     },
     "conference-league.riga": {
       "teamId": "conference-league.riga",
@@ -678,8 +678,8 @@
       "forPerGame": 1.1,
       "againstPerGame": 1.1,
       "gamesPlayed": 10,
-      "adjustedFor": 1.0519265425891007,
-      "adjustedAgainst": 1.0858150475489552
+      "adjustedFor": 1.036932616819949,
+      "adjustedAgainst": 1.0704523087104336
     },
     "conference-league.spartak-trnava": {
       "teamId": "conference-league.spartak-trnava",
@@ -689,8 +689,8 @@
       "forPerGame": 0,
       "againstPerGame": 0,
       "gamesPlayed": 2,
-      "adjustedFor": 1.0385437416233128,
-      "adjustedAgainst": 1.0429932177375074
+      "adjustedFor": 1.0249133884694537,
+      "adjustedAgainst": 1.0295120553903534
     },
     "conference-league.cska-sofia": {
       "teamId": "conference-league.cska-sofia",
@@ -700,8 +700,8 @@
       "forPerGame": 0.875,
       "againstPerGame": 1.25,
       "gamesPlayed": 8,
-      "adjustedFor": 1.0560332772412122,
-      "adjustedAgainst": 1.093765654158841
+      "adjustedFor": 1.0412262787170423,
+      "adjustedAgainst": 1.0782379582149955
     },
     "conference-league.zeleznicar-pancevo": {
       "teamId": "conference-league.zeleznicar-pancevo",
@@ -711,8 +711,8 @@
       "forPerGame": 0,
       "againstPerGame": 2.5,
       "gamesPlayed": 2,
-      "adjustedFor": 1.0864164806792955,
-      "adjustedAgainst": 1.3468574534426188
+      "adjustedFor": 1.073437199381331,
+      "adjustedAgainst": 1.3314542123256818
     },
     "conference-league.sporting-braga": {
       "teamId": "conference-league.sporting-braga",
@@ -722,8 +722,8 @@
       "forPerGame": 1.4,
       "againstPerGame": 0.3,
       "gamesPlayed": 10,
-      "adjustedFor": 1.2522851321191606,
-      "adjustedAgainst": 0.7502675997622077
+      "adjustedFor": 1.2355007647659955,
+      "adjustedAgainst": 0.7342657461157099
     },
     "conference-league.hibernian": {
       "teamId": "conference-league.hibernian",
@@ -733,8 +733,8 @@
       "forPerGame": 1.3333333333333333,
       "againstPerGame": 1.1666666666666667,
       "gamesPlayed": 6,
-      "adjustedFor": 1.2431139185944826,
-      "adjustedAgainst": 1.1352730400906634
+      "adjustedFor": 1.2219309585010225,
+      "adjustedAgainst": 1.1368375286529715
     },
     "conference-league.austria-wien": {
       "teamId": "conference-league.austria-wien",
@@ -744,8 +744,8 @@
       "forPerGame": 1.3333333333333333,
       "againstPerGame": 1,
       "gamesPlayed": 6,
-      "adjustedFor": 1.2300261081306694,
-      "adjustedAgainst": 1.0842491099540759
+      "adjustedFor": 1.2069784778517876,
+      "adjustedAgainst": 1.0661072222790267
     },
     "conference-league.cfr-cluj": {
       "teamId": "conference-league.cfr-cluj",
@@ -755,8 +755,8 @@
       "forPerGame": 1.25,
       "againstPerGame": 2,
       "gamesPlayed": 4,
-      "adjustedFor": 1.1753483468168975,
-      "adjustedAgainst": 1.354142752496025
+      "adjustedFor": 1.158728914017886,
+      "adjustedAgainst": 1.3344868825282667
     },
     "conference-league.panevezys": {
       "teamId": "conference-league.panevezys",
@@ -766,8 +766,8 @@
       "forPerGame": 1,
       "againstPerGame": 1,
       "gamesPlayed": 2,
-      "adjustedFor": 1.1465175238104761,
-      "adjustedAgainst": 1.174120267999476
+      "adjustedFor": 1.1319020774406798,
+      "adjustedAgainst": 1.1598337899366993
     },
     "conference-league.tobyl": {
       "teamId": "conference-league.tobyl",
@@ -777,8 +777,8 @@
       "forPerGame": 0.75,
       "againstPerGame": 1.75,
       "gamesPlayed": 4,
-      "adjustedFor": 1.0779149732041025,
-      "adjustedAgainst": 1.2691332436589706
+      "adjustedFor": 1.0633347691761423,
+      "adjustedAgainst": 1.2532371785037073
     },
     "conference-league.debreceni-vsc": {
       "teamId": "conference-league.debreceni-vsc",
@@ -788,8 +788,8 @@
       "forPerGame": 0.5,
       "againstPerGame": 2,
       "gamesPlayed": 4,
-      "adjustedFor": 1.040611014698895,
-      "adjustedAgainst": 1.3035735931073844
+      "adjustedFor": 1.0186304081246458,
+      "adjustedAgainst": 1.3020565847168504
     },
     "conference-league.apollon-limassol": {
       "teamId": "conference-league.apollon-limassol",
@@ -799,8 +799,8 @@
       "forPerGame": 2.25,
       "againstPerGame": 0.5,
       "gamesPlayed": 4,
-      "adjustedFor": 1.3656830604409418,
-      "adjustedAgainst": 0.9895823575993619
+      "adjustedFor": 1.346484482865545,
+      "adjustedAgainst": 0.985784384177563
     },
     "conference-league.hjk": {
       "teamId": "conference-league.hjk",
@@ -810,8 +810,8 @@
       "forPerGame": 2.25,
       "againstPerGame": 0.75,
       "gamesPlayed": 4,
-      "adjustedFor": 1.3584441293780785,
-      "adjustedAgainst": 1.0674957052996707
+      "adjustedFor": 1.3412723390474481,
+      "adjustedAgainst": 1.053200670916547
     },
     "conference-league.coleraine": {
       "teamId": "conference-league.coleraine",
@@ -821,8 +821,8 @@
       "forPerGame": 0,
       "againstPerGame": 4,
       "gamesPlayed": 2,
-      "adjustedFor": 1.04140876064715,
-      "adjustedAgainst": 1.5219506376697252
+      "adjustedFor": 1.0276236927035267,
+      "adjustedAgainst": 1.5052918239835007
     },
     "conference-league.flora-tallinn": {
       "teamId": "conference-league.flora-tallinn",
@@ -832,8 +832,8 @@
       "forPerGame": 0.25,
       "againstPerGame": 1.75,
       "gamesPlayed": 4,
-      "adjustedFor": 0.9626303054107396,
-      "adjustedAgainst": 1.3047203594006447
+      "adjustedFor": 0.9489087603004179,
+      "adjustedAgainst": 1.288906011576533
     },
     "conference-league.the-new-saints": {
       "teamId": "conference-league.the-new-saints",
@@ -843,8 +843,8 @@
       "forPerGame": 0.5,
       "againstPerGame": 0.5,
       "gamesPlayed": 2,
-      "adjustedFor": 1.0761188458396045,
-      "adjustedAgainst": 1.123453624361342
+      "adjustedFor": 1.061804732612115,
+      "adjustedAgainst": 1.10963905349222
     },
     "conference-league.dac": {
       "teamId": "conference-league.dac",
@@ -854,8 +854,8 @@
       "forPerGame": 1.75,
       "againstPerGame": 2.25,
       "gamesPlayed": 4,
-      "adjustedFor": 1.3113295650108407,
-      "adjustedAgainst": 1.3807220490133245
+      "adjustedFor": 1.2948919593513186,
+      "adjustedAgainst": 1.3614314012111555
     },
     "conference-league.rakow-czestochowa": {
       "teamId": "conference-league.rakow-czestochowa",
@@ -865,8 +865,8 @@
       "forPerGame": 2,
       "againstPerGame": 0.8333333333333334,
       "gamesPlayed": 6,
-      "adjustedFor": 1.3958275557397684,
-      "adjustedAgainst": 1.041577854218753
+      "adjustedFor": 1.3768881026525506,
+      "adjustedAgainst": 1.0277743254632077
     },
     "conference-league.valletta": {
       "teamId": "conference-league.valletta",
@@ -876,8 +876,8 @@
       "forPerGame": 0.5,
       "againstPerGame": 3.5,
       "gamesPlayed": 2,
-      "adjustedFor": 1.1120694615348778,
-      "adjustedAgainst": 1.4515574744626025
+      "adjustedFor": 1.097872456091357,
+      "adjustedAgainst": 1.4355200413313074
     },
     "conference-league.if-vestri": {
       "teamId": "conference-league.if-vestri",
@@ -887,8 +887,8 @@
       "forPerGame": 1,
       "againstPerGame": 2.5,
       "gamesPlayed": 2,
-      "adjustedFor": 1.1635863568993992,
-      "adjustedAgainst": 1.3377736986312279
+      "adjustedFor": 1.1459385200142633,
+      "adjustedAgainst": 1.3278376073533147
     },
     "conference-league.aek-larnaca": {
       "teamId": "conference-league.aek-larnaca",
@@ -898,8 +898,8 @@
       "forPerGame": 1.5,
       "againstPerGame": 1.5,
       "gamesPlayed": 2,
-      "adjustedFor": 1.2200548893022238,
-      "adjustedAgainst": 1.2150261270145777
+      "adjustedFor": 1.2049002276846381,
+      "adjustedAgainst": 1.2001727784485958
     },
     "conference-league.beitar-jerusalem": {
       "teamId": "conference-league.beitar-jerusalem",
@@ -909,8 +909,8 @@
       "forPerGame": 1.5,
       "againstPerGame": 1.5,
       "gamesPlayed": 4,
-      "adjustedFor": 1.2481882218975613,
-      "adjustedAgainst": 1.2265642273683197
+      "adjustedFor": 1.2328321278183991,
+      "adjustedAgainst": 1.2119771478514494
     },
     "conference-league.ml-vitebsk": {
       "teamId": "conference-league.ml-vitebsk",
@@ -920,8 +920,8 @@
       "forPerGame": 1.5,
       "againstPerGame": 0.5,
       "gamesPlayed": 4,
-      "adjustedFor": 1.2131137208848708,
-      "adjustedAgainst": 0.9914668696573922
+      "adjustedFor": 1.1973867852892903,
+      "adjustedAgainst": 0.9777892152065526
     },
     "conference-league.sutjeska-niksic": {
       "teamId": "conference-league.sutjeska-niksic",
@@ -931,8 +931,8 @@
       "forPerGame": 0.5,
       "againstPerGame": 2.5,
       "gamesPlayed": 2,
-      "adjustedFor": 1.1202738175340867,
-      "adjustedAgainst": 1.3521531714287691
+      "adjustedFor": 1.1061368594643022,
+      "adjustedAgainst": 1.3367048091814147
     },
     "conference-league.sion": {
       "teamId": "conference-league.sion",
@@ -942,8 +942,8 @@
       "forPerGame": 2.3333333333333335,
       "againstPerGame": 2.1666666666666665,
       "gamesPlayed": 6,
-      "adjustedFor": 1.5124730102086752,
-      "adjustedAgainst": 1.3626875548835369
+      "adjustedFor": 1.4936356061067317,
+      "adjustedAgainst": 1.3453287654583643
     },
     "conference-league.zimbru-chisinau": {
       "teamId": "conference-league.zimbru-chisinau",
@@ -953,8 +953,8 @@
       "forPerGame": 1,
       "againstPerGame": 1.5,
       "gamesPlayed": 2,
-      "adjustedFor": 1.156969386958421,
-      "adjustedAgainst": 1.2212272552430026
+      "adjustedFor": 1.142416283877163,
+      "adjustedAgainst": 1.206523806277061
     },
     "conference-league.noah": {
       "teamId": "conference-league.noah",
@@ -964,8 +964,8 @@
       "forPerGame": 1.5,
       "againstPerGame": 1.5,
       "gamesPlayed": 4,
-      "adjustedFor": 1.2081186403736182,
-      "adjustedAgainst": 1.197545093987564
+      "adjustedFor": 1.1922650532873613,
+      "adjustedAgainst": 1.1819983507457237
     },
     "conference-league.rapid-wien": {
       "teamId": "conference-league.rapid-wien",
@@ -975,8 +975,8 @@
       "forPerGame": 3,
       "againstPerGame": 1.1666666666666667,
       "gamesPlayed": 6,
-      "adjustedFor": 1.6587848147700497,
-      "adjustedAgainst": 1.1377909479563302
+      "adjustedFor": 1.6216095285286216,
+      "adjustedAgainst": 1.1192859092447283
     },
     "conference-league.gais": {
       "teamId": "conference-league.gais",
@@ -986,8 +986,8 @@
       "forPerGame": 0.5,
       "againstPerGame": 3,
       "gamesPlayed": 2,
-      "adjustedFor": 1.1143424492459337,
-      "adjustedAgainst": 1.362121418090096
+      "adjustedFor": 1.1004070215975743,
+      "adjustedAgainst": 1.3464164829956045
     },
     "conference-league.nordsj-lland": {
       "teamId": "conference-league.nordsj-lland",
@@ -997,8 +997,8 @@
       "forPerGame": 2.3,
       "againstPerGame": 1,
       "gamesPlayed": 10,
-      "adjustedFor": 1.5523473062494397,
-      "adjustedAgainst": 1.0278112785686244
+      "adjustedFor": 1.5314450161292517,
+      "adjustedAgainst": 1.0125830502530815
     },
     "conference-league.universitatea-cluj": {
       "teamId": "conference-league.universitatea-cluj",
@@ -1008,8 +1008,8 @@
       "forPerGame": 1.5,
       "againstPerGame": 2.5,
       "gamesPlayed": 2,
-      "adjustedFor": 1.2140949065627862,
-      "adjustedAgainst": 1.3144958080569495
+      "adjustedFor": 1.1992952707087532,
+      "adjustedAgainst": 1.299378032918675
     },
     "conference-league.brann": {
       "teamId": "conference-league.brann",
@@ -1019,8 +1019,8 @@
       "forPerGame": 1.9,
       "againstPerGame": 1.5,
       "gamesPlayed": 10,
-      "adjustedFor": 1.4411099709869504,
-      "adjustedAgainst": 1.2538543523121406
+      "adjustedFor": 1.4203755265604083,
+      "adjustedAgainst": 1.236753540113315
     },
     "conference-league.vaduz": {
       "teamId": "conference-league.vaduz",
@@ -1030,8 +1030,8 @@
       "forPerGame": 2.25,
       "againstPerGame": 1,
       "gamesPlayed": 4,
-      "adjustedFor": 1.399550764833581,
-      "adjustedAgainst": 1.1285650349084602
+      "adjustedFor": 1.3775538071432556,
+      "adjustedAgainst": 1.115678978925542
     },
     "conference-league.fcsb": {
       "teamId": "conference-league.fcsb",
@@ -1041,8 +1041,8 @@
       "forPerGame": 1.5,
       "againstPerGame": 3.5,
       "gamesPlayed": 2,
-      "adjustedFor": 1.2097913811634393,
-      "adjustedAgainst": 1.462628209207647
+      "adjustedFor": 1.1963551489778663,
+      "adjustedAgainst": 1.4462619822504923
     },
     "conference-league.auda": {
       "teamId": "conference-league.auda",
@@ -1052,8 +1052,8 @@
       "forPerGame": 2,
       "againstPerGame": 1.75,
       "gamesPlayed": 4,
-      "adjustedFor": 1.332409753393518,
-      "adjustedAgainst": 1.2819892217856497
+      "adjustedFor": 1.315760983284558,
+      "adjustedAgainst": 1.255735602985886
     },
     "conference-league.nk-aluminij-kidricevo": {
       "teamId": "conference-league.nk-aluminij-kidricevo",
@@ -1063,8 +1063,8 @@
       "forPerGame": 0.5,
       "againstPerGame": 2,
       "gamesPlayed": 2,
-      "adjustedFor": 1.1147064885802702,
-      "adjustedAgainst": 1.2783868415155573
+      "adjustedFor": 1.1007633125540897,
+      "adjustedAgainst": 1.251981980061818
     },
     "conference-league.nk-varazdin": {
       "teamId": "conference-league.nk-varazdin",
@@ -1074,8 +1074,8 @@
       "forPerGame": 1.5,
       "againstPerGame": 2,
       "gamesPlayed": 2,
-      "adjustedFor": 1.2612848473054,
-      "adjustedAgainst": 1.278288982106085
+      "adjustedFor": 1.246147398951953,
+      "adjustedAgainst": 1.2635901104898208
     },
     "conference-league.jablonec": {
       "teamId": "conference-league.jablonec",
@@ -1085,8 +1085,8 @@
       "forPerGame": 1.4,
       "againstPerGame": 0.9,
       "gamesPlayed": 10,
-      "adjustedFor": 1.261168757188697,
-      "adjustedAgainst": 0.9524515559189921
+      "adjustedFor": 1.242350766270744,
+      "adjustedAgainst": 0.9409599814878055
     },
     "conference-league.paksi": {
       "teamId": "conference-league.paksi",
@@ -1096,8 +1096,8 @@
       "forPerGame": 1.5,
       "againstPerGame": 2,
       "gamesPlayed": 2,
-      "adjustedFor": 1.222252901577681,
-      "adjustedAgainst": 1.2385726653506848
+      "adjustedFor": 1.2075114512766831,
+      "adjustedAgainst": 1.223530861531396
     },
     "conference-league.panathinaikos": {
       "teamId": "conference-league.panathinaikos",
@@ -1107,8 +1107,8 @@
       "forPerGame": 2,
       "againstPerGame": 1.4,
       "gamesPlayed": 10,
-      "adjustedFor": 1.5146241026240503,
-      "adjustedAgainst": 1.2067270701809956
+      "adjustedFor": 1.4949831874120871,
+      "adjustedAgainst": 1.189762980442847
     },
     "conference-league.polissya-zhytomyr": {
       "teamId": "conference-league.polissya-zhytomyr",
@@ -1118,8 +1118,8 @@
       "forPerGame": 2,
       "againstPerGame": 2.5,
       "gamesPlayed": 2,
-      "adjustedFor": 1.30837723949859,
-      "adjustedAgainst": 1.2797052503500974
+      "adjustedFor": 1.2933164559995678,
+      "adjustedAgainst": 1.2648709839769472
     },
     "conference-league.k-benhavn": {
       "teamId": "conference-league.k-benhavn",
@@ -1129,8 +1129,8 @@
       "forPerGame": 2.4,
       "againstPerGame": 1.1,
       "gamesPlayed": 10,
-      "adjustedFor": 1.6557405793699618,
-      "adjustedAgainst": 1.079161339620938
+      "adjustedFor": 1.6307115575289974,
+      "adjustedAgainst": 1.0634124610436428
     },
     "conference-league.vojvodina": {
       "teamId": "conference-league.vojvodina",
@@ -1140,8 +1140,8 @@
       "forPerGame": 1,
       "againstPerGame": 4,
       "gamesPlayed": 2,
-      "adjustedFor": 1.1723514419171974,
-      "adjustedAgainst": 1.3970230798566314
+      "adjustedFor": 1.1578515396079965,
+      "adjustedAgainst": 1.3803825569839683
     },
     "conference-league.ajax": {
       "teamId": "conference-league.ajax",
@@ -1151,8 +1151,8 @@
       "forPerGame": 3.5,
       "againstPerGame": 1.3,
       "gamesPlayed": 10,
-      "adjustedFor": 2.076158795753456,
-      "adjustedAgainst": 1.0945101465172982
+      "adjustedFor": 2.0502926334157996,
+      "adjustedAgainst": 1.079760911646478
     },
     "conference-league.msk-zilina": {
       "teamId": "conference-league.msk-zilina",
@@ -1162,8 +1162,8 @@
       "forPerGame": 1.5,
       "againstPerGame": 2,
       "gamesPlayed": 2,
-      "adjustedFor": 1.2163796576457224,
-      "adjustedAgainst": 1.2817070345624837
+      "adjustedFor": 1.2013546428750117,
+      "adjustedAgainst": 1.2665508772453273
     },
     "conference-league.gks-katowice": {
       "teamId": "conference-league.gks-katowice",
@@ -1173,8 +1173,8 @@
       "forPerGame": 1.5,
       "againstPerGame": 1.5,
       "gamesPlayed": 4,
-      "adjustedFor": 1.2454781660712448,
-      "adjustedAgainst": 1.2389984081907015
+      "adjustedFor": 1.2296065384110793,
+      "adjustedAgainst": 1.2235131212950565
     },
     "conference-league.borac-banja-luka": {
       "teamId": "conference-league.borac-banja-luka",
@@ -1184,8 +1184,8 @@
       "forPerGame": 1.8,
       "againstPerGame": 1.3,
       "gamesPlayed": 10,
-      "adjustedFor": 1.359978156849736,
-      "adjustedAgainst": 1.1756505196182634
+      "adjustedFor": 1.3409571203959871,
+      "adjustedAgainst": 1.1587831333499667
     },
     "conference-league.petrocub-hincesti": {
       "teamId": "conference-league.petrocub-hincesti",
@@ -1195,8 +1195,8 @@
       "forPerGame": 1.5,
       "againstPerGame": 3,
       "gamesPlayed": 2,
-      "adjustedFor": 1.2276444008131095,
-      "adjustedAgainst": 1.39271368627784
+      "adjustedFor": 1.2129032064721859,
+      "adjustedAgainst": 1.3771491474705222
     },
     "conference-league.lugano": {
       "teamId": "conference-league.lugano",
@@ -1206,8 +1206,8 @@
       "forPerGame": 2.4,
       "againstPerGame": 1.1,
       "gamesPlayed": 10,
-      "adjustedFor": 1.6187696618546048,
-      "adjustedAgainst": 1.1042147050709328
+      "adjustedFor": 1.595974643627031,
+      "adjustedAgainst": 1.085914169812207
     },
     "conference-league.dukagjini": {
       "teamId": "conference-league.dukagjini",
@@ -1217,8 +1217,8 @@
       "forPerGame": 0.5,
       "againstPerGame": 3,
       "gamesPlayed": 2,
-      "adjustedFor": 1.1040130777228665,
-      "adjustedAgainst": 1.3504423667620502
+      "adjustedFor": 1.0903612815550008,
+      "adjustedAgainst": 1.3349793573120408
     },
     "conference-league.lnz-cherkasy": {
       "teamId": "conference-league.lnz-cherkasy",
@@ -1228,8 +1228,8 @@
       "forPerGame": 0,
       "againstPerGame": 0,
       "gamesPlayed": 2,
-      "adjustedFor": 1.0670191651941605,
-      "adjustedAgainst": 1.0579425987928428
+      "adjustedFor": 1.0532505153678755,
+      "adjustedAgainst": 1.044955081001549
     },
     "conference-league.kaa-gent": {
       "teamId": "conference-league.kaa-gent",
@@ -1239,8 +1239,8 @@
       "forPerGame": 0.7,
       "againstPerGame": 0.6,
       "gamesPlayed": 10,
-      "adjustedFor": 0.9441350731030529,
-      "adjustedAgainst": 0.8840719596664925
+      "adjustedFor": 0.9270881126501289,
+      "adjustedAgainst": 0.8718567961697763
     },
     "conference-league.hapoel-tel-aviv": {
       "teamId": "conference-league.hapoel-tel-aviv",
@@ -1250,8 +1250,8 @@
       "forPerGame": 1.1666666666666667,
       "againstPerGame": 0.8333333333333334,
       "gamesPlayed": 6,
-      "adjustedFor": 1.1358220847635636,
-      "adjustedAgainst": 1.0303633558147804
+      "adjustedFor": 1.1203211072463806,
+      "adjustedAgainst": 1.015838843446183
     },
     "conference-league.ludogorets": {
       "teamId": "conference-league.ludogorets",
@@ -1261,8 +1261,8 @@
       "forPerGame": 1,
       "againstPerGame": 2,
       "gamesPlayed": 2,
-      "adjustedFor": 1.1827418927488815,
-      "adjustedAgainst": 1.2992393922832262
+      "adjustedFor": 1.1682847643518897,
+      "adjustedAgainst": 1.2842851803389732
     },
     "conference-league.koper": {
       "teamId": "conference-league.koper",
@@ -1272,8 +1272,8 @@
       "forPerGame": 1,
       "againstPerGame": 1,
       "gamesPlayed": 2,
-      "adjustedFor": 1.1626150068989456,
-      "adjustedAgainst": 1.164232133610201
+      "adjustedFor": 1.1474422215253972,
+      "adjustedAgainst": 1.1455755301462092
     },
     "conference-league.motherwell": {
       "teamId": "conference-league.motherwell",
@@ -1283,8 +1283,8 @@
       "forPerGame": 1.6666666666666667,
       "againstPerGame": 1.3333333333333333,
       "gamesPlayed": 6,
-      "adjustedFor": 1.3016897608719413,
-      "adjustedAgainst": 1.1638769585013313
+      "adjustedFor": 1.2848146005641385,
+      "adjustedAgainst": 1.148124229534296
     },
     "conference-league.hb-torshavn": {
       "teamId": "conference-league.hb-torshavn",
@@ -1294,8 +1294,8 @@
       "forPerGame": 0,
       "againstPerGame": 2.5,
       "gamesPlayed": 2,
-      "adjustedFor": 1.0285517874298948,
-      "adjustedAgainst": 1.3379707809851562
+      "adjustedFor": 1.0148256659398434,
+      "adjustedAgainst": 1.3225325640651797
     },
     "conference-league.nk-bravo": {
       "teamId": "conference-league.nk-bravo",
@@ -1305,8 +1305,8 @@
       "forPerGame": 1.5,
       "againstPerGame": 2,
       "gamesPlayed": 2,
-      "adjustedFor": 1.2470021919501442,
-      "adjustedAgainst": 1.2714476283262448
+      "adjustedFor": 1.2222383909238963,
+      "adjustedAgainst": 1.2841710547019523
     },
     "conference-league.shelbourne": {
       "teamId": "conference-league.shelbourne",
@@ -1316,8 +1316,8 @@
       "forPerGame": 2.25,
       "againstPerGame": 2.25,
       "gamesPlayed": 4,
-      "adjustedFor": 1.400893221575787,
-      "adjustedAgainst": 1.2702486546798517
+      "adjustedFor": 1.3737525511921063,
+      "adjustedAgainst": 1.2486287683647248
     },
     "conference-league.hnk-rijeka": {
       "teamId": "conference-league.hnk-rijeka",
@@ -1327,8 +1327,8 @@
       "forPerGame": 0.8333333333333334,
       "againstPerGame": 1.1666666666666667,
       "gamesPlayed": 6,
-      "adjustedFor": 1.0495542181722757,
-      "adjustedAgainst": 1.1537518093414822
+      "adjustedFor": 1.033488931542521,
+      "adjustedAgainst": 1.1393160919759977
     },
     "conference-league.derry-city": {
       "teamId": "conference-league.derry-city",
@@ -1338,8 +1338,8 @@
       "forPerGame": 0,
       "againstPerGame": 1,
       "gamesPlayed": 2,
-      "adjustedFor": 1.0298875153019083,
-      "adjustedAgainst": 1.1787475713953428
+      "adjustedFor": 1.0159997911938516,
+      "adjustedAgainst": 1.1647753061038653
     },
     "conference-league.partizan": {
       "teamId": "conference-league.partizan",
@@ -1349,8 +1349,8 @@
       "forPerGame": 2.1666666666666665,
       "againstPerGame": 0.8333333333333334,
       "gamesPlayed": 6,
-      "adjustedFor": 1.4180716553600794,
-      "adjustedAgainst": 1.0655301738321243
+      "adjustedFor": 1.3999682296347804,
+      "adjustedAgainst": 1.0507824696774646
     },
     "conference-league.valur-reykjavik": {
       "teamId": "conference-league.valur-reykjavik",
@@ -1360,8 +1360,8 @@
       "forPerGame": 0.75,
       "againstPerGame": 2.25,
       "gamesPlayed": 4,
-      "adjustedFor": 1.0732290649803704,
-      "adjustedAgainst": 1.367714053888797
+      "adjustedFor": 1.0587845075776148,
+      "adjustedAgainst": 1.3511309263004805
     },
     "conference-league.hsk-zrinjski-mostar": {
       "teamId": "conference-league.hsk-zrinjski-mostar",
@@ -1371,8 +1371,8 @@
       "forPerGame": 1,
       "againstPerGame": 1.5,
       "gamesPlayed": 2,
-      "adjustedFor": 1.1329335025443499,
-      "adjustedAgainst": 1.2428969064037345
+      "adjustedFor": 1.118224751336943,
+      "adjustedAgainst": 1.2282597427230202
     },
     "conference-league.troms-il": {
       "teamId": "conference-league.troms-il",
@@ -1382,8 +1382,8 @@
       "forPerGame": 1.75,
       "againstPerGame": 1.25,
       "gamesPlayed": 4,
-      "adjustedFor": 1.3346794940641131,
-      "adjustedAgainst": 1.1465508102951203
+      "adjustedFor": 1.3190520332535747,
+      "adjustedAgainst": 1.1317525047357984
     },
     "conference-league.sheriff-tiraspol": {
       "teamId": "conference-league.sheriff-tiraspol",
@@ -1393,8 +1393,8 @@
       "forPerGame": 1,
       "againstPerGame": 4,
       "gamesPlayed": 2,
-      "adjustedFor": 1.1564390740772328,
-      "adjustedAgainst": 1.5135575264854482
+      "adjustedFor": 1.1418457988992057,
+      "adjustedAgainst": 1.4966374293568643
     },
     "conference-league.st-gallen": {
       "teamId": "conference-league.st-gallen",
@@ -1404,8 +1404,8 @@
       "forPerGame": 2.5,
       "againstPerGame": 1.5,
       "gamesPlayed": 4,
-      "adjustedFor": 1.4445716449031447,
-      "adjustedAgainst": 1.1932425307121732
+      "adjustedFor": 1.4269369568658534,
+      "adjustedAgainst": 1.1779322960555716
     },
     "conference-league.hnk-hajduk-split": {
       "teamId": "conference-league.hnk-hajduk-split",
@@ -1415,8 +1415,8 @@
       "forPerGame": 2,
       "againstPerGame": 1.25,
       "gamesPlayed": 8,
-      "adjustedFor": 1.4063155503398614,
-      "adjustedAgainst": 1.076963155701451
+      "adjustedFor": 1.3818241331022174,
+      "adjustedAgainst": 1.0691016103202993
     },
     "conference-league.dynamo-kyiv": {
       "teamId": "conference-league.dynamo-kyiv",
@@ -1426,8 +1426,8 @@
       "forPerGame": 0.5,
       "againstPerGame": 1,
       "gamesPlayed": 2,
-      "adjustedFor": 1.1135133923204914,
-      "adjustedAgainst": 1.1655865415205142
+      "adjustedFor": 1.0994532168486062,
+      "adjustedAgainst": 1.1512331611314108
     },
     "conference-league.qarabag": {
       "teamId": "conference-league.qarabag",
@@ -1437,8 +1437,8 @@
       "forPerGame": 1,
       "againstPerGame": 0.75,
       "gamesPlayed": 4,
-      "adjustedFor": 1.1339770930744435,
-      "adjustedAgainst": 1.018588724354154
+      "adjustedFor": 1.1190659059153936,
+      "adjustedAgainst": 1.0043212294422277
     },
     "conference-league.hammarby-if": {
       "teamId": "conference-league.hammarby-if",
@@ -1448,8 +1448,8 @@
       "forPerGame": 0,
       "againstPerGame": 0.5,
       "gamesPlayed": 2,
-      "adjustedFor": 1.0411171157951469,
-      "adjustedAgainst": 1.0606611977798182
+      "adjustedFor": 1.0273126054062547,
+      "adjustedAgainst": 1.0469064160230523
     },
     "conference-league.inter-d-escaldes": {
       "teamId": "conference-league.inter-d-escaldes",
@@ -1459,8 +1459,8 @@
       "forPerGame": 1.5,
       "againstPerGame": 1.125,
       "gamesPlayed": 8,
-      "adjustedFor": 1.2597830687395186,
-      "adjustedAgainst": 1.083940575079042
+      "adjustedFor": 1.2426783272212623,
+      "adjustedAgainst": 1.069228940879152
     },
     "conference-league.twente": {
       "teamId": "conference-league.twente",
@@ -1470,8 +1470,8 @@
       "forPerGame": 2.5,
       "againstPerGame": 1.125,
       "gamesPlayed": 8,
-      "adjustedFor": 1.6133440026040946,
-      "adjustedAgainst": 1.0946153914107353
+      "adjustedFor": 1.5939601341788887,
+      "adjustedAgainst": 1.0788341862543886
     },
     "conference-league.midtjylland": {
       "teamId": "conference-league.midtjylland",
@@ -1481,8 +1481,8 @@
       "forPerGame": 1.875,
       "againstPerGame": 1.375,
       "gamesPlayed": 8,
-      "adjustedFor": 1.4044023739913505,
-      "adjustedAgainst": 1.1999863853129644
+      "adjustedFor": 1.3813781678174886,
+      "adjustedAgainst": 1.1874599579958967
     },
     "conference-league.sp-tre-fiori": {
       "teamId": "conference-league.sp-tre-fiori",
@@ -1492,8 +1492,8 @@
       "forPerGame": 0.5,
       "againstPerGame": 4.5,
       "gamesPlayed": 2,
-      "adjustedFor": 1.1105828800670359,
-      "adjustedAgainst": 1.5835734380431268
+      "adjustedFor": 1.0965206435237986,
+      "adjustedAgainst": 1.5664752730299427
     },
     "conference-league.lincoln-red-imps": {
       "teamId": "conference-league.lincoln-red-imps",
@@ -1503,8 +1503,8 @@
       "forPerGame": 1.1666666666666667,
       "againstPerGame": 1.6666666666666667,
       "gamesPlayed": 6,
-      "adjustedFor": 1.1418065727567321,
-      "adjustedAgainst": 1.2630446160854796
+      "adjustedFor": 1.125960416044252,
+      "adjustedAgainst": 1.247363457286764
     },
     "conference-league.larne": {
       "teamId": "conference-league.larne",
@@ -1514,8 +1514,8 @@
       "forPerGame": 1,
       "againstPerGame": 1.5,
       "gamesPlayed": 2,
-      "adjustedFor": 1.1433369748077316,
-      "adjustedAgainst": 1.2339885765001108
+      "adjustedFor": 1.128641896105667,
+      "adjustedAgainst": 1.219399327456602
     },
     "conference-league.brighton-hove-albion": {
       "teamId": "conference-league.brighton-hove-albion",
@@ -1525,8 +1525,8 @@
       "forPerGame": 2.1666666666666665,
       "againstPerGame": 0,
       "gamesPlayed": 6,
-      "adjustedFor": 1.464422648060785,
-      "adjustedAgainst": 0.7338329398877647
+      "adjustedFor": 1.4450599710966554,
+      "adjustedAgainst": 0.7218778168280677
     },
     "conference-league.klaksvikar-itrottarfelag": {
       "teamId": "conference-league.klaksvikar-itrottarfelag",
@@ -1536,8 +1536,8 @@
       "forPerGame": 0.5,
       "againstPerGame": 1,
       "gamesPlayed": 2,
-      "adjustedFor": 1.1021377136509174,
-      "adjustedAgainst": 1.1776103828977027
+      "adjustedFor": 1.0881261412034406,
+      "adjustedAgainst": 1.1634108100200506
     },
     "conference-league.paok": {
       "teamId": "conference-league.paok",
@@ -1547,8 +1547,8 @@
       "forPerGame": 1.5,
       "againstPerGame": 2,
       "gamesPlayed": 2,
-      "adjustedFor": 1.2152531611011241,
-      "adjustedAgainst": 1.252574960333759
+      "adjustedFor": 1.2004091383395121,
+      "adjustedAgainst": 1.2377783056103895
     },
     "conference-league.vikingur-reykjavik": {
       "teamId": "conference-league.vikingur-reykjavik",
@@ -1558,8 +1558,8 @@
       "forPerGame": 1,
       "againstPerGame": 3,
       "gamesPlayed": 2,
-      "adjustedFor": 1.157967746616188,
-      "adjustedAgainst": 1.4005416005029967
+      "adjustedFor": 1.1436357281385612,
+      "adjustedAgainst": 1.3848265350908762
     },
     "conference-league.gornik-zabrze": {
       "teamId": "conference-league.gornik-zabrze",
@@ -1569,8 +1569,8 @@
       "forPerGame": 1.5,
       "againstPerGame": 3.5,
       "gamesPlayed": 2,
-      "adjustedFor": 1.2485880308020263,
-      "adjustedAgainst": 1.4110512701610547
+      "adjustedFor": 1.2336430763027948,
+      "adjustedAgainst": 1.3944394582971884
     },
     "conference-league.monaco": {
       "teamId": "conference-league.monaco",
@@ -1580,8 +1580,8 @@
       "forPerGame": 2.8333333333333335,
       "againstPerGame": 1,
       "gamesPlayed": 6,
-      "adjustedFor": 1.6733788590367284,
-      "adjustedAgainst": 1.046357156662808
+      "adjustedFor": 1.6533180925216078,
+      "adjustedAgainst": 1.0322806890514613
     },
     "conference-league.maccabi-tel-aviv": {
       "teamId": "conference-league.maccabi-tel-aviv",
@@ -1591,8 +1591,8 @@
       "forPerGame": 1,
       "againstPerGame": 1.5,
       "gamesPlayed": 2,
-      "adjustedFor": 1.168800257863392,
-      "adjustedAgainst": 1.1580163198176885
+      "adjustedFor": 1.1547930450057293,
+      "adjustedAgainst": 1.1436838601154569
     },
     "conference-league.freiburg": {
       "teamId": "conference-league.freiburg",
@@ -1602,8 +1602,8 @@
       "forPerGame": 2.1666666666666665,
       "againstPerGame": 1.3333333333333333,
       "gamesPlayed": 6,
-      "adjustedFor": 1.5023949754109782,
-      "adjustedAgainst": 1.1075395556030811
+      "adjustedFor": 1.4840174630162777,
+      "adjustedAgainst": 1.091991707602374
     },
     "conference-league.hradec-kralove": {
       "teamId": "conference-league.hradec-kralove",
@@ -1613,8 +1613,8 @@
       "forPerGame": 1.5,
       "againstPerGame": 1.5,
       "gamesPlayed": 2,
-      "adjustedFor": 1.2215863880420823,
-      "adjustedAgainst": 1.1734285090001308
+      "adjustedFor": 1.2067738969645772,
+      "adjustedAgainst": 1.1587899829759891
     },
     "conference-league.atalanta": {
       "teamId": "conference-league.atalanta",
@@ -1624,8 +1624,8 @@
       "forPerGame": 1.3333333333333333,
       "againstPerGame": 1,
       "gamesPlayed": 6,
-      "adjustedFor": 1.2125808237727338,
-      "adjustedAgainst": 1.0383721796560355
+      "adjustedFor": 1.196827762067213,
+      "adjustedAgainst": 1.022778637008717
     },
     "conference-league.heart-of-midlothian": {
       "teamId": "conference-league.heart-of-midlothian",
@@ -1635,8 +1635,8 @@
       "forPerGame": 1.1666666666666667,
       "againstPerGame": 2,
       "gamesPlayed": 6,
-      "adjustedFor": 1.168091747574489,
-      "adjustedAgainst": 1.3104003351232942
+      "adjustedFor": 1.1531839327329234,
+      "adjustedAgainst": 1.2958874391826127
     },
     "conference-league.rangers": {
       "teamId": "conference-league.rangers",
@@ -1646,8 +1646,8 @@
       "forPerGame": 0.5,
       "againstPerGame": 0.5,
       "gamesPlayed": 2,
-      "adjustedFor": 1.1214223341775627,
-      "adjustedAgainst": 1.0758742330978583
+      "adjustedFor": 1.107046551692739,
+      "adjustedAgainst": 1.0622758250459143
     },
     "conference-league.shamrock-rovers": {
       "teamId": "conference-league.shamrock-rovers",
@@ -1657,8 +1657,8 @@
       "forPerGame": 0.5,
       "againstPerGame": 1,
       "gamesPlayed": 2,
-      "adjustedFor": 1.0589104025258276,
-      "adjustedAgainst": 1.1835856457928975
+      "adjustedFor": 1.0447597695330806,
+      "adjustedAgainst": 1.1693313658769684
     },
     "conference-league.kuopion-palloseura": {
       "teamId": "conference-league.kuopion-palloseura",
@@ -1668,8 +1668,8 @@
       "forPerGame": 0.6666666666666666,
       "againstPerGame": 1.8333333333333333,
       "gamesPlayed": 6,
-      "adjustedFor": 1.0089819972550509,
-      "adjustedAgainst": 1.3812144463513367
+      "adjustedFor": 0.9948687507044186,
+      "adjustedAgainst": 1.3637753439667342
     },
     "conference-league.pafos": {
       "teamId": "conference-league.pafos",
@@ -1679,8 +1679,8 @@
       "forPerGame": 1,
       "againstPerGame": 2,
       "gamesPlayed": 6,
-      "adjustedFor": 1.107490369630566,
-      "adjustedAgainst": 1.3674863302583562
+      "adjustedFor": 1.0922539262967172,
+      "adjustedAgainst": 1.3408794370056816
     },
     "conference-league.getafe": {
       "teamId": "conference-league.getafe",
@@ -1690,8 +1690,8 @@
       "forPerGame": 1.1666666666666667,
       "againstPerGame": 1.8333333333333333,
       "gamesPlayed": 6,
-      "adjustedFor": 1.176666908328403,
-      "adjustedAgainst": 1.2902135026328296
+      "adjustedFor": 1.1621316094885363,
+      "adjustedAgainst": 1.2741738269178404
     },
     "conference-league.trabzonspor": {
       "teamId": "conference-league.trabzonspor",
@@ -1701,8 +1701,8 @@
       "forPerGame": 2,
       "againstPerGame": 1,
       "gamesPlayed": 4,
-      "adjustedFor": 1.3567600997121887,
-      "adjustedAgainst": 1.1138005266364177
+      "adjustedFor": 1.3398382472175991,
+      "adjustedAgainst": 1.0997342149247389
     },
     "conference-league.universitatea-craiova": {
       "teamId": "conference-league.universitatea-craiova",
@@ -1712,8 +1712,8 @@
       "forPerGame": 1.5,
       "againstPerGame": 1.5,
       "gamesPlayed": 4,
-      "adjustedFor": 1.2696126951654685,
-      "adjustedAgainst": 1.2220768753272553
+      "adjustedFor": 1.2529094879983262,
+      "adjustedAgainst": 1.2058826180637274
     },
     "conference-league.kairat-almaty": {
       "teamId": "conference-league.kairat-almaty",
@@ -1723,8 +1723,8 @@
       "forPerGame": 1,
       "againstPerGame": 1.75,
       "gamesPlayed": 4,
-      "adjustedFor": 1.1400038029397364,
-      "adjustedAgainst": 1.2861227389495486
+      "adjustedFor": 1.1251191224008998,
+      "adjustedAgainst": 1.2706687511381487
     },
     "conference-league.mjallby-aif": {
       "teamId": "conference-league.mjallby-aif",
@@ -1734,8 +1734,8 @@
       "forPerGame": 1.25,
       "againstPerGame": 0.5,
       "gamesPlayed": 4,
-      "adjustedFor": 1.1768335003480301,
-      "adjustedAgainst": 0.9758675755426746
+      "adjustedFor": 1.1617401187817784,
+      "adjustedAgainst": 0.9626070725565989
     },
     "conference-league.kf-egnatia": {
       "teamId": "conference-league.kf-egnatia",
@@ -1745,8 +1745,8 @@
       "forPerGame": 1,
       "againstPerGame": 1.25,
       "gamesPlayed": 4,
-      "adjustedFor": 1.1102362767350886,
-      "adjustedAgainst": 1.1530869224133322
+      "adjustedFor": 1.0947045977702616,
+      "adjustedAgainst": 1.1382321354034393
     },
     "conference-league.agf": {
       "teamId": "conference-league.agf",
@@ -1756,8 +1756,8 @@
       "forPerGame": 1.25,
       "againstPerGame": 0.75,
       "gamesPlayed": 4,
-      "adjustedFor": 1.2435777335570584,
-      "adjustedAgainst": 1.039859854889636
+      "adjustedFor": 1.228820938471678,
+      "adjustedAgainst": 1.0261443788171127
     },
     "conference-league.crvena-zvezda": {
       "teamId": "conference-league.crvena-zvezda",
@@ -1767,8 +1767,8 @@
       "forPerGame": 1.75,
       "againstPerGame": 1.75,
       "gamesPlayed": 4,
-      "adjustedFor": 1.3533965812923383,
-      "adjustedAgainst": 1.2488167369591059
+      "adjustedFor": 1.3370875200153944,
+      "adjustedAgainst": 1.2340686311065547
     },
     "conference-league.sint-truidense-vv": {
       "teamId": "conference-league.sint-truidense-vv",
@@ -1778,8 +1778,8 @@
       "forPerGame": 1.5,
       "againstPerGame": 0.25,
       "gamesPlayed": 4,
-      "adjustedFor": 1.2481359620945773,
-      "adjustedAgainst": 0.8754954194592834
+      "adjustedFor": 1.231518182404558,
+      "adjustedAgainst": 0.8629866903174137
     },
     "conference-league.iberia": {
       "teamId": "conference-league.iberia",
@@ -1789,8 +1789,8 @@
       "forPerGame": 0.75,
       "againstPerGame": 1.25,
       "gamesPlayed": 4,
-      "adjustedFor": 1.0760586381411203,
-      "adjustedAgainst": 1.1279173791386439
+      "adjustedFor": 1.0611639127745327,
+      "adjustedAgainst": 1.1126264308458538
     },
     "conference-league.thun": {
       "teamId": "conference-league.thun",
@@ -1800,8 +1800,8 @@
       "forPerGame": 0.75,
       "againstPerGame": 1.75,
       "gamesPlayed": 4,
-      "adjustedFor": 1.0537624616578318,
-      "adjustedAgainst": 1.186994246778692
+      "adjustedFor": 1.0385015373533315,
+      "adjustedAgainst": 1.1701409850962736
     },
     "conference-league.kauno-zalgiris": {
       "teamId": "conference-league.kauno-zalgiris",
@@ -1811,8 +1811,8 @@
       "forPerGame": 0.75,
       "againstPerGame": 2.75,
       "gamesPlayed": 4,
-      "adjustedFor": 1.0809298866164307,
-      "adjustedAgainst": 1.473876772717483
+      "adjustedFor": 1.0662171296808431,
+      "adjustedAgainst": 1.4557414465053289
     }
   },
   "games": [
@@ -1846,7 +1846,7 @@
       "result": {
         "home": 0,
         "away": 2,
-        "observedAt": "2026-12-06T19:04:09.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -1880,7 +1880,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-06T19:04:09.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -1914,7 +1914,7 @@
       "result": {
         "home": 2,
         "away": 3,
-        "observedAt": "2026-12-06T19:04:09.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -1948,7 +1948,7 @@
       "result": {
         "home": 2,
         "away": 0,
-        "observedAt": "2026-12-06T19:04:09.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -1982,7 +1982,7 @@
       "result": {
         "home": 2,
         "away": 0,
-        "observedAt": "2026-12-06T19:04:09.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -2016,7 +2016,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-12-06T19:04:09.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -2050,7 +2050,7 @@
       "result": {
         "home": 4,
         "away": 0,
-        "observedAt": "2026-12-06T19:04:09.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -2084,7 +2084,7 @@
       "result": {
         "home": 4,
         "away": 0,
-        "observedAt": "2026-12-06T19:04:09.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -2118,7 +2118,7 @@
       "result": {
         "home": 4,
         "away": 0,
-        "observedAt": "2026-12-06T19:04:09.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -2152,7 +2152,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-06T19:04:09.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -2186,7 +2186,7 @@
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-12-06T19:04:09.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -2220,7 +2220,7 @@
       "result": {
         "home": 2,
         "away": 0,
-        "observedAt": "2026-12-06T19:04:09.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -2254,7 +2254,7 @@
       "result": {
         "home": 0,
         "away": 2,
-        "observedAt": "2026-12-06T19:04:09.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -2288,7 +2288,7 @@
       "result": {
         "home": 2,
         "away": 3,
-        "observedAt": "2026-12-06T19:04:09.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -2322,7 +2322,7 @@
       "result": {
         "home": 3,
         "away": 2,
-        "observedAt": "2026-12-06T19:04:09.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -2356,7 +2356,7 @@
       "result": {
         "home": 1,
         "away": 2,
-        "observedAt": "2026-12-06T19:04:09.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -7096,8 +7096,8 @@
         "referee": "Mikkel Redder",
         "refereeStats": {
           "country": "Denmark",
-          "matches": 90,
-          "avgYellow": 3.78,
+          "matches": 91,
+          "avgYellow": 3.76,
           "avgRed": 0.14,
           "avgFouls": 25.6,
           "avgGoals": 2.71
@@ -10506,11 +10506,11 @@
         "referee": "Julian Weinberger",
         "refereeStats": {
           "country": "Austria",
-          "matches": 61,
+          "matches": 62,
           "avgYellow": 1.66,
           "avgRed": 0.08,
           "avgFouls": 23,
-          "avgGoals": 2.98
+          "avgGoals": 3
         },
         "weather": {
           "description": "cloudy",
@@ -26469,23 +26469,23 @@
       ]
     },
     {
-      "teamId": "conference-league.inter-turku",
-      "name": "Inter Turku",
-      "shortName": "Inter Turku",
-      "code": "INT",
-      "played": 8,
+      "teamId": "conference-league.dinamo-city",
+      "name": "Dinamo City",
+      "shortName": "Dinamo City",
+      "code": "DIN",
+      "played": 7,
       "won": 3,
-      "drawn": 4,
+      "drawn": 3,
       "lost": 1,
-      "goalsFor": 11,
-      "goalsAgainst": 10,
-      "points": 13,
+      "goalsFor": 13,
+      "goalsAgainst": 6,
+      "points": 12,
       "form": [
         "W",
+        "L",
         "W",
         "D",
-        "D",
-        "L"
+        "D"
       ]
     },
     {
@@ -26509,23 +26509,23 @@
       ]
     },
     {
-      "teamId": "conference-league.dinamo-city",
-      "name": "Dinamo City",
-      "shortName": "Dinamo City",
-      "code": "DIN",
-      "played": 8,
+      "teamId": "conference-league.inter-turku",
+      "name": "Inter Turku",
+      "shortName": "Inter Turku",
+      "code": "INT",
+      "played": 7,
       "won": 3,
       "drawn": 3,
-      "lost": 2,
-      "goalsFor": 13,
-      "goalsAgainst": 7,
+      "lost": 1,
+      "goalsFor": 10,
+      "goalsAgainst": 9,
       "points": 12,
       "form": [
         "W",
-        "L",
         "W",
         "D",
-        "D"
+        "D",
+        "L"
       ]
     },
     {
@@ -26589,26 +26589,6 @@
       ]
     },
     {
-      "teamId": "conference-league.kf-shkendija",
-      "name": "KF Shkëndija",
-      "shortName": "KF Shkëndija",
-      "code": "KFS",
-      "played": 6,
-      "won": 3,
-      "drawn": 1,
-      "lost": 2,
-      "goalsFor": 11,
-      "goalsAgainst": 5,
-      "points": 10,
-      "form": [
-        "W",
-        "L",
-        "W",
-        "L",
-        "D"
-      ]
-    },
-    {
       "teamId": "conference-league.sint-truidense-vv",
       "name": "Sint-Truidense VV",
       "shortName": "Sint-Truidense VV",
@@ -26625,26 +26605,6 @@
         "W",
         "D",
         "W"
-      ]
-    },
-    {
-      "teamId": "conference-league.rfs",
-      "name": "RFS",
-      "shortName": "RFS",
-      "code": "RFS",
-      "played": 6,
-      "won": 3,
-      "drawn": 1,
-      "lost": 2,
-      "goalsFor": 10,
-      "goalsAgainst": 7,
-      "points": 10,
-      "form": [
-        "W",
-        "W",
-        "D",
-        "L",
-        "L"
       ]
     },
     {
@@ -26704,25 +26664,6 @@
         "W",
         "D",
         "L",
-        "L"
-      ]
-    },
-    {
-      "teamId": "conference-league.fci-levadia-tallinn",
-      "name": "FCI Levadia Tallinn",
-      "shortName": "FCI Levadia Tallinn",
-      "code": "FCI",
-      "played": 4,
-      "won": 3,
-      "drawn": 0,
-      "lost": 1,
-      "goalsFor": 12,
-      "goalsAgainst": 2,
-      "points": 9,
-      "form": [
-        "W",
-        "W",
-        "W",
         "L"
       ]
     },
@@ -26803,26 +26744,6 @@
       ]
     },
     {
-      "teamId": "conference-league.zalgiris",
-      "name": "FK Žalgiris",
-      "shortName": "FK Žalgiris",
-      "code": "ZAL",
-      "played": 6,
-      "won": 3,
-      "drawn": 0,
-      "lost": 3,
-      "goalsFor": 14,
-      "goalsAgainst": 16,
-      "points": 9,
-      "form": [
-        "W",
-        "L",
-        "W",
-        "L",
-        "L"
-      ]
-    },
-    {
       "teamId": "conference-league.hapoel-tel-aviv",
       "name": "Hapoel Tel Aviv",
       "shortName": "Hapoel Tel Aviv",
@@ -26879,46 +26800,6 @@
         "W",
         "D",
         "D",
-        "L"
-      ]
-    },
-    {
-      "teamId": "conference-league.nsi-runavik",
-      "name": "NSÍ Runavík",
-      "shortName": "NSÍ Runavík",
-      "code": "NSI",
-      "played": 6,
-      "won": 2,
-      "drawn": 2,
-      "lost": 2,
-      "goalsFor": 7,
-      "goalsAgainst": 8,
-      "points": 8,
-      "form": [
-        "W",
-        "L",
-        "W",
-        "L",
-        "D"
-      ]
-    },
-    {
-      "teamId": "conference-league.paide-linnameeskond",
-      "name": "Paide Linnameeskond",
-      "shortName": "Paide Linnameeskond",
-      "code": "PAI",
-      "played": 6,
-      "won": 2,
-      "drawn": 2,
-      "lost": 2,
-      "goalsFor": 7,
-      "goalsAgainst": 8,
-      "points": 8,
-      "form": [
-        "W",
-        "W",
-        "D",
-        "L",
         "L"
       ]
     },
@@ -26980,22 +26861,23 @@
       ]
     },
     {
-      "teamId": "conference-league.pyunik-yerevan",
-      "name": "Pyunik Yerevan",
-      "shortName": "Pyunik Yerevan",
-      "code": "PYU",
-      "played": 4,
+      "teamId": "conference-league.rfs",
+      "name": "RFS",
+      "shortName": "RFS",
+      "code": "RFS",
+      "played": 5,
       "won": 2,
       "drawn": 1,
-      "lost": 1,
-      "goalsFor": 4,
-      "goalsAgainst": 1,
+      "lost": 2,
+      "goalsFor": 8,
+      "goalsAgainst": 6,
       "points": 7,
       "form": [
         "W",
         "W",
+        "D",
         "L",
-        "D"
+        "L"
       ]
     },
     {
@@ -27018,22 +26900,43 @@
       ]
     },
     {
-      "teamId": "conference-league.stjarnan-gar-ab-r",
-      "name": "Stjarnan Garðabær",
-      "shortName": "Stjarnan Garðabær",
-      "code": "STJ",
-      "played": 4,
+      "teamId": "conference-league.kf-shkendija",
+      "name": "KF Shkëndija",
+      "shortName": "KF Shkëndija",
+      "code": "KFS",
+      "played": 5,
       "won": 2,
       "drawn": 1,
-      "lost": 1,
+      "lost": 2,
       "goalsFor": 6,
+      "goalsAgainst": 5,
+      "points": 7,
+      "form": [
+        "W",
+        "L",
+        "W",
+        "L",
+        "D"
+      ]
+    },
+    {
+      "teamId": "conference-league.dinamo-minsk",
+      "name": "Dinamo Minsk",
+      "shortName": "Dinamo Minsk",
+      "code": "DIN",
+      "played": 5,
+      "won": 2,
+      "drawn": 1,
+      "lost": 2,
+      "goalsFor": 5,
       "goalsAgainst": 4,
       "points": 7,
       "form": [
         "W",
-        "D",
         "W",
-        "L"
+        "L",
+        "L",
+        "D"
       ]
     },
     {
@@ -27076,62 +26979,43 @@
       ]
     },
     {
-      "teamId": "conference-league.dinamo-minsk",
-      "name": "Dinamo Minsk",
-      "shortName": "Dinamo Minsk",
-      "code": "DIN",
-      "played": 6,
+      "teamId": "conference-league.nsi-runavik",
+      "name": "NSÍ Runavík",
+      "shortName": "NSÍ Runavík",
+      "code": "NSI",
+      "played": 5,
       "won": 2,
       "drawn": 1,
-      "lost": 3,
-      "goalsFor": 5,
-      "goalsAgainst": 5,
+      "lost": 2,
+      "goalsFor": 6,
+      "goalsAgainst": 7,
       "points": 7,
       "form": [
         "W",
-        "W",
         "L",
+        "W",
         "L",
         "D"
       ]
     },
     {
-      "teamId": "conference-league.bohemian",
-      "name": "Bohemian FC",
-      "shortName": "Bohemian",
-      "code": "BOH",
-      "played": 6,
+      "teamId": "conference-league.paide-linnameeskond",
+      "name": "Paide Linnameeskond",
+      "shortName": "Paide Linnameeskond",
+      "code": "PAI",
+      "played": 5,
       "won": 2,
       "drawn": 1,
-      "lost": 3,
-      "goalsFor": 8,
-      "goalsAgainst": 9,
+      "lost": 2,
+      "goalsFor": 6,
+      "goalsAgainst": 7,
       "points": 7,
       "form": [
-        "D",
         "W",
-        "L",
+        "W",
+        "D",
         "L",
         "L"
-      ]
-    },
-    {
-      "teamId": "conference-league.nomme-kalju",
-      "name": "Nõmme Kalju",
-      "shortName": "Nõmme Kalju",
-      "code": "NOM",
-      "played": 4,
-      "won": 2,
-      "drawn": 1,
-      "lost": 1,
-      "goalsFor": 7,
-      "goalsAgainst": 8,
-      "points": 7,
-      "form": [
-        "W",
-        "D",
-        "L",
-        "W"
       ]
     },
     {
@@ -27151,6 +27035,24 @@
         "W",
         "L",
         "D"
+      ]
+    },
+    {
+      "teamId": "conference-league.fci-levadia-tallinn",
+      "name": "FCI Levadia Tallinn",
+      "shortName": "FCI Levadia Tallinn",
+      "code": "FCI",
+      "played": 3,
+      "won": 2,
+      "drawn": 0,
+      "lost": 1,
+      "goalsFor": 7,
+      "goalsAgainst": 2,
+      "points": 6,
+      "form": [
+        "W",
+        "W",
+        "L"
       ]
     },
     {
@@ -27177,15 +27079,14 @@
       "name": "FC Malisheva",
       "shortName": "Malisheva",
       "code": "MAL",
-      "played": 4,
+      "played": 3,
       "won": 2,
       "drawn": 0,
-      "lost": 2,
-      "goalsFor": 9,
-      "goalsAgainst": 6,
+      "lost": 1,
+      "goalsFor": 8,
+      "goalsAgainst": 4,
       "points": 6,
       "form": [
-        "L",
         "W",
         "W",
         "L"
@@ -27267,63 +27168,6 @@
       ]
     },
     {
-      "teamId": "conference-league.dinamo-tbilisi",
-      "name": "Dinamo Tbilisi",
-      "shortName": "Dinamo Tbilisi",
-      "code": "DIN",
-      "played": 4,
-      "won": 2,
-      "drawn": 0,
-      "lost": 2,
-      "goalsFor": 7,
-      "goalsAgainst": 9,
-      "points": 6,
-      "form": [
-        "W",
-        "L",
-        "W",
-        "L"
-      ]
-    },
-    {
-      "teamId": "conference-league.santa-coloma",
-      "name": "FC Santa Coloma",
-      "shortName": "Santa Coloma",
-      "code": "SAN",
-      "played": 4,
-      "won": 2,
-      "drawn": 0,
-      "lost": 2,
-      "goalsFor": 7,
-      "goalsAgainst": 9,
-      "points": 6,
-      "form": [
-        "W",
-        "W",
-        "L",
-        "L"
-      ]
-    },
-    {
-      "teamId": "conference-league.liepaja",
-      "name": "FK Liepaja",
-      "shortName": "FK Liepaja",
-      "code": "LIE",
-      "played": 4,
-      "won": 2,
-      "drawn": 0,
-      "lost": 2,
-      "goalsFor": 4,
-      "goalsAgainst": 6,
-      "points": 6,
-      "form": [
-        "W",
-        "W",
-        "L",
-        "L"
-      ]
-    },
-    {
       "teamId": "conference-league.lincoln-red-imps",
       "name": "Lincoln Red Imps",
       "shortName": "Lincoln Red Imps",
@@ -27344,19 +27188,20 @@
       ]
     },
     {
-      "teamId": "conference-league.atletic-escaldes",
-      "name": "Atlètic Club Escaldes",
-      "shortName": "Atlètic Escaldes",
-      "code": "ATL",
-      "played": 4,
+      "teamId": "conference-league.zalgiris",
+      "name": "FK Žalgiris",
+      "shortName": "FK Žalgiris",
+      "code": "ZAL",
+      "played": 5,
       "won": 2,
       "drawn": 0,
-      "lost": 2,
-      "goalsFor": 4,
-      "goalsAgainst": 8,
+      "lost": 3,
+      "goalsFor": 11,
+      "goalsAgainst": 15,
       "points": 6,
       "form": [
         "W",
+        "L",
         "W",
         "L",
         "L"
@@ -27554,6 +27399,42 @@
       ]
     },
     {
+      "teamId": "conference-league.stjarnan-gar-ab-r",
+      "name": "Stjarnan Garðabær",
+      "shortName": "Stjarnan Garðabær",
+      "code": "STJ",
+      "played": 3,
+      "won": 1,
+      "drawn": 1,
+      "lost": 1,
+      "goalsFor": 3,
+      "goalsAgainst": 3,
+      "points": 4,
+      "form": [
+        "D",
+        "W",
+        "L"
+      ]
+    },
+    {
+      "teamId": "conference-league.pyunik-yerevan",
+      "name": "Pyunik Yerevan",
+      "shortName": "Pyunik Yerevan",
+      "code": "PYU",
+      "played": 3,
+      "won": 1,
+      "drawn": 1,
+      "lost": 1,
+      "goalsFor": 1,
+      "goalsAgainst": 1,
+      "points": 4,
+      "form": [
+        "W",
+        "L",
+        "D"
+      ]
+    },
+    {
       "teamId": "conference-league.ifk-goteborg",
       "name": "IFK Göteborg",
       "shortName": "IFK Göteborg",
@@ -27570,6 +27451,24 @@
         "W",
         "L",
         "D"
+      ]
+    },
+    {
+      "teamId": "conference-league.nomme-kalju",
+      "name": "Nõmme Kalju",
+      "shortName": "Nõmme Kalju",
+      "code": "NOM",
+      "played": 3,
+      "won": 1,
+      "drawn": 1,
+      "lost": 1,
+      "goalsFor": 6,
+      "goalsAgainst": 8,
+      "points": 4,
+      "form": [
+        "D",
+        "L",
+        "W"
       ]
     },
     {
@@ -27592,6 +27491,26 @@
       ]
     },
     {
+      "teamId": "conference-league.bohemian",
+      "name": "Bohemian FC",
+      "shortName": "Bohemian",
+      "code": "BOH",
+      "played": 5,
+      "won": 1,
+      "drawn": 1,
+      "lost": 3,
+      "goalsFor": 6,
+      "goalsAgainst": 9,
+      "points": 4,
+      "form": [
+        "D",
+        "W",
+        "L",
+        "L",
+        "L"
+      ]
+    },
+    {
       "teamId": "conference-league.cfr-cluj",
       "name": "CFR 1907 Cluj",
       "shortName": "CFR 1907 Cluj",
@@ -27602,25 +27521,6 @@
       "lost": 2,
       "goalsFor": 5,
       "goalsAgainst": 8,
-      "points": 4,
-      "form": [
-        "D",
-        "W",
-        "L",
-        "L"
-      ]
-    },
-    {
-      "teamId": "conference-league.velez-mostar",
-      "name": "FK Velež Mostar",
-      "shortName": "FK Velež Mostar",
-      "code": "VEL",
-      "played": 4,
-      "won": 1,
-      "drawn": 1,
-      "lost": 2,
-      "goalsFor": 2,
-      "goalsAgainst": 5,
       "points": 4,
       "form": [
         "D",
@@ -27688,6 +27588,38 @@
       ]
     },
     {
+      "teamId": "conference-league.virtus",
+      "name": "SS Virtus",
+      "shortName": "SS Virtus",
+      "code": "VIR",
+      "played": 1,
+      "won": 1,
+      "drawn": 0,
+      "lost": 0,
+      "goalsFor": 1,
+      "goalsAgainst": 0,
+      "points": 3,
+      "form": [
+        "W"
+      ]
+    },
+    {
+      "teamId": "conference-league.mondorf-les-bains",
+      "name": "US Mondorf-Les-Bains",
+      "shortName": "US Mondorf-Les-Bains",
+      "code": "MON",
+      "played": 1,
+      "won": 1,
+      "drawn": 0,
+      "lost": 0,
+      "goalsFor": 1,
+      "goalsAgainst": 0,
+      "points": 3,
+      "form": [
+        "W"
+      ]
+    },
+    {
       "teamId": "conference-league.vardar-skopje",
       "name": "FK Vardar Skopje",
       "shortName": "FK Vardar Skopje",
@@ -27722,23 +27654,6 @@
       ]
     },
     {
-      "teamId": "conference-league.astana",
-      "name": "Astana",
-      "shortName": "Astana",
-      "code": "AST",
-      "played": 2,
-      "won": 1,
-      "drawn": 0,
-      "lost": 1,
-      "goalsFor": 2,
-      "goalsAgainst": 2,
-      "points": 3,
-      "form": [
-        "W",
-        "L"
-      ]
-    },
-    {
       "teamId": "conference-league.koper",
       "name": "FC Koper",
       "shortName": "Koper",
@@ -27749,40 +27664,6 @@
       "lost": 1,
       "goalsFor": 2,
       "goalsAgainst": 2,
-      "points": 3,
-      "form": [
-        "W",
-        "L"
-      ]
-    },
-    {
-      "teamId": "conference-league.mondorf-les-bains",
-      "name": "US Mondorf-Les-Bains",
-      "shortName": "US Mondorf-Les-Bains",
-      "code": "MON",
-      "played": 2,
-      "won": 1,
-      "drawn": 0,
-      "lost": 1,
-      "goalsFor": 2,
-      "goalsAgainst": 2,
-      "points": 3,
-      "form": [
-        "L",
-        "W"
-      ]
-    },
-    {
-      "teamId": "conference-league.sileks-kratovo",
-      "name": "FK Sileks Kratovo",
-      "shortName": "FK Sileks Kratovo",
-      "code": "SIL",
-      "played": 2,
-      "won": 1,
-      "drawn": 0,
-      "lost": 1,
-      "goalsFor": 1,
-      "goalsAgainst": 1,
       "points": 3,
       "form": [
         "W",
@@ -27909,23 +27790,6 @@
       ]
     },
     {
-      "teamId": "conference-league.virtus",
-      "name": "SS Virtus",
-      "shortName": "SS Virtus",
-      "code": "VIR",
-      "played": 2,
-      "won": 1,
-      "drawn": 0,
-      "lost": 1,
-      "goalsFor": 2,
-      "goalsAgainst": 3,
-      "points": 3,
-      "form": [
-        "L",
-        "W"
-      ]
-    },
-    {
       "teamId": "conference-league.dynamo-kyiv",
       "name": "Dynamo Kyiv",
       "shortName": "Dynamo Kyiv",
@@ -27943,21 +27807,56 @@
       ]
     },
     {
-      "teamId": "conference-league.alashkert",
-      "name": "FC Alashkert",
-      "shortName": "Alashkert",
-      "code": "ALA",
-      "played": 4,
-      "won": 0,
-      "drawn": 3,
-      "lost": 1,
+      "teamId": "conference-league.santa-coloma",
+      "name": "FC Santa Coloma",
+      "shortName": "Santa Coloma",
+      "code": "SAN",
+      "played": 3,
+      "won": 1,
+      "drawn": 0,
+      "lost": 2,
+      "goalsFor": 6,
+      "goalsAgainst": 9,
+      "points": 3,
+      "form": [
+        "W",
+        "L",
+        "L"
+      ]
+    },
+    {
+      "teamId": "conference-league.dinamo-tbilisi",
+      "name": "Dinamo Tbilisi",
+      "shortName": "Dinamo Tbilisi",
+      "code": "DIN",
+      "played": 3,
+      "won": 1,
+      "drawn": 0,
+      "lost": 2,
+      "goalsFor": 5,
+      "goalsAgainst": 8,
+      "points": 3,
+      "form": [
+        "L",
+        "W",
+        "L"
+      ]
+    },
+    {
+      "teamId": "conference-league.liepaja",
+      "name": "FK Liepaja",
+      "shortName": "FK Liepaja",
+      "code": "LIE",
+      "played": 3,
+      "won": 1,
+      "drawn": 0,
+      "lost": 2,
       "goalsFor": 3,
       "goalsAgainst": 6,
       "points": 3,
       "form": [
-        "D",
-        "D",
-        "D",
+        "W",
+        "L",
         "L"
       ]
     },
@@ -27972,6 +27871,24 @@
       "lost": 2,
       "goalsFor": 2,
       "goalsAgainst": 5,
+      "points": 3,
+      "form": [
+        "W",
+        "L",
+        "L"
+      ]
+    },
+    {
+      "teamId": "conference-league.velez-mostar",
+      "name": "FK Velež Mostar",
+      "shortName": "FK Velež Mostar",
+      "code": "VEL",
+      "played": 3,
+      "won": 1,
+      "drawn": 0,
+      "lost": 2,
+      "goalsFor": 1,
+      "goalsAgainst": 4,
       "points": 3,
       "form": [
         "W",
@@ -27999,23 +27916,6 @@
       ]
     },
     {
-      "teamId": "conference-league.kf-vllaznia",
-      "name": "KF Vllaznia",
-      "shortName": "KF Vllaznia",
-      "code": "KFV",
-      "played": 2,
-      "won": 1,
-      "drawn": 0,
-      "lost": 1,
-      "goalsFor": 2,
-      "goalsAgainst": 6,
-      "points": 3,
-      "form": [
-        "W",
-        "L"
-      ]
-    },
-    {
       "teamId": "conference-league.heart-of-midlothian",
       "name": "Heart of Midlothian",
       "shortName": "Heart of Midlothian",
@@ -28031,6 +27931,24 @@
         "D",
         "D",
         "L",
+        "L",
+        "L"
+      ]
+    },
+    {
+      "teamId": "conference-league.atletic-escaldes",
+      "name": "Atlètic Club Escaldes",
+      "shortName": "Atlètic Escaldes",
+      "code": "ATL",
+      "played": 3,
+      "won": 1,
+      "drawn": 0,
+      "lost": 2,
+      "goalsFor": 2,
+      "goalsAgainst": 7,
+      "points": 3,
+      "form": [
+        "W",
         "L",
         "L"
       ]
@@ -28068,25 +27986,6 @@
         "D",
         "L",
         "D",
-        "L",
-        "L"
-      ]
-    },
-    {
-      "teamId": "conference-league.dila-gori",
-      "name": "FC Dila Gori",
-      "shortName": "Dila Gori",
-      "code": "DIL",
-      "played": 4,
-      "won": 1,
-      "drawn": 0,
-      "lost": 3,
-      "goalsFor": 3,
-      "goalsAgainst": 9,
-      "points": 3,
-      "form": [
-        "W",
-        "L",
         "L",
         "L"
       ]
@@ -28181,23 +28080,6 @@
       ]
     },
     {
-      "teamId": "conference-league.yelimay-semey",
-      "name": "Yelimay Semey",
-      "shortName": "Yelimay Semey",
-      "code": "YEL",
-      "played": 2,
-      "won": 0,
-      "drawn": 2,
-      "lost": 0,
-      "goalsFor": 2,
-      "goalsAgainst": 2,
-      "points": 2,
-      "form": [
-        "D",
-        "D"
-      ]
-    },
-    {
       "teamId": "conference-league.spartak-trnava",
       "name": "FC Spartak Trnava",
       "shortName": "Spartak Trnava",
@@ -28229,6 +28111,24 @@
       "form": [
         "D",
         "D"
+      ]
+    },
+    {
+      "teamId": "conference-league.alashkert",
+      "name": "FC Alashkert",
+      "shortName": "Alashkert",
+      "code": "ALA",
+      "played": 3,
+      "won": 0,
+      "drawn": 2,
+      "lost": 1,
+      "goalsFor": 2,
+      "goalsAgainst": 5,
+      "points": 2,
+      "form": [
+        "D",
+        "D",
+        "L"
       ]
     },
     {
@@ -28269,10 +28169,74 @@
       ]
     },
     {
+      "teamId": "conference-league.linfield",
+      "name": "Linfield",
+      "shortName": "Linfield",
+      "code": "LIN",
+      "played": 1,
+      "won": 0,
+      "drawn": 1,
+      "lost": 0,
+      "goalsFor": 2,
+      "goalsAgainst": 2,
+      "points": 1,
+      "form": [
+        "D"
+      ]
+    },
+    {
+      "teamId": "conference-league.vikingur-g-ta",
+      "name": "Víkingur Gøta",
+      "shortName": "Víkingur Gøta",
+      "code": "VIK",
+      "played": 1,
+      "won": 0,
+      "drawn": 1,
+      "lost": 0,
+      "goalsFor": 2,
+      "goalsAgainst": 2,
+      "points": 1,
+      "form": [
+        "D"
+      ]
+    },
+    {
+      "teamId": "conference-league.yelimay-semey",
+      "name": "Yelimay Semey",
+      "shortName": "Yelimay Semey",
+      "code": "YEL",
+      "played": 1,
+      "won": 0,
+      "drawn": 1,
+      "lost": 0,
+      "goalsFor": 1,
+      "goalsAgainst": 1,
+      "points": 1,
+      "form": [
+        "D"
+      ]
+    },
+    {
       "teamId": "conference-league.af-elbasani",
       "name": "AF Elbasani",
       "shortName": "AF Elbasani",
       "code": "AFE",
+      "played": 1,
+      "won": 0,
+      "drawn": 1,
+      "lost": 0,
+      "goalsFor": 0,
+      "goalsAgainst": 0,
+      "points": 1,
+      "form": [
+        "D"
+      ]
+    },
+    {
+      "teamId": "conference-league.st-joseph-s",
+      "name": "St Joseph's FC",
+      "shortName": "St Joseph's",
+      "code": "STJ",
       "played": 1,
       "won": 0,
       "drawn": 1,
@@ -28353,61 +28317,10 @@
       ]
     },
     {
-      "teamId": "conference-league.sarajevo",
-      "name": "FK Sarajevo",
-      "shortName": "FK Sarajevo",
-      "code": "SAR",
-      "played": 2,
-      "won": 0,
-      "drawn": 1,
-      "lost": 1,
-      "goalsFor": 2,
-      "goalsAgainst": 3,
-      "points": 1,
-      "form": [
-        "D",
-        "L"
-      ]
-    },
-    {
-      "teamId": "conference-league.amrun-spartans",
-      "name": "Ħamrun Spartans FC",
-      "shortName": "Ħamrun Spartans",
-      "code": "AMR",
-      "played": 2,
-      "won": 0,
-      "drawn": 1,
-      "lost": 1,
-      "goalsFor": 2,
-      "goalsAgainst": 3,
-      "points": 1,
-      "form": [
-        "D",
-        "L"
-      ]
-    },
-    {
       "teamId": "conference-league.hsk-zrinjski-mostar",
       "name": "HŠK Zrinjski Mostar",
       "shortName": "HŠK Zrinjski Mostar",
       "code": "HSK",
-      "played": 2,
-      "won": 0,
-      "drawn": 1,
-      "lost": 1,
-      "goalsFor": 2,
-      "goalsAgainst": 3,
-      "points": 1,
-      "form": [
-        "L",
-        "D"
-      ]
-    },
-    {
-      "teamId": "conference-league.linfield",
-      "name": "Linfield",
-      "shortName": "Linfield",
-      "code": "LIN",
       "played": 2,
       "won": 0,
       "drawn": 1,
@@ -28435,23 +28348,6 @@
       "form": [
         "L",
         "D"
-      ]
-    },
-    {
-      "teamId": "conference-league.milsami-orhei",
-      "name": "FC Milsami Orhei",
-      "shortName": "Milsami Orhei",
-      "code": "MIL",
-      "played": 2,
-      "won": 0,
-      "drawn": 1,
-      "lost": 1,
-      "goalsFor": 1,
-      "goalsAgainst": 2,
-      "points": 1,
-      "form": [
-        "D",
-        "L"
       ]
     },
     {
@@ -28523,23 +28419,6 @@
       ]
     },
     {
-      "teamId": "conference-league.vikingur-g-ta",
-      "name": "Víkingur Gøta",
-      "shortName": "Víkingur Gøta",
-      "code": "VIK",
-      "played": 2,
-      "won": 0,
-      "drawn": 1,
-      "lost": 1,
-      "goalsFor": 3,
-      "goalsAgainst": 5,
-      "points": 1,
-      "form": [
-        "L",
-        "D"
-      ]
-    },
-    {
       "teamId": "conference-league.ludogorets",
       "name": "Ludogorets",
       "shortName": "Ludogorets",
@@ -28574,23 +28453,6 @@
       ]
     },
     {
-      "teamId": "conference-league.st-joseph-s",
-      "name": "St Joseph's FC",
-      "shortName": "St Joseph's",
-      "code": "STJ",
-      "played": 2,
-      "won": 0,
-      "drawn": 1,
-      "lost": 1,
-      "goalsFor": 0,
-      "goalsAgainst": 2,
-      "points": 1,
-      "form": [
-        "L",
-        "D"
-      ]
-    },
-    {
       "teamId": "conference-league.petrocub-hincesti",
       "name": "FC Petrocub Hîncesti",
       "shortName": "Petrocub Hîncesti",
@@ -28622,23 +28484,6 @@
       "form": [
         "L",
         "D"
-      ]
-    },
-    {
-      "teamId": "conference-league.hegelmann",
-      "name": "FC Hegelmann",
-      "shortName": "Hegelmann",
-      "code": "HEG",
-      "played": 2,
-      "won": 0,
-      "drawn": 1,
-      "lost": 1,
-      "goalsFor": 1,
-      "goalsAgainst": 4,
-      "points": 1,
-      "form": [
-        "D",
-        "L"
       ]
     },
     {
@@ -28692,19 +28537,162 @@
       ]
     },
     {
+      "teamId": "conference-league.astana",
+      "name": "Astana",
+      "shortName": "Astana",
+      "code": "AST",
+      "played": 1,
+      "won": 0,
+      "drawn": 0,
+      "lost": 1,
+      "goalsFor": 1,
+      "goalsAgainst": 2,
+      "points": 0,
+      "form": [
+        "L"
+      ]
+    },
+    {
+      "teamId": "conference-league.decic-tuzi",
+      "name": "FK Dečić Tuzi",
+      "shortName": "FK Dečić Tuzi",
+      "code": "DEC",
+      "played": 1,
+      "won": 0,
+      "drawn": 0,
+      "lost": 1,
+      "goalsFor": 1,
+      "goalsAgainst": 2,
+      "points": 0,
+      "form": [
+        "L"
+      ]
+    },
+    {
       "teamId": "conference-league.mornar-bar",
       "name": "FK Mornar Bar",
       "shortName": "FK Mornar Bar",
       "code": "MOR",
-      "played": 2,
+      "played": 1,
       "won": 0,
       "drawn": 0,
-      "lost": 2,
-      "goalsFor": 2,
-      "goalsAgainst": 4,
+      "lost": 1,
+      "goalsFor": 1,
+      "goalsAgainst": 2,
       "points": 0,
       "form": [
-        "L",
+        "L"
+      ]
+    },
+    {
+      "teamId": "conference-league.sarajevo",
+      "name": "FK Sarajevo",
+      "shortName": "FK Sarajevo",
+      "code": "SAR",
+      "played": 1,
+      "won": 0,
+      "drawn": 0,
+      "lost": 1,
+      "goalsFor": 1,
+      "goalsAgainst": 2,
+      "points": 0,
+      "form": [
+        "L"
+      ]
+    },
+    {
+      "teamId": "conference-league.amrun-spartans",
+      "name": "Ħamrun Spartans FC",
+      "shortName": "Ħamrun Spartans",
+      "code": "AMR",
+      "played": 1,
+      "won": 0,
+      "drawn": 0,
+      "lost": 1,
+      "goalsFor": 1,
+      "goalsAgainst": 2,
+      "points": 0,
+      "form": [
+        "L"
+      ]
+    },
+    {
+      "teamId": "conference-league.ofk-petrovac",
+      "name": "OFK Petrovac",
+      "shortName": "OFK Petrovac",
+      "code": "OFK",
+      "played": 1,
+      "won": 0,
+      "drawn": 0,
+      "lost": 1,
+      "goalsFor": 1,
+      "goalsAgainst": 2,
+      "points": 0,
+      "form": [
+        "L"
+      ]
+    },
+    {
+      "teamId": "conference-league.europa",
+      "name": "Europa FC",
+      "shortName": "Europa",
+      "code": "EUR",
+      "played": 1,
+      "won": 0,
+      "drawn": 0,
+      "lost": 1,
+      "goalsFor": 0,
+      "goalsAgainst": 1,
+      "points": 0,
+      "form": [
+        "L"
+      ]
+    },
+    {
+      "teamId": "conference-league.milsami-orhei",
+      "name": "FC Milsami Orhei",
+      "shortName": "Milsami Orhei",
+      "code": "MIL",
+      "played": 1,
+      "won": 0,
+      "drawn": 0,
+      "lost": 1,
+      "goalsFor": 0,
+      "goalsAgainst": 1,
+      "points": 0,
+      "form": [
+        "L"
+      ]
+    },
+    {
+      "teamId": "conference-league.sileks-kratovo",
+      "name": "FK Sileks Kratovo",
+      "shortName": "FK Sileks Kratovo",
+      "code": "SIL",
+      "played": 1,
+      "won": 0,
+      "drawn": 0,
+      "lost": 1,
+      "goalsFor": 0,
+      "goalsAgainst": 1,
+      "points": 0,
+      "form": [
+        "L"
+      ]
+    },
+    {
+      "teamId": "conference-league.marsaxlokk",
+      "name": "Marsaxlokk FC",
+      "shortName": "Marsaxlokk",
+      "code": "MAR",
+      "played": 1,
+      "won": 0,
+      "drawn": 0,
+      "lost": 1,
+      "goalsFor": 0,
+      "goalsAgainst": 1,
+      "points": 0,
+      "form": [
         "L"
       ]
     },
@@ -28721,23 +28709,6 @@
       "goalsAgainst": 3,
       "points": 0,
       "form": [
-        "L"
-      ]
-    },
-    {
-      "teamId": "conference-league.decic-tuzi",
-      "name": "FK Dečić Tuzi",
-      "shortName": "FK Dečić Tuzi",
-      "code": "DEC",
-      "played": 2,
-      "won": 0,
-      "drawn": 0,
-      "lost": 2,
-      "goalsFor": 1,
-      "goalsAgainst": 3,
-      "points": 0,
-      "form": [
-        "L",
         "L"
       ]
     },
@@ -28759,6 +28730,22 @@
       ]
     },
     {
+      "teamId": "conference-league.glentoran",
+      "name": "Glentoran",
+      "shortName": "Glentoran",
+      "code": "GLE",
+      "played": 1,
+      "won": 0,
+      "drawn": 0,
+      "lost": 1,
+      "goalsFor": 0,
+      "goalsAgainst": 2,
+      "points": 0,
+      "form": [
+        "L"
+      ]
+    },
+    {
       "teamId": "conference-league.la-fiorita",
       "name": "La Fiorita",
       "shortName": "La Fiorita",
@@ -28775,36 +28762,18 @@
       ]
     },
     {
-      "teamId": "conference-league.ofk-petrovac",
-      "name": "OFK Petrovac",
-      "shortName": "OFK Petrovac",
-      "code": "OFK",
-      "played": 2,
+      "teamId": "conference-league.hegelmann",
+      "name": "FC Hegelmann",
+      "shortName": "Hegelmann",
+      "code": "HEG",
+      "played": 1,
       "won": 0,
       "drawn": 0,
-      "lost": 2,
-      "goalsFor": 2,
-      "goalsAgainst": 5,
+      "lost": 1,
+      "goalsFor": 0,
+      "goalsAgainst": 3,
       "points": 0,
       "form": [
-        "L",
-        "L"
-      ]
-    },
-    {
-      "teamId": "conference-league.glentoran",
-      "name": "Glentoran",
-      "shortName": "Glentoran",
-      "code": "GLE",
-      "played": 2,
-      "won": 0,
-      "drawn": 0,
-      "lost": 2,
-      "goalsFor": 1,
-      "goalsAgainst": 4,
-      "points": 0,
-      "form": [
-        "L",
         "L"
       ]
     },
@@ -28813,6 +28782,22 @@
       "name": "FC Torpedo Kutaisi",
       "shortName": "Torpedo Kutaisi",
       "code": "TOR",
+      "played": 1,
+      "won": 0,
+      "drawn": 0,
+      "lost": 1,
+      "goalsFor": 0,
+      "goalsAgainst": 3,
+      "points": 0,
+      "form": [
+        "L"
+      ]
+    },
+    {
+      "teamId": "conference-league.penybont",
+      "name": "Penybont",
+      "shortName": "Penybont",
+      "code": "PEN",
       "played": 1,
       "won": 0,
       "drawn": 0,
@@ -28893,40 +28878,6 @@
       ]
     },
     {
-      "teamId": "conference-league.marsaxlokk",
-      "name": "Marsaxlokk FC",
-      "shortName": "Marsaxlokk",
-      "code": "MAR",
-      "played": 2,
-      "won": 0,
-      "drawn": 0,
-      "lost": 2,
-      "goalsFor": 0,
-      "goalsAgainst": 4,
-      "points": 0,
-      "form": [
-        "L",
-        "L"
-      ]
-    },
-    {
-      "teamId": "conference-league.penybont",
-      "name": "Penybont",
-      "shortName": "Penybont",
-      "code": "PEN",
-      "played": 2,
-      "won": 0,
-      "drawn": 0,
-      "lost": 2,
-      "goalsFor": 0,
-      "goalsAgainst": 4,
-      "points": 0,
-      "form": [
-        "L",
-        "L"
-      ]
-    },
-    {
       "teamId": "conference-league.dukagjini",
       "name": "Dukagjini",
       "shortName": "Dukagjini",
@@ -28940,6 +28891,22 @@
       "points": 0,
       "form": [
         "L",
+        "L"
+      ]
+    },
+    {
+      "teamId": "conference-league.caernarfon-town",
+      "name": "Caernarfon Town",
+      "shortName": "Caernarfon Town",
+      "code": "CAE",
+      "played": 1,
+      "won": 0,
+      "drawn": 0,
+      "lost": 1,
+      "goalsFor": 0,
+      "goalsAgainst": 5,
+      "points": 0,
+      "form": [
         "L"
       ]
     },
@@ -28974,6 +28941,22 @@
       "points": 0,
       "form": [
         "L",
+        "L"
+      ]
+    },
+    {
+      "teamId": "conference-league.kf-vllaznia",
+      "name": "KF Vllaznia",
+      "shortName": "KF Vllaznia",
+      "code": "KFV",
+      "played": 1,
+      "won": 0,
+      "drawn": 0,
+      "lost": 1,
+      "goalsFor": 0,
+      "goalsAgainst": 5,
+      "points": 0,
+      "form": [
         "L"
       ]
     },
@@ -29029,23 +29012,6 @@
       ]
     },
     {
-      "teamId": "conference-league.europa",
-      "name": "Europa FC",
-      "shortName": "Europa",
-      "code": "EUR",
-      "played": 2,
-      "won": 0,
-      "drawn": 0,
-      "lost": 2,
-      "goalsFor": 0,
-      "goalsAgainst": 6,
-      "points": 0,
-      "form": [
-        "L",
-        "L"
-      ]
-    },
-    {
       "teamId": "conference-league.sp-tre-fiori",
       "name": "SP Tre Fiori",
       "shortName": "SP Tre Fiori",
@@ -29080,18 +29046,19 @@
       ]
     },
     {
-      "teamId": "conference-league.caernarfon-town",
-      "name": "Caernarfon Town",
-      "shortName": "Caernarfon Town",
-      "code": "CAE",
-      "played": 2,
+      "teamId": "conference-league.dila-gori",
+      "name": "FC Dila Gori",
+      "shortName": "Dila Gori",
+      "code": "DIL",
+      "played": 3,
       "won": 0,
       "drawn": 0,
-      "lost": 2,
+      "lost": 3,
       "goalsFor": 0,
-      "goalsAgainst": 10,
+      "goalsAgainst": 8,
       "points": 0,
       "form": [
+        "L",
         "L",
         "L"
       ]

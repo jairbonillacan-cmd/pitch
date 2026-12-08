@@ -1,10 +1,37 @@
 {
   "schemaVersion": 1,
   "league": "liga-portugal",
-  "observedAt": "2026-12-04T19:37:36.155Z",
+  "observedAt": "2026-12-08T00:20:18.371Z",
   "source": "pitchlab-availability",
   "coverageStatus": "ok",
   "entries": [
+    {
+      "teamId": "liga-portugal.rio-ave",
+      "player": "Georgios Liavas",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "yellow_or_red_card_suspension",
+      "injuryType": "yellow_or_red_card_suspension",
+      "reportedAt": "2026-12-08T00:20:18.371Z"
+    },
+    {
+      "teamId": "liga-portugal.rio-ave",
+      "player": "Marios Vrousai",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Unknown",
+      "injuryType": "Unknown",
+      "reportedAt": "2026-12-08T00:20:18.371Z"
+    },
+    {
+      "teamId": "liga-portugal.alverca",
+      "player": "Chiquinho",
+      "position": "Delantero",
+      "status": "Baja",
+      "detail": "yellow_card_accumulation_suspension",
+      "injuryType": "yellow_card_accumulation_suspension",
+      "reportedAt": "2026-12-08T00:20:18.371Z"
+    },
     {
       "teamId": "liga-portugal.alverca",
       "player": "Noah Raveyre",
@@ -12,43 +39,34 @@
       "status": "Baja",
       "detail": "Unknown",
       "injuryType": "Unknown",
-      "reportedAt": "2026-12-04T19:37:36.155Z"
+      "reportedAt": "2026-12-08T00:20:18.371Z"
     },
     {
-      "teamId": "liga-portugal.casa-pia",
-      "player": "Domingos Jose Gabriel Bandeira",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "yellow_or_red_card_suspension",
-      "injuryType": "yellow_or_red_card_suspension",
-      "reportedAt": "2026-12-04T19:37:36.155Z"
-    },
-    {
-      "teamId": "liga-portugal.sporting-cp",
-      "player": "Fotis Ioannidis",
-      "position": "Delantero",
-      "status": "Baja",
-      "detail": "Unknown",
-      "injuryType": "Unknown",
-      "reportedAt": "2026-12-04T19:37:36.155Z"
-    },
-    {
-      "teamId": "liga-portugal.moreirense",
-      "player": "Gilberto Batista",
+      "teamId": "liga-portugal.alverca",
+      "player": "Yaya Bojang",
       "position": "Defensa",
       "status": "Baja",
       "detail": "yellow_card_accumulation_suspension",
       "injuryType": "yellow_card_accumulation_suspension",
-      "reportedAt": "2026-12-04T19:37:36.155Z"
+      "reportedAt": "2026-12-08T00:20:18.371Z"
     },
     {
-      "teamId": "liga-portugal.nacional",
-      "player": "Filipe Soares",
-      "position": "Mediocampista",
+      "teamId": "liga-portugal.vitoria",
+      "player": "João Mendes",
+      "position": "Defensa",
       "status": "Baja",
-      "detail": "Broken Ankle",
-      "injuryType": "Broken Ankle",
-      "reportedAt": "2026-12-04T19:37:36.155Z"
+      "detail": "Cruciate Ligament Injury",
+      "injuryType": "Cruciate Ligament Injury",
+      "reportedAt": "2026-12-08T00:20:18.371Z"
+    },
+    {
+      "teamId": "liga-portugal.estoril-praia",
+      "player": "Antef Tsoungui",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "red_card_suspension",
+      "injuryType": "red_card_suspension",
+      "reportedAt": "2026-12-08T00:20:18.371Z"
     }
   ]
 }

@@ -1,64 +1,10 @@
 {
   "schemaVersion": 1,
   "league": "mls",
-  "observedAt": "2026-12-06T19:04:09.802Z",
+  "observedAt": "2026-12-08T00:20:18.371Z",
   "source": "pitchlab-availability",
   "coverageStatus": "ok",
   "entries": [
-    {
-      "teamId": "mls.charlotte",
-      "player": "Aron John",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Shoulder Injury",
-      "injuryType": "Shoulder Injury",
-      "reportedAt": "2026-12-06T19:04:09.802Z"
-    },
-    {
-      "teamId": "mls.charlotte",
-      "player": "Nimfasha Berchimas",
-      "position": "Delantero",
-      "status": "Baja",
-      "detail": "Broken Foot",
-      "injuryType": "Broken Foot",
-      "reportedAt": "2026-12-06T19:04:09.802Z"
-    },
-    {
-      "teamId": "mls.los-angeles",
-      "player": "Cabral Carter",
-      "position": "Portero",
-      "status": "Baja",
-      "detail": "Head Injury",
-      "injuryType": "Head Injury",
-      "reportedAt": "2026-12-06T19:04:09.802Z"
-    },
-    {
-      "teamId": "mls.los-angeles",
-      "player": "Jacob Shaffelburg",
-      "position": "Delantero",
-      "status": "Baja",
-      "detail": "Chest Injury",
-      "injuryType": "Chest Injury",
-      "reportedAt": "2026-12-06T19:04:09.802Z"
-    },
-    {
-      "teamId": "mls.los-angeles",
-      "player": "Thayllon Roberth",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Leg Injury",
-      "injuryType": "Leg Injury",
-      "reportedAt": "2026-12-06T19:04:09.802Z"
-    },
-    {
-      "teamId": "mls.los-angeles",
-      "player": "Tyler Boyd",
-      "position": "Delantero",
-      "status": "Baja",
-      "detail": "Leg Injury",
-      "injuryType": "Leg Injury",
-      "reportedAt": "2026-12-06T19:04:09.802Z"
-    },
     {
       "teamId": "mls.san-jose-earthquakes",
       "player": "DeJuan Jones",
@@ -66,7 +12,7 @@
       "status": "Baja",
       "detail": "Achilles Tendon Injury",
       "injuryType": "Achilles Tendon Injury",
-      "reportedAt": "2026-12-06T19:04:09.802Z"
+      "reportedAt": "2026-12-08T00:20:18.371Z"
     },
     {
       "teamId": "mls.san-jose-earthquakes",
@@ -75,7 +21,7 @@
       "status": "Baja",
       "detail": "Knock Injury",
       "injuryType": "Knock Injury",
-      "reportedAt": "2026-12-06T19:04:09.802Z"
+      "reportedAt": "2026-12-08T00:20:18.371Z"
     },
     {
       "teamId": "mls.san-jose-earthquakes",
@@ -84,7 +30,7 @@
       "status": "Baja",
       "detail": "Knock Injury",
       "injuryType": "Knock Injury",
-      "reportedAt": "2026-12-06T19:04:09.802Z"
+      "reportedAt": "2026-12-08T00:20:18.371Z"
     },
     {
       "teamId": "mls.houston-dynamo",
@@ -93,7 +39,70 @@
       "status": "Baja",
       "detail": "Back Injury",
       "injuryType": "Back Injury",
-      "reportedAt": "2026-12-06T19:04:09.802Z"
+      "reportedAt": "2026-12-08T00:20:18.371Z"
+    },
+    {
+      "teamId": "mls.inter-miami",
+      "player": "Ezequiel Abadia-Reda",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Groin Injury",
+      "injuryType": "Groin Injury",
+      "reportedAt": "2026-12-08T00:20:18.371Z"
+    },
+    {
+      "teamId": "mls.vancouver-whitecaps",
+      "player": "Belal Halbouni",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Illness",
+      "injuryType": "Illness",
+      "reportedAt": "2026-12-08T00:20:18.371Z"
+    },
+    {
+      "teamId": "mls.vancouver-whitecaps",
+      "player": "Kenji Cabrera",
+      "position": "Delantero",
+      "status": "Baja",
+      "detail": "Foot Injury",
+      "injuryType": "Foot Injury",
+      "reportedAt": "2026-12-08T00:20:18.371Z"
+    },
+    {
+      "teamId": "mls.vancouver-whitecaps",
+      "player": "Rayan Elloumi",
+      "position": "Delantero",
+      "status": "Baja",
+      "detail": "Foot Injury",
+      "injuryType": "Foot Injury",
+      "reportedAt": "2026-12-08T00:20:18.371Z"
+    },
+    {
+      "teamId": "mls.charlotte",
+      "player": "Archie Goodwin",
+      "position": "Delantero",
+      "status": "Baja",
+      "detail": "Knock Injury",
+      "injuryType": "Knock Injury",
+      "reportedAt": "2026-12-08T00:20:18.371Z"
+    },
+    {
+      "teamId": "mls.charlotte",
+      "player": "Aron John",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Shoulder Injury",
+      "injuryType": "Shoulder Injury",
+      "reportedAt": "2026-12-08T00:20:18.371Z"
+    },
+    {
+      "teamId": "mls.charlotte",
+      "player": "Nimfasha Berchimas",
+      "position": "Delantero",
+      "status": "Baja",
+      "detail": "Broken Foot",
+      "injuryType": "Broken Foot",
+      "reportedAt": "2026-12-08T00:20:18.371Z"
     }
   ]
 }

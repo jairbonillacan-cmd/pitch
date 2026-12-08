@@ -1,10 +1,19 @@
 {
   "schemaVersion": 1,
   "league": "coppa-italia",
-  "observedAt": "2026-12-05T19:05:45.802Z",
+  "observedAt": "2026-12-08T00:20:18.371Z",
   "source": "pitchlab-availability",
   "coverageStatus": "ok",
   "entries": [
+    {
+      "teamId": "coppa-italia.lazio",
+      "player": "Fisayo Dele-Bashiru",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "red_card_suspension",
+      "injuryType": "red_card_suspension",
+      "reportedAt": "2026-12-08T00:20:18.371Z"
+    },
     {
       "teamId": "coppa-italia.lazio",
       "player": "Josip Šutalo",
@@ -12,7 +21,7 @@
       "status": "Baja",
       "detail": "Hamstring Injury",
       "injuryType": "Hamstring Injury",
-      "reportedAt": "2026-12-05T19:05:45.802Z"
+      "reportedAt": "2026-12-08T00:20:18.371Z"
     },
     {
       "teamId": "coppa-italia.lazio",
@@ -21,7 +30,7 @@
       "status": "Baja",
       "detail": "Physical Discomfort",
       "injuryType": "Physical Discomfort",
-      "reportedAt": "2026-12-05T19:05:45.802Z"
+      "reportedAt": "2026-12-08T00:20:18.371Z"
     },
     {
       "teamId": "coppa-italia.lazio",
@@ -30,7 +39,7 @@
       "status": "Baja",
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
-      "reportedAt": "2026-12-05T19:05:45.802Z"
+      "reportedAt": "2026-12-08T00:20:18.371Z"
     },
     {
       "teamId": "coppa-italia.pisa",
@@ -39,7 +48,16 @@
       "status": "Baja",
       "detail": "Unknown",
       "injuryType": "Unknown",
-      "reportedAt": "2026-12-05T19:05:45.802Z"
+      "reportedAt": "2026-12-08T00:20:18.371Z"
+    },
+    {
+      "teamId": "coppa-italia.pisa",
+      "player": "Andrea Primasso",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "yellow_card_accumulation_suspension",
+      "injuryType": "yellow_card_accumulation_suspension",
+      "reportedAt": "2026-12-08T00:20:18.371Z"
     },
     {
       "teamId": "coppa-italia.pisa",
@@ -48,7 +66,7 @@
       "status": "Baja",
       "detail": "Unknown",
       "injuryType": "Unknown",
-      "reportedAt": "2026-12-05T19:05:45.802Z"
+      "reportedAt": "2026-12-08T00:20:18.371Z"
     },
     {
       "teamId": "coppa-italia.pisa",
@@ -57,7 +75,7 @@
       "status": "Baja",
       "detail": "Unknown",
       "injuryType": "Unknown",
-      "reportedAt": "2026-12-05T19:05:45.802Z"
+      "reportedAt": "2026-12-08T00:20:18.371Z"
     },
     {
       "teamId": "coppa-italia.empoli",
@@ -66,7 +84,7 @@
       "status": "Baja",
       "detail": "Hernia",
       "injuryType": "Hernia",
-      "reportedAt": "2026-12-05T19:05:45.802Z"
+      "reportedAt": "2026-12-08T00:20:18.371Z"
     },
     {
       "teamId": "coppa-italia.sassuolo",
@@ -75,7 +93,7 @@
       "status": "Duda",
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
-      "reportedAt": "2026-12-05T19:05:45.802Z"
+      "reportedAt": "2026-12-08T00:20:18.371Z"
     },
     {
       "teamId": "coppa-italia.sassuolo",
@@ -84,7 +102,25 @@
       "status": "Baja",
       "detail": "Cruciate Ligament Injury",
       "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-12-05T19:05:45.802Z"
+      "reportedAt": "2026-12-08T00:20:18.371Z"
+    },
+    {
+      "teamId": "coppa-italia.sassuolo",
+      "player": "Kieron Bowie",
+      "position": "Delantero",
+      "status": "Baja",
+      "detail": "red_card_suspension",
+      "injuryType": "red_card_suspension",
+      "reportedAt": "2026-12-08T00:20:18.371Z"
+    },
+    {
+      "teamId": "coppa-italia.cesena",
+      "player": "Gianluca Frabotta",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "red_card_suspension",
+      "injuryType": "red_card_suspension",
+      "reportedAt": "2026-12-08T00:20:18.371Z"
     },
     {
       "teamId": "coppa-italia.cremonese",
@@ -93,7 +129,7 @@
       "status": "Baja",
       "detail": "Unknown",
       "injuryType": "Unknown",
-      "reportedAt": "2026-12-05T19:05:45.802Z"
+      "reportedAt": "2026-12-08T00:20:18.371Z"
     },
     {
       "teamId": "coppa-italia.sampdoria",
@@ -102,7 +138,7 @@
       "status": "Baja",
       "detail": "Unknown",
       "injuryType": "Unknown",
-      "reportedAt": "2026-12-05T19:05:45.802Z"
+      "reportedAt": "2026-12-08T00:20:18.371Z"
     },
     {
       "teamId": "coppa-italia.sampdoria",
@@ -111,7 +147,7 @@
       "status": "Baja",
       "detail": "Unknown",
       "injuryType": "Unknown",
-      "reportedAt": "2026-12-05T19:05:45.802Z"
+      "reportedAt": "2026-12-08T00:20:18.371Z"
     }
   ]
 }

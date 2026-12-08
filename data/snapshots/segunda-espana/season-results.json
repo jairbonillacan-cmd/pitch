@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "segunda-espana",
   "season": "2026/27",
-  "updatedAt": "2026-12-06T19:04:09.802Z",
+  "updatedAt": "2026-12-08T00:20:18.371Z",
   "matches": [
     {
       "id": "segunda-espana-2026-08-14-real-sociedad--castellon-ifica8",
@@ -1971,6 +1971,61 @@
       "awayTeam": "segunda-espana.almeria",
       "homeScore": 2,
       "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "segunda-espana-2026-12-06-sporting-gijon-granada-2qvha3",
+      "date": "2026-12-06",
+      "startTime": "2026-12-06T17:30:00.000Z",
+      "round": "Regular season · Matchday 17",
+      "homeTeam": "segunda-espana.sporting-gijon",
+      "awayTeam": "segunda-espana.granada",
+      "homeScore": 0,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "segunda-espana-2026-12-06-ad-ceuta-albacete-balom-tg7qut",
+      "date": "2026-12-06",
+      "startTime": "2026-12-06T17:30:00.000Z",
+      "round": "Regular season · Matchday 17",
+      "homeTeam": "segunda-espana.ad-ceuta",
+      "awayTeam": "segunda-espana.albacete-balompie",
+      "homeScore": 0,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "segunda-espana-2026-12-06-girona-real-valladoli-vpb8n6",
+      "date": "2026-12-06",
+      "startTime": "2026-12-06T20:00:00.000Z",
+      "round": "Regular season · Matchday 17",
+      "homeTeam": "segunda-espana.girona",
+      "awayTeam": "segunda-espana.real-valladolid",
+      "homeScore": 2,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "segunda-espana-2026-12-07-burgos-cadiz-hryg9w",
+      "date": "2026-12-07",
+      "startTime": "2026-12-07T15:15:00.000Z",
+      "round": "Regular season · Matchday 17",
+      "homeTeam": "segunda-espana.burgos",
+      "awayTeam": "segunda-espana.cadiz",
+      "homeScore": 4,
+      "awayScore": 3,
+      "neutralSite": false
+    },
+    {
+      "id": "segunda-espana-2026-12-07-cordoba-las-palmas-r3v5ri",
+      "date": "2026-12-07",
+      "startTime": "2026-12-07T17:30:00.000Z",
+      "round": "Regular season · Matchday 17",
+      "homeTeam": "segunda-espana.cordoba",
+      "awayTeam": "segunda-espana.las-palmas",
+      "homeScore": 4,
+      "awayScore": 1,
       "neutralSite": false
     }
   ]

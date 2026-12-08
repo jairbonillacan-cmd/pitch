@@ -841,6 +841,7 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/61/?bg=transparent"
       },
       "venue": "Italia",
+      "referee": "Daniele Doveri",
       "neutralSite": false
     },
     {
@@ -868,6 +869,7 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/67/?bg=transparent"
       },
       "venue": "Italia",
+      "referee": "Kevin Bonacina",
       "neutralSite": false
     }
   ],
@@ -2341,11 +2343,11 @@
         "referee": "Kevin Bonacina",
         "refereeStats": {
           "country": "Italy",
-          "matches": 49,
-          "avgYellow": 1.55,
-          "avgRed": 0.08,
-          "avgFouls": 27.4,
-          "avgGoals": 2.82
+          "matches": 50,
+          "avgYellow": 1.58,
+          "avgRed": 0.1,
+          "avgFouls": 27.3,
+          "avgGoals": 2.84
         }
       }
     },
@@ -3095,11 +3097,11 @@
         "referee": "Daniele Chiffi",
         "refereeStats": {
           "country": "Italy",
-          "matches": 55,
-          "avgYellow": 2.93,
-          "avgRed": 0.18,
-          "avgFouls": 23.3,
-          "avgGoals": 2.6
+          "matches": 56,
+          "avgYellow": 2.91,
+          "avgRed": 0.2,
+          "avgFouls": 23.2,
+          "avgGoals": 2.57
         }
       }
     },
@@ -14362,11 +14364,11 @@
         "referee": "Daniele Chiffi",
         "refereeStats": {
           "country": "Italy",
-          "matches": 55,
-          "avgYellow": 2.93,
-          "avgRed": 0.18,
-          "avgFouls": 23.3,
-          "avgGoals": 2.6
+          "matches": 56,
+          "avgYellow": 2.91,
+          "avgRed": 0.2,
+          "avgFouls": 23.2,
+          "avgGoals": 2.57
         }
       }
     },
@@ -15089,7 +15091,18 @@
           "away": 8
         }
       },
-      "picksAt": "2026-12-01T00:04:27.165Z"
+      "picksAt": "2026-12-01T00:04:27.165Z",
+      "matchContext": {
+        "referee": "Daniele Doveri",
+        "refereeStats": {
+          "country": "Italy",
+          "matches": 50,
+          "avgYellow": 2.9,
+          "avgRed": 0.14,
+          "avgFouls": 22.9,
+          "avgGoals": 2.32
+        }
+      }
     },
     "serie-a-2026-27-md14-fiorentina-cagliari": {
       "game": "serie-a-2026-27-md14-fiorentina-cagliari",
@@ -15831,7 +15844,18 @@
           "away": 7
         }
       },
-      "picksAt": "2026-12-01T00:04:27.165Z"
+      "picksAt": "2026-12-01T00:04:27.165Z",
+      "matchContext": {
+        "referee": "Kevin Bonacina",
+        "refereeStats": {
+          "country": "Italy",
+          "matches": 50,
+          "avgYellow": 1.58,
+          "avgRed": 0.1,
+          "avgFouls": 27.3,
+          "avgGoals": 2.84
+        }
+      }
     }
   },
   "standings": [

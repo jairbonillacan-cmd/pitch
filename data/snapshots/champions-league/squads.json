@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "champions-league",
   "seasonLabel": "2026/27",
-  "observedAt": "2026-12-06T19:04:09.802Z",
+  "observedAt": "2026-12-08T00:20:18.371Z",
   "teams": [
     {
       "teamId": "champions-league.slovan-bratislava",
@@ -10,7 +10,7 @@
       "teamName": "ŠK Slovan Bratislava",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-06T19:04:09.802Z",
+      "updatedAt": "2026-12-08T00:20:18.371Z",
       "players": [
         {
           "id": "champions-league.slovan-bratislava.adam-griger",
@@ -1056,7 +1056,7 @@
           "jersey": "21",
           "positionGroup": "FWD",
           "positionLabel": "Delantero",
-          "age": 24,
+          "age": 25,
           "birthDate": "2001-12-07",
           "heightCm": 179,
           "weightKg": null,
@@ -1167,7 +1167,7 @@
       "teamName": "Real Betis",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-06T19:04:09.802Z",
+      "updatedAt": "2026-12-08T00:20:18.371Z",
       "players": [
         {
           "id": "champions-league.real-betis.abdessamad-ezzalzouli",
@@ -1185,8 +1185,8 @@
           "nationality": "Morocco",
           "nationalityCode": null,
           "photoKey": "pl-p:1577",
-          "availability": "doubtful",
-          "injuryDetail": "Physical Discomfort",
+          "availability": "available",
+          "injuryDetail": null,
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -2250,7 +2250,7 @@
       "teamName": "RB Leipzig",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-06T19:04:09.802Z",
+      "updatedAt": "2026-12-08T00:20:18.371Z",
       "players": [
         {
           "id": "champions-league.rb-leipzig.abdoul-kone",
@@ -3119,8 +3119,8 @@
           "nationality": "France",
           "nationalityCode": null,
           "photoKey": "pl-p:405",
-          "availability": "available",
-          "injuryDetail": null,
+          "availability": "injured",
+          "injuryDetail": "Concussion",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -3193,8 +3193,8 @@
           "nationality": "Austria",
           "nationalityCode": null,
           "photoKey": "pl-p:2893",
-          "availability": "available",
-          "injuryDetail": null,
+          "availability": "injured",
+          "injuryDetail": "Calf Injury",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -3444,7 +3444,7 @@
       "teamName": "RC Lens",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-06T19:04:09.802Z",
+      "updatedAt": "2026-12-08T00:20:18.371Z",
       "players": [
         {
           "id": "champions-league.lens.abdallah-sima",
@@ -3647,43 +3647,6 @@
           "nationality": "Croatia",
           "nationalityCode": null,
           "photoKey": "pl-p:2063",
-          "availability": "available",
-          "injuryDetail": null,
-          "expectedReturn": null,
-          "stats": {
-            "appearances": 0,
-            "subIns": 0,
-            "goals": 0,
-            "assists": 0,
-            "shots": 0,
-            "shotsOnTarget": 0,
-            "foulsCommitted": 0,
-            "foulsSuffered": 0,
-            "yellowCards": 0,
-            "redCards": 0,
-            "offsides": 0,
-            "saves": 0,
-            "shotsFaced": 0,
-            "goalsConceded": 0
-          },
-          "candidatePicks": []
-        },
-        {
-          "id": "champions-league.lens.ilan-jourdren",
-          "slug": "ilan-jourdren",
-          "name": "Ilan Jourdren",
-          "shortName": "I. Jourdren",
-          "jersey": "1",
-          "positionGroup": "GK",
-          "positionLabel": "Portero",
-          "age": 18,
-          "birthDate": "2008-07-16",
-          "heightCm": 185,
-          "weightKg": null,
-          "preferredFoot": "R",
-          "nationality": "France",
-          "nationalityCode": null,
-          "photoKey": "pl-p:8573",
           "availability": "available",
           "injuryDetail": null,
           "expectedReturn": null,
@@ -4305,7 +4268,7 @@
           "jersey": "1",
           "positionGroup": "GK",
           "positionLabel": "Portero",
-          "age": 39,
+          "age": 40,
           "birthDate": "1986-12-08",
           "heightCm": 183,
           "weightKg": null,
@@ -4601,7 +4564,7 @@
       "teamName": "Feyenoord",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-06T19:04:09.802Z",
+      "updatedAt": "2026-12-08T00:20:18.371Z",
       "players": [
         {
           "id": "champions-league.feyenoord.anis-hadj-moussa",
@@ -4619,8 +4582,8 @@
           "nationality": "Algeria",
           "nationalityCode": null,
           "photoKey": "pl-p:3368",
-          "availability": "available",
-          "injuryDetail": null,
+          "availability": "injured",
+          "injuryDetail": "Overload",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -5795,7 +5758,7 @@
       "teamName": "FC Porto",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-06T19:04:09.802Z",
+      "updatedAt": "2026-12-08T00:20:18.371Z",
       "players": [
         {
           "id": "champions-league.porto.alan-varela",
@@ -6841,7 +6804,7 @@
       "teamName": "Como",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-06T19:04:09.802Z",
+      "updatedAt": "2026-12-08T00:20:18.371Z",
       "players": [
         {
           "id": "champions-league.como.adrian-lahdo",
@@ -7155,43 +7118,6 @@
           "nationality": "Italy",
           "nationalityCode": null,
           "photoKey": "pl-p:47132",
-          "availability": "available",
-          "injuryDetail": null,
-          "expectedReturn": null,
-          "stats": {
-            "appearances": 0,
-            "subIns": 0,
-            "goals": 0,
-            "assists": 0,
-            "shots": 0,
-            "shotsOnTarget": 0,
-            "foulsCommitted": 0,
-            "foulsSuffered": 0,
-            "yellowCards": 0,
-            "redCards": 0,
-            "offsides": 0,
-            "saves": 0,
-            "shotsFaced": 0,
-            "goalsConceded": 0
-          },
-          "candidatePicks": []
-        },
-        {
-          "id": "champions-league.como.federico-grilli",
-          "slug": "federico-grilli",
-          "name": "Federico Grilli",
-          "shortName": "F. Grilli",
-          "jersey": "52",
-          "positionGroup": "DEF",
-          "positionLabel": "Defensa",
-          "age": 19,
-          "birthDate": "2007-04-18",
-          "heightCm": 181,
-          "weightKg": null,
-          "preferredFoot": "R",
-          "nationality": "Italy",
-          "nationalityCode": null,
-          "photoKey": "pl-p:225152",
           "availability": "available",
           "injuryDetail": null,
           "expectedReturn": null,
@@ -8026,6 +7952,43 @@
             "goalsConceded": 0
           },
           "candidatePicks": []
+        },
+        {
+          "id": "champions-league.como.willy-kambwala",
+          "slug": "willy-kambwala",
+          "name": "Willy Kambwala",
+          "shortName": "W. Kambwala",
+          "jersey": "53",
+          "positionGroup": "DEF",
+          "positionLabel": "Defensa",
+          "age": 22,
+          "birthDate": "2004-08-25",
+          "heightCm": 192,
+          "weightKg": null,
+          "preferredFoot": "R",
+          "nationality": "DR Congo",
+          "nationalityCode": null,
+          "photoKey": "pl-p:13639",
+          "availability": "doubtful",
+          "injuryDetail": "Physical Discomfort",
+          "expectedReturn": null,
+          "stats": {
+            "appearances": 0,
+            "subIns": 0,
+            "goals": 0,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsSuffered": 0,
+            "yellowCards": 0,
+            "redCards": 0,
+            "offsides": 0,
+            "saves": 0,
+            "shotsFaced": 0,
+            "goalsConceded": 0
+          },
+          "candidatePicks": []
         }
       ]
     },
@@ -8035,7 +7998,7 @@
       "teamName": "AEK Athens",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-06T19:04:09.802Z",
+      "updatedAt": "2026-12-08T00:20:18.371Z",
       "players": [
         {
           "id": "champions-league.aek-athens.aboubakary-koita",

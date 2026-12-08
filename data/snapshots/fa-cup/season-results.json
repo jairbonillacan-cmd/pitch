@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "fa-cup",
   "season": "2026/27",
-  "updatedAt": "2026-12-06T19:04:09.802Z",
+  "updatedAt": "2026-12-08T00:20:18.371Z",
   "matches": [
     {
       "id": "fa-cup-2026-09-04-ossett-united-pontefract-col-5epds8",
@@ -4224,8 +4224,30 @@
       "round": "Round 2",
       "homeTeam": "fa-cup.crewe-alexandra",
       "awayTeam": "fa-cup.plymouth-argyle",
-      "homeScore": 3,
+      "homeScore": 2,
       "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "fa-cup-2026-12-06-plymouth-parkw-barnet-ocsns2",
+      "date": "2026-12-06",
+      "startTime": "2026-12-06T17:30:00.000Z",
+      "round": "Round 2",
+      "homeTeam": "fa-cup.plymouth-parkway",
+      "awayTeam": "fa-cup.barnet",
+      "homeScore": 0,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "fa-cup-2026-12-07-guiseley-notts-county-wn3w2a",
+      "date": "2026-12-07",
+      "startTime": "2026-12-07T19:30:00.000Z",
+      "round": "Round 2",
+      "homeTeam": "fa-cup.guiseley",
+      "awayTeam": "fa-cup.notts-county",
+      "homeScore": 2,
+      "awayScore": 4,
       "neutralSite": false
     }
   ]

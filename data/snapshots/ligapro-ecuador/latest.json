@@ -5,54 +5,32 @@
   "season": "ligapro-ecuador-2026",
   "seasonLabel": "2026",
   "periodLabel": "Regular season · Matchday 7",
-  "updatedAt": "2026-12-06T19:04:09.802Z",
+  "updatedAt": "2026-12-08T00:20:18.371Z",
   "source": "pitchlab-football-v2",
   "provenance": "derived",
   "isDemo": false,
   "teamRates": {
-    "ligapro-ecuador.leones-norte": {
-      "teamId": "ligapro-ecuador.leones-norte",
-      "name": "Leones del Norte",
-      "shortName": "Leones del Norte",
-      "code": "LEO",
-      "forPerGame": 1.1578947368421053,
-      "againstPerGame": 1.1578947368421053,
-      "gamesPlayed": 19,
-      "adjustedFor": 1.0720482223903878,
-      "adjustedAgainst": 1.10174625617959
-    },
-    "ligapro-ecuador.universidad-catolica-ecuador": {
-      "teamId": "ligapro-ecuador.universidad-catolica-ecuador",
-      "name": "Universidad Católica del Ecuador",
-      "shortName": "Universidad Católica d",
-      "code": "UNI",
-      "forPerGame": 1.3181818181818181,
-      "againstPerGame": 0.9090909090909091,
-      "gamesPlayed": 22,
-      "adjustedFor": 1.1937826787805241,
-      "adjustedAgainst": 0.8562025931870848
-    },
     "ligapro-ecuador.tecnico-universitario": {
       "teamId": "ligapro-ecuador.tecnico-universitario",
       "name": "Técnico Universitario",
       "shortName": "Técnico Universitario",
       "code": "TEC",
       "forPerGame": 1,
-      "againstPerGame": 1.5714285714285714,
-      "gamesPlayed": 21,
-      "adjustedFor": 0.9485970049593058,
-      "adjustedAgainst": 1.3367278680048982
+      "againstPerGame": 1.5,
+      "gamesPlayed": 22,
+      "adjustedFor": 0.930991578760349,
+      "adjustedAgainst": 1.2862375937841812
     },
     "ligapro-ecuador.macara": {
       "teamId": "ligapro-ecuador.macara",
       "name": "Macará",
       "shortName": "Macará",
       "code": "MAC",
-      "forPerGame": 1.7619047619047619,
-      "againstPerGame": 1,
-      "gamesPlayed": 21,
-      "adjustedFor": 1.4849054356457156,
-      "adjustedAgainst": 0.929320155406925
+      "forPerGame": 1.7272727272727273,
+      "againstPerGame": 1.0454545454545454,
+      "gamesPlayed": 22,
+      "adjustedFor": 1.4698709876783917,
+      "adjustedAgainst": 0.9494229802454267
     },
     "ligapro-ecuador.manta": {
       "teamId": "ligapro-ecuador.manta",
@@ -62,19 +40,19 @@
       "forPerGame": 1.1363636363636365,
       "againstPerGame": 1.7272727272727273,
       "gamesPlayed": 22,
-      "adjustedFor": 1.0280844837302356,
-      "adjustedAgainst": 1.553314271239025
+      "adjustedFor": 1.0252633412243233,
+      "adjustedAgainst": 1.5502053073601252
     },
     "ligapro-ecuador.orense": {
       "teamId": "ligapro-ecuador.orense",
       "name": "Orense SC",
       "shortName": "Orense",
       "code": "ORE",
-      "forPerGame": 1.2380952380952381,
-      "againstPerGame": 1.5238095238095237,
-      "gamesPlayed": 21,
-      "adjustedFor": 1.0937562550764195,
-      "adjustedAgainst": 1.3212266686713394
+      "forPerGame": 1.1818181818181819,
+      "againstPerGame": 1.5,
+      "gamesPlayed": 22,
+      "adjustedFor": 1.047263458620223,
+      "adjustedAgainst": 1.3019518895429032
     },
     "ligapro-ecuador.mushuc-runa": {
       "teamId": "ligapro-ecuador.mushuc-runa",
@@ -84,8 +62,8 @@
       "forPerGame": 1.3181818181818181,
       "againstPerGame": 1.5909090909090908,
       "gamesPlayed": 22,
-      "adjustedFor": 1.1274731102358084,
-      "adjustedAgainst": 1.4199812237868885
+      "adjustedFor": 1.124909463010901,
+      "adjustedAgainst": 1.419717368034383
     },
     "ligapro-ecuador.independiente-valle": {
       "teamId": "ligapro-ecuador.independiente-valle",
@@ -95,8 +73,8 @@
       "forPerGame": 2.1818181818181817,
       "againstPerGame": 1.0909090909090908,
       "gamesPlayed": 22,
-      "adjustedFor": 1.801421818849482,
-      "adjustedAgainst": 1.0214249997775555
+      "adjustedFor": 1.7918008658486888,
+      "adjustedAgainst": 1.0106973076384178
     },
     "ligapro-ecuador.guayaquil-city": {
       "teamId": "ligapro-ecuador.guayaquil-city",
@@ -106,19 +84,19 @@
       "forPerGame": 1.3157894736842106,
       "againstPerGame": 1.263157894736842,
       "gamesPlayed": 19,
-      "adjustedFor": 1.1746508520935899,
-      "adjustedAgainst": 1.1808017052782462
+      "adjustedFor": 1.1641061174531873,
+      "adjustedAgainst": 1.1735166451596986
     },
     "ligapro-ecuador.delfin": {
       "teamId": "ligapro-ecuador.delfin",
       "name": "Delfín",
       "shortName": "Delfín",
       "code": "DEL",
-      "forPerGame": 1.1428571428571428,
-      "againstPerGame": 1.5238095238095237,
-      "gamesPlayed": 21,
-      "adjustedFor": 1.0177188718179324,
-      "adjustedAgainst": 1.32865007088734
+      "forPerGame": 1.0909090909090908,
+      "againstPerGame": 1.5,
+      "gamesPlayed": 22,
+      "adjustedFor": 0.981037277042961,
+      "adjustedAgainst": 1.3149787170179463
     },
     "ligapro-ecuador.ldu": {
       "teamId": "ligapro-ecuador.ldu",
@@ -128,8 +106,8 @@
       "forPerGame": 1.0454545454545454,
       "againstPerGame": 0.9090909090909091,
       "gamesPlayed": 22,
-      "adjustedFor": 1.032843194266796,
-      "adjustedAgainst": 0.8712040950425545
+      "adjustedFor": 1.0258392307934923,
+      "adjustedAgainst": 0.8615571807579627
     },
     "ligapro-ecuador.libertad": {
       "teamId": "ligapro-ecuador.libertad",
@@ -139,19 +117,19 @@
       "forPerGame": 1.368421052631579,
       "againstPerGame": 0.7894736842105263,
       "gamesPlayed": 19,
-      "adjustedFor": 1.196735526230129,
-      "adjustedAgainst": 0.8703090024101152
+      "adjustedFor": 1.187700683062995,
+      "adjustedAgainst": 0.8640084119249192
     },
     "ligapro-ecuador.deportivo-cuenca": {
       "teamId": "ligapro-ecuador.deportivo-cuenca",
       "name": "Deportivo Cuenca",
       "shortName": "Cuenca",
       "code": "DEP",
-      "forPerGame": 0.8571428571428571,
-      "againstPerGame": 1.1904761904761905,
-      "gamesPlayed": 21,
-      "adjustedFor": 0.8386553268313663,
-      "adjustedAgainst": 1.087738245180844
+      "forPerGame": 0.8636363636363636,
+      "againstPerGame": 1.1363636363636365,
+      "gamesPlayed": 22,
+      "adjustedFor": 0.827674247256162,
+      "adjustedAgainst": 1.051379050580365
     },
     "ligapro-ecuador.aucas": {
       "teamId": "ligapro-ecuador.aucas",
@@ -161,8 +139,8 @@
       "forPerGame": 1.0909090909090908,
       "againstPerGame": 1.2272727272727273,
       "gamesPlayed": 22,
-      "adjustedFor": 1.1023747734036224,
-      "adjustedAgainst": 1.0736031794074639
+      "adjustedFor": 1.096150167844392,
+      "adjustedAgainst": 1.0622358224693296
     },
     "ligapro-ecuador.emelec": {
       "teamId": "ligapro-ecuador.emelec",
@@ -172,124 +150,44 @@
       "forPerGame": 0.9473684210526315,
       "againstPerGame": 1.368421052631579,
       "gamesPlayed": 19,
-      "adjustedFor": 0.9573627148127277,
-      "adjustedAgainst": 1.1715077406295757
+      "adjustedFor": 0.9479812002250223,
+      "adjustedAgainst": 1.1636685624353102
     },
     "ligapro-ecuador.barcelona-guayaquil": {
       "teamId": "ligapro-ecuador.barcelona-guayaquil",
       "name": "Barcelona SC Guayaquil",
       "shortName": "Barcelona Guayaquil",
       "code": "BAR",
-      "forPerGame": 1.0476190476190477,
-      "againstPerGame": 1.0952380952380953,
+      "forPerGame": 1.0909090909090908,
+      "againstPerGame": 1.0909090909090908,
+      "gamesPlayed": 22,
+      "adjustedFor": 1.078759308844172,
+      "adjustedAgainst": 0.982091678687735
+    },
+    "ligapro-ecuador.leones-norte": {
+      "teamId": "ligapro-ecuador.leones-norte",
+      "name": "Leones del Norte",
+      "shortName": "Leones del Norte",
+      "code": "LEO",
+      "forPerGame": 1.1666666666666667,
+      "againstPerGame": 1.2222222222222223,
+      "gamesPlayed": 18,
+      "adjustedFor": 1.0670608778343926,
+      "adjustedAgainst": 1.131664239761358
+    },
+    "ligapro-ecuador.universidad-catolica-ecuador": {
+      "teamId": "ligapro-ecuador.universidad-catolica-ecuador",
+      "name": "Universidad Católica del Ecuador",
+      "shortName": "Universidad Católica d",
+      "code": "UNI",
+      "forPerGame": 1.380952380952381,
+      "againstPerGame": 0.9047619047619048,
       "gamesPlayed": 21,
-      "adjustedFor": 1.055300916618463,
-      "adjustedAgainst": 1.0010121725412071
+      "adjustedFor": 1.2202162979764164,
+      "adjustedAgainst": 0.8483801719052128
     }
   },
   "games": [
-    {
-      "id": "ligapro-ecuador-2026-11-20-independiente--macara-z5afuk",
-      "league": "ligapro-ecuador",
-      "season": "ligapro-ecuador-2026",
-      "week": 7,
-      "round": "Regular season · Matchday 7",
-      "phase": "Regular season",
-      "startTime": "2026-11-20T17:00:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "ligapro-ecuador.independiente-valle",
-        "league": "ligapro-ecuador",
-        "name": "Independiente del Valle",
-        "shortName": "Independiente del Vall",
-        "code": "IND",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/793/?bg=transparent"
-      },
-      "away": {
-        "id": "ligapro-ecuador.macara",
-        "league": "ligapro-ecuador",
-        "name": "Macará",
-        "shortName": "Macará",
-        "code": "MAC",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/752/?bg=transparent"
-      },
-      "referee": "Gorky Stalin Araujo Zambrano",
-      "neutralSite": false,
-      "result": {
-        "home": 0,
-        "away": 1,
-        "observedAt": "2026-12-06T19:04:09.802Z",
-        "source": "pitchlab-feed"
-      }
-    },
-    {
-      "id": "ligapro-ecuador-2026-11-21-tecnico-univer-deportivo-cuen-hdjwp2",
-      "league": "ligapro-ecuador",
-      "season": "ligapro-ecuador-2026",
-      "week": 7,
-      "round": "Regular season · Matchday 7",
-      "phase": "Regular season",
-      "startTime": "2026-11-21T19:00:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "ligapro-ecuador.tecnico-universitario",
-        "league": "ligapro-ecuador",
-        "name": "Técnico Universitario",
-        "shortName": "Técnico Universitario",
-        "code": "TEC",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/5271/?bg=transparent"
-      },
-      "away": {
-        "id": "ligapro-ecuador.deportivo-cuenca",
-        "league": "ligapro-ecuador",
-        "name": "Deportivo Cuenca",
-        "shortName": "Cuenca",
-        "code": "DEP",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/740/?bg=transparent"
-      },
-      "referee": "Augusto Bergelio Aragon Bautista",
-      "neutralSite": false,
-      "result": {
-        "home": 2,
-        "away": 0,
-        "observedAt": "2026-12-06T19:04:09.802Z",
-        "source": "pitchlab-feed"
-      }
-    },
-    {
-      "id": "ligapro-ecuador-2026-11-21-universidad-ca-barcelona-guay-wm8rjj",
-      "league": "ligapro-ecuador",
-      "season": "ligapro-ecuador-2026",
-      "week": 7,
-      "round": "Regular season · Matchday 7",
-      "phase": "Regular season",
-      "startTime": "2026-11-21T21:30:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "ligapro-ecuador.universidad-catolica-ecuador",
-        "league": "ligapro-ecuador",
-        "name": "Universidad Católica del Ecuador",
-        "shortName": "Universidad Católica d",
-        "code": "UNI",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/803/?bg=transparent"
-      },
-      "away": {
-        "id": "ligapro-ecuador.barcelona-guayaquil",
-        "league": "ligapro-ecuador",
-        "name": "Barcelona SC Guayaquil",
-        "shortName": "Barcelona Guayaquil",
-        "code": "BAR",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/776/?bg=transparent"
-      },
-      "referee": "Yerson Zambrano",
-      "neutralSite": false,
-      "result": {
-        "home": 0,
-        "away": 1,
-        "observedAt": "2026-12-06T19:04:09.802Z",
-        "source": "pitchlab-feed"
-      }
-    },
     {
       "id": "ligapro-ecuador-2026-11-22-manta-delfin-bbwlkz",
       "league": "ligapro-ecuador",
@@ -320,7 +218,7 @@
       "result": {
         "home": 2,
         "away": 2,
-        "observedAt": "2026-12-06T19:04:09.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -354,7 +252,7 @@
       "result": {
         "home": 2,
         "away": 3,
-        "observedAt": "2026-12-06T19:04:09.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -388,7 +286,7 @@
       "result": {
         "home": 0,
         "away": 1,
-        "observedAt": "2026-12-06T19:04:09.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -422,7 +320,7 @@
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-12-06T19:04:09.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -456,7 +354,7 @@
       "result": {
         "home": 0,
         "away": 3,
-        "observedAt": "2026-12-06T19:04:09.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -490,7 +388,7 @@
       "result": {
         "home": 3,
         "away": 0,
-        "observedAt": "2026-12-06T19:04:09.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -524,7 +422,7 @@
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-12-06T19:04:09.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -558,7 +456,7 @@
       "result": {
         "home": 0,
         "away": 2,
-        "observedAt": "2026-12-06T19:04:09.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -592,7 +490,7 @@
       "result": {
         "home": 1,
         "away": 3,
-        "observedAt": "2026-12-06T19:04:09.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -626,7 +524,7 @@
       "result": {
         "home": 1,
         "away": 3,
-        "observedAt": "2026-12-06T19:04:09.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -660,7 +558,7 @@
       "result": {
         "home": 3,
         "away": 4,
-        "observedAt": "2026-12-06T19:04:09.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -694,7 +592,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-06T19:04:09.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -728,7 +626,7 @@
       "result": {
         "home": 0,
         "away": 0,
-        "observedAt": "2026-12-06T19:04:09.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -740,7 +638,7 @@
       "round": "Regular season · Matchday 9",
       "phase": "Regular season",
       "startTime": "2026-12-06T19:00:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "ligapro-ecuador.tecnico-universitario",
         "league": "ligapro-ecuador",
@@ -758,7 +656,13 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/772/?bg=transparent"
       },
       "referee": "Robert Cabrera",
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 1,
+        "away": 0,
+        "observedAt": "2026-12-08T00:20:18.371Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "ligapro-ecuador-2026-12-06-deportivo-cuen-delfin-9gva35",
@@ -768,7 +672,7 @@
       "round": "Regular season · Matchday 9",
       "phase": "Regular season",
       "startTime": "2026-12-06T19:00:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "ligapro-ecuador.deportivo-cuenca",
         "league": "ligapro-ecuador",
@@ -786,7 +690,13 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/5269/?bg=transparent"
       },
       "referee": "Gorky Stalin Araujo Zambrano",
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 1,
+        "away": 0,
+        "observedAt": "2026-12-08T00:20:18.371Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "ligapro-ecuador-2026-12-06-barcelona-guay-macara-fahfqb",
@@ -796,7 +706,7 @@
       "round": "Regular season · Matchday 9",
       "phase": "Regular season",
       "startTime": "2026-12-06T21:30:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "ligapro-ecuador.barcelona-guayaquil",
         "league": "ligapro-ecuador",
@@ -814,6 +724,66 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/752/?bg=transparent"
       },
       "referee": "Augusto Bergelio Aragon Bautista",
+      "neutralSite": false,
+      "result": {
+        "home": 2,
+        "away": 1,
+        "observedAt": "2026-12-08T00:20:18.371Z",
+        "source": "pitchlab-feed"
+      }
+    },
+    {
+      "id": "ligapro-ecuador-2026-12-11-mushuc-runa-deportivo-cuen-mrrkvh",
+      "league": "ligapro-ecuador",
+      "season": "ligapro-ecuador-2026",
+      "week": 10,
+      "round": "Regular season · Matchday 10",
+      "phase": "Regular season",
+      "startTime": "2026-12-11T20:30:00.000Z",
+      "status": "scheduled",
+      "home": {
+        "id": "ligapro-ecuador.mushuc-runa",
+        "league": "ligapro-ecuador",
+        "name": "Mushuc Runa SC",
+        "shortName": "Mushuc Runa",
+        "code": "MUS",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/5100/?bg=transparent"
+      },
+      "away": {
+        "id": "ligapro-ecuador.deportivo-cuenca",
+        "league": "ligapro-ecuador",
+        "name": "Deportivo Cuenca",
+        "shortName": "Cuenca",
+        "code": "DEP",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/740/?bg=transparent"
+      },
+      "neutralSite": false
+    },
+    {
+      "id": "ligapro-ecuador-2026-12-13-independiente--barcelona-guay-b6ven4",
+      "league": "ligapro-ecuador",
+      "season": "ligapro-ecuador-2026",
+      "week": 10,
+      "round": "Regular season · Matchday 10",
+      "phase": "Regular season",
+      "startTime": "2026-12-13T19:00:00.000Z",
+      "status": "scheduled",
+      "home": {
+        "id": "ligapro-ecuador.independiente-valle",
+        "league": "ligapro-ecuador",
+        "name": "Independiente del Valle",
+        "shortName": "Independiente del Vall",
+        "code": "IND",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/793/?bg=transparent"
+      },
+      "away": {
+        "id": "ligapro-ecuador.barcelona-guayaquil",
+        "league": "ligapro-ecuador",
+        "name": "Barcelona SC Guayaquil",
+        "shortName": "Barcelona Guayaquil",
+        "code": "BAR",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/776/?bg=transparent"
+      },
       "neutralSite": false
     },
     {
@@ -840,33 +810,6 @@
         "shortName": "Manta",
         "code": "MAN",
         "logoUrl": "https://sports.bzzoiro.com/img/team/9437/?bg=transparent"
-      },
-      "neutralSite": false
-    },
-    {
-      "id": "ligapro-ecuador-2026-12-13-mushuc-runa-deportivo-cuen-vkhf4z",
-      "league": "ligapro-ecuador",
-      "season": "ligapro-ecuador-2026",
-      "week": 10,
-      "round": "Regular season · Matchday 10",
-      "phase": "Regular season",
-      "startTime": "2026-12-13T20:00:00.000Z",
-      "status": "scheduled",
-      "home": {
-        "id": "ligapro-ecuador.mushuc-runa",
-        "league": "ligapro-ecuador",
-        "name": "Mushuc Runa SC",
-        "shortName": "Mushuc Runa",
-        "code": "MUS",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/5100/?bg=transparent"
-      },
-      "away": {
-        "id": "ligapro-ecuador.deportivo-cuenca",
-        "league": "ligapro-ecuador",
-        "name": "Deportivo Cuenca",
-        "shortName": "Cuenca",
-        "code": "DEP",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/740/?bg=transparent"
       },
       "neutralSite": false
     },
@@ -904,7 +847,7 @@
       "week": 10,
       "round": "Regular season · Matchday 10",
       "phase": "Regular season",
-      "startTime": "2026-12-13T20:00:00.000Z",
+      "startTime": "2026-12-13T21:30:00.000Z",
       "status": "scheduled",
       "home": {
         "id": "ligapro-ecuador.universidad-catolica-ecuador",
@@ -931,7 +874,7 @@
       "week": 10,
       "round": "Regular season · Matchday 10",
       "phase": "Regular season",
-      "startTime": "2026-12-13T20:00:00.000Z",
+      "startTime": "2026-12-13T21:30:00.000Z",
       "status": "scheduled",
       "home": {
         "id": "ligapro-ecuador.macara",
@@ -950,1544 +893,9 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/2687/?bg=transparent"
       },
       "neutralSite": false
-    },
-    {
-      "id": "ligapro-ecuador-2026-12-13-independiente--barcelona-guay-b6ven4",
-      "league": "ligapro-ecuador",
-      "season": "ligapro-ecuador-2026",
-      "week": 10,
-      "round": "Regular season · Matchday 10",
-      "phase": "Regular season",
-      "startTime": "2026-12-13T20:00:00.000Z",
-      "status": "scheduled",
-      "home": {
-        "id": "ligapro-ecuador.independiente-valle",
-        "league": "ligapro-ecuador",
-        "name": "Independiente del Valle",
-        "shortName": "Independiente del Vall",
-        "code": "IND",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/793/?bg=transparent"
-      },
-      "away": {
-        "id": "ligapro-ecuador.barcelona-guayaquil",
-        "league": "ligapro-ecuador",
-        "name": "Barcelona SC Guayaquil",
-        "shortName": "Barcelona Guayaquil",
-        "code": "BAR",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/776/?bg=transparent"
-      },
-      "neutralSite": false
     }
   ],
   "analyses": {
-    "ligapro-ecuador-2026-11-20-independiente--macara-z5afuk": {
-      "game": "ligapro-ecuador-2026-11-20-independiente--macara-z5afuk",
-      "model": {
-        "id": "pitchlab-statistical-ligapro-ecuador",
-        "version": "2.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 2.257431077609308,
-        "away": 1.4932525675410302,
-        "total": 3.750683645150338,
-        "margin": 0.7641785100682776
-      },
-      "x12": [
-        0.54466331519899,
-        0.2084697977988556,
-        0.24686688700215415
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Independiente del Vall gana",
-          "p": 0.54466331519899,
-          "fairOdds": 1.8359966094552467
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.2084697977988556,
-          "fairOdds": 4.796857916871302
-        },
-        {
-          "market": "h2h",
-          "selection": "Macará gana",
-          "p": 0.24686688700215415,
-          "fairOdds": 4.050766030809446
-        },
-        {
-          "market": "double_chance",
-          "selection": "Independiente del Vall o empate",
-          "p": 0.7531331129978456,
-          "fairOdds": 1.3277865263678303
-        },
-        {
-          "market": "double_chance",
-          "selection": "Macará o empate",
-          "p": 0.45533668480100975,
-          "fairOdds": 2.196177100110038
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.7915302022011441,
-          "fairOdds": 1.2633756705923893
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.8923093470603092,
-          "fairOdds": 1.1206875768974907
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.7230375293932655,
-          "fairOdds": 1.3830540730564105
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.2769624706067345,
-          "fairOdds": 3.6105974856785683
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.516361595825565,
-          "fairOdds": 1.9366273713698408
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.48363840417443504,
-          "fairOdds": 2.0676604491468953
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.6982010470333609,
-          "fairOdds": 1.4322522205444626
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.30179895296663906,
-          "fairOdds": 3.3134641130134743
-        },
-        {
-          "market": "team_totals",
-          "selection": "Independiente del Vall más de 1.5",
-          "line": 1.5,
-          "p": 0.6592026489422985,
-          "fairOdds": 1.5169841953828864
-        },
-        {
-          "market": "team_totals",
-          "selection": "Independiente del Vall menos de 1.5",
-          "line": 1.5,
-          "p": 0.3407973510577015,
-          "fairOdds": 2.934295107917922
-        },
-        {
-          "market": "team_totals",
-          "selection": "Macará más de 1.5",
-          "line": 1.5,
-          "p": 0.43991343630033386,
-          "fairOdds": 2.2731744872581903
-        },
-        {
-          "market": "team_totals",
-          "selection": "Macará menos de 1.5",
-          "line": 1.5,
-          "p": 0.5600865636996661,
-          "fairOdds": 1.785438296170639
-        },
-        {
-          "market": "correct_score",
-          "selection": "2–1",
-          "p": 0.08942153649794493,
-          "fairOdds": 11.182988339984314
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–1",
-          "p": 0.08318536433216599,
-          "fairOdds": 12.021345437725294
-        },
-        {
-          "market": "correct_score",
-          "selection": "3–1",
-          "p": 0.06728765183267862,
-          "fairOdds": 14.861567802762057
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Independiente del Vall gana",
-              "p": 0.54466331519899,
-              "fairOdds": 1.8359966094552467
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.2084697977988556,
-              "fairOdds": 4.796857916871302
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Macará gana",
-              "p": 0.24686688700215415,
-              "fairOdds": 4.050766030809446
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Independiente del Vall o empate",
-              "p": 0.7531331129978456,
-              "fairOdds": 1.3277865263678303
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Macará o empate",
-              "p": 0.45533668480100975,
-              "fairOdds": 2.196177100110038
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.7915302022011441,
-              "fairOdds": 1.2633756705923893
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.8923093470603092,
-              "fairOdds": 1.1206875768974907
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.7230375293932655,
-              "fairOdds": 1.3830540730564105
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.2769624706067345,
-              "fairOdds": 3.6105974856785683
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.516361595825565,
-              "fairOdds": 1.9366273713698408
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.48363840417443504,
-              "fairOdds": 2.0676604491468953
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.6982010470333609,
-              "fairOdds": 1.4322522205444626
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.30179895296663906,
-              "fairOdds": 3.3134641130134743
-            }
-          ]
-        },
-        {
-          "group": "Goles por equipo (1.5)",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "Independiente del Vall más de 1.5",
-              "line": 1.5,
-              "p": 0.6592026489422985,
-              "fairOdds": 1.5169841953828864
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "Independiente del Vall menos de 1.5",
-              "line": 1.5,
-              "p": 0.3407973510577015,
-              "fairOdds": 2.934295107917922
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "Macará más de 1.5",
-              "line": 1.5,
-              "p": 0.43991343630033386,
-              "fairOdds": 2.2731744872581903
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "Macará menos de 1.5",
-              "line": 1.5,
-              "p": 0.5600865636996661,
-              "fairOdds": 1.785438296170639
-            }
-          ]
-        },
-        {
-          "group": "Marcador exacto (más probables)",
-          "rows": [
-            {
-              "market": "correct_score",
-              "selection": "2-1",
-              "label": "2–1",
-              "p": 0.08942153649794493,
-              "fairOdds": 11.182988339984314
-            },
-            {
-              "market": "correct_score",
-              "selection": "1-1",
-              "label": "1–1",
-              "p": 0.08318536433216599,
-              "fairOdds": 12.021345437725294
-            },
-            {
-              "market": "correct_score",
-              "selection": "3-1",
-              "label": "3–1",
-              "p": 0.06728765183267862,
-              "fairOdds": 14.861567802762057
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 2,
-        "away": 1,
-        "p": 0.08942153649794493
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "1.78 goles/partido",
-          "detail": "96 % más que la media · 19 partidos"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "0.91 concedidos/partido",
-          "detail": "22 % menos que la media · 20 partidos"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "1.49 goles/partido",
-          "detail": "49 % más que la media · ajustado por rival"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "1.00 concedidos/partido",
-          "detail": "14 % menos que la media · ajustado por rival"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "×1.27",
-          "detail": "estimada de 160 partidos"
-        },
-        {
-          "key": "uncertainty",
-          "label": "Intervalo 90%",
-          "value": "goles 2.8–5.4",
-          "detail": "local 28%–75% · 160 partidos"
-        },
-        {
-          "key": "home_position",
-          "label": "Posición local",
-          "value": "1.º · 47 pts",
-          "detail": "de 16 equipos"
-        },
-        {
-          "key": "away_position",
-          "label": "Posición visitante",
-          "value": "2.º · 47 pts",
-          "detail": "de 16 equipos"
-        },
-        {
-          "key": "home_form",
-          "label": "Forma local",
-          "value": "G-P-E-G-G · 10 pts",
-          "detail": "8 goles a favor · 4 en contra"
-        },
-        {
-          "key": "away_form",
-          "label": "Forma visitante",
-          "value": "G-G-G-G-E · 13 pts",
-          "detail": "9 goles a favor · 3 en contra"
-        }
-      ],
-      "steps": [
-        "Sincronizando LigaPro Serie A · corte 19 nov 2026, 10:05",
-        "Fuerza ajustada por rival · IND 1.96 / 0.86 · MAC 1.49 / 0.78",
-        "Ponderando 137.3 partidos por antigüedad y calidad del rival",
-        "Proyección de goles 2.26 – 1.49 · total 3.75",
-        "Simulando 121 marcadores con incertidumbre del ajuste",
-        "20 mercados listos · marcador proyectado 2–1"
-      ],
-      "inputsAsOf": "2026-11-19T16:05:39.021Z",
-      "publishedAt": "2026-11-19T16:05:39.021Z",
-      "source": "pitchlab-football-v2",
-      "picks": [
-        {
-          "profile": "conservadora",
-          "market": "totals",
-          "selection": "over_1.5",
-          "label": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.8923093470603092,
-          "fairOdds": 1.1206875768974907
-        },
-        {
-          "profile": "intermedia",
-          "market": "btts",
-          "selection": "yes",
-          "label": "Ambos anotan: Sí",
-          "p": 0.6982010470333609,
-          "fairOdds": 1.4322522205444626
-        },
-        {
-          "profile": "arriesgada",
-          "market": "totals",
-          "selection": "over_3.5",
-          "label": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.516361595825565,
-          "fairOdds": 1.9366273713698408
-        }
-      ],
-      "confidence": {
-        "score": 54,
-        "level": "media",
-        "reasons": [
-          "Muestra suficiente",
-          "Rango de incertidumbre amplio"
-        ]
-      },
-      "projectedScore": {
-        "home": 2,
-        "away": 1,
-        "p": 0.08942153649794493
-      },
-      "insights": {
-        "why": [
-          "Se esperan 3.8 goles: 2.3 de Independiente del Vall y 1.5 de Macará.",
-          "Independiente del Vall anota 96 % más que la media.",
-          "Macará anota 49 % más que la media."
-        ],
-        "headToHead": [
-          {
-            "date": "2026-10-17",
-            "homeTeamId": "ligapro-ecuador.macara",
-            "awayTeamId": "ligapro-ecuador.independiente-valle",
-            "homeGoals": 1,
-            "awayGoals": 0
-          },
-          {
-            "date": "2026-09-05",
-            "homeTeamId": "ligapro-ecuador.independiente-valle",
-            "awayTeamId": "ligapro-ecuador.macara",
-            "homeGoals": 3,
-            "awayGoals": 1
-          }
-        ],
-        "restDays": {
-          "home": 12,
-          "away": 12
-        }
-      },
-      "picksAt": "2026-11-19T16:05:39.021Z",
-      "matchContext": {
-        "referee": "Gorky Stalin Araujo Zambrano",
-        "refereeStats": {
-          "country": "Ecuador",
-          "matches": 21,
-          "avgYellow": 4.76,
-          "avgRed": 0.29,
-          "avgFouls": 21.9,
-          "avgGoals": 2.14
-        },
-        "weather": {
-          "description": "clear",
-          "temperatureC": 17,
-          "windSpeedKmh": 41
-        },
-        "travelDistanceKm": 104,
-        "halfTimeScore": {
-          "home": 0,
-          "away": 1
-        },
-        "stageName": "Regular season",
-        "venueCity": "Sangolqui",
-        "venueCountry": "Ecuador",
-        "venueCapacity": 12000
-      }
-    },
-    "ligapro-ecuador-2026-11-21-tecnico-univer-deportivo-cuen-hdjwp2": {
-      "game": "ligapro-ecuador-2026-11-21-tecnico-univer-deportivo-cuen-hdjwp2",
-      "model": {
-        "id": "pitchlab-statistical-ligapro-ecuador",
-        "version": "2.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 1.14318201560546,
-        "away": 1.0100490684624062,
-        "total": 2.1532310840678663,
-        "margin": 0.1331329471430538
-      },
-      "x12": [
-        0.3799738508119174,
-        0.3076233074472502,
-        0.31240284174083194
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Técnico Universitario gana",
-          "p": 0.3799738508119174,
-          "fairOdds": 2.6317600483907726
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.3076233074472502,
-          "fairOdds": 3.250728978562443
-        },
-        {
-          "market": "h2h",
-          "selection": "Cuenca gana",
-          "p": 0.31240284174083194,
-          "fairOdds": 3.2009952099910657
-        },
-        {
-          "market": "double_chance",
-          "selection": "Técnico Universitario o empate",
-          "p": 0.6875971582591676,
-          "fairOdds": 1.45433992562122
-        },
-        {
-          "market": "double_chance",
-          "selection": "Cuenca o empate",
-          "p": 0.6200261491880821,
-          "fairOdds": 1.6128352026918378
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.6923766925527494,
-          "fairOdds": 1.4443004953171703
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.6405867254025818,
-          "fairOdds": 1.561068876929259
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.36472064859518205,
-          "fairOdds": 2.741824472652602
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.635279351404818,
-          "fairOdds": 1.5741106613785905
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.17153079424241036,
-          "fairOdds": 5.82985699108221
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.8284692057575896,
-          "fairOdds": 1.207045467773971
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.43980765001138256,
-          "fairOdds": 2.2737212505833386
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.5601923499886174,
-          "fairOdds": 1.78510113538737
-        },
-        {
-          "market": "team_totals",
-          "selection": "Técnico Universitario más de 1.5",
-          "line": 1.5,
-          "p": 0.31674718169435356,
-          "fairOdds": 3.1570920209953246
-        },
-        {
-          "market": "team_totals",
-          "selection": "Técnico Universitario menos de 1.5",
-          "line": 1.5,
-          "p": 0.6832528183056464,
-          "fairOdds": 1.4635870840311116
-        },
-        {
-          "market": "team_totals",
-          "selection": "Cuenca más de 1.5",
-          "line": 1.5,
-          "p": 0.2679378933027965,
-          "fairOdds": 3.732208190761209
-        },
-        {
-          "market": "team_totals",
-          "selection": "Cuenca menos de 1.5",
-          "line": 1.5,
-          "p": 0.7320621066972035,
-          "fairOdds": 1.3660043196493727
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–1",
-          "p": 0.14077022297821531,
-          "fairOdds": 7.10377506580176
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–0",
-          "p": 0.126029691712915,
-          "fairOdds": 7.934638150809062
-        },
-        {
-          "market": "correct_score",
-          "selection": "0–0",
-          "p": 0.12281174475920585,
-          "fairOdds": 8.142543711602476
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Técnico Universitario gana",
-              "p": 0.3799738508119174,
-              "fairOdds": 2.6317600483907726
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.3076233074472502,
-              "fairOdds": 3.250728978562443
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Cuenca gana",
-              "p": 0.31240284174083194,
-              "fairOdds": 3.2009952099910657
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Técnico Universitario o empate",
-              "p": 0.6875971582591676,
-              "fairOdds": 1.45433992562122
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Cuenca o empate",
-              "p": 0.6200261491880821,
-              "fairOdds": 1.6128352026918378
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.6923766925527494,
-              "fairOdds": 1.4443004953171703
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.6405867254025818,
-              "fairOdds": 1.561068876929259
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.36472064859518205,
-              "fairOdds": 2.741824472652602
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.635279351404818,
-              "fairOdds": 1.5741106613785905
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.17153079424241036,
-              "fairOdds": 5.82985699108221
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.8284692057575896,
-              "fairOdds": 1.207045467773971
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.43980765001138256,
-              "fairOdds": 2.2737212505833386
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.5601923499886174,
-              "fairOdds": 1.78510113538737
-            }
-          ]
-        },
-        {
-          "group": "Goles por equipo (1.5)",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "Técnico Universitario más de 1.5",
-              "line": 1.5,
-              "p": 0.31674718169435356,
-              "fairOdds": 3.1570920209953246
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "Técnico Universitario menos de 1.5",
-              "line": 1.5,
-              "p": 0.6832528183056464,
-              "fairOdds": 1.4635870840311116
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "Cuenca más de 1.5",
-              "line": 1.5,
-              "p": 0.2679378933027965,
-              "fairOdds": 3.732208190761209
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "Cuenca menos de 1.5",
-              "line": 1.5,
-              "p": 0.7320621066972035,
-              "fairOdds": 1.3660043196493727
-            }
-          ]
-        },
-        {
-          "group": "Marcador exacto (más probables)",
-          "rows": [
-            {
-              "market": "correct_score",
-              "selection": "1-1",
-              "label": "1–1",
-              "p": 0.14077022297821531,
-              "fairOdds": 7.10377506580176
-            },
-            {
-              "market": "correct_score",
-              "selection": "1-0",
-              "label": "1–0",
-              "p": 0.126029691712915,
-              "fairOdds": 7.934638150809062
-            },
-            {
-              "market": "correct_score",
-              "selection": "0-0",
-              "label": "0–0",
-              "p": 0.12281174475920585,
-              "fairOdds": 8.142543711602476
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 1,
-        "away": 1,
-        "p": 0.14077022297821531
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "0.90 goles/partido",
-          "detail": "24 % menos que la media · 20 partidos"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.18 concedidos/partido",
-          "detail": "en la media de la liga · 20 partidos"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "1.01 goles/partido",
-          "detail": "34 % menos que la media · ajustado por rival"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "1.53 concedidos/partido",
-          "detail": "32 % más que la media · ajustado por rival"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "×1.27",
-          "detail": "estimada de 160 partidos"
-        },
-        {
-          "key": "uncertainty",
-          "label": "Intervalo 90%",
-          "value": "goles 1.5–3.0",
-          "detail": "local 21%–59% · 160 partidos"
-        },
-        {
-          "key": "home_position",
-          "label": "Posición local",
-          "value": "16.º · 17 pts",
-          "detail": "de 16 equipos"
-        },
-        {
-          "key": "away_position",
-          "label": "Posición visitante",
-          "value": "14.º · 20 pts",
-          "detail": "de 16 equipos"
-        },
-        {
-          "key": "home_form",
-          "label": "Forma local",
-          "value": "P-P-G-E-P · 4 pts",
-          "detail": "6 goles a favor · 6 en contra"
-        },
-        {
-          "key": "away_form",
-          "label": "Forma visitante",
-          "value": "E-G-G-P-G · 10 pts",
-          "detail": "7 goles a favor · 4 en contra"
-        }
-      ],
-      "steps": [
-        "Sincronizando LigaPro Serie A · corte 19 nov 2026, 10:05",
-        "Fuerza ajustada por rival · TEC 0.76 / 1.32 · DEP 0.66 / 1.02",
-        "Ponderando 137.3 partidos por antigüedad y calidad del rival",
-        "Proyección de goles 1.14 – 1.01 · total 2.15",
-        "Simulando 121 marcadores con incertidumbre del ajuste",
-        "20 mercados listos · marcador proyectado 1–0"
-      ],
-      "inputsAsOf": "2026-11-19T16:05:39.021Z",
-      "publishedAt": "2026-11-19T16:05:39.021Z",
-      "source": "pitchlab-football-v2",
-      "picks": [
-        {
-          "profile": "conservadora",
-          "market": "totals",
-          "selection": "under_3.5",
-          "label": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.8284692057575896,
-          "fairOdds": 1.207045467773971
-        },
-        {
-          "profile": "intermedia",
-          "market": "double_chance",
-          "selection": "12",
-          "label": "Sin empate",
-          "p": 0.6923766925527494,
-          "fairOdds": 1.4443004953171703
-        },
-        {
-          "profile": "arriesgada",
-          "market": "btts",
-          "selection": "yes",
-          "label": "Ambos anotan: Sí",
-          "p": 0.43980765001138256,
-          "fairOdds": 2.2737212505833386
-        }
-      ],
-      "confidence": {
-        "score": 35,
-        "level": "baja",
-        "reasons": [
-          "Partido parejo",
-          "Muestra suficiente"
-        ]
-      },
-      "projectedScore": {
-        "home": 1,
-        "away": 0,
-        "p": 0.126029691712915
-      },
-      "insights": {
-        "why": [
-          "Técnico Universitario gana en 38% de los escenarios; el empate, en 31%.",
-          "Cuenca anota 34 % menos que la media.",
-          "Técnico Universitario concede 32 % más que la media."
-        ],
-        "headToHead": [
-          {
-            "date": "2026-10-16",
-            "homeTeamId": "ligapro-ecuador.deportivo-cuenca",
-            "awayTeamId": "ligapro-ecuador.tecnico-universitario",
-            "homeGoals": 2,
-            "awayGoals": 1
-          },
-          {
-            "date": "2026-08-29",
-            "homeTeamId": "ligapro-ecuador.tecnico-universitario",
-            "awayTeamId": "ligapro-ecuador.deportivo-cuenca",
-            "homeGoals": 3,
-            "awayGoals": 1
-          }
-        ],
-        "restDays": {
-          "home": 12,
-          "away": 13
-        }
-      },
-      "picksAt": "2026-11-19T16:05:39.021Z",
-      "matchContext": {
-        "referee": "Augusto Bergelio Aragon Bautista",
-        "refereeStats": {
-          "country": "Ecuador",
-          "matches": 45,
-          "avgYellow": 4.44,
-          "avgRed": 0.22,
-          "avgFouls": 23.4,
-          "avgGoals": 2.4
-        },
-        "weather": {
-          "description": "cloudy",
-          "temperatureC": 21,
-          "windSpeedKmh": 27
-        },
-        "travelDistanceKm": 190,
-        "halfTimeScore": {
-          "home": 0,
-          "away": 0
-        },
-        "stageName": "Regular season",
-        "venueCity": "Ambato",
-        "venueCountry": "Ecuador",
-        "venueCapacity": 20000
-      }
-    },
-    "ligapro-ecuador-2026-11-21-universidad-ca-barcelona-guay-wm8rjj": {
-      "game": "ligapro-ecuador-2026-11-21-universidad-ca-barcelona-guay-wm8rjj",
-      "model": {
-        "id": "pitchlab-statistical-ligapro-ecuador",
-        "version": "2.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 1.5229505047183292,
-        "away": 0.9447411235826475,
-        "total": 2.467691628300977,
-        "margin": 0.5782093811356817
-      },
-      "x12": [
-        0.5013003415201517,
-        0.27051956172527314,
-        0.22818009675457604
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Universidad Católica d gana",
-          "p": 0.5013003415201517,
-          "fairOdds": 1.994812125935488
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.27051956172527314,
-          "fairOdds": 3.6965903449731026
-        },
-        {
-          "market": "h2h",
-          "selection": "Barcelona Guayaquil gana",
-          "p": 0.22818009675457604,
-          "fairOdds": 4.382503181579291
-        },
-        {
-          "market": "double_chance",
-          "selection": "Universidad Católica d o empate",
-          "p": 0.7718199032454248,
-          "fairOdds": 1.2956390419514978
-        },
-        {
-          "market": "double_chance",
-          "selection": "Barcelona Guayaquil o empate",
-          "p": 0.4986996584798492,
-          "fairOdds": 2.0052149284565965
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.7294804382747277,
-          "fairOdds": 1.370838678505307
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.7121068187311725,
-          "fairOdds": 1.4042837025234411
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.44787255933191006,
-          "fairOdds": 2.232778006073193
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.5521274406680899,
-          "fairOdds": 1.8111760552780558
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.23553988221497302,
-          "fairOdds": 4.24556550931497
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.764460117785027,
-          "fairOdds": 1.3081127147580103
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.48403159540510976,
-          "fairOdds": 2.065980835740797
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.5159684045948902,
-          "fairOdds": 1.9381031689045853
-        },
-        {
-          "market": "team_totals",
-          "selection": "Universidad Católica d más de 1.5",
-          "line": 1.5,
-          "p": 0.44982606993070307,
-          "fairOdds": 2.2230814682529467
-        },
-        {
-          "market": "team_totals",
-          "selection": "Universidad Católica d menos de 1.5",
-          "line": 1.5,
-          "p": 0.5501739300692969,
-          "fairOdds": 1.8176070245168567
-        },
-        {
-          "market": "team_totals",
-          "selection": "Barcelona Guayaquil más de 1.5",
-          "line": 1.5,
-          "p": 0.2439231451624635,
-          "fairOdds": 4.099651959365956
-        },
-        {
-          "market": "team_totals",
-          "selection": "Barcelona Guayaquil menos de 1.5",
-          "line": 1.5,
-          "p": 0.7560768548375365,
-          "fairOdds": 1.3226168657350013
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–1",
-          "p": 0.12808059339157302,
-          "fairOdds": 7.807584065001641
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–0",
-          "p": 0.12301726559689431,
-          "fairOdds": 8.128940235729365
-        },
-        {
-          "market": "correct_score",
-          "selection": "2–0",
-          "p": 0.09831889870660376,
-          "fairOdds": 10.170984552869418
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Universidad Católica d gana",
-              "p": 0.5013003415201517,
-              "fairOdds": 1.994812125935488
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.27051956172527314,
-              "fairOdds": 3.6965903449731026
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Barcelona Guayaquil gana",
-              "p": 0.22818009675457604,
-              "fairOdds": 4.382503181579291
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Universidad Católica d o empate",
-              "p": 0.7718199032454248,
-              "fairOdds": 1.2956390419514978
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Barcelona Guayaquil o empate",
-              "p": 0.4986996584798492,
-              "fairOdds": 2.0052149284565965
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.7294804382747277,
-              "fairOdds": 1.370838678505307
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.7121068187311725,
-              "fairOdds": 1.4042837025234411
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.44787255933191006,
-              "fairOdds": 2.232778006073193
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.5521274406680899,
-              "fairOdds": 1.8111760552780558
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.23553988221497302,
-              "fairOdds": 4.24556550931497
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.764460117785027,
-              "fairOdds": 1.3081127147580103
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.48403159540510976,
-              "fairOdds": 2.065980835740797
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.5159684045948902,
-              "fairOdds": 1.9381031689045853
-            }
-          ]
-        },
-        {
-          "group": "Goles por equipo (1.5)",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "Universidad Católica d más de 1.5",
-              "line": 1.5,
-              "p": 0.44982606993070307,
-              "fairOdds": 2.2230814682529467
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "Universidad Católica d menos de 1.5",
-              "line": 1.5,
-              "p": 0.5501739300692969,
-              "fairOdds": 1.8176070245168567
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "Barcelona Guayaquil más de 1.5",
-              "line": 1.5,
-              "p": 0.2439231451624635,
-              "fairOdds": 4.099651959365956
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "Barcelona Guayaquil menos de 1.5",
-              "line": 1.5,
-              "p": 0.7560768548375365,
-              "fairOdds": 1.3226168657350013
-            }
-          ]
-        },
-        {
-          "group": "Marcador exacto (más probables)",
-          "rows": [
-            {
-              "market": "correct_score",
-              "selection": "1-1",
-              "label": "1–1",
-              "p": 0.12808059339157302,
-              "fairOdds": 7.807584065001641
-            },
-            {
-              "market": "correct_score",
-              "selection": "1-0",
-              "label": "1–0",
-              "p": 0.12301726559689431,
-              "fairOdds": 8.128940235729365
-            },
-            {
-              "market": "correct_score",
-              "selection": "2-0",
-              "label": "2–0",
-              "p": 0.09831889870660376,
-              "fairOdds": 10.170984552869418
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 1,
-        "away": 1,
-        "p": 0.12808059339157302
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "1.20 goles/partido",
-          "detail": "24 % más que la media · 20 partidos"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "0.96 concedidos/partido",
-          "detail": "17 % menos que la media · 19 partidos"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "0.94 goles/partido",
-          "detail": "en la media de la liga · ajustado por rival"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "0.96 concedidos/partido",
-          "detail": "18 % menos que la media · ajustado por rival"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "×1.27",
-          "detail": "estimada de 160 partidos"
-        },
-        {
-          "key": "uncertainty",
-          "label": "Intervalo 90%",
-          "value": "goles 1.8–3.6",
-          "detail": "local 29%–72% · 160 partidos"
-        },
-        {
-          "key": "home_position",
-          "label": "Posición local",
-          "value": "7.º · 28 pts",
-          "detail": "de 16 equipos"
-        },
-        {
-          "key": "away_position",
-          "label": "Posición visitante",
-          "value": "10.º · 23 pts",
-          "detail": "de 16 equipos"
-        },
-        {
-          "key": "home_form",
-          "label": "Forma local",
-          "value": "P-E-E-P-E · 3 pts",
-          "detail": "4 goles a favor · 6 en contra"
-        },
-        {
-          "key": "away_form",
-          "label": "Forma visitante",
-          "value": "P-E-G-P-E · 5 pts",
-          "detail": "7 goles a favor · 7 en contra"
-        }
-      ],
-      "steps": [
-        "Sincronizando LigaPro Serie A · corte 19 nov 2026, 10:05",
-        "Fuerza ajustada por rival · UNI 1.24 / 0.82 · BAR 0.99 / 0.83",
-        "Ponderando 137.3 partidos por antigüedad y calidad del rival",
-        "Proyección de goles 1.52 – 0.94 · total 2.47",
-        "Simulando 121 marcadores con incertidumbre del ajuste",
-        "20 mercados listos · marcador proyectado 1–0"
-      ],
-      "inputsAsOf": "2026-11-19T16:05:39.021Z",
-      "publishedAt": "2026-11-19T16:05:39.021Z",
-      "source": "pitchlab-football-v2",
-      "picks": [
-        {
-          "profile": "conservadora",
-          "market": "double_chance",
-          "selection": "1x",
-          "label": "Universidad Católica d o empate",
-          "p": 0.7718199032454248,
-          "fairOdds": 1.2956390419514978
-        },
-        {
-          "profile": "intermedia",
-          "market": "totals",
-          "selection": "under_2.5",
-          "label": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.5521274406680899,
-          "fairOdds": 1.8111760552780558
-        },
-        {
-          "profile": "arriesgada",
-          "market": "btts",
-          "selection": "no",
-          "label": "Ambos anotan: No",
-          "p": 0.5159684045948902,
-          "fairOdds": 1.9381031689045853
-        }
-      ],
-      "confidence": {
-        "score": 50,
-        "level": "media",
-        "reasons": [
-          "Muestra suficiente",
-          "Rango de incertidumbre amplio"
-        ]
-      },
-      "projectedScore": {
-        "home": 1,
-        "away": 0,
-        "p": 0.12301726559689431
-      },
-      "insights": {
-        "why": [
-          "Se esperan 2.5 goles: 1.5 de Universidad Católica d y 0.9 de Barcelona Guayaquil.",
-          "Universidad Católica d anota 24 % más que la media.",
-          "Universidad Católica d concede 18 % menos que la media."
-        ],
-        "headToHead": [
-          {
-            "date": "2026-10-18",
-            "homeTeamId": "ligapro-ecuador.barcelona-guayaquil",
-            "awayTeamId": "ligapro-ecuador.universidad-catolica-ecuador",
-            "homeGoals": 1,
-            "awayGoals": 1
-          },
-          {
-            "date": "2026-07-22",
-            "homeTeamId": "ligapro-ecuador.universidad-catolica-ecuador",
-            "awayTeamId": "ligapro-ecuador.barcelona-guayaquil",
-            "homeGoals": 2,
-            "awayGoals": 1
-          }
-        ],
-        "restDays": {
-          "home": 13,
-          "away": 13
-        }
-      },
-      "picksAt": "2026-11-19T16:05:39.021Z",
-      "matchContext": {
-        "referee": "Yerson Zambrano",
-        "refereeStats": {
-          "country": "Ecuador",
-          "matches": 20,
-          "avgYellow": 4.65,
-          "avgRed": 0.35,
-          "avgFouls": 26,
-          "avgGoals": 2.8
-        },
-        "weather": {
-          "temperatureC": 15,
-          "windSpeedKmh": 23
-        },
-        "halfTimeScore": {
-          "home": 0,
-          "away": 0
-        },
-        "stageName": "Regular season",
-        "venueCity": "Quito",
-        "venueCountry": "Ecuador",
-        "venueCapacity": 35742
-      }
-    },
     "ligapro-ecuador-2026-11-22-manta-delfin-bbwlkz": {
       "game": "ligapro-ecuador-2026-11-22-manta-delfin-bbwlkz",
       "model": {
@@ -3967,11 +2375,11 @@
         "referee": "Robert Cabrera",
         "refereeStats": {
           "country": "Ecuador",
-          "matches": 24,
-          "avgYellow": 6.21,
-          "avgRed": 0.38,
+          "matches": 25,
+          "avgYellow": 6.28,
+          "avgRed": 0.36,
           "avgFouls": 24.2,
-          "avgGoals": 2.25
+          "avgGoals": 2.2
         },
         "halfTimeScore": {
           "home": 0,
@@ -5464,11 +3872,11 @@
         "referee": "Robert Cabrera",
         "refereeStats": {
           "country": "Ecuador",
-          "matches": 24,
-          "avgYellow": 6.21,
-          "avgRed": 0.38,
+          "matches": 25,
+          "avgYellow": 6.28,
+          "avgRed": 0.36,
           "avgFouls": 24.2,
-          "avgGoals": 2.25
+          "avgGoals": 2.2
         },
         "weather": {
           "description": "cloudy",
@@ -5967,11 +4375,11 @@
         "referee": "Augusto Bergelio Aragon Bautista",
         "refereeStats": {
           "country": "Ecuador",
-          "matches": 45,
-          "avgYellow": 4.44,
+          "matches": 46,
+          "avgYellow": 4.43,
           "avgRed": 0.22,
           "avgFouls": 23.4,
-          "avgGoals": 2.4
+          "avgGoals": 2.41
         },
         "weather": {
           "temperatureC": 17,
@@ -9475,13 +7883,14 @@
         "referee": "Robert Cabrera",
         "refereeStats": {
           "country": "Ecuador",
-          "matches": 24,
-          "avgYellow": 6.21,
-          "avgRed": 0.38,
+          "matches": 25,
+          "avgYellow": 6.28,
+          "avgRed": 0.36,
           "avgFouls": 24.2,
-          "avgGoals": 2.25
+          "avgGoals": 2.2
         },
         "weather": {
+          "description": "cloudy",
           "temperatureC": 20,
           "windSpeedKmh": 62
         },
@@ -9970,19 +8379,20 @@
         "referee": "Gorky Stalin Araujo Zambrano",
         "refereeStats": {
           "country": "Ecuador",
-          "matches": 21,
-          "avgYellow": 4.76,
-          "avgRed": 0.29,
-          "avgFouls": 21.9,
-          "avgGoals": 2.14
+          "matches": 22,
+          "avgYellow": 4.59,
+          "avgRed": 0.27,
+          "avgFouls": 21.8,
+          "avgGoals": 2.09
         },
         "weather": {
+          "description": "rain",
           "temperatureC": 18,
           "windSpeedKmh": 32
         },
         "travelDistanceKm": 287,
         "halfTimeScore": {
-          "home": 0,
+          "home": 1,
           "away": 0
         },
         "stageName": "Regular season",
@@ -10473,21 +8883,990 @@
         "referee": "Augusto Bergelio Aragon Bautista",
         "refereeStats": {
           "country": "Ecuador",
-          "matches": 45,
-          "avgYellow": 4.44,
+          "matches": 46,
+          "avgYellow": 4.43,
           "avgRed": 0.22,
           "avgFouls": 23.4,
-          "avgGoals": 2.4
+          "avgGoals": 2.41
         },
         "weather": {
+          "description": "clear",
           "temperatureC": 31,
           "windSpeedKmh": 28
         },
         "travelDistanceKm": 179,
+        "halfTimeScore": {
+          "home": 2,
+          "away": 0
+        },
         "stageName": "Regular season",
         "venueCity": "Guayaquil",
         "venueCountry": "Ecuador",
         "venueCapacity": 59283
+      }
+    },
+    "ligapro-ecuador-2026-12-11-mushuc-runa-deportivo-cuen-mrrkvh": {
+      "game": "ligapro-ecuador-2026-12-11-mushuc-runa-deportivo-cuen-mrrkvh",
+      "model": {
+        "id": "pitchlab-statistical-ligapro-ecuador",
+        "version": "2.0.0",
+        "status": "candidate",
+        "label": "Modelo PitchLab · en validación"
+      },
+      "projection": {
+        "home": 1.291057954497111,
+        "away": 1.0629053600510072,
+        "total": 2.3539633145481185,
+        "margin": 0.2281525944461038
+      },
+      "x12": [
+        0.4130068578937088,
+        0.2853255905592655,
+        0.3016675515470258
+      ],
+      "probabilities": [
+        {
+          "market": "h2h",
+          "selection": "Mushuc Runa gana",
+          "p": 0.4130068578937088,
+          "fairOdds": 2.421267300741431
+        },
+        {
+          "market": "h2h",
+          "selection": "Empate",
+          "p": 0.2853255905592655,
+          "fairOdds": 3.5047680021967333
+        },
+        {
+          "market": "h2h",
+          "selection": "Cuenca gana",
+          "p": 0.3016675515470258,
+          "fairOdds": 3.31490740343717
+        },
+        {
+          "market": "double_chance",
+          "selection": "Mushuc Runa o empate",
+          "p": 0.6983324484529743,
+          "fairOdds": 1.4319827214320544
+        },
+        {
+          "market": "double_chance",
+          "selection": "Cuenca o empate",
+          "p": 0.5869931421062913,
+          "fairOdds": 1.7035974158262355
+        },
+        {
+          "market": "double_chance",
+          "selection": "Sin empate",
+          "p": 0.7146744094407346,
+          "fairOdds": 1.399238571844969
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.6853111421289579,
+          "fairOdds": 1.4591912177196524
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 2.5 goles",
+          "line": 2.5,
+          "p": 0.41821850484672096,
+          "fairOdds": 2.391094579534458
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 2.5 goles",
+          "line": 2.5,
+          "p": 0.581781495153279,
+          "fairOdds": 1.7188583829682225
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 3.5 goles",
+          "line": 3.5,
+          "p": 0.21171158642431542,
+          "fairOdds": 4.723407050551241
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 3.5 goles",
+          "line": 3.5,
+          "p": 0.7882884135756846,
+          "fairOdds": 1.2685712269497778
+        },
+        {
+          "market": "btts",
+          "selection": "Sí",
+          "p": 0.4784721439897349,
+          "fairOdds": 2.0899858279345387
+        },
+        {
+          "market": "btts",
+          "selection": "No",
+          "p": 0.5215278560102651,
+          "fairOdds": 1.9174431211596055
+        },
+        {
+          "market": "team_totals",
+          "selection": "Mushuc Runa más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.370005460227503,
+          "fairOdds": 2.7026628185031
+        },
+        {
+          "market": "team_totals",
+          "selection": "Mushuc Runa menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.629994539772497,
+          "fairOdds": 1.5873153446077788
+        },
+        {
+          "market": "team_totals",
+          "selection": "Cuenca más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.2873679020312818,
+          "fairOdds": 3.479859764891709
+        },
+        {
+          "market": "team_totals",
+          "selection": "Cuenca menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.7126320979687182,
+          "fairOdds": 1.4032486087146416
+        },
+        {
+          "market": "correct_score",
+          "selection": "1–1",
+          "p": 0.1342654727158695,
+          "fairOdds": 7.44793117524849
+        },
+        {
+          "market": "correct_score",
+          "selection": "1–0",
+          "p": 0.11872946290870144,
+          "fairOdds": 8.422509253402106
+        },
+        {
+          "market": "correct_score",
+          "selection": "0–0",
+          "p": 0.09890259102895992,
+          "fairOdds": 10.11095856636544
+        }
+      ],
+      "marketGroups": [
+        {
+          "group": "Resultado",
+          "rows": [
+            {
+              "market": "h2h",
+              "selection": "home",
+              "label": "Mushuc Runa gana",
+              "p": 0.4130068578937088,
+              "fairOdds": 2.421267300741431
+            },
+            {
+              "market": "h2h",
+              "selection": "draw",
+              "label": "Empate",
+              "p": 0.2853255905592655,
+              "fairOdds": 3.5047680021967333
+            },
+            {
+              "market": "h2h",
+              "selection": "away",
+              "label": "Cuenca gana",
+              "p": 0.3016675515470258,
+              "fairOdds": 3.31490740343717
+            }
+          ]
+        },
+        {
+          "group": "Doble oportunidad",
+          "rows": [
+            {
+              "market": "double_chance",
+              "selection": "1x",
+              "label": "Mushuc Runa o empate",
+              "p": 0.6983324484529743,
+              "fairOdds": 1.4319827214320544
+            },
+            {
+              "market": "double_chance",
+              "selection": "x2",
+              "label": "Cuenca o empate",
+              "p": 0.5869931421062913,
+              "fairOdds": 1.7035974158262355
+            },
+            {
+              "market": "double_chance",
+              "selection": "12",
+              "label": "Sin empate",
+              "p": 0.7146744094407346,
+              "fairOdds": 1.399238571844969
+            }
+          ]
+        },
+        {
+          "group": "Goles totales",
+          "rows": [
+            {
+              "market": "totals",
+              "selection": "over_1.5",
+              "label": "Más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.6853111421289579,
+              "fairOdds": 1.4591912177196524
+            },
+            {
+              "market": "totals",
+              "selection": "over_2.5",
+              "label": "Más de 2.5 goles",
+              "line": 2.5,
+              "p": 0.41821850484672096,
+              "fairOdds": 2.391094579534458
+            },
+            {
+              "market": "totals",
+              "selection": "under_2.5",
+              "label": "Menos de 2.5 goles",
+              "line": 2.5,
+              "p": 0.581781495153279,
+              "fairOdds": 1.7188583829682225
+            },
+            {
+              "market": "totals",
+              "selection": "over_3.5",
+              "label": "Más de 3.5 goles",
+              "line": 3.5,
+              "p": 0.21171158642431542,
+              "fairOdds": 4.723407050551241
+            },
+            {
+              "market": "totals",
+              "selection": "under_3.5",
+              "label": "Menos de 3.5 goles",
+              "line": 3.5,
+              "p": 0.7882884135756846,
+              "fairOdds": 1.2685712269497778
+            }
+          ]
+        },
+        {
+          "group": "Ambos anotan",
+          "rows": [
+            {
+              "market": "btts",
+              "selection": "yes",
+              "label": "Sí",
+              "p": 0.4784721439897349,
+              "fairOdds": 2.0899858279345387
+            },
+            {
+              "market": "btts",
+              "selection": "no",
+              "label": "No",
+              "p": 0.5215278560102651,
+              "fairOdds": 1.9174431211596055
+            }
+          ]
+        },
+        {
+          "group": "Goles por equipo (1.5)",
+          "rows": [
+            {
+              "market": "team_totals",
+              "selection": "home_over",
+              "label": "Mushuc Runa más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.370005460227503,
+              "fairOdds": 2.7026628185031
+            },
+            {
+              "market": "team_totals",
+              "selection": "home_under",
+              "label": "Mushuc Runa menos de 1.5 goles",
+              "line": 1.5,
+              "p": 0.629994539772497,
+              "fairOdds": 1.5873153446077788
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_over",
+              "label": "Cuenca más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.2873679020312818,
+              "fairOdds": 3.479859764891709
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_under",
+              "label": "Cuenca menos de 1.5 goles",
+              "line": 1.5,
+              "p": 0.7126320979687182,
+              "fairOdds": 1.4032486087146416
+            }
+          ]
+        },
+        {
+          "group": "Marcador exacto (más probables)",
+          "rows": [
+            {
+              "market": "correct_score",
+              "selection": "1-1",
+              "label": "1–1",
+              "p": 0.1342654727158695,
+              "fairOdds": 7.44793117524849
+            },
+            {
+              "market": "correct_score",
+              "selection": "1-0",
+              "label": "1–0",
+              "p": 0.11872946290870144,
+              "fairOdds": 8.422509253402106
+            },
+            {
+              "market": "correct_score",
+              "selection": "0-0",
+              "label": "0–0",
+              "p": 0.09890259102895992,
+              "fairOdds": 10.11095856636544
+            }
+          ]
+        }
+      ],
+      "mostLikelyScore": {
+        "home": 1,
+        "away": 1,
+        "p": 0.1342654727158695
+      },
+      "factors": [
+        {
+          "key": "home_attack",
+          "label": "Ataque local",
+          "value": "1.07 goles/partido",
+          "detail": "en la media de la liga · 22 partidos"
+        },
+        {
+          "key": "away_defense",
+          "label": "Defensa visitante",
+          "value": "1.05 concedidos/partido",
+          "detail": "5 % menos que la media · 22 partidos"
+        },
+        {
+          "key": "away_attack",
+          "label": "Ataque visitante",
+          "value": "1.06 goles/partido",
+          "detail": "25 % menos que la media · ajustado por rival"
+        },
+        {
+          "key": "home_defense",
+          "label": "Defensa local",
+          "value": "1.42 concedidos/partido",
+          "detail": "28 % más que la media · ajustado por rival"
+        },
+        {
+          "key": "home_advantage",
+          "label": "Localía",
+          "value": "×1.21",
+          "detail": "estimada de 169 partidos"
+        },
+        {
+          "key": "uncertainty",
+          "label": "Intervalo 90%",
+          "value": "goles 1.8–3.2",
+          "detail": "local 25%–62% · 169 partidos"
+        },
+        {
+          "key": "home_position",
+          "label": "Posición local",
+          "value": "8.º · 28 pts",
+          "detail": "de 16 equipos"
+        },
+        {
+          "key": "away_position",
+          "label": "Posición visitante",
+          "value": "10.º · 26 pts",
+          "detail": "de 16 equipos"
+        },
+        {
+          "key": "home_form",
+          "label": "Forma local",
+          "value": "P-G-G-P-G · 9 pts",
+          "detail": "12 goles a favor · 12 en contra"
+        },
+        {
+          "key": "away_form",
+          "label": "Forma visitante",
+          "value": "P-G-P-G-G · 9 pts",
+          "detail": "7 goles a favor · 5 en contra"
+        }
+      ],
+      "steps": [
+        "Sincronizando LigaPro Serie A · corte 8 dic 2026, 00:20",
+        "Fuerza ajustada por rival · MUS 1.02 / 1.28 · DEP 0.75 / 0.95",
+        "Ponderando 143.6 partidos por antigüedad y calidad del rival",
+        "Proyección de goles 1.29 – 1.06 · total 2.35",
+        "Simulando 121 marcadores con incertidumbre del ajuste",
+        "20 mercados listos · marcador proyectado 1–0"
+      ],
+      "inputsAsOf": "2026-12-08T00:20:18.371Z",
+      "publishedAt": "2026-12-08T00:20:18.371Z",
+      "source": "pitchlab-football-v2",
+      "picks": [
+        {
+          "profile": "conservadora",
+          "market": "totals",
+          "selection": "under_3.5",
+          "label": "Menos de 3.5 goles",
+          "line": 3.5,
+          "p": 0.7882884135756846,
+          "fairOdds": 1.2685712269497778
+        },
+        {
+          "profile": "intermedia",
+          "market": "double_chance",
+          "selection": "1x",
+          "label": "Mushuc Runa o empate",
+          "p": 0.6983324484529743,
+          "fairOdds": 1.4319827214320544
+        },
+        {
+          "profile": "arriesgada",
+          "market": "btts",
+          "selection": "yes",
+          "label": "Ambos anotan: Sí",
+          "p": 0.4784721439897349,
+          "fairOdds": 2.0899858279345387
+        }
+      ],
+      "confidence": {
+        "score": 41,
+        "level": "baja",
+        "reasons": [
+          "Partido parejo",
+          "Muestra suficiente"
+        ]
+      },
+      "projectedScore": {
+        "home": 1,
+        "away": 0,
+        "p": 0.11872946290870144
+      },
+      "insights": {
+        "why": [
+          "Mushuc Runa gana en 41% de los escenarios; el empate, en 29%.",
+          "Cuenca anota 25 % menos que la media.",
+          "Mushuc Runa concede 28 % más que la media."
+        ],
+        "headToHead": [
+          {
+            "date": "2026-09-20",
+            "homeTeamId": "ligapro-ecuador.deportivo-cuenca",
+            "awayTeamId": "ligapro-ecuador.mushuc-runa",
+            "homeGoals": 1,
+            "awayGoals": 1
+          },
+          {
+            "date": "2026-08-22",
+            "homeTeamId": "ligapro-ecuador.deportivo-cuenca",
+            "awayTeamId": "ligapro-ecuador.mushuc-runa",
+            "homeGoals": 0,
+            "awayGoals": 0
+          }
+        ],
+        "restDays": {
+          "home": 6,
+          "away": 5
+        }
+      },
+      "picksAt": "2026-12-08T00:20:18.371Z",
+      "matchContext": {
+        "weather": {
+          "temperatureC": 16,
+          "windSpeedKmh": 43
+        },
+        "stageName": "Regular season"
+      }
+    },
+    "ligapro-ecuador-2026-12-13-independiente--barcelona-guay-b6ven4": {
+      "game": "ligapro-ecuador-2026-12-13-independiente--barcelona-guay-b6ven4",
+      "model": {
+        "id": "pitchlab-statistical-ligapro-ecuador",
+        "version": "2.0.0",
+        "status": "candidate",
+        "label": "Modelo PitchLab · en validación"
+      },
+      "projection": {
+        "home": 2.3966278464854733,
+        "away": 0.9887908477303663,
+        "total": 3.3854186942158395,
+        "margin": 1.4078369987551071
+      },
+      "x12": [
+        0.6811016649502172,
+        0.18424721100618924,
+        0.13465112404359364
+      ],
+      "probabilities": [
+        {
+          "market": "h2h",
+          "selection": "Independiente del Vall gana",
+          "p": 0.6811016649502172,
+          "fairOdds": 1.4682095955133094
+        },
+        {
+          "market": "h2h",
+          "selection": "Empate",
+          "p": 0.18424721100618924,
+          "fairOdds": 5.4274905684537496
+        },
+        {
+          "market": "h2h",
+          "selection": "Barcelona Guayaquil gana",
+          "p": 0.13465112404359364,
+          "fairOdds": 7.426599719110013
+        },
+        {
+          "market": "double_chance",
+          "selection": "Independiente del Vall o empate",
+          "p": 0.8653488759564064,
+          "fairOdds": 1.1556032806938976
+        },
+        {
+          "market": "double_chance",
+          "selection": "Barcelona Guayaquil o empate",
+          "p": 0.3188983350497829,
+          "fairOdds": 3.135795612867941
+        },
+        {
+          "market": "double_chance",
+          "selection": "Sin empate",
+          "p": 0.8157527889938108,
+          "fairOdds": 1.2258615765610177
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 1.5",
+          "line": 1.5,
+          "p": 0.8555008221305153,
+          "fairOdds": 1.1689059485759792
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 2.5",
+          "line": 2.5,
+          "p": 0.6574244068308249,
+          "fairOdds": 1.5210874278619992
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 2.5",
+          "line": 2.5,
+          "p": 0.3425755931691751,
+          "fairOdds": 2.9190637626836633
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 3.5",
+          "line": 3.5,
+          "p": 0.43842864013968474,
+          "fairOdds": 2.2808728911537277
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 3.5",
+          "line": 3.5,
+          "p": 0.5615713598603153,
+          "fairOdds": 1.780717592593645
+        },
+        {
+          "market": "btts",
+          "selection": "Sí",
+          "p": 0.5748229786840331,
+          "fairOdds": 1.7396660138558533
+        },
+        {
+          "market": "btts",
+          "selection": "No",
+          "p": 0.4251770213159669,
+          "fairOdds": 2.351961535703168
+        },
+        {
+          "market": "team_totals",
+          "selection": "Independiente del Vall más de 1.5",
+          "line": 1.5,
+          "p": 0.6908108987923118,
+          "fairOdds": 1.4475741505355781
+        },
+        {
+          "market": "team_totals",
+          "selection": "Independiente del Vall menos de 1.5",
+          "line": 1.5,
+          "p": 0.30918910120768817,
+          "fairOdds": 3.2342666545942738
+        },
+        {
+          "market": "team_totals",
+          "selection": "Barcelona Guayaquil más de 1.5",
+          "line": 1.5,
+          "p": 0.2601175811872124,
+          "fairOdds": 3.8444152657266093
+        },
+        {
+          "market": "team_totals",
+          "selection": "Barcelona Guayaquil menos de 1.5",
+          "line": 1.5,
+          "p": 0.7398824188127876,
+          "fairOdds": 1.3515661064153897
+        },
+        {
+          "market": "correct_score",
+          "selection": "2–0",
+          "p": 0.09725703211379436,
+          "fairOdds": 10.282032859381959
+        },
+        {
+          "market": "correct_score",
+          "selection": "2–1",
+          "p": 0.09616686323153818,
+          "fairOdds": 10.398592263452837
+        },
+        {
+          "market": "correct_score",
+          "selection": "1–1",
+          "p": 0.08426440220261135,
+          "fairOdds": 11.867407515637844
+        }
+      ],
+      "marketGroups": [
+        {
+          "group": "Resultado",
+          "rows": [
+            {
+              "market": "h2h",
+              "selection": "home",
+              "label": "Independiente del Vall gana",
+              "p": 0.6811016649502172,
+              "fairOdds": 1.4682095955133094
+            },
+            {
+              "market": "h2h",
+              "selection": "draw",
+              "label": "Empate",
+              "p": 0.18424721100618924,
+              "fairOdds": 5.4274905684537496
+            },
+            {
+              "market": "h2h",
+              "selection": "away",
+              "label": "Barcelona Guayaquil gana",
+              "p": 0.13465112404359364,
+              "fairOdds": 7.426599719110013
+            }
+          ]
+        },
+        {
+          "group": "Doble oportunidad",
+          "rows": [
+            {
+              "market": "double_chance",
+              "selection": "1x",
+              "label": "Independiente del Vall o empate",
+              "p": 0.8653488759564064,
+              "fairOdds": 1.1556032806938976
+            },
+            {
+              "market": "double_chance",
+              "selection": "x2",
+              "label": "Barcelona Guayaquil o empate",
+              "p": 0.3188983350497829,
+              "fairOdds": 3.135795612867941
+            },
+            {
+              "market": "double_chance",
+              "selection": "12",
+              "label": "Sin empate",
+              "p": 0.8157527889938108,
+              "fairOdds": 1.2258615765610177
+            }
+          ]
+        },
+        {
+          "group": "Goles totales",
+          "rows": [
+            {
+              "market": "totals",
+              "selection": "over_1.5",
+              "label": "Más de 1.5",
+              "line": 1.5,
+              "p": 0.8555008221305153,
+              "fairOdds": 1.1689059485759792
+            },
+            {
+              "market": "totals",
+              "selection": "over_2.5",
+              "label": "Más de 2.5",
+              "line": 2.5,
+              "p": 0.6574244068308249,
+              "fairOdds": 1.5210874278619992
+            },
+            {
+              "market": "totals",
+              "selection": "under_2.5",
+              "label": "Menos de 2.5",
+              "line": 2.5,
+              "p": 0.3425755931691751,
+              "fairOdds": 2.9190637626836633
+            },
+            {
+              "market": "totals",
+              "selection": "over_3.5",
+              "label": "Más de 3.5",
+              "line": 3.5,
+              "p": 0.43842864013968474,
+              "fairOdds": 2.2808728911537277
+            },
+            {
+              "market": "totals",
+              "selection": "under_3.5",
+              "label": "Menos de 3.5",
+              "line": 3.5,
+              "p": 0.5615713598603153,
+              "fairOdds": 1.780717592593645
+            }
+          ]
+        },
+        {
+          "group": "Ambos anotan",
+          "rows": [
+            {
+              "market": "btts",
+              "selection": "yes",
+              "label": "Sí",
+              "p": 0.5748229786840331,
+              "fairOdds": 1.7396660138558533
+            },
+            {
+              "market": "btts",
+              "selection": "no",
+              "label": "No",
+              "p": 0.4251770213159669,
+              "fairOdds": 2.351961535703168
+            }
+          ]
+        },
+        {
+          "group": "Goles por equipo (1.5)",
+          "rows": [
+            {
+              "market": "team_totals",
+              "selection": "home_over",
+              "label": "Independiente del Vall más de 1.5",
+              "line": 1.5,
+              "p": 0.6908108987923118,
+              "fairOdds": 1.4475741505355781
+            },
+            {
+              "market": "team_totals",
+              "selection": "home_under",
+              "label": "Independiente del Vall menos de 1.5",
+              "line": 1.5,
+              "p": 0.30918910120768817,
+              "fairOdds": 3.2342666545942738
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_over",
+              "label": "Barcelona Guayaquil más de 1.5",
+              "line": 1.5,
+              "p": 0.2601175811872124,
+              "fairOdds": 3.8444152657266093
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_under",
+              "label": "Barcelona Guayaquil menos de 1.5",
+              "line": 1.5,
+              "p": 0.7398824188127876,
+              "fairOdds": 1.3515661064153897
+            }
+          ]
+        },
+        {
+          "group": "Marcador exacto (más probables)",
+          "rows": [
+            {
+              "market": "correct_score",
+              "selection": "2-0",
+              "label": "2–0",
+              "p": 0.09725703211379436,
+              "fairOdds": 10.282032859381959
+            },
+            {
+              "market": "correct_score",
+              "selection": "2-1",
+              "label": "2–1",
+              "p": 0.09616686323153818,
+              "fairOdds": 10.398592263452837
+            },
+            {
+              "market": "correct_score",
+              "selection": "1-1",
+              "label": "1–1",
+              "p": 0.08426440220261135,
+              "fairOdds": 11.867407515637844
+            }
+          ]
+        }
+      ],
+      "mostLikelyScore": {
+        "home": 2,
+        "away": 0,
+        "p": 0.09725703211379436
+      },
+      "factors": [
+        {
+          "key": "home_attack",
+          "label": "Ataque local",
+          "value": "1.89 goles/partido",
+          "detail": "96 % más que la media · 19 partidos"
+        },
+        {
+          "key": "away_defense",
+          "label": "Defensa visitante",
+          "value": "0.96 concedidos/partido",
+          "detail": "17 % menos que la media · 19 partidos"
+        },
+        {
+          "key": "away_attack",
+          "label": "Ataque visitante",
+          "value": "0.99 goles/partido",
+          "detail": "en la media de la liga · ajustado por rival"
+        },
+        {
+          "key": "home_defense",
+          "label": "Defensa local",
+          "value": "1.00 concedidos/partido",
+          "detail": "14 % menos que la media · ajustado por rival"
+        },
+        {
+          "key": "home_advantage",
+          "label": "Localía",
+          "value": "×1.27",
+          "detail": "estimada de 160 partidos"
+        },
+        {
+          "key": "uncertainty",
+          "label": "Intervalo 90%",
+          "value": "goles 2.5–4.9",
+          "detail": "local 42%–88% · 160 partidos"
+        },
+        {
+          "key": "home_position",
+          "label": "Posición local",
+          "value": "1.º · 47 pts",
+          "detail": "de 16 equipos"
+        },
+        {
+          "key": "away_position",
+          "label": "Posición visitante",
+          "value": "10.º · 23 pts",
+          "detail": "de 16 equipos"
+        },
+        {
+          "key": "home_form",
+          "label": "Forma local",
+          "value": "G-P-E-G-G · 10 pts",
+          "detail": "8 goles a favor · 4 en contra"
+        },
+        {
+          "key": "away_form",
+          "label": "Forma visitante",
+          "value": "P-E-G-P-E · 5 pts",
+          "detail": "7 goles a favor · 7 en contra"
+        }
+      ],
+      "steps": [
+        "Sincronizando LigaPro Serie A · corte 19 nov 2026, 10:05",
+        "Fuerza ajustada por rival · IND 1.96 / 0.86 · BAR 0.99 / 0.83",
+        "Ponderando 137.3 partidos por antigüedad y calidad del rival",
+        "Proyección de goles 2.40 – 0.99 · total 3.39",
+        "Simulando 121 marcadores con incertidumbre del ajuste",
+        "20 mercados listos · marcador proyectado 2–1"
+      ],
+      "inputsAsOf": "2026-11-19T16:05:39.021Z",
+      "publishedAt": "2026-11-19T16:05:39.021Z",
+      "source": "pitchlab-football-v2",
+      "picks": [
+        {
+          "profile": "conservadora",
+          "market": "double_chance",
+          "selection": "1x",
+          "label": "Independiente del Vall o empate",
+          "p": 0.8653488759564064,
+          "fairOdds": 1.1556032806938976
+        },
+        {
+          "profile": "intermedia",
+          "market": "team_totals",
+          "selection": "home_over",
+          "label": "Independiente del Vall más de 1.5",
+          "line": 1.5,
+          "p": 0.6908108987923118,
+          "fairOdds": 1.4475741505355781
+        },
+        {
+          "profile": "arriesgada",
+          "market": "totals",
+          "selection": "over_3.5",
+          "label": "Más de 3.5",
+          "line": 3.5,
+          "p": 0.43842864013968474,
+          "fairOdds": 2.2808728911537277
+        }
+      ],
+      "confidence": {
+        "score": 74,
+        "level": "alta",
+        "reasons": [
+          "Favorito claro",
+          "Muestra suficiente",
+          "Rango de incertidumbre amplio"
+        ]
+      },
+      "projectedScore": {
+        "home": 2,
+        "away": 1,
+        "p": 0.09616686323153818
+      },
+      "insights": {
+        "why": [
+          "Se esperan 3.4 goles: 2.4 de Independiente del Vall y 1.0 de Barcelona Guayaquil.",
+          "Independiente del Vall anota 96 % más que la media.",
+          "Barcelona Guayaquil concede 17 % menos que la media."
+        ],
+        "headToHead": [
+          {
+            "date": "2026-09-03",
+            "homeTeamId": "ligapro-ecuador.barcelona-guayaquil",
+            "awayTeamId": "ligapro-ecuador.independiente-valle",
+            "homeGoals": 2,
+            "awayGoals": 1
+          }
+        ]
+      },
+      "picksAt": "2026-11-19T16:05:39.021Z",
+      "matchContext": {
+        "weather": {
+          "temperatureC": 18,
+          "windSpeedKmh": 14
+        },
+        "stageName": "Regular season",
+        "venueCity": "Sangolqui",
+        "venueCountry": "Ecuador",
+        "venueCapacity": 12000
       }
     },
     "ligapro-ecuador-2026-12-13-orense-manta-defajb": {
@@ -10970,491 +10349,6 @@
         "venueCity": "Machala",
         "venueCountry": "Ecuador",
         "venueCapacity": 16456
-      }
-    },
-    "ligapro-ecuador-2026-12-13-mushuc-runa-deportivo-cuen-vkhf4z": {
-      "game": "ligapro-ecuador-2026-12-13-mushuc-runa-deportivo-cuen-vkhf4z",
-      "model": {
-        "id": "pitchlab-statistical-ligapro-ecuador",
-        "version": "2.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 1.4292875379085914,
-        "away": 0.9299704198930762,
-        "total": 2.3592579578016677,
-        "margin": 0.49931711801551526
-      },
-      "x12": [
-        0.4801008051030561,
-        0.28108565313659695,
-        0.23881354176034622
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Mushuc Runa gana",
-          "p": 0.4801008051030561,
-          "fairOdds": 2.0828959030496623
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.28108565313659695,
-          "fairOdds": 3.5576344393288477
-        },
-        {
-          "market": "h2h",
-          "selection": "Cuenca gana",
-          "p": 0.23881354176034622,
-          "fairOdds": 4.1873672348258975
-        },
-        {
-          "market": "double_chance",
-          "selection": "Mushuc Runa o empate",
-          "p": 0.761186458239653,
-          "fairOdds": 1.3137385579778122
-        },
-        {
-          "market": "double_chance",
-          "selection": "Cuenca o empate",
-          "p": 0.5198991948969431,
-          "fairOdds": 1.9234497952977687
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.7189143468634023,
-          "fairOdds": 1.3909862897617282
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.6888623582476926,
-          "fairOdds": 1.451668810215977
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.4196112842859574,
-          "fairOdds": 2.383158026128102
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.5803887157140426,
-          "fairOdds": 1.7229831885509983
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.21280559827952172,
-          "fairOdds": 4.699124497121982
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.7871944017204783,
-          "fairOdds": 1.2703342374061828
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.46672520378185645,
-          "fairOdds": 2.1425883836935276
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.5332747962181436,
-          "fairOdds": 1.875205817135479
-        },
-        {
-          "market": "team_totals",
-          "selection": "Mushuc Runa más de 1.5",
-          "line": 1.5,
-          "p": 0.41823527871610755,
-          "fairOdds": 2.3909986815789073
-        },
-        {
-          "market": "team_totals",
-          "selection": "Mushuc Runa menos de 1.5",
-          "line": 1.5,
-          "p": 0.5817647212838924,
-          "fairOdds": 1.7189079423604565
-        },
-        {
-          "market": "team_totals",
-          "selection": "Cuenca más de 1.5",
-          "line": 1.5,
-          "p": 0.23850048135041457,
-          "fairOdds": 4.192863655192207
-        },
-        {
-          "market": "team_totals",
-          "selection": "Cuenca menos de 1.5",
-          "line": 1.5,
-          "p": 0.7614995186495854,
-          "fairOdds": 1.3131984663278085
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–1",
-          "p": 0.13187591347268726,
-          "fairOdds": 7.582885863437901
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–0",
-          "p": 0.12877406876564015,
-          "fairOdds": 7.765538586964511
-        },
-        {
-          "market": "correct_score",
-          "selection": "0–0",
-          "p": 0.10077015152843999,
-          "fairOdds": 9.923573447418839
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Mushuc Runa gana",
-              "p": 0.4801008051030561,
-              "fairOdds": 2.0828959030496623
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.28108565313659695,
-              "fairOdds": 3.5576344393288477
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Cuenca gana",
-              "p": 0.23881354176034622,
-              "fairOdds": 4.1873672348258975
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Mushuc Runa o empate",
-              "p": 0.761186458239653,
-              "fairOdds": 1.3137385579778122
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Cuenca o empate",
-              "p": 0.5198991948969431,
-              "fairOdds": 1.9234497952977687
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.7189143468634023,
-              "fairOdds": 1.3909862897617282
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.6888623582476926,
-              "fairOdds": 1.451668810215977
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.4196112842859574,
-              "fairOdds": 2.383158026128102
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.5803887157140426,
-              "fairOdds": 1.7229831885509983
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.21280559827952172,
-              "fairOdds": 4.699124497121982
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.7871944017204783,
-              "fairOdds": 1.2703342374061828
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.46672520378185645,
-              "fairOdds": 2.1425883836935276
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.5332747962181436,
-              "fairOdds": 1.875205817135479
-            }
-          ]
-        },
-        {
-          "group": "Goles por equipo (1.5)",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "Mushuc Runa más de 1.5",
-              "line": 1.5,
-              "p": 0.41823527871610755,
-              "fairOdds": 2.3909986815789073
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "Mushuc Runa menos de 1.5",
-              "line": 1.5,
-              "p": 0.5817647212838924,
-              "fairOdds": 1.7189079423604565
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "Cuenca más de 1.5",
-              "line": 1.5,
-              "p": 0.23850048135041457,
-              "fairOdds": 4.192863655192207
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "Cuenca menos de 1.5",
-              "line": 1.5,
-              "p": 0.7614995186495854,
-              "fairOdds": 1.3131984663278085
-            }
-          ]
-        },
-        {
-          "group": "Marcador exacto (más probables)",
-          "rows": [
-            {
-              "market": "correct_score",
-              "selection": "1-1",
-              "label": "1–1",
-              "p": 0.13187591347268726,
-              "fairOdds": 7.582885863437901
-            },
-            {
-              "market": "correct_score",
-              "selection": "1-0",
-              "label": "1–0",
-              "p": 0.12877406876564015,
-              "fairOdds": 7.765538586964511
-            },
-            {
-              "market": "correct_score",
-              "selection": "0-0",
-              "label": "0–0",
-              "p": 0.10077015152843999,
-              "fairOdds": 9.923573447418839
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 1,
-        "away": 1,
-        "p": 0.13187591347268726
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "1.13 goles/partido",
-          "detail": "5 % menos que la media · 20 partidos"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.18 concedidos/partido",
-          "detail": "en la media de la liga · 20 partidos"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "0.93 goles/partido",
-          "detail": "34 % menos que la media · ajustado por rival"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "1.41 concedidos/partido",
-          "detail": "21 % más que la media · ajustado por rival"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "×1.27",
-          "detail": "estimada de 160 partidos"
-        },
-        {
-          "key": "uncertainty",
-          "label": "Intervalo 90%",
-          "value": "goles 1.8–3.6",
-          "detail": "local 29%–73% · 160 partidos"
-        },
-        {
-          "key": "home_position",
-          "label": "Posición local",
-          "value": "9.º · 25 pts",
-          "detail": "de 16 equipos"
-        },
-        {
-          "key": "away_position",
-          "label": "Posición visitante",
-          "value": "14.º · 20 pts",
-          "detail": "de 16 equipos"
-        },
-        {
-          "key": "home_form",
-          "label": "Forma local",
-          "value": "P-E-P-P-G · 4 pts",
-          "detail": "7 goles a favor · 11 en contra"
-        },
-        {
-          "key": "away_form",
-          "label": "Forma visitante",
-          "value": "E-G-G-P-G · 10 pts",
-          "detail": "7 goles a favor · 4 en contra"
-        }
-      ],
-      "steps": [
-        "Sincronizando LigaPro Serie A · corte 19 nov 2026, 10:05",
-        "Fuerza ajustada por rival · MUS 0.95 / 1.21 · DEP 0.66 / 1.02",
-        "Ponderando 137.3 partidos por antigüedad y calidad del rival",
-        "Proyección de goles 1.43 – 0.93 · total 2.36",
-        "Simulando 121 marcadores con incertidumbre del ajuste",
-        "20 mercados listos · marcador proyectado 1–0"
-      ],
-      "inputsAsOf": "2026-11-19T16:05:39.021Z",
-      "publishedAt": "2026-11-19T16:05:39.021Z",
-      "source": "pitchlab-football-v2",
-      "picks": [
-        {
-          "profile": "conservadora",
-          "market": "totals",
-          "selection": "under_3.5",
-          "label": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.7871944017204783,
-          "fairOdds": 1.2703342374061828
-        },
-        {
-          "profile": "intermedia",
-          "market": "totals",
-          "selection": "over_1.5",
-          "label": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.6888623582476926,
-          "fairOdds": 1.451668810215977
-        },
-        {
-          "profile": "arriesgada",
-          "market": "double_chance",
-          "selection": "x2",
-          "label": "Cuenca o empate",
-          "p": 0.5198991948969431,
-          "fairOdds": 1.9234497952977687
-        }
-      ],
-      "confidence": {
-        "score": 47,
-        "level": "media",
-        "reasons": [
-          "Muestra suficiente",
-          "Rango de incertidumbre amplio"
-        ]
-      },
-      "projectedScore": {
-        "home": 1,
-        "away": 0,
-        "p": 0.12877406876564015
-      },
-      "insights": {
-        "why": [
-          "Se esperan 2.4 goles: 1.4 de Mushuc Runa y 0.9 de Cuenca.",
-          "Cuenca anota 34 % menos que la media.",
-          "Mushuc Runa concede 21 % más que la media."
-        ],
-        "headToHead": [
-          {
-            "date": "2026-09-20",
-            "homeTeamId": "ligapro-ecuador.deportivo-cuenca",
-            "awayTeamId": "ligapro-ecuador.mushuc-runa",
-            "homeGoals": 1,
-            "awayGoals": 1
-          },
-          {
-            "date": "2026-08-22",
-            "homeTeamId": "ligapro-ecuador.deportivo-cuenca",
-            "awayTeamId": "ligapro-ecuador.mushuc-runa",
-            "homeGoals": 0,
-            "awayGoals": 0
-          }
-        ]
-      },
-      "picksAt": "2026-11-19T16:05:39.021Z",
-      "matchContext": {
-        "weather": {
-          "temperatureC": 16,
-          "windSpeedKmh": 43
-        },
-        "stageName": "Regular season",
-        "venueCity": "Ambato",
-        "venueCountry": "Ecuador",
-        "venueCapacity": 8200
       }
     },
     "ligapro-ecuador-2026-12-13-delfin-tecnico-univer-t38a18": {
@@ -12909,485 +11803,6 @@
         "venueCountry": "Ecuador",
         "venueCapacity": 20000
       }
-    },
-    "ligapro-ecuador-2026-12-13-independiente--barcelona-guay-b6ven4": {
-      "game": "ligapro-ecuador-2026-12-13-independiente--barcelona-guay-b6ven4",
-      "model": {
-        "id": "pitchlab-statistical-ligapro-ecuador",
-        "version": "2.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 2.3966278464854733,
-        "away": 0.9887908477303663,
-        "total": 3.3854186942158395,
-        "margin": 1.4078369987551071
-      },
-      "x12": [
-        0.6811016649502172,
-        0.18424721100618924,
-        0.13465112404359364
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Independiente del Vall gana",
-          "p": 0.6811016649502172,
-          "fairOdds": 1.4682095955133094
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.18424721100618924,
-          "fairOdds": 5.4274905684537496
-        },
-        {
-          "market": "h2h",
-          "selection": "Barcelona Guayaquil gana",
-          "p": 0.13465112404359364,
-          "fairOdds": 7.426599719110013
-        },
-        {
-          "market": "double_chance",
-          "selection": "Independiente del Vall o empate",
-          "p": 0.8653488759564064,
-          "fairOdds": 1.1556032806938976
-        },
-        {
-          "market": "double_chance",
-          "selection": "Barcelona Guayaquil o empate",
-          "p": 0.3188983350497829,
-          "fairOdds": 3.135795612867941
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.8157527889938108,
-          "fairOdds": 1.2258615765610177
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.8555008221305153,
-          "fairOdds": 1.1689059485759792
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.6574244068308249,
-          "fairOdds": 1.5210874278619992
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.3425755931691751,
-          "fairOdds": 2.9190637626836633
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.43842864013968474,
-          "fairOdds": 2.2808728911537277
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.5615713598603153,
-          "fairOdds": 1.780717592593645
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.5748229786840331,
-          "fairOdds": 1.7396660138558533
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.4251770213159669,
-          "fairOdds": 2.351961535703168
-        },
-        {
-          "market": "team_totals",
-          "selection": "Independiente del Vall más de 1.5",
-          "line": 1.5,
-          "p": 0.6908108987923118,
-          "fairOdds": 1.4475741505355781
-        },
-        {
-          "market": "team_totals",
-          "selection": "Independiente del Vall menos de 1.5",
-          "line": 1.5,
-          "p": 0.30918910120768817,
-          "fairOdds": 3.2342666545942738
-        },
-        {
-          "market": "team_totals",
-          "selection": "Barcelona Guayaquil más de 1.5",
-          "line": 1.5,
-          "p": 0.2601175811872124,
-          "fairOdds": 3.8444152657266093
-        },
-        {
-          "market": "team_totals",
-          "selection": "Barcelona Guayaquil menos de 1.5",
-          "line": 1.5,
-          "p": 0.7398824188127876,
-          "fairOdds": 1.3515661064153897
-        },
-        {
-          "market": "correct_score",
-          "selection": "2–0",
-          "p": 0.09725703211379436,
-          "fairOdds": 10.282032859381959
-        },
-        {
-          "market": "correct_score",
-          "selection": "2–1",
-          "p": 0.09616686323153818,
-          "fairOdds": 10.398592263452837
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–1",
-          "p": 0.08426440220261135,
-          "fairOdds": 11.867407515637844
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Independiente del Vall gana",
-              "p": 0.6811016649502172,
-              "fairOdds": 1.4682095955133094
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.18424721100618924,
-              "fairOdds": 5.4274905684537496
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Barcelona Guayaquil gana",
-              "p": 0.13465112404359364,
-              "fairOdds": 7.426599719110013
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Independiente del Vall o empate",
-              "p": 0.8653488759564064,
-              "fairOdds": 1.1556032806938976
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Barcelona Guayaquil o empate",
-              "p": 0.3188983350497829,
-              "fairOdds": 3.135795612867941
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.8157527889938108,
-              "fairOdds": 1.2258615765610177
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.8555008221305153,
-              "fairOdds": 1.1689059485759792
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.6574244068308249,
-              "fairOdds": 1.5210874278619992
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.3425755931691751,
-              "fairOdds": 2.9190637626836633
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.43842864013968474,
-              "fairOdds": 2.2808728911537277
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.5615713598603153,
-              "fairOdds": 1.780717592593645
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.5748229786840331,
-              "fairOdds": 1.7396660138558533
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.4251770213159669,
-              "fairOdds": 2.351961535703168
-            }
-          ]
-        },
-        {
-          "group": "Goles por equipo (1.5)",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "Independiente del Vall más de 1.5",
-              "line": 1.5,
-              "p": 0.6908108987923118,
-              "fairOdds": 1.4475741505355781
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "Independiente del Vall menos de 1.5",
-              "line": 1.5,
-              "p": 0.30918910120768817,
-              "fairOdds": 3.2342666545942738
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "Barcelona Guayaquil más de 1.5",
-              "line": 1.5,
-              "p": 0.2601175811872124,
-              "fairOdds": 3.8444152657266093
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "Barcelona Guayaquil menos de 1.5",
-              "line": 1.5,
-              "p": 0.7398824188127876,
-              "fairOdds": 1.3515661064153897
-            }
-          ]
-        },
-        {
-          "group": "Marcador exacto (más probables)",
-          "rows": [
-            {
-              "market": "correct_score",
-              "selection": "2-0",
-              "label": "2–0",
-              "p": 0.09725703211379436,
-              "fairOdds": 10.282032859381959
-            },
-            {
-              "market": "correct_score",
-              "selection": "2-1",
-              "label": "2–1",
-              "p": 0.09616686323153818,
-              "fairOdds": 10.398592263452837
-            },
-            {
-              "market": "correct_score",
-              "selection": "1-1",
-              "label": "1–1",
-              "p": 0.08426440220261135,
-              "fairOdds": 11.867407515637844
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 2,
-        "away": 0,
-        "p": 0.09725703211379436
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "1.89 goles/partido",
-          "detail": "96 % más que la media · 19 partidos"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "0.96 concedidos/partido",
-          "detail": "17 % menos que la media · 19 partidos"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "0.99 goles/partido",
-          "detail": "en la media de la liga · ajustado por rival"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "1.00 concedidos/partido",
-          "detail": "14 % menos que la media · ajustado por rival"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "×1.27",
-          "detail": "estimada de 160 partidos"
-        },
-        {
-          "key": "uncertainty",
-          "label": "Intervalo 90%",
-          "value": "goles 2.5–4.9",
-          "detail": "local 42%–88% · 160 partidos"
-        },
-        {
-          "key": "home_position",
-          "label": "Posición local",
-          "value": "1.º · 47 pts",
-          "detail": "de 16 equipos"
-        },
-        {
-          "key": "away_position",
-          "label": "Posición visitante",
-          "value": "10.º · 23 pts",
-          "detail": "de 16 equipos"
-        },
-        {
-          "key": "home_form",
-          "label": "Forma local",
-          "value": "G-P-E-G-G · 10 pts",
-          "detail": "8 goles a favor · 4 en contra"
-        },
-        {
-          "key": "away_form",
-          "label": "Forma visitante",
-          "value": "P-E-G-P-E · 5 pts",
-          "detail": "7 goles a favor · 7 en contra"
-        }
-      ],
-      "steps": [
-        "Sincronizando LigaPro Serie A · corte 19 nov 2026, 10:05",
-        "Fuerza ajustada por rival · IND 1.96 / 0.86 · BAR 0.99 / 0.83",
-        "Ponderando 137.3 partidos por antigüedad y calidad del rival",
-        "Proyección de goles 2.40 – 0.99 · total 3.39",
-        "Simulando 121 marcadores con incertidumbre del ajuste",
-        "20 mercados listos · marcador proyectado 2–1"
-      ],
-      "inputsAsOf": "2026-11-19T16:05:39.021Z",
-      "publishedAt": "2026-11-19T16:05:39.021Z",
-      "source": "pitchlab-football-v2",
-      "picks": [
-        {
-          "profile": "conservadora",
-          "market": "double_chance",
-          "selection": "1x",
-          "label": "Independiente del Vall o empate",
-          "p": 0.8653488759564064,
-          "fairOdds": 1.1556032806938976
-        },
-        {
-          "profile": "intermedia",
-          "market": "team_totals",
-          "selection": "home_over",
-          "label": "Independiente del Vall más de 1.5",
-          "line": 1.5,
-          "p": 0.6908108987923118,
-          "fairOdds": 1.4475741505355781
-        },
-        {
-          "profile": "arriesgada",
-          "market": "totals",
-          "selection": "over_3.5",
-          "label": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.43842864013968474,
-          "fairOdds": 2.2808728911537277
-        }
-      ],
-      "confidence": {
-        "score": 74,
-        "level": "alta",
-        "reasons": [
-          "Favorito claro",
-          "Muestra suficiente",
-          "Rango de incertidumbre amplio"
-        ]
-      },
-      "projectedScore": {
-        "home": 2,
-        "away": 1,
-        "p": 0.09616686323153818
-      },
-      "insights": {
-        "why": [
-          "Se esperan 3.4 goles: 2.4 de Independiente del Vall y 1.0 de Barcelona Guayaquil.",
-          "Independiente del Vall anota 96 % más que la media.",
-          "Barcelona Guayaquil concede 17 % menos que la media."
-        ],
-        "headToHead": [
-          {
-            "date": "2026-09-03",
-            "homeTeamId": "ligapro-ecuador.barcelona-guayaquil",
-            "awayTeamId": "ligapro-ecuador.independiente-valle",
-            "homeGoals": 2,
-            "awayGoals": 1
-          }
-        ]
-      },
-      "picksAt": "2026-11-19T16:05:39.021Z",
-      "matchContext": {
-        "weather": {
-          "temperatureC": 18,
-          "windSpeedKmh": 14
-        },
-        "stageName": "Regular season",
-        "venueCity": "Sangolqui",
-        "venueCountry": "Ecuador",
-        "venueCapacity": 12000
-      }
     }
   },
   "standings": [
@@ -13396,18 +11811,18 @@
       "name": "Macará",
       "shortName": "Macará",
       "code": "MAC",
-      "played": 21,
+      "played": 22,
       "won": 15,
       "drawn": 2,
-      "lost": 4,
-      "goalsFor": 37,
-      "goalsAgainst": 21,
+      "lost": 5,
+      "goalsFor": 38,
+      "goalsAgainst": 23,
       "points": 47,
       "form": [
         "W",
-        "W",
         "D",
         "W",
+        "L",
         "L"
       ]
     },
@@ -13496,12 +11911,12 @@
       "name": "Universidad Católica del Ecuador",
       "shortName": "Universidad Católica d",
       "code": "UNI",
-      "played": 22,
+      "played": 21,
       "won": 7,
       "drawn": 9,
-      "lost": 6,
+      "lost": 5,
       "goalsFor": 29,
-      "goalsAgainst": 20,
+      "goalsAgainst": 19,
       "points": 30,
       "form": [
         "L",
@@ -13552,17 +11967,57 @@
       ]
     },
     {
+      "teamId": "ligapro-ecuador.barcelona-guayaquil",
+      "name": "Barcelona SC Guayaquil",
+      "shortName": "Barcelona Guayaquil",
+      "code": "BAR",
+      "played": 22,
+      "won": 6,
+      "drawn": 9,
+      "lost": 7,
+      "goalsFor": 24,
+      "goalsAgainst": 24,
+      "points": 27,
+      "form": [
+        "D",
+        "W",
+        "D",
+        "L",
+        "W"
+      ]
+    },
+    {
+      "teamId": "ligapro-ecuador.deportivo-cuenca",
+      "name": "Deportivo Cuenca",
+      "shortName": "Cuenca",
+      "code": "DEP",
+      "played": 22,
+      "won": 7,
+      "drawn": 5,
+      "lost": 10,
+      "goalsFor": 19,
+      "goalsAgainst": 25,
+      "points": 26,
+      "form": [
+        "L",
+        "W",
+        "L",
+        "W",
+        "W"
+      ]
+    },
+    {
       "teamId": "ligapro-ecuador.leones-norte",
       "name": "Leones del Norte",
       "shortName": "Leones del Norte",
       "code": "LEO",
-      "played": 19,
-      "won": 7,
+      "played": 18,
+      "won": 6,
       "drawn": 6,
       "lost": 6,
-      "goalsFor": 22,
+      "goalsFor": 21,
       "goalsAgainst": 22,
-      "points": 27,
+      "points": 24,
       "form": [
         "L",
         "L",
@@ -13572,63 +12027,23 @@
       ]
     },
     {
-      "teamId": "ligapro-ecuador.barcelona-guayaquil",
-      "name": "Barcelona SC Guayaquil",
-      "shortName": "Barcelona Guayaquil",
-      "code": "BAR",
-      "played": 21,
-      "won": 5,
-      "drawn": 9,
-      "lost": 7,
+      "teamId": "ligapro-ecuador.tecnico-universitario",
+      "name": "Técnico Universitario",
+      "shortName": "Técnico Universitario",
+      "code": "TEC",
+      "played": 22,
+      "won": 7,
+      "drawn": 2,
+      "lost": 13,
       "goalsFor": 22,
-      "goalsAgainst": 23,
-      "points": 24,
-      "form": [
-        "L",
-        "D",
-        "W",
-        "D",
-        "L"
-      ]
-    },
-    {
-      "teamId": "ligapro-ecuador.deportivo-cuenca",
-      "name": "Deportivo Cuenca",
-      "shortName": "Cuenca",
-      "code": "DEP",
-      "played": 21,
-      "won": 6,
-      "drawn": 5,
-      "lost": 10,
-      "goalsFor": 18,
-      "goalsAgainst": 25,
+      "goalsAgainst": 33,
       "points": 23,
       "form": [
-        "W",
-        "L",
-        "W",
-        "L",
-        "W"
-      ]
-    },
-    {
-      "teamId": "ligapro-ecuador.delfin",
-      "name": "Delfín",
-      "shortName": "Delfín",
-      "code": "DEL",
-      "played": 21,
-      "won": 6,
-      "drawn": 4,
-      "lost": 11,
-      "goalsFor": 24,
-      "goalsAgainst": 32,
-      "points": 22,
-      "form": [
-        "L",
-        "W",
-        "L",
         "D",
-        "L"
+        "L",
+        "W",
+        "W",
+        "W"
       ]
     },
     {
@@ -13649,6 +12064,26 @@
         "L",
         "L",
         "W"
+      ]
+    },
+    {
+      "teamId": "ligapro-ecuador.delfin",
+      "name": "Delfín",
+      "shortName": "Delfín",
+      "code": "DEL",
+      "played": 22,
+      "won": 6,
+      "drawn": 4,
+      "lost": 12,
+      "goalsFor": 24,
+      "goalsAgainst": 33,
+      "points": 22,
+      "form": [
+        "W",
+        "L",
+        "D",
+        "L",
+        "L"
       ]
     },
     {
@@ -13676,39 +12111,19 @@
       "name": "Orense SC",
       "shortName": "Orense",
       "code": "ORE",
-      "played": 21,
+      "played": 22,
       "won": 5,
       "drawn": 5,
-      "lost": 11,
+      "lost": 12,
       "goalsFor": 26,
-      "goalsAgainst": 32,
-      "points": 20,
-      "form": [
-        "W",
-        "D",
-        "L",
-        "L",
-        "W"
-      ]
-    },
-    {
-      "teamId": "ligapro-ecuador.tecnico-universitario",
-      "name": "Técnico Universitario",
-      "shortName": "Técnico Universitario",
-      "code": "TEC",
-      "played": 21,
-      "won": 6,
-      "drawn": 2,
-      "lost": 13,
-      "goalsFor": 21,
       "goalsAgainst": 33,
       "points": 20,
       "form": [
-        "W",
         "D",
         "L",
+        "L",
         "W",
-        "W"
+        "L"
       ]
     }
   ]

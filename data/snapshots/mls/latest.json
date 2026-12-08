@@ -5,7 +5,7 @@
   "season": "mls-2026",
   "seasonLabel": "2026",
   "periodLabel": "League phase",
-  "updatedAt": "2026-12-06T19:04:09.802Z",
+  "updatedAt": "2026-12-08T00:20:18.371Z",
   "source": "pitchlab-football-v2",
   "provenance": "derived",
   "isDemo": false,
@@ -18,8 +18,8 @@
       "forPerGame": 0.75,
       "againstPerGame": 1.9,
       "gamesPlayed": 20,
-      "adjustedFor": 0.9026123671204681,
-      "adjustedAgainst": 1.5421974484100776
+      "adjustedFor": 0.9039281625230257,
+      "adjustedAgainst": 1.5420174151705641
     },
     "mls.toronto": {
       "teamId": "mls.toronto",
@@ -29,19 +29,19 @@
       "forPerGame": 1.5,
       "againstPerGame": 1.9,
       "gamesPlayed": 20,
-      "adjustedFor": 1.4133856667728986,
-      "adjustedAgainst": 1.5634683236271938
+      "adjustedFor": 1.4187963837973578,
+      "adjustedAgainst": 1.5657349766465265
     },
     "mls.st-louis-city": {
       "teamId": "mls.st-louis-city",
       "name": "St.Louis City",
       "shortName": "St.Louis City",
       "code": "STL",
-      "forPerGame": 2.0869565217391304,
-      "againstPerGame": 1.4782608695652173,
-      "gamesPlayed": 23,
-      "adjustedFor": 1.6616941431848038,
-      "adjustedAgainst": 1.3714550073724023
+      "forPerGame": 2.0833333333333335,
+      "againstPerGame": 1.4166666666666667,
+      "gamesPlayed": 24,
+      "adjustedFor": 1.6744534302681944,
+      "adjustedAgainst": 1.3145706295279156
     },
     "mls.sporting-kansas-city": {
       "teamId": "mls.sporting-kansas-city",
@@ -51,8 +51,8 @@
       "forPerGame": 1.3,
       "againstPerGame": 2.25,
       "gamesPlayed": 20,
-      "adjustedFor": 1.251228888479402,
-      "adjustedAgainst": 1.7810171455792139
+      "adjustedFor": 1.2562485180499146,
+      "adjustedAgainst": 1.7874178219068864
     },
     "mls.chicago-fire": {
       "teamId": "mls.chicago-fire",
@@ -62,19 +62,19 @@
       "forPerGame": 1.7727272727272727,
       "againstPerGame": 1.9090909090909092,
       "gamesPlayed": 22,
-      "adjustedFor": 1.597397367237013,
-      "adjustedAgainst": 1.4974765982150313
+      "adjustedFor": 1.5999126816314841,
+      "adjustedAgainst": 1.4957650057591276
     },
     "mls.vancouver-whitecaps": {
       "teamId": "mls.vancouver-whitecaps",
       "name": "Vancouver Whitecaps",
       "shortName": "Vancouver Whitecaps",
       "code": "VAN",
-      "forPerGame": 1.9545454545454546,
-      "againstPerGame": 1,
-      "gamesPlayed": 22,
-      "adjustedFor": 1.6016313068909391,
-      "adjustedAgainst": 1.0478293831886343
+      "forPerGame": 2.0434782608695654,
+      "againstPerGame": 1.0434782608695652,
+      "gamesPlayed": 23,
+      "adjustedFor": 1.657569986018953,
+      "adjustedAgainst": 1.0851329646806378
     },
     "mls.seattle-sounders": {
       "teamId": "mls.seattle-sounders",
@@ -84,8 +84,8 @@
       "forPerGame": 1.2727272727272727,
       "againstPerGame": 1.6363636363636365,
       "gamesPlayed": 22,
-      "adjustedFor": 1.1874639572035897,
-      "adjustedAgainst": 1.4337451171930315
+      "adjustedFor": 1.1881390865346866,
+      "adjustedAgainst": 1.4358814071996593
     },
     "mls.portland-timbers": {
       "teamId": "mls.portland-timbers",
@@ -95,8 +95,8 @@
       "forPerGame": 1.9090909090909092,
       "againstPerGame": 1.7272727272727273,
       "gamesPlayed": 22,
-      "adjustedFor": 1.5428959697697104,
-      "adjustedAgainst": 1.5036220390565875
+      "adjustedFor": 1.5482810850174373,
+      "adjustedAgainst": 1.5127250816590583
     },
     "mls.nashville": {
       "teamId": "mls.nashville",
@@ -106,8 +106,8 @@
       "forPerGame": 1.8181818181818181,
       "againstPerGame": 0.7272727272727273,
       "gamesPlayed": 22,
-      "adjustedFor": 1.477922883183092,
-      "adjustedAgainst": 0.8465802942088073
+      "adjustedFor": 1.4766818214645945,
+      "adjustedAgainst": 0.8490009410618048
     },
     "mls.atlanta-united": {
       "teamId": "mls.atlanta-united",
@@ -117,8 +117,8 @@
       "forPerGame": 1.45,
       "againstPerGame": 1.85,
       "gamesPlayed": 20,
-      "adjustedFor": 1.3143895290869663,
-      "adjustedAgainst": 1.5063977715417307
+      "adjustedFor": 1.3170061303739484,
+      "adjustedAgainst": 1.5079640360975466
     },
     "mls.la-galaxy": {
       "teamId": "mls.la-galaxy",
@@ -128,8 +128,8 @@
       "forPerGame": 1.4736842105263157,
       "againstPerGame": 1.8421052631578947,
       "gamesPlayed": 19,
-      "adjustedFor": 1.3335257665686322,
-      "adjustedAgainst": 1.590480856876803
+      "adjustedFor": 1.3358938734079215,
+      "adjustedAgainst": 1.5895970544445126
     },
     "mls.los-angeles": {
       "teamId": "mls.los-angeles",
@@ -139,8 +139,8 @@
       "forPerGame": 1.5454545454545454,
       "againstPerGame": 1.2727272727272727,
       "gamesPlayed": 22,
-      "adjustedFor": 1.3334687694928382,
-      "adjustedAgainst": 1.2190950489161125
+      "adjustedFor": 1.338616346434896,
+      "adjustedAgainst": 1.2185260946027199
     },
     "mls.new-england-revolution": {
       "teamId": "mls.new-england-revolution",
@@ -150,8 +150,8 @@
       "forPerGame": 1.625,
       "againstPerGame": 1.3333333333333333,
       "gamesPlayed": 24,
-      "adjustedFor": 1.4254979905689844,
-      "adjustedAgainst": 1.1779894448006047
+      "adjustedFor": 1.4284509411628747,
+      "adjustedAgainst": 1.1809665895075354
     },
     "mls.philadelphia-union": {
       "teamId": "mls.philadelphia-union",
@@ -161,8 +161,8 @@
       "forPerGame": 2.272727272727273,
       "againstPerGame": 1.1818181818181819,
       "gamesPlayed": 22,
-      "adjustedFor": 1.7979551015298114,
-      "adjustedAgainst": 1.1450043549493645
+      "adjustedFor": 1.8006639993012852,
+      "adjustedAgainst": 1.1476854609465243
     },
     "mls.new-york-red-bulls": {
       "teamId": "mls.new-york-red-bulls",
@@ -172,8 +172,8 @@
       "forPerGame": 1.2105263157894737,
       "againstPerGame": 1.5789473684210527,
       "gamesPlayed": 19,
-      "adjustedFor": 1.209692548281602,
-      "adjustedAgainst": 1.3351187370779587
+      "adjustedFor": 1.2151780101990524,
+      "adjustedAgainst": 1.3369464755937785
     },
     "mls.columbus-crew": {
       "teamId": "mls.columbus-crew",
@@ -183,8 +183,8 @@
       "forPerGame": 1.9545454545454546,
       "againstPerGame": 1.4090909090909092,
       "gamesPlayed": 22,
-      "adjustedFor": 1.6523807714164618,
-      "adjustedAgainst": 1.2353337736021943
+      "adjustedFor": 1.654986379887992,
+      "adjustedAgainst": 1.2396112859033523
     },
     "mls.new-york-city": {
       "teamId": "mls.new-york-city",
@@ -194,19 +194,19 @@
       "forPerGame": 1.263157894736842,
       "againstPerGame": 1.263157894736842,
       "gamesPlayed": 19,
-      "adjustedFor": 1.199924237603842,
-      "adjustedAgainst": 1.1688118248749428
+      "adjustedFor": 1.20262919081,
+      "adjustedAgainst": 1.1717669361320497
     },
     "mls.cincinnati": {
       "teamId": "mls.cincinnati",
       "name": "FC Cincinnati",
       "shortName": "Cincinnati",
       "code": "CIN",
-      "forPerGame": 1.6363636363636365,
-      "againstPerGame": 1.7727272727272727,
-      "gamesPlayed": 22,
-      "adjustedFor": 1.5202420208044403,
-      "adjustedAgainst": 1.4405390309049693
+      "forPerGame": 1.608695652173913,
+      "againstPerGame": 1.826086956521739,
+      "gamesPlayed": 23,
+      "adjustedFor": 1.5071975946507425,
+      "adjustedAgainst": 1.461230359621501
     },
     "mls.inter-miami": {
       "teamId": "mls.inter-miami",
@@ -216,19 +216,19 @@
       "forPerGame": 1.9523809523809523,
       "againstPerGame": 1.6666666666666667,
       "gamesPlayed": 21,
-      "adjustedFor": 1.63045066776839,
-      "adjustedAgainst": 1.424106659121009
+      "adjustedFor": 1.6335749501459802,
+      "adjustedAgainst": 1.4265744624674455
     },
     "mls.charlotte": {
       "teamId": "mls.charlotte",
       "name": "Charlotte FC",
       "shortName": "Charlotte",
       "code": "CHA",
-      "forPerGame": 2.1904761904761907,
-      "againstPerGame": 1.4285714285714286,
-      "gamesPlayed": 21,
-      "adjustedFor": 1.7587369994171986,
-      "adjustedAgainst": 1.2575333131505604
+      "forPerGame": 2.227272727272727,
+      "againstPerGame": 1.4090909090909092,
+      "gamesPlayed": 22,
+      "adjustedFor": 1.7829148889213604,
+      "adjustedAgainst": 1.250032005723455
     },
     "mls.houston-dynamo": {
       "teamId": "mls.houston-dynamo",
@@ -238,8 +238,8 @@
       "forPerGame": 1.2608695652173914,
       "againstPerGame": 1.173913043478261,
       "gamesPlayed": 23,
-      "adjustedFor": 1.114421666744148,
-      "adjustedAgainst": 1.1431859196650362
+      "adjustedFor": 1.1117253810899648,
+      "adjustedAgainst": 1.1398597627233582
     },
     "mls.dc-united": {
       "teamId": "mls.dc-united",
@@ -249,8 +249,8 @@
       "forPerGame": 0.9473684210526315,
       "againstPerGame": 1.894736842105263,
       "gamesPlayed": 19,
-      "adjustedFor": 1.0257858431076052,
-      "adjustedAgainst": 1.5389123174078094
+      "adjustedFor": 1.0269096078000381,
+      "adjustedAgainst": 1.5389798522528253
     },
     "mls.minnesota-united": {
       "teamId": "mls.minnesota-united",
@@ -260,8 +260,8 @@
       "forPerGame": 2,
       "againstPerGame": 1.894736842105263,
       "gamesPlayed": 19,
-      "adjustedFor": 1.6101020074015402,
-      "adjustedAgainst": 1.6139524786153236
+      "adjustedFor": 1.6122136174418145,
+      "adjustedAgainst": 1.6134158056236985
     },
     "mls.colorado-rapids": {
       "teamId": "mls.colorado-rapids",
@@ -271,8 +271,8 @@
       "forPerGame": 1.1578947368421053,
       "againstPerGame": 1.368421052631579,
       "gamesPlayed": 19,
-      "adjustedFor": 1.0787035165784562,
-      "adjustedAgainst": 1.3037818411784186
+      "adjustedFor": 1.0784391605423171,
+      "adjustedAgainst": 1.3042697288048264
     },
     "mls.san-diego": {
       "teamId": "mls.san-diego",
@@ -282,8 +282,8 @@
       "forPerGame": 1.4210526315789473,
       "againstPerGame": 1.894736842105263,
       "gamesPlayed": 19,
-      "adjustedFor": 1.2919603814518215,
-      "adjustedAgainst": 1.5677726425690588
+      "adjustedFor": 1.2933198102380055,
+      "adjustedAgainst": 1.5685864999810732
     },
     "mls.austin": {
       "teamId": "mls.austin",
@@ -293,30 +293,30 @@
       "forPerGame": 1.2105263157894737,
       "againstPerGame": 1.7894736842105263,
       "gamesPlayed": 19,
-      "adjustedFor": 1.1803899666049866,
-      "adjustedAgainst": 1.5554098371199467
+      "adjustedFor": 1.1782784921147664,
+      "adjustedAgainst": 1.55738361278507
     },
     "mls.dallas": {
       "teamId": "mls.dallas",
       "name": "FC Dallas",
       "shortName": "Dallas",
       "code": "DAL",
-      "forPerGame": 1.7619047619047619,
-      "againstPerGame": 1.4761904761904763,
-      "gamesPlayed": 21,
-      "adjustedFor": 1.4743725786863735,
-      "adjustedAgainst": 1.2893448180570806
+      "forPerGame": 1.6818181818181819,
+      "againstPerGame": 1.5,
+      "gamesPlayed": 22,
+      "adjustedFor": 1.4184208744009377,
+      "adjustedAgainst": 1.3023762771025345
     },
     "mls.san-jose-earthquakes": {
       "teamId": "mls.san-jose-earthquakes",
       "name": "San Jose Earthquakes",
       "shortName": "San Jose Earthquakes",
       "code": "SAN",
-      "forPerGame": 1.3636363636363635,
-      "againstPerGame": 1.8636363636363635,
-      "gamesPlayed": 22,
-      "adjustedFor": 1.2870327382087776,
-      "adjustedAgainst": 1.6234142961605917
+      "forPerGame": 1.391304347826087,
+      "againstPerGame": 1.9565217391304348,
+      "gamesPlayed": 23,
+      "adjustedFor": 1.3248625438471733,
+      "adjustedAgainst": 1.681436780624591
     },
     "mls.orlando-city": {
       "teamId": "mls.orlando-city",
@@ -326,8 +326,8 @@
       "forPerGame": 2.05,
       "againstPerGame": 1.85,
       "gamesPlayed": 20,
-      "adjustedFor": 1.6645218206839394,
-      "adjustedAgainst": 1.5365243613924657
+      "adjustedFor": 1.6652162190729918,
+      "adjustedAgainst": 1.537931509083257
     },
     "mls.real-salt-lake": {
       "teamId": "mls.real-salt-lake",
@@ -337,110 +337,11 @@
       "forPerGame": 1.2173913043478262,
       "againstPerGame": 1.608695652173913,
       "gamesPlayed": 23,
-      "adjustedFor": 1.184255428915848,
-      "adjustedAgainst": 1.3587074787145885
+      "adjustedFor": 1.1833196811182016,
+      "adjustedAgainst": 1.3551580402279966
     }
   },
   "games": [
-    {
-      "id": "mls-2026-11-22-chicago-fire-charlotte-rk3639",
-      "league": "mls",
-      "season": "mls-2026",
-      "round": "League phase",
-      "phase": "League phase",
-      "startTime": "2026-11-22T23:30:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "mls.chicago-fire",
-        "league": "mls",
-        "name": "Chicago Fire",
-        "shortName": "Chicago Fire",
-        "code": "CHI",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/289/?bg=transparent"
-      },
-      "away": {
-        "id": "mls.charlotte",
-        "league": "mls",
-        "name": "Charlotte FC",
-        "shortName": "Charlotte",
-        "code": "CHA",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/275/?bg=transparent"
-      },
-      "referee": "Filip Dujic",
-      "neutralSite": false,
-      "result": {
-        "home": 1,
-        "away": 2,
-        "observedAt": "2026-12-06T19:04:09.802Z",
-        "source": "pitchlab-feed"
-      }
-    },
-    {
-      "id": "mls-2026-11-23-vancouver-whit-real-salt-lake-aknepv",
-      "league": "mls",
-      "season": "mls-2026",
-      "round": "League phase",
-      "phase": "League phase",
-      "startTime": "2026-11-23T01:30:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "mls.vancouver-whitecaps",
-        "league": "mls",
-        "name": "Vancouver Whitecaps",
-        "shortName": "Vancouver Whitecaps",
-        "code": "VAN",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/278/?bg=transparent"
-      },
-      "away": {
-        "id": "mls.real-salt-lake",
-        "league": "mls",
-        "name": "Real Salt Lake",
-        "shortName": "Real Salt Lake",
-        "code": "REA",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/279/?bg=transparent"
-      },
-      "referee": "Chris Penso",
-      "neutralSite": false,
-      "result": {
-        "home": 2,
-        "away": 0,
-        "observedAt": "2026-12-06T19:04:09.802Z",
-        "source": "pitchlab-feed"
-      }
-    },
-    {
-      "id": "mls-2026-11-24-st-louis-city-los-angeles-m4xs03",
-      "league": "mls",
-      "season": "mls-2026",
-      "round": "League phase",
-      "phase": "League phase",
-      "startTime": "2026-11-24T01:15:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "mls.st-louis-city",
-        "league": "mls",
-        "name": "St.Louis City",
-        "shortName": "St.Louis City",
-        "code": "STL",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/274/?bg=transparent"
-      },
-      "away": {
-        "id": "mls.los-angeles",
-        "league": "mls",
-        "name": "Los Angeles FC",
-        "shortName": "Los Angeles",
-        "code": "LOS",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/292/?bg=transparent"
-      },
-      "referee": "Guido Gonzales Jr",
-      "neutralSite": false,
-      "result": {
-        "home": 3,
-        "away": 2,
-        "observedAt": "2026-12-06T19:04:09.802Z",
-        "source": "pitchlab-feed"
-      }
-    },
     {
       "id": "mls-2026-11-25-san-jose-earth-houston-dynamo-gh3odc",
       "league": "mls",
@@ -470,7 +371,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-06T19:04:09.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -503,7 +404,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-12-06T19:04:09.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -536,7 +437,7 @@
       "result": {
         "home": 0,
         "away": 1,
-        "observedAt": "2026-12-06T19:04:09.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -569,7 +470,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-06T19:04:09.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -602,7 +503,7 @@
       "result": {
         "home": 3,
         "away": 2,
-        "observedAt": "2026-12-06T19:04:09.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -635,7 +536,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-12-06T19:04:09.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -668,7 +569,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-12-06T19:04:09.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -701,7 +602,7 @@
       "result": {
         "home": 4,
         "away": 1,
-        "observedAt": "2026-12-06T19:04:09.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -734,7 +635,7 @@
       "result": {
         "home": 2,
         "away": 2,
-        "observedAt": "2026-12-06T19:04:09.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -767,7 +668,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-06T19:04:09.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -800,7 +701,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-12-06T19:04:09.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -833,7 +734,7 @@
       "result": {
         "home": 3,
         "away": 1,
-        "observedAt": "2026-12-06T19:04:09.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -867,7 +768,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-06T19:04:09.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -879,7 +780,7 @@
       "round": "Eastern conference semifinals",
       "phase": "Eastern conference semifinals",
       "startTime": "2026-12-06T17:00:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "mls.charlotte",
         "league": "mls",
@@ -897,7 +798,13 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/276/?bg=transparent"
       },
       "referee": "Rosendo Mendoza",
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 3,
+        "away": 1,
+        "observedAt": "2026-12-08T00:20:18.371Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
@@ -907,7 +814,7 @@
       "round": "Western conference semifinals",
       "phase": "Western conference semifinals",
       "startTime": "2026-12-06T20:30:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "mls.dallas",
         "league": "mls",
@@ -925,7 +832,13 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/274/?bg=transparent"
       },
       "referee": "Drew Fischer",
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 0,
+        "away": 2,
+        "observedAt": "2026-12-08T00:20:18.371Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
@@ -935,7 +848,7 @@
       "round": "Western conference semifinals",
       "phase": "Western conference semifinals",
       "startTime": "2026-12-06T23:30:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "mls.vancouver-whitecaps",
         "league": "mls",
@@ -953,1227 +866,70 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/298/?bg=transparent"
       },
       "referee": "Rubiel Vazquez",
+      "neutralSite": false,
+      "result": {
+        "home": 4,
+        "away": 2,
+        "observedAt": "2026-12-08T00:20:18.371Z",
+        "source": "pitchlab-feed"
+      }
+    },
+    {
+      "id": "mls-2026-12-11-vancouver-whit-st-louis-city-8hp6sv",
+      "league": "mls",
+      "season": "mls-2026",
+      "week": 217,
+      "round": "Western conference finals",
+      "phase": "Western conference finals",
+      "startTime": "2026-12-11T22:00:00.000Z",
+      "status": "scheduled",
+      "home": {
+        "id": "mls.vancouver-whitecaps",
+        "league": "mls",
+        "name": "Vancouver Whitecaps",
+        "shortName": "Vancouver Whitecaps",
+        "code": "VAN",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/278/?bg=transparent"
+      },
+      "away": {
+        "id": "mls.st-louis-city",
+        "league": "mls",
+        "name": "St.Louis City",
+        "shortName": "St.Louis City",
+        "code": "STL",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/274/?bg=transparent"
+      },
+      "neutralSite": false
+    },
+    {
+      "id": "mls-2026-12-12-new-england-re-charlotte-qstkn1",
+      "league": "mls",
+      "season": "mls-2026",
+      "week": 183,
+      "round": "Eastern conference finals",
+      "phase": "Eastern conference finals",
+      "startTime": "2026-12-12T23:30:00.000Z",
+      "status": "scheduled",
+      "home": {
+        "id": "mls.new-england-revolution",
+        "league": "mls",
+        "name": "New England Revolution",
+        "shortName": "New England Revolution",
+        "code": "NEW",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/285/?bg=transparent"
+      },
+      "away": {
+        "id": "mls.charlotte",
+        "league": "mls",
+        "name": "Charlotte FC",
+        "shortName": "Charlotte",
+        "code": "CHA",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/275/?bg=transparent"
+      },
       "neutralSite": false
     }
   ],
   "analyses": {
-    "mls-2026-11-22-chicago-fire-charlotte-rk3639": {
-      "game": "mls-2026-11-22-chicago-fire-charlotte-rk3639",
-      "model": {
-        "id": "pitchlab-statistical-mls",
-        "version": "1.0.0",
-        "status": "reference",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 1.93142088660062,
-        "away": 2.314554774166902,
-        "total": 4.245975660767522
-      },
-      "x12": [
-        0.32463060229933266,
-        0.20763030043177652,
-        0.4677389087316088
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Chicago Fire gana",
-          "p": 0.32463060229933266,
-          "fairOdds": 3.0804243127945417
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.20763030043177652,
-          "fairOdds": 4.8162527238098445
-        },
-        {
-          "market": "h2h",
-          "selection": "Charlotte gana",
-          "p": 0.4677389087316088,
-          "fairOdds": 2.1379448690974856
-        },
-        {
-          "market": "double_chance",
-          "selection": "Chicago Fire o empate",
-          "p": 0.5322609027311092,
-          "fairOdds": 1.878777860385485
-        },
-        {
-          "market": "double_chance",
-          "selection": "Charlotte o empate",
-          "p": 0.6753692091633853,
-          "fairOdds": 1.480671588861375
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.7923695110309414,
-          "fairOdds": 1.2620374535851504
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.9248684287381702,
-          "fairOdds": 1.0812348750668614
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.7957699260590796,
-          "fairOdds": 1.2566446245993945
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.2042300739409204,
-          "fairOdds": 4.896438515168337
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.6130535593200965,
-          "fairOdds": 1.6311788501954774
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.38694644067990347,
-          "fairOdds": 2.584336990522255
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.7705694808327768,
-          "fairOdds": 1.2977415079030525
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.22943051916722323,
-          "fairOdds": 4.358618041007603
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Chicago Fire gana",
-              "p": 0.32463060229933266,
-              "fairOdds": 3.0804243127945417
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.20763030043177652,
-              "fairOdds": 4.8162527238098445
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Charlotte gana",
-              "p": 0.4677389087316088,
-              "fairOdds": 2.1379448690974856
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Chicago Fire o empate",
-              "p": 0.5322609027311092,
-              "fairOdds": 1.878777860385485
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Charlotte o empate",
-              "p": 0.6753692091633853,
-              "fairOdds": 1.480671588861375
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.7923695110309414,
-              "fairOdds": 1.2620374535851504
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.9248684287381702,
-              "fairOdds": 1.0812348750668614
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.7957699260590796,
-              "fairOdds": 1.2566446245993945
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.2042300739409204,
-              "fairOdds": 4.896438515168337
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.6130535593200965,
-              "fairOdds": 1.6311788501954774
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.38694644067990347,
-              "fairOdds": 2.584336990522255
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.7705694808327768,
-              "fairOdds": 1.2977415079030525
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.22943051916722323,
-              "fairOdds": 4.358618041007603
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 1,
-        "away": 2,
-        "p": 0.07409314916474206
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "1.85 goles/partido",
-          "detail": "20 partidos · ajustado a 1.76"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.47 recibidos/partido",
-          "detail": "ajustado a 1.47"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "2.21 goles/partido",
-          "detail": "ajustado a 2.03"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "1.90 recibidos/partido",
-          "detail": "ajustado a 1.80"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "Incluida",
-          "detail": "Ajuste del modelo PitchLab"
-        },
-        {
-          "key": "sample_size",
-          "label": "Muestra",
-          "value": "20 y 19 partidos",
-          "detail": "Temporada actual"
-        }
-      ],
-      "steps": [
-        "Sincronizando MLS · corte 19 nov 2026, 10:13",
-        "Fuerza de ataque y defensa · CHI 1.85 / 1.90 · CHA 2.21 / 1.47",
-        "Ajuste por localía y tamaño de muestra (20 partidos)",
-        "Proyección de goles 1.93 – 2.31",
-        "Evaluando 196 marcadores posibles",
-        "13 mercados listos · marcador más probable 1–2"
-      ],
-      "inputsAsOf": "2026-11-19T16:13:44.585Z",
-      "publishedAt": "2026-11-19T16:13:44.585Z",
-      "source": "pitchlab-football-v1",
-      "picks": [
-        {
-          "profile": "conservadora",
-          "market": "totals",
-          "selection": "over_1.5",
-          "label": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.9248684287381702,
-          "fairOdds": 1.0812348750668614
-        },
-        {
-          "profile": "intermedia",
-          "market": "double_chance",
-          "selection": "x2",
-          "label": "Charlotte o empate",
-          "p": 0.6753692091633853,
-          "fairOdds": 1.480671588861375
-        },
-        {
-          "profile": "arriesgada",
-          "market": "h2h",
-          "selection": "away",
-          "label": "Charlotte gana",
-          "p": 0.4677389087316088,
-          "fairOdds": 2.1379448690974856
-        }
-      ],
-      "confidence": {
-        "score": 51,
-        "level": "media",
-        "reasons": [
-          "Muestra suficiente"
-        ]
-      },
-      "projectedScore": {
-        "home": 1,
-        "away": 2,
-        "p": 0.07381389757825117
-      },
-      "insights": {
-        "why": [
-          "Charlotte gana en 47 % de los escenarios; el empate, en 21 %.",
-          "Charlotte anota 35 % más que la media.",
-          "Chicago Fire anota 24 % más que la media."
-        ],
-        "headToHead": [
-          {
-            "date": "2026-09-26",
-            "homeTeamId": "mls.charlotte",
-            "awayTeamId": "mls.chicago-fire",
-            "homeGoals": 0,
-            "awayGoals": 1
-          },
-          {
-            "date": "2026-08-02",
-            "homeTeamId": "mls.chicago-fire",
-            "awayTeamId": "mls.charlotte",
-            "homeGoals": 2,
-            "awayGoals": 1
-          }
-        ],
-        "restDays": {
-          "home": 15,
-          "away": 15
-        }
-      },
-      "picksAt": "2026-11-20T13:22:46.169Z",
-      "matchContext": {
-        "referee": "Filip Dujic",
-        "refereeStats": {
-          "country": "Canada",
-          "matches": 63,
-          "avgYellow": 4,
-          "avgRed": 0.24,
-          "avgFouls": 25.7,
-          "avgGoals": 3.17
-        },
-        "weather": {
-          "description": "cloudy",
-          "temperatureC": 6,
-          "windSpeedKmh": 30
-        },
-        "travelDistanceKm": 945,
-        "halfTimeScore": {
-          "home": 0,
-          "away": 0
-        },
-        "stageName": "League phase",
-        "venueCity": "Bridgeview",
-        "venueCountry": "USA",
-        "venueCapacity": 28000
-      }
-    },
-    "mls-2026-11-23-vancouver-whit-real-salt-lake-aknepv": {
-      "game": "mls-2026-11-23-vancouver-whit-real-salt-lake-aknepv",
-      "model": {
-        "id": "pitchlab-statistical-mls",
-        "version": "2.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 2.3112957223527615,
-        "away": 1.08613548536275,
-        "total": 3.3974312077155115,
-        "margin": 1.2251602369900114
-      },
-      "x12": [
-        0.6427119946108535,
-        0.197514116768772,
-        0.15977388862037473
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Vancouver Whitecaps gana",
-          "p": 0.6427119946108535,
-          "fairOdds": 1.555906857791686
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.197514116768772,
-          "fairOdds": 5.062929254675457
-        },
-        {
-          "market": "h2h",
-          "selection": "Real Salt Lake gana",
-          "p": 0.15977388862037473,
-          "fairOdds": 6.258844975451625
-        },
-        {
-          "market": "double_chance",
-          "selection": "Vancouver Whitecaps o empate",
-          "p": 0.8402261113796254,
-          "fairOdds": 1.1901558240769627
-        },
-        {
-          "market": "double_chance",
-          "selection": "Real Salt Lake o empate",
-          "p": 0.35728800538914673,
-          "fairOdds": 2.7988625000462353
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.8024858832312283,
-          "fairOdds": 1.2461278396243887
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.8579011938898696,
-          "fairOdds": 1.1656353984843293
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.6597538470620332,
-          "fairOdds": 1.515716815374591
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.3402461529379668,
-          "fairOdds": 2.9390486604041595
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.4410640471020215,
-          "fairOdds": 2.267244420782935
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.5589359528979785,
-          "fairOdds": 1.789113752327412
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.6018458987674032,
-          "fairOdds": 1.6615548964411442
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.39815410123259676,
-          "fairOdds": 2.5115903538459654
-        },
-        {
-          "market": "team_totals",
-          "selection": "Vancouver Whitecaps más de 1.5",
-          "line": 1.5,
-          "p": 0.6717321366568647,
-          "fairOdds": 1.488688638564901
-        },
-        {
-          "market": "team_totals",
-          "selection": "Vancouver Whitecaps menos de 1.5",
-          "line": 1.5,
-          "p": 0.3282678633431353,
-          "fairOdds": 3.0462927129565207
-        },
-        {
-          "market": "team_totals",
-          "selection": "Real Salt Lake más de 1.5",
-          "line": 1.5,
-          "p": 0.29589103713291587,
-          "fairOdds": 3.3796224775500536
-        },
-        {
-          "market": "team_totals",
-          "selection": "Real Salt Lake menos de 1.5",
-          "line": 1.5,
-          "p": 0.7041089628670841,
-          "fairOdds": 1.4202347260686294
-        },
-        {
-          "market": "correct_score",
-          "selection": "2–1",
-          "p": 0.09707173693647295,
-          "fairOdds": 10.301659695802437
-        },
-        {
-          "market": "correct_score",
-          "selection": "2–0",
-          "p": 0.08937350656953512,
-          "fairOdds": 11.188998153742258
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–1",
-          "p": 0.08903753869099822,
-          "fairOdds": 11.231217918887744
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Vancouver Whitecaps gana",
-              "p": 0.6427119946108535,
-              "fairOdds": 1.555906857791686
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.197514116768772,
-              "fairOdds": 5.062929254675457
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Real Salt Lake gana",
-              "p": 0.15977388862037473,
-              "fairOdds": 6.258844975451625
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Vancouver Whitecaps o empate",
-              "p": 0.8402261113796254,
-              "fairOdds": 1.1901558240769627
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Real Salt Lake o empate",
-              "p": 0.35728800538914673,
-              "fairOdds": 2.7988625000462353
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.8024858832312283,
-              "fairOdds": 1.2461278396243887
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.8579011938898696,
-              "fairOdds": 1.1656353984843293
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.6597538470620332,
-              "fairOdds": 1.515716815374591
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.3402461529379668,
-              "fairOdds": 2.9390486604041595
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.4410640471020215,
-              "fairOdds": 2.267244420782935
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.5589359528979785,
-              "fairOdds": 1.789113752327412
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.6018458987674032,
-              "fairOdds": 1.6615548964411442
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.39815410123259676,
-              "fairOdds": 2.5115903538459654
-            }
-          ]
-        },
-        {
-          "group": "Goles por equipo (1.5)",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "Vancouver Whitecaps más de 1.5",
-              "line": 1.5,
-              "p": 0.6717321366568647,
-              "fairOdds": 1.488688638564901
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "Vancouver Whitecaps menos de 1.5",
-              "line": 1.5,
-              "p": 0.3282678633431353,
-              "fairOdds": 3.0462927129565207
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "Real Salt Lake más de 1.5",
-              "line": 1.5,
-              "p": 0.29589103713291587,
-              "fairOdds": 3.3796224775500536
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "Real Salt Lake menos de 1.5",
-              "line": 1.5,
-              "p": 0.7041089628670841,
-              "fairOdds": 1.4202347260686294
-            }
-          ]
-        },
-        {
-          "group": "Marcador exacto (más probables)",
-          "rows": [
-            {
-              "market": "correct_score",
-              "selection": "2-1",
-              "label": "2–1",
-              "p": 0.09707173693647295,
-              "fairOdds": 10.301659695802437
-            },
-            {
-              "market": "correct_score",
-              "selection": "2-0",
-              "label": "2–0",
-              "p": 0.08937350656953512,
-              "fairOdds": 11.188998153742258
-            },
-            {
-              "market": "correct_score",
-              "selection": "1-1",
-              "label": "1–1",
-              "p": 0.08903753869099822,
-              "fairOdds": 11.231217918887744
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 2,
-        "away": 1,
-        "p": 0.09707173693647295
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "1.88 goles/partido",
-          "detail": "21 % más que la media · 20 partidos"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.55 concedidos/partido",
-          "detail": "3 % más que la media · 21 partidos"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "1.09 goles/partido",
-          "detail": "10 % menos que la media · ajustado por rival"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "1.21 concedidos/partido",
-          "detail": "20 % menos que la media · ajustado por rival"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "×1.23",
-          "detail": "estimada de 294 partidos"
-        },
-        {
-          "key": "uncertainty",
-          "label": "Intervalo 90%",
-          "value": "goles 2.6–4.6",
-          "detail": "local 46%–84% · 294 partidos"
-        },
-        {
-          "key": "home_position",
-          "label": "Posición local",
-          "value": "7.º · 32 pts",
-          "detail": "de 30 equipos"
-        },
-        {
-          "key": "away_position",
-          "label": "Posición visitante",
-          "value": "24.º · 20 pts",
-          "detail": "de 30 equipos"
-        },
-        {
-          "key": "home_form",
-          "label": "Forma local",
-          "value": "G-P-G-G-G · 12 pts",
-          "detail": "13 goles a favor · 4 en contra"
-        },
-        {
-          "key": "away_form",
-          "label": "Forma visitante",
-          "value": "G-G-P-G-E · 10 pts",
-          "detail": "9 goles a favor · 5 en contra"
-        }
-      ],
-      "steps": [
-        "Sincronizando MLS · corte 20 nov 2026, 13:22",
-        "Fuerza ajustada por rival · VAN 1.21 / 0.80 · REA 0.90 / 1.03",
-        "Ponderando 260.2 partidos por antigüedad y calidad del rival",
-        "Proyección de goles 2.31 – 1.09 · total 3.40",
-        "Simulando 121 marcadores con incertidumbre del ajuste",
-        "20 mercados listos · marcador proyectado 2–1"
-      ],
-      "inputsAsOf": "2026-11-20T13:22:46.169Z",
-      "publishedAt": "2026-11-20T13:22:46.169Z",
-      "source": "pitchlab-football-v2",
-      "picks": [
-        {
-          "profile": "conservadora",
-          "market": "totals",
-          "selection": "over_1.5",
-          "label": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.8579011938898696,
-          "fairOdds": 1.1656353984843293
-        },
-        {
-          "profile": "intermedia",
-          "market": "team_totals",
-          "selection": "home_over",
-          "label": "Vancouver Whitecaps más de 1.5",
-          "line": 1.5,
-          "p": 0.6717321366568647,
-          "fairOdds": 1.488688638564901
-        },
-        {
-          "profile": "arriesgada",
-          "market": "totals",
-          "selection": "over_3.5",
-          "label": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.4410640471020215,
-          "fairOdds": 2.267244420782935
-        }
-      ],
-      "confidence": {
-        "score": 73,
-        "level": "alta",
-        "reasons": [
-          "Favorito claro",
-          "Muestra suficiente"
-        ]
-      },
-      "projectedScore": {
-        "home": 2,
-        "away": 1,
-        "p": 0.09707173693647295
-      },
-      "insights": {
-        "why": [
-          "Se esperan 3.4 goles: 2.3 de Vancouver Whitecaps y 1.1 de Real Salt Lake.",
-          "Vancouver Whitecaps concede 20 % menos que la media.",
-          "Vancouver Whitecaps anota 21 % más que la media."
-        ],
-        "headToHead": [
-          {
-            "date": "2026-09-20",
-            "homeTeamId": "mls.real-salt-lake",
-            "awayTeamId": "mls.vancouver-whitecaps",
-            "homeGoals": 0,
-            "awayGoals": 3
-          }
-        ],
-        "restDays": {
-          "home": 16,
-          "away": 3
-        }
-      },
-      "picksAt": "2026-11-20T13:22:46.169Z",
-      "matchContext": {
-        "referee": "Chris Penso",
-        "refereeStats": {
-          "country": "USA",
-          "matches": 50,
-          "avgYellow": 4.74,
-          "avgRed": 0.2,
-          "avgFouls": 22.5,
-          "avgGoals": 2.9
-        },
-        "weather": {
-          "description": "cloudy",
-          "temperatureC": 8,
-          "windSpeedKmh": 24
-        },
-        "travelDistanceKm": 1309,
-        "halfTimeScore": {
-          "home": 1,
-          "away": 0
-        },
-        "stageName": "League phase",
-        "venueCity": "Vancouver",
-        "venueCountry": "Canada",
-        "venueCapacity": 54500
-      }
-    },
-    "mls-2026-11-24-st-louis-city-los-angeles-m4xs03": {
-      "game": "mls-2026-11-24-st-louis-city-los-angeles-m4xs03",
-      "model": {
-        "id": "pitchlab-statistical-mls",
-        "version": "1.0.0",
-        "status": "reference",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 1.7726711006878002,
-        "away": 1.4018161254361439,
-        "total": 3.174487226123944
-      },
-      "x12": [
-        0.45520531415822146,
-        0.24779079096957177,
-        0.2970038878416079
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "St.Louis City gana",
-          "p": 0.45520531415822146,
-          "fairOdds": 2.1968109090493115
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.24779079096957177,
-          "fairOdds": 4.035662488049437
-        },
-        {
-          "market": "h2h",
-          "selection": "Los Angeles gana",
-          "p": 0.2970038878416079,
-          "fairOdds": 3.3669592922409812
-        },
-        {
-          "market": "double_chance",
-          "selection": "St.Louis City o empate",
-          "p": 0.7029961051277932,
-          "fairOdds": 1.4224829877517122
-        },
-        {
-          "market": "double_chance",
-          "selection": "Los Angeles o empate",
-          "p": 0.5447946788111797,
-          "fairOdds": 1.8355539047887615
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.7522092019998294,
-          "fairOdds": 1.3294173979012647
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.8254415603075063,
-          "fairOdds": 1.2114728020569554
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.6147462413931709,
-          "fairOdds": 1.626687456817542
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.3852537586068291,
-          "fairOdds": 2.595691742544556
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.3917963752272815,
-          "fairOdds": 2.552346226837599
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.6082036247727185,
-          "fairOdds": 1.644186189080496
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.6257874017863233,
-          "fairOdds": 1.5979867877580771
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.3742125982136767,
-          "fairOdds": 2.672277750063873
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "St.Louis City gana",
-              "p": 0.45520531415822146,
-              "fairOdds": 2.1968109090493115
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.24779079096957177,
-              "fairOdds": 4.035662488049437
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Los Angeles gana",
-              "p": 0.2970038878416079,
-              "fairOdds": 3.3669592922409812
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "St.Louis City o empate",
-              "p": 0.7029961051277932,
-              "fairOdds": 1.4224829877517122
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Los Angeles o empate",
-              "p": 0.5447946788111797,
-              "fairOdds": 1.8355539047887615
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.7522092019998294,
-              "fairOdds": 1.3294173979012647
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.8254415603075063,
-              "fairOdds": 1.2114728020569554
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.6147462413931709,
-              "fairOdds": 1.626687456817542
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.3852537586068291,
-              "fairOdds": 2.595691742544556
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.3917963752272815,
-              "fairOdds": 2.552346226837599
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.6082036247727185,
-              "fairOdds": 1.644186189080496
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.6257874017863233,
-              "fairOdds": 1.5979867877580771
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.3742125982136767,
-              "fairOdds": 2.672277750063873
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 1,
-        "away": 1,
-        "p": 0.11222269303690625
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "2.15 goles/partido",
-          "detail": "20 partidos · ajustado a 1.99"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.21 recibidos/partido",
-          "detail": "ajustado a 1.27"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "1.47 goles/partido",
-          "detail": "ajustado a 1.47"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "1.40 recibidos/partido",
-          "detail": "ajustado a 1.41"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "Incluida",
-          "detail": "Ajuste del modelo PitchLab"
-        },
-        {
-          "key": "sample_size",
-          "label": "Muestra",
-          "value": "20 y 19 partidos",
-          "detail": "Temporada actual"
-        }
-      ],
-      "steps": [
-        "Sincronizando MLS · corte 19 nov 2026, 10:13",
-        "Fuerza de ataque y defensa · STL 2.15 / 1.40 · LOS 1.47 / 1.21",
-        "Ajuste por localía y tamaño de muestra (20 partidos)",
-        "Proyección de goles 1.77 – 1.40",
-        "Evaluando 196 marcadores posibles",
-        "13 mercados listos · marcador más probable 1–1"
-      ],
-      "inputsAsOf": "2026-11-19T16:13:44.585Z",
-      "publishedAt": "2026-11-19T16:13:44.585Z",
-      "source": "pitchlab-football-v1",
-      "picks": [
-        {
-          "profile": "conservadora",
-          "market": "totals",
-          "selection": "over_1.5",
-          "label": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.8254415603075063,
-          "fairOdds": 1.2114728020569554
-        },
-        {
-          "profile": "intermedia",
-          "market": "btts",
-          "selection": "yes",
-          "label": "Ambos anotan: Sí",
-          "p": 0.6257874017863233,
-          "fairOdds": 1.5979867877580771
-        },
-        {
-          "profile": "arriesgada",
-          "market": "h2h",
-          "selection": "home",
-          "label": "St.Louis City gana",
-          "p": 0.45520531415822146,
-          "fairOdds": 2.1968109090493115
-        }
-      ],
-      "confidence": {
-        "score": 49,
-        "level": "media",
-        "reasons": [
-          "Muestra suficiente"
-        ]
-      },
-      "projectedScore": {
-        "home": 2,
-        "away": 1,
-        "p": 0.09147602606700829
-      },
-      "insights": {
-        "why": [
-          "Se esperan 3.2 goles: 1.8 de St.Louis City y 1.4 de Los Angeles.",
-          "St.Louis City anota 25 % más que la media.",
-          "Los Angeles concede 12 % menos que la media."
-        ],
-        "restDays": {
-          "home": 16,
-          "away": 16
-        }
-      },
-      "picksAt": "2026-11-20T13:22:46.169Z",
-      "matchContext": {
-        "referee": "Guido Gonzales Jr",
-        "refereeStats": {
-          "country": "USA",
-          "matches": 63,
-          "avgYellow": 4.49,
-          "avgRed": 0.24,
-          "avgFouls": 24.4,
-          "avgGoals": 2.84
-        },
-        "weather": {
-          "description": "rain",
-          "temperatureC": 3,
-          "windSpeedKmh": 57
-        },
-        "halfTimeScore": {
-          "home": 1,
-          "away": 0
-        },
-        "stageName": "League phase",
-        "venueCity": "St. Louis",
-        "venueCountry": "USA",
-        "venueCapacity": 22423
-      }
-    },
     "mls-2026-11-25-san-jose-earth-houston-dynamo-gh3odc": {
       "game": "mls-2026-11-25-san-jose-earth-houston-dynamo-gh3odc",
       "model": {
@@ -3024,11 +1780,11 @@
         "referee": "Drew Fischer",
         "refereeStats": {
           "country": "Canada",
-          "matches": 63,
-          "avgYellow": 3.9,
-          "avgRed": 0.11,
-          "avgFouls": 24.6,
-          "avgGoals": 3.14
+          "matches": 65,
+          "avgYellow": 3.91,
+          "avgRed": 0.12,
+          "avgFouls": 24.9,
+          "avgGoals": 3.09
         },
         "weather": {
           "description": "cloudy",
@@ -3519,11 +2275,11 @@
         "referee": "Rosendo Mendoza",
         "refereeStats": {
           "country": "USA",
-          "matches": 67,
-          "avgYellow": 4.81,
-          "avgRed": 0.22,
+          "matches": 68,
+          "avgYellow": 4.78,
+          "avgRed": 0.24,
           "avgFouls": 27.1,
-          "avgGoals": 3.19
+          "avgGoals": 3.21
         },
         "weather": {
           "description": "cloudy",
@@ -3888,11 +2644,11 @@
         "referee": "Joseph Dickerson",
         "refereeStats": {
           "country": "USA",
-          "matches": 53,
-          "avgYellow": 4.38,
-          "avgRed": 0.21,
+          "matches": 54,
+          "avgYellow": 4.39,
+          "avgRed": 0.2,
           "avgFouls": 26,
-          "avgGoals": 3.53
+          "avgGoals": 3.54
         },
         "weather": {
           "description": "clear",
@@ -4619,11 +3375,11 @@
         "referee": "Rubiel Vazquez",
         "refereeStats": {
           "country": "USA",
-          "matches": 71,
-          "avgYellow": 3.59,
+          "matches": 72,
+          "avgYellow": 3.62,
           "avgRed": 0.14,
-          "avgFouls": 23.2,
-          "avgGoals": 3.15
+          "avgFouls": 23.3,
+          "avgGoals": 3.19
         },
         "weather": {
           "description": "clear",
@@ -5842,11 +4598,11 @@
         "referee": "Jon Freemon",
         "refereeStats": {
           "country": "USA",
-          "matches": 61,
-          "avgYellow": 4.52,
-          "avgRed": 0.15,
+          "matches": 62,
+          "avgYellow": 4.56,
+          "avgRed": 0.18,
           "avgFouls": 25.1,
-          "avgGoals": 3.08
+          "avgGoals": 3.1
         },
         "weather": {
           "description": "cloudy",
@@ -6357,11 +5113,11 @@
         "referee": "Guido Gonzales Jr",
         "refereeStats": {
           "country": "USA",
-          "matches": 63,
-          "avgYellow": 4.49,
-          "avgRed": 0.24,
+          "matches": 64,
+          "avgYellow": 4.58,
+          "avgRed": 0.23,
           "avgFouls": 24.4,
-          "avgGoals": 2.84
+          "avgGoals": 2.86
         },
         "weather": {
           "description": "clear",
@@ -6860,11 +5616,11 @@
         "referee": "Allen Chapman",
         "refereeStats": {
           "country": "USA",
-          "matches": 64,
-          "avgYellow": 3.36,
+          "matches": 65,
+          "avgYellow": 3.34,
           "avgRed": 0.14,
           "avgFouls": 20.1,
-          "avgGoals": 3.09
+          "avgGoals": 3.14
         },
         "weather": {
           "description": "clear",
@@ -7874,11 +6630,11 @@
         "referee": "Joseph Dickerson",
         "refereeStats": {
           "country": "USA",
-          "matches": 53,
-          "avgYellow": 4.38,
-          "avgRed": 0.21,
+          "matches": 54,
+          "avgYellow": 4.39,
+          "avgRed": 0.2,
           "avgFouls": 26,
-          "avgGoals": 3.53
+          "avgGoals": 3.54
         },
         "weather": {
           "description": "clear",
@@ -8367,14 +7123,14 @@
         "referee": "Rosendo Mendoza",
         "refereeStats": {
           "country": "USA",
-          "matches": 67,
-          "avgYellow": 4.81,
-          "avgRed": 0.22,
+          "matches": 68,
+          "avgYellow": 4.78,
+          "avgRed": 0.24,
           "avgFouls": 27.1,
-          "avgGoals": 3.19
+          "avgGoals": 3.21
         },
         "weather": {
-          "description": "rain",
+          "description": "cloudy",
           "temperatureC": 20,
           "windSpeedKmh": 18
         },
@@ -8862,16 +7618,20 @@
         "referee": "Drew Fischer",
         "refereeStats": {
           "country": "Canada",
-          "matches": 63,
-          "avgYellow": 3.9,
-          "avgRed": 0.11,
-          "avgFouls": 24.6,
-          "avgGoals": 3.14
+          "matches": 65,
+          "avgYellow": 3.91,
+          "avgRed": 0.12,
+          "avgFouls": 24.9,
+          "avgGoals": 3.09
         },
         "weather": {
-          "description": "unknown",
+          "description": "clear",
           "temperatureC": 18,
           "windSpeedKmh": 120
+        },
+        "halfTimeScore": {
+          "home": 0,
+          "away": 0
         },
         "stageName": "Western conference semifinals"
       }
@@ -9342,23 +8102,999 @@
         "referee": "Rubiel Vazquez",
         "refereeStats": {
           "country": "USA",
-          "matches": 71,
-          "avgYellow": 3.59,
+          "matches": 72,
+          "avgYellow": 3.62,
           "avgRed": 0.14,
-          "avgFouls": 23.2,
-          "avgGoals": 3.15
+          "avgFouls": 23.3,
+          "avgGoals": 3.19
         },
         "weather": {
-          "description": "rain",
+          "description": "cloudy",
           "temperatureC": 6,
           "windSpeedKmh": 38
         },
         "travelDistanceKm": 1332,
+        "halfTimeScore": {
+          "home": 1,
+          "away": 2
+        },
         "stageName": "Western conference semifinals"
+      }
+    },
+    "mls-2026-12-11-vancouver-whit-st-louis-city-8hp6sv": {
+      "game": "mls-2026-12-11-vancouver-whit-st-louis-city-8hp6sv",
+      "model": {
+        "id": "pitchlab-statistical-mls",
+        "version": "2.0.0",
+        "status": "candidate",
+        "label": "Modelo PitchLab · en validación"
+      },
+      "projection": {
+        "home": 1.9951360970499608,
+        "away": 1.3217557016368515,
+        "total": 3.3168917986868123,
+        "margin": 0.6733803954131092
+      },
+      "x12": [
+        0.5303270107367113,
+        0.21777239305411483,
+        0.251900596209174
+      ],
+      "probabilities": [
+        {
+          "market": "h2h",
+          "selection": "Vancouver Whitecaps gana",
+          "p": 0.5303270107367113,
+          "fairOdds": 1.88562901710557
+        },
+        {
+          "market": "h2h",
+          "selection": "Empate",
+          "p": 0.21777239305411483,
+          "fairOdds": 4.591950274209033
+        },
+        {
+          "market": "h2h",
+          "selection": "St.Louis City gana",
+          "p": 0.251900596209174,
+          "fairOdds": 3.969819901377355
+        },
+        {
+          "market": "double_chance",
+          "selection": "Vancouver Whitecaps o empate",
+          "p": 0.7480994037908262,
+          "fairOdds": 1.3367207552000764
+        },
+        {
+          "market": "double_chance",
+          "selection": "St.Louis City o empate",
+          "p": 0.4696729892632888,
+          "fairOdds": 2.1291409616051413
+        },
+        {
+          "market": "double_chance",
+          "selection": "Sin empate",
+          "p": 0.7822276069458853,
+          "fairOdds": 1.278400290555304
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.8439231728727664,
+          "fairOdds": 1.1849419854131253
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 2.5 goles",
+          "line": 2.5,
+          "p": 0.6439516526742765,
+          "fairOdds": 1.5529116135459626
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 2.5 goles",
+          "line": 2.5,
+          "p": 0.35604834732572355,
+          "fairOdds": 2.8086073352425096
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 3.5 goles",
+          "line": 3.5,
+          "p": 0.4233857090392936,
+          "fairOdds": 2.361912503539868
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 3.5 goles",
+          "line": 3.5,
+          "p": 0.5766142909607064,
+          "fairOdds": 1.7342615604165548
+        },
+        {
+          "market": "btts",
+          "selection": "Sí",
+          "p": 0.6340808594338204,
+          "fairOdds": 1.5770859270108135
+        },
+        {
+          "market": "btts",
+          "selection": "No",
+          "p": 0.3659191405661796,
+          "fairOdds": 2.732844197362071
+        },
+        {
+          "market": "team_totals",
+          "selection": "Vancouver Whitecaps más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.592672724839165,
+          "fairOdds": 1.6872718417595012
+        },
+        {
+          "market": "team_totals",
+          "selection": "Vancouver Whitecaps menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.407327275160835,
+          "fairOdds": 2.455028329750679
+        },
+        {
+          "market": "team_totals",
+          "selection": "St.Louis City más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.38086496070234155,
+          "fairOdds": 2.625602518425245
+        },
+        {
+          "market": "team_totals",
+          "selection": "St.Louis City menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.6191350392976585,
+          "fairOdds": 1.6151565272971653
+        },
+        {
+          "market": "correct_score",
+          "selection": "1–1",
+          "p": 0.09611376138647812,
+          "fairOdds": 10.404337376610943
+        },
+        {
+          "market": "correct_score",
+          "selection": "2–1",
+          "p": 0.09540300237085034,
+          "fairOdds": 10.481850415071868
+        },
+        {
+          "market": "correct_score",
+          "selection": "2–0",
+          "p": 0.07217899817092072,
+          "fairOdds": 13.85444554982584
+        }
+      ],
+      "marketGroups": [
+        {
+          "group": "Resultado",
+          "rows": [
+            {
+              "market": "h2h",
+              "selection": "home",
+              "label": "Vancouver Whitecaps gana",
+              "p": 0.5303270107367113,
+              "fairOdds": 1.88562901710557
+            },
+            {
+              "market": "h2h",
+              "selection": "draw",
+              "label": "Empate",
+              "p": 0.21777239305411483,
+              "fairOdds": 4.591950274209033
+            },
+            {
+              "market": "h2h",
+              "selection": "away",
+              "label": "St.Louis City gana",
+              "p": 0.251900596209174,
+              "fairOdds": 3.969819901377355
+            }
+          ]
+        },
+        {
+          "group": "Doble oportunidad",
+          "rows": [
+            {
+              "market": "double_chance",
+              "selection": "1x",
+              "label": "Vancouver Whitecaps o empate",
+              "p": 0.7480994037908262,
+              "fairOdds": 1.3367207552000764
+            },
+            {
+              "market": "double_chance",
+              "selection": "x2",
+              "label": "St.Louis City o empate",
+              "p": 0.4696729892632888,
+              "fairOdds": 2.1291409616051413
+            },
+            {
+              "market": "double_chance",
+              "selection": "12",
+              "label": "Sin empate",
+              "p": 0.7822276069458853,
+              "fairOdds": 1.278400290555304
+            }
+          ]
+        },
+        {
+          "group": "Goles totales",
+          "rows": [
+            {
+              "market": "totals",
+              "selection": "over_1.5",
+              "label": "Más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.8439231728727664,
+              "fairOdds": 1.1849419854131253
+            },
+            {
+              "market": "totals",
+              "selection": "over_2.5",
+              "label": "Más de 2.5 goles",
+              "line": 2.5,
+              "p": 0.6439516526742765,
+              "fairOdds": 1.5529116135459626
+            },
+            {
+              "market": "totals",
+              "selection": "under_2.5",
+              "label": "Menos de 2.5 goles",
+              "line": 2.5,
+              "p": 0.35604834732572355,
+              "fairOdds": 2.8086073352425096
+            },
+            {
+              "market": "totals",
+              "selection": "over_3.5",
+              "label": "Más de 3.5 goles",
+              "line": 3.5,
+              "p": 0.4233857090392936,
+              "fairOdds": 2.361912503539868
+            },
+            {
+              "market": "totals",
+              "selection": "under_3.5",
+              "label": "Menos de 3.5 goles",
+              "line": 3.5,
+              "p": 0.5766142909607064,
+              "fairOdds": 1.7342615604165548
+            }
+          ]
+        },
+        {
+          "group": "Ambos anotan",
+          "rows": [
+            {
+              "market": "btts",
+              "selection": "yes",
+              "label": "Sí",
+              "p": 0.6340808594338204,
+              "fairOdds": 1.5770859270108135
+            },
+            {
+              "market": "btts",
+              "selection": "no",
+              "label": "No",
+              "p": 0.3659191405661796,
+              "fairOdds": 2.732844197362071
+            }
+          ]
+        },
+        {
+          "group": "Goles por equipo (1.5)",
+          "rows": [
+            {
+              "market": "team_totals",
+              "selection": "home_over",
+              "label": "Vancouver Whitecaps más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.592672724839165,
+              "fairOdds": 1.6872718417595012
+            },
+            {
+              "market": "team_totals",
+              "selection": "home_under",
+              "label": "Vancouver Whitecaps menos de 1.5 goles",
+              "line": 1.5,
+              "p": 0.407327275160835,
+              "fairOdds": 2.455028329750679
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_over",
+              "label": "St.Louis City más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.38086496070234155,
+              "fairOdds": 2.625602518425245
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_under",
+              "label": "St.Louis City menos de 1.5 goles",
+              "line": 1.5,
+              "p": 0.6191350392976585,
+              "fairOdds": 1.6151565272971653
+            }
+          ]
+        },
+        {
+          "group": "Marcador exacto (más probables)",
+          "rows": [
+            {
+              "market": "correct_score",
+              "selection": "1-1",
+              "label": "1–1",
+              "p": 0.09611376138647812,
+              "fairOdds": 10.404337376610943
+            },
+            {
+              "market": "correct_score",
+              "selection": "2-1",
+              "label": "2–1",
+              "p": 0.09540300237085034,
+              "fairOdds": 10.481850415071868
+            },
+            {
+              "market": "correct_score",
+              "selection": "2-0",
+              "label": "2–0",
+              "p": 0.07217899817092072,
+              "fairOdds": 13.85444554982584
+            }
+          ]
+        }
+      ],
+      "mostLikelyScore": {
+        "home": 1,
+        "away": 1,
+        "p": 0.09611376138647812
+      },
+      "factors": [
+        {
+          "key": "home_attack",
+          "label": "Ataque local",
+          "value": "1.59 goles/partido",
+          "detail": "21 % más que la media · 23 partidos"
+        },
+        {
+          "key": "away_defense",
+          "label": "Defensa visitante",
+          "value": "1.31 concedidos/partido",
+          "detail": "4 % menos que la media · 24 partidos"
+        },
+        {
+          "key": "away_attack",
+          "label": "Ataque visitante",
+          "value": "1.32 goles/partido",
+          "detail": "22 % más que la media · ajustado por rival"
+        },
+        {
+          "key": "home_defense",
+          "label": "Defensa local",
+          "value": "1.09 concedidos/partido",
+          "detail": "21 % menos que la media · ajustado por rival"
+        },
+        {
+          "key": "home_advantage",
+          "label": "Localía",
+          "value": "×1.26",
+          "detail": "estimada de 317 partidos"
+        },
+        {
+          "key": "uncertainty",
+          "label": "Intervalo 90%",
+          "value": "goles 2.6–4.3",
+          "detail": "local 38%–69% · 317 partidos"
+        },
+        {
+          "key": "home_position",
+          "label": "Posición local",
+          "value": "6.º · 41 pts",
+          "detail": "de 30 equipos"
+        },
+        {
+          "key": "away_position",
+          "label": "Posición visitante",
+          "value": "1.º · 47 pts",
+          "detail": "de 30 equipos"
+        },
+        {
+          "key": "home_form",
+          "label": "Forma local",
+          "value": "G-G-G-G-G · 15 pts",
+          "detail": "14 goles a favor · 3 en contra"
+        },
+        {
+          "key": "away_form",
+          "label": "Forma visitante",
+          "value": "G-G-P-G-G · 12 pts",
+          "detail": "8 goles a favor · 6 en contra"
+        }
+      ],
+      "steps": [
+        "Sincronizando MLS · corte 8 dic 2026, 00:20",
+        "Fuerza ajustada por rival · VAN 1.21 / 0.79 · STL 1.22 / 0.96",
+        "Ponderando 274.1 partidos por antigüedad y calidad del rival",
+        "Proyección de goles 2.00 – 1.32 · total 3.32",
+        "Simulando 121 marcadores con incertidumbre del ajuste",
+        "20 mercados listos · marcador proyectado 2–1"
+      ],
+      "inputsAsOf": "2026-12-08T00:20:18.371Z",
+      "publishedAt": "2026-12-08T00:20:18.371Z",
+      "source": "pitchlab-football-v2",
+      "picks": [
+        {
+          "profile": "conservadora",
+          "market": "totals",
+          "selection": "over_1.5",
+          "label": "Más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.8439231728727664,
+          "fairOdds": 1.1849419854131253
+        },
+        {
+          "profile": "intermedia",
+          "market": "totals",
+          "selection": "over_2.5",
+          "label": "Más de 2.5 goles",
+          "line": 2.5,
+          "p": 0.6439516526742765,
+          "fairOdds": 1.5529116135459626
+        },
+        {
+          "profile": "arriesgada",
+          "market": "double_chance",
+          "selection": "x2",
+          "label": "St.Louis City o empate",
+          "p": 0.4696729892632888,
+          "fairOdds": 2.1291409616051413
+        }
+      ],
+      "confidence": {
+        "score": 60,
+        "level": "media",
+        "reasons": [
+          "Muestra suficiente"
+        ]
+      },
+      "projectedScore": {
+        "home": 2,
+        "away": 1,
+        "p": 0.09540300237085034
+      },
+      "insights": {
+        "why": [
+          "Se esperan 3.3 goles: 2.0 de Vancouver Whitecaps y 1.3 de St.Louis City.",
+          "Vancouver Whitecaps concede 21 % menos que la media.",
+          "St.Louis City anota 22 % más que la media."
+        ],
+        "headToHead": [
+          {
+            "date": "2026-10-15",
+            "homeTeamId": "mls.st-louis-city",
+            "awayTeamId": "mls.vancouver-whitecaps",
+            "homeGoals": 0,
+            "awayGoals": 0
+          },
+          {
+            "date": "2026-09-06",
+            "homeTeamId": "mls.vancouver-whitecaps",
+            "awayTeamId": "mls.st-louis-city",
+            "homeGoals": 1,
+            "awayGoals": 3
+          }
+        ],
+        "restDays": {
+          "home": 5,
+          "away": 5
+        }
+      },
+      "picksAt": "2026-12-08T00:20:18.371Z",
+      "matchContext": {
+        "stageName": "Western conference finals"
+      }
+    },
+    "mls-2026-12-12-new-england-re-charlotte-qstkn1": {
+      "game": "mls-2026-12-12-new-england-re-charlotte-qstkn1",
+      "model": {
+        "id": "pitchlab-statistical-mls",
+        "version": "2.0.0",
+        "status": "candidate",
+        "label": "Modelo PitchLab · en validación"
+      },
+      "projection": {
+        "home": 1.6349451575073297,
+        "away": 1.531663577552215,
+        "total": 3.166608735059545,
+        "margin": 0.10328157995511478
+      },
+      "x12": [
+        0.40396393679573456,
+        0.23639003783371246,
+        0.3596460253705534
+      ],
+      "probabilities": [
+        {
+          "market": "h2h",
+          "selection": "New England Revolution gana",
+          "p": 0.40396393679573456,
+          "fairOdds": 2.4754684983319506
+        },
+        {
+          "market": "h2h",
+          "selection": "Empate",
+          "p": 0.23639003783371246,
+          "fairOdds": 4.230296712856595
+        },
+        {
+          "market": "h2h",
+          "selection": "Charlotte gana",
+          "p": 0.3596460253705534,
+          "fairOdds": 2.780511751713847
+        },
+        {
+          "market": "double_chance",
+          "selection": "New England Revolution o empate",
+          "p": 0.640353974629447,
+          "fairOdds": 1.5616362818371965
+        },
+        {
+          "market": "double_chance",
+          "selection": "Charlotte o empate",
+          "p": 0.5960360632042658,
+          "fairOdds": 1.6777508304179454
+        },
+        {
+          "market": "double_chance",
+          "selection": "Sin empate",
+          "p": 0.763609962166288,
+          "fairOdds": 1.3095690857189661
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.8249202926717216,
+          "fairOdds": 1.2122383324590509
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 2.5 goles",
+          "line": 2.5,
+          "p": 0.6130831137034428,
+          "fairOdds": 1.6311002173250435
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 2.5 goles",
+          "line": 2.5,
+          "p": 0.3869168862965572,
+          "fairOdds": 2.584534393346528
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 3.5 goles",
+          "line": 3.5,
+          "p": 0.39003831208024353,
+          "fairOdds": 2.563850701400501
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 3.5 goles",
+          "line": 3.5,
+          "p": 0.6099616879197565,
+          "fairOdds": 1.639447230547298
+        },
+        {
+          "market": "btts",
+          "selection": "Sí",
+          "p": 0.6315348807072647,
+          "fairOdds": 1.583443813713165
+        },
+        {
+          "market": "btts",
+          "selection": "No",
+          "p": 0.3684651192927353,
+          "fairOdds": 2.713961098731649
+        },
+        {
+          "market": "team_totals",
+          "selection": "New England Revolution más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.4862823736004429,
+          "fairOdds": 2.0564183574987163
+        },
+        {
+          "market": "team_totals",
+          "selection": "New England Revolution menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.5137176263995571,
+          "fairOdds": 1.9465946827805054
+        },
+        {
+          "market": "team_totals",
+          "selection": "Charlotte más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.4527153761218474,
+          "fairOdds": 2.208893385876189
+        },
+        {
+          "market": "team_totals",
+          "selection": "Charlotte menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.5472846238781526,
+          "fairOdds": 1.8272028052128138
+        },
+        {
+          "market": "correct_score",
+          "selection": "1–1",
+          "p": 0.10607005061538043,
+          "fairOdds": 9.427731901685332
+        },
+        {
+          "market": "correct_score",
+          "selection": "2–1",
+          "p": 0.08627796796526052,
+          "fairOdds": 11.590444508413157
+        },
+        {
+          "market": "correct_score",
+          "selection": "1–2",
+          "p": 0.0808276782073125,
+          "fairOdds": 12.371999569691088
+        }
+      ],
+      "marketGroups": [
+        {
+          "group": "Resultado",
+          "rows": [
+            {
+              "market": "h2h",
+              "selection": "home",
+              "label": "New England Revolution gana",
+              "p": 0.40396393679573456,
+              "fairOdds": 2.4754684983319506
+            },
+            {
+              "market": "h2h",
+              "selection": "draw",
+              "label": "Empate",
+              "p": 0.23639003783371246,
+              "fairOdds": 4.230296712856595
+            },
+            {
+              "market": "h2h",
+              "selection": "away",
+              "label": "Charlotte gana",
+              "p": 0.3596460253705534,
+              "fairOdds": 2.780511751713847
+            }
+          ]
+        },
+        {
+          "group": "Doble oportunidad",
+          "rows": [
+            {
+              "market": "double_chance",
+              "selection": "1x",
+              "label": "New England Revolution o empate",
+              "p": 0.640353974629447,
+              "fairOdds": 1.5616362818371965
+            },
+            {
+              "market": "double_chance",
+              "selection": "x2",
+              "label": "Charlotte o empate",
+              "p": 0.5960360632042658,
+              "fairOdds": 1.6777508304179454
+            },
+            {
+              "market": "double_chance",
+              "selection": "12",
+              "label": "Sin empate",
+              "p": 0.763609962166288,
+              "fairOdds": 1.3095690857189661
+            }
+          ]
+        },
+        {
+          "group": "Goles totales",
+          "rows": [
+            {
+              "market": "totals",
+              "selection": "over_1.5",
+              "label": "Más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.8249202926717216,
+              "fairOdds": 1.2122383324590509
+            },
+            {
+              "market": "totals",
+              "selection": "over_2.5",
+              "label": "Más de 2.5 goles",
+              "line": 2.5,
+              "p": 0.6130831137034428,
+              "fairOdds": 1.6311002173250435
+            },
+            {
+              "market": "totals",
+              "selection": "under_2.5",
+              "label": "Menos de 2.5 goles",
+              "line": 2.5,
+              "p": 0.3869168862965572,
+              "fairOdds": 2.584534393346528
+            },
+            {
+              "market": "totals",
+              "selection": "over_3.5",
+              "label": "Más de 3.5 goles",
+              "line": 3.5,
+              "p": 0.39003831208024353,
+              "fairOdds": 2.563850701400501
+            },
+            {
+              "market": "totals",
+              "selection": "under_3.5",
+              "label": "Menos de 3.5 goles",
+              "line": 3.5,
+              "p": 0.6099616879197565,
+              "fairOdds": 1.639447230547298
+            }
+          ]
+        },
+        {
+          "group": "Ambos anotan",
+          "rows": [
+            {
+              "market": "btts",
+              "selection": "yes",
+              "label": "Sí",
+              "p": 0.6315348807072647,
+              "fairOdds": 1.583443813713165
+            },
+            {
+              "market": "btts",
+              "selection": "no",
+              "label": "No",
+              "p": 0.3684651192927353,
+              "fairOdds": 2.713961098731649
+            }
+          ]
+        },
+        {
+          "group": "Goles por equipo (1.5)",
+          "rows": [
+            {
+              "market": "team_totals",
+              "selection": "home_over",
+              "label": "New England Revolution más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.4862823736004429,
+              "fairOdds": 2.0564183574987163
+            },
+            {
+              "market": "team_totals",
+              "selection": "home_under",
+              "label": "New England Revolution menos de 1.5 goles",
+              "line": 1.5,
+              "p": 0.5137176263995571,
+              "fairOdds": 1.9465946827805054
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_over",
+              "label": "Charlotte más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.4527153761218474,
+              "fairOdds": 2.208893385876189
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_under",
+              "label": "Charlotte menos de 1.5 goles",
+              "line": 1.5,
+              "p": 0.5472846238781526,
+              "fairOdds": 1.8272028052128138
+            }
+          ]
+        },
+        {
+          "group": "Marcador exacto (más probables)",
+          "rows": [
+            {
+              "market": "correct_score",
+              "selection": "1-1",
+              "label": "1–1",
+              "p": 0.10607005061538043,
+              "fairOdds": 9.427731901685332
+            },
+            {
+              "market": "correct_score",
+              "selection": "2-1",
+              "label": "2–1",
+              "p": 0.08627796796526052,
+              "fairOdds": 11.590444508413157
+            },
+            {
+              "market": "correct_score",
+              "selection": "1-2",
+              "label": "1–2",
+              "p": 0.0808276782073125,
+              "fairOdds": 12.371999569691088
+            }
+          ]
+        }
+      ],
+      "mostLikelyScore": {
+        "home": 1,
+        "away": 1,
+        "p": 0.10607005061538043
+      },
+      "factors": [
+        {
+          "key": "home_attack",
+          "label": "Ataque local",
+          "value": "1.30 goles/partido",
+          "detail": "4 % más que la media · 24 partidos"
+        },
+        {
+          "key": "away_defense",
+          "label": "Defensa visitante",
+          "value": "1.25 concedidos/partido",
+          "detail": "9 % menos que la media · 22 partidos"
+        },
+        {
+          "key": "away_attack",
+          "label": "Ataque visitante",
+          "value": "1.53 goles/partido",
+          "detail": "30 % más que la media · ajustado por rival"
+        },
+        {
+          "key": "home_defense",
+          "label": "Defensa local",
+          "value": "1.18 concedidos/partido",
+          "detail": "14 % menos que la media · ajustado por rival"
+        },
+        {
+          "key": "home_advantage",
+          "label": "Localía",
+          "value": "×1.26",
+          "detail": "estimada de 317 partidos"
+        },
+        {
+          "key": "uncertainty",
+          "label": "Intervalo 90%",
+          "value": "goles 2.5–4.1",
+          "detail": "local 25%–58% · 317 partidos"
+        },
+        {
+          "key": "home_position",
+          "label": "Posición local",
+          "value": "5.º · 42 pts",
+          "detail": "de 30 equipos"
+        },
+        {
+          "key": "away_position",
+          "label": "Posición visitante",
+          "value": "4.º · 42 pts",
+          "detail": "de 30 equipos"
+        },
+        {
+          "key": "home_form",
+          "label": "Forma local",
+          "value": "P-G-P-G-G · 9 pts",
+          "detail": "6 goles a favor · 4 en contra"
+        },
+        {
+          "key": "away_form",
+          "label": "Forma visitante",
+          "value": "G-E-G-G-G · 13 pts",
+          "detail": "14 goles a favor · 6 en contra"
+        }
+      ],
+      "steps": [
+        "Sincronizando MLS · corte 8 dic 2026, 00:20",
+        "Fuerza ajustada por rival · NEW 1.04 / 0.86 · CHA 1.30 / 0.91",
+        "Ponderando 274.1 partidos por antigüedad y calidad del rival",
+        "Proyección de goles 1.63 – 1.53 · total 3.17",
+        "Simulando 121 marcadores con incertidumbre del ajuste",
+        "20 mercados listos · marcador proyectado 2–1"
+      ],
+      "inputsAsOf": "2026-12-08T00:20:18.371Z",
+      "publishedAt": "2026-12-08T00:20:18.371Z",
+      "source": "pitchlab-football-v2",
+      "picks": [
+        {
+          "profile": "conservadora",
+          "market": "totals",
+          "selection": "over_1.5",
+          "label": "Más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.8249202926717216,
+          "fairOdds": 1.2122383324590509
+        },
+        {
+          "profile": "intermedia",
+          "market": "double_chance",
+          "selection": "1x",
+          "label": "New England Revolution o empate",
+          "p": 0.640353974629447,
+          "fairOdds": 1.5616362818371965
+        },
+        {
+          "profile": "arriesgada",
+          "market": "team_totals",
+          "selection": "home_under",
+          "label": "New England Revolution menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.5137176263995571,
+          "fairOdds": 1.9465946827805054
+        }
+      ],
+      "confidence": {
+        "score": 41,
+        "level": "baja",
+        "reasons": [
+          "Partido parejo",
+          "Muestra suficiente"
+        ]
+      },
+      "projectedScore": {
+        "home": 2,
+        "away": 1,
+        "p": 0.08627796796526052
+      },
+      "insights": {
+        "why": [
+          "New England Revolution gana en 40% de los escenarios; el empate, en 24%.",
+          "Charlotte anota 30 % más que la media.",
+          "New England Revolution concede 14 % menos que la media."
+        ],
+        "restDays": {
+          "home": 6,
+          "away": 6
+        }
+      },
+      "picksAt": "2026-12-08T00:20:18.371Z",
+      "matchContext": {
+        "weather": {
+          "description": "unknown",
+          "temperatureC": 2,
+          "windSpeedKmh": 28
+        },
+        "stageName": "Eastern conference finals"
       }
     }
   },
   "standings": [
+    {
+      "teamId": "mls.st-louis-city",
+      "name": "St.Louis City",
+      "shortName": "St.Louis City",
+      "code": "STL",
+      "played": 24,
+      "won": 14,
+      "drawn": 5,
+      "lost": 5,
+      "goalsFor": 50,
+      "goalsAgainst": 34,
+      "points": 47,
+      "form": [
+        "W",
+        "W",
+        "L",
+        "W",
+        "W"
+      ]
+    },
     {
       "teamId": "mls.philadelphia-union",
       "name": "Philadelphia Union",
@@ -9400,22 +9136,22 @@
       ]
     },
     {
-      "teamId": "mls.st-louis-city",
-      "name": "St.Louis City",
-      "shortName": "St.Louis City",
-      "code": "STL",
-      "played": 23,
-      "won": 13,
-      "drawn": 5,
-      "lost": 5,
-      "goalsFor": 48,
-      "goalsAgainst": 34,
-      "points": 44,
+      "teamId": "mls.charlotte",
+      "name": "Charlotte FC",
+      "shortName": "Charlotte",
+      "code": "CHA",
+      "played": 22,
+      "won": 12,
+      "drawn": 6,
+      "lost": 4,
+      "goalsFor": 49,
+      "goalsAgainst": 31,
+      "points": 42,
       "form": [
-        "L",
+        "W",
+        "D",
         "W",
         "W",
-        "L",
         "W"
       ]
     },
@@ -9440,37 +9176,17 @@
       ]
     },
     {
-      "teamId": "mls.charlotte",
-      "name": "Charlotte FC",
-      "shortName": "Charlotte",
-      "code": "CHA",
-      "played": 21,
-      "won": 11,
-      "drawn": 6,
-      "lost": 4,
-      "goalsFor": 46,
-      "goalsAgainst": 30,
-      "points": 39,
-      "form": [
-        "W",
-        "W",
-        "D",
-        "W",
-        "W"
-      ]
-    },
-    {
       "teamId": "mls.vancouver-whitecaps",
       "name": "Vancouver Whitecaps",
       "shortName": "Vancouver Whitecaps",
       "code": "VAN",
-      "played": 22,
-      "won": 11,
+      "played": 23,
+      "won": 12,
       "drawn": 5,
       "lost": 6,
-      "goalsFor": 43,
-      "goalsAgainst": 22,
-      "points": 38,
+      "goalsFor": 47,
+      "goalsAgainst": 24,
+      "points": 41,
       "form": [
         "W",
         "W",
@@ -9504,19 +9220,19 @@
       "name": "FC Dallas",
       "shortName": "Dallas",
       "code": "DAL",
-      "played": 21,
+      "played": 22,
       "won": 10,
       "drawn": 7,
-      "lost": 4,
+      "lost": 5,
       "goalsFor": 37,
-      "goalsAgainst": 31,
+      "goalsAgainst": 33,
       "points": 37,
       "form": [
-        "L",
         "D",
         "W",
         "W",
-        "D"
+        "D",
+        "L"
       ]
     },
     {
@@ -9524,19 +9240,19 @@
       "name": "FC Cincinnati",
       "shortName": "Cincinnati",
       "code": "CIN",
-      "played": 22,
+      "played": 23,
       "won": 10,
       "drawn": 5,
-      "lost": 7,
-      "goalsFor": 36,
-      "goalsAgainst": 39,
+      "lost": 8,
+      "goalsFor": 37,
+      "goalsAgainst": 42,
       "points": 35,
       "form": [
-        "W",
         "L",
         "W",
         "W",
-        "W"
+        "W",
+        "L"
       ]
     },
     {
@@ -9684,19 +9400,19 @@
       "name": "San Jose Earthquakes",
       "shortName": "San Jose Earthquakes",
       "code": "SAN",
-      "played": 22,
+      "played": 23,
       "won": 6,
       "drawn": 8,
-      "lost": 8,
-      "goalsFor": 30,
-      "goalsAgainst": 41,
+      "lost": 9,
+      "goalsFor": 32,
+      "goalsAgainst": 45,
       "points": 26,
       "form": [
-        "W",
         "L",
         "W",
         "L",
-        "W"
+        "W",
+        "L"
       ]
     },
     {

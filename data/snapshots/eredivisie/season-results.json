@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "eredivisie",
   "season": "2026/27",
-  "updatedAt": "2026-12-04T19:37:36.155Z",
+  "updatedAt": "2026-12-08T00:20:18.371Z",
   "matches": [
     {
       "id": "eredivisie-2026-08-07-cambuur-excelsior-dhnxi3",
@@ -1388,6 +1388,94 @@
       "awayTeam": "eredivisie.twente",
       "homeScore": 0,
       "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "eredivisie-2026-12-04-telstar-groningen-vo7i4c",
+      "date": "2026-12-04",
+      "startTime": "2026-12-04T19:00:00.000Z",
+      "round": "Regular season · Matchday 15",
+      "homeTeam": "eredivisie.telstar",
+      "awayTeam": "eredivisie.groningen",
+      "homeScore": 1,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "eredivisie-2026-12-05-willem-ii-tilb-feyenoord-m9ncfg",
+      "date": "2026-12-05",
+      "startTime": "2026-12-05T15:30:00.000Z",
+      "round": "Regular season · Matchday 15",
+      "homeTeam": "eredivisie.willem-ii-tilburg",
+      "awayTeam": "eredivisie.feyenoord",
+      "homeScore": 1,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "eredivisie-2026-12-05-sparta-rotterd-nec-nijmegen-kok1jm",
+      "date": "2026-12-05",
+      "startTime": "2026-12-05T17:45:00.000Z",
+      "round": "Regular season · Matchday 15",
+      "homeTeam": "eredivisie.sparta-rotterdam",
+      "awayTeam": "eredivisie.nec-nijmegen",
+      "homeScore": 0,
+      "awayScore": 3,
+      "neutralSite": false
+    },
+    {
+      "id": "eredivisie-2026-12-05-az-alkmaar-psv-eindhoven-i05uxp",
+      "date": "2026-12-05",
+      "startTime": "2026-12-05T19:00:00.000Z",
+      "round": "Regular season · Matchday 15",
+      "homeTeam": "eredivisie.az-alkmaar",
+      "awayTeam": "eredivisie.psv-eindhoven",
+      "homeScore": 1,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "eredivisie-2026-12-05-fortuna-sittar-pec-zwolle-o36vm9",
+      "date": "2026-12-05",
+      "startTime": "2026-12-05T20:00:00.000Z",
+      "round": "Regular season · Matchday 15",
+      "homeTeam": "eredivisie.fortuna-sittard",
+      "awayTeam": "eredivisie.pec-zwolle",
+      "homeScore": 0,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "eredivisie-2026-12-06-heerenveen-cambuur-mjtlek",
+      "date": "2026-12-06",
+      "startTime": "2026-12-06T11:15:00.000Z",
+      "round": "Regular season · Matchday 15",
+      "homeTeam": "eredivisie.heerenveen",
+      "awayTeam": "eredivisie.cambuur",
+      "homeScore": 2,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "eredivisie-2026-12-06-go-ahead-eagle-twente-ntbyc7",
+      "date": "2026-12-06",
+      "startTime": "2026-12-06T13:30:00.000Z",
+      "round": "Regular season · Matchday 15",
+      "homeTeam": "eredivisie.go-ahead-eagles",
+      "awayTeam": "eredivisie.twente",
+      "homeScore": 3,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "eredivisie-2026-12-06-ajax-utrecht-5cusxf",
+      "date": "2026-12-06",
+      "startTime": "2026-12-06T13:30:00.000Z",
+      "round": "Regular season · Matchday 15",
+      "homeTeam": "eredivisie.ajax",
+      "awayTeam": "eredivisie.utrecht",
+      "homeScore": 4,
+      "awayScore": 0,
       "neutralSite": false
     }
   ]

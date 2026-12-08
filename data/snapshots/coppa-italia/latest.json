@@ -5,7 +5,7 @@
   "season": "coppa-italia-2026-27",
   "seasonLabel": "2026/27",
   "periodLabel": "Round of 64",
-  "updatedAt": "2026-12-05T19:05:45.802Z",
+  "updatedAt": "2026-12-08T00:20:18.371Z",
   "source": "pitchlab-football-v2",
   "provenance": "derived",
   "isDemo": false,
@@ -460,6 +460,17 @@
       "gamesPlayed": 0,
       "adjustedFor": 1.45,
       "adjustedAgainst": 1.45
+    },
+    "coppa-italia.roma": {
+      "teamId": "coppa-italia.roma",
+      "name": "AS Roma",
+      "shortName": "Roma",
+      "code": "ROM",
+      "forPerGame": 1.45,
+      "againstPerGame": 1.45,
+      "gamesPlayed": 0,
+      "adjustedFor": 1.45,
+      "adjustedAgainst": 1.45
     }
   },
   "games": [
@@ -493,7 +504,7 @@
       "result": {
         "home": 0,
         "away": 2,
-        "observedAt": "2026-12-05T19:05:45.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -527,7 +538,7 @@
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-12-05T19:05:45.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -561,7 +572,7 @@
       "result": {
         "home": 3,
         "away": 0,
-        "observedAt": "2026-12-05T19:05:45.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -595,7 +606,7 @@
       "result": {
         "home": 2,
         "away": 0,
-        "observedAt": "2026-12-05T19:05:45.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -629,7 +640,7 @@
       "result": {
         "home": 2,
         "away": 0,
-        "observedAt": "2026-12-05T19:05:45.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -663,7 +674,7 @@
       "result": {
         "home": 0,
         "away": 2,
-        "observedAt": "2026-12-05T19:05:45.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -697,7 +708,7 @@
       "result": {
         "home": 0,
         "away": 1,
-        "observedAt": "2026-12-05T19:05:45.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -731,7 +742,7 @@
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-12-05T19:05:45.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -765,7 +776,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-05T19:05:45.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -799,7 +810,7 @@
       "result": {
         "home": 5,
         "away": 2,
-        "observedAt": "2026-12-05T19:05:45.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -833,7 +844,7 @@
       "result": {
         "home": 1,
         "away": 2,
-        "observedAt": "2026-12-05T19:05:45.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -867,7 +878,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-12-05T19:05:45.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -901,7 +912,7 @@
       "result": {
         "home": 3,
         "away": 0,
-        "observedAt": "2026-12-05T19:05:45.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -935,7 +946,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-12-05T19:05:45.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -969,7 +980,7 @@
       "result": {
         "home": 0,
         "away": 2,
-        "observedAt": "2026-12-05T19:05:45.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -1003,7 +1014,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-05T19:05:45.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -1058,6 +1069,33 @@
         "shortName": "Fiorentina",
         "code": "FIO",
         "logoUrl": "https://sports.bzzoiro.com/img/team/68/?bg=transparent"
+      },
+      "neutralSite": false
+    },
+    {
+      "id": "coppa-italia-2027-01-12-roma-hellas-verona-xyg51u",
+      "league": "coppa-italia",
+      "season": "coppa-italia-2026-27",
+      "week": 5,
+      "round": "Round of 16",
+      "phase": "Round of 16",
+      "startTime": "2027-01-12T20:00:00.000Z",
+      "status": "scheduled",
+      "home": {
+        "id": "coppa-italia.roma",
+        "league": "coppa-italia",
+        "name": "AS Roma",
+        "shortName": "Roma",
+        "code": "ROM",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/65/?bg=transparent"
+      },
+      "away": {
+        "id": "coppa-italia.hellas-verona",
+        "league": "coppa-italia",
+        "name": "Hellas Verona",
+        "shortName": "Hellas Verona",
+        "code": "HEL",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/76/?bg=transparent"
       },
       "neutralSite": false
     }
@@ -1642,11 +1680,11 @@
         "referee": "Andrea Zanotti",
         "refereeStats": {
           "country": "Italy",
-          "matches": 39,
-          "avgYellow": 0.92,
+          "matches": 40,
+          "avgYellow": 0.97,
           "avgRed": 0.05,
-          "avgFouls": 27.3,
-          "avgGoals": 2.46
+          "avgFouls": 27.7,
+          "avgGoals": 2.45
         },
         "weather": {
           "description": "rain",
@@ -2246,11 +2284,11 @@
         "referee": "Daniele Perenzoni",
         "refereeStats": {
           "country": "Italy",
-          "matches": 46,
-          "avgYellow": 1.26,
+          "matches": 47,
+          "avgYellow": 1.34,
           "avgRed": 0.09,
-          "avgFouls": 27,
-          "avgGoals": 2.2
+          "avgFouls": 26.8,
+          "avgGoals": 2.19
         },
         "halfTimeScore": {
           "home": 1,
@@ -2836,11 +2874,11 @@
         "referee": "Kevin Bonacina",
         "refereeStats": {
           "country": "Italy",
-          "matches": 49,
-          "avgYellow": 1.55,
-          "avgRed": 0.08,
-          "avgFouls": 27.4,
-          "avgGoals": 2.82
+          "matches": 50,
+          "avgYellow": 1.58,
+          "avgRed": 0.1,
+          "avgFouls": 27.3,
+          "avgGoals": 2.84
         },
         "weather": {
           "description": "cloudy"
@@ -3135,11 +3173,11 @@
         "referee": "Daniele Perenzoni",
         "refereeStats": {
           "country": "Italy",
-          "matches": 46,
-          "avgYellow": 1.26,
+          "matches": 47,
+          "avgYellow": 1.34,
           "avgRed": 0.09,
-          "avgFouls": 27,
-          "avgGoals": 2.2
+          "avgFouls": 26.8,
+          "avgGoals": 2.19
         },
         "weather": {
           "description": "cloudy"
@@ -4340,11 +4378,11 @@
         "referee": "Andrea Zanotti",
         "refereeStats": {
           "country": "Italy",
-          "matches": 39,
-          "avgYellow": 0.92,
+          "matches": 40,
+          "avgYellow": 0.97,
           "avgRed": 0.05,
-          "avgFouls": 27.3,
-          "avgGoals": 2.46
+          "avgFouls": 27.7,
+          "avgGoals": 2.45
         },
         "weather": {
           "description": "cloudy",
@@ -6429,6 +6467,285 @@
         "venueCity": "Naples",
         "venueCountry": "Italy",
         "venueCapacity": 54726
+      }
+    },
+    "coppa-italia-2027-01-12-roma-hellas-verona-xyg51u": {
+      "game": "coppa-italia-2027-01-12-roma-hellas-verona-xyg51u",
+      "model": {
+        "id": "pitchlab-statistical-coppa-italia",
+        "version": "1.0.0",
+        "status": "reference",
+        "label": "Modelo PitchLab · en validación"
+      },
+      "projection": {
+        "home": 1.5314595174879853,
+        "away": 1.516017056597263,
+        "total": 3.0474765740852483
+      },
+      "x12": [
+        0.37413850631372353,
+        0.25846732200344624,
+        0.36739416965699107
+      ],
+      "probabilities": [
+        {
+          "market": "h2h",
+          "selection": "Roma gana",
+          "p": 0.37413850631372353,
+          "fairOdds": 2.6728069501658767
+        },
+        {
+          "market": "h2h",
+          "selection": "Empate",
+          "p": 0.25846732200344624,
+          "fairOdds": 3.8689610440838114
+        },
+        {
+          "market": "h2h",
+          "selection": "Hellas Verona gana",
+          "p": 0.36739416965699107,
+          "fairOdds": 2.7218722630618406
+        },
+        {
+          "market": "double_chance",
+          "selection": "Roma o empate",
+          "p": 0.6326058283171698,
+          "fairOdds": 1.580763178644996
+        },
+        {
+          "market": "double_chance",
+          "selection": "Hellas Verona o empate",
+          "p": 0.6258614916604373,
+          "fairOdds": 1.5977976170845043
+        },
+        {
+          "market": "double_chance",
+          "selection": "Sin empate",
+          "p": 0.7415326759707146,
+          "fairOdds": 1.3485582394476883
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 1.5",
+          "line": 1.5,
+          "p": 0.8078315514289811,
+          "fairOdds": 1.237881830972175
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 2.5",
+          "line": 2.5,
+          "p": 0.5873620620460711,
+          "fairOdds": 1.7025273925873046
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 2.5",
+          "line": 2.5,
+          "p": 0.4126379379539289,
+          "fairOdds": 2.423432040588692
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 3.5",
+          "line": 3.5,
+          "p": 0.3634035273144195,
+          "fairOdds": 2.7517619528629185
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 3.5",
+          "line": 3.5,
+          "p": 0.6365964726855805,
+          "fairOdds": 1.5708538185600458
+        },
+        {
+          "market": "btts",
+          "selection": "Sí",
+          "p": 0.6116739806665872,
+          "fairOdds": 1.6348578353949677
+        },
+        {
+          "market": "btts",
+          "selection": "No",
+          "p": 0.3883260193334128,
+          "fairOdds": 2.575155797483171
+        }
+      ],
+      "marketGroups": [
+        {
+          "group": "Resultado",
+          "rows": [
+            {
+              "market": "h2h",
+              "selection": "home",
+              "label": "Roma gana",
+              "p": 0.37413850631372353,
+              "fairOdds": 2.6728069501658767
+            },
+            {
+              "market": "h2h",
+              "selection": "draw",
+              "label": "Empate",
+              "p": 0.25846732200344624,
+              "fairOdds": 3.8689610440838114
+            },
+            {
+              "market": "h2h",
+              "selection": "away",
+              "label": "Hellas Verona gana",
+              "p": 0.36739416965699107,
+              "fairOdds": 2.7218722630618406
+            }
+          ]
+        },
+        {
+          "group": "Doble oportunidad",
+          "rows": [
+            {
+              "market": "double_chance",
+              "selection": "1x",
+              "label": "Roma o empate",
+              "p": 0.6326058283171698,
+              "fairOdds": 1.580763178644996
+            },
+            {
+              "market": "double_chance",
+              "selection": "x2",
+              "label": "Hellas Verona o empate",
+              "p": 0.6258614916604373,
+              "fairOdds": 1.5977976170845043
+            },
+            {
+              "market": "double_chance",
+              "selection": "12",
+              "label": "Sin empate",
+              "p": 0.7415326759707146,
+              "fairOdds": 1.3485582394476883
+            }
+          ]
+        },
+        {
+          "group": "Goles totales",
+          "rows": [
+            {
+              "market": "totals",
+              "selection": "over_1.5",
+              "label": "Más de 1.5",
+              "line": 1.5,
+              "p": 0.8078315514289811,
+              "fairOdds": 1.237881830972175
+            },
+            {
+              "market": "totals",
+              "selection": "over_2.5",
+              "label": "Más de 2.5",
+              "line": 2.5,
+              "p": 0.5873620620460711,
+              "fairOdds": 1.7025273925873046
+            },
+            {
+              "market": "totals",
+              "selection": "under_2.5",
+              "label": "Menos de 2.5",
+              "line": 2.5,
+              "p": 0.4126379379539289,
+              "fairOdds": 2.423432040588692
+            },
+            {
+              "market": "totals",
+              "selection": "over_3.5",
+              "label": "Más de 3.5",
+              "line": 3.5,
+              "p": 0.3634035273144195,
+              "fairOdds": 2.7517619528629185
+            },
+            {
+              "market": "totals",
+              "selection": "under_3.5",
+              "label": "Menos de 3.5",
+              "line": 3.5,
+              "p": 0.6365964726855805,
+              "fairOdds": 1.5708538185600458
+            }
+          ]
+        },
+        {
+          "group": "Ambos anotan",
+          "rows": [
+            {
+              "market": "btts",
+              "selection": "yes",
+              "label": "Sí",
+              "p": 0.6116739806665872,
+              "fairOdds": 1.6348578353949677
+            },
+            {
+              "market": "btts",
+              "selection": "no",
+              "label": "No",
+              "p": 0.3883260193334128,
+              "fairOdds": 2.575155797483171
+            }
+          ]
+        }
+      ],
+      "mostLikelyScore": {
+        "home": 1,
+        "away": 1,
+        "p": 0.11905046727320628
+      },
+      "factors": [
+        {
+          "key": "home_attack",
+          "label": "Ataque local",
+          "value": "1.45 goles/partido",
+          "detail": "0 partidos · ajustado a 1.45"
+        },
+        {
+          "key": "away_defense",
+          "label": "Defensa visitante",
+          "value": "1.50 recibidos/partido",
+          "detail": "ajustado a 1.46"
+        },
+        {
+          "key": "away_attack",
+          "label": "Ataque visitante",
+          "value": "2.00 goles/partido",
+          "detail": "ajustado a 1.59"
+        },
+        {
+          "key": "home_defense",
+          "label": "Defensa local",
+          "value": "1.45 recibidos/partido",
+          "detail": "ajustado a 1.45"
+        },
+        {
+          "key": "home_advantage",
+          "label": "Localía",
+          "value": "Incluida",
+          "detail": "Ajuste del modelo PitchLab"
+        },
+        {
+          "key": "sample_size",
+          "label": "Muestra",
+          "value": "0 y 2 partidos",
+          "detail": "Temporada actual"
+        }
+      ],
+      "steps": [
+        "Sincronizando Coppa Italia · corte 8 dic 2026, 00:20",
+        "Fuerza de ataque y defensa · ROM 1.45 / 1.45 · HEL 2.00 / 1.50",
+        "Ajuste por localía y tamaño de muestra (0 partidos)",
+        "Proyección de goles 1.53 – 1.52",
+        "Evaluando 196 marcadores posibles",
+        "13 mercados listos · marcador más probable 1–1"
+      ],
+      "inputsAsOf": "2026-12-08T00:20:18.371Z",
+      "publishedAt": "2026-12-08T00:20:18.371Z",
+      "source": "pitchlab-football-v2",
+      "matchContext": {
+        "stageName": "Round of 16"
       }
     }
   },

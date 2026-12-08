@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "championship",
   "seasonLabel": "2026/27",
-  "observedAt": "2026-12-06T19:04:09.802Z",
+  "observedAt": "2026-12-08T00:20:18.371Z",
   "teams": [
     {
       "teamId": "championship.millwall",
@@ -10,7 +10,7 @@
       "teamName": "Millwall",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-06T19:04:09.802Z",
+      "updatedAt": "2026-12-08T00:20:18.371Z",
       "players": [
         {
           "id": "championship.millwall.alfie-doughty",
@@ -472,7 +472,7 @@
           "nationality": "England",
           "nationalityCode": null,
           "photoKey": "pl-p:26769",
-          "availability": "doubtful",
+          "availability": "injured",
           "injuryDetail": "Muscle Injury",
           "expectedReturn": null,
           "stats": {
@@ -938,43 +938,6 @@
           "candidatePicks": []
         },
         {
-          "id": "championship.millwall.sacha-tsugita-vieira",
-          "slug": "sacha-tsugita-vieira",
-          "name": "Sacha Tsugita Vieira",
-          "shortName": "S. T. Vieira",
-          "jersey": "51",
-          "positionGroup": "MID",
-          "positionLabel": "Mediocampista",
-          "age": 18,
-          "birthDate": "2008-06-09",
-          "heightCm": null,
-          "weightKg": null,
-          "preferredFoot": "R",
-          "nationality": "Japan",
-          "nationalityCode": null,
-          "photoKey": "pl-p:75785",
-          "availability": "available",
-          "injuryDetail": null,
-          "expectedReturn": null,
-          "stats": {
-            "appearances": 0,
-            "subIns": 0,
-            "goals": 0,
-            "assists": 0,
-            "shots": 0,
-            "shotsOnTarget": 0,
-            "foulsCommitted": 0,
-            "foulsSuffered": 0,
-            "yellowCards": 0,
-            "redCards": 0,
-            "offsides": 0,
-            "saves": 0,
-            "shotsFaced": 0,
-            "goalsConceded": 0
-          },
-          "candidatePicks": []
-        },
-        {
           "id": "championship.millwall.tairyk-arconte",
           "slug": "tairyk-arconte",
           "name": "Tairyk Arconte",
@@ -1204,7 +1167,7 @@
       "teamName": "Burnley",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-06T19:04:09.802Z",
+      "updatedAt": "2026-12-08T00:20:18.371Z",
       "players": [
         {
           "id": "championship.burnley.aaron-ramsey",
@@ -1703,8 +1666,8 @@
           "nationality": "Sweden",
           "nationalityCode": null,
           "photoKey": "pl-p:404",
-          "availability": "available",
-          "injuryDetail": null,
+          "availability": "doubtful",
+          "injuryDetail": "Muscle Injury",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -2398,7 +2361,7 @@
       "teamName": "Derby County",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-06T19:04:09.802Z",
+      "updatedAt": "2026-12-08T00:20:18.371Z",
       "players": [
         {
           "id": "championship.derby-county.alex-mowatt",
@@ -3289,6 +3252,43 @@
           "candidatePicks": []
         },
         {
+          "id": "championship.derby-county.raymond-offor",
+          "slug": "raymond-offor",
+          "name": "Raymond Offor",
+          "shortName": "R. Offor",
+          "jersey": "42",
+          "positionGroup": "DEF",
+          "positionLabel": "Defensa",
+          "age": 19,
+          "birthDate": "2007-08-26",
+          "heightCm": 196,
+          "weightKg": null,
+          "preferredFoot": null,
+          "nationality": "Ireland",
+          "nationalityCode": null,
+          "photoKey": "pl-p:12981",
+          "availability": "available",
+          "injuryDetail": null,
+          "expectedReturn": null,
+          "stats": {
+            "appearances": 0,
+            "subIns": 0,
+            "goals": 0,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsSuffered": 0,
+            "yellowCards": 0,
+            "redCards": 0,
+            "offsides": 0,
+            "saves": 0,
+            "shotsFaced": 0,
+            "goalsConceded": 0
+          },
+          "candidatePicks": []
+        },
+        {
           "id": "championship.derby-county.rhian-brewster",
           "slug": "rhian-brewster",
           "name": "Rhian Brewster",
@@ -3555,7 +3555,7 @@
       "teamName": "Watford",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-06T19:04:09.802Z",
+      "updatedAt": "2026-12-08T00:20:18.371Z",
       "players": [
         {
           "id": "championship.watford.albert-eames",
@@ -3795,6 +3795,43 @@
           "nationality": "Italy",
           "nationalityCode": null,
           "photoKey": "pl-p:946",
+          "availability": "available",
+          "injuryDetail": null,
+          "expectedReturn": null,
+          "stats": {
+            "appearances": 0,
+            "subIns": 0,
+            "goals": 0,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsSuffered": 0,
+            "yellowCards": 0,
+            "redCards": 0,
+            "offsides": 0,
+            "saves": 0,
+            "shotsFaced": 0,
+            "goalsConceded": 0
+          },
+          "candidatePicks": []
+        },
+        {
+          "id": "championship.watford.gabriel-ortelli",
+          "slug": "gabriel-ortelli",
+          "name": "Gabriel Ortelli",
+          "shortName": "G. Ortelli",
+          "jersey": null,
+          "positionGroup": "GK",
+          "positionLabel": "Portero",
+          "age": 20,
+          "birthDate": "2006-06-19",
+          "heightCm": 188,
+          "weightKg": null,
+          "preferredFoot": "R",
+          "nationality": "Cyprus",
+          "nationalityCode": null,
+          "photoKey": "pl-p:45693",
           "availability": "available",
           "injuryDetail": null,
           "expectedReturn": null,
@@ -4239,8 +4276,8 @@
           "nationality": "England",
           "nationalityCode": null,
           "photoKey": "pl-p:6031",
-          "availability": "available",
-          "injuryDetail": null,
+          "availability": "injured",
+          "injuryDetail": "Ankle Injury",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -4609,7 +4646,7 @@
           "nationality": "France",
           "nationalityCode": null,
           "photoKey": "pl-p:3847",
-          "availability": "doubtful",
+          "availability": "injured",
           "injuryDetail": "Muscle Injury",
           "expectedReturn": null,
           "stats": {
@@ -4712,7 +4749,7 @@
       "teamName": "Birmingham City",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-06T19:04:09.802Z",
+      "updatedAt": "2026-12-08T00:20:18.371Z",
       "players": [
         {
           "id": "championship.birmingham-city.alex-cochrane",
@@ -5322,8 +5359,8 @@
           "nationality": "Scotland",
           "nationalityCode": null,
           "photoKey": "pl-p:6097",
-          "availability": "available",
-          "injuryDetail": null,
+          "availability": "injured",
+          "injuryDetail": "Cruciate Ligament Injury",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -5684,7 +5721,7 @@
       "teamName": "Bolton Wanderers",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-06T19:04:09.802Z",
+      "updatedAt": "2026-12-08T00:20:18.371Z",
       "players": [
         {
           "id": "championship.bolton-wanderers.akin-famewo",
@@ -6183,8 +6220,8 @@
           "nationality": "Wales",
           "nationalityCode": null,
           "photoKey": "pl-p:17256",
-          "availability": "available",
-          "injuryDetail": null,
+          "availability": "suspended",
+          "injuryDetail": "yellow_card_accumulation_suspension",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -6517,7 +6554,7 @@
           "nationalityCode": null,
           "photoKey": "pl-p:26758",
           "availability": "injured",
-          "injuryDetail": "Muscle Injury",
+          "injuryDetail": "Calf Injury",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -6693,7 +6730,7 @@
       "teamName": "Swansea City",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-06T19:04:09.802Z",
+      "updatedAt": "2026-12-08T00:20:18.371Z",
       "players": [
         {
           "id": "championship.swansea-city.adam-idah",
@@ -6712,7 +6749,7 @@
           "nationalityCode": null,
           "photoKey": "pl-p:6537",
           "availability": "injured",
-          "injuryDetail": "Thigh Injury",
+          "injuryDetail": "Ankle Injury",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -7776,7 +7813,7 @@
       "teamName": "Cardiff City",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-06T19:04:09.802Z",
+      "updatedAt": "2026-12-08T00:20:18.371Z",
       "players": [
         {
           "id": "championship.cardiff-city.alex-robertson",
@@ -8016,6 +8053,43 @@
           "nationality": "Wales",
           "nationalityCode": null,
           "photoKey": "pl-p:26939",
+          "availability": "available",
+          "injuryDetail": null,
+          "expectedReturn": null,
+          "stats": {
+            "appearances": 0,
+            "subIns": 0,
+            "goals": 0,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsSuffered": 0,
+            "yellowCards": 0,
+            "redCards": 0,
+            "offsides": 0,
+            "saves": 0,
+            "shotsFaced": 0,
+            "goalsConceded": 0
+          },
+          "candidatePicks": []
+        },
+        {
+          "id": "championship.cardiff-city.dakarai-mafico",
+          "slug": "dakarai-mafico",
+          "name": "Dakarai Mafico",
+          "shortName": "D. Mafico",
+          "jersey": "22",
+          "positionGroup": "MID",
+          "positionLabel": "Mediocampista",
+          "age": 20,
+          "birthDate": "2006-12-07",
+          "heightCm": null,
+          "weightKg": null,
+          "preferredFoot": "L",
+          "nationality": "Wales",
+          "nationalityCode": null,
+          "photoKey": "pl-p:30015",
           "availability": "available",
           "injuryDetail": null,
           "expectedReturn": null,
@@ -8719,7 +8793,7 @@
           "nationality": "England",
           "nationalityCode": null,
           "photoKey": "pl-p:26945",
-          "availability": "injured",
+          "availability": "doubtful",
           "injuryDetail": "Muscle Injury",
           "expectedReturn": null,
           "stats": {

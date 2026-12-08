@@ -4,8 +4,8 @@
   "logoUrl": "https://sports.bzzoiro.com/img/league/111/?bg=transparent",
   "season": "primera-chile-2026",
   "seasonLabel": "2026",
-  "periodLabel": "Regular season · Matchday 28",
-  "updatedAt": "2026-12-06T19:04:09.802Z",
+  "periodLabel": "Regular season · Matchday 29",
+  "updatedAt": "2026-12-08T00:20:18.371Z",
   "source": "pitchlab-football-v2",
   "provenance": "derived",
   "isDemo": false,
@@ -15,11 +15,11 @@
       "name": "Unión La Calera",
       "shortName": "Unión La Calera",
       "code": "UNI",
-      "forPerGame": 0.9285714285714286,
-      "againstPerGame": 1.1428571428571428,
-      "gamesPlayed": 14,
-      "adjustedFor": 0.9869555059171445,
-      "adjustedAgainst": 1.0846102973657499
+      "forPerGame": 0.9333333333333333,
+      "againstPerGame": 1.0666666666666667,
+      "gamesPlayed": 15,
+      "adjustedFor": 0.9821324703178398,
+      "adjustedAgainst": 0.9950573403588678
     },
     "primera-chile.everton-vina-mar": {
       "teamId": "primera-chile.everton-vina-mar",
@@ -29,19 +29,19 @@
       "forPerGame": 2,
       "againstPerGame": 1.6,
       "gamesPlayed": 15,
-      "adjustedFor": 1.5646819517435238,
-      "adjustedAgainst": 1.3343450837393018
+      "adjustedFor": 1.5526598976447585,
+      "adjustedAgainst": 1.3276559285185063
     },
     "primera-chile.colo-colo": {
       "teamId": "primera-chile.colo-colo",
       "name": "Colo-Colo",
       "shortName": "Colo-Colo",
       "code": "COL",
-      "forPerGame": 2.5,
-      "againstPerGame": 1.4285714285714286,
-      "gamesPlayed": 14,
-      "adjustedFor": 1.8231758320306044,
-      "adjustedAgainst": 1.2560770045749519
+      "forPerGame": 2.3333333333333335,
+      "againstPerGame": 1.4,
+      "gamesPlayed": 15,
+      "adjustedFor": 1.7213741209012254,
+      "adjustedAgainst": 1.215044472876042
     },
     "primera-chile.deportes-limache": {
       "teamId": "primera-chile.deportes-limache",
@@ -51,19 +51,19 @@
       "forPerGame": 1.4,
       "againstPerGame": 1.4666666666666666,
       "gamesPlayed": 15,
-      "adjustedFor": 1.2211971292292563,
-      "adjustedAgainst": 1.2609294883534456
+      "adjustedFor": 1.2096308360529078,
+      "adjustedAgainst": 1.2534915091785512
     },
     "primera-chile.coquimbo-unido": {
       "teamId": "primera-chile.coquimbo-unido",
       "name": "Coquimbo Unido",
       "shortName": "Coquimbo Unido",
       "code": "COQ",
-      "forPerGame": 1.5714285714285714,
-      "againstPerGame": 1.4285714285714286,
-      "gamesPlayed": 14,
-      "adjustedFor": 1.3277335636110745,
-      "adjustedAgainst": 1.229677306545975
+      "forPerGame": 1.5333333333333334,
+      "againstPerGame": 1.4666666666666666,
+      "gamesPlayed": 15,
+      "adjustedFor": 1.3010762621656824,
+      "adjustedAgainst": 1.2480511322676633
     },
     "primera-chile.universidad-concepcion": {
       "teamId": "primera-chile.universidad-concepcion",
@@ -73,8 +73,8 @@
       "forPerGame": 0.8,
       "againstPerGame": 2.066666666666667,
       "gamesPlayed": 15,
-      "adjustedFor": 0.9274274364222855,
-      "adjustedAgainst": 1.587311533785306
+      "adjustedFor": 0.9169088098831826,
+      "adjustedAgainst": 1.5812190659414969
     },
     "primera-chile.huachipato": {
       "teamId": "primera-chile.huachipato",
@@ -84,19 +84,19 @@
       "forPerGame": 0.9333333333333333,
       "againstPerGame": 1.4666666666666666,
       "gamesPlayed": 15,
-      "adjustedFor": 0.9670157651068472,
-      "adjustedAgainst": 1.218492976388403
+      "adjustedFor": 0.9565942713698815,
+      "adjustedAgainst": 1.2109456806834622
     },
     "primera-chile.cobresal": {
       "teamId": "primera-chile.cobresal",
       "name": "Cobresal",
       "shortName": "Cobresal",
       "code": "COB",
-      "forPerGame": 1.6428571428571428,
-      "againstPerGame": 1.7857142857142858,
-      "gamesPlayed": 14,
-      "adjustedFor": 1.3586542525649428,
-      "adjustedAgainst": 1.4408781832061808
+      "forPerGame": 1.6,
+      "againstPerGame": 1.6666666666666667,
+      "gamesPlayed": 15,
+      "adjustedFor": 1.3130880512444096,
+      "adjustedAgainst": 1.346376271725271
     },
     "primera-chile.universidad-catolica": {
       "teamId": "primera-chile.universidad-catolica",
@@ -106,8 +106,8 @@
       "forPerGame": 1.7333333333333334,
       "againstPerGame": 1.4,
       "gamesPlayed": 15,
-      "adjustedFor": 1.4086927620554324,
-      "adjustedAgainst": 1.2136362321096945
+      "adjustedFor": 1.3973641165737836,
+      "adjustedAgainst": 1.207399946158414
     },
     "primera-chile.deportes-la-serena": {
       "teamId": "primera-chile.deportes-la-serena",
@@ -117,8 +117,8 @@
       "forPerGame": 1.5333333333333334,
       "againstPerGame": 1.3333333333333333,
       "gamesPlayed": 15,
-      "adjustedFor": 1.3052587795339134,
-      "adjustedAgainst": 1.1581381993662638
+      "adjustedFor": 1.2943432843712213,
+      "adjustedAgainst": 1.1512852829241367
     },
     "primera-chile.nublense": {
       "teamId": "primera-chile.nublense",
@@ -128,8 +128,8 @@
       "forPerGame": 1.2666666666666666,
       "againstPerGame": 1.6666666666666667,
       "gamesPlayed": 15,
-      "adjustedFor": 1.1725793346132585,
-      "adjustedAgainst": 1.3530545022276657
+      "adjustedFor": 1.163112970388392,
+      "adjustedAgainst": 1.3462696064066433
     },
     "primera-chile.palestino": {
       "teamId": "primera-chile.palestino",
@@ -139,8 +139,8 @@
       "forPerGame": 1.1333333333333333,
       "againstPerGame": 1.5333333333333334,
       "gamesPlayed": 15,
-      "adjustedFor": 1.0734591352366054,
-      "adjustedAgainst": 1.2839272865146993
+      "adjustedFor": 1.0632675131932334,
+      "adjustedAgainst": 1.2765567269008564
     },
     "primera-chile.audax-italiano": {
       "teamId": "primera-chile.audax-italiano",
@@ -150,19 +150,19 @@
       "forPerGame": 0.9333333333333333,
       "againstPerGame": 1.2666666666666666,
       "gamesPlayed": 15,
-      "adjustedFor": 0.9835672990383456,
-      "adjustedAgainst": 1.1261469228177765
+      "adjustedFor": 0.9730125814111866,
+      "adjustedAgainst": 1.1186310976143088
     },
     "primera-chile.universidad-chile": {
       "teamId": "primera-chile.universidad-chile",
       "name": "Universidad de Chile",
       "shortName": "Universidad de Chile",
       "code": "UNI",
-      "forPerGame": 2.5714285714285716,
-      "againstPerGame": 0.9285714285714286,
-      "gamesPlayed": 14,
-      "adjustedFor": 1.8374924806144168,
-      "adjustedAgainst": 0.9810107396140482
+      "forPerGame": 2.4,
+      "againstPerGame": 0.9333333333333333,
+      "gamesPlayed": 15,
+      "adjustedFor": 1.7449921674297995,
+      "adjustedAgainst": 0.9794328219082991
     },
     "primera-chile.deportes-concepcion": {
       "teamId": "primera-chile.deportes-concepcion",
@@ -172,124 +172,22 @@
       "forPerGame": 1.1333333333333333,
       "againstPerGame": 0.8666666666666667,
       "gamesPlayed": 15,
-      "adjustedFor": 1.0645567660720725,
-      "adjustedAgainst": 0.9520808743405607
+      "adjustedFor": 1.053482010877483,
+      "adjustedAgainst": 0.9449587432052989
     },
     "primera-chile.o-higgins": {
       "teamId": "primera-chile.o-higgins",
       "name": "O'Higgins",
       "shortName": "O'Higgins",
       "code": "OHI",
-      "forPerGame": 1.0714285714285714,
-      "againstPerGame": 1.6428571428571428,
-      "gamesPlayed": 14,
-      "adjustedFor": 1.0745886041407566,
-      "adjustedAgainst": 1.3193282164817755
+      "forPerGame": 1.1333333333333333,
+      "againstPerGame": 1.6,
+      "gamesPlayed": 15,
+      "adjustedFor": 1.0904264359554032,
+      "adjustedAgainst": 1.2964046570301495
     }
   },
   "games": [
-    {
-      "id": "primera-chile-2026-11-22-huachipato-deportes-conce-l2h1aw",
-      "league": "primera-chile",
-      "season": "primera-chile-2026",
-      "week": 28,
-      "round": "Regular season · Matchday 28",
-      "phase": "Regular season",
-      "startTime": "2026-11-22T15:00:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "primera-chile.huachipato",
-        "league": "primera-chile",
-        "name": "Huachipato",
-        "shortName": "Huachipato",
-        "code": "HUA",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/804/?bg=transparent"
-      },
-      "away": {
-        "id": "primera-chile.deportes-concepcion",
-        "league": "primera-chile",
-        "name": "Deportes Concepción",
-        "shortName": "Deportes Concepción",
-        "code": "DEP",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/4580/?bg=transparent"
-      },
-      "referee": "Claudio Diaz Mera",
-      "neutralSite": false,
-      "result": {
-        "home": 0,
-        "away": 0,
-        "observedAt": "2026-12-06T19:04:09.802Z",
-        "source": "pitchlab-feed"
-      }
-    },
-    {
-      "id": "primera-chile-2026-11-22-colo-colo-universidad-ca-djgjb7",
-      "league": "primera-chile",
-      "season": "primera-chile-2026",
-      "week": 28,
-      "round": "Regular season · Matchday 28",
-      "phase": "Regular season",
-      "startTime": "2026-11-22T21:00:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "primera-chile.colo-colo",
-        "league": "primera-chile",
-        "name": "Colo-Colo",
-        "shortName": "Colo-Colo",
-        "code": "COL",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/2627/?bg=transparent"
-      },
-      "away": {
-        "id": "primera-chile.universidad-catolica",
-        "league": "primera-chile",
-        "name": "Universidad Católica",
-        "shortName": "Universidad Católica",
-        "code": "UNI",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/779/?bg=transparent"
-      },
-      "referee": "Jose Cabero Rebolledo",
-      "neutralSite": false,
-      "result": {
-        "home": 3,
-        "away": 0,
-        "observedAt": "2026-12-06T19:04:09.802Z",
-        "source": "pitchlab-feed"
-      }
-    },
-    {
-      "id": "primera-chile-2026-11-22-deportes-limac-deportes-la-se-qgz024",
-      "league": "primera-chile",
-      "season": "primera-chile-2026",
-      "week": 28,
-      "round": "Regular season · Matchday 28",
-      "phase": "Regular season",
-      "startTime": "2026-11-22T23:30:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "primera-chile.deportes-limache",
-        "league": "primera-chile",
-        "name": "Deportes Limache",
-        "shortName": "Deportes Limache",
-        "code": "DEP",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/9436/?bg=transparent"
-      },
-      "away": {
-        "id": "primera-chile.deportes-la-serena",
-        "league": "primera-chile",
-        "name": "Deportes La Serena",
-        "shortName": "Deportes La Serena",
-        "code": "DEP",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/4577/?bg=transparent"
-      },
-      "referee": "Mathias Riquelme",
-      "neutralSite": false,
-      "result": {
-        "home": 1,
-        "away": 2,
-        "observedAt": "2026-12-06T19:04:09.802Z",
-        "source": "pitchlab-feed"
-      }
-    },
     {
       "id": "primera-chile-2026-11-28-coquimbo-unido-deportes-limac-drrh3w",
       "league": "primera-chile",
@@ -320,7 +218,7 @@
       "result": {
         "home": 3,
         "away": 1,
-        "observedAt": "2026-12-06T19:04:09.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -354,7 +252,7 @@
       "result": {
         "home": 2,
         "away": 2,
-        "observedAt": "2026-12-06T19:04:09.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -388,7 +286,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-06T19:04:09.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -422,7 +320,7 @@
       "result": {
         "home": 1,
         "away": 5,
-        "observedAt": "2026-12-06T19:04:09.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -456,7 +354,7 @@
       "result": {
         "home": 2,
         "away": 0,
-        "observedAt": "2026-12-06T19:04:09.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -490,7 +388,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-06T19:04:09.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -524,7 +422,7 @@
       "result": {
         "home": 2,
         "away": 2,
-        "observedAt": "2026-12-06T19:04:09.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -558,7 +456,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-06T19:04:09.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -592,7 +490,7 @@
       "result": {
         "home": 0,
         "away": 3,
-        "observedAt": "2026-12-06T19:04:09.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -626,7 +524,7 @@
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-12-06T19:04:09.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -660,7 +558,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-12-06T19:04:09.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -694,7 +592,7 @@
       "result": {
         "home": 0,
         "away": 0,
-        "observedAt": "2026-12-06T19:04:09.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -728,7 +626,7 @@
       "result": {
         "home": 0,
         "away": 3,
-        "observedAt": "2026-12-06T19:04:09.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -740,7 +638,7 @@
       "round": "Regular season · Matchday 30",
       "phase": "Regular season",
       "startTime": "2026-12-06T21:00:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "primera-chile.universidad-chile",
         "league": "primera-chile",
@@ -758,7 +656,13 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/5267/?bg=transparent"
       },
       "referee": "Hector Jona",
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 0,
+        "away": 1,
+        "observedAt": "2026-12-08T00:20:18.371Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "primera-chile-2026-12-06-o-higgins-coquimbo-unido-nj0901",
@@ -768,7 +672,7 @@
       "round": "Regular season · Matchday 30",
       "phase": "Regular season",
       "startTime": "2026-12-06T21:00:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "primera-chile.o-higgins",
         "league": "primera-chile",
@@ -786,7 +690,13 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/783/?bg=transparent"
       },
       "referee": "Cristian Garay",
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 2,
+        "away": 1,
+        "observedAt": "2026-12-08T00:20:18.371Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "primera-chile-2026-12-06-cobresal-colo-colo-d6t44r",
@@ -796,7 +706,7 @@
       "round": "Regular season · Matchday 30",
       "phase": "Regular season",
       "startTime": "2026-12-06T21:00:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "primera-chile.cobresal",
         "league": "primera-chile",
@@ -814,1472 +724,16 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/2627/?bg=transparent"
       },
       "referee": "Diego Flores Seguel",
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 1,
+        "away": 0,
+        "observedAt": "2026-12-08T00:20:18.371Z",
+        "source": "pitchlab-feed"
+      }
     }
   ],
   "analyses": {
-    "primera-chile-2026-11-22-huachipato-deportes-conce-l2h1aw": {
-      "game": "primera-chile-2026-11-22-huachipato-deportes-conce-l2h1aw",
-      "model": {
-        "id": "pitchlab-statistical-primera-chile",
-        "version": "2.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 0.7592980305472967,
-        "away": 1.239726152707025,
-        "total": 1.9990241832543216,
-        "margin": -0.4804281221597282
-      },
-      "x12": [
-        0.2337856527380994,
-        0.28357342502373023,
-        0.4826409222381705
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Huachipato gana",
-          "p": 0.2337856527380994,
-          "fairOdds": 4.277422452096578
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.28357342502373023,
-          "fairOdds": 3.5264235353376896
-        },
-        {
-          "market": "h2h",
-          "selection": "Deportes Concepción gana",
-          "p": 0.4826409222381705,
-          "fairOdds": 2.0719337170222927
-        },
-        {
-          "market": "double_chance",
-          "selection": "Huachipato o empate",
-          "p": 0.5173590777618297,
-          "fairOdds": 1.9328935027604908
-        },
-        {
-          "market": "double_chance",
-          "selection": "Deportes Concepción o empate",
-          "p": 0.7662143472619007,
-          "fairOdds": 1.3051178218908874
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.7164265749762699,
-          "fairOdds": 1.3958164519973633
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.5873540051522265,
-          "fairOdds": 1.7025507466163046
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.3230594004134102,
-          "fairOdds": 3.0954059802015594
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.6769405995865898,
-          "fairOdds": 1.4772344879457722
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.14270042507048897,
-          "fairOdds": 7.007687605037163
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.857299574929511,
-          "fairOdds": 1.1664533953399219
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.371633170326048,
-          "fairOdds": 2.6908254694344476
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.628366829673952,
-          "fairOdds": 1.5914270976379858
-        },
-        {
-          "market": "team_totals",
-          "selection": "Huachipato más de 1.5",
-          "line": 1.5,
-          "p": 0.17665761711668093,
-          "fairOdds": 5.6606673197652615
-        },
-        {
-          "market": "team_totals",
-          "selection": "Huachipato menos de 1.5",
-          "line": 1.5,
-          "p": 0.8233423828833191,
-          "fairOdds": 1.2145615491067416
-        },
-        {
-          "market": "team_totals",
-          "selection": "Deportes Concepción más de 1.5",
-          "line": 1.5,
-          "p": 0.35168102714288474,
-          "fairOdds": 2.8434857806352722
-        },
-        {
-          "market": "team_totals",
-          "selection": "Deportes Concepción menos de 1.5",
-          "line": 1.5,
-          "p": 0.6483189728571153,
-          "fairOdds": 1.5424506174684982
-        },
-        {
-          "market": "correct_score",
-          "selection": "0–1",
-          "p": 0.17431842639236916,
-          "fairOdds": 5.7366281964313055
-        },
-        {
-          "market": "correct_score",
-          "selection": "0–0",
-          "p": 0.12909150115389642,
-          "fairOdds": 7.746443344925163
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–1",
-          "p": 0.12114249313286946,
-          "fairOdds": 8.254741784975458
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Huachipato gana",
-              "p": 0.2337856527380994,
-              "fairOdds": 4.277422452096578
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.28357342502373023,
-              "fairOdds": 3.5264235353376896
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Deportes Concepción gana",
-              "p": 0.4826409222381705,
-              "fairOdds": 2.0719337170222927
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Huachipato o empate",
-              "p": 0.5173590777618297,
-              "fairOdds": 1.9328935027604908
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Deportes Concepción o empate",
-              "p": 0.7662143472619007,
-              "fairOdds": 1.3051178218908874
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.7164265749762699,
-              "fairOdds": 1.3958164519973633
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.5873540051522265,
-              "fairOdds": 1.7025507466163046
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.3230594004134102,
-              "fairOdds": 3.0954059802015594
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.6769405995865898,
-              "fairOdds": 1.4772344879457722
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.14270042507048897,
-              "fairOdds": 7.007687605037163
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.857299574929511,
-              "fairOdds": 1.1664533953399219
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.371633170326048,
-              "fairOdds": 2.6908254694344476
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.628366829673952,
-              "fairOdds": 1.5914270976379858
-            }
-          ]
-        },
-        {
-          "group": "Goles por equipo (1.5)",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "Huachipato más de 1.5",
-              "line": 1.5,
-              "p": 0.17665761711668093,
-              "fairOdds": 5.6606673197652615
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "Huachipato menos de 1.5",
-              "line": 1.5,
-              "p": 0.8233423828833191,
-              "fairOdds": 1.2145615491067416
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "Deportes Concepción más de 1.5",
-              "line": 1.5,
-              "p": 0.35168102714288474,
-              "fairOdds": 2.8434857806352722
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "Deportes Concepción menos de 1.5",
-              "line": 1.5,
-              "p": 0.6483189728571153,
-              "fairOdds": 1.5424506174684982
-            }
-          ]
-        },
-        {
-          "group": "Marcador exacto (más probables)",
-          "rows": [
-            {
-              "market": "correct_score",
-              "selection": "0-1",
-              "label": "0–1",
-              "p": 0.17431842639236916,
-              "fairOdds": 5.7366281964313055
-            },
-            {
-              "market": "correct_score",
-              "selection": "0-0",
-              "label": "0–0",
-              "p": 0.12909150115389642,
-              "fairOdds": 7.746443344925163
-            },
-            {
-              "market": "correct_score",
-              "selection": "1-1",
-              "label": "1–1",
-              "p": 0.12114249313286946,
-              "fairOdds": 8.254741784975458
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 0,
-        "away": 1,
-        "p": 0.17431842639236916
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "0.56 goles/partido",
-          "detail": "23 % menos que la media · 12 partidos"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "0.73 concedidos/partido",
-          "detail": "43 % menos que la media · 12 partidos"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "1.24 goles/partido",
-          "detail": "8 % menos que la media · ajustado por rival"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "1.34 concedidos/partido",
-          "detail": "4 % más que la media · ajustado por rival"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "×1.35",
-          "detail": "estimada de 96 partidos"
-        },
-        {
-          "key": "uncertainty",
-          "label": "Intervalo 90%",
-          "value": "goles 1.4–3.0",
-          "detail": "local 9%–44% · 96 partidos"
-        },
-        {
-          "key": "home_position",
-          "label": "Posición local",
-          "value": "12.º · 13 pts",
-          "detail": "de 16 equipos"
-        },
-        {
-          "key": "away_position",
-          "label": "Posición visitante",
-          "value": "3.º · 24 pts",
-          "detail": "de 16 equipos"
-        },
-        {
-          "key": "home_form",
-          "label": "Forma local",
-          "value": "G-G-E-E-P · 8 pts",
-          "detail": "5 goles a favor · 2 en contra"
-        },
-        {
-          "key": "away_form",
-          "label": "Forma visitante",
-          "value": "E-E-P-G-G · 8 pts",
-          "detail": "6 goles a favor · 5 en contra"
-        }
-      ],
-      "steps": [
-        "Sincronizando Liga de Primera · corte 19 nov 2026, 10:05",
-        "Fuerza ajustada por rival · HUA 0.77 / 1.04 · DEP 0.92 / 0.57",
-        "Ponderando 84.6 partidos por antigüedad y calidad del rival",
-        "Proyección de goles 0.76 – 1.24 · total 2.00",
-        "Simulando 121 marcadores con incertidumbre del ajuste",
-        "20 mercados listos · marcador proyectado 0–1"
-      ],
-      "inputsAsOf": "2026-11-19T16:05:39.021Z",
-      "publishedAt": "2026-11-19T16:05:39.021Z",
-      "source": "pitchlab-football-v2",
-      "picks": [
-        {
-          "profile": "conservadora",
-          "market": "totals",
-          "selection": "under_3.5",
-          "label": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.857299574929511,
-          "fairOdds": 1.1664533953399219
-        },
-        {
-          "profile": "intermedia",
-          "market": "totals",
-          "selection": "under_2.5",
-          "label": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.6769405995865898,
-          "fairOdds": 1.4772344879457722
-        },
-        {
-          "profile": "arriesgada",
-          "market": "double_chance",
-          "selection": "1x",
-          "label": "Huachipato o empate",
-          "p": 0.5173590777618297,
-          "fairOdds": 1.9328935027604908
-        }
-      ],
-      "confidence": {
-        "score": 52,
-        "level": "media",
-        "reasons": [
-          "Muestra suficiente"
-        ]
-      },
-      "projectedScore": {
-        "home": 0,
-        "away": 1,
-        "p": 0.17431842639236916
-      },
-      "insights": {
-        "why": [
-          "Se esperan 2.0 goles: 0.8 de Huachipato y 1.2 de Deportes Concepción.",
-          "Deportes Concepción concede 43 % menos que la media.",
-          "Huachipato anota 23 % menos que la media."
-        ],
-        "restDays": {
-          "home": 14,
-          "away": 15
-        }
-      },
-      "picksAt": "2026-11-19T16:05:39.021Z",
-      "matchContext": {
-        "referee": "Claudio Diaz Mera",
-        "refereeStats": {
-          "country": "Chile",
-          "matches": 7,
-          "avgYellow": 5,
-          "avgRed": 0.43,
-          "avgFouls": 22.6,
-          "avgGoals": 1
-        },
-        "weather": {
-          "description": "clear",
-          "temperatureC": 17,
-          "windSpeedKmh": 64
-        },
-        "travelDistanceKm": 10,
-        "isLocalDerby": true,
-        "halfTimeScore": {
-          "home": 0,
-          "away": 0
-        },
-        "stageName": "Regular season",
-        "venueCity": "Talcahuano",
-        "venueCountry": "Chile",
-        "venueCapacity": 10500
-      }
-    },
-    "primera-chile-2026-11-22-colo-colo-universidad-ca-djgjb7": {
-      "game": "primera-chile-2026-11-22-colo-colo-universidad-ca-djgjb7",
-      "model": {
-        "id": "pitchlab-statistical-primera-chile",
-        "version": "2.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 2.9291809126007955,
-        "away": 1.7504845918050067,
-        "total": 4.679665504405802,
-        "margin": 1.1786963207957888
-      },
-      "x12": [
-        0.6222460712689023,
-        0.16170918542874474,
-        0.2160447433023529
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Colo-Colo gana",
-          "p": 0.6222460712689023,
-          "fairOdds": 1.6070812596064623
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.16170918542874474,
-          "fairOdds": 6.183940617526877
-        },
-        {
-          "market": "h2h",
-          "selection": "Universidad Católica gana",
-          "p": 0.2160447433023529,
-          "fairOdds": 4.628670823989954
-        },
-        {
-          "market": "double_chance",
-          "selection": "Colo-Colo o empate",
-          "p": 0.7839552566976471,
-          "fairOdds": 1.2755830022907497
-        },
-        {
-          "market": "double_chance",
-          "selection": "Universidad Católica o empate",
-          "p": 0.37775392873109764,
-          "fairOdds": 2.6472259424516675
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.8382908145712552,
-          "fairOdds": 1.1929034442676687
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.9448876450302642,
-          "fairOdds": 1.0583268870744633
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.8456075227010598,
-          "fairOdds": 1.1825817216074144
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.15439247729894023,
-          "fairOdds": 6.476999511211704
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.6870286419456153,
-          "fairOdds": 1.4555433921474838
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.3129713580543847,
-          "fairOdds": 3.1951805629006826
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.779760324742068,
-          "fairOdds": 1.2824453466913486
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.22023967525793198,
-          "fairOdds": 4.5405079662819965
-        },
-        {
-          "market": "team_totals",
-          "selection": "Colo-Colo más de 1.5",
-          "line": 1.5,
-          "p": 0.7899711546364536,
-          "fairOdds": 1.2658690056350248
-        },
-        {
-          "market": "team_totals",
-          "selection": "Colo-Colo menos de 1.5",
-          "line": 1.5,
-          "p": 0.21002884536354638,
-          "fairOdds": 4.761250761861136
-        },
-        {
-          "market": "team_totals",
-          "selection": "Universidad Católica más de 1.5",
-          "line": 1.5,
-          "p": 0.5222678583005911,
-          "fairOdds": 1.9147262924697357
-        },
-        {
-          "market": "team_totals",
-          "selection": "Universidad Católica menos de 1.5",
-          "line": 1.5,
-          "p": 0.4777321416994089,
-          "fairOdds": 2.0932231949953333
-        },
-        {
-          "market": "correct_score",
-          "selection": "2–1",
-          "p": 0.06972248410638787,
-          "fairOdds": 14.342575609815105
-        },
-        {
-          "market": "correct_score",
-          "selection": "3–1",
-          "p": 0.06807658987451456,
-          "fairOdds": 14.689337433665493
-        },
-        {
-          "market": "correct_score",
-          "selection": "2–2",
-          "p": 0.061024067065300724,
-          "fairOdds": 16.38697727127755
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Colo-Colo gana",
-              "p": 0.6222460712689023,
-              "fairOdds": 1.6070812596064623
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.16170918542874474,
-              "fairOdds": 6.183940617526877
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Universidad Católica gana",
-              "p": 0.2160447433023529,
-              "fairOdds": 4.628670823989954
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Colo-Colo o empate",
-              "p": 0.7839552566976471,
-              "fairOdds": 1.2755830022907497
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Universidad Católica o empate",
-              "p": 0.37775392873109764,
-              "fairOdds": 2.6472259424516675
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.8382908145712552,
-              "fairOdds": 1.1929034442676687
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.9448876450302642,
-              "fairOdds": 1.0583268870744633
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.8456075227010598,
-              "fairOdds": 1.1825817216074144
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.15439247729894023,
-              "fairOdds": 6.476999511211704
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.6870286419456153,
-              "fairOdds": 1.4555433921474838
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.3129713580543847,
-              "fairOdds": 3.1951805629006826
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.779760324742068,
-              "fairOdds": 1.2824453466913486
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.22023967525793198,
-              "fairOdds": 4.5405079662819965
-            }
-          ]
-        },
-        {
-          "group": "Goles por equipo (1.5)",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "Colo-Colo más de 1.5",
-              "line": 1.5,
-              "p": 0.7899711546364536,
-              "fairOdds": 1.2658690056350248
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "Colo-Colo menos de 1.5",
-              "line": 1.5,
-              "p": 0.21002884536354638,
-              "fairOdds": 4.761250761861136
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "Universidad Católica más de 1.5",
-              "line": 1.5,
-              "p": 0.5222678583005911,
-              "fairOdds": 1.9147262924697357
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "Universidad Católica menos de 1.5",
-              "line": 1.5,
-              "p": 0.4777321416994089,
-              "fairOdds": 2.0932231949953333
-            }
-          ]
-        },
-        {
-          "group": "Marcador exacto (más probables)",
-          "rows": [
-            {
-              "market": "correct_score",
-              "selection": "2-1",
-              "label": "2–1",
-              "p": 0.06972248410638787,
-              "fairOdds": 14.342575609815105
-            },
-            {
-              "market": "correct_score",
-              "selection": "3-1",
-              "label": "3–1",
-              "p": 0.06807658987451456,
-              "fairOdds": 14.689337433665493
-            },
-            {
-              "market": "correct_score",
-              "selection": "2-2",
-              "label": "2–2",
-              "p": 0.061024067065300724,
-              "fairOdds": 16.38697727127755
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 2,
-        "away": 1,
-        "p": 0.06972248410638787
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "2.17 goles/partido",
-          "detail": "68 % más que la media · 12 partidos"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.29 concedidos/partido",
-          "detail": "en la media de la liga · 12 partidos"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "1.75 goles/partido",
-          "detail": "20 % más que la media · ajustado por rival"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "1.45 concedidos/partido",
-          "detail": "12 % más que la media · ajustado por rival"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "×1.35",
-          "detail": "estimada de 96 partidos"
-        },
-        {
-          "key": "uncertainty",
-          "label": "Intervalo 90%",
-          "value": "goles 3.5–6.8",
-          "detail": "local 37%–84% · 96 partidos"
-        },
-        {
-          "key": "home_position",
-          "label": "Posición local",
-          "value": "2.º · 25 pts",
-          "detail": "de 16 equipos"
-        },
-        {
-          "key": "away_position",
-          "label": "Posición visitante",
-          "value": "4.º · 23 pts",
-          "detail": "de 16 equipos"
-        },
-        {
-          "key": "home_form",
-          "label": "Forma local",
-          "value": "E-P-E-G-G · 8 pts",
-          "detail": "12 goles a favor · 9 en contra"
-        },
-        {
-          "key": "away_form",
-          "label": "Forma visitante",
-          "value": "G-P-E-G-G · 10 pts",
-          "detail": "9 goles a favor · 6 en contra"
-        }
-      ],
-      "steps": [
-        "Sincronizando Liga de Primera · corte 19 nov 2026, 10:05",
-        "Fuerza ajustada por rival · COL 1.68 / 1.12 · UNI 1.20 / 1.00",
-        "Ponderando 84.6 partidos por antigüedad y calidad del rival",
-        "Proyección de goles 2.93 – 1.75 · total 4.68",
-        "Simulando 121 marcadores con incertidumbre del ajuste",
-        "20 mercados listos · marcador proyectado 2–1"
-      ],
-      "inputsAsOf": "2026-11-19T16:05:39.021Z",
-      "publishedAt": "2026-11-19T16:05:39.021Z",
-      "source": "pitchlab-football-v2",
-      "picks": [
-        {
-          "profile": "conservadora",
-          "market": "totals",
-          "selection": "over_1.5",
-          "label": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.9448876450302642,
-          "fairOdds": 1.0583268870744633
-        },
-        {
-          "profile": "intermedia",
-          "market": "totals",
-          "selection": "over_3.5",
-          "label": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.6870286419456153,
-          "fairOdds": 1.4555433921474838
-        },
-        {
-          "profile": "arriesgada",
-          "market": "team_totals",
-          "selection": "away_under",
-          "label": "Universidad Católica menos de 1.5",
-          "line": 1.5,
-          "p": 0.4777321416994089,
-          "fairOdds": 2.0932231949953333
-        }
-      ],
-      "confidence": {
-        "score": 66,
-        "level": "alta",
-        "reasons": [
-          "Favorito claro",
-          "Muestra suficiente",
-          "Rango de incertidumbre amplio"
-        ]
-      },
-      "projectedScore": {
-        "home": 2,
-        "away": 1,
-        "p": 0.06972248410638787
-      },
-      "insights": {
-        "why": [
-          "Se esperan 4.7 goles: 2.9 de Colo-Colo y 1.8 de Universidad Católica.",
-          "Colo-Colo anota 68 % más que la media.",
-          "Universidad Católica anota 20 % más que la media."
-        ],
-        "restDays": {
-          "home": 14,
-          "away": 14
-        }
-      },
-      "picksAt": "2026-11-19T16:05:39.021Z",
-      "matchContext": {
-        "referee": "Jose Cabero Rebolledo",
-        "refereeStats": {
-          "country": "Chile",
-          "matches": 30,
-          "avgYellow": 3.53,
-          "avgRed": 0.4,
-          "avgFouls": 20.1,
-          "avgGoals": 2.93
-        },
-        "weather": {
-          "description": "clear",
-          "temperatureC": 25,
-          "windSpeedKmh": 41
-        },
-        "travelDistanceKm": 16,
-        "isLocalDerby": true,
-        "halfTimeScore": {
-          "home": 1,
-          "away": 0
-        },
-        "stageName": "Regular season",
-        "venueCity": "Santiago",
-        "venueCountry": "Chile",
-        "venueCapacity": 47000
-      }
-    },
-    "primera-chile-2026-11-22-deportes-limac-deportes-la-se-qgz024": {
-      "game": "primera-chile-2026-11-22-deportes-limac-deportes-la-se-qgz024",
-      "model": {
-        "id": "pitchlab-statistical-primera-chile",
-        "version": "2.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 1.8281888504612267,
-        "away": 1.441233055779441,
-        "total": 3.2694219062406678,
-        "margin": 0.38695579468178565
-      },
-      "x12": [
-        0.4728745807973807,
-        0.21707680385320757,
-        0.31004861534941147
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Deportes Limache gana",
-          "p": 0.4728745807973807,
-          "fairOdds": 2.114725638907802
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.21707680385320757,
-          "fairOdds": 4.606664471972894
-        },
-        {
-          "market": "h2h",
-          "selection": "Deportes La Serena gana",
-          "p": 0.31004861534941147,
-          "fairOdds": 3.225300648006581
-        },
-        {
-          "market": "double_chance",
-          "selection": "Deportes Limache o empate",
-          "p": 0.6899513846505883,
-          "fairOdds": 1.4493774811488052
-        },
-        {
-          "market": "double_chance",
-          "selection": "Deportes La Serena o empate",
-          "p": 0.527125419202619,
-          "fairOdds": 1.8970817258494135
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.7829231961467922,
-          "fairOdds": 1.2772644940417726
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.8326300785463748,
-          "fairOdds": 1.201013542227328
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.6343941548209479,
-          "fairOdds": 1.5763070835390045
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.36560584517905215,
-          "fairOdds": 2.7351860293980232
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.41289529586558493,
-          "fairOdds": 2.421921513791096
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.5871047041344151,
-          "fairOdds": 1.703273697107108
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.6356777595705095,
-          "fairOdds": 1.5731240946287657
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.36432224042949046,
-          "fairOdds": 2.744822821744631
-        },
-        {
-          "market": "team_totals",
-          "selection": "Deportes Limache más de 1.5",
-          "line": 1.5,
-          "p": 0.5454960674280697,
-          "fairOdds": 1.8331937839897667
-        },
-        {
-          "market": "team_totals",
-          "selection": "Deportes Limache menos de 1.5",
-          "line": 1.5,
-          "p": 0.45450393257193034,
-          "fairOdds": 2.2002009847114774
-        },
-        {
-          "market": "team_totals",
-          "selection": "Deportes La Serena más de 1.5",
-          "line": 1.5,
-          "p": 0.42231666192664163,
-          "fairOdds": 2.36789141929168
-        },
-        {
-          "market": "team_totals",
-          "selection": "Deportes La Serena menos de 1.5",
-          "line": 1.5,
-          "p": 0.5776833380733584,
-          "fairOdds": 1.7310521770198828
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–1",
-          "p": 0.09518942748199621,
-          "fairOdds": 10.505368363405026
-        },
-        {
-          "market": "correct_score",
-          "selection": "2–1",
-          "p": 0.09159171052861735,
-          "fairOdds": 10.91801860920105
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–0",
-          "p": 0.07453335260398748,
-          "fairOdds": 13.416812273469377
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Deportes Limache gana",
-              "p": 0.4728745807973807,
-              "fairOdds": 2.114725638907802
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.21707680385320757,
-              "fairOdds": 4.606664471972894
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Deportes La Serena gana",
-              "p": 0.31004861534941147,
-              "fairOdds": 3.225300648006581
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Deportes Limache o empate",
-              "p": 0.6899513846505883,
-              "fairOdds": 1.4493774811488052
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Deportes La Serena o empate",
-              "p": 0.527125419202619,
-              "fairOdds": 1.8970817258494135
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.7829231961467922,
-              "fairOdds": 1.2772644940417726
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.8326300785463748,
-              "fairOdds": 1.201013542227328
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.6343941548209479,
-              "fairOdds": 1.5763070835390045
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.36560584517905215,
-              "fairOdds": 2.7351860293980232
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.41289529586558493,
-              "fairOdds": 2.421921513791096
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.5871047041344151,
-              "fairOdds": 1.703273697107108
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.6356777595705095,
-              "fairOdds": 1.5731240946287657
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.36432224042949046,
-              "fairOdds": 2.744822821744631
-            }
-          ]
-        },
-        {
-          "group": "Goles por equipo (1.5)",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "Deportes Limache más de 1.5",
-              "line": 1.5,
-              "p": 0.5454960674280697,
-              "fairOdds": 1.8331937839897667
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "Deportes Limache menos de 1.5",
-              "line": 1.5,
-              "p": 0.45450393257193034,
-              "fairOdds": 2.2002009847114774
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "Deportes La Serena más de 1.5",
-              "line": 1.5,
-              "p": 0.42231666192664163,
-              "fairOdds": 2.36789141929168
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "Deportes La Serena menos de 1.5",
-              "line": 1.5,
-              "p": 0.5776833380733584,
-              "fairOdds": 1.7310521770198828
-            }
-          ]
-        },
-        {
-          "group": "Marcador exacto (más probables)",
-          "rows": [
-            {
-              "market": "correct_score",
-              "selection": "1-1",
-              "label": "1–1",
-              "p": 0.09518942748199621,
-              "fairOdds": 10.505368363405026
-            },
-            {
-              "market": "correct_score",
-              "selection": "2-1",
-              "label": "2–1",
-              "p": 0.09159171052861735,
-              "fairOdds": 10.91801860920105
-            },
-            {
-              "market": "correct_score",
-              "selection": "1-0",
-              "label": "1–0",
-              "p": 0.07453335260398748,
-              "fairOdds": 13.416812273469377
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 1,
-        "away": 1,
-        "p": 0.09518942748199621
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "1.36 goles/partido",
-          "detail": "4 % más que la media · 12 partidos"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.31 concedidos/partido",
-          "detail": "en la media de la liga · 12 partidos"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "1.44 goles/partido",
-          "detail": "11 % más que la media · ajustado por rival"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "1.29 concedidos/partido",
-          "detail": "en la media de la liga · ajustado por rival"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "×1.35",
-          "detail": "estimada de 96 partidos"
-        },
-        {
-          "key": "uncertainty",
-          "label": "Intervalo 90%",
-          "value": "goles 2.2–4.8",
-          "detail": "local 23%–74% · 96 partidos"
-        },
-        {
-          "key": "home_position",
-          "label": "Posición local",
-          "value": "6.º · 19 pts",
-          "detail": "de 16 equipos"
-        },
-        {
-          "key": "away_position",
-          "label": "Posición visitante",
-          "value": "5.º · 19 pts",
-          "detail": "de 16 equipos"
-        },
-        {
-          "key": "home_form",
-          "label": "Forma local",
-          "value": "P-E-G-G-P · 7 pts",
-          "detail": "5 goles a favor · 6 en contra"
-        },
-        {
-          "key": "away_form",
-          "label": "Forma visitante",
-          "value": "P-P-G-E-G · 7 pts",
-          "detail": "6 goles a favor · 7 en contra"
-        }
-      ],
-      "steps": [
-        "Sincronizando Liga de Primera · corte 19 nov 2026, 10:05",
-        "Fuerza ajustada por rival · DEP 1.04 / 1.00 · DEP 1.11 / 1.01",
-        "Ponderando 84.6 partidos por antigüedad y calidad del rival",
-        "Proyección de goles 1.83 – 1.44 · total 3.27",
-        "Simulando 121 marcadores con incertidumbre del ajuste",
-        "20 mercados listos · marcador proyectado 2–1"
-      ],
-      "inputsAsOf": "2026-11-19T16:05:39.021Z",
-      "publishedAt": "2026-11-19T16:05:39.021Z",
-      "source": "pitchlab-football-v2",
-      "picks": [
-        {
-          "profile": "conservadora",
-          "market": "totals",
-          "selection": "over_1.5",
-          "label": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.8326300785463748,
-          "fairOdds": 1.201013542227328
-        },
-        {
-          "profile": "intermedia",
-          "market": "double_chance",
-          "selection": "1x",
-          "label": "Deportes Limache o empate",
-          "p": 0.6899513846505883,
-          "fairOdds": 1.4493774811488052
-        },
-        {
-          "profile": "arriesgada",
-          "market": "h2h",
-          "selection": "home",
-          "label": "Deportes Limache gana",
-          "p": 0.4728745807973807,
-          "fairOdds": 2.114725638907802
-        }
-      ],
-      "confidence": {
-        "score": 43,
-        "level": "baja",
-        "reasons": [
-          "Muestra suficiente",
-          "Rango de incertidumbre amplio"
-        ]
-      },
-      "projectedScore": {
-        "home": 2,
-        "away": 1,
-        "p": 0.09159171052861735
-      },
-      "insights": {
-        "why": [
-          "Deportes Limache gana en 47% de los escenarios; el empate, en 22%.",
-          "Deportes La Serena anota 11 % más que la media."
-        ],
-        "restDays": {
-          "home": 14,
-          "away": 15
-        }
-      },
-      "picksAt": "2026-11-19T16:05:39.021Z",
-      "matchContext": {
-        "referee": "Mathias Riquelme",
-        "refereeStats": {
-          "country": "Chile",
-          "matches": 18,
-          "avgYellow": 4.5,
-          "avgRed": 0.56,
-          "avgFouls": 23.3,
-          "avgGoals": 2.94
-        },
-        "weather": {
-          "description": "cloudy"
-        },
-        "halfTimeScore": {
-          "home": 0,
-          "away": 0
-        },
-        "stageName": "Regular season",
-        "venueCity": "Limache",
-        "venueCountry": "Chile",
-        "venueCapacity": 3000
-      }
-    },
     "primera-chile-2026-11-28-coquimbo-unido-deportes-limac-drrh3w": {
       "game": "primera-chile-2026-11-28-coquimbo-unido-deportes-limac-drrh3w",
       "model": {
@@ -2744,11 +1198,11 @@
         "referee": "Hector Jona",
         "refereeStats": {
           "country": "Chile",
-          "matches": 17,
-          "avgYellow": 5.18,
-          "avgRed": 0.59,
-          "avgFouls": 20.5,
-          "avgGoals": 2.76
+          "matches": 18,
+          "avgYellow": 5.22,
+          "avgRed": 0.56,
+          "avgFouls": 20.7,
+          "avgGoals": 2.67
         },
         "weather": {
           "description": "cloudy",
@@ -5188,11 +3642,11 @@
         "referee": "Cristian Garay",
         "refereeStats": {
           "country": "Chile",
-          "matches": 51,
-          "avgYellow": 4.22,
-          "avgRed": 0.22,
-          "avgFouls": 22.9,
-          "avgGoals": 2.55
+          "matches": 52,
+          "avgYellow": 4.23,
+          "avgRed": 0.21,
+          "avgFouls": 23.1,
+          "avgGoals": 2.56
         },
         "weather": {
           "description": "clear",
@@ -9087,11 +7541,11 @@
         "referee": "Hector Jona",
         "refereeStats": {
           "country": "Chile",
-          "matches": 17,
-          "avgYellow": 5.18,
-          "avgRed": 0.59,
-          "avgFouls": 20.5,
-          "avgGoals": 2.76
+          "matches": 18,
+          "avgYellow": 5.22,
+          "avgRed": 0.56,
+          "avgFouls": 20.7,
+          "avgGoals": 2.67
         },
         "weather": {
           "description": "clear",
@@ -9099,6 +7553,10 @@
           "windSpeedKmh": 44
         },
         "travelDistanceKm": 94,
+        "halfTimeScore": {
+          "home": 0,
+          "away": 0
+        },
         "stageName": "Regular season",
         "venueCity": "Santiago",
         "venueCountry": "Chile",
@@ -9572,18 +8030,22 @@
         "referee": "Cristian Garay",
         "refereeStats": {
           "country": "Chile",
-          "matches": 51,
-          "avgYellow": 4.22,
-          "avgRed": 0.22,
-          "avgFouls": 22.9,
-          "avgGoals": 2.55
+          "matches": 52,
+          "avgYellow": 4.23,
+          "avgRed": 0.21,
+          "avgFouls": 23.1,
+          "avgGoals": 2.56
         },
         "weather": {
-          "description": "unknown",
+          "description": "clear",
           "temperatureC": 31,
           "windSpeedKmh": 73
         },
         "travelDistanceKm": 473,
+        "halfTimeScore": {
+          "home": 1,
+          "away": 0
+        },
         "stageName": "Regular season",
         "venueCity": "Rancagua",
         "venueCountry": "Chile",
@@ -10056,18 +8518,22 @@
         "referee": "Diego Flores Seguel",
         "refereeStats": {
           "country": "Chile",
-          "matches": 17,
-          "avgYellow": 5.29,
-          "avgRed": 0.71,
-          "avgFouls": 19.8,
-          "avgGoals": 2.47
+          "matches": 18,
+          "avgYellow": 5.11,
+          "avgRed": 0.72,
+          "avgFouls": 19.4,
+          "avgGoals": 2.39
         },
         "weather": {
-          "description": "unknown",
+          "description": "clear",
           "temperatureC": 22,
           "windSpeedKmh": 69
         },
         "travelDistanceKm": 814,
+        "halfTimeScore": {
+          "home": 0,
+          "away": 0
+        },
         "stageName": "Regular season",
         "venueCity": "El Salvador",
         "venueCountry": "Chile",
@@ -10081,19 +8547,19 @@
       "name": "Universidad de Chile",
       "shortName": "Universidad de Chile",
       "code": "UNI",
-      "played": 14,
+      "played": 15,
       "won": 11,
       "drawn": 0,
-      "lost": 3,
+      "lost": 4,
       "goalsFor": 36,
-      "goalsAgainst": 13,
+      "goalsAgainst": 14,
       "points": 33,
       "form": [
-        "W",
         "L",
         "W",
         "W",
-        "W"
+        "W",
+        "L"
       ]
     },
     {
@@ -10101,19 +8567,19 @@
       "name": "Colo-Colo",
       "shortName": "Colo-Colo",
       "code": "COL",
-      "played": 14,
+      "played": 15,
       "won": 8,
       "drawn": 5,
-      "lost": 1,
+      "lost": 2,
       "goalsFor": 35,
-      "goalsAgainst": 20,
+      "goalsAgainst": 21,
       "points": 29,
       "form": [
+        "W",
+        "W",
+        "W",
         "D",
-        "W",
-        "W",
-        "W",
-        "D"
+        "L"
       ]
     },
     {
@@ -10217,22 +8683,62 @@
       ]
     },
     {
-      "teamId": "primera-chile.coquimbo-unido",
-      "name": "Coquimbo Unido",
-      "shortName": "Coquimbo Unido",
-      "code": "COQ",
-      "played": 14,
+      "teamId": "primera-chile.union-la-calera",
+      "name": "Unión La Calera",
+      "shortName": "Unión La Calera",
+      "code": "UNI",
+      "played": 15,
       "won": 6,
-      "drawn": 2,
+      "drawn": 3,
       "lost": 6,
-      "goalsFor": 22,
-      "goalsAgainst": 20,
-      "points": 20,
+      "goalsFor": 14,
+      "goalsAgainst": 16,
+      "points": 21,
       "form": [
         "L",
         "W",
         "W",
         "W",
+        "W"
+      ]
+    },
+    {
+      "teamId": "primera-chile.coquimbo-unido",
+      "name": "Coquimbo Unido",
+      "shortName": "Coquimbo Unido",
+      "code": "COQ",
+      "played": 15,
+      "won": 6,
+      "drawn": 2,
+      "lost": 7,
+      "goalsFor": 23,
+      "goalsAgainst": 22,
+      "points": 20,
+      "form": [
+        "W",
+        "W",
+        "W",
+        "W",
+        "L"
+      ]
+    },
+    {
+      "teamId": "primera-chile.cobresal",
+      "name": "Cobresal",
+      "shortName": "Cobresal",
+      "code": "COB",
+      "played": 15,
+      "won": 5,
+      "drawn": 5,
+      "lost": 5,
+      "goalsFor": 24,
+      "goalsAgainst": 25,
+      "points": 20,
+      "form": [
+        "D",
+        "L",
+        "W",
+        "L",
         "W"
       ]
     },
@@ -10257,26 +8763,6 @@
       ]
     },
     {
-      "teamId": "primera-chile.union-la-calera",
-      "name": "Unión La Calera",
-      "shortName": "Unión La Calera",
-      "code": "UNI",
-      "played": 14,
-      "won": 5,
-      "drawn": 3,
-      "lost": 6,
-      "goalsFor": 13,
-      "goalsAgainst": 16,
-      "points": 18,
-      "form": [
-        "W",
-        "L",
-        "W",
-        "W",
-        "W"
-      ]
-    },
-    {
       "teamId": "primera-chile.audax-italiano",
       "name": "Audax Italiano",
       "shortName": "Audax Italiano",
@@ -10297,23 +8783,23 @@
       ]
     },
     {
-      "teamId": "primera-chile.cobresal",
-      "name": "Cobresal",
-      "shortName": "Cobresal",
-      "code": "COB",
-      "played": 14,
+      "teamId": "primera-chile.o-higgins",
+      "name": "O'Higgins",
+      "shortName": "O'Higgins",
+      "code": "OHI",
+      "played": 15,
       "won": 4,
-      "drawn": 5,
-      "lost": 5,
-      "goalsFor": 23,
-      "goalsAgainst": 25,
-      "points": 17,
+      "drawn": 3,
+      "lost": 8,
+      "goalsFor": 17,
+      "goalsAgainst": 24,
+      "points": 15,
       "form": [
-        "D",
-        "D",
-        "L",
         "W",
-        "L"
+        "L",
+        "L",
+        "D",
+        "W"
       ]
     },
     {
@@ -10354,26 +8840,6 @@
         "L",
         "L",
         "L"
-      ]
-    },
-    {
-      "teamId": "primera-chile.o-higgins",
-      "name": "O'Higgins",
-      "shortName": "O'Higgins",
-      "code": "OHI",
-      "played": 14,
-      "won": 3,
-      "drawn": 3,
-      "lost": 8,
-      "goalsFor": 15,
-      "goalsAgainst": 23,
-      "points": 12,
-      "form": [
-        "D",
-        "W",
-        "L",
-        "L",
-        "D"
       ]
     },
     {

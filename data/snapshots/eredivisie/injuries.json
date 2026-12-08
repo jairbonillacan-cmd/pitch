@@ -1,27 +1,72 @@
 {
   "schemaVersion": 1,
   "league": "eredivisie",
-  "observedAt": "2026-12-04T19:37:36.155Z",
+  "observedAt": "2026-12-08T00:20:18.371Z",
   "source": "pitchlab-availability",
   "coverageStatus": "ok",
   "entries": [
     {
-      "teamId": "eredivisie.utrecht",
-      "player": "Dani De Wit",
-      "position": "Mediocampista",
+      "teamId": "eredivisie.psv-eindhoven",
+      "player": "Adamo Nagalo",
+      "position": "Defensa",
       "status": "Baja",
-      "detail": "yellow_card_accumulation_suspension",
-      "injuryType": "yellow_card_accumulation_suspension",
-      "reportedAt": "2026-12-04T19:37:36.155Z"
+      "detail": "Unknown",
+      "injuryType": "Unknown",
+      "reportedAt": "2026-12-08T00:20:18.371Z"
     },
     {
-      "teamId": "eredivisie.utrecht",
-      "player": "Noah Ohio",
+      "teamId": "eredivisie.psv-eindhoven",
+      "player": "Alassane Pléa",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Unknown",
+      "injuryType": "Unknown",
+      "reportedAt": "2026-12-08T00:20:18.371Z"
+    },
+    {
+      "teamId": "eredivisie.psv-eindhoven",
+      "player": "Jerdy Schouten",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "ACL Knee Injury",
+      "injuryType": "ACL Knee Injury",
+      "reportedAt": "2026-12-08T00:20:18.371Z"
+    },
+    {
+      "teamId": "eredivisie.psv-eindhoven",
+      "player": "Mauro Júnior",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Groin Injury",
+      "injuryType": "Groin Injury",
+      "reportedAt": "2026-12-08T00:20:18.371Z"
+    },
+    {
+      "teamId": "eredivisie.go-ahead-eagles",
+      "player": "Dean James",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Unknown",
+      "injuryType": "Unknown",
+      "reportedAt": "2026-12-08T00:20:18.371Z"
+    },
+    {
+      "teamId": "eredivisie.go-ahead-eagles",
+      "player": "Nick Marsman",
+      "position": "Portero",
+      "status": "Baja",
+      "detail": "Knee Injury",
+      "injuryType": "Knee Injury",
+      "reportedAt": "2026-12-08T00:20:18.371Z"
+    },
+    {
+      "teamId": "eredivisie.go-ahead-eagles",
+      "player": "Richonell Margaret",
       "position": "Delantero",
       "status": "Baja",
-      "detail": "Cruciate Ligament Injury",
-      "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-12-04T19:37:36.155Z"
+      "detail": "Unknown",
+      "injuryType": "Unknown",
+      "reportedAt": "2026-12-08T00:20:18.371Z"
     },
     {
       "teamId": "eredivisie.cambuur",
@@ -30,7 +75,7 @@
       "status": "Baja",
       "detail": "Cruciate Ligament Injury",
       "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-12-04T19:37:36.155Z"
+      "reportedAt": "2026-12-08T00:20:18.371Z"
     },
     {
       "teamId": "eredivisie.cambuur",
@@ -39,7 +84,7 @@
       "status": "Baja",
       "detail": "Unknown",
       "injuryType": "Unknown",
-      "reportedAt": "2026-12-04T19:37:36.155Z"
+      "reportedAt": "2026-12-08T00:20:18.371Z"
     },
     {
       "teamId": "eredivisie.cambuur",
@@ -48,79 +93,34 @@
       "status": "Baja",
       "detail": "Unknown",
       "injuryType": "Unknown",
-      "reportedAt": "2026-12-04T19:37:36.155Z"
+      "reportedAt": "2026-12-08T00:20:18.371Z"
     },
     {
-      "teamId": "eredivisie.groningen",
-      "player": "Márk Csinger",
-      "position": "Defensa",
+      "teamId": "eredivisie.sparta-rotterdam",
+      "player": "Michael Brouwer",
+      "position": "Portero",
       "status": "Baja",
       "detail": "Unknown",
       "injuryType": "Unknown",
-      "reportedAt": "2026-12-04T19:37:36.155Z"
+      "reportedAt": "2026-12-08T00:20:18.371Z"
     },
     {
-      "teamId": "eredivisie.heerenveen",
-      "player": "Hristiyan Petrov",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "Unknown",
-      "injuryType": "Unknown",
-      "reportedAt": "2026-12-04T19:37:36.155Z"
-    },
-    {
-      "teamId": "eredivisie.twente",
-      "player": "Krzysztof Kurowski",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Unknown",
-      "injuryType": "Unknown",
-      "reportedAt": "2026-12-04T19:37:36.155Z"
-    },
-    {
-      "teamId": "eredivisie.twente",
-      "player": "Thomas Van den Belt",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Unknown",
-      "injuryType": "Unknown",
-      "reportedAt": "2026-12-04T19:37:36.155Z"
-    },
-    {
-      "teamId": "eredivisie.willem-ii-tilburg",
-      "player": "Finn Stam",
+      "teamId": "eredivisie.sparta-rotterdam",
+      "player": "Teo Quintero",
       "position": "Defensa",
       "status": "Baja",
       "detail": "Leg Injury",
       "injuryType": "Leg Injury",
-      "reportedAt": "2026-12-04T19:37:36.155Z"
+      "reportedAt": "2026-12-08T00:20:18.371Z"
     },
     {
-      "teamId": "eredivisie.willem-ii-tilburg",
-      "player": "Jari Schuurman",
-      "position": "Mediocampista",
+      "teamId": "eredivisie.utrecht",
+      "player": "Noah Ohio",
+      "position": "Delantero",
       "status": "Baja",
-      "detail": "Illness",
-      "injuryType": "Illness",
-      "reportedAt": "2026-12-04T19:37:36.155Z"
-    },
-    {
-      "teamId": "eredivisie.willem-ii-tilburg",
-      "player": "Justin Hoogma",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "Knee Injury",
-      "injuryType": "Knee Injury",
-      "reportedAt": "2026-12-04T19:37:36.155Z"
-    },
-    {
-      "teamId": "eredivisie.willem-ii-tilburg",
-      "player": "Uriël van Aalst",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Shoulder Injury",
-      "injuryType": "Shoulder Injury",
-      "reportedAt": "2026-12-04T19:37:36.155Z"
+      "detail": "Cruciate Ligament Injury",
+      "injuryType": "Cruciate Ligament Injury",
+      "reportedAt": "2026-12-08T00:20:18.371Z"
     }
   ]
 }

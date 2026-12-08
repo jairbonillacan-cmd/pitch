@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "mls",
   "season": "2026",
-  "updatedAt": "2026-12-06T19:04:09.802Z",
+  "updatedAt": "2026-12-08T00:20:18.371Z",
   "matches": [
     {
       "id": "mls-2026-07-16-montreal-toronto-uyevum",
@@ -3456,6 +3456,39 @@
       "awayTeam": "mls.columbus-crew",
       "homeScore": 2,
       "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "mls-2026-12-06-charlotte-cincinnati-6by90p",
+      "date": "2026-12-06",
+      "startTime": "2026-12-06T17:00:00.000Z",
+      "round": "Eastern conference semifinals",
+      "homeTeam": "mls.charlotte",
+      "awayTeam": "mls.cincinnati",
+      "homeScore": 3,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "mls-2026-12-06-dallas-st-louis-city-2afoc1",
+      "date": "2026-12-06",
+      "startTime": "2026-12-06T20:30:00.000Z",
+      "round": "Western conference semifinals",
+      "homeTeam": "mls.dallas",
+      "awayTeam": "mls.st-louis-city",
+      "homeScore": 0,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "mls-2026-12-06-vancouver-whit-san-jose-earth-rx2dqo",
+      "date": "2026-12-06",
+      "startTime": "2026-12-06T23:30:00.000Z",
+      "round": "Western conference semifinals",
+      "homeTeam": "mls.vancouver-whitecaps",
+      "awayTeam": "mls.san-jose-earthquakes",
+      "homeScore": 4,
+      "awayScore": 2,
       "neutralSite": false
     }
   ]

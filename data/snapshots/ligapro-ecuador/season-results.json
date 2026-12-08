@@ -2,19 +2,8 @@
   "schemaVersion": 1,
   "league": "ligapro-ecuador",
   "season": "2026",
-  "updatedAt": "2026-12-06T19:04:09.802Z",
+  "updatedAt": "2026-12-08T00:20:18.371Z",
   "matches": [
-    {
-      "id": "ligapro-ecuador-2026-07-10-leones-norte-universidad-ca-6wybs1",
-      "date": "2026-07-10",
-      "startTime": "2026-07-10T22:00:00.000Z",
-      "round": "Regular season · Matchday 18",
-      "homeTeam": "ligapro-ecuador.leones-norte",
-      "awayTeam": "ligapro-ecuador.universidad-catolica-ecuador",
-      "homeScore": 1,
-      "awayScore": 0,
-      "neutralSite": false
-    },
     {
       "id": "ligapro-ecuador-2026-07-11-tecnico-univer-macara-qxbuex",
       "date": "2026-07-11",
@@ -1839,6 +1828,39 @@
       "awayTeam": "ligapro-ecuador.universidad-catolica-ecuador",
       "homeScore": 0,
       "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "ligapro-ecuador-2026-12-06-tecnico-univer-orense-mt9i6p",
+      "date": "2026-12-06",
+      "startTime": "2026-12-06T19:00:00.000Z",
+      "round": "Regular season · Matchday 9",
+      "homeTeam": "ligapro-ecuador.tecnico-universitario",
+      "awayTeam": "ligapro-ecuador.orense",
+      "homeScore": 1,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "ligapro-ecuador-2026-12-06-deportivo-cuen-delfin-9gva35",
+      "date": "2026-12-06",
+      "startTime": "2026-12-06T19:00:00.000Z",
+      "round": "Regular season · Matchday 9",
+      "homeTeam": "ligapro-ecuador.deportivo-cuenca",
+      "awayTeam": "ligapro-ecuador.delfin",
+      "homeScore": 1,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "ligapro-ecuador-2026-12-06-barcelona-guay-macara-fahfqb",
+      "date": "2026-12-06",
+      "startTime": "2026-12-06T21:30:00.000Z",
+      "round": "Regular season · Matchday 9",
+      "homeTeam": "ligapro-ecuador.barcelona-guayaquil",
+      "awayTeam": "ligapro-ecuador.macara",
+      "homeScore": 2,
+      "awayScore": 1,
       "neutralSite": false
     }
   ]

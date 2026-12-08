@@ -5,7 +5,7 @@
   "season": "copa-do-brasil-2026",
   "seasonLabel": "2026",
   "periodLabel": "Round of 16",
-  "updatedAt": "2026-12-06T19:04:09.802Z",
+  "updatedAt": "2026-12-08T00:20:18.371Z",
   "source": "pitchlab-football-v2",
   "provenance": "derived",
   "isDemo": false,
@@ -81,11 +81,11 @@
       "name": "Palmeiras",
       "shortName": "Palmeiras",
       "code": "PAL",
-      "forPerGame": 1.6666666666666667,
-      "againstPerGame": 0.8333333333333334,
-      "gamesPlayed": 6,
-      "adjustedFor": 1.5583333333333333,
-      "adjustedAgainst": 1.1416666666666666
+      "forPerGame": 1.7142857142857142,
+      "againstPerGame": 0.8571428571428571,
+      "gamesPlayed": 7,
+      "adjustedFor": 1.5923076923076922,
+      "adjustedAgainst": 1.1307692307692307
     },
     "copa-do-brasil.fortaleza": {
       "teamId": "copa-do-brasil.fortaleza",
@@ -114,11 +114,11 @@
       "name": "Grêmio",
       "shortName": "Grêmio",
       "code": "GRE",
-      "forPerGame": 1.3333333333333333,
-      "againstPerGame": 0.5,
-      "gamesPlayed": 6,
-      "adjustedFor": 1.3916666666666666,
-      "adjustedAgainst": 0.975
+      "forPerGame": 1.2857142857142858,
+      "againstPerGame": 0.7142857142857143,
+      "gamesPlayed": 7,
+      "adjustedFor": 1.3615384615384616,
+      "adjustedAgainst": 1.0538461538461539
     },
     "copa-do-brasil.chapecoense": {
       "teamId": "copa-do-brasil.chapecoense",
@@ -189,40 +189,6 @@
   },
   "games": [
     {
-      "id": "copa-do-brasil-2026-08-06-fluminense-vasco-gama-b2wyov",
-      "league": "copa-do-brasil",
-      "season": "copa-do-brasil-2026",
-      "week": 5,
-      "round": "Round of 16",
-      "phase": "Round of 16",
-      "startTime": "2026-08-06T00:30:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "copa-do-brasil.fluminense",
-        "league": "copa-do-brasil",
-        "name": "Fluminense",
-        "shortName": "Fluminense",
-        "code": "FLU",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/153/?bg=transparent"
-      },
-      "away": {
-        "id": "copa-do-brasil.vasco-gama",
-        "league": "copa-do-brasil",
-        "name": "Vasco da Gama",
-        "shortName": "Vasco da Gama",
-        "code": "VAS",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/164/?bg=transparent"
-      },
-      "referee": "Wilton Pereira Sampaio",
-      "neutralSite": false,
-      "result": {
-        "home": 1,
-        "away": 3,
-        "observedAt": "2026-12-06T19:04:09.802Z",
-        "source": "pitchlab-feed"
-      }
-    },
-    {
       "id": "copa-do-brasil-2026-08-06-fortaleza-palmeiras-tsm2li",
       "league": "copa-do-brasil",
       "season": "copa-do-brasil-2026",
@@ -252,7 +218,7 @@
       "result": {
         "home": 3,
         "away": 2,
-        "observedAt": "2026-12-06T19:04:09.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -286,7 +252,7 @@
       "result": {
         "home": 4,
         "away": 0,
-        "observedAt": "2026-12-06T19:04:09.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -320,7 +286,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-06T19:04:09.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -354,7 +320,7 @@
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-12-06T19:04:09.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -388,7 +354,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-12-06T19:04:09.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -422,7 +388,7 @@
       "result": {
         "home": 3,
         "away": 0,
-        "observedAt": "2026-12-06T19:04:09.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -456,7 +422,7 @@
       "result": {
         "home": 0,
         "away": 0,
-        "observedAt": "2026-12-06T19:04:09.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -490,7 +456,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-06T19:04:09.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -524,7 +490,7 @@
       "result": {
         "home": 0,
         "away": 0,
-        "observedAt": "2026-12-06T19:04:09.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -558,7 +524,7 @@
       "result": {
         "home": 0,
         "away": 2,
-        "observedAt": "2026-12-06T19:04:09.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -592,7 +558,7 @@
       "result": {
         "home": 3,
         "away": 1,
-        "observedAt": "2026-12-06T19:04:09.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -626,7 +592,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-12-06T19:04:09.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -660,7 +626,7 @@
       "result": {
         "home": 2,
         "away": 0,
-        "observedAt": "2026-12-06T19:04:09.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -694,7 +660,7 @@
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-12-06T19:04:09.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -728,7 +694,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-06T19:04:09.802Z",
+        "observedAt": "2026-12-08T00:20:18.371Z",
         "source": "pitchlab-feed"
       }
     },
@@ -740,7 +706,7 @@
       "round": "Final",
       "phase": "Final",
       "startTime": "2026-12-06T19:00:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "copa-do-brasil.gremio",
         "league": "copa-do-brasil",
@@ -758,470 +724,16 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/162/?bg=transparent"
       },
       "referee": "Bruno Arleu de Araujo",
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 1,
+        "away": 2,
+        "observedAt": "2026-12-08T00:20:18.371Z",
+        "source": "pitchlab-feed"
+      }
     }
   ],
   "analyses": {
-    "copa-do-brasil-2026-08-06-fluminense-vasco-gama-b2wyov": {
-      "game": "copa-do-brasil-2026-08-06-fluminense-vasco-gama-b2wyov",
-      "model": {
-        "id": "pitchlab-statistical-copa-do-brasil",
-        "version": "2.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 0.880118457139118,
-        "away": 1.001918060380921,
-        "total": 1.882036517520039,
-        "margin": -0.12179960324180306
-      },
-      "x12": [
-        0.28085560532015214,
-        0.37294192795543407,
-        0.34620246672441435
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Fluminense gana",
-          "p": 0.28085560532015214,
-          "fairOdds": 3.5605484849059104
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.37294192795543407,
-          "fairOdds": 2.681382609572122
-        },
-        {
-          "market": "h2h",
-          "selection": "Vasco da Gama gana",
-          "p": 0.34620246672441435,
-          "fairOdds": 2.888483174199982
-        },
-        {
-          "market": "double_chance",
-          "selection": "Fluminense o empate",
-          "p": 0.6537975332755862,
-          "fairOdds": 1.5295255015568923
-        },
-        {
-          "market": "double_chance",
-          "selection": "Vasco da Gama o empate",
-          "p": 0.7191443946798484,
-          "fairOdds": 1.39054132577253
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.6270580720445664,
-          "fairOdds": 1.5947486278893286
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.5879806689862362,
-          "fairOdds": 1.7007361852969498
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.29143244848205896,
-          "fairOdds": 3.4313268999679067
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.708567551517941,
-          "fairOdds": 1.4112980447068635
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.12224239855495711,
-          "fairOdds": 8.180467757677588
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.8777576014450429,
-          "fairOdds": 1.13926669316644
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.3972276267562622,
-          "fairOdds": 2.517448265534656
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.6027723732437378,
-          "fairOdds": 1.6590010497970165
-        },
-        {
-          "market": "team_totals",
-          "selection": "Fluminense más de 1.5",
-          "line": 1.5,
-          "p": 0.2202513621602864,
-          "fairOdds": 4.540267039403175
-        },
-        {
-          "market": "team_totals",
-          "selection": "Fluminense menos de 1.5",
-          "line": 1.5,
-          "p": 0.7797486378397136,
-          "fairOdds": 1.2824645680311682
-        },
-        {
-          "market": "team_totals",
-          "selection": "Vasco da Gama más de 1.5",
-          "line": 1.5,
-          "p": 0.2649467246761281,
-          "fairOdds": 3.7743436957841383
-        },
-        {
-          "market": "team_totals",
-          "selection": "Vasco da Gama menos de 1.5",
-          "line": 1.5,
-          "p": 0.7350532753238719,
-          "fairOdds": 1.3604456079178613
-        },
-        {
-          "market": "correct_score",
-          "selection": "0–0",
-          "p": 0.1791359147168972,
-          "fairOdds": 5.582353497233539
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–1",
-          "p": 0.16113745915964506,
-          "fairOdds": 6.205881644250463
-        },
-        {
-          "market": "correct_score",
-          "selection": "0–1",
-          "p": 0.12571550993511799,
-          "fairOdds": 7.954467992979561
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Fluminense gana",
-              "p": 0.28085560532015214,
-              "fairOdds": 3.5605484849059104
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.37294192795543407,
-              "fairOdds": 2.681382609572122
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Vasco da Gama gana",
-              "p": 0.34620246672441435,
-              "fairOdds": 2.888483174199982
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Fluminense o empate",
-              "p": 0.6537975332755862,
-              "fairOdds": 1.5295255015568923
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Vasco da Gama o empate",
-              "p": 0.7191443946798484,
-              "fairOdds": 1.39054132577253
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.6270580720445664,
-              "fairOdds": 1.5947486278893286
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.5879806689862362,
-              "fairOdds": 1.7007361852969498
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.29143244848205896,
-              "fairOdds": 3.4313268999679067
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.708567551517941,
-              "fairOdds": 1.4112980447068635
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.12224239855495711,
-              "fairOdds": 8.180467757677588
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.8777576014450429,
-              "fairOdds": 1.13926669316644
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.3972276267562622,
-              "fairOdds": 2.517448265534656
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.6027723732437378,
-              "fairOdds": 1.6590010497970165
-            }
-          ]
-        },
-        {
-          "group": "Goles por equipo (1.5)",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "Fluminense más de 1.5",
-              "line": 1.5,
-              "p": 0.2202513621602864,
-              "fairOdds": 4.540267039403175
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "Fluminense menos de 1.5",
-              "line": 1.5,
-              "p": 0.7797486378397136,
-              "fairOdds": 1.2824645680311682
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "Vasco da Gama más de 1.5",
-              "line": 1.5,
-              "p": 0.2649467246761281,
-              "fairOdds": 3.7743436957841383
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "Vasco da Gama menos de 1.5",
-              "line": 1.5,
-              "p": 0.7350532753238719,
-              "fairOdds": 1.3604456079178613
-            }
-          ]
-        },
-        {
-          "group": "Marcador exacto (más probables)",
-          "rows": [
-            {
-              "market": "correct_score",
-              "selection": "0-0",
-              "label": "0–0",
-              "p": 0.1791359147168972,
-              "fairOdds": 5.582353497233539
-            },
-            {
-              "market": "correct_score",
-              "selection": "1-1",
-              "label": "1–1",
-              "p": 0.16113745915964506,
-              "fairOdds": 6.205881644250463
-            },
-            {
-              "market": "correct_score",
-              "selection": "0-1",
-              "label": "0–1",
-              "p": 0.12571550993511799,
-              "fairOdds": 7.954467992979561
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 0,
-        "away": 0,
-        "p": 0.1791359147168972
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "0.46 goles/partido",
-          "detail": "en la media de la liga · 2 partidos"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "0.47 concedidos/partido",
-          "detail": "32 % menos que la media · 6 partidos"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "1.00 goles/partido",
-          "detail": "31 % más que la media · ajustado por rival"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "0.76 concedidos/partido",
-          "detail": "12 % más que la media · ajustado por rival"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "×1.93",
-          "detail": "estimada de 28 partidos"
-        },
-        {
-          "key": "uncertainty",
-          "label": "Intervalo 90%",
-          "value": "goles 0.9–4.3",
-          "detail": "local 4%–75% · 28 partidos"
-        },
-        {
-          "key": "home_position",
-          "label": "Posición local",
-          "value": "15.º · 1 pts",
-          "detail": "de 16 equipos"
-        },
-        {
-          "key": "away_position",
-          "label": "Posición visitante",
-          "value": "1.º · 13 pts",
-          "detail": "de 16 equipos"
-        },
-        {
-          "key": "home_form",
-          "label": "Forma local",
-          "value": "E · 1 pts",
-          "detail": "0 goles a favor · 0 en contra"
-        },
-        {
-          "key": "away_form",
-          "label": "Forma visitante",
-          "value": "E · 1 pts",
-          "detail": "0 goles a favor · 0 en contra"
-        }
-      ],
-      "steps": [
-        "Sincronizando Copa do Brasil · corte 5 ago 2026, 17:30",
-        "Fuerza ajustada por rival · FLU 0.98 / 1.12 · VAS 1.31 / 0.68",
-        "Ponderando 23.8 partidos por antigüedad y calidad del rival",
-        "Proyección de goles 0.88 – 1.00 · total 1.88",
-        "Simulando 121 marcadores con incertidumbre del ajuste",
-        "20 mercados listos · marcador proyectado 0–0"
-      ],
-      "inputsAsOf": "2026-08-05T23:30:00.000Z",
-      "publishedAt": "2026-08-05T23:30:00.000Z",
-      "source": "pitchlab-football-v2",
-      "projectedScore": {
-        "home": 0,
-        "away": 0,
-        "p": 0.1791359147168972
-      },
-      "insights": {
-        "why": [
-          "Vasco da Gama gana en 35% de los escenarios; el empate, en 37%.",
-          "Vasco da Gama concede 32 % menos que la media.",
-          "Vasco da Gama anota 31 % más que la media."
-        ],
-        "headToHead": [
-          {
-            "date": "2026-08-01",
-            "homeTeamId": "copa-do-brasil.vasco-gama",
-            "awayTeamId": "copa-do-brasil.fluminense",
-            "homeGoals": 0,
-            "awayGoals": 0
-          }
-        ],
-        "restDays": {
-          "home": 5,
-          "away": 5
-        }
-      },
-      "matchContext": {
-        "referee": "Wilton Pereira Sampaio",
-        "refereeStats": {
-          "country": "Brazil",
-          "matches": 98,
-          "avgYellow": 5,
-          "avgRed": 0.2,
-          "avgFouls": 26.9,
-          "avgGoals": 2.45
-        },
-        "weather": {
-          "description": "cloudy",
-          "temperatureC": 25,
-          "windSpeedKmh": 37
-        },
-        "travelDistanceKm": 2,
-        "halfTimeScore": {
-          "home": 0,
-          "away": 1
-        },
-        "stageName": "Round of 16",
-        "venueCity": "Rio de Janeiro",
-        "venueCountry": "Brazil",
-        "venueCapacity": 78838
-      }
-    },
     "copa-do-brasil-2026-08-06-fortaleza-palmeiras-tsm2li": {
       "game": "copa-do-brasil-2026-08-06-fortaleza-palmeiras-tsm2li",
       "model": {
@@ -1660,11 +1172,11 @@
         "referee": "Rafael Rodrigo Klein",
         "refereeStats": {
           "country": "Brazil",
-          "matches": 96,
-          "avgYellow": 4.8,
-          "avgRed": 0.43,
+          "matches": 97,
+          "avgYellow": 4.86,
+          "avgRed": 0.42,
           "avgFouls": 26.3,
-          "avgGoals": 2.2
+          "avgGoals": 2.21
         },
         "weather": {
           "description": "unknown",
@@ -2120,11 +1632,11 @@
         "referee": "Braulio Da Silva Machado",
         "refereeStats": {
           "country": "Brazil",
-          "matches": 45,
-          "avgYellow": 5.33,
-          "avgRed": 0.2,
+          "matches": 46,
+          "avgYellow": 5.26,
+          "avgRed": 0.22,
           "avgFouls": 24.6,
-          "avgGoals": 2.13
+          "avgGoals": 2.24
         },
         "halfTimeScore": {
           "home": 2,
@@ -3025,11 +2537,11 @@
         "referee": "Flavio Rodrigues De Souza",
         "refereeStats": {
           "country": "Brazil",
-          "matches": 80,
-          "avgYellow": 5.29,
+          "matches": 81,
+          "avgYellow": 5.3,
           "avgRed": 0.26,
           "avgFouls": 25.4,
-          "avgGoals": 2.24
+          "avgGoals": 2.23
         },
         "weather": {
           "description": "rain",
@@ -3476,11 +2988,11 @@
         "referee": "Matheus Delgado Candançan",
         "refereeStats": {
           "country": "Brazil",
-          "matches": 71,
-          "avgYellow": 4.1,
-          "avgRed": 0.3,
+          "matches": 72,
+          "avgYellow": 4.12,
+          "avgRed": 0.31,
           "avgFouls": 25.3,
-          "avgGoals": 2.59
+          "avgGoals": 2.58
         },
         "weather": {
           "temperatureC": 21,
@@ -3926,10 +3438,10 @@
         "referee": "Bruno Arleu de Araujo",
         "refereeStats": {
           "country": "Brazil",
-          "matches": 87,
-          "avgYellow": 5.56,
-          "avgRed": 0.21,
-          "avgFouls": 27.9,
+          "matches": 89,
+          "avgYellow": 5.62,
+          "avgRed": 0.22,
+          "avgFouls": 27.8,
           "avgGoals": 2.44
         },
         "weather": {
@@ -4377,8 +3889,8 @@
         "referee": "Ramon Abatti Abel",
         "refereeStats": {
           "country": "Brazil",
-          "matches": 79,
-          "avgYellow": 5.06,
+          "matches": 80,
+          "avgYellow": 5.08,
           "avgRed": 0.29,
           "avgFouls": 30.4,
           "avgGoals": 2.23
@@ -4837,11 +4349,11 @@
         "referee": "Raphael Claus",
         "refereeStats": {
           "country": "Brazil",
-          "matches": 98,
-          "avgYellow": 3.9,
-          "avgRed": 0.23,
+          "matches": 99,
+          "avgYellow": 3.92,
+          "avgRed": 0.24,
           "avgFouls": 22.5,
-          "avgGoals": 2.27
+          "avgGoals": 2.25
         },
         "weather": {
           "description": "rain",
@@ -5757,11 +5269,11 @@
         "referee": "Rafael Rodrigo Klein",
         "refereeStats": {
           "country": "Brazil",
-          "matches": 96,
-          "avgYellow": 4.8,
-          "avgRed": 0.43,
+          "matches": 97,
+          "avgYellow": 4.86,
+          "avgRed": 0.42,
           "avgFouls": 26.3,
-          "avgGoals": 2.2
+          "avgGoals": 2.21
         },
         "weather": {
           "description": "unknown",
@@ -6217,10 +5729,10 @@
         "referee": "Bruno Arleu de Araujo",
         "refereeStats": {
           "country": "Brazil",
-          "matches": 87,
-          "avgYellow": 5.56,
-          "avgRed": 0.21,
-          "avgFouls": 27.9,
+          "matches": 89,
+          "avgYellow": 5.62,
+          "avgRed": 0.22,
+          "avgFouls": 27.8,
           "avgGoals": 2.44
         },
         "weather": {
@@ -6663,11 +6175,11 @@
         "referee": "Anderson Daronco",
         "refereeStats": {
           "country": "Brazil",
-          "matches": 107,
-          "avgYellow": 4.79,
+          "matches": 108,
+          "avgYellow": 4.8,
           "avgRed": 0.31,
           "avgFouls": 26.7,
-          "avgGoals": 2.32
+          "avgGoals": 2.31
         },
         "weather": {
           "description": "cloudy",
@@ -7570,8 +7082,8 @@
         "referee": "Ramon Abatti Abel",
         "refereeStats": {
           "country": "Brazil",
-          "matches": 79,
-          "avgYellow": 5.06,
+          "matches": 80,
+          "avgYellow": 5.08,
           "avgRed": 0.29,
           "avgFouls": 30.4,
           "avgGoals": 2.23
@@ -8029,11 +7541,11 @@
         "referee": "Braulio Da Silva Machado",
         "refereeStats": {
           "country": "Brazil",
-          "matches": 45,
-          "avgYellow": 5.33,
-          "avgRed": 0.2,
+          "matches": 46,
+          "avgYellow": 5.26,
+          "avgRed": 0.22,
           "avgFouls": 24.6,
-          "avgGoals": 2.13
+          "avgGoals": 2.24
         },
         "weather": {
           "temperatureC": 20,
@@ -8518,16 +8030,20 @@
         "referee": "Bruno Arleu de Araujo",
         "refereeStats": {
           "country": "Brazil",
-          "matches": 87,
-          "avgYellow": 5.56,
-          "avgRed": 0.21,
-          "avgFouls": 27.9,
+          "matches": 89,
+          "avgYellow": 5.62,
+          "avgRed": 0.22,
+          "avgFouls": 27.8,
           "avgGoals": 2.44
+        },
+        "weather": {
+          "temperatureC": 27,
+          "windSpeedKmh": 26
         },
         "travelDistanceKm": 847,
         "halfTimeScore": {
           "home": 0,
-          "away": 0
+          "away": 2
         },
         "stageName": "Final",
         "venueCity": "Porto Alegre",
@@ -8537,6 +8053,26 @@
     }
   },
   "standings": [
+    {
+      "teamId": "copa-do-brasil.palmeiras",
+      "name": "Palmeiras",
+      "shortName": "Palmeiras",
+      "code": "PAL",
+      "played": 7,
+      "won": 4,
+      "drawn": 1,
+      "lost": 2,
+      "goalsFor": 12,
+      "goalsAgainst": 6,
+      "points": 13,
+      "form": [
+        "W",
+        "D",
+        "W",
+        "L",
+        "W"
+      ]
+    },
     {
       "teamId": "copa-do-brasil.vasco-gama",
       "name": "Vasco da Gama",
@@ -8562,38 +8098,18 @@
       "name": "Grêmio",
       "shortName": "Grêmio",
       "code": "GRE",
-      "played": 6,
+      "played": 7,
       "won": 3,
       "drawn": 3,
-      "lost": 0,
-      "goalsFor": 8,
-      "goalsAgainst": 3,
+      "lost": 1,
+      "goalsFor": 9,
+      "goalsAgainst": 5,
       "points": 12,
       "form": [
-        "W",
         "D",
         "W",
         "W",
-        "D"
-      ]
-    },
-    {
-      "teamId": "copa-do-brasil.palmeiras",
-      "name": "Palmeiras",
-      "shortName": "Palmeiras",
-      "code": "PAL",
-      "played": 6,
-      "won": 3,
-      "drawn": 1,
-      "lost": 2,
-      "goalsFor": 10,
-      "goalsAgainst": 5,
-      "points": 10,
-      "form": [
-        "L",
-        "W",
         "D",
-        "W",
         "L"
       ]
     },

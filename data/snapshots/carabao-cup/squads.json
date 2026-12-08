@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "carabao-cup",
   "seasonLabel": "2026/27",
-  "observedAt": "2026-12-06T19:04:09.802Z",
+  "observedAt": "2026-12-08T00:20:18.371Z",
   "teams": [
     {
       "teamId": "carabao-cup.liverpool",
@@ -10,7 +10,7 @@
       "teamName": "Liverpool FC",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-06T19:04:09.802Z",
+      "updatedAt": "2026-12-08T00:20:18.371Z",
       "players": [
         {
           "id": "carabao-cup.liverpool.alexander-isak",
@@ -65,8 +65,8 @@
           "nationality": "Argentina",
           "nationalityCode": null,
           "photoKey": "pl-p:328",
-          "availability": "available",
-          "injuryDetail": null,
+          "availability": "suspended",
+          "injuryDetail": "yellow_card_accumulation_suspension",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -1167,7 +1167,7 @@
       "teamName": "Tottenham Hotspur",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-06T19:04:09.802Z",
+      "updatedAt": "2026-12-08T00:20:18.371Z",
       "players": [
         {
           "id": "carabao-cup.tottenham-hotspur.andy-robertson",
@@ -1355,6 +1355,43 @@
           "candidatePicks": []
         },
         {
+          "id": "carabao-cup.tottenham-hotspur.callum-olusesi",
+          "slug": "callum-olusesi",
+          "name": "Callum Olusesi",
+          "shortName": "C. Olusesi",
+          "jersey": "52",
+          "positionGroup": "MID",
+          "positionLabel": "Mediocampista",
+          "age": 19,
+          "birthDate": "2007-03-11",
+          "heightCm": 175,
+          "weightKg": null,
+          "preferredFoot": "R",
+          "nationality": "England",
+          "nationalityCode": null,
+          "photoKey": "pl-p:4423",
+          "availability": "available",
+          "injuryDetail": null,
+          "expectedReturn": null,
+          "stats": {
+            "appearances": 0,
+            "subIns": 0,
+            "goals": 0,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsSuffered": 0,
+            "yellowCards": 0,
+            "redCards": 0,
+            "offsides": 0,
+            "saves": 0,
+            "shotsFaced": 0,
+            "goalsConceded": 0
+          },
+          "candidatePicks": []
+        },
+        {
           "id": "carabao-cup.tottenham-hotspur.conor-gallagher",
           "slug": "conor-gallagher",
           "name": "Conor Gallagher",
@@ -1518,8 +1555,8 @@
           "nationality": "England",
           "nationalityCode": null,
           "photoKey": "pl-p:30733",
-          "availability": "doubtful",
-          "injuryDetail": "Lack of Fitness",
+          "availability": "available",
+          "injuryDetail": null,
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -1592,8 +1629,8 @@
           "nationality": "Sweden",
           "nationalityCode": null,
           "photoKey": "pl-p:726",
-          "availability": "doubtful",
-          "injuryDetail": "Illness",
+          "availability": "available",
+          "injuryDetail": null,
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -2250,7 +2287,7 @@
       "teamName": "Reading",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-06T19:04:09.802Z",
+      "updatedAt": "2026-12-08T00:20:18.371Z",
       "players": [
         {
           "id": "carabao-cup.reading.andy-rinomhota",
@@ -3222,7 +3259,7 @@
       "teamName": "Brentford",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-06T19:04:09.802Z",
+      "updatedAt": "2026-12-08T00:20:18.371Z",
       "players": [
         {
           "id": "carabao-cup.brentford.aaron-hickey",
@@ -4305,7 +4342,7 @@
       "teamName": "Ipswich Town",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-06T19:04:09.802Z",
+      "updatedAt": "2026-12-08T00:20:18.371Z",
       "players": [
         {
           "id": "carabao-cup.ipswich-town.abdoul-ouattara",
@@ -5351,7 +5388,7 @@
       "teamName": "Arsenal",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-06T19:04:09.802Z",
+      "updatedAt": "2026-12-08T00:20:18.371Z",
       "players": [
         {
           "id": "carabao-cup.arsenal.ben-white",
@@ -6323,7 +6360,7 @@
       "teamName": "Everton",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-06T19:04:09.802Z",
+      "updatedAt": "2026-12-08T00:20:18.371Z",
       "players": [
         {
           "id": "carabao-cup.everton.ainsley-maitland-niles",
@@ -6711,8 +6748,8 @@
           "nationality": "England",
           "nationalityCode": null,
           "photoKey": "pl-p:805",
-          "availability": "suspended",
-          "injuryDetail": "red_card_suspension",
+          "availability": "available",
+          "injuryDetail": null,
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -7147,7 +7184,7 @@
       "teamName": "Wolverhampton",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-06T19:04:09.802Z",
+      "updatedAt": "2026-12-08T00:20:18.371Z",
       "players": [
         {
           "id": "carabao-cup.wolverhampton.adam-armstrong",
@@ -8053,43 +8090,6 @@
           "nationality": "Zimbabwe",
           "nationalityCode": null,
           "photoKey": "pl-p:541",
-          "availability": "available",
-          "injuryDetail": null,
-          "expectedReturn": null,
-          "stats": {
-            "appearances": 0,
-            "subIns": 0,
-            "goals": 0,
-            "assists": 0,
-            "shots": 0,
-            "shotsOnTarget": 0,
-            "foulsCommitted": 0,
-            "foulsSuffered": 0,
-            "yellowCards": 0,
-            "redCards": 0,
-            "offsides": 0,
-            "saves": 0,
-            "shotsFaced": 0,
-            "goalsConceded": 0
-          },
-          "candidatePicks": []
-        },
-        {
-          "id": "carabao-cup.wolverhampton.tom-edozie",
-          "slug": "tom-edozie",
-          "name": "Tom Edozie",
-          "shortName": "T. Edozie",
-          "jersey": "74",
-          "positionGroup": "MID",
-          "positionLabel": "Mediocampista",
-          "age": 20,
-          "birthDate": "2006-05-18",
-          "heightCm": 178,
-          "weightKg": null,
-          "preferredFoot": "R",
-          "nationality": "England",
-          "nationalityCode": null,
-          "photoKey": "pl-p:8980",
           "availability": "available",
           "injuryDetail": null,
           "expectedReturn": null,

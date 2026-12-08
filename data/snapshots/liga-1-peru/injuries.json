@@ -1,19 +1,10 @@
 {
   "schemaVersion": 1,
   "league": "liga-1-peru",
-  "observedAt": "2026-12-04T19:37:36.155Z",
+  "observedAt": "2026-12-08T00:20:18.371Z",
   "source": "pitchlab-availability",
   "coverageStatus": "ok",
   "entries": [
-    {
-      "teamId": "liga-1-peru.melgar",
-      "player": "Jefferson Caceres",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Broken Leg",
-      "injuryType": "Broken Leg",
-      "reportedAt": "2026-12-04T19:37:36.155Z"
-    },
     {
       "teamId": "liga-1-peru.cienciano",
       "player": "Alejandro Hohberg",
@@ -21,16 +12,16 @@
       "status": "Baja",
       "detail": "Calf Injury",
       "injuryType": "Calf Injury",
-      "reportedAt": "2026-12-04T19:37:36.155Z"
+      "reportedAt": "2026-12-08T00:20:18.371Z"
     },
     {
-      "teamId": "liga-1-peru.sport-huancayo",
-      "player": "Daniel Porozo",
-      "position": "Delantero",
+      "teamId": "liga-1-peru.cienciano",
+      "player": "Carlos Cabello",
+      "position": "Defensa",
       "status": "Baja",
-      "detail": "red_card_suspension",
-      "injuryType": "red_card_suspension",
-      "reportedAt": "2026-12-04T19:37:36.155Z"
+      "detail": "Cruciate Ligament Injury",
+      "injuryType": "Cruciate Ligament Injury",
+      "reportedAt": "2026-12-08T00:20:18.371Z"
     },
     {
       "teamId": "liga-1-peru.sport-huancayo",
@@ -39,52 +30,7 @@
       "status": "Baja",
       "detail": "Achilles Tendon Injury",
       "injuryType": "Achilles Tendon Injury",
-      "reportedAt": "2026-12-04T19:37:36.155Z"
-    },
-    {
-      "teamId": "liga-1-peru.sport-huancayo",
-      "player": "Hugo Ángeles",
-      "position": "Defensa",
-      "status": "Duda",
-      "detail": "Muscle Injury",
-      "injuryType": "Muscle Injury",
-      "reportedAt": "2026-12-04T19:37:36.155Z"
-    },
-    {
-      "teamId": "liga-1-peru.alianza-lima",
-      "player": "Jairo Vélez",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Thigh Injury",
-      "injuryType": "Thigh Injury",
-      "reportedAt": "2026-12-04T19:37:36.155Z"
-    },
-    {
-      "teamId": "liga-1-peru.alianza-lima",
-      "player": "Kevin Quevedo",
-      "position": "Delantero",
-      "status": "Duda",
-      "detail": "Muscle Injury",
-      "injuryType": "Muscle Injury",
-      "reportedAt": "2026-12-04T19:37:36.155Z"
-    },
-    {
-      "teamId": "liga-1-peru.alianza-lima",
-      "player": "Marco Huamán",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "Ankle Injury",
-      "injuryType": "Ankle Injury",
-      "reportedAt": "2026-12-04T19:37:36.155Z"
-    },
-    {
-      "teamId": "liga-1-peru.alianza-lima",
-      "player": "Nicolás Díaz",
-      "position": "Defensa",
-      "status": "Duda",
-      "detail": "Muscle Injury",
-      "injuryType": "Muscle Injury",
-      "reportedAt": "2026-12-04T19:37:36.155Z"
+      "reportedAt": "2026-12-08T00:20:18.371Z"
     }
   ]
 }
