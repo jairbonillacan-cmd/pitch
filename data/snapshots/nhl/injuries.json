@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "league": "nhl",
-  "observedAt": "2026-12-08T05:47:43.858Z",
+  "observedAt": "2026-12-08T15:47:18.503Z",
   "source": "espn-public-nhl",
   "coverageStatus": "ok",
   "entries": [
@@ -179,11 +179,11 @@
       "teamId": "nhl.colorado-avalanche",
       "player": "Fedor Svechkov",
       "position": "C",
-      "status": "Baja",
+      "status": "Duda",
       "detail": "Lower Body",
       "injuryType": "Lower Body",
       "returnDate": "2026-12-08",
-      "reportedAt": "2026-12-07T17:39:00.000Z"
+      "reportedAt": "2026-12-08T14:11:00.000Z"
     },
     {
       "teamId": "nhl.colorado-avalanche",
@@ -392,7 +392,7 @@
       "status": "Baja",
       "detail": "Upper Body",
       "injuryType": "Upper Body",
-      "returnDate": "2026-12-08",
+      "returnDate": "2026-12-12",
       "reportedAt": "2026-12-05T17:50:00.000Z"
     },
     {
@@ -467,23 +467,23 @@
     },
     {
       "teamId": "nhl.new-jersey-devils",
-      "player": "Cody Glass",
-      "position": "C",
-      "status": "Baja",
-      "detail": "Lower Body",
-      "injuryType": "Lower Body",
-      "returnDate": "2026-12-09",
-      "reportedAt": "2026-12-08T02:24:00.000Z"
-    },
-    {
-      "teamId": "nhl.new-jersey-devils",
       "player": "Brett Pesce",
       "position": "D",
-      "status": "Baja",
+      "status": "Duda",
       "detail": "Cuello",
       "injuryType": "Neck",
       "returnDate": "2026-12-09",
-      "reportedAt": "2026-12-07T16:37:00.000Z"
+      "reportedAt": "2026-12-08T14:11:00.000Z"
+    },
+    {
+      "teamId": "nhl.new-jersey-devils",
+      "player": "Cody Glass",
+      "position": "C",
+      "status": "Duda",
+      "detail": "Lower Body",
+      "injuryType": "Lower Body",
+      "returnDate": "2026-12-09",
+      "reportedAt": "2026-12-08T14:11:00.000Z"
     },
     {
       "teamId": "nhl.new-jersey-devils",
@@ -527,23 +527,23 @@
     },
     {
       "teamId": "nhl.new-york-islanders",
-      "player": "Logan Stanley",
-      "position": "D",
-      "status": "Baja",
-      "detail": "Personal",
-      "injuryType": "Personal",
-      "returnDate": "2026-12-10",
-      "reportedAt": "2026-12-07T16:53:00.000Z"
-    },
-    {
-      "teamId": "nhl.new-york-islanders",
       "player": "Ryan Pulock",
       "position": "D",
-      "status": "Baja",
+      "status": "Duda",
       "detail": "Hombro",
       "injuryType": "Shoulder",
       "returnDate": "2026-12-10",
-      "reportedAt": "2026-12-06T16:59:00.000Z"
+      "reportedAt": "2026-12-08T14:11:00.000Z"
+    },
+    {
+      "teamId": "nhl.new-york-islanders",
+      "player": "Logan Stanley",
+      "position": "D",
+      "status": "Duda",
+      "detail": "Personal",
+      "injuryType": "Personal",
+      "returnDate": "2026-12-10",
+      "reportedAt": "2026-12-08T14:11:00.000Z"
     },
     {
       "teamId": "nhl.new-york-islanders",
@@ -579,11 +579,11 @@
       "teamId": "nhl.new-york-rangers",
       "player": "Eeli Tolvanen",
       "position": "RW",
-      "status": "Baja",
+      "status": "Duda",
       "detail": "Lower Body",
       "injuryType": "Lower Body",
       "returnDate": "2026-12-08",
-      "reportedAt": "2026-12-08T02:33:00.000Z"
+      "reportedAt": "2026-12-08T14:11:00.000Z"
     },
     {
       "teamId": "nhl.new-york-rangers",
@@ -732,7 +732,7 @@
       "status": "Baja",
       "detail": "Upper Body",
       "injuryType": "Upper Body",
-      "returnDate": "2026-12-15",
+      "returnDate": "2026-12-12",
       "reportedAt": "2026-12-04T16:08:00.000Z"
     },
     {
@@ -742,7 +742,7 @@
       "status": "Baja",
       "detail": "Parte médico reservado",
       "injuryType": "Undisclosed",
-      "returnDate": "2026-12-08",
+      "returnDate": "2026-12-12",
       "reportedAt": "2026-11-26T03:11:00.000Z"
     },
     {
@@ -752,7 +752,7 @@
       "status": "Baja",
       "detail": "Lower Body",
       "injuryType": "Lower Body",
-      "returnDate": "2026-12-08",
+      "returnDate": "2026-12-12",
       "reportedAt": "2026-11-20T16:08:00.000Z"
     },
     {
@@ -782,7 +782,7 @@
       "status": "Baja",
       "detail": "Upper Body",
       "injuryType": "Upper Body",
-      "returnDate": "2026-12-08",
+      "returnDate": "2026-12-29",
       "reportedAt": "2026-11-15T23:51:00.000Z"
     },
     {
@@ -822,7 +822,7 @@
       "status": "Baja",
       "detail": "Upper Body",
       "injuryType": "Upper Body",
-      "returnDate": "2026-12-08",
+      "returnDate": "2026-12-10",
       "reportedAt": "2026-11-30T19:10:00.000Z"
     },
     {
@@ -887,33 +887,33 @@
     },
     {
       "teamId": "nhl.tampa-bay-lightning",
+      "player": "Nikita Kucherov",
+      "position": "RW",
+      "status": "Duda",
+      "detail": "Upper Body",
+      "injuryType": "Upper Body",
+      "returnDate": "2026-12-10",
+      "reportedAt": "2026-12-08T14:11:00.000Z"
+    },
+    {
+      "teamId": "nhl.tampa-bay-lightning",
       "player": "Anthony Cirelli",
       "position": "C",
-      "status": "Baja",
+      "status": "Duda",
       "detail": "Lower Body",
       "injuryType": "Lower Body",
       "returnDate": "2026-12-10",
-      "reportedAt": "2026-12-07T16:40:00.000Z"
+      "reportedAt": "2026-12-08T14:11:00.000Z"
     },
     {
       "teamId": "nhl.tampa-bay-lightning",
       "player": "Sam O'Reilly",
       "position": "RW",
-      "status": "Baja",
+      "status": "Duda",
       "detail": "Lower Body",
       "injuryType": "Lower Body",
       "returnDate": "2026-12-10",
-      "reportedAt": "2026-12-07T16:40:00.000Z"
-    },
-    {
-      "teamId": "nhl.tampa-bay-lightning",
-      "player": "Nikita Kucherov",
-      "position": "RW",
-      "status": "Baja",
-      "detail": "Upper Body",
-      "injuryType": "Upper Body",
-      "returnDate": "2026-12-10",
-      "reportedAt": "2026-12-07T16:37:00.000Z"
+      "reportedAt": "2026-12-08T14:11:00.000Z"
     },
     {
       "teamId": "nhl.tampa-bay-lightning",
@@ -1127,6 +1127,16 @@
     },
     {
       "teamId": "nhl.vancouver-canucks",
+      "player": "Jake DeBrusk",
+      "position": "LW",
+      "status": "Duda",
+      "detail": "Upper Body",
+      "injuryType": "Upper Body",
+      "returnDate": "2026-12-10",
+      "reportedAt": "2026-12-08T14:11:00.000Z"
+    },
+    {
+      "teamId": "nhl.vancouver-canucks",
       "player": "Elias Pettersson",
       "position": "C",
       "status": "Baja",
@@ -1134,16 +1144,6 @@
       "injuryType": "Upper Body",
       "returnDate": "2026-12-26",
       "reportedAt": "2026-12-07T18:50:00.000Z"
-    },
-    {
-      "teamId": "nhl.vancouver-canucks",
-      "player": "Jake DeBrusk",
-      "position": "LW",
-      "status": "Baja",
-      "detail": "Upper Body",
-      "injuryType": "Upper Body",
-      "returnDate": "2026-12-10",
-      "reportedAt": "2026-12-07T18:44:00.000Z"
     },
     {
       "teamId": "nhl.vancouver-canucks",

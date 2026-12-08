@@ -253,6 +253,7 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/114/?bg=transparent"
       },
       "venue": "Francia",
+      "referee": "Mathieu Vernice",
       "neutralSite": false,
       "result": {
         "home": 0,
@@ -286,6 +287,7 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/109/?bg=transparent"
       },
       "venue": "Francia",
+      "referee": "Jérôme Brisard",
       "neutralSite": false,
       "result": {
         "home": 1,
@@ -319,6 +321,7 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/107/?bg=transparent"
       },
       "venue": "Francia",
+      "referee": "Clement Turpin",
       "neutralSite": false,
       "result": {
         "home": 2,
@@ -352,6 +355,7 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/102/?bg=transparent"
       },
       "venue": "Francia",
+      "referee": "Azzedine Souifi",
       "neutralSite": false,
       "result": {
         "home": 0,
@@ -385,6 +389,7 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/110/?bg=transparent"
       },
       "venue": "Francia",
+      "referee": "Eric Wattellier",
       "neutralSite": false,
       "result": {
         "home": 0,
@@ -418,6 +423,7 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/1619/?bg=transparent"
       },
       "venue": "Francia",
+      "referee": "Bastien Dechepy",
       "neutralSite": false,
       "result": {
         "home": 0,
@@ -451,6 +457,7 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/100/?bg=transparent"
       },
       "venue": "Francia",
+      "referee": "Geoffrey Kubler",
       "neutralSite": false,
       "result": {
         "home": 1,
@@ -484,6 +491,7 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/105/?bg=transparent"
       },
       "venue": "Francia",
+      "referee": "Hakim Ben el Salem Hadj",
       "neutralSite": false,
       "result": {
         "home": 4,
@@ -517,6 +525,7 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/103/?bg=transparent"
       },
       "venue": "Francia",
+      "referee": "Ruddy Buquet",
       "neutralSite": false,
       "result": {
         "home": 1,
@@ -2268,11 +2277,11 @@
         "referee": "Jérôme Brisard",
         "refereeStats": {
           "country": "France",
-          "matches": 68,
-          "avgYellow": 4.28,
-          "avgRed": 0.29,
+          "matches": 69,
+          "avgYellow": 4.32,
+          "avgRed": 0.3,
           "avgFouls": 23.7,
-          "avgGoals": 2.93
+          "avgGoals": 2.94
         }
       }
     },
@@ -5996,7 +6005,7 @@
           "matches": 47,
           "avgYellow": 3.89,
           "avgRed": 0.21,
-          "avgFouls": 26.5,
+          "avgFouls": 26.6,
           "avgGoals": 2.38
         }
       }
@@ -7496,16 +7505,94 @@
         "referee": "Ruddy Buquet",
         "refereeStats": {
           "country": "France",
-          "matches": 39,
-          "avgYellow": 3.56,
-          "avgRed": 0.18,
-          "avgFouls": 23.2,
-          "avgGoals": 2.59
+          "matches": 40,
+          "avgYellow": 3.6,
+          "avgRed": 0.17,
+          "avgFouls": 23,
+          "avgGoals": 2.55
         }
       }
     },
     "ligue-1-2026-27-md14-aj-auxerre-toulouse": {
       "game": "ligue-1-2026-27-md14-aj-auxerre-toulouse",
+      "cortex": {
+        "headline": "Toulouse llega con más puntos y favoritismo mínimo de visita",
+        "headlineOrigin": "ia",
+        "sections": [
+          {
+            "key": "lectura",
+            "title": "La lectura",
+            "text": "El Toulouse se presenta 12º con 17 puntos y diferencia de cero, tres puestos arriba de un Auxerre 15º con 12 puntos y diferencia de menos trece. Esa brecha explica el 40 % de probabilidad visitante frente al 34 % local, aunque el margen es corto.",
+            "origin": "ia"
+          },
+          {
+            "key": "goles",
+            "title": "Goles",
+            "text": "Se espera un partido con 2.93 goles de proyección, repartidos en 1.36 del Auxerre y 1.57 del Toulouse. El 78 % de más de 1.5 y el 59 % de ambos anotan apuntan a un marcador abierto, con el visitante como el que más aporta.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Goles esperados",
+                "home": 1.36,
+                "away": 1.57
+              },
+              {
+                "label": "Ambos anotan",
+                "value": "59 %"
+              },
+              {
+                "label": "Más de 2.5 goles",
+                "value": "55 %"
+              }
+            ]
+          },
+          {
+            "key": "ritmo",
+            "title": "Ritmo del partido",
+            "text": "Los córners suman 9.3, con 4.9 del Auxerre y 4.4 del Toulouse: ninguno domina la banda. Las faltas llegan a 28.2 y las amarillas a 3.7, así que se perfila un juego cortado, con muchas interrupciones y pocas ventajas.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Tiros de esquina",
+                "home": 4.9,
+                "away": 4.4
+              },
+              {
+                "label": "Faltas",
+                "home": 14.4,
+                "away": 13.8
+              },
+              {
+                "label": "Amarillas",
+                "home": 1.8,
+                "away": 1.9
+              }
+            ]
+          },
+          {
+            "key": "tabla",
+            "title": "Tabla y descanso",
+            "text": "El Auxerre es 15º con 12 puntos en 13 partidos y una diferencia de menos trece. El Toulouse es 12º con 17 puntos y diferencia de cero. El descanso favorece apenas al visitante: 7 días contra 6 del local.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Puntos",
+                "home": 12,
+                "away": 17
+              }
+            ]
+          },
+          {
+            "key": "cambia",
+            "title": "Qué podría cambiarlo",
+            "text": "Las alineaciones pueden ajustar el peso ofensivo de cada lado. El criterio del árbitro importa con 28.2 faltas proyectadas. El primer gol definiría si el Auxerre se estira o el Toulouse administra el marcador.",
+            "origin": "ia"
+          }
+        ],
+        "fingerprint": "dda44ea267d63bb3",
+        "generatedAt": "2026-12-08T15:49:44.148Z",
+        "version": "2"
+      },
       "counts": {
         "corners": {
           "home": 4.92,

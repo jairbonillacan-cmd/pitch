@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "league": "bundesliga",
-  "observedAt": "2026-12-08T05:49:28.982Z",
+  "observedAt": "2026-12-08T15:49:44.626Z",
   "entries": [
     {
       "gameId": "bundesliga-2026-27-md12-augsburg-koln",
@@ -214,7 +214,7 @@
       "gameId": "bundesliga-2026-27-md13-borussia-dortmund-augsburg",
       "source": "polymarket",
       "unit": "usd",
-      "observedAt": "2026-12-08T05:49:28.982Z",
+      "observedAt": "2026-12-08T15:49:44.626Z",
       "outcomes": [
         {
           "side": "home",
@@ -224,7 +224,7 @@
         {
           "side": "draw",
           "volume": 0,
-          "price": 0.19
+          "price": 0.185
         },
         {
           "side": "away",
@@ -237,7 +237,7 @@
       "gameId": "bundesliga-2026-27-md13-borussia-monchengladbach-eintracht-frankfurt",
       "source": "polymarket",
       "unit": "usd",
-      "observedAt": "2026-12-08T05:49:28.982Z",
+      "observedAt": "2026-12-08T15:49:44.626Z",
       "outcomes": [
         {
           "side": "home",
@@ -260,11 +260,11 @@
       "gameId": "bundesliga-2026-27-md13-hamburger-schalke",
       "source": "polymarket",
       "unit": "usd",
-      "observedAt": "2026-12-08T05:49:28.982Z",
+      "observedAt": "2026-12-08T15:49:44.626Z",
       "outcomes": [
         {
           "side": "home",
-          "volume": 59.539416,
+          "volume": 61.920369,
           "price": 0.415
         },
         {
@@ -283,11 +283,11 @@
       "gameId": "bundesliga-2026-27-md13-hoffenheim-bayern-munchen",
       "source": "polymarket",
       "unit": "usd",
-      "observedAt": "2026-12-08T05:49:28.982Z",
+      "observedAt": "2026-12-08T15:49:44.626Z",
       "outcomes": [
         {
           "side": "home",
-          "volume": 433.238093,
+          "volume": 435.647728,
           "price": 0.175
         },
         {
@@ -297,7 +297,7 @@
         },
         {
           "side": "away",
-          "volume": 819.3552790000001,
+          "volume": 839.352972,
           "price": 0.645
         }
       ]
@@ -306,11 +306,11 @@
       "gameId": "bundesliga-2026-27-md13-koln-rb-leipzig",
       "source": "polymarket",
       "unit": "usd",
-      "observedAt": "2026-12-08T05:49:28.982Z",
+      "observedAt": "2026-12-08T15:49:44.626Z",
       "outcomes": [
         {
           "side": "home",
-          "volume": 0,
+          "volume": 3.703704,
           "price": 0.265
         },
         {
@@ -320,7 +320,7 @@
         },
         {
           "side": "away",
-          "volume": 304.153847,
+          "volume": 364.153847,
           "price": 0.51
         }
       ]
@@ -329,7 +329,7 @@
       "gameId": "bundesliga-2026-27-md13-mainz-freiburg",
       "source": "polymarket",
       "unit": "usd",
-      "observedAt": "2026-12-08T05:49:28.982Z",
+      "observedAt": "2026-12-08T15:49:44.626Z",
       "outcomes": [
         {
           "side": "home",
@@ -352,7 +352,7 @@
       "gameId": "bundesliga-2026-27-md13-paderborn-elversberg",
       "source": "polymarket",
       "unit": "usd",
-      "observedAt": "2026-12-08T05:49:28.982Z",
+      "observedAt": "2026-12-08T15:49:44.626Z",
       "outcomes": [
         {
           "side": "home",
@@ -362,7 +362,7 @@
         {
           "side": "draw",
           "volume": 0,
-          "price": 0.255
+          "price": 0.25
         },
         {
           "side": "away",
@@ -375,11 +375,11 @@
       "gameId": "bundesliga-2026-27-md13-stuttgart-union-berlin",
       "source": "polymarket",
       "unit": "usd",
-      "observedAt": "2026-12-08T05:49:28.982Z",
+      "observedAt": "2026-12-08T15:49:44.626Z",
       "outcomes": [
         {
           "side": "home",
-          "volume": 1183.905629,
+          "volume": 1293.015629,
           "price": 0.705
         },
         {
@@ -398,12 +398,12 @@
       "gameId": "bundesliga-2026-27-md13-werder-bremen-bayer-leverkusen",
       "source": "polymarket",
       "unit": "usd",
-      "observedAt": "2026-12-08T05:49:28.982Z",
+      "observedAt": "2026-12-08T15:49:44.626Z",
       "outcomes": [
         {
           "side": "home",
-          "volume": 0,
-          "price": 0.255
+          "volume": 500,
+          "price": 0.26
         },
         {
           "side": "draw",
@@ -412,8 +412,8 @@
         },
         {
           "side": "away",
-          "volume": 201.639246,
-          "price": 0.525
+          "volume": 645.139246,
+          "price": 0.52
         }
       ]
     }

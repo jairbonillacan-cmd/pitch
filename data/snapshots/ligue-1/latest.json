@@ -7515,6 +7515,84 @@
     },
     "ligue-1-2026-27-md14-aj-auxerre-toulouse": {
       "game": "ligue-1-2026-27-md14-aj-auxerre-toulouse",
+      "cortex": {
+        "headline": "Toulouse llega con más puntos y favoritismo mínimo de visita",
+        "headlineOrigin": "ia",
+        "sections": [
+          {
+            "key": "lectura",
+            "title": "La lectura",
+            "text": "El Toulouse se presenta 12º con 17 puntos y diferencia de cero, tres puestos arriba de un Auxerre 15º con 12 puntos y diferencia de menos trece. Esa brecha explica el 40 % de probabilidad visitante frente al 34 % local, aunque el margen es corto.",
+            "origin": "ia"
+          },
+          {
+            "key": "goles",
+            "title": "Goles",
+            "text": "Se espera un partido con 2.93 goles de proyección, repartidos en 1.36 del Auxerre y 1.57 del Toulouse. El 78 % de más de 1.5 y el 59 % de ambos anotan apuntan a un marcador abierto, con el visitante como el que más aporta.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Goles esperados",
+                "home": 1.36,
+                "away": 1.57
+              },
+              {
+                "label": "Ambos anotan",
+                "value": "59 %"
+              },
+              {
+                "label": "Más de 2.5 goles",
+                "value": "55 %"
+              }
+            ]
+          },
+          {
+            "key": "ritmo",
+            "title": "Ritmo del partido",
+            "text": "Los córners suman 9.3, con 4.9 del Auxerre y 4.4 del Toulouse: ninguno domina la banda. Las faltas llegan a 28.2 y las amarillas a 3.7, así que se perfila un juego cortado, con muchas interrupciones y pocas ventajas.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Tiros de esquina",
+                "home": 4.9,
+                "away": 4.4
+              },
+              {
+                "label": "Faltas",
+                "home": 14.4,
+                "away": 13.8
+              },
+              {
+                "label": "Amarillas",
+                "home": 1.8,
+                "away": 1.9
+              }
+            ]
+          },
+          {
+            "key": "tabla",
+            "title": "Tabla y descanso",
+            "text": "El Auxerre es 15º con 12 puntos en 13 partidos y una diferencia de menos trece. El Toulouse es 12º con 17 puntos y diferencia de cero. El descanso favorece apenas al visitante: 7 días contra 6 del local.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Puntos",
+                "home": 12,
+                "away": 17
+              }
+            ]
+          },
+          {
+            "key": "cambia",
+            "title": "Qué podría cambiarlo",
+            "text": "Las alineaciones pueden ajustar el peso ofensivo de cada lado. El criterio del árbitro importa con 28.2 faltas proyectadas. El primer gol definiría si el Auxerre se estira o el Toulouse administra el marcador.",
+            "origin": "ia"
+          }
+        ],
+        "fingerprint": "dda44ea267d63bb3",
+        "generatedAt": "2026-12-08T15:49:44.148Z",
+        "version": "2"
+      },
       "counts": {
         "corners": {
           "home": 4.92,

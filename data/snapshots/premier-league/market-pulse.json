@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "league": "premier-league",
-  "observedAt": "2026-12-08T05:49:28.982Z",
+  "observedAt": "2026-12-08T15:49:44.626Z",
   "entries": [
     {
       "gameId": "pl-2026-27-md14-afc-bournemouth-hull-city",
@@ -237,21 +237,21 @@
       "gameId": "pl-2026-27-md15-arsenal-afc-bournemouth",
       "source": "polymarket",
       "unit": "usd",
-      "observedAt": "2026-12-08T05:49:28.982Z",
+      "observedAt": "2026-12-08T15:49:44.626Z",
       "outcomes": [
         {
           "side": "home",
-          "volume": 514.386429,
-          "price": 0.615
+          "volume": 707.2751179999999,
+          "price": 0.605
         },
         {
           "side": "draw",
-          "volume": 39.5875,
+          "volume": 43.754166999999995,
           "price": 0.235
         },
         {
           "side": "away",
-          "volume": 12095.053154,
+          "volume": 12096.229620000002,
           "price": 0.155
         }
       ]
@@ -260,11 +260,11 @@
       "gameId": "pl-2026-27-md15-brighton-hove-albion-everton",
       "source": "polymarket",
       "unit": "usd",
-      "observedAt": "2026-12-08T05:49:28.982Z",
+      "observedAt": "2026-12-08T15:49:44.626Z",
       "outcomes": [
         {
           "side": "home",
-          "volume": 11.452381,
+          "volume": 18.164243,
           "price": 0.58
         },
         {
@@ -283,21 +283,21 @@
       "gameId": "pl-2026-27-md15-coventry-city-aston-villa",
       "source": "polymarket",
       "unit": "usd",
-      "observedAt": "2026-12-08T05:49:28.982Z",
+      "observedAt": "2026-12-08T15:49:44.626Z",
       "outcomes": [
         {
           "side": "home",
-          "volume": 192.47947800000003,
+          "volume": 307.864094,
           "price": 0.255
         },
         {
           "side": "draw",
           "volume": 1.315787,
-          "price": 0.245
+          "price": 0.255
         },
         {
           "side": "away",
-          "volume": 74,
+          "volume": 80,
           "price": 0.495
         }
       ]
@@ -306,7 +306,7 @@
       "gameId": "pl-2026-27-md15-crystal-palace-manchester-united",
       "source": "polymarket",
       "unit": "usd",
-      "observedAt": "2026-12-08T05:49:28.982Z",
+      "observedAt": "2026-12-08T15:49:44.626Z",
       "outcomes": [
         {
           "side": "home",
@@ -320,7 +320,7 @@
         },
         {
           "side": "away",
-          "volume": 870.5157220000001,
+          "volume": 872.643382,
           "price": 0.465
         }
       ]
@@ -329,21 +329,21 @@
       "gameId": "pl-2026-27-md15-fulham-brentford",
       "source": "polymarket",
       "unit": "usd",
-      "observedAt": "2026-12-08T05:49:28.982Z",
+      "observedAt": "2026-12-08T15:49:44.626Z",
       "outcomes": [
         {
           "side": "home",
           "volume": 205.309154,
-          "price": 0.315
+          "price": 0.305
         },
         {
           "side": "draw",
-          "volume": 100,
+          "volume": 103.571429,
           "price": 0.275
         },
         {
           "side": "away",
-          "volume": 815.391245,
+          "volume": 822.85315,
           "price": 0.415
         }
       ]
@@ -352,7 +352,7 @@
       "gameId": "pl-2026-27-md15-hull-city-tottenham-hotspur",
       "source": "polymarket",
       "unit": "usd",
-      "observedAt": "2026-12-08T05:49:28.982Z",
+      "observedAt": "2026-12-08T15:49:44.626Z",
       "outcomes": [
         {
           "side": "home",
@@ -361,13 +361,13 @@
         },
         {
           "side": "draw",
-          "volume": 36.346154,
+          "volume": 40.346154,
           "price": 0.25
         },
         {
           "side": "away",
           "volume": 34.756918,
-          "price": 0.545
+          "price": 0.55
         }
       ]
     },
@@ -375,11 +375,11 @@
       "gameId": "pl-2026-27-md15-ipswich-town-newcastle-united",
       "source": "polymarket",
       "unit": "usd",
-      "observedAt": "2026-12-08T05:49:28.982Z",
+      "observedAt": "2026-12-08T15:49:44.626Z",
       "outcomes": [
         {
           "side": "home",
-          "volume": 1026.8153770000001,
+          "volume": 1030.5190810000001,
           "price": 0.265
         },
         {
@@ -389,8 +389,8 @@
         },
         {
           "side": "away",
-          "volume": 5560.753714000001,
-          "price": 0.465
+          "volume": 5567.092368000001,
+          "price": 0.47
         }
       ]
     },
@@ -398,22 +398,22 @@
       "gameId": "pl-2026-27-md15-liverpool-leeds-united",
       "source": "polymarket",
       "unit": "usd",
-      "observedAt": "2026-12-08T05:49:28.982Z",
+      "observedAt": "2026-12-08T15:49:44.626Z",
       "outcomes": [
         {
           "side": "home",
-          "volume": 889.977953,
+          "volume": 997.19022,
           "price": 0.525
         },
         {
           "side": "draw",
-          "volume": 84.447651,
-          "price": 0.25
+          "volume": 88.447651,
+          "price": 0.245
         },
         {
           "side": "away",
-          "volume": 467.149386,
-          "price": 0.225
+          "volume": 475.845039,
+          "price": 0.215
         }
       ]
     },
@@ -421,21 +421,21 @@
       "gameId": "pl-2026-27-md15-manchester-city-chelsea",
       "source": "polymarket",
       "unit": "usd",
-      "observedAt": "2026-12-08T05:49:28.982Z",
+      "observedAt": "2026-12-08T15:49:44.626Z",
       "outcomes": [
         {
           "side": "home",
-          "volume": 276.989624,
+          "volume": 361.84270100000003,
           "price": 0.615
         },
         {
           "side": "draw",
-          "volume": 15.666667999999998,
+          "volume": 56.028572999999994,
           "price": 0.205
         },
         {
           "side": "away",
-          "volume": 714.1389,
+          "volume": 805.294456,
           "price": 0.175
         }
       ]
@@ -444,22 +444,22 @@
       "gameId": "pl-2026-27-md15-sunderland-nottingham-forest",
       "source": "polymarket",
       "unit": "usd",
-      "observedAt": "2026-12-08T05:49:28.982Z",
+      "observedAt": "2026-12-08T15:49:44.626Z",
       "outcomes": [
         {
           "side": "home",
-          "volume": 9.806453,
-          "price": 0.305
+          "volume": 26.906453,
+          "price": 0.295
         },
         {
           "side": "draw",
           "volume": 3.225807,
-          "price": 0.305
+          "price": 0.315
         },
         {
           "side": "away",
-          "volume": 17.439025,
-          "price": 0.4
+          "volume": 297.01230100000004,
+          "price": 0.395
         }
       ]
     }
