@@ -2,7 +2,7 @@
 
 > **Propósito:** que cualquier sesión retome el trabajo sin reconstruir el contexto. Se actualiza al cerrar cada fase.
 > **Última actualización:** 2026-12-08 · **Rama:** `jornada-5-bloques` (desde `origin/main` `5f27f2fb`, **sin `git push`**). `gemini-dos` (`c06084f7`) ya está fusionada en `main` (`dc8b9e23`, verificado con `git merge-base`); según el brief de la jornada, CI quedó en verde e Issue `#4` está cerrado.
-> **Siguiente paso prioritario:** revisar y autorizar el `git push` de `jornada-5-bloques` (6 commits `2573321b`..HEAD), y por separado refrescar las aserciones de datos dependientes de fecha (6 pruebas que ya fallan en `5f27f2fb`).
+> **Siguiente paso prioritario:** revisar y mergear el PR de `jornada-5-bloques` (ya publicada en `origin`) cuando el CI termine en verde, y pedir al productor de Spacetime que regenere el panorama v3.2: su `generated_at` es del 2026-12-08, pero sus partidos de fútbol son del 21 al 29 de noviembre.
 
 ## Siguiente paso prioritario · Push autorizado, CI en 4 shards y despliegue a `main`
 
@@ -23,11 +23,11 @@
   - **B5 · Deuda estructural:** `catalog-injury-lookup.ts` sale de `picks-catalog.ts` (4,321 → 4,151 líneas) y `pick-lab-bars.ts` sale de `platform-data.ts` (4,601 → 4,420 líneas), sin cambiar contratos públicos; `--shrink-baseline` deja el ratchet en 295 → 279 archivos y 6,030 → 5,778 violaciones (−252). 6 pruebas nuevas (incluye la regresión del guard).
   - **Cierre (`37eb4800`):** la verificación viva encontró `/app/notifications` en 404 porque faltaba en `club-route-guard.ts`; corregido con prueba. Además, `.pl-acct-search-input` sube a 44 px y la e2e `salud-de-datos` se alinea con el XI probable de B1.
   - **Métricas:**
-    - First Load JS: `/app/[league]/t/[teamSlug]` 460 → **461 kB** (sin recorte; esa ruta depende de `TeamProfileClubView` y del layout de `/app`, ambos en zona protegida); compartido 104 kB sin cambio; `/app/notifications` 246 kB.
+    - First Load JS: `/app/[league]/t/[teamSlug]` 460 → **382 kB** (−78 kB). Con autorización explícita para tocar P3, el filtro de localía de `TeamProfileClubView` pasa de `PlSelect` (HeroUI/react-aria, ~69 kB gzip exclusivos de la ruta) a un `<select>` nativo. Compartido 104 kB sin cambio; `/app/notifications` 246 kB.
     - 52 pruebas nuevas.
     - `pnpm build` y `build-storybook` OK.
     - `pnpm e2e`: 90 passed, 3 failed, 3 skipped. Las 2 de `salud-de-datos` se corrigieron; la de CLS (0.0251 en `/app/picks` móvil) no se reproduce al repetir: 4/4 PASS.
-    - Unit: todo en verde salvo 6 pruebas dependientes de datos/fecha que fallan idéntico en `5f27f2fb` (`snapshot-congruence` nba, `compare-and-search`, `outlook`, `props-v6`, `referees`, `standings-brackets`).
+    - Unit: todo en verde. Las 6 pruebas que fallaban por datos/fecha en `5f27f2fb` quedan desacopladas en `6bece2f5`. `snapshot-congruence` tenía además un bug propio: evaluaba NBA con el rango de marcadores del fútbol.
   - **Verificación viva en `127.0.0.1:6512` (beta PIN `2026`):** `/app/notifications`, `/app/social`, `/app/account?tab=prefs`, `/app/admin` y `/app` a 1440×900 y 375×812, oscuro y claro (20 combinaciones): todas responden 200, con 0 errores de consola o página, 0 respuestas 5xx, 0 px de desborde, 0 objetivos < 44 px y 0 inputs móviles < 16 px.
 
 

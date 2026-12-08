@@ -22,7 +22,6 @@ import {
 import { LeagueBadge, TeamBadge } from "../../../sports";
 import { ContextualBackButton } from "../../components/ContextualBackButton";
 import { MaestroIcon } from "../../components/MaestroPrimitives";
-import { PlSelect, type PlSelectOption } from "../../components/PlSelect";
 import { RefereeRigorBadge } from "../../components/RefereeRigorBadge";
 import { AtmosphereStage, ClubWorkspaceShell } from "../../components/ShellChrome";
 import { SportEventIcon } from "../../components/SportEventIcons";
@@ -80,7 +79,7 @@ export interface TeamProfileClubViewProps {
   bracket?: LeagueKnockoutBracketData | null;
 }
 
-const VENUE_SPLIT_OPTIONS: readonly PlSelectOption<"all" | "home" | "away">[] = [
+const VENUE_SPLIT_OPTIONS: ReadonlyArray<{ readonly value: "all" | "home" | "away"; readonly label: string }> = [
   { value: "all", label: "Todos" },
   { value: "home", label: "En casa" },
   { value: "away", label: "De visita" },
@@ -1252,18 +1251,26 @@ function TeamMatchesRail({
       <div className="pl-tmr-top">
         <div className="pl-tmr-head">
           <h2 className="pl-tmr-title">Partidos</h2>
-          <PlSelect
-            variant="glass"
-            size="sm"
-            ariaLabel="Filtrar partidos por localía"
-            value={venueSplit}
-            onChange={(next) => {
-              setVenueSplit(next);
-              setPage(0);
-            }}
-            options={VENUE_SPLIT_OPTIONS}
-            className="pl-tmr-plselect"
-          />
+          <span className="pl-tmr-plselect pl-tmr-select-wrap">
+            <select
+              className="pl-tmr-select"
+              aria-label="Filtrar partidos por localía"
+              value={venueSplit}
+              onChange={(event) => {
+                const next = VENUE_SPLIT_OPTIONS.find((option) => option.value === event.currentTarget.value);
+                if (!next) return;
+                setVenueSplit(next.value);
+                setPage(0);
+              }}
+            >
+              {VENUE_SPLIT_OPTIONS.map((option) => (
+                <option key={option.value} value={option.value}>
+                  {option.label}
+                </option>
+              ))}
+            </select>
+            <MaestroIcon name="chevronDown" size={14} className="pl-tmr-select-chevron" />
+          </span>
         </div>
 
         <div className="pl-tmr-seg" role="group" aria-label="Formato de vista de partidos">

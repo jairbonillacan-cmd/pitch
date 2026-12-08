@@ -8872,6 +8872,29 @@ dialog.pl-native-dialog.pl-home-fmodal-dialog[open] {
   outline-offset: 2px;
 }
 
+.pl-tmr-select-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.pl-tmr-select-wrap .pl-tmr-select {
+  inline-size: 100%;
+}
+
+.pl-tmr-select-chevron {
+  position: absolute;
+  inset-inline-end: 10px;
+  color: var(--pl-text-muted);
+  pointer-events: none;
+}
+
+@media (max-width: 639px), (pointer: coarse) {
+  .pl-tmr-select {
+    font-size: 16px;
+  }
+}
+
 .pl-tmr-seg {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

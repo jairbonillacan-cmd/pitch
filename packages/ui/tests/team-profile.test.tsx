@@ -240,7 +240,7 @@ describe("TeamProfileClubView", () => {
     expect(html).toContain("pl-team-stadium-tag");
   });
 
-  it("muestra la tarjeta En Vivo en la cabecera cuando el equipo está jugando y usa PlSelect curado", () => {
+  it("muestra la tarjeta En Vivo en la cabecera cuando el equipo está jugando y filtra localía con select nativo ligero", () => {
     const html = renderToStaticMarkup(
       <PlatformProvider dataset={EMPTY_DATASET} initialRole="member">
         <TeamProfileClubView
@@ -274,8 +274,11 @@ describe("TeamProfileClubView", () => {
     expect(html).toContain("En Vivo");
     expect(html).toContain("27&#x27;");
     expect(html).not.toContain("Partido anterior");
-    expect(html).toContain("data-pl-select");
-    expect(html).not.toContain('class="pl-tmr-select"');
+    expect(html).not.toContain("data-pl-select");
+    expect(html).toMatch(/<select class="pl-tmr-select" aria-label="Filtrar partidos por localía"/);
+    expect(html).toContain('<option value="all" selected="">Todos</option>');
+    expect(html).toContain('<option value="home">En casa</option>');
+    expect(html).toContain('<option value="away">De visita</option>');
   });
 
   it("unifica pestañas y plantilla agrupada por demarcación con datos reales y lesiones sin sub-filtros extra", () => {
