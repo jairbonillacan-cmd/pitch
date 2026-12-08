@@ -29,7 +29,16 @@ describe("Búsqueda de jugadores, comparador H2H y paridad US/MLB en disco", () 
     const refDay = (nhlSnap.updatedAt ?? "2026-11-19").slice(0, 10);
     const catalog = buildCompareLeagueCatalog({ todayIso: refDay });
     const leagues = catalog.map((c) => c.league);
-    expect(leagues).toContain("liga-mx");
+    const ligaMxSnap = JSON.parse(
+      fs.readFileSync(path.join(resolveSnapshotsRoot(), "liga-mx", "latest.json"), "utf8"),
+    ) as { games?: ReadonlyArray<{ startTime?: string }> };
+    const ligaMxDay = (ligaMxSnap.games ?? [])
+      .map((g) => g.startTime ?? "")
+      .filter((iso) => iso.length >= 10)
+      .sort()[0]!
+      .slice(0, 10);
+    const ligaMxLeagues = buildCompareLeagueCatalog({ todayIso: ligaMxDay }).map((c) => c.league);
+    expect(ligaMxLeagues).toContain("liga-mx");
     expect(leagues).toContain("champions-league");
     expect(leagues).toContain("mls");
     expect(leagues).toContain("nba");

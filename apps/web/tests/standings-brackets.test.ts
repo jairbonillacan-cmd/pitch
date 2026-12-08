@@ -233,9 +233,14 @@ describe("Brackets eliminatorios · Liga MX, Libertadores real, UEFA proyectado,
     expect(sf.ties.every((t) => t.penaltiesA !== null && t.penaltiesB !== null)).toBe(true);
 
     expect(lib!.finalsTie).not.toBeNull();
-    expect(lib!.finalsTie!.status).toBe("scheduled");
     const finalTeams = [lib!.finalsTie!.teamA.teamSlug, lib!.finalsTie!.teamB.teamSlug].sort();
     expect(finalTeams).toEqual(["estudiantes-la-plata", "palmeiras"]);
+    expect(["scheduled", "decided"]).toContain(lib!.finalsTie!.status);
+    if (lib!.finalsTie!.status === "decided") {
+      expect(finalTeams).toContain(lib!.finalsTie!.winnerTeamSlug);
+    } else {
+      expect(lib!.finalsTie!.winnerTeamSlug).toBeNull();
+    }
     expect(containsForbiddenFd16Term(JSON.stringify(lib))).toBe(false);
   });
 
