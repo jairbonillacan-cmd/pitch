@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAtUtc": "2026-12-08T22:21:44.270Z",
+  "updatedAtUtc": "2026-12-08T22:42:19Z",
   "openIncidents": {
     "validation::calendario::liga-mx": {
       "incidentKey": "validation::calendario::liga-mx",
@@ -12,9 +12,9 @@
       "workflowId": "pre-mvp-snapshot",
       "message": "EMPTY_OR_REGRESSED_SNAPSHOT: El candidato perdió marcadores finales en Liguilla (3 < 9).",
       "failingSinceUtc": "2026-11-26T20:07:51.050Z",
-      "lastSeenAtUtc": "2026-12-08T22:21:44.270Z",
+      "lastSeenAtUtc": "2026-12-08T22:42:19Z",
       "emailedAtUtc": null,
-      "occurrences": 75
+      "occurrences": 76
     },
     "stale::bajas::libertadores": {
       "incidentKey": "stale::bajas::libertadores",
@@ -23,11 +23,11 @@
       "targetLabel": "Copa Libertadores · Bajas y lesiones",
       "league": "libertadores",
       "dataType": "bajas",
-      "message": "Reporte de bajas con 243.7 h de antigüedad (máximo 36 h).",
+      "message": "Reporte de bajas con 244 h de antigüedad (máximo 36 h).",
       "failingSinceUtc": "2026-12-08T22:21:44.270Z",
-      "lastSeenAtUtc": "2026-12-08T22:21:44.270Z",
+      "lastSeenAtUtc": "2026-12-08T22:42:19Z",
       "emailedAtUtc": null,
-      "occurrences": 1
+      "occurrences": 2
     },
     "stale::calendario::concacaf-champions": {
       "incidentKey": "stale::calendario::concacaf-champions",
@@ -36,11 +36,11 @@
       "targetLabel": "CONCACAF Champions Cup · Calendario y resultados",
       "league": "concacaf-champions",
       "dataType": "calendario",
-      "message": "Última actualización hace 129.2 h (supera el máximo de 30 h).",
+      "message": "Última actualización hace 129.6 h (supera el máximo de 30 h).",
       "failingSinceUtc": "2026-12-08T22:21:44.270Z",
-      "lastSeenAtUtc": "2026-12-08T22:21:44.270Z",
+      "lastSeenAtUtc": "2026-12-08T22:42:19Z",
       "emailedAtUtc": null,
-      "occurrences": 1
+      "occurrences": 2
     }
   }
 }
