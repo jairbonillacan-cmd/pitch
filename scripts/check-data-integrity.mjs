@@ -186,6 +186,29 @@ export function runDataIntegrityAudit(rootDir = DEFAULT_ROOT) {
     }
   }
 
+  const liveOutlooksPath = path.join(snapshotsRoot, "live-outlooks.json");
+  if (existsSync(liveOutlooksPath)) {
+    const liveOutlooksRaw = readFileSync(liveOutlooksPath, "utf8");
+    const liveOutlooksParsed = safeReadJson(
+      liveOutlooksPath,
+      "data/snapshots/live-outlooks.json",
+      errors,
+    );
+    if (liveOutlooksParsed && Array.isArray(liveOutlooksParsed.outlooks)) {
+      scanBlockedBooks(
+        liveOutlooksParsed,
+        blockedBooks,
+        "data/snapshots/live-outlooks.json",
+        errors,
+      );
+    } else if (liveOutlooksParsed) {
+      errors.push("data/snapshots/live-outlooks.json no contiene el arreglo outlooks");
+    }
+    if (/sofascore/i.test(liveOutlooksRaw)) {
+      errors.push("Fuga FD-16 (sofascore) en data/snapshots/live-outlooks.json");
+    }
+  }
+
   const leagueIdSet = new Set(uniqueLeagueIds);
   for (const id of uniqueLeagueIds) {
     if (!shellLeagueKeys.has(id)) {

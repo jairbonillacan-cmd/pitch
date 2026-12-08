@@ -225,6 +225,10 @@ jobs:
         continue-on-error: true
         run: pnpm --filter @pitchlab/ingest exec tsx src/market-pulse-cli.ts
 
+      - name: Regenerar panorama vivo Spacetime (live-outlooks.json)
+        continue-on-error: true
+        run: pnpm --filter @pitchlab/ingest snapshot:live-outlooks
+
       # Índice precompilado único para arranque en frío instantáneo en Vercel (< 50 ms).
       - name: Precompilar shell-index.json (57 competencias)
         continue-on-error: true
