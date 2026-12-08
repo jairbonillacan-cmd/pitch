@@ -70,10 +70,21 @@ function readJsonIfExists<T>(filePath: string): T | null {
   }
 }
 
+const QUOTES_CODE_TO_V3: Readonly<Record<string, string>> = {
+  nfl: "nfl",
+  e0: "epl",
+  sp1: "laliga",
+  d1: "bundesliga",
+  i1: "serie-a",
+  f1: "ligue-1",
+  mex: "liga-mx",
+};
+
 interface QuotesLatestFile {
   updated_at_utc?: string;
   ticks?: Array<{
     event_id?: string;
+    league?: string;
     book?: string;
     source_id?: string;
     ts_captured?: string;
@@ -194,6 +205,7 @@ export function loadServerDataHealthReport(nowMs: number = Date.now()): DataHeal
   const snapshotsRoot = path.join(repoRoot, "data", "snapshots");
   const persistedPath = path.join(repoRoot, "data", "health", "data-health.json");
   const quotesPath = path.join(repoRoot, "data", "odds_timeseries", "quotes_latest.json");
+  const liveOutlooksPath = path.join(snapshotsRoot, "live-outlooks.json");
   const liveSnapPath = path.join(
     repoRoot,
     "packages",
@@ -211,7 +223,9 @@ export function loadServerDataHealthReport(nowMs: number = Date.now()): DataHeal
   );
 
   const quotesFile = readJsonIfExists<QuotesLatestFile>(quotesPath);
-  const liveSnap = readJsonIfExists<LiveSnapshotMini>(liveSnapPath);
+  const liveSnap =
+    readJsonIfExists<LiveSnapshotMini>(liveOutlooksPath) ??
+    readJsonIfExists<LiveSnapshotMini>(liveSnapPath);
 
   const latestOddsByV3 = new Map<
     string,
@@ -221,8 +235,11 @@ export function loadServerDataHealthReport(nowMs: number = Date.now()): DataHeal
   for (const tick of quotesFile?.ticks ?? []) {
     if (!tick.event_id || !tick.ts_captured) continue;
     const parts = tick.event_id.split(":");
-    const rawLeague = (parts[1] ?? "").toLowerCase();
-    const v3League = (APP_LEAGUE_TO_V3 as Record<string, string>)[rawLeague] ?? rawLeague;
+    const rawCode = (tick.league ?? parts[2] ?? parts[1] ?? "").toLowerCase();
+    const v3League =
+      QUOTES_CODE_TO_V3[rawCode] ??
+      (APP_LEAGUE_TO_V3 as Record<string, string>)[rawCode] ??
+      rawCode;
     if (!v3League) continue;
     const prev = latestOddsByV3.get(v3League);
     const nextCount = (prev?.count ?? 0) + 1;

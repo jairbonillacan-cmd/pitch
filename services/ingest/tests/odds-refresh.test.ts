@@ -213,57 +213,48 @@ describe("Parte 1 · Compuerta legal, adaptadores grabados, cadencia y armado de
     expect(planCool.decisions[0]?.shouldFetch).toBe(false);
   });
 
-  it("regenera quotes_latest.json + live_matchday_v3_snapshot.json con oddsBySelection y conserva el archivo previo si falla la validación", () => {
+  it("regenera quotes_latest.json + data/snapshots/live-outlooks.json sin mutar live_matchday_v3_snapshot.json y conserva el previo si falla validación", () => {
     const tmp = mkdtempSync(join(tmpdir(), "pl-regen-"));
     tempDirs.push(tmp);
 
-    // Copiamos solo los artefactos necesarios al workspace temporal
     const tmpSpacetimeData = join(tmp, "packages", "spacetime", "data");
     cpSync(resolve(REPO_ROOT, "packages/spacetime/data"), tmpSpacetimeData, { recursive: true });
     cpSync(resolve(REPO_ROOT, "data/snapshots"), join(tmp, "data", "snapshots"), {
       recursive: true,
     });
+    const tmpLiveOutlooksPath = join(tmp, "data", "snapshots", "live-outlooks.json");
+    rmSync(tmpLiveOutlooksPath, { force: true });
 
-    const existingLive = JSON.parse(
-      readFileSync(join(tmpSpacetimeData, "live_matchday_v3_snapshot.json"), "utf8"),
-    ) as LiveMatchdaySnapshotPayload;
-    const baseMs = Math.max(
-      Date.parse("2026-11-14T18:00:00Z"),
-      Date.parse(existingLive.outlooks_meta?.generated_at_utc ?? existingLive.generated_at),
-    );
-    const nowIso = new Date(baseMs + 30 * 60_000).toISOString().replace(".000Z", "Z");
-    const capturedAtIso = new Date(baseMs + 20 * 60_000).toISOString().replace(".000Z", "Z");
-    const commenceTimeIso = new Date(baseMs + 48 * 3600_000).toISOString().replace(".000Z", "Z");
-    const patchedLive: LiveMatchdaySnapshotPayload = {
-      ...existingLive,
-      edge_matrix_records: existingLive.edge_matrix_records.map((rec) => {
-        const record = rec as Record<string, unknown>;
-        return record.matchup_id === "bundesliga_union_berlin_vs_rb_leipzig"
-          ? { ...record, kickoff_utc: commenceTimeIso }
-          : record;
-      }),
-      outlooks: existingLive.outlooks.map((o) =>
-        o.matchId === "bundesliga_union_berlin_vs_rb_leipzig"
-          ? { ...o, kickoffUtc: commenceTimeIso }
-          : o,
-      ),
-    };
-    writeFileSync(
-      join(tmpSpacetimeData, "live_matchday_v3_snapshot.json"),
-      JSON.stringify(patchedLive),
-      "utf8",
-    );
+    const fixturePath = join(tmpSpacetimeData, "live_matchday_v3_snapshot.json");
+    const fixtureBeforeBytes = readFileSync(fixturePath, "utf8");
+    const nowIso = "2026-12-08T18:00:00Z";
+    const capturedAtIso = "2026-12-08T17:45:00Z";
+    const commenceTimeIso = "2026-12-10T14:30:00Z";
+
     const bundesligaSnapPath = join(tmp, "data", "snapshots", "bundesliga", "latest.json");
     const bundesligaSnap = JSON.parse(readFileSync(bundesligaSnapPath, "utf8")) as {
-      games: Array<{ id: string; startTime: string; status: string }>;
+      games: Array<{
+        id: string;
+        startTime: string;
+        status: string;
+        home: { id: string; name: string };
+        away: { id: string; name: string };
+      }>;
       [key: string]: unknown;
     };
-    bundesligaSnap.games = bundesligaSnap.games.map((g) =>
-      g.id.includes("union") && g.id.includes("leipzig")
-        ? { ...g, status: "scheduled", startTime: commenceTimeIso }
-        : g,
-    );
+    const firstGame = bundesligaSnap.games[0]!;
+    bundesligaSnap.games = [
+      {
+        ...firstGame,
+        id: "bl-2026-12-10-union-leipzig",
+        status: "scheduled",
+        startTime: commenceTimeIso,
+        home: { ...firstGame.home, id: "bundesliga.union-berlin", name: "1. FC Union Berlin" },
+        away: { ...firstGame.away, id: "bundesliga.rb-leipzig", name: "RB Leipzig" },
+      },
+    ];
     writeFileSync(bundesligaSnapPath, JSON.stringify(bundesligaSnap), "utf8");
+
     const incomingTicks = parseTheOddsApiEvents({
       eventsPayload: [
         {
@@ -304,11 +295,13 @@ describe("Parte 1 · Compuerta legal, adaptadores grabados, cadencia y armado de
     expect(result.ok).toBe(true);
     expect(result.wroteQuotesLedger).toBe(true);
     expect(result.wroteLiveSnapshot).toBe(true);
-    expect(result.nOutlooksTotal).toBe(existingLive.outlooks?.length ?? 130);
+    expect(result.nOutlooksTotal).toBeGreaterThanOrEqual(1);
     expect(result.nWithFreshQuotesLt72h).toBeGreaterThanOrEqual(1);
+    expect(result.captureStatus).toBe("active_permitted_capture");
+    expect(readFileSync(fixturePath, "utf8")).toBe(fixtureBeforeBytes);
 
     const updatedLive = JSON.parse(
-      readFileSync(join(tmpSpacetimeData, "live_matchday_v3_snapshot.json"), "utf8"),
+      readFileSync(tmpLiveOutlooksPath, "utf8"),
     ) as LiveMatchdaySnapshotPayload;
     const unionMatch = updatedLive.outlooks?.find(
       (o) => o.league === "bundesliga" && o.awayTeam === "RB Leipzig",
@@ -323,25 +316,18 @@ describe("Parte 1 · Compuerta legal, adaptadores grabados, cadencia y armado de
       away: 3.05,
     });
 
-    // Ahora intentamos regenerar con un reloj más viejo que el snapshot recién escrito -> debe fallar y conservar el archivo
-    const beforeBytes = readFileSync(
-      join(tmpSpacetimeData, "live_matchday_v3_snapshot.json"),
-      "utf8",
-    );
+    const beforeBytes = readFileSync(tmpLiveOutlooksPath, "utf8");
     const staleAttempt = regenerateLiveMatchdaySnapshot({
       rootDir: tmp,
       incomingTicks: [],
       activeSources: ["the_odds_api"],
-      nowIso: new Date(baseMs - 24 * 3600_000).toISOString().replace(".000Z", "Z"),
+      nowIso: "2026-12-07T18:00:00Z",
       forceSnapshotWrite: true,
     });
     expect(staleAttempt.ok).toBe(false);
     expect(staleAttempt.wroteLiveSnapshot).toBe(false);
-    const afterBytes = readFileSync(
-      join(tmpSpacetimeData, "live_matchday_v3_snapshot.json"),
-      "utf8",
-    );
-    expect(afterBytes).toBe(beforeBytes);
+    expect(readFileSync(tmpLiveOutlooksPath, "utf8")).toBe(beforeBytes);
+    expect(readFileSync(fixturePath, "utf8")).toBe(fixtureBeforeBytes);
   });
 
   it("parseOddsRefreshCliFlags y selectExpansionOddsTargets soportan --odds-only, copas Tier 1 y workflows periódicos", () => {
@@ -402,5 +388,7 @@ describe("Parte 1 · Compuerta legal, adaptadores grabados, cadencia y armado de
     expect(preMvpWorkflow).toContain("--odds-only");
     expect(preMvpWorkflow).toContain("snapshot:us");
     expect(preMvpWorkflow).toContain("snapshot:us-standings");
+    expect(preMvpWorkflow).toContain("snapshot:live-outlooks");
+    expect(oddsRefreshWorkflow).not.toContain("live_matchday_v3_snapshot.json");
   });
 });

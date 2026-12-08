@@ -17,6 +17,7 @@ import {
   formatBookLabel,
   isMarketFresh,
   LEAGUE_TO_V3,
+  readLiveOutlooksJsonIfExists,
   readLiveSnapshotGeneratedAtFast,
   readSpacetimeDataJson,
   teamScore,
@@ -75,19 +76,80 @@ function readOutlookSnapshotGeneratedAt(raw: unknown): string | null {
   return null;
 }
 
-let snapshotMemo: OutlookSnapshot | null = null;
+const FIND_OUTLOOK_MEMO_MAX = 4_000;
+const findOutlookMemo = new Map<string, MatchOutlook | null>();
 
-function getOutlookSnapshot(): OutlookSnapshot {
-  if (!snapshotMemo) {
-    snapshotMemo = parseOutlookSnapshot(
+let fixtureSnapshotMemo: OutlookSnapshot | null = null;
+let liveSnapshotState: {
+  stamp: string;
+  snapshot: OutlookSnapshot | null;
+  byLeague: Map<string, MatchOutlook[]>;
+} | null = null;
+let fixtureByLeagueMemo: Map<string, MatchOutlook[]> | null = null;
+
+function getFixtureOutlookSnapshot(): OutlookSnapshot {
+  if (!fixtureSnapshotMemo) {
+    fixtureSnapshotMemo = parseOutlookSnapshot(
       readSpacetimeDataJson<unknown>("live_matchday_v3_snapshot.json"),
     );
   }
-  return snapshotMemo;
+  return fixtureSnapshotMemo;
 }
 
-export const OUTLOOK_SNAPSHOT_GENERATED_AT: string | null =
-  readLiveSnapshotGeneratedAtFast() ?? readOutlookSnapshotGeneratedAt(getOutlookSnapshot());
+function indexOutlooksByLeague(outlooks: readonly MatchOutlook[] | undefined): Map<string, MatchOutlook[]> {
+  const map = new Map<string, MatchOutlook[]>();
+  for (const o of outlooks ?? []) {
+    const list = map.get(o.league) ?? [];
+    list.push(o);
+    map.set(o.league, list);
+  }
+  return map;
+}
+
+function getLiveOutlooksLayer(): {
+  stamp: string;
+  snapshot: OutlookSnapshot | null;
+  byLeague: Map<string, MatchOutlook[]>;
+} {
+  const live = readLiveOutlooksJsonIfExists<unknown>();
+  const stamp = live ? `${live.filePath}:${live.mtimeMs}` : "none";
+  if (liveSnapshotState && liveSnapshotState.stamp === stamp) {
+    return liveSnapshotState;
+  }
+  findOutlookMemo.clear();
+  if (!live) {
+    liveSnapshotState = { stamp, snapshot: null, byLeague: new Map() };
+    return liveSnapshotState;
+  }
+  const parsed = parseOutlookSnapshot(live.data);
+  liveSnapshotState = {
+    stamp,
+    snapshot: parsed,
+    byLeague: indexOutlooksByLeague(parsed.outlooks),
+  };
+  return liveSnapshotState;
+}
+
+function getOutlookSnapshot(): OutlookSnapshot {
+  const live = getLiveOutlooksLayer().snapshot;
+  if (live && (live.outlooks?.length ?? 0) > 0) {
+    return live;
+  }
+  return getFixtureOutlookSnapshot();
+}
+
+function getFixtureOutlooksByLeague(): Map<string, MatchOutlook[]> {
+  if (!fixtureByLeagueMemo) {
+    fixtureByLeagueMemo = indexOutlooksByLeague(getFixtureOutlookSnapshot().outlooks);
+  }
+  return fixtureByLeagueMemo;
+}
+
+export function getLiveOutlookGeneratedAt(): string | null {
+  return readLiveSnapshotGeneratedAtFast() ?? readOutlookSnapshotGeneratedAt(getOutlookSnapshot());
+}
+
+export const OUTLOOK_SNAPSHOT_GENERATED_AT: string | null = getLiveOutlookGeneratedAt();
 
 const STALE_OUTLOOK_DELTA_MS = 24 * 3_600_000;
 const MAX_OUTLOOK_TOTAL_INFLATION = 0.35;
@@ -149,32 +211,13 @@ export interface OutlookGameInput extends TeamNames {
   updatedAtLabel?: string | null;
 }
 
-let byLeague: Map<string, MatchOutlook[]> | null = null;
-
-function outlooksByLeague(): Map<string, MatchOutlook[]> {
-  if (byLeague) return byLeague;
-  byLeague = new Map();
-  for (const o of getOutlookSnapshot().outlooks ?? []) {
-    const list = byLeague.get(o.league) ?? [];
-    list.push(o);
-    byLeague.set(o.league, list);
-  }
-  return byLeague;
-}
-
-const FIND_OUTLOOK_MEMO_MAX = 4_000;
-const findOutlookMemo = new Map<string, MatchOutlook | null>();
-
-export function findOutlook(game: TeamNames): MatchOutlook | null {
-  if (game.league === "nba" || game.league === "nhl" || game.league === "mlb") return null;
-  const key = `${game.league}|${game.home.name}|${game.away.name}`;
-  if (findOutlookMemo.has(key)) {
-    return findOutlookMemo.get(key) ?? null;
-  }
-  const league = LEAGUE_TO_V3[game.league] ?? game.league;
+function findBestOutlookInList(
+  candidates: readonly MatchOutlook[] | undefined,
+  game: TeamNames,
+): MatchOutlook | null {
   let top: MatchOutlook | null = null;
   let topScore = 0;
-  for (const o of outlooksByLeague().get(league) ?? []) {
+  for (const o of candidates ?? []) {
     const home = teamScore(o.homeTeam, game.home.name);
     const away = teamScore(o.awayTeam, game.away.name);
     const score = home > 0 && away > 0 ? home + away : 0;
@@ -183,6 +226,20 @@ export function findOutlook(game: TeamNames): MatchOutlook | null {
       topScore = score;
     }
   }
+  return top;
+}
+
+export function findOutlook(game: TeamNames): MatchOutlook | null {
+  if (game.league === "nba" || game.league === "nhl" || game.league === "mlb") return null;
+  const liveLayer = getLiveOutlooksLayer();
+  const key = `${liveLayer.stamp}|${game.league}|${game.home.name}|${game.away.name}`;
+  if (findOutlookMemo.has(key)) {
+    return findOutlookMemo.get(key) ?? null;
+  }
+  const league = LEAGUE_TO_V3[game.league] ?? game.league;
+  const top =
+    findBestOutlookInList(liveLayer.byLeague.get(league), game) ??
+    findBestOutlookInList(getFixtureOutlooksByLeague().get(league), game);
   if (findOutlookMemo.size >= FIND_OUTLOOK_MEMO_MAX) {
     const oldestKey = findOutlookMemo.keys().next().value;
     if (oldestKey !== undefined) {

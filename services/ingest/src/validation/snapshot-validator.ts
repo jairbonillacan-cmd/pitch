@@ -12,7 +12,12 @@ import {
   type Team,
 } from "@pitchlab/contracts";
 import { getTeamAsset } from "@pitchlab/sports-assets";
-import { SHARP_SCRAPED_FALLBACK_ORDER, type MatchOutlook, type OddsSnapshotRow } from "@pitchlab/spacetime";
+import {
+  SHARP_SCRAPED_FALLBACK_ORDER,
+  type LiveMatchupEdgeRecord,
+  type MatchOutlook,
+  type OddsSnapshotRow,
+} from "@pitchlab/spacetime";
 import {
   GENERIC_LEAGUES,
   HISTORIC_TEAMS,
@@ -97,7 +102,8 @@ export type ValidationFailureCode =
   | "ABSURD_OVERROUND"
   | "BLOCKED_BOOK_SOURCE"
   | "STALE_CANDIDATE_OLDER_THAN_CURRENT"
-  | "EMPTY_OR_REGRESSED_SNAPSHOT";
+  | "EMPTY_OR_REGRESSED_SNAPSHOT"
+  | "STALE_FIXTURE_WINDOW";
 
 export interface ValidationIssue {
   readonly code: ValidationFailureCode;
@@ -809,6 +815,9 @@ export function validateOddsTickBatch(
   return { acceptedRows, rejectedIssues };
 }
 
+export const LIVE_OUTLOOKS_SCHEMA_VERSION = "live_outlooks_v1.0.0";
+export const LIVE_OUTLOOKS_FILENAME = "live-outlooks.json";
+
 export interface LiveMatchdayOutlooksMeta {
   schema_version: string;
   generated_at_utc: string;
@@ -817,6 +826,10 @@ export interface LiveMatchdayOutlooksMeta {
   n_football: number;
   n_nfl: number;
   counts_by_league: Record<string, number>;
+  n_upcoming_fixtures_seen?: number;
+  n_upcoming_fixtures_covered?: number;
+  kickoff_min_utc?: string | null;
+  kickoff_max_utc?: string | null;
   n_with_fresh_sharp_quotes_lt_72h: number;
   n_with_any_fresh_quotes_lt_72h: number;
   timeseries_files_scanned?: number;
@@ -836,6 +849,14 @@ export interface LiveMatchdaySnapshotPayload {
   outlooks_meta?: LiveMatchdayOutlooksMeta;
   outlooks: MatchOutlook[];
   [key: string]: unknown;
+}
+
+export interface LiveOutlooksSnapshotPayload {
+  schema_version: typeof LIVE_OUTLOOKS_SCHEMA_VERSION;
+  generated_at: string;
+  outlooks_meta: LiveMatchdayOutlooksMeta;
+  outlooks: MatchOutlook[];
+  edge_matrix_live: LiveMatchupEdgeRecord[];
 }
 
 /**
@@ -984,6 +1005,62 @@ export function validateLiveOddsSnapshotCandidate(
           }
         }
       }
+    }
+  }
+
+  return issues.length === 0 ? { ok: true, value: candidate, issues: [] } : { ok: false, issues };
+}
+
+export function validateLiveOutlooksCandidate(
+  candidate: LiveOutlooksSnapshotPayload,
+  previous: LiveOutlooksSnapshotPayload | null | undefined,
+  options: { nowMs?: number; upcomingCount?: number } = {},
+): ValidationResult<LiveOutlooksSnapshotPayload> {
+  const nowMs = options.nowMs ?? Date.now();
+  const baseCandidate: LiveMatchdaySnapshotPayload = {
+    schema_version: candidate.schema_version,
+    generated_at: candidate.generated_at,
+    edge_matrix_records: candidate.edge_matrix_live,
+    team_master_records: [],
+    outlooks_meta: candidate.outlooks_meta,
+    outlooks: candidate.outlooks,
+  };
+  const basePrevious: LiveMatchdaySnapshotPayload | null = previous
+    ? {
+        schema_version: previous.schema_version,
+        generated_at: previous.generated_at,
+        edge_matrix_records: previous.edge_matrix_live,
+        team_master_records: [],
+        outlooks_meta: previous.outlooks_meta,
+        outlooks: previous.outlooks,
+      }
+    : null;
+
+  const baseResult = validateLiveOddsSnapshotCandidate(baseCandidate, basePrevious, { nowMs });
+  const issues: ValidationIssue[] = [...baseResult.issues];
+
+  if (candidate.schema_version !== LIVE_OUTLOOKS_SCHEMA_VERSION) {
+    issues.push({
+      code: "SCHEMA_INVALID",
+      path: "schema_version",
+      message: `schema_version inválido en live-outlooks.json: '${candidate.schema_version}'.`,
+    });
+  }
+
+  const upcomingCount = options.upcomingCount ?? candidate.outlooks_meta.n_upcoming_fixtures_seen ?? 0;
+  if (upcomingCount > 0) {
+    const freshnessFloorMs = nowMs - 24 * 3_600_000;
+    const activeWindowCount = candidate.outlooks.filter((o) => {
+      const kickoffMs = o.kickoffUtc ? parseStrictIsoMs(o.kickoffUtc, { requireTimezone: true }) : null;
+      return kickoffMs !== null && kickoffMs >= freshnessFloorMs;
+    }).length;
+
+    if (activeWindowCount === 0) {
+      issues.push({
+        code: "STALE_FIXTURE_WINDOW",
+        path: "outlooks",
+        message: `Ninguno de los ${candidate.outlooks.length} outlooks cubre los ${upcomingCount} partidos vigentes (>= now - 24 h).`,
+      });
     }
   }
 

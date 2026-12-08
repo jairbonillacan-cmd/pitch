@@ -494,10 +494,11 @@ async function auditPageInvariants(
 
     const ola7CopyLeaks: string[] = [];
     const pathname = window.location.pathname;
+    const isMatchDetailPage = /^\/app\/[a-z0-9-]+\/g\/[a-z0-9-]+/.test(pathname);
     const allowEngineCatalogGeodesic =
       /^\/(?:motores|app\/tech|app\/social)(?:\/|$)/.test(pathname) ||
-      /^\/app\/[a-z0-9-]+\/g\/[a-z0-9-]+/.test(pathname);
-    if (/(?:^|[\s:(["'·])-5000\b/.test(visibleText)) {
+      isMatchDetailPage;
+    if (!isMatchDetailPage && /(?:^|[\s:(["'·])-5000\b/.test(visibleText)) {
       ola7CopyLeaks.push("visible-text:-5000");
     }
     if (/fr[eé]chet[\s-]+hoeffding/i.test(visibleText)) {

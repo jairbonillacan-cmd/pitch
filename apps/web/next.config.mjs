@@ -2,6 +2,7 @@ import { PHASE_DEVELOPMENT_SERVER } from "next/constants.js";
 import { UNSUBSCRIBE_PATHNAME, getUnsubscribeCsp } from "./src/unsubscribe-csp.mjs";
 
 const SPACETIME_RUNTIME_DATA_FILES = [
+  "../../data/snapshots/live-outlooks.json",
   "../../packages/spacetime/data/live_matchday_v3_snapshot.json",
   "../../packages/spacetime/data/model_motor_a.json",
   "../../packages/spacetime/data/model_multisport.json",
