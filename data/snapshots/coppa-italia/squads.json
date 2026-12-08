@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "coppa-italia",
   "seasonLabel": "2026/27",
-  "observedAt": "2026-12-08T00:20:18.371Z",
+  "observedAt": "2026-12-08T22:14:22.285Z",
   "teams": [
     {
       "teamId": "coppa-italia.lazio",
@@ -10,7 +10,7 @@
       "teamName": "Lazio",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-08T00:20:18.371Z",
+      "updatedAt": "2026-12-08T22:14:22.285Z",
       "players": [
         {
           "id": "coppa-italia.lazio.adam-marusic",
@@ -213,6 +213,43 @@
           "nationality": "Italy",
           "nationalityCode": null,
           "photoKey": "pl-p:2852",
+          "availability": "available",
+          "injuryDetail": null,
+          "expectedReturn": null,
+          "stats": {
+            "appearances": 0,
+            "subIns": 0,
+            "goals": 0,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsSuffered": 0,
+            "yellowCards": 0,
+            "redCards": 0,
+            "offsides": 0,
+            "saves": 0,
+            "shotsFaced": 0,
+            "goalsConceded": 0
+          },
+          "candidatePicks": []
+        },
+        {
+          "id": "coppa-italia.lazio.bruno-galassi",
+          "slug": "bruno-galassi",
+          "name": "Bruno Galassi",
+          "shortName": "B. Galassi",
+          "jersey": "8",
+          "positionGroup": "MID",
+          "positionLabel": "Mediocampista",
+          "age": 19,
+          "birthDate": "2007-02-08",
+          "heightCm": 184,
+          "weightKg": null,
+          "preferredFoot": "R",
+          "nationality": "Argentina",
+          "nationalityCode": null,
+          "photoKey": "pl-p:74888",
           "availability": "available",
           "injuryDetail": null,
           "expectedReturn": null,
@@ -1158,43 +1195,6 @@
             "goalsConceded": 0
           },
           "candidatePicks": []
-        },
-        {
-          "id": "coppa-italia.lazio.tijjani-noslin",
-          "slug": "tijjani-noslin",
-          "name": "Tijjani Noslin",
-          "shortName": "T. Noslin",
-          "jersey": "14",
-          "positionGroup": "FWD",
-          "positionLabel": "Delantero",
-          "age": 27,
-          "birthDate": "1999-07-07",
-          "heightCm": 177,
-          "weightKg": null,
-          "preferredFoot": "R",
-          "nationality": "Netherlands",
-          "nationalityCode": null,
-          "photoKey": "pl-p:2021",
-          "availability": "available",
-          "injuryDetail": null,
-          "expectedReturn": null,
-          "stats": {
-            "appearances": 0,
-            "subIns": 0,
-            "goals": 0,
-            "assists": 0,
-            "shots": 0,
-            "shotsOnTarget": 0,
-            "foulsCommitted": 0,
-            "foulsSuffered": 0,
-            "yellowCards": 0,
-            "redCards": 0,
-            "offsides": 0,
-            "saves": 0,
-            "shotsFaced": 0,
-            "goalsConceded": 0
-          },
-          "candidatePicks": []
         }
       ]
     },
@@ -1204,7 +1204,7 @@
       "teamName": "Mantova",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-08T00:20:18.371Z",
+      "updatedAt": "2026-12-08T22:14:22.285Z",
       "players": [
         {
           "id": "coppa-italia.mantova.alessio-castellini",
@@ -2361,7 +2361,7 @@
       "teamName": "Pisa",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-08T00:20:18.371Z",
+      "updatedAt": "2026-12-08T22:14:22.285Z",
       "players": [
         {
           "id": "coppa-italia.pisa.alessandro-confente",
@@ -3518,7 +3518,7 @@
       "teamName": "Empoli",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-08T00:20:18.371Z",
+      "updatedAt": "2026-12-08T22:14:22.285Z",
       "players": [
         {
           "id": "coppa-italia.empoli.andrea-orlandi",
@@ -4564,7 +4564,7 @@
       "teamName": "Sassuolo",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-08T00:20:18.371Z",
+      "updatedAt": "2026-12-08T22:14:22.285Z",
       "players": [
         {
           "id": "coppa-italia.sassuolo.alessandro-russo",
@@ -5758,7 +5758,7 @@
       "teamName": "Cesena",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-08T00:20:18.371Z",
+      "updatedAt": "2026-12-08T22:14:22.285Z",
       "players": [
         {
           "id": "coppa-italia.cesena.alessandro-debenedetti",
@@ -6915,7 +6915,7 @@
       "teamName": "Cremonese",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-08T00:20:18.371Z",
+      "updatedAt": "2026-12-08T22:14:22.285Z",
       "players": [
         {
           "id": "coppa-italia.cremonese.adin-licina",
@@ -8072,7 +8072,7 @@
       "teamName": "Sampdoria",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-08T00:20:18.371Z",
+      "updatedAt": "2026-12-08T22:14:22.285Z",
       "players": [
         {
           "id": "coppa-italia.sampdoria.alessandro-di-pardo",
@@ -8090,8 +8090,8 @@
           "nationality": "Italy",
           "nationalityCode": null,
           "photoKey": "pl-p:2219",
-          "availability": "available",
-          "injuryDetail": null,
+          "availability": "injured",
+          "injuryDetail": "Muscle Injury",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,

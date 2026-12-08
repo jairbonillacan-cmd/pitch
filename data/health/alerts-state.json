@@ -1,21 +1,7 @@
 {
   "schemaVersion": 1,
-  "updatedAtUtc": "2026-12-08T15:48:25.095Z",
+  "updatedAtUtc": "2026-12-08T22:21:44.270Z",
   "openIncidents": {
-    "validation::calendario::premier-league": {
-      "incidentKey": "validation::calendario::premier-league",
-      "kind": "validation_rejected",
-      "severity": "critical",
-      "targetLabel": "Premier League · Calendario y resultados",
-      "league": "premier-league",
-      "dataType": "calendario",
-      "workflowId": "pre-mvp-snapshot",
-      "message": "EMPTY_OR_REGRESSED_SNAPSHOT: El candidato perdió marcadores finales en Jornada 14 (7 < 10).",
-      "failingSinceUtc": "2026-12-01T22:59:21.544Z",
-      "lastSeenAtUtc": "2026-12-08T15:48:25.095Z",
-      "emailedAtUtc": null,
-      "occurrences": 37
-    },
     "validation::calendario::liga-mx": {
       "incidentKey": "validation::calendario::liga-mx",
       "kind": "validation_rejected",
@@ -26,51 +12,35 @@
       "workflowId": "pre-mvp-snapshot",
       "message": "EMPTY_OR_REGRESSED_SNAPSHOT: El candidato perdió marcadores finales en Liguilla (3 < 9).",
       "failingSinceUtc": "2026-11-26T20:07:51.050Z",
-      "lastSeenAtUtc": "2026-12-08T15:48:25.095Z",
+      "lastSeenAtUtc": "2026-12-08T22:21:44.270Z",
       "emailedAtUtc": null,
-      "occurrences": 74
+      "occurrences": 75
     },
-    "validation::calendario::bundesliga": {
-      "incidentKey": "validation::calendario::bundesliga",
-      "kind": "validation_rejected",
-      "severity": "critical",
-      "targetLabel": "Bundesliga · Calendario y resultados",
-      "league": "bundesliga",
-      "dataType": "calendario",
-      "workflowId": "pre-mvp-snapshot",
-      "message": "EMPTY_OR_REGRESSED_SNAPSHOT: El candidato perdió marcadores finales en Jornada 12 (7 < 9).",
-      "failingSinceUtc": "2026-12-05T00:08:51.958Z",
-      "lastSeenAtUtc": "2026-12-08T15:48:25.095Z",
+    "stale::bajas::libertadores": {
+      "incidentKey": "stale::bajas::libertadores",
+      "kind": "stale_data",
+      "severity": "warning",
+      "targetLabel": "Copa Libertadores · Bajas y lesiones",
+      "league": "libertadores",
+      "dataType": "bajas",
+      "message": "Reporte de bajas con 243.7 h de antigüedad (máximo 36 h).",
+      "failingSinceUtc": "2026-12-08T22:21:44.270Z",
+      "lastSeenAtUtc": "2026-12-08T22:21:44.270Z",
       "emailedAtUtc": null,
-      "occurrences": 25
+      "occurrences": 1
     },
-    "validation::calendario::serie-a": {
-      "incidentKey": "validation::calendario::serie-a",
-      "kind": "validation_rejected",
+    "stale::calendario::concacaf-champions": {
+      "incidentKey": "stale::calendario::concacaf-champions",
+      "kind": "stale_data",
       "severity": "critical",
-      "targetLabel": "Serie A · Calendario y resultados",
-      "league": "serie-a",
+      "targetLabel": "CONCACAF Champions Cup · Calendario y resultados",
+      "league": "concacaf-champions",
       "dataType": "calendario",
-      "workflowId": "pre-mvp-snapshot",
-      "message": "EMPTY_OR_REGRESSED_SNAPSHOT: El candidato perdió marcadores finales en Jornada 14 (8 < 10).",
-      "failingSinceUtc": "2026-12-05T00:08:51.958Z",
-      "lastSeenAtUtc": "2026-12-08T15:48:25.095Z",
+      "message": "Última actualización hace 129.2 h (supera el máximo de 30 h).",
+      "failingSinceUtc": "2026-12-08T22:21:44.270Z",
+      "lastSeenAtUtc": "2026-12-08T22:21:44.270Z",
       "emailedAtUtc": null,
-      "occurrences": 25
-    },
-    "validation::calendario::ligue-1": {
-      "incidentKey": "validation::calendario::ligue-1",
-      "kind": "validation_rejected",
-      "severity": "critical",
-      "targetLabel": "Ligue 1 · Calendario y resultados",
-      "league": "ligue-1",
-      "dataType": "calendario",
-      "workflowId": "pre-mvp-snapshot",
-      "message": "EMPTY_OR_REGRESSED_SNAPSHOT: El candidato perdió marcadores finales en Jornada 13 (8 < 9).",
-      "failingSinceUtc": "2026-12-05T00:08:51.958Z",
-      "lastSeenAtUtc": "2026-12-08T15:48:25.095Z",
-      "emailedAtUtc": null,
-      "occurrences": 25
+      "occurrences": 1
     }
   }
 }

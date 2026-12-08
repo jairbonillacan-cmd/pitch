@@ -5,7 +5,7 @@
   "season": "liga-argentina-2026",
   "seasonLabel": "2026",
   "periodLabel": "Clausura, Group A · Matchday 16",
-  "updatedAt": "2026-12-08T00:20:18.371Z",
+  "updatedAt": "2026-12-08T22:14:22.285Z",
   "source": "pitchlab-football-v2",
   "provenance": "derived",
   "isDemo": false,
@@ -372,7 +372,7 @@
       "result": {
         "home": 2,
         "away": 2,
-        "observedAt": "2026-12-08T00:20:18.371Z",
+        "observedAt": "2026-12-08T22:14:22.285Z",
         "source": "pitchlab-feed"
       }
     },
@@ -406,7 +406,7 @@
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-12-08T00:20:18.371Z",
+        "observedAt": "2026-12-08T22:14:22.285Z",
         "source": "pitchlab-feed"
       }
     },
@@ -440,7 +440,7 @@
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-12-08T00:20:18.371Z",
+        "observedAt": "2026-12-08T22:14:22.285Z",
         "source": "pitchlab-feed"
       }
     },
@@ -474,7 +474,7 @@
       "result": {
         "home": 0,
         "away": 1,
-        "observedAt": "2026-12-08T00:20:18.371Z",
+        "observedAt": "2026-12-08T22:14:22.285Z",
         "source": "pitchlab-feed"
       }
     },
@@ -508,7 +508,7 @@
       "result": {
         "home": 1,
         "away": 2,
-        "observedAt": "2026-12-08T00:20:18.371Z",
+        "observedAt": "2026-12-08T22:14:22.285Z",
         "source": "pitchlab-feed"
       }
     },
@@ -542,7 +542,7 @@
       "result": {
         "home": 3,
         "away": 1,
-        "observedAt": "2026-12-08T00:20:18.371Z",
+        "observedAt": "2026-12-08T22:14:22.285Z",
         "source": "pitchlab-feed"
       }
     },
@@ -576,7 +576,7 @@
       "result": {
         "home": 3,
         "away": 1,
-        "observedAt": "2026-12-08T00:20:18.371Z",
+        "observedAt": "2026-12-08T22:14:22.285Z",
         "source": "pitchlab-feed"
       }
     },
@@ -610,7 +610,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-08T00:20:18.371Z",
+        "observedAt": "2026-12-08T22:14:22.285Z",
         "source": "pitchlab-feed"
       }
     },
@@ -644,7 +644,7 @@
       "result": {
         "home": 2,
         "away": 2,
-        "observedAt": "2026-12-08T00:20:18.371Z",
+        "observedAt": "2026-12-08T22:14:22.285Z",
         "source": "pitchlab-feed"
       }
     },
@@ -678,7 +678,7 @@
       "result": {
         "home": 2,
         "away": 0,
-        "observedAt": "2026-12-08T00:20:18.371Z",
+        "observedAt": "2026-12-08T22:14:22.285Z",
         "source": "pitchlab-feed"
       }
     },
@@ -712,7 +712,7 @@
       "result": {
         "home": 0,
         "away": 0,
-        "observedAt": "2026-12-08T00:20:18.371Z",
+        "observedAt": "2026-12-08T22:14:22.285Z",
         "source": "pitchlab-feed"
       }
     },
@@ -746,7 +746,7 @@
       "result": {
         "home": 0,
         "away": 1,
-        "observedAt": "2026-12-08T00:20:18.371Z",
+        "observedAt": "2026-12-08T22:14:22.285Z",
         "source": "pitchlab-feed"
       }
     },
@@ -780,7 +780,7 @@
       "result": {
         "home": 2,
         "away": 2,
-        "observedAt": "2026-12-08T00:20:18.371Z",
+        "observedAt": "2026-12-08T22:14:22.285Z",
         "source": "pitchlab-feed"
       }
     },
@@ -814,7 +814,7 @@
       "result": {
         "home": 0,
         "away": 0,
-        "observedAt": "2026-12-08T00:20:18.371Z",
+        "observedAt": "2026-12-08T22:14:22.285Z",
         "source": "pitchlab-feed"
       }
     },
@@ -848,7 +848,7 @@
       "result": {
         "home": 6,
         "away": 1,
-        "observedAt": "2026-12-08T00:20:18.371Z",
+        "observedAt": "2026-12-08T22:14:22.285Z",
         "source": "pitchlab-feed"
       }
     },
@@ -882,9 +882,36 @@
       "result": {
         "home": 2,
         "away": 0,
-        "observedAt": "2026-12-08T00:20:18.371Z",
+        "observedAt": "2026-12-08T22:14:22.285Z",
         "source": "pitchlab-feed"
       }
+    },
+    {
+      "id": "liga-argentina-2026-12-12-river-plate-rosario-centra-nxicyo",
+      "league": "liga-argentina",
+      "season": "liga-argentina-2026",
+      "week": 29,
+      "round": "Final",
+      "phase": "Final",
+      "startTime": "2026-12-12T22:00:00.000Z",
+      "status": "scheduled",
+      "home": {
+        "id": "liga-argentina.river-plate",
+        "league": "liga-argentina",
+        "name": "River Plate",
+        "shortName": "River Plate",
+        "code": "RIV",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/755/?bg=transparent"
+      },
+      "away": {
+        "id": "liga-argentina.rosario-central",
+        "league": "liga-argentina",
+        "name": "Rosario Central",
+        "shortName": "Rosario Central",
+        "code": "ROS",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/792/?bg=transparent"
+      },
+      "neutralSite": false
     }
   ],
   "analyses": {
@@ -1317,11 +1344,11 @@
         "referee": "Leandro Rey Hilfer",
         "refereeStats": {
           "country": "Argentina",
-          "matches": 100,
-          "avgYellow": 4.88,
+          "matches": 102,
+          "avgYellow": 4.91,
           "avgRed": 0.21,
           "avgFouls": 24.4,
-          "avgGoals": 2.07
+          "avgGoals": 2.05
         },
         "weather": {
           "description": "cloudy",
@@ -2257,11 +2284,11 @@
         "referee": "Yael Falcon Perez",
         "refereeStats": {
           "country": "Argentina",
-          "matches": 99,
-          "avgYellow": 5.4,
+          "matches": 100,
+          "avgYellow": 5.41,
           "avgRed": 0.31,
           "avgFouls": 25.2,
-          "avgGoals": 2.42
+          "avgGoals": 2.44
         },
         "weather": {
           "description": "rain",
@@ -2752,11 +2779,11 @@
         "referee": "Pablo Echavarria",
         "refereeStats": {
           "country": "Argentina",
-          "matches": 69,
+          "matches": 70,
           "avgYellow": 4.26,
           "avgRed": 0.2,
           "avgFouls": 22.2,
-          "avgGoals": 2.19
+          "avgGoals": 2.17
         },
         "weather": {
           "description": "cloudy",
@@ -3728,11 +3755,11 @@
         "referee": "Leandro Rey Hilfer",
         "refereeStats": {
           "country": "Argentina",
-          "matches": 100,
-          "avgYellow": 4.88,
+          "matches": 102,
+          "avgYellow": 4.91,
           "avgRed": 0.21,
           "avgFouls": 24.4,
-          "avgGoals": 2.07
+          "avgGoals": 2.05
         },
         "weather": {
           "description": "clear",
@@ -4704,8 +4731,8 @@
         "referee": "Dario Herrera",
         "refereeStats": {
           "country": "Argentina",
-          "matches": 110,
-          "avgYellow": 5.47,
+          "matches": 112,
+          "avgYellow": 5.45,
           "avgRed": 0.35,
           "avgFouls": 24.7,
           "avgGoals": 2.09
@@ -5192,11 +5219,11 @@
         "referee": "Nicolas Ramirez",
         "refereeStats": {
           "country": "Argentina",
-          "matches": 92,
-          "avgYellow": 5.93,
-          "avgRed": 0.38,
+          "matches": 94,
+          "avgYellow": 5.9,
+          "avgRed": 0.37,
           "avgFouls": 24.8,
-          "avgGoals": 1.97
+          "avgGoals": 1.96
         },
         "weather": {
           "description": "cloudy",
@@ -5682,11 +5709,11 @@
         "referee": "Luis Lobo Medina",
         "refereeStats": {
           "country": "Argentina",
-          "matches": 74,
-          "avgYellow": 5.49,
-          "avgRed": 0.32,
+          "matches": 75,
+          "avgYellow": 5.52,
+          "avgRed": 0.33,
           "avgFouls": 22.7,
-          "avgGoals": 1.97
+          "avgGoals": 1.99
         },
         "weather": {
           "description": "cloudy",
@@ -6177,9 +6204,9 @@
         "referee": "Facundo Raul Tello Figueroa",
         "refereeStats": {
           "country": "Argentina",
-          "matches": 101,
-          "avgYellow": 5.24,
-          "avgRed": 0.22,
+          "matches": 103,
+          "avgYellow": 5.2,
+          "avgRed": 0.23,
           "avgFouls": 25.7,
           "avgGoals": 2.09
         },
@@ -7667,8 +7694,8 @@
         "referee": "Dario Herrera",
         "refereeStats": {
           "country": "Argentina",
-          "matches": 110,
-          "avgYellow": 5.47,
+          "matches": 112,
+          "avgYellow": 5.45,
           "avgRed": 0.35,
           "avgFouls": 24.7,
           "avgGoals": 2.09
@@ -8158,11 +8185,11 @@
         "referee": "Hernan Mastrangelo",
         "refereeStats": {
           "country": "Argentina",
-          "matches": 65,
-          "avgYellow": 4.63,
-          "avgRed": 0.22,
+          "matches": 66,
+          "avgYellow": 4.68,
+          "avgRed": 0.21,
           "avgFouls": 26.5,
-          "avgGoals": 1.97
+          "avgGoals": 1.94
         },
         "weather": {
           "description": "cloudy",
@@ -8647,9 +8674,9 @@
         "referee": "Facundo Raul Tello Figueroa",
         "refereeStats": {
           "country": "Argentina",
-          "matches": 101,
-          "avgYellow": 5.24,
-          "avgRed": 0.22,
+          "matches": 103,
+          "avgYellow": 5.2,
+          "avgRed": 0.23,
           "avgFouls": 25.7,
           "avgGoals": 2.09
         },
@@ -8667,6 +8694,482 @@
         "venueCity": "Rosario",
         "venueCountry": "Argentina",
         "venueCapacity": 50250
+      }
+    },
+    "liga-argentina-2026-12-12-river-plate-rosario-centra-nxicyo": {
+      "game": "liga-argentina-2026-12-12-river-plate-rosario-centra-nxicyo",
+      "model": {
+        "id": "pitchlab-statistical-liga-argentina",
+        "version": "2.0.0",
+        "status": "candidate",
+        "label": "Modelo PitchLab · en validación"
+      },
+      "projection": {
+        "home": 1.3223851775386057,
+        "away": 1.1396627595102429,
+        "total": 2.4620479370488484,
+        "margin": 0.18272241802836287
+      },
+      "x12": [
+        0.40822848391909333,
+        0.27108408274692625,
+        0.3206874333339804
+      ],
+      "probabilities": [
+        {
+          "market": "h2h",
+          "selection": "River Plate gana",
+          "p": 0.40822848391909333,
+          "fairOdds": 2.449608587817673
+        },
+        {
+          "market": "h2h",
+          "selection": "Empate",
+          "p": 0.27108408274692625,
+          "fairOdds": 3.688892353497427
+        },
+        {
+          "market": "h2h",
+          "selection": "Rosario Central gana",
+          "p": 0.3206874333339804,
+          "fairOdds": 3.1183011744602678
+        },
+        {
+          "market": "double_chance",
+          "selection": "River Plate o empate",
+          "p": 0.6793125666660196,
+          "fairOdds": 1.4720764035146205
+        },
+        {
+          "market": "double_chance",
+          "selection": "Rosario Central o empate",
+          "p": 0.5917715160809067,
+          "fairOdds": 1.6898413878090077
+        },
+        {
+          "market": "double_chance",
+          "selection": "Sin empate",
+          "p": 0.7289159172530737,
+          "fairOdds": 1.371900347256113
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.7048251641842127,
+          "fairOdds": 1.4187915682003667
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 2.5 goles",
+          "line": 2.5,
+          "p": 0.4464151934983185,
+          "fairOdds": 2.240067127114406
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 2.5 goles",
+          "line": 2.5,
+          "p": 0.5535848065016815,
+          "fairOdds": 1.806407958194139
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 3.5 goles",
+          "line": 3.5,
+          "p": 0.23434261508496546,
+          "fairOdds": 4.267256297525871
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 3.5 goles",
+          "line": 3.5,
+          "p": 0.7656573849150345,
+          "fairOdds": 1.3060672040810664
+        },
+        {
+          "market": "btts",
+          "selection": "Sí",
+          "p": 0.49883433443847397,
+          "fairOdds": 2.0046735578569916
+        },
+        {
+          "market": "btts",
+          "selection": "No",
+          "p": 0.501165665561526,
+          "fairOdds": 1.995348182680392
+        },
+        {
+          "market": "team_totals",
+          "selection": "River Plate más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.38108681352532847,
+          "fairOdds": 2.6240740023231903
+        },
+        {
+          "market": "team_totals",
+          "selection": "River Plate menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.6189131864746715,
+          "fairOdds": 1.6157354890045215
+        },
+        {
+          "market": "team_totals",
+          "selection": "Rosario Central más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.3154643094999009,
+          "fairOdds": 3.1699307017813823
+        },
+        {
+          "market": "team_totals",
+          "selection": "Rosario Central menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.6845356905000991,
+          "fairOdds": 1.4608442099920795
+        },
+        {
+          "market": "correct_score",
+          "selection": "1–1",
+          "p": 0.12849332964726864,
+          "fairOdds": 7.782505152175086
+        },
+        {
+          "market": "correct_score",
+          "selection": "1–0",
+          "p": 0.11274680038021705,
+          "fairOdds": 8.869431297630541
+        },
+        {
+          "market": "correct_score",
+          "selection": "0–1",
+          "p": 0.09716785383698648,
+          "fairOdds": 10.291469457354165
+        }
+      ],
+      "marketGroups": [
+        {
+          "group": "Resultado",
+          "rows": [
+            {
+              "market": "h2h",
+              "selection": "home",
+              "label": "River Plate gana",
+              "p": 0.40822848391909333,
+              "fairOdds": 2.449608587817673
+            },
+            {
+              "market": "h2h",
+              "selection": "draw",
+              "label": "Empate",
+              "p": 0.27108408274692625,
+              "fairOdds": 3.688892353497427
+            },
+            {
+              "market": "h2h",
+              "selection": "away",
+              "label": "Rosario Central gana",
+              "p": 0.3206874333339804,
+              "fairOdds": 3.1183011744602678
+            }
+          ]
+        },
+        {
+          "group": "Doble oportunidad",
+          "rows": [
+            {
+              "market": "double_chance",
+              "selection": "1x",
+              "label": "River Plate o empate",
+              "p": 0.6793125666660196,
+              "fairOdds": 1.4720764035146205
+            },
+            {
+              "market": "double_chance",
+              "selection": "x2",
+              "label": "Rosario Central o empate",
+              "p": 0.5917715160809067,
+              "fairOdds": 1.6898413878090077
+            },
+            {
+              "market": "double_chance",
+              "selection": "12",
+              "label": "Sin empate",
+              "p": 0.7289159172530737,
+              "fairOdds": 1.371900347256113
+            }
+          ]
+        },
+        {
+          "group": "Goles totales",
+          "rows": [
+            {
+              "market": "totals",
+              "selection": "over_1.5",
+              "label": "Más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.7048251641842127,
+              "fairOdds": 1.4187915682003667
+            },
+            {
+              "market": "totals",
+              "selection": "over_2.5",
+              "label": "Más de 2.5 goles",
+              "line": 2.5,
+              "p": 0.4464151934983185,
+              "fairOdds": 2.240067127114406
+            },
+            {
+              "market": "totals",
+              "selection": "under_2.5",
+              "label": "Menos de 2.5 goles",
+              "line": 2.5,
+              "p": 0.5535848065016815,
+              "fairOdds": 1.806407958194139
+            },
+            {
+              "market": "totals",
+              "selection": "over_3.5",
+              "label": "Más de 3.5 goles",
+              "line": 3.5,
+              "p": 0.23434261508496546,
+              "fairOdds": 4.267256297525871
+            },
+            {
+              "market": "totals",
+              "selection": "under_3.5",
+              "label": "Menos de 3.5 goles",
+              "line": 3.5,
+              "p": 0.7656573849150345,
+              "fairOdds": 1.3060672040810664
+            }
+          ]
+        },
+        {
+          "group": "Ambos anotan",
+          "rows": [
+            {
+              "market": "btts",
+              "selection": "yes",
+              "label": "Sí",
+              "p": 0.49883433443847397,
+              "fairOdds": 2.0046735578569916
+            },
+            {
+              "market": "btts",
+              "selection": "no",
+              "label": "No",
+              "p": 0.501165665561526,
+              "fairOdds": 1.995348182680392
+            }
+          ]
+        },
+        {
+          "group": "Goles por equipo (1.5)",
+          "rows": [
+            {
+              "market": "team_totals",
+              "selection": "home_over",
+              "label": "River Plate más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.38108681352532847,
+              "fairOdds": 2.6240740023231903
+            },
+            {
+              "market": "team_totals",
+              "selection": "home_under",
+              "label": "River Plate menos de 1.5 goles",
+              "line": 1.5,
+              "p": 0.6189131864746715,
+              "fairOdds": 1.6157354890045215
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_over",
+              "label": "Rosario Central más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.3154643094999009,
+              "fairOdds": 3.1699307017813823
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_under",
+              "label": "Rosario Central menos de 1.5 goles",
+              "line": 1.5,
+              "p": 0.6845356905000991,
+              "fairOdds": 1.4608442099920795
+            }
+          ]
+        },
+        {
+          "group": "Marcador exacto (más probables)",
+          "rows": [
+            {
+              "market": "correct_score",
+              "selection": "1-1",
+              "label": "1–1",
+              "p": 0.12849332964726864,
+              "fairOdds": 7.782505152175086
+            },
+            {
+              "market": "correct_score",
+              "selection": "1-0",
+              "label": "1–0",
+              "p": 0.11274680038021705,
+              "fairOdds": 8.869431297630541
+            },
+            {
+              "market": "correct_score",
+              "selection": "0-1",
+              "label": "0–1",
+              "p": 0.09716785383698648,
+              "fairOdds": 10.291469457354165
+            }
+          ]
+        }
+      ],
+      "mostLikelyScore": {
+        "home": 1,
+        "away": 1,
+        "p": 0.12849332964726864
+      },
+      "factors": [
+        {
+          "key": "home_attack",
+          "label": "Ataque local",
+          "value": "1.10 goles/partido",
+          "detail": "33 % más que la media · 19 partidos"
+        },
+        {
+          "key": "away_defense",
+          "label": "Defensa visitante",
+          "value": "0.83 concedidos/partido",
+          "detail": "20 % menos que la media · 19 partidos"
+        },
+        {
+          "key": "away_attack",
+          "label": "Ataque visitante",
+          "value": "1.14 goles/partido",
+          "detail": "37 % más que la media · ajustado por rival"
+        },
+        {
+          "key": "home_defense",
+          "label": "Defensa local",
+          "value": "0.83 concedidos/partido",
+          "detail": "20 % menos que la media · ajustado por rival"
+        },
+        {
+          "key": "home_advantage",
+          "label": "Localía",
+          "value": "×1.20",
+          "detail": "estimada de 254 partidos"
+        },
+        {
+          "key": "uncertainty",
+          "label": "Intervalo 90%",
+          "value": "goles 1.7–3.4",
+          "detail": "local 21%–62% · 254 partidos"
+        },
+        {
+          "key": "home_position",
+          "label": "Posición local",
+          "value": "4.º · 35 pts",
+          "detail": "de 30 equipos"
+        },
+        {
+          "key": "away_position",
+          "label": "Posición visitante",
+          "value": "1.º · 41 pts",
+          "detail": "de 30 equipos"
+        },
+        {
+          "key": "home_form",
+          "label": "Forma local",
+          "value": "P-G-G-G-G · 12 pts",
+          "detail": "12 goles a favor · 3 en contra"
+        },
+        {
+          "key": "away_form",
+          "label": "Forma visitante",
+          "value": "G-G-G-E-G · 13 pts",
+          "detail": "11 goles a favor · 4 en contra"
+        }
+      ],
+      "steps": [
+        "Sincronizando Liga Profesional Argentina · corte 8 dic 2026, 22:14",
+        "Fuerza ajustada por rival · RIV 1.33 / 0.80 · ROS 1.37 / 0.80",
+        "Ponderando 217.8 partidos por antigüedad y calidad del rival",
+        "Proyección de goles 1.32 – 1.14 · total 2.46",
+        "Simulando 121 marcadores con incertidumbre del ajuste",
+        "20 mercados listos · marcador proyectado 1–0"
+      ],
+      "inputsAsOf": "2026-12-08T22:14:22.285Z",
+      "publishedAt": "2026-12-08T22:14:22.285Z",
+      "source": "pitchlab-football-v2",
+      "picks": [
+        {
+          "profile": "conservadora",
+          "market": "totals",
+          "selection": "under_3.5",
+          "label": "Menos de 3.5 goles",
+          "line": 3.5,
+          "p": 0.7656573849150345,
+          "fairOdds": 1.3060672040810664
+        },
+        {
+          "profile": "intermedia",
+          "market": "team_totals",
+          "selection": "away_under",
+          "label": "Rosario Central menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.6845356905000991,
+          "fairOdds": 1.4608442099920795
+        },
+        {
+          "profile": "arriesgada",
+          "market": "btts",
+          "selection": "no",
+          "label": "Ambos anotan: No",
+          "p": 0.501165665561526,
+          "fairOdds": 1.995348182680392
+        }
+      ],
+      "confidence": {
+        "score": 38,
+        "level": "baja",
+        "reasons": [
+          "Partido parejo",
+          "Muestra suficiente",
+          "Rango de incertidumbre amplio"
+        ]
+      },
+      "projectedScore": {
+        "home": 1,
+        "away": 0,
+        "p": 0.11274680038021705
+      },
+      "insights": {
+        "why": [
+          "Se esperan 2.5 goles: 1.3 de River Plate y 1.1 de Rosario Central.",
+          "Rosario Central anota 37 % más que la media.",
+          "River Plate anota 33 % más que la media."
+        ],
+        "headToHead": [
+          {
+            "date": "2026-08-02",
+            "homeTeamId": "liga-argentina.river-plate",
+            "awayTeamId": "liga-argentina.rosario-central",
+            "homeGoals": 0,
+            "awayGoals": 1
+          }
+        ],
+        "restDays": {
+          "home": 6,
+          "away": 5
+        }
+      },
+      "picksAt": "2026-12-08T22:14:22.285Z",
+      "matchContext": {
+        "stageName": "Final"
       }
     }
   },

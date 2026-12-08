@@ -1,10 +1,37 @@
 {
   "schemaVersion": 1,
   "league": "copa-colombia",
-  "observedAt": "2026-12-08T00:20:18.371Z",
+  "observedAt": "2026-12-08T22:14:22.285Z",
   "source": "pitchlab-availability",
   "coverageStatus": "ok",
   "entries": [
+    {
+      "teamId": "copa-colombia.atletico-nacional",
+      "player": "Alfredo Morelos",
+      "position": "Delantero",
+      "status": "Baja",
+      "detail": "yellow_card_accumulation_suspension",
+      "injuryType": "yellow_card_accumulation_suspension",
+      "reportedAt": "2026-12-08T22:14:22.285Z"
+    },
+    {
+      "teamId": "copa-colombia.atletico-nacional",
+      "player": "Edwin Cardona",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "red_card_suspension",
+      "injuryType": "red_card_suspension",
+      "reportedAt": "2026-12-08T22:14:22.285Z"
+    },
+    {
+      "teamId": "copa-colombia.atletico-nacional",
+      "player": "Elías Cabrera",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "yellow_card_accumulation_suspension",
+      "injuryType": "yellow_card_accumulation_suspension",
+      "reportedAt": "2026-12-08T22:14:22.285Z"
+    },
     {
       "teamId": "copa-colombia.atletico-nacional",
       "player": "Ian Poveda",
@@ -12,7 +39,16 @@
       "status": "Baja",
       "detail": "Physical Discomfort",
       "injuryType": "Physical Discomfort",
-      "reportedAt": "2026-12-08T00:20:18.371Z"
+      "reportedAt": "2026-12-08T22:14:22.285Z"
+    },
+    {
+      "teamId": "copa-colombia.atletico-nacional",
+      "player": "Jorman Campuzano",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "red_card_suspension",
+      "injuryType": "red_card_suspension",
+      "reportedAt": "2026-12-08T22:14:22.285Z"
     },
     {
       "teamId": "copa-colombia.deportivo-cali",
@@ -21,7 +57,7 @@
       "status": "Baja",
       "detail": "Cruciate Ligament Injury",
       "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-12-08T00:20:18.371Z"
+      "reportedAt": "2026-12-08T22:14:22.285Z"
     },
     {
       "teamId": "copa-colombia.america-cali",
@@ -30,7 +66,7 @@
       "status": "Baja",
       "detail": "Knock Injury",
       "injuryType": "Knock Injury",
-      "reportedAt": "2026-12-08T00:20:18.371Z"
+      "reportedAt": "2026-12-08T22:14:22.285Z"
     },
     {
       "teamId": "copa-colombia.america-cali",
@@ -39,7 +75,7 @@
       "status": "Baja",
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
-      "reportedAt": "2026-12-08T00:20:18.371Z"
+      "reportedAt": "2026-12-08T22:14:22.285Z"
     },
     {
       "teamId": "copa-colombia.america-cali",
@@ -48,7 +84,7 @@
       "status": "Baja",
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
-      "reportedAt": "2026-12-08T00:20:18.371Z"
+      "reportedAt": "2026-12-08T22:14:22.285Z"
     },
     {
       "teamId": "copa-colombia.america-cali",
@@ -57,7 +93,7 @@
       "status": "Baja",
       "detail": "Ligament Injury",
       "injuryType": "Ligament Injury",
-      "reportedAt": "2026-12-08T00:20:18.371Z"
+      "reportedAt": "2026-12-08T22:14:22.285Z"
     }
   ]
 }

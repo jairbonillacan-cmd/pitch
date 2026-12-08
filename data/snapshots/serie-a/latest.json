@@ -5,7 +5,7 @@
   "season": "serie-a-2026-27",
   "seasonLabel": "2026/27",
   "periodLabel": "Jornada 15",
-  "updatedAt": "2026-12-08T15:48:25.095Z",
+  "updatedAt": "2026-12-08T22:21:44.270Z",
   "source": "openfootball+football-data",
   "provenance": "derived",
   "isDemo": false,
@@ -281,7 +281,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-12-08T15:48:26.956Z",
+        "observedAt": "2026-12-08T22:21:48.120Z",
         "source": "football-data"
       }
     },
@@ -314,7 +314,7 @@
       "result": {
         "home": 2,
         "away": 0,
-        "observedAt": "2026-12-08T15:48:26.956Z",
+        "observedAt": "2026-12-08T22:21:48.120Z",
         "source": "football-data"
       }
     },
@@ -347,7 +347,7 @@
       "result": {
         "home": 4,
         "away": 4,
-        "observedAt": "2026-12-08T15:48:26.956Z",
+        "observedAt": "2026-12-08T22:21:48.120Z",
         "source": "football-data"
       }
     },
@@ -380,7 +380,7 @@
       "result": {
         "home": 0,
         "away": 1,
-        "observedAt": "2026-12-08T15:48:26.956Z",
+        "observedAt": "2026-12-08T22:21:48.120Z",
         "source": "football-data"
       }
     },
@@ -413,7 +413,7 @@
       "result": {
         "home": 2,
         "away": 2,
-        "observedAt": "2026-12-08T15:48:26.956Z",
+        "observedAt": "2026-12-08T22:21:48.120Z",
         "source": "football-data"
       }
     },
@@ -446,7 +446,7 @@
       "result": {
         "home": 2,
         "away": 2,
-        "observedAt": "2026-12-08T15:48:26.956Z",
+        "observedAt": "2026-12-08T22:21:48.120Z",
         "source": "football-data"
       }
     },
@@ -479,7 +479,7 @@
       "result": {
         "home": 4,
         "away": 0,
-        "observedAt": "2026-12-08T15:48:26.956Z",
+        "observedAt": "2026-12-08T22:21:48.120Z",
         "source": "football-data"
       }
     },
@@ -512,7 +512,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-12-08T15:48:26.956Z",
+        "observedAt": "2026-12-08T22:21:48.120Z",
         "source": "football-data"
       }
     },
@@ -545,7 +545,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-08T15:48:26.956Z",
+        "observedAt": "2026-12-08T22:21:48.120Z",
         "source": "football-data"
       }
     },
@@ -578,7 +578,7 @@
       "result": {
         "home": 3,
         "away": 1,
-        "observedAt": "2026-12-08T15:48:26.956Z",
+        "observedAt": "2026-12-08T22:21:48.120Z",
         "source": "football-data"
       }
     },
@@ -3838,11 +3838,11 @@
         "referee": "Luca Zufferli",
         "refereeStats": {
           "country": "Italy",
-          "matches": 53,
-          "avgYellow": 2.34,
+          "matches": 54,
+          "avgYellow": 2.33,
           "avgRed": 0.19,
           "avgFouls": 25.9,
-          "avgGoals": 2.72
+          "avgGoals": 2.74
         }
       }
     },
@@ -7582,11 +7582,11 @@
         "referee": "Daniele Doveri",
         "refereeStats": {
           "country": "Italy",
-          "matches": 50,
-          "avgYellow": 2.9,
+          "matches": 51,
+          "avgYellow": 2.88,
           "avgRed": 0.14,
           "avgFouls": 22.9,
-          "avgGoals": 2.32
+          "avgGoals": 2.29
         }
       }
     },
@@ -9822,6 +9822,84 @@
     },
     "serie-a-2026-27-md15-lecce-sassuolo": {
       "game": "serie-a-2026-27-md15-lecce-sassuolo",
+      "cortex": {
+        "headline": "Lecce con la ventaja mínima en casa ante un Sassuolo necesitado",
+        "headlineOrigin": "ia",
+        "sections": [
+          {
+            "key": "lectura",
+            "title": "La lectura",
+            "text": "El Lecce llega mejor: 42 % de probabilidad contra 32 % del Sassuolo, y suma 13 puntos por 9 del visitante en la misma cantidad de partidos jugados. Además tuvo 7 días de descanso contra 5 del Sassuolo, un margen que pesa en la parte final.",
+            "origin": "ia"
+          },
+          {
+            "key": "goles",
+            "title": "Goles",
+            "text": "Se ve abierto: 2.82 goles esperados en total, con 77 % de pasar de 1.5 y 53 % de superar 2.5. El Lecce aporta un poco más (1.46 contra 1.36) y el 57 % de ambos anotan habla de un partido con llegadas de los dos lados.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Goles esperados",
+                "home": 1.46,
+                "away": 1.36
+              },
+              {
+                "label": "Ambos anotan",
+                "value": "57 %"
+              },
+              {
+                "label": "Más de 2.5 goles",
+                "value": "53 %"
+              }
+            ]
+          },
+          {
+            "key": "ritmo",
+            "title": "Ritmo del partido",
+            "text": "El Lecce empuja más: 5.7 tiros de esquina por 4.3 del Sassuolo, 10.1 en total. En faltas el local también corta más (12.6 contra 10.2, 22.8 en conjunto), con 3.2 amarillas, así que se espera un juego trabado y con pausas.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Tiros de esquina",
+                "home": 5.7,
+                "away": 4.3
+              },
+              {
+                "label": "Faltas",
+                "home": 12.6,
+                "away": 10.2
+              },
+              {
+                "label": "Amarillas",
+                "home": 1.7,
+                "away": 1.5
+              }
+            ]
+          },
+          {
+            "key": "tabla",
+            "title": "Tabla y descanso",
+            "text": "El Lecce está 15° con 13 puntos y diferencia de -13; el Sassuolo es 18° con 9 puntos y -16. El descanso favorece al local: 7 días contra 5 del visitante.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Puntos",
+                "home": 13,
+                "away": 9
+              }
+            ]
+          },
+          {
+            "key": "cambia",
+            "title": "Qué podría cambiarlo",
+            "text": "Las alineaciones pueden ajustar el peso ofensivo de cada lado. El criterio del árbitro define qué tan cortado se juega con ese volumen de faltas. El primer gol cambia el guion: el Sassuolo necesitado tendría que abrirse.",
+            "origin": "ia"
+          }
+        ],
+        "fingerprint": "7eabe757daf618f7",
+        "generatedAt": "2026-12-08T22:22:48.676Z",
+        "version": "2"
+      },
       "counts": {
         "corners": {
           "home": 5.74,
@@ -10487,6 +10565,84 @@
     },
     "serie-a-2026-27-md15-como-bologna": {
       "game": "serie-a-2026-27-md15-como-bologna",
+      "cortex": {
+        "headline": "Como en casa manda en probabilidades y goles esperados",
+        "headlineOrigin": "ia",
+        "sections": [
+          {
+            "key": "lectura",
+            "title": "La lectura",
+            "text": "El Como llega mejor: juega en casa y tiene 55 % de probabilidad frente al 21 % del Bologna. Su posición en la tabla también lo respalda, quinto con 29 puntos contra octavo con 22.",
+            "origin": "ia"
+          },
+          {
+            "key": "goles",
+            "title": "Goles",
+            "text": "Se espera un partido de 2.40 goles, con el Como aportando 1.55 y el Bologna 0.85. El 43 % de más de 2.5 y el 44 % de ambos anotan hablan de un juego con llegadas pero sin descontrol.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Goles esperados",
+                "home": 1.55,
+                "away": 0.85
+              },
+              {
+                "label": "Ambos anotan",
+                "value": "44 %"
+              },
+              {
+                "label": "Más de 2.5 goles",
+                "value": "43 %"
+              }
+            ]
+          },
+          {
+            "key": "ritmo",
+            "title": "Ritmo del partido",
+            "text": "El Como empuja más al arco: 5.6 tiros de esquina por 3.7 del Bologna, 9.3 en total. Las faltas suman 23.6, con el Bologna algo más duro, así que el juego será cortado por momentos.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Tiros de esquina",
+                "home": 5.6,
+                "away": 3.7
+              },
+              {
+                "label": "Faltas",
+                "home": 11.4,
+                "away": 12.2
+              },
+              {
+                "label": "Amarillas",
+                "home": 1.6,
+                "away": 1.8
+              }
+            ]
+          },
+          {
+            "key": "tabla",
+            "title": "Tabla y descanso",
+            "text": "El Como es quinto con 29 puntos y diferencia de 11 en 14 partidos. El Bologna es octavo con 22 y diferencia de 3. El descanso es casi igual: 7 días contra 8.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Puntos",
+                "home": 29,
+                "away": 22
+              }
+            ]
+          },
+          {
+            "key": "cambia",
+            "title": "Qué podría cambiarlo",
+            "text": "Las alineaciones pueden ajustar el peso ofensivo de cada lado. El árbitro influye en un partido de 23.6 faltas. El primer gol define si el Como administra o el Bologna se estira.",
+            "origin": "ia"
+          }
+        ],
+        "fingerprint": "a99701744fa96ae7",
+        "generatedAt": "2026-12-08T22:22:51.327Z",
+        "version": "2"
+      },
       "counts": {
         "corners": {
           "home": 5.6,

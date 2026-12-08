@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "fa-cup",
   "seasonLabel": "2026/27",
-  "observedAt": "2026-12-08T00:20:18.371Z",
+  "observedAt": "2026-12-08T22:14:22.285Z",
   "teams": [
     {
       "teamId": "fa-cup.shrewsbury-town",
@@ -10,7 +10,7 @@
       "teamName": "Shrewsbury Town",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-08T00:20:18.371Z",
+      "updatedAt": "2026-12-08T22:14:22.285Z",
       "players": [
         {
           "id": "fa-cup.shrewsbury-town.arkell-jude-boyd",
@@ -139,6 +139,43 @@
           "nationality": "England",
           "nationalityCode": null,
           "photoKey": "pl-p:50539",
+          "availability": "available",
+          "injuryDetail": null,
+          "expectedReturn": null,
+          "stats": {
+            "appearances": 0,
+            "subIns": 0,
+            "goals": 0,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsSuffered": 0,
+            "yellowCards": 0,
+            "redCards": 0,
+            "offsides": 0,
+            "saves": 0,
+            "shotsFaced": 0,
+            "goalsConceded": 0
+          },
+          "candidatePicks": []
+        },
+        {
+          "id": "fa-cup.shrewsbury-town.isaac-england",
+          "slug": "isaac-england",
+          "name": "Isaac England",
+          "shortName": "I. England",
+          "jersey": "4",
+          "positionGroup": "MID",
+          "positionLabel": "Mediocampista",
+          "age": null,
+          "birthDate": null,
+          "heightCm": null,
+          "weightKg": null,
+          "preferredFoot": "L",
+          "nationality": "England",
+          "nationalityCode": null,
+          "photoKey": "pl-p:34148",
           "availability": "available",
           "injuryDetail": null,
           "expectedReturn": null,
@@ -945,7 +982,7 @@
       "teamName": "Burton Albion",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-08T00:20:18.371Z",
+      "updatedAt": "2026-12-08T22:14:22.285Z",
       "players": [
         {
           "id": "fa-cup.burton-albion.bodi-thistleton",
@@ -1732,8 +1769,8 @@
           "jersey": "52",
           "positionGroup": "DEF",
           "positionLabel": "Defensa",
-          "age": null,
-          "birthDate": null,
+          "age": 17,
+          "birthDate": "2008-12-30",
           "heightCm": null,
           "weightKg": null,
           "preferredFoot": null,
@@ -2028,7 +2065,7 @@
       "teamName": "Rotherham United",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-08T00:20:18.371Z",
+      "updatedAt": "2026-12-08T22:14:22.285Z",
       "players": [
         {
           "id": "fa-cup.rotherham-united.aaron-nemane",
@@ -3111,7 +3148,7 @@
       "teamName": "Bristol Rovers",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-08T00:20:18.371Z",
+      "updatedAt": "2026-12-08T22:14:22.285Z",
       "players": [
         {
           "id": "fa-cup.bristol-rovers.alfie-kilgour",
@@ -4194,7 +4231,7 @@
       "teamName": "Reading",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-08T00:20:18.371Z",
+      "updatedAt": "2026-12-08T22:14:22.285Z",
       "players": [
         {
           "id": "fa-cup.reading.andy-rinomhota",
@@ -4900,6 +4937,43 @@
           "candidatePicks": []
         },
         {
+          "id": "fa-cup.reading.kelvin-abrefa",
+          "slug": "kelvin-abrefa",
+          "name": "Kelvin Abrefa",
+          "shortName": "K. Abrefa",
+          "jersey": "29",
+          "positionGroup": "DEF",
+          "positionLabel": "Defensa",
+          "age": 23,
+          "birthDate": "2003-12-09",
+          "heightCm": 183,
+          "weightKg": null,
+          "preferredFoot": "R",
+          "nationality": "Ghana",
+          "nationalityCode": null,
+          "photoKey": "pl-p:29015",
+          "availability": "available",
+          "injuryDetail": null,
+          "expectedReturn": null,
+          "stats": {
+            "appearances": 0,
+            "subIns": 0,
+            "goals": 0,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsSuffered": 0,
+            "yellowCards": 0,
+            "redCards": 0,
+            "offsides": 0,
+            "saves": 0,
+            "shotsFaced": 0,
+            "goalsConceded": 0
+          },
+          "candidatePicks": []
+        },
+        {
           "id": "fa-cup.reading.kyreece-lisbie",
           "slug": "kyreece-lisbie",
           "name": "Kyreece Lisbie",
@@ -5166,7 +5240,7 @@
       "teamName": "Stockport County",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-08T00:20:18.371Z",
+      "updatedAt": "2026-12-08T22:14:22.285Z",
       "players": [
         {
           "id": "fa-cup.stockport-county.adama-sidibeh",
@@ -6360,7 +6434,7 @@
       "teamName": "Grimsby Town",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-08T00:20:18.371Z",
+      "updatedAt": "2026-12-08T22:14:22.285Z",
       "players": [
         {
           "id": "fa-cup.grimsby-town.alex-graham",
@@ -7517,7 +7591,7 @@
       "teamName": "Oldham Athletic",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-08T00:20:18.371Z",
+      "updatedAt": "2026-12-08T22:14:22.285Z",
       "players": [
         {
           "id": "fa-cup.oldham-athletic.aston-wilson",
@@ -8275,43 +8349,6 @@
           "nationality": "Ireland",
           "nationalityCode": null,
           "photoKey": "pl-p:36736",
-          "availability": "available",
-          "injuryDetail": null,
-          "expectedReturn": null,
-          "stats": {
-            "appearances": 0,
-            "subIns": 0,
-            "goals": 0,
-            "assists": 0,
-            "shots": 0,
-            "shotsOnTarget": 0,
-            "foulsCommitted": 0,
-            "foulsSuffered": 0,
-            "yellowCards": 0,
-            "redCards": 0,
-            "offsides": 0,
-            "saves": 0,
-            "shotsFaced": 0,
-            "goalsConceded": 0
-          },
-          "candidatePicks": []
-        },
-        {
-          "id": "fa-cup.oldham-athletic.ryan-woods",
-          "slug": "ryan-woods",
-          "name": "Ryan Woods",
-          "shortName": "R. Woods",
-          "jersey": "18",
-          "positionGroup": "MID",
-          "positionLabel": "Mediocampista",
-          "age": 32,
-          "birthDate": "1993-12-13",
-          "heightCm": 173,
-          "weightKg": null,
-          "preferredFoot": "R",
-          "nationality": "England",
-          "nationalityCode": null,
-          "photoKey": "pl-p:34263",
           "availability": "available",
           "injuryDetail": null,
           "expectedReturn": null,
