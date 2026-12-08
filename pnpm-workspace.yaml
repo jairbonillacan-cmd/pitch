@@ -8,3 +8,6 @@ allowBuilds:
   # Solo imprime un recordatorio de `astryx init`; no hace falta ejecutarlo.
   "@astryxdesign/core": false
   "@astryxdesign/cli": false
+
+overrides:
+  "cross-spawn@>=7.0.0 <7.1.0": "^7.1.2"
