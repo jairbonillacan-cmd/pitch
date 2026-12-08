@@ -1069,10 +1069,12 @@ export interface SocialReportTarget {
 export function SocialReportMenu({
   triggerLabel,
   onReport,
+  onBlock,
   compact = false,
 }: {
   triggerLabel: string;
   onReport: () => void;
+  onBlock?: (() => void) | undefined;
   compact?: boolean;
 }): React.JSX.Element {
   const rawId = useId();
@@ -1167,6 +1169,15 @@ export function SocialReportMenu({
     };
   }, []);
 
+  const closeMenuForDialog = (): void => {
+    openingDialogRef.current = true;
+    if (typeof menuRef.current?.hidePopover === "function" && menuRef.current.matches(":popover-open")) {
+      menuRef.current.hidePopover();
+    } else {
+      setOpen(false);
+    }
+  };
+
   return (
     <span className="pl-com-more-wrap">
       <button
@@ -1196,21 +1207,27 @@ export function SocialReportMenu({
           type="button"
           className="pl-com-menu-item"
           onClick={() => {
-            openingDialogRef.current = true;
-            if (
-              typeof menuRef.current?.hidePopover === "function" &&
-              menuRef.current.matches(":popover-open")
-            ) {
-              menuRef.current.hidePopover();
-            } else {
-              setOpen(false);
-            }
+            closeMenuForDialog();
             onReport();
           }}
         >
           <MaestroIcon name="flag" size={14} />
           <span>Reportar</span>
         </button>
+        {onBlock ? (
+          <button
+            type="button"
+            className="pl-com-menu-item"
+            data-social-block-item=""
+            onClick={() => {
+              closeMenuForDialog();
+              onBlock();
+            }}
+          >
+            <MaestroIcon name="shield" size={14} />
+            <span>Bloquear usuario</span>
+          </button>
+        ) : null}
       </div>
     </span>
   );

@@ -100,6 +100,7 @@ import {
 import { triggerHaptic } from "./navigation-helpers";
 import { clearClientJsonCache, setClientJsonCacheScope } from "./hooks/useClientJsonCache";
 import { resetNotificationInboxStore, setNotificationInboxScope } from "./notification-inbox-store";
+import { requestBlockSocialUser } from "./social-blocks-client";
 import type {
   JournalEntry,
   MatchPick,
@@ -307,6 +308,7 @@ export interface PlatformContextValue {
   recordSocialPostCopy: (postId: string) => void;
   toggleSocialLike: (postId: string) => void;
   deleteSocialPost: (postId: string) => void;
+  blockSocialAuthor: (handle: string) => Promise<boolean>;
   refreshSocialFeed: (scope?: SocialFeedScope) => void;
   loadFollowingSocialPosts: () => void;
   loadSocialPostsByAuthor: (handle: string) => void;
@@ -2349,6 +2351,30 @@ export function PlatformProvider({
     [socialPosts, pushToast],
   );
 
+  const blockSocialAuthor = useCallback(
+    async (handle: string): Promise<boolean> => {
+      const clean = handle.replace(/^@/, "").trim().toLowerCase();
+      if (!clean) return false;
+      const result = await requestBlockSocialUser(clean);
+      if (!result.ok) {
+        pushToast(result.error, "warning");
+        return false;
+      }
+      setSocialPosts((prev) =>
+        prev
+          .filter((p) => p.authorHandle.toLowerCase() !== clean)
+          .map((p) =>
+            p.comments.some((c) => c.authorHandle.toLowerCase() === clean)
+              ? { ...p, comments: p.comments.filter((c) => c.authorHandle.toLowerCase() !== clean) }
+              : p,
+          ),
+      );
+      pushToast(`Bloqueaste a @${clean}. Ya no verás su actividad.`, "default");
+      return true;
+    },
+    [pushToast],
+  );
+
   const buildFeedParams = useCallback(
     (limit: number, scope?: SocialFeedScope, before?: string | null) =>
       buildSocialFeedQueryParams(limit, scope, before),
@@ -2833,6 +2859,7 @@ export function PlatformProvider({
       recordSocialPostCopy,
       toggleSocialLike,
       deleteSocialPost,
+      blockSocialAuthor,
       refreshSocialFeed,
       loadFollowingSocialPosts,
       loadSocialPostsByAuthor,
@@ -2936,6 +2963,7 @@ export function PlatformProvider({
       recordSocialPostCopy,
       toggleSocialLike,
       deleteSocialPost,
+      blockSocialAuthor,
       refreshSocialFeed,
       loadFollowingSocialPosts,
       loadSocialPostsByAuthor,
@@ -3020,6 +3048,7 @@ export function PlatformProvider({
       recordSocialPostCopy: (...args) => latestRef.current.recordSocialPostCopy(...args),
       toggleSocialLike: (...args) => latestRef.current.toggleSocialLike(...args),
       deleteSocialPost: (...args) => latestRef.current.deleteSocialPost(...args),
+      blockSocialAuthor: (...args) => latestRef.current.blockSocialAuthor(...args),
       refreshSocialFeed: (...args) => latestRef.current.refreshSocialFeed(...args),
       loadFollowingSocialPosts: (...args) => latestRef.current.loadFollowingSocialPosts(...args),
       loadSocialPostsByAuthor: (...args) => latestRef.current.loadSocialPostsByAuthor(...args),

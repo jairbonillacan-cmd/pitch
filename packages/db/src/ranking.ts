@@ -1,6 +1,6 @@
 import { and, asc, desc, eq, gte, inArray, isNotNull, sql } from "drizzle-orm";
 import type { Db } from "./billing";
-import { matchResults, matchVotes, sealedPicks, tipsterProfiles, userPreferences, users } from "./schema";
+import { matchResults, matchVotes, sealedPicks, socialBlocks, tipsterProfiles, userPreferences, users } from "./schema";
 
 const MAX_RANKING_PARTICIPANTS = 40;
 const MAX_PICKS_PER_PARTICIPANT = 200;
@@ -177,12 +177,21 @@ export async function loadWinnerVotes(
 export async function winnerVoteTallies(
   db: Db,
   gameIds: readonly string[],
+  viewerUserId: string | null = null,
 ): Promise<Array<{ gameId: string; home: number; draw: number; away: number }>> {
   if (gameIds.length === 0) return [];
   const rows = await db
     .select({ gameId: matchVotes.gameId, choice: matchVotes.choice, n: sql<number>`count(*)::int` })
     .from(matchVotes)
-    .where(and(eq(matchVotes.question, "ganador"), inArray(matchVotes.gameId, [...gameIds])))
+    .where(
+      and(
+        eq(matchVotes.question, "ganador"),
+        inArray(matchVotes.gameId, [...gameIds]),
+        viewerUserId
+          ? sql`not exists (select 1 from ${socialBlocks} where ${socialBlocks.blockerUserId} = ${viewerUserId} and ${socialBlocks.blockedUserId} = ${matchVotes.userId})`
+          : undefined,
+      ),
+    )
     .groupBy(matchVotes.gameId, matchVotes.choice);
   const out = new Map<string, { gameId: string; home: number; draw: number; away: number }>();
   for (const r of rows) {

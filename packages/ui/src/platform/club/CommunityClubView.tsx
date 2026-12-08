@@ -84,6 +84,7 @@ import {
   type SocialReportTarget,
   type TabDef,
 } from "./community-ui";
+import { useBlockAuthorFlow } from "./BlockUserDialog";
 
 type CommunityTab = "para-ti" | "siguiendo" | "consenso" | "ranking";
 
@@ -388,6 +389,7 @@ function CommunityContent(): React.JSX.Element {
     });
   }, [forYouLeague, forYouOpenOnly, forYouSort, socialPosts]);
 
+  const blockFlow = useBlockAuthorFlow(Boolean(own));
   const feedProps = useMemo<FeedSharedProps>(
     () => ({
       authorOf,
@@ -407,6 +409,7 @@ function CommunityContent(): React.JSX.Element {
       loadAllPostComments,
       onDelete: deleteSocialPost,
       onOpenReport: setReportTarget,
+      onBlockAuthor: blockFlow.requestBlock,
       navigateTo,
       goProfile,
       highlightedPostId,
@@ -414,6 +417,7 @@ function CommunityContent(): React.JSX.Element {
     [
       addSocialComment,
       authorOf,
+      blockFlow.requestBlock,
       dataset,
       deleteSocialComment,
       deleteSocialPost,
@@ -653,6 +657,7 @@ function CommunityContent(): React.JSX.Element {
         ) : null}
       </TabPanel>
       <SocialReportDialog target={reportTarget} onClose={handleCloseReport} />
+      {blockFlow.dialog}
     </div>
   );
 }
@@ -1225,6 +1230,7 @@ interface FeedSharedProps {
   loadAllPostComments: PlatformActions["loadAllPostComments"];
   onDelete: (postId: string) => void;
   onOpenReport: (target: SocialReportTarget) => void;
+  onBlockAuthor?: ((handle: string) => void) | undefined;
   navigateTo: (href: string) => void;
   goProfile: (handle: string) => (e: React.MouseEvent<HTMLAnchorElement>) => void;
   highlightedPostId?: string | null;
@@ -1309,6 +1315,7 @@ const Feed = memo(function Feed({
           onLoadAllComments={shared.loadAllPostComments}
           onDeletePost={shared.onDelete}
           onOpenReport={shared.onOpenReport}
+          onBlockAuthor={shared.onBlockAuthor}
           onNavigate={shared.navigateTo}
           goProfile={shared.goProfile}
           highlighted={shared.highlightedPostId === post.id}

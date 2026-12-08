@@ -99,6 +99,7 @@ import {
   resolvePostAuthor,
   shareSocialPost,
 } from "./SocialPostCard";
+import { useBlockAuthorFlow } from "./BlockUserDialog";
 
 function XBrandMark(): React.JSX.Element {
   return (
@@ -571,6 +572,9 @@ function ProfileContent({
   const [tab, setTab] = useUrlTab<ProfileTab>(TAB_KEYS, "picks");
   const follows = useFollowing();
   const following = follows.isFollowing(profile.handle);
+  const profileBlock = useBlockAuthorFlow(!isOwn && !profile.isExample && !isVisitor && Boolean(ownHandle), () =>
+    navigateTo("/app/social"),
+  );
 
   const record = useMemo(() => profileRecord(profile.journal), [profile.journal]);
   const rank = useMemo(
@@ -860,6 +864,19 @@ function ProfileContent({
                 {following ? "Siguiendo" : "Seguir"}
               </Button>
             )}
+            {profileBlock.requestBlock ? (
+              <Button
+                type="button"
+                variant="secondary"
+                size="sm"
+                className="pl-prof-block"
+                data-social-block-profile=""
+                onClick={() => profileBlock.requestBlock?.(profile.handle)}
+              >
+                Bloquear
+              </Button>
+            ) : null}
+            {profileBlock.dialog}
           </div>
         </div>
       </SofascoreCard>
@@ -1057,6 +1074,7 @@ function PostsPanel({
   const follows = useFollowing();
   const [limit, setLimit] = useState(PROFILE_POSTS_PAGE);
   const [reportTarget, setReportTarget] = useState<SocialReportTarget | null>(null);
+  const blockFlow = useBlockAuthorFlow(canReport && Boolean(ownHandle));
 
   const own = useMemo(
     () => ownIdentityFor(viewerRole, viewerIdentity),
@@ -1137,6 +1155,7 @@ function PostsPanel({
             onLoadAllComments={loadAllPostComments}
             onDeletePost={deleteSocialPost}
             onOpenReport={canReport ? setReportTarget : undefined}
+            onBlockAuthor={blockFlow.requestBlock}
             onNavigate={navigateTo}
             goProfile={goProfile}
           />
@@ -1156,6 +1175,7 @@ function PostsPanel({
         </div>
       ) : null}
       <SocialReportDialog target={reportTarget} onClose={() => setReportTarget(null)} />
+      {blockFlow.dialog}
     </div>
   );
 }

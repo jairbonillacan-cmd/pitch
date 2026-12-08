@@ -84,12 +84,15 @@ import {
   type WorldTimezoneOption,
 } from "./account-helpers";
 import { PwaAndPushSection } from "./PwaAndPushSection";
+import { BlockedUsersSection } from "./BlockedUsersSection";
+import type { BlockedSocialUserView } from "../../social-blocks-client";
 
 export interface PrefsTabStoryOverride {
   accountsEnabled?: boolean;
   email?: string | null;
   initialPrefs?: Partial<StoredAccountPrefsV1>;
   visualStyle?: VisualStyle;
+  blockedUsers?: readonly BlockedSocialUserView[];
 }
 
 interface ServerPreferencesEnvelope {
@@ -1880,6 +1883,11 @@ export function PrefsTab({
               })}
             </div>
           </SofascoreCard>
+
+          <BlockedUsersSection
+            enabled={Boolean(accountsEnabled && (canPersistServer || storyOverride?.blockedUsers))}
+            {...(storyOverride?.blockedUsers ? { initialBlocked: storyOverride.blockedUsers } : {})}
+          />
 
           <div id="pl-prefs-soporte" className="space-y-4">
             <SettingsGroup title="Bienestar">

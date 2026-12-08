@@ -113,6 +113,9 @@ export const SOCIAL_REASON_MESSAGES: Record<string, { status: number; error: str
   propio_reporte: { status: 400, error: "No puedes reportar tu propio contenido." },
   ya_reportado: { status: 409, error: "Ya reportaste este contenido." },
   motivo_invalido: { status: 400, error: "Elige un motivo válido para el reporte." },
+  bloqueado: { status: 403, error: "No puedes interactuar con este usuario." },
+  propio_bloqueo: { status: 400, error: "No puedes bloquearte a ti mismo." },
+  limite_bloqueos: { status: 409, error: "Llegaste al máximo de usuarios bloqueados." },
 };
 
 export function reasonResponse(reason: string): NextResponse {
