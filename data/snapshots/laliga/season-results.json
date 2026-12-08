@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "laliga",
   "season": "laliga-2026-27",
-  "updatedAt": "2026-12-06T20:21:36.633Z",
+  "updatedAt": "2026-12-08T05:48:49.426Z",
   "matches": [
     {
       "id": "la-liga:2026-27:alaves:getafe",
@@ -309,17 +309,6 @@
       "homeTeam": "laliga.osasuna",
       "awayTeam": "laliga.getafe",
       "homeScore": 1,
-      "awayScore": 0,
-      "neutralSite": false
-    },
-    {
-      "id": "laliga-espn-401882867",
-      "date": "2026-09-03",
-      "startTime": "2026-09-03T19:00Z",
-      "round": null,
-      "homeTeam": "laliga.real-sociedad",
-      "awayTeam": "laliga.celta-vigo",
-      "homeScore": 0,
       "awayScore": 0,
       "neutralSite": false
     },
@@ -1729,6 +1718,17 @@
       "awayTeam": "laliga.real-betis",
       "homeScore": 5,
       "awayScore": 6,
+      "neutralSite": false
+    },
+    {
+      "id": "laliga-espn-401882778",
+      "date": "2026-12-07",
+      "startTime": "2026-12-07T20:00Z",
+      "round": null,
+      "homeTeam": "laliga.sevilla",
+      "awayTeam": "laliga.malaga",
+      "homeScore": 6,
+      "awayScore": 1,
       "neutralSite": false
     }
   ]

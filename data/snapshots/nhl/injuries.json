@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "league": "nhl",
-  "observedAt": "2026-12-08T00:19:24.937Z",
+  "observedAt": "2026-12-08T05:47:43.858Z",
   "source": "espn-public-nhl",
   "coverageStatus": "ok",
   "entries": [
@@ -467,6 +467,16 @@
     },
     {
       "teamId": "nhl.new-jersey-devils",
+      "player": "Cody Glass",
+      "position": "C",
+      "status": "Baja",
+      "detail": "Lower Body",
+      "injuryType": "Lower Body",
+      "returnDate": "2026-12-09",
+      "reportedAt": "2026-12-08T02:24:00.000Z"
+    },
+    {
+      "teamId": "nhl.new-jersey-devils",
       "player": "Brett Pesce",
       "position": "D",
       "status": "Baja",
@@ -564,6 +574,16 @@
       "injuryType": "Knee",
       "returnDate": "2027-04-08",
       "reportedAt": "2026-10-19T13:56:00.000Z"
+    },
+    {
+      "teamId": "nhl.new-york-rangers",
+      "player": "Eeli Tolvanen",
+      "position": "RW",
+      "status": "Baja",
+      "detail": "Lower Body",
+      "injuryType": "Lower Body",
+      "returnDate": "2026-12-08",
+      "reportedAt": "2026-12-08T02:33:00.000Z"
     },
     {
       "teamId": "nhl.new-york-rangers",

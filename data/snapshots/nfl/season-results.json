@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "nfl",
   "season": "nfl-2026",
-  "updatedAt": "2026-12-08T00:19:24.937Z",
+  "updatedAt": "2026-12-08T05:47:43.858Z",
   "matches": [
     {
       "id": "nfl-2026-w1-new-england-patriots-seattle-seahawks",
@@ -2113,6 +2113,17 @@
       "homeTeam": "nfl.pittsburgh-steelers",
       "awayTeam": "nfl.houston-texans",
       "homeScore": 13,
+      "awayScore": 10,
+      "neutralSite": false
+    },
+    {
+      "id": "nfl-2026-w13-dallas-cowboys-seattle-seahawks",
+      "date": "2026-12-08",
+      "startTime": "2026-12-08T01:15:00.000Z",
+      "round": "Semana 13",
+      "homeTeam": "nfl.seattle-seahawks",
+      "awayTeam": "nfl.dallas-cowboys",
+      "homeScore": 36,
       "awayScore": 10,
       "neutralSite": false
     }
