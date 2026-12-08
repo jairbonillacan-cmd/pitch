@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "copa-colombia",
   "seasonLabel": "2026",
-  "observedAt": "2026-12-08T00:20:18.371Z",
+  "observedAt": "2026-12-08T22:14:22.285Z",
   "teams": [
     {
       "teamId": "copa-colombia.atletico-nacional",
@@ -10,7 +10,7 @@
       "teamName": "Atlético Nacional",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-08T00:20:18.371Z",
+      "updatedAt": "2026-12-08T22:14:22.285Z",
       "players": [
         {
           "id": "copa-colombia.atletico-nacional.alfredo-morelos",
@@ -28,8 +28,8 @@
           "nationality": "Colombia",
           "nationalityCode": null,
           "photoKey": "pl-p:19425",
-          "availability": "available",
-          "injuryDetail": null,
+          "availability": "suspended",
+          "injuryDetail": "yellow_card_accumulation_suspension",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -279,7 +279,7 @@
           "jersey": "10",
           "positionGroup": "MID",
           "positionLabel": "Mediocampista",
-          "age": 33,
+          "age": 34,
           "birthDate": "1992-12-08",
           "heightCm": 183,
           "weightKg": null,
@@ -287,8 +287,8 @@
           "nationality": "Colombia",
           "nationalityCode": null,
           "photoKey": "pl-p:23277",
-          "availability": "available",
-          "injuryDetail": null,
+          "availability": "suspended",
+          "injuryDetail": "red_card_suspension",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -361,8 +361,8 @@
           "nationality": "Argentina",
           "nationalityCode": null,
           "photoKey": "pl-p:22791",
-          "availability": "available",
-          "injuryDetail": null,
+          "availability": "suspended",
+          "injuryDetail": "yellow_card_accumulation_suspension",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -657,8 +657,8 @@
           "nationality": "Colombia",
           "nationalityCode": null,
           "photoKey": "pl-p:19421",
-          "availability": "available",
-          "injuryDetail": null,
+          "availability": "suspended",
+          "injuryDetail": "red_card_suspension",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -1204,7 +1204,7 @@
       "teamName": "Deportivo Cali",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-08T00:20:18.371Z",
+      "updatedAt": "2026-12-08T22:14:22.285Z",
       "players": [
         {
           "id": "copa-colombia.deportivo-cali.alejandro-rodriguez",
@@ -2398,7 +2398,7 @@
       "teamName": "Real Cundinamarca",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-08T00:20:18.371Z",
+      "updatedAt": "2026-12-08T22:14:22.285Z",
       "players": [
         {
           "id": "copa-colombia.real-cundinamarca.agustin-cano",
@@ -3592,7 +3592,7 @@
       "teamName": "Internacional de Bogotá",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-08T00:20:18.371Z",
+      "updatedAt": "2026-12-08T22:14:22.285Z",
       "players": [
         {
           "id": "copa-colombia.internacional-bogota.agustin-irazoque",
@@ -4749,7 +4749,7 @@
       "teamName": "América de Cali",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-08T00:20:18.371Z",
+      "updatedAt": "2026-12-08T22:14:22.285Z",
       "players": [
         {
           "id": "copa-colombia.america-cali.adrian-ramos",
@@ -5943,7 +5943,7 @@
       "teamName": "Deportivo Pereira",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-08T00:20:18.371Z",
+      "updatedAt": "2026-12-08T22:14:22.285Z",
       "players": [
         {
           "id": "copa-colombia.deportivo-pereira.anderson-plata",
@@ -7137,7 +7137,7 @@
       "teamName": "Once Caldas",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-08T00:20:18.371Z",
+      "updatedAt": "2026-12-08T22:14:22.285Z",
       "players": [
         {
           "id": "copa-colombia.once-caldas.andres-colorado",
@@ -8294,7 +8294,7 @@
       "teamName": "Alianza Valledupar FC",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-08T00:20:18.371Z",
+      "updatedAt": "2026-12-08T22:14:22.285Z",
       "players": [
         {
           "id": "copa-colombia.alianza-valledupar.antonio-simancas",

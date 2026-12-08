@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "league": "nba",
-  "observedAt": "2026-12-08T15:47:18.503Z",
+  "observedAt": "2026-12-08T22:13:27.937Z",
   "source": "espn-public-nba",
   "coverageStatus": "ok",
   "entries": [
@@ -82,8 +82,8 @@
       "status": "Baja",
       "detail": "Isquiotibiales",
       "injuryType": "Hamstring",
-      "returnDate": "2026-12-12",
-      "reportedAt": "2026-11-08T22:31:00.000Z"
+      "returnDate": "2026-12-16",
+      "reportedAt": "2026-12-08T20:35:00.000Z"
     },
     {
       "teamId": "nba.chicago-bulls",
@@ -213,7 +213,7 @@
       "detail": "Tobillo",
       "injuryType": "Ankle",
       "returnDate": "2026-12-10",
-      "reportedAt": "2026-12-07T19:30:00.000Z"
+      "reportedAt": "2026-12-08T19:45:00.000Z"
     },
     {
       "teamId": "nba.denver-nuggets",
@@ -279,11 +279,11 @@
       "teamId": "nba.golden-state-warriors",
       "player": "Gary Payton II",
       "position": "G",
-      "status": "Baja",
+      "status": "Duda",
       "detail": "Rodilla",
       "injuryType": "Knee",
       "returnDate": "2026-12-10",
-      "reportedAt": "2026-12-07T14:59:00.000Z"
+      "reportedAt": "2026-12-08T15:41:00.000Z"
     },
     {
       "teamId": "nba.golden-state-warriors",
@@ -376,6 +376,36 @@
       "reportedAt": "2026-08-26T20:04:00.000Z"
     },
     {
+      "teamId": "nba.los-angeles-lakers",
+      "player": "Luka Doncic",
+      "position": "G",
+      "status": "Duda",
+      "detail": "Gemelo",
+      "injuryType": "Calf",
+      "returnDate": "2026-12-10",
+      "reportedAt": "2026-12-08T20:48:00.000Z"
+    },
+    {
+      "teamId": "nba.los-angeles-lakers",
+      "player": "Austin Reaves",
+      "position": "G",
+      "status": "Duda",
+      "detail": "Heel",
+      "injuryType": "Heel",
+      "returnDate": "2026-12-10",
+      "reportedAt": "2026-12-08T20:43:00.000Z"
+    },
+    {
+      "teamId": "nba.memphis-grizzlies",
+      "player": "Ty Jerome",
+      "position": "G",
+      "status": "Baja",
+      "detail": "Isquiotibiales",
+      "injuryType": "Hamstring",
+      "returnDate": "2026-12-11",
+      "reportedAt": "2026-12-08T17:55:00.000Z"
+    },
+    {
       "teamId": "nba.memphis-grizzlies",
       "player": "Cedric Coward",
       "position": "F",
@@ -404,16 +434,6 @@
       "injuryType": "Back",
       "returnDate": "2026-12-08",
       "reportedAt": "2026-12-07T23:08:00.000Z"
-    },
-    {
-      "teamId": "nba.memphis-grizzlies",
-      "player": "Ty Jerome",
-      "position": "G",
-      "status": "Duda",
-      "detail": "Isquiotibiales",
-      "injuryType": "Hamstring",
-      "returnDate": "2026-12-08",
-      "reportedAt": "2026-12-07T23:07:00.000Z"
     },
     {
       "teamId": "nba.memphis-grizzlies",
@@ -557,6 +577,16 @@
     },
     {
       "teamId": "nba.new-york-knicks",
+      "player": "OG Anunoby",
+      "position": "F",
+      "status": "Duda",
+      "detail": "Isquiotibiales",
+      "injuryType": "Hamstring",
+      "returnDate": "2026-12-10",
+      "reportedAt": "2026-12-08T19:45:00.000Z"
+    },
+    {
+      "teamId": "nba.new-york-knicks",
       "player": "Dalton Knecht",
       "position": "F",
       "status": "Duda",
@@ -564,16 +594,6 @@
       "injuryType": "Knee",
       "returnDate": "2026-12-08",
       "reportedAt": "2026-12-07T16:31:00.000Z"
-    },
-    {
-      "teamId": "nba.new-york-knicks",
-      "player": "OG Anunoby",
-      "position": "F",
-      "status": "Duda",
-      "detail": "Isquiotibiales",
-      "injuryType": "Hamstring",
-      "returnDate": "2026-12-10",
-      "reportedAt": "2026-12-07T03:10:00.000Z"
     },
     {
       "teamId": "nba.new-york-knicks",
@@ -680,10 +700,10 @@
       "player": "Dean Wade",
       "position": "F",
       "status": "Baja",
-      "detail": "Enfermedad",
-      "injuryType": "Illness",
+      "detail": "Isquiotibiales",
+      "injuryType": "Hamstring",
       "returnDate": "2026-12-10",
-      "reportedAt": "2026-12-07T17:57:00.000Z"
+      "reportedAt": "2026-12-08T17:50:00.000Z"
     },
     {
       "teamId": "nba.philadelphia-76ers",
@@ -693,7 +713,7 @@
       "detail": "Isquiotibiales",
       "injuryType": "Hamstring",
       "returnDate": "2026-12-10",
-      "reportedAt": "2026-12-07T17:56:00.000Z"
+      "reportedAt": "2026-12-08T17:45:00.000Z"
     },
     {
       "teamId": "nba.philadelphia-76ers",
@@ -713,7 +733,7 @@
       "detail": "Not Injury Related",
       "injuryType": "Not Injury Related",
       "returnDate": "2026-12-10",
-      "reportedAt": "2026-12-06T19:12:00.000Z"
+      "reportedAt": "2026-12-08T21:00:00.000Z"
     },
     {
       "teamId": "nba.phoenix-suns",
@@ -797,6 +817,16 @@
     },
     {
       "teamId": "nba.san-antonio-spurs",
+      "player": "Luke Kornet",
+      "position": "C",
+      "status": "Baja",
+      "detail": "Personal",
+      "injuryType": "Personal",
+      "returnDate": "2026-12-13",
+      "reportedAt": "2026-12-08T18:19:00.000Z"
+    },
+    {
+      "teamId": "nba.san-antonio-spurs",
       "player": "Tobias Harris",
       "position": "F",
       "status": "Baja",
@@ -847,6 +877,26 @@
     },
     {
       "teamId": "nba.utah-jazz",
+      "player": "Lauri Markkanen",
+      "position": "F",
+      "status": "Baja",
+      "detail": "Hand",
+      "injuryType": "Hand",
+      "returnDate": "2027-01-04",
+      "reportedAt": "2026-12-08T19:12:00.000Z"
+    },
+    {
+      "teamId": "nba.utah-jazz",
+      "player": "Jaren Jackson Jr.",
+      "position": "F",
+      "status": "Baja",
+      "detail": "Rodilla",
+      "injuryType": "Knee",
+      "returnDate": "2026-12-23",
+      "reportedAt": "2026-12-08T19:08:00.000Z"
+    },
+    {
+      "teamId": "nba.utah-jazz",
       "player": "Svi Mykhailiuk",
       "position": "G",
       "status": "Baja",
@@ -864,26 +914,6 @@
       "injuryType": "Ankle",
       "returnDate": "2026-12-16",
       "reportedAt": "2026-12-05T21:34:00.000Z"
-    },
-    {
-      "teamId": "nba.utah-jazz",
-      "player": "Lauri Markkanen",
-      "position": "F",
-      "status": "Baja",
-      "detail": "Hand",
-      "injuryType": "Hand",
-      "returnDate": "2027-01-04",
-      "reportedAt": "2026-11-11T18:22:00.000Z"
-    },
-    {
-      "teamId": "nba.utah-jazz",
-      "player": "Jaren Jackson Jr.",
-      "position": "F",
-      "status": "Baja",
-      "detail": "Rodilla",
-      "injuryType": "Knee",
-      "returnDate": "2026-12-14",
-      "reportedAt": "2026-10-27T19:25:00.000Z"
     },
     {
       "teamId": "nba.washington-wizards",

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "liga-1-peru",
   "seasonLabel": "2026",
-  "observedAt": "2026-12-08T00:20:18.371Z",
+  "observedAt": "2026-12-08T22:14:22.285Z",
   "teams": [
     {
       "teamId": "liga-1-peru.cienciano",
@@ -10,7 +10,7 @@
       "teamName": "Cienciano",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-08T00:20:18.371Z",
+      "updatedAt": "2026-12-08T22:14:22.285Z",
       "players": [
         {
           "id": "liga-1-peru.cienciano.ademar-robles",
@@ -1019,7 +1019,7 @@
       "teamName": "Sport Huancayo",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-08T00:20:18.371Z",
+      "updatedAt": "2026-12-08T22:14:22.285Z",
       "players": [
         {
           "id": "liga-1-peru.sport-huancayo.aldair-ccorahua",
@@ -2028,7 +2028,7 @@
       "teamName": "Los Chankas CYC",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-08T00:20:18.371Z",
+      "updatedAt": "2026-12-08T22:14:22.285Z",
       "players": [
         {
           "id": "liga-1-peru.los-chankas-cyc.abdiel-ayarza",
@@ -2586,6 +2586,43 @@
           "candidatePicks": []
         },
         {
+          "id": "liga-1-peru.los-chankas-cyc.jimmy-perez",
+          "slug": "jimmy-perez",
+          "name": "Jimmy Pérez",
+          "shortName": "J. Pérez",
+          "jersey": "20",
+          "positionGroup": "MID",
+          "positionLabel": "Mediocampista",
+          "age": 25,
+          "birthDate": "2001-06-05",
+          "heightCm": 175,
+          "weightKg": null,
+          "preferredFoot": "R",
+          "nationality": "Peru",
+          "nationalityCode": null,
+          "photoKey": "pl-p:19789",
+          "availability": "available",
+          "injuryDetail": null,
+          "expectedReturn": null,
+          "stats": {
+            "appearances": 0,
+            "subIns": 0,
+            "goals": 0,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsSuffered": 0,
+            "yellowCards": 0,
+            "redCards": 0,
+            "offsides": 0,
+            "saves": 0,
+            "shotsFaced": 0,
+            "goalsConceded": 0
+          },
+          "candidatePicks": []
+        },
+        {
           "id": "liga-1-peru.los-chankas-cyc.jorge-palomino",
           "slug": "jorge-palomino",
           "name": "Jorge Palomino",
@@ -3074,7 +3111,7 @@
       "teamName": "Alianza Lima",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-08T00:20:18.371Z",
+      "updatedAt": "2026-12-08T22:14:22.285Z",
       "players": [
         {
           "id": "liga-1-peru.alianza-lima.alan-cantero",
@@ -4194,7 +4231,7 @@
       "teamName": "Sport Boys",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-08T00:20:18.371Z",
+      "updatedAt": "2026-12-08T22:14:22.285Z",
       "players": [
         {
           "id": "liga-1-peru.sport-boys.adrian-jesus-santana-valenzuela",
@@ -5388,7 +5425,7 @@
       "teamName": "Universidad Técnica de Cajamarca",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-08T00:20:18.371Z",
+      "updatedAt": "2026-12-08T22:14:22.285Z",
       "players": [
         {
           "id": "liga-1-peru.universidad-tecnica-cajamarca.abdiel-arroyo",
@@ -6212,7 +6249,7 @@
       "teamName": "Deportivo Garcilaso",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-08T00:20:18.371Z",
+      "updatedAt": "2026-12-08T22:14:22.285Z",
       "players": [
         {
           "id": "liga-1-peru.deportivo-garcilaso.adrian-ascues",
@@ -7221,7 +7258,7 @@
       "teamName": "Comerciantes Unidos",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-08T00:20:18.371Z",
+      "updatedAt": "2026-12-08T22:14:22.285Z",
       "players": [
         {
           "id": "liga-1-peru.comerciantes-unidos.agustin-rodriguez",

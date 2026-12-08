@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "europa-league",
   "seasonLabel": "2026/27",
-  "observedAt": "2026-12-08T00:20:18.371Z",
+  "observedAt": "2026-12-08T22:14:22.285Z",
   "teams": [
     {
       "teamId": "europa-league.olympique-marseille",
@@ -10,7 +10,7 @@
       "teamName": "Olympique de Marseille",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-08T00:20:18.371Z",
+      "updatedAt": "2026-12-08T22:14:22.285Z",
       "players": [
         {
           "id": "europa-league.olympique-marseille.alexi-koum",
@@ -1093,7 +1093,7 @@
       "teamName": "Levski Sofia",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-08T00:20:18.371Z",
+      "updatedAt": "2026-12-08T22:14:22.285Z",
       "players": [
         {
           "id": "europa-league.levski-sofia.adrian-raychev",
@@ -2102,7 +2102,7 @@
       "teamName": "Olympiacos FC",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-08T00:20:18.371Z",
+      "updatedAt": "2026-12-08T22:14:22.285Z",
       "players": [
         {
           "id": "europa-league.olympiacos.armando-gonzalez",
@@ -3296,7 +3296,7 @@
       "teamName": "AC Milan",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-08T00:20:18.371Z",
+      "updatedAt": "2026-12-08T22:14:22.285Z",
       "players": [
         {
           "id": "europa-league.milan.adrien-rabiot",
@@ -3314,7 +3314,7 @@
           "nationality": "France",
           "nationalityCode": null,
           "photoKey": "pl-p:1994",
-          "availability": "doubtful",
+          "availability": "injured",
           "injuryDetail": "Hamstring Injury",
           "expectedReturn": null,
           "stats": {
@@ -3965,43 +3965,6 @@
           "candidatePicks": []
         },
         {
-          "id": "europa-league.milan.luca-menon-34",
-          "slug": "luca-menon-34",
-          "name": "Luca Menon",
-          "shortName": "L. Menon",
-          "jersey": "49",
-          "positionGroup": "FWD",
-          "positionLabel": "Delantero",
-          "age": 17,
-          "birthDate": "2009-03-07",
-          "heightCm": 179,
-          "weightKg": null,
-          "preferredFoot": "R",
-          "nationality": "Italy",
-          "nationalityCode": null,
-          "photoKey": "pl-p:224977",
-          "availability": "available",
-          "injuryDetail": null,
-          "expectedReturn": null,
-          "stats": {
-            "appearances": 0,
-            "subIns": 0,
-            "goals": 0,
-            "assists": 0,
-            "shots": 0,
-            "shotsOnTarget": 0,
-            "foulsCommitted": 0,
-            "foulsSuffered": 0,
-            "yellowCards": 0,
-            "redCards": 0,
-            "offsides": 0,
-            "saves": 0,
-            "shotsFaced": 0,
-            "goalsConceded": 0
-          },
-          "candidatePicks": []
-        },
-        {
           "id": "europa-league.milan.luka-modric",
           "slug": "luka-modric",
           "name": "Luka Modrić",
@@ -4481,6 +4444,43 @@
             "goalsConceded": 0
           },
           "candidatePicks": []
+        },
+        {
+          "id": "europa-league.milan.strahinja-pavlovic",
+          "slug": "strahinja-pavlovic",
+          "name": "Strahinja Pavlović",
+          "shortName": "S. Pavlović",
+          "jersey": "31",
+          "positionGroup": "DEF",
+          "positionLabel": "Defensa",
+          "age": 25,
+          "birthDate": "2001-05-24",
+          "heightCm": 194,
+          "weightKg": null,
+          "preferredFoot": "L",
+          "nationality": "Serbia",
+          "nationalityCode": null,
+          "photoKey": "pl-p:1990",
+          "availability": "available",
+          "injuryDetail": null,
+          "expectedReturn": null,
+          "stats": {
+            "appearances": 0,
+            "subIns": 0,
+            "goals": 0,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsSuffered": 0,
+            "yellowCards": 0,
+            "redCards": 0,
+            "offsides": 0,
+            "saves": 0,
+            "shotsFaced": 0,
+            "goalsConceded": 0
+          },
+          "candidatePicks": []
         }
       ]
     },
@@ -4490,7 +4490,7 @@
       "teamName": "GNK Dinamo Zagreb",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-08T00:20:18.371Z",
+      "updatedAt": "2026-12-08T22:14:22.285Z",
       "players": [
         {
           "id": "europa-league.gnk-dinamo-zagreb.aleks-stojakovic",
@@ -5684,7 +5684,7 @@
       "teamName": "Bayer 04 Leverkusen",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-08T00:20:18.371Z",
+      "updatedAt": "2026-12-08T22:14:22.285Z",
       "players": [
         {
           "id": "europa-league.bayer-leverkusen.afonso-moreira",
@@ -5739,43 +5739,6 @@
           "nationality": "Spain",
           "nationalityCode": null,
           "photoKey": "pl-p:2141",
-          "availability": "available",
-          "injuryDetail": null,
-          "expectedReturn": null,
-          "stats": {
-            "appearances": 0,
-            "subIns": 0,
-            "goals": 0,
-            "assists": 0,
-            "shots": 0,
-            "shotsOnTarget": 0,
-            "foulsCommitted": 0,
-            "foulsSuffered": 0,
-            "yellowCards": 0,
-            "redCards": 0,
-            "offsides": 0,
-            "saves": 0,
-            "shotsFaced": 0,
-            "goalsConceded": 0
-          },
-          "candidatePicks": []
-        },
-        {
-          "id": "europa-league.bayer-leverkusen.ben-hawighorst",
-          "slug": "ben-hawighorst",
-          "name": "Ben Hawighorst",
-          "shortName": "B. Hawighorst",
-          "jersey": "43",
-          "positionGroup": "DEF",
-          "positionLabel": "Defensa",
-          "age": 18,
-          "birthDate": "2008-03-01",
-          "heightCm": 185,
-          "weightKg": null,
-          "preferredFoot": "L",
-          "nationality": "Germany",
-          "nationalityCode": null,
-          "photoKey": "pl-p:3655",
           "availability": "available",
           "injuryDetail": null,
           "expectedReturn": null,
@@ -6804,7 +6767,7 @@
       "teamName": "FC Viktoria Plzeň",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-08T00:20:18.371Z",
+      "updatedAt": "2026-12-08T22:14:22.285Z",
       "players": [
         {
           "id": "europa-league.viktoria-plzen.adam-gabriel",
@@ -7850,7 +7813,7 @@
       "teamName": "Benfica",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-08T00:20:18.371Z",
+      "updatedAt": "2026-12-08T22:14:22.285Z",
       "players": [
         {
           "id": "europa-league.benfica.alessandro-circati",

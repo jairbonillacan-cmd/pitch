@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "liga-f",
   "season": "2026/27",
-  "updatedAt": "2026-12-08T00:20:18.371Z",
+  "updatedAt": "2026-12-08T22:14:22.285Z",
   "matches": [
     {
       "id": "liga-f-2026-08-29-real-sociedad-logrono-united-3z20hf",
@@ -1046,6 +1046,61 @@
       "homeTeam": "liga-f.espanyol-barcelona",
       "awayTeam": "liga-f.valencia",
       "homeScore": 2,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "liga-f-2026-12-08-athletic-deportivo-alav-lb13j7",
+      "date": "2026-12-08",
+      "startTime": "2026-12-08T11:00:00.000Z",
+      "round": "Regular season · Matchday 13",
+      "homeTeam": "liga-f.athletic",
+      "awayTeam": "liga-f.deportivo-alaves",
+      "homeScore": 2,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "liga-f-2026-12-08-badalona-women-valencia-gj1ue3",
+      "date": "2026-12-08",
+      "startTime": "2026-12-08T12:00:00.000Z",
+      "round": "Regular season · Matchday 13",
+      "homeTeam": "liga-f.badalona-women",
+      "awayTeam": "liga-f.valencia",
+      "homeScore": 3,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "liga-f-2026-12-08-atletico-madri-costa-adeje-te-8ub1b9",
+      "date": "2026-12-08",
+      "startTime": "2026-12-08T15:00:00.000Z",
+      "round": "Regular season · Matchday 13",
+      "homeTeam": "liga-f.atletico-madrid",
+      "awayTeam": "liga-f.costa-adeje-tenerife",
+      "homeScore": 1,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "liga-f-2026-12-08-barcelona-espanyol-barce-0g5ka1",
+      "date": "2026-12-08",
+      "startTime": "2026-12-08T17:00:00.000Z",
+      "round": "Regular season · Matchday 13",
+      "homeTeam": "liga-f.barcelona",
+      "awayTeam": "liga-f.espanyol-barcelona",
+      "homeScore": 4,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "liga-f-2026-12-08-real-madrid-madrid-cff-ptoqw1",
+      "date": "2026-12-08",
+      "startTime": "2026-12-08T18:00:00.000Z",
+      "round": "Regular season · Matchday 13",
+      "homeTeam": "liga-f.real-madrid",
+      "awayTeam": "liga-f.madrid-cff",
+      "homeScore": 8,
       "awayScore": 0,
       "neutralSite": false
     }

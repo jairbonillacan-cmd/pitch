@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "serie-b",
   "season": "2026/27",
-  "updatedAt": "2026-12-08T00:20:18.371Z",
+  "updatedAt": "2026-12-08T22:14:22.285Z",
   "matches": [
     {
       "id": "serie-b-2026-08-21-l-r-vicenza-catanzaro-j05jn1",
@@ -1652,6 +1652,61 @@
       "awayTeam": "serie-b.empoli",
       "homeScore": 1,
       "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "serie-b-2026-12-08-benevento-padova-nvzu1m",
+      "date": "2026-12-08",
+      "startTime": "2026-12-08T11:30:00.000Z",
+      "round": "Regular season · Matchday 16",
+      "homeTeam": "serie-b.benevento",
+      "awayTeam": "serie-b.padova",
+      "homeScore": 3,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "serie-b-2026-12-08-l-r-vicenza-mantova-xm13ca",
+      "date": "2026-12-08",
+      "startTime": "2026-12-08T14:00:00.000Z",
+      "round": "Regular season · Matchday 16",
+      "homeTeam": "serie-b.l-r-vicenza",
+      "awayTeam": "serie-b.mantova",
+      "homeScore": 1,
+      "awayScore": 4,
+      "neutralSite": false
+    },
+    {
+      "id": "serie-b-2026-12-08-carrarese-pisa-cx8dme",
+      "date": "2026-12-08",
+      "startTime": "2026-12-08T14:00:00.000Z",
+      "round": "Regular season · Matchday 16",
+      "homeTeam": "serie-b.carrarese",
+      "awayTeam": "serie-b.pisa",
+      "homeScore": 2,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "serie-b-2026-12-08-ascoli-juve-stabia-06alkl",
+      "date": "2026-12-08",
+      "startTime": "2026-12-08T16:15:00.000Z",
+      "round": "Regular season · Matchday 16",
+      "homeTeam": "serie-b.ascoli",
+      "awayTeam": "serie-b.juve-stabia",
+      "homeScore": 3,
+      "awayScore": 3,
+      "neutralSite": false
+    },
+    {
+      "id": "serie-b-2026-12-08-sampdoria-modena-x1yrd8",
+      "date": "2026-12-08",
+      "startTime": "2026-12-08T18:30:00.000Z",
+      "round": "Regular season · Matchday 16",
+      "homeTeam": "serie-b.sampdoria",
+      "awayTeam": "serie-b.modena",
+      "homeScore": 1,
+      "awayScore": 0,
       "neutralSite": false
     }
   ]

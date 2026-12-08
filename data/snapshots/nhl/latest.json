@@ -5,7 +5,7 @@
   "season": "nhl-2026-27",
   "seasonLabel": "Temporada 2026-27",
   "periodLabel": "7 dic – 10 dic",
-  "updatedAt": "2026-12-08T15:47:18.503Z",
+  "updatedAt": "2026-12-08T22:13:27.937Z",
   "source": "bzzoiro",
   "provenance": "derived",
   "isDemo": false,
@@ -388,7 +388,7 @@
       "result": {
         "home": 1,
         "away": 2,
-        "observedAt": "2026-12-08T15:46:25.970Z",
+        "observedAt": "2026-12-08T22:12:35.684Z",
         "source": "bzzoiro"
       }
     },
@@ -416,7 +416,7 @@
       "result": {
         "home": 2,
         "away": 9,
-        "observedAt": "2026-12-08T15:46:25.970Z",
+        "observedAt": "2026-12-08T22:12:35.684Z",
         "source": "bzzoiro"
       }
     },
@@ -444,7 +444,7 @@
       "result": {
         "home": 2,
         "away": 3,
-        "observedAt": "2026-12-08T15:46:25.970Z",
+        "observedAt": "2026-12-08T22:12:35.684Z",
         "source": "bzzoiro"
       }
     },
@@ -472,7 +472,7 @@
       "result": {
         "home": 2,
         "away": 4,
-        "observedAt": "2026-12-08T15:46:25.970Z",
+        "observedAt": "2026-12-08T22:12:35.684Z",
         "source": "bzzoiro"
       }
     },
@@ -496,6 +496,7 @@
         "shortName": "Bruins",
         "code": "BOS"
       },
+      "referee": "Justin Kea",
       "neutralSite": false
     },
     {
@@ -540,6 +541,7 @@
         "shortName": "Rangers",
         "code": "NYR"
       },
+      "referee": "Eric Furlatt",
       "neutralSite": false
     },
     {
@@ -562,6 +564,7 @@
         "shortName": "Ducks",
         "code": "ANA"
       },
+      "referee": "Michael Markovic",
       "neutralSite": false
     },
     {
@@ -2326,6 +2329,9 @@
           "Bruins gana en 50 % de los escenarios.",
           "Se esperan 6.18 goles: 3.09 de Panthers y 3.09 de Bruins."
         ]
+      },
+      "matchContext": {
+        "referee": "Justin Kea"
       }
     },
     "nhl-2026-12-09-vgk-mtl": {
@@ -2865,6 +2871,9 @@
           "Hurricanes gana en 72 % de los escenarios.",
           "Se esperan 6.01 goles: 3.73 de Hurricanes y 2.28 de Rangers."
         ]
+      },
+      "matchContext": {
+        "referee": "Eric Furlatt"
       }
     },
     "nhl-2026-12-09-ana-ott": {
@@ -3124,6 +3133,9 @@
           "Senators gana en 62 % de los escenarios.",
           "Se esperan 7.06 goles: 3.95 de Senators y 3.11 de Ducks."
         ]
+      },
+      "matchContext": {
+        "referee": "Michael Markovic"
       }
     },
     "nhl-2026-12-09-phi-wpg": {

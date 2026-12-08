@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "league": "liga-argentina",
-  "observedAt": "2026-12-06T19:04:09.802Z",
+  "observedAt": "2026-12-08T22:14:22.285Z",
   "source": "pitchlab-availability",
   "coverageStatus": "ok",
   "entries": [
@@ -12,7 +12,7 @@
       "status": "Duda",
       "detail": "Leg Injury",
       "injuryType": "Leg Injury",
-      "reportedAt": "2026-12-06T19:04:09.802Z"
+      "reportedAt": "2026-12-08T22:14:22.285Z"
     },
     {
       "teamId": "liga-argentina.instituto-cordoba",
@@ -21,7 +21,7 @@
       "status": "Baja",
       "detail": "Hamstring Injury",
       "injuryType": "Hamstring Injury",
-      "reportedAt": "2026-12-06T19:04:09.802Z"
+      "reportedAt": "2026-12-08T22:14:22.285Z"
     },
     {
       "teamId": "liga-argentina.instituto-cordoba",
@@ -30,7 +30,7 @@
       "status": "Baja",
       "detail": "Thigh Injury",
       "injuryType": "Thigh Injury",
-      "reportedAt": "2026-12-06T19:04:09.802Z"
+      "reportedAt": "2026-12-08T22:14:22.285Z"
     },
     {
       "teamId": "liga-argentina.lanus",
@@ -39,7 +39,7 @@
       "status": "Baja",
       "detail": "Ankle Injury",
       "injuryType": "Ankle Injury",
-      "reportedAt": "2026-12-06T19:04:09.802Z"
+      "reportedAt": "2026-12-08T22:14:22.285Z"
     },
     {
       "teamId": "liga-argentina.lanus",
@@ -48,7 +48,61 @@
       "status": "Baja",
       "detail": "Sprained Knee Injury",
       "injuryType": "Sprained Knee Injury",
-      "reportedAt": "2026-12-06T19:04:09.802Z"
+      "reportedAt": "2026-12-08T22:14:22.285Z"
+    },
+    {
+      "teamId": "liga-argentina.velez-sarsfield",
+      "player": "Alex Verón",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Ankle Injury",
+      "injuryType": "Ankle Injury",
+      "reportedAt": "2026-12-08T22:14:22.285Z"
+    },
+    {
+      "teamId": "liga-argentina.velez-sarsfield",
+      "player": "Emanuel Mammana",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Broken Rib",
+      "injuryType": "Broken Rib",
+      "reportedAt": "2026-12-08T22:14:22.285Z"
+    },
+    {
+      "teamId": "liga-argentina.barracas-central",
+      "player": "Dardo Miloc",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Knee Injury",
+      "injuryType": "Knee Injury",
+      "reportedAt": "2026-12-08T22:14:22.285Z"
+    },
+    {
+      "teamId": "liga-argentina.barracas-central",
+      "player": "Fernando Tobio",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Groin Injury",
+      "injuryType": "Groin Injury",
+      "reportedAt": "2026-12-08T22:14:22.285Z"
+    },
+    {
+      "teamId": "liga-argentina.barracas-central",
+      "player": "Juan Espínola",
+      "position": "Portero",
+      "status": "Baja",
+      "detail": "Knee Surgery",
+      "injuryType": "Knee Surgery",
+      "reportedAt": "2026-12-08T22:14:22.285Z"
+    },
+    {
+      "teamId": "liga-argentina.barracas-central",
+      "player": "Lucas Gamba",
+      "position": "Delantero",
+      "status": "Baja",
+      "detail": "Muscle Injury",
+      "injuryType": "Muscle Injury",
+      "reportedAt": "2026-12-08T22:14:22.285Z"
     }
   ]
 }

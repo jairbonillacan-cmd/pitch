@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "saudi-pro-league",
   "season": "2026/27",
-  "updatedAt": "2026-12-03T13:08:04.071Z",
+  "updatedAt": "2026-12-08T22:14:22.285Z",
   "matches": [
     {
       "id": "saudi-pro-league-2026-08-13-abha-al-hazem-k0kswu",
@@ -1255,6 +1255,116 @@
       "homeTeam": "saudi-pro-league.al-ahli",
       "awayTeam": "saudi-pro-league.al-taawoun",
       "homeScore": 3,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "saudi-pro-league-2026-12-03-al-shabab-al-ettifaq-aehos7",
+      "date": "2026-12-03",
+      "startTime": "2026-12-03T14:40:00.000Z",
+      "round": "Regular season · Matchday 14",
+      "homeTeam": "saudi-pro-league.al-shabab",
+      "awayTeam": "saudi-pro-league.al-ettifaq",
+      "homeScore": 1,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "saudi-pro-league-2026-12-03-al-taawoun-abha-a80m9s",
+      "date": "2026-12-03",
+      "startTime": "2026-12-03T14:45:00.000Z",
+      "round": "Regular season · Matchday 14",
+      "homeTeam": "saudi-pro-league.al-taawoun",
+      "awayTeam": "saudi-pro-league.abha",
+      "homeScore": 2,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "saudi-pro-league-2026-12-03-al-hilal-diriyah-ejoffz",
+      "date": "2026-12-03",
+      "startTime": "2026-12-03T17:30:00.000Z",
+      "round": "Regular season · Matchday 14",
+      "homeTeam": "saudi-pro-league.al-hilal",
+      "awayTeam": "saudi-pro-league.diriyah",
+      "homeScore": 3,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "saudi-pro-league-2026-12-04-neom-al-kholood-1oqpzn",
+      "date": "2026-12-04",
+      "startTime": "2026-12-04T12:40:00.000Z",
+      "round": "Regular season · Matchday 14",
+      "homeTeam": "saudi-pro-league.neom",
+      "awayTeam": "saudi-pro-league.al-kholood",
+      "homeScore": 1,
+      "awayScore": 3,
+      "neutralSite": false
+    },
+    {
+      "id": "saudi-pro-league-2026-12-04-al-khaleej-al-ittihad-zbfyaz",
+      "date": "2026-12-04",
+      "startTime": "2026-12-04T12:55:00.000Z",
+      "round": "Regular season · Matchday 14",
+      "homeTeam": "saudi-pro-league.al-khaleej",
+      "awayTeam": "saudi-pro-league.al-ittihad",
+      "homeScore": 2,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "saudi-pro-league-2026-12-04-al-ahli-al-faisaly-xndsa2",
+      "date": "2026-12-04",
+      "startTime": "2026-12-04T15:15:00.000Z",
+      "round": "Regular season · Matchday 14",
+      "homeTeam": "saudi-pro-league.al-ahli",
+      "awayTeam": "saudi-pro-league.al-faisaly",
+      "homeScore": 2,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "saudi-pro-league-2026-12-04-al-nassr-al-qadsiah-6afpc0",
+      "date": "2026-12-04",
+      "startTime": "2026-12-04T17:30:00.000Z",
+      "round": "Regular season · Matchday 14",
+      "homeTeam": "saudi-pro-league.al-nassr",
+      "awayTeam": "saudi-pro-league.al-qadsiah",
+      "homeScore": 1,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "saudi-pro-league-2026-12-05-al-fayha-al-fateh-s4tvum",
+      "date": "2026-12-05",
+      "startTime": "2026-12-05T12:15:00.000Z",
+      "round": "Regular season · Matchday 14",
+      "homeTeam": "saudi-pro-league.al-fayha",
+      "awayTeam": "saudi-pro-league.al-fateh",
+      "homeScore": 3,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "saudi-pro-league-2026-12-05-al-riyadh-al-hazem-afkew7",
+      "date": "2026-12-05",
+      "startTime": "2026-12-05T14:40:00.000Z",
+      "round": "Regular season · Matchday 14",
+      "homeTeam": "saudi-pro-league.al-riyadh",
+      "awayTeam": "saudi-pro-league.al-hazem",
+      "homeScore": 2,
+      "awayScore": 6,
+      "neutralSite": false
+    },
+    {
+      "id": "saudi-pro-league-2026-12-07-abha-al-kholood-f9vru7",
+      "date": "2026-12-07",
+      "startTime": "2026-12-07T13:40:00.000Z",
+      "round": "Regular season · Matchday 10",
+      "homeTeam": "saudi-pro-league.abha",
+      "awayTeam": "saudi-pro-league.al-kholood",
+      "homeScore": 1,
       "awayScore": 1,
       "neutralSite": false
     }
