@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "league": "mls",
-  "updatedAt": "2026-12-08T07:50:06.458Z",
+  "updatedAt": "2026-12-08T08:49:32.135Z",
   "lines": [
     {
       "gameId": "mls-2026-12-12-new-england-re-charlotte-qstkn1",
@@ -1037,21 +1037,6 @@
       "movement": "stable",
       "movementSignal": "STABLE",
       "capturedAtUtc": "2026-12-08T05:38:24Z"
-    },
-    {
-      "gameId": "mls-2026-12-12-new-england-re-charlotte-qstkn1",
-      "homeName": "New England Revolution",
-      "awayName": "Charlotte FC",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
-      "book": "1xbetbrazil",
-      "decimal": 2.1,
-      "openingDecimal": 1.91,
-      "deltaPct": 9.95,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-08T01:38:19Z"
     },
     {
       "gameId": "mls-2026-12-12-new-england-re-charlotte-qstkn1",
@@ -2620,21 +2605,6 @@
       "market": "1x2",
       "outcome": "DRAW",
       "line": null,
-      "book": "1xbetbrazil",
-      "decimal": 3.64,
-      "openingDecimal": 4.1,
-      "deltaPct": -11.22,
-      "movement": "shortening",
-      "movementSignal": "STEAM",
-      "capturedAtUtc": "2026-12-08T01:38:19Z"
-    },
-    {
-      "gameId": "mls-2026-12-12-new-england-re-charlotte-qstkn1",
-      "homeName": "New England Revolution",
-      "awayName": "Charlotte FC",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
       "book": "winamaxde",
       "decimal": 3.5,
       "openingDecimal": 3.6,
@@ -3001,6 +2971,36 @@
       "deltaPct": -8,
       "movement": "shortening",
       "movementSignal": "STEAM",
+      "capturedAtUtc": "2026-12-08T04:52:10Z"
+    },
+    {
+      "gameId": "mls-2026-12-12-new-england-re-charlotte-qstkn1",
+      "homeName": "New England Revolution",
+      "awayName": "Charlotte FC",
+      "market": "1x2",
+      "outcome": "DRAW",
+      "line": null,
+      "book": "sportsbet",
+      "decimal": 3.5,
+      "openingDecimal": 3.6,
+      "deltaPct": -2.78,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-08T04:52:10Z"
+    },
+    {
+      "gameId": "mls-2026-12-12-new-england-re-charlotte-qstkn1",
+      "homeName": "New England Revolution",
+      "awayName": "Charlotte FC",
+      "market": "1x2",
+      "outcome": "DRAW",
+      "line": null,
+      "book": "tabtouch",
+      "decimal": 3.4,
+      "openingDecimal": 3.4,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
       "capturedAtUtc": "2026-12-08T04:52:10Z"
     },
     {
