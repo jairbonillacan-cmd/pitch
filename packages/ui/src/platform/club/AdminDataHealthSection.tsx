@@ -472,9 +472,21 @@ export function AdminDataHealthSection({
           </strong>
         </li>
         <li className="pl-dh-threshold-chip">
-          <span>Alineaciones</span>
-          <strong>Apagadas (sin fuente verificada)</strong>
+          <span>XI probable</span>
+          <strong>
+            {report.thresholdsHours.alineaciones !== null
+              ? `plantillas máx. ${report.thresholdsHours.alineaciones} h`
+              : "Apagadas (sin fuente verificada)"}
+          </strong>
         </li>
+        {report.tier2Summary ? (
+          <li className="pl-dh-threshold-chip" data-tier2-summary="">
+            <span>Tier 2 visibles</span>
+            <strong>
+              {report.tier2Summary.healthyLeagues} de {report.tier2Summary.totalLeagues} saludables
+            </strong>
+          </li>
+        ) : null}
       </ul>
 
       <div className="pl-dh-workflows-wrap">
@@ -631,7 +643,7 @@ export function AdminDataHealthSection({
                 <th scope="col">Calendario y resultados</th>
                 <th scope="col">Bajas y lesiones</th>
                 <th scope="col">Momios (&lt; 72 h)</th>
-                <th scope="col">Alineación confirmada</th>
+                <th scope="col">XI probable</th>
               </tr>
             </thead>
             <tbody>

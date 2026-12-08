@@ -1,17 +1,3 @@
-/**
- * Pipeline homogéneo para la expansión del catálogo de fútbol (+37 competiciones) e hidratación
- * de árbitros en todas las ligas de PitchLab (ADR-043).
- *
- * - 35 competiciones vía Bzzoiro Sports Data (`/api/v2/events/`, `/api/venues/`,
- *   `/api/v2/referees/`, `/api/managers/`, `/api/v2/players/`, `/api/player-stats/`, `/api/odds/`).
- * - 2 competiciones CONCACAF de clubes (`concacaf-champions`, `leagues-cup`) vía ESPN público
- *   gratuito, cruzando clubes de Liga MX y MLS con sus plantillas y escudos oficiales de Bzzoiro.
- * - Hidratación de árbitros y promedios disciplinarios para las ligas Top 5 + Liga MX (Bzzoiro)
- *   y oficiales para deportes US (ESPN `summary`).
- *
- * Cumple FD-16, Cero-Fuga y ADR-039: IDs de juego opacos sin prefijos de proveedor, retratos con
- * llave opaca `pl-p:<id>` / `pl-m:<id>` y calibración propia con `buildFootballSnapshot`.
- */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -47,6 +33,13 @@ import {
   getOfficialEspnLeagueLogoUrl,
 } from "@pitchlab/sports-assets";
 import { loadRootEnvFiles } from "./env.js";
+import {
+  formatExpansionBudgetReport,
+  isExpansionDeadlineReached,
+  parseExpansionBudgetOptions,
+  resolveExpansionDeadline,
+  runBudgetedPool,
+} from "./expansion-budget.js";
 import {
   BZZOIRO_TIER1_CUP_ODDS_LEAGUES,
   classifyLineMovement,
@@ -222,15 +215,26 @@ class BzzoiroClient {
   private readonly refereeCache = new Map<number, BzReferee | null>();
   private readonly managerCache = new Map<number, BzManager | null>();
   private requestCount = 0;
+  private nextRequestSlotAt = 0;
+  private readonly minRequestIntervalMs: number;
 
   constructor(token: string, unlimited = false) {
     this.token = token;
     this.unlimited = unlimited;
+    this.minRequestIntervalMs = unlimited ? 25 : 70;
+  }
+
+  private async acquireRequestSlot(): Promise<void> {
+    const nowMs = Date.now();
+    const slotAt = Math.max(nowMs, this.nextRequestSlotAt);
+    this.nextRequestSlotAt = slotAt + this.minRequestIntervalMs;
+    if (slotAt > nowMs) await sleep(slotAt - nowMs);
   }
 
   async getJson<T>(pathWithQuery: string, retries = 2): Promise<T | null> {
     const url = pathWithQuery.startsWith("http") ? pathWithQuery : `${BZZOIRO_BASE}${pathWithQuery}`;
     for (let attempt = 0; attempt <= retries; attempt += 1) {
+      await this.acquireRequestSlot();
       this.requestCount += 1;
       try {
         const res = await fetch(url, {
@@ -553,7 +557,6 @@ async function ingestBzzoiroCompetition(
     Array<{ date: string; homeTeamId: string; awayTeamId: string; homeGoals: number; awayGoals: number }>
   >();
 
-  // Filtramos primero para limitar consultas de venue/referee a partidos relevantes del snapshot
   const sortedRaw = [...rawEvents].sort((a, b) => (a.event_date || "").localeCompare(b.event_date || ""));
   const upcomingRaw = sortedRaw.filter((e) => {
     const st = mapBzStatus(e.status);
@@ -754,7 +757,6 @@ async function ingestBzzoiroCompetition(
     });
   }
 
-  // Adjuntar logo de liga, matchContext (árbitro + stats, clima, HT/ET/PEN, estadio) y H2H en analyses
   if (leagueLogoUrl) snapshot.logoUrl = leagueLogoUrl;
   for (const [gid, analysis] of Object.entries(snapshot.analyses)) {
     const ctx = contextByGameId.get(gid);
@@ -769,7 +771,6 @@ async function ingestBzzoiroCompetition(
     }
   }
 
-  // Consultar momios prepartido v2 por partido próximo (próximos 10 días) y guardar market-lines.json
   const oddsCutoffMs = now.getTime() + 10 * 86_400_000;
   const upcomingForOdds = upcomingRaw
     .filter((ev) => Date.parse(ev.event_date) <= oddsCutoffMs)
@@ -794,7 +795,6 @@ async function ingestBzzoiroCompetition(
     games: allGames,
   });
 
-  // Plantillas, entrenadores y bajas (equipos con partidos en el snapshot activo)
   let squadsCount = 0;
   if (options.hydrateSquads && upcomingRaw.length > 0) {
     const activeTeamIds = new Set<string>();
@@ -952,10 +952,6 @@ async function ingestBzzoiroCompetition(
   };
 }
 
-/**
- * Ingesta gratuita ESPN para CONCACAF Champions Cup y Leagues Cup, cruzando escudos y plantillas
- * oficiales de clubes Liga MX y MLS ya hidratados desde Bzzoiro.
- */
 async function ingestConcacafEspnCompetition(
   meta: CompetitionMeta,
   now: Date,
@@ -965,7 +961,6 @@ async function ingestConcacafEspnCompetition(
   const todayIso = now.toISOString().slice(0, 10);
   const updatedAt = now.toISOString();
 
-  // Construimos índice de escudos y plantillas Liga MX + MLS para enriquecer clubes CONCACAF
   const crossClubLogo = new Map<string, string>();
   for (const donorLeague of ["liga-mx", "mls"]) {
     const snap = loadPreviousSnapshot(SNAPSHOTS_ROOT, donorLeague);
@@ -1141,10 +1136,6 @@ async function ingestConcacafEspnCompetition(
   };
 }
 
-/**
- * Hidrata árbitros y promedios disciplinarios en los snapshots vigentes de Top 5 + Liga MX
- * desde Bzzoiro `/api/v2/events/` + `/api/v2/referees/<id>/`.
- */
 async function hydrateRefereesForCoreFootballLeagues(client: BzzoiroClient, now: Date): Promise<number> {
   const coreLeagues: ReadonlyArray<{ league: string; bzId: number }> = [
     { league: "liga-mx", bzId: 19 },
@@ -1221,9 +1212,6 @@ async function hydrateRefereesForCoreFootballLeagues(client: BzzoiroClient, now:
   return totalUpdated;
 }
 
-/**
- * Hidrata oficiales/árbitros principales de partidos US (NFL, NBA, NHL, MLB) vía ESPN `summary`.
- */
 async function hydrateOfficialsForUsLeagues(now: Date): Promise<number> {
   const usSpecs: ReadonlyArray<{ league: string; sportPath: string }> = [
     { league: "nfl", sportPath: "football/nfl" },
@@ -1280,7 +1268,6 @@ async function hydrateOfficialsForUsLeagues(now: Date): Promise<number> {
         );
         if (!targetGame) continue;
 
-        // En MLB también hidratamos lanzadores abridores probables (ERA, WHIP, K/9, récord y mano).
         if (league === "mlb") {
           const parseProbable = (
             prob:
@@ -1476,38 +1463,49 @@ async function hydrateOddsOnlyForExpansion(
   targets: readonly CompetitionMeta[],
   now: Date,
   snapshotsRoot: string = SNAPSHOTS_ROOT,
-): Promise<{ leaguesWithOdds: number; totalLines: number; updatedLeagues: string[] }> {
+  pool: { readonly concurrency: number; readonly deadlineAtMs: number | null } = { concurrency: 1, deadlineAtMs: null },
+): Promise<{ leaguesWithOdds: number; totalLines: number; updatedLeagues: string[]; pendingLeagues: string[] }> {
   const dateFrom = now.toISOString().slice(0, 10);
   const dateTo = new Date(now.getTime() + 10 * 86_400_000).toISOString().slice(0, 10);
   const updatedAt = now.toISOString();
-  let leaguesWithOdds = 0;
-  let totalLines = 0;
-  const updatedLeagues: string[] = [];
 
-  for (const meta of targets) {
-    if (!meta.bzzoiroId) continue;
-    const rawEvents = await client.fetchEvents(meta.bzzoiroId, dateFrom, dateTo, 1);
-    const upcoming = rawEvents
-      .filter((ev) => mapBzStatus(ev.status) !== "final" && ev.home_team && ev.away_team)
-      .sort((a, b) => a.event_date.localeCompare(b.event_date))
-      .slice(0, 16);
-    if (upcoming.length === 0) continue;
+  const result = await runBudgetedPool({
+    items: targets.filter((meta) => typeof meta.bzzoiroId === "number"),
+    concurrency: pool.concurrency,
+    deadlineAtMs: pool.deadlineAtMs,
+    worker: async (meta): Promise<number> => {
+      if (!meta.bzzoiroId) return 0;
+      const rawEvents = await client.fetchEvents(meta.bzzoiroId, dateFrom, dateTo, 1);
+      const upcoming = rawEvents
+        .filter((ev) => mapBzStatus(ev.status) !== "final" && ev.home_team && ev.away_team)
+        .sort((a, b) => a.event_date.localeCompare(b.event_date))
+        .slice(0, 16);
+      if (upcoming.length === 0) return 0;
 
-    const lines = await collectCompactOddsForEvents(client, meta.id, upcoming, updatedAt);
-    if (lines.length === 0) continue;
+      const lines = await collectCompactOddsForEvents(client, meta.id, upcoming, updatedAt);
+      if (lines.length === 0) return 0;
 
-    const dir = join(snapshotsRoot, meta.id);
-    mkdirSync(dir, { recursive: true });
-    writeFileSync(
-      join(dir, "market-lines.json"),
-      JSON.stringify({ schemaVersion: 1, league: meta.id, updatedAt, lines }, null, 2) + "\n",
-    );
-    leaguesWithOdds += 1;
-    totalLines += lines.length;
-    updatedLeagues.push(meta.id);
-    console.log(`[expansion:odds] ${meta.id}: ${lines.length} líneas en ${new Set(lines.map((l) => l.gameId)).size} partidos`);
+      const dir = join(snapshotsRoot, meta.id);
+      mkdirSync(dir, { recursive: true });
+      writeFileSync(
+        join(dir, "market-lines.json"),
+        JSON.stringify({ schemaVersion: 1, league: meta.id, updatedAt, lines }, null, 2) + "\n",
+      );
+      console.log(`[expansion:odds] ${meta.id}: ${lines.length} líneas en ${new Set(lines.map((l) => l.gameId)).size} partidos`);
+      return lines.length;
+    },
+  });
+
+  for (const failure of result.failed) {
+    console.warn(`[expansion:odds] ${failure.item.id} falló: ${failure.message}`);
   }
-  return { leaguesWithOdds, totalLines, updatedLeagues };
+  const withOdds = result.completed.filter((entry) => entry.value > 0);
+  return {
+    leaguesWithOdds: withOdds.length,
+    totalLines: withOdds.reduce((sum, entry) => sum + entry.value, 0),
+    updatedLeagues: withOdds.map((entry) => entry.item.id),
+    pendingLeagues: [...result.interrupted, ...result.pending],
+  };
 }
 
 export async function hydrateOddsOnlyForLeagues(options: {
@@ -1833,9 +1831,27 @@ async function hydrateSquadsOnlyForExpansion(
   return { leaguesUpdated, teamsHydrated };
 }
 
-async function main(): Promise<void> {
+function reportExpansionBudget(label: string, pendingLeagues: readonly string[]): boolean {
+  const message = formatExpansionBudgetReport(label, {
+    pending: pendingLeagues,
+    interrupted: [],
+    timedOut: pendingLeagues.length > 0,
+  });
+  if (!message) return false;
+  console.warn(message);
+  if (process.env.GITHUB_ACTIONS === "true") {
+    console.log(`::warning title=Expansión parcial::${message}`);
+  }
+  return true;
+}
+
+async function main(): Promise<boolean> {
+  const startedAtMs = Date.now();
   loadRootEnvFiles(REPO_ROOT);
   const args = process.argv.slice(2);
+  const budget = parseExpansionBudgetOptions(args, process.env);
+  const deadlineAtMs = resolveExpansionDeadline(startedAtMs, budget);
+  const poolOptions = { concurrency: budget.concurrency, deadlineAtMs };
   const refereesOnly = args.includes("--referees-only");
   const oddsOnly = args.includes("--odds-only");
   const squadsOnly = args.includes("--squads-only");
@@ -1849,7 +1865,7 @@ async function main(): Promise<void> {
 
   if (process.env.PITCHLAB_OFFLINE === "1") {
     console.log("[expansion] PITCHLAB_OFFLINE=1; se omiten consultas remotas.");
-    return;
+    return false;
   }
 
   const filterSet = leaguesArg
@@ -1870,7 +1886,7 @@ async function main(): Promise<void> {
   if (squadsOnly) {
     if (!client) {
       console.warn("[expansion:squads] BZZOIRO_API_KEY ausente; omitiendo.");
-      return;
+      return false;
     }
     const bzTargets = Object.values(COMPETITION_BY_ID).filter(
       (m) => typeof m.bzzoiroId === "number" && (!filterSet || filterSet.has(m.id)),
@@ -1879,23 +1895,23 @@ async function main(): Promise<void> {
     console.log(
       `[expansion:squads] Completado: ${summary.leaguesUpdated} ligas actualizadas, +${summary.teamsHydrated} plantillas (${client.totalRequests} solicitudes).`,
     );
-    return;
+    return false;
   }
 
   if (oddsOnly) {
     if (!client) {
       console.warn("[expansion:odds] BZZOIRO_API_KEY ausente; omitiendo.");
-      return;
+      return false;
     }
     const bzTargets = selectExpansionOddsTargets({
       tier1CupsOnly,
       leaguesFilter: filterSet,
     });
-    const summary = await hydrateOddsOnlyForExpansion(client, bzTargets, now);
+    const summary = await hydrateOddsOnlyForExpansion(client, bzTargets, now, SNAPSHOTS_ROOT, poolOptions);
     console.log(
       `[expansion:odds] Completado (${tier1CupsOnly ? "copas Tier 1" : "copas Tier 1 + expansión"}): ${summary.leaguesWithOdds} ligas con momios reales (${summary.totalLines} líneas, ${client.totalRequests} solicitudes).`,
     );
-    return;
+    return reportExpansionBudget("expansion:odds", summary.pendingLeagues);
   }
 
   if (client) {
@@ -1905,36 +1921,47 @@ async function main(): Promise<void> {
   const usOfficialCount = await hydrateOfficialsForUsLeagues(now);
   console.log(`[expansion] Oficiales hidratados en deportes EE. UU.: ${usOfficialCount}`);
 
-  if (refereesOnly) return;
+  if (refereesOnly) return false;
 
-  // 1) Competiciones Bzzoiro de expansión
   const bzTargets = BZZOIRO_EXPANSION_COMPETITIONS.filter((m) => !filterSet || filterSet.has(m.id));
+  const pendingLeagues: string[] = [];
   if (client) {
-    for (const meta of bzTargets) {
-      try {
-        const res = await ingestBzzoiroCompetition(client, meta, now, {
+    const result = await runBudgetedPool({
+      items: bzTargets,
+      ...poolOptions,
+      worker: (meta) =>
+        ingestBzzoiroCompetition(client, meta, now, {
           hydrateSquads: !skipSquads,
           maxSquadTeams,
-        });
-        console.log(
-          `[expansion] ${res.league}: próximos=${res.upcoming}, finalizados=${res.finished}, plantillas=${res.squads}, árbitros=${res.referees}`,
-        );
-      } catch (err) {
-        console.warn(`[expansion] ${meta.id} falló:`, err instanceof Error ? err.message : String(err));
-      }
-      await sleep(120);
+        }),
+    });
+    for (const { value: res } of result.completed) {
+      console.log(
+        `[expansion] ${res.league}: próximos=${res.upcoming}, finalizados=${res.finished}, plantillas=${res.squads}, árbitros=${res.referees}`,
+      );
     }
-    console.log(`[expansion] Total solicitudes Bzzoiro: ${client.totalRequests}`);
+    for (const failure of result.failed) {
+      console.warn(`[expansion] ${failure.item.id} falló: ${failure.message}`);
+    }
+    pendingLeagues.push(...result.interrupted, ...result.pending);
+    console.log(
+      `[expansion] Total solicitudes Bzzoiro: ${client.totalRequests} (concurrencia ${budget.concurrency}, ${result.completed.length}/${bzTargets.length} ligas)`,
+    );
   }
 
-  // 2) CONCACAF Champions Cup y Leagues Cup vía ESPN (cruzando clubes Liga MX + MLS)
   for (const id of ["concacaf-champions", "leagues-cup"] as const) {
     if (filterSet && !filterSet.has(id)) continue;
     const meta = COMPETITION_BY_ID[id];
     if (!meta) continue;
+    if (isExpansionDeadlineReached(deadlineAtMs, Date.now())) {
+      pendingLeagues.push(id);
+      continue;
+    }
     const res = await ingestConcacafEspnCompetition(meta, now);
     console.log(`[expansion] ${res.league} (ESPN): próximos=${res.upcoming}, finalizados=${res.finished}`);
   }
+
+  return reportExpansionBudget("expansion", pendingLeagues);
 }
 
 const isDirectEntry =
@@ -1942,8 +1969,12 @@ const isDirectEntry =
   resolve(process.argv[1]) === resolve(fileURLToPath(import.meta.url));
 
 if (isDirectEntry) {
-  main().catch((err) => {
-    console.error("[expansion] error fatal:", err);
-    process.exit(1);
-  });
+  main()
+    .then((partial) => {
+      if (partial) process.exit(0);
+    })
+    .catch((err) => {
+      console.error("[expansion] error fatal:", err);
+      process.exit(1);
+    });
 }

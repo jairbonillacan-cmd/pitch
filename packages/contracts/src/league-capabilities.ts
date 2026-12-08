@@ -882,3 +882,37 @@ export function isLeagueHealthyForUi(
   }
   return hasPositiveSignal;
 }
+
+export interface Tier2HealthRowInput<TLeague extends string = string> {
+  readonly league: TLeague;
+  readonly cells: {
+    readonly calendario: LeagueHealthCellInput;
+    readonly bajas?: LeagueHealthCellInput;
+    readonly momios?: LeagueHealthCellInput;
+  };
+}
+
+export interface Tier2LeagueHealthSummary<TLeague extends string = string> {
+  readonly totalLeagues: number;
+  readonly healthyLeagues: number;
+  readonly hiddenLeagues: TLeague[];
+}
+
+export const TIER2_LEAGUE_IDS: readonly ProductLeagueId[] = Object.freeze(
+  LEAGUE_CAPABILITY_LIST.filter((entry) => entry.tier === "tier2_expansion").map((entry) => entry.id),
+);
+
+export function summarizeTier2LeagueHealth<TLeague extends string>(
+  rows: readonly Tier2HealthRowInput<TLeague>[],
+): Tier2LeagueHealthSummary<TLeague> {
+  const tier2Rows = rows.filter((row) => LEAGUE_CAPABILITY_MAP.get(row.league)?.tier === "tier2_expansion");
+  const hiddenLeagues = tier2Rows
+    .filter((row) => !isLeagueHealthyForUi(row.league, { cells: row.cells }))
+    .map((row) => row.league)
+    .sort();
+  return {
+    totalLeagues: tier2Rows.length,
+    healthyLeagues: tier2Rows.length - hiddenLeagues.length,
+    hiddenLeagues,
+  };
+}

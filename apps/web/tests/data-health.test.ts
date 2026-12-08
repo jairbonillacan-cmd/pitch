@@ -61,10 +61,16 @@ describe("Salud de datos en servidor y bajas nominales en snapshots", () => {
     expect(nba?.cells.momios.status).toBe("pending_source");
     expect(nhl?.cells.momios.status).toBe("pending_source");
 
-    for (const lg of report.leagues) {
-      expect(lg.cells.alineaciones.status).toBe("disabled");
-      expect(lg.cells.alineaciones.maxHours).toBeNull();
+    for (const lg of [nba, nhl, mlb, nfl]) {
+      expect(lg?.cells.alineaciones.status).toBe("disabled");
+      expect(lg?.cells.alineaciones.maxHours).toBeNull();
     }
+    const epl = report.leagues.find((l) => l.league === "premier-league");
+    expect(epl?.cells.alineaciones.status).not.toBe("disabled");
+    expect(epl?.cells.alineaciones.recordsCount).toBeGreaterThan(0);
+    expect(epl?.cells.alineaciones.maxHours).toBe(report.thresholdsHours.alineaciones);
+    expect(report.tier2Summary?.totalLeagues).toBeGreaterThan(0);
+    expect(report.tier2Summary?.healthyLeagues).toBeLessThanOrEqual(report.tier2Summary?.totalLeagues ?? 0);
   });
 
   it("exige sesión admin verificada en GET /api/admin/data-health sin bypass en desarrollo ni producción", async () => {

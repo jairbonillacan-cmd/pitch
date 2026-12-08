@@ -1,7 +1,9 @@
 import React from "react";
 import {
   asLeagueId,
+  buildLineupEnrichmentCell,
   DATA_FRESHNESS_THRESHOLDS_HOURS,
+  LINEUP_ENRICHMENT_FRESHNESS_HOURS,
   type DataHealthReport,
   type LeagueDataHealthRow,
 } from "@pitchlab/contracts";
@@ -152,17 +154,12 @@ function buildStoryLeagues(mode: "healthy" | "degraded"): LeagueDataHealthRow[] 
               recordsCount: lg.games * 3,
               lastError: null,
             },
-        alineaciones: {
-          dataType: "alineaciones",
-          status: "disabled",
-          updatedAtUtc: null,
-          ageHours: null,
-          maxHours: DATA_FRESHNESS_THRESHOLDS_HOURS.alineaciones.staleHours,
-          sourceLabel: "Apagado (sin fuente verificada)",
-          recordsCount: 0,
-          note: "Ranura lista; apagada hasta contar con fuente oficial verificada.",
-          lastError: null,
-        },
+        alineaciones: buildLineupEnrichmentCell({
+          observedAtUtc: lg.id === "nfl" ? null : "2026-11-12T18:00:00Z",
+          teamsCount: lg.id === "nfl" ? 0 : 18,
+          supportsLineups: lg.id !== "nfl",
+          nowMs: Date.parse("2026-11-14T18:25:00Z"),
+        }),
       },
     };
   });
@@ -178,8 +175,9 @@ const REPORT_HEALTHY: DataHealthReport = {
     bajas: 36,
     momios: 36,
     momiosHardExpire: 72,
-    alineaciones: null,
+    alineaciones: LINEUP_ENRICHMENT_FRESHNESS_HOURS.staleHours,
   },
+  tier2Summary: { totalLeagues: 42, healthyLeagues: 31, hiddenLeagues: [] },
   workflows: [
     {
       workflowId: "odds-refresh",
