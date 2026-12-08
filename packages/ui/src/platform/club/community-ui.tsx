@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useCallback, useId, useMemo, useRef, useState } from "react";
-import { LEAGUE_CATALOG, type LeagueId } from "@pitchlab/contracts";
+import { getAvatarPreset, LEAGUE_CATALOG, parseAvatarPresetRef, type LeagueId } from "@pitchlab/contracts";
 import { Button, SofascoreCard } from "../../components/ui/primitives";
 import {
   exampleLeaderboardRows,
@@ -236,14 +236,16 @@ export function Avatar({
   className?: string;
 }): React.JSX.Element {
   const [brokenUrl, setBrokenUrl] = useState<string | null>(null);
-  const showImage = Boolean(avatarUrl && brokenUrl !== avatarUrl);
+  const preset = parseAvatarPresetRef(avatarUrl);
+  const showImage = Boolean(avatarUrl && !preset && brokenUrl !== avatarUrl);
   return (
     <span
       className={["pl-avatar", className].filter(Boolean).join(" ")}
+      data-avatar-preset={preset ?? undefined}
       style={{
         width: size,
         height: size,
-        background: gradVar,
+        background: preset ? getAvatarPreset(preset).background : gradVar,
         fontSize: Math.round(size * 0.34),
       }}
       aria-hidden="true"

@@ -2025,6 +2025,76 @@
   pointer-events: none;
 }
 
+.pl-profile-editor-presets {
+  margin: 0;
+  padding: 10px 12px 12px;
+  min-inline-size: 0;
+  border-radius: var(--radius-panel, 12px);
+  border: 1px solid var(--pl-border);
+  background: var(--pl-surface-elevated);
+}
+
+.pl-profile-editor-presets-legend {
+  padding: 0 4px;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--pl-text);
+}
+
+.pl-profile-editor-presets-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+  gap: 8px;
+  margin-block-start: 6px;
+}
+
+.pl-profile-editor-preset {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  cursor: pointer;
+}
+
+.pl-profile-editor-preset-swatch {
+  display: grid;
+  place-items: center;
+  inline-size: 40px;
+  block-size: 40px;
+  border-radius: 999px;
+  color: var(--pl-on-solid);
+  font-size: 13px;
+  font-weight: 700;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  transition: transform 140ms ease;
+}
+
+.pl-profile-editor-preset:hover .pl-profile-editor-preset-swatch {
+  transform: scale(1.05);
+}
+
+.pl-profile-editor-preset input:checked + .pl-profile-editor-preset-swatch {
+  outline-color: var(--pl-brand);
+}
+
+.pl-profile-editor-preset input:focus-visible + .pl-profile-editor-preset-swatch {
+  outline: 3px solid var(--pl-brand);
+  outline-offset: 3px;
+}
+
+.pl-profile-editor-presets:disabled .pl-profile-editor-preset {
+  cursor: default;
+  opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pl-profile-editor-preset-swatch {
+    transition: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .pl-com-act,
   .pl-com-picker-pick,

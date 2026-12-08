@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { NotificationInboxPanel } from "./components/NotificationInbox";
+import { NotificationInboxPanel } from "./components/NotificationInboxPanel";
 import { fromServerSocialNotification, type PlatformNotification } from "./notifications";
 
 /* Avisos de ejemplo (partidos y momios inventados para la story; no son datos de la jornada). */

@@ -3,9 +3,12 @@
 import React, { useId, useRef, useState } from "react";
 import { Drawer, Input, Label, Modal, Switch, TextArea, TextField } from "@heroui/react";
 import {
+  avatarPresetRef,
   containsExternalLink,
   MAX_PROFILE_BIO_LENGTH,
+  parseAvatarPresetRef,
   profileBioLength,
+  type AvatarPresetId,
   type LeagueId,
 } from "@pitchlab/contracts";
 import { Button } from "../../components/ui/primitives";
@@ -13,6 +16,7 @@ import { LeagueBadge } from "../../sports";
 import { useMediaQuery, useSafeEffect } from "../hooks";
 import { sanitizeInternalHref } from "../navigation-helpers";
 import { normalizeSignupHandle, useHandleAvailability } from "../public/use-handle-availability";
+import { AvatarPresetPicker } from "./AvatarPresetPicker";
 import { Avatar } from "./community-ui";
 
 const FAVORITE_GROUPS: ReadonlyArray<{
@@ -110,6 +114,7 @@ export function EditProfileDialog({
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [removePhoto, setRemovePhoto] = useState(false);
+  const [selectedPreset, setSelectedPreset] = useState<AvatarPresetId | null>(null);
   const [error, setError] = useState("");
   const [saveIssue, setSaveIssue] = useState("");
   const [privacy, setPrivacy] = useState<ProfilePrivacy>(DEFAULT_PRIVACY);
@@ -156,7 +161,10 @@ export function EditProfileDialog({
     handleStatus !== "checking" &&
     !bioError;
 
-  const effectiveAvatarUrl = removePhoto ? null : (previewUrl ?? savedAvatarUrl);
+  const effectiveAvatarUrl = removePhoto
+    ? null
+    : (previewUrl ?? (selectedPreset ? avatarPresetRef(selectedPreset) : savedAvatarUrl));
+  const activePreset = selectedFile ? null : (selectedPreset ?? (removePhoto ? null : parseAvatarPresetRef(savedAvatarUrl)));
   const avatarInitials =
     (displayName.trim() || profile.displayName)
       .split(/\s+/)
@@ -174,6 +182,7 @@ export function EditProfileDialog({
     setSelectedFile(null);
     setPreviewUrl(null);
     setRemovePhoto(false);
+    setSelectedPreset(null);
     if (fileInputRef.current) fileInputRef.current.value = "";
     setError("");
     setSaveIssue("");
@@ -228,13 +237,24 @@ export function EditProfileDialog({
     }
     setError("");
     setSelectedFile(file);
+    setSelectedPreset(null);
     setRemovePhoto(false);
     setPreviewUrl(URL.createObjectURL(file));
+  };
+
+  const handleSelectPreset = (presetId: AvatarPresetId) => {
+    setError("");
+    setSelectedFile(null);
+    setPreviewUrl(null);
+    setRemovePhoto(false);
+    if (fileInputRef.current) fileInputRef.current.value = "";
+    setSelectedPreset(presetId);
   };
 
   const handleRemoveAvatar = () => {
     setError("");
     setSelectedFile(null);
+    setSelectedPreset(null);
     setPreviewUrl(null);
     if (fileInputRef.current) fileInputRef.current.value = "";
     if (savedAvatarUrl) {
@@ -270,6 +290,20 @@ export function EditProfileDialog({
         setSavedAvatarUrl(nextAvatarUrl);
         setSelectedFile(null);
         setPreviewUrl(null);
+      } else if (selectedPreset) {
+        const presetRes = await fetch("/api/me/avatar/preset", {
+          method: "PUT",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ presetId: selectedPreset }),
+        });
+        if (!presetRes.ok) {
+          setError("No pudimos guardar tu avatar. Intenta de nuevo.");
+          return;
+        }
+        const presetSaved = (await presetRes.json()) as { avatarUrl?: string | null };
+        nextAvatarUrl = presetSaved.avatarUrl ?? avatarPresetRef(selectedPreset);
+        setSavedAvatarUrl(nextAvatarUrl);
+        setSelectedPreset(null);
       } else if (removePhoto && savedAvatarUrl) {
         const delRes = await fetch("/api/me/avatar", { method: "DELETE" });
         if (!delRes.ok) {
@@ -428,6 +462,14 @@ export function EditProfileDialog({
           ) : null}
         </div>
       </div>
+
+      <AvatarPresetPicker
+        name={`${id}-avatar-preset`}
+        initials={avatarInitials}
+        value={activePreset}
+        disabled={pending}
+        onSelect={handleSelectPreset}
+      />
 
       <TextField
         className="pl-profile-editor-field"
