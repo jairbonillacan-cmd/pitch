@@ -96,7 +96,7 @@ export function buildTier2CalendarioRows(
     const gamesCount =
       typeof raw === "object" && raw !== null && "games" in raw && Array.isArray(raw.games) ? raw.games.length : 0;
     const ageHours = computeDataAgeHours(updatedAt, nowMs);
-    const staleHours = capability.minFreshnessHours;
+    const staleHours = Math.max(DATA_FRESHNESS_THRESHOLDS_HOURS.calendario.staleHours, capability.minFreshnessHours);
     const pendingCell = (dataType: "bajas" | "momios" | "alineaciones"): LeagueDataTypeCell => ({
       dataType,
       status: "pending_source",
@@ -547,6 +547,7 @@ export async function evaluateAndReportDataHealth(
       lastError: calErrorInfo,
     };
 
+    const isLegacyOddsLeague = Object.prototype.hasOwnProperty.call(APP_LEAGUE_TO_V3, league);
     const injuriesPath = resolve(snapshotsRoot, league, "injuries.json");
     let injuriesFile: LeagueInjuriesFile | null = null;
     if (existsSync(injuriesPath)) {
@@ -564,10 +565,15 @@ export async function evaluateAndReportDataHealth(
     const injUpdated = injuriesFile?.observedAt ?? null;
     const injAge = computeDataAgeHours(injUpdated, nowMs);
     const injMaxHours = DATA_FRESHNESS_THRESHOLDS_HOURS.bajas.staleHours;
+    const noPublicInjuriesFeed = injuriesFile?.coverageStatus === "no_public_feed";
+    const missingNonLegacyInjuries = !injuriesFile && !isLegacyOddsLeague;
     const injStatus = evaluateFreshnessStatus({
       ageHours: injAge,
       warningHours: DATA_FRESHNESS_THRESHOLDS_HOURS.bajas.warningHours,
       staleHours: injMaxHours,
+      pendingSource:
+        missingNonLegacyInjuries ||
+        (noPublicInjuriesFeed && injAge !== null && injAge <= injMaxHours),
       hasError: Boolean(injRuntimeErr),
     });
 
@@ -593,14 +599,16 @@ export async function evaluateAndReportDataHealth(
       updatedAtUtc: injUpdated,
       ageHours: injAge,
       maxHours: injMaxHours,
-      sourceLabel: injuriesFile?.source ?? "pendiente",
+      sourceLabel: injuriesFile?.source ?? (missingNonLegacyInjuries ? "solo snapshot (latest.json)" : "pendiente"),
       recordsCount: injuriesFile?.entries.length ?? 0,
       note:
         injuriesFile?.coverageStatus === "no_public_feed"
           ? "Sin bajas públicas reportadas"
           : injuriesFile
             ? `${injuriesFile.entries.length} jugadores reportados`
-            : "Sin corte registrado",
+            : missingNonLegacyInjuries
+              ? "Liga cubierta por snapshot (latest.json); sin pipeline separado de bajas todavía."
+              : "Sin corte registrado",
       lastError: injRuntimeErr
         ? {
             message: injRuntimeErr.message,
@@ -611,7 +619,6 @@ export async function evaluateAndReportDataHealth(
         : null,
     };
 
-    const isLegacyOddsLeague = Object.prototype.hasOwnProperty.call(APP_LEAGUE_TO_V3, league);
     const marketLines = readMarketLinesOddsInput(
       readJsonFileOrNull(resolve(snapshotsRoot, league, "market-lines.json")),
     );

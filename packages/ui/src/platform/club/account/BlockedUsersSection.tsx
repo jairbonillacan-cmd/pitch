@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { Button, SofascoreCard, SofascoreEmptyState } from "../../../components/ui/primitives";
 import { ConfirmActionDialog } from "../../components/PlatformOverlays";
 import { useAbortableJson } from "../../hooks";
+import { invalidateClientJsonCache } from "../../hooks/useClientJsonCache";
 import { useOptionalPlatformActions } from "../../platform-provider";
 import { requestUnblockSocialUser, type BlockedSocialUserView } from "../../social-blocks-client";
 
@@ -38,6 +39,8 @@ export function BlockedUsersSection({ enabled, initialBlocked, fetcher }: Blocke
     setRemovedIds((prev) => new Set(prev).add(user.userId));
     void requestUnblockSocialUser(user.userId, fetcher).then((result) => {
       if (result.ok) {
+        invalidateClientJsonCache("/api/social/blocks");
+        actions?.refreshSocialFeed();
         actions?.pushToast(`Desbloqueaste a @${user.handle}.`, "default");
         return;
       }

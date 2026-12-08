@@ -6,11 +6,13 @@ import {
   NOTIFICATION_READ_KEY,
   buildInboxUrl,
   fetchInboxPage,
+  getInboxLiveAlerts,
   getInboxServerRows,
   getNotificationInboxScope,
   loadNotificationReadIds,
   markInboxServerRead,
   markNotificationsRead,
+  refreshInboxLiveAlerts,
   refreshInboxServerRows,
   resetNotificationInboxStore,
   setNotificationInboxScope,
@@ -106,6 +108,33 @@ describe("bandeja de notificaciones aislada por socio", () => {
     release(jsonResponse({ notifications: [row("n-ana-privado")], nextCursor: null }));
     await pending;
     expect(getInboxServerRows()).toEqual([]);
+  });
+
+  it("aísla alertas en vivo por socio y descarta respuestas tardías al cambiar de cuenta", async () => {
+    setNotificationInboxScope("member:ana_mx");
+    const fetchLiveA = vi.fn(async () =>
+      jsonResponse({
+        alerts: [{ id: "la-1", gameId: "g1", kind: "goal", minute: 42, title: "Gol", body: "1-0", createdAt: "2026-12-01T12:00:00.000Z" }],
+      }),
+    );
+    await refreshInboxLiveAlerts(fetchLiveA as unknown as typeof fetch);
+    expect(getInboxLiveAlerts()?.map((a) => a.id)).toEqual(["la-1"]);
+
+    setNotificationInboxScope("member:beto_nfl");
+    expect(getInboxLiveAlerts()).toBeNull();
+
+    let releaseLive: (value: Response) => void = () => undefined;
+    const slowLive = vi.fn(
+      () =>
+        new Promise<Response>((resolve) => {
+          releaseLive = resolve;
+        }),
+    );
+    const pendingLive = refreshInboxLiveAlerts(slowLive as unknown as typeof fetch);
+    resetNotificationInboxStore();
+    releaseLive(jsonResponse({ alerts: [{ id: "la-stale", gameId: "g2", kind: "goal", minute: 80, title: "Gol", body: "2-0", createdAt: "2026-12-01T12:10:00.000Z" }] }));
+    await pendingLive;
+    expect(getInboxLiveAlerts()).toBeNull();
   });
 
   it("sin sesión no consulta el servidor ni persiste leídos", () => {

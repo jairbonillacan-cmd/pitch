@@ -124,4 +124,35 @@ describe("avisos de plataforma pick_settled y market_alert (0028)", () => {
     expect(await markSocialNotificationsRead(db, ana.id, null, T0)).toBe(5);
     expect((await listSocialNotifications(db, ana.id)).every((n) => n.readAt !== null)).toBe(true);
   });
+
+  it("pagina sin saltar empates de timestamp con cursor compuesto y oculta market_alert sin pase activo (Cero-Fuga)", async () => {
+    const ana = await member("ana_mx");
+    for (let i = 0; i < 4; i += 1) {
+      await createPlatformNotification(db, {
+        userId: ana.id,
+        kind: i === 0 ? "market_alert" : "pick_settled",
+        dedupeKey: `same-ts:${i}`,
+        meta: { title: `Evento ${i}`, body: "Mismo instante", href: "/app/lab", tone: i === 0 ? "alert" : "won" },
+        now: T0,
+      });
+    }
+
+    const page1 = await listSocialNotifications(db, ana.id, 2, { filter: "all" });
+    expect(page1).toHaveLength(2);
+    const page2 = await listSocialNotifications(db, ana.id, 2, {
+      filter: "all",
+      before: new Date(page1[1]!.createdAt),
+      beforeId: page1[1]!.id,
+    });
+    expect(page2).toHaveLength(2);
+    const seen = new Set([...page1, ...page2].map((n) => n.id));
+    expect(seen.size).toBe(4);
+
+    const expiredInbox = await listSocialNotifications(db, ana.id, 40, { filter: "all", includeMarketAlerts: false });
+    expect(expiredInbox).toHaveLength(3);
+    expect(expiredInbox.some((n) => n.kind === "market_alert")).toBe(false);
+    const expiredPicks = await listSocialNotifications(db, ana.id, 40, { filter: "picks", includeMarketAlerts: false });
+    expect(expiredPicks).toHaveLength(3);
+    expect(expiredPicks.every((n) => n.kind === "pick_settled")).toBe(true);
+  });
 });

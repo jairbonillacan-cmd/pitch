@@ -2,12 +2,14 @@ import { NextResponse } from "next/server";
 import { AVATAR_PRESET_IDS, isAvatarPresetRef } from "@pitchlab/contracts";
 import { setMemberAvatarPreset } from "@pitchlab/db";
 import { z } from "zod";
-import { withMemberMutation } from "../../../../../src/server/api-guards";
+import { readBoundedJson, withMemberMutation } from "../../../../../src/server/api-guards";
 import { getAvatarUploader, isAvatarStorageEnabled } from "../../../../../src/server/avatar-storage";
 import { logSecurityEvent } from "../../../../../src/server/safe-logger";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
+
+const MAX_BODY_BYTES = 1_024;
 
 const AvatarPresetPayloadSchema = z
   .object({
@@ -18,7 +20,7 @@ const AvatarPresetPayloadSchema = z
 export const PUT = withMemberMutation(
   { bucket: "me-avatar-preset", limit: 20, windowMs: 60_000, requireJson: true },
   async ({ request, user }) => {
-    const raw = await request.json().catch(() => null);
+    const raw = await readBoundedJson(request, MAX_BODY_BYTES);
     const parsed = AvatarPresetPayloadSchema.safeParse(raw);
     if (!parsed.success) {
       return NextResponse.json({ error: "preset_invalido" }, { status: 400 });

@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
@@ -61,6 +61,24 @@ const SNAPSHOTS_ROOT = join(REPO_ROOT, "data/snapshots");
 const BZZOIRO_BASE = "https://sports.bzzoiro.com";
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+let atomicWriteSeq = 0;
+
+function writeTextAtomic(filePath: string, content: string): void {
+  mkdirSync(dirname(filePath), { recursive: true });
+  atomicWriteSeq += 1;
+  const tmpPath = `${filePath}.${process.pid}.${atomicWriteSeq}.tmp`;
+  try {
+    writeFileSync(tmpPath, content, "utf8");
+    renameSync(tmpPath, filePath);
+  } catch (err) {
+    try {
+      rmSync(tmpPath, { force: true });
+    } catch (cleanupErr) {
+      void cleanupErr;
+    }
+    throw err;
+  }
+}
 
 interface BzEventV2 {
   id: number;
@@ -535,7 +553,7 @@ async function ingestBzzoiroCompetition(
   client: BzzoiroClient,
   meta: CompetitionMeta,
   now: Date,
-  options: { hydrateSquads: boolean; maxSquadTeams: number },
+  options: { hydrateSquads: boolean; maxSquadTeams: number; deadlineAtMs?: number | null },
 ): Promise<{ league: string; upcoming: number; finished: number; squads: number; referees: number }> {
   const league = meta.id;
   const bzLeagueId = meta.bzzoiroId!;
@@ -775,13 +793,11 @@ async function ingestBzzoiroCompetition(
   const upcomingForOdds = upcomingRaw
     .filter((ev) => Date.parse(ev.event_date) <= oddsCutoffMs)
     .slice(0, 16);
-  if (upcomingForOdds.length > 0) {
+  if (upcomingForOdds.length > 0 && !isExpansionDeadlineReached(options.deadlineAtMs ?? null, Date.now())) {
     const compactOdds = await collectCompactOddsForEvents(client, league, upcomingForOdds, updatedAt);
     if (compactOdds.length > 0) {
-      const dir = join(SNAPSHOTS_ROOT, league);
-      mkdirSync(dir, { recursive: true });
-      writeFileSync(
-        join(dir, "market-lines.json"),
+      writeTextAtomic(
+        join(SNAPSHOTS_ROOT, league, "market-lines.json"),
         JSON.stringify({ schemaVersion: 1, league, updatedAt, lines: compactOdds }, null, 2) + "\n",
       );
     }
@@ -807,6 +823,7 @@ async function ingestBzzoiroCompetition(
     const injuries: TeamInjuryEntry[] = [];
 
     for (const tid of targetTeams) {
+      if (isExpansionDeadlineReached(options.deadlineAtMs ?? null, Date.now())) break;
       const team = teamsById.get(tid);
       const bzTid = bzTeamIdByTeamId.get(tid);
       if (!team || !bzTid) continue;
@@ -929,18 +946,20 @@ async function ingestBzzoiroCompetition(
         observedAt: updatedAt,
         teams: squadTeams,
       });
-      writeFileSync(join(SNAPSHOTS_ROOT, league, "squads.json"), JSON.stringify(squadsFile, null, 2) + "\n");
+      writeTextAtomic(join(SNAPSHOTS_ROOT, league, "squads.json"), JSON.stringify(squadsFile, null, 2) + "\n");
     }
 
-    const injuriesFile = LeagueInjuriesFileSchema.parse({
-      schemaVersion: 1,
-      league,
-      observedAt: updatedAt,
-      source: "pitchlab-availability",
-      coverageStatus: injuries.length > 0 ? "ok" : "partial",
-      entries: injuries,
-    });
-    writeFileSync(join(SNAPSHOTS_ROOT, league, "injuries.json"), JSON.stringify(injuriesFile, null, 2) + "\n");
+    if (squadTeams.length > 0 || injuries.length > 0) {
+      const injuriesFile = LeagueInjuriesFileSchema.parse({
+        schemaVersion: 1,
+        league,
+        observedAt: updatedAt,
+        source: "pitchlab-availability",
+        coverageStatus: injuries.length > 0 ? "ok" : "partial",
+        entries: injuries,
+      });
+      writeTextAtomic(join(SNAPSHOTS_ROOT, league, "injuries.json"), JSON.stringify(injuriesFile, null, 2) + "\n");
+    }
   }
 
   return {
@@ -1485,10 +1504,8 @@ async function hydrateOddsOnlyForExpansion(
       const lines = await collectCompactOddsForEvents(client, meta.id, upcoming, updatedAt);
       if (lines.length === 0) return 0;
 
-      const dir = join(snapshotsRoot, meta.id);
-      mkdirSync(dir, { recursive: true });
-      writeFileSync(
-        join(dir, "market-lines.json"),
+      writeTextAtomic(
+        join(snapshotsRoot, meta.id, "market-lines.json"),
         JSON.stringify({ schemaVersion: 1, league: meta.id, updatedAt, lines }, null, 2) + "\n",
       );
       console.log(`[expansion:odds] ${meta.id}: ${lines.length} líneas en ${new Set(lines.map((l) => l.gameId)).size} partidos`);
@@ -1819,8 +1836,7 @@ async function hydrateSquadsOnlyForExpansion(
         observedAt: updatedAt,
         teams: mergedTeams,
       });
-      mkdirSync(join(SNAPSHOTS_ROOT, league), { recursive: true });
-      writeFileSync(sqPath, JSON.stringify(squadsFile, null, 2) + "\n");
+      writeTextAtomic(sqPath, JSON.stringify(squadsFile, null, 2) + "\n");
       leaguesUpdated += 1;
       console.log(
         `[expansion:squads] ${league}: +${addedInLeague} equipos (total ${mergedTeams.length})`,
@@ -1933,6 +1949,7 @@ async function main(): Promise<boolean> {
         ingestBzzoiroCompetition(client, meta, now, {
           hydrateSquads: !skipSquads,
           maxSquadTeams,
+          deadlineAtMs,
         }),
     });
     for (const { value: res } of result.completed) {

@@ -24,18 +24,18 @@ export interface AvatarPresetDefinition {
 }
 
 export const AVATAR_PRESETS: readonly AvatarPresetDefinition[] = [
-  { id: "pl-01", label: "Cancha", background: "linear-gradient(135deg, var(--pl-brand) 0%, var(--pl-success) 100%)" },
-  { id: "pl-02", label: "Nocturno", background: "linear-gradient(135deg, var(--pl-orb-violet) 0%, var(--pl-brand-solid) 100%)" },
-  { id: "pl-03", label: "Atardecer", background: "linear-gradient(135deg, var(--pl-orb-amber) 0%, var(--pl-orb-rose) 100%)" },
-  { id: "pl-04", label: "Marea", background: "linear-gradient(135deg, var(--pl-orb-sky) 0%, var(--pl-info) 100%)" },
-  { id: "pl-05", label: "Esmeralda", background: "linear-gradient(135deg, var(--pl-orb-emerald) 0%, var(--pl-success) 100%)" },
-  { id: "pl-06", label: "Clásico", background: "linear-gradient(135deg, var(--pl-danger) 0%, var(--pl-orb-pink) 100%)" },
-  { id: "pl-07", label: "Oro", background: "linear-gradient(135deg, var(--pl-warning) 0%, var(--pl-orb-amber) 100%)" },
-  { id: "pl-08", label: "Aurora", background: "linear-gradient(135deg, var(--pl-aura-1) 0%, var(--pl-aura-2) 100%)" },
-  { id: "pl-09", label: "Grafito", background: "linear-gradient(135deg, var(--pl-surface-active) 0%, var(--pl-text-muted) 100%)" },
-  { id: "pl-10", label: "Eléctrico", background: "linear-gradient(135deg, var(--pl-accent) 0%, var(--pl-orb-violet) 100%)" },
-  { id: "pl-11", label: "Local", background: "linear-gradient(135deg, var(--pl-aura-default-home) 0%, var(--pl-brand) 100%)" },
-  { id: "pl-12", label: "Visita", background: "linear-gradient(135deg, var(--pl-aura-default-away) 0%, var(--pl-orb-sky) 100%)" },
+  { id: "pl-01", label: "Cancha", background: "var(--pl-avatar-preset-01)" },
+  { id: "pl-02", label: "Nocturno", background: "var(--pl-avatar-preset-02)" },
+  { id: "pl-03", label: "Atardecer", background: "var(--pl-avatar-preset-03)" },
+  { id: "pl-04", label: "Marea", background: "var(--pl-avatar-preset-04)" },
+  { id: "pl-05", label: "Esmeralda", background: "var(--pl-avatar-preset-05)" },
+  { id: "pl-06", label: "Clásico", background: "var(--pl-avatar-preset-06)" },
+  { id: "pl-07", label: "Oro", background: "var(--pl-avatar-preset-07)" },
+  { id: "pl-08", label: "Aurora", background: "var(--pl-avatar-preset-08)" },
+  { id: "pl-09", label: "Grafito", background: "var(--pl-avatar-preset-09)" },
+  { id: "pl-10", label: "Eléctrico", background: "var(--pl-avatar-preset-10)" },
+  { id: "pl-11", label: "Local", background: "var(--pl-avatar-preset-11)" },
+  { id: "pl-12", label: "Visita", background: "var(--pl-avatar-preset-12)" },
 ];
 
 export function isAvatarPresetId(value: unknown): value is AvatarPresetId {

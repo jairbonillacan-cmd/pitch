@@ -26,4 +26,39 @@ describe("@pitchlab/tokens", () => {
     expect(css).toContain("--pl-orb-rose: #EC4899;");
     expect(css).toContain("--pl-orb-rose: #DB2777;");
   });
+
+  it("todos los presets de avatar --pl-avatar-preset-01..12 cumplen contraste WCAG AA (>= 4.5:1) sobre blanco", () => {
+    const css = readFileSync(resolve(import.meta.dirname, "../dist/tokens.css"), "utf8");
+    const parseRgb = (hex: string): [number, number, number] => [
+      Number.parseInt(hex.slice(1, 3), 16),
+      Number.parseInt(hex.slice(3, 5), 16),
+      Number.parseInt(hex.slice(5, 7), 16),
+    ];
+    const luminance = ([r, g, b]: readonly [number, number, number]): number => {
+      const channel = (v: number): number => {
+        const s = v / 255;
+        return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+      };
+      return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
+    };
+    const contrastWithWhite = (rgb: readonly [number, number, number]): number => 1.05 / (luminance(rgb) + 0.05);
+
+    for (let i = 1; i <= 12; i += 1) {
+      const key = `--pl-avatar-preset-${String(i).padStart(2, "0")}`;
+      const match = new RegExp(`${key}:\\s*([^;]+);`).exec(css);
+      expect(match?.[1], `falta ${key}`).toBeTruthy();
+      const hexes = match![1]!.match(/#[0-9A-Fa-f]{6}/g) ?? [];
+      expect(hexes.length, `${key} debe tener 2 paradas hex`).toBe(2);
+      const a = parseRgb(hexes[0]!);
+      const b = parseRgb(hexes[1]!);
+      const mid: [number, number, number] = [
+        Math.round((a[0] + b[0]) / 2),
+        Math.round((a[1] + b[1]) / 2),
+        Math.round((a[2] + b[2]) / 2),
+      ];
+      expect(contrastWithWhite(a), `${key} parada 1`).toBeGreaterThanOrEqual(4.5);
+      expect(contrastWithWhite(b), `${key} parada 2`).toBeGreaterThanOrEqual(4.5);
+      expect(contrastWithWhite(mid), `${key} punto medio`).toBeGreaterThanOrEqual(4.5);
+    }
+  });
 });

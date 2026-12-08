@@ -564,7 +564,13 @@ export async function setSocialLike(
       const [latestRemaining] = await db
         .select({ userId: socialLikes.userId })
         .from(socialLikes)
-        .where(and(eq(socialLikes.postId, postId), ne(socialLikes.userId, post.authorUserId)))
+        .where(
+          and(
+            eq(socialLikes.postId, postId),
+            ne(socialLikes.userId, post.authorUserId),
+            notBlockedByViewer(post.authorUserId, socialLikes.userId),
+          ),
+        )
         .orderBy(desc(socialLikes.createdAt))
         .limit(1);
       if (!latestRemaining) {
@@ -1025,7 +1031,9 @@ export async function listSocialFeed(db: Db, viewerUserId: string | null, query:
     conditions.push(or(...followingOr)!);
   }
 
-  const commentCountExpr = sql<number>`(select count(*)::int from ${socialComments} where ${socialComments.postId} = ${socialPosts.id} and ${socialComments.isHiddenByModeration} = false)`;
+  const commentCountExpr = viewerUserId
+    ? sql<number>`(select count(*)::int from ${socialComments} where ${socialComments.postId} = ${socialPosts.id} and ${socialComments.isHiddenByModeration} = false and not exists (select 1 from ${socialBlocks} where ${socialBlocks.blockerUserId} = ${viewerUserId} and ${socialBlocks.blockedUserId} = ${socialComments.authorUserId}))`
+    : sql<number>`(select count(*)::int from ${socialComments} where ${socialComments.postId} = ${socialPosts.id} and ${socialComments.isHiddenByModeration} = false)`;
   const orderByClauses =
     query.sort === "most_commented"
       ? [desc(commentCountExpr), desc(socialPosts.createdAt), desc(socialPosts.id)]
@@ -1353,6 +1361,8 @@ export interface SocialNotificationRow {
 export interface ListInboxOptions {
   filter?: InboxNotificationFilter;
   before?: Date | null;
+  beforeId?: string | null;
+  includeMarketAlerts?: boolean;
 }
 
 function excerptOf(body: string | null): string | null {
@@ -1370,13 +1380,24 @@ export async function listSocialNotifications(
 ): Promise<SocialNotificationRow[]> {
   const safeLimit = clampPageLimit(limit, SOCIAL_LIMITS.notificationsPageMax, SOCIAL_LIMITS.notificationsPageMax);
   const filter = options.filter ?? "all";
-  const kinds: readonly InboxNotificationKind[] =
+  const includeMarketAlerts = options.includeMarketAlerts !== false;
+  const rawKinds: readonly InboxNotificationKind[] =
     filter === "picks"
       ? PLATFORM_NOTIFICATION_KINDS
       : filter === "community"
         ? SOCIAL_NOTIFICATION_KINDS
         : [...SOCIAL_NOTIFICATION_KINDS, ...PLATFORM_NOTIFICATION_KINDS];
+  const kinds = includeMarketAlerts ? rawKinds : rawKinds.filter((kind) => kind !== "market_alert");
+  if (kinds.length === 0) return [];
   const before = options.before instanceof Date && Number.isFinite(options.before.getTime()) ? options.before : null;
+  const beforeId =
+    typeof options.beforeId === "string" && UUID_PATTERN.test(options.beforeId) ? options.beforeId : null;
+  const cursorCondition =
+    before && beforeId
+      ? or(lt(notifications.createdAt, before), and(eq(notifications.createdAt, before), lt(notifications.id, beforeId)))
+      : before
+        ? lt(notifications.createdAt, before)
+        : undefined;
   const rows = await db
     .select({
       id: notifications.id,
@@ -1388,7 +1409,7 @@ export async function listSocialNotifications(
       meta: notifications.meta,
       postBody: socialPosts.body,
       commentBody: socialComments.body,
-      likeCount: sql<number>`case when ${notifications.kind} = 'like' and ${notifications.postId} is not null then (select count(*)::int from ${socialLikes} where ${socialLikes.postId} = ${notifications.postId} and ${socialLikes.userId} <> ${notifications.userId}) else 0 end`,
+      likeCount: sql<number>`case when ${notifications.kind} = 'like' and ${notifications.postId} is not null then (select count(*)::int from ${socialLikes} where ${socialLikes.postId} = ${notifications.postId} and ${socialLikes.userId} <> ${notifications.userId} and not exists (select 1 from ${socialBlocks} where ${socialBlocks.blockerUserId} = ${notifications.userId} and ${socialBlocks.blockedUserId} = ${socialLikes.userId})) else 0 end`,
       createdAt: notifications.createdAt,
       readAt: notifications.readAt,
     })
@@ -1400,13 +1421,13 @@ export async function listSocialNotifications(
       and(
         eq(notifications.userId, userId),
         inArray(notifications.kind, [...kinds]),
-        before ? lt(notifications.createdAt, before) : undefined,
+        cursorCondition,
         sql`(${notifications.kind} in ('pick_settled', 'market_alert') or (${users.handle} is not null and ${users.socialPauseEnabled} = false and not exists (select 1 from ${socialBlocks} where ${socialBlocks.blockerUserId} = ${notifications.userId} and ${socialBlocks.blockedUserId} = ${notifications.actorUserId})))`,
         sql`(${notifications.postId} is null or (${socialPosts.id} is not null and ${socialPosts.isHiddenByModeration} = false))`,
         sql`(${notifications.commentId} is null or (${socialComments.id} is not null and ${socialComments.isHiddenByModeration} = false))`,
       ),
     )
-    .orderBy(desc(notifications.createdAt))
+    .orderBy(desc(notifications.createdAt), desc(notifications.id))
     .limit(safeLimit);
 
   return rows

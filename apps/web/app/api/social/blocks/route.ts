@@ -2,11 +2,13 @@ import { NextResponse } from "next/server";
 import { createSanitizedErrorPayload } from "@pitchlab/contracts";
 import { blockSocialUser, listBlockedSocialUsers, SOCIAL_BLOCK_LIMITS } from "@pitchlab/db";
 import { z } from "zod";
-import { withMemberMutation, withSessionRead } from "../../../../src/server/api-guards";
+import { readBoundedJson, withMemberMutation, withSessionRead } from "../../../../src/server/api-guards";
 import { reasonResponse } from "../../../../src/server/social";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
+
+const MAX_BODY_BYTES = 2_048;
 
 const BlockPayloadSchema = z
   .object({
@@ -39,7 +41,7 @@ export const POST = withMemberMutation(
     requireJson: true,
   },
   async ({ request, user }) => {
-    const raw = await request.json().catch(() => null);
+    const raw = await readBoundedJson(request, MAX_BODY_BYTES);
     const parsed = BlockPayloadSchema.safeParse(raw);
     if (!parsed.success) {
       const err = createSanitizedErrorPayload("INVALID_INPUT", "Usuario inválido.");

@@ -355,7 +355,9 @@ describe("Salud de datos · 15 ligas Tier 1, resumen Tier 2 y alineaciones reale
     }
     const nba = result.report.leagues.find((row) => row.league === "nba");
     expect(nba?.leagueLabel).not.toBe("nba");
+    expect(nba?.cells.bajas.status).toBe("pending_source");
     expect(nba?.cells.alineaciones.status).toBe("disabled");
+    expect(result.report.activeIncidents.some((inc) => inc.dataType === "bajas" && inc.league === "nba")).toBe(false);
     expect(result.report.activeIncidents.some((inc) => inc.dataType === "momios" && inc.league === "nba")).toBe(false);
     expect(result.report.tier2Summary?.totalLeagues).toBe(TIER2_LEAGUE_IDS.length);
     expect(result.report.tier2Summary?.healthyLeagues).toBe(0);

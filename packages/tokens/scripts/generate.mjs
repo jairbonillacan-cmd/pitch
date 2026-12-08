@@ -210,6 +210,20 @@ const derivedAndLightCss = `
   --avatar-grad-3: linear-gradient(135deg, #B45309, #BE123C);
   --avatar-grad-4: linear-gradient(135deg, #4338CA, #7C3AED);
   --avatar-grad-5: linear-gradient(135deg, #0F766E, #4F46E5);
+
+  /* Presets de avatar editorial (contraste >= 5.4:1 frente a --pl-on-solid #FFFFFF en oscuro y claro) */
+  --pl-avatar-preset-01: linear-gradient(135deg, #047857 0%, #1E3A8A 100%);
+  --pl-avatar-preset-02: linear-gradient(135deg, #5B21B6 0%, #1D4ED8 100%);
+  --pl-avatar-preset-03: linear-gradient(135deg, #9A3412 0%, #9F1239 100%);
+  --pl-avatar-preset-04: linear-gradient(135deg, #0369A1 0%, #1E40AF 100%);
+  --pl-avatar-preset-05: linear-gradient(135deg, #065F46 0%, #0F766E 100%);
+  --pl-avatar-preset-06: linear-gradient(135deg, #991B1B 0%, #9D174D 100%);
+  --pl-avatar-preset-07: linear-gradient(135deg, #92400E 0%, #78350F 100%);
+  --pl-avatar-preset-08: linear-gradient(135deg, #6D28D9 0%, #9D174D 100%);
+  --pl-avatar-preset-09: linear-gradient(135deg, #334155 0%, #1E293B 100%);
+  --pl-avatar-preset-10: linear-gradient(135deg, #075985 0%, #4C1D95 100%);
+  --pl-avatar-preset-11: linear-gradient(135deg, #4338CA 0%, #6D28D9 100%);
+  --pl-avatar-preset-12: linear-gradient(135deg, #86198F 0%, #1D4ED8 100%);
 }
 
 :root[data-theme="light"] {

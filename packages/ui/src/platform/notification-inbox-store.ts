@@ -1,4 +1,4 @@
-import type { InboxFilter, ServerSocialNotification } from "./notifications";
+import type { InboxFilter, LiveAlertRow, ServerSocialNotification } from "./notifications";
 
 export const NOTIFICATION_READ_KEY = "pl-notif-read-v1";
 const READ_CAP = 300;
@@ -11,6 +11,8 @@ interface InboxStoreState {
   readIds: ReadonlySet<string> | null;
   rows: readonly ServerSocialNotification[];
   fetchPromise: Promise<void> | null;
+  liveAlerts: readonly LiveAlertRow[] | null;
+  liveAlertsPromise: Promise<void> | null;
 }
 
 const state: InboxStoreState = {
@@ -19,10 +21,13 @@ const state: InboxStoreState = {
   readIds: null,
   rows: EMPTY_ROWS,
   fetchPromise: null,
+  liveAlerts: null,
+  liveAlertsPromise: null,
 };
 
 const readListeners = new Set<() => void>();
 const rowListeners = new Set<() => void>();
+const liveAlertListeners = new Set<() => void>();
 
 function emit(listeners: ReadonlySet<() => void>): void {
   for (const fn of listeners) fn();
@@ -38,8 +43,11 @@ export function resetNotificationInboxStore(nextScope: string | null = null): vo
   state.readIds = null;
   state.rows = EMPTY_ROWS;
   state.fetchPromise = null;
+  state.liveAlerts = null;
+  state.liveAlertsPromise = null;
   emit(readListeners);
   emit(rowListeners);
+  emit(liveAlertListeners);
 }
 
 export function setNotificationInboxScope(nextScope: string | null | undefined): void {
@@ -139,6 +147,49 @@ export function subscribeInboxServerRows(fn: () => void): () => void {
   };
 }
 
+export function getInboxLiveAlerts(): readonly LiveAlertRow[] | null {
+  return state.liveAlerts;
+}
+
+export function getEmptyInboxLiveAlerts(): readonly LiveAlertRow[] | null {
+  return null;
+}
+
+export function subscribeInboxLiveAlerts(fn: () => void): () => void {
+  liveAlertListeners.add(fn);
+  return () => {
+    liveAlertListeners.delete(fn);
+  };
+}
+
+export function refreshInboxLiveAlerts(fetcher: typeof fetch = fetch): Promise<void> | null {
+  if (typeof window === "undefined" || state.scope === null) return null;
+  if (state.liveAlertsPromise) return state.liveAlertsPromise;
+  const generation = state.generation;
+  const promise = (async () => {
+    try {
+      const res = await fetcher("/api/live/alerts", {
+        credentials: "same-origin",
+        signal: typeof AbortSignal !== "undefined" && "timeout" in AbortSignal ? AbortSignal.timeout(8_000) : undefined,
+      });
+      if (!res.ok || generation !== state.generation) return;
+      const data: unknown = await res.json().catch(() => null);
+      if (generation !== state.generation || !data || typeof data !== "object") return;
+      const alerts: unknown = Reflect.get(data, "alerts");
+      if (Array.isArray(alerts)) {
+        state.liveAlerts = alerts as LiveAlertRow[];
+        emit(liveAlertListeners);
+      }
+    } catch (err) {
+      void err;
+    }
+  })().finally(() => {
+    if (state.liveAlertsPromise === promise) state.liveAlertsPromise = null;
+  });
+  state.liveAlertsPromise = promise;
+  return promise;
+}
+
 function setRows(next: readonly ServerSocialNotification[]): void {
   state.rows = next;
   emit(rowListeners);
@@ -210,13 +261,15 @@ export function markInboxServerRead(
   const unreadIds = state.rows
     .filter((row) => row.readAt === null && (!targetSet || targetSet.has(row.id)))
     .map((row) => row.id);
-  if (unreadIds.length === 0 && (ids || !options.force)) return null;
+  const requestIds = ids ? (options.force ? [...ids] : unreadIds) : undefined;
+  if (unreadIds.length === 0 && !options.force) return null;
+  if (requestIds && requestIds.length === 0) return null;
   const nowIso = new Date().toISOString();
   if (unreadIds.length > 0) {
     const unreadSet = new Set(unreadIds);
     setRows(state.rows.map((row) => (unreadSet.has(row.id) ? { ...row, readAt: nowIso } : row)));
   }
-  return postNotificationsRead(ids ? unreadIds : undefined, fetcher);
+  return postNotificationsRead(requestIds, fetcher);
 }
 
 export async function postNotificationsRead(

@@ -98,8 +98,12 @@ import {
   type SavedScreenerView,
 } from "./screener-views";
 import { triggerHaptic } from "./navigation-helpers";
-import { clearClientJsonCache, setClientJsonCacheScope } from "./hooks/useClientJsonCache";
-import { resetNotificationInboxStore, setNotificationInboxScope } from "./notification-inbox-store";
+import { clearClientJsonCache, invalidateClientJsonCache, setClientJsonCacheScope } from "./hooks/useClientJsonCache";
+import {
+  refreshInboxServerRows,
+  resetNotificationInboxStore,
+  setNotificationInboxScope,
+} from "./notification-inbox-store";
 import { requestBlockSocialUser } from "./social-blocks-client";
 import type {
   JournalEntry,
@@ -2369,6 +2373,8 @@ export function PlatformProvider({
               : p,
           ),
       );
+      invalidateClientJsonCache("/api/social/blocks");
+      void refreshInboxServerRows();
       pushToast(`Bloqueaste a @${clean}. Ya no verás su actividad.`, "default");
       return true;
     },

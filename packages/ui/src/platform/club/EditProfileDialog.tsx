@@ -120,7 +120,14 @@ export function EditProfileDialog({
   const [privacy, setPrivacy] = useState<ProfilePrivacy>(DEFAULT_PRIVACY);
   const [privacyLoaded, setPrivacyLoaded] = useState(false);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const prefsRequestSeqRef = useRef(0);
   const id = useId();
+
+  useSafeEffect(() => {
+    return () => {
+      prefsRequestSeqRef.current += 1;
+    };
+  }, []);
 
   useSafeEffect(() => {
     return () => {
@@ -188,9 +195,12 @@ export function EditProfileDialog({
     setSaveIssue("");
     setOpen(true);
     setPrivacyLoaded(false);
+    const prefsSeq = prefsRequestSeqRef.current + 1;
+    prefsRequestSeqRef.current = prefsSeq;
     void fetch("/api/me/preferences", { credentials: "same-origin" })
       .then((r) => (r.ok ? r.json() : null))
       .then((data: ({ preferences?: Partial<ProfilePrivacy> } & Partial<ProfilePrivacy>) | null) => {
+        if (prefsSeq !== prefsRequestSeqRef.current) return;
         const p = data?.preferences ?? data;
         if (p) {
           setPrivacy({
@@ -206,7 +216,9 @@ export function EditProfileDialog({
       .catch((err: unknown) => {
         void err;
       })
-      .finally(() => setPrivacyLoaded(true));
+      .finally(() => {
+        if (prefsSeq === prefsRequestSeqRef.current) setPrivacyLoaded(true);
+      });
   };
 
   const toggleLeague = (league: string) => {
@@ -270,6 +282,7 @@ export function EditProfileDialog({
     setSaveIssue("");
     try {
       let nextAvatarUrl = savedAvatarUrl;
+      let avatarSavedOnServer = false;
       if (selectedFile) {
         const formData = new FormData();
         formData.append("file", selectedFile);
@@ -287,6 +300,7 @@ export function EditProfileDialog({
         }
         const uploaded = (await uploadRes.json()) as { avatarUrl?: string | null };
         nextAvatarUrl = uploaded.avatarUrl ?? null;
+        avatarSavedOnServer = true;
         setSavedAvatarUrl(nextAvatarUrl);
         setSelectedFile(null);
         setPreviewUrl(null);
@@ -302,6 +316,7 @@ export function EditProfileDialog({
         }
         const presetSaved = (await presetRes.json()) as { avatarUrl?: string | null };
         nextAvatarUrl = presetSaved.avatarUrl ?? avatarPresetRef(selectedPreset);
+        avatarSavedOnServer = true;
         setSavedAvatarUrl(nextAvatarUrl);
         setSelectedPreset(null);
       } else if (removePhoto && savedAvatarUrl) {
@@ -311,6 +326,7 @@ export function EditProfileDialog({
           return;
         }
         nextAvatarUrl = null;
+        avatarSavedOnServer = true;
         setSavedAvatarUrl(null);
         setRemovePhoto(false);
       }
@@ -345,6 +361,9 @@ export function EditProfileDialog({
         });
         setOpen(false);
         return;
+      }
+      if (avatarSavedOnServer) {
+        onChange({ ...profile, avatarUrl: nextAvatarUrl });
       }
       const result = (await response.json()) as { error?: string };
       const issue = result.error ?? "";

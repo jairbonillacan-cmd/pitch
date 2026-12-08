@@ -70,6 +70,14 @@ describe("avatar editorial (/api/me/avatar/preset)", () => {
     expect(extra.status).toBe(400);
     const csrf = await PUT(presetRequest({ presetId: "pl-01" }, "https://evil.example"));
     expect(csrf.status).toBe(403);
+    const huge = await PUT(
+      new Request("http://localhost:9990/api/me/avatar/preset", {
+        method: "PUT",
+        headers: { origin: "http://localhost:9990", "content-type": "application/json" },
+        body: JSON.stringify({ presetId: "pl-01", pad: "x".repeat(2_000) }),
+      }),
+    );
+    expect(huge.status).toBe(413);
     expect(mocks.setMemberAvatarPreset).not.toHaveBeenCalled();
   });
 

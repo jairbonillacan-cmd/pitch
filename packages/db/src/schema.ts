@@ -23,30 +23,34 @@ import {
 const createdAt = () => timestamp("created_at", { withTimezone: true }).notNull().defaultNow();
 const ts = (name: string) => timestamp(name, { withTimezone: true });
 
-export const users = pgTable("users", {
-  id: uuid("id").primaryKey().defaultRandom(),
-  authUserId: text("auth_user_id").unique(),
-  email: text("email").notNull().unique(),
-  displayName: text("display_name"),
-  handle: text("handle").unique(),
-  bio: varchar("bio", { length: 160 }),
-  avatarUrl: text("avatar_url"),
-  avatarPreset: text("avatar_preset"),
-  xUsername: text("x_username"),
-  xLinkedAt: ts("x_linked_at"),
-  referralCode: text("referral_code").unique(),
-  speiReferenceCode: text("spei_reference_code").unique(),
-  isAmbassador: boolean("is_ambassador").notNull().default(false),
-  isAdult: boolean("is_adult").notNull().default(false),
-  publicProfile: boolean("public_profile").notNull().default(true),
-  socialPauseEnabled: boolean("social_pause_enabled").notNull().default(false),
-  birthDate: date("birth_date"),
-  termsVersion: text("terms_version"),
-  termsAcceptedAt: ts("terms_accepted_at"),
-  analyticsConsent: boolean("analytics_consent").notNull().default(false),
-  marketingConsent: boolean("marketing_consent").notNull().default(false),
-  createdAt: createdAt(),
-});
+export const users = pgTable(
+  "users",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    authUserId: text("auth_user_id").unique(),
+    email: text("email").notNull().unique(),
+    displayName: text("display_name"),
+    handle: text("handle").unique(),
+    bio: varchar("bio", { length: 160 }),
+    avatarUrl: text("avatar_url"),
+    avatarPreset: text("avatar_preset"),
+    xUsername: text("x_username"),
+    xLinkedAt: ts("x_linked_at"),
+    referralCode: text("referral_code").unique(),
+    speiReferenceCode: text("spei_reference_code").unique(),
+    isAmbassador: boolean("is_ambassador").notNull().default(false),
+    isAdult: boolean("is_adult").notNull().default(false),
+    publicProfile: boolean("public_profile").notNull().default(true),
+    socialPauseEnabled: boolean("social_pause_enabled").notNull().default(false),
+    birthDate: date("birth_date"),
+    termsVersion: text("terms_version"),
+    termsAcceptedAt: ts("terms_accepted_at"),
+    analyticsConsent: boolean("analytics_consent").notNull().default(false),
+    marketingConsent: boolean("marketing_consent").notNull().default(false),
+    createdAt: createdAt(),
+  },
+  (t) => [check("users_avatar_preset_ck", sql`${t.avatarPreset} IS NULL OR ${t.avatarPreset} ~ '^pl-(0[1-9]|1[0-2])$'`)],
+);
 
 export interface SealedParlayLegSpec {
   pickId: string;

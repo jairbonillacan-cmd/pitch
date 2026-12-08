@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState, useTransition } from "react";
+import React, { useMemo, useRef, useState, useTransition } from "react";
 import { EditorialCard, EditorialEmptyState, EditorialTabs } from "../../components/ui/editorial-surface";
 import { MaestroIcon, type MaestroIconName } from "../components/MaestroPrimitives";
 import { sanitizeInternalHref } from "../navigation-helpers";
@@ -67,18 +67,33 @@ export function NotificationsClubView({
   const [cursor, setCursor] = useState<string | null>(initialCursor);
   const [failed, setFailed] = useState(false);
   const [pending, startTransition] = useTransition();
+  const requestSeqRef = useRef(0);
   const now = useMemo(() => new Date(nowIso), [nowIso]);
   const unread = rows.filter((row) => row.readAt === null).length;
 
   const loadPage = (nextFilter: InboxFilter, before: string | null): void => {
+    const seq = requestSeqRef.current + 1;
+    requestSeqRef.current = seq;
     startTransition(async () => {
       const page = await fetchInboxPage(nextFilter, before, fetcher);
+      if (seq !== requestSeqRef.current) return;
       if (!page) {
         setFailed(true);
         return;
       }
       setFailed(false);
-      setRows((prev) => (before ? [...prev, ...page.notifications] : page.notifications));
+      setRows((prev) => {
+        if (!before) return page.notifications;
+        const seen = new Set(prev.map((item) => item.id));
+        const merged = [...prev];
+        for (const item of page.notifications) {
+          if (!seen.has(item.id)) {
+            seen.add(item.id);
+            merged.push(item);
+          }
+        }
+        return merged;
+      });
       setCursor(page.nextCursor);
     });
   };
@@ -103,7 +118,8 @@ export function NotificationsClubView({
     if (row.readAt === null) {
       const readAt = new Date().toISOString();
       setRows((prev) => prev.map((item) => (item.id === row.id ? { ...item, readAt } : item)));
-      void postNotificationsRead([row.id], fetcher);
+      const synced = markInboxServerRead([row.id], { force: true, ...(fetcher ? { fetcher } : {}) });
+      if (!synced) void postNotificationsRead([row.id], fetcher);
     }
     if (actions) actions.navigateTo(href);
     else if (typeof window !== "undefined") window.location.assign(href);
@@ -133,7 +149,7 @@ export function NotificationsClubView({
             {unread > 0 ? `${unread} sin leer en esta vista` : "Todo al día"}
           </p>
         </div>
-        <button type="button" className="pl-sf-notif-mark" onClick={markAllRead} disabled={rows.length === 0}>
+        <button type="button" className="pl-sf-notif-mark" onClick={markAllRead} disabled={unread === 0}>
           <MaestroIcon name="mark-read" size={16} />
           <span>Marcar todo como leído</span>
         </button>

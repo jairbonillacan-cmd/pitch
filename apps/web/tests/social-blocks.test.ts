@@ -78,6 +78,14 @@ describe("API de bloqueos en Comunidad", () => {
     const self = await postBlockRoute(jsonPost({ handle: "yo_mismo" }));
     expect(self.status).toBe(400);
     expect(await self.json()).toMatchObject({ reason: "propio_bloqueo" });
+    const huge = await postBlockRoute(
+      new Request(`${ORIGIN}/api/social/blocks`, {
+        method: "POST",
+        headers: { "content-type": "application/json", origin: ORIGIN },
+        body: JSON.stringify({ handle: "a".repeat(3_000) }),
+      }),
+    );
+    expect(huge.status).toBe(413);
     expect(mocks.blockSocialUser).toHaveBeenCalledTimes(2);
   });
 

@@ -27,7 +27,11 @@ export default async function NotificationsPage(): Promise<React.JSX.Element> {
     const userId = await getViewerAccountUserId();
     if (db && userId) {
       try {
-        rows = await listSocialNotifications(db, userId, PAGE_SIZE, { filter: "all", before: null });
+        rows = await listSocialNotifications(db, userId, PAGE_SIZE, {
+          filter: "all",
+          before: null,
+          includeMarketAlerts: access.fullAccess,
+        });
       } catch (error) {
         logSecurityEvent("warn", "notifications_page_load_failed", { error });
         rows = [];
@@ -40,7 +44,7 @@ export default async function NotificationsPage(): Promise<React.JSX.Element> {
   return (
     <NotificationsClubView
       initialItems={rows}
-      initialCursor={last ? last.createdAt : null}
+      initialCursor={last ? `${last.createdAt}|${last.id}` : null}
       accountReady={accountReady}
       nowIso={nowIso}
     />

@@ -21,13 +21,17 @@ import {
 } from "../platform-provider";
 import { MaestroIcon } from "./MaestroPrimitives";
 import {
+  getEmptyInboxLiveAlerts,
   getEmptyInboxServerRows,
   getEmptyNotificationReadIds,
+  getInboxLiveAlerts,
   getInboxServerRows,
   loadNotificationReadIds,
   markInboxServerRead,
   markNotificationsRead,
+  refreshInboxLiveAlerts,
   refreshInboxServerRows,
+  subscribeInboxLiveAlerts,
   subscribeInboxServerRows,
   subscribeNotificationReadIds,
   unmarkNotificationsRead,
@@ -51,40 +55,10 @@ function useSocialNotifications(enabled: boolean): readonly ServerSocialNotifica
   }, [enabled]);
   return enabled ? rows : getEmptyInboxServerRows();
 }
-let liveAlertsSnapshot: readonly LiveAlertRow[] | null = null;
-let liveAlertsPromise: Promise<void> | null = null;
-const liveAlertsListeners = new Set<() => void>();
-
-function fetchLiveAlerts(): void {
-  if (liveAlertsPromise || typeof window === "undefined") return;
-  liveAlertsPromise = (async () => {
-    try {
-      const res = await fetch("/api/live/alerts", { credentials: "same-origin", signal: AbortSignal.timeout(8_000) });
-      if (!res.ok) return;
-      const data = (await res.json().catch(() => null)) as { alerts?: LiveAlertRow[] } | null;
-      if (data && Array.isArray(data.alerts)) {
-        liveAlertsSnapshot = data.alerts;
-        for (const fn of liveAlertsListeners) fn();
-      }
-    } catch (err) {
-      void err;
-    } finally {
-      liveAlertsPromise = null;
-    }
-  })();
-}
-
-function subscribeLiveAlerts(fn: () => void): () => void {
-  liveAlertsListeners.add(fn);
-  return () => {
-    liveAlertsListeners.delete(fn);
-  };
-}
-
 function useLiveAlerts(enabled: boolean, trigger: string | null): readonly LiveAlertRow[] | null {
-  const rows = useSyncExternalStore(subscribeLiveAlerts, () => liveAlertsSnapshot, () => null);
+  const rows = useSyncExternalStore(subscribeInboxLiveAlerts, getInboxLiveAlerts, getEmptyInboxLiveAlerts);
   useEffect(() => {
-    if (enabled) fetchLiveAlerts();
+    if (enabled) void refreshInboxLiveAlerts();
   }, [enabled, trigger]);
   return enabled ? rows : null;
 }
@@ -110,6 +84,9 @@ export function NotificationBell(): React.JSX.Element {
   const watchlistGameIds = useWatchlistGameIds();
   const followAlerts = useFollowAlerts();
   const socialEnabled = Boolean(hasAccountSessionAuth && viewerIdentity);
+  const liveAlertsEnabled = Boolean(
+    socialEnabled && !dataset.isServerRedactedForVisitor && watchlistGameIds.length > 0,
+  );
   const now = useMinuteClock();
   const localReadIds = useReadIds();
   const socialRows = useSocialNotifications(socialEnabled);
@@ -117,7 +94,7 @@ export function NotificationBell(): React.JSX.Element {
   const followedLive = (board.data?.entries ?? []).some(
     (e) => watchlistGameIds.includes(e.gameId) && e.phase !== "scheduled",
   );
-  const liveAlerts = useLiveAlerts(socialEnabled && watchlistGameIds.length > 0, followedLive ? board.data?.sourceFetchedAt ?? null : null);
+  const liveAlerts = useLiveAlerts(liveAlertsEnabled, followedLive ? board.data?.sourceFetchedAt ?? null : null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
@@ -129,6 +106,9 @@ export function NotificationBell(): React.JSX.Element {
   useEffect(() => {
     const menu = menuRef.current;
     if (!menu) return;
+    const onBeforeToggle = (e: Event) => {
+      setOpen((e as ToggleEvent).newState === "open");
+    };
     const onToggle = (e: Event) => {
       const nextOpen = (e as ToggleEvent).newState === "open";
       setOpen(nextOpen);
@@ -136,10 +116,10 @@ export function NotificationBell(): React.JSX.Element {
         void markInboxServerRead();
       }
     };
-    menu.addEventListener("beforetoggle", onToggle);
+    menu.addEventListener("beforetoggle", onBeforeToggle);
     menu.addEventListener("toggle", onToggle);
     return () => {
-      menu.removeEventListener("beforetoggle", onToggle);
+      menu.removeEventListener("beforetoggle", onBeforeToggle);
       menu.removeEventListener("toggle", onToggle);
     };
   }, [socialEnabled]);
@@ -302,7 +282,7 @@ export function NotificationBell(): React.JSX.Element {
                 .filter((n) => !n.serverId && !effectiveReadIds.has(n.id))
                 .map((n) => n.id);
               markNotificationsRead(items.map((n) => n.id));
-              if (socialEnabled) void markInboxServerRead();
+              if (socialEnabled) void markInboxServerRead(undefined, { force: true });
               if (newlyReadLocal.length > 0) {
                 pushToast(
                   "Notificaciones marcadas como leídas.",
