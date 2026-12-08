@@ -70,8 +70,12 @@ describe("Cold import & server bundle elimination for Spacetime JSON", () => {
 
   it("reads snapshot generated_at fast without full parse and preserves memoized parity", () => {
     const dataDir = resolveSpacetimeDataDir();
+    const liveOutlooksPath = path.join(REPO_ROOT, "data", "snapshots", "live-outlooks.json");
+    const expectedSourcePath = fs.existsSync(liveOutlooksPath)
+      ? liveOutlooksPath
+      : path.join(dataDir, "live_matchday_v3_snapshot.json");
     const rawHeaderParsed = JSON.parse(
-      fs.readFileSync(path.join(dataDir, "live_matchday_v3_snapshot.json"), "utf8"),
+      fs.readFileSync(expectedSourcePath, "utf8"),
     ) as { generated_at?: string };
     const fastGeneratedAt = readLiveSnapshotGeneratedAtFast();
     expect(fastGeneratedAt).toBeTruthy();
@@ -112,9 +116,12 @@ describe("Cold import & server bundle elimination for Spacetime JSON", () => {
     const includes = config.outputFileTracingIncludes ?? {};
     const excludes = config.outputFileTracingExcludes ?? {};
 
-    const expectedPaths = RUNTIME_SPACETIME_JSON_FILES.map(
-      (fileName) => `../../packages/spacetime/data/${fileName}`,
-    );
+    const expectedPaths = [
+      "../../data/snapshots/live-outlooks.json",
+      ...RUNTIME_SPACETIME_JSON_FILES.map(
+        (fileName) => `../../packages/spacetime/data/${fileName}`,
+      ),
+    ];
     for (const routePattern of [
       "/app",
       "/app/**",

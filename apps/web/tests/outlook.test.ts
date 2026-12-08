@@ -449,7 +449,7 @@ describe("guardia de frescura y anti-inflación sobre live_matchday_v3_snapshot.
   it("preserva la proyección local refiteada cuando v3 es más viejo (> 24 h) e infla > +0.35 goles (Tottenham vs Ipswich)", () => {
     const v3Outlook = findOutlook(tottenhamIpswichRefit)!;
     expect(v3Outlook).not.toBeNull();
-    const outlookMs = Date.parse(OUTLOOK_SNAPSHOT_GENERATED_AT ?? v3Outlook.tsDecision);
+    const outlookMs = Date.parse(v3Outlook.tsDecision);
     const refitGeneratedAt = new Date(outlookMs + 5 * 86_400_000).toISOString();
     const refitMs = Date.parse(refitGeneratedAt);
 
@@ -483,7 +483,7 @@ describe("guardia de frescura y anti-inflación sobre live_matchday_v3_snapshot.
 
   it("aplica v3.2 normalmente cuando el snapshot v3 es fresco (<= 24 h) o cuando no está inflado", () => {
     const tottenhamOutlook = findOutlook(tottenhamIpswichRefit)!;
-    const outlookMs = Date.parse(OUTLOOK_SNAPSHOT_GENERATED_AT ?? tottenhamOutlook.tsDecision);
+    const outlookMs = Date.parse(tottenhamOutlook.tsDecision);
     const sameDayIso = new Date(outlookMs + 6 * 3_600_000).toISOString();
     const sameDayMs = Date.parse(sameDayIso);
 

@@ -16,7 +16,9 @@ import {
   type TeamMasterIndex,
 } from "@pitchlab/spacetime";
 import type { SpacetimeSignal } from "@pitchlab/ui/types";
+import { safeStatMtimeMs } from "./perf-cache";
 import { logSecurityEvent } from "./safe-logger";
+import { resolveSnapshotsRoot } from "./snapshots-config";
 
 interface LiveSnapshot {
   generated_at: string;
@@ -24,12 +26,24 @@ interface LiveSnapshot {
   team_master_records: readonly TeamMasterFeatureRecord[];
 }
 
+interface LiveOutlooksEdgeEnvelope {
+  generated_at?: string;
+  edge_matrix_live?: readonly LiveMatchupEdgeRecord[];
+}
+
 const LIVE_SNAPSHOT_FILE = "live_matchday_v3_snapshot.json";
+export const LIVE_OUTLOOKS_FILE = "live-outlooks.json";
 let cachedSpacetimeDataDir: string | null = null;
 const spacetimeJsonMemo = new Map<string, unknown>();
 let liveSnapshotMemo: LiveSnapshot | null = null;
 let artifactsMemo: LiveInferenceArtifacts | null = null;
 let cachedLiveGeneratedAt: string | null | undefined;
+let cachedLiveGeneratedAtMtimeMs = -1;
+let liveOutlooksMemo: {
+  filePath: string;
+  mtimeMs: number;
+  data: unknown;
+} | null = null;
 
 function readModuleDir(): string | null {
   try {
@@ -86,6 +100,48 @@ export function resolveSpacetimeDataDir(): string {
   throw new Error(`Unable to locate @pitchlab/spacetime/data (${LIVE_SNAPSHOT_FILE})`);
 }
 
+export function resolveLiveOutlooksFilePath(customPath?: string): string {
+  if (customPath) return customPath;
+  const fromEnv = process.env.PITCHLAB_LIVE_OUTLOOKS_PATH?.trim();
+  if (fromEnv) return fromEnv;
+  return path.join(resolveSnapshotsRoot(), LIVE_OUTLOOKS_FILE);
+}
+
+export function readLiveOutlooksJsonIfExists<T>(
+  customPath?: string,
+): { readonly data: T; readonly mtimeMs: number; readonly filePath: string } | null {
+  const filePath = resolveLiveOutlooksFilePath(customPath);
+  const mtimeMs = safeStatMtimeMs(filePath);
+  if (mtimeMs <= 0) {
+    if (liveOutlooksMemo?.filePath === filePath) {
+      liveOutlooksMemo = null;
+    }
+    return null;
+  }
+  if (
+    liveOutlooksMemo &&
+    liveOutlooksMemo.filePath === filePath &&
+    liveOutlooksMemo.mtimeMs === mtimeMs
+  ) {
+    return {
+      data: liveOutlooksMemo.data as T,
+      mtimeMs,
+      filePath,
+    };
+  }
+  try {
+    const parsed = JSON.parse(fs.readFileSync(filePath, "utf8")) as T;
+    liveOutlooksMemo = { filePath, mtimeMs, data: parsed };
+    return { data: parsed, mtimeMs, filePath };
+  } catch (err) {
+    logSecurityEvent("warn", "live_outlooks_read_failed", {
+      filePath,
+      error: err,
+    });
+    return null;
+  }
+}
+
 export function readSpacetimeDataJson<T>(fileName: string): T {
   if (spacetimeJsonMemo.has(fileName)) {
     return spacetimeJsonMemo.get(fileName) as T;
@@ -96,9 +152,7 @@ export function readSpacetimeDataJson<T>(fileName: string): T {
   return parsed;
 }
 
-export function readLiveSnapshotGeneratedAtFast(): string | null {
-  if (cachedLiveGeneratedAt !== undefined) return cachedLiveGeneratedAt;
-  const filePath = path.join(resolveSpacetimeDataDir(), LIVE_SNAPSHOT_FILE);
+function readGeneratedAtFromHead(filePath: string): string | null {
   const buffer = Buffer.allocUnsafe(4096);
   let bytesRead = 0;
   const fd = fs.openSync(filePath, "r");
@@ -109,8 +163,39 @@ export function readLiveSnapshotGeneratedAtFast(): string | null {
   }
   const head = buffer.toString("utf8", 0, bytesRead);
   const match = /"generated_at"\s*:\s*"([^"]+)"/.exec(head);
-  if (match?.[1]) {
-    cachedLiveGeneratedAt = match[1];
+  return match?.[1] ?? null;
+}
+
+export function readLiveSnapshotGeneratedAtFast(): string | null {
+  const livePath = resolveLiveOutlooksFilePath();
+  const liveMtime = safeStatMtimeMs(livePath);
+  if (liveMtime > 0) {
+    if (cachedLiveGeneratedAt !== undefined && cachedLiveGeneratedAtMtimeMs === liveMtime) {
+      return cachedLiveGeneratedAt;
+    }
+    try {
+      const fromLive = readGeneratedAtFromHead(livePath);
+      if (fromLive) {
+        cachedLiveGeneratedAt = fromLive;
+        cachedLiveGeneratedAtMtimeMs = liveMtime;
+        return cachedLiveGeneratedAt;
+      }
+    } catch (err) {
+      logSecurityEvent("warn", "live_outlooks_head_read_failed", {
+        livePath,
+        error: err,
+      });
+    }
+  }
+
+  if (cachedLiveGeneratedAt !== undefined && cachedLiveGeneratedAtMtimeMs === 0) {
+    return cachedLiveGeneratedAt;
+  }
+  const filePath = path.join(resolveSpacetimeDataDir(), LIVE_SNAPSHOT_FILE);
+  const fromFixture = readGeneratedAtFromHead(filePath);
+  if (fromFixture) {
+    cachedLiveGeneratedAt = fromFixture;
+    cachedLiveGeneratedAtMtimeMs = 0;
     return cachedLiveGeneratedAt;
   }
   const fallback = readSpacetimeDataJson<{
@@ -124,6 +209,7 @@ export function readLiveSnapshotGeneratedAtFast(): string | null {
   } else {
     cachedLiveGeneratedAt = null;
   }
+  cachedLiveGeneratedAtMtimeMs = 0;
   return cachedLiveGeneratedAt;
 }
 
@@ -174,6 +260,8 @@ const TEAM_ALIASES: Record<string, string> = {
   chivas: "guadalajara",
   "xolos tijuana": "tijuana",
   "racing santander": "real racing",
+  "borussia m gladbach": "borussia monchengladbach",
+  "m gladbach": "monchengladbach",
 };
 
 const TOKEN_ALIASES: Record<string, string> = {
@@ -295,12 +383,15 @@ let cache: {
   byLeague: Map<string, LeagueIndex>;
   signals: Map<string, SpacetimeSignal | null>;
   hourBucket: number;
+  liveOutlooksStamp: string;
 } | null = null;
 
 function getCache() {
   const hourBucket = Math.floor(Date.now() / 3_600_000);
-  if (cache && cache.hourBucket !== hourBucket) cache.signals.clear();
-  if (cache) {
+  const liveOutlooks = readLiveOutlooksJsonIfExists<LiveOutlooksEdgeEnvelope>();
+  const liveOutlooksStamp = liveOutlooks ? `${liveOutlooks.filePath}:${liveOutlooks.mtimeMs}` : "fixture";
+  if (cache && cache.liveOutlooksStamp === liveOutlooksStamp) {
+    if (cache.hourBucket !== hourBucket) cache.signals.clear();
     cache.hourBucket = hourBucket;
     return cache;
   }
@@ -312,6 +403,11 @@ function getCache() {
     entry.teams.push(team);
     byLeague.set(team.league, entry);
   }
+  for (const rec of liveOutlooks?.data.edge_matrix_live ?? []) {
+    const entry = byLeague.get(rec.league) ?? { teams: [], records: [] };
+    entry.records.push(rec);
+    byLeague.set(rec.league, entry);
+  }
   for (const rec of liveSnapshot.edge_matrix_records) {
     const entry = byLeague.get(rec.league) ?? { teams: [], records: [] };
     entry.records.push(rec);
@@ -322,6 +418,7 @@ function getCache() {
     byLeague,
     signals: new Map(),
     hourBucket,
+    liveOutlooksStamp,
   };
   return cache;
 }
