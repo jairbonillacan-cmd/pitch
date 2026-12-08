@@ -759,7 +759,7 @@ test.describe("PitchLab v4 Liquid Glass & Spacetime Suite E2E", () => {
     // SOCIAL-2: publicar con pick adjunto, me gusta y Ranking por teclado
     await page.goto("/app/social");
     if ((page.viewportSize()?.width ?? 1280) <= 640) {
-      await page.locator(".pl-com-composer-row").click();
+      await page.locator("#main .pl-com-composer-row:visible").first().click();
     }
     const composer = page.locator("form.pl-com-composer:visible");
     await composer.getByRole("button", { name: "Adjuntar pick" }).click();

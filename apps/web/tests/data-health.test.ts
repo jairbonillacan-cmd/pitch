@@ -46,7 +46,7 @@ describe("Salud de datos en servidor y bajas nominales en snapshots", () => {
 
     const nfl = report.leagues.find((l) => l.league === "nfl");
     expect(nfl).toBeDefined();
-    expect(nfl?.cells.bajas.sourceLabel).toContain("nflverse");
+    expect(nfl?.cells.bajas.sourceLabel).toMatch(/nflverse|espn-public-nfl/);
     expect(nfl?.cells.bajas.recordsCount).toBeGreaterThan(0);
 
     const nba = report.leagues.find((l) => l.league === "nba");

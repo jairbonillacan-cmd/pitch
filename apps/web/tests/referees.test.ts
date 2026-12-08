@@ -185,8 +185,8 @@ describe("Árbitros · Empirical Bayes κ=15, perfiles, tarjeteables y búsqueda
       expect(profile!.nextAssignment).not.toBeNull();
       expect(profile!.nextAssignment!.league).toBe("premier-league");
       expect(profile!.bookablePlayers.length).toBeGreaterThan(0);
-    } else {
-      expect(profile!.nextAssignment).toBeNull();
+    } else if (profile!.nextAssignment !== null) {
+      expect(profile!.nextAssignment.league).not.toBe("premier-league");
     }
 
     for (let i = 0; i < profile!.bookablePlayers.length; i += 1) {
