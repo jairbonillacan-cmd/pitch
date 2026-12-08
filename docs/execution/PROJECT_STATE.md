@@ -1,8 +1,8 @@
 # Estado del proyecto PitchLab
 
 > **Propósito:** que cualquier sesión retome el trabajo sin reconstruir el contexto. Se actualiza al cerrar cada fase.
-> **Última actualización:** 2026-11-27 · **Rama:** `gemini-dos` (**Plan Maestro Móvil App-Like, Rendimiento Web/Móvil, Seguridad & Cero-Fuga `be480cd0`..`897cb44f` certificado `13/13` PASS y validado en vivo sobre `.next`, listo en local y pendiente de `git push` autorizado por el usuario**; `main` en producción `https://pitchlab.mx` (`36c6e149` + `79c81f9a`) con Neon `28/28` migraciones, `PitchLab Spacetime v6.0` y `outputFileTracingExcludes` `< 250 MB`).
-> **Siguiente paso prioritario:** obtener **confirmación explícita del usuario antes de `git push origin gemini-dos`**, validar CI en `4` shards (`gh run list --limit 8`), y mergear `gemini-dos` → `main` (`https://pitchlab.mx`) validando en vivo antes de cerrar Issue `#4`.
+> **Última actualización:** 2026-12-08 · **Rama:** `jornada-5-bloques` (desde `origin/main` `5f27f2fb`, **sin `git push`**). `gemini-dos` (`c06084f7`) ya está fusionada en `main` (`dc8b9e23`, verificado con `git merge-base`); según el brief de la jornada, CI quedó en verde e Issue `#4` está cerrado.
+> **Siguiente paso prioritario:** revisar y autorizar el `git push` de `jornada-5-bloques` (6 commits `2573321b`..HEAD), y por separado refrescar las aserciones de datos dependientes de fecha (6 pruebas que ya fallan en `5f27f2fb`).
 
 ## Siguiente paso prioritario · Push autorizado, CI en 4 shards y despliegue a `main`
 
@@ -14,6 +14,22 @@
   4. **Acciones operativas que requieren credenciales del fundador:** verificación de dominio en Resend, conexión de Stripe Customer Portal (cambio/cancelación/reactivación/ciclo) y provisión de `BLOB_READ_WRITE_TOKEN` (o adaptador S3-compatible).
 
 ## Estado actual
+
+- **Jornada 5 bloques (`2573321b`..HEAD, 2026-12-08, rama local `jornada-5-bloques`, sin push):** ✅ un commit atómico por bloque más un commit de cierre:
+  - **B1 · Datos fiables (`2573321b`):** expansión Bzzoiro con pool acotado (1–6, 4 por defecto), presupuesto `--max-duration-ms` (420 s en CI) y salida limpia; reintentos `pull --rebase` + push (3×) en `odds-refresh` y `pre-mvp-snapshot`; Salud de datos Tier 1 (15 ligas) con momios de `market-lines.json`, XI probable desde `squads.json` y resumen Tier 2. 12 pruebas nuevas.
+  - **B2 · Notificaciones fase 2 (`babe089c`):** migración `0028` (tipos `pick_settled`/`market_alert`, `meta`, `dedupe_key` único, `social_blocks`, `users.avatar_preset`); `createPlatformNotification` idempotente; picks calificados y alertas de mercado llegan a la bandeja; `/app/notifications` con filtros y cursor (≤ 40); store de la campana aislado por socio y purgado al cerrar sesión. 13 pruebas nuevas.
+  - **B3 · Bloquear usuarios (`beac1b2a`):** `/api/social/blocks` (GET/POST/DELETE con `api-guards` y Zod estricto); el feed, los comentarios, las notificaciones, los follows y el consenso excluyen a los bloqueados en SQL; diálogo de bloqueo en posts y perfil; sección «Usuarios bloqueados» en Preferencias. 11 pruebas nuevas.
+  - **B4 · Avatares editoriales y overlays (`9a983cbc`):** 12 presets solo con tokens `--pl-*`; `PUT /api/me/avatar/preset` funciona sin S3/Blob; render consistente en cabecera, perfil, perfil público y posts; `NotificationInboxPanel` y `WinningTicketDialog` con `React.lazy`. 10 pruebas nuevas.
+  - **B5 · Deuda estructural:** `catalog-injury-lookup.ts` sale de `picks-catalog.ts` (4,321 → 4,151 líneas) y `pick-lab-bars.ts` sale de `platform-data.ts` (4,601 → 4,420 líneas), sin cambiar contratos públicos; `--shrink-baseline` deja el ratchet en 295 → 279 archivos y 6,030 → 5,778 violaciones (−252). 6 pruebas nuevas (incluye la regresión del guard).
+  - **Cierre (`37eb4800`):** la verificación viva encontró `/app/notifications` en 404 porque faltaba en `club-route-guard.ts`; corregido con prueba. Además, `.pl-acct-search-input` sube a 44 px y la e2e `salud-de-datos` se alinea con el XI probable de B1.
+  - **Métricas:**
+    - First Load JS: `/app/[league]/t/[teamSlug]` 460 → **461 kB** (sin recorte; esa ruta depende de `TeamProfileClubView` y del layout de `/app`, ambos en zona protegida); compartido 104 kB sin cambio; `/app/notifications` 246 kB.
+    - 52 pruebas nuevas.
+    - `pnpm build` y `build-storybook` OK.
+    - `pnpm e2e`: 90 passed, 3 failed, 3 skipped. Las 2 de `salud-de-datos` se corrigieron; la de CLS (0.0251 en `/app/picks` móvil) no se reproduce al repetir: 4/4 PASS.
+    - Unit: todo en verde salvo 6 pruebas dependientes de datos/fecha que fallan idéntico en `5f27f2fb` (`snapshot-congruence` nba, `compare-and-search`, `outlook`, `props-v6`, `referees`, `standings-brackets`).
+  - **Verificación viva en `127.0.0.1:6512` (beta PIN `2026`):** `/app/notifications`, `/app/social`, `/app/account?tab=prefs`, `/app/admin` y `/app` a 1440×900 y 375×812, oscuro y claro (20 combinaciones): todas responden 200, con 0 errores de consola o página, 0 respuestas 5xx, 0 px de desborde, 0 objetivos < 44 px y 0 inputs móviles < 16 px.
+
 
 - **Plan Maestro Móvil App-Like, Rendimiento Web/Móvil, Seguridad & Cero-Fuga (`be480cd0`..`897cb44f`, 2026-11-27):** ✅ implementado bajo consenso de 3 agentes verificadores (`auditor-movil-ux`, `auditor-perf`, `auditor-sec`), certificado **`13/13` compuertas PASS** y validado en runtime real (`next start` + Chromium):
   - **Fase 1 (`be480cd0`..`92d8b21e`) · Overlays, Toasts, A11y y Estabilidad E2E:** añadidos `inert` al cerrar toasts y espera explícita antes de `AxeBuilder`, contraste WCAG AA, objetivos táctiles `>= 44 px` y locators acotados a `#main ...:visible` para streaming `<Suspense>`.
