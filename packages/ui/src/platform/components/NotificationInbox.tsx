@@ -25,163 +25,37 @@ import {
 } from "../platform-provider";
 import { handleRovingTablistKeyDown } from "../navigation-helpers";
 import { MaestroIcon, type MaestroIconName } from "./MaestroPrimitives";
+import {
+  getEmptyInboxServerRows,
+  getEmptyNotificationReadIds,
+  getInboxServerRows,
+  loadNotificationReadIds,
+  markInboxServerRead,
+  markNotificationsRead,
+  refreshInboxServerRows,
+  subscribeInboxServerRows,
+  subscribeNotificationReadIds,
+  unmarkNotificationsRead,
+} from "../notification-inbox-store";
 import { useSheetSwipeDismiss } from "./use-sheet-swipe-dismiss";
 
-const READ_KEY = "pl-notif-read-v1";
-const READ_CAP = 300;
-const EMPTY_SET: ReadonlySet<string> = new Set();
-let readSnapshot: ReadonlySet<string> | null = null;
-const readListeners = new Set<() => void>();
-
-function loadRead(): ReadonlySet<string> {
-  if (readSnapshot) return readSnapshot;
-  try {
-    const raw = window.localStorage.getItem(READ_KEY);
-    const arr: unknown = raw ? JSON.parse(raw) : [];
-    readSnapshot = new Set(Array.isArray(arr) ? arr.filter((v): v is string => typeof v === "string") : []);
-  } catch (err) {
-    void err;
-    readSnapshot = new Set();
-  }
-  return readSnapshot;
-}
-
-function markRead(ids: readonly string[]): void {
-  const next = new Set(loadRead());
-  let changed = false;
-  for (const id of ids) {
-    if (!next.has(id)) {
-      next.add(id);
-      changed = true;
-    }
-  }
-  if (!changed) return;
-  readSnapshot = next;
-  try {
-    window.localStorage.setItem(READ_KEY, JSON.stringify([...next].slice(-READ_CAP)));
-  } catch (err) {
-    void err;
-  }
-  for (const fn of readListeners) fn();
-}
-
-function unmarkRead(ids: readonly string[]): void {
-  const next = new Set(loadRead());
-  let changed = false;
-  for (const id of ids) {
-    if (next.delete(id)) changed = true;
-  }
-  if (!changed) return;
-  readSnapshot = next;
-  try {
-    window.localStorage.setItem(READ_KEY, JSON.stringify([...next].slice(-READ_CAP)));
-  } catch (err) {
-    void err;
-  }
-  for (const fn of readListeners) fn();
-}
-
-function subscribeRead(fn: () => void): () => void {
-  readListeners.add(fn);
-  const onStorage = (e: StorageEvent) => {
-    if (e.key !== READ_KEY) return;
-    readSnapshot = null;
-    fn();
-  };
-  window.addEventListener("storage", onStorage);
-  return () => {
-    readListeners.delete(fn);
-    window.removeEventListener("storage", onStorage);
-  };
-}
-
 function useReadIds(): ReadonlySet<string> {
-  return useSyncExternalStore(subscribeRead, loadRead, () => EMPTY_SET);
-}
-
-const EMPTY_SOCIAL: readonly ServerSocialNotification[] = [];
-let socialSnapshot: readonly ServerSocialNotification[] = EMPTY_SOCIAL;
-let socialFetchPromise: Promise<void> | null = null;
-const socialListeners = new Set<() => void>();
-
-function notifySocialListeners(): void {
-  for (const fn of socialListeners) fn();
-}
-
-function setSocialSnapshot(next: readonly ServerSocialNotification[]): void {
-  socialSnapshot = next;
-  notifySocialListeners();
-}
-
-function fetchSocialNotifications(): void {
-  if (socialFetchPromise || typeof window === "undefined") return;
-  socialFetchPromise = (async () => {
-    try {
-      const res = await fetch("/api/me/notifications", { credentials: "same-origin" });
-      if (!res.ok) return;
-      const data = (await res.json().catch(() => null)) as { notifications?: ServerSocialNotification[] } | null;
-      if (data && Array.isArray(data.notifications)) {
-        setSocialSnapshot(data.notifications);
-      }
-    } catch (err) {
-      void err;
-    } finally {
-      socialFetchPromise = null;
-    }
-  })();
-}
-
-function markSocialServerRead(ids?: readonly string[]): void {
-  const targetSet = ids ? new Set(ids) : null;
-  const unreadIds = socialSnapshot
-    .filter((row) => row.readAt === null && (!targetSet || targetSet.has(row.id)))
-    .map((row) => row.id);
-  if (unreadIds.length === 0) return;
-
-  const nowIso = new Date().toISOString();
-  const unreadSet = new Set(unreadIds);
-  setSocialSnapshot(
-    socialSnapshot.map((row) => (unreadSet.has(row.id) ? { ...row, readAt: nowIso } : row)),
-  );
-
-  void (async () => {
-    try {
-      await fetch("/api/me/notifications/read", {
-        method: "POST",
-        credentials: "same-origin",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify(ids ? { ids: unreadIds } : {}),
-      });
-    } catch (err) {
-      void err;
-    }
-  })();
-}
-
-function subscribeSocial(fn: () => void): () => void {
-  socialListeners.add(fn);
-  return () => {
-    socialListeners.delete(fn);
-  };
+  return useSyncExternalStore(subscribeNotificationReadIds, loadNotificationReadIds, getEmptyNotificationReadIds);
 }
 
 function useSocialNotifications(enabled: boolean): readonly ServerSocialNotification[] {
-  const rows = useSyncExternalStore(subscribeSocial, () => socialSnapshot, () => EMPTY_SOCIAL);
+  const rows = useSyncExternalStore(subscribeInboxServerRows, getInboxServerRows, getEmptyInboxServerRows);
   useEffect(() => {
-    if (!enabled) {
-      if (socialSnapshot.length > 0) setSocialSnapshot(EMPTY_SOCIAL);
-      return;
-    }
-    fetchSocialNotifications();
+    if (!enabled) return;
+    void refreshInboxServerRows();
     const onVisible = (): void => {
-      if (document.visibilityState === "visible") fetchSocialNotifications();
+      if (document.visibilityState === "visible") void refreshInboxServerRows();
     };
     document.addEventListener("visibilitychange", onVisible);
     return () => document.removeEventListener("visibilitychange", onVisible);
   }, [enabled]);
-  return enabled ? rows : EMPTY_SOCIAL;
+  return enabled ? rows : getEmptyInboxServerRows();
 }
-
 let liveAlertsSnapshot: readonly LiveAlertRow[] | null = null;
 let liveAlertsPromise: Promise<void> | null = null;
 const liveAlertsListeners = new Set<() => void>();
@@ -262,6 +136,7 @@ export interface NotificationInboxPanelProps {
   onOpenItem: (item: PlatformNotification) => void;
   onMarkAllRead: () => void;
   onBrowse: () => void;
+  onViewAll?: () => void;
   titleId?: string;
   listRef?: React.RefObject<HTMLDivElement | null>;
 }
@@ -275,6 +150,7 @@ export function NotificationInboxPanel({
   onOpenItem,
   onMarkAllRead,
   onBrowse,
+  onViewAll,
   titleId,
   listRef,
 }: NotificationInboxPanelProps): React.JSX.Element {
@@ -417,9 +293,22 @@ export function NotificationInboxPanel({
         )}
       </div>
 
-      {items.length > 0 ? (
+      {items.length > 0 || onViewAll ? (
         <div className="pl-notif-bottom">
           <span className="num">{total > 0 ? `${total} sin leer` : "Todo al día"}</span>
+          {onViewAll ? (
+            <a
+              href="/app/notifications"
+              className="pl-notif-link pl-notif-view-all inline-flex items-center gap-1.5"
+              onClick={(e) => {
+                e.preventDefault();
+                onViewAll();
+              }}
+            >
+              <span>Ver todas</span>
+              <MaestroIcon name="arrowRight" size={12} />
+            </a>
+          ) : null}
         </div>
       ) : null}
     </div>
@@ -456,7 +345,7 @@ export function NotificationBell(): React.JSX.Element {
       const nextOpen = (e as ToggleEvent).newState === "open";
       setOpen(nextOpen);
       if (nextOpen && socialEnabled) {
-        markSocialServerRead();
+        void markInboxServerRead();
       }
     };
     menu.addEventListener("beforetoggle", onToggle);
@@ -608,8 +497,8 @@ export function NotificationBell(): React.JSX.Element {
             titleId={titleId}
             listRef={listRef}
             onOpenItem={(n) => {
-              markRead([n.id]);
-              if (n.serverId) markSocialServerRead([n.serverId]);
+              markNotificationsRead([n.id]);
+              if (n.serverId) void markInboxServerRead([n.serverId]);
               close();
               navigateTo(n.href);
             }}
@@ -617,8 +506,8 @@ export function NotificationBell(): React.JSX.Element {
               const newlyReadLocal = items
                 .filter((n) => !n.serverId && !effectiveReadIds.has(n.id))
                 .map((n) => n.id);
-              markRead(items.map((n) => n.id));
-              if (socialEnabled) markSocialServerRead();
+              markNotificationsRead(items.map((n) => n.id));
+              if (socialEnabled) void markInboxServerRead();
               if (newlyReadLocal.length > 0) {
                 pushToast(
                   "Notificaciones marcadas como leídas.",
@@ -626,7 +515,7 @@ export function NotificationBell(): React.JSX.Element {
                   {
                     actionLabel: "Deshacer",
                     onAction: () => {
-                      unmarkRead(newlyReadLocal);
+                      unmarkNotificationsRead(newlyReadLocal);
                     },
                   },
                 );
@@ -636,6 +525,14 @@ export function NotificationBell(): React.JSX.Element {
               close();
               navigateTo("/app");
             }}
+            {...(socialEnabled
+              ? {
+                  onViewAll: () => {
+                    close();
+                    navigateTo("/app/notifications");
+                  },
+                }
+              : {})}
           />
         ) : (
           <h2 id={titleId} className="sr-only">

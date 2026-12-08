@@ -181,6 +181,7 @@ describe("Auditoría HTTP edge cases en rutas /api/**", () => {
       expect.anything(),
       expect.any(String),
       40,
+      { filter: "all", before: null },
     );
 
     const rAlerts = await getLiveAlerts(

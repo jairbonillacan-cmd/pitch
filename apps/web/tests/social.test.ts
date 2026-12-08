@@ -170,10 +170,23 @@ describe("comunidad: rutas de avisos sociales", () => {
     expect(getRes.headers.get("cache-control")).toBe("private, no-store");
     expect(getRes.headers.get("x-content-type-options")).toBe("nosniff");
     expect(await getRes.json()).toMatchObject({ notifications: [{ id: n1, actorHandle: "ana_mx" }] });
-    expect(mocks.listSocialNotifications).toHaveBeenCalledWith({}, "u1", 40);
+    expect(mocks.listSocialNotifications).toHaveBeenCalledWith({}, "u1", 40, { filter: "all", before: null });
 
     await getMyNotifications(new Request("http://localhost:9990/api/me/notifications?limit=200"));
-    expect(mocks.listSocialNotifications).toHaveBeenLastCalledWith({}, "u1", 40);
+    expect(mocks.listSocialNotifications).toHaveBeenLastCalledWith({}, "u1", 40, { filter: "all", before: null });
+
+    await getMyNotifications(
+      new Request("http://localhost:9990/api/me/notifications?filter=picks&before=2026-11-12T12:00:00.000Z&limit=10"),
+    );
+    expect(mocks.listSocialNotifications).toHaveBeenLastCalledWith({}, "u1", 10, {
+      filter: "picks",
+      before: new Date("2026-11-12T12:00:00.000Z"),
+    });
+
+    await getMyNotifications(
+      new Request("http://localhost:9990/api/me/notifications?filter=evil&before=not-a-date"),
+    );
+    expect(mocks.listSocialNotifications).toHaveBeenLastCalledWith({}, "u1", 40, { filter: "all", before: null });
 
     mocks.markSocialNotificationsRead.mockResolvedValue(2);
     const readIdsRes = await postReadNotifications(

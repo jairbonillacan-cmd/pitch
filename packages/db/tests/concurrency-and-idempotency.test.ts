@@ -58,7 +58,7 @@ beforeEach(async () => {
   db = drizzle(pgliteClient);
 });
 
-describe("PGlite 0000..0027 · concurrencia e idempotencia", () => {
+describe("PGlite 0000..0028 · concurrencia e idempotencia", () => {
   it("watchlist: altas y bajas paralelas son idempotentes y sin duplicados", async () => {
     const member = await newMember("watch@example.com", "watch_mx");
 

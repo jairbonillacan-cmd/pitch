@@ -99,6 +99,7 @@ import {
 } from "./screener-views";
 import { triggerHaptic } from "./navigation-helpers";
 import { clearClientJsonCache, setClientJsonCacheScope } from "./hooks/useClientJsonCache";
+import { resetNotificationInboxStore, setNotificationInboxScope } from "./notification-inbox-store";
 import type {
   JournalEntry,
   MatchPick,
@@ -173,6 +174,7 @@ const PRIVATE_SESSION_STORAGE_KEYS = [
 
 export function clearClientSessionArtifacts(): void {
   clearClientJsonCache();
+  resetNotificationInboxStore();
   if (typeof window === "undefined") return;
   try {
     const ls = window.localStorage;
@@ -731,9 +733,13 @@ export function PlatformProvider({
   const [viewerIdentity, setViewerIdentity] = useState(initialViewerIdentity);
   const [clientSupplement, setClientSupplement] = useState<ScopedPlatformSupplement | null>(null);
   const currentScopeKey = `${viewerRole}:${viewerIdentity?.handle ?? "anon"}:${incomingRawDataset.isServerRedactedForVisitor ? "1" : "0"}`;
+  const inboxScopeKey = viewerIdentity?.handle ? `${viewerRole}:${viewerIdentity.handle}` : null;
   useLayoutEffect(() => {
     setClientJsonCacheScope(currentScopeKey);
   }, [currentScopeKey]);
+  useLayoutEffect(() => {
+    setNotificationInboxScope(inboxScopeKey);
+  }, [inboxScopeKey]);
   const registerClientSupplement = useCallback((payload: ScopedPlatformSupplement) => {
     startTransition(() => {
       setClientSupplement((prev) => {

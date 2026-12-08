@@ -9,6 +9,7 @@ import {
   getEmailPreferences,
   grantDays,
   listScheduledEmails,
+  listSocialNotifications,
   scheduledEmails,
   sealedPicks,
   setEmailPreferences,
@@ -213,6 +214,10 @@ describe("pick calificado", () => {
     const again = await settleAndNotify(db, mailer, { userId: u.id, pickId: pick.pickId, result: "lost", now });
     expect(again.settled).toBe(false);
     expect(sent).toHaveLength(1);
+    const inbox = await listSocialNotifications(db, u.id, 40, { filter: "picks" });
+    expect(inbox).toHaveLength(1);
+    expect(inbox[0]).toMatchObject({ kind: "pick_settled", tone: "won", href: "/app/lab", actorHandle: null });
+    expect(inbox[0]?.title).toBe("Pick ganado en tu récord");
   }, TIMEOUT);
 
   it("si Resend falla, el pick queda calificado de todos modos", async () => {

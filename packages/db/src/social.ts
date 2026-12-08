@@ -10,6 +10,7 @@ import {
   socialFollows,
   socialLikes,
   socialModerationLogs,
+  socialBlocks,
   socialPosts,
   socialReports,
   tipsterProfiles,
@@ -1146,18 +1147,38 @@ export async function getSocialPostById(
 }
 
 export type SocialNotificationKind = "comment" | "comment_reply" | "mention" | "follow" | "like";
+export type PlatformNotificationKind = "pick_settled" | "market_alert";
+export type InboxNotificationKind = SocialNotificationKind | PlatformNotificationKind;
+export type InboxNotificationFilter = "all" | "picks" | "community";
+
+export const INBOX_NOTIFICATION_FILTERS: readonly InboxNotificationFilter[] = ["all", "picks", "community"];
+export const PLATFORM_NOTIFICATION_KINDS: readonly PlatformNotificationKind[] = ["pick_settled", "market_alert"];
+const SOCIAL_NOTIFICATION_KINDS: readonly SocialNotificationKind[] = ["comment", "comment_reply", "mention", "follow", "like"];
+
+export function isInboxNotificationFilter(value: unknown): value is InboxNotificationFilter {
+  return typeof value === "string" && (INBOX_NOTIFICATION_FILTERS as readonly string[]).includes(value);
+}
 
 export interface SocialNotificationRow {
   id: string;
-  kind: SocialNotificationKind;
-  actorHandle: string;
-  actorName: string;
+  kind: InboxNotificationKind;
+  actorHandle: string | null;
+  actorName: string | null;
   postId: string | null;
   commentId: string | null;
   postExcerpt: string | null;
   likeCount: number;
   createdAt: string;
   readAt: string | null;
+  title?: string;
+  body?: string;
+  href?: string;
+  tone?: "won" | "lost" | "void" | "alert";
+}
+
+export interface ListInboxOptions {
+  filter?: InboxNotificationFilter;
+  before?: Date | null;
 }
 
 function excerptOf(body: string | null): string | null {
@@ -1171,8 +1192,17 @@ export async function listSocialNotifications(
   db: Db,
   userId: string,
   limit: number = SOCIAL_LIMITS.notificationsPageMax,
+  options: ListInboxOptions = {},
 ): Promise<SocialNotificationRow[]> {
   const safeLimit = clampPageLimit(limit, SOCIAL_LIMITS.notificationsPageMax, SOCIAL_LIMITS.notificationsPageMax);
+  const filter = options.filter ?? "all";
+  const kinds: readonly InboxNotificationKind[] =
+    filter === "picks"
+      ? PLATFORM_NOTIFICATION_KINDS
+      : filter === "community"
+        ? SOCIAL_NOTIFICATION_KINDS
+        : [...SOCIAL_NOTIFICATION_KINDS, ...PLATFORM_NOTIFICATION_KINDS];
+  const before = options.before instanceof Date && Number.isFinite(options.before.getTime()) ? options.before : null;
   const rows = await db
     .select({
       id: notifications.id,
@@ -1181,6 +1211,7 @@ export async function listSocialNotifications(
       actorName: users.displayName,
       postId: notifications.postId,
       commentId: notifications.commentId,
+      meta: notifications.meta,
       postBody: socialPosts.body,
       commentBody: socialComments.body,
       likeCount: sql<number>`case when ${notifications.kind} = 'like' and ${notifications.postId} is not null then (select count(*)::int from ${socialLikes} where ${socialLikes.postId} = ${notifications.postId} and ${socialLikes.userId} <> ${notifications.userId}) else 0 end`,
@@ -1188,14 +1219,15 @@ export async function listSocialNotifications(
       readAt: notifications.readAt,
     })
     .from(notifications)
-    .innerJoin(users, eq(users.id, notifications.actorUserId))
+    .leftJoin(users, eq(users.id, notifications.actorUserId))
     .leftJoin(socialPosts, eq(socialPosts.id, notifications.postId))
     .leftJoin(socialComments, eq(socialComments.id, notifications.commentId))
     .where(
       and(
         eq(notifications.userId, userId),
-        isNotNull(users.handle),
-        eq(users.socialPauseEnabled, false),
+        inArray(notifications.kind, [...kinds]),
+        before ? lt(notifications.createdAt, before) : undefined,
+        sql`(${notifications.kind} in ('pick_settled', 'market_alert') or (${users.handle} is not null and ${users.socialPauseEnabled} = false and not exists (select 1 from ${socialBlocks} where ${socialBlocks.blockerUserId} = ${notifications.userId} and ${socialBlocks.blockedUserId} = ${notifications.actorUserId})))`,
         sql`(${notifications.postId} is null or (${socialPosts.id} is not null and ${socialPosts.isHiddenByModeration} = false))`,
         sql`(${notifications.commentId} is null or (${socialComments.id} is not null and ${socialComments.isHiddenByModeration} = false))`,
       ),
@@ -1205,21 +1237,39 @@ export async function listSocialNotifications(
 
   return rows
     .filter((r) => r.kind !== "like" || r.likeCount > 0)
-    .map((r) => ({
-      id: r.id,
-      kind: r.kind as SocialNotificationKind,
-      actorHandle: r.actorHandle!,
-      actorName: r.actorName ?? r.actorHandle!,
-      postId: r.postId,
-      commentId: r.commentId ?? null,
-      postExcerpt:
-        r.kind === "comment_reply" || r.kind === "mention"
-          ? excerptOf(r.commentBody ?? r.postBody)
-          : excerptOf(r.postBody),
-      likeCount: r.likeCount,
-      createdAt: r.createdAt.toISOString(),
-      readAt: r.readAt ? r.readAt.toISOString() : null,
-    }));
+    .map((r): SocialNotificationRow => {
+      const base = {
+        id: r.id,
+        kind: r.kind as InboxNotificationKind,
+        postId: r.postId,
+        commentId: r.commentId ?? null,
+        likeCount: r.likeCount,
+        createdAt: r.createdAt.toISOString(),
+        readAt: r.readAt ? r.readAt.toISOString() : null,
+      };
+      if (r.kind === "pick_settled" || r.kind === "market_alert") {
+        const meta = r.meta;
+        return {
+          ...base,
+          actorHandle: null,
+          actorName: null,
+          postExcerpt: meta?.body ?? null,
+          title: meta?.title ?? "",
+          body: meta?.body ?? "",
+          href: meta?.href ?? "/app",
+          ...(meta?.tone ? { tone: meta.tone } : {}),
+        };
+      }
+      return {
+        ...base,
+        actorHandle: r.actorHandle,
+        actorName: r.actorName ?? r.actorHandle,
+        postExcerpt:
+          r.kind === "comment_reply" || r.kind === "mention"
+            ? excerptOf(r.commentBody ?? r.postBody)
+            : excerptOf(r.postBody),
+      };
+    });
 }
 
 export async function markSocialNotificationsRead(

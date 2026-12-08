@@ -15,6 +15,7 @@ export * from "./signup";
 export * from "./profiles";
 export * from "./emails";
 export * from "./social";
+export * from "./notifications";
 export * from "./transfers";
 export * from "./coupons";
 export * from "./preferences";

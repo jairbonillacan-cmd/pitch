@@ -1,10 +1,3 @@
-/**
- * Esquema PostgreSQL (Neon, ADR-007) de PitchLab con Drizzle.
- *
- * - Datos del socio: bitácora sellada, vigilancia y preferencias (hoy viven en el navegador).
- * - Crecimiento y cobro: tablas de docs/product/VISION_REESTRUCTURA_CLAUDE_GROWTH.md §4.2.
- * Montos en centavos MXN (`integer`), fechas en `timestamptz` UTC.
- */
 import { sql } from "drizzle-orm";
 import {
   type AnyPgColumn,
@@ -30,29 +23,23 @@ import {
 const createdAt = () => timestamp("created_at", { withTimezone: true }).notNull().defaultNow();
 const ts = (name: string) => timestamp(name, { withTimezone: true });
 
-// ---------------------------------------------------------------------------
-// Usuarios y datos del socio
-// ---------------------------------------------------------------------------
-
 export const users = pgTable("users", {
   id: uuid("id").primaryKey().defaultRandom(),
-  /** Cuenta de Better Auth (auth_user.id). Se liga al primer inicio de sesión. */
   authUserId: text("auth_user_id").unique(),
   email: text("email").notNull().unique(),
   displayName: text("display_name"),
   handle: text("handle").unique(),
   bio: varchar("bio", { length: 160 }),
   avatarUrl: text("avatar_url"),
+  avatarPreset: text("avatar_preset"),
   xUsername: text("x_username"),
   xLinkedAt: ts("x_linked_at"),
   referralCode: text("referral_code").unique(),
-  /** Referencia SPEI permanente y única ligada a la cuenta del socio (`PL-{HANDLE}-{4}`). */
   speiReferenceCode: text("spei_reference_code").unique(),
   isAmbassador: boolean("is_ambassador").notNull().default(false),
   isAdult: boolean("is_adult").notNull().default(false),
   publicProfile: boolean("public_profile").notNull().default(true),
   socialPauseEnabled: boolean("social_pause_enabled").notNull().default(false),
-  /** Paso 2 del registro: fecha de nacimiento (`AAAA-MM-DD`) y consentimientos con versión. */
   birthDate: date("birth_date"),
   termsVersion: text("terms_version"),
   termsAcceptedAt: ts("terms_accepted_at"),
@@ -61,7 +48,6 @@ export const users = pgTable("users", {
   createdAt: createdAt(),
 });
 
-/** Bitácora: picks sellados antes del inicio, con su liquidación. */
 export interface SealedParlayLegSpec {
   pickId: string;
   gameId: string;
@@ -106,7 +92,6 @@ export const sealedPicks = pgTable(
     clvPct: numeric("clv_pct", { precision: 6, scale: 2 }),
     status: text("status").notNull().default("pending"),
     note: varchar("note", { length: 280 }),
-    /** SHA-256 del contenido sellado: prueba de que no se editó después del inicio. */
     sealHash: char("seal_hash", { length: 64 }).notNull(),
     sealedAt: ts("sealed_at").notNull().defaultNow(),
     kickoffAt: ts("kickoff_at").notNull(),
@@ -138,7 +123,6 @@ export const watchlist = pgTable(
       .references(() => users.id, { onDelete: "cascade" }),
     gameId: text("game_id").notNull(),
     createdAt: createdAt(),
-    /** Avisos de «Siguiendo» (EN-VIVO-1, migración 0022). */
     alertKickoff: boolean("alert_kickoff").notNull().default(true),
     alertGoals: boolean("alert_goals").notNull().default(true),
     alertFinal: boolean("alert_final").notNull().default(true),
@@ -175,7 +159,6 @@ export const userPreferences = pgTable(
     unitMxnCentavos: integer("unit_mxn_centavos").notNull().default(10000),
     showMxnBalance: boolean("show_mxn_balance").notNull().default(false),
     publicRecordVisible: boolean("public_record_visible").notNull().default(true),
-    /** Correo cuando se califica un pick de la bitácora. Solo con consentimiento: apagado por defecto. */
     emailPickResults: boolean("email_pick_results").notNull().default(false),
     emailValueAlerts: boolean("email_value_alerts").notNull().default(true),
     emailBeforeMatch: boolean("email_before_match").notNull().default(false),
@@ -187,11 +170,8 @@ export const userPreferences = pgTable(
     pauseCommunity: boolean("pause_community").notNull().default(false),
     responsiblePauseKind: text("responsible_pause_kind"),
     responsiblePauseUntil: ts("responsible_pause_until"),
-    /** Privacidad de Mi récord por bloque y dato. */
     recordPrivacy: jsonb("record_privacy").notNull().default(sql`'{}'::jsonb`),
-    /** Banca inicial en pesos (centavos); nunca pública. */
     bankrollStartMxnCentavos: integer("bankroll_start_mxn_centavos"),
-    /** Ligas y equipos seguidos en Comunidad (`{ leagues: string[], teams: string[] }`). */
     followedTopics: jsonb("followed_topics")
       .notNull()
       .default(sql`'{"leagues":[],"teams":[]}'::jsonb`),
@@ -216,11 +196,6 @@ export const userPreferences = pgTable(
   ],
 );
 
-/**
- * Correos transaccionales que ya se mandaron, quedaron programados en Resend o en espera
- * (>28 días para recordatorios de renovación/expiración). La clave `(user_id, kind, cycle_key)`
- * evita duplicados dentro de un mismo ciclo y permite ciclos repetidos tras nuevas activaciones.
- */
 export const scheduledEmails = pgTable(
   "scheduled_emails",
   {
@@ -228,11 +203,8 @@ export const scheduledEmails = pgTable(
     userId: uuid("user_id")
       .notNull()
       .references(() => users.id, { onDelete: "cascade" }),
-    /** `welcome`, `trial_ending`, `trial_ended`, `payment_receipt`, `renewal_reminder`, `access_expired` o `transfer_rejected`. */
     kind: text("kind").notNull(),
-    /** Permite distinguir ciclos (por ejemplo, `transfer:<id>` o `default`). */
     cycleKey: text("cycle_key").notNull().default("default"),
-    /** Id del correo en Resend. */
     providerId: text("provider_id"),
     sendAt: ts("send_at").notNull(),
     status: text("status").notNull().default("pending"),
@@ -244,10 +216,6 @@ export const scheduledEmails = pgTable(
     check("scheduled_emails_status_ck", sql`${t.status} IN ('pending', 'scheduled', 'sent', 'canceled', 'failed')`),
   ],
 );
-
-// ---------------------------------------------------------------------------
-// A. Banderas operativas
-// ---------------------------------------------------------------------------
 
 export const platformRuntimeFlags = pgTable("platform_runtime_flags", {
   key: text("key").primaryKey(),
@@ -274,10 +242,6 @@ export const adminAuditLogs = pgTable(
     index("admin_audit_logs_actor_idx").on(t.actorUserId),
   ],
 );
-
-// ---------------------------------------------------------------------------
-// B. Suscripción y días concedidos
-// ---------------------------------------------------------------------------
 
 export const subscriptions = pgTable(
   "subscriptions",
@@ -343,10 +307,6 @@ export const entitlementGrants = pgTable(
   ],
 );
 
-// ---------------------------------------------------------------------------
-// C. Escudo anti-abuso de la prueba gratis
-// ---------------------------------------------------------------------------
-
 export const trialFingerprints = pgTable(
   "trial_fingerprints",
   {
@@ -381,10 +341,6 @@ export const trialFingerprints = pgTable(
     ),
   ],
 );
-
-// ---------------------------------------------------------------------------
-// D. Referido doble vía
-// ---------------------------------------------------------------------------
 
 export const referralGrants = pgTable(
   "referral_grants",
@@ -426,10 +382,6 @@ export const referralGrants = pgTable(
   ],
 );
 
-// ---------------------------------------------------------------------------
-// E. Tipsters oficiales
-// ---------------------------------------------------------------------------
-
 export const tipsterProfiles = pgTable(
   "tipster_profiles",
   {
@@ -446,7 +398,6 @@ export const tipsterProfiles = pgTable(
     defaultWeeklySlug: text("default_weekly_slug").notNull().unique(),
     payoutMethod: text("payout_method").notNull().default("spei_manual"),
     stripeConnectAccountId: text("stripe_connect_account_id").unique(),
-    /** Stripe confirmó que la cuenta conectada puede recibir transferencias. */
     connectPayoutsEnabled: boolean("connect_payouts_enabled").notNull().default(false),
     clabeEncrypted: text("clabe_encrypted"),
     isActive: boolean("is_active").notNull().default(true),
@@ -508,12 +459,9 @@ export const tipsterCommissionLedger = pgTable(
     commissionCentavosMxn: integer("commission_centavos_mxn").notNull(),
     status: text("status").notNull(),
     clearsAt: ts("clears_at").notNull(),
-    /** Marca de reclamo atómico mientras se ejecuta la transferencia en Stripe Connect. */
     claimStartedAt: ts("claim_started_at"),
     payoutBatchId: uuid("payout_batch_id"),
-    /** Transferencia de Stripe Connect que pagó este asiento. */
     stripeTransferId: text("stripe_transfer_id").unique(),
-    /** Nota o referencia humana para liquidaciones manuales (Beta 1.0). */
     payoutNote: text("payout_note"),
     paidOutAt: ts("paid_out_at"),
     createdAt: createdAt(),
@@ -531,10 +479,6 @@ export const tipsterCommissionLedger = pgTable(
     ),
   ],
 );
-
-// ---------------------------------------------------------------------------
-// F. Pick abierto semanal
-// ---------------------------------------------------------------------------
 
 export const publicWeeklyPicks = pgTable(
   "public_weekly_picks",
@@ -568,10 +512,6 @@ export const publicWeeklyPicks = pgTable(
   ],
 );
 
-// ---------------------------------------------------------------------------
-// G. Comunidad VIP
-// ---------------------------------------------------------------------------
-
 export const socialPosts = pgTable(
   "social_posts",
   {
@@ -579,13 +519,11 @@ export const socialPosts = pgTable(
     authorUserId: uuid("author_user_id")
       .notNull()
       .references(() => users.id),
-    /** Partido del pick adjunto; null en una publicación sin pick. */
     gameId: text("game_id"),
     leagueLabel: text("league_label").notNull(),
     matchLabel: text("match_label").notNull(),
     originType: text("origin_type").notNull(),
     pickBadge: text("pick_badge").notNull(),
-    /** Pick adjunto tal como se publicó (id, cuota, unidades, probabilidad del modelo). */
     pick: jsonb("pick"),
     sealedJournalEntryId: uuid("sealed_journal_entry_id").references(() => sealedPicks.id),
     authorRoleBadgeSnapshot: text("author_role_badge_snapshot").notNull(),
@@ -630,7 +568,6 @@ export const socialComments = pgTable(
   ],
 );
 
-/** «Me gusta»: uno por socio y publicación. */
 export const socialLikes = pgTable(
   "social_likes",
   {
@@ -645,7 +582,6 @@ export const socialLikes = pgTable(
   (t) => [primaryKey({ columns: [t.postId, t.userId] })],
 );
 
-/** Marcas de «Útil» en respuestas de Comunidad. */
 export const socialCommentLikes = pgTable(
   "social_comment_likes",
   {
@@ -663,7 +599,6 @@ export const socialCommentLikes = pgTable(
   ],
 );
 
-/** A quién sigue cada socio. */
 export const socialFollows = pgTable(
   "social_follows",
   {
@@ -689,7 +624,6 @@ export const socialModerationLogs = pgTable("social_moderation_logs", {
   createdAt: createdAt(),
 });
 
-/** Reportes de publicaciones y comentarios en Comunidad. */
 export const socialReports = pgTable(
   "social_reports",
   {
@@ -729,7 +663,6 @@ export const socialReports = pgTable(
   ],
 );
 
-/** Avisos sociales de la campana: comentarios, nuevos seguidores y «me gusta» agrupados. */
 export const notifications = pgTable(
   "notifications",
   {
@@ -738,29 +671,74 @@ export const notifications = pgTable(
       .notNull()
       .references(() => users.id, { onDelete: "cascade" }),
     kind: text("kind").notNull(),
-    actorUserId: uuid("actor_user_id")
-      .notNull()
-      .references(() => users.id, { onDelete: "cascade" }),
+    actorUserId: uuid("actor_user_id").references(() => users.id, { onDelete: "cascade" }),
     postId: uuid("post_id").references(() => socialPosts.id, { onDelete: "cascade" }),
     commentId: uuid("comment_id").references(() => socialComments.id, { onDelete: "cascade" }),
+    meta: jsonb("meta").$type<PlatformNotificationMeta>(),
+    dedupeKey: text("dedupe_key"),
     createdAt: createdAt(),
     readAt: ts("read_at"),
   },
   (t) => [
     index("notifications_user_created_idx").on(t.userId, t.createdAt.desc()),
+    index("notifications_user_kind_created_idx").on(t.userId, t.kind, t.createdAt.desc()),
     uniqueIndex("notifications_follow_once_uidx")
       .on(t.userId, t.actorUserId)
       .where(sql`${t.kind} = 'follow'`),
     uniqueIndex("notifications_like_post_uidx")
       .on(t.userId, t.postId)
       .where(sql`${t.kind} = 'like'`),
-    check("notifications_kind_ck", sql`${t.kind} IN ('comment', 'comment_reply', 'mention', 'follow', 'like')`),
+    uniqueIndex("notifications_dedupe_uidx")
+      .on(t.userId, t.dedupeKey)
+      .where(sql`${t.dedupeKey} IS NOT NULL`),
+    check(
+      "notifications_kind_ck",
+      sql`${t.kind} IN ('comment', 'comment_reply', 'mention', 'follow', 'like', 'pick_settled', 'market_alert')`,
+    ),
+    check(
+      "notifications_actor_required_ck",
+      sql`${t.kind} IN ('pick_settled', 'market_alert') OR ${t.actorUserId} IS NOT NULL`,
+    ),
+    check(
+      "notifications_platform_payload_ck",
+      sql`${t.kind} NOT IN ('pick_settled', 'market_alert') OR (${t.meta} IS NOT NULL AND ${t.dedupeKey} IS NOT NULL)`,
+    ),
+    check(
+      "notifications_meta_shape_ck",
+      sql`${t.meta} IS NULL OR (jsonb_typeof(${t.meta}) = 'object' AND length(${t.meta}::text) <= 1024)`,
+    ),
+    check(
+      "notifications_dedupe_key_len_ck",
+      sql`${t.dedupeKey} IS NULL OR char_length(${t.dedupeKey}) BETWEEN 4 AND 160`,
+    ),
   ],
 );
 
-// ---------------------------------------------------------------------------
-// H. CFDI 4.0
-// ---------------------------------------------------------------------------
+export interface PlatformNotificationMeta {
+  title: string;
+  body: string;
+  href: string;
+  tone?: "won" | "lost" | "void" | "alert";
+}
+
+export const socialBlocks = pgTable(
+  "social_blocks",
+  {
+    blockerUserId: uuid("blocker_user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    blockedUserId: uuid("blocked_user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    createdAt: createdAt(),
+  },
+  (t) => [
+    primaryKey({ name: "social_blocks_pk", columns: [t.blockerUserId, t.blockedUserId] }),
+    index("social_blocks_blocked_idx").on(t.blockedUserId),
+    index("social_blocks_blocker_created_idx").on(t.blockerUserId, t.createdAt.desc()),
+    check("social_blocks_not_self_ck", sql`${t.blockerUserId} <> ${t.blockedUserId}`),
+  ],
+);
 
 export const cfdiProfiles = pgTable(
   "cfdi_profiles",
@@ -815,20 +793,12 @@ export const cfdiInvoices = pgTable(
   ],
 );
 
-// ---------------------------------------------------------------------------
-// Eventos de la pasarela ya procesados (idempotencia del webhook)
-// ---------------------------------------------------------------------------
-
 export const processedPaymentEvents = pgTable("processed_payment_events", {
   eventId: text("event_id").primaryKey(),
   provider: text("provider").notNull(),
   eventType: text("event_type").notNull(),
   processedAt: ts("processed_at").notNull().defaultNow(),
 });
-
-// ---------------------------------------------------------------------------
-// Autenticación (Better Auth, ADR-010). `users.auth_user_id` liga la cuenta con el perfil.
-// ---------------------------------------------------------------------------
 
 export const authUser = pgTable("auth_user", {
   id: text("id").primaryKey(),
@@ -890,10 +860,6 @@ export const authVerification = pgTable("auth_verification", {
   createdAt: ts("created_at").notNull().defaultNow(),
   updatedAt: ts("updated_at").notNull().defaultNow(),
 });
-
-// ---------------------------------------------------------------------------
-// Cobro por transferencia SPEI y cupones de acceso (Beta 1.0)
-// ---------------------------------------------------------------------------
 
 export const transferPaymentRequests = pgTable(
   "transfer_payment_requests",
@@ -1004,7 +970,6 @@ export const couponRedemptions = pgTable(
   ],
 );
 
-/** Votos de la comunidad por partido: quién gana y si se dará el pick principal. */
 export const matchVotes = pgTable(
   "match_votes",
   {
@@ -1030,11 +995,6 @@ export const matchVotes = pgTable(
   ],
 );
 
-/**
- * Resultado final de cada partido, guardado la primera vez que el servidor lo ve terminado.
- * Los snapshots de partidos rotan; esto conserva el marcador para insignias como
- * «Lectura del partido».
- */
 export const matchResults = pgTable(
   "match_results",
   {
@@ -1051,11 +1011,6 @@ export const matchResults = pgTable(
   ],
 );
 
-/**
- * Pick principal congelado 60 minutos antes del saque inicial («Antes del partido»).
- * Se escribe una sola vez por `game_id` (`ON CONFLICT DO NOTHING`) para que no cambie
- * aunque el motor o los snapshots se recalculen después.
- */
 export const matchFrozenPicks = pgTable(
   "match_frozen_picks",
   {
@@ -1080,10 +1035,6 @@ export const matchFrozenPicks = pgTable(
   ],
 );
 
-/**
- * EN-VIVO-1 (migración 0022). Id del proveedor ↔ id propio del partido. Las URLs y las demás
- * tablas usan siempre `game_id`; el id del proveedor solo vive aquí.
- */
 export const providerMatchLinks = pgTable(
   "provider_match_links",
   {
@@ -1102,11 +1053,6 @@ export const providerMatchLinks = pgTable(
   ],
 );
 
-/**
- * Caché compartida del lector en vivo: todas las instancias del servidor leen de aquí y solo una
- * (la que toma el `refresh_lease_until`) consulta al proveedor. Guarda el estado ya normalizado,
- * nunca el dato crudo del proveedor.
- */
 export const liveFeedCache = pgTable(
   "live_feed_cache",
   {
@@ -1119,7 +1065,6 @@ export const liveFeedCache = pgTable(
   (t) => [check("live_feed_cache_key_ck", sql`${t.cacheKey} ~ '^[a-z0-9:._-]{1,160}$'`)],
 );
 
-/** Peticiones del día por proveedor y lo que el proveedor dice que queda (`RateLimit`). */
 export const providerQuota = pgTable(
   "provider_quota",
   {
@@ -1135,7 +1080,6 @@ export const providerQuota = pgTable(
   ],
 );
 
-/** Momentos del partido detectados por el lector en vivo; alimentan los avisos de «Siguiendo». */
 export const liveMatchEvents = pgTable(
   "live_match_events",
   {
@@ -1158,7 +1102,6 @@ export const liveMatchEvents = pgTable(
   ],
 );
 
-/** Última cuota observada pre-kickoff para calcular CLV real al liquidar picks. */
 export const closingOdds = pgTable(
   "closing_odds",
   {
@@ -1183,7 +1126,6 @@ export const closingOdds = pgTable(
   ],
 );
 
-/** Caché persistente de análisis Cortex IA compartido entre instancias serverless. */
 export const cortexCache = pgTable(
   "cortex_cache",
   {
@@ -1201,7 +1143,6 @@ export const cortexCache = pgTable(
   ],
 );
 
-/** Suscripciones Web Push VAPID del socio. */
 export const pushSubscriptions = pgTable(
   "push_subscriptions",
   {
@@ -1223,7 +1164,6 @@ export const pushSubscriptions = pgTable(
   (t) => [index("push_subscriptions_user_idx").on(t.userId)],
 );
 
-/** Embudo de conversión mínimo propio, activado solo bajo consentimiento de analítica. */
 export const funnelEvents = pgTable(
   "funnel_events",
   {

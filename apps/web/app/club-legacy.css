@@ -2355,10 +2355,20 @@ html[data-theme="light"] .pl-menu-seg button[aria-pressed="true"] {
   line-height: 1.45;
 }
 .pl-notif-bottom {
-  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 16px;
+  min-height: 44px;
   border-top: 1px solid var(--pl-border);
   font-size: 0.75rem;
   color: var(--pl-text-muted);
+}
+.pl-notif-bottom .pl-notif-view-all {
+  min-height: 44px;
+  padding-inline: 4px;
+  text-decoration: none;
 }
 @media (max-width: 1023px) {
   .pl-notif-menu {
