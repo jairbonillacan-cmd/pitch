@@ -9,6 +9,7 @@ import {
   type StandingRow,
 } from "@pitchlab/contracts";
 import { loadRootEnvFiles } from "./env.js";
+import { writeUsMarketLinesSnapshotFile } from "./odds/the-odds-api.js";
 import { loadPreviousSnapshot, writeSnapshotFiles } from "./pipeline.js";
 import {
   buildNbaPlayerPropsSnapshotFile,
@@ -16,6 +17,10 @@ import {
   type NbaRichCollectionResult,
   type NbaRichEventTarget,
 } from "./providers/bzzoiro-nba-rich.js";
+import {
+  collectBzzoiroNhlMarketLines,
+  type NhlOddsEventTarget,
+} from "./providers/bzzoiro-nhl-odds.js";
 import { BZZOIRO_US, collectUsSeason, usSeasonOf, type UsGameRow, type UsSport } from "./providers/bzzoiro-us.js";
 import { readProviderConfigs } from "./providers/config.js";
 import { createProviderClient } from "./providers/http.js";
@@ -54,6 +59,37 @@ function buildNbaRichEventTargets(
       awayTeamId: away.id,
       awayTeamName: away.name,
       awayProviderTeamId: row.away.providerTeamId,
+      kickoffUtc: new Date(ms).toISOString(),
+    });
+  }
+  return targets.sort((a, b) => a.kickoffUtc.localeCompare(b.kickoffUtc));
+}
+
+function buildNhlOddsEventTargets(
+  rows: readonly UsGameRow[],
+  candidate: LeagueSnapshot,
+): NhlOddsEventTarget[] {
+  const upcomingIds = new Set<string>(
+    candidate.games.filter((g) => g.status !== "final").map((g) => g.id),
+  );
+  if (upcomingIds.size === 0) return [];
+
+  const seen = new Set<string>();
+  const targets: NhlOddsEventTarget[] = [];
+  for (const row of rows) {
+    if (!row.kickoffUtc || row.sport !== "nhl") continue;
+    const ms = Date.parse(row.kickoffUtc);
+    if (!Number.isFinite(ms)) continue;
+    const home = usTeam("nhl", row.home);
+    const away = usTeam("nhl", row.away);
+    const gameId = asGameId(`nhl-${row.kickoffUtc.slice(0, 10)}-${away.code}-${home.code}`.toLowerCase());
+    if (!upcomingIds.has(gameId) || seen.has(gameId)) continue;
+    seen.add(gameId);
+    targets.push({
+      providerMatchId: row.providerMatchId,
+      gameId,
+      homeTeamName: home.name,
+      awayTeamName: away.name,
       kickoffUtc: new Date(ms).toISOString(),
     });
   }
@@ -249,6 +285,7 @@ export async function runUsSnapshotCli(
       let candidate = buildUsLeagueSnapshot({ sport, rows, now, previousSnapshot: previous });
 
       let nbaRich: NbaRichCollectionResult | null = null;
+      let nhlMarketLines: Awaited<ReturnType<typeof collectBzzoiroNhlMarketLines>> | null = null;
       if (sport === "nba" && cfg.enabled && !offline) {
         try {
           const richClient = createProviderClient(rootCfg, {
@@ -264,7 +301,7 @@ export async function runUsSnapshotCli(
             client: richClient,
             upcomingEvents,
             nowIso: updatedAtIso,
-            maxEvents: cfg.unlimitedQuota ? 16 : 6,
+            maxEvents: cfg.unlimitedQuota ? 18 : 12,
             maxTeamsForProps: cfg.unlimitedQuota ? 20 : 6,
             maxPlayersPerTeam: cfg.unlimitedQuota ? 8 : 4,
           });
@@ -273,6 +310,29 @@ export async function runUsSnapshotCli(
           console.warn(
             "[snapshot:nba:rich] Enriquecimiento Bzzoiro NBA omitido por error (se conserva snapshot base):",
             richErr instanceof Error ? richErr.message : richErr,
+          );
+        }
+      } else if (sport === "nhl" && cfg.enabled && !offline) {
+        try {
+          const nhlOddsClient = createProviderClient(rootCfg, {
+            cacheDir,
+            minIntervalMs: cfg.unlimitedQuota ? 150 : 1_000,
+            maxRequests: cfg.unlimitedQuota ? 120 : 25,
+            offline: false,
+            ...(options.fetchImpl ? { fetchImpl: options.fetchImpl } : {}),
+            log: (m) => console.log(`[snapshot:nhl:odds] ${m}`),
+          });
+          const upcomingEvents = buildNhlOddsEventTargets(rows, candidate);
+          nhlMarketLines = await collectBzzoiroNhlMarketLines({
+            client: nhlOddsClient,
+            upcomingEvents,
+            nowIso: updatedAtIso,
+            maxEvents: cfg.unlimitedQuota ? 24 : 15,
+          });
+        } catch (nhlOddsErr) {
+          console.warn(
+            "[snapshot:nhl:odds] Momios Bzzoiro NHL omitidos por error (se conserva snapshot base):",
+            nhlOddsErr instanceof Error ? nhlOddsErr.message : nhlOddsErr,
           );
         }
       }
@@ -298,8 +358,32 @@ export async function runUsSnapshotCli(
       );
       let richSummary = "";
       if (nbaRich) {
-        const sidecars = writeNbaRichSidecarFiles(snapshotsRoot, nbaRich, updatedAtIso);
-        richSummary = ` · pregame=${nbaRich.pregameByGameId.size} · líneas=${nbaRich.marketLines.length}${sidecars.wroteMarketLines ? " (guardadas)" : ""} · props=${nbaRich.propSeeds.length}${sidecars.wrotePlayerProps ? " (player-props.json)" : ""}`;
+        const activeNbaIds = new Set(candidate.games.filter((g) => g.status !== "final").map((g) => g.id));
+        const linesWrite = writeUsMarketLinesSnapshotFile({
+          snapshotsRoot,
+          league: "nba",
+          incomingLines: nbaRich.marketLines,
+          activeGameIds: activeNbaIds,
+          updatedAtIso,
+          nowMs: now.getTime(),
+        });
+        const sidecars = writeNbaRichSidecarFiles(
+          snapshotsRoot,
+          { ...nbaRich, marketLines: [] },
+          updatedAtIso,
+        );
+        richSummary = ` · pregame=${nbaRich.pregameByGameId.size} · líneas=${linesWrite.totalLines}${linesWrite.wrote ? " (guardadas)" : ""} · props=${nbaRich.propSeeds.length}${sidecars.wrotePlayerProps ? " (player-props.json)" : ""}`;
+      } else if (nhlMarketLines && nhlMarketLines.length > 0) {
+        const activeNhlIds = new Set(candidate.games.filter((g) => g.status !== "final").map((g) => g.id));
+        const linesWrite = writeUsMarketLinesSnapshotFile({
+          snapshotsRoot,
+          league: "nhl",
+          incomingLines: nhlMarketLines,
+          activeGameIds: activeNhlIds,
+          updatedAtIso,
+          nowMs: now.getTime(),
+        });
+        richSummary = ` · líneas=${linesWrite.totalLines}${linesWrite.wrote ? " (guardadas)" : ""}`;
       }
       updatedSports.push(sport);
       console.log(

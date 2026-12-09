@@ -170,34 +170,43 @@ describe("Brackets eliminatorios · Liga MX, Libertadores real, UEFA proyectado,
     expect(buildLeagueKnockoutBracket("liga-inexistente")).toBeNull();
   });
 
-  it("construye Liguilla MX determinista con Play-In 7-10, Cuartos, Semis, Final y 0 descenso falso", () => {
+  it("construye Liguilla MX determinista con Play-In/Liguilla real y 0 descenso falso", () => {
     const mx = buildLeagueKnockoutBracket("liga-mx");
     expect(mx).not.toBeNull();
-    expect(mx!.mode).toBe("projected_seeding");
+    expect(["projected_seeding", "active_knockout"]).toContain(mx!.mode);
     expect(mx!.format).toBe("liga_mx_liguilla");
     expect(mx!.hasRelegationZones).toBe(false);
-
-    const keys = mx!.rounds.map((r) => r.key);
-    expect(keys).toEqual(["play_in", "quarterfinals", "semifinals", "final"]);
-
-    const playIn = mx!.rounds.find((r) => r.key === "play_in")!;
-    expect(playIn.ties.length).toBe(3);
-    expect(playIn.ties[0]!.teamA.seed).toBe(7);
-    expect(playIn.ties[0]!.teamB.seed).toBe(8);
-    expect(playIn.ties[1]!.teamA.seed).toBe(9);
-    expect(playIn.ties[1]!.teamB.seed).toBe(10);
-
-    const qf = mx!.rounds.find((r) => r.key === "quarterfinals")!;
-    expect(qf.twoLegged).toBe(true);
-    expect(qf.ties.length).toBe(4);
-    expect(qf.ties[0]!.teamA.seed).toBe(1);
-    expect(qf.ties[1]!.teamA.seed).toBe(2);
-    expect(qf.ties[2]!.teamA.seed).toBe(3);
-    expect(qf.ties[2]!.teamB.seed).toBe(6);
-    expect(qf.ties[3]!.teamA.seed).toBe(4);
-    expect(qf.ties[3]!.teamB.seed).toBe(5);
     expect(mx!.finalsTie).not.toBeNull();
     expect(containsForbiddenFd16Term(JSON.stringify(mx))).toBe(false);
+
+    const keys = mx!.rounds.map((r) => r.key);
+    if (mx!.mode === "projected_seeding") {
+      expect(keys).toEqual(["play_in", "quarterfinals", "semifinals", "final"]);
+
+      const playIn = mx!.rounds.find((r) => r.key === "play_in")!;
+      expect(playIn.ties.length).toBe(3);
+      expect(playIn.ties[0]!.teamA.seed).toBe(7);
+      expect(playIn.ties[0]!.teamB.seed).toBe(8);
+      expect(playIn.ties[1]!.teamA.seed).toBe(9);
+      expect(playIn.ties[1]!.teamB.seed).toBe(10);
+
+      const qf = mx!.rounds.find((r) => r.key === "quarterfinals")!;
+      expect(qf.twoLegged).toBe(true);
+      expect(qf.ties.length).toBe(4);
+      expect(qf.ties[0]!.teamA.seed).toBe(1);
+      expect(qf.ties[1]!.teamA.seed).toBe(2);
+      expect(qf.ties[2]!.teamA.seed).toBe(3);
+      expect(qf.ties[2]!.teamB.seed).toBe(6);
+      expect(qf.ties[3]!.teamA.seed).toBe(4);
+      expect(qf.ties[3]!.teamB.seed).toBe(5);
+    } else {
+      expect(keys).toContain("final");
+      expect(mx!.rounds.length).toBeGreaterThanOrEqual(2);
+      for (const round of mx!.rounds) {
+        expect(round.twoLegged).toBe(true);
+        expect(round.ties.length).toBeGreaterThanOrEqual(1);
+      }
+    }
   });
 
   it("construye bracket activo real de Copa Libertadores con ida + vuelta, globales, penales y Final programada", () => {

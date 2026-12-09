@@ -184,6 +184,9 @@ export function runDataIntegrityAudit(rootDir = DEFAULT_ROOT) {
     if (/sofascore/i.test(shellRaw)) {
       errors.push("Fuga FD-16 (sofascore) en data/snapshots/shell-index.json");
     }
+    if (/"id"\s*:\s*"[^"]*-espn-[^"]*"/i.test(shellRaw)) {
+      errors.push("Fuga FD-16 (ID de partido con -espn-) en data/snapshots/shell-index.json");
+    }
   }
 
   const liveOutlooksPath = path.join(snapshotsRoot, "live-outlooks.json");

@@ -1376,49 +1376,56 @@ describe("Máquinas de estado fast-check (fc.commands) · Invariantes críticas"
 
     let runIdx = 0;
 
-    await fc.assert(
-      fc.asyncProperty(fc.commands(velocityCommands, { maxCommands: 24 }), async (cmds) => {
-        runIdx += 1;
-        pgRateCounts.clear();
-        await pgClient.exec("DELETE FROM security_rate_buckets;");
-        resetRateLimitsForTests();
-        resetScrapingVelocityForTests();
-        mocks.revokeUserActiveSessions.mockClear();
-        mocks.recordSecurityAbuseEvent.mockClear();
+    const fixedClockMs = Date.parse("2026-12-09T12:00:00.000Z");
+    const dateNowSpy = vi.spyOn(Date, "now").mockReturnValue(fixedClockMs);
 
-        const guardedRoute = withSessionRead<{ gameId: string }>(
-          {
-            bucket: `fsm-velocity-${runIdx}`,
-            allowBetaPin: false,
-            limit: 1_000,
-            ipLimit: 2_000,
-            resourceKey: ({ params }) => params.gameId,
-          },
-          ({ params }) => NextResponse.json({ ok: true, gameId: params.gameId }),
-        );
+    try {
+      await fc.assert(
+        fc.asyncProperty(fc.commands(velocityCommands, { maxCommands: 24 }), async (cmds) => {
+          runIdx += 1;
+          pgRateCounts.clear();
+          await pgClient.exec("DELETE FROM security_rate_buckets;");
+          resetRateLimitsForTests();
+          resetScrapingVelocityForTests();
+          mocks.revokeUserActiveSessions.mockClear();
+          mocks.recordSecurityAbuseEvent.mockClear();
 
-        const setup = () => ({
-          model: {
-            seenResources: [] as string[],
-            seenSet: new Set<string>(),
-            revoked: false,
-            expectedAbuseEvents: 0,
-          },
-          real: {
-            nextResourceSeq: 0,
-            callResource: (resourceId: string) =>
-              guardedRoute(
-                new Request(`https://pitchlab.mx/api/live/games/${resourceId}`, {
-                  headers: { "cf-connecting-ip": "201.141.77.10" },
-                }),
-                { params: Promise.resolve({ gameId: resourceId }) },
-              ),
-          },
-        });
+          const guardedRoute = withSessionRead<{ gameId: string }>(
+            {
+              bucket: `fsm-velocity-${runIdx}`,
+              allowBetaPin: false,
+              limit: 1_000,
+              ipLimit: 2_000,
+              resourceKey: ({ params }) => params.gameId,
+            },
+            ({ params }) => NextResponse.json({ ok: true, gameId: params.gameId }),
+          );
 
-        await fc.asyncModelRun(setup, cmds);
-      }),
-      { numRuns: 40 },
-    );
+          const setup = () => ({
+            model: {
+              seenResources: [] as string[],
+              seenSet: new Set<string>(),
+              revoked: false,
+              expectedAbuseEvents: 0,
+            },
+            real: {
+              nextResourceSeq: 0,
+              callResource: (resourceId: string) =>
+                guardedRoute(
+                  new Request(`https://pitchlab.mx/api/live/games/${resourceId}`, {
+                    headers: { "cf-connecting-ip": "201.141.77.10" },
+                  }),
+                  { params: Promise.resolve({ gameId: resourceId }) },
+                ),
+            },
+          });
+
+          await fc.asyncModelRun(setup, cmds);
+        }),
+        { numRuns: 40 },
+      );
+    } finally {
+      dateNowSpy.mockRestore();
+    }
   });
 });

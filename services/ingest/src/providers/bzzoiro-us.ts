@@ -103,3 +103,34 @@ export async function collectUsSeason(
   }
   return rows.sort((a, b) => a.kickoffUtc.localeCompare(b.kickoffUtc));
 }
+
+export async function collectUsUpcomingEvents(
+  client: ProviderClient,
+  sport: UsSport,
+  nowIso: string,
+  options: { readonly lookbackDays?: number; readonly lookaheadDays?: number } = {},
+): Promise<UsGameRow[]> {
+  const { path, league } = BZZOIRO_US[sport];
+  const baseMs = Date.parse(nowIso);
+  const nowMs = Number.isFinite(baseMs) ? baseMs : Date.now();
+  const lookbackDays = Math.max(0, options.lookbackDays ?? 1);
+  const lookaheadDays = Math.max(1, options.lookaheadDays ?? 7);
+  const fromIso = new Date(nowMs - lookbackDays * 86_400_000).toISOString().slice(0, 10);
+  const toIso = new Date(nowMs + lookaheadDays * 86_400_000).toISOString().slice(0, 10);
+  const rows: UsGameRow[] = [];
+  const limit = 200;
+  for (let offset = 0; offset < 600; offset += limit) {
+    const page = await client.get<BzPage<BzUsEvent>>(
+      `${path}?league=${league}&date_from=${fromIso}&date_to=${toIso}&limit=${limit}&offset=${offset}`,
+      { cache: false },
+    );
+    if (!page) break;
+    rows.push(
+      ...page.results
+        .filter((e) => e.league?.id === undefined || e.league.id === league)
+        .map((e) => toUsGameRow(sport, e)),
+    );
+    if (!page.next || page.results.length < limit) break;
+  }
+  return rows.sort((a, b) => a.kickoffUtc.localeCompare(b.kickoffUtc));
+}

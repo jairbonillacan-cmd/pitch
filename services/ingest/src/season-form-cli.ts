@@ -248,7 +248,7 @@ async function hydrateEuropeanLeague(league: EspnSoccerLeague): Promise<void> {
     if (!homeId || !awayId) continue;
     const date = ev.date.slice(0, 10);
     deduped.set(`${date}|${homeId}|${awayId}`, {
-      id: `${league}-espn-${ev.id}`,
+      id: `${league}-sr-${ev.id}`,
       date,
       startTime: ev.date,
       round: null,

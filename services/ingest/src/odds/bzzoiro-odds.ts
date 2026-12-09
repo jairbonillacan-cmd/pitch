@@ -72,6 +72,8 @@ const BZZOIRO_BOOK_MAP: Readonly<Record<string, string>> = {
   draftkings: "draftkings",
   fanduel: "fanduel",
   betmgm: "betmgm",
+  betway: "betway",
+  novibet: "novibet",
 };
 
 export const BZZOIRO_COMPARISON_BOOK_META: Readonly<
@@ -91,6 +93,8 @@ export const BZZOIRO_COMPARISON_BOOK_META: Readonly<
   unibet: { canonical: "unibet", label: "Unibet" },
   betonline: { canonical: "betonline", label: "BetOnline" },
   betonlineag: { canonical: "betonline", label: "BetOnline" },
+  betway: { canonical: "betway", label: "Betway" },
+  novibet: { canonical: "novibet", label: "Novibet" },
 };
 
 export const PRIORITY_COMPARISON_BOOKS = new Set([
