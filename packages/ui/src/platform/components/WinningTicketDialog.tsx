@@ -5,7 +5,7 @@ import { decimalToAmericanInt } from "../access-guard";
 import { ownHandleFor, usePlatformCore } from "../platform-provider";
 import type { JournalEntry } from "../types";
 import { MaestroIcon } from "./MaestroPrimitives";
-import { TopLayerModalDialog } from "./PlatformOverlays";
+import { TopLayerModalDialog } from "./TopLayerModalDialog";
 import { renderWinningTicketPng, type WinningAspect, type WinningTicketContent } from "./winning-ticket";
 
 function americanLabel(decimal: number): string {

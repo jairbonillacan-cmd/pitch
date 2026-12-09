@@ -1,12 +1,7 @@
 "use client";
 
 import React, { useRef, useState } from "react";
-import {
-  formatPercent,
-  parseStrictFiniteNumber,
-  type LeagueId,
-  type OutcomeMarket,
-} from "@pitchlab/contracts/client";
+import { type LeagueId } from "@pitchlab/contracts/client";
 import {
   getBzzoiroLeagueEmblemUrl,
   getBzzoiroTeamEmblemUrl,
@@ -17,6 +12,13 @@ import {
   hasLeagueAsset,
 } from "@pitchlab/sports-assets";
 import { useSafeEffect } from "./platform/hooks/useSafeEffect";
+export {
+  PBar,
+  ProbBar,
+  ProbSplit,
+  leadIndex,
+  parseUserOdds,
+} from "./public-badges";
 
 function initialsFromName(name: string | undefined, fallback: string): string {
   const source = (name ?? "").trim() || fallback;
@@ -82,21 +84,6 @@ export function EmblemSurfaceProvider({
 
 export function useEmblemSurface(): EmblemSurface {
   return React.useContext(EmblemSurfaceContext);
-}
-
-export function leadIndex(ps: readonly number[]): number {
-  return ps.reduce((bi, p, i) => (p > (ps[bi] ?? -1) ? i : bi), 0);
-}
-
-export function parseUserOdds(raw: string): number | null {
-  const s = String(raw).trim().replace(",", ".");
-  if (!s) return null;
-  const v = parseStrictFiniteNumber(s);
-  if (v === null) return null;
-  if (/^[+-]/.test(s) && Math.abs(v) >= 100) {
-    return v > 0 ? 1 + v / 100 : 1 + 100 / Math.abs(v);
-  }
-  return v > 1 ? v : null;
 }
 
 interface EmblemSourceResolution {
@@ -441,98 +428,5 @@ export function LeagueBadge({
       eager={eager}
       lowPriority={lowPriority}
     />
-  );
-}
-
-export function PBar({
-  p,
-  lead = false,
-  grow = false,
-}: {
-  p: number;
-  lead?: boolean;
-  grow?: boolean;
-}): React.JSX.Element {
-  return (
-    <div
-      className={`pbar ${lead ? "lead" : ""} ${grow ? "grow" : ""}`.trim()}
-      style={{ "--w": `${(p * 100).toFixed(1)}%` } as React.CSSProperties}
-    >
-      <span />
-    </div>
-  );
-}
-
-export function ProbBar({
-  outcomes,
-  p,
-  lead = false,
-}: {
-  outcomes?: readonly OutcomeMarket[];
-  p?: number;
-  lead?: boolean;
-}): React.JSX.Element {
-  if (typeof p === "number") {
-    return <PBar p={p} lead={lead} />;
-  }
-  const list = outcomes ?? [];
-  return (
-    <ProbSplit
-      probabilities={list.map((o) => o.probability)}
-      labels={list.map((o) => o.label)}
-    />
-  );
-}
-
-export function ProbSplit({
-  outcomes,
-  probabilities,
-  labels,
-  showLabels = false,
-}: {
-  outcomes?: readonly OutcomeMarket[];
-  probabilities?: readonly number[];
-  labels?: readonly string[];
-  showLabels?: boolean;
-}): React.JSX.Element {
-  const ps =
-    probabilities ?? (outcomes ? outcomes.map((o) => o.probability) : [0.5, 0.5]);
-  const lbs =
-    labels ?? (outcomes ? outcomes.map((o) => o.label) : ps.map((_, i) => `${i + 1}`));
-  const li = leadIndex(ps);
-
-  const bar = (
-    <div
-      className="psplit"
-      role="img"
-      aria-label={ps.map((p, i) => `${lbs[i] ?? ""} ${formatPercent(p, 1)}`).join(", ")}
-    >
-      {ps.map((p, i) => (
-        <span
-          key={`${lbs[i] ?? i}-${i}`}
-          className={i === li ? "lead" : ""}
-          style={{ flex: p }}
-        />
-      ))}
-    </div>
-  );
-
-  if (!showLabels) return bar;
-
-  return (
-    <div className="psplit-wrap">
-      {bar}
-      <div className="psplit-legend" data-cols={ps.length} aria-hidden="true">
-        {ps.map((p, i) => (
-          <span
-            key={`${lbs[i] ?? i}-legend-${i}`}
-            className={i === li ? "lead" : ""}
-          >
-            <span className="psplit-legend-label">{lbs[i]}</span>
-            <strong className="psplit-legend-value num">{formatPercent(p, 0)}</strong>
-          </span>
-        ))}
-      </div>
-    </div>
   );
 }

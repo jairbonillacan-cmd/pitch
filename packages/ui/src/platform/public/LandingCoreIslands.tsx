@@ -2,7 +2,7 @@
 
 import React, { useId, useState } from "react";
 import { asLeagueId, parseStrictFiniteNumber } from "@pitchlab/contracts/client";
-import { LeagueBadge, ProbSplit, TeamBadge } from "../../sports-badges";
+import { ProbSplit, PublicLeagueBadge, PublicTeamBadge } from "../../public-badges";
 import { useMediaQuery } from "../hooks";
 import {
   MEMBERSHIP_SPEC,
@@ -120,10 +120,21 @@ const FALLBACK_DEMO_CARD: LandingHeroLeagueCard = {
   league: asLeagueId("liga-mx"),
   leagueShort: "Liga MX",
   leagueLabel: "Liga MX",
+  leagueEmblemSrc: "/brand/sports/liga-mx/r1/svg/liga-mx.svg",
   roundLabel: "Liga MX · Ejemplo ilustrativo",
   whenLabel: "Sáb · 17:00",
-  home: { slug: "queretaro", name: "Querétaro", note: "Local" },
-  away: { slug: "monterrey", name: "Monterrey", note: "Visitante" },
+  home: {
+    slug: "queretaro",
+    name: "Querétaro",
+    note: "Local",
+    emblemSrc: "/brand/sports/liga-mx/r1/svg/queretaro.svg",
+  },
+  away: {
+    slug: "monterrey",
+    name: "Monterrey",
+    note: "Visitante",
+    emblemSrc: "/brand/sports/liga-mx/r1/svg/monterrey.svg",
+  },
   splitProbabilities: [0.28, 0.25, 0.47],
   splitLabels: ["Querétaro", "Empate", "Monterrey"],
   mostProbable: {
@@ -196,7 +207,14 @@ export function HeroMatchDemoIsland({
           <div className="pl-clean-teams">
             {[active.home, active.away].map((team) => (
               <div key={team.slug}>
-                <TeamBadge league={active.league} slug={team.slug} name={team.name} size={36} decorative />
+                <PublicTeamBadge
+                  league={active.league}
+                  slug={team.slug}
+                  name={team.name}
+                  emblemSrc={team.emblemSrc}
+                  size={36}
+                  decorative
+                />
                 <strong>{team.name}</strong>
               </div>
             ))}
@@ -275,7 +293,12 @@ export function HeroMatchDemoIsland({
                 aria-pressed={index === safeIndex}
                 onClick={() => setSelectedIndex(index)}
               >
-                <LeagueBadge league={card.league} size={18} />
+                <PublicLeagueBadge
+                  league={card.league}
+                  label={card.leagueLabel}
+                  emblemSrc={card.leagueEmblemSrc}
+                  size={18}
+                />
                 <span>{card.leagueShort}</span>
               </button>
             ))}
@@ -287,10 +310,11 @@ export function HeroMatchDemoIsland({
         </div>
         <div className="pl-lp-teams">
           <div className="pl-lp-team">
-            <TeamBadge
+            <PublicTeamBadge
               league={active.league}
               slug={active.home.slug}
               name={active.home.name}
+              emblemSrc={active.home.emblemSrc}
               size={teamBadgeSize}
               decorative
             />
@@ -305,10 +329,11 @@ export function HeroMatchDemoIsland({
               <p className="pl-lp-team-name">{active.away.name}</p>
               <p className="pl-lp-team-note num">{active.away.note}</p>
             </div>
-            <TeamBadge
+            <PublicTeamBadge
               league={active.league}
               slug={active.away.slug}
               name={active.away.name}
+              emblemSrc={active.away.emblemSrc}
               size={teamBadgeSize}
               decorative
             />

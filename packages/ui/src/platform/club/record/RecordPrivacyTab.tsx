@@ -4,7 +4,7 @@ import React, { useId, useMemo, useState } from "react";
 import { Switch } from "../../../components/ui/switch";
 import { Button, SofascoreCard } from "../../../components/ui/primitives";
 import { MaestroIcon } from "../../components/MaestroPrimitives";
-import { ConfirmActionDialog } from "../../components/PlatformOverlays";
+import { ConfirmActionDialog } from "../../components/CoreOverlays";
 import {
   DEFAULT_RECORD_PRIVACY,
   RECORD_PRIVACY_BLOCKS,

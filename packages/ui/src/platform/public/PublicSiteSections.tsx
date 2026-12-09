@@ -1,10 +1,15 @@
 import React from "react";
 import {
+  getLeagueEmblemPath,
+  getResolvedTeamEmblem,
+  hasLeagueAsset,
+} from "@pitchlab/sports-assets";
+import {
   EditorialCard,
   EditorialKpiStrip,
   type EditorialKpiItem,
 } from "../../components/ui/primitives";
-import { LeagueBadge, ProbSplit, TeamBadge } from "../../sports-badges";
+import { ProbSplit, PublicLeagueBadge, PublicTeamBadge } from "../../public-badges";
 import {
   LazyCalibrationCurveChart as CalibrationCurveChart,
   LazyCalibrationHonestyLab as CalibrationHonestyLab,
@@ -33,7 +38,7 @@ import {
   PublicSiteShell,
   type PublicNavPath,
 } from "./PublicSiteShell";
-import { ResultadosEditorialBoard } from "./VerificationSurface";
+import { ResultadosEditorialBoard } from "./ResultadosEditorialBoard";
 import {
   DEFAULT_FEATURED_COMMUNITY_PICK,
   buildFeaturedCommunityPick,
@@ -516,10 +521,13 @@ function ParlayDemoCard({
             key={`${leg.matchLabel}-${leg.label}`}
             className="pl-lp-parlay-leg"
           >
-            <TeamBadge
+            <PublicTeamBadge
               league={leg.league}
               slug={leg.teamSlug}
               name={leg.teamName}
+              emblemSrc={
+                getResolvedTeamEmblem(leg.league, leg.teamSlug, { editorialOnly: true }).src
+              }
               size={32}
               decorative
             />
@@ -629,10 +637,15 @@ function CommunitySampleCard({
           <p className="pl-lp-post-text text-pretty">{commentText}</p>
 
           <div className="pl-lp-social-pick">
-            <TeamBadge
+            <PublicTeamBadge
               league={featuredPick.league}
               slug={featuredPick.teamSlug}
               name={featuredPick.teamName}
+              emblemSrc={
+                getResolvedTeamEmblem(featuredPick.league, featuredPick.teamSlug, {
+                  editorialOnly: true,
+                }).src
+              }
               size={32}
               decorative
             />
@@ -835,7 +848,16 @@ export function ComoFuncionaPageSurface({
                 >
                   <div className="pl-lp-match-meta">
                     <span className="pl-lp-inline-league">
-                      <LeagueBadge league={card.league} size={18} />
+                      <PublicLeagueBadge
+                        league={card.league}
+                        emblemSrc={
+                          card.leagueEmblemSrc ??
+                          (hasLeagueAsset(card.league)
+                            ? getLeagueEmblemPath(card.league)
+                            : null)
+                        }
+                        size={18}
+                      />
                       <span>{card.roundLabel}</span>
                     </span>
                     <span className="num">{card.whenLabel}</span>
@@ -843,10 +865,16 @@ export function ComoFuncionaPageSurface({
 
                   <div className="pl-lp-teams">
                     <div className="pl-lp-team">
-                      <TeamBadge
+                      <PublicTeamBadge
                         league={card.league}
                         slug={card.home.slug}
                         name={card.home.name}
+                        emblemSrc={
+                          card.home.emblemSrc ??
+                          getResolvedTeamEmblem(card.league, card.home.slug, {
+                            editorialOnly: true,
+                          }).src
+                        }
                         size={36}
                         decorative
                       />
@@ -855,10 +883,16 @@ export function ComoFuncionaPageSurface({
                     <span className="pl-lp-vs">vs</span>
                     <div className="pl-lp-team pl-lp-team--away">
                       <span className="pl-lp-team-name">{card.away.name}</span>
-                      <TeamBadge
+                      <PublicTeamBadge
                         league={card.league}
                         slug={card.away.slug}
                         name={card.away.name}
+                        emblemSrc={
+                          card.away.emblemSrc ??
+                          getResolvedTeamEmblem(card.league, card.away.slug, {
+                            editorialOnly: true,
+                          }).src
+                        }
                         size={36}
                         decorative
                       />

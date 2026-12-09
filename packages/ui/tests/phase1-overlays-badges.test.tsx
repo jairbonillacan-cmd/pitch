@@ -263,10 +263,20 @@ describe("Fase 1: Ergonomía táctil, badges CSS y contraste WCAG AA en toasts",
   });
 
   it("PlatformOverlays y MaestroPrimitives cumplen targets 44px móvil, 16px input y anti-doble-envío", () => {
-    const overlaysTsx = fs.readFileSync(
-      path.join(ROOT, "packages/ui/src/platform/components/PlatformOverlays.tsx"),
-      "utf8",
-    );
+    const overlaysTsx = [
+      "CoreOverlays.tsx",
+      "PickComposerModal.tsx",
+      "ShareTicketModal.tsx",
+      "BetaPinModalBase.tsx",
+      "ParlayFloatingDock.tsx",
+    ]
+      .map((file) =>
+        fs.readFileSync(
+          path.join(ROOT, "packages/ui/src/platform/components", file),
+          "utf8",
+        ),
+      )
+      .join("\n");
     const modalDialogTsx = fs.readFileSync(
       path.join(ROOT, "packages/ui/src/platform/components/TopLayerModalDialog.tsx"),
       "utf8",

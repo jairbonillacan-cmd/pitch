@@ -22,10 +22,11 @@ export interface LandingHeroLeagueCard {
   league: LeagueId;
   leagueShort: string;
   leagueLabel: string;
+  leagueEmblemSrc?: string | null;
   roundLabel: string;
   whenLabel: string;
-  home: { slug: string; name: string; note: string };
-  away: { slug: string; name: string; note: string };
+  home: { slug: string; name: string; note: string; emblemSrc?: string | null };
+  away: { slug: string; name: string; note: string; emblemSrc?: string | null };
   splitProbabilities: readonly number[];
   splitLabels: readonly string[];
   mostProbable: {
@@ -45,10 +46,11 @@ export interface LandingFinishedResultItem {
   id: string;
   league: LeagueId;
   leagueLabel: string;
+  leagueEmblemSrc?: string | null;
   metaLabel: string;
   scoreLabel: string;
-  home: { slug: string; name: string };
-  away: { slug: string; name: string };
+  home: { slug: string; name: string; emblemSrc?: string | null };
+  away: { slug: string; name: string; emblemSrc?: string | null };
   pickLabel: string;
   p: number;
   fairAmerican: string;

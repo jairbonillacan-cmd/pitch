@@ -11,7 +11,11 @@ export * from "./brand/social";
 export * from "./profiles";
 export * from "./view-models";
 export * from "./sports/national-competitions";
+export * from "./sports/league-catalog-pure";
 export * from "./sports/national-teams";
+export * from "./competitions";
+export * from "./league-capabilities.js";
+export * from "./data-health-pure";
 export * from "./live-pure";
 export * from "./market-pulse-pure";
 export type {
@@ -28,5 +32,13 @@ export type {
   MatchPreGameContext,
   TeamInjuryEntry,
 } from "./injuries-lineups";
-export type { GameDTO, League, Season, SportConfig, Team } from "./sports/index";
+export type { GameDTO, Season, SportConfig, Team } from "./sports/index";
+export type {
+  LiveAveragePosition,
+  LiveIncident,
+  LiveMatchDetail,
+  LiveScoreboard,
+  LiveScoreboardEntry,
+  LiveSide,
+} from "./live";
 export type { LeagueSquadsFile, TeamSquadEntry } from "./squads";

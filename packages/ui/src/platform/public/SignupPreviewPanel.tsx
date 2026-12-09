@@ -1,6 +1,11 @@
 import React from "react";
-import { LeagueBadge, ProbSplit, TeamBadge } from "../../sports";
-import type { LandingHeroLeagueCard } from "./PublicSiteSections";
+import {
+  getLeagueEmblemPath,
+  getResolvedTeamEmblem,
+  hasLeagueAsset,
+} from "@pitchlab/sports-assets";
+import { ProbSplit, PublicLeagueBadge, PublicTeamBadge } from "../../public-badges";
+import type { LandingHeroLeagueCard } from "./landing-builders";
 
 export const SIGNUP_EXAMPLE_HOUSE_AMERICAN = -200;
 
@@ -129,17 +134,28 @@ export function SignupPreviewPanel({
         <div className="pl-auth-match-card glass-lens glass-ring glass-ring--featured">
           <div className="pl-auth-match-meta">
             <span className="pl-auth-match-league">
-              <LeagueBadge league={card.league} size={16} />
+              <PublicLeagueBadge
+                league={card.league}
+                emblemSrc={
+                  card.leagueEmblemSrc ??
+                  (hasLeagueAsset(card.league) ? getLeagueEmblemPath(card.league) : null)
+                }
+                size={16}
+              />
               <span>{card.roundLabel}</span>
             </span>
             <span className="num">{card.whenLabel}</span>
           </div>
           <div className="pl-auth-match-teams">
             <div className="pl-auth-team">
-              <TeamBadge
+              <PublicTeamBadge
                 league={card.league}
                 slug={card.home.slug}
                 name={card.home.name}
+                emblemSrc={
+                  card.home.emblemSrc ??
+                  getResolvedTeamEmblem(card.league, card.home.slug, { editorialOnly: true }).src
+                }
                 size={32}
                 decorative
               />
@@ -148,10 +164,14 @@ export function SignupPreviewPanel({
             <span className="pl-auth-vs">vs</span>
             <div className="pl-auth-team pl-auth-team--away">
               <span className="pl-auth-team-name">{card.away.name}</span>
-              <TeamBadge
+              <PublicTeamBadge
                 league={card.league}
                 slug={card.away.slug}
                 name={card.away.name}
+                emblemSrc={
+                  card.away.emblemSrc ??
+                  getResolvedTeamEmblem(card.league, card.away.slug, { editorialOnly: true }).src
+                }
                 size={32}
                 decorative
               />

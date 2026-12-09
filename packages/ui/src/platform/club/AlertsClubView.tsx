@@ -27,7 +27,7 @@ import { sanitizeInternalHref } from "../navigation-helpers";
 import { useOptionalPlatformActions, useOptionalPlatformCore } from "../platform-provider";
 import { BOOKMAKER_OPTIONS, formatCanonicalBookLabel } from "../bookmakers";
 import { MARKET_FAMILIES } from "../picks-catalog";
-import { ConfirmActionDialog } from "../components/PlatformOverlays";
+import { ConfirmActionDialog } from "../components/CoreOverlays";
 import { MaestroIcon } from "../components/MaestroPrimitives";
 
 export type MarketAlertTrigger =

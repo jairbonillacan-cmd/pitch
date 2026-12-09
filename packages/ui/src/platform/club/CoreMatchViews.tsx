@@ -27,7 +27,6 @@ import {
 import { MatchPicksEvidenceBoard } from "./match/MatchPicksEvidenceBoard";
 import { MatchTabPanel, MatchTabs, useMatchUrlTab } from "./match/MatchTabs";
 import { PreMatchModule } from "./match/PreMatchModule";
-import { platformGameToSportOutlook } from "./match/sport-outlook/sport-outlook-mapper";
 import { useLiveMatch } from "../live/live-store";
 import {
   AtmosphereStage,
@@ -47,29 +46,13 @@ import type {
   PlatformMarketRow,
 } from "../types";
 
-export {
-  LeagueHubClubView,
-  resolveLeagueStandingsZones,
-  type LeagueAttackDefenseTableData,
-  type LeagueHubCapabilitiesData,
-  type LeagueHubEnrichmentData,
-  type LeagueHubSectionKey,
-  type LeagueSeasonProgressData,
-  type LeagueStandingsMeta,
-  type LeagueStandingsSplitMeta,
-  type LeagueStatLeaderCategoryData,
-  type LeagueStatLeaderEntryData,
-  type LeagueStatLeadersData,
-  type LeagueTeamStatLeaderEntryData,
-  type LeagueTitleCandidateData,
-  type LeagueTitleProjectionData,
-} from "./league/LeagueHubClubView";
-
 const loadMatchPlayerPicksBoard = () =>
   import("./match/MatchPlayerPicksBoard").then((m) => ({ default: m.MatchPlayerPicksBoard }));
 const LazyMatchPlayerPicksBoard = lazy(loadMatchPlayerPicksBoard);
 const LazySportOutlookCard = lazy(() =>
-  import("./match/sport-outlook/SportOutlookCard").then((m) => ({ default: m.SportOutlookCard })),
+  import("./match/sport-outlook/GameSportOutlookSection").then((m) => ({
+    default: m.GameSportOutlookSection,
+  })),
 );
 const LazyMatchLineupsPanel = lazy(() =>
   import("./match/MatchLineupsPanel").then((m) => ({ default: m.MatchLineupsPanel })),
@@ -271,11 +254,6 @@ export function MatchStudioClubView({
     return detail?.markets && detail.markets.length > 0 ? detail.markets : game.markets;
   }, [detail?.markets, game.markets, intelUnlocked, isFinished]);
 
-  const sportOutlook = useMemo(
-    () => (isFinished ? null : platformGameToSportOutlook(game, detail)),
-    [detail, game, isFinished],
-  );
-
   const matchLabelShort = `${game.home.shortName} vs ${game.away.shortName}`;
 
   const handleSealMarketRow = (
@@ -476,9 +454,13 @@ export function MatchStudioClubView({
               ) : null}
 
               {isFinished ? null : <PreMatchModule game={game} detail={detail} />}
-              {isTabMounted("resumen") && sportOutlook ? (
+              {isTabMounted("resumen") && !isFinished ? (
                 <Suspense fallback={<MatchTabFallback />}>
-                  <LazySportOutlookCard outlook={sportOutlook} oddsFormat={oddsFormat} />
+                  <LazySportOutlookCard
+                    game={game}
+                    detail={detail}
+                    oddsFormat={oddsFormat}
+                  />
                 </Suspense>
               ) : null}
 

@@ -19,7 +19,7 @@ import { DailyResultsCalendar } from "../../components/DailyResultsCalendar";
 import { MaestroIcon } from "../../components/MaestroPrimitives";
 import { MatchTicketCard } from "../../components/MatchTicketCard";
 import { MarketCategoryIcon } from "../../components/PackSportIcons";
-import { ConfirmActionDialog } from "../../components/PlatformOverlays";
+import { ConfirmActionDialog } from "../../components/CoreOverlays";
 import { useSafeEffect, useVisibilityPolling } from "../../hooks";
 import { computeLivePickProgress } from "../../live/live-pick-progress";
 import {

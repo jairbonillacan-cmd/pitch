@@ -3,7 +3,7 @@
 import React, { useId, useState } from "react";
 import type { PlatformGame } from "../types";
 import { MaestroIcon } from "./MaestroPrimitives";
-import { TopLayerModalDialog } from "./PlatformOverlays";
+import { TopLayerModalDialog } from "./TopLayerModalDialog";
 
 export function confidenceTone(score: number): string {
   if (score >= 62) return "var(--pl-success)";

@@ -21,7 +21,7 @@ import {
   type MaestroIconName,
 } from "../components/MaestroPrimitives";
 import { PlSelect } from "../components/PlSelect";
-import { TopLayerModalDialog } from "../components/PlatformOverlays";
+import { TopLayerModalDialog } from "../components/TopLayerModalDialog";
 import { downloadTicketPng } from "../components/share-ticket-raster";
 import { AtmosphereStage, ClubWorkspaceShell } from "../components/ShellChrome";
 import { useAbortableJson } from "../hooks";

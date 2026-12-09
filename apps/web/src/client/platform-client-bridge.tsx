@@ -286,6 +286,51 @@ function hydrateExtendedGame(raw: WireExtendedGame): PlatformGame {
   };
 }
 
+interface BrowserSchedulerLike {
+  readonly yield?: () => Promise<void>;
+  readonly postTask?: (
+    callback: () => void,
+    options?: { readonly priority?: "user-blocking" | "user-visible" | "background"; readonly signal?: AbortSignal },
+  ) => Promise<void>;
+}
+
+function getBrowserScheduler(): BrowserSchedulerLike | null {
+  if (typeof window === "undefined") return null;
+  if (!("scheduler" in window)) return null;
+  const candidate = Reflect.get(window, "scheduler");
+  if (typeof candidate !== "object" || candidate === null) return null;
+  return candidate;
+}
+
+async function yieldToMainThread(): Promise<void> {
+  const scheduler = getBrowserScheduler();
+  if (scheduler && typeof scheduler.yield === "function") {
+    await scheduler.yield();
+    return;
+  }
+  await new Promise<void>((resolve) => {
+    window.setTimeout(resolve, 0);
+  });
+}
+
+async function hydrateExtendedGamesChunked(
+  rawGames: readonly WireExtendedGame[],
+): Promise<PlatformGame[]> {
+  if (rawGames.length <= 160 || typeof performance === "undefined") {
+    return rawGames.map(hydrateExtendedGame);
+  }
+  const out: PlatformGame[] = new Array(rawGames.length);
+  let deadline = performance.now() + 45;
+  for (let i = 0; i < rawGames.length; i += 1) {
+    out[i] = hydrateExtendedGame(rawGames[i]!);
+    if ((i & 31) === 31 && performance.now() >= deadline) {
+      await yieldToMainThread();
+      deadline = performance.now() + 45;
+    }
+  }
+  return out;
+}
+
 function mergePickQuotes(
   existingPicks: readonly MatchPick[],
   incomingPicks: readonly MatchPick[],
@@ -487,7 +532,7 @@ export function PlatformClientBridge({
       };
       void fetch(endpoint, fetchInit)
         .then((res) => (res.ok ? res.json() : null))
-        .then((payload: { games?: WireExtendedGame[]; teams?: ShellTeamEntry[] } | null) => {
+        .then(async (payload: { games?: WireExtendedGame[]; teams?: ShellTeamEntry[] } | null) => {
           if (!payload) {
             if (scope === "parlays") parlaysStartedRef.current = false;
             else baseStartedRef.current = false;
@@ -497,8 +542,11 @@ export function PlatformClientBridge({
             return;
           }
           const extraGames = Array.isArray(payload.games)
-            ? payload.games.map(hydrateExtendedGame)
+            ? await hydrateExtendedGamesChunked(payload.games)
             : [];
+          if (prevViewerScopeRef.current !== requestScope) {
+            return;
+          }
           const extraTeams = Array.isArray(payload.teams) ? payload.teams : [];
           if (scope === "parlays") {
             parlaysPayloadRef.current = {
@@ -550,30 +598,62 @@ export function PlatformClientBridge({
     if (hasDedicatedEndpointRoute(pathname) || baseDoneRef.current || parlaysDoneRef.current) {
       return;
     }
-    if (typeof window.requestIdleCallback !== "function") {
-      return;
-    }
     let cancelled = false;
     let idleHandle: number | null = null;
+    let timeoutHandle: number | null = null;
+    const abortController = typeof AbortController !== "undefined" ? new AbortController() : null;
+
+    const scheduleBackgroundExtend = () => {
+      if (cancelled || baseStartedRef.current || baseDoneRef.current) return;
+      const scheduler = getBrowserScheduler();
+      if (scheduler && typeof scheduler.postTask === "function") {
+        void scheduler
+          .postTask(
+            () => {
+              if (!cancelled && !abortController?.signal.aborted) {
+                requestFullShellBackground();
+              }
+            },
+            {
+              priority: "background",
+              ...(abortController ? { signal: abortController.signal } : {}),
+            },
+          )
+          .catch(() => undefined);
+        return;
+      }
+      if (typeof window.requestIdleCallback === "function") {
+        idleHandle = window.requestIdleCallback(
+          () => {
+            if (!cancelled) requestFullShellBackground();
+          },
+          { timeout: 1200 },
+        );
+        return;
+      }
+      timeoutHandle = window.setTimeout(() => {
+        if (!cancelled) requestFullShellBackground();
+      }, 180);
+    };
+
     const rafHandle =
       typeof window.requestAnimationFrame === "function"
-        ? window.requestAnimationFrame(() => {
-            if (cancelled || baseStartedRef.current || baseDoneRef.current) return;
-            idleHandle = window.requestIdleCallback(
-              () => {
-                if (!cancelled) requestFullShellBackground();
-              },
-              { timeout: 1200 },
-            );
-          })
+        ? window.requestAnimationFrame(scheduleBackgroundExtend)
         : null;
+    if (rafHandle === null) {
+      scheduleBackgroundExtend();
+    }
     return () => {
       cancelled = true;
+      abortController?.abort();
       if (rafHandle !== null && typeof window.cancelAnimationFrame === "function") {
         window.cancelAnimationFrame(rafHandle);
       }
       if (idleHandle !== null && typeof window.cancelIdleCallback === "function") {
         window.cancelIdleCallback(idleHandle);
+      }
+      if (timeoutHandle !== null) {
+        window.clearTimeout(timeoutHandle);
       }
     };
   }, [deferredShellExtend, pathname, requestFullShellBackground, triggerShellExtend]);

@@ -28,7 +28,7 @@ import {
   MaestroIcon,
   type MaestroIconName,
 } from "./MaestroPrimitives";
-import { TopLayerModalDialog } from "./PlatformOverlays";
+import { TopLayerModalDialog } from "./TopLayerModalDialog";
 
 type CommandScope = "all" | "teams" | "players" | "referees" | "games" | "leagues";
 

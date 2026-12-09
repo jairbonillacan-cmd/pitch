@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { Suspense, lazy, useState } from "react";
 import {
   canonicalTeamHref,
   isLivePhaseActive,
@@ -9,16 +9,14 @@ import {
   type LiveIncident,
   type LiveMatchDetail,
   type PlatformSport,
-} from "@pitchlab/contracts";
+} from "@pitchlab/contracts/client";
 import { LeagueBadge, ProbSplit, TeamBadge } from "../../../sports";
 import { AtomicFormStrip } from "../../atomic/AtomicFormStrip";
 import { ContextualBackButton } from "../../components/ContextualBackButton";
 import { CrestPedestal, MaestroIcon } from "../../components/MaestroPrimitives";
 import { SportEventIcon } from "../../components/SportEventIcons";
-import { shareMatchStoryCard } from "../../components/share-story-card";
-import { FollowControl, LivePhaseBadge } from "../../live/LiveMatchCenter";
+import { FollowControl, LivePhaseBadge } from "../../live/LiveMatchControls";
 import { LiveScoreTelemetry } from "../../live/LiveScoreTelemetry";
-import { MomentumChart } from "../../live/live-charts";
 import {
   usePlatformActions,
   usePlatformCore,
@@ -29,7 +27,11 @@ import type {
   PlatformGame,
   PlatformMarketRow,
 } from "../../types";
-import { parseForm } from "./MatchContextPanel";
+import { parseForm } from "./form-utils";
+
+const LazyMomentumChart = lazy(() =>
+  import("../../live/live-charts").then((m) => ({ default: m.MomentumChart })),
+);
 
 const SPORT_CRUMB_LABEL: Record<PlatformSport, string> = {
   football: "Fútbol",
@@ -326,14 +328,17 @@ export function MatchHeroScoreboard({
             aria-label="Compartir tarjeta 9:16 del partido"
             data-share-match-story=""
             onClick={() => {
-              void shareMatchStoryCard({ game, oddsFormat }).then((mode) => {
-                pushToast(
-                  mode === "shared" ? "Tarjeta 9:16 compartida" : "Tarjeta 9:16 descargada (PNG)",
-                  "success",
-                );
-              }).catch(() => {
-                pushToast("No se pudo generar la tarjeta PNG", "warning");
-              });
+              void import("../../components/share-story-card")
+                .then(({ shareMatchStoryCard }) => shareMatchStoryCard({ game, oddsFormat }))
+                .then((mode) => {
+                  pushToast(
+                    mode === "shared" ? "Tarjeta 9:16 compartida" : "Tarjeta 9:16 descargada (PNG)",
+                    "success",
+                  );
+                })
+                .catch(() => {
+                  pushToast("No se pudo generar la tarjeta PNG", "warning");
+                });
             }}
           >
             <MaestroIcon name="share" size={13} />
@@ -640,33 +645,35 @@ export function MatchLeftRail({
           )}
         </div>
         {hasMomentumCurve && liveDetail ? (
-          <MomentumChart
-            momentum={liveDetail.momentum}
-            goals={liveGoals}
-            homeLabel={game.home.shortName}
-            awayLabel={game.away.shortName}
-            homeCrest={
-              <TeamBadge
-                league={game.league}
-                slug={game.home.slug}
-                name={game.home.name}
-                logoUrl={game.home.logoUrl}
-                size={18}
-                decorative
-              />
-            }
-            awayCrest={
-              <TeamBadge
-                league={game.league}
-                slug={game.away.slug}
-                name={game.away.name}
-                logoUrl={game.away.logoUrl}
-                size={18}
-                decorative
-              />
-            }
-            liveMinute={liveMinute}
-          />
+          <Suspense fallback={null}>
+            <LazyMomentumChart
+              momentum={liveDetail.momentum}
+              goals={liveGoals}
+              homeLabel={game.home.shortName}
+              awayLabel={game.away.shortName}
+              homeCrest={
+                <TeamBadge
+                  league={game.league}
+                  slug={game.home.slug}
+                  name={game.home.name}
+                  logoUrl={game.home.logoUrl}
+                  size={18}
+                  decorative
+                />
+              }
+              awayCrest={
+                <TeamBadge
+                  league={game.league}
+                  slug={game.away.slug}
+                  name={game.away.name}
+                  logoUrl={game.away.logoUrl}
+                  size={18}
+                  decorative
+                />
+              }
+              liveMinute={liveMinute}
+            />
+          </Suspense>
         ) : (
           <div className="pl-rail-empty-box">
             <span>

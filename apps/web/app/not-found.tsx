@@ -1,3 +1,4 @@
+import "./not-found.css";
 import React from "react";
 import type { Metadata } from "next";
 import { BrandLogo } from "@pitchlab/ui/brand-logo";

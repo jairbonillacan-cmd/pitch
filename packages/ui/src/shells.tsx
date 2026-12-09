@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState, useCallback } from "react";
 import type { AnalysisPick, MarketPulseSide, MatchAnalysis } from "@pitchlab/contracts";
 import { formatPercent, marketPulseLean, sportHasDraw, sportScoringUnit } from "@pitchlab/contracts";
-import { getMascotPath } from "@pitchlab/sports-assets";
+import { getMascotPath } from "@pitchlab/sports-assets/brand";
 import { Icon } from "./icons";
 import { BrandLogo, ThemeToggle } from "./primitives";
 import {

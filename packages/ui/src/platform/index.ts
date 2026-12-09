@@ -37,6 +37,7 @@ export * from "./public/ReferralCard3D";
 export * from "./public/ReferralInviteSurface";
 
 export * from "./club/CoreMatchViews";
+export * from "./club/league/LeagueHubClubView";
 export * from "./club/match/MatchMarketsGrid";
 export * from "./club/match/PreMatchModule";
 export * from "./club/match/pre-match-logic";

@@ -13,7 +13,7 @@ import { formatOddsValue } from "../../access-guard";
 import { DailyResultsCalendar } from "../../components/DailyResultsCalendar";
 import { MaestroIcon } from "../../components/MaestroPrimitives";
 import { MarketCategoryIcon } from "../../components/PackSportIcons";
-import { ConfirmActionDialog } from "../../components/PlatformOverlays";
+import { ConfirmActionDialog } from "../../components/CoreOverlays";
 import {
   buildMonthlyRecordCalendar,
   type RecordStats,

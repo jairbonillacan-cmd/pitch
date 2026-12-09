@@ -3575,3 +3575,44 @@ html[data-theme="light"] .pl-clean-hero-light img {
 }
 
 }
+
+@layer components {
+.pl-cal-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.pl-cal-grid {
+  stroke: var(--pl-row-rule);
+  stroke-width: 1;
+}
+
+.pl-cal-axis {
+  fill: var(--pl-text-muted);
+  font-size: 10px;
+}
+
+.pl-cal-ideal {
+  stroke: var(--pl-text-muted);
+  stroke-width: 1.25;
+  stroke-dasharray: 4 4;
+}
+
+.pl-cal-line {
+  stroke: var(--pl-brand);
+  stroke-width: 2.25;
+}
+
+.pl-cal-dot {
+  fill: var(--pl-brand);
+  stroke: var(--pl-surface);
+  stroke-width: 2;
+}
+
+.pl-cal-caption {
+  margin-top: 6px;
+  font-size: 0.72rem;
+  color: var(--pl-text-muted);
+}
+}

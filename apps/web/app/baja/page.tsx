@@ -2,7 +2,7 @@ import "../public-surfaces.css";
 import "../community-v2.css";
 import React from "react";
 import type { Metadata } from "next";
-import { PublicSiteShell } from "@pitchlab/ui/public-sections";
+import { PublicSiteShell } from "@pitchlab/ui/public-shell";
 import { hasPublicSessionCookie } from "../../src/server/public-session";
 
 export const dynamic = "force-dynamic";

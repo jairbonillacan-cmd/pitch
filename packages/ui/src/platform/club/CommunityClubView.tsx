@@ -24,7 +24,7 @@ import {
   type WinnerVoteTally,
 } from "../community-stats";
 import { ExampleBadge, MaestroIcon, VerifiedSeal } from "../components/MaestroPrimitives";
-import { TopLayerModalDialog } from "../components/PlatformOverlays";
+import { TopLayerModalDialog } from "../components/TopLayerModalDialog";
 import { AtmosphereStage, ClubWorkspaceShell } from "../components/ShellChrome";
 import { useAbortableJson, useSafeEffect } from "../hooks";
 import {

@@ -5,9 +5,11 @@ import {
   type MatchAnalysis,
 } from "@pitchlab/contracts";
 import {
-  LeagueHubClubView,
   MatchStudioClubView,
 } from "./club/CoreMatchViews";
+import {
+  LeagueHubClubView,
+} from "./club/league/LeagueHubClubView";
 import { ConfidenceChip } from "./components/ConfidenceChip";
 import { HomeMatchCard } from "./components/HomeMatchCard";
 import { MatchTicketCard } from "./components/MatchTicketCard";

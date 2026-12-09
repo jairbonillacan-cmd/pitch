@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useCallback, useState } from "react";
-import { ConfirmActionDialog } from "../components/PlatformOverlays";
+import { ConfirmActionDialog } from "../components/CoreOverlays";
 import { useOptionalPlatformActions } from "../platform-provider";
 
 export interface BlockUserConfirmDialogProps {

@@ -34,9 +34,11 @@ import {
 } from "@pitchlab/contracts";
 import { redactDatasetForVisitor } from "../src/platform/access-guard";
 import {
-  LeagueHubClubView,
   MatchStudioClubView,
 } from "../src/platform/club/CoreMatchViews";
+import {
+  LeagueHubClubView,
+} from "../src/platform/club/league/LeagueHubClubView";
 import { HomeClubView } from "../src/platform/club/home/HomeClubView";
 import {
   SimAccumulator,

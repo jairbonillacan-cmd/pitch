@@ -41,7 +41,10 @@ import {
   resolveProbableLineupSlotState,
 } from "./pre-match-logic";
 
-type Result = "G" | "E" | "P";
+import { parseForm, type FormResult } from "./form-utils";
+export { parseForm };
+
+type Result = FormResult;
 
 interface SelectedPitchPlayer {
   readonly name: string;
@@ -99,11 +102,6 @@ function computeOrdinalRank(
     }
   }
   return betterCount + 1;
-}
-
-export function parseForm(value: string): Result[] {
-  const head = value.split("·")[0] ?? "";
-  return (head.match(/[GEPWDL]/g) ?? []).map((c) => (c === "W" ? "G" : c === "D" ? "E" : c === "L" ? "P" : (c as Result)));
 }
 
 function perGame(sub: string | undefined, games: number): { for: number; against: number } | null {

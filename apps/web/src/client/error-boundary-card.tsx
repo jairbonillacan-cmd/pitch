@@ -1,5 +1,6 @@
 "use client";
 
+import "../../app/not-found.css";
 import React from "react";
 import { BrandLogo } from "@pitchlab/ui/brand-logo";
 import { useSafeEffect } from "@pitchlab/ui/hooks";

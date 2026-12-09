@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { Button, SofascoreCard, SofascoreEmptyState } from "../../../components/ui/primitives";
-import { ConfirmActionDialog } from "../../components/PlatformOverlays";
+import { ConfirmActionDialog } from "../../components/CoreOverlays";
 import { useAbortableJson } from "../../hooks";
 import { invalidateClientJsonCache } from "../../hooks/useClientJsonCache";
 import { useOptionalPlatformActions } from "../../platform-provider";

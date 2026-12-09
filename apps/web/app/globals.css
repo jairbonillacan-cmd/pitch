@@ -26,6 +26,9 @@
 @import "./pitchlab-v4.css" layer(components);
 
 @source "../../../packages/ui/src";
+@source not "../../../packages/ui/src/**/*.stories.tsx";
+@source not "../../../packages/ui/src/**/*.test.ts";
+@source not "../../../packages/ui/src/**/*.test.tsx";
 
 /* Tema oscuro de PitchLab = data-theme en <html> (no la clase .dark de shadcn). */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));

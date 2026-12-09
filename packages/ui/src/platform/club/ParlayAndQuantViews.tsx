@@ -40,7 +40,7 @@ import {
 import { MaestroIcon } from "../components/MaestroPrimitives";
 import { MobileParlaySheet } from "../components/MobileParlaySheet";
 import { MarketCategoryIcon } from "../components/PackSportIcons";
-import { ConfirmActionDialog } from "../components/PlatformOverlays";
+import { ConfirmActionDialog } from "../components/CoreOverlays";
 import { SgpCopulaAuditCard } from "../components/SgpCopulaAuditCard";
 import {
   AtmosphereStage,
