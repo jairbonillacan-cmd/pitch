@@ -585,8 +585,8 @@ export function resolvePicksOfTheDayItems(params: ResolvePicksOfTheDayParams): r
     const useServerSeed =
       sport === "all" &&
       league === "all" &&
-      ((apiPicksOfTheDay.length > 0 && apiPicksOfTheDay) ||
-        (initialPicksOfTheDay && initialPicksOfTheDay.length > 0 && initialPicksOfTheDay));
+      ((initialPicksOfTheDay && initialPicksOfTheDay.length > 0 && initialPicksOfTheDay) ||
+        (apiPicksOfTheDay.length > 0 && apiPicksOfTheDay));
 
     const selectedRaw = useServerSeed
       ? useServerSeed

@@ -1348,6 +1348,7 @@ export function LeagueHubClubView({
                                                     name={row.name}
                                                     logoUrl={row.logoUrl || undefined}
                                                     size={22}
+                                                    eager={idx < INITIAL_STANDINGS_ROWS}
                                                   />
                                                   <span className="truncate">{row.name}</span>
                                                 </a>
