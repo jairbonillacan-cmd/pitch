@@ -12,6 +12,9 @@ import { buildPermittedActiveOddsAdapters } from "./odds/betfair-exchange.js";
 import {
   THE_ODDS_API_BUDGET_FILENAME,
   TheOddsApiAdapter,
+  writeUsMarketLinesSnapshotFile,
+  type UsOddsLeague,
+  type UsSnapshotGameTarget,
 } from "./odds/the-odds-api.js";
 import {
   buildOddsCadencePlan,
@@ -158,6 +161,59 @@ async function refreshNbaRichOddsAndProps(
   });
   writeNbaRichSidecarFiles(SNAPSHOTS_ROOT, rich, nowIso);
   return { marketLines: rich.marketLines.length, propSeeds: rich.propSeeds.length };
+}
+
+async function refreshUsTheOddsApiMarketLines(
+  nowMs: number,
+  nowIso: string,
+  skipNba: boolean,
+): Promise<{ leaguesUpdated: number; totalLines: number; skipped: Record<string, string> } | null> {
+  const apiKey = process.env.THE_ODDS_API_KEY?.trim() ?? "";
+  if (!apiKey || process.env.PITCHLAB_OFFLINE === "1") return null;
+
+  const leagues: readonly UsOddsLeague[] = skipNba ? ["nhl", "mlb"] : ["nba", "nhl", "mlb"];
+  const targetsByLeague: Partial<Record<UsOddsLeague, UsSnapshotGameTarget[]>> = {};
+  const activeIdsByLeague = new Map<UsOddsLeague, Set<string>>();
+
+  for (const league of leagues) {
+    const snap = loadPreviousSnapshot(SNAPSHOTS_ROOT, league);
+    const upcoming = (snap?.games ?? []).filter((g) => g.status !== "final");
+    targetsByLeague[league] = upcoming.map((g) => ({
+      id: g.id,
+      startTime: g.startTime,
+      home: { id: g.home.id, name: g.home.name },
+      away: { id: g.away.id, name: g.away.name },
+    }));
+    activeIdsByLeague.set(league, new Set(upcoming.map((g) => g.id)));
+  }
+
+  const adapter = new TheOddsApiAdapter({
+    env: process.env,
+    budgetPath: THE_ODDS_API_BUDGET_PATH,
+  });
+  const res = await adapter.fetchUsMarketLines({
+    targetsByLeague,
+    capturedAtIso: nowIso,
+  });
+
+  let leaguesUpdated = 0;
+  let totalLines = 0;
+  for (const league of leagues) {
+    const incoming = res.linesByLeague[league] ?? [];
+    const writeRes = writeUsMarketLinesSnapshotFile({
+      snapshotsRoot: SNAPSHOTS_ROOT,
+      league,
+      incomingLines: incoming,
+      activeGameIds: activeIdsByLeague.get(league) ?? new Set(),
+      updatedAtIso: nowIso,
+      nowMs,
+    });
+    if (writeRes.wrote) {
+      leaguesUpdated += 1;
+      totalLines += writeRes.totalLines;
+    }
+  }
+  return { leaguesUpdated, totalLines, skipped: res.skipped };
 }
 
 async function main(): Promise<void> {
@@ -332,6 +388,20 @@ async function main(): Promise<void> {
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err);
       console.warn(`[odds:refresh] Error en NBA rich odds/props: ${msg}`);
+    }
+  }
+
+  if (process.env.THE_ODDS_API_KEY?.trim() && !dryRun && !isOffline && !tier1CupsOnly) {
+    try {
+      const usRes = await refreshUsTheOddsApiMarketLines(nowMs, nowIso, skipNba);
+      if (usRes) {
+        console.log(
+          `[odds:refresh] Deportes US (The Odds API): ${usRes.leaguesUpdated} ligas actualizadas (${usRes.totalLines} líneas vigentes), omitidas=${JSON.stringify(usRes.skipped)}.`,
+        );
+      }
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      console.warn(`[odds:refresh] Error en momios US (The Odds API): ${msg}`);
     }
   }
 

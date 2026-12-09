@@ -127,6 +127,58 @@ export async function fetchEspnLigaMxSeason(options: {
     events: [...byId.values()].sort((a, b) => a.date.localeCompare(b.date)),
   };
 }
+export interface LigaMxTournamentMeta {
+  readonly tournament: "apertura" | "clausura";
+  readonly tournamentYear: number;
+  readonly seasonId: string;
+  readonly seasonLabel: string;
+  readonly events: readonly EspnLigaMxEvent[];
+}
+export function resolveLigaMxTournament(
+  referenceDate: string,
+  events: readonly EspnLigaMxEvent[],
+  fallbackYear: number,
+): LigaMxTournamentMeta {
+  const refYear = parseStrictFiniteNumber(referenceDate.slice(0, 4)) ?? fallbackYear;
+  const refMonth = parseStrictFiniteNumber(referenceDate.slice(5, 7)) ?? 7;
+  const initialIsClausura = refMonth <= 6;
+  const start = initialIsClausura ? `${refYear}-01-01` : `${refYear}-07-01`;
+  const end = initialIsClausura ? `${refYear}-06-30` : `${refYear}-12-31`;
+  const inWindow = events.filter((ev) => {
+    const day = ev.date.slice(0, 10);
+    return day >= start && day <= end;
+  });
+  if (inWindow.length > 0) {
+    const tournament = initialIsClausura ? "clausura" : "apertura";
+    return {
+      tournament,
+      tournamentYear: refYear,
+      seasonId: `liga-mx-${refYear}-${tournament}`,
+      seasonLabel: `${initialIsClausura ? "Clausura" : "Apertura"} ${refYear}`,
+      events: inWindow,
+    };
+  }
+  const latestEvent = [...events].sort((a, b) => a.date.localeCompare(b.date)).at(-1);
+  const latestYear =
+    (latestEvent ? parseStrictFiniteNumber(latestEvent.date.slice(0, 4)) : null) ?? fallbackYear;
+  const latestMonth =
+    (latestEvent ? parseStrictFiniteNumber(latestEvent.date.slice(5, 7)) : null) ?? refMonth;
+  const fallbackIsClausura = latestMonth <= 6;
+  const fbStart = fallbackIsClausura ? `${latestYear}-01-01` : `${latestYear}-07-01`;
+  const fbEnd = fallbackIsClausura ? `${latestYear}-06-30` : `${latestYear}-12-31`;
+  const fbWindow = events.filter((ev) => {
+    const day = ev.date.slice(0, 10);
+    return day >= fbStart && day <= fbEnd;
+  });
+  const tournament = fallbackIsClausura ? "clausura" : "apertura";
+  return {
+    tournament,
+    tournamentYear: latestYear,
+    seasonId: `liga-mx-${latestYear}-${tournament}`,
+    seasonLabel: `${fallbackIsClausura ? "Clausura" : "Apertura"} ${latestYear}`,
+    events: fbWindow.length > 0 ? fbWindow : events,
+  };
+}
 export function normalizeEspnLigaMx(
   season: { seasonYear: number; events: readonly EspnLigaMxEvent[] },
   options: { referenceDate: string; windowBackDays?: number; windowAheadDays?: number },
@@ -134,13 +186,17 @@ export function normalizeEspnLigaMx(
   if (season.events.length === 0) {
     throw new Error("ESPN no devolvió partidos de Liga MX para la temporada actual.");
   }
-  const seasonId = `liga-mx-${season.seasonYear}-apertura`;
-  const seasonLabel = `Apertura ${season.seasonYear}`;
+  const tournamentMeta = resolveLigaMxTournament(
+    options.referenceDate,
+    season.events,
+    season.seasonYear,
+  );
+  const { seasonId, seasonLabel, tournamentYear, events: tournamentEvents } = tournamentMeta;
   const refMs = Date.parse(`${options.referenceDate}T12:00:00Z`);
   const observedAt = new Date(refMs).toISOString();
   const gamesPerTeam = new Map<string, number>();
   const allGames: GameDTO[] = [];
-  for (const ev of season.events) {
+  for (const ev of tournamentEvents) {
     const comp = ev.competitions[0]!;
     const homeC = comp.competitors.find((c) => c.homeAway === "home")!;
     const awayC = comp.competitors.find((c) => c.homeAway === "away")!;
@@ -159,7 +215,7 @@ export function normalizeEspnLigaMx(
     const homeSlug = home.id.split(".")[1]!;
     const awaySlug = away.id.split(".")[1]!;
     allGames.push({
-      id: asGameId(`mx-${season.seasonYear}-${isPlayoff ? "lg" : `j${roundNum}`}-${homeSlug}-${awaySlug}-${ev.id}`),
+      id: asGameId(`mx-${tournamentYear}-${isPlayoff ? "lg" : `j${roundNum}`}-${homeSlug}-${awaySlug}-${ev.id}`),
       league: asLeagueId("liga-mx"),
       season: asSeasonId(seasonId),
       week: roundNum,

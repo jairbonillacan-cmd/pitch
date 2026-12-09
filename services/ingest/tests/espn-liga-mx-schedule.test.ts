@@ -148,4 +148,42 @@ describe("Liga MX desde ESPN", () => {
     expect(activeIds.some((id) => id.endsWith("-sf-1"))).toBe(true);
     expect(activeIds.some((id) => id.endsWith("-fn-1"))).toBe(true);
   });
+
+  it("detecta Clausura dinamicamente en primer semestre y aisla jornadas respecto a Apertura", () => {
+    const aperturaEvents: EspnLigaMxEvent[] = [];
+    for (let j = 1; j <= 17; j++) {
+      const day = String(j).padStart(2, "0");
+      aperturaEvents.push(ev(`ap-${j}`, `2026-09-${day}T01:00Z`, "América", "Toluca", [1, 0]));
+    }
+    const clausuraEvents = [
+      ev("cl-1", "2027-01-12T01:00Z", "América", "Toluca", [2, 1]),
+      ev("cl-2", "2027-02-14T01:00Z", "Toluca", "América", [1, 1]),
+      ev("cl-3", "2027-02-20T01:00Z", "América", "Guadalajara"),
+    ];
+    const norm = normalizeEspnLigaMx(
+      { seasonYear: 2026, events: [...aperturaEvents, ...clausuraEvents] },
+      { referenceDate: "2027-02-15" },
+    );
+    expect(norm.seasonId).toBe("liga-mx-2027-clausura");
+    expect(norm.seasonLabel).toBe("Clausura 2027");
+    expect(norm.allGames).toHaveLength(3);
+    expect(norm.allGames[0]!.week).toBe(1);
+    expect(norm.allGames[0]!.round).toBe("Jornada 1");
+    expect(norm.allGames[0]!.id.startsWith("mx-2027-j1-")).toBe(true);
+    expect(norm.periodLabel).toBe("Jornada 3");
+  });
+
+  it("en frontera de julio sin partidos de Apertura conserva el torneo Clausura mas reciente", () => {
+    const mayClausura = [
+      ev("may-1", "2026-05-15T01:00Z", "Santos", "Toluca", [0, 1]),
+      ev("may-2", "2026-05-24T01:00Z", "Toluca", "Santos", [2, 1]),
+    ];
+    const norm = normalizeEspnLigaMx(
+      { seasonYear: 2025, events: mayClausura },
+      { referenceDate: "2026-07-01" },
+    );
+    expect(norm.seasonId).toBe("liga-mx-2026-clausura");
+    expect(norm.seasonLabel).toBe("Clausura 2026");
+    expect(norm.allGames).toHaveLength(2);
+  });
 });
