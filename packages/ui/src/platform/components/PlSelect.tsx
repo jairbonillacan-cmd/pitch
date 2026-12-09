@@ -80,7 +80,8 @@ export function PlSelect<T extends string = string>({
 }: PlSelectProps<T>): React.JSX.Element {
   const autoId = useId();
   const triggerId = id ?? `${autoId}-trigger`;
-  const labelId = label ? `${autoId}-label` : undefined;
+  const labelId = label || ariaLabel ? `${autoId}-label` : undefined;
+  const valueId = `${autoId}-value`;
   const listboxId = `${autoId}-listbox`;
   const rootRef = useRef<HTMLDivElement | null>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
@@ -227,6 +228,7 @@ export function PlSelect<T extends string = string>({
   };
 
   const resolvedLabelledBy = ariaLabelledBy ?? labelId;
+  const triggerLabelledBy = resolvedLabelledBy ? `${resolvedLabelledBy} ${valueId}` : undefined;
 
   const popoverNode = open ? (
     <div
@@ -249,7 +251,7 @@ export function PlSelect<T extends string = string>({
       <div
         id={listboxId}
         role="listbox"
-        aria-label={ariaLabel}
+        aria-label={resolvedLabelledBy ? undefined : ariaLabel}
         aria-labelledby={resolvedLabelledBy}
         className="list-box pl-select-listbox"
       >
@@ -319,6 +321,10 @@ export function PlSelect<T extends string = string>({
         <label id={labelId} htmlFor={triggerId} className="pl-select-label">
           {label}
         </label>
+      ) : ariaLabel ? (
+        <span id={labelId} className="sr-only">
+          {ariaLabel}
+        </span>
       ) : null}
       <select
         aria-hidden="true"
@@ -350,8 +356,7 @@ export function PlSelect<T extends string = string>({
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-controls={open ? listboxId : undefined}
-        aria-label={ariaLabel}
-        aria-labelledby={resolvedLabelledBy}
+        aria-labelledby={triggerLabelledBy}
         aria-describedby={ariaDescribedBy || undefined}
         aria-invalid={isInvalid || undefined}
         data-open={open ? "true" : undefined}
@@ -367,6 +372,7 @@ export function PlSelect<T extends string = string>({
         onKeyDown={handleTriggerKeyDown}
       >
         <span
+          id={valueId}
           className="select__value pl-select-value"
           data-placeholder={isPlaceholder ? "true" : undefined}
         >

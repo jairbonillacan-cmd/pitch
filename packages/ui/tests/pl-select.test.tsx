@@ -47,6 +47,9 @@ describe("PlSelect y PlLeagueSelect", () => {
     expect(html).toContain("pl-select-value-row");
     expect(html).toContain("Liga MX");
     expect(html).toContain('data-variant="glass"');
+    expect(html).toContain('class="sr-only">Filtrar por liga</span>');
+    expect(html).toMatch(/aria-labelledby="[^"]+-label [^"]+-value"/);
+    expect(html).not.toMatch(/<button[^>]+aria-label="Filtrar por liga"/);
   });
 
   it("propaga id, ariaLabelledBy, ariaDescribedBy, isInvalid e isDisabled", () => {

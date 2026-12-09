@@ -4,7 +4,6 @@ import "../sofascore-kit.css";
 import "../badges.css";
 import "../shell-ergonomics.css";
 import React from "react";
-import { preconnect, prefetchDNS } from "react-dom";
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { notFound, permanentRedirect, redirect } from "next/navigation";
@@ -64,10 +63,6 @@ export default async function ClubAppLayout({
 }: {
   children: React.ReactNode;
 }): Promise<React.JSX.Element> {
-  preconnect("https://sports.bzzoiro.com");
-  prefetchDNS("https://sports.bzzoiro.com");
-  preconnect("https://a.espncdn.com");
-  prefetchDNS("https://a.espncdn.com");
   const [reqHeaders, access, serverMonth1NoCardMode] = await Promise.all([
     headers(),
     getViewerAccess(),
