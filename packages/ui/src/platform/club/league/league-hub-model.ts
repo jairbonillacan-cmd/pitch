@@ -222,10 +222,31 @@ export function extractRoundOrder(label: string): number {
   return parsed ?? 999;
 }
 
-interface CompactMatchGroup {
+export interface CompactMatchGroup {
   readonly id: string;
   readonly label: string;
   readonly games: readonly PlatformGame[];
+}
+
+export interface NormalizedStandingRow {
+  readonly teamId: string;
+  readonly slug: string;
+  readonly name: string;
+  readonly shortName: string;
+  readonly logoUrl?: string;
+  readonly conference?: string | null;
+  readonly played: number;
+  readonly won: number;
+  readonly drawn: number;
+  readonly lost: number;
+  readonly otLosses?: number;
+  readonly goalsFor: number;
+  readonly goalsAgainst: number;
+  readonly points: number;
+  readonly winPct?: number | null;
+  readonly gamesBehind?: string | null;
+  readonly form: readonly string[];
+  readonly expectedFor: number | null;
 }
 
 export function groupLeagueCompactMatches(
