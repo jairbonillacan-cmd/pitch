@@ -631,6 +631,7 @@ export function parseBzzoiroNbaPregame(raw: BzNbaPregameRaw | null | undefined):
 
 const NBA_BOOK_MAP: Readonly<Record<string, string>> = {
   pinnacle: "pinnacle",
+  pinnacle_sports: "pinnacle",
   bet365: "bet365",
   codere: "codere",
   betcris: "betcris",
@@ -639,37 +640,70 @@ const NBA_BOOK_MAP: Readonly<Record<string, string>> = {
   betmgm: "betmgm",
   bwin: "bwin",
   "william-hill": "william_hill",
+  william_hill: "william_hill",
+  williamhill: "william_hill",
   unibet: "unibet",
+  unibet_eu: "unibet",
+  unibet_uk: "unibet",
   betonline: "betonline",
+  betonlineag: "betonline",
+  betway: "betway",
+  "1xbet": "1xbet",
+  marathonbet: "marathonbet",
 };
 
-function mapNbaMarket(row: BzNbaOddsRowRaw): {
+function normalizeNbaOutcomeToken(
+  rawSel: string,
+  homeNameNorm?: string,
+  awayNameNorm?: string,
+): "home" | "away" | "over" | "under" | null {
+  if (rawSel === "home" || rawSel === "1" || rawSel === "local") return "home";
+  if (rawSel === "away" || rawSel === "2" || rawSel === "visitor" || rawSel === "visita") return "away";
+  if (rawSel === "over" || rawSel === "o" || rawSel === "mas") return "over";
+  if (rawSel === "under" || rawSel === "u" || rawSel === "menos") return "under";
+  if (homeNameNorm && rawSel === homeNameNorm) return "home";
+  if (awayNameNorm && rawSel === awayNameNorm) return "away";
+  return null;
+}
+
+function mapNbaMarket(
+  row: BzNbaOddsRowRaw,
+  homeNameNorm?: string,
+  awayNameNorm?: string,
+): {
   market: "moneyline" | "spread" | "totals";
   selection: "home" | "away" | "over" | "under";
   line: number | null;
 } | null {
   const rawMkt = String(row.market ?? "").trim().toLowerCase().replace(/[\s-]+/g, "_");
   const rawSel = String(row.outcome ?? row.selection ?? "").trim().toLowerCase();
+  const sel = normalizeNbaOutcomeToken(rawSel, homeNameNorm, awayNameNorm);
 
-  if (rawMkt === "moneyline" || rawMkt === "h2h" || rawMkt === "winner") {
-    if (rawSel === "home" || rawSel === "away") {
-      return { market: "moneyline", selection: rawSel, line: null };
+  if (rawMkt === "moneyline" || rawMkt === "h2h" || rawMkt === "winner" || rawMkt === "match_winner" || rawMkt === "1x2") {
+    if (sel === "home" || sel === "away") {
+      return { market: "moneyline", selection: sel, line: null };
     }
     return null;
   }
-  if (rawMkt === "spread" || rawMkt === "handicap" || rawMkt === "point_spread") {
+  if (rawMkt === "spread" || rawMkt === "handicap" || rawMkt === "point_spread" || rawMkt === "asian_handicap") {
     const rawLine = num(row.line);
     const line = rawLine !== null ? normalizeLine(rawLine) : null;
-    if (line !== null && (rawSel === "home" || rawSel === "away")) {
-      return { market: "spread", selection: rawSel, line };
+    if (line !== null && (sel === "home" || sel === "away")) {
+      return { market: "spread", selection: sel, line };
     }
     return null;
   }
-  if (rawMkt === "totals" || rawMkt === "over_under" || rawMkt === "total_points") {
+  if (
+    rawMkt === "totals" ||
+    rawMkt === "total" ||
+    rawMkt === "over_under" ||
+    rawMkt === "total_points" ||
+    rawMkt === "points_total"
+  ) {
     const rawLine = num(row.line);
     const line = rawLine !== null ? normalizeLine(rawLine) : null;
-    if (line !== null && line > 0 && (rawSel === "over" || rawSel === "under")) {
-      return { market: "totals", selection: rawSel, line };
+    if (line !== null && line > 0 && (sel === "over" || sel === "under")) {
+      return { market: "totals", selection: sel, line };
     }
     return null;
   }
@@ -698,6 +732,8 @@ export function parseBzzoiroNbaOdds(params: {
 
   const ymd = params.kickoffUtc.slice(0, 10).replace(/-/g, "");
   const eventId = `ws:basketball:NBA:${ymd}:${homeSlug}:${awaySlug}`;
+  const homeNameNorm = params.homeTeamRaw.trim().toLowerCase();
+  const awayNameNorm = params.awayTeamRaw.trim().toLowerCase();
   const out: OddsSnapshotRow[] = [];
 
   for (const row of params.odds) {
@@ -709,7 +745,7 @@ export function parseBzzoiroNbaOdds(params: {
     const price = num(row.decimal_odds ?? row.odds);
     if (price === null || price < 1.01 || price > 1000) continue;
 
-    const mapped = mapNbaMarket(row);
+    const mapped = mapNbaMarket(row, homeNameNorm, awayNameNorm);
     if (!mapped) continue;
 
     const rawOpen = num(row.opening_odds ?? row.opening_decimal_odds ?? row.opening_price);
@@ -1209,6 +1245,25 @@ export async function fetchBzzoiroNbaPregame(
   return parseBzzoiroNbaPregame(raw);
 }
 
+type BzNbaOddsEnvelope =
+  | BzList<BzNbaOddsRowRaw>
+  | {
+      readonly odds?: readonly BzNbaOddsRowRaw[];
+      readonly comparisons?: readonly BzNbaOddsRowRaw[];
+      readonly bookmakers?: readonly BzNbaOddsRowRaw[];
+    };
+
+function extractNbaOddsRowsFromPayload(raw: BzNbaOddsEnvelope | null | undefined): BzNbaOddsRowRaw[] {
+  if (!raw) return [];
+  if (Array.isArray(raw)) return raw;
+  if ("results" in raw && Array.isArray(raw.results)) return raw.results;
+  if ("events" in raw && Array.isArray(raw.events)) return raw.events;
+  if ("odds" in raw && Array.isArray(raw.odds)) return [...raw.odds];
+  if ("comparisons" in raw && Array.isArray(raw.comparisons)) return [...raw.comparisons];
+  if ("bookmakers" in raw && Array.isArray(raw.bookmakers)) return [...raw.bookmakers];
+  return [];
+}
+
 export async function fetchBzzoiroNbaOdds(
   client: ProviderClient,
   params: {
@@ -1225,11 +1280,27 @@ export async function fetchBzzoiroNbaOdds(
   snapshotRows: OddsSnapshotRow[];
   comparison: NbaSelectionOddsComparison[];
 }> {
-  const raw = await client.get<BzList<BzNbaOddsRowRaw>>(
-    `/basketball/api/v2/events/${params.providerEventId}/odds/`,
-    { cache: false },
-  );
-  const listRaw = !raw ? [] : Array.isArray(raw) ? raw : (raw.results ?? raw.events ?? []);
+  let raw: BzNbaOddsEnvelope | null = null;
+  try {
+    raw = await client.get<BzNbaOddsEnvelope>(
+      `/basketball/api/v2/events/${params.providerEventId}/odds/`,
+      { cache: false },
+    );
+  } catch (err) {
+    void err;
+  }
+  let listRaw = extractNbaOddsRowsFromPayload(raw);
+  if (listRaw.length === 0) {
+    try {
+      const alt = await client.get<BzNbaOddsEnvelope>(
+        `/basketball/api/v2/odds/?event_id=${params.providerEventId}`,
+        { cache: false },
+      );
+      listRaw = extractNbaOddsRowsFromPayload(alt);
+    } catch (err) {
+      void err;
+    }
+  }
   const capturedAtUtc = params.capturedAtUtc ?? new Date().toISOString();
   return {
     snapshotRows: parseBzzoiroNbaOdds({
@@ -1439,7 +1510,9 @@ export async function collectBzzoiroNbaRichBundle(
           }
         }
       } catch (err) {
-        void err;
+        console.warn(
+          `[nba-rich] Sin pregame para evento ${ev.providerMatchId} (${ev.gameId}): ${err instanceof Error ? err.message : String(err)}`,
+        );
       }
     }
 
@@ -1471,7 +1544,9 @@ export async function collectBzzoiroNbaRichBundle(
           });
         }
       } catch (err) {
-        void err;
+        console.warn(
+          `[nba-rich] Sin momios para evento ${ev.providerMatchId} (${ev.gameId}): ${err instanceof Error ? err.message : String(err)}`,
+        );
       }
     }
   }

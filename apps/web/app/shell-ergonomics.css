@@ -1406,6 +1406,13 @@
     gap: 8px;
     padding-inline-start: 66px;
     min-inline-size: 0;
+    min-block-size: 32px;
+  }
+
+  @media (pointer: coarse), (max-width: 767px) {
+    .pl-home-md-row-foot {
+      min-block-size: 44px;
+    }
   }
 
   @media (max-width: 480px) {

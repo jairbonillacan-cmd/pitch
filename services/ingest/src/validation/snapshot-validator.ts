@@ -367,14 +367,42 @@ export function validateLeagueSnapshotCandidate(
       snapshot.season === previousSnapshot.season &&
       snapshot.periodLabel === previousSnapshot.periodLabel
     ) {
-      const prevFinals = previousSnapshot.games.filter((g) => g.status === "final").length;
-      const nextFinals = snapshot.games.filter((g) => g.status === "final").length;
-      if (prevFinals > 0 && nextFinals < prevFinals) {
+      const candidateById = new Map(snapshot.games.map((g) => [g.id, g]));
+      let regressedGameId: string | null = null;
+      for (const prevGame of previousSnapshot.games) {
+        if (prevGame.status !== "final") continue;
+        const nextGame = candidateById.get(prevGame.id);
+        if (nextGame && nextGame.status !== "final") {
+          regressedGameId = prevGame.id;
+          break;
+        }
+      }
+      if (regressedGameId) {
         issues.push({
           code: "EMPTY_OR_REGRESSED_SNAPSHOT",
-          path: "games",
-          message: `El candidato perdió marcadores finales en ${snapshot.periodLabel} (${nextFinals} < ${prevFinals}).`,
+          path: `games.${regressedGameId}`,
+          message: `El partido '${regressedGameId}' perdió su marcador final en ${snapshot.periodLabel}.`,
         });
+      } else {
+        const candStartTimes = snapshot.games
+          .map((g) => parseStrictIsoMs(g.startTime, { requireTimezone: true }))
+          .filter((ms): ms is number => ms !== null);
+        const minCandMs = candStartTimes.length > 0 ? Math.min(...candStartTimes) : null;
+        const maxCandMs = candStartTimes.length > 0 ? Math.max(...candStartTimes) : null;
+        const prevFinalsInSpan = previousSnapshot.games.filter((g) => {
+          if (g.status !== "final") return false;
+          if (minCandMs === null || maxCandMs === null) return true;
+          const startMs = parseStrictIsoMs(g.startTime, { requireTimezone: true });
+          return startMs === null || (startMs >= minCandMs && startMs <= maxCandMs);
+        }).length;
+        const nextFinals = snapshot.games.filter((g) => g.status === "final").length;
+        if (prevFinalsInSpan > 0 && nextFinals < prevFinalsInSpan) {
+          issues.push({
+            code: "EMPTY_OR_REGRESSED_SNAPSHOT",
+            path: "games",
+            message: `El candidato perdió marcadores finales en ${snapshot.periodLabel} (${nextFinals} < ${prevFinalsInSpan}).`,
+          });
+        }
       }
     }
   } else if (snapshot.games.length === 0) {

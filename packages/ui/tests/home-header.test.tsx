@@ -3,6 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { asLeagueId, asMarketKey, type LiveScoreboardEntry, type MatchAnalysis } from "@pitchlab/contracts";
 import { HomeClubView, HomeFilterHeader } from "../src/platform/club/home/HomeClubView";
+import { orderHomeSports } from "../src/platform/club/home/HomeSportStrip";
 import { ALL, filterGames, gamesForSelection } from "../src/platform/club/home/home-model";
 import { buildPlatformDataset } from "../src/platform/match-picks-engine";
 import { PlatformProvider } from "../src/platform/platform-provider";
@@ -452,5 +453,22 @@ describe("Encabezado unificado de filtros en Inicio", () => {
     expect(ligaMxHtml).toContain('data-chip-league="liga-mx"');
     expect(ligaMxHtml).not.toContain('data-match-chip="nfl-live"');
     expect(ligaMxHtml).not.toContain('data-match-chip="nba-bos-mia"');
+  });
+
+  it("mantiene orden estable en la banda de deportes y reserva flechas de Tendencias en SSR para evitar CLS", () => {
+    const emptyOrder = orderHomeSports([], ALL).map((item) => item.def.id);
+    const today = "2026-11-15";
+    const dayGames = gamesForSelection(DATASET.games, today, today);
+    const populatedOrder = orderHomeSports(dayGames, ALL).map((item) => item.def.id);
+    expect(emptyOrder).toEqual(["all", "futbol", "nfl", "nba", "nhl", "mlb"]);
+    expect(populatedOrder).toEqual(emptyOrder);
+
+    const html = renderToStaticMarkup(
+      <PlatformProvider dataset={DATASET} initialRole="member">
+        <HomeClubView initialDay={today} initialToday={today} liveBoardOverride={null} />
+      </PlatformProvider>,
+    );
+    expect(html).toContain('data-chips-prev=""');
+    expect(html).toContain('data-chips-next=""');
   });
 });

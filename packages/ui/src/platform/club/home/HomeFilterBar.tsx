@@ -431,12 +431,12 @@ export function HomeFilterHeader({
 
           {orderedChips.length > 0 ? (
             <div className="pl-home-chips-wrap">
-              {chipsScroll.overflows ? (
+              {orderedChips.length > 1 ? (
                 <button
                   type="button"
                   className="pl-home-chips-nav"
                   aria-label="Desplazar partidos a la izquierda"
-                  disabled={!chipsScroll.canLeft}
+                  disabled={!chipsScroll.overflows || !chipsScroll.canLeft}
                   data-chips-prev=""
                   onClick={() => scrollChipsBy(-1)}
                 >
@@ -460,12 +460,12 @@ export function HomeFilterHeader({
                   />
                 ))}
               </div>
-              {chipsScroll.overflows ? (
+              {orderedChips.length > 1 ? (
                 <button
                   type="button"
                   className="pl-home-chips-nav"
                   aria-label="Desplazar partidos a la derecha"
-                  disabled={!chipsScroll.canRight}
+                  disabled={!chipsScroll.overflows || !chipsScroll.canRight}
                   data-chips-next=""
                   onClick={() => scrollChipsBy(1)}
                 >
@@ -531,12 +531,12 @@ export function HomeTrendingStrip({
 
         {orderedChips.length > 0 ? (
           <div className="pl-home-chips-wrap">
-            {chipsScroll.overflows ? (
+            {orderedChips.length > 1 ? (
               <button
                 type="button"
                 className="pl-home-chips-nav"
                 aria-label="Desplazar partidos a la izquierda"
-                disabled={!chipsScroll.canLeft}
+                disabled={!chipsScroll.overflows || !chipsScroll.canLeft}
                 data-chips-prev=""
                 onClick={() => scrollChipsBy(-1)}
               >
@@ -577,12 +577,12 @@ export function HomeTrendingStrip({
                 />
               ))}
             </div>
-            {chipsScroll.overflows ? (
+            {orderedChips.length > 1 ? (
               <button
                 type="button"
                 className="pl-home-chips-nav"
                 aria-label="Desplazar partidos a la derecha"
-                disabled={!chipsScroll.canRight}
+                disabled={!chipsScroll.overflows || !chipsScroll.canRight}
                 data-chips-next=""
                 onClick={() => scrollChipsBy(1)}
               >

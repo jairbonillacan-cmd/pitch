@@ -128,4 +128,24 @@ describe("Liga MX desde ESPN", () => {
     expect(urls).toEqual([ESPN_LIGA_MX_SCOREBOARD, `${ESPN_LIGA_MX_SCOREBOARD}?dates=20261101`]);
     expect(season.events.map((e) => e.id)).toEqual(["401"]);
   });
+
+  it("retiene todas las rondas de Liguilla cuando la fase avanza mas alla de la ventana de 5 dias", () => {
+    const regularEvents: EspnLigaMxEvent[] = [];
+    for (let j = 1; j <= 17; j++) {
+      const day = String(j).padStart(2, "0");
+      regularEvents.push(ev(`reg-${j}`, `2026-10-${day}T01:00Z`, "América", "Toluca", [1, 1]));
+    }
+    const qf1 = ev("qf-1", "2026-11-26T01:00Z", "América", "Toluca", [2, 0]);
+    const sf1 = ev("sf-1", "2026-12-03T01:00Z", "América", "Toluca", [1, 0]);
+    const finalLeg = ev("fn-1", "2026-12-10T01:00Z", "Toluca", "América");
+    const norm = normalizeEspnLigaMx(
+      { seasonYear: 2026, events: [...regularEvents, qf1, sf1, finalLeg] },
+      { referenceDate: "2026-12-08" },
+    );
+    expect(norm.periodLabel).toBe("Liguilla");
+    const activeIds = norm.activeRoundGames.map((g) => g.id);
+    expect(activeIds.some((id) => id.endsWith("-qf-1"))).toBe(true);
+    expect(activeIds.some((id) => id.endsWith("-sf-1"))).toBe(true);
+    expect(activeIds.some((id) => id.endsWith("-fn-1"))).toBe(true);
+  });
 });

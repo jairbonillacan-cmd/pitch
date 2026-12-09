@@ -557,6 +557,10 @@ export async function evaluateAndReportDataHealth(
     };
 
     const isLegacyOddsLeague = Object.prototype.hasOwnProperty.call(APP_LEAGUE_TO_V3, league);
+    const upcomingInLeague =
+      snap?.games.filter((g) => g.status !== "final").length ?? 0;
+    const isOffSeasonLeague =
+      calStatus === "ok" && Boolean(snap && snap.games.length > 0 && upcomingInLeague === 0);
     const injuriesPath = resolve(snapshotsRoot, league, "injuries.json");
     let injuriesFile: LeagueInjuriesFile | null = null;
     if (existsSync(injuriesPath)) {
@@ -576,7 +580,7 @@ export async function evaluateAndReportDataHealth(
     const injMaxHours = DATA_FRESHNESS_THRESHOLDS_HOURS.bajas.staleHours;
     const noPublicInjuriesFeed = injuriesFile?.coverageStatus === "no_public_feed";
     const missingNonLegacyInjuries = !injuriesFile && !isLegacyOddsLeague;
-    const injStatus = evaluateFreshnessStatus({
+    const rawInjStatus = evaluateFreshnessStatus({
       ageHours: injAge,
       warningHours: DATA_FRESHNESS_THRESHOLDS_HOURS.bajas.warningHours,
       staleHours: injMaxHours,
@@ -585,6 +589,10 @@ export async function evaluateAndReportDataHealth(
         (noPublicInjuriesFeed && injAge !== null && injAge <= injMaxHours),
       hasError: Boolean(injRuntimeErr),
     });
+    const injStatus: DataHealthCellStatus =
+      isOffSeasonLeague && !injRuntimeErr && (rawInjStatus === "stale" || rawInjStatus === "warning")
+        ? "ok"
+        : rawInjStatus;
 
     if (injStatus === "stale") {
       const key = `stale::bajas::${league}`;
@@ -609,15 +617,17 @@ export async function evaluateAndReportDataHealth(
       ageHours: injAge,
       maxHours: injMaxHours,
       sourceLabel: injuriesFile?.source ?? (missingNonLegacyInjuries ? "solo snapshot (latest.json)" : "pendiente"),
-      recordsCount: injuriesFile?.entries.length ?? 0,
+      recordsCount: isOffSeasonLeague && rawInjStatus === "stale" ? 0 : (injuriesFile?.entries.length ?? 0),
       note:
-        injuriesFile?.coverageStatus === "no_public_feed"
-          ? "Sin bajas públicas reportadas"
-          : injuriesFile
-            ? `${injuriesFile.entries.length} jugadores reportados`
-            : missingNonLegacyInjuries
-              ? "Liga cubierta por snapshot (latest.json); sin pipeline separado de bajas todavía."
-              : "Sin corte registrado",
+        isOffSeasonLeague && (rawInjStatus === "stale" || rawInjStatus === "warning")
+          ? "Fuera de temporada · sin partidos próximos"
+          : injuriesFile?.coverageStatus === "no_public_feed"
+            ? "Sin bajas públicas reportadas"
+            : injuriesFile
+              ? `${injuriesFile.entries.length} jugadores reportados`
+              : missingNonLegacyInjuries
+                ? "Liga cubierta por snapshot (latest.json); sin pipeline separado de bajas todavía."
+                : "Sin corte registrado",
       lastError: injRuntimeErr
         ? {
             message: injRuntimeErr.message,
@@ -653,12 +663,15 @@ export async function evaluateAndReportDataHealth(
     const oddsUpdated = leagueOdds?.capturedAtUtc ?? fallbackOddsUpdated;
     const oddsAge = computeDataAgeHours(oddsUpdated, nowMs);
     const oddsMaxHours = DATA_FRESHNESS_THRESHOLDS_HOURS.momios.staleHours;
-    const upcomingInLeague =
-      snap?.games.filter((g) => g.status !== "final").length ?? 0;
+    const oddsHardExpireHours = DATA_FRESHNESS_THRESHOLDS_HOURS.momios.appHardExpireHours;
+    const offSeasonExpiredOdds =
+      isOffSeasonLeague && !oddsRuntimeErr && (oddsAge === null || oddsAge > oddsMaxHours);
 
     let oddsStatus: DataHealthCellStatus;
     if (oddsRuntimeErr) {
       oddsStatus = "error";
+    } else if (offSeasonExpiredOdds) {
+      oddsStatus = "ok";
     } else if (leagueOdds !== null) {
       oddsStatus = evaluateFreshnessStatus({
         ageHours: oddsAge,
@@ -685,7 +698,7 @@ export async function evaluateAndReportDataHealth(
         incidentKey: key,
         kind: "stale_data",
         severity:
-          oddsAge !== null && oddsAge >= DATA_FRESHNESS_THRESHOLDS_HOURS.momios.appHardExpireHours
+          oddsAge !== null && oddsAge >= oddsHardExpireHours
             ? "critical"
             : "warning",
         targetLabel: `${leagueLabel} · Momios`,
@@ -699,6 +712,7 @@ export async function evaluateAndReportDataHealth(
     }
 
     const booksList = leagueOdds ? [...leagueOdds.books].slice(0, 2).join(", ") : "";
+    const oddsWithinHardExpire = oddsAge !== null && oddsAge < oddsHardExpireHours;
     const momiosCell: LeagueDataTypeCell = {
       dataType: "momios",
       status: oddsStatus,
@@ -706,15 +720,19 @@ export async function evaluateAndReportDataHealth(
       ageHours: oddsAge,
       maxHours: oddsMaxHours,
       sourceLabel: booksList || (hasOddsApiCredentials ? "Bzzoiro / The Odds API / Betfair" : "Sin clave activa"),
-      recordsCount: leagueOdds?.count ?? 0,
+      recordsCount: offSeasonExpiredOdds ? 0 : (leagueOdds?.count ?? 0),
       note:
-        leagueOdds !== null
-          ? `${leagueOdds.count} cuotas vigentes (< 72 h)`
-          : !isLegacyOddsLeague
-            ? "Sin archivo de momios publicado para esta liga"
-            : hasOddsApiCredentials
-              ? "Sin cuotas en ventana actual"
-              : "Configura BZZOIRO_API_KEY, THE_ODDS_API_KEY o BETFAIR_*",
+        offSeasonExpiredOdds
+          ? "Fuera de temporada · sin partidos próximos"
+          : leagueOdds !== null
+            ? oddsWithinHardExpire
+              ? `${leagueOdds.count} cuotas vigentes (< 72 h)`
+              : `${leagueOdds.count} cuotas anteriores (caducadas > 72 h)`
+            : !isLegacyOddsLeague
+              ? "Sin archivo de momios publicado para esta liga"
+              : hasOddsApiCredentials
+                ? "Sin cuotas en ventana actual"
+                : "Configura BZZOIRO_API_KEY, THE_ODDS_API_KEY o BETFAIR_*",
       lastError: oddsRuntimeErr
         ? {
             message: oddsRuntimeErr.message,
@@ -730,6 +748,7 @@ export async function evaluateAndReportDataHealth(
       teamsCount: squads.teamsCount,
       supportsLineups: supportsProbableLineups(league),
       nowMs,
+      offSeason: isOffSeasonLeague,
     });
 
     leagueRows.push({

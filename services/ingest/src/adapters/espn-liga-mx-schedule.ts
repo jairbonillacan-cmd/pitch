@@ -202,7 +202,6 @@ export function normalizeEspnLigaMx(
     });
   }
 
-  // Ventana activa: lo último jugado y lo que viene en las próximas semanas.
   const back = (options.windowBackDays ?? 5) * 86_400_000;
   const ahead = (options.windowAheadDays ?? 14) * 86_400_000;
   let activeRoundGames = allGames.filter((g) => {
@@ -217,6 +216,20 @@ export function normalizeEspnLigaMx(
   }
   const upcoming = activeRoundGames.find((g) => g.status === "scheduled") ?? activeRoundGames.at(-1)!;
   const activeRound = upcoming.week ?? LIGA_MX_REGULAR_ROUNDS;
+  if (activeRound > LIGA_MX_REGULAR_ROUNDS) {
+    const mergedPlayoffs = new Map<string, GameDTO>();
+    for (const g of allGames) {
+      if ((g.week ?? 0) > LIGA_MX_REGULAR_ROUNDS) {
+        mergedPlayoffs.set(g.id, g);
+      }
+    }
+    for (const g of activeRoundGames) {
+      mergedPlayoffs.set(g.id, g);
+    }
+    activeRoundGames = [...mergedPlayoffs.values()].sort((a, b) =>
+      a.startTime.localeCompare(b.startTime),
+    );
+  }
   const periodLabel = activeRound > LIGA_MX_REGULAR_ROUNDS ? "Liguilla" : `Jornada ${activeRound}`;
 
   // Tasas de goles con la fase regular ya jugada antes de la ventana activa.

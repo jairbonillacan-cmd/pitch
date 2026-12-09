@@ -332,6 +332,13 @@ export function loadServerDataHealthReport(nowMs: number = Date.now()): DataHeal
       };
     }
 
+    const upcomingInLeague = snapParsed?.success
+      ? snapParsed.data.games.filter((g) => g.status !== "final").length
+      : 0;
+    const isOffSeasonLeague =
+      calendarioCell.status === "ok" &&
+      Boolean(snapParsed?.success && snapParsed.data.games.length > 0 && upcomingInLeague === 0);
+
     const injuriesFile = path.join(snapshotsRoot, leagueKey, "injuries.json");
     const injRaw = readJsonIfExists<unknown>(injuriesFile);
     const injParsed = injRaw ? LeagueInjuriesFileSchema.safeParse(injRaw) : null;
@@ -341,25 +348,30 @@ export function loadServerDataHealthReport(nowMs: number = Date.now()): DataHeal
       const ageHours = computeDataAgeHours(inj.observedAt, nowMs);
       const prevErr = prevRow?.cells.bajas.lastError ?? null;
       const noPublicFeed = inj.coverageStatus === "no_public_feed";
+      const rawBajasStatus = evaluateFreshnessStatus({
+        ageHours,
+        warningHours: DATA_FRESHNESS_THRESHOLDS_HOURS.bajas.warningHours,
+        staleHours: DATA_FRESHNESS_THRESHOLDS_HOURS.bajas.staleHours,
+        pendingSource:
+          noPublicFeed &&
+          (ageHours ?? 0) <= DATA_FRESHNESS_THRESHOLDS_HOURS.bajas.staleHours,
+        hasError: Boolean(prevErr),
+      });
+      const offSeasonBajas =
+        isOffSeasonLeague && !prevErr && (rawBajasStatus === "stale" || rawBajasStatus === "warning");
       bajasCell = {
         dataType: "bajas",
-        status: evaluateFreshnessStatus({
-          ageHours,
-          warningHours: DATA_FRESHNESS_THRESHOLDS_HOURS.bajas.warningHours,
-          staleHours: DATA_FRESHNESS_THRESHOLDS_HOURS.bajas.staleHours,
-          pendingSource:
-            noPublicFeed &&
-            (ageHours ?? 0) <= DATA_FRESHNESS_THRESHOLDS_HOURS.bajas.staleHours,
-          hasError: Boolean(prevErr),
-        }),
+        status: offSeasonBajas ? "ok" : rawBajasStatus,
         updatedAtUtc: inj.observedAt,
         ageHours,
         maxHours: DATA_FRESHNESS_THRESHOLDS_HOURS.bajas.staleHours,
         sourceLabel: inj.source,
-        recordsCount: inj.entries.length,
-        ...(noPublicFeed
-          ? { note: "Sin parte médico público abierto; la ficha lo informa sin inventar." }
-          : {}),
+        recordsCount: offSeasonBajas ? 0 : inj.entries.length,
+        ...(offSeasonBajas
+          ? { note: "Fuera de temporada · sin partidos próximos" }
+          : noPublicFeed
+            ? { note: "Sin parte médico público abierto; la ficha lo informa sin inventar." }
+            : {}),
         lastError: prevErr,
       };
     } else if (!isV3SnapshotLeague) {
@@ -409,19 +421,24 @@ export function loadServerDataHealthReport(nowMs: number = Date.now()): DataHeal
     let momiosCell: LeagueDataTypeCell;
     if (oddsEntry) {
       const ageHours = computeDataAgeHours(oddsEntry.updatedAtUtc, nowMs);
+      const offSeasonExpired =
+        isOffSeasonLeague && !prevOddsErr && (ageHours === null || ageHours > momiosThresholds.staleHours);
       momiosCell = {
         dataType: "momios",
-        status: evaluateFreshnessStatus({
-          ageHours,
-          warningHours: momiosThresholds.warningHours,
-          staleHours: momiosThresholds.staleHours,
-          hasError: Boolean(prevOddsErr),
-        }),
+        status: offSeasonExpired
+          ? "ok"
+          : evaluateFreshnessStatus({
+              ageHours,
+              warningHours: momiosThresholds.warningHours,
+              staleHours: momiosThresholds.staleHours,
+              hasError: Boolean(prevOddsErr),
+            }),
         updatedAtUtc: oddsEntry.updatedAtUtc,
         ageHours,
         maxHours: momiosThresholds.staleHours,
         sourceLabel: oddsEntry.sourceLabel,
-        recordsCount: oddsEntry.count,
+        recordsCount: offSeasonExpired ? 0 : oddsEntry.count,
+        ...(offSeasonExpired ? { note: "Fuera de temporada · sin partidos próximos" } : {}),
         lastError: prevOddsErr,
       };
     } else if (!capability.hasOddsIngest) {
@@ -479,6 +496,7 @@ export function loadServerDataHealthReport(nowMs: number = Date.now()): DataHeal
       teamsCount: squads.teamsCount,
       supportsLineups: capability.sport === "football",
       nowMs,
+      offSeason: isOffSeasonLeague,
     });
 
     const row: LeagueDataHealthRow = {

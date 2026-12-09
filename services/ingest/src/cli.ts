@@ -33,6 +33,7 @@ import { mergeFootballDataIntoSeason } from "./adapters/football-data-merge.js";
 import { fetchEspnLigaMxSeason, normalizeEspnLigaMx } from "./adapters/espn-liga-mx-schedule.js";
 import { espnEventsToFootballData, fetchEspnSoccerEvents } from "./adapters/espn-soccer-results.js";
 import { collectAndWriteLeagueInjuries } from "./adapters/injuries.js";
+import { collectBzzoiroCoreFootballInjuries } from "./adapters/bzzoiro-core-injuries.js";
 import { evaluatePreparedLineupsSlot } from "./adapters/lineups.js";
 import {
   evaluateAndReportDataHealth,
@@ -560,14 +561,23 @@ async function main() {
     }
   }
 
-  // Parte 2 · Bajas y lesiones (fuentes públicas permitidas; si no hay parte público, queda vacío honesto)
   if (runInjuries) {
+    const bzzoiroApiKey = (process.env.BZZOIRO_API_KEY ?? "").trim();
     for (const league of targetLeagues) {
       const label = LEAGUE_DISPLAY_LABELS[league] ?? league;
+      const bzzoiroEntries =
+        bzzoiroApiKey && league !== "nfl"
+          ? await collectBzzoiroCoreFootballInjuries({
+              league,
+              observedAtIso: updatedAt,
+              apiKey: bzzoiroApiKey,
+            })
+          : [];
       const injRes = await collectAndWriteLeagueInjuries({
         snapshotsRoot: SNAPSHOTS_ROOT,
         league,
         observedAtIso: updatedAt,
+        ...(bzzoiroEntries.length > 0 ? { extraEntries: bzzoiroEntries } : {}),
       });
       if (!injRes.ok) {
         console.warn(

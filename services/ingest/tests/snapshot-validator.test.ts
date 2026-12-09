@@ -347,4 +347,40 @@ describe("Parte 3 · Validador común previo a publicar snapshots", () => {
       liveOlderRes.issues.some((i) => i.code === "STALE_CANDIDATE_OLDER_THAN_CURRENT"),
     ).toBe(true);
   });
+
+  it("permite avance de ventana en Liguilla cuando salen finales previos fuera del rango temporal, pero rechaza regresiones reales", () => {
+    const previous = loadRealSnapshot("liga-mx");
+    const prevMs = Date.parse(previous.updatedAt);
+    const laterFinals = previous.games.filter((g) => g.status !== "final").slice(0, 3);
+    expect(laterFinals.length).toBeGreaterThan(0);
+
+    const rolledForward: LeagueSnapshot = {
+      ...structuredClone(previous),
+      updatedAt: new Date(prevMs + 3_600_000).toISOString(),
+      games: laterFinals.map((g) => ({
+        ...structuredClone(g),
+        status: "final" as const,
+        result: { home: 2, away: 1, observedAt: new Date(prevMs + 3_600_000).toISOString(), source: "espn" },
+      })),
+    };
+    const resRolled = validateLeagueSnapshotCandidate(rolledForward, previous, {
+      nowMs: prevMs + 3_660_000,
+    });
+    expect(resRolled.issues.filter((i) => i.code === "EMPTY_OR_REGRESSED_SNAPSHOT")).toEqual([]);
+
+    const regressed: LeagueSnapshot = structuredClone(previous);
+    regressed.updatedAt = new Date(prevMs + 3_600_000).toISOString();
+    const firstFinalIdx = regressed.games.findIndex((g) => g.status === "final");
+    expect(firstFinalIdx).toBeGreaterThanOrEqual(0);
+    regressed.games[firstFinalIdx] = {
+      ...regressed.games[firstFinalIdx]!,
+      status: "scheduled",
+      result: undefined,
+    };
+    const resRegressed = validateLeagueSnapshotCandidate(regressed, previous, {
+      nowMs: prevMs + 3_660_000,
+    });
+    expect(resRegressed.ok).toBe(false);
+    expect(resRegressed.issues.some((i) => i.code === "EMPTY_OR_REGRESSED_SNAPSHOT")).toBe(true);
+  });
 });

@@ -5,7 +5,7 @@
  */
 import { existsSync, mkdirSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { LeagueSnapshotSchema } from "@pitchlab/contracts";
+import { LeagueSnapshotSchema, LeagueSquadsFileSchema } from "@pitchlab/contracts";
 import {
   SOCCER_SQUAD_LEAGUES,
   ingestLeagueSquads,
@@ -44,11 +44,25 @@ async function main(): Promise<void> {
       continue;
     }
 
+    const existingSquadsPath = join(SNAPSHOTS_ROOT, league, "squads.json");
+    let existingSquads = null;
+    if (existsSync(existingSquadsPath)) {
+      try {
+        const parsedExisting = LeagueSquadsFileSchema.safeParse(
+          JSON.parse(readFileSync(existingSquadsPath, "utf8")) as unknown,
+        );
+        if (parsedExisting.success) existingSquads = parsedExisting.data;
+      } catch (err) {
+        void err;
+      }
+    }
+
     const squadsFile = await ingestLeagueSquads({
       league,
       snapshot: parsedSnap.data,
       cacheDir: CACHE_DIR,
       dateStr,
+      existingSquads,
     });
 
     if (!squadsFile) {

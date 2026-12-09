@@ -15,6 +15,8 @@ import {
   parseEspnInjuriesPayload,
   parseNflverseInjuriesCsv,
 } from "../src/adapters/injuries.js";
+import { collectBzzoiroCoreFootballInjuries } from "../src/adapters/bzzoiro-core-injuries.js";
+import { mergePreservedSquadEnrichment } from "../src/adapters/espn-squads.js";
 import { evaluatePreparedLineupsSlot } from "../src/adapters/lineups.js";
 import {
   evaluateAndReportDataHealth,
@@ -413,5 +415,154 @@ describe("Salud de datos · 15 ligas Tier 1, resumen Tier 2 y alineaciones reale
     expect(result.report.tier2Summary?.hiddenLeagues).not.toContain(healthy);
     expect(sent).toHaveLength(0);
     expect(DataHealthReportSchema.safeParse(result.report).success).toBe(true);
+  });
+
+  it("trata competencias fuera de temporada (0 partidos proximos y calendario fresco) sin falsas alertas stale en bajas, momios ni alineaciones", async () => {
+    const tmp = mkdtempSync(join(tmpdir(), "pl-health-offseason-"));
+    tempDirs.push(tmp);
+    seedLeague(tmp, "libertadores", {
+      "latest.json": {
+        updatedAt: "2026-12-08T11:00:00Z",
+        source: "bzzoiro",
+        periodLabel: "Final",
+        games: [{ id: "lib-final", status: "final", startTime: "2026-11-28T20:00:00Z" }],
+      },
+      "injuries.json": {
+        schemaVersion: 1,
+        league: "libertadores",
+        observedAt: "2026-11-28T18:00:00Z",
+        source: "bzzoiro",
+        coverageStatus: "ok",
+        entries: [{ teamId: "libertadores.palmeiras", player: "Jugador Test", status: "Baja", detail: "Rodilla", reportedAt: "2026-11-28T18:00:00Z" }],
+      },
+      "market-lines.json": {
+        updatedAt: "2026-11-28T19:00:00Z",
+        lines: [{ gameId: "lib-final" }],
+      },
+      "squads.json": {
+        observedAt: "2026-11-28T18:00:00Z",
+        teams: [{}, {}, {}],
+      },
+    });
+    const result = await evaluateAndReportDataHealth({
+      rootDir: tmp,
+      leagues: ["libertadores"],
+      nowIso: "2026-12-08T12:00:00Z",
+      env: {},
+      persistFiles: false,
+    });
+    const lib = result.report.leagues.find((row) => row.league === "libertadores");
+    expect(lib?.cells.calendario.status).toBe("ok");
+    expect(lib?.cells.bajas.status).toBe("ok");
+    expect(lib?.cells.momios.status).toBe("ok");
+    expect(lib?.cells.momios.recordsCount).toBe(0);
+    expect(lib?.cells.alineaciones.status).toBe("ok");
+    expect(result.report.activeIncidents).toHaveLength(0);
+  });
+
+  it("preserva retratos, entrenador y disponibilidad en squads.json y recolecta bajas Bzzoiro en futbol core", async () => {
+    const existing = {
+      schemaVersion: 1 as const,
+      league: "premier-league" as const,
+      seasonLabel: "2026-27",
+      observedAt: "2026-11-18T20:00:00Z",
+      teams: [
+        {
+          teamId: "premier-league.arsenal" as never,
+          teamSlug: "arsenal",
+          teamName: "Arsenal",
+          coachName: "Mikel Arteta",
+          coach: { name: "Mikel Arteta", photoKey: "pl-m:1820", preferredFormation: "4-3-3" },
+          updatedAt: "2026-11-18T20:00:00Z",
+          players: [
+            {
+              id: "p1",
+              slug: "bukayo-saka",
+              name: "Bukayo Saka",
+              shortName: "B. Saka",
+              jersey: "7",
+              positionGroup: "FWD" as const,
+              positionLabel: "Delantero",
+              age: 25,
+              heightCm: 178,
+              weightKg: 72,
+              nationality: "Inglaterra",
+              nationalityCode: "ENG",
+              photoKey: "pl-p:795",
+              availability: "injured" as const,
+              injuryDetail: "Isquiotibiales",
+              expectedReturn: "2026-12-20",
+              stats: {
+                appearances: 14,
+                starts: 14,
+                subIns: 0,
+                minutes: 1200,
+                goals: 7,
+                assists: 8,
+                shots: 38,
+                shotsOnTarget: 18,
+                yellowCards: 2,
+                redCards: 0,
+                foulsCommitted: 11,
+                foulsSuffered: 19,
+                offsides: 4,
+                saves: 0,
+                shotsFaced: 0,
+                goalsConceded: 0,
+                goalsPer90: 0.52,
+                shotsPer90: 2.85,
+                shotsOnTargetPer90: 1.35,
+                cardsPer90: 0.15,
+              },
+              candidatePicks: [],
+            },
+          ],
+        },
+      ],
+    };
+    const fresh = {
+      ...existing,
+      observedAt: "2026-12-08T12:00:00Z",
+      teams: [
+        {
+          ...existing.teams[0]!,
+          coach: undefined,
+          players: [
+            {
+              ...existing.teams[0]!.players[0]!,
+              photoKey: undefined,
+              availability: undefined,
+              injuryDetail: undefined,
+              expectedReturn: undefined,
+            },
+          ],
+        },
+      ],
+    };
+    const merged = mergePreservedSquadEnrichment(fresh as never, existing as never);
+    expect(merged.teams[0]?.coach?.photoKey).toBe("pl-m:1820");
+    expect(merged.teams[0]?.players[0]?.photoKey).toBe("pl-p:795");
+    expect(merged.teams[0]?.players[0]?.availability).toBe("injured");
+
+    const bzEntries = await collectBzzoiroCoreFootballInjuries({
+      league: "premier-league",
+      observedAtIso: "2026-12-08T12:00:00Z",
+      concurrency: 2,
+      fetcher: async (providerTeamId) =>
+        providerTeamId > 0
+          ? [
+              {
+                name: `Jugador ${providerTeamId}`,
+                position: "MID",
+                availability: "injured",
+                injury_type: "Hamstring",
+                injury_expected_return: "2026-12-22",
+              },
+            ]
+          : [],
+    });
+    expect(bzEntries.length).toBeGreaterThan(0);
+    expect(bzEntries[0]?.status).toBe("Baja");
+    expect(bzEntries[0]?.returnDate).toBe("2026-12-22");
   });
 });

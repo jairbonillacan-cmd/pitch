@@ -230,13 +230,69 @@ async function runPool<T>(
   await Promise.all(Array.from({ length: Math.min(concurrency, items.length || 1) }, () => runWorker()));
 }
 
+export function mergePreservedSquadEnrichment(
+  freshSquads: LeagueSquadsFile,
+  existingSquads: LeagueSquadsFile | null | undefined,
+): LeagueSquadsFile {
+  if (!existingSquads || existingSquads.teams.length === 0) return freshSquads;
+  const prevTeamById = new Map(existingSquads.teams.map((t) => [t.teamId, t]));
+  const mergedTeams: TeamSquadEntry[] = freshSquads.teams.map((team) => {
+    const prevTeam = prevTeamById.get(team.teamId);
+    if (!prevTeam) return team;
+    const prevBySlug = new Map(prevTeam.players.map((p) => [p.slug, p]));
+    const prevByName = new Map(
+      prevTeam.players.map((p) => [slugifyPlayerName(p.name), p]),
+    );
+    const mergedPlayers: SquadPlayerEntry[] = team.players.map((player) => {
+      const prevPlayer =
+        prevBySlug.get(player.slug) ?? prevByName.get(slugifyPlayerName(player.name));
+      if (!prevPlayer) return player;
+      return {
+        ...player,
+        ...(player.photoKey == null && prevPlayer.photoKey != null
+          ? { photoKey: prevPlayer.photoKey }
+          : {}),
+        ...(player.fallbackPhotoKey == null && prevPlayer.fallbackPhotoKey != null
+          ? { fallbackPhotoKey: prevPlayer.fallbackPhotoKey }
+          : {}),
+        ...(player.birthDate == null && prevPlayer.birthDate != null
+          ? { birthDate: prevPlayer.birthDate }
+          : {}),
+        ...(player.preferredFoot == null && prevPlayer.preferredFoot != null
+          ? { preferredFoot: prevPlayer.preferredFoot }
+          : {}),
+        ...(player.availability == null && prevPlayer.availability != null
+          ? { availability: prevPlayer.availability }
+          : {}),
+        ...(player.injuryDetail == null && prevPlayer.injuryDetail != null
+          ? { injuryDetail: prevPlayer.injuryDetail }
+          : {}),
+        ...(player.expectedReturn == null && prevPlayer.expectedReturn != null
+          ? { expectedReturn: prevPlayer.expectedReturn }
+          : {}),
+      };
+    });
+    return {
+      ...team,
+      coachName: team.coachName ?? prevTeam.coachName,
+      ...(team.coach == null && prevTeam.coach != null ? { coach: prevTeam.coach } : {}),
+      players: mergedPlayers,
+    };
+  });
+  return LeagueSquadsFileSchema.parse({
+    ...freshSquads,
+    teams: mergedTeams,
+  });
+}
+
 export async function ingestLeagueSquads(options: {
   league: string;
   snapshot: LeagueSnapshot;
   cacheDir: string;
   dateStr: string;
+  existingSquads?: LeagueSquadsFile | null;
 }): Promise<LeagueSquadsFile | null> {
-  const { league, snapshot, cacheDir, dateStr } = options;
+  const { league, snapshot, cacheDir, dateStr, existingSquads } = options;
   const espnSlugs = SOCCER_SQUAD_LEAGUES[league];
   if (!espnSlugs || espnSlugs.length === 0) return null;
 
@@ -402,13 +458,14 @@ export async function ingestLeagueSquads(options: {
 
   teamEntries.sort((a, b) => a.teamName.localeCompare(b.teamName, "es-MX"));
 
-  return LeagueSquadsFileSchema.parse({
+  const freshSquads = LeagueSquadsFileSchema.parse({
     schemaVersion: 1,
     league: LeagueIdSchema.parse(league),
     seasonLabel: snapshot.seasonLabel,
     observedAt,
     teams: teamEntries,
   });
+  return mergePreservedSquadEnrichment(freshSquads, existingSquads);
 }
 
 export function writeLeagueSquadsFile(
