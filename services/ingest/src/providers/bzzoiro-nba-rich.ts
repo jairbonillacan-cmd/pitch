@@ -648,6 +648,7 @@ const NBA_BOOK_MAP: Readonly<Record<string, string>> = {
   betonline: "betonline",
   betonlineag: "betonline",
   betway: "betway",
+  novibet: "novibet",
   "1xbet": "1xbet",
   marathonbet: "marathonbet",
 };
@@ -1245,23 +1246,339 @@ export async function fetchBzzoiroNbaPregame(
   return parseBzzoiroNbaPregame(raw);
 }
 
-type BzNbaOddsEnvelope =
+export interface BzUsMarketPriceRaw {
+  readonly price?: number | null;
+  readonly decimal_odds?: number | null;
+  readonly odds?: number | null;
+  readonly opening_price?: number | null;
+  readonly opening_odds?: number | null;
+  readonly movement?: string | null;
+  readonly movement_direction?: string | null;
+}
+
+export interface BzUsMarketBookmakerRaw {
+  readonly bookmaker?: string | null;
+  readonly bookmaker_slug?: string | null;
+  readonly prices?: Readonly<Record<string, BzUsMarketPriceRaw | null | undefined>> | null;
+  readonly updated_at?: string | null;
+  readonly is_live?: boolean | null;
+}
+
+export interface BzUsMarketGroupRaw {
+  readonly market_kind?: string | null;
+  readonly market_family?: string | null;
+  readonly market_line?: number | string | null;
+  readonly market_period?: string | null;
+  readonly selections?: readonly string[] | null;
+  readonly bookmakers?: readonly BzUsMarketBookmakerRaw[] | null;
+}
+
+export interface BzUsWideBookmakerRaw extends BzNbaOddsRowRaw {
+  readonly odds_home?: number | null;
+  readonly odds_draw?: number | null;
+  readonly odds_away?: number | null;
+  readonly opening_odds_home?: number | null;
+  readonly opening_odds_away?: number | null;
+  readonly movement_home?: string | null;
+  readonly movement_away?: string | null;
+}
+
+export type BzUsOddsEnvelope =
   | BzList<BzNbaOddsRowRaw>
   | {
+      readonly event_id?: number | null;
+      readonly match_id?: number | null;
       readonly odds?: readonly BzNbaOddsRowRaw[];
       readonly comparisons?: readonly BzNbaOddsRowRaw[];
-      readonly bookmakers?: readonly BzNbaOddsRowRaw[];
+      readonly bookmakers?: readonly BzUsWideBookmakerRaw[];
+      readonly markets?: readonly BzUsMarketGroupRaw[];
     };
 
-function extractNbaOddsRowsFromPayload(raw: BzNbaOddsEnvelope | null | undefined): BzNbaOddsRowRaw[] {
+function resolvePermittedUsBookSlug(rawSlug: string | null | undefined, rawName: string | null | undefined): string | null {
+  const token = String(rawSlug ?? rawName ?? "")
+    .trim()
+    .toLowerCase()
+    .replace(/\s+/g, "_");
+  const mapped = NBA_BOOK_MAP[token] ?? NBA_BOOK_MAP[token.replace(/_/g, "-")];
+  if (!mapped || !PERMITTED_BOOK_IDS.has(mapped)) return null;
+  return mapped;
+}
+
+function parseMarketLineNumber(raw: number | string | null | undefined): number | null {
+  if (typeof raw === "number") return Number.isFinite(raw) ? normalizeLine(raw) : null;
+  if (typeof raw === "string") {
+    const parsed = parseStrictFiniteNumber(raw.trim());
+    return parsed !== null ? normalizeLine(parsed) : null;
+  }
+  return null;
+}
+
+function scoreMarketGroupLiquidity(
+  group: BzUsMarketGroupRaw,
+  sideAKey: string,
+  sideBKey: string,
+): { permittedBooks: number; balanceDiff: number } {
+  const seenBooks = new Set<string>();
+  const pricesA: number[] = [];
+  const pricesB: number[] = [];
+  for (const bm of group.bookmakers ?? []) {
+    if (!bm || bm.is_live === true) continue;
+    const book = resolvePermittedUsBookSlug(bm.bookmaker_slug, bm.bookmaker);
+    if (!book || !bm.prices) continue;
+    const pA = num(bm.prices[sideAKey]?.price ?? bm.prices[sideAKey]?.decimal_odds ?? bm.prices[sideAKey]?.odds);
+    const pB = num(bm.prices[sideBKey]?.price ?? bm.prices[sideBKey]?.decimal_odds ?? bm.prices[sideBKey]?.odds);
+    const validA = pA !== null && pA >= 1.01 && pA <= 1000;
+    const validB = pB !== null && pB >= 1.01 && pB <= 1000;
+    if (validA || validB) seenBooks.add(book);
+    if (validA) pricesA.push(pA);
+    if (validB) pricesB.push(pB);
+  }
+  const avgA = pricesA.length > 0 ? pricesA.reduce((acc, v) => acc + v, 0) / pricesA.length : null;
+  const avgB = pricesB.length > 0 ? pricesB.reduce((acc, v) => acc + v, 0) / pricesB.length : null;
+  const balanceDiff = avgA !== null && avgB !== null ? Math.abs(avgA - avgB) : 999;
+  return { permittedBooks: seenBooks.size, balanceDiff };
+}
+
+function expandMarketGroupToFlatRows(
+  group: BzUsMarketGroupRaw,
+  market: "moneyline" | "spread" | "totals",
+  line: number | null,
+  sideEntries: ReadonlyArray<readonly [string, "home" | "away" | "over" | "under"]>,
+  eventId: number | null,
+): BzNbaOddsRowRaw[] {
+  const rows: BzNbaOddsRowRaw[] = [];
+  for (const bm of group.bookmakers ?? []) {
+    if (!bm || bm.is_live === true || !bm.prices) continue;
+    const slug = bm.bookmaker_slug ?? bm.bookmaker ?? null;
+    if (!slug) continue;
+    for (const [priceKey, outcome] of sideEntries) {
+      const entry = bm.prices[priceKey] ?? bm.prices[priceKey.toLowerCase()];
+      if (!entry) continue;
+      const price = num(entry.price ?? entry.decimal_odds ?? entry.odds);
+      if (price === null || price < 1.01 || price > 1000) continue;
+      const open = num(entry.opening_price ?? entry.opening_odds);
+      rows.push({
+        ...(eventId !== null ? { event_id: eventId } : {}),
+        market,
+        outcome,
+        line,
+        bookmaker_slug: bm.bookmaker_slug ?? null,
+        bookmaker: bm.bookmaker ?? null,
+        decimal_odds: price,
+        ...(open !== null ? { opening_price: open } : {}),
+        ...(typeof (entry.movement ?? entry.movement_direction) === "string"
+          ? { movement: entry.movement ?? entry.movement_direction }
+          : {}),
+        updated_at: bm.updated_at ?? null,
+        is_live: false,
+      });
+    }
+  }
+  return rows;
+}
+
+export function flattenBzzoiroUsOddsEnvelope(
+  raw: BzUsOddsEnvelope | null | undefined,
+  options: {
+    readonly sport: "nba" | "nhl";
+    readonly maxSpreadLines?: number;
+    readonly maxTotalLines?: number;
+  },
+): BzNbaOddsRowRaw[] {
   if (!raw) return [];
   if (Array.isArray(raw)) return raw;
   if ("results" in raw && Array.isArray(raw.results)) return raw.results;
   if ("events" in raw && Array.isArray(raw.events)) return raw.events;
-  if ("odds" in raw && Array.isArray(raw.odds)) return [...raw.odds];
-  if ("comparisons" in raw && Array.isArray(raw.comparisons)) return [...raw.comparisons];
-  if ("bookmakers" in raw && Array.isArray(raw.bookmakers)) return [...raw.bookmakers];
-  return [];
+  if ("odds" in raw && Array.isArray(raw.odds) && raw.odds.length > 0) return [...raw.odds];
+  if ("comparisons" in raw && Array.isArray(raw.comparisons) && raw.comparisons.length > 0) {
+    return [...raw.comparisons];
+  }
+
+  const eventId = num(
+    ("event_id" in raw ? raw.event_id : null) ?? ("match_id" in raw ? raw.match_id : null),
+  );
+  const maxSpreadLines = options.maxSpreadLines ?? (options.sport === "nba" ? 5 : 4);
+  const maxTotalLines = options.maxTotalLines ?? (options.sport === "nba" ? 5 : 3);
+  const rows: BzNbaOddsRowRaw[] = [];
+
+  if ("markets" in raw && Array.isArray(raw.markets) && raw.markets.length > 0) {
+    const ftGroups = raw.markets.filter((mk) => {
+      if (!mk || typeof mk !== "object") return false;
+      const period = String(mk.market_period ?? "FT").trim().toUpperCase();
+      return period === "" || period === "FT";
+    });
+
+    const winnerGroups = ftGroups.filter((mk) => {
+      const k = String(mk.market_kind ?? mk.market_family ?? "").trim().toUpperCase();
+      return k === "WINNER" || k === "MONEYLINE" || k === "H2H";
+    });
+    const dnbGroups = ftGroups.filter((mk) => {
+      const k = String(mk.market_kind ?? mk.market_family ?? "").trim().toUpperCase();
+      return k === "DNB" || k === "DRAW_NO_BET";
+    });
+
+    let emittedMoneyline = 0;
+    for (const wg of winnerGroups) {
+      const expanded = expandMarketGroupToFlatRows(
+        wg,
+        "moneyline",
+        null,
+        [
+          ["HOME", "home"],
+          ["AWAY", "away"],
+        ],
+        eventId,
+      );
+      if (expanded.some((r) => resolvePermittedUsBookSlug(r.bookmaker_slug, r.bookmaker) !== null)) {
+        emittedMoneyline += expanded.length;
+      }
+      rows.push(...expanded);
+    }
+
+    if (options.sport === "nhl" && emittedMoneyline === 0) {
+      for (const dg of dnbGroups) {
+        rows.push(
+          ...expandMarketGroupToFlatRows(
+            dg,
+            "moneyline",
+            null,
+            [
+              ["HOME", "home"],
+              ["AWAY", "away"],
+            ],
+            eventId,
+          ),
+        );
+      }
+    }
+
+    const spreadCandidates: Array<{
+      group: BzUsMarketGroupRaw;
+      line: number;
+      permittedBooks: number;
+      balanceDiff: number;
+      priority: number;
+    }> = [];
+    const totalCandidates: Array<{
+      group: BzUsMarketGroupRaw;
+      line: number;
+      permittedBooks: number;
+      balanceDiff: number;
+    }> = [];
+
+    for (const mk of ftGroups) {
+      const k = String(mk.market_kind ?? mk.market_family ?? "").trim().toUpperCase();
+      const line = parseMarketLineNumber(mk.market_line);
+      if (line === null) continue;
+      if (k === "AH" || k === "SPREAD" || k === "HANDICAP" || k === "ASIAN_HANDICAP") {
+        const liq = scoreMarketGroupLiquidity(mk, "HOME", "AWAY");
+        if (liq.permittedBooks === 0) continue;
+        const priority = options.sport === "nhl" && Math.abs(Math.abs(line) - 1.5) < 1e-6 ? 1 : 0;
+        spreadCandidates.push({ group: mk, line, ...liq, priority });
+      } else if ((k === "OU" || k === "OVER_UNDER" || k === "TOTALS" || k === "TOTAL") && line > 0) {
+        const liq = scoreMarketGroupLiquidity(mk, "OVER", "UNDER");
+        if (liq.permittedBooks === 0) continue;
+        totalCandidates.push({ group: mk, line, ...liq });
+      }
+    }
+
+    spreadCandidates.sort(
+      (a, b) =>
+        b.priority - a.priority ||
+        b.permittedBooks - a.permittedBooks ||
+        a.balanceDiff - b.balanceDiff ||
+        Math.abs(a.line) - Math.abs(b.line),
+    );
+    const seenSpreadLines = new Set<number>();
+    for (const cand of spreadCandidates) {
+      if (seenSpreadLines.size >= maxSpreadLines) break;
+      if (seenSpreadLines.has(cand.line)) continue;
+      seenSpreadLines.add(cand.line);
+      rows.push(
+        ...expandMarketGroupToFlatRows(
+          cand.group,
+          "spread",
+          cand.line,
+          [
+            ["HOME", "home"],
+            ["AWAY", "away"],
+          ],
+          eventId,
+        ),
+      );
+    }
+
+    totalCandidates.sort(
+      (a, b) => b.permittedBooks - a.permittedBooks || a.balanceDiff - b.balanceDiff || a.line - b.line,
+    );
+    const seenTotalLines = new Set<number>();
+    for (const cand of totalCandidates) {
+      if (seenTotalLines.size >= maxTotalLines) break;
+      if (seenTotalLines.has(cand.line)) continue;
+      seenTotalLines.add(cand.line);
+      rows.push(
+        ...expandMarketGroupToFlatRows(
+          cand.group,
+          "totals",
+          cand.line,
+          [
+            ["OVER", "over"],
+            ["UNDER", "under"],
+          ],
+          eventId,
+        ),
+      );
+    }
+  }
+
+  if (rows.length === 0 && "bookmakers" in raw && Array.isArray(raw.bookmakers)) {
+    for (const bm of raw.bookmakers) {
+      if (!bm || typeof bm !== "object") continue;
+      if (typeof bm.market === "string" || bm.decimal_odds !== undefined || bm.odds !== undefined) {
+        rows.push(bm);
+        continue;
+      }
+      if (bm.is_live === true || bm.odds_draw != null) continue;
+      const homePrice = num(bm.odds_home);
+      const awayPrice = num(bm.odds_away);
+      if (homePrice !== null && homePrice >= 1.01 && homePrice <= 1000) {
+        rows.push({
+          ...(eventId !== null ? { event_id: eventId } : {}),
+          market: "moneyline",
+          outcome: "home",
+          line: null,
+          bookmaker_slug: bm.bookmaker_slug ?? null,
+          bookmaker: bm.bookmaker ?? null,
+          decimal_odds: homePrice,
+          ...(num(bm.opening_odds_home) !== null ? { opening_price: num(bm.opening_odds_home) } : {}),
+          ...(typeof bm.movement_home === "string" ? { movement: bm.movement_home } : {}),
+          updated_at: bm.updated_at ?? null,
+          is_live: false,
+        });
+      }
+      if (awayPrice !== null && awayPrice >= 1.01 && awayPrice <= 1000) {
+        rows.push({
+          ...(eventId !== null ? { event_id: eventId } : {}),
+          market: "moneyline",
+          outcome: "away",
+          line: null,
+          bookmaker_slug: bm.bookmaker_slug ?? null,
+          bookmaker: bm.bookmaker ?? null,
+          decimal_odds: awayPrice,
+          ...(num(bm.opening_odds_away) !== null ? { opening_price: num(bm.opening_odds_away) } : {}),
+          ...(typeof bm.movement_away === "string" ? { movement: bm.movement_away } : {}),
+          updated_at: bm.updated_at ?? null,
+          is_live: false,
+        });
+      }
+    }
+  }
+
+  return rows;
+}
+
+function extractNbaOddsRowsFromPayload(raw: BzUsOddsEnvelope | null | undefined): BzNbaOddsRowRaw[] {
+  return flattenBzzoiroUsOddsEnvelope(raw, { sport: "nba" });
 }
 
 export async function fetchBzzoiroNbaOdds(
@@ -1280,9 +1597,9 @@ export async function fetchBzzoiroNbaOdds(
   snapshotRows: OddsSnapshotRow[];
   comparison: NbaSelectionOddsComparison[];
 }> {
-  let raw: BzNbaOddsEnvelope | null = null;
+  let raw: BzUsOddsEnvelope | null = null;
   try {
-    raw = await client.get<BzNbaOddsEnvelope>(
+    raw = await client.get<BzUsOddsEnvelope>(
       `/basketball/api/v2/events/${params.providerEventId}/odds/`,
       { cache: false },
     );
@@ -1292,7 +1609,7 @@ export async function fetchBzzoiroNbaOdds(
   let listRaw = extractNbaOddsRowsFromPayload(raw);
   if (listRaw.length === 0) {
     try {
-      const alt = await client.get<BzNbaOddsEnvelope>(
+      const alt = await client.get<BzUsOddsEnvelope>(
         `/basketball/api/v2/odds/?event_id=${params.providerEventId}`,
         { cache: false },
       );
@@ -1421,8 +1738,8 @@ export interface NbaCompactMarketLine {
   readonly gameId: string;
   readonly homeName: string;
   readonly awayName: string;
-  readonly market: string;
-  readonly outcome: string;
+  readonly market: "moneyline" | "spread" | "totals";
+  readonly outcome: "home" | "away" | "over" | "under";
   readonly line: number | null;
   readonly book: string;
   readonly decimal: number;
@@ -1526,6 +1843,15 @@ export async function collectBzzoiroNbaRichBundle(
           capturedAtUtc: nowIso,
         });
         for (const row of snapshotRows) {
+          if (row.market !== "moneyline" && row.market !== "spread" && row.market !== "totals") continue;
+          if (
+            row.selection !== "home" &&
+            row.selection !== "away" &&
+            row.selection !== "over" &&
+            row.selection !== "under"
+          ) {
+            continue;
+          }
           const dedupKey = `${ev.gameId}|${row.market}|${row.selection}|${row.line ?? ""}|${row.book}`;
           if (seenLineKeys.has(dedupKey)) continue;
           seenLineKeys.add(dedupKey);

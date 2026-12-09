@@ -71,6 +71,8 @@ export const PERMITTED_BOOK_IDS = new Set<string>([
   "codere",
   "unibet",
   "betonline",
+  "betway",
+  "novibet",
 ]);
 export type ValidationFailureCode =
   | "SCHEMA_INVALID"

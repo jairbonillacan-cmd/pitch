@@ -1,6 +1,6 @@
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { asGameId, parseStrictFiniteNumber } from "@pitchlab/contracts";
+import { asGameId } from "@pitchlab/contracts";
 import type { OddsSnapshotRow } from "@pitchlab/spacetime";
 import { hydrateOddsOnlyForLeagues } from "./bzzoiro-expansion-cli.js";
 import { loadRootEnvFiles } from "./env.js";
@@ -29,7 +29,11 @@ import {
   collectBzzoiroNbaRichBundle,
   type NbaRichEventTarget,
 } from "./providers/bzzoiro-nba-rich.js";
-import { collectUsSeason, usSeasonOf } from "./providers/bzzoiro-us.js";
+import {
+  collectBzzoiroNhlMarketLines,
+  type NhlOddsEventTarget,
+} from "./providers/bzzoiro-nhl-odds.js";
+import { collectUsUpcomingEvents } from "./providers/bzzoiro-us.js";
 import { readProviderConfigs } from "./providers/config.js";
 import { createProviderClient } from "./providers/http.js";
 import { writeNbaRichSidecarFiles } from "./us-snapshot-cli.js";
@@ -115,13 +119,15 @@ async function refreshNbaRichOddsAndProps(
     {
       cacheDir: resolve(ROOT_DIR, "data", "history", "raw"),
       minIntervalMs: bzzoiroCfg.unlimitedQuota ? 150 : 1_000,
-      maxRequests: bzzoiroCfg.unlimitedQuota ? 250 : 25,
+      maxRequests: bzzoiroCfg.unlimitedQuota ? 250 : 30,
       offline: false,
       log: (m) => console.log(`[odds:refresh:nba] ${m}`),
     },
   );
-  const startYear = parseStrictFiniteNumber(usSeasonOf(nowIso).slice(0, 4)) ?? now.getUTCFullYear();
-  const seasonRows = await collectUsSeason(client, "nba", startYear, true);
+  const seasonRows = await collectUsUpcomingEvents(client, "nba", nowIso, {
+    lookbackDays: 1,
+    lookaheadDays: 7,
+  });
   const seen = new Set<string>();
   const upcomingEvents: NbaRichEventTarget[] = [];
   for (const row of seasonRows) {
@@ -155,12 +161,92 @@ async function refreshNbaRichOddsAndProps(
     includePregame: false,
     includeOdds: true,
     includePlayerProps: bzzoiroCfg.unlimitedQuota === true,
-    maxEvents: bzzoiroCfg.unlimitedQuota ? 16 : 6,
+    maxEvents: bzzoiroCfg.unlimitedQuota ? 18 : 12,
     maxTeamsForProps: bzzoiroCfg.unlimitedQuota ? 16 : 0,
     maxPlayersPerTeam: 8,
   });
-  writeNbaRichSidecarFiles(SNAPSHOTS_ROOT, rich, nowIso);
-  return { marketLines: rich.marketLines.length, propSeeds: rich.propSeeds.length };
+  const writeLinesRes = writeUsMarketLinesSnapshotFile({
+    snapshotsRoot: SNAPSHOTS_ROOT,
+    league: "nba",
+    incomingLines: rich.marketLines,
+    activeGameIds: upcomingIds,
+    updatedAtIso: nowIso,
+    nowMs: now.getTime(),
+  });
+  if (rich.propSeeds.length > 0) {
+    writeNbaRichSidecarFiles(
+      SNAPSHOTS_ROOT,
+      { ...rich, marketLines: [] },
+      nowIso,
+    );
+  }
+  return { marketLines: writeLinesRes.totalLines, propSeeds: rich.propSeeds.length };
+}
+
+async function refreshNhlBzzoiroOdds(
+  now: Date,
+  nowIso: string,
+): Promise<{ marketLines: number; eventsChecked: number } | null> {
+  const bzzoiroCfg = readProviderConfigs().bzzoiro;
+  if (!bzzoiroCfg.enabled || process.env.PITCHLAB_OFFLINE === "1") return null;
+  const previous = loadPreviousSnapshot(SNAPSHOTS_ROOT, "nhl");
+  if (!previous) return null;
+
+  const upcomingIds = new Set<string>(
+    previous.games.filter((g) => g.status !== "final").map((g) => g.id),
+  );
+  if (upcomingIds.size === 0) return null;
+
+  const client = createProviderClient(
+    { ...bzzoiroCfg, baseUrl: bzzoiroCfg.baseUrl.replace(/\/api\/v2$/, "") },
+    {
+      cacheDir: resolve(ROOT_DIR, "data", "history", "raw"),
+      minIntervalMs: bzzoiroCfg.unlimitedQuota ? 150 : 1_000,
+      maxRequests: bzzoiroCfg.unlimitedQuota ? 120 : 25,
+      offline: false,
+      log: (m) => console.log(`[odds:refresh:nhl] ${m}`),
+    },
+  );
+  const seasonRows = await collectUsUpcomingEvents(client, "nhl", nowIso, {
+    lookbackDays: 1,
+    lookaheadDays: 7,
+  });
+  const seen = new Set<string>();
+  const upcomingEvents: NhlOddsEventTarget[] = [];
+  for (const row of seasonRows) {
+    if (!row.kickoffUtc) continue;
+    const ms = Date.parse(row.kickoffUtc);
+    if (!Number.isFinite(ms)) continue;
+    const home = usTeam("nhl", row.home);
+    const away = usTeam("nhl", row.away);
+    const gameId = asGameId(`nhl-${row.kickoffUtc.slice(0, 10)}-${away.code}-${home.code}`.toLowerCase());
+    if (!upcomingIds.has(gameId) || seen.has(gameId)) continue;
+    seen.add(gameId);
+    upcomingEvents.push({
+      providerMatchId: row.providerMatchId,
+      gameId,
+      homeTeamName: home.name,
+      awayTeamName: away.name,
+      kickoffUtc: new Date(ms).toISOString(),
+    });
+  }
+  if (upcomingEvents.length === 0) return null;
+
+  const lines = await collectBzzoiroNhlMarketLines({
+    client,
+    upcomingEvents,
+    nowIso,
+    maxEvents: bzzoiroCfg.unlimitedQuota ? 24 : 15,
+  });
+  const writeRes = writeUsMarketLinesSnapshotFile({
+    snapshotsRoot: SNAPSHOTS_ROOT,
+    league: "nhl",
+    incomingLines: lines,
+    activeGameIds: upcomingIds,
+    updatedAtIso: nowIso,
+    nowMs: now.getTime(),
+  });
+  return { marketLines: writeRes.totalLines, eventsChecked: upcomingEvents.length };
 }
 
 async function refreshUsTheOddsApiMarketLines(
@@ -388,6 +474,20 @@ async function main(): Promise<void> {
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err);
       console.warn(`[odds:refresh] Error en NBA rich odds/props: ${msg}`);
+    }
+  }
+
+  if (bzApiKey && !dryRun && !isOffline && !tier1CupsOnly) {
+    try {
+      const nhlRes = await refreshNhlBzzoiroOdds(new Date(nowMs), nowIso);
+      if (nhlRes) {
+        console.log(
+          `[odds:refresh] NHL Bzzoiro: ${nhlRes.marketLines} líneas vigentes (${nhlRes.eventsChecked} partidos).`,
+        );
+      }
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      console.warn(`[odds:refresh] Error en NHL Bzzoiro odds: ${msg}`);
     }
   }
 
