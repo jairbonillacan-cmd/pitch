@@ -1,11 +1,6 @@
-/**
- * Descarga con caché en disco y utilidades de concurrencia para los constructores
- * de datasets. La caché guarda los bytes originales para poder reprocesar sin red.
- */
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
-
 export interface FetchedText {
   text: string;
   sha256: string;
@@ -13,15 +8,12 @@ export interface FetchedText {
   status: "fetched" | "cached";
   retrievedAt: string | null;
 }
-
 export function sha256(text: string | Buffer): string {
   return createHash("sha256").update(text).digest("hex");
 }
-
 export function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
-
 export async function fetchTextCached(
   url: string,
   cachePath: string,
@@ -37,18 +29,13 @@ export async function fetchTextCached(
       retrievedAt: null,
     };
   }
-
-  // Una temporada no publicada deja un marcador: así el modo offline es reproducible
-  // sin confundir "la fuente no lo publica" con "falta descargarlo".
   const missingMarker = `${cachePath}.missing`;
   if (existsSync(missingMarker)) return null;
-
   if (options.offline) {
     throw new Error(
       `Modo offline: falta el archivo en caché '${cachePath}' para ${url}. Ejecuta sin --offline para descargarlo.`,
     );
   }
-
   let lastError: Error | null = null;
   for (let attempt = 0; attempt <= options.retries; attempt++) {
     try {
@@ -82,7 +69,6 @@ export async function fetchTextCached(
       if (attempt < options.retries) await sleep(500 * (attempt + 1));
     }
   }
-
   throw new Error(`No se pudo descargar ${url}: ${lastError?.message ?? "error desconocido"}`);
 }
 

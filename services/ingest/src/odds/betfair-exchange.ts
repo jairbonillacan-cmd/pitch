@@ -1,8 +1,3 @@
-/**
- * Adaptador legal `api_only` para Betfair Exchange API-NG (`https://api.betfair.com/exchange/betting/rest/v1.0/`).
- * Portado de `web-scraping:scrapers/sources/betfair.py` e integrado con `mappings.ts` y el validador común.
- * Jamás realiza scraping web sobre `www.betfair.com`: solo consume la API-NG oficial con credenciales.
- */
 import { parseStrictFiniteNumber } from "@pitchlab/contracts";
 import type { OddsSnapshotRow } from "@pitchlab/spacetime";
 import type { CanonicalLeague } from "../mappings.js";
@@ -20,9 +15,7 @@ import {
 } from "./legal-registry.js";
 import { BzzoiroOddsAdapter, BZZOIRO_ODDS_LEAGUES } from "./bzzoiro-odds.js";
 import { TheOddsApiAdapter } from "./the-odds-api.js";
-
 export const BETFAIR_API_NG_BASE = "https://api.betfair.com/exchange/betting/rest/v1.0";
-
 const COMPETITION_TO_LEAGUE: ReadonlyArray<{ pattern: RegExp; league: CanonicalLeague }> = [
   { pattern: /liga\s*mx|mexico\s+primera/i, league: "liga-mx" },
   { pattern: /english\s+premier\s+league|premier\s+league/i, league: "premier-league" },
@@ -32,9 +25,7 @@ const COMPETITION_TO_LEAGUE: ReadonlyArray<{ pattern: RegExp; league: CanonicalL
   { pattern: /french\s+ligue\s+1|ligue\s+1/i, league: "ligue-1" },
   { pattern: /\bnfl\b/i, league: "nfl" },
 ];
-
 const OU_LINE_RE = /^OVER_UNDER_(\d)(\d)$/;
-
 function parseEventTeams(eventName: string): { home: string; away: string } | null {
   for (const sep of [" v ", " vs ", " @ "]) {
     const idx = eventName.indexOf(sep);
@@ -48,7 +39,6 @@ function parseEventTeams(eventName: string): { home: string; away: string } | nu
   }
   return null;
 }
-
 function inferBetfairLeague(competitionName: string, sport: "football" | "nfl"): CanonicalLeague | null {
   if (sport === "nfl") return "nfl";
   for (const item of COMPETITION_TO_LEAGUE) {
@@ -56,7 +46,6 @@ function inferBetfairLeague(competitionName: string, sport: "football" | "nfl"):
   }
   return null;
 }
-
 export function parseBetfairCatalogueAndBooks(params: {
   catalogue: readonly Record<string, unknown>[];
   marketBooks: readonly Record<string, unknown>[];
@@ -71,14 +60,12 @@ export function parseBetfairCatalogueAndBooks(params: {
     const mid = String(item.marketId ?? "").trim();
     if (mid) catByMarketId.set(mid, item);
   }
-
   const candidates: OddsSnapshotRow[] = [];
   for (const book of params.marketBooks) {
     const mid = String(book.marketId ?? "").trim();
     const cat = catByMarketId.get(mid);
     if (!cat) continue;
     if (String(book.status ?? "OPEN").toUpperCase() !== "OPEN") continue;
-
     const ev = (cat.event ?? {}) as Record<string, unknown>;
     const comp = (cat.competition ?? {}) as Record<string, unknown>;
     const desc = (cat.description ?? {}) as Record<string, unknown>;
@@ -86,7 +73,6 @@ export function parseBetfairCatalogueAndBooks(params: {
     const openDate = String(ev.openDate ?? "").trim();
     const compName = String(comp.name ?? "").trim();
     const marketType = String(desc.marketType ?? cat.marketName ?? "").trim().toUpperCase();
-
     const parsedTeams = parseEventTeams(evName);
     const appLeague = inferBetfairLeague(compName, params.sport);
     if (!parsedTeams || !appLeague || !openDate) continue;
@@ -104,7 +90,6 @@ export function parseBetfairCatalogueAndBooks(params: {
       continue;
     }
     if (!resolvedEvent) continue;
-
     const runnerNames = new Map<number, string>();
     for (const r of Array.isArray(cat.runners) ? cat.runners : []) {
       if (r && typeof r === "object") {
@@ -115,7 +100,6 @@ export function parseBetfairCatalogueAndBooks(params: {
         }
       }
     }
-
     let canonMkt: string | null = null;
     let lineVal: number | null = null;
     if (marketType === "MATCH_ODDS") {
@@ -132,7 +116,6 @@ export function parseBetfairCatalogueAndBooks(params: {
       }
     }
     if (!canonMkt) continue;
-
     for (const rawRunner of Array.isArray(book.runners) ? book.runners : []) {
       if (!rawRunner || typeof rawRunner !== "object") continue;
       const runner = rawRunner as Record<string, unknown>;
@@ -147,7 +130,6 @@ export function parseBetfairCatalogueAndBooks(params: {
       }
       const bestBack =
         parseStrictFiniteNumber((backPrices[0] as Record<string, unknown>).price) ?? Number.NaN;
-
       let sel: string | null = null;
       if (canonMkt === "1x2" || canonMkt === "moneyline") {
         if (rLow.includes("draw")) {
@@ -166,7 +148,6 @@ export function parseBetfairCatalogueAndBooks(params: {
         else if (rLow === "no") sel = "no";
       }
       if (!sel) continue;
-
       candidates.push({
         event_id: resolvedEvent.eventId,
         sport: resolvedEvent.sport,
@@ -182,10 +163,8 @@ export function parseBetfairCatalogueAndBooks(params: {
       });
     }
   }
-
   return validateOddsTickBatch(candidates, { nowMs: params.nowMs }).acceptedRows;
 }
-
 export class BetfairExchangeAdapter implements OddsSourceAdapter {
   readonly metadata = SOURCE_LEGAL_REGISTRY.betfair_exchange!;
   private readonly transport: CleanHttpTransport;
@@ -200,7 +179,6 @@ export class BetfairExchangeAdapter implements OddsSourceAdapter {
       options.transport ??
       new CleanHttpTransport({ rateLimitRps: this.metadata.rateLimitRps });
   }
-
   async fetchSnapshots(
     params: {
       activeLeagues?: readonly CanonicalLeague[];
@@ -214,7 +192,6 @@ export class BetfairExchangeAdapter implements OddsSourceAdapter {
     const capturedAtIso = normalizeUtcIsoSeconds(
       params.capturedAtIso ?? new Date().toISOString(),
     );
-
     const active = params.activeLeagues ?? [
       "liga-mx",
       "premier-league",
@@ -228,12 +205,10 @@ export class BetfairExchangeAdapter implements OddsSourceAdapter {
     for (const lg of active) {
       sports.add(lg === "nfl" ? "nfl" : "football");
     }
-
     const authHeaders = {
       "x-application": appKey,
       "x-authentication": sessionToken,
     };
-
     const allRows: OddsSnapshotRow[] = [];
     for (const sport of sports) {
       const eventTypeId = sport === "nfl" ? "6423" : "1";
@@ -255,10 +230,8 @@ export class BetfairExchangeAdapter implements OddsSourceAdapter {
           marketProjection: ["COMPETITION", "EVENT", "RUNNER_DESCRIPTION", "MARKET_DESCRIPTION"],
         },
       });
-
       const catalogue = JSON.parse(catResp.bodyText) as unknown;
       if (!Array.isArray(catalogue) || catalogue.length === 0) continue;
-
       const marketIds = catalogue
         .map((c) =>
           c && typeof c === "object" ? String((c as Record<string, unknown>).marketId ?? "") : "",
@@ -266,7 +239,6 @@ export class BetfairExchangeAdapter implements OddsSourceAdapter {
         .filter(Boolean)
         .slice(0, 40);
       if (marketIds.length === 0) continue;
-
       const bookResp = await this.transport.request({
         method: "POST",
         url: `${BETFAIR_API_NG_BASE}/listMarketBook/`,
@@ -276,10 +248,8 @@ export class BetfairExchangeAdapter implements OddsSourceAdapter {
           priceProjection: { priceData: ["EX_BEST_OFFERS"] },
         },
       });
-
       const books = JSON.parse(bookResp.bodyText) as unknown;
       if (!Array.isArray(books)) continue;
-
       allRows.push(
         ...parseBetfairCatalogueAndBooks({
           catalogue: catalogue as Record<string, unknown>[],
@@ -291,7 +261,6 @@ export class BetfairExchangeAdapter implements OddsSourceAdapter {
         }),
       );
     }
-
     return allRows;
   }
 }
@@ -305,7 +274,6 @@ export function buildPermittedActiveOddsAdapters(
 } {
   const adapters: OddsSourceAdapter[] = [];
   const skipped: Array<{ sourceId: string; status: LegalStatus; reason: string }> = [];
-
   for (const meta of Object.values(SOURCE_LEGAL_REGISTRY)) {
     if (meta.legalStatus === "blocked_pending_owner_decision") {
       skipped.push({
@@ -325,7 +293,6 @@ export function buildPermittedActiveOddsAdapters(
       continue;
     }
     if (meta.sourceId === "the_odds_api") {
-      // Con Bzzoiro activo, el fútbol sale de ahí (sin cuota); The Odds API queda para la NFL.
       const bzzoiroActive = Boolean(env.BZZOIRO_API_KEY?.trim());
       adapters.push(
         new TheOddsApiAdapter({
@@ -340,6 +307,5 @@ export function buildPermittedActiveOddsAdapters(
       adapters.push(new BetfairExchangeAdapter({ env }));
     }
   }
-
   return { adapters, skipped };
 }

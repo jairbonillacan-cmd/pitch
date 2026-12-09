@@ -50,32 +50,15 @@ export function orderHomeSports(
   dayGames: readonly PlatformGame[],
   selectedSport: SportFilter,
 ): OrderedHomeSport[] {
-  const withCounts = HOME_SPORTS.map((def, idx) => ({
+  void selectedSport;
+  return HOME_SPORTS.map((def) => ({
     def,
-    idx,
     count: def.soon
       ? 0
       : def.id === ALL
         ? dayGames.length
         : dayGames.filter((g) => matchesSportFilter(g, def.id as SportFilter)).length,
   }));
-
-  const [allItem, ...rest] = withCounts;
-  const sortedRest = [...rest].sort((a, b) => {
-    const aActive = a.count > 0 ? 1 : 0;
-    const bActive = b.count > 0 ? 1 : 0;
-    if (aActive !== bActive) return bActive - aActive;
-    if (aActive === 1 && a.count !== b.count) return b.count - a.count;
-    const aSel = a.def.id === selectedSport ? 1 : 0;
-    const bSel = b.def.id === selectedSport ? 1 : 0;
-    if (aSel !== bSel) return bSel - aSel;
-    return a.idx - b.idx;
-  });
-
-  return [
-    ...(allItem ? [{ def: allItem.def, count: allItem.count }] : []),
-    ...sortedRest.map(({ def, count }) => ({ def, count })),
-  ];
 }
 
 export interface PartitionedHomeLeagues {

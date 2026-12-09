@@ -1,10 +1,4 @@
-/**
- * Comunidad compartida: traduce el feed del servidor (`/api/social/posts`) al `SocialPost`
- * que dibuja la app y mezcla lo que llega con lo que ya hay en pantalla.
- * Funciones puras: `now` y los partidos entran como argumento.
- */
 import type { PlatformGame, SocialComment, SocialPost, SocialPostPick } from "./types";
-
 export interface ServerSocialPick {
   pickId: string;
   gameId: string;
@@ -14,7 +8,6 @@ export interface ServerSocialPick {
   fairDecimal: number;
   modelProbability: number;
 }
-
 export interface ServerSocialComment {
   id: string;
   parentCommentId?: string | null;
@@ -29,7 +22,6 @@ export interface ServerSocialComment {
   helpfulCount?: number;
   helpfulByMe?: boolean;
 }
-
 export interface ServerSocialPost {
   id: string;
   authorHandle: string;
@@ -56,8 +48,6 @@ export interface ServerSocialPost {
   comments: ServerSocialComment[];
   authorBadge?: { id: string; family: string; label: string; criterion: string } | null;
 }
-
-/** «Ahora», «Hace 5 min», «Hace 3 h», «Hace 2 d» o la fecha corta. */
 export function relativeTimeLabel(iso: string, now: Date): string {
   const t = new Date(iso).getTime();
   if (Number.isNaN(t)) return "";
@@ -71,8 +61,6 @@ export function relativeTimeLabel(iso: string, now: Date): string {
   if (d < 7) return `Hace ${d} d`;
   return new Date(t).toLocaleDateString("es-MX", { day: "numeric", month: "short" });
 }
-
-/** Estado del pick adjunto según liquidación del servidor o partido activo. */
 export function pickStatusFor(
   pick: ServerSocialPick,
   games: readonly PlatformGame[],
@@ -84,13 +72,11 @@ export function pickStatusFor(
   if (!matchPick || matchPick.gameStatus !== "FT") return "open";
   return matchPick.result === "miss" ? "lost" : "won";
 }
-
 const ROLE_BADGES: readonly SocialPost["roleBadge"][] = [
   "Tipster Oficial",
   "Analista Verificado",
   "Socio Pase PitchLab Ultra",
 ];
-
 export function fromServerComment(c: ServerSocialComment, now: Date): SocialComment {
   return {
     id: c.id,
@@ -108,7 +94,6 @@ export function fromServerComment(c: ServerSocialComment, now: Date): SocialComm
     helpfulByMe: Boolean(c.helpfulByMe),
   };
 }
-
 export function fromServerPost(p: ServerSocialPost, games: readonly PlatformGame[], now: Date): SocialPost {
   const roleBadge = ROLE_BADGES.includes(p.roleBadge as SocialPost["roleBadge"])
     ? (p.roleBadge as SocialPost["roleBadge"])
@@ -154,19 +139,9 @@ export function fromServerPost(p: ServerSocialPost, games: readonly PlatformGame
       : undefined,
   };
 }
-
-/** Publicación aún en camino al servidor (id temporal). */
 export function isPendingPost(post: SocialPost): boolean {
   return post.id.startsWith("tmp-");
 }
-
-/**
- * Mezcla publicaciones del servidor con las que hay en pantalla.
- * - `feed`: lo que llega es el feed más reciente; reemplaza a las del servidor que caen en su
- *   rango (así desaparecen las borradas) y conserva las más viejas (perfiles, páginas previas).
- * - `extra`: agrega o actualiza sin quitar nada (publicaciones de un perfil).
- * Las de ejemplo siempre van al final; las pendientes, arriba.
- */
 export function mergeSocialPosts(
   current: readonly SocialPost[],
   incoming: readonly SocialPost[],
@@ -192,7 +167,6 @@ export function mergeSocialPosts(
   const keptServer = current.filter((p) => {
     if (!p.fromServer || incomingIds.has(p.id)) return false;
     if (mode === "extra") return true;
-    // En modo feed, lo que cae dentro del rango del feed y no vino ya no existe.
     return Boolean(oldest && p.createdAtIso && p.createdAtIso < oldest);
   });
   const real = [...normalizedIncoming, ...keptServer].sort((a, b) =>

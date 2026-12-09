@@ -12,11 +12,6 @@ import type { PlatformGame } from "../types";
 import { CrestPedestal, MaestroIcon } from "./MaestroPrimitives";
 import { ParlayPickButton, formatCountsHint, formatGoalLineHint } from "./MatchList";
 
-/**
- * Tarjeta de partido del Inicio. Se lee de arriba abajo sin repetir datos:
- * hora/estado vivo y confianza → equipos con marcador real o proyectado → barra 1·X·2
- * y líneas clave → resultado más probable → pick principal del modelo → acciones.
- */
 export const HomeMatchCard = React.memo(function HomeMatchCard({
   game,
   liveEntry,
@@ -26,7 +21,6 @@ export const HomeMatchCard = React.memo(function HomeMatchCard({
 }): React.JSX.Element {
   const { viewerRole, oddsFormat, hasAccountSession, upgradeHref } = usePlatformCore();
   const { setAuraFromGame, navigateTo, prefetchRoute } = usePlatformActions();
-
   const hasDraw = sportHasDraw(game.sport);
   const unit = sportScoringUnit(game.sport);
   const hasForecast = game.hasForecast !== false && Boolean(game.x12 && game.projection);
@@ -44,19 +38,16 @@ export const HomeMatchCard = React.memo(function HomeMatchCard({
   const studioHref = canonicalGameHref(game.league, game);
   const matchLabel = `${game.home.name} contra ${game.away.name}`;
   const [ph, pd, pa] = game.x12 ?? [0, 0, 0];
-
   const teams = [
     { side: "home" as const, team: game.home, proj: game.projection?.home ?? null, score: activeScore?.home },
     { side: "away" as const, team: game.away, proj: game.projection?.away ?? null, score: activeScore?.away },
   ];
-
   const openStudio = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
     setActiveSharedTransition(e.currentTarget.closest("article"), "pl-match-hero");
     setAuraFromGame(game);
     navigateTo(studioHref);
   };
-
   return (
     <article
       className={`pl-home-card glass-card glass-ring hover-lift ${live ? "is-live" : ""}`.trim()}
@@ -93,7 +84,6 @@ export const HomeMatchCard = React.memo(function HomeMatchCard({
           <span className="pl-pill pl-pill--brand num text-xs">Final</span>
         ) : null}
       </header>
-
       <div className="pl-home-teams">
         {teams.map(({ side, team, proj, score }) => {
           const favored = !isFinished && outcome !== null && outcome.side === side;
@@ -154,7 +144,6 @@ export const HomeMatchCard = React.memo(function HomeMatchCard({
           );
         })}
       </div>
-
       {game.venue ? (
         <p className="pl-home-venue">
           <MaestroIcon name="pin" size={13} />
@@ -164,7 +153,6 @@ export const HomeMatchCard = React.memo(function HomeMatchCard({
           </span>
         </p>
       ) : null}
-
       {isFinished ? null : hasForecast && outcome ? (
         <>
           <ProbSplit
@@ -210,7 +198,6 @@ export const HomeMatchCard = React.memo(function HomeMatchCard({
           </div>
         </div>
       )}
-
       <div className="pl-home-pick">
         {mainPick && unlocked ? (
           <>
@@ -255,7 +242,6 @@ export const HomeMatchCard = React.memo(function HomeMatchCard({
           </div>
         )}
       </div>
-
       <footer className="pl-home-card-actions">
         {!isFinished && !live && mainPick && unlocked ? <ParlayPickButton pick={mainPick} matchLabel={matchLabel} /> : null}
         {!isFinished && mainPick && !unlocked ? (

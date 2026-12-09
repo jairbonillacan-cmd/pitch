@@ -1,13 +1,3 @@
-/**
- * `pnpm --filter @pitchlab/ingest cortex:write [--leagues=a,b] [--max-calls=60] [--ahead-days=4] [--dry-run]`
- *
- * Paso del corte, después de la ingesta: agrega el análisis de Cortex IA por secciones a los
- * partidos de fútbol por jugar de los próximos días que todavía no lo tienen (o cuyos datos de
- * entrada cambiaron). Una llamada por partido, con tope por corrida; la ficha solo lee el texto.
- *
- * Sin `OPENROUTER_API_KEY` o con `PITCHLAB_AI_ENABLED=0` no hace nada. `--dry-run` arma los datos
- * y la plantilla sin llamar al modelo (para revisar qué recibiría).
- */
 import { resolve } from "node:path";
 import {
   GameAnalysisSchema,
@@ -23,10 +13,8 @@ import {
 } from "./cortex-writer.js";
 import { loadRootEnvFiles } from "./env.js";
 import { loadPreviousSnapshot, writeSnapshotFiles } from "./pipeline.js";
-
 const ROOT = resolve(import.meta.dirname, "..", "..", "..");
 const SNAPSHOTS = resolve(ROOT, "data", "snapshots");
-
 const LEAGUES: Record<string, string> = {
   "liga-mx": "Liga MX",
   "premier-league": "Premier League",
@@ -69,7 +57,6 @@ async function main(): Promise<void> {
     console.log("[cortex] Falta OPENROUTER_API_KEY; los análisis salen sin texto de IA.");
     return;
   }
-
   const now = Date.now();
   let calls = 0;
   let written = 0;
@@ -86,7 +73,6 @@ async function main(): Promise<void> {
         return t > now && t - now <= aheadDays * 86_400_000;
       })
       .sort((a, b) => a.startTime.localeCompare(b.startTime));
-
     for (const game of pending) {
       const analysis = analyses[game.id];
       if (!analysis) continue;
@@ -113,12 +99,10 @@ async function main(): Promise<void> {
       changed = true;
       written++;
     }
-
     if (changed) {
       writeSnapshotFiles(SNAPSHOTS, { ...snap, analyses }, snap.updatedAt.slice(0, 10));
     }
   }
   console.log(`[cortex] ${written} análisis redactados · ${reused} sin cambios (sin llamada) · ${calls} llamadas`);
 }
-
 await main();

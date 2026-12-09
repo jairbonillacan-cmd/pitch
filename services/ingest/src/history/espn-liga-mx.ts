@@ -1,25 +1,10 @@
-/**
- * Estadísticas de partido de Liga MX desde ESPN (sin API key ni cuota diaria).
- *
- * Flujo:
- *  1. Se listan los equipos de `soccer/mex.1` y su calendario por temporada.
- *  2. Se deduplican los eventos y se descarga el `summary` de cada partido terminado.
- *  3. Se extraen tiros, tiros a puerta, córners, posesión y tarjetas del boxscore.
- *  4. Se empareja con el corpus por equipos y fecha (±2 días) para obtener el `id` canónico.
- *
- * Licencia: ESPN no declara una licencia de reutilización para estos datos; el dataset es
- * **research-only** (igual que xG y cuotas).
- */
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve, sep } from "node:path";
 import { parseStrictFiniteNumber } from "@pitchlab/contracts";
 import { sha256 } from "./http.js";
-
 export const ESPN_LIGA_MX_BASE = "https://site.api.espn.com/apis/site/v2/sports/soccer/mex.1";
 export const ESPN_LIGA_MX_SEASONS = [2024, 2023, 2022] as const;
-
 const SAFE_ESPN_ID_RE = /^\d{1,20}$/;
-
 function safeRawCacheFile(rawDir: string, relativePath: string): string {
   if (!relativePath || relativePath.includes("..") || relativePath.includes("\0")) {
     throw new Error(`Ruta de caché histórica ESPN insegura: ${relativePath}`);
@@ -31,8 +16,6 @@ function safeRawCacheFile(rawDir: string, relativePath: string): string {
   }
   return resolvedFile;
 }
-
-/** ESPN display name → slug del corpus. */
 export const ESPN_TEAM_SLUGS: Readonly<Record<string, string>> = {
   América: "america",
   America: "america",
@@ -58,7 +41,6 @@ export const ESPN_TEAM_SLUGS: Readonly<Record<string, string>> = {
   Tijuana: "tijuana",
   Toluca: "deportivo-toluca",
 };
-
 export interface EspnStatsGame {
   id: string;
   date: string;
@@ -78,13 +60,11 @@ export interface EspnStatsGame {
   redAway: number | null;
   source: "espn";
 }
-
 interface EspnTeamStat {
   name?: string;
   displayValue?: string;
   value?: number;
 }
-
 interface EspnBoxTeam {
   team?: { id?: string; displayName?: string };
   statistics?: EspnTeamStat[];
@@ -96,7 +76,6 @@ function statNumber(team: EspnBoxTeam | undefined, name: string): number | null 
   if (typeof found.value === "number") return Number.isFinite(found.value) ? found.value : null;
   return parseStrictFiniteNumber((found.displayValue ?? "").replace("%", ""));
 }
-
 export interface EspnTeamStats {
   shots: number | null;
   shotsOnTarget: number | null;
@@ -105,14 +84,10 @@ export interface EspnTeamStats {
   yellow: number | null;
   red: number | null;
 }
-
-/** Caché compacta: solo nombres y estadísticas, en vez del summary completo (~400 KB). */
 export interface CompactEspnSummary {
   names: Record<string, string>;
   stats: Record<string, EspnTeamStats>;
 }
-
-/** Extrae estadísticas por id de equipo desde el `summary` de ESPN. */
 export function parseEspnSummary(payload: unknown): Map<string, EspnTeamStats> {
   const json = payload as { boxscore?: { teams?: EspnBoxTeam[] } };
   const map = new Map<string, EspnTeamStats>();
@@ -130,8 +105,6 @@ export function parseEspnSummary(payload: unknown): Map<string, EspnTeamStats> {
   }
   return map;
 }
-
-/** Convierte un summary completo en la caché compacta (nombres + estadísticas). */
 export function compactEspnSummary(payload: unknown): CompactEspnSummary | null {
   const stats = parseEspnSummary(payload);
   if (stats.size === 0) return null;
@@ -143,14 +116,12 @@ export function compactEspnSummary(payload: unknown): CompactEspnSummary | null 
   }
   return { names, stats: Object.fromEntries(stats) };
 }
-
 function statsFromSummary(summary: unknown): Map<string, EspnTeamStats> {
   if (summary && typeof summary === "object" && "stats" in summary && "names" in summary) {
     return new Map(Object.entries((summary as CompactEspnSummary).stats));
   }
   return parseEspnSummary(summary);
 }
-
 function namesFromSummary(summary: unknown): Record<string, string> {
   if (summary && typeof summary === "object" && "names" in summary) {
     return (summary as CompactEspnSummary).names;
@@ -163,19 +134,15 @@ function namesFromSummary(summary: unknown): Record<string, string> {
   }
   return names;
 }
-
 function seasonLabel(year: number): string {
   return `${year}-${String((year + 1) % 100).padStart(2, "0")}`;
 }
-
 function dateDiff(a: string, b: string): number {
   return Math.abs(Date.parse(`${a}T00:00:00Z`) - Date.parse(`${b}T00:00:00Z`)) / 86_400_000;
 }
-
 function readJson(path: string): unknown {
   return JSON.parse(readFileSync(path, "utf8"));
 }
-
 async function fetchJsonCached(
   url: string,
   cachePath: string,
@@ -203,7 +170,6 @@ async function fetchJsonCached(
   }
   return null;
 }
-
 interface EspnEvent {
   id: string;
   date: string;
@@ -212,7 +178,6 @@ interface EspnEvent {
   awayName: string;
   completed: boolean;
 }
-
 function readScheduleEvents(payload: unknown): EspnEvent[] {
   const json = payload as {
     events?: Array<{
@@ -243,7 +208,6 @@ function readScheduleEvents(payload: unknown): EspnEvent[] {
   }
   return events;
 }
-
 export interface BuildEspnOptions {
   rootDir: string;
   seasons?: readonly number[];
@@ -252,8 +216,6 @@ export interface BuildEspnOptions {
   concurrency?: number;
   log?: (message: string) => void;
 }
-
-/** Recolecta eventos, descarga summaries y escribe el dataset research. */
 export async function buildEspnLigaMxStats(options: BuildEspnOptions): Promise<{
   rows: EspnStatsGame[];
   matched: number;
@@ -266,7 +228,6 @@ export async function buildEspnLigaMxStats(options: BuildEspnOptions): Promise<{
   const rawDir = join(options.rootDir, "data", "history", "raw", "espn", "liga-mx");
   const maxSummaries = options.maxSummaries ?? 400;
   const concurrency = options.concurrency ?? 4;
-
   const teamsPayload = (await fetchJsonCached(`${ESPN_LIGA_MX_BASE}/teams`, join(rawDir, "teams.json"), {
     ...(options.offline ? { offline: true } : {}),
   })) as { sports?: Array<{ leagues?: Array<{ teams?: Array<{ team?: { id: string; displayName: string } }> }> }> } | null;
@@ -276,7 +237,6 @@ export async function buildEspnLigaMxStats(options: BuildEspnOptions): Promise<{
     .filter((team): team is { id: string; displayName: string } =>
       Boolean(team && SAFE_ESPN_ID_RE.test(team.id) && ESPN_TEAM_SLUGS[team.displayName]),
     );
-
   const eventsById = new Map<string, EspnEvent>();
   for (const season of seasons) {
     if (!Number.isInteger(season) || season < 1990 || season > 2100) {
@@ -298,7 +258,6 @@ export async function buildEspnLigaMxStats(options: BuildEspnOptions): Promise<{
   }
   const events = [...eventsById.values()].sort((a, b) => a.date.localeCompare(b.date));
   log(`[espn] eventos terminados: ${events.length} (${seasons.join(", ")})`);
-
   const corpusFile = join(options.rootDir, "data", "history", "liga-mx.jsonl");
   const researchFile = join(options.rootDir, "data", "history", "research", "liga-mx.jsonl");
   const corpusGames: Array<{ id: string; date: string; home: string; away: string; season: string }> = [];
@@ -316,10 +275,8 @@ export async function buildEspnLigaMxStats(options: BuildEspnOptions): Promise<{
       });
     }
   };
-  // El corpus canónico no tiene 2021-22…2023-24: esos ids viven en el dataset research.
   pushCorpus(corpusFile);
   pushCorpus(researchFile);
-
   const summaries = new Map<string, unknown>();
   let fetched = 0;
   for (const event of events) {
@@ -339,7 +296,6 @@ export async function buildEspnLigaMxStats(options: BuildEspnOptions): Promise<{
     if (payload) {
       const compact = compactEspnSummary(payload);
       if (compact) {
-        // La caché completa pesa ~400 KB por partido; se guarda solo lo necesario.
         writeFileSync(cachePath, JSON.stringify(compact), "utf8");
         summaries.set(event.id, compact);
       } else {
@@ -349,7 +305,6 @@ export async function buildEspnLigaMxStats(options: BuildEspnOptions): Promise<{
     }
     if (fetched % 50 === 0 && fetched > 0) log(`[espn] summaries: ${fetched}`);
   }
-
   const rows: EspnStatsGame[] = [];
   let matched = 0;
   const pending = events.filter((event) => summaries.has(event.id));
@@ -365,7 +320,6 @@ export async function buildEspnLigaMxStats(options: BuildEspnOptions): Promise<{
     const summary = summaries.get(event.id);
     const stats = statsFromSummary(summary);
     if (stats.size < 2) continue;
-    // El orden de los equipos en el boxscore no está garantizado: se usa el nombre.
     const names = namesFromSummary(summary);
     const homeTeamId = Object.keys(names).find((id) => names[id] === event.homeName);
     const awayTeamId = Object.keys(names).find((id) => names[id] === event.awayName);
@@ -373,7 +327,6 @@ export async function buildEspnLigaMxStats(options: BuildEspnOptions): Promise<{
     const homeStats = stats.get(homeTeamId);
     const awayStats = stats.get(awayTeamId);
     if (!homeStats || !awayStats) continue;
-
     rows.push({
       id: candidate.game.id,
       date: candidate.game.date,
@@ -395,12 +348,10 @@ export async function buildEspnLigaMxStats(options: BuildEspnOptions): Promise<{
     });
     matched++;
   }
-
   rows.sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
   const outDir = join(options.rootDir, "data", "history", "research");
   mkdirSync(outDir, { recursive: true });
   const filePath = join(outDir, "liga-mx-espn-stats.jsonl");
-  // Se conservan las temporadas de corridas anteriores: este constructor es incremental.
   const merged = new Map<string, EspnStatsGame>();
   if (existsSync(filePath)) {
     for (const line of readFileSync(filePath, "utf8").split("\n")) {
@@ -439,11 +390,6 @@ export async function buildEspnLigaMxStats(options: BuildEspnOptions): Promise<{
   log(`[espn] dataset: ${allRows.length} partidos (${rows.length} de esta corrida, ${events.length} eventos)`);
   return { rows: allRows, matched, total: events.length, filePath, manifestPath };
 }
-
-/**
- * Convierte in situ los summaries completos ya cacheados a la caché compacta.
- * Devuelve cuántos convirtió y el ahorro en bytes.
- */
 export function compactEspnSummaries(rootDir: string): {
   converted: number;
   skipped: number;

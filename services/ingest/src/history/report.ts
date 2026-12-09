@@ -1,19 +1,10 @@
-/**
- * Reporte legible del dataset histórico (Markdown).
- *
- * Acompaña al manifiesto: el manifiesto es la fuente de verdad para la máquina y este
- * reporte es lo que revisa una persona antes de entrenar o de publicar cifras.
- */
 import type { HistoryManifest, QualityIssue } from "./schema.js";
-
 function pct(value: number): string {
   return `${(value * 100).toFixed(1)}%`;
 }
-
 function decimal(value: number): string {
   return value.toFixed(3);
 }
-
 function renderIssues(title: string, issues: readonly QualityIssue[]): string[] {
   if (issues.length === 0) return [`### ${title}`, "", "_Ninguno._", ""];
   const lines = [`### ${title}`, ""];
@@ -27,17 +18,14 @@ function renderIssues(title: string, issues: readonly QualityIssue[]): string[] 
   lines.push("");
   return lines;
 }
-
 export function renderHistoryReport(manifest: HistoryManifest): string {
   const allIssues = manifest.leagues.flatMap((league) => league.quality.issues);
   const errors = allIssues.filter((issue) => issue.severity === "error");
   const warnings = allIssues.filter((issue) => issue.severity === "warning");
   const infos = allIssues.filter((issue) => issue.severity === "info");
-
   const availableSources = manifest.sources.filter((source) => source.status !== "unavailable");
   const unavailableSources = manifest.sources.filter((source) => source.status === "unavailable");
   const totalBytes = availableSources.reduce((sum, source) => sum + source.bytes, 0);
-
   const lines: string[] = [
     "# Dataset histórico de PitchLab — reporte de calidad",
     "",
@@ -66,7 +54,6 @@ export function renderHistoryReport(manifest: HistoryManifest): string {
     "| Liga | Deporte | Producto | Temporadas | Partidos | Equipos | Primero | Último | Local | Empate | Visita | Media |",
     "|---|---|:--:|---:|---:|---:|---|---|---:|---:|---:|---:|",
   ];
-
   for (const league of manifest.leagues) {
     const quality = league.quality;
     const seasonsPlayed = quality.seasons.filter((season) => season.rows > 0).length;
@@ -74,9 +61,7 @@ export function renderHistoryReport(manifest: HistoryManifest): string {
       `| ${league.name} (\`${league.id}\`) | ${league.sport} | ${league.productLeague ? "sí" : "no"} | ${seasonsPlayed} | ${quality.rows.toLocaleString("es-MX")} | ${quality.teams} | ${quality.firstDate ?? "—"} | ${quality.lastDate ?? "—"} | ${pct(quality.rates.homeWin)} | ${pct(quality.rates.draw)} | ${pct(quality.rates.awayWin)} | ${decimal(quality.rates.avgTotalScore)} |`,
     );
   }
-
   lines.push("", "## Detalle por liga", "");
-
   for (const league of manifest.leagues) {
     const quality = league.quality;
     lines.push(`### ${league.name} (\`${league.id}\`)`, "");
@@ -93,7 +78,6 @@ export function renderHistoryReport(manifest: HistoryManifest): string {
     }
     lines.push("");
   }
-
   lines.push(
     "## Fuentes",
     "",
@@ -108,7 +92,6 @@ export function renderHistoryReport(manifest: HistoryManifest): string {
     );
   }
   lines.push("");
-
   if (unavailableSources.length > 0) {
     lines.push(
       `Archivos no publicados por la fuente (HTTP 404), ${unavailableSources.length} en total: ${unavailableSources
@@ -117,7 +100,6 @@ export function renderHistoryReport(manifest: HistoryManifest): string {
       "",
     );
   }
-
   lines.push("## Hallazgos de calidad", "");
   lines.push(...renderIssues("Errores", errors));
   lines.push(...renderIssues("Advertencias", warnings));
@@ -142,6 +124,5 @@ export function renderHistoryReport(manifest: HistoryManifest): string {
     "```",
     "",
   );
-
   return lines.join("\n");
 }

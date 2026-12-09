@@ -379,7 +379,6 @@ export const LEAGUE_CATALOG: League[] = [
     defaultSeason: "2026",
     defaultPeriod: "Temporada 2026",
   },
-  // Expansión fútbol clubes (ADR-043)
   { id: asLeagueId("mls"), sport: asSportId("soccer"), name: "MLS", shortName: "MLS", country: "EE. UU.", enabled: true, mascot: "soccer", defaultSeason: "2026", defaultPeriod: "Temporada 2026" },
   { id: asLeagueId("concacaf-champions"), sport: asSportId("soccer"), name: "CONCACAF Champions Cup", shortName: "Concachampions", country: "CONCACAF", enabled: true, mascot: "soccer", defaultSeason: "2026", defaultPeriod: "Fase final" },
   { id: asLeagueId("leagues-cup"), sport: asSportId("soccer"), name: "Leagues Cup", shortName: "Leagues Cup", country: "Norteamérica", enabled: true, mascot: "soccer", defaultSeason: "2026", defaultPeriod: "Fase de grupos" },

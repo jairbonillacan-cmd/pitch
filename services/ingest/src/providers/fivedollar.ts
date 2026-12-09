@@ -1,18 +1,5 @@
-/**
- * Adaptador de 5DollarFootballAPI (v1) para córners, tarjetas y momios de Bet365.
- *
- * - `/leagues/{id}/fixtures?status=finished` trae en una sola llamada todos los partidos
- *   terminados de la ventana del plan, con goles, córners y tarjetas (también al medio tiempo).
- * - `/fixtures/{id}/odds` trae, en una llamada por partido, apertura y cierre de Bet365 para
- *   1X2, hándicap asiático, línea de goles, córners, tarjetas y ambos anotan.
- *
- * Plan gratis: top 5 de Europa, 3 meses de historia y 60 peticiones por hora. Liga MX
- * necesita Pro. En los planes de $0 la app debe mostrar «Football data by 5DollarFootballAPI».
- */
 import { slugifyTeamName } from "../team-slug.js";
 import type { ProviderClient } from "./http.js";
-
-/** Ids de liga de 5Dollar por liga de PitchLab (`/v1/leagues`). */
 export const FIVEDOLLAR_LEAGUES = {
   "premier-league": { id: 4160026622, freePlan: true },
   laliga: { id: 4212821298, freePlan: true },
@@ -23,29 +10,23 @@ export const FIVEDOLLAR_LEAGUES = {
 } as const;
 
 export type FiveDollarLeagueKey = keyof typeof FIVEDOLLAR_LEAGUES;
-
-/** Pausa entre peticiones para no pasar el límite de cada plan. */
 export function fiveDollarIntervalMs(plan: string): number {
   switch (plan.toLowerCase()) {
     case "ultra":
-      return 1_600; // 40/min
+      return 1_600;
     case "pro":
     case "education":
-      return 6_100; // 10/min
+      return 6_100;
     case "community":
-      return 12_100; // 300/h
+      return 12_100;
     default:
-      return 60_500; // free: 60/h
+      return 60_500;
   }
 }
-
-// ---------- Formas de la API ----------
-
 interface FdSide {
   id: number;
   name: string;
 }
-
 export interface FdFixture {
   id: number;
   league: { id: number; name?: string };
@@ -60,31 +41,24 @@ export interface FdFixture {
     away?: { yellow?: number | null; red?: number | null } | null;
   } | null;
 }
-
 export interface FdEnvelope<T> {
   success: number | boolean;
   data: T;
   pagination?: { page: number; per_page: number; count: number; has_more: boolean };
 }
-
 type Price = Record<string, number | string | null | undefined>;
 interface FdMarket {
   opening?: Price | null;
   closing?: Price | null;
 }
-
 export interface FdOddsData {
   fixture_id: number;
   bookmakers: { name: string; slug: string; odds: Record<string, FdMarket | unknown> }[];
 }
-
-// ---------- Filas normalizadas ----------
-
 export interface OddsPair<T> {
   opening: T | null;
   closing: T | null;
 }
-
 export interface ThreeWay {
   home: number;
   draw: number;
@@ -100,7 +74,6 @@ export interface HandicapLine {
   home: number;
   away: number;
 }
-
 export interface FiveDollarOdds {
   bookmaker: string;
   oneXTwo: OddsPair<ThreeWay>;
@@ -125,16 +98,13 @@ export interface FiveDollarMatchRow {
   cards: { homeYellow: number | null; homeRed: number | null; awayYellow: number | null; awayRed: number | null };
   odds: FiveDollarOdds | null;
 }
-
 function num(value: unknown): number | null {
   return typeof value === "number" && Number.isFinite(value) ? value : null;
 }
-
 function price(value: unknown): number | null {
   const n = num(value);
   return n !== null && n > 1 ? n : null;
 }
-
 function pick<T>(market: unknown, build: (p: Price) => T | null): OddsPair<T> {
   const m = (market ?? {}) as FdMarket;
   return {
@@ -142,7 +112,6 @@ function pick<T>(market: unknown, build: (p: Price) => T | null): OddsPair<T> {
     closing: m.closing ? build(m.closing) : null,
   };
 }
-
 const threeWay = (p: Price): ThreeWay | null => {
   const home = price(p.home);
   const draw = price(p.draw);
@@ -166,7 +135,6 @@ const yesNo = (p: Price): { yes: number; no: number } | null => {
   const no = price(p.no);
   return yes && no ? { yes, no } : null;
 };
-
 export function parseOdds(data: FdOddsData | null, bookmaker = "bet365"): FiveDollarOdds | null {
   const book = data?.bookmakers.find((b) => b.slug === bookmaker);
   if (!book) return null;
@@ -181,7 +149,6 @@ export function parseOdds(data: FdOddsData | null, bookmaker = "bet365"): FiveDo
     btts: pick(o.btts, yesNo),
   };
 }
-
 export function toMatchRow(
   league: FiveDollarLeagueKey,
   fixture: FdFixture,
@@ -225,9 +192,6 @@ export function toMatchRow(
     odds,
   };
 }
-
-// ---------- Recolección ----------
-
 export async function listFinishedFixtures(
   client: ProviderClient,
   league: FiveDollarLeagueKey,
@@ -235,7 +199,7 @@ export async function listFinishedFixtures(
   const leagueId = FIVEDOLLAR_LEAGUES[league].id;
   const fixtures: FdFixture[] = [];
   for (let page = 1; page <= 50; page++) {
-    // La ventana del plan avanza cada día: la lista se pide fresca.
+
     const res = await client.get<FdEnvelope<FdFixture[]>>(
       `/leagues/${leagueId}/fixtures?status=finished&per_page=100&order=desc&page=${page}`,
       { cache: false },
@@ -246,12 +210,9 @@ export async function listFinishedFixtures(
   }
   return fixtures;
 }
-
 export interface CollectLeagueOptions {
-  /** Momios nuevos a pedir en esta corrida (1 petición cada uno; los de caché no cuentan). */
   readonly maxOddsRequests: number;
 }
-
 export async function collectLeague(
   client: ProviderClient,
   league: FiveDollarLeagueKey,

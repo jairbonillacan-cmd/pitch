@@ -4,17 +4,12 @@ import { COLORS, FONT_STACK, siteUrl } from "../brand";
 import { Cta, Eyebrow, greeting, P, TextLink, Title } from "../components";
 import { EmailLayout } from "../layout";
 
-/* 14 · Resumen semanal de lo más probable ------------------------------------------------ */
-
 export interface DigestItem {
   match: string;
   league: string;
   kickoff: string;
-  /** Resultado más probable, en palabras: «Gana Cruz Azul». */
   outcome: string;
-  /** Ya formateada: «62 %». */
   probability: string;
-  /** Momio justo: «1.61». */
   fairOdds: string;
 }
 
@@ -23,7 +18,6 @@ export interface WeeklyDigestProps {
   weekLabel: string;
   items: readonly DigestItem[];
   appUrl?: string;
-  /** Obligatorio: el resumen es un correo que se manda con consentimiento y se puede cancelar de un clic. */
   unsubscribeUrl: string;
 }
 

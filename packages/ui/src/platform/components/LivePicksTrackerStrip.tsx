@@ -10,7 +10,6 @@ export interface LivePicksTrackerStripProps {
   readonly journal: readonly JournalEntry[];
   readonly games: readonly PlatformGame[];
   readonly onNavigate?: (href: string) => void;
-  /** Sobrescritura opcional para Storybook y pruebas deterministas sin red. */
   readonly overrideScoreboard?: readonly LiveScoreboardEntry[];
   readonly overrideDetailsByGameId?: Readonly<Record<string, LiveMatchDetail>>;
 }

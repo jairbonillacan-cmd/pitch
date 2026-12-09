@@ -13,18 +13,12 @@ import {
   keepCortexUnits,
 } from "./cortex-narrative";
 
-/**
- * Lectura estructurada de Cortex IA:
- * 1) Tarjeta "Pronóstico de Cortex IA" con proyección, total, margen, hándicap y probabilidad de victoria.
- * 2) Tarjeta "Análisis de IA" editorial por secciones (Resumen, Puntos/Goles, Margen, Bajas/Forma, A tener en cuenta).
- */
 export interface CortexStatView {
   label: string;
   value?: string;
   home?: number;
   away?: number;
 }
-
 export interface CortexSectionView {
   key: string;
   title: string;
@@ -32,10 +26,8 @@ export interface CortexSectionView {
   origin?: "ia" | "plantilla";
   stats?: readonly CortexStatView[];
 }
-
 const fmt = (x: number) =>
   Number.isInteger(x) ? String(x) : x.toFixed(x < 10 ? 2 : 1).replace(/0$/, "");
-
 function SplitStat({
   stat,
   home,
@@ -70,7 +62,6 @@ function SplitStat({
     </div>
   );
 }
-
 export function CortexAnalysisCard({
   game,
   synthesis,
@@ -93,12 +84,10 @@ export function CortexAnalysisCard({
   sideSlot?: React.ReactNode;
 }): React.JSX.Element {
   const { oddsFormat } = usePlatformCore();
-
   const forecast = useMemo(
     () => (unlocked ? buildCortexForecastSummary(game, oddsFormat) : null),
     [unlocked, game, oddsFormat],
   );
-
   const editorial = useMemo(
     () =>
       unlocked
@@ -106,12 +95,10 @@ export function CortexAnalysisCard({
         : [],
     [unlocked, game, synthesis, sections, oddsFormat],
   );
-
   const mainPick = unlocked ? game.picks[0] : undefined;
   const isMainPickInParlay = Boolean(mainPick && inParlayPickIds?.has(mainPick.id));
   const hasSnapshotWriteup = Boolean(sections && sections.length > 0);
   const effectiveHeadline = headline?.trim() ? keepCortexUnits(headline.trim()) : null;
-
   if (!unlocked) {
     return (
       <div className="pl-cortex-stack" data-cortex-card="">
@@ -136,12 +123,10 @@ export function CortexAnalysisCard({
               </p>
             </div>
           </header>
-
           <p className="pl-cortex-sec-text m-0">
             Radiografía cuantitativa, proyección exacta de puntos y análisis de Cortex IA están
             disponibles para socios con Pase PitchLab Ultra.
           </p>
-
           {onUpgrade ? (
             <div className="pt-1">
               <button
@@ -158,7 +143,6 @@ export function CortexAnalysisCard({
       </div>
     );
   }
-
   if (
     game.hasForecast === false &&
     synthesis.trim().length === 0 &&
@@ -194,10 +178,8 @@ export function CortexAnalysisCard({
       </div>
     );
   }
-
   return (
     <div className="pl-cortex-board" data-cortex-card="">
-      {/* Columna 1: Pronóstico estructurado de Cortex IA + señales del modelo */}
       <div className="pl-cortex-board-left">
       <article className="pl-cortex glass-card glass-ring" data-cortex-forecast="">
         <header className="pl-cortex-head">
@@ -216,7 +198,6 @@ export function CortexAnalysisCard({
             </p>
           </div>
         </header>
-
         {forecast ? (
           <>
             <dl className="pl-cortex-kv">
@@ -250,12 +231,10 @@ export function CortexAnalysisCard({
                   </span>
                 </dd>
               </div>
-
               <div className="pl-cortex-kv-row">
                 <dt>{forecast.totalLabel}</dt>
                 <dd className="num font-extrabold">{forecast.totalValue}</dd>
               </div>
-
               {forecast.totalsRow ? (
                 <div className="pl-cortex-kv-row">
                   <dt>{forecast.totalsRow.label}</dt>
@@ -267,14 +246,12 @@ export function CortexAnalysisCard({
                   </dd>
                 </div>
               ) : null}
-
               {forecast.marginText ? (
                 <div className="pl-cortex-kv-row">
                   <dt>Margen esperado</dt>
                   <dd className="num">{forecast.marginText}</dd>
                 </div>
               ) : null}
-
               {forecast.handicapRow ? (
                 <div className="pl-cortex-kv-row">
                   <dt>{forecast.handicapRow.label}</dt>
@@ -287,8 +264,6 @@ export function CortexAnalysisCard({
                 </div>
               ) : null}
             </dl>
-
-            {/* Subpanel Probabilidad de victoria */}
             <div className="pl-cortex-winbox">
               <div className="pl-cortex-winbox-title">Probabilidad de victoria</div>
 
@@ -333,7 +308,6 @@ export function CortexAnalysisCard({
                   </div>
                 ))}
               </div>
-
               {forecast.isFinished ? (
                 <div className="pl-cortex-real-result num">
                   Resultado real del partido
@@ -341,8 +315,6 @@ export function CortexAnalysisCard({
                 </div>
               ) : null}
             </div>
-
-            {/* Esencia PitchLab: Pick principal accionable con momio justo */}
             {!forecast.isFinished && mainPick ? (
               <div className="pl-cortex-pickbar">
                 <div className="min-w-0 flex-1 flex flex-wrap items-center gap-2">
@@ -360,7 +332,6 @@ export function CortexAnalysisCard({
                     {formatOddsValue(mainPick.fairDecimal, oddsFormat)}
                   </span>
                 </div>
-
                 {onAddPickToParlay ? (
                   <button
                     type="button"
@@ -381,8 +352,6 @@ export function CortexAnalysisCard({
       </article>
       {sideSlot}
       </div>
-
-      {/* Columna 2: Análisis editorial de IA */}
       <div className="pl-cortex-board-right">
       <article className="pl-cortex glass-card glass-ring" data-cortex-analysis="">
         <header className="pl-cortex-narrative-head">
@@ -396,7 +365,6 @@ export function CortexAnalysisCard({
           </div>
           <span className="pl-pill text-[11px] shrink-0">Con los números del modelo</span>
         </header>
-
         <div className="pl-cortex-editorial">
           {editorial.map((sec) => {
             const splits = (sec.stats ?? []).filter(
@@ -425,7 +393,6 @@ export function CortexAnalysisCard({
             );
           })}
         </div>
-
         <p className="pl-cortex-footnote">
           Pronóstico estadístico de Cortex IA. No garantiza resultados.
         </p>

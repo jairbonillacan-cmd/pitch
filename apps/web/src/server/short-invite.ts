@@ -22,7 +22,6 @@ function sanitizeCleanHandle(raw: string | null | undefined): string | null {
   return cleaned.length > 0 ? cleaned : null;
 }
 
-/** Consulta de solo lectura por users.referralCode (sin distinguir mayúsculas). Nunca escribe en la base. */
 export async function lookupReferrerHandleByCode(
   db: Db,
   normalizedCode: string,
@@ -35,7 +34,6 @@ export async function lookupReferrerHandleByCode(
   return sanitizeCleanHandle(row?.handle);
 }
 
-/** Envuelve la consulta de invitador con la conexión de solo lectura configurada. */
 export async function lookupReferrerHandleForInvite(
   normalizedCode: string,
   dbOverride?: Db | null,

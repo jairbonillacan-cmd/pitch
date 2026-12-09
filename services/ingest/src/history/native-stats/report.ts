@@ -1,22 +1,12 @@
-/**
- * Reporte legible del dataset de native-stats.
- *
- * El reporte es la parte que se puede revisar sin abrir el JSONL: dice qué se agregó,
- * cuánto cubre y —sobre todo— qué no coincide con el corpus. Un reporte que solo
- * presumiera cobertura no serviría para decidir nada.
- */
 import type { NativeStatsManifest } from "./schema.js";
-
 function percent(part: number, total: number): string {
   if (total === 0) return "—";
   return `${((part / total) * 100).toFixed(1)} %`;
 }
-
 export function renderNativeStatsReport(manifest: NativeStatsManifest): string {
   const lines: string[] = [];
   const generated = manifest.generatedAt.slice(0, 16).replace("T", " ");
   const { totals } = manifest;
-
   lines.push("# Enriquecimiento desde native-stats.org");
   lines.push("");
   lines.push(
@@ -42,7 +32,6 @@ export function renderNativeStatsReport(manifest: NativeStatsManifest): string {
     `- **robots.txt:** ${manifest.source.robotsAllowsCrawl ? "permite el rastreo" : "prohíbe el rastreo"}`,
   );
   lines.push("");
-
   lines.push("## 1. Qué se agregó");
   lines.push("");
   lines.push("| Aporte | Por qué no se podía derivar del corpus | Estado |");
@@ -63,7 +52,6 @@ export function renderNativeStatsReport(manifest: NativeStatsManifest): string {
     "| Auditoría de completitud de la temporada en curso | la fuente declara cuántos partidos jugó cada equipo y el corpus se puede medir contra eso | ver §3 |",
   );
   lines.push("");
-
   lines.push("## 2. Cobertura por liga");
   lines.push("");
   lines.push(
@@ -76,7 +64,6 @@ export function renderNativeStatsReport(manifest: NativeStatsManifest): string {
     );
   }
   lines.push("");
-
   lines.push("## 3. Completitud del corpus frente a la fuente");
   lines.push("");
   lines.push(
@@ -116,7 +103,6 @@ export function renderNativeStatsReport(manifest: NativeStatsManifest): string {
     "Causa habitual: el archivo de la temporada en curso todavía no incluye las últimas jornadas. La actualización se hace en el pipeline de ingesta, no aquí.",
   );
   lines.push("");
-
   lines.push("## 4. Cotejo de rachas contra el corpus");
   lines.push("");
   lines.push(
@@ -132,7 +118,6 @@ export function renderNativeStatsReport(manifest: NativeStatsManifest): string {
     );
   }
   lines.push("");
-
   const disagreements = manifest.leagues.flatMap((league) =>
     league.streakChecks.disagreements.map((check) => ({ league: league.id, ...check })),
   );
@@ -156,7 +141,6 @@ export function renderNativeStatsReport(manifest: NativeStatsManifest): string {
     }
   }
   lines.push("");
-
   const unmatched = manifest.leagues.filter((league) => league.unmatchedNames.length > 0);
   lines.push("## 5. Nombres sin emparejar (curación pendiente)");
   lines.push("");
@@ -172,7 +156,6 @@ export function renderNativeStatsReport(manifest: NativeStatsManifest): string {
     );
   }
   lines.push("");
-
   lines.push("## 6. Límites declarados");
   lines.push("");
   for (const note of manifest.notes) lines.push(`- ${note}`);
@@ -189,7 +172,6 @@ export function renderNativeStatsReport(manifest: NativeStatsManifest): string {
     "La captura es secuencial con pausa (`--delay-ms`, 400 ms por defecto) para no castigar un sitio comunitario. Los bytes crudos quedan en `data/history/raw/native-stats/`.",
   );
   lines.push("");
-
   lines.push("## 7. Resumen");
   lines.push("");
   lines.push("| Métrica | Valor |");
@@ -206,6 +188,5 @@ export function renderNativeStatsReport(manifest: NativeStatsManifest): string {
   lines.push(`| Rachas comparadas | ${totals.streakChecksCompared} |`);
   lines.push(`| Rachas que no coinciden | ${totals.streakChecksDisagreed} |`);
   lines.push("");
-
   return lines.join("\n");
 }

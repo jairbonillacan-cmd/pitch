@@ -1,11 +1,3 @@
-/**
- * Snapshot diario de NBA y NHL (`data/snapshots/nba|nhl/latest.json`) con el motor de ratings
- * validado en `backtest:us` (docs/architecture/PLAN_MOTORES_Y_FUENTES_2026_11.md §8).
- *
- * Una sola pasada cronológica sobre toda la historia: cada partido de la ventana se predice con
- * lo previo (sin ver el futuro) y cada partido terminado actualiza las ratings después.
- * Los análisis ya publicados antes del inicio se conservan tal cual (historial íntegro).
- */
 import {
   GameAnalysisSchema,
   LeagueSnapshotSchema,
@@ -35,14 +27,11 @@ import { mapBzzoiroLeagueLogoUrl, mapBzzoiroTeamLogoUrl } from "./providers/bzzo
 import type { UsGameRow, UsSport } from "./providers/bzzoiro-us.js";
 import { slugifyTeamName } from "./team-slug.js";
 import { divisionMetaForTeam, finalizeConferenceStandings } from "./us-divisions.js";
-
-/** Parámetros elegidos por `backtest:us` (tramo de ajuste) — NBA sin descanso: no mejoró fuera de muestra. */
 export const US_MODEL_PARAMS: { nba: Partial<NbaOptions>; nhl: Partial<NhlOptions> } = {
   nba: { k: 0.05, homeAdvantage: 1.6, sigmaMargin: 13, backToBack: 0, wellRested: 0, altitudeBonus: 1.5 },
   nhl: { k: 0.01, homeAdvantage: 0.04, backToBack: 0.1, overtimeTilt: 0, seasonRegression: 0.3 },
 };
 
-/** Abreviaturas oficiales NBA (las casas mexicanas las usan así). */
 const NBA_CODES: Readonly<Record<string, string>> = {
   "Atlanta Hawks": "ATL", "Boston Celtics": "BOS", "Brooklyn Nets": "BKN", "Charlotte Hornets": "CHA",
   "Chicago Bulls": "CHI", "Cleveland Cavaliers": "CLE", "Dallas Mavericks": "DAL", "Denver Nuggets": "DEN",
@@ -53,7 +42,6 @@ const NBA_CODES: Readonly<Record<string, string>> = {
   "Phoenix Suns": "PHX", "Portland Trail Blazers": "POR", "Sacramento Kings": "SAC", "San Antonio Spurs": "SAS",
   "Toronto Raptors": "TOR", "Utah Jazz": "UTA", "Washington Wizards": "WAS",
 };
-
 export function usTeam(sport: UsSport, side: UsGameRow["home"]): Team {
   const slug = slugifyTeamName(side.name);
   const id = `${sport}.${slug}`;
@@ -75,7 +63,6 @@ export function usTeam(sport: UsSport, side: UsGameRow["home"]): Team {
     ...(logoUrl ? { logoUrl } : {}),
   };
 }
-
 const STATUS: Record<string, GameDTO["status"]> = {
   scheduled: "scheduled",
   notstarted: "scheduled",
@@ -86,19 +73,15 @@ const STATUS: Record<string, GameDTO["status"]> = {
   cancelled: "canceled",
   canceled: "canceled",
 };
-
 const MX_DAY = new Intl.DateTimeFormat("es-MX", { timeZone: "America/Mexico_City", day: "numeric", month: "short" });
-
 export interface BuildUsSnapshotParams {
   sport: UsSport;
   rows: readonly UsGameRow[];
   now: Date;
   previousSnapshot: LeagueSnapshot | null;
-  /** Ventana de partidos visibles: desde `now − pastHours` hasta `now + aheadDays`. */
   pastHours?: number;
   aheadDays?: number;
 }
-
 export function buildUsLeagueSnapshot(params: BuildUsSnapshotParams): LeagueSnapshot {
   const { sport, rows, now } = params;
   const nowMs = now.getTime();
@@ -110,7 +93,6 @@ export function buildUsLeagueSnapshot(params: BuildUsSnapshotParams): LeagueSnap
     .filter((r) => r.kickoffUtc && STATUS[r.status])
     .sort((a, b) => a.kickoffUtc.localeCompare(b.kickoffUtc));
   const currentSeason = ordered.filter((r) => Date.parse(r.kickoffUtc) <= toMs).at(-1)?.season ?? "";
-
   const tracker = sport === "nba" ? createNbaTracker(US_MODEL_PARAMS.nba) : createNhlTracker(US_MODEL_PARAMS.nhl);
   const played = new Map<string, number>();
   const won = new Map<string, number>();
@@ -121,10 +103,8 @@ export function buildUsLeagueSnapshot(params: BuildUsSnapshotParams): LeagueSnap
   const formByTeam = new Map<string, StandingFormToken[]>();
   const teamsSeen = new Map<string, Team>();
   let seen = 0;
-
   const games: GameDTO[] = [];
   const analyses: Record<string, GameAnalysis> = {};
-
   for (const r of ordered) {
     const startMs = Date.parse(r.kickoffUtc);
     const home = usTeam(sport, r.home);
@@ -143,10 +123,8 @@ export function buildUsLeagueSnapshot(params: BuildUsSnapshotParams): LeagueSnap
       overtime: r.overtime,
       shootout: r.shootout,
     };
-
     if (startMs >= fromMs && startMs <= toMs && r.season === currentSeason) {
       const status = STATUS[r.status]!;
-      // Id propio: liga, fecha y equipos (nunca el id del proveedor).
       const id = asGameId(`${sport}-${usGame.date}-${away.code}-${home.code}`.toLowerCase());
       const game: GameDTO = {
         id,
@@ -183,7 +161,6 @@ export function buildUsLeagueSnapshot(params: BuildUsSnapshotParams): LeagueSnap
         );
       }
     }
-
     if (r.status === "finished" && r.homeScore !== null && r.awayScore !== null) {
       tracker.update(usGame);
       seen++;
@@ -217,7 +194,6 @@ export function buildUsLeagueSnapshot(params: BuildUsSnapshotParams): LeagueSnap
       }
     }
   }
-
   const teamRates: Record<string, TeamSeasonRate> = {};
   for (const r of ordered.filter((x) => x.season === currentSeason)) {
     for (const side of [r.home, r.away]) {
@@ -239,11 +215,9 @@ export function buildUsLeagueSnapshot(params: BuildUsSnapshotParams): LeagueSnap
       };
     }
   }
-
   const days = [...new Set(games.map((g) => MX_DAY.format(new Date(g.startTime))))];
   const periodLabel = days.length === 0 ? "Sin partidos" : days.length === 1 ? days[0]! : `${days[0]} – ${days.at(-1)}`;
   const leagueLogoUrl = mapBzzoiroLeagueLogoUrl(sport);
-
   const rawStandings: StandingRow[] = [...teamsSeen.values()]
     .map((t): StandingRow | null => {
       const gp = played.get(t.id) ?? 0;
@@ -277,11 +251,9 @@ export function buildUsLeagueSnapshot(params: BuildUsSnapshotParams): LeagueSnap
       };
     })
     .filter((row): row is StandingRow => row !== null);
-
   const standings = finalizeConferenceStandings(sport, rawStandings, {
     computeGamesBehind: sport === "nba",
   });
-
   return LeagueSnapshotSchema.parse({
     schemaVersion: 1,
     league: asLeagueId(sport),

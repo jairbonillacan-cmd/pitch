@@ -1,4 +1,12 @@
 @layer components {
+/* 2) PicksFinderView: Vistas guardadas + Slider no lineal de momios + móvil colapsable */
+
+@media (max-width: 639px) {
+  .pl-finder-filters:not(.is-open-mobile) {
+    display: none;
+  }
+}
+
 .pl-scr-root,
 .pl-pick-lab-backdrop {
   --pl-pos: var(--pl-success);

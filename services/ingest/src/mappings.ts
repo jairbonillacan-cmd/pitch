@@ -1,9 +1,3 @@
-// Tablas de mapeo estrictas: nombre o código de la fuente -> slug del manifest de emblemas
-// (pitchlab-brand/sports/.../manifest.json).
-// Regla (PREMVP-01 §H):
-// - ID canónico de equipo: <league>.<slug> (ej. liga-mx.atlante != liga-mx.atlas).
-// - Si un nombre de la fuente no está registrado en la tabla de la liga, el pipeline
-//   falla de inmediato con UnmappedTeamError (nunca adivina).
 import {
   NATIONAL_COMPETITION_IDS,
   asLeagueId,
@@ -35,7 +29,6 @@ export class UnmappedTeamError extends Error {
   }
 }
 
-/** Nombres cortos legibles para NFL (el manifest de NFL usa el nombre completo en shortName). */
 export const NFL_SHORT_NAMES: Record<string, string> = {
   "arizona-cardinals": "Arizona",
   "atlanta-falcons": "Atlanta",
@@ -71,7 +64,6 @@ export const NFL_SHORT_NAMES: Record<string, string> = {
   "washington-commanders": "Washington",
 };
 
-/** Mapeo nflverse (`games.csv`) → slug de `pitchlab-brand/american-football/nfl-2026/manifest.json` */
 export const NFL_TEAM_MAP: Record<string, string> = {
   ARI: "arizona-cardinals",
   "Arizona Cardinals": "arizona-cardinals",
@@ -140,7 +132,6 @@ export const NFL_TEAM_MAP: Record<string, string> = {
   "Washington Commanders": "washington-commanders",
 };
 
-/** Mapeo openfootball (`2026-27/en.1.json`) → slug de `pitchlab-brand/football/premier-league-2026-27/manifest.json` */
 export const PREMIER_LEAGUE_TEAM_MAP: Record<string, string> = {
   "AFC Bournemouth": "afc-bournemouth",
   Bournemouth: "afc-bournemouth",
@@ -186,7 +177,6 @@ export const PREMIER_LEAGUE_TEAM_MAP: Record<string, string> = {
   Tottenham: "tottenham-hotspur",
 };
 
-/** Mapeo API-Football Liga MX → slug de `pitchlab-brand/football/liga-mx-apertura-2026/manifest.json` */
 export const LIGA_MX_TEAM_MAP: Record<string, string> = {
   "Club America": "america",
   "Club América": "america",
@@ -244,7 +234,6 @@ export const LIGA_MX_TEAM_MAP: Record<string, string> = {
   "CD Toluca": "toluca",
 };
 
-/** Mapeo openfootball (`2026-27/es.1.json`) → slug de `pitchlab-brand/football/laliga-2026-27/manifest.json` */
 export const LALIGA_TEAM_MAP: Record<string, string> = {
   "Athletic Club": "athletic-club",
   "Athletic Bilbao": "athletic-club",
@@ -299,14 +288,6 @@ export const LALIGA_TEAM_MAP: Record<string, string> = {
   Villarreal: "villarreal",
 };
 
-/**
- * Clubes que jugaron en la liga en temporadas pasadas pero no están en la actual (sin
- * escudo en el paquete de marca). Aparecen en el historial directo y en el corpus: se
- * resuelven con su **nombre real** y un id propio (`<liga>.<slug>`), y la app los dibuja
- * con sus iniciales. Nunca se asignan al escudo de otro club (P0-03 de la auditoría
- * 2026-11-13: antes West Ham salía como Coventry City y Mazatlán como Atlante).
- * Valor: nombre canónico con el que se muestra.
- */
 export const HISTORIC_TEAMS: Record<string, Record<string, string>> = {
   "premier-league": {
     "West Ham United FC": "West Ham United",
@@ -329,7 +310,6 @@ export const HISTORIC_TEAMS: Record<string, Record<string, string>> = {
     "Mazatlan FC": "Mazatlán FC",
   },
 };
-
 export const MLB_TEAM_MAP: Record<string, string> = {
   AZ: "arizona-diamondbacks",
   ARI: "arizona-diamondbacks",
@@ -410,7 +390,6 @@ export const MLB_TEAM_MAP: Record<string, string> = {
   WAS: "washington-nationals",
   "Washington Nationals": "washington-nationals",
 };
-
 export const NHL_TEAM_MAP: Record<string, string> = {
   "Montreal Canadiens": "montreal-canadiens",
   "Montréal Canadiens": "montreal-canadiens",
@@ -419,17 +398,15 @@ export const NHL_TEAM_MAP: Record<string, string> = {
   "Utah Mammoth": "utah-mammoth",
   "Utah Hockey Club": "utah-mammoth",
 };
-
 const LEAGUE_MAPS: Record<string, Record<string, string>> = {
   nfl: NFL_TEAM_MAP,
   mlb: MLB_TEAM_MAP,
   "premier-league": PREMIER_LEAGUE_TEAM_MAP,
   "liga-mx": LIGA_MX_TEAM_MAP,
   laliga: LALIGA_TEAM_MAP,
-  // NHL: los nombres de la fuente coinciden con el manifiesto de emblemas (32/32) + alias sin acento/renombre.
+
   nhl: NHL_TEAM_MAP,
 };
-
 export type CanonicalLeague =
   | "nfl"
   | "premier-league"
@@ -438,33 +415,21 @@ export type CanonicalLeague =
   | "bundesliga"
   | "serie-a"
   | "ligue-1";
-
 export type NationalLeague = (typeof NATIONAL_COMPETITION_IDS)[number];
-
-/** Ligas cuyos equipos se resuelven y validan (las de momios + selecciones + NHL, NBA y MLB). */
 export type TeamLeague = CanonicalLeague | NationalLeague | "nhl" | "nba" | "mlb";
-
-/**
- * Ligas sin manifiesto de emblemas propio: el nombre de la fuente se confía y se
- * convierte a slug con el mismo algoritmo del histórico (`team-slug.ts`), para que los
- * ids de la temporada en curso y los del corpus pasado coincidan.
- */
 export const GENERIC_LEAGUES: ReadonlySet<string> = new Set([
   "bundesliga",
   "serie-a",
   "ligue-1",
-  // NBA aún no tiene emblemas propios: id por nombre y la app muestra iniciales.
   "nba",
   ...NATIONAL_COMPETITION_IDS,
 ]);
-
 export function resolveCanonicalTeam(
   league: TeamLeague,
   rawName: string,
 ): Team {
   const trimmed = rawName.trim();
   const table = LEAGUE_MAPS[league];
-
   if (!table) {
     if (!GENERIC_LEAGUES.has(league)) {
       throw new UnmappedTeamError(league, rawName);
@@ -498,7 +463,6 @@ export function resolveCanonicalTeam(
       ...(logoUrl ? { logoUrl } : {}),
     };
   }
-
   let slug = table[trimmed];
   if (!slug) {
     const manifestMatch = Object.values(TEAM_ASSETS).find(
@@ -524,20 +488,17 @@ export function resolveCanonicalTeam(
     }
     throw new UnmappedTeamError(league, rawName);
   }
-
   const canonicalId = `${league}.${slug}`;
   const asset = getTeamAsset(canonicalId);
   if (!asset) {
     throw new Error(`El slug '${slug}' mapeado para '${rawName}' no existe en el manifest de '${league}'.`);
   }
-
   const shortName =
     league === "nfl"
       ? (NFL_SHORT_NAMES[slug] ?? asset.shortName)
       : asset.shortName;
   const logoUrl =
     getBzzoiroTeamEmblemUrl(league, slug) ?? getOfficialEspnTeamLogoUrl(league, slug);
-
   return {
     id: asTeamId(canonicalId),
     league: asLeagueId(league as LeagueId),
@@ -547,7 +508,6 @@ export function resolveCanonicalTeam(
     ...(logoUrl ? { logoUrl } : {}),
   };
 }
-
 export function listAllTeamsForLeague(league: TeamLeague): Team[] {
   return Object.values(TEAM_ASSETS)
     .filter((a) => a.league === league)

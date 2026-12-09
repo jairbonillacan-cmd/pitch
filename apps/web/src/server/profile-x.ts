@@ -19,7 +19,6 @@ export async function finishTwitterLink(request: Request): Promise<Response> {
   const { db, userId, authUserId } = member;
   const invalidProfile = { error: "x_link_invalid" };
 
-  // Keep Better Auth's account write and the public handle in the same transaction.
   return db.transaction(async (tx) => {
     const linking: { profile?: NonNullable<ReturnType<typeof parseTwitterProfile>> } = {};
     const options: BetterAuthOptions = {
@@ -36,7 +35,6 @@ export async function finishTwitterLink(request: Request): Promise<Response> {
           const profile = parseTwitterProfile(source.oauth.profile);
           if (!profile) return invalidProfile;
 
-          // X account IDs cannot be linked to two members, even when callbacks race.
           await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${`pitchlab:x:${profile.id}`}, 0))`);
           const [owner] = await tx.select({ id: users.id }).from(users).where(eq(users.id, userId)).for("update");
           if (!owner) return invalidProfile;

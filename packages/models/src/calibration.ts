@@ -1,15 +1,3 @@
-/**
- * Calibración por temperatura.
- *
- * Un solo parámetro `T` corrige la confianza del modelo:
- *   p' ∝ p^(1/T)   (normalizado)
- * T > 1 suaviza probabilidades (modelo subconfiado), T < 1 las agudiza.
- *
- * Se ajusta minimizando log-loss sobre predicciones **pasadas** y se aplica a las futuras.
- * No cambia el orden de los favoritos, solo la confianza anunciada.
- */
-
-/** Reajusta un vector de probabilidades con temperatura T. */
 export function applyTemperature(probs: readonly number[], temperature: number): number[] {
   const t = Math.max(0.05, temperature);
   const powered = probs.map((p) => Math.pow(Math.max(p, 1e-12), 1 / t));
@@ -22,8 +10,6 @@ export interface CalibrationSample {
   probs: readonly number[];
   outcome: number;
 }
-
-/** Log-loss medio de un conjunto de muestras, opcionalmente con temperatura. */
 export function meanLogLoss(samples: readonly CalibrationSample[], temperature = 1): number {
   if (samples.length === 0) return 0;
   let total = 0;
@@ -33,8 +19,6 @@ export function meanLogLoss(samples: readonly CalibrationSample[], temperature =
   }
   return total / samples.length;
 }
-
-/** Error de calibración esperado (10 bins) sobre la clase elegida. */
 export function expectedCalibrationError(
   samples: readonly CalibrationSample[],
   temperature = 1,
@@ -56,7 +40,6 @@ export function expectedCalibrationError(
     bucket.sumP += p;
     if (best === sample.outcome) bucket.hits += 1;
   }
-
   let ece = 0;
   for (const bucket of buckets) {
     if (bucket.n === 0) continue;
@@ -64,7 +47,6 @@ export function expectedCalibrationError(
   }
   return ece;
 }
-
 export interface TemperatureFit {
   temperature: number;
   logLossBefore: number;
@@ -74,21 +56,16 @@ export interface TemperatureFit {
   samples: number;
 }
 
-/**
- * Busca T en una rejilla. `minSamples` evita calibrar con muestras ridículas.
- */
 export function fitTemperature(
   samples: readonly CalibrationSample[],
   options: { grid?: readonly number[]; minSamples?: number } = {},
 ): TemperatureFit {
   const grid =
     options.grid ??
-    Array.from({ length: 53 }, (_, i) => 0.6 + i * 0.05); // 0.60 .. 3.20
+    Array.from({ length: 53 }, (_, i) => 0.6 + i * 0.05);
   const minSamples = options.minSamples ?? 50;
-
   const before = meanLogLoss(samples);
   const eceBefore = expectedCalibrationError(samples);
-
   if (samples.length < minSamples) {
     return {
       temperature: 1,
@@ -109,7 +86,6 @@ export function fitTemperature(
       bestT = t;
     }
   }
-
   return {
     temperature: Math.round(bestT * 100) / 100,
     logLossBefore: before,

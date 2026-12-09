@@ -1,14 +1,7 @@
-/**
- * Badge · PitchLab (HTML nativo `<span>`, sin dependencias headless · ADR-053).
- * Variantes: `fav` (favorito / pick, en Pulso), `info` (hoy), `live` (en juego),
- * `success` y `danger` (pick acertado o fallado). Los estados siempre llevan texto, nunca solo color.
- */
 import React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
-
 const pill = "h-6 gap-1.5 rounded-md px-2 text-xs font-semibold tracking-normal normal-case border-0";
-
 const badgeVariants = cva(
   "group/badge inline-flex h-[18px] w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-sm border border-transparent px-1.5 text-[10px] font-bold tracking-[0.06em] whitespace-nowrap uppercase [&>svg]:pointer-events-none [&>svg]:size-2.5",
   {
@@ -33,7 +26,6 @@ const badgeVariants = cva(
     },
   },
 );
-
 function Badge({
   className,
   variant = "default",
@@ -48,5 +40,4 @@ function Badge({
     />
   );
 }
-
 export { Badge, badgeVariants };

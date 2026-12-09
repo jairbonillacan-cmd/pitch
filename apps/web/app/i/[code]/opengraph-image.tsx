@@ -78,7 +78,6 @@ export default async function InviteOpenGraphImage({
           overflow: "hidden",
         }}
       >
-        {/* Columna izquierda: captura frontal integrada sin costuras (sin WebGL) */}
         <div
           style={{
             position: "relative",
@@ -133,7 +132,6 @@ export default async function InviteOpenGraphImage({
             </div>
           ) : null}
 
-          {/* Difuminado perimetral hacia rgb(7, 6, 11) idéntico al lienzo base */}
           <div
             style={{
               position: "absolute",
@@ -184,7 +182,6 @@ export default async function InviteOpenGraphImage({
           />
         </div>
 
-        {/* Luz ambiental unificada sobre todo el lienzo (misma tinta dentro y fuera del recorte) */}
         <div
           style={{
             position: "absolute",
@@ -198,7 +195,6 @@ export default async function InviteOpenGraphImage({
           }}
         />
 
-        {/* Columna derecha: @usuario te invita a PitchLab + la oferta */}
         <div
           style={{
             position: "relative",

@@ -1,8 +1,3 @@
-/**
- * Datos de la base que necesitan las insignias, en lote para varios socios a la vez
- * (perfil: uno; feed de Comunidad: los autores de la página). Las reglas viven en
- * `@pitchlab/ui/badges`; aquí solo se lee.
- */
 import { and, eq, inArray, isNotNull, sql } from "drizzle-orm";
 import type { Db } from "./billing";
 import { toUserPreferencesRecord, type UserPreferencesRecord } from "./preferences";
@@ -15,7 +10,6 @@ import {
   userPreferences,
   users,
 } from "./schema";
-
 export interface BadgeSealedPick {
   status: "pending" | "won" | "lost" | "void";
   units: number;
@@ -28,7 +22,6 @@ export interface BadgeSealedPick {
   sealedAtIso: string;
   settledAtIso: string | null;
 }
-
 export interface BadgeUserFacts {
   userId: string;
   handle: string;
@@ -40,8 +33,6 @@ export interface BadgeUserFacts {
   picks: BadgeSealedPick[];
   preferences: UserPreferencesRecord;
 }
-
-/** Estados de referido que ya cuentan como amigo con pago. */
 const PAID_REFERRAL_STATUSES = ["qualified_paid", "rewarded_bilateral"] as const;
 const STRICT_CANONICAL_NUMBER_RE = /^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/;
 
@@ -57,7 +48,6 @@ function parseStrictDbNumber(raw: unknown): number | null {
   }
   return null;
 }
-
 export async function loadBadgeFacts(
   db: Db,
   by: { userIds?: readonly string[]; handles?: readonly string[] },
@@ -66,7 +56,6 @@ export async function loadBadgeFacts(
   const ids = Array.from(new Set(by.userIds ?? []));
   const handles = Array.from(new Set((by.handles ?? []).map((h) => h.toLowerCase())));
   if (ids.length === 0 && handles.length === 0) return out;
-
   const people = await db
     .select({
       id: users.id,
@@ -89,7 +78,6 @@ export async function loadBadgeFacts(
     );
   if (people.length === 0) return out;
   const userIds = people.map((p) => p.id);
-
   const [pickRows, likeRows, referralRows, prefs] = await Promise.all([
     db
       .select({
@@ -132,7 +120,6 @@ export async function loadBadgeFacts(
       .groupBy(referralGrants.referrerUserId),
     db.select().from(userPreferences).where(inArray(userPreferences.userId, userIds)),
   ]);
-
   const likes = new Map(likeRows.map((r) => [r.userId, parseStrictDbNumber(r.likes) ?? 0]));
   const referrals = new Map(referralRows.map((r) => [r.userId, parseStrictDbNumber(r.paid) ?? 0]));
   const prefsById = new Map(prefs.map((r) => [r.userId, r]));
@@ -154,7 +141,6 @@ export async function loadBadgeFacts(
     });
     picksById.set(r.userId, list);
   }
-
   for (const p of people) {
     out.set(p.id, {
       userId: p.id,

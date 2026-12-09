@@ -1,17 +1,8 @@
-/**
- * Iconos circulares de países (`/icons/{32,64}/paises/*.webp`) para metadatos
- * geográficos y de nacionalidad (ficha de club, ficha de jugador, sublínea de
- * competición). NUNCA se usan como escudo de selección nacional (`TeamBadge`),
- * que conserva siempre la bandera oficial original de cada selección.
- */
-
 export interface CircularCountryFlag {
   readonly code: string;
   readonly src: string;
   readonly srcSet: string;
 }
-
-/** Mapa canónico de slugs de país / selección en español → id del icono circular. */
 const COUNTRY_SLUG_TO_ICON_ID: Readonly<Record<string, string>> = {
   afganistan: "af",
   albania: "al",
@@ -242,7 +233,6 @@ const COUNTRY_SLUG_TO_ICON_ID: Readonly<Record<string, string>> = {
   yibuti: "dj",
   zambia: "zm",
   zimbabue: "zw",
-  // Alias en inglés habituales en feeds de jugadores
   england: "gb-eng",
   scotland: "gb-sct",
   wales: "gb-wls",
@@ -283,8 +273,6 @@ const COUNTRY_SLUG_TO_ICON_ID: Readonly<Record<string, string>> = {
   romania: "ro",
   ukraine: "ua",
 };
-
-/** Códigos FIFA / ISO-3 habituales en plantillas → id del icono circular. */
 const CODE3_TO_ICON_ID: Readonly<Record<string, string>> = {
   MEX: "mx",
   USA: "us",
@@ -401,9 +389,7 @@ const CODE3_TO_ICON_ID: Readonly<Record<string, string>> = {
   ISR: "il",
   CHN: "cn",
 };
-
 const VALID_ISO2 = new Set<string>(Object.values(COUNTRY_SLUG_TO_ICON_ID));
-
 function slugifyCountry(raw: string): string {
   return raw
     .normalize("NFD")
@@ -412,7 +398,6 @@ function slugifyCountry(raw: string): string {
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "");
 }
-
 function buildFlag(code: string): CircularCountryFlag {
   return {
     code,
@@ -420,12 +405,6 @@ function buildFlag(code: string): CircularCountryFlag {
     srcSet: `/icons/32/paises/${code}.webp 1x, /icons/64/paises/${code}.webp 2x`,
   };
 }
-
-/**
- * Resuelve el icono circular de país a partir de un slug (`mexico`, `inglaterra`),
- * nombre (`México`, `Alemania`), ruta previa (`/brand/official/countries/mexico.png`)
- * o código de 2/3 letras (`MX`, `MEX`, `ENG`, `gb-eng`).
- */
 export function resolveCircularCountryFlag(
   input?: string | null,
   fallbackCode?: string | null,
@@ -433,8 +412,6 @@ export function resolveCircularCountryFlag(
   for (const candidate of [input, fallbackCode]) {
     const trimmed = candidate?.trim();
     if (!trimmed) continue;
-
-    // Si recibimos una ruta previa `/brand/official/countries/<slug>.png` o `/flags/<slug>.png`
     const fileMatch = trimmed.match(/\/([a-z0-9-]+)\.(?:png|webp|svg)$/i);
     if (fileMatch?.[1]) {
       const base = fileMatch[1].toLowerCase();
@@ -447,7 +424,6 @@ export function resolveCircularCountryFlag(
     if (upper.length === 3 && CODE3_TO_ICON_ID[upper]) {
       return buildFlag(CODE3_TO_ICON_ID[upper]!);
     }
-
     const slug = slugifyCountry(trimmed);
     if (!slug) continue;
     if (COUNTRY_SLUG_TO_ICON_ID[slug]) {

@@ -1,4 +1,93 @@
 @layer components {
+/* ---------- Boleto ganador para compartir ---------- */
+.pl-win-dialog {
+  display: grid;
+  gap: 14px;
+  padding: 20px;
+}
+.pl-win-preview {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 5;
+  max-height: 60vh;
+  margin-inline: auto;
+  width: 100%;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--pl-surface);
+}
+.pl-win-preview.is-tall {
+  aspect-ratio: 9 / 16;
+  width: auto;
+  height: 60vh;
+}
+.pl-win-preview img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.pl-win-preview .pl-cortex-skeleton,
+.pl-win-preview .pl-cortex-skeleton span {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+}
+
+
+.pl-hist-parlays-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 12px;
+}
+.pl-daily-hist-legs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.pl-daily-hist-leg {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.pl-daily-hist-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  flex-shrink: 0;
+}
+.pl-daily-hist-mark.is-hit {
+  color: var(--pl-success);
+  background: color-mix(in oklab, var(--pl-success) 16%, transparent);
+}
+.pl-daily-hist-mark.is-miss {
+  color: var(--pl-text-secondary);
+  background: var(--pl-surface-hover);
+}
+.pl-daily-hist-mark.is-pending {
+  color: var(--pl-text-muted);
+  background: var(--pl-surface);
+}
+
+/* ---------- Historial y Momios mobile-first ---------- */
+
+.pl-hist-score-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 7px;
+  background: var(--pl-surface-elevated);
+  border: 1px solid var(--pl-border);
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--pl-text);
+}
+
   .pl-rec {
     width: 100%;
     max-width: 1120px;

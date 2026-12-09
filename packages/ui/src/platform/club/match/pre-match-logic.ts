@@ -7,10 +7,8 @@ import type {
   VerifiedMatchLineups,
 } from "../../types";
 
-/** El pick principal y su probabilidad se congelan exactamente 60 minutos antes del saque inicial. */
 export const PRE_MATCH_FREEZE_WINDOW_MS = 60 * 60_000;
 
-/** Ventana destacada previa al partido (24 h antes del saque inicial). */
 export const PRE_MATCH_ACTIVE_HOURS_MS = 24 * 60 * 60_000;
 
 export const DEFAULT_PRE_MATCH_TIMEZONE = "America/Mexico_City";
@@ -41,7 +39,6 @@ export interface PreMatchFreezeResolution {
   phase: PreMatchFreezePhase;
   isFrozen: boolean;
   matchStarted: boolean;
-  /** `true` cuando faltan 24 h o menos para el inicio (o durante la ventana congelada previa). */
   isWithinMatchdayHours: boolean;
   minutesUntilKickoff: number | null;
   minutesUntilFreeze: number | null;
@@ -49,11 +46,8 @@ export interface PreMatchFreezeResolution {
   freezeAtUtc: string;
   freezeTimeLabel: string;
   kickoffTimeLabel: string;
-  /** Sello visible: «Se congela a las 18:00» o «Congelado a las 18:00». */
   sealLabel: string;
-  /** Pick principal vigente (si está congelado, proviene siempre del snapshot congelado). */
   pick: PreMatchDisplayPick | null;
-  /** Snapshot inmutable que debe persistirse cuando `isFrozen` es `true`. */
   snapshotToPersist: FrozenMainPickSnapshot | null;
 }
 
@@ -77,18 +71,12 @@ export interface ConfirmedLineupSlotResolution {
   lineups: VerifiedMatchLineups | null;
 }
 
-/**
- * Convierte una fecha ISO de inicio a milisegundos UTC de forma determinista.
- * Si el texto carece de sufijo `Z` u offset horario, se interpreta explícitamente como UTC.
- */
 export function parseKickoffUtcMs(kickoffUtc: string): number {
   const trimmed = kickoffUtc.trim();
   if (!trimmed) return Number.NaN;
   const normalized = ISO_NO_OFFSET_RE.test(trimmed) ? `${trimmed}Z` : trimmed;
   return Date.parse(normalized);
 }
-
-/** Formatea una marca UTC en formato 24 h (`HH:mm`, ej. `"18:00"`) en la zona horaria dada. */
 export function formatClockHour24(
   utcMs: number,
   timeZone: string = DEFAULT_PRE_MATCH_TIMEZONE,
@@ -112,7 +100,6 @@ export function formatClockHour24(
     return formatWithTz(DEFAULT_PRE_MATCH_TIMEZONE);
   }
 }
-
 function toDisplayPickFromMatchPick(pick: MatchPick | undefined): PreMatchDisplayPick | null {
   if (!pick || pick.isRedacted || !(pick.p > 0 && pick.p < 1)) {
     return null;
@@ -128,7 +115,6 @@ function toDisplayPickFromMatchPick(pick: MatchPick | undefined): PreMatchDispla
     fairAmerican: pick.fairAmerican,
   };
 }
-
 function toDisplayPickFromFrozen(frozen: FrozenMainPickSnapshot): PreMatchDisplayPick {
   return {
     pickId: frozen.pickId,
@@ -141,7 +127,6 @@ function toDisplayPickFromFrozen(frozen: FrozenMainPickSnapshot): PreMatchDispla
     fairAmerican: frozen.fairAmerican,
   };
 }
-
 export function isValidFrozenSnapshot(
   value: unknown,
   expectedGameId?: string,
@@ -171,8 +156,6 @@ export function isValidFrozenSnapshot(
     typeof s.freezeAtUtc === "string"
   );
 }
-
-/** Construye un snapshot congelado determinista a partir del pick principal del partido. */
 export function createFrozenMainPickSnapshot(
   game: Pick<PlatformGame, "id" | "kickoffUtc" | "picks">,
 ): FrozenMainPickSnapshot | null {
@@ -195,22 +178,12 @@ export function createFrozenMainPickSnapshot(
     freezeAtUtc: new Date(freezeAtMs).toISOString(),
   };
 }
-
-/**
- * Resuelve de manera pura y determinista el estado del pick principal antes, durante
- * y después de la ventana de congelado (60 min previos al saque inicial).
- *
- * Si `existingFrozen` existe para el partido y el reloj ya alcanzó `kickoff - 60 min`,
- * devuelve SIEMPRE los datos de `existingFrozen`, aunque `game.picks[0]` haya cambiado
- * por un recálculo posterior del motor.
- */
 export function resolvePreMatchFreezeState(
   input: ResolvePreMatchFreezeInput,
 ): PreMatchFreezeResolution {
   const tz = input.timeZone || DEFAULT_PRE_MATCH_TIMEZONE;
   const nowMs = typeof input.now === "number" ? input.now : input.now.getTime();
   const kickoffMs = parseKickoffUtcMs(input.game.kickoffUtc);
-
   if (!Number.isFinite(kickoffMs)) {
     const livePick = toDisplayPickFromMatchPick(input.game.picks[0]);
     return {
@@ -229,13 +202,11 @@ export function resolvePreMatchFreezeState(
       snapshotToPersist: null,
     };
   }
-
   const freezeAtMs = kickoffMs - PRE_MATCH_FREEZE_WINDOW_MS;
   const kickoffUtc = new Date(kickoffMs).toISOString();
   const freezeAtUtc = new Date(freezeAtMs).toISOString();
   const freezeTimeLabel = formatClockHour24(freezeAtMs, tz);
   const kickoffTimeLabel = formatClockHour24(kickoffMs, tz);
-
   const matchStarted = input.game.status !== "NS" || nowMs >= kickoffMs;
   const isFrozen = matchStarted || nowMs >= freezeAtMs;
   const phase: PreMatchFreezePhase = matchStarted
@@ -243,13 +214,11 @@ export function resolvePreMatchFreezeState(
     : isFrozen
       ? "frozen"
       : "before_freeze";
-
   const msToKickoff = kickoffMs - nowMs;
   const msToFreeze = freezeAtMs - nowMs;
   const minutesUntilKickoff = matchStarted ? 0 : Math.max(0, Math.ceil(msToKickoff / 60_000));
   const minutesUntilFreeze = isFrozen ? 0 : Math.max(0, Math.ceil(msToFreeze / 60_000));
   const isWithinMatchdayHours = !matchStarted && msToKickoff <= PRE_MATCH_ACTIVE_HOURS_MS;
-
   if (!isFrozen) {
     return {
       phase,
@@ -267,11 +236,9 @@ export function resolvePreMatchFreezeState(
       snapshotToPersist: null,
     };
   }
-
   const preserved = isValidFrozenSnapshot(input.existingFrozen, input.game.id)
     ? input.existingFrozen
     : createFrozenMainPickSnapshot(input.game);
-
   return {
     phase,
     isFrozen: true,
@@ -288,8 +255,6 @@ export function resolvePreMatchFreezeState(
     snapshotToPersist: preserved,
   };
 }
-
-/** Resuelve las bajas reportadas sin inventar nunca ausencias cuando no hay datos. */
 export function resolvePreMatchAbsencesState(
   game: Pick<PlatformGame, "preGame">,
   intelUnlocked: boolean,
@@ -317,10 +282,8 @@ export function resolvePreMatchAbsencesState(
     honestEmptyLabel: null,
   };
 }
-
 const VENDOR_SOURCE_LABEL_RE =
   /(bzzoiro|espn|api|sofascore|sportmonks|betfair|the[_\s-]?odds|opta|nflverse)/i;
-
 function sanitizeLineupSourceLabel(rawLabel: string, fallback: string): string {
   const trimmed = rawLabel.trim();
   if (!trimmed || VENDOR_SOURCE_LABEL_RE.test(trimmed)) {
@@ -328,11 +291,6 @@ function sanitizeLineupSourceLabel(rawLabel: string, fallback: string): string {
   }
   return trimmed;
 }
-
-/**
- * Ranura «Alineación confirmada»: permanece APAGADA salvo que exista una fuente
- * real y verificada con once titular completo para ambos equipos.
- */
 export function resolveConfirmedLineupSlotState(
   preGame: PreGameIntel,
   intelUnlocked: boolean,
@@ -348,7 +306,6 @@ export function resolveConfirmedLineupSlotState(
     Number.isFinite(Date.parse(verified.verifiedAtUtc)) &&
     verified.homeStarters.length >= 11 &&
     verified.awayStarters.length >= 11;
-
   if (!hasRealVerifiedSource || !verified) {
     return {
       enabled: false,
@@ -357,7 +314,6 @@ export function resolveConfirmedLineupSlotState(
       lineups: null,
     };
   }
-
   const cleanSource = sanitizeLineupSourceLabel(verified.sourceLabel, "Fuente oficial");
   return {
     enabled: true,
@@ -366,18 +322,12 @@ export function resolveConfirmedLineupSlotState(
     lineups: verified,
   };
 }
-
 export interface ProbableLineupSlotResolution {
   readonly available: boolean;
   readonly statusBadge: string;
   readonly helperText: string;
   readonly lineups: VerifiedMatchLineups | null;
 }
-
-/**
- * Once estimado cuando aún falta la confirmación oficial 60 min antes.
- * Se oculta automáticamente en cuanto entra la alineación oficial o si el acceso está bloqueado.
- */
 export function resolveProbableLineupSlotState(
   preGame: PreGameIntel,
   intelUnlocked: boolean,
@@ -392,7 +342,6 @@ export function resolveProbableLineupSlotState(
     Boolean(probable.sourceLabel.trim()) &&
     probable.homeStarters.length >= 11 &&
     probable.awayStarters.length >= 11;
-
   if (!hasProbable || !probable) return null;
   const cleanSource = sanitizeLineupSourceLabel(probable.sourceLabel, "Alineación proyectada");
   return {
@@ -402,8 +351,6 @@ export function resolveProbableLineupSlotState(
     lineups: probable,
   };
 }
-
-/** Lee un pick congelado guardado localmente en el navegador para este partido (respaldo cliente). */
 export function readClientFrozenPick(gameId: string): FrozenMainPickSnapshot | null {
   try {
     if (typeof window === "undefined") return null;
@@ -419,7 +366,6 @@ export function readClientFrozenPick(gameId: string): FrozenMainPickSnapshot | n
   }
 }
 
-/** Guarda en el navegador el pick congelado la primera vez que se cruza `T - 60 min` (nunca sobreescribe). */
 export function saveClientFrozenPick(snapshot: FrozenMainPickSnapshot): FrozenMainPickSnapshot {
   try {
     if (typeof window === "undefined") return snapshot;
@@ -446,7 +392,6 @@ export function saveClientFrozenPick(snapshot: FrozenMainPickSnapshot): FrozenMa
   }
   return snapshot;
 }
-
 const INJURY_ES_MAP: Readonly<Record<string, string>> = {
   "hip injury": "Lesión de cadera",
   "cruciate ligament injury": "Lesión de ligamento cruzado",
@@ -484,8 +429,6 @@ const INJURY_ES_MAP: Readonly<Record<string, string>> = {
   "questionable": "En duda",
   "out": "Baja confirmada",
 };
-
-/** Traduce descripciones médicas frecuentes en inglés a español limpio para la UI. */
 export function localizeInjuryLabelEs(raw: string | null | undefined): string {
   if (!raw) return "";
   const trimmed = raw.trim();

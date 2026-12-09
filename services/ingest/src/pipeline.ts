@@ -1,16 +1,3 @@
-/**
- * Pipeline de generación de snapshots e integridad histórica (PREMVP-01 §H).
- *
- * Regla de historial íntegro:
- * Si un partido ya tenía un análisis publicado en un snapshot anterior **antes de su inicio**,
- * el pipeline **lo conserva tal cual** (sin recalcular probabilidades ni cambiar `publishedAt` o `inputsAsOf`)
- * y únicamente actualiza el marcador/estado final en `games` cuando exista.
- *
- * Versiones de modelo:
- *  - `v2` (por defecto): Dixon-Coles estimado (fútbol) y ratings ajustados por rival (NFL),
- *    con incertidumbre. Es un candidato: no ha pasado el gate de publicación.
- *  - `v1`: Baseline 0 de `@pitchlab/engines-reference` (paridad con el motor de referencia).
- */
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import {
@@ -62,9 +49,7 @@ import {
   withPreKickoffPicksOnly,
   type ContextRow,
 } from "./pick-context.js";
-
 export type ModelVersion = "v1" | "v2";
-
 export function shouldPreservePublishedAnalysis(
   previousAnalysis: GameAnalysis | undefined,
   game: GameDTO,
@@ -75,7 +60,6 @@ export function shouldPreservePublishedAnalysis(
   if (Number.isNaN(pubMs) || Number.isNaN(startMs)) return false;
   return pubMs <= startMs;
 }
-
 function publishedAtFor(game: GameDTO, updatedAt: string): string {
   const gameStartMs = new Date(game.startTime).getTime();
   const updatedMs = new Date(updatedAt).getTime();
@@ -83,8 +67,6 @@ function publishedAtFor(game: GameDTO, updatedAt: string): string {
     ? new Date(gameStartMs - 3600 * 1000).toISOString()
     : updatedAt;
 }
-
-/** Filas de partido terminado para estimar el modelo de fútbol. */
 export function toFootballMatchRows(seasonGames: readonly GameDTO[]): FootballMatchRow[] {
   const rows: FootballMatchRow[] = [];
   for (const game of seasonGames) {
@@ -99,8 +81,6 @@ export function toFootballMatchRows(seasonGames: readonly GameDTO[]): FootballMa
   }
   return rows;
 }
-
-/** Filas de partido terminado para estimar los ratings NFL. */
 export function toNflMatchRows(seasonGames: readonly GameDTO[]): NflMatchRow[] {
   const rows: NflMatchRow[] = [];
   for (const game of seasonGames) {
@@ -116,7 +96,6 @@ export function toNflMatchRows(seasonGames: readonly GameDTO[]): NflMatchRow[] {
   }
   return rows;
 }
-
 function footballTeamRatesFromModel(
   inputs: readonly FootballTeamRateInput[],
   model: DixonColesModel,
@@ -139,7 +118,6 @@ function footballTeamRatesFromModel(
   }
   return rates;
 }
-
 function nflTeamRatesFromModel(
   inputs: readonly NflTeamRateInput[],
   model: NflRatingsModel,
@@ -160,7 +138,6 @@ function nflTeamRatesFromModel(
   }
   return rates;
 }
-
 export function buildNflSnapshot(params: {
   seasonId: string;
   seasonLabel: string;
@@ -171,9 +148,7 @@ export function buildNflSnapshot(params: {
   previousSnapshot?: LeagueSnapshot | null;
   seasonGames?: readonly GameDTO[];
   modelVersion?: ModelVersion;
-  /** Partidos de la temporada anterior con peso reducido (opcional). */
   priorRows?: readonly NflMatchRow[];
-  /** Historial de la liga para el cara a cara (opcional). */
   history?: readonly EloMatch[];
 }): LeagueSnapshot {
   const {
@@ -188,7 +163,6 @@ export function buildNflSnapshot(params: {
     modelVersion = "v2",
     priorRows,
   } = params;
-
   const nflModel =
     modelVersion === "v2" && (seasonGames?.length ?? 0) > 0
       ? fitNflRatings(toNflMatchRows(seasonGames!), {
@@ -196,13 +170,11 @@ export function buildNflSnapshot(params: {
           priorWeight: 0.35,
         })
       : null;
-
   const rates: Record<string, TeamSeasonRate> = nflModel
     ? nflTeamRatesFromModel(teamRateInputs, nflModel)
     : computeNflTeamRates(teamRateInputs).rates;
 
   const analyses: Record<string, GameAnalysis> = {};
-
   const nflSeasonRows: ContextRow[] = (seasonGames ? toNflMatchRows(seasonGames) : [])
     .filter((r): r is NflMatchRow & { date: string } => typeof r.date === "string")
     .map((r) => ({ date: r.date, home: r.home, away: r.away, homeGoals: r.homeScore, awayGoals: r.awayScore }));
@@ -213,7 +185,6 @@ export function buildNflSnapshot(params: {
       .map((m) => ({ date: m.date, home: m.home, away: m.away, homeGoals: m.homeGoals, awayGoals: m.awayGoals })),
     ...nflSeasonRows,
   ];
-
   for (const game of games) {
     const prev = previousSnapshot?.analyses[game.id];
     if (shouldPreservePublishedAnalysis(prev, game)) {
@@ -227,7 +198,6 @@ export function buildNflSnapshot(params: {
     }
 
     const publishedAt = publishedAtFor(game, updatedAt);
-
     const analysis = nflModel
       ? analyzeNflGameV2({
           game,
@@ -245,14 +215,12 @@ export function buildNflSnapshot(params: {
           publishedAt,
           source: "nflverse",
         });
-
     analyses[game.id] = GameAnalysisSchema.parse(
       nflModel
         ? withPreKickoffPicksOnly(addMatchContext(analysis, game, nflContextRows, nflSeasonRows), game, updatedAt)
         : analysis,
     );
   }
-
   const nflStandings = seasonGames
     ? computeNflStandings(
         seasonGames,
@@ -260,7 +228,6 @@ export function buildNflSnapshot(params: {
         (teamId) => getOfficialEspnTeamLogoUrl("nfl", teamId) ?? undefined,
       )
     : [];
-
   const leagueLogoUrl = getOfficialEspnLeagueLogoUrl("nfl") ?? undefined;
   const snapshot: LeagueSnapshot = {
     schemaVersion: 1,
@@ -278,10 +245,8 @@ export function buildNflSnapshot(params: {
     analyses,
     ...(nflStandings.length > 0 ? { standings: nflStandings } : {}),
   };
-
   return LeagueSnapshotSchema.parse(snapshot);
 }
-
 export function buildFootballSnapshot(params: {
   league: LeagueId | string;
   leagueName: string;
@@ -295,18 +260,10 @@ export function buildFootballSnapshot(params: {
   previousSnapshot?: LeagueSnapshot | null;
   seasonGames?: readonly GameDTO[];
   modelVersion?: ModelVersion;
-  /** Partidos de la temporada anterior con peso reducido (opcional). */
   priorMatches?: readonly FootballMatchRow[];
-  /** Historial completo de la liga para las ratings de largo plazo (opcional). */
   history?: readonly EloMatch[];
-  /** Peso de esas ratings en el 1X2 (validado en `backtest:blend`). */
   historyBlendWeight?: number;
-  /**
-   * xG medido por partido (`xg-feed.ts`). Si existe, las ratings de largo plazo se alimentan
-   * con xG en lugar de goles donde lo haya (Elo de xG, validado en la Premier).
-   */
   xgLookup?: XgLookup | null;
-  /** Córners, faltas y amarillas esperados (`counts-feed.ts`); sin feed no se publican. */
   countFeed?: CountFeed | null;
 }): LeagueSnapshot {
   const {
@@ -328,19 +285,14 @@ export function buildFootballSnapshot(params: {
     xgLookup = null,
     countFeed = null,
   } = params;
-
   const seasonRows = seasonGames ? toFootballMatchRows(seasonGames) : [];
-  // El corpus histórico ya trae partidos de la temporada en curso: se corta en su
-  // arranque para no contarlos dos veces (a peso reducido y como temporada actual).
   const seasonStart = seasonGames?.length
     ? seasonGames.map((g) => g.startTime.slice(0, 10)).sort()[0]!
     : updatedAt.slice(0, 10);
   const priorBeforeSeason = (priorMatches ?? []).filter((row) => row.date < seasonStart);
-
   const ratings = history?.length
     ? buildHistoryRatings(history, seasonRows, seasonStart, seasonId, xgLookup)
     : null;
-
   const footballModel =
     modelVersion === "v2" && (seasonGames?.length ?? 0) > 0
       ? fitDixonColes(
@@ -350,19 +302,15 @@ export function buildFootballSnapshot(params: {
           },
         )
       : null;
-
   const rates: Record<string, TeamSeasonRate> = footballModel
     ? footballTeamRatesFromModel(teamRateInputs, footballModel)
     : computeFootballTeamRates(league, teamRateInputs).rates;
-
   const resolveLogo = (teamId: string): string | null =>
     mapBzzoiroTeamLogoUrl(league, teamId) ?? getOfficialEspnTeamLogoUrl(league, teamId);
-
   for (const rate of Object.values(rates)) {
     const logoUrl = rate.logoUrl ?? resolveLogo(rate.teamId);
     if (logoUrl) rate.logoUrl = logoUrl;
   }
-
   const withTeamLogo = (team: Team): Team => {
     if (team.logoUrl) return team;
     const logoUrl = resolveLogo(team.id);
@@ -373,14 +321,12 @@ export function buildFootballSnapshot(params: {
     home: withTeamLogo(g.home),
     away: withTeamLogo(g.away),
   }));
-
   const standings = seasonGames
     ? computeStandings(toFootballMatchRows(seasonGames), teamRateInputs).map((row) => {
         const logoUrl = row.logoUrl ?? resolveLogo(row.teamId);
         return logoUrl ? { ...row, logoUrl } : row;
       })
     : [];
-
   const analyses: Record<string, GameAnalysis> = {};
   const contextSeen = new Set<string>();
   const contextRows: ContextRow[] = [];
@@ -396,7 +342,6 @@ export function buildFootballSnapshot(params: {
       contextRows.push(row);
     }
   }
-
   const analyze = (game: GameDTO, publishedAt: string): GameAnalysis =>
     footballModel
       ? analyzeFootballGameV2({
@@ -428,7 +373,6 @@ export function buildFootballSnapshot(params: {
           publishedAt,
           source,
         });
-
   for (const game of resolvedGames) {
     const prev = previousSnapshot?.analyses[game.id];
     if (shouldPreservePublishedAnalysis(prev, game)) {
@@ -453,7 +397,6 @@ export function buildFootballSnapshot(params: {
       analyses[game.id] = GameAnalysisSchema.parse(kept);
       continue;
     }
-
     const analysis = withCountProjections(analyze(game, publishedAtFor(game, updatedAt)), game, countFeed);
     analyses[game.id] = GameAnalysisSchema.parse(
       footballModel
@@ -461,10 +404,8 @@ export function buildFootballSnapshot(params: {
         : analysis,
     );
   }
-
   const leagueLogoUrl =
     mapBzzoiroLeagueLogoUrl(league) ?? getOfficialEspnLeagueLogoUrl(league);
-
   const snapshot: LeagueSnapshot = {
     schemaVersion: 1,
     league: asLeagueId(league as LeagueId),
@@ -481,23 +422,9 @@ export function buildFootballSnapshot(params: {
     analyses,
     standings: standings.length > 0 ? standings : undefined,
   };
-
   return LeagueSnapshotSchema.parse(snapshot);
 }
-
-/**
- * Peso de las ratings de largo plazo en el 1X2 de fútbol. Se fijó en 0.5 con validación
- * temporal en el benchmark histórico y se confirmó con `pnpm backtest:blend`.
- */
 export const HISTORY_BLEND_WEIGHT = 0.5;
-
-/**
- * Ratings incrementales con todo el historial anterior a la temporada y los partidos ya
- * jugados de la temporada en curso, en orden cronológico.
- *
- * Con `xgLookup`, cada partido con xG medido actualiza las ratings con su xG en lugar de los
- * goles (Elo de xG); los partidos sin xG siguen con goles.
- */
 export function buildHistoryRatings(
   history: readonly EloMatch[],
   seasonRows: readonly FootballMatchRow[],
@@ -524,11 +451,6 @@ export function buildHistoryRatings(
   }
   return tracker;
 }
-
-/**
- * Tabla de posiciones con los partidos ya jugados de la temporada.
- * Se ordena por puntos, diferencia de goles y goles a favor.
- */
 export function computeStandings(
   matches: readonly FootballMatchRow[],
   teamInputs: readonly FootballTeamRateInput[],
@@ -553,7 +475,6 @@ export function computeStandings(
   }
 
   const chronological = [...matches].sort((a, b) => a.date.localeCompare(b.date));
-
   for (const match of chronological) {
     const home = table.get(match.home);
     const away = table.get(match.away);
@@ -585,7 +506,6 @@ export function computeStandings(
       formByTeam.get(match.away)?.push("D");
     }
   }
-
   return [...table.values()]
     .filter((row) => row.played > 0)
     .map((row) => {
@@ -600,18 +520,12 @@ export function computeStandings(
         a.name.localeCompare(b.name),
     );
 }
-
 export function loadPreviousSnapshot(snapshotsRoot: string, league: string): LeagueSnapshot | null {
   const latestPath = join(snapshotsRoot, league, "latest.json");
   if (!existsSync(latestPath)) return null;
   const raw = JSON.parse(readFileSync(latestPath, "utf8"));
   return LeagueSnapshotSchema.parse(raw);
 }
-
-/**
- * Escritura atómica con reintentos: en Windows un lector concurrente (el servidor de
- * desarrollo leyendo `latest.json`) puede bloquear el archivo un instante.
- */
 function writeFileAtomic(path: string, contents: string): void {
   const tmp = `${path}.tmp-${process.pid}-${Date.now()}`;
   writeFileSync(tmp, contents, "utf8");
@@ -625,11 +539,9 @@ function writeFileAtomic(path: string, contents: string): void {
       Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 60 * (attempt + 1));
     }
   }
-  // Último recurso: escritura directa (deja constancia del error si también falla).
   writeFileSync(path, contents, "utf8");
   void lastError;
 }
-
 export interface SeasonResultEntry {
   id: string;
   date: string;
@@ -641,7 +553,6 @@ export interface SeasonResultEntry {
   awayScore: number;
   neutralSite: boolean;
 }
-
 export interface SeasonResultsFile {
   schemaVersion: 1;
   league: string;
@@ -649,7 +560,6 @@ export interface SeasonResultsFile {
   updatedAt: string;
   matches: SeasonResultEntry[];
 }
-
 export function writeSeasonResultsFile(
   snapshotsRoot: string,
   params: {
@@ -690,7 +600,6 @@ export function writeSeasonResultsFile(
   writeFileAtomic(outPath, JSON.stringify(payload, null, 2) + "\n");
   return outPath;
 }
-
 export function writeSnapshotFiles(
   snapshotsRoot: string,
   snapshot: LeagueSnapshot,
@@ -702,13 +611,10 @@ export function writeSnapshotFiles(
   const validated = LeagueSnapshotSchema.parse(snapshot);
   const dir = join(snapshotsRoot, validated.league);
   mkdirSync(dir, { recursive: true });
-
   const datedPath = join(dir, `${dateStr}.json`);
   const latestPath = join(dir, "latest.json");
   const serialized = JSON.stringify(validated, null, 2) + "\n";
-
   writeFileAtomic(datedPath, serialized);
   writeFileAtomic(latestPath, serialized);
-
   return { datedPath, latestPath };
 }

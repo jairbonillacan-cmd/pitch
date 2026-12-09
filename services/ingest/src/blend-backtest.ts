@@ -1,17 +1,3 @@
-/**
- * Backtest walk-forward del modelo de producción (v2) contra v2 mezclado con ratings
- * incrementales de todo el historial (Elo de goles).
- *
- * Reproduce el pipeline del pre-MVP: Dixon-Coles con la temporada en curso más la
- * temporada anterior a peso 0.45 (`prior-season.ts`). Se reajusta cada semana con los
- * partidos anteriores al lunes de esa semana; las ratings se actualizan partido a partido
- * y siempre se predice antes de actualizar, así que no hay fuga de información.
- *
- * El peso se elige en las temporadas de validación y se reporta en las de prueba.
- * Datos: `data/history/<liga>.jsonl` (versionado, ids del producto vía `remapTeam`).
- *
- * Uso: pnpm --filter @pitchlab/ingest backtest:blend
- */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import {
@@ -32,32 +18,25 @@ import {
   type PickCandidate,
 } from "@pitchlab/models";
 import { loadLeagueHistory } from "./prior-season.js";
-
 const ROOT = resolve(import.meta.dirname, "..", "..", "..");
 const OUTPUT_DIR = resolve(ROOT, "Reportes", "modelos");
 const DAY = 86_400_000;
-
 const LEAGUES = ["premier-league", "laliga", "bundesliga", "serie-a", "ligue-1", "liga-mx"] as const;
 const VALIDATION = ["2019-20", "2020-21", "2021-22", "2022-23"];
 const TEST = ["2023-24", "2024-25", "2025-26", "2026-27"];
 const WEIGHTS = [0, 0.3, 0.4, 0.5, 0.6, 0.7] as const;
-/** Peso fijado antes de esta prueba (validación temporal de MODEL-08). */
 const PRESET_WEIGHT = 0.5;
-
 interface Sample {
   league: string;
   season: string;
   outcome: 0 | 1 | 2;
-  /** 1X2 por peso, en el mismo orden que WEIGHTS. */
   probs: Array<[number, number, number]>;
   elo: [number, number, number];
-  /** Índice de confianza del pronóstico publicado (peso preset). */
   confidence: number;
   picks: Array<Pick & { hit: boolean }>;
   featuredProfile?: string;
 }
 
-/** Candidatos con las mismas claves que publica `analyzeFootballGameV2`. */
 export function footballCandidates(pred: FootballPrediction): PickCandidate[] {
   const c = (market: string, selection: string, p: number, line?: number): PickCandidate => ({
     market,
@@ -88,28 +67,23 @@ export function footballCandidates(pred: FootballPrediction): PickCandidate[] {
     c("team_totals", "away_under", pred.teamTotals.away.under, 1.5),
   ];
 }
-
 function outcomeOf(m: EloMatch): 0 | 1 | 2 {
   return m.homeGoals > m.awayGoals ? 0 : m.homeGoals === m.awayGoals ? 1 : 2;
 }
-
 function mondayOf(date: string): string {
   const d = new Date(`${date}T00:00:00Z`);
   const shift = (d.getUTCDay() + 6) % 7;
   return new Date(d.getTime() - shift * DAY).toISOString().slice(0, 10);
 }
-
 function logLoss(p: [number, number, number], y: number): number {
   return -Math.log(Math.max(1e-12, p[y]!));
 }
-
 function runLeague(league: string): Sample[] {
   const all = loadLeagueHistory(league, "2100-01-01");
   const seasons = [...new Set(all.map((m) => m.season))];
   const elo = createEloTracker();
   const samples: Sample[] = [];
   const targetSeasons = new Set([...VALIDATION, ...TEST]);
-
   let cursor = 0;
   const advanceElo = (beforeDate: string): void => {
     while (cursor < all.length && all[cursor]!.date < beforeDate) {
@@ -119,13 +93,11 @@ function runLeague(league: string): Sample[] {
       cursor++;
     }
   };
-
   for (const season of seasons) {
     const games = all.filter((m) => m.season === season);
     if (!targetSeasons.has(season) || games.length === 0) continue;
     const seasonStart = games[0]!.date;
     const startMs = Date.parse(`${seasonStart}T00:00:00Z`);
-    // Igual que `loadPriorMatches`: 620 días antes del arranque, peso 0.45, máx. 900.
     const prior: FootballMatchRow[] = all
       .filter((m) => {
         const ms = Date.parse(`${m.date}T00:00:00Z`);
@@ -133,7 +105,6 @@ function runLeague(league: string): Sample[] {
       })
       .slice(-900)
       .map((m) => ({ date: m.date, home: m.home, away: m.away, homeGoals: m.homeGoals, awayGoals: m.awayGoals, weight: 0.45 }));
-
     const weeks = new Map<string, EloMatch[]>();
     for (const g of games) {
       const key = mondayOf(g.date);
@@ -141,7 +112,6 @@ function runLeague(league: string): Sample[] {
       list.push(g);
       weeks.set(key, list);
     }
-
     for (const [monday, week] of [...weeks.entries()].sort(([a], [b]) => a.localeCompare(b))) {
       const played: FootballMatchRow[] = games
         .filter((g) => g.date < monday)
@@ -152,7 +122,6 @@ function runLeague(league: string): Sample[] {
         continue;
       }
       const model = fitDixonColes(train, { referenceDate: monday });
-
       for (const g of week) {
         advanceElo(g.date);
         elo.beginSeason(g.season);
@@ -203,7 +172,6 @@ function runLeague(league: string): Sample[] {
   }
   return samples;
 }
-
 function summarize(samples: Sample[]) {
   const n = samples.length;
   const byWeight = WEIGHTS.map((w, i) => ({
@@ -219,7 +187,6 @@ function summarize(samples: Sample[]) {
   const eloOnly = samples.reduce((acc, s) => acc + logLoss(s.elo, s.outcome), 0) / Math.max(1, n);
   return { n, byWeight, eloOnly };
 }
-
 function main(): void {
   const started = Date.now();
   const samples: Sample[] = [];
@@ -229,14 +196,12 @@ function main(): void {
     samples.push(...rows);
     console.log(`[blend] ${league}: ${rows.length} partidos evaluados (${((Date.now() - t) / 1000).toFixed(1)} s)`);
   }
-
   const validation = samples.filter((s) => VALIDATION.includes(s.season));
   const test = samples.filter((s) => TEST.includes(s.season));
   const valSummary = summarize(validation);
   const chosen = valSummary.byWeight.reduce((best, row) => (row.logLoss < best.logLoss ? row : best));
   const chosenIndex = WEIGHTS.indexOf(chosen.weight as (typeof WEIGHTS)[number]);
   const presetIndex = WEIGHTS.indexOf(PRESET_WEIGHT);
-
   const perLeague = LEAGUES.map((league) => {
     const rows = test.filter((s) => s.league === league);
     const summary = summarize(rows);
@@ -251,7 +216,6 @@ function main(): void {
     test.map((s) => logLoss(s.probs[0]!, s.outcome)),
     test.map((s) => logLoss(s.probs[presetIndex]!, s.outcome)),
   );
-
   const presetProbs = (x: Sample) => x.probs[presetIndex]!;
   const byConfidence = (rows: Sample[]) =>
     (["alta", "media", "baja"] as const).map((level) => {
@@ -302,7 +266,6 @@ function main(): void {
   const confidenceTest = byConfidence(test);
   const profilesTest = byProfile(test);
   const profilesValidation = byProfile(validation);
-
   const report = {
     generatedAt: new Date().toISOString(),
     method:
@@ -318,7 +281,6 @@ function main(): void {
   };
   mkdirSync(OUTPUT_DIR, { recursive: true });
   writeFileSync(resolve(OUTPUT_DIR, "backtest-blend.json"), JSON.stringify(report, null, 2) + "\n", "utf8");
-
   const pct = (x: number) => `${(x * 100).toFixed(1)} %`;
   const lines: string[] = [
     "# Mezcla de v2 con ratings del historial largo",
@@ -389,5 +351,4 @@ function main(): void {
   console.log(lines.slice(8).join("\n"));
   console.log(`[blend] listo en ${((Date.now() - started) / 1000).toFixed(0)} s`);
 }
-
 main();

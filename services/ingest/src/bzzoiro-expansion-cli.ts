@@ -11,6 +11,7 @@ import {
   asLeagueId,
   asSeasonId,
   asTeamId,
+  isTier1League,
   opaqueShortCode,
   parseStrictFiniteNumber,
   slugifyPlayerName,
@@ -800,6 +801,26 @@ async function ingestBzzoiroCompetition(
         join(SNAPSHOTS_ROOT, league, "market-lines.json"),
         JSON.stringify({ schemaVersion: 1, league, updatedAt, lines: compactOdds }, null, 2) + "\n",
       );
+    }
+  } else if (upcomingRaw.length === 0) {
+    const marketLinesPath = join(SNAPSHOTS_ROOT, league, "market-lines.json");
+    if (existsSync(marketLinesPath)) {
+      try {
+        const prevRaw = JSON.parse(readFileSync(marketLinesPath, "utf8")) as {
+          updatedAt?: unknown;
+          lines?: unknown;
+        };
+        const prevAgeMs =
+          typeof prevRaw.updatedAt === "string" ? now.getTime() - Date.parse(prevRaw.updatedAt) : Number.POSITIVE_INFINITY;
+        if (Array.isArray(prevRaw.lines) && prevRaw.lines.length > 0 && prevAgeMs > 72 * 3_600_000) {
+          writeTextAtomic(
+            marketLinesPath,
+            JSON.stringify({ schemaVersion: 1, league, updatedAt, lines: [] }, null, 2) + "\n",
+          );
+        }
+      } catch (err) {
+        void err;
+      }
     }
   }
 
@@ -1939,8 +1960,20 @@ async function main(): Promise<boolean> {
 
   if (refereesOnly) return false;
 
-  const bzTargets = BZZOIRO_EXPANSION_COMPETITIONS.filter((m) => !filterSet || filterSet.has(m.id));
   const pendingLeagues: string[] = [];
+  const concacafMeta = COMPETITION_BY_ID["concacaf-champions"];
+  if (concacafMeta && (!filterSet || filterSet.has("concacaf-champions"))) {
+    if (isExpansionDeadlineReached(deadlineAtMs, Date.now())) {
+      pendingLeagues.push("concacaf-champions");
+    } else {
+      const res = await ingestConcacafEspnCompetition(concacafMeta, now);
+      console.log(`[expansion] ${res.league} (ESPN Tier 1): próximos=${res.upcoming}, finalizados=${res.finished}`);
+    }
+  }
+
+  const bzTargets = BZZOIRO_EXPANSION_COMPETITIONS.filter((m) => !filterSet || filterSet.has(m.id)).sort(
+    (a, b) => (isTier1League(b.id) ? 1 : 0) - (isTier1League(a.id) ? 1 : 0),
+  );
   if (client) {
     const result = await runBudgetedPool({
       items: bzTargets,
@@ -1966,16 +1999,14 @@ async function main(): Promise<boolean> {
     );
   }
 
-  for (const id of ["concacaf-champions", "leagues-cup"] as const) {
-    if (filterSet && !filterSet.has(id)) continue;
-    const meta = COMPETITION_BY_ID[id];
-    if (!meta) continue;
+  const leaguesCupMeta = COMPETITION_BY_ID["leagues-cup"];
+  if (leaguesCupMeta && (!filterSet || filterSet.has("leagues-cup"))) {
     if (isExpansionDeadlineReached(deadlineAtMs, Date.now())) {
-      pendingLeagues.push(id);
-      continue;
+      pendingLeagues.push("leagues-cup");
+    } else {
+      const res = await ingestConcacafEspnCompetition(leaguesCupMeta, now);
+      console.log(`[expansion] ${res.league} (ESPN): próximos=${res.upcoming}, finalizados=${res.finished}`);
     }
-    const res = await ingestConcacafEspnCompetition(meta, now);
-    console.log(`[expansion] ${res.league} (ESPN): próximos=${res.upcoming}, finalizados=${res.finished}`);
   }
 
   return reportExpansionBudget("expansion", pendingLeagues);

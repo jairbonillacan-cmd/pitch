@@ -1,43 +1,32 @@
 import React from "react";
 import { ClosingCtaSection, PublicSiteShell } from "./PublicSiteShell";
 
-/**
- * Superficies del blog público (`/blog`, `/blog/categoria/[categoria]` y `/blog/[slug]`).
- * Solo presentan: la app lee los artículos Markdown y entrega el HTML ya convertido.
- */
-
 export interface BlogCategoryLink {
   slug: string;
   label: string;
   href: string;
 }
-
 export interface BlogPostSummaryView {
   slug: string;
   href: string;
   title: string;
   description: string;
   category: BlogCategoryLink;
-  /** `YYYY-MM-DD` */
   date: string;
   dateLabel: string;
   readingMinutes: number;
 }
-
 export interface BlogPostView extends BlogPostSummaryView {
   author: string;
   updated: string | null;
   updatedLabel: string | null;
   tags: readonly string[];
-  /** HTML generado en el servidor a partir del Markdown del artículo (sin HTML crudo del autor). */
   html: string;
   toc: ReadonlyArray<{ id: string; text: string }>;
 }
-
 function readingLabel(minutes: number): string {
   return `${minutes} min de lectura`;
 }
-
 function Breadcrumbs({ items }: { items: ReadonlyArray<{ label: string; href?: string }> }): React.JSX.Element {
   return (
     <nav aria-label="Ruta de navegación" className="pl-blog-crumbs">
@@ -57,7 +46,6 @@ function Breadcrumbs({ items }: { items: ReadonlyArray<{ label: string; href?: s
     </nav>
   );
 }
-
 function BlogPostCard({
   post,
   headingLevel = 2,
@@ -86,7 +74,6 @@ function BlogPostCard({
     </article>
   );
 }
-
 function CategoryNav({
   categories,
   activeSlug,
@@ -112,7 +99,6 @@ function CategoryNav({
     </nav>
   );
 }
-
 export function BlogIndexSurface({
   posts,
   categories,
@@ -121,14 +107,12 @@ export function BlogIndexSurface({
 }: {
   posts: readonly BlogPostSummaryView[];
   categories: readonly BlogCategoryLink[];
-  /** En `/blog/categoria/[categoria]`: la categoría elegida con su descripción. */
   activeCategory?: BlogCategoryLink & { description: string };
   hasSession?: boolean;
 }): React.JSX.Element {
   const [featured, ...rest] = posts;
   const showFeatured = !activeCategory && featured !== undefined;
   const gridPosts = showFeatured ? rest : posts;
-
   return (
     <PublicSiteShell hasSession={hasSession}>
       <section className="pl-lp-section pl-lp-section--top pl-blog-hero">
@@ -150,7 +134,6 @@ export function BlogIndexSurface({
           <CategoryNav categories={categories} activeSlug={activeCategory?.slug} />
         </div>
       </section>
-
       <section className="pl-lp-section pl-blog-list-section" aria-label="Artículos">
         <div className="pl-lp-wrap">
           {posts.length === 0 ? (
@@ -171,12 +154,10 @@ export function BlogIndexSurface({
           )}
         </div>
       </section>
-
       <ClosingCtaSection hasSession={hasSession} />
     </PublicSiteShell>
   );
 }
-
 export function BlogPostSurface({
   post,
   related = [],
@@ -185,12 +166,10 @@ export function BlogPostSurface({
 }: {
   post: BlogPostView;
   related?: readonly BlogPostSummaryView[];
-  /** Borrador o programado visto fuera de producción. */
   isPreview?: boolean;
   hasSession?: boolean;
 }): React.JSX.Element {
   const showToc = post.toc.length >= 3;
-
   return (
     <PublicSiteShell hasSession={hasSession}>
       <article className="pl-blog-article" aria-labelledby="pl-blog-title">
@@ -228,7 +207,6 @@ export function BlogPostSurface({
             </p>
           </div>
         </header>
-
         <div className={`pl-lp-wrap pl-blog-layout${showToc ? " pl-blog-layout--toc" : ""}`}>
           {showToc ? (
             <nav className="pl-blog-toc" aria-labelledby="pl-blog-toc-title">
@@ -244,7 +222,6 @@ export function BlogPostSurface({
               </ol>
             </nav>
           ) : null}
-
           <div className="pl-blog-body">
             <div className="pl-blog-prose" dangerouslySetInnerHTML={{ __html: post.html }} />
 
@@ -284,7 +261,6 @@ export function BlogPostSurface({
           </div>
         </div>
       </article>
-
       {related.length > 0 ? (
         <section className="pl-lp-section" aria-labelledby="pl-blog-related-title">
           <div className="pl-lp-wrap pl-lp-stack">
@@ -302,7 +278,6 @@ export function BlogPostSurface({
           </div>
         </section>
       ) : null}
-
       <ClosingCtaSection hasSession={hasSession} />
     </PublicSiteShell>
   );

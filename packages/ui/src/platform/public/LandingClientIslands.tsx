@@ -50,10 +50,6 @@ function formatMxnAmount(amount: number): string {
   return String(Math.round(amount)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 }
 
-/**
- * Compara el momio ingresado por la persona (americano o decimal) contra la probabilidad del modelo.
- * No guarda nada en servidor ni en almacenamiento local.
- */
 export function compareUserOddsInput(
   mostProbableP: number,
   rawInput: string,
@@ -69,7 +65,6 @@ export function compareUserOddsInput(
       text: "Escribe el momio de tu casa (americano o decimal) para compararlo.",
     };
   }
-
   const normalized = trimmed.replace(/^[\u2212\u2013]/, "-").replace(",", ".");
   if (!/^[+-]?\d+(?:\.\d+)?$/.test(normalized)) {
     return {
@@ -81,7 +76,6 @@ export function compareUserOddsInput(
       text: "Escribe un momio válido, como \u2212200, +150 o 1.50.",
     };
   }
-
   const value = parseStrictFiniteNumber(normalized);
   if (value === null) {
     return {
@@ -93,7 +87,6 @@ export function compareUserOddsInput(
       text: "Escribe un momio válido, como \u2212200, +150 o 1.50.",
     };
   }
-
   const hasExplicitSign = /^[+-]/.test(normalized);
   let implied: number | null = null;
 
@@ -108,7 +101,6 @@ export function compareUserOddsInput(
   } else if (value >= 100 && value <= 10000 && Number.isInteger(value)) {
     implied = 100 / (value + 100);
   }
-
   if (implied === null || !(implied > 0 && implied < 1)) {
     return {
       kind: "invalid",
@@ -119,11 +111,9 @@ export function compareUserOddsInput(
       text: "Escribe un momio válido, como \u2212200, +150 o 1.50.",
     };
   }
-
   const diff = (mostProbableP - implied) * 100;
   const impLabel = (implied * 100).toFixed(1);
   const absDiffLabel = Math.abs(diff).toFixed(1);
-
   if (diff >= 0) {
     return {
       kind: "valid",
@@ -134,7 +124,6 @@ export function compareUserOddsInput(
       text: `Probabilidad implícita ${impLabel} %. Tu momio paga más que el justo: +${absDiffLabel} pts.`,
     };
   }
-
   return {
     kind: "valid",
     tone: "negative",
@@ -144,7 +133,6 @@ export function compareUserOddsInput(
     text: `Probabilidad implícita ${impLabel} %. Tu momio paga menos que el justo: \u2212${absDiffLabel} pts.`,
   };
 }
-
 const FALLBACK_DEMO_CARD: LandingHeroLeagueCard = {
   league: asLeagueId("liga-mx"),
   leagueShort: "Liga MX",
@@ -167,7 +155,6 @@ const FALLBACK_DEMO_CARD: LandingHeroLeagueCard = {
     { label: "Ambos anotan", p: 0.56, fairAmerican: "\u2212127" },
   ],
 };
-
 export interface HeroMatchDemoIslandProps {
   cards: readonly LandingHeroLeagueCard[];
   inputId?: string;
@@ -175,7 +162,6 @@ export interface HeroMatchDemoIslandProps {
   maxLeagues?: number;
   variant?: "clean";
 }
-
 export function HeroMatchDemoIsland({
   cards,
   inputId = "tu-momio",
@@ -188,7 +174,6 @@ export function HeroMatchDemoIsland({
   const [oddsInput, setOddsInput] = useState("-200");
   const isCompactViewport = useMediaQuery("(max-width: 720px)", false);
   const teamBadgeSize = isCompactViewport ? 36 : 48;
-
   const safeIndex = selectedIndex < visibleCards.length ? selectedIndex : 0;
   const active = visibleCards[safeIndex] ?? FALLBACK_DEMO_CARD;
   const comparison = compareUserOddsInput(active.mostProbable.p, oddsInput);
@@ -199,7 +184,6 @@ export function HeroMatchDemoIsland({
       : comparison.tone === "negative"
         ? "pl-lp-odds-res--neg"
         : "";
-
   if (variant === "clean") {
     if (cards.length === 0) {
       return (
@@ -208,7 +192,6 @@ export function HeroMatchDemoIsland({
         </div>
       );
     }
-
     return (
       <div id={containerId} className="pl-clean-comparator">
         {visibleCards.length > 1 ? (
@@ -270,7 +253,6 @@ export function HeroMatchDemoIsland({
       </div>
     );
   }
-
   return (
     <div id={containerId} className="pl-lp-hero-device-stage">
       <div className="pl-lp-hero-floating-summary glass-card glass-ring">
@@ -299,7 +281,6 @@ export function HeroMatchDemoIsland({
           <span className="pl-lp-mini-chip pl-lp-mini-chip--miss">✕ −1.00 u</span>
         </div>
       </div>
-
       <div className="pl-lp-card pl-lp-demo-card glass-lens glass-ring glass-ring--featured">
         {visibleCards.length > 1 ? (
           <div role="group" aria-label="Elegir liga" className="pl-lp-league-tabs">
@@ -317,12 +298,10 @@ export function HeroMatchDemoIsland({
             ))}
           </div>
         ) : null}
-
         <div className="pl-lp-match-meta">
           <span>{active.roundLabel}</span>
           <span className="num">{active.whenLabel}</span>
         </div>
-
         <div className="pl-lp-teams">
           <div className="pl-lp-team">
             <TeamBadge
@@ -352,7 +331,6 @@ export function HeroMatchDemoIsland({
             />
           </div>
         </div>
-
         <div className="pl-lp-most-box">
           <div style={{ minWidth: 0 }}>
             <p className="pl-lp-most-kicker">Lo más probable</p>
@@ -369,7 +347,6 @@ export function HeroMatchDemoIsland({
             {formatPctOneDecimal(active.mostProbable.p)}
           </p>
         </div>
-
         <div>
           <ProbSplit
             probabilities={active.splitProbabilities}
@@ -377,7 +354,6 @@ export function HeroMatchDemoIsland({
             showLabels
           />
         </div>
-
         {active.otherMarkets.length > 0 ? (
           <div className="pl-lp-markets">
             <p className="pl-lp-markets-title">Otros mercados de este partido</p>
@@ -405,7 +381,6 @@ export function HeroMatchDemoIsland({
             ))}
           </div>
         ) : null}
-
         <div className="pl-lp-odds-box">
           <label htmlFor={inputId} className="pl-lp-odds-label">
             Tu momio para{" "}
@@ -432,7 +407,6 @@ export function HeroMatchDemoIsland({
             {comparison.text}
           </p>
         </div>
-
         <p className="pl-lp-demo-engines-foot">
           Consenso activo: Tachyon · Singularity · Minkowski · Geodesic · Cortex IA
         </p>
@@ -440,14 +414,12 @@ export function HeroMatchDemoIsland({
     </div>
   );
 }
-
 interface ShowcasePillar {
   id: string;
   title: string;
   description: string;
   icon: "target" | "layers" | "bolt" | "shield";
 }
-
 const SHOWCASE_PILLARS: readonly ShowcasePillar[] = [
   {
     id: "momio-justo",
@@ -478,7 +450,6 @@ const SHOWCASE_PILLARS: readonly ShowcasePillar[] = [
     icon: "shield",
   },
 ];
-
 function ShowcasePillarIcon({ icon }: { icon: ShowcasePillar["icon"] }): React.JSX.Element {
   switch (icon) {
     case "target":
@@ -512,7 +483,6 @@ function ShowcasePillarIcon({ icon }: { icon: ShowcasePillar["icon"] }): React.J
       );
   }
 }
-
 export function FeatureShowcaseIsland({
   parlayDemo,
   results = [],
@@ -525,7 +495,6 @@ export function FeatureShowcaseIsland({
   const [activeIndex, setActiveIndex] = useState(0);
   const stageId = useId();
   const result = results[0];
-
   return (
     <section id="que-obtienes" className="pl-clean-section" aria-labelledby="pl-clean-features">
       <div className="pl-lp-wrap">
@@ -616,7 +585,6 @@ export function FeatureShowcaseIsland({
     </section>
   );
 }
-
 export function UltraPassCardStageIsland(): React.JSX.Element {
   const [flipped, setFlipped] = useState(false);
 
@@ -649,16 +617,13 @@ export function UltraPassCardStageIsland(): React.JSX.Element {
     </div>
   );
 }
-
 export function PricingCardIsland({
   hasSession = false,
   animated = false,
   layout = "single",
 }: {
   hasSession?: boolean;
-  /** En `/precio`: conteo rodante del precio, color de marca y «Ultra» con espectro animado. */
   animated?: boolean;
-  /** En `/`: comparativa lado a lado; en `/precio`: tarjeta individual junto al 3D. */
   layout?: "single" | "compare";
 } = {}): React.JSX.Element {
   const [billing, setBilling] = useState<"monthly" | "annual">("monthly");
@@ -674,7 +639,6 @@ export function PricingCardIsland({
   const noteLabel = isAnnual
     ? `MXN al año · equivale a $${MEMBERSHIP_SPEC.annualMonthlyEquivalentMxn} al mes · IVA incluido`
     : "MXN al mes · IVA incluido · cancela cuando quieras";
-
   const planTitle =
     animated && MEMBERSHIP_SPEC.name.endsWith("Ultra") ? (
       <>
@@ -684,7 +648,6 @@ export function PricingCardIsland({
     ) : (
       MEMBERSHIP_SPEC.name
     );
-
   if (layout === "compare") {
     return (
       <div className="pl-lp-pricing-compare-wrap">
@@ -712,13 +675,11 @@ export function PricingCardIsland({
             </button>
           </div>
         </div>
-
         <div className="pl-lp-pricing-compare-grid">
           <article className="pl-lp-card pl-lp-pricing-card pl-lp-pricing-card--free glass-card glass-ring">
             <div className="pl-lp-pricing-plan-head">
               <h3 className="pl-lp-plan-name">Gratis</h3>
             </div>
-
             <div>
               <p className="pl-lp-price-figure num">
                 <span className="pl-lp-price-currency">$</span>
@@ -728,7 +689,6 @@ export function PricingCardIsland({
                 Sin registro · para probar el estándar antes de entrar al club
               </p>
             </div>
-
             <ul className="pl-lp-features">
               {[
                 "Partido destacado por liga",
@@ -756,7 +716,6 @@ export function PricingCardIsland({
                 </li>
               ))}
             </ul>
-
             <a className="pl-lp-btn pl-lp-btn--full pl-lp-btn-ghost" href="#hoy">
               Explorar comparador gratis
             </a>
@@ -764,13 +723,11 @@ export function PricingCardIsland({
               Acceso libre a la vista previa pública.
             </p>
           </article>
-
           <article className="pl-lp-card pl-lp-pricing-card pl-lp-pricing-card--featured glass-lens glass-ring glass-ring--featured">
             <div className="pl-lp-pricing-plan-head">
               <h3 className="pl-lp-plan-name">{planTitle}</h3>
               <span className="pl-lp-pill pl-lp-pill--brand">7 días gratis</span>
             </div>
-
             <div>
               <p className="pl-lp-price-figure num">
                 <span className="pl-lp-price-currency">$</span>
@@ -778,7 +735,6 @@ export function PricingCardIsland({
               </p>
               <p className="pl-lp-price-note num">{noteLabel}</p>
             </div>
-
             <ul className="pl-lp-features">
               {ULTRA_LANDING_FEATURES.map((feature) => (
                 <li key={feature} className="pl-lp-row" style={{ alignItems: "flex-start" }}>
@@ -820,7 +776,6 @@ export function PricingCardIsland({
                 </span>
               </li>
             </ul>
-
             <a
               className="pl-lp-btn pl-lp-btn--full pl-lp-btn-primary"
               href={hasSession ? "/app/account?tab=plan" : "/signup"}
@@ -838,7 +793,6 @@ export function PricingCardIsland({
       </div>
     );
   }
-
   return (
     <div className="pl-lp-card pl-lp-pricing-card glass-lens glass-ring glass-ring--featured">
       {animated ? (
@@ -848,7 +802,6 @@ export function PricingCardIsland({
           subtle
         />
       ) : null}
-
       <div
         role="group"
         aria-label="Periodo de pago"
@@ -871,7 +824,6 @@ export function PricingCardIsland({
           Anual · ahorras 4 meses
         </button>
       </div>
-
       <div>
         <p style={{ margin: "0 0 8px", fontWeight: 700, fontSize: 18 }}>
           {planTitle}
@@ -900,7 +852,6 @@ export function PricingCardIsland({
           {noteLabel}
         </p>
       </div>
-
       <ul className="pl-lp-features">
         {ULTRA_LANDING_FEATURES.map((feature) => (
           <li
@@ -926,7 +877,6 @@ export function PricingCardIsland({
           </li>
         ))}
       </ul>
-
       <a
         className="pl-lp-btn pl-lp-btn--full pl-lp-btn-primary"
         href={hasSession ? "/app/account?tab=plan" : "/signup"}
@@ -942,9 +892,7 @@ export function PricingCardIsland({
     </div>
   );
 }
-
 const RESULTS_PAGE_SIZE = 20;
-
 export function ResultsFilterListIsland({
   results,
 }: {
@@ -953,12 +901,10 @@ export function ResultsFilterListIsland({
   const [selectedLeague, setSelectedLeague] = useState<string>("all");
   const [visibleCount, setVisibleCount] = useState<number>(RESULTS_PAGE_SIZE);
   const [viewMode, setViewMode] = useState<"list" | "calendar">("list");
-
   const selectLeague = (league: string): void => {
     setSelectedLeague(league);
     setVisibleCount(RESULTS_PAGE_SIZE);
   };
-
   const leagues = React.useMemo(() => {
     const map = new Map<
       string,
@@ -971,17 +917,14 @@ export function ResultsFilterListIsland({
     }
     return Array.from(map.values());
   }, [results]);
-
   const filtered =
     selectedLeague === "all"
       ? results
       : results.filter((item) => item.league === selectedLeague);
-
   const hitsCount = filtered.filter((item) => item.hit).length;
   const visibleItems = filtered.slice(0, visibleCount);
   const remainingCount = Math.max(0, filtered.length - visibleItems.length);
   const hasCalendarDates = filtered.some((item) => Boolean(item.kickoffUtc));
-
   const buildPublicCalendar = React.useCallback(
     (ym: string) =>
       buildModelDailyCalendar(
@@ -998,7 +941,6 @@ export function ResultsFilterListIsland({
       ),
     [filtered],
   );
-
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 20, minWidth: 0 }}>
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -1030,7 +972,6 @@ export function ResultsFilterListIsland({
             ))}
           </div>
         ) : <span />}
-
         {hasCalendarDates ? (
           <div
             className="seg-well"
@@ -1057,7 +998,6 @@ export function ResultsFilterListIsland({
           </div>
         ) : null}
       </div>
-
       {viewMode === "calendar" && hasCalendarDates ? (
         <div className="pl-lp-card glass-card glass-ring p-5">
           <DailyResultsCalendar buildMonth={buildPublicCalendar} mode="model" />
@@ -1191,21 +1131,18 @@ export function ResultsFilterListIsland({
     </div>
   );
 }
-
 const SHORT_DATE_MX = new Intl.DateTimeFormat("es-MX", {
   day: "numeric",
   month: "short",
   year: "numeric",
   timeZone: "America/Mexico_City",
 });
-
 function formatIsoDateEsMx(iso: string | null | undefined): string | null {
   if (!iso) return null;
   const ms = Date.parse(iso);
   if (!Number.isFinite(ms)) return null;
   return SHORT_DATE_MX.format(new Date(ms)).replace(/\./g, "");
 }
-
 function formatCentavosMxnPublic(centavos: number): string {
   const pesos = centavos / 100;
   return `$${pesos.toLocaleString("es-MX", {
@@ -1213,7 +1150,6 @@ function formatCentavosMxnPublic(centavos: number): string {
     maximumFractionDigits: 2,
   })} MXN`;
 }
-
 export function AccessibleCopyButton({
   value,
   idleLabel,
@@ -1229,7 +1165,6 @@ export function AccessibleCopyButton({
 }): React.JSX.Element {
   const [copied, setCopied] = useState(false);
   const timerRef = useRef<number | null>(null);
-
   useSafeEffect(() => {
     return () => {
       if (timerRef.current !== null && typeof window !== "undefined") {
@@ -1237,7 +1172,6 @@ export function AccessibleCopyButton({
       }
     };
   }, []);
-
   const handleCopy = async () => {
     try {
       await navigator.clipboard.writeText(value);
@@ -1253,7 +1187,6 @@ export function AccessibleCopyButton({
       void err;
     }
   };
-
   return (
     <span style={{ display: "inline-flex", alignItems: "center" }}>
       <button
@@ -1302,7 +1235,6 @@ export function AccessibleCopyButton({
     </span>
   );
 }
-
 export function SpeiTransferPricingIsland({
   context,
 }: {
@@ -1322,14 +1254,12 @@ export function SpeiTransferPricingIsland({
     context.latestRejected,
   );
   const [activePass, setActivePass] = useState<boolean>(context.activePass);
-
   const [originBank, setOriginBank] = useState<string>(context.activePending?.originBank ?? "");
   const [receiptReference, setReceiptReference] = useState<string>(
     context.activePending?.receiptReference ?? "",
   );
   const [busy, setBusy] = useState(false);
   const [feedback, setFeedback] = useState<{ kind: "ok" | "error"; text: string } | null>(null);
-
   const bankInputId = useId();
   const trackingInputId = useId();
 
@@ -1344,7 +1274,6 @@ export function SpeiTransferPricingIsland({
     window.addEventListener("pitchlab:pricing-cycle", onCycle);
     return () => window.removeEventListener("pitchlab:pricing-cycle", onCycle);
   }, [activePending]);
-
   useSafeEffect(() => {
     if (context.viewerState !== "beta_preview" || context.accountsEnabled) return;
     if (typeof window === "undefined") return;
@@ -1367,11 +1296,9 @@ export function SpeiTransferPricingIsland({
     window.addEventListener(PREVIEW_SPEI_EVENT, syncFromPreview);
     return () => window.removeEventListener(PREVIEW_SPEI_EVENT, syncFromPreview);
   }, [context.accountsEnabled, context.viewerState]);
-
   if (context.paymentMode !== "transfer") {
     return null;
   }
-
   const isPreview = context.viewerState === "beta_preview" && !context.accountsEnabled;
   const canTransact = context.viewerState === "member" || isPreview;
   const effectiveInterval = activePending?.planInterval ?? selectedInterval;
@@ -1380,11 +1307,9 @@ export function SpeiTransferPricingIsland({
     : effectiveInterval === "annual"
       ? context.quotes.annualCentavos
       : context.quotes.monthlyCentavos;
-
   const handleSubmitNotice = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!canTransact) return;
-
     if (isPreview) {
       const saved = createOrUpdatePreviewTransfer({
         planInterval: effectiveInterval,
@@ -1400,7 +1325,6 @@ export function SpeiTransferPricingIsland({
       });
       return;
     }
-
     setBusy(true);
     setFeedback(null);
     try {
@@ -1434,7 +1358,6 @@ export function SpeiTransferPricingIsland({
         });
         return;
       }
-
       const res = await fetch("/api/me/transfers", {
         method: "POST",
         credentials: "same-origin",
@@ -1453,7 +1376,6 @@ export function SpeiTransferPricingIsland({
         activePending?: PrecioTransferRequestSummary | null;
         error?: string;
       } | null;
-
       if (!res.ok) {
         if (res.status === 409 && json?.activePending) {
           setActivePending(json.activePending);
@@ -1469,7 +1391,6 @@ export function SpeiTransferPricingIsland({
         });
         return;
       }
-
       if (json?.speiReferenceCode) setSpeiRef(json.speiReferenceCode);
       if (json?.request) setActivePending(json.request);
       setFeedback({
@@ -1486,7 +1407,6 @@ export function SpeiTransferPricingIsland({
       setBusy(false);
     }
   };
-
   const handleCancelPending = async () => {
     if (!activePending) return;
     if (isPreview) {
@@ -1528,7 +1448,6 @@ export function SpeiTransferPricingIsland({
       setBusy(false);
     }
   };
-
   return (
     <section
       id="transferencia"
@@ -1551,7 +1470,6 @@ export function SpeiTransferPricingIsland({
             .
           </p>
         </div>
-
         <ol className="pl-lp-steps" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))" }}>
           <li>
             <span className="pl-lp-step-idx num">01</span>
@@ -1591,7 +1509,6 @@ export function SpeiTransferPricingIsland({
             </div>
           </li>
         </ol>
-
         <div className="pl-lp-card glass-card glass-ring" style={{ padding: 24, display: "flex", flexDirection: "column", gap: 20 }}>
           {isPreview ? (
             <div className="pl-lp-row pl-lp-row--between" style={{ flexWrap: "wrap", gap: 8 }}>
@@ -1603,7 +1520,6 @@ export function SpeiTransferPricingIsland({
               </span>
             </div>
           ) : null}
-
           {!canTransact ? (
             <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
               <div>
@@ -1650,7 +1566,6 @@ export function SpeiTransferPricingIsland({
             </div>
           ) : (
             <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-              {/* Banners claros para cada estado del flujo */}
               {latestApproved?.awaitingCouponRedemption ? (
                 <div
                   role="status"
@@ -1717,7 +1632,6 @@ export function SpeiTransferPricingIsland({
                   </a>
                 </div>
               ) : null}
-
               {!activePending && latestRejected?.rejectionReason ? (
                 <div
                   role="status"
@@ -1737,8 +1651,6 @@ export function SpeiTransferPricingIsland({
                   </p>
                 </div>
               ) : null}
-
-              {/* Selección de periodo (sin usar la palabra "Anual" en botones para no colisionar con el selector principal de /precio) */}
               {!activePending ? (
                 <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
                   <span style={{ fontSize: 14, fontWeight: 700 }}>Periodo que vas a transferir:</span>
@@ -1767,8 +1679,6 @@ export function SpeiTransferPricingIsland({
                   </div>
                 </div>
               ) : null}
-
-              {/* Datos bancarios + Referencia única ligada a la cuenta */}
               <div
                 style={{
                   display: "grid",
@@ -1812,7 +1722,6 @@ export function SpeiTransferPricingIsland({
                     Código único ligado a {context.memberHandle ? `@${context.memberHandle}` : "tu cuenta"}. Escríbelo tal cual en el concepto o referencia de tu transferencia.
                   </p>
                 </div>
-
                 <div
                   className="glass-ring"
                   style={{
@@ -1827,7 +1736,6 @@ export function SpeiTransferPricingIsland({
                   <span style={{ fontSize: 12, fontWeight: 700, color: "var(--pl-text-muted)", textTransform: "uppercase", letterSpacing: "0.04em" }}>
                     Cuenta destino SPEI · Monto exacto {formatCentavosMxnPublic(quotedAmountCentavos)}
                   </span>
-
                   {context.bank?.configured && context.bank.clabe ? (
                     <>
                       <dl style={{ margin: 0, display: "grid", gridTemplateColumns: "1fr", gap: 8, fontSize: 13 }}>
@@ -1883,8 +1791,6 @@ export function SpeiTransferPricingIsland({
                   )}
                 </div>
               </div>
-
-              {/* Formulario para avisar que ya transfirió / estado pendiente */}
               <form
                 onSubmit={(e) => void handleSubmitNotice(e)}
                 noValidate
@@ -1916,7 +1822,6 @@ export function SpeiTransferPricingIsland({
                     </span>
                   ) : null}
                 </div>
-
                 <div
                   style={{
                     display: "grid",
@@ -1961,7 +1866,6 @@ export function SpeiTransferPricingIsland({
                     />
                   </div>
                 </div>
-
                 {feedback ? (
                   <p
                     role={feedback.kind === "error" ? "alert" : "status"}
@@ -1977,7 +1881,6 @@ export function SpeiTransferPricingIsland({
                     {feedback.text}
                   </p>
                 ) : null}
-
                 <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 10 }}>
                   <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
                     <button

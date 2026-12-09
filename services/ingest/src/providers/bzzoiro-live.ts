@@ -1,16 +1,3 @@
-/**
- * Adaptador en vivo de Bzzoiro (API v2) para el Match Center (EN-VIVO-1).
- *
- * Funciones puras: convierten las respuestas de `/events/live/`, `/events/{id}/`,
- * `/events/{id}/stats/` y `/events/{id}/incidents/` al contrato `@pitchlab/contracts` (`live.ts`),
- * emparejan cada evento del proveedor con NUESTRO `gameId` y detectan los momentos del partido
- * (inicio, gol, medio tiempo, final) comparando dos lecturas.
- *
- * Nada aquí hace red: la ruta de Next.js decide cuándo leer (un solo lector en servidor, caché
- * compartida y cuota), y las pruebas usan respuestas guardadas.
- *
- * Licencia: se muestran resultados derivados; el JSON crudo no se reenvía al navegador.
- */
 import {
   parseStrictFiniteNumber,
   type LiveAveragePosition,
@@ -29,11 +16,7 @@ import {
 import { BZZOIRO_LEAGUES, type BzTeamStatsRaw } from "./bzzoiro.js";
 import { slugifyTeamName } from "../team-slug.js";
 import { teamSimilarity } from "./link.js";
-
 export const BZZOIRO_ATTRIBUTION = "Datos en vivo · PitchLab";
-
-// ---------- Formas de la API (tolerantes: solo lo que usamos) ----------
-
 export interface BzLiveEvent {
   id: number;
   league_id?: number | null;
@@ -59,7 +42,6 @@ export interface BzLiveEvent {
   referee?: string | { name?: string | null } | null;
   referee_name?: string | null;
 }
-
 export interface BzLiveIncident {
   type?: string | null;
   incident_type?: string | null;
@@ -90,7 +72,6 @@ export interface BzLiveIncident {
   from_penalty?: boolean | null;
   is_penalty?: boolean | null;
 }
-
 export interface BzShotRaw {
   home?: boolean | null;
   is_home?: boolean | null;
@@ -121,7 +102,6 @@ export interface BzShotRaw {
   bodyPart?: string | null;
   part?: string | null;
 }
-
 export interface BzAveragePositionRaw {
   id?: number | null;
   player_id?: number | null;
@@ -164,7 +144,6 @@ export interface BzAveragePositionRaw {
   photo_url?: string | null;
   image_url?: string | null;
 }
-
 export interface BzLiveStats {
   event_id?: number;
   xg_estimated?: boolean | null;
@@ -196,29 +175,19 @@ export interface BzLiveStats {
     | { home?: BzAveragePositionRaw[]; away?: BzAveragePositionRaw[] }
     | null;
 }
-
-/** `/events/live/` responde `{ count, events }`; `/events/` responde `{ results }`; incidentes `{ incidents }`. */
 export type BzList<T> = { results?: T[]; events?: T[]; incidents?: T[] } | T[];
-
 export function list<T>(raw: BzList<T> | null | undefined): T[] {
   if (!raw) return [];
   if (Array.isArray(raw)) return raw;
   return raw.events ?? raw.results ?? raw.incidents ?? [];
 }
-
 function num(value: unknown): number | null {
   return parseStrictFiniteNumber(value);
 }
-
 export interface ParsedFootballMinute {
   readonly minute: number;
   readonly addedTime: number | null;
 }
-
-/**
- * Parsea minutos de fútbol numéricos o en texto (`"67'"`, `"45+2'"`, `"90+4"`, `"45 + 2"`, `84`)
- * devolviendo `{ minute, addedTime }`. Rechaza negativos, vacíos o no numéricos.
- */
 export function parseFootballMinute(raw: unknown): ParsedFootballMinute | null {
   if (typeof raw === "number") {
     if (!Number.isFinite(raw) || raw < 0) return null;
@@ -227,7 +196,6 @@ export function parseFootballMinute(raw: unknown): ParsedFootballMinute | null {
   if (typeof raw !== "string") return null;
   const cleaned = raw.trim().replace(/[′’`']/g, "").trim();
   if (!cleaned) return null;
-
   const plusMatch = /^(\d+(?:\.\d+)?)\s*\+\s*(\d+(?:\.\d+)?)$/.exec(cleaned);
   if (plusMatch?.[1] && plusMatch[2]) {
     const base = Number.parseFloat(plusMatch[1]);
@@ -235,16 +203,12 @@ export function parseFootballMinute(raw: unknown): ParsedFootballMinute | null {
     if (!Number.isFinite(base) || !Number.isFinite(extra) || base < 0 || extra < 0) return null;
     return { minute: base, addedTime: extra > 0 ? Math.round(extra) : null };
   }
-
   if (!/^\d+(?:\.\d+)?$/.test(cleaned)) return null;
   const base = Number.parseFloat(cleaned);
   if (!Number.isFinite(base) || base < 0) return null;
   return { minute: base, addedTime: null };
 }
-
 const URL_FRAGMENT_RE = /https?:\/\/\S+|www\.\S+/gi;
-
-/** Limpia cadenas destinadas a cliente: descarta URLs o hotlinks externos (`FD-16`). */
 export function sanitizeClientText(value: unknown): string | null {
   if (typeof value !== "string") return null;
   const cleaned = value
@@ -253,7 +217,6 @@ export function sanitizeClientText(value: unknown): string | null {
     .trim();
   return cleaned.length > 0 ? cleaned : null;
 }
-
 function nameOf(value: unknown): string | null {
   if (typeof value === "string") return sanitizeClientText(value);
   if (value && typeof value === "object") {
@@ -269,14 +232,6 @@ function nameOf(value: unknown): string | null {
   }
   return null;
 }
-
-// ---------- Fase y reloj ----------
-
-/**
- * Bzzoiro v2 documenta `upcoming | live | finished | cancelled | postponed | unresolved` y el
- * detalle del tiempo en `period`; algunas filas traen los nombres de origen
- * (`inprogress`, `halftime`, `1st_half`…). Se aceptan ambos.
- */
 export function phaseFrom(status: string | null | undefined, period: string | null | undefined): LivePhase {
   const s = (status ?? "").trim().toLowerCase().replace(/[\s-]+/g, "_");
   const p = (period ?? "").trim().toLowerCase().replace(/[\s-]+/g, "_");
@@ -292,36 +247,29 @@ export function phaseFrom(status: string | null | undefined, period: string | nu
   }
   return "live";
 }
-
 export function clockFrom(minute: number | null, injury: number | null, phase: LivePhase): string | null {
   if (phase === "halftime") return "MT";
   if (phase === "penalties") return "Pen";
   if (phase !== "live" || minute === null) return null;
   const m = Math.max(1, Math.floor(minute));
-  // Tiempo agregado: el proveedor puede mandar 47 en el primer tiempo o 45 + 2.
   if (injury && injury > 0) return `${m}+${Math.floor(injury)}`;
   return String(m);
 }
-
 function score(home: unknown, away: unknown): LiveScore | null {
   const h = num(home);
   const a = num(away);
   return h === null || a === null ? null : { home: h, away: a };
 }
-
 const LEAGUE_BY_BZ_ID = new Map<number, string>(
   Object.entries(BZZOIRO_LEAGUES).flatMap(([league, ids]) => ids.map((id) => [id, league] as const)),
 );
-
 export function leagueForBzzoiro(id: number | null | undefined): string | null {
   return typeof id === "number" ? (LEAGUE_BY_BZ_ID.get(id) ?? null) : null;
 }
-
 export function bzLeagueId(e: BzLiveEvent): number | null {
   return num(e.league_id) ?? num(e.league?.id);
 }
 
-/** Convierte un evento del proveedor a una fila del marcador con NUESTRO id. */
 export function toScoreboardEntry(e: BzLiveEvent, gameId: string, league: string, kickoffUtc: string): LiveScoreboardEntry {
   const phase = phaseFrom(e.status, e.period);
   const parsedMin = parseFootballMinute(e.current_minute) ?? parseFootballMinute(e.minute);
@@ -330,7 +278,6 @@ export function toScoreboardEntry(e: BzLiveEvent, gameId: string, league: string
   const injury =
     explicitInjury !== null && explicitInjury > 0 ? explicitInjury : (parsedMin?.addedTime ?? null);
   const ft = score(e.home_score, e.away_score);
-  // `home_score` es solo tiempo regular; el tiempo extra suma aparte.
   const et = e.extra_time_score ? score(e.extra_time_score.home, e.extra_time_score.away) : null;
   const total = ft && et ? { home: ft.home + et.home, away: ft.away + et.away } : ft;
   const refereeName =
@@ -348,13 +295,9 @@ export function toScoreboardEntry(e: BzLiveEvent, gameId: string, league: string
         ? { home: num(e.home_red_cards) ?? 0, away: num(e.away_red_cards) ?? 0 }
         : null,
     ...(refereeName ? { referee: refereeName } : {}),
-    // La hora de inicio es la nuestra (snapshot), no la del proveedor.
     kickoffUtc,
   };
 }
-
-// ---------- Emparejar con nuestros partidos ----------
-
 export interface LinkCandidate {
   gameId: string;
   league: string;
@@ -362,24 +305,15 @@ export interface LinkCandidate {
   homeName: string;
   awayName: string;
 }
-
 export interface EventLink {
   gameId: string;
   providerEventId: string;
   method: "kickoff+teams";
 }
-
 function teamName(v: BzLiveEvent["home_team"]): string {
   return nameOf(v) ?? "";
 }
-
 const MAX_KICKOFF_GAP_MS = 3 * 3_600_000;
-
-/**
- * Empareja eventos del proveedor con partidos propios por liga, hora de inicio (±3 h) y parecido
- * de nombres. Solo acepta un candidato claro: sin coincidencia única, no hay enlace (mejor no
- * mostrar marcador que mostrar el de otro partido).
- */
 export function linkLiveEvents(events: readonly BzLiveEvent[], candidates: readonly LinkCandidate[]): EventLink[] {
   const links: EventLink[] = [];
   const usedGames = new Set<string>();
@@ -393,7 +327,6 @@ export function linkLiveEvents(events: readonly BzLiveEvent[], candidates: reado
       .filter((c) => !usedGames.has(c.gameId) && (league === null || c.league === league))
       .filter((c) => !Number.isFinite(kickoff) || Math.abs(Date.parse(c.kickoffUtc) - kickoff) <= MAX_KICKOFF_GAP_MS)
       .map((c) => {
-        // `teamSimilarity` compara el nombre del proveedor contra un slug del corpus.
         const sh = teamSimilarity(home, slugifyTeamName(c.homeName));
         const sa = teamSimilarity(away, slugifyTeamName(c.awayName));
         return { c, sh, sa, total: sh + sa };
@@ -404,15 +337,12 @@ export function linkLiveEvents(events: readonly BzLiveEvent[], candidates: reado
     const best = scored[0];
     if (!best) continue;
     const runnerUp = scored[1];
-    if (runnerUp && runnerUp.total >= best.total - 0.15) continue; // ambiguo
+    if (runnerUp && runnerUp.total >= best.total - 0.15) continue;
     usedGames.add(best.c.gameId);
     links.push({ gameId: best.c.gameId, providerEventId: String(e.id), method: "kickoff+teams" });
   }
   return links;
 }
-
-// ---------- Incidentes, estadísticas y momentum ----------
-
 function incidentKind(raw: BzLiveIncident): LiveIncident["kind"] | null {
   const type = (raw.type ?? raw.incident_type ?? "").toLowerCase();
   const cls = (raw.incident_class ?? raw.card_type ?? raw.class ?? "").toLowerCase().replace(/[\s_-]+/g, "");
@@ -433,17 +363,15 @@ function incidentKind(raw: BzLiveIncident): LiveIncident["kind"] | null {
   }
   if (type === "substitution") return "sub";
   if (type === "vardecision" || type === "var_decision" || type === "var") return "var";
-  // `is_live: true` marca el periodo en curso («Second half»), no un corte del partido.
+
   if (type === "period") return raw.is_live ? null : "period";
   return null;
 }
-
 function sideOf(raw: BzLiveIncident): LiveIncident["side"] {
   if (typeof raw.is_home === "boolean") return raw.is_home ? "home" : "away";
   if (raw.team === "home" || raw.team === "away") return raw.team;
   return null;
 }
-
 function periodNote(raw: BzLiveIncident): string | null {
   const text = (raw.text ?? "").trim().toUpperCase();
   if (text === "HT") return "Medio tiempo";
@@ -453,7 +381,6 @@ function periodNote(raw: BzLiveIncident): string | null {
   if (text === "ET") return "Fin del tiempo regular";
   return null;
 }
-
 const VAR_DECISIONS_ES: Record<string, string> = {
   penaltyawarded: "VAR: penal concedido",
   penaltynotawarded: "VAR: no hay penal",
@@ -463,13 +390,10 @@ const VAR_DECISIONS_ES: Record<string, string> = {
   noredcard: "VAR: se retira la roja",
   cardupgrade: "VAR: cambia la tarjeta",
 };
-
 function varNote(raw: BzLiveIncident): string {
   const key = (raw.decision ?? "").toLowerCase().replace(/[\s_-]+/g, "");
   return VAR_DECISIONS_ES[key] ?? "Revisión del VAR";
 }
-
-/** Línea de tiempo ordenada del partido (más antiguo primero). */
 export function parseIncidents(raw: BzList<BzLiveIncident> | null): LiveIncident[] {
   const out: LiveIncident[] = [];
   list<BzLiveIncident>(raw).forEach((r, index) => {
@@ -483,7 +407,6 @@ export function parseIncidents(raw: BzList<BzLiveIncident> | null): LiveIncident
         ? Math.round(explicitAdded)
         : (parsedMin?.addedTime ?? null);
     const isSub = kind === "sub";
-    // Escala unificada `minute * 100 + addedTime` (45+7 -> 4507 antes del corte HT 4599 y del 46' -> 4600).
     const clampedAdded = added !== null ? Math.min(Math.max(added, 0), 98) : 0;
     const order =
       minute !== null
@@ -514,7 +437,6 @@ export function parseIncidents(raw: BzList<BzLiveIncident> | null): LiveIncident
   });
   return out.sort((a, b) => a.order - b.order);
 }
-
 function ratio(raw: BzTeamStatsRaw | null | undefined, key: string): number | null {
   const value = raw?.[key];
   if (typeof value === "number") return num(value);
@@ -524,7 +446,6 @@ function ratio(raw: BzTeamStatsRaw | null | undefined, key: string): number | nu
   }
   return null;
 }
-
 export function parseLiveTeamStats(raw: BzTeamStatsRaw | null | undefined): LiveTeamStats {
   return {
     xg: ratio(raw, "xg") ?? ratio(raw, "expected_goals"),
@@ -542,7 +463,6 @@ export function parseLiveTeamStats(raw: BzTeamStatsRaw | null | undefined): Live
     passAccuracyPct: ratio(raw, "accurate_passes_pct") ?? ratio(raw, "pass_accuracy"),
   };
 }
-
 export interface BzLiveCommentaryRaw {
   id?: string | number | null;
   minute?: number | string | null;
@@ -554,7 +474,6 @@ export interface BzLiveCommentaryRaw {
   team?: string | null;
   period_second?: number | null;
 }
-
 export interface BzLivePlayerStatRaw {
   id?: number | null;
   player_id?: number | null;
@@ -604,11 +523,9 @@ export interface BzLivePlayerStatRaw {
   photo_url?: string | null;
   image_url?: string | null;
 }
-
 export type BzPlayerStatsPayload =
   | BzList<BzLivePlayerStatRaw>
   | { home?: BzLivePlayerStatRaw[]; away?: BzLivePlayerStatRaw[] };
-
 export interface BzBroadcastRaw {
   channel?: string | null;
   name?: string | null;
@@ -616,8 +533,6 @@ export interface BzBroadcastRaw {
   country_code?: string | null;
   url?: string | null;
 }
-
-/** Convierte comentarios de `/events/{id}/commentary/?since=` manteniendo orden cronológico. */
 export function parseCommentary(raw: BzList<BzLiveCommentaryRaw> | null): LiveCommentaryItem[] {
   const out: LiveCommentaryItem[] = [];
   list<BzLiveCommentaryRaw>(raw).forEach((r, idx) => {
@@ -652,8 +567,6 @@ export function parseCommentary(raw: BzList<BzLiveCommentaryRaw> | null): LiveCo
   });
   return out.sort((a, b) => a.order - b.order);
 }
-
-/** Fusiona comentarios incrementales de `?since=` sin duplicar entradas existentes. */
 export function mergeCommentary(
   prev: readonly LiveCommentaryItem[],
   incoming: readonly LiveCommentaryItem[],
@@ -663,7 +576,6 @@ export function mergeCommentary(
   for (const item of incoming) map.set(item.id, item);
   return [...map.values()].sort((a, b) => a.order - b.order);
 }
-
 function flattenTaggedPlayerStats(
   raw: BzPlayerStatsPayload | null | undefined,
 ): Array<{ raw: BzLivePlayerStatRaw; forcedSide?: "home" | "away" }> {
@@ -680,7 +592,6 @@ function flattenTaggedPlayerStats(
   }
   return tagged;
 }
-
 function resolveSideFromFlags(
   item: {
     is_home?: boolean | null;
@@ -698,8 +609,6 @@ function resolveSideFromFlags(
   if (sideStr === "away" || sideStr === "visita" || sideStr === "visitante" || sideStr === "2") return "away";
   return null;
 }
-
-/** Convierte actuaciones individuales de `/events/{id}/player-stats/`. */
 export function parsePlayerStats(
   raw: BzPlayerStatsPayload | null,
 ): LivePlayerStatRow[] {
@@ -728,8 +637,6 @@ export function parsePlayerStats(
   }
   return rows.sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0) || (b.goals ?? 0) - (a.goals ?? 0));
 }
-
-/** Extrae canales únicos de `/events/{id}/broadcasts/?country_code=MX` (sin URLs externas ni duplicados). */
 export function parseBroadcastsMx(raw: BzList<BzBroadcastRaw> | null): string[] {
   const seenLower = new Set<string>();
   const out: string[] = [];
@@ -746,9 +653,6 @@ export function parseBroadcastsMx(raw: BzList<BzBroadcastRaw> | null): string[] 
   }
   return out.slice(0, 8);
 }
-
-// ---------- Shotmap normalizado, xG por disparo/minuto y Posiciones Medias (`FD-16`) ----------
-
 export type NormalizedShotOutcome = "goal" | "saved" | "blocked" | "miss" | "post";
 export type ShotBodyPart = "right_foot" | "left_foot" | "head" | "other";
 
@@ -763,7 +667,6 @@ export interface NormalizedShot {
   readonly playerName: string;
   readonly bodyPart?: ShotBodyPart;
 }
-
 export interface NormalizedXgTimelinePoint {
   readonly minute: number;
   readonly xgHome: number;
@@ -781,7 +684,6 @@ export interface NormalizedShotmapSummary {
   readonly shotsAway: number;
   readonly xgTimeline: readonly NormalizedXgTimelinePoint[];
 }
-
 export interface NormalizedAveragePosition {
   readonly x: number;
   readonly y: number;
@@ -791,25 +693,20 @@ export interface NormalizedAveragePosition {
   readonly touches: number;
   readonly rating?: number;
 }
-
 export interface NormalizedTeamAveragePositions {
   readonly home: readonly NormalizedAveragePosition[];
   readonly away: readonly NormalizedAveragePosition[];
 }
-
 export interface BzzoiroMatchVisualTelemetry {
   readonly shotmap: NormalizedShotmapSummary;
   readonly averagePositions: NormalizedTeamAveragePositions;
 }
-
 function round2(v: number): number {
   return Math.round(v * 100) / 100;
 }
-
 function round3(v: number): number {
   return Math.round(v * 1000) / 1000;
 }
-
 function clampCoord(v: number, scaleTo100: boolean): number {
   const scaled = scaleTo100 ? v * 100 : v;
   return round2(Math.max(0, Math.min(100, scaled)));
@@ -833,7 +730,6 @@ function detectUnitCoordScale(pairs: readonly { x: number; y: number }[]): boole
   }
   return maxAbs <= 1.15 && anyFractional;
 }
-
 function isGoalOriginShotmapAxis(xs: readonly number[]): boolean {
   if (xs.length === 0) return false;
   const sorted = xs.slice().sort((a, b) => a - b);
@@ -846,15 +742,12 @@ function isGoalOriginShotmapAxis(xs: readonly number[]): boolean {
       : ((sorted[mid - 1] ?? 50) + (sorted[mid] ?? 50)) / 2;
   return median < 50;
 }
-
 export function normalizeShotmapAxisX(xs: readonly number[]): number[] {
   if (!isGoalOriginShotmapAxis(xs)) {
     return xs.slice();
   }
   return xs.map((x) => round2(Math.max(0, Math.min(100, 100 - x))));
 }
-
-/** Normaliza resultado de disparo Bzzoiro a `goal | saved | blocked | miss | post`. */
 export function normalizeShotOutcome(raw: unknown): NormalizedShotOutcome | null {
   const s = String(raw ?? "")
     .trim()
@@ -870,14 +763,12 @@ export function normalizeShotOutcome(raw: unknown): NormalizedShotOutcome | null
   }
   return null;
 }
-
 function toLegacyLiveShotOutcome(outcome: NormalizedShotOutcome): LiveShot["outcome"] {
   if (outcome === "saved") return "save";
   if (outcome === "blocked") return "block";
   return outcome;
 }
 
-/** Normaliza parte del cuerpo del disparo (opcional). */
 export function normalizeShotBodyPart(raw: unknown): ShotBodyPart | undefined {
   const s = String(raw ?? "")
     .trim()
@@ -890,7 +781,6 @@ export function normalizeShotBodyPart(raw: unknown): ShotBodyPart | undefined {
   if (s === "other" || s === "chest" || s === "body" || s === "otro") return "other";
   return undefined;
 }
-
 function extractPlayerLookup(playerStatsRaw?: BzPlayerStatsPayload | null): {
   nameByInternalId: Map<number, string>;
   metaBySideName: Map<
@@ -925,7 +815,6 @@ function extractPlayerLookup(playerStatsRaw?: BzPlayerStatsPayload | null): {
       rating: number | null;
     }
   >();
-
   for (const { raw: r, forcedSide } of flattenTaggedPlayerStats(playerStatsRaw)) {
     const playerName = nameOf(r.player) ?? sanitizeClientText(r.player_name);
     if (!playerName) continue;
@@ -940,28 +829,20 @@ function extractPlayerLookup(playerStatsRaw?: BzPlayerStatsPayload | null): {
     const touches = rawTouches !== null && rawTouches >= 0 ? Math.round(rawTouches) : null;
     const rawRating = num(r.rating);
     const rating = rawRating !== null && rawRating >= 0 && rawRating <= 10 ? round2(rawRating) : null;
-
     metaBySideName.set(`${side}|${playerName.toLowerCase()}`, { jerseyNumber, position, touches, rating });
     if (rawId !== null && Number.isInteger(rawId) && rawId > 0) {
       nameByInternalId.set(rawId, playerName);
       metaByInternalId.set(rawId, { playerName, side, jerseyNumber, position, touches, rating });
     }
   }
-
   return { nameByInternalId, metaBySideName, metaByInternalId };
 }
-
-/**
- * Extrae y normaliza shotmap + xG por disparo y por minuto desde `/events/{id}/stats/` y
- * `/events/{id}/player-stats/` (o feed en vivo). Tolerante a faltantes y libre de IDs/URLs (`FD-16`).
- */
 export function parseBzzoiroShotmap(
   statsRaw: BzLiveStats | null | undefined,
   playerStatsRaw?: BzPlayerStatsPayload | null,
 ): NormalizedShotmapSummary {
   const lookup = extractPlayerLookup(playerStatsRaw);
   const rawShots = statsRaw?.shotmap ?? statsRaw?.shots ?? [];
-
   const preliminary: Array<{
     rawX: number;
     rawY: number;
@@ -985,7 +866,6 @@ export function parseBzzoiroShotmap(
     if (!side || !outcome || minuteRaw === null || minuteRaw < 0 || rawX === null || rawY === null) {
       continue;
     }
-
     const playerObj = s.player && typeof s.player === "object" ? s.player : null;
     const internalPlayerId = num(s.player_id ?? playerObj?.id);
     const resolvedPlayerName =
@@ -994,7 +874,6 @@ export function parseBzzoiroShotmap(
       nameOf(s.shooter) ??
       (internalPlayerId !== null ? lookup.nameByInternalId.get(internalPlayerId) ?? null : null) ??
       (side === "home" ? "Jugador local" : "Jugador visitante");
-
     const xgRaw = num(s.xg ?? s.expected_goals ?? s.xG);
     const xg = xgRaw !== null && xgRaw >= 0 && xgRaw <= 1.2 ? round3(xgRaw) : 0;
     const addedRaw = num(s.added_time);
@@ -1004,7 +883,6 @@ export function parseBzzoiroShotmap(
         : (parsedMin?.addedTime ?? undefined);
     const addedTime = addedCandidate !== undefined && addedCandidate > 0 ? addedCandidate : undefined;
     const bodyPart = normalizeShotBodyPart(s.body_part ?? s.bodyPart ?? s.part);
-
     preliminary.push({
       rawX,
       rawY,
@@ -1017,7 +895,6 @@ export function parseBzzoiroShotmap(
       ...(bodyPart ? { bodyPart } : {}),
     });
   }
-
   const unitScale = detectUnitCoordScale(preliminary.map((p) => ({ x: p.rawX, y: p.rawY })));
   const normalizedXs = normalizeShotmapAxisX(preliminary.map((p) => clampCoord(p.rawX, unitScale)));
   const shots: NormalizedShot[] = preliminary
@@ -1037,8 +914,6 @@ export function parseBzzoiroShotmap(
         a.minute * 100 + Math.min(a.addedTime ?? 0, 98) - (b.minute * 100 + Math.min(b.addedTime ?? 0, 98)) ||
         (a.side === b.side ? 0 : a.side === "home" ? -1 : 1),
     );
-
-  // Construye línea temporal de xG por minuto desde `xg_per_minute` o derivada desde `shots`
   let xgTimeline: NormalizedXgTimelinePoint[] = [];
   const rawTimeline = statsRaw?.xg_per_minute ?? [];
   if (rawTimeline.length > 0) {
@@ -1052,7 +927,6 @@ export function parseBzzoiroShotmap(
       }))
       .filter((pt): pt is { minute: number; xgHome: number | null; xgAway: number | null; cumHome: number | null; cumAway: number | null } => pt.minute !== null && pt.minute >= 0)
       .sort((a, b) => a.minute - b.minute);
-
     let runningHome = 0;
     let runningAway = 0;
     xgTimeline = sortedRaw.map((pt) => {
@@ -1096,13 +970,11 @@ export function parseBzzoiroShotmap(
         };
       });
   }
-
   const statHomeXg = ratio(statsRaw?.stats?.home, "xg") ?? ratio(statsRaw?.stats?.home, "expected_goals");
   const statAwayXg = ratio(statsRaw?.stats?.away, "xg") ?? ratio(statsRaw?.stats?.away, "expected_goals");
   const timelineLast = xgTimeline.at(-1);
   const sumShotsHome = shots.filter((s) => s.side === "home").reduce((acc, s) => acc + s.xg, 0);
   const sumShotsAway = shots.filter((s) => s.side === "away").reduce((acc, s) => acc + s.xg, 0);
-
   let playerSumHome = 0;
   let playerSumAway = 0;
   let hasPlayerXg = false;
@@ -1113,19 +985,16 @@ export function parseBzzoiroShotmap(
       else playerSumAway += row.xg;
     }
   }
-
   const xgHome = round3(
     statHomeXg ?? timelineLast?.cumHome ?? (shots.length > 0 ? sumShotsHome : hasPlayerXg ? playerSumHome : 0),
   );
   const xgAway = round3(
     statAwayXg ?? timelineLast?.cumAway ?? (shots.length > 0 ? sumShotsAway : hasPlayerXg ? playerSumAway : 0),
   );
-
   const shotsHome =
     ratio(statsRaw?.stats?.home, "total_shots") ?? shots.filter((s) => s.side === "home").length;
   const shotsAway =
     ratio(statsRaw?.stats?.away, "total_shots") ?? shots.filter((s) => s.side === "away").length;
-
   return {
     shots,
     xgHome,
@@ -1136,7 +1005,6 @@ export function parseBzzoiroShotmap(
     xgTimeline,
   };
 }
-
 function flattenTaggedAvgPositions(
   raw:
     | BzList<BzAveragePositionRaw>
@@ -1157,12 +1025,6 @@ function flattenTaggedAvgPositions(
   }
   return tagged;
 }
-
-/**
- * Extrae posiciones medias normalizadas (0..100) por equipo desde `/events/{id}/stats/` y/o
- * `/events/{id}/player-stats/`, enriqueciendo `rating`, `touches`, `jerseyNumber` y `position`
- * sin exponer `externalId` ni URLs de proveedor (`FD-16`).
- */
 export function parseBzzoiroAveragePositions(
   statsRaw: BzLiveStats | null | undefined,
   playerStatsRaw?: BzPlayerStatsPayload | null,
@@ -1170,7 +1032,6 @@ export function parseBzzoiroAveragePositions(
   const lookup = extractPlayerLookup(playerStatsRaw);
   const rawPositionsContainer =
     statsRaw?.average_positions ?? statsRaw?.averagePositions ?? statsRaw?.positions ?? null;
-
   const candidates: Array<{
     side: "home" | "away";
     rawX: number;
@@ -1181,9 +1042,7 @@ export function parseBzzoiroAveragePositions(
     touches: number;
     rating?: number;
   }> = [];
-
   const seenKey = new Set<string>();
-
   const pushCandidate = (entry: {
     side: "home" | "away";
     rawX: number;
@@ -1210,23 +1069,19 @@ export function parseBzzoiroAveragePositions(
         : {}),
     });
   };
-
   for (const { raw: item, forcedSide } of flattenTaggedAvgPositions(rawPositionsContainer)) {
     if (!item || typeof item !== "object") continue;
     const rawX = num(item.average_x ?? item.avg_x ?? item.average_position?.x ?? item.pos?.x ?? item.x);
     const rawY = num(item.average_y ?? item.avg_y ?? item.average_position?.y ?? item.pos?.y ?? item.y);
     if (rawX === null || rawY === null) continue;
-
     const playerObj = item.player && typeof item.player === "object" ? item.player : null;
     const internalId = num(item.player_id ?? playerObj?.id ?? item.id);
     const idMeta = internalId !== null ? lookup.metaByInternalId.get(internalId) : undefined;
     const playerName =
       nameOf(item.player) ?? sanitizeClientText(item.player_name ?? item.name) ?? idMeta?.playerName ?? null;
     if (!playerName) continue;
-
     const side = resolveSideFromFlags(item, forcedSide) ?? idMeta?.side ?? "home";
     const nameMeta = lookup.metaBySideName.get(`${side}|${playerName.toLowerCase()}`);
-
     const rawJersey = num(
       item.jersey_number ??
         item.shirt_number ??
@@ -1244,11 +1099,8 @@ export function parseBzzoiroAveragePositions(
     const touches =
       num(item.touches ?? item.ball_touches ?? item.points_count) ?? idMeta?.touches ?? nameMeta?.touches ?? null;
     const rating = num(item.rating ?? item.match_rating) ?? idMeta?.rating ?? nameMeta?.rating ?? null;
-
     pushCandidate({ side, rawX, rawY, playerName, jerseyNumber, position, touches, rating });
   }
-
-  // Fallback o complemento desde `/events/{id}/player-stats/` si traen coordenadas medias
   for (const { raw: ps, forcedSide } of flattenTaggedPlayerStats(playerStatsRaw)) {
     const rawX = num(ps.average_x ?? ps.avg_x ?? ps.average_position?.x ?? ps.pos?.x);
     const rawY = num(ps.average_y ?? ps.avg_y ?? ps.average_position?.y ?? ps.pos?.y);
@@ -1273,7 +1125,6 @@ export function parseBzzoiroAveragePositions(
       rating: num(ps.rating),
     });
   }
-
   const unitScale = detectUnitCoordScale(candidates.map((c) => ({ x: c.rawX, y: c.rawY })));
   const finalizeSide = (side: "home" | "away"): NormalizedAveragePosition[] =>
     candidates
@@ -1293,14 +1144,11 @@ export function parseBzzoiroAveragePositions(
           (a.jerseyNumber ?? 999) - (b.jerseyNumber ?? 999) ||
           a.playerName.localeCompare(b.playerName, "es-MX"),
       );
-
   return {
     home: finalizeSide("home"),
     away: finalizeSide("away"),
   };
 }
-
-/** Combina shotmap + xG + posiciones medias en un paquete listo para visualización sin IDs crudos. */
 export function extractBzzoiroMatchTelemetry(
   statsRaw: BzLiveStats | null | undefined,
   playerStatsRaw?: BzPlayerStatsPayload | null,
@@ -1310,7 +1158,6 @@ export function extractBzzoiroMatchTelemetry(
     averagePositions: parseBzzoiroAveragePositions(statsRaw, playerStatsRaw),
   };
 }
-
 export function normalizedShotToLiveShot(shot: NormalizedShot): LiveShot {
   const cleanPlayer = sanitizeClientText(shot.playerName);
   return {
@@ -1325,7 +1172,6 @@ export function normalizedShotToLiveShot(shot: NormalizedShot): LiveShot {
     ...(shot.bodyPart ? { bodyPart: shot.bodyPart } : {}),
   };
 }
-
 export function normalizedAvgPositionsToLive(
   pos: NormalizedTeamAveragePositions,
 ): LiveAveragePosition[] {
@@ -1353,7 +1199,6 @@ export function normalizedAvgPositionsToLive(
   };
   return [...mapSide("home", pos.home), ...mapSide("away", pos.away)];
 }
-
 export function parseLiveStats(raw: BzLiveStats | null): Pick<
   LiveMatchDetail,
   "stats" | "xgEstimated" | "momentum" | "xgTimeline" | "shots"
@@ -1438,9 +1283,6 @@ export function parseLiveStats(raw: BzLiveStats | null): Pick<
     shots,
   };
 }
-
-// ---------- Momentos del partido ----------
-
 export interface LiveMoment {
   gameId: string;
   kind: "kickoff" | "goal" | "halftime" | "final";
@@ -1449,19 +1291,10 @@ export interface LiveMoment {
   homeScore: number;
   awayScore: number;
 }
-
-/**
- * Compara la lectura anterior con la nueva y devuelve lo que pasó entre ambas. Sin lectura previa
- * solo se registra el estado actual (inicio o final), nunca goles que no vimos ocurrir uno a uno:
- * el aviso de gol lleva el marcador al que llevó, así que un 2–0 visto de golpe genera ambos.
- */
 export function detectMoments(prev: LiveScoreboardEntry | undefined, next: LiveScoreboardEntry): LiveMoment[] {
   const moments: LiveMoment[] = [];
   const s = next.score ?? { home: 0, away: 0 };
   const base = { gameId: next.gameId, minute: next.minute };
-  // Primera vez que vemos el partido (arranque en frío):
-  // - si ya terminó, registrar solo el final (sin goles retroactivos);
-  // - si ya está iniciado (`live`/`halftime`/`penalties`) o programado, inicializar estado sin spam de kickoff/goles viejos.
   if (!prev) {
     if (next.phase === "final") {
       return [{ ...base, kind: "final", side: null, minute: 90, homeScore: s.home, awayScore: s.away }];
@@ -1471,12 +1304,10 @@ export function detectMoments(prev: LiveScoreboardEntry | undefined, next: LiveS
   const wasPlaying =
     prev.phase === "live" || prev.phase === "halftime" || prev.phase === "penalties" || prev.phase === "final";
   const playing = next.phase === "live" || next.phase === "halftime" || next.phase === "penalties" || next.phase === "final";
-
   if (playing && !wasPlaying) {
     moments.push({ ...base, kind: "kickoff", side: null, minute: 1, homeScore: 0, awayScore: 0 });
   }
   const before = prev.score ?? { home: 0, away: 0 };
-  // Un gol por cada tanto nuevo, con el marcador intermedio (2–0 visto de golpe: 1–0 y 2–0).
   for (let h = before.home + 1; h <= s.home; h++) {
     moments.push({ ...base, kind: "goal", side: "home", homeScore: h, awayScore: Math.min(before.away, s.away) });
   }
@@ -1491,13 +1322,6 @@ export function detectMoments(prev: LiveScoreboardEntry | undefined, next: LiveS
   }
   return moments;
 }
-
-// ---------- Cadencia ----------
-
-/**
- * Segundos para la siguiente consulta del navegador a NUESTRA ruta. `null` = no volver a
- * preguntar (todo terminó o nada empieza pronto): cero intervalos activos.
- */
 export function nextPollSeconds(entries: readonly LiveScoreboardEntry[], now: number): number | null {
   let soonest: number | null = null;
   for (const e of entries) {

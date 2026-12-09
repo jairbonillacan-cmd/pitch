@@ -1,20 +1,12 @@
-/**
- * Analítica arbitral con contracción Empirical Bayes (κ = 15) contra la media de cada liga.
- * Evita clasificar como «extremos» a árbitros con muestras pequeñas (p. ej. 2–4 partidos) y
- * ofrece un termómetro honesto de rigurosidad (`Permisivo ↔ Estricto`) (ADR-048).
- */
 import { canonicalGameHref, type LeagueId } from "@pitchlab/contracts";
 import type { PlatformGame } from "./types";
-
 export type RefereeRigorTier = "estricto" | "promedio" | "permisivo";
-
 export interface RefereeUpcomingAssignment {
   readonly gameId: string;
   readonly matchLabel: string;
   readonly dayLabel: string;
   readonly href: string;
 }
-
 export interface RefereeAnalyticsItem {
   readonly name: string;
   readonly country?: string;
@@ -23,22 +15,17 @@ export interface RefereeAnalyticsItem {
   readonly avgRed: number | null;
   readonly avgFouls: number | null;
   readonly avgGoals: number | null;
-  /** Promedio de tarjetas amarillas ajustado con contracción bayesiana hacia la media de la liga. */
   readonly ebYellow: number | null;
   readonly leagueMeanYellow: number;
-  /** Percentil 0..100 dentro de los árbitros activos de la liga (100 = más estricto). */
   readonly rigorPercentile: number;
   readonly rigorTier: RefereeRigorTier;
   readonly rigorLabel: string;
-  /** Posición ordinal (1 = más estricto en la liga). */
   readonly rank: number;
   readonly totalInLeague: number;
   readonly upcoming: readonly RefereeUpcomingAssignment[];
 }
-
 export const REFEREE_EB_PRIOR_WEIGHT = 15;
 const DEFAULT_FALLBACK_LEAGUE_YELLOW = 4.15;
-
 export function shrinkRefereeYellowRate(
   rawAvgYellow: number,
   matches: number,
@@ -49,7 +36,6 @@ export function shrinkRefereeYellowRate(
   const shrunk = (n * rawAvgYellow + kappa * leagueMeanYellow) / (n + kappa);
   return Math.round(shrunk * 100) / 100;
 }
-
 export function classifyRefereeRigor(
   ebYellow: number | null,
   leagueMeanYellow: number,
@@ -67,15 +53,10 @@ export function classifyRefereeRigor(
   }
   return { tier: "promedio", label: "Promedio" };
 }
-
 function normRefName(name: string): string {
   return name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
 }
 
-/**
- * Construye el directorio ordenado de árbitros de una competición a partir de los
- * partidos hidratados (`matchContext.referee` + `refereeStats`).
- */
 export function buildLeagueRefereeDirectory(
   games: readonly PlatformGame[],
   league: LeagueId,
@@ -93,7 +74,6 @@ export function buildLeagueRefereeDirectory(
       upcoming: RefereeUpcomingAssignment[];
     }
   >();
-
   for (const g of games) {
     if (g.league !== league) continue;
     const refName = (g.referee ?? g.preGame?.matchContext?.referee ?? "").trim();
@@ -101,7 +81,6 @@ export function buildLeagueRefereeDirectory(
     const key = normRefName(refName);
     const stats = g.preGame?.matchContext?.refereeStats;
     const prev = byKey.get(key);
-
     const assignment: RefereeUpcomingAssignment | null =
       g.status !== "FT"
         ? {
@@ -111,7 +90,6 @@ export function buildLeagueRefereeDirectory(
             href: canonicalGameHref(g.league, g),
           }
         : null;
-
     if (!prev) {
       byKey.set(key, {
         name: refName,
@@ -137,11 +115,8 @@ export function buildLeagueRefereeDirectory(
       }
     }
   }
-
   const rawItems = Array.from(byKey.values());
   if (rawItems.length === 0) return [];
-
-  // Media ponderada por partidos dirigidos en la liga (fallback 4.15 amar./p)
   let yellowWeightSum = 0;
   let weightTotal = 0;
   for (const item of rawItems) {
@@ -155,7 +130,6 @@ export function buildLeagueRefereeDirectory(
     weightTotal > 0
       ? Math.round((yellowWeightSum / weightTotal) * 100) / 100
       : DEFAULT_FALLBACK_LEAGUE_YELLOW;
-
   const scored = rawItems.map((item) => {
     const ebYellow =
       item.avgYellow !== null
@@ -163,8 +137,6 @@ export function buildLeagueRefereeDirectory(
         : null;
     return { ...item, ebYellow };
   });
-
-  // Orden: más estricto primero (ebYellow desc, luego partidos desc, luego nombre)
   scored.sort((a, b) => {
     const ay = a.ebYellow ?? -1;
     const by = b.ebYellow ?? -1;
@@ -172,7 +144,6 @@ export function buildLeagueRefereeDirectory(
     if (a.matches !== b.matches) return b.matches - a.matches;
     return a.name.localeCompare(b.name, "es-MX");
   });
-
   const total = scored.length;
   return scored.map((item, idx) => {
     const rank = idx + 1;
@@ -200,21 +171,15 @@ export function buildLeagueRefereeDirectory(
     };
   });
 }
-
-/**
- * Resuelve el perfil de rigurosidad de un árbitro puntual en el contexto de su liga.
- */
 export function resolveMatchRefereeAnalytics(
   game: PlatformGame,
   allGames: readonly PlatformGame[],
 ): RefereeAnalyticsItem | null {
   const refName = (game.referee ?? game.preGame?.matchContext?.referee ?? "").trim();
   if (!refName) return null;
-
   const directory = buildLeagueRefereeDirectory(allGames, game.league);
   const found = directory.find((r) => normRefName(r.name) === normRefName(refName));
   if (found) return found;
-
   const stats = game.preGame?.matchContext?.refereeStats;
   const ebYellow =
     stats?.avgYellow != null

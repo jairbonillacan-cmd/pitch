@@ -1,3 +1,4 @@
+import "../club-home.css";
 import "../record-v2.css";
 import "../live.css";
 import "../atomic-kit.css";

@@ -9,8 +9,8 @@ on:
     # Sábado y domingo: previo a arranque europeo, media jornada + NFL 18:00 UTC y previo a noche América
     - cron: "0 12 * * 0,6"
     - cron: "30 16,21 * * 0,6"
-    # Cierre nocturno de marcadores finales (TNF, viernes Liga MX, fin de semana y MNF)
-    - cron: "30 4 * * 0,1,2,5,6"
+    # Cierre nocturno diario de marcadores finales (NBA/NHL todos los días + NFL/Liga MX)
+    - cron: "30 4 * * *"
   workflow_dispatch:
     inputs:
       mode:
@@ -46,17 +46,15 @@ jobs:
       contents: write
     steps:
       - name: Checkout repositorio
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           persist-credentials: true
 
       - name: Configurar pnpm
-        uses: pnpm/action-setup@v4
-        with:
-          version: 12.11.2
+        uses: pnpm/action-setup@v6
 
       - name: Configurar Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: "22"
           cache: "pnpm"
@@ -68,7 +66,7 @@ jobs:
       # Sin BZZOIRO_API_KEY o si falla, el pipeline sigue con Elo de goles. La caché evita repetir
       # partidos terminados; los datos crudos nunca se commitean (licencia).
       - name: Restaurar caché de Bzzoiro
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: data/history/raw/bzzoiro
           key: bzzoiro-raw-${{ github.run_id }}
@@ -145,7 +143,7 @@ jobs:
       - name: Guardar caché de Bzzoiro
         if: always()
         continue-on-error: true
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: data/history/raw/bzzoiro
           key: bzzoiro-raw-${{ github.run_id }}
@@ -185,6 +183,19 @@ jobs:
         if: inputs.mode != 'injuries'
         continue-on-error: true
         run: pnpm --filter @pitchlab/ingest exec tsx src/season-form-cli.ts
+
+      - name: Refrescar plantillas de fútbol preservando retratos y DT (2×/semana)
+        if: >-
+          inputs.mode != 'injuries' && inputs.mode != 'odds' &&
+          (github.event_name == 'workflow_dispatch' || github.event.schedule == '0 11 * * *')
+        continue-on-error: true
+        run: |
+          DOW="$(date -u +%u)"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "$DOW" = "1" ] || [ "$DOW" = "4" ]; then
+            pnpm --filter @pitchlab/ingest squads:snapshot
+          else
+            echo "Refresco de plantillas programado lunes y jueves (hoy día UTC $DOW); omitido."
+          fi
 
       # SEC-10: Sincronización diaria de artefactos JSON validados (`--data-only`) en el corte de las 11:00 UTC
       # o en ejecución manual completa, ahorrando minutos de Actions en los cortes rápidos de jornada.
@@ -266,9 +277,14 @@ jobs:
             git add data/snapshots packages/spacetime/data data/health
             if ! git diff --staged --quiet; then
               git commit -m "datos(snapshots): actualizar calendario, bajas y salud en un solo corte"
+              STRAY_DIRTY="$(git status --short --untracked-files=no)"
+              if [ -n "$STRAY_DIRTY" ]; then
+                echo "::warning title=Archivos fuera de alcance::Restaurando cambios no preparados antes del rebase: $STRAY_DIRTY"
+                git checkout -- .
+              fi
               PUSHED="false"
               for attempt in 1 2 3; do
-                if git pull --rebase origin main && git push; then
+                if git pull --rebase --autostash origin main && git push; then
                   PUSHED="true"
                   break
                 fi

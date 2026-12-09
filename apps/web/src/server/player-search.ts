@@ -29,7 +29,6 @@ export interface PlayerSearchItem {
   fallbackPhotoKey: string | null;
   href: string;
   isNational: boolean;
-  /** Campo pre-normalizado sin acentos para búsqueda ultrarrápida. */
   searchHaystack: string;
   searchName: string;
 }
@@ -153,7 +152,6 @@ export function searchPlayersDirectory(
     else if (item.searchName.startsWith(nq)) score += 60;
     else if (tokens.every((tok) => item.searchName.includes(tok))) score += 40;
     if (item.photoKey) score += 8;
-    // Priorizar perfil de club sobre selección salvo que se filtre por selección
     if (!item.isNational) score += 12;
 
     scored.push({ score, item });
@@ -161,7 +159,6 @@ export function searchPlayersDirectory(
 
   scored.sort((a, b) => b.score - a.score || a.item.name.localeCompare(b.item.name, "es-MX"));
 
-  // Deduplicar por nombre normalizado cuando aparece en club + selección
   const seenNames = new Set<string>();
   const out: PlayerSearchPublicHit[] = [];
   for (const { item } of scored) {

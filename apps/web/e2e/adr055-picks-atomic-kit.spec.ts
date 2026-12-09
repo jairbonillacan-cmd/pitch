@@ -48,7 +48,22 @@ async function navigateToFirstAvailableMatchFromHome(page: Page): Promise<string
   }
 
   const detailCta = page.locator("[data-home-detail-full-cta]:visible").first();
-  if ((await detailCta.count()) > 0) {
+  const isDesktopMasterDetail = await page.evaluate(
+    () => window.matchMedia("(min-width: 1024px)").matches,
+  );
+  if (isDesktopMasterDetail) {
+    const appeared = await detailCta
+      .waitFor({ state: "visible", timeout: 8_000 })
+      .then(() => true)
+      .catch(() => false);
+    if (appeared) {
+      const href = await detailCta.getAttribute("href");
+      expect(href).toMatch(/^\/app\/[a-z0-9-]+\/g\/[a-z0-9-]+/);
+      await detailCta.click();
+      await page.waitForURL(/\/app\/[a-z0-9-]+\/g\/[a-z0-9-]+/, { timeout: 15_000 });
+      return href!;
+    }
+  } else if ((await detailCta.count()) > 0) {
     const href = await detailCta.getAttribute("href");
     expect(href).toMatch(/^\/app\/[a-z0-9-]+\/g\/[a-z0-9-]+/);
     await detailCta.click();
@@ -80,7 +95,36 @@ async function navigateToFirstAvailableMatchFromHome(page: Page): Promise<string
   await expect(targetLink).toBeVisible();
   const href = await targetLink.getAttribute("href");
   expect(href).toMatch(/^\/app\/[a-z0-9-]+\/g\/[a-z0-9-]+/);
-  await openMatchLink(page, targetLink, href!);
+  await targetLink.click();
+  if (isDesktopMasterDetail) {
+    const navigatedDirectly = await page
+      .waitForURL(MATCH_URL_RE, { timeout: 3_000 })
+      .then(() => true)
+      .catch(() => false);
+    if (!navigatedDirectly) {
+      const ctaAppeared = await detailCta
+        .waitFor({ state: "visible", timeout: 10_000 })
+        .then(() => true)
+        .catch(() => false);
+      if (ctaAppeared) {
+        const ctaHref = await detailCta.getAttribute("href");
+        expect(ctaHref).toMatch(/^\/app\/[a-z0-9-]+\/g\/[a-z0-9-]+/);
+        await openMatchLink(page, detailCta, ctaHref!);
+        return ctaHref!;
+      }
+      await page.goto(href!);
+      await page.waitForURL(MATCH_URL_RE, { timeout: 30_000 });
+    }
+    return href!;
+  }
+  const navigated = await page
+    .waitForURL(MATCH_URL_RE, { timeout: 10_000 })
+    .then(() => true)
+    .catch(() => false);
+  if (!navigated) {
+    await page.goto(href!);
+    await page.waitForURL(MATCH_URL_RE, { timeout: 30_000 });
+  }
   return href!;
 }
 

@@ -1,13 +1,3 @@
-/**
- * `GameAnalysis` para NBA y NHL a partir de las ratings incrementales (`ratings.ts`).
- *
- * Mercados:
- *  - NBA: ganador, spread (Normal sobre el margen) y total (Normal sobre el total).
- *  - NHL: ganador con tiempo extra incluido, puck line ±1.5 y total, todos sobre la malla de
- *    Poisson de tiempo regular + el gol del tiempo extra/penales cuando hay empate (así cuentan
- *    las casas el marcador final).
- * FD-16: sin nombres de proveedores ni algoritmos en los textos.
- */
 import {
   asMarketKey,
   formatCutTimestamp,
@@ -19,53 +9,42 @@ import {
 import { normalCdf } from "../math.js";
 import { candidatesFromGroups, confidenceIndex, selectPicks } from "../picks.js";
 import type { NhlPrediction, UsPrediction } from "./ratings.js";
-
 export interface UsAnalysisInput {
   sport: "nba" | "nhl";
   game: GameDTO;
   prediction: UsPrediction | NhlPrediction;
-  /** Partidos con los que se calcularon las ratings. */
   gamesSeen: number;
-  /** Partidos jugados por cada equipo en la temporada (para la confianza). */
   homeGamesPlayed: number;
   awayGamesPlayed: number;
   inputsAsOf: string;
   publishedAt: string;
   source: string;
-  /** NBA: desviación del margen y del total. */
   sigmaMargin?: number;
   sigmaTotal?: number;
-  /** NHL: probabilidad de que el local gane el tiempo extra si empatan en regulación. */
   pHomeOvertime?: number;
 }
-
 const clampP = (p: number) => Math.min(1 - 1e-4, Math.max(1e-4, p));
 const half = (x: number) => Math.round(x * 2) / 2;
-/** Línea con .5 para que no haya empate con la casa. */
 const halfLine = (x: number) => {
   const h = half(x);
   return Number.isInteger(h) ? h + 0.5 : h;
 };
-
 function poissonPmf(lambda: number, max: number): number[] {
   const out = [Math.exp(-lambda)];
   for (let g = 1; g <= max; g++) out.push((out[g - 1]! * lambda) / g);
   return out;
 }
-
 interface Markets {
   pHome: number;
   spread: { line: number; home: number; away: number };
   total: { line: number; over: number; under: number };
   teamTotals: { home: { line: number; over: number }; away: { line: number; over: number } };
 }
-
 function nbaMarkets(p: UsPrediction, sigmaMargin: number, sigmaTotal: number): Markets {
   const homeLine = -halfLine(p.expectedMargin);
   const coverHome = clampP(normalCdf((p.expectedMargin + homeLine) / sigmaMargin));
   const totalLine = halfLine(p.expectedTotal);
   const over = clampP(1 - normalCdf((totalLine - p.expectedTotal) / sigmaTotal));
-  // Cada equipo: la mitad de la varianza del total, aproximadamente.
   const sigmaTeam = sigmaTotal / Math.SQRT2;
   const hLine = halfLine(p.expectedHome);
   const aLine = halfLine(p.expectedAway);
@@ -79,7 +58,6 @@ function nbaMarkets(p: UsPrediction, sigmaMargin: number, sigmaTotal: number): M
     },
   };
 }
-
 function nhlMarkets(p: UsPrediction, pHomeOt: number): Markets {
   const max = 12;
   const ph = poissonPmf(p.expectedHome, max);
@@ -97,7 +75,6 @@ function nhlMarkets(p: UsPrediction, pHomeOt: number): Markets {
     for (let j = 0; j <= max; j++) {
       const pr = ph[i]! * pa[j]!;
       if (i === j) {
-        // Empate en regulación: el ganador del tiempo extra/penales suma un gol.
         homeWin += pr * pHomeOt;
         if (i + j + 1 > totalLine) over += pr;
         if (i + 1 > hLine) homeOver += pr * pHomeOt;
@@ -114,7 +91,6 @@ function nhlMarkets(p: UsPrediction, pHomeOt: number): Markets {
       if (j > aLine) awayOver += pr;
     }
   }
-  // Puck line: el favorito da −1.5.
   const homeFav = homeWin >= 0.5;
   const line = homeFav ? -1.5 : 1.5;
   const coverHome = homeFav ? homeByTwo : 1 - awayByTwo;
@@ -125,7 +101,6 @@ function nhlMarkets(p: UsPrediction, pHomeOt: number): Markets {
     teamTotals: { home: { line: hLine, over: clampP(homeOver) }, away: { line: aLine, over: clampP(awayOver) } },
   };
 }
-
 export function analyzeUsGame(input: UsAnalysisInput): GameAnalysis {
   const { sport, game, prediction: p, inputsAsOf, publishedAt, source } = input;
   const nba = sport === "nba";
@@ -145,7 +120,6 @@ export function analyzeUsGame(input: UsAnalysisInput): GameAnalysis {
     p: prob,
     fairOdds: 1 / prob,
   });
-
   const marketGroups: AnalysisMarketGroup[] = [
     {
       group: nba ? "Ganador" : "Ganador (incluye tiempo extra)",
@@ -178,11 +152,9 @@ export function analyzeUsGame(input: UsAnalysisInput): GameAnalysis {
       ],
     },
   ];
-
   const probabilities: MarketProbability[] = marketGroups.flatMap((g) =>
     g.rows.map((r) => ({ market: r.market, selection: r.label, line: r.line, p: r.p, fairOdds: r.fairOdds })),
   );
-
   const digits = nba ? 1 : 2;
   const cut = formatCutTimestamp(inputsAsOf);
   const steps = [
@@ -193,7 +165,6 @@ export function analyzeUsGame(input: UsAnalysisInput): GameAnalysis {
     nba ? "Simulando escenarios de margen y total" : "Simulando marcadores y tiempo extra",
     `${probabilities.length} mercados listos`,
   ];
-
   const restText = (r: number | null) => (r === null ? "sin dato" : r === 0 ? "jugó ayer" : `${r} días de descanso`);
   const factors = [
     { key: "home_projection", label: "Local", value: `${p.expectedHome.toFixed(digits)} ${unit} proyectados`, detail: `${input.homeGamesPlayed} partidos esta temporada` },
@@ -208,7 +179,6 @@ export function analyzeUsGame(input: UsAnalysisInput): GameAnalysis {
       detail: "se define en tiempo extra o penales",
     });
   }
-
   const picks = selectPicks(candidatesFromGroups(marketGroups), { maxScore: 70 });
   const confidence = confidenceIndex({
     favorite: Math.max(pHome, pAway),
@@ -220,7 +190,6 @@ export function analyzeUsGame(input: UsAnalysisInput): GameAnalysis {
     `${leader} gana en ${Math.round(Math.max(pHome, pAway) * 100)} % de los escenarios${nba ? `, por ${Math.abs(p.expectedMargin).toFixed(1)} puntos en promedio` : ""}.`,
     `Se esperan ${p.expectedTotal.toFixed(digits)} ${unit}: ${p.expectedHome.toFixed(digits)} de ${game.home.shortName} y ${p.expectedAway.toFixed(digits)} de ${game.away.shortName}.`,
   ];
-
   return {
     game: game.id,
     picks: picks.map((pk) => ({ ...pk, market: asMarketKey(pk.market) })),

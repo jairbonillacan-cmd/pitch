@@ -1,3 +1,5 @@
+import "../../league-hub.css";
+import "../../referee-rigor.css";
 import "../../sport-outlook.css";
 import "../../alerts-referees.css";
 import "../../atomic-kit.css";

@@ -1,12 +1,7 @@
-/**
- * Reporte legible del dataset de investigación (cuotas y estadísticas).
- */
 import type { ResearchManifest } from "./research-schema.js";
-
 function pct(value: number): string {
   return `${(value * 100).toFixed(1)}%`;
 }
-
 export function renderOddsReport(manifest: ResearchManifest): string {
   const lines: string[] = [
     "# Dataset de investigación: cuotas de cierre y estadísticas de partido",
@@ -34,13 +29,11 @@ export function renderOddsReport(manifest: ResearchManifest): string {
     "| Liga | Filas | Con cuotas | De cierre | Con stats | Emparejadas | Corpus | Cobertura | Sin mapear | Derivados |",
     "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
   ];
-
   for (const league of manifest.leagues) {
     lines.push(
       `| ${league.id} | ${league.rows} | ${league.withOdds} | ${league.withClosingOdds} | ${league.withStats} | ${league.matchedCorpus} | ${league.corpusRows} | ${pct(league.oddsCoverage)} | ${league.unmatchedNames.length} | ${league.fallbackNames.length} |`,
     );
   }
-
   lines.push("", "## Temporadas", "");
   for (const league of manifest.leagues) {
     lines.push(
@@ -54,7 +47,6 @@ export function renderOddsReport(manifest: ResearchManifest): string {
     }
     lines.push("");
   }
-
   if (manifest.leagues.some((league) => league.unmatchedNames.length > 0)) {
     lines.push("## Nombres sin mapear", "");
     for (const league of manifest.leagues) {
@@ -63,7 +55,6 @@ export function renderOddsReport(manifest: ResearchManifest): string {
     }
     lines.push("");
   }
-
   lines.push("## Fuentes", "");
   const available = manifest.sources.filter((source) => source.status !== "unavailable");
   const unavailable = manifest.sources.filter((source) => source.status === "unavailable");
@@ -87,6 +78,5 @@ export function renderOddsReport(manifest: ResearchManifest): string {
     "```",
     "",
   );
-
   return lines.join("\n");
 }

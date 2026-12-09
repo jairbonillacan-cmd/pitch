@@ -132,7 +132,6 @@ function parseTotalDirectionAndLine(pick: MatchPick): {
 function crossAxisContradictionReason(a: MatchPick, b: MatchPick): string | null {
   const pair: [MatchPick, MatchPick] = [a, b];
 
-  // 1) Ambos anotan: Sí + Menos de X goles (con X < 2, ej. Menos de 0.5 o 1.5) o Total de equipo Menos de 0.5
   const bttsYes = pair.find((p) => p.conflictGroup === "btts_yes");
   const bttsNo = pair.find((p) => p.conflictGroup === "btts_no");
   const totalPick = pair.find((p) => getPickAxis(p) === "totals");
@@ -147,12 +146,10 @@ function crossAxisContradictionReason(a: MatchPick, b: MatchPick): string | null
     }
   }
 
-  // 2) Ambos anotan: No + línea alta de goles totales (>= 4.5)
   if (bttsNo && totalPick && totalInfo && totalInfo.dir === "over" && totalInfo.teamSide === null && totalInfo.line >= 4.5) {
     return `Selecciones incompatibles: «${bttsNo.label}» choca con una línea alta de goles («${totalPick.label}»).`;
   }
 
-  // 3) Resultado / Ganador vs Totales imposibles (ej. Ganador + Menos de 0.5 goles, o Empate + BTTS No + Más de 0.5)
   const outcomePick = pair.find((p) => getPickAxis(p) === "outcome");
   if (outcomePick && totalPick && totalInfo) {
     const sel = outcomePick.selectionKey.toLowerCase();
@@ -179,10 +176,6 @@ function crossAxisContradictionReason(a: MatchPick, b: MatchPick): string | null
   return null;
 }
 
-/**
- * Reglas explícitas de lo que NO puede entrar o combinarse en un parlay.
- * Se muestra en el armador para que el usuario tenga total claridad.
- */
 export const PARLAY_NON_COMBINABLE_RULES: ReadonlyArray<{
   readonly title: string;
   readonly detail: string;
@@ -204,15 +197,6 @@ export const PARLAY_NON_COMBINABLE_RULES: ReadonlyArray<{
     detail: "El marcador exacto no es combinable en SGP, ni selecciones que se anulan entre sí (como «Ambos anotan: Sí» con «Menos de 1.5 goles»).",
   },
 ];
-
-/**
- * Reglas del Boleto Combinado / Parlay Inteligente:
- * - Sin tope artificial de selecciones (mínimo 2 para sellar el boleto; puedes agregar todas las que quieras).
- * - No se permiten picks bloqueados, con cuota cerrada (<= 1.01), de partidos en vivo (LIVE) ni finalizados (FT).
- * - Si allowSgp === false (por defecto): máximo 1 pick por partido.
- * - Si allowSgp === true: hasta 2 picks de distinto eje del mismo partido, bloqueando mercados redundantes,
- *   marcador exacto en SGP y contradicciones lógicas cruzadas.
- */
 export function checkParlayCompatibility(
   existingLegs: readonly ParlayLeg[],
   candidate: MatchPick,
@@ -260,7 +244,6 @@ export function checkParlayCompatibility(
       reason: `Máximo ${MAX_PARLAY_LEGS} selecciones por parlay.`,
     };
   }
-
   const sameGameLegs = existingLegs.filter((leg) => leg.pick.gameId === candidate.gameId);
   if (!allowSgp && sameGameLegs.length >= 1) {
     return {
@@ -277,12 +260,10 @@ export function checkParlayCompatibility(
       reason: "Máximo 2 selecciones del mismo partido (SGP) por boleto.",
     };
   }
-
   const candidateAxis = getPickAxis(candidate);
   for (const sameLeg of sameGameLegs) {
     const existing = sameLeg.pick;
     const existingAxis = getPickAxis(existing);
-
     if (candidateAxis === "exact_score" || existingAxis === "exact_score") {
       return {
         allowed: false,
@@ -290,7 +271,6 @@ export function checkParlayCompatibility(
         reason: "El marcador exacto ya fija ganador, goles y ambos anotan; no se puede combinar con otra selección del mismo partido.",
       };
     }
-
     const gA = existing.conflictGroup;
     const gB = candidate.conflictGroup;
     if (
@@ -304,7 +284,6 @@ export function checkParlayCompatibility(
         reason: `Selecciones incompatibles en el mismo partido («${existing.label}» choca con «${candidate.label}»).`,
       };
     }
-
     if (candidateAxis !== "other" && candidateAxis === existingAxis) {
       const axisName =
         candidateAxis === "outcome"
@@ -318,7 +297,6 @@ export function checkParlayCompatibility(
         reason: `No se pueden combinar dos selecciones de ${axisName} del mismo partido («${existing.label}» y «${candidate.label}» son redundantes o opuestas).`,
       };
     }
-
     const crossReason = crossAxisContradictionReason(existing, candidate);
     if (crossReason) {
       return {
@@ -331,38 +309,25 @@ export function checkParlayCompatibility(
 
   return { allowed: true };
 }
-
 export type ParlayRiskLevel = "bajo" | "medio" | "alto" | "muy_alto" | "extremo";
-
 export interface ParlayRiskAssessment {
   level: ParlayRiskLevel;
   label: string;
   shortLabel: string;
   tone: "success" | "info" | "warning" | "danger";
-  /** Porcentaje 8–100 para barra visual de riesgo. */
   meterPct: number;
-  /** Frecuencia esperada («1 de cada N veces»). */
+
   oneIn: number;
-  /** Resumen en una línea de la dificultad real del boleto. */
+
   headline: string;
-  /** Consejo práctico (eslabón más exigente y stake recomendado). */
   guidance: string;
-  /** Unidades máximas sugeridas según la varianza. */
   suggestedMaxUnits: number;
-  /** Selección con menor probabilidad individual del boleto (`null` si está vacío). */
   weakestLeg: { label: string; matchLabel: string; p: number } | null;
-  /** Advertencias activas por cantidad de selecciones, probabilidad baja o correlación SGP. */
   warnings: string[];
 }
-
-/**
- * Evalúa en tiempo real el riesgo de cualquier boleto combinado según su probabilidad conjunta,
- * número de selecciones, pata más débil y correlación de mismo partido (SGP).
- */
 export function assessParlayRisk(summary: Pick<ParlaySummary, "legs" | "combinedProbability" | "hasSgpCorrelation" | "sgpPairsCount">): ParlayRiskAssessment {
   const n = summary.legs.length;
   const p = summary.combinedProbability;
-
   if (n === 0 || p <= 0) {
     return {
       level: "bajo",
@@ -378,14 +343,12 @@ export function assessParlayRisk(summary: Pick<ParlaySummary, "legs" | "combined
       warnings: [],
     };
   }
-
   let weakest: { label: string; matchLabel: string; p: number } | null = null;
   for (const { pick } of summary.legs) {
     if (!weakest || pick.p < weakest.p) {
       weakest = { label: pick.label, matchLabel: pick.matchLabel, p: pick.p };
     }
   }
-
   const probRank =
     p >= 0.42
       ? 0
@@ -407,7 +370,6 @@ export function assessParlayRisk(summary: Pick<ParlaySummary, "legs" | "combined
             ? 3
             : 4;
   const rank = n === 1 ? probRank : Math.max(probRank, legRank);
-
   const specs: ReadonlyArray<{
     level: ParlayRiskLevel;
     label: string;
@@ -451,12 +413,10 @@ export function assessParlayRisk(summary: Pick<ParlaySummary, "legs" | "combined
       suggestedMaxUnits: 0.25,
     },
   ];
-
   const chosen = specs[rank] ?? specs[4]!;
   const oneIn = Math.max(1, Math.round(1 / Math.max(p, 0.0001)));
   const meterPct = Math.min(100, Math.max(10, Math.round((1 - Math.pow(Math.max(p, 0.0005), 0.38)) * 100)));
   const pctText = p * 100 < 0.1 ? "< 0.1" : (p * 100).toFixed(1);
-
   const warnings: string[] = [];
   if (n === 1) {
     warnings.push("Un parlay requiere al menos 2 selecciones para poder sellarse.");
@@ -470,7 +430,6 @@ export function assessParlayRisk(summary: Pick<ParlaySummary, "legs" | "combined
   if (summary.hasSgpCorrelation) {
     warnings.push("Contiene selecciones del mismo partido (SGP): probabilidad ajustada por dependencia.");
   }
-
   const headline =
     n === 1
       ? `1 selección activa (${pctText} %) · agrega otra para formar parlay`
@@ -479,7 +438,6 @@ export function assessParlayRisk(summary: Pick<ParlaySummary, "legs" | "combined
     weakest && n >= 2
       ? `Selección más exigente: ${weakest.label} (${(weakest.p * 100).toFixed(1)} %) · Stake prudente ≤ ${chosen.suggestedMaxUnits}u`
       : `Stake prudente recomendado ≤ ${chosen.suggestedMaxUnits}u`;
-
   return {
     level: chosen.level,
     label: chosen.label,
@@ -494,11 +452,6 @@ export function assessParlayRisk(summary: Pick<ParlaySummary, "legs" | "combined
     warnings,
   };
 }
-
-/**
- * Calcula probabilidad conjunta, ajuste SGP de correlación (Geodesic v2.0),
- * momio justo sin vig, momio combinado de casa y ventaja esperada.
- */
 export function computeParlaySummary(
   legs: readonly ParlayLeg[],
   stakeUnits: number = 1.0,
@@ -520,11 +473,9 @@ export function computeParlaySummary(
       projectedProfitUnits: 0,
     };
   }
-
   const byGameLegs = new Map<string, MatchPick[]>();
   let rawProb = 1;
   let bookDecimal = 1;
-
   for (const { pick } of legs) {
     rawProb *= pick.p;
     bookDecimal *= pickReferenceDecimal(pick);
@@ -532,14 +483,11 @@ export function computeParlaySummary(
     list.push(pick);
     byGameLegs.set(pick.gameId, list);
   }
-
   let sgpPairsCount = 0;
   let sgpFactor = 1;
   for (const gamePicks of byGameLegs.values()) {
     if (gamePicks.length < 2) continue;
     sgpPairsCount += 1;
-    // Estimación direccional inmediata (refinada al vuelo por la Cópula Student-t v5.1 en /api/parlays/sgp):
-    // Over + BTTS Sí o Local + Over se refuerzan ligeramente; Under + BTTS Sí o Local + Under se penalizan.
     const hasOver = gamePicks.some(
       (p) => p.conflictGroup === "over_total" || p.conflictGroup === "btts_yes",
     );
@@ -559,7 +507,6 @@ export function computeParlaySummary(
       sgpFactor *= 0.96;
     }
   }
-
   const sgpCorrelationDirection: ParlaySummary["sgpCorrelationDirection"] =
     sgpPairsCount === 0
       ? undefined
@@ -593,17 +540,14 @@ export function computeParlaySummary(
     projectedProfitUnits,
   };
 }
-
 const MAX_PARLAY_EV_PCT = 18;
 const MAX_PARLAY_EDGE_PTS = 12;
 const PARLAY_EDGE_CLAMP_MIN = -6;
 const PARLAY_EDGE_CLAMP_MAX = 10;
-
 export function clampParlayEdgePts(edgePts: number | null | undefined): number {
   if (typeof edgePts !== "number" || !Number.isFinite(edgePts)) return 0;
   return Math.min(PARLAY_EDGE_CLAMP_MAX, Math.max(PARLAY_EDGE_CLAMP_MIN, edgePts));
 }
-
 export function isParlayPickOutlier(pick: MatchPick): boolean {
   if (
     typeof pick.edgePts === "number" &&
@@ -624,7 +568,6 @@ export function isParlayPickOutlier(pick: MatchPick): boolean {
   }
   return false;
 }
-
 export function parlayMarketDiversityKey(pick: MatchPick): string {
   const rawMarket = (pick.market ?? "").toLowerCase();
   const normMarket =
@@ -665,11 +608,9 @@ export function parlayMarketDiversityKey(pick: MatchPick): string {
                   : s;
   return `${normMarket}|${lineToken}|${direction}`;
 }
-
 export function maxSameMarketLegsFor(targetLegs: number): number {
   return targetLegs <= 3 ? 1 : 2;
 }
-
 export interface AutoParlayOptions {
   leagues: readonly LeagueId[];
   risk: RiskBand;
@@ -677,11 +618,6 @@ export interface AutoParlayOptions {
   allowSgp: boolean;
   viewerRole: ViewerRole;
 }
-
-/**
- * Auto-Armador Inteligente: elige los mejores picks desbloqueados filtrando por ligas,
- * nivel de riesgo (Conservador / Medio / Arriesgado) y reglas de compatibilidad.
- */
 export function buildSmartAutoParlay(
   games: readonly PlatformGame[],
   options: AutoParlayOptions,
@@ -689,7 +625,6 @@ export function buildSmartAutoParlay(
   const targetLegs = Math.min(MAX_PARLAY_LEGS, Math.max(2, Math.round(options.legCount)));
   const leagueSet = new Set(options.leagues);
   const candidateEntries: Array<{ readonly game: PlatformGame; readonly pick: MatchPick }> = [];
-
   for (const game of games) {
     if (game.status === "FT" || game.status === "LIVE") continue;
     if (leagueSet.size > 0 && !leagueSet.has(game.league)) continue;
@@ -699,7 +634,6 @@ export function buildSmartAutoParlay(
       candidateEntries.push({ game, pick });
     }
   }
-
   const scoreCandidate = (entry: { readonly game: PlatformGame; readonly pick: MatchPick }): number => {
     const { game, pick } = entry;
     const boundedEdge = clampParlayEdgePts(pick.edgePts);
@@ -731,15 +665,12 @@ export function buildSmartAutoParlay(
       (pick.confidenceScore ?? 0) * 0.15
     );
   };
-
   const sorted = candidateEntries
     .slice()
     .sort((a, b) => scoreCandidate(b) - scoreCandidate(a) || a.pick.id.localeCompare(b.pick.id));
-
   const selected: ParlayLeg[] = [];
   const diversityCap = maxSameMarketLegsFor(targetLegs);
   const diversityCounts = new Map<string, number>();
-
   for (const { pick } of sorted) {
     if (selected.length >= targetLegs) break;
     const key = parlayMarketDiversityKey(pick);
@@ -763,7 +694,6 @@ export function buildSmartAutoParlay(
       }
     }
   }
-
   if (selected.length < targetLegs) {
     for (const { pick } of sorted) {
       if (selected.length >= targetLegs) break;
@@ -773,6 +703,5 @@ export function buildSmartAutoParlay(
       }
     }
   }
-
   return selected;
 }

@@ -1,8 +1,3 @@
-/**
- * «Dónde está el dinero» (FD-20): volumen por resultado en mercados de predicción comparado con
- * la probabilidad del modelo. Nunca nombra al proveedor (FD-16) y siempre aclara que no es dinero
- * de casas mexicanas.
- */
 import {
   MARKET_PULSE_LEAN_GAP,
   formatPercent,
@@ -11,7 +6,6 @@ import {
   type MarketPulseView,
 } from "@pitchlab/contracts";
 import { Badge } from "./components/ui/badge";
-
 const COMPACT = new Intl.NumberFormat("es-MX", { notation: "compact", maximumFractionDigits: 1 });
 const TIME = new Intl.DateTimeFormat("es-MX", {
   day: "numeric",
@@ -20,7 +14,6 @@ const TIME = new Intl.DateTimeFormat("es-MX", {
   minute: "2-digit",
   timeZone: "America/Mexico_City",
 });
-
 export function formatPulseVolume(
   volume: number,
   unit: MarketPulseView["unit"],
@@ -30,7 +23,6 @@ export function formatPulseVolume(
   if (unit === "usd") return `US$${n}`;
   return short ? n : `${n} contratos`;
 }
-
 export function MarketPulsePanel({
   pulse,
   labels,
@@ -53,10 +45,8 @@ export function MarketPulsePanel({
       </section>
     );
   }
-
   const lean = marketPulseLean(pulse, model);
   const top = [...pulse.sides].sort((a, b) => b.share - a.share)[0];
-
   return (
     <section
       className="pulse panel"
@@ -77,7 +67,6 @@ export function MarketPulsePanel({
           <span className="caption muted">negociados</span>
         </div>
       </div>
-
       <div
         className={`psplit pulse-stack${pulse.thin ? " is-thin" : ""}`}
         role="img"
@@ -94,7 +83,6 @@ export function MarketPulsePanel({
           />
         ))}
       </div>
-
       <table className="pulse-table">
         <caption className="sr-only">Reparto del dinero frente a la probabilidad del modelo</caption>
         <thead>
@@ -149,7 +137,6 @@ export function MarketPulsePanel({
           })}
         </tbody>
       </table>
-
       {pulse.thin ? (
         <p className="pulse-read small secondary" data-pulse-read="thin">
           Poco volumen todavía: el reparto aún no dice nada. Vuelve cerca del inicio, cuando entra
@@ -170,12 +157,10 @@ export function MarketPulsePanel({
           {Math.round(MARKET_PULSE_LEAN_GAP * 100)} puntos por encima de su probabilidad.
         </p>
       )}
-
     </section>
   );
 }
 
-/** Cómo leer el panel de dinero: qué mide y qué no. */
 export function MarketPulseGuide(): React.JSX.Element {
   return (
     <section className="pulse-guide" aria-labelledby="pulse-guide-title">

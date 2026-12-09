@@ -1,23 +1,13 @@
-/**
- * `pnpm --filter @pitchlab/ingest providers:check`
- *
- * Comprueba que cada proveedor configurado responde con la clave cargada en `.env.local`.
- * Hace una sola llamada barata por proveedor y nunca imprime claves ni cuerpos de respuesta.
- */
 import { resolve } from "node:path";
 import { loadRootEnvFiles } from "../env.js";
 import { describeProviders, readProviderConfigs } from "./config.js";
-
 const ROOT_DIR = resolve(import.meta.dirname, "..", "..", "..", "..");
-
 async function main(): Promise<void> {
   const loaded = loadRootEnvFiles(ROOT_DIR);
   console.log(`Archivos de entorno leídos: ${loaded.length ? loaded.join(", ") : "ninguno"}`);
-
   const summaries = describeProviders();
   const configs = readProviderConfigs();
   let failures = 0;
-
   for (const summary of summaries) {
     const cfg = configs[summary.id];
     if (!cfg.enabled) {
@@ -40,8 +30,6 @@ async function main(): Promise<void> {
       console.log(`- ${summary.displayName}: sin respuesta (${reason})`);
     }
   }
-
   if (failures > 0) process.exitCode = 1;
 }
-
 await main();

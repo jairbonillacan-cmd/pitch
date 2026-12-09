@@ -1,0 +1,77 @@
+name: App Crons (Portable ADR-050)
+
+on:
+  schedule:
+    - cron: "0 12 * * *"
+    - cron: "0 15 * * *"
+    - cron: "0 16 * * *"
+    - cron: "0 14 * * 1"
+    - cron: "0 15 1 * *"
+  workflow_dispatch:
+    inputs:
+      job:
+        description: "Endpoint cron a ejecutar"
+        required: true
+        default: "settle-picks"
+        type: choice
+        options:
+          - settle-picks
+          - tipster-payouts
+          - push-alerts
+          - weekly-digest
+          - monthly-record
+          - all
+
+permissions:
+  contents: read
+
+concurrency:
+  group: app-crons-${{ github.event.schedule || inputs.job || 'manual' }}
+  cancel-in-progress: false
+
+jobs:
+  dispatch-cron:
+    name: Ejecutar cron HTTP portable
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    if: >-
+      (github.event_name == 'workflow_dispatch' || vars.PITCHLAB_ENABLE_GH_CRONS == 'true') &&
+      vars.PITCHLAB_BASE_URL != ''
+    env:
+      BASE_URL: ${{ vars.PITCHLAB_BASE_URL }}
+      CRON_SECRET: ${{ secrets.CRON_SECRET }}
+    steps:
+      - name: Invocar endpoints /api/cron con Authorization Bearer
+        run: |
+          set -euo pipefail
+          if [ -z "$CRON_SECRET" ]; then
+            echo "::notice title=CRON_SECRET faltante::Configura secrets.CRON_SECRET y vars.PITCHLAB_BASE_URL para habilitar crons portables."
+            exit 0
+          fi
+          BASE="${BASE_URL%/}"
+          invoke() {
+            local path="$1"
+            echo "Ejecutando GET ${BASE}/api/cron/${path} ..."
+            curl -fsS --max-time 60 --retry 2 --retry-delay 3 \
+              -H "Authorization: Bearer ${CRON_SECRET}" \
+              "${BASE}/api/cron/${path}"
+            echo ""
+          }
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            if [ "${{ inputs.job }}" = "all" ]; then
+              for j in settle-picks tipster-payouts push-alerts weekly-digest monthly-record; do
+                invoke "$j"
+              done
+            else
+              invoke "${{ inputs.job }}"
+            fi
+            exit 0
+          fi
+          case "${{ github.event.schedule }}" in
+            "0 12 * * *") invoke "settle-picks" ;;
+            "0 15 * * *") invoke "tipster-payouts" ;;
+            "0 16 * * *") invoke "push-alerts" ;;
+            "0 14 * * 1") invoke "weekly-digest" ;;
+            "0 15 1 * *") invoke "monthly-record" ;;
+            *) echo "Horario sin mapeo: ${{ github.event.schedule }}" ;;
+          esac

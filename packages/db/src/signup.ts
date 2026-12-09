@@ -1,16 +1,10 @@
-/**
- * Paso 2 del registro (F4): fecha de nacimiento, consentimientos con versión, atribución del
- * referido y la prueba de 7 días sin tarjeta (Mes 1), con el escudo de un solo correo por prueba.
- */
 import { createHash } from "node:crypto";
 import { and, countDistinct, eq, gte, inArray, isNotNull, ne, sql } from "drizzle-orm";
 import { grantDays, type Db } from "./billing";
 import { withDbTransaction } from "./client";
 import { referralGrants, tipsterAttributions, tipsterProfiles, trialFingerprints, users } from "./schema";
 import { ensureUserSpeiReference } from "./transfers";
-
 const STRICT_CANONICAL_NUMBER_RE = /^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/;
-
 function parseStrictDbNumber(raw: unknown): number | null {
   if (typeof raw === "number") {
     return Number.isFinite(raw) ? (raw === 0 ? 0 : raw) : null;
@@ -23,20 +17,13 @@ function parseStrictDbNumber(raw: unknown): number | null {
   }
   return null;
 }
-
 export const TRIAL_M1_DAYS = 7;
 export const MIN_SIGNUP_AGE = 18;
 export const SIGNUP_CONSENT_VERSION = "2026-11-11";
 export const MAX_TRIALS_PER_DEVICE = 2;
 export const MAX_TRIALS_PER_SUBNET_24H = 3;
-
-/** Usuario: 3 a 20 caracteres, minúsculas, números y guion bajo; empieza con letra. */
 export const HANDLE_PATTERN = /^[a-z][a-z0-9_]{2,19}$/;
 
-/**
- * Usuarios que no se pueden tomar: rutas y palabras del sistema, y los perfiles de ejemplo
- * que ya existen en la app (Comunidad, ranking y tipsters).
- */
 export const RESERVED_HANDLES: ReadonlySet<string> = new Set([
   "admin", "administrador", "api", "app", "ayuda", "cuenta", "entrar", "help", "login",
   "me", "mod", "moderador", "null", "pitchlab", "pitch_lab", "precio", "registro", "root",
@@ -44,22 +31,16 @@ export const RESERVED_HANDLES: ReadonlySet<string> = new Set([
   "andres_l", "carlos_quant", "diego_tactico", "jair_founder", "luis_f", "mariana_t",
   "paola_c", "rodrigo_p", "socio_pl", "sofia_nfl", "valeria_g",
 ]);
-
-/** Quita la @, espacios y mayúsculas. */
 export function normalizeHandle(raw: string): string {
   return raw.trim().replace(/^@+/, "").toLowerCase();
 }
-
 export type HandleCheck = { ok: true; handle: string } | { ok: false; reason: "formato" | "reservado" };
-
 export function checkHandleFormat(raw: string): HandleCheck {
   const handle = normalizeHandle(raw);
   if (!HANDLE_PATTERN.test(handle)) return { ok: false, reason: "formato" };
   if (RESERVED_HANDLES.has(handle)) return { ok: false, reason: "reservado" };
   return { ok: true, handle };
 }
-
-/** ¿Está libre? `exceptUserId` permite conservar el propio. */
 export async function isHandleAvailable(db: Db, handle: string, exceptUserId?: string): Promise<boolean> {
   const where = exceptUserId
     ? and(sql`lower(${users.handle}) = ${handle}`, ne(users.id, exceptUserId))
@@ -67,8 +48,6 @@ export async function isHandleAvailable(db: Db, handle: string, exceptUserId?: s
   const [row] = await db.select({ id: users.id }).from(users).where(where);
   return !row;
 }
-
-/** Reconoce la colisión del usuario en Postgres.js y PGlite. */
 export function isHandleConflict(error: unknown): boolean {
   if (!error || typeof error !== "object") return false;
   const databaseError = "cause" in error ? error.cause : error;
@@ -78,8 +57,6 @@ export function isHandleConflict(error: unknown): boolean {
     "constraint" in databaseError ? databaseError.constraint : null;
   return constraint === "users_handle_unique";
 }
-
-/** Sugerencia libre a partir del nombre o del correo (para prellenar el campo). */
 export async function suggestHandle(db: Db, base: string): Promise<string> {
   const ascii = base
     .normalize("NFD")
@@ -97,11 +74,9 @@ export async function suggestHandle(db: Db, base: string): Promise<string> {
   }
   return `${stem.slice(0, 12)}${Math.floor(1000 + Math.random() * 9000)}`;
 }
-
 function cleanHandleToken(raw: string): string {
   return raw.replace(/[^a-z0-9]/g, "");
 }
-
 function addCandidate(list: string[], seen: Set<string>, raw: string): void {
   const clean = raw
     .replace(/[^a-z0-9_]+/g, "_")
@@ -114,21 +89,14 @@ function addCandidate(list: string[], seen: Set<string>, raw: string): void {
   seen.add(clean);
   list.push(clean);
 }
-
-/**
- * Genera una lista ordenada de candidatos válidos para `@usuario` (sin consultar BD):
- * combina nombre, nombre+apellido, inicial+apellido, variantes compactas y sufijos numéricos.
- */
 export function buildHandleCandidates(bases: readonly string[], limit = 24): string[] {
   const max = Math.max(1, Math.min(60, Math.floor(limit)));
   const primary: string[] = [];
   const seen = new Set<string>();
   const fallbackStems: string[] = [];
-
   for (const rawBase of bases) {
     const trimmed = rawBase.trim();
     if (!trimmed) continue;
-    // En correos tomamos solo la parte local sin +etiqueta para nunca filtrar dominios en sugerencias.
     const local = trimmed.includes("@") ? (trimmed.split("@")[0] ?? "").split("+")[0] ?? "" : trimmed;
     const ascii = local.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
     const tokens = ascii.split(/[^a-z0-9]+/).map(cleanHandleToken).filter(Boolean);
@@ -138,7 +106,6 @@ export function buildHandleCandidates(bases: readonly string[], limit = 24): str
     const last = tokens[tokens.length - 1] ?? "";
     const letterFirst = first.replace(/^[^a-z]+/, "");
     const letterLast = last.replace(/^[^a-z]+/, "");
-
     if (tokens.length >= 2 && letterFirst.length > 0 && letterLast.length > 0) {
       addCandidate(primary, seen, `${letterFirst}_${letterLast}`);
       if (letterFirst.length >= 3) addCandidate(primary, seen, letterFirst);
@@ -158,7 +125,6 @@ export function buildHandleCandidates(bases: readonly string[], limit = 24): str
     }
     if (primary.length >= max) break;
   }
-
   if (primary.length === 0) {
     for (const stem of fallbackStems) {
       if (primary.length >= max) break;
@@ -168,7 +134,6 @@ export function buildHandleCandidates(bases: readonly string[], limit = 24): str
   if (primary.length === 0) {
     addCandidate(primary, seen, "socio");
   }
-
   const result = [...primary];
   const suffixBases = primary.slice(0, 4);
   for (let num = 2; num <= 25 && result.length < max; num += 1) {
@@ -179,13 +144,8 @@ export function buildHandleCandidates(bases: readonly string[], limit = 24): str
       addCandidate(result, seen, `${head}${suffix}`);
     }
   }
-
   return result.slice(0, max);
 }
-
-/**
- * Devuelve hasta `count` `@usuario` distintos, válidos y libres para proponer en el registro.
- */
 export async function suggestHandles(
   db: Db,
   bases: readonly string[],
@@ -196,7 +156,6 @@ export async function suggestHandles(
   if (target <= 0) return [];
   const capped = Math.min(10, target);
   const candidates = buildHandleCandidates(bases, Math.max(24, capped * 8));
-
   const takenRows =
     candidates.length > 0
       ? await db
@@ -211,7 +170,6 @@ export async function suggestHandles(
   const taken = new Set(
     takenRows.map((row) => row.handle?.toLowerCase()).filter((h): h is string => Boolean(h)),
   );
-
   const chosen: string[] = [];
   const pickedSet = new Set<string>();
   for (const candidate of candidates) {
@@ -222,7 +180,6 @@ export async function suggestHandles(
     }
   }
 
-  // Respaldo aleatorio si todos los sufijos cortos ya estaban tomados.
   const baseStem = (candidates[0] ?? "socio").slice(0, 12).replace(/_+$/, "") || "socio";
   for (let attempt = 0; attempt < 24 && chosen.length < capped; attempt += 1) {
     const candidate = `${baseStem}${Math.floor(1000 + Math.random() * 9000)}`;
@@ -237,16 +194,11 @@ export async function suggestHandles(
   }
   return chosen;
 }
-
-/** Nombre visible: 2 a 40 caracteres, sin saltos de línea. */
 export function cleanDisplayName(raw: string): string | null {
   const name = raw.replace(/\s+/g, " ").trim();
   return name.length >= 2 && name.length <= 40 ? name : null;
 }
-
 export const sha256Hex = (value: string): string => createHash("sha256").update(value).digest("hex");
-
-/** Años cumplidos a `today` (UTC) para una fecha `AAAA-MM-DD`; null si la fecha no existe. */
 export function ageFromIsoDate(iso: string, today: Date): number | null {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
   if (!m) return null;
@@ -259,19 +211,15 @@ export function ageFromIsoDate(iso: string, today: Date): number | null {
   if (beforeBirthday) age -= 1;
   return age;
 }
-
 export interface CompleteSignupInput {
   userId: string;
-  /** Nombre visible y usuario (@handle) elegidos en el paso 2. */
   displayName: string;
   handle: string;
   birthDate: string;
   termsVersion: string;
   analyticsConsent: boolean;
   marketingConsent: boolean;
-  /** Código de quien invitó (`?code=`), si llegó con uno. */
   referralCode?: string | null;
-  /** Prueba sin tarjeta: solo si la bandera «Mes 1 sin tarjeta» está encendida. */
   trial: null | {
     canonicalEmail: string;
     provider: "google" | "email" | null;
@@ -283,7 +231,6 @@ export interface CompleteSignupInput {
   };
   now: Date;
 }
-
 export type CompleteSignupResult =
   | { ok: true; trial: "concedida" | "ya_usada" | "apagada"; referral: "registrado" | "ninguno" }
   | {
@@ -297,7 +244,6 @@ export type CompleteSignupResult =
         | "usuario_reservado"
         | "usuario_ocupado";
     };
-
 export async function completeSignup(db: Db, input: CompleteSignupInput): Promise<CompleteSignupResult> {
   const age = ageFromIsoDate(input.birthDate, input.now);
   if (age === null || age > 120) return { ok: false, reason: "fecha_invalida" };
@@ -323,7 +269,6 @@ export async function completeSignup(db: Db, input: CompleteSignupInput): Promis
         .where(eq(users.id, input.userId))
         .for("update");
       if (!current) return { ok: false, reason: "fecha_invalida" };
-
       if (current.isAdult && current.handle && current.termsAcceptedAt) {
         const [fingerprint] = input.trial
           ? await tx
@@ -338,11 +283,9 @@ export async function completeSignup(db: Db, input: CompleteSignupInput): Promis
           : "apagada";
         return { ok: true, trial, referral: "ninguno" };
       }
-
       if (!(await isHandleAvailable(tx, handleCheck.handle, input.userId))) {
         return { ok: false, reason: "usuario_ocupado" };
       }
-
       await tx.update(users)
         .set({
           displayName,
@@ -355,9 +298,7 @@ export async function completeSignup(db: Db, input: CompleteSignupInput): Promis
           marketingConsent: input.marketingConsent,
         })
         .where(eq(users.id, input.userId));
-
       await ensureUserSpeiReference(tx, input.userId);
-
       const referral = await attributeReferral(tx, input.userId, input.referralCode, current.referralCode);
       return grantSignupTrial(tx, input, referral);
     });
@@ -373,13 +314,11 @@ async function grantSignupTrial(
   referral: "registrado" | "ninguno",
 ): Promise<CompleteSignupResult> {
   if (!input.trial) return { ok: true, trial: "apagada", referral };
-
   const emailSha = sha256Hex(input.trial.canonicalEmail);
   await db.execute(sql`SELECT pg_advisory_xact_lock(hashtext(${`trial:${emailSha}`})::bigint)`);
   if (!input.trial.unknownDevice && input.trial.deviceFpHash) {
     await db.execute(sql`SELECT pg_advisory_xact_lock(hashtext(${`trial_dev:${input.trial.deviceFpHash}`})::bigint)`);
   }
-
   const [seen] = await db
     .select({ userId: trialFingerprints.userId, decision: trialFingerprints.decision })
     .from(trialFingerprints)
@@ -419,7 +358,6 @@ async function grantSignupTrial(
         return { ok: true, trial: "ya_usada", referral };
       }
     }
-
     if (!input.trial.unknownSubnet && input.trial.ipSubnetHash) {
       const since24h = new Date(input.now.getTime() - 24 * 3_600_000);
       const [subRow] = await db
@@ -452,7 +390,6 @@ async function grantSignupTrial(
         return { ok: true, trial: "ya_usada", referral };
       }
     }
-
     const inserted = await db
       .insert(trialFingerprints)
       .values({
@@ -471,7 +408,6 @@ async function grantSignupTrial(
       .returning({ id: trialFingerprints.id });
     if (!inserted.length) return { ok: true, trial: "ya_usada", referral };
   }
-
   await grantDays(db, {
     userId: input.userId,
     sourceKind: "trial_m1_nocard",
@@ -481,7 +417,6 @@ async function grantSignupTrial(
   });
   return { ok: true, trial: "concedida", referral };
 }
-
 async function attributeReferral(
   db: Db,
   userId: string,
@@ -500,12 +435,6 @@ async function attributeReferral(
     .returning({ id: referralGrants.id });
   return inserted.length ? "registrado" : "ninguno";
 }
-
-/**
- * Código promocional de un tipster activo: deja la atribución para que sus pagos generen
- * comisión (`applyInvoicePaidEffects`). El invitado conserva la prueba normal de 7 días, que
- * ya cubre los 5 del código. Antes estos códigos se ignoraban (P0-05, auditoría 2026-11-13).
- */
 async function attributeTipster(db: Db, userId: string, code: string): Promise<"registrado" | "ninguno"> {
   const [tipster] = await db
     .select({ userId: tipsterProfiles.userId, isActive: tipsterProfiles.isActive })
@@ -519,8 +448,6 @@ async function attributeTipster(db: Db, userId: string, code: string): Promise<"
     .returning({ id: tipsterAttributions.id });
   return inserted.length ? "registrado" : "ninguno";
 }
-
-/** ¿Ya completó el paso 2 (mayor de edad, términos y usuario elegido)? */
 export async function signupCompleted(db: Db, userId: string): Promise<boolean> {
   const [row] = await db
     .select({ id: users.id })
@@ -535,7 +462,6 @@ export async function signupCompleted(db: Db, userId: string): Promise<boolean> 
     );
   return Boolean(row);
 }
-
 export interface ViewerProfile {
   handle: string | null;
   displayName: string | null;
@@ -543,8 +469,6 @@ export interface ViewerProfile {
   referralCode: string | null;
   avatarUrl: string | null;
 }
-
-/** Datos públicos del socio para la interfaz (nunca la fecha de nacimiento). */
 export async function viewerProfile(db: Db, userId: string): Promise<ViewerProfile | null> {
   const [row] = await db
     .select({
@@ -564,8 +488,6 @@ export interface ReferralHostInfo {
   referrerEmail: string;
   referrerDisplayName: string | null;
 }
-
-/** Obtiene los datos del anfitrión cuando un socio acaba de registrarse usando su enlace de referido. */
 export async function findFriendReferrerForUser(
   db: Db,
   referredUserId: string,

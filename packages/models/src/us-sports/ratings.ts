@@ -1,29 +1,14 @@
-/**
- * Ratings incrementales para NBA y NHL (walk-forward: se predice con lo previo y luego se actualiza).
- *
- * Lo mejor de los dos lados:
- *  - De PitchLab: ratings de ataque/defensa con regresión entre temporadas, probabilidades
- *    calibradas (Normal en NBA, Poisson en NHL) y validación walk-forward.
- *  - De Astra: ajuste explícito por descanso y back-to-back (en NBA ellos lo tienen y el motor
- *    v3.0 de PitchLab no) y separación del tiempo extra en NHL.
- *  - Corrige a Astra: en NHL el gol del tiempo extra o de penales NO entra a las tasas de goles
- *    de tiempo regular (Astra lo mezclaba), y el empate al final de la regulación se resuelve
- *    aparte con una probabilidad de tiempo extra.
- */
 import { normalCdf } from "../math.js";
-
 export interface UsGame {
-  date: string; // AAAA-MM-DD (UTC)
+  date: string;
   season: string;
   home: string;
   away: string;
   homeScore: number;
   awayScore: number;
-  /** NHL: definido en tiempo extra o penales (el marcador final incluye el gol decisivo). */
   overtime?: boolean;
   shootout?: boolean;
 }
-
 export interface UsPrediction {
   pHome: number;
   expectedHome: number;
@@ -34,39 +19,27 @@ export interface UsPrediction {
   restAway: number | null;
 }
 
-/** Días de descanso: 0 = jugó ayer (back-to-back). `null` si es su primer partido. */
 export function restDays(lastDate: string | undefined, date: string): number | null {
   if (!lastDate) return null;
   const d = (Date.parse(`${date}T00:00:00Z`) - Date.parse(`${lastDate}T00:00:00Z`)) / 86_400_000;
   return Math.max(0, Math.round(d) - 1);
 }
-
 interface Rating {
   off: number;
   def: number;
   season: string;
 }
-
-// ---------------------------------------------------------------- NBA
-
 export interface NbaOptions {
-  /** Puntos por equipo en un partido promedio. */
   leaguePoints: number;
   homeAdvantage: number;
-  /** Paso de actualización (fracción del error de margen). */
   k: number;
-  /** Fracción hacia 0 al empezar temporada. */
   seasonRegression: number;
   sigmaMargin: number;
-  /** Puntos que pierde un equipo en back-to-back. */
   backToBack: number;
-  /** Puntos que gana con 2+ días de descanso. */
   wellRested: number;
-  /** Puntos extra de local en altitud (Denver, Utah). */
   altitudeBonus: number;
   altitudeTeams: readonly string[];
 }
-
 export const NBA_DEFAULTS: NbaOptions = {
   leaguePoints: 114,
   homeAdvantage: 2.4,
@@ -78,19 +51,16 @@ export const NBA_DEFAULTS: NbaOptions = {
   altitudeBonus: 1.2,
   altitudeTeams: ["Denver Nuggets", "Utah Jazz"],
 };
-
 export interface NbaTracker {
   predict(game: Pick<UsGame, "date" | "season" | "home" | "away">): UsPrediction;
   update(game: UsGame): void;
   ratings(): Record<string, { off: number; def: number; net: number }>;
 }
-
 export function createNbaTracker(options: Partial<NbaOptions> = {}): NbaTracker {
   const o = { ...NBA_DEFAULTS, ...options };
   const ratings = new Map<string, Rating>();
   const last = new Map<string, string>();
   const altitude = new Set(o.altitudeTeams);
-
   const get = (team: string, season: string): Rating => {
     let r = ratings.get(team);
     if (!r) {
@@ -105,7 +75,6 @@ export function createNbaTracker(options: Partial<NbaOptions> = {}): NbaTracker 
   };
   const restAdj = (rest: number | null): number =>
     rest === null ? 0 : rest === 0 ? -o.backToBack : rest >= 2 ? o.wellRested : 0;
-
   const predict: NbaTracker["predict"] = (game) => {
     const h = get(game.home, game.season);
     const a = get(game.away, game.season);
@@ -126,7 +95,6 @@ export function createNbaTracker(options: Partial<NbaOptions> = {}): NbaTracker 
       restAway,
     };
   };
-
   return {
     predict,
     update(game) {
@@ -149,23 +117,15 @@ export function createNbaTracker(options: Partial<NbaOptions> = {}): NbaTracker 
     },
   };
 }
-
-// ---------------------------------------------------------------- NHL
-
 export interface NhlOptions {
-  /** Goles por equipo en tiempo regular de un partido promedio. */
   leagueGoals: number;
-  /** Ventaja de local en log-tasa. */
   homeAdvantage: number;
   k: number;
   seasonRegression: number;
-  /** Log-tasa que pierde un equipo en back-to-back. */
   backToBack: number;
-  /** Peso de la diferencia de fuerza en el tiempo extra (0 = moneda al aire). */
   overtimeTilt: number;
   maxGoals: number;
 }
-
 export const NHL_DEFAULTS: NhlOptions = {
   leagueGoals: 2.9,
   homeAdvantage: 0.05,
@@ -175,37 +135,31 @@ export const NHL_DEFAULTS: NhlOptions = {
   overtimeTilt: 0.5,
   maxGoals: 12,
 };
-
 export interface NhlPrediction extends UsPrediction {
   pRegulationDraw: number;
   pHomeRegulation: number;
 }
-
 export interface NhlTracker {
   predict(game: Pick<UsGame, "date" | "season" | "home" | "away">): NhlPrediction;
   update(game: UsGame): void;
 }
-
 function poissonPmf(lambda: number, max: number): number[] {
   const out = [Math.exp(-lambda)];
   for (let g = 1; g <= max; g++) out.push((out[g - 1]! * lambda) / g);
   return out;
 }
 
-/** Goles de tiempo regular: si se definió en tiempo extra o penales se quita el gol decisivo. */
 export function regulationScore(game: UsGame): { home: number; away: number } {
   if (!game.overtime && !game.shootout) return { home: game.homeScore, away: game.awayScore };
   return game.homeScore > game.awayScore
     ? { home: game.homeScore - 1, away: game.awayScore }
     : { home: game.homeScore, away: game.awayScore - 1 };
 }
-
 export function createNhlTracker(options: Partial<NhlOptions> = {}): NhlTracker {
   const o = { ...NHL_DEFAULTS, ...options };
   const ratings = new Map<string, Rating>();
   const last = new Map<string, string>();
   const base = Math.log(o.leagueGoals);
-
   const get = (team: string, season: string): Rating => {
     let r = ratings.get(team);
     if (!r) {
@@ -218,7 +172,6 @@ export function createNhlTracker(options: Partial<NhlOptions> = {}): NhlTracker 
     }
     return r;
   };
-
   const predict: NhlTracker["predict"] = (game) => {
     const h = get(game.home, game.season);
     const a = get(game.away, game.season);
@@ -231,7 +184,6 @@ export function createNhlTracker(options: Partial<NhlOptions> = {}): NhlTracker 
     const pa = poissonPmf(la, o.maxGoals);
     let win = 0;
     let draw = 0;
-    // La cola por encima de maxGoals es despreciable (< 1e-6 con tasas de NHL).
     for (let i = 0; i <= o.maxGoals; i++) {
       for (let j = 0; j <= o.maxGoals; j++) {
         const p = ph[i]! * pa[j]!;
@@ -239,7 +191,6 @@ export function createNhlTracker(options: Partial<NhlOptions> = {}): NhlTracker 
         else if (i === j) draw += p;
       }
     }
-    // Tiempo extra / penales: casi moneda al aire, inclinada levemente al más fuerte.
     const strength = Math.log(lh / la);
     const pOt = 1 / (1 + Math.exp(-o.overtimeTilt * strength));
     const pHome = win + draw * pOt;
@@ -255,7 +206,6 @@ export function createNhlTracker(options: Partial<NhlOptions> = {}): NhlTracker 
       restAway,
     };
   };
-
   return {
     predict,
     update(game) {
@@ -263,7 +213,6 @@ export function createNhlTracker(options: Partial<NhlOptions> = {}): NhlTracker 
       const h = get(game.home, game.season);
       const a = get(game.away, game.season);
       const reg = regulationScore(game);
-      // Gradiente de la log-verosimilitud de Poisson respecto a la log-tasa: (observado − esperado).
       const errHome = reg.home - p.expectedHome;
       const errAway = reg.away - p.expectedAway;
       h.off += o.k * errHome;

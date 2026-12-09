@@ -1,23 +1,11 @@
-/**
- * Normalización del histórico de la NFL desde nflverse `games.csv` (CC-BY 4.0).
- *
- * - Identidad por franquicia: STL→Rams, OAK→Raiders, SD→Chargers (ver `teams.ts`).
- * - Se incluyen temporada regular y playoffs; el `phase` las separa.
- * - Las líneas de cierre (`spread_line`, `total_line`, moneylines) se conservan con
- *   `usage: research-only`: sirven para comparar el modelo contra el mercado, no para
- *   publicarlas como cuotas propias.
- * - La columna `ftn` (CC-BY-SA 4.0) se descarta en `parseCsv` y no se usa.
- */
 import { z } from "zod";
 import { parseStrictFiniteNumber } from "@pitchlab/contracts";
 import { parseCsv } from "../adapters/nflverse.js";
 import type { HistoricalClosingOdds, HistoricalGame } from "./schema.js";
 import { nflTeamKey } from "./teams.js";
 import { scoreAvailableAt } from "./normalize-openfootball.js";
-
 const REGULAR_SEASON_TYPES = new Set(["REG"]);
 const POSTSEASON_TYPES = new Set(["WC", "DIV", "CON", "SB"]);
-
 const NflverseHistoryRowSchema = z.object({
   game_id: z.string().min(3),
   season: z.coerce.number().int(),
@@ -35,15 +23,11 @@ const NflverseHistoryRowSchema = z.object({
   away_moneyline: z.string().optional().default(""),
   home_moneyline: z.string().optional().default(""),
 });
-
 export interface NormalizeNflverseOptions {
-  /** Primera temporada a conservar (nflverse publica desde 1999). */
   fromSeason?: number;
-  /** Última temporada a conservar. */
   toSeason?: number;
   includePostseason?: boolean;
 }
-
 export interface NflverseHistoryResult {
   games: HistoricalGame[];
   seasons: number[];
@@ -53,11 +37,9 @@ export interface NflverseHistoryResult {
     outOfRange: number;
   };
 }
-
 function numberOrNull(raw: string): number | null {
   return parseStrictFiniteNumber(raw);
 }
-
 function closingOdds(row: z.infer<typeof NflverseHistoryRowSchema>): HistoricalClosingOdds | undefined {
   const spread = numberOrNull(row.spread_line);
   const total = numberOrNull(row.total_line);
@@ -74,7 +56,6 @@ function closingOdds(row: z.infer<typeof NflverseHistoryRowSchema>): HistoricalC
     usage: "research-only",
   };
 }
-
 export function normalizeNflverseHistory(
   csvText: string,
   options: NormalizeNflverseOptions = {},
@@ -84,12 +65,10 @@ export function normalizeNflverseHistory(
   const games: HistoricalGame[] = [];
   const seasons = new Set<number>();
   const skipped = { otherGameTypes: 0, withoutScore: 0, outOfRange: 0 };
-
   for (const raw of rows) {
     const parsed = NflverseHistoryRowSchema.safeParse(raw);
     if (!parsed.success) continue;
     const row = parsed.data;
-
     const isRegular = REGULAR_SEASON_TYPES.has(row.game_type);
     const isPostseason = POSTSEASON_TYPES.has(row.game_type);
     if (!isRegular && !isPostseason) {
@@ -108,7 +87,6 @@ export function normalizeNflverseHistory(
       skipped.outOfRange++;
       continue;
     }
-
     if (row.home_score.trim() === "" || row.away_score.trim() === "") {
       skipped.withoutScore++;
       continue;
@@ -124,7 +102,6 @@ export function normalizeNflverseHistory(
       skipped.withoutScore++;
       continue;
     }
-
     const odds = closingOdds(row);
     const game: HistoricalGame = {
       id: `nfl:${row.game_id}`,
@@ -147,10 +124,8 @@ export function normalizeNflverseHistory(
       availableAt: scoreAvailableAt(row.gameday),
       ...(odds ? { odds } : {}),
     };
-
     games.push(game);
     seasons.add(row.season);
   }
-
   return { games, seasons: [...seasons].sort((a, b) => a - b), skipped };
 }

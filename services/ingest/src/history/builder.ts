@@ -1,14 +1,3 @@
-/**
- * Constructor del dataset histórico.
- *
- * Descarga (o reutiliza de caché) las fuentes, normaliza, audita y escribe:
- *   data/history/<liga>.jsonl       filas deterministas, un partido por línea
- *   data/history/manifest.json      procedencia, digests, cobertura y calidad
- *   Reportes/datos/HISTORICO-QUALITY.md   reporte legible
- *
- * El `datasetId` es el digest de los archivos normalizados más la configuración: dos
- * corridas con los mismos bytes de origen producen el mismo dataset.
- */
 import { existsSync, mkdirSync, readdirSync, unlinkSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import {
@@ -32,12 +21,10 @@ import {
   type HistoryManifest,
   type HistorySourceRecord,
 } from "./schema.js";
-
 export const NFLVERSE_HISTORY_URL =
   "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv";
 export const OPENFOOTBALL_HISTORY_BASE =
   "https://raw.githubusercontent.com/openfootball/football.json/master";
-
 const SOURCE_META = {
   nflverse: {
     license: "CC-BY-4.0",
@@ -48,7 +35,6 @@ const SOURCE_META = {
     attribution: "Datos: openfootball/football.json (CC0 1.0)",
   },
 } as const;
-
 export interface BuildHistoryOptions {
   rootDir: string;
   leagues?: readonly string[];
@@ -61,7 +47,6 @@ export interface BuildHistoryOptions {
   now?: () => Date;
   log?: (message: string) => void;
 }
-
 export interface BuildHistoryResult {
   manifest: HistoryManifest;
   datasetPath: string;
@@ -69,21 +54,18 @@ export interface BuildHistoryResult {
   reportPath: string;
   files: Array<{ league: string; path: string; rows: number }>;
 }
-
 function sortGames(games: readonly HistoricalGame[]): HistoricalGame[] {
   return [...games].sort((a, b) => {
     if (a.date !== b.date) return a.date.localeCompare(b.date);
     return a.id.localeCompare(b.id);
   });
 }
-
 function writeJsonl(path: string, games: readonly HistoricalGame[]): { sha256: string; rows: number } {
   mkdirSync(join(path, ".."), { recursive: true });
   const body = games.map((game) => JSON.stringify(game)).join("\n") + "\n";
   writeFileSync(path, body, "utf8");
   return { sha256: sha256(body), rows: games.length };
 }
-
 function pruneStaleLeagueFiles(directory: string, keep: ReadonlySet<string>): string[] {
   if (!existsSync(directory)) return [];
   const removed: string[] = [];
@@ -95,14 +77,12 @@ function pruneStaleLeagueFiles(directory: string, keep: ReadonlySet<string>): st
   }
   return removed;
 }
-
 export async function buildHistoryDataset(options: BuildHistoryOptions): Promise<BuildHistoryResult> {
   const now = options.now ?? (() => new Date());
   const log = options.log ?? ((message: string) => console.log(message));
   const offline = options.offline ?? false;
   const includePostseason = options.includePostseason ?? true;
   const concurrency = options.concurrency ?? 4;
-
   const requestedLeagues = options.leagues ?? DEFAULT_HISTORY_LEAGUES;
   const leagueIds: HistoryLeagueId[] = requestedLeagues.map((id) => {
     if (!isHistoryLeagueId(id)) {
@@ -121,18 +101,15 @@ export async function buildHistoryDataset(options: BuildHistoryOptions): Promise
       );
     }
   }
-
   const datasetDir = join(options.rootDir, "data", "history");
   const rawDir = join(datasetDir, "raw");
   const reportDir = options.reportDir ?? join(options.rootDir, "Reportes", "datos");
   mkdirSync(datasetDir, { recursive: true });
-
   const sources: HistorySourceRecord[] = [];
   const leagueGames = new Map<HistoryLeagueId, HistoricalGame[]>();
   const soccerLeagues = leagueIds.filter((id) => getHistoryLeague(id).source === "openfootball");
   const wantsNfl = leagueIds.includes("nfl");
 
-  // 1. NFL (una sola descarga).
   if (wantsNfl) {
     log("[history] NFL: descargando nflverse games.csv…");
     const fetched = await fetchTextCached(
@@ -153,7 +130,6 @@ export async function buildHistoryDataset(options: BuildHistoryOptions): Promise
       status: fetched.status,
       retrievedAt: fetched.retrievedAt,
     });
-
     const normalized = normalizeNflverseHistory(fetched.text, {
       includePostseason,
       ...(options.nflSeasons && options.nflSeasons.length > 0
@@ -168,13 +144,10 @@ export async function buildHistoryDataset(options: BuildHistoryOptions): Promise
       `[history] NFL: ${normalized.games.length} partidos (${normalized.seasons[0]}–${normalized.seasons[normalized.seasons.length - 1]}), descartados ${normalized.skipped.withoutScore} sin marcador.`,
     );
   }
-
-  // 2. Fútbol: una descarga por liga y temporada (los 404 son temporadas no publicadas).
   const tasks: Array<{ leagueId: HistoryLeagueId; season: string }> = [];
   for (const leagueId of soccerLeagues) {
     for (const season of soccerSeasons) tasks.push({ leagueId, season });
   }
-
   const results = await mapLimit(tasks, concurrency, async ({ leagueId, season }) => {
     const league = getHistoryLeague(leagueId);
     const code = league.openFootballCode!;
@@ -185,7 +158,6 @@ export async function buildHistoryDataset(options: BuildHistoryOptions): Promise
     });
     return { leagueId, season, code, url, fetched };
   });
-
   for (const result of results) {
     const { leagueId, season, code, url, fetched } = result;
     if (!fetched) {
@@ -202,7 +174,6 @@ export async function buildHistoryDataset(options: BuildHistoryOptions): Promise
       });
       continue;
     }
-
     sources.push({
       id: `openfootball-${code}-${season}`,
       provider: "openfootball",
@@ -214,7 +185,6 @@ export async function buildHistoryDataset(options: BuildHistoryOptions): Promise
       status: fetched.status,
       retrievedAt: fetched.retrievedAt,
     });
-
     const normalized = normalizeOpenFootballHistory(JSON.parse(fetched.text), {
       league: getHistoryLeague(leagueId),
       season,
@@ -224,7 +194,6 @@ export async function buildHistoryDataset(options: BuildHistoryOptions): Promise
     leagueGames.set(leagueId, current);
   }
 
-  // 3. Validación final por fila y orden determinista.
   for (const [leagueId, games] of leagueGames) {
     for (const game of games) {
       const parsed = HistoricalGameSchema.safeParse(game);
@@ -236,16 +205,12 @@ export async function buildHistoryDataset(options: BuildHistoryOptions): Promise
     }
     leagueGames.set(leagueId, sortGames(games));
   }
-
-  // 4. Auditoría de calidad.
   const auditInputs = [...leagueGames.entries()].map(([leagueId, games]) => ({
     league: getHistoryLeague(leagueId),
     games,
   }));
   const audit = auditHistory(auditInputs);
   const qualityByLeague = new Map(audit.leagues.map((quality) => [quality.league, quality]));
-
-  // 5. Archivos por liga.
   const files: Array<{ league: string; path: string; rows: number; sha256: string }> = [];
   for (const [leagueId, games] of [...leagueGames.entries()].sort(([a], [b]) => a.localeCompare(b))) {
     const fileName = `${leagueId}.jsonl`;
@@ -258,13 +223,10 @@ export async function buildHistoryDataset(options: BuildHistoryOptions): Promise
     new Set(files.map((file) => `${file.league}.jsonl`)),
   );
   if (pruned.length > 0) log(`[history] Archivos obsoletos eliminados: ${pruned.join(", ")}`);
-
-  // 6. Manifiesto.
   const seasons: Array<{ league: string; season: string }> = [];
   for (const quality of audit.leagues) {
     for (const season of quality.seasons) seasons.push({ league: quality.league, season: season.season });
   }
-
   const datasetId = sha256(
     JSON.stringify({
       schemaVersion: HISTORY_SCHEMA_VERSION,
@@ -281,7 +243,6 @@ export async function buildHistoryDataset(options: BuildHistoryOptions): Promise
       },
     }),
   );
-
   const soccerSeasonsInData = [
     ...new Set(
       audit.leagues
@@ -289,11 +250,9 @@ export async function buildHistoryDataset(options: BuildHistoryOptions): Promise
         .flatMap((quality) => quality.seasons.map((season) => season.season)),
     ),
   ].sort();
-
   const nflSeasonsInData = (
     audit.leagues.find((quality) => quality.league === "nfl")?.seasons.map((season) => season.season) ?? []
   ).sort();
-
   const manifest: HistoryManifest = HistoryManifestSchema.parse({
     schemaVersion: HISTORY_SCHEMA_VERSION,
     datasetId,
@@ -325,14 +284,11 @@ export async function buildHistoryDataset(options: BuildHistoryOptions): Promise
     }),
     sources,
   });
-
   const manifestPath = join(datasetDir, "manifest.json");
   writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + "\n", "utf8");
-
   const reportPath = join(reportDir, "HISTORICO-QUALITY.md");
   mkdirSync(reportDir, { recursive: true });
   writeFileSync(reportPath, renderHistoryReport(manifest), "utf8");
-
   return {
     manifest,
     datasetPath: datasetDir,

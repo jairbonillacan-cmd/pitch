@@ -1,23 +1,8 @@
-/**
- * CLI del histórico: `pnpm history [flags]`.
- *
- * Flags:
- *   --leagues=a,b            ligas del catálogo (por defecto las 7)
- *   --soccer-seasons=a,b     temporadas de openfootball (por defecto todas)
- *   --nfl-seasons=1999,2026  rango de temporadas NFL
- *   --no-postseason          excluye playoffs de la NFL
- *   --offline                solo usa data/history/raw (no descarga)
- *   --concurrency=4          descargas simultáneas
- *   --report-dir=<ruta>      destino del reporte Markdown
- *   --quiet                  sin progreso en consola
- */
 import { resolve } from "node:path";
 import { parseStrictFiniteNumber } from "@pitchlab/contracts";
 import { loadRootEnvFiles } from "../env.js";
 import { buildHistoryDataset } from "./builder.js";
-
 const ROOT_DIR = resolve(import.meta.dirname, "..", "..", "..", "..");
-
 interface CliOptions {
   leagues?: string[];
   soccerSeasons?: string[];
@@ -28,21 +13,18 @@ interface CliOptions {
   reportDir?: string;
   quiet: boolean;
 }
-
 function parseList(value: string): string[] {
   return value
     .split(",")
     .map((item) => item.trim())
     .filter((item) => item.length > 0);
 }
-
 function parseArgs(argv: readonly string[]): CliOptions {
   const options: CliOptions = {
     includePostseason: true,
     offline: false,
     quiet: false,
   };
-
   for (const arg of argv) {
     if (arg === "--offline") {
       options.offline = true;
@@ -91,14 +73,11 @@ function parseArgs(argv: readonly string[]): CliOptions {
         throw new Error(`Flag desconocida: '--${key}'.`);
     }
   }
-
   return options;
 }
-
 async function main(): Promise<void> {
   loadRootEnvFiles(ROOT_DIR);
   const options = parseArgs(process.argv.slice(2));
-
   const result = await buildHistoryDataset({
     rootDir: ROOT_DIR,
     ...(options.leagues ? { leagues: options.leagues } : {}),
@@ -124,7 +103,6 @@ async function main(): Promise<void> {
   }
   console.log(`  manifiesto: ${result.manifestPath}`);
   console.log(`  reporte   : ${result.reportPath}`);
-
   if (manifest.quality.errors > 0) {
     console.error(
       "\n[history] Hay errores de calidad. Revisa el reporte antes de usar el dataset para entrenar.",
@@ -132,7 +110,6 @@ async function main(): Promise<void> {
     process.exitCode = 1;
   }
 }
-
 main().catch((error: unknown) => {
   console.error("[history] Error fatal:", error);
   process.exit(1);

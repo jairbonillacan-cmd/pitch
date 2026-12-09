@@ -13,7 +13,6 @@ function isProductLeague(val: string): val is ProductLeague {
   return (PRODUCT_LEAGUES as readonly string[]).includes(val);
 }
 
-/** Redirección permanente 308 desde `/app/<league>/games/<id>` hacia la URL canónica corta `/app/<league>/g/<slug>`. */
 export default async function LegacyMatchRedirectPage({
   params,
   searchParams,

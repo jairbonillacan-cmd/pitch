@@ -1,17 +1,7 @@
-/**
- * Completa un calendario de openfootball con resultados, estado y hora real de
- * football-data.org.
- *
- * openfootball se conserva como esqueleto (ids de partido y de equipo, que enlazan con el
- * historial y con los análisis ya publicados). De football-data.org se toma solo lo que
- * openfootball no tiene al día: marcador final, estado y hora UTC. Los partidos se emparejan
- * por jornada y por parecido de nombres; lo que no empareja se queda como estaba.
- */
 import type { FootballTeamRateInput } from "@pitchlab/engines-reference";
 import type { GameDTO } from "@pitchlab/contracts";
 import { FootballDataResponseSchema } from "./football-data.js";
 import type { NormalizedOpenFootballSeason } from "./openfootball.js";
-
 const STOP_WORDS = new Set([
   "fc", "cf", "ac", "as", "sc", "ss", "ssc", "sv", "afc", "cd", "ud", "rc", "rcd", "ca", "sd",
   "club", "de", "del", "la", "le", "les", "calcio", "football", "futbol", "1", "tsg", "vfb", "vfl",
@@ -20,7 +10,6 @@ const STOP_WORDS = new Set([
   "1913", "04", "05", "96",
 ]);
 
-/** Tokens comparables de un nombre de club («FC Bayern München» → bayern, munchen). */
 export function nameTokens(name: string): Set<string> {
   const norm = name
     .normalize("NFD")
@@ -32,8 +21,6 @@ export function nameTokens(name: string): Set<string> {
   const tokens = norm.split(" ").filter((t) => t.length > 0 && !STOP_WORDS.has(t));
   return new Set(tokens.length > 0 ? tokens : norm.split(" "));
 }
-
-/** Parecido entre nombres (0-1): solapamiento de tokens, con prefijos de 4+ letras. */
 export function nameSimilarity(a: string, b: string): number {
   const ta = nameTokens(a);
   const tb = nameTokens(b);
@@ -48,20 +35,16 @@ export function nameSimilarity(a: string, b: string): number {
   }
   return hits / Math.max(1, Math.min(ta.size, tb.size));
 }
-
 type FdMatch = ReturnType<typeof FootballDataResponseSchema.parse>["matches"][number];
-
 function fdNames(team: FdMatch["homeTeam"]): string[] {
   return [team.name, team.shortName ?? ""].filter(Boolean);
 }
-
 function teamScore(game: GameDTO["home"], fdTeam: FdMatch["homeTeam"]): number {
   const ours = [game.name, game.shortName].filter(Boolean);
   let best = 0;
   for (const o of ours) for (const f of fdNames(fdTeam)) best = Math.max(best, nameSimilarity(o, f));
   return best;
 }
-
 function mapStatus(match: FdMatch): GameDTO["status"] {
   const ft = match.score?.fullTime;
   const hasScore = ft?.home !== null && ft?.home !== undefined && ft?.away !== null && ft?.away !== undefined;
@@ -82,17 +65,11 @@ function mapStatus(match: FdMatch): GameDTO["status"] {
       return "scheduled";
   }
 }
-
 export interface MergeReport {
   matched: number;
   unmatched: number;
   updatedResults: number;
 }
-
-/**
- * Devuelve la temporada con resultados, estados y horas de football-data.org, la jornada
- * activa recalculada y las tasas por equipo recalculadas con los resultados nuevos.
- */
 export function mergeFootballDataIntoSeason(
   season: NormalizedOpenFootballSeason,
   rawJson: unknown,
@@ -107,7 +84,6 @@ export function mergeFootballDataIntoSeason(
     list.push(m);
     byMatchday.set(m.matchday, list);
   }
-
   let matched = 0;
   let updatedResults = 0;
   const used = new Set<number>();
@@ -125,7 +101,6 @@ export function mergeFootballDataIntoSeason(
     if (!best || best.score < 1) return game;
     used.add(best.m.id);
     matched++;
-
     const status = mapStatus(best.m);
     const ft = best.m.score?.fullTime;
     const next: GameDTO = { ...game, startTime: best.m.utcDate, status };
@@ -137,8 +112,6 @@ export function mergeFootballDataIntoSeason(
     }
     return next;
   });
-
-  // Jornada activa: la primera con partidos sin terminar y no atrasados más de 3 días.
   const refMs = Date.parse(`${options.referenceDate}T12:00:00Z`);
   const matchdays = [...new Set(allGames.map((g) => g.week ?? 0))].sort((a, b) => a - b);
   const open = matchdays.filter((md) =>
@@ -150,8 +123,6 @@ export function mergeFootballDataIntoSeason(
   const activeRoundGames = allGames
     .filter((g) => g.week === activeMatchday)
     .sort((a, b) => a.startTime.localeCompare(b.startTime));
-
-  // Tasas por equipo con los partidos terminados de jornadas anteriores (sin fuga).
   const stats = new Map<string, { gf: number; ga: number; gp: number }>();
   for (const t of season.teamRateInputs) stats.set(t.teamId, { gf: 0, ga: 0, gp: 0 });
   for (const g of allGames) {
@@ -173,7 +144,6 @@ export function mergeFootballDataIntoSeason(
     const st = stats.get(t.teamId) ?? { gf: 0, ga: 0, gp: 0 };
     return { ...t, goalsFor: st.gf, goalsAgainst: st.ga, gamesPlayed: st.gp };
   });
-
   return {
     season: {
       ...season,

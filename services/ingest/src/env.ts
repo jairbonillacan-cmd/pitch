@@ -1,12 +1,5 @@
-/**
- * Carga de variables de entorno desde la raíz del monorepo.
- *
- * El CLI de ingesta corre con `tsx` y no con Next.js, así que `.env` y `.env.local`
- * no se cargan solos. Se respeta lo que ya exista en `process.env` (gana el entorno).
- */
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
-
 export function loadRootEnvFiles(rootDir: string): string[] {
   const loaded: string[] = [];
   for (const fileName of [".env.local", ".env"]) {

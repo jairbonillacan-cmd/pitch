@@ -1,4 +1,176 @@
 @layer components {
+/* 2) PlayerPropStreakCard + Brand-consistent native range slider (`slider` guide) */
+
+.pl-range-slider {
+  --slider-track-size: 0.45rem;
+  --slider-thumb-size: 1.25rem;
+  --slider-track-radius: 999px;
+  --slider-thumb-radius: 50%;
+  --slider-track-color: var(--pl-border-strong);
+  --slider-fill-color: var(--pl-brand);
+  --slider-thumb-color: var(--pl-brand);
+  --slider-direction: to right;
+  --attr-min: attr(min type(<number>), 0.5);
+  --attr-max: attr(max type(<number>), 10);
+  --control-value: attr(value type(<number>), 1.5);
+  --slider-progress: calc(progress(var(--control-value), var(--attr-min), var(--attr-max)) * 100%);
+
+  appearance: none;
+  inline-size: 100%;
+  block-size: 2.75rem;
+  min-block-size: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+@supports not (opacity: progress(1, 0, 100)) {
+  .pl-range-slider {
+    --slider-progress: calc((var(--control-value) - var(--attr-min)) / (var(--attr-max) - var(--attr-min)) * 100%);
+  }
+}
+
+.pl-range-slider::-webkit-slider-runnable-track {
+  block-size: var(--slider-track-size);
+  border: 0;
+  border-radius: var(--slider-track-radius);
+  background: linear-gradient(
+    var(--slider-direction),
+    var(--slider-fill-color) var(--slider-progress),
+    var(--slider-track-color) var(--slider-progress)
+  );
+}
+
+.pl-range-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  inline-size: var(--slider-thumb-size);
+  block-size: var(--slider-thumb-size);
+  margin-block-start: calc((var(--slider-track-size) - var(--slider-thumb-size)) / 2);
+  border: 2px solid var(--pl-surface);
+  border-radius: var(--slider-thumb-radius);
+  background: var(--slider-thumb-color);
+}
+
+.pl-range-slider::-moz-range-track {
+  block-size: var(--slider-track-size);
+  border: 0;
+  border-radius: var(--slider-track-radius);
+  background: var(--slider-track-color);
+}
+
+.pl-range-slider::-moz-range-progress {
+  block-size: var(--slider-track-size);
+  border-radius: var(--slider-track-radius);
+  background: var(--slider-fill-color);
+}
+
+.pl-range-slider::-moz-range-thumb {
+  inline-size: var(--slider-thumb-size);
+  block-size: var(--slider-thumb-size);
+  border: 2px solid var(--pl-surface);
+  border-radius: var(--slider-thumb-radius);
+  background: var(--slider-thumb-color);
+}
+
+.pl-range-slider:focus-visible {
+  outline: 2px solid var(--slider-fill-color);
+  outline-offset: 4px;
+}
+
+.pl-prop-chart {
+  position: relative;
+  padding-top: 22px;
+  height: 156px;
+}
+
+.pl-prop-threshold {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1.5px dashed var(--pl-brand);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.pl-prop-threshold span {
+  position: absolute;
+  right: 2px;
+  top: -18px;
+  font-size: 0.66rem;
+  font-weight: 750;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--pl-brand);
+  color: var(--pl-on-primary);
+}
+
+.pl-prop-bars {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(22px, 1fr);
+  gap: 6px;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  align-items: end;
+}
+
+.pl-prop-bar-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  gap: 4px;
+  min-width: 0;
+}
+
+.pl-prop-bar-val {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--pl-text-muted);
+}
+
+.pl-prop-bar-val.is-hit {
+  color: var(--pl-success);
+}
+
+.pl-prop-bar-track {
+  flex: 1;
+  width: 100%;
+  max-width: 32px;
+  display: flex;
+  align-items: flex-end;
+}
+
+.pl-prop-bar-fill {
+  display: block;
+  width: 100%;
+  border-radius: 6px 6px 2px 2px;
+  transition: height 180ms ease-out;
+}
+
+.pl-prop-bar-fill.is-hit {
+  background: var(--pl-success);
+}
+
+.pl-prop-bar-fill.is-miss {
+  background: var(--pl-border-strong);
+}
+
+.pl-prop-bar-foot {
+  font-size: 0.62rem;
+  color: var(--pl-text-muted);
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
   .pl-pb-page {
     display: flex;
     flex-direction: column;
@@ -1078,4 +1250,15 @@
       contain: layout style paint;
     }
   }
+
+@media (max-width: 767px), (pointer: coarse) {
+  .pl-prop-win-btn {
+    min-block-size: 44px;
+    min-inline-size: 44px;
+  }
+
+  .pl-range-slider {
+    min-block-size: 44px;
+  }
+}
 }

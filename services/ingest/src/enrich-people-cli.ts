@@ -1,12 +1,3 @@
-/**
- * Enriquecimiento integral de jugadores y entrenadores con datos reales y retratos
- * combinando las APIs activas del monorepo (Bzzoiro Sports Data, Football-Data.org v4 y ESPN).
- *
- * Genera / actualiza `data/snapshots/<league>/squads.json` para:
- * - Ligas de clubes de fútbol (Liga MX, Premier League, LaLiga, Bundesliga, Serie A, Ligue 1)
- * - Selecciones nacionales (Copa del Mundo, UEFA/Concacaf Nations, Euro, Copa América, Oro, Africana, Asiática)
- * - Deportes de EE. UU. (NBA, NFL, NHL)
- */
 import fs from "node:fs";
 import path from "node:path";
 import {
@@ -28,10 +19,8 @@ import {
   type TeamSquadEntry,
 } from "@pitchlab/contracts";
 import { BZZOIRO_LEAGUE_IDS, BZZOIRO_TEAM_IDS } from "@pitchlab/sports-assets";
-
 const ROOT_DIR = path.resolve(import.meta.dirname, "..", "..", "..");
 const SNAPSHOTS_ROOT = path.resolve(ROOT_DIR, "data", "snapshots");
-
 for (const envFile of [".env", ".env.local", ".env.9990.local"]) {
   const full = path.join(ROOT_DIR, envFile);
   if (!fs.existsSync(full)) continue;
@@ -42,10 +31,8 @@ for (const envFile of [".env", ".env.local", ".env.9990.local"]) {
     }
   }
 }
-
 const FORBIDDEN_FD16_RE =
   /\b(understat|clubelo|fbref|nflverse|openfootball|transfermarkt|bzzoiro|rotowire|moneypuck|basketball-reference|sofascore|fotmob|api-football|polymarket|kalshi|pinnacle|caliente|poisson|dixon-coles|lightgbm|pitagoras|pitágoras|log5|elo)\b/i;
-
 const COUNTRY_NAME_ES: Readonly<Record<string, string>> = {
   England: "Inglaterra",
   Scotland: "Escocia",
@@ -129,7 +116,6 @@ const COUNTRY_NAME_ES: Readonly<Record<string, string>> = {
   Uzbekistan: "Uzbekistán",
   "New Zealand": "Nueva Zelanda",
 };
-
 const COUNTRY_CODE3: Readonly<Record<string, string>> = {
   Inglaterra: "ENG",
   Escocia: "SCO",
@@ -189,7 +175,6 @@ const COUNTRY_CODE3: Readonly<Record<string, string>> = {
   "Corea del Sur": "KOR",
   Australia: "AUS",
 };
-
 function translateCountryEs(raw?: string | null): string | null {
   const clean = raw?.trim();
   if (!clean) return null;
@@ -227,7 +212,6 @@ function resolveIso3(countryEs: string | null, rawCode?: string | null): string 
     .toUpperCase();
   return ascii.length >= 3 ? ascii.slice(0, 3) : null;
 }
-
 function translateInjuryDetailEs(raw?: string | null): string | null {
   const clean = raw?.trim();
   if (!clean) return null;
@@ -250,7 +234,6 @@ function translateInjuryDetailEs(raw?: string | null): string | null {
   if (FORBIDDEN_FD16_RE.test(clean)) return "Parte médico";
   return clean;
 }
-
 function translateManagerStyleEs(profile?: string | null, teamStyle?: string | null): string | null {
   const parts: string[] = [];
   const p = (profile ?? "").trim().toLowerCase();
@@ -264,7 +247,6 @@ function translateManagerStyleEs(profile?: string | null, teamStyle?: string | n
   else if (s === "high_press" || s === "pressing") parts.push("Presión alta");
   return parts.length > 0 ? parts.join(" · ") : null;
 }
-
 function normalizeNameKey(raw: string): string {
   return raw
     .normalize("NFD")
@@ -274,7 +256,6 @@ function normalizeNameKey(raw: string): string {
     .replace(/\s+/g, " ")
     .trim();
 }
-
 function computeAgeFromIso(dob?: string | null): number | null {
   if (!dob) return null;
   const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(dob.trim());
@@ -287,7 +268,6 @@ function computeAgeFromIso(dob?: string | null): number | null {
   }
   return age >= 15 && age <= 55 ? age : null;
 }
-
 function emptyStats(): SquadPlayerStats {
   return {
     appearances: 0,
@@ -306,7 +286,6 @@ function emptyStats(): SquadPlayerStats {
     goalsConceded: 0,
   };
 }
-
 function mapSoccerPosGroup(pos?: string | null, specific?: string | null): {
   group: PlayerPositionGroup;
   label: string;
@@ -322,7 +301,6 @@ function mapSoccerPosGroup(pos?: string | null, specific?: string | null): {
   }
   return { group: "MID", label: sp || "MC" };
 }
-
 async function runPool<T>(
   items: readonly T[],
   concurrency: number,
@@ -337,7 +315,6 @@ async function runPool<T>(
   });
   await Promise.all(runners);
 }
-
 async function fetchJsonSafe<T>(url: string, headers?: Record<string, string>): Promise<T | null> {
   try {
     const res = await fetch(url, {
@@ -350,7 +327,6 @@ async function fetchJsonSafe<T>(url: string, headers?: Record<string, string>): 
     return null;
   }
 }
-
 interface BzPlayerRaw {
   id: number;
   name: string;
@@ -369,7 +345,6 @@ interface BzPlayerRaw {
   injury_type?: string | null;
   injury_expected_return?: string | null;
 }
-
 interface BzManagerRaw {
   id: number;
   name: string;
@@ -384,7 +359,6 @@ interface BzManagerRaw {
   losses?: number | null;
   win_pct?: number | null;
 }
-
 function saveValidatedSquadsFile(league: string, payload: LeagueSquadsFile): void {
   const validated = LeagueSquadsFileSchema.parse(payload);
   const serialized = JSON.stringify(validated, null, 2);
@@ -398,13 +372,10 @@ function saveValidatedSquadsFile(league: string, payload: LeagueSquadsFile): voi
   fs.writeFileSync(tmp, serialized + "\n", "utf8");
   fs.renameSync(tmp, dest);
 }
-
 async function enrichClubAndNationalSoccer(): Promise<void> {
   const bzKey = process.env.BZZOIRO_API_KEY?.trim();
   const fdKey = process.env.FOOTBALL_DATA_API_KEY?.trim();
   const bzHeaders = bzKey ? { Authorization: `Token ${bzKey}` } : undefined;
-
-  // 1) Football-Data.org v4 coaches (5 llamadas totales: PL, BL1, PD, SA, FL1)
   const fdCoachByTeamKey = new Map<string, { name: string; birthDate: string | null; nationality: string | null }>();
   if (fdKey) {
     const fdComps = ["PL", "BL1", "PD", "SA", "FL1"];
@@ -431,7 +402,6 @@ async function enrichClubAndNationalSoccer(): Promise<void> {
     });
     console.log(`[enrich] Football-Data coaches indexados: ${fdCoachByTeamKey.size}`);
   }
-
   const clubLeagues = [
     "liga-mx",
     "premier-league",
@@ -440,7 +410,6 @@ async function enrichClubAndNationalSoccer(): Promise<void> {
     "serie-a",
     "ligue-1",
   ] as const;
-
   const coachIdByBzTeam = new Map<number, number>();
   const bzManagerCache = new Map<number, BzManagerRaw | null>();
   const bzTeamCoachName = new Map<number, string>();
@@ -471,12 +440,9 @@ async function enrichClubAndNationalSoccer(): Promise<void> {
     for (const r of Object.values(parsed.data.teamRates)) reg(r.teamId, r.name);
     return [...map.values()];
   };
-
-  // Cargar y sembrar clubes faltantes desde latest.json antes de consultar Bzzoiro
   const clubSquadByLeague = new Map<(typeof clubLeagues)[number], LeagueSquadsFile>();
   const seededBzTeamIds = new Set<number>();
   const nowIso = new Date().toISOString();
-
   for (const lg of clubLeagues) {
     const sqPath = path.join(SNAPSHOTS_ROOT, lg, "squads.json");
     if (!fs.existsSync(sqPath)) continue;
@@ -506,9 +472,7 @@ async function enrichClubAndNationalSoccer(): Promise<void> {
     }
     clubSquadByLeague.set(lg, sq);
   }
-
   if (bzHeaders) {
-    // 2) Obtener coach_id activo por equipo desde eventos recientes de cada liga (6 llamadas)
     await runPool(clubLeagues, 6, async (lg) => {
       const lid = BZZOIRO_LEAGUE_IDS[lg];
       if (!lid) return;
@@ -529,8 +493,6 @@ async function enrichClubAndNationalSoccer(): Promise<void> {
         }
       }
     });
-
-    // Recolectar todos los bzTeamId activos de nuestras 6 ligas (incluidos los recién sembrados)
     const targetBzTeamIds = new Set<number>();
     for (const [lg, sq] of clubSquadByLeague.entries()) {
       for (const t of sq.teams) {
@@ -540,8 +502,6 @@ async function enrichClubAndNationalSoccer(): Promise<void> {
         if (bzId) targetBzTeamIds.add(bzId);
       }
     }
-
-    // Si algún equipo aún no tiene coach_id en los primeros 80 eventos, pedir eventos directos del equipo
     const missingCoachTeams = [...targetBzTeamIds].filter((id) => !coachIdByBzTeam.has(id));
     await runPool(missingCoachTeams, 8, async (tid) => {
       const page = await fetchJsonSafe<{
@@ -560,8 +520,6 @@ async function enrichClubAndNationalSoccer(): Promise<void> {
         }
       }
     });
-
-    // 3) Descargar ficha de equipo (/api/teams/{id}/) + plantilla (/api/v2/players/?team_id={id}&limit=100)
     await runPool([...targetBzTeamIds], 8, async (tid) => {
       const [teamInfo, playersPage] = await Promise.all([
         fetchJsonSafe<{ coach?: { name?: string | null } }>(
@@ -589,8 +547,6 @@ async function enrichClubAndNationalSoccer(): Promise<void> {
         }
       }
     });
-
-    // 3b) Agregar estadísticas reales de temporada para clubes recién sembrados sin conteo previo
     if (seededBzTeamIds.size > 0) {
       await runPool([...seededBzTeamIds], 8, async (tid) => {
         const statsPage = await fetchJsonSafe<{
@@ -633,8 +589,6 @@ async function enrichClubAndNationalSoccer(): Promise<void> {
         }
       });
     }
-
-    // 4) Descargar perfiles de entrenadores únicos (/api/managers/{coachId}/)
     const uniqueCoachIds = [...new Set(coachIdByBzTeam.values())];
     await runPool(uniqueCoachIds, 8, async (cid) => {
       const mgr = await fetchJsonSafe<BzManagerRaw>(
@@ -643,13 +597,10 @@ async function enrichClubAndNationalSoccer(): Promise<void> {
       );
       bzManagerCache.set(cid, mgr);
     });
-
     console.log(
       `[enrich] Clubes fútbol enriquecidos: ${bzPlayersByTeam.size} equipos · ${uniqueCoachIds.length} entrenadores · ${globalBzPlayerByName.size} llaves de jugadores`,
     );
   }
-
-  // 5) Actualizar squads.json de las 6 ligas de clubes
   for (const [lg, sq] of clubSquadByLeague.entries()) {
 
     const updatedTeams: TeamSquadEntry[] = sq.teams.map((team) => {
@@ -657,7 +608,6 @@ async function enrichClubAndNationalSoccer(): Promise<void> {
       const key2 = lg === "laliga" ? `la-liga.${team.teamSlug}` : key1;
       const bzTeamId = BZZOIRO_TEAM_IDS[key1] ?? BZZOIRO_TEAM_IDS[key2] ?? null;
       const bzList = bzTeamId ? (bzPlayersByTeam.get(bzTeamId) ?? []) : [];
-
       const byNorm = new Map<string, BzPlayerRaw>();
       const byJersey = new Map<string, BzPlayerRaw>();
       for (const bp of bzList) {
@@ -667,7 +617,6 @@ async function enrichClubAndNationalSoccer(): Promise<void> {
       }
 
       const matchedBzIds = new Set<number>();
-
       const enrichedPlayers: SquadPlayerEntry[] = team.players.map((p) => {
         const normFull = normalizeNameKey(p.name);
         const normShort = normalizeNameKey(p.shortName);
@@ -676,29 +625,24 @@ async function enrichClubAndNationalSoccer(): Promise<void> {
           byNorm.get(normFull) ??
           byNorm.get(normShort) ??
           (p.jersey ? byJersey.get(p.jersey) : undefined);
-
         if (!bp && lastTok.length >= 4) {
           bp = bzList.find((cand) => normalizeNameKey(cand.name).endsWith(` ${lastTok}`));
         }
         if (bp) matchedBzIds.add(bp.id);
-
         const espnHeadshot = /^\d{3,10}$/.test(p.id)
           ? `https://a.espncdn.com/i/headshots/soccer/players/full/${p.id}.png`
           : null;
-
         const natEs = translateCountryEs(bp?.nationality) ?? p.nationality;
         const natCode = resolveIso3(natEs, p.nationalityCode);
         const dob = bp?.date_of_birth?.slice(0, 10) ?? p.birthDate ?? null;
         const posMapped = bp
           ? mapSoccerPosGroup(bp.position, bp.specific_position)
           : { group: p.positionGroup, label: p.positionLabel };
-
         const footRaw = bp?.preferred_foot?.trim().toUpperCase();
         const preferredFoot: "R" | "L" | "B" | null =
           footRaw === "R" || footRaw === "L" || footRaw === "B"
             ? footRaw
             : (p.preferredFoot ?? null);
-
         const availRaw = (bp?.availability ?? "").trim().toLowerCase();
         const availability: "available" | "injured" | "doubtful" | "suspended" | null =
           availRaw === "injured"
@@ -710,7 +654,6 @@ async function enrichClubAndNationalSoccer(): Promise<void> {
                 : availRaw === "available"
                   ? "available"
                   : (p.availability ?? null);
-
         return {
           ...p,
           jersey: bp?.jersey_number != null ? String(bp.jersey_number) : p.jersey,
@@ -736,8 +679,6 @@ async function enrichClubAndNationalSoccer(): Promise<void> {
               : null,
         };
       });
-
-      // Agregar jugadores del primer equipo actual que no estuvieran en la nómina previa
       const seenSlugs = new Set(enrichedPlayers.map((p) => p.slug));
       for (const bp of bzList) {
         if (matchedBzIds.has(bp.id)) continue;
@@ -758,7 +699,6 @@ async function enrichClubAndNationalSoccer(): Promise<void> {
               : availRaw === "suspended"
                 ? "suspended"
                 : "available";
-
         const aggStats = bzAggregatedStatsByPlayerId.get(bp.id) ?? emptyStats();
         const baseSeedPlayer: Omit<SquadPlayerEntry, "candidatePicks"> = {
           id: `bz-${bp.id}`,
@@ -792,8 +732,6 @@ async function enrichClubAndNationalSoccer(): Promise<void> {
           candidatePicks: computePlayerApplicablePicks(baseSeedPlayer),
         });
       }
-
-      // Entrenador verificado (prioriza Bzzoiro actual + Football-Data v4 sobre ESPN histórico)
       const coachId = bzTeamId ? coachIdByBzTeam.get(bzTeamId) : undefined;
       const bzMgr = coachId ? bzManagerCache.get(coachId) : null;
       const fdCoach =
@@ -801,10 +739,8 @@ async function enrichClubAndNationalSoccer(): Promise<void> {
         fdCoachByTeamKey.get(normalizeNameKey(team.teamSlug.replace(/-/g, " "))) ??
         null;
       const currentBzTeamCoach = bzTeamId ? bzTeamCoachName.get(bzTeamId) : null;
-
       const resolvedCoachName =
         currentBzTeamCoach ?? bzMgr?.name ?? fdCoach?.name ?? team.coachName ?? null;
-
       let coachObj: SquadCoachProfile | null = null;
       if (resolvedCoachName) {
         const mgrMatchesCurrent =
@@ -818,7 +754,6 @@ async function enrichClubAndNationalSoccer(): Promise<void> {
           (mgrMatchesCurrent ? translateCountryEs(bzMgr?.country) : null) ??
           fdCoach?.nationality ??
           null;
-
         coachObj = {
           name: resolvedCoachName,
           shortName: mgrMatchesCurrent ? (bzMgr?.short_name ?? null) : null,
@@ -845,7 +780,6 @@ async function enrichClubAndNationalSoccer(): Promise<void> {
               : null,
         };
       }
-
       return {
         ...team,
         coachName: resolvedCoachName,
@@ -862,7 +796,6 @@ async function enrichClubAndNationalSoccer(): Promise<void> {
     console.log(`[enrich] Guardado ${lg}/squads.json (${updatedTeams.length} clubes)`);
   }
 
-  // 6) Enriquecer Selecciones Nacionales (plantillas y entrenadores)
   const nationalLeagues = [
     "copa-del-mundo",
     "uefa-nations",
@@ -873,11 +806,9 @@ async function enrichClubAndNationalSoccer(): Promise<void> {
     "copa-africana",
     "copa-asiatica",
   ] as const;
-
   const bzNatPlayersBySlug = new Map<string, BzPlayerRaw[]>();
   const bzNatCoachBySlug = new Map<string, string>();
   const bzNatCoachIdBySlug = new Map<string, number>();
-
   if (bzHeaders && discoveredNationalTeamIdBySlug.size > 0) {
     await runPool([...discoveredNationalTeamIdBySlug.entries()], 8, async ([natSlug, natId]) => {
       const [natTeam, natPlayers, natEvents] = await Promise.all([
@@ -916,7 +847,6 @@ async function enrichClubAndNationalSoccer(): Promise<void> {
         }
       }
     });
-
     const missingNatMgrIds = [...new Set(bzNatCoachIdBySlug.values())].filter(
       (cid) => !bzManagerCache.has(cid),
     );
@@ -928,12 +858,10 @@ async function enrichClubAndNationalSoccer(): Promise<void> {
       bzManagerCache.set(cid, mgr);
     });
   }
-
   for (const lg of nationalLeagues) {
     const sqPath = path.join(SNAPSHOTS_ROOT, lg, "squads.json");
     if (!fs.existsSync(sqPath)) continue;
     const sq = JSON.parse(fs.readFileSync(sqPath, "utf8")) as LeagueSquadsFile;
-
     const existingNatSlugs = new Set(sq.teams.map((t) => t.teamSlug));
     for (const st of collectSnapshotTeams(lg)) {
       if (!existingNatSlugs.has(st.slug) && (bzNatPlayersBySlug.get(st.slug)?.length ?? 0) > 0) {
@@ -948,7 +876,6 @@ async function enrichClubAndNationalSoccer(): Promise<void> {
         existingNatSlugs.add(st.slug);
       }
     }
-
     const updatedTeams: TeamSquadEntry[] = sq.teams.map((team) => {
       const natPool = bzNatPlayersBySlug.get(team.teamSlug) ?? [];
       const byNorm = new Map<string, BzPlayerRaw>();
@@ -971,7 +898,6 @@ async function enrichClubAndNationalSoccer(): Promise<void> {
           : { group: p.positionGroup, label: p.positionLabel };
         const footRaw = bp?.preferred_foot?.trim().toUpperCase();
         const natEs = translateCountryEs(bp?.nationality) ?? p.nationality;
-
         return {
           ...p,
           positionGroup: posMapped.group,
@@ -989,7 +915,6 @@ async function enrichClubAndNationalSoccer(): Promise<void> {
           fallbackPhotoKey: bp && espnHeadshot ? espnHeadshot : (p.fallbackPhotoKey ?? null),
         };
       });
-
       if (players.length === 0 && natPool.length > 0) {
         const seenSlugs = new Set<string>();
         for (const bp of natPool) {
@@ -1023,12 +948,10 @@ async function enrichClubAndNationalSoccer(): Promise<void> {
           });
         }
       }
-
       const natCoachId = bzNatCoachIdBySlug.get(team.teamSlug);
       const natMgr = natCoachId ? bzManagerCache.get(natCoachId) : null;
       const curNatCoach = bzNatCoachBySlug.get(team.teamSlug);
       const resolvedCoach = curNatCoach ?? natMgr?.name ?? team.coachName ?? null;
-
       let coachObj: SquadCoachProfile | null = null;
       if (resolvedCoach) {
         const matchesMgr =
@@ -1062,7 +985,6 @@ async function enrichClubAndNationalSoccer(): Promise<void> {
               : null,
         };
       }
-
       return {
         ...team,
         coachName: resolvedCoach,
@@ -1079,7 +1001,6 @@ async function enrichClubAndNationalSoccer(): Promise<void> {
     console.log(`[enrich] Guardado ${lg}/squads.json (${updatedTeams.length} selecciones)`);
   }
 }
-
 interface EspnUsTeamsPayload {
   sports?: Array<{
     leagues?: Array<{
@@ -1094,7 +1015,6 @@ interface EspnUsTeamsPayload {
     }>;
   }>;
 }
-
 interface EspnUsAthlete {
   id?: string;
   fullName?: string;
@@ -1110,17 +1030,14 @@ interface EspnUsAthlete {
   birthPlace?: { country?: string };
   injuries?: Array<{ status?: string; details?: { type?: string } }>;
 }
-
 interface EspnUsRosterPayload {
   coach?: Array<{ id?: string; firstName?: string; lastName?: string; experience?: number }>;
   athletes?: Array<EspnUsAthlete & { position?: unknown; items?: EspnUsAthlete[] }>;
 }
-
 interface CoachPortraitManifestEntry {
   publicPath: string;
   coachName?: string;
 }
-
 function loadLocalCoachPortraitManifest(): Record<string, CoachPortraitManifestEntry> {
   const manifestPath = path.join(
     ROOT_DIR,
@@ -1143,7 +1060,6 @@ function loadLocalCoachPortraitManifest(): Record<string, CoachPortraitManifestE
     return {};
   }
 }
-
 interface EspnAthleteOverviewPayload {
   statistics?: {
     displayName?: string;
@@ -1167,7 +1083,6 @@ interface EspnAthleteOverviewPayload {
     >;
   };
 }
-
 const STAT_LABEL_ES: Readonly<Record<string, string>> = {
   GP: "JJ",
   AB: "AB",
@@ -1210,12 +1125,10 @@ const STAT_LABEL_ES: Readonly<Record<string, string>> = {
   REC: "REC",
   CAR: "ACAR",
 };
-
 function translateStatLabel(raw: string): string {
   const key = raw.trim().toUpperCase();
   return STAT_LABEL_ES[key] ?? raw.trim();
 }
-
 function buildUsOverviewPerformance(
   league: "nba" | "nfl" | "nhl" | "mlb",
   overview: EspnAthleteOverviewPayload | null,
@@ -1231,16 +1144,13 @@ function buildUsOverviewPerformance(
       (s.displayName ?? "").toLowerCase().includes("regular"),
     ) ?? overview.statistics?.splits?.[0];
   const rawVals = regSplit?.stats ?? [];
-
   const byLabel = new Map<string, string>();
   labels.forEach((lbl, idx) => {
     const val = rawVals[idx]?.trim();
     if (val && val !== "--") byLabel.set(lbl.trim().toUpperCase(), val);
   });
-
   const gpRaw = parseStrictFiniteNumber((byLabel.get("GP") ?? byLabel.get("G") ?? "0").replace(/,/g, ""));
   const appearances = gpRaw !== null && gpRaw > 0 ? Math.round(gpRaw) : 0;
-
   const preferredOrder =
     league === "mlb"
       ? byLabel.has("ERA") || byLabel.has("IP")
@@ -1251,7 +1161,6 @@ function buildUsOverviewPerformance(
         : league === "nhl"
           ? ["GP", "G", "A", "PTS", "+/-", "S"]
           : ["CMP", "ATT", "CMP%", "YDS", "TD", "INT", "REC", "CAR"];
-
   const seasonMetrics: PlayerSeasonMetric[] = [];
   for (const key of preferredOrder) {
     const val = byLabel.get(key);
@@ -1263,7 +1172,6 @@ function buildUsOverviewPerformance(
     });
     if (seasonMetrics.length >= 6) break;
   }
-  // Para bateadores MLB, calcular AVG si hay H y AB
   if (league === "mlb" && !byLabel.has("ERA") && byLabel.has("H") && byLabel.has("AB")) {
     const hits = parseStrictFiniteNumber(byLabel.get("H"));
     const ab = parseStrictFiniteNumber(byLabel.get("AB"));
@@ -1278,12 +1186,10 @@ function buildUsOverviewPerformance(
       if (seasonMetrics.length > 6) seasonMetrics.pop();
     }
   }
-
   const glStatBlock = overview.gameLog?.statistics?.[0];
   const glLabels = glStatBlock?.labels ?? [];
   const glEventsMap = overview.gameLog?.events ?? {};
   const recentGames: PlayerRecentGameLog[] = [];
-
   for (const row of (glStatBlock?.events ?? []).slice(0, 5)) {
     const evId = row.eventId;
     const meta = evId ? glEventsMap[evId] : undefined;
@@ -1309,10 +1215,8 @@ function buildUsOverviewPerformance(
       stats: statsList,
     });
   }
-
   return { appearances, seasonMetrics, recentGames };
 }
-
 function mapUsPosGroup(
   league: "nba" | "nfl" | "nhl" | "mlb",
   abbr?: string,
@@ -1326,14 +1230,12 @@ function mapUsPosGroup(
     if (a === "C") return { group: "DEF", label: "C" };
     return { group: "FWD", label: a || "F" };
   }
-
   if (league === "nhl") {
     if (a === "G") return { group: "GK", label: "G" };
     if (a === "D" || a === "LD" || a === "RD") return { group: "DEF", label: a };
     if (a === "C") return { group: "MID", label: "C" };
     return { group: "FWD", label: a || "RW" };
   }
-
   if (league === "mlb") {
     if (["P", "SP", "RP", "CL", "MR", "LHP", "RHP"].includes(a) || g.includes("pitch")) {
       return { group: "GK", label: a || "P" };
@@ -1346,8 +1248,6 @@ function mapUsPosGroup(
     }
     return { group: "FWD", label: a || "OF" };
   }
-
-  // NFL
   if (g.includes("special") || ["K", "PK", "P", "LS"].includes(a)) {
     return { group: "GK", label: a || "ESP" };
   }
@@ -1362,7 +1262,6 @@ function mapUsPosGroup(
   }
   return { group: "FWD", label: a || "QB" };
 }
-
 async function ingestUsProSquads(
   onlyLeagues?: ReadonlySet<string>,
   withStats = false,
@@ -1381,7 +1280,6 @@ async function ingestUsProSquads(
   const configs = onlyLeagues
     ? allConfigs.filter((c) => onlyLeagues.has(c.league))
     : allConfigs;
-
   for (const cfg of configs) {
     const snapPath = path.join(SNAPSHOTS_ROOT, cfg.league, "latest.json");
     if (!fs.existsSync(snapPath)) continue;
@@ -1390,7 +1288,6 @@ async function ingestUsProSquads(
     );
     if (!parsedSnap.success) continue;
     const snap = parsedSnap.data;
-
     const snapTeams = new Map<string, { id: string; slug: string; name: string; code: string }>();
     const reg = (id: string, name: string, code: string) => {
       const slug = id.includes(".") ? id.split(".").slice(1).join(".") : id;
@@ -1402,23 +1299,19 @@ async function ingestUsProSquads(
       reg(g.away.id, g.away.name, g.away.code);
     }
     for (const r of Object.values(snap.teamRates)) reg(r.teamId, r.name, r.code);
-
     const teamsPayload = await fetchJsonSafe<EspnUsTeamsPayload>(
       `https://site.api.espn.com/apis/site/v2/sports/${cfg.sportPath}/teams?limit=100`,
     );
     const espnEntries = teamsPayload?.sports?.[0]?.leagues?.[0]?.teams ?? [];
-
     const matchedTargets: Array<{
       espnId: string;
       target: { id: string; slug: string; name: string; code: string };
     }> = [];
-
     for (const item of espnEntries) {
       const eid = item.team?.id?.trim();
       const dName = item.team?.displayName?.trim() ?? "";
       const abbr = item.team?.abbreviation?.trim().toUpperCase() ?? "";
       if (!eid || !dName) continue;
-
       const normDisp = normalizeNameKey(dName);
       const allTargets = [...snapTeams.values()];
       const found =
@@ -1431,16 +1324,13 @@ async function ingestUsProSquads(
         matchedTargets.push({ espnId: eid, target: found });
       }
     }
-
     const teamSquads: TeamSquadEntry[] = [];
     const observedAt = new Date().toISOString();
-
     await runPool(matchedTargets, 8, async ({ espnId, target }) => {
       const roster = await fetchJsonSafe<EspnUsRosterPayload>(
         `https://site.api.espn.com/apis/site/v2/sports/${cfg.sportPath}/teams/${espnId}/roster`,
       );
       if (!roster) return;
-
       const c0 = roster.coach?.[0];
       const coachName =
         c0 && (c0.firstName || c0.lastName)
@@ -1468,7 +1358,6 @@ async function ingestUsProSquads(
                 : null,
           }
         : null;
-
       const flatAthletes: Array<{ athlete: EspnUsAthlete; groupHint: string }> = [];
       for (const bucket of roster.athletes ?? []) {
         if (Array.isArray(bucket.items)) {
@@ -1480,10 +1369,8 @@ async function ingestUsProSquads(
           flatAthletes.push({ athlete: bucket, groupHint: "" });
         }
       }
-
       const seenSlugs = new Set<string>();
       const players: SquadPlayerEntry[] = [];
-
       for (const { athlete, groupHint } of flatAthletes) {
         const rawName = (athlete.fullName ?? athlete.displayName ?? "").trim();
         if (!rawName) continue;
@@ -1509,13 +1396,11 @@ async function ingestUsProSquads(
         const countryEs = translateCountryEs(
           athlete.birthPlace?.country ?? (cfg.league === "nhl" ? "Canadá" : "Estados Unidos"),
         );
-
         const headshotHref =
           athlete.headshot?.href &&
           athlete.headshot.href.startsWith("https://a.espncdn.com/i/headshots/")
             ? athlete.headshot.href
             : null;
-
         const inj0 = athlete.injuries?.[0];
         const injStatusRaw = (inj0?.status ?? "").toLowerCase();
         const availability: "available" | "injured" | "doubtful" | null = injStatusRaw
@@ -1552,13 +1437,11 @@ async function ingestUsProSquads(
           expectedReturn: null,
           stats: emptyStats(),
         };
-
         players.push({
           ...baseEntry,
           candidatePicks: computePlayerApplicablePicks(baseEntry),
         });
       }
-
       if (players.length === 0) return;
 
       if (withStats) {
@@ -1575,7 +1458,6 @@ async function ingestUsProSquads(
           if (perf.recentGames.length > 0) p.recentGames = perf.recentGames;
         });
       }
-
       teamSquads.push({
         teamId: asTeamId(target.id),
         teamSlug: target.slug,
@@ -1586,7 +1468,6 @@ async function ingestUsProSquads(
         players,
       });
     });
-
     if (teamSquads.length > 0) {
       teamSquads.sort((a, b) => a.teamName.localeCompare(b.teamName, "es-MX"));
       saveValidatedSquadsFile(cfg.league, {
@@ -1603,7 +1484,6 @@ async function ingestUsProSquads(
     }
   }
 }
-
 async function main(): Promise<void> {
   const leaguesArg = process.argv.find((a) => a.startsWith("--leagues="))?.slice(10);
   const filterSet = leaguesArg
@@ -1616,7 +1496,6 @@ async function main(): Promise<void> {
   const withStats = process.argv.includes("--with-stats");
   await ingestUsProSquads(filterSet, withStats);
 }
-
 main().catch((err) => {
   console.error("[enrich] Error fatal:", err);
   process.exit(1);

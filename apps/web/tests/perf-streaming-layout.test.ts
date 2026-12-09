@@ -82,6 +82,7 @@ vi.mock("../src/client/club-shell-bridge", () => ({
 
 vi.mock("../app/club-legacy.css", () => ({}));
 vi.mock("../app/shell-ergonomics.css", () => ({}));
+vi.mock("../app/club-home.css", () => ({}));
 vi.mock("../app/record-v2.css", () => ({}));
 vi.mock("../app/live.css", () => ({}));
 vi.mock("../app/atomic-kit.css", () => ({}));

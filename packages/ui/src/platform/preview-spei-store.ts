@@ -1,9 +1,3 @@
-/**
- * Almacén efímero en `sessionStorage` exclusivamente para modo vista previa (`!accountsEnabled`).
- * Permite recorrer de punta a punta el flujo `/precio` -> `/app/admin` -> `/canjear` cuando la app
- * corre sin base de datos (PIN de preview / e2e), sin tocar rutas de producción con cuentas reales.
- */
-
 export interface PreviewSpeiRequest {
   id: string;
   planInterval: "monthly" | "annual";
@@ -28,7 +22,6 @@ export interface PreviewSpeiRequest {
   createdAtIso: string;
   updatedAtIso: string;
 }
-
 export interface PreviewSpeiCoupon {
   id: string;
   code: string;
@@ -43,7 +36,6 @@ export interface PreviewSpeiCoupon {
   isPersonal: boolean;
   createdAtIso: string;
 }
-
 export interface PreviewSpeiState {
   speiReferenceCode: string;
   requests: PreviewSpeiRequest[];
@@ -52,12 +44,10 @@ export interface PreviewSpeiState {
   activeUntilIso: string | null;
   activeInterval: "monthly" | "annual" | null;
 }
-
 const STORAGE_KEY = "pl_preview_spei_v1";
 export const PREVIEW_SPEI_EVENT = "pitchlab:preview-spei-updated";
 const DAY_MS = 86_400_000;
 const SAFE_ALPHABET = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
-
 function randomSafeChars(len: number): string {
   let out = "";
   for (let i = 0; i < len; i += 1) {
@@ -65,7 +55,6 @@ function randomSafeChars(len: number): string {
   }
   return out;
 }
-
 function defaultState(): PreviewSpeiState {
   return {
     speiReferenceCode: "PL-SOCIOMX-8K4P",
@@ -76,7 +65,6 @@ function defaultState(): PreviewSpeiState {
     activeInterval: null,
   };
 }
-
 export function readPreviewSpeiState(): PreviewSpeiState {
   if (typeof window === "undefined") return defaultState();
   try {
@@ -103,7 +91,6 @@ export function readPreviewSpeiState(): PreviewSpeiState {
     return defaultState();
   }
 }
-
 function writePreviewSpeiState(next: PreviewSpeiState): void {
   if (typeof window === "undefined") return;
   try {
@@ -113,7 +100,6 @@ function writePreviewSpeiState(next: PreviewSpeiState): void {
     void err;
   }
 }
-
 export function createOrUpdatePreviewTransfer(input: {
   planInterval: "monthly" | "annual";
   amountCentavosMxn: number;
@@ -129,7 +115,6 @@ export function createOrUpdatePreviewTransfer(input: {
   const existingIdx = state.requests.findIndex((r) => r.status === "pending_review");
   const reported =
     input.reportedAmountCentavosMxn !== undefined ? input.reportedAmountCentavosMxn : null;
-
   if (existingIdx >= 0) {
     const current = state.requests[existingIdx]!;
     const nextReported = reported !== null ? reported : current.reportedAmountCentavosMxn;
@@ -150,7 +135,6 @@ export function createOrUpdatePreviewTransfer(input: {
     writePreviewSpeiState({ ...state, requests: nextRequests });
     return updated;
   }
-
   const created: PreviewSpeiRequest = {
     id: `prev-req-${Date.now().toString(36)}`,
     planInterval: input.planInterval,
@@ -175,14 +159,12 @@ export function createOrUpdatePreviewTransfer(input: {
     createdAtIso: nowIso,
     updatedAtIso: nowIso,
   };
-
   writePreviewSpeiState({
     ...state,
     requests: [created, ...state.requests],
   });
   return created;
 }
-
 export function cancelPreviewTransfer(id: string): void {
   const state = readPreviewSpeiState();
   const nowIso = new Date().toISOString();
@@ -193,7 +175,6 @@ export function cancelPreviewTransfer(id: string): void {
   );
   writePreviewSpeiState({ ...state, requests: nextRequests });
 }
-
 export function approvePreviewTransfer(
   id: string,
   adminNotes?: string | null,
@@ -206,13 +187,11 @@ export function approvePreviewTransfer(
     if (existingCoupon) return { request: target, coupon: existingCoupon };
   }
   if (target.status !== "pending_review") return null;
-
   const nowMs = Date.now();
   const nowIso = new Date(nowMs).toISOString();
   const expiresAtIso = new Date(nowMs + 30 * DAY_MS).toISOString();
   const days = target.planInterval === "annual" ? 365 : 30;
   const code = `PL-${randomSafeChars(4)}-${randomSafeChars(4)}`;
-
   const coupon: PreviewSpeiCoupon = {
     id: `prev-cpn-${nowMs.toString(36)}`,
     code,
@@ -227,7 +206,6 @@ export function approvePreviewTransfer(
     isPersonal: true,
     createdAtIso: nowIso,
   };
-
   const updated: PreviewSpeiRequest = {
     ...target,
     status: "approved",
@@ -239,16 +217,13 @@ export function approvePreviewTransfer(
     awaitingCouponRedemption: true,
     updatedAtIso: nowIso,
   };
-
   writePreviewSpeiState({
     ...state,
     requests: state.requests.map((r) => (r.id === id ? updated : r)),
     coupons: [coupon, ...state.coupons],
   });
-
   return { request: updated, coupon };
 }
-
 export function rejectPreviewTransfer(
   id: string,
   reason: string,
@@ -272,7 +247,6 @@ export function rejectPreviewTransfer(
   });
   return updated;
 }
-
 export function lookupPreviewCoupon(rawCode: string): {
   found: boolean;
   valid: boolean;
@@ -302,7 +276,6 @@ export function lookupPreviewCoupon(rawCode: string): {
     }
     return { found: false, valid: true };
   }
-
   const summary = {
     code: match.code,
     days: match.days,
@@ -311,7 +284,6 @@ export function lookupPreviewCoupon(rawCode: string): {
     isTransferCoupon: match.isTransferCoupon,
     isPersonal: match.isPersonal,
   };
-
   if (!match.active) {
     return {
       found: true,
@@ -339,10 +311,8 @@ export function lookupPreviewCoupon(rawCode: string): {
       coupon: summary,
     };
   }
-
   return { found: true, valid: true, coupon: summary };
 }
-
 export function redeemPreviewCoupon(rawCode: string):
   | {
       ok: true;
@@ -361,7 +331,6 @@ export function redeemPreviewCoupon(rawCode: string):
   const match = state.coupons.find((c) => c.code === code);
   const nowMs = Date.now();
   const nowIso = new Date(nowMs).toISOString();
-
   if (match) {
     if (!match.active) {
       return {
@@ -384,13 +353,11 @@ export function redeemPreviewCoupon(rawCode: string):
         error: "La vigencia de este cupón ya terminó.",
       };
     }
-
     const baseMs =
       state.activeUntilIso && Date.parse(state.activeUntilIso) > nowMs
         ? Date.parse(state.activeUntilIso)
         : nowMs;
     const newAccessUntilIso = new Date(baseMs + match.days * DAY_MS).toISOString();
-
     const nextCoupons = state.coupons.map((c) =>
       c.id === match.id ? { ...c, redeemedCount: c.redeemedCount + 1 } : c,
     );
@@ -404,7 +371,6 @@ export function redeemPreviewCoupon(rawCode: string):
           }
         : r,
     );
-
     writePreviewSpeiState({
       ...state,
       coupons: nextCoupons,
@@ -412,7 +378,6 @@ export function redeemPreviewCoupon(rawCode: string):
       activeUntilIso: newAccessUntilIso,
       activeInterval: match.days >= 365 ? "annual" : "monthly",
     });
-
     return {
       ok: true,
       code: match.code,
@@ -421,7 +386,6 @@ export function redeemPreviewCoupon(rawCode: string):
       newAccessUntilIso,
     };
   }
-
   if (code.startsWith("PL-SPEI-") || code.startsWith("INVALID")) {
     return {
       ok: false,
@@ -430,7 +394,6 @@ export function redeemPreviewCoupon(rawCode: string):
         "No encontramos ese código. Revisa que esté bien escrito (sin espacios ni caracteres extra).",
     };
   }
-
   const demoDays = 15;
   const newAccessUntilIso = new Date(nowMs + demoDays * DAY_MS).toISOString();
   writePreviewSpeiState({

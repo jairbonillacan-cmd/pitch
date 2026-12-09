@@ -10,10 +10,8 @@ import {
 import { sanitizeCanonicalPublicUrl } from "../src/server/json-ld";
 import { getSiteUrl } from "../src/server/site-url";
 
-// Se regenera cada hora para que los artículos programados entren sin un deploy nuevo.
 export const revalidate = 3600;
 
-/** Páginas públicas indexables (`docs/architecture/ROUTE_MAP.md` §2). */
 const PUBLIC_PATHS = [
   "/",
   "/resultados",
@@ -63,7 +61,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly",
       priority: 0.7,
     }),
-    // Solo categorías con al menos un artículo publicado (las vacías llevan noindex).
     ...BLOG_CATEGORIES.flatMap((category) => {
       const inCategory = posts.filter((p) => p.category.slug === category.slug);
       if (inCategory.length === 0) return [];
@@ -84,7 +81,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ),
   ];
 
-  // Deduplica y descarta cualquier ruta que no pase el filtro canónico anti-fuga FD-16.
   const seen = new Set<string>();
   const entries: MetadataRoute.Sitemap = [];
   for (const entry of candidates) {

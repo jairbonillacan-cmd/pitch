@@ -1,11 +1,5 @@
-/**
- * Partidos y dataset de ejemplo para las stories del club (cifras ilustrativas).
- * Vive fuera de los archivos `*.stories.tsx` para que varios archivos lo compartan
- * sin que Storybook lo indexe como story.
- */
 import { asLeagueId, asMarketKey, type MatchAnalysis } from "@pitchlab/contracts";
 import { buildPlatformDataset } from "./match-picks-engine";
-
 export function makeStoryMatch(opts: {
   id: string;
   league: "liga-mx" | "premier-league" | "laliga" | "nfl";
@@ -112,7 +106,6 @@ export function makeStoryMatch(opts: {
     restDays: { home: 6, away: 4 },
   };
 }
-
 export const STORY_DATASET = buildPlatformDataset([
   {
     league: asLeagueId("liga-mx"),
@@ -250,4 +243,3 @@ export const STORY_DATASET = buildPlatformDataset([
     ],
   },
 ]);
-

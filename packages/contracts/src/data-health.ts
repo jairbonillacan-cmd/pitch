@@ -193,6 +193,7 @@ export interface LineupEnrichmentCellInput {
   readonly teamsCount: number;
   readonly supportsLineups: boolean;
   readonly nowMs: number;
+  readonly offSeason?: boolean;
 }
 
 export function buildLineupEnrichmentCell(input: LineupEnrichmentCellInput): LeagueDataTypeCell {
@@ -223,6 +224,19 @@ export function buildLineupEnrichmentCell(input: LineupEnrichmentCellInput): Lea
     };
   }
   const ageHours = computeDataAgeHours(input.observedAtUtc, input.nowMs);
+  if (input.offSeason) {
+    return {
+      dataType: "alineaciones",
+      status: "ok",
+      updatedAtUtc: input.observedAtUtc,
+      ageHours,
+      maxHours: LINEUP_ENRICHMENT_FRESHNESS_HOURS.staleHours,
+      sourceLabel: "Plantillas verificadas",
+      recordsCount: input.teamsCount,
+      note: `Fuera de temporada · ${input.teamsCount} plantillas verificadas`,
+      lastError: null,
+    };
+  }
   return {
     dataType: "alineaciones",
     status: evaluateFreshnessStatus({

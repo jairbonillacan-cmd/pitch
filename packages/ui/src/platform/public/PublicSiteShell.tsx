@@ -35,11 +35,6 @@ function buildFooterLinks(activePath?: PublicNavPath) {
   ] as const;
 }
 
-/**
- * Shell público Server-First (ADR-051): HTML puro desde el servidor + únicamente
- * la isla cliente liviana `PublicNavBarClient`, sin hidratar pie de página ni
- * arrastrar bundles de gráficas, 3D ni emblemas en `/blog/*` y `/legal/*`.
- */
 export function PublicSiteShell({
   activePath,
   children,
@@ -48,13 +43,11 @@ export function PublicSiteShell({
 }: {
   activePath?: PublicNavPath;
   hasSession?: boolean;
-  /** Clase extra en la raíz, para estilos propios de una página (p. ej. `pl-lp--precio`). */
   className?: string;
   children: React.ReactNode;
 }): React.JSX.Element {
   const extraClass = className && className !== "pl-lp--clean" ? ` ${className}` : "";
   const footerColumns = buildFooterLinks(activePath);
-
   return (
     <div className={`pl-stage pl-lp pl-lp--clean${extraClass}`}>
       <a className="skip-link" href="#main">
@@ -87,7 +80,6 @@ export function PublicSiteShell({
     </div>
   );
 }
-
 export function ClosingCtaSection({
   hasSession = false,
   variant,

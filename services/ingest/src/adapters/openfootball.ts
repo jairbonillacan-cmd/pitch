@@ -1,13 +1,3 @@
-/**
- * Adaptador genérico de openfootball/football.json (CC0).
- *
- * Ligas soportadas:
- * - Premier League: `2026-27/en.1.json`
- * - LaLiga: `2026-27/es.1.json`
- *
- * El histórico profundo vive en `services/ingest/src/history/`; este módulo solo alimenta
- * el snapshot de la temporada en curso que consume la app.
- */
 import { z } from "zod";
 import {
   asGameId,
@@ -18,15 +8,12 @@ import {
 } from "@pitchlab/contracts";
 import type { FootballTeamRateInput } from "@pitchlab/engines-reference";
 import { listAllTeamsForLeague, resolveCanonicalTeam, type CanonicalLeague } from "../mappings.js";
-
 const OPENFOOTBALL_BASE = "https://raw.githubusercontent.com/openfootball/football.json/master";
-
 export const OPENFOOTBALL_PL_URL = `${OPENFOOTBALL_BASE}/2026-27/en.1.json`;
 export const OPENFOOTBALL_LALIGA_URL = `${OPENFOOTBALL_BASE}/2026-27/es.1.json`;
 export const OPENFOOTBALL_BUNDESLIGA_URL = `${OPENFOOTBALL_BASE}/2026-27/de.1.json`;
 export const OPENFOOTBALL_SERIE_A_URL = `${OPENFOOTBALL_BASE}/2026-27/it.1.json`;
 export const OPENFOOTBALL_LIGUE_1_URL = `${OPENFOOTBALL_BASE}/2026-27/fr.1.json`;
-
 export const OpenFootballMatchSchema = z.object({
   round: z.string().min(1),
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
@@ -43,14 +30,11 @@ export const OpenFootballMatchSchema = z.object({
     ])
     .optional(),
 });
-
 export const OpenFootballSeasonSchema = z.object({
   name: z.string().min(1),
   matches: z.array(OpenFootballMatchSchema).min(1),
 });
-
 export type OpenFootballSeason = z.infer<typeof OpenFootballSeasonSchema>;
-
 const PL_STADIUMS: Record<string, string> = {
   "premier-league.afc-bournemouth": "Vitality Stadium",
   "premier-league.arsenal": "Emirates Stadium",
@@ -73,7 +57,6 @@ const PL_STADIUMS: Record<string, string> = {
   "premier-league.sunderland": "Stadium of Light",
   "premier-league.tottenham-hotspur": "Tottenham Hotspur Stadium",
 };
-
 const LALIGA_STADIUMS: Record<string, string> = {
   "laliga.athletic-club": "San Mamés",
   "laliga.atletico-madrid": "Riyadh Air Metropolitano",
@@ -96,24 +79,20 @@ const LALIGA_STADIUMS: Record<string, string> = {
   "laliga.racing-santander": "El Sardinero",
   "laliga.deportivo-la-coruna": "Riazor",
 };
-
 export type OpenFootballLeague =
   | "premier-league"
   | "laliga"
   | "bundesliga"
   | "serie-a"
   | "ligue-1";
-
 export interface OpenFootballLeagueConfig {
   league: OpenFootballLeague;
   seasonId: string;
   seasonLabel: string;
-  /** Prefijo de `GameId`: p. ej. `pl-2026-27`. */
   idPrefix: string;
   stadiums: Record<string, string>;
   defaultVenue: string;
 }
-
 export const PREMIER_LEAGUE_CONFIG: OpenFootballLeagueConfig = {
   league: "premier-league",
   seasonId: "premier-league-2026-27",
@@ -163,7 +142,6 @@ function parseMatchdayNumber(round: string): number {
   const m = round.match(/(\d+)/);
   return m && m[1] ? Number.parseInt(m[1], 10) : 1;
 }
-
 export interface NormalizedOpenFootballSeason {
   seasonId: string;
   seasonLabel: string;
@@ -173,10 +151,7 @@ export interface NormalizedOpenFootballSeason {
   activeRoundGames: GameDTO[];
   teamRateInputs: FootballTeamRateInput[];
 }
-
-/** Compatibilidad con el nombre anterior (solo Premier League). */
 export type NormalizedPremierLeagueSeason = NormalizedOpenFootballSeason;
-
 export function normalizeOpenFootballLeague(
   rawJson: unknown,
   config: OpenFootballLeagueConfig,
@@ -195,7 +170,6 @@ export function normalizeOpenFootballLeague(
     const startTime = `${m.date}T${timeStr}:00`;
     const homeSlug = home.id.split(".")[1]!;
     const awaySlug = away.id.split(".")[1]!;
-
     return {
       id: asGameId(`${config.idPrefix}-md${md}-${homeSlug}-${awaySlug}`),
       league: asLeagueId(config.league),
@@ -218,10 +192,6 @@ export function normalizeOpenFootballLeague(
         : undefined,
     };
   });
-
-  // Jornada activa (o targetMatchday si se especifica): la primera con partidos sin terminar
-  // que no empezaron hace más de 36 h. Antes se tomaba la más cercana por fecha y, en la
-  // pausa de selecciones, se quedaba en la jornada ya jugada sin marcadores (P0-02).
   const matchdays = [...new Set(allGames.map((g) => g.week!))].sort((a, b) => a - b);
   let activeMatchday = options.targetMatchday;
   if (!activeMatchday) {
@@ -245,7 +215,6 @@ export function normalizeOpenFootballLeague(
     }
     activeMatchday = bestMd;
   }
-
   const rawRoundGames = allGames
     .filter((g) => g.week === activeMatchday)
     .sort((a, b) => a.startTime.localeCompare(b.startTime));
@@ -264,10 +233,6 @@ export function normalizeOpenFootballLeague(
           return { ...g, startTime: `${sundayIso}T${hh}` };
         })
       : rawRoundGames;
-
-  // Tasas por equipo: solo partidos finalizados de jornadas anteriores (sin fuga de futuro).
-  // Las ligas con manifiesto de emblemas usan ese registro; las demás derivan el catálogo
-  // del propio calendario (así entran también los ascendidos de la temporada).
   const catalog = new Map<string, Team>();
   for (const team of listAllTeamsForLeague(config.league)) {
     catalog.set(team.id, team);
@@ -283,7 +248,6 @@ export function normalizeOpenFootballLeague(
   for (const t of allCatalogTeams) {
     statsMap.set(t.id, { gf: 0, ga: 0, gp: 0 });
   }
-
   for (const g of allGames) {
     if (g.status === "final" && g.result && (g.week ?? 0) < activeMatchday) {
       const hStat = statsMap.get(g.home.id);
@@ -300,7 +264,6 @@ export function normalizeOpenFootballLeague(
       }
     }
   }
-
   const teamRateInputs: FootballTeamRateInput[] = allCatalogTeams.map((t) => {
     const st = statsMap.get(t.id) ?? { gf: 0, ga: 0, gp: 0 };
     return {
@@ -313,7 +276,6 @@ export function normalizeOpenFootballLeague(
       gamesPlayed: st.gp,
     };
   });
-
   return {
     seasonId: config.seasonId,
     seasonLabel: config.seasonLabel,
@@ -324,42 +286,36 @@ export function normalizeOpenFootballLeague(
     teamRateInputs,
   };
 }
-
 export function normalizeOpenFootballPremierLeague(
   rawJson: unknown,
   options: { referenceDate?: string; targetMatchday?: number } = {},
 ): NormalizedOpenFootballSeason {
   return normalizeOpenFootballLeague(rawJson, PREMIER_LEAGUE_CONFIG, options);
 }
-
 export function normalizeOpenFootballLaliga(
   rawJson: unknown,
   options: { referenceDate?: string; targetMatchday?: number } = {},
 ): NormalizedOpenFootballSeason {
   return normalizeOpenFootballLeague(rawJson, LALIGA_CONFIG, options);
 }
-
 export function normalizeOpenFootballBundesliga(
   rawJson: unknown,
   options: { referenceDate?: string; targetMatchday?: number } = {},
 ): NormalizedOpenFootballSeason {
   return normalizeOpenFootballLeague(rawJson, BUNDESLIGA_CONFIG, options);
 }
-
 export function normalizeOpenFootballSerieA(
   rawJson: unknown,
   options: { referenceDate?: string; targetMatchday?: number } = {},
 ): NormalizedOpenFootballSeason {
   return normalizeOpenFootballLeague(rawJson, SERIE_A_CONFIG, options);
 }
-
 export function normalizeOpenFootballLigue1(
   rawJson: unknown,
   options: { referenceDate?: string; targetMatchday?: number } = {},
 ): NormalizedOpenFootballSeason {
   return normalizeOpenFootballLeague(rawJson, LIGUE_1_CONFIG, options);
 }
-
 export async function fetchOpenFootball(url: string): Promise<unknown> {
   const res = await fetch(url, {
     headers: {
@@ -371,29 +327,24 @@ export async function fetchOpenFootball(url: string): Promise<unknown> {
   }
   return res.json();
 }
-
 export async function fetchOpenFootballPl(url: string = OPENFOOTBALL_PL_URL): Promise<unknown> {
   return fetchOpenFootball(url);
 }
-
 export async function fetchOpenFootballLaliga(
   url: string = OPENFOOTBALL_LALIGA_URL,
 ): Promise<unknown> {
   return fetchOpenFootball(url);
 }
-
 export async function fetchOpenFootballBundesliga(
   url: string = OPENFOOTBALL_BUNDESLIGA_URL,
 ): Promise<unknown> {
   return fetchOpenFootball(url);
 }
-
 export async function fetchOpenFootballSerieA(
   url: string = OPENFOOTBALL_SERIE_A_URL,
 ): Promise<unknown> {
   return fetchOpenFootball(url);
 }
-
 export async function fetchOpenFootballLigue1(
   url: string = OPENFOOTBALL_LIGUE_1_URL,
 ): Promise<unknown> {

@@ -768,7 +768,13 @@ export function LiveMatchPanelView({
         {detail.sourceFetchedAt ? (
           <time dateTime={detail.sourceFetchedAt}>
             Actualizado{" "}
-            {new Date(detail.sourceFetchedAt).toLocaleTimeString("es-MX", { hour: "2-digit", minute: "2-digit", second: "2-digit" })}
+            {new Intl.DateTimeFormat("es-MX", {
+              hour: "2-digit",
+              minute: "2-digit",
+              second: "2-digit",
+              hourCycle: "h23",
+              timeZone: "America/Mexico_City",
+            }).format(new Date(detail.sourceFetchedAt))}
           </time>
         ) : null}
       </footer>

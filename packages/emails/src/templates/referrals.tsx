@@ -2,8 +2,6 @@ import { siteUrl } from "../brand";
 import { Cta, Eyebrow, Facts, FallbackLink, greeting, Notice, P, Title } from "../components";
 import { EmailLayout } from "../layout";
 
-/* 5 · Tu amigo se registró -------------------------------------------------------------- */
-
 export interface ReferralSignedUpProps {
   name?: string;
   friendName: string;
@@ -36,8 +34,6 @@ export function ReferralSignedUpEmail({
     </EmailLayout>
   );
 }
-
-/* 6 · Recompensa ganada ----------------------------------------------------------------- */
 
 export interface ReferralRewardedProps {
   name?: string;
@@ -78,10 +74,7 @@ export function ReferralRewardedEmail({
   );
 }
 
-/* 7 · Invitación ------------------------------------------------------------------------ */
-
 export interface InviteProps {
-  /** Quién invita. Sin nombre, la invitación es de PitchLab. */
   inviterName?: string;
   planName: string;
   days: number;

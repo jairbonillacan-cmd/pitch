@@ -1,12 +1,3 @@
-/**
- * Benchmark silencioso fuera de línea contra `/api/v2/predictions/` de Bzzoiro Sports Data
- * más comprobación opcional de reprogramaciones (`/fixtures/changes/`).
- *
- * Uso:
- *   pnpm --filter @pitchlab/ingest benchmark:bzzoiro [--league=premier-league]
- *
- * Nunca altera ni alimenta probabilidades publicadas; solo audita calibración histórica.
- */
 import { existsSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import type { LeagueSnapshot } from "@pitchlab/contracts";
@@ -21,9 +12,7 @@ import {
 import { readProviderConfigs } from "./config.js";
 import { createProviderClient } from "./http.js";
 import { slugifyTeamName } from "../team-slug.js";
-
 const ROOT = resolve(import.meta.dirname, "..", "..", "..", "..");
-
 async function main(): Promise<void> {
   loadRootEnvFiles(ROOT);
   const cfg = readProviderConfigs().bzzoiro;
@@ -38,14 +27,11 @@ async function main(): Promise<void> {
     minIntervalMs: 220,
     maxRequests: cfg.unlimitedQuota ? 0 : 250,
   });
-
   const changes = await fetchBzzoiroScheduleChanges(client);
   console.log(`[benchmark:bzzoiro] reprogramaciones activas detectadas: ${changes.length}`);
-
   const targets = Object.keys(BZZOIRO_LEAGUES).filter(
     (k): k is BzzoiroLeagueKey => !leagueFlag || k === leagueFlag,
   );
-
   for (const league of targets) {
     const snapPath = join(ROOT, "data", "snapshots", league, "latest.json");
     if (!existsSync(snapPath)) continue;
@@ -54,7 +40,6 @@ async function main(): Promise<void> {
     const preds = (
       await Promise.all(bzIds.map((id) => fetchBzzoiroFootballPredictions(client, id)))
     ).flat();
-
     const pairs: BenchmarkSamplePair[] = [];
     for (const g of snapshot.games) {
       if (g.status !== "final" || !g.result) continue;
@@ -80,7 +65,6 @@ async function main(): Promise<void> {
     );
   }
 }
-
 main().catch((err) => {
   console.error(err);
   process.exit(1);

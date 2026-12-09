@@ -1,6 +1,5 @@
 import type { JournalEntry } from "./types";
 
-/** Lo mínimo que necesita el récord de un pick. */
 export interface RecordablePick {
   status: "pending" | "won" | "lost" | "void";
   units: number;
@@ -11,15 +10,12 @@ export interface RecordablePick {
 export interface ProfileRecord {
   settled: number;
   won: number;
-  /** Porcentaje 0–100 de cumplidos sobre cerrados; `null` sin picks cerrados. */
   hitRatePct: number | null;
   netUnits: number;
-  /** Ventaja media contra el cierre, en %; `null` sin picks. */
   avgClvPct: number | null;
   open: number;
 }
 
-/** Saldo de un pick cerrado (+ cumplido, − no cumplido) o `null` si sigue abierto o nulo. */
 export function pickSettlementUnits(entry: RecordablePick): number | null {
   if (entry.status === "won") return entry.units * (entry.userDecimal - 1);
   if (entry.status === "lost") return -entry.units;
@@ -63,7 +59,6 @@ export function profileRecord(entries: ReadonlyArray<RecordablePick>): ProfileRe
   };
 }
 
-/** Fecha del registro del pick, si se conoce. */
 export function entryDate(entry: Pick<JournalEntry, "sealedAtIso">): Date | null {
   if (!entry.sealedAtIso) return null;
   const d = new Date(entry.sealedAtIso);
@@ -95,14 +90,12 @@ export function monthLongLabel(monthIndex: number): string {
 }
 
 export interface MonthlyNet {
-  /** `AAAA-MM`. */
   month: string;
   label: string;
   net: number;
   settled: number;
 }
 
-/** Saldo por mes (mes del registro) de los últimos `months`, con meses vacíos en 0. */
 export function monthlyNetUnits(
   entries: ReadonlyArray<JournalEntry>,
   months = 6,
@@ -174,7 +167,6 @@ const CALIBRATION_RANGES: ReadonlyArray<{ range: string; min: number; max: numbe
 
 export const CALIBRATION_MIN_PICKS = 5;
 
-/** «Cuando dijo X %, ¿se cumplió?»: rangos con al menos 5 picks cerrados. */
 export function calibrationBuckets(entries: ReadonlyArray<JournalEntry>): CalibrationBucket[] {
   const out: CalibrationBucket[] = [];
   for (const r of CALIBRATION_RANGES) {
@@ -199,10 +191,6 @@ export function calibrationBuckets(entries: ReadonlyArray<JournalEntry>): Calibr
   return out;
 }
 
-/* ---------------------------------------------------------------------------
-   Leaderboard compartido (Comunidad y Perfil)
-   ------------------------------------------------------------------------- */
-
 export interface LeaderboardAnalyst {
   handle: string;
   name: string;
@@ -213,37 +201,24 @@ export interface LeaderboardAnalyst {
   isTipster: boolean;
   isVerified: boolean;
   isExample: boolean;
-  /** Foto del socio (ranking real); los ejemplos usan iniciales. */
   avatarUrl?: string | null;
   journal: ReadonlyArray<JournalEntry>;
-  /**
-   * Récord ya calculado por ventana (lo manda el servidor para no exponer picks).
-   * Si existe para la ventana pedida, manda sobre `journal`.
-   */
   windows?: Partial<Record<"7d" | "30d", ProfileRecord>>;
 }
-
-/** Semana (7 días), mes (30 días) o todo el historial. */
 export type LeaderboardWindow = "7d" | "30d" | "season";
 export type LeaderboardSort = "units" | "clv" | "hits";
-
 export interface RankedAnalyst extends LeaderboardAnalyst {
   rank: number;
   record: ProfileRecord;
 }
 
-/** Muestra mínima del ranking mensual (y de todo el historial). */
 export const LEADERBOARD_MIN_SETTLED = 15;
-/** Muestra mínima del ranking semanal. */
 export const LEADERBOARD_MIN_SETTLED_WEEK = 5;
 
 export function leaderboardMinSettled(window: LeaderboardWindow): number {
   return window === "7d" ? LEADERBOARD_MIN_SETTLED_WEEK : LEADERBOARD_MIN_SETTLED;
 }
-
 const WINDOW_DAYS: Record<Exclude<LeaderboardWindow, "season">, number> = { "7d": 7, "30d": 30 };
-
-/** Picks dentro de la ventana; «Temporada» los toma todos. */
 export function entriesInWindow(
   entries: ReadonlyArray<JournalEntry>,
   window: LeaderboardWindow,
@@ -256,18 +231,11 @@ export function entriesInWindow(
     return d !== null && d.getTime() >= from && d.getTime() <= today.getTime();
   });
 }
-
 function sortValue(record: ProfileRecord, sort: LeaderboardSort): number {
   if (sort === "clv") return record.avgClvPct ?? Number.NEGATIVE_INFINITY;
   if (sort === "hits") return record.hitRatePct ?? Number.NEGATIVE_INFINITY;
   return record.netUnits;
 }
-
-/**
- * Ordena analistas por saldo, ventaja contra el cierre o cumplidos en una
- * ventana real (por fecha de registro). Solo entran quienes tienen al menos
- * `minSettled` picks cerrados en esa ventana.
- */
 export function rankAnalysts(
   rows: ReadonlyArray<LeaderboardAnalyst>,
   {
@@ -288,14 +256,10 @@ export function rankAnalysts(
     )
     .map(({ row, record }, i) => ({ ...row, rank: i + 1, record }));
 }
-
-/** Récord de un analista en la ventana: el del servidor si viene, si no se calcula. */
 export function windowRecord(row: LeaderboardAnalyst, window: LeaderboardWindow, today: Date = new Date()): ProfileRecord {
   const precomputed = window === "season" ? undefined : row.windows?.[window];
   return precomputed ?? profileRecord(entriesInWindow(row.journal, window, today));
 }
-
-/** Puesto en Comunidad del mes (30 días, por saldo) o `null` si no aparece. */
 export function analystRank(
   handle: string,
   rows: ReadonlyArray<LeaderboardAnalyst>,
@@ -304,15 +268,11 @@ export function analystRank(
   const ranked = rankAnalysts(rows, { window: "30d", sort: "units", today });
   return ranked.find((r) => r.handle === handle) ?? null;
 }
-
-/** «+18.4u» / «−1.0u». */
 export function formatUnits(units: number): string {
   const rounded = Math.round(units * 10) / 10;
   if (rounded === 0) return "0.0u";
   return `${rounded > 0 ? "+" : "−"}${Math.abs(rounded).toFixed(1)}u`;
 }
-
-/** «+4.2 %» / «−0.8 %». */
 export function formatSignedPct(value: number): string {
   const rounded = Math.round(value * 10) / 10;
   if (rounded === 0) return "0.0 %";

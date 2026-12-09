@@ -1,12 +1,3 @@
-/**
- * Ranking de Comunidad e historial del Top 10. Módulo puro: lo usa el servidor para armar
- * `/api/social/ranking` y las insignias «Top 10» y «Lectura del partido».
- *
- * - El ranking en pantalla usa ventanas móviles (últimos 7 y 30 días).
- * - Las insignias usan periodos cerrados: semanas de lunes a domingo (UTC) y meses de
- *   calendario ya terminados, para que una insignia ganada no dependa del día en que se mira.
- * - Solo entran socios que eligieron aparecer en el ranking (eso lo filtra el servidor).
- */
 import {
   LEADERBOARD_MIN_SETTLED,
   LEADERBOARD_MIN_SETTLED_WEEK,
@@ -14,10 +5,7 @@ import {
   profileRecord,
   type ProfileRecord,
 } from "./profile-stats";
-
 export { LEADERBOARD_MIN_SETTLED, LEADERBOARD_MIN_SETTLED_WEEK };
-
-/** Lo mínimo de un pick sellado para el ranking (sin datos del partido). */
 export interface RankingPick {
   status: "pending" | "won" | "lost" | "void";
   units: number;
@@ -25,7 +13,6 @@ export interface RankingPick {
   clvPct: number;
   sealedAtIso: string;
 }
-
 export interface RankingRowPayload {
   handle: string;
   name: string;
@@ -37,7 +24,6 @@ export interface RankingRowPayload {
 const DAY_MS = 86_400_000;
 const WEEK_MS = 7 * DAY_MS;
 export const RANKING_TOP_N = 10;
-
 function rankingEntriesInWindow(
   entries: ReadonlyArray<RankingPick>,
   days: number,
@@ -50,8 +36,6 @@ function rankingEntriesInWindow(
     return d !== null && d.getTime() >= from && d.getTime() <= to;
   });
 }
-
-/** Récord de las ventanas de 7 y 30 días. */
 export function rankingWindows(entries: ReadonlyArray<RankingPick>, now: Date): Record<"7d" | "30d", ProfileRecord> {
   return {
     "7d": profileRecord(rankingEntriesInWindow(entries, 7, now)),
@@ -59,21 +43,16 @@ export function rankingWindows(entries: ReadonlyArray<RankingPick>, now: Date): 
   };
 }
 
-/** Número de semana con inicio en lunes 00:00 UTC (1970-01-01 fue jueves). */
 export function weekNumber(t: number): number {
   return Math.floor((t + 3 * DAY_MS) / WEEK_MS);
 }
-
 function monthKey(t: number): string {
   return new Date(t).toISOString().slice(0, 7);
 }
-
 interface Person {
   id: string;
   entries: ReadonlyArray<RankingPick>;
 }
-
-/** Ids del Top 10 de un periodo, por saldo; desempata por picks cerrados y por id. */
 function periodTop(rows: Array<{ id: string; record: ProfileRecord }>, minSettled: number): string[] {
   return rows
     .filter((r) => r.record.settled >= minSettled)
@@ -81,11 +60,6 @@ function periodTop(rows: Array<{ id: string; record: ProfileRecord }>, minSettle
     .slice(0, RANKING_TOP_N)
     .map((r) => r.id);
 }
-
-/**
- * Cuántas semanas cerradas terminó cada socio en el Top 10 y si terminó algún mes cerrado
- * en el Top 10. Solo cuentan picks ya cerrados de cada periodo, como en el ranking.
- */
 export function topTenHistory(
   people: ReadonlyArray<Person>,
   now: Date,
@@ -115,7 +89,6 @@ export function topTenHistory(
       }
     }
   }
-
   for (const perPerson of byWeek.values()) {
     const rows = [...perPerson].map(([id, entries]) => ({ id, record: profileRecord(entries) }));
     for (const id of periodTop(rows, LEADERBOARD_MIN_SETTLED_WEEK)) out.get(id)!.weeks += 1;
@@ -127,23 +100,15 @@ export function topTenHistory(
   return out;
 }
 
-// ── «Lectura del partido» ──────────────────────────────────────────────────────────────
-
 export type MatchOutcome = "home" | "draw" | "away";
-
 export function outcomeFromScore(score: { home: number; away: number }): MatchOutcome {
   if (score.home > score.away) return "home";
   if (score.home < score.away) return "away";
   return "draw";
 }
 
-/** Votos mínimos de «¿Quién gana?» para que exista un «más votado». */
 export const POLL_MIN_VOTES = 5;
 
-/**
- * Partidos en que el socio votó lo mismo que la mayoría de la comunidad y acertó.
- * Sin una mayoría clara (empate en votos) o con menos de `minVotes` votos, no cuenta.
- */
 export function pollHitsByUser(
   votes: ReadonlyArray<{ userId: string; gameId: string; choice: string }>,
   results: ReadonlyMap<string, MatchOutcome>,

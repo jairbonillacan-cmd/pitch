@@ -1,3 +1,4 @@
+import "../../../../../../team-profile.css";
 import "../../../../../../atomic-kit.css";
 import "../../../../../../props-betlab.css";
 import "../../../../../../match-deep-panels.css";

@@ -18,19 +18,12 @@ function isLocalDevHost(hostname: string): boolean {
   );
 }
 
-/**
- * Registra el Service Worker PWA solo en producción remota y limpia registros/cachés
- * obsoletos (`pitchlab-*`) en desarrollo local para evitar mezclar chunks de `next dev` (ADR-053).
- * En producción detecta actualizaciones en espera y coordina el banner «Nueva versión lista · Actualizar».
- */
 export function PwaRuntimeMount(): null {
   const pathname = usePathname() ?? "/";
-
   useEffect(() => {
     if (typeof window === "undefined") return;
     const disableSw =
       process.env.NODE_ENV !== "production" || isLocalDevHost(window.location.hostname);
-
     if (disableSw) {
       if ("serviceWorker" in navigator) {
         navigator.serviceWorker
@@ -52,12 +45,9 @@ export function PwaRuntimeMount(): null {
       }
       return;
     }
-
     if (!("serviceWorker" in navigator)) return;
-
     let activeReg: ServiceWorkerRegistration | null = null;
     let refreshing = false;
-
     const announceUpdate = () => {
       window.dispatchEvent(new Event(SW_UPDATE_EVENT));
     };
@@ -70,16 +60,13 @@ export function PwaRuntimeMount(): null {
         window.location.reload();
       }
     };
-
     const onControllerChange = () => {
       if (refreshing) return;
       refreshing = true;
       window.location.reload();
     };
-
     window.addEventListener(SW_APPLY_UPDATE_EVENT, onApplyUpdate);
     navigator.serviceWorker.addEventListener("controllerchange", onControllerChange);
-
     navigator.serviceWorker
       .register("/sw.js", { scope: "/" })
       .then((reg) => {
@@ -98,13 +85,11 @@ export function PwaRuntimeMount(): null {
         });
       })
       .catch(() => undefined);
-
     return () => {
       window.removeEventListener(SW_APPLY_UPDATE_EVENT, onApplyUpdate);
       navigator.serviceWorker.removeEventListener("controllerchange", onControllerChange);
     };
   }, []);
-
   useEffect(() => {
     return subscribeThemeRuntime();
   }, []);
@@ -114,6 +99,5 @@ export function PwaRuntimeMount(): null {
     if (!hasLocalAnalyticsConsent()) return;
     sendConsentGatedFunnelStage("landing", pathname);
   }, [pathname]);
-
   return null;
 }

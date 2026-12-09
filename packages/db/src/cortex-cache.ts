@@ -1,11 +1,7 @@
-/**
- * Caché persistente de lecturas Cortex IA en Neon por `(gameId, factsHash, model)`.
- */
 import { gt, lt } from "drizzle-orm";
 import { eq, and } from "drizzle-orm";
 import type { Db } from "./billing";
 import { cortexCache } from "./schema";
-
 export async function getCachedCortexSummary<T = Record<string, unknown>>(
   db: Db,
   cacheKey: string,
@@ -19,7 +15,6 @@ export async function getCachedCortexSummary<T = Record<string, unknown>>(
   if (!row || !row.summary || typeof row.summary !== "object") return null;
   return row.summary as T;
 }
-
 export async function setCachedCortexSummary(
   db: Db,
   input: {
@@ -55,7 +50,6 @@ export async function setCachedCortexSummary(
       },
     });
 }
-
 export async function pruneExpiredCortexCache(db: Db, now = new Date()): Promise<void> {
   await db.delete(cortexCache).where(lt(cortexCache.expiresAt, now));
 }

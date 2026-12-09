@@ -216,10 +216,6 @@ function roundDecimal(val: number): number {
   return Math.max(1.01, Math.round(val * 100) / 100);
 }
 
-/**
- * Probabilidad combinada (producto independiente) y momio justo exacto `1 / p`.
- * Respeta `computeParlaySummary` cuando se habilita SGP en el armador manual.
- */
 function summarizeIndependentLegs(legs: readonly ParlayLeg[]): {
   combinedProbability: number;
   fairDecimal: number;
@@ -255,13 +251,11 @@ function summarizeIndependentLegs(legs: readonly ParlayLeg[]): {
     hasCapturedBookOdds,
   };
 }
-
 interface CandidateItem {
   game: PlatformGame;
   pick: MatchPick;
   score: number;
 }
-
 function scoreDailyPick(game: PlatformGame, pick: MatchPick, risk: RiskBand): number {
   const boundedEdge = clampParlayEdgePts(pick.edgePts);
   const tier1Bonus = isTier1League(game.league) ? 4 : 0;
@@ -302,7 +296,6 @@ function scoreDailyPick(game: PlatformGame, pick: MatchPick, risk: RiskBand): nu
     (pick.confidenceScore ?? 0) * 0.12
   );
 }
-
 function compareCandidatesDeterministic(a: CandidateItem, b: CandidateItem, risk: RiskBand): number {
   if (b.score !== a.score) return b.score - a.score;
   if (risk === "arriesgado") {
@@ -319,7 +312,6 @@ function compareCandidatesDeterministic(a: CandidateItem, b: CandidateItem, risk
   if (a.pick.slotIndex !== b.pick.slotIndex) return a.pick.slotIndex - b.pick.slotIndex;
   return a.pick.id.localeCompare(b.pick.id);
 }
-
 function canAddSinglePerGame(selected: readonly ParlayLeg[], candidate: MatchPick): boolean {
   if (candidate.isRedacted) return false;
   if (selected.length >= 6) return false;
@@ -330,13 +322,11 @@ function canAddSinglePerGame(selected: readonly ParlayLeg[], candidate: MatchPic
   }
   return true;
 }
-
 function matchesPersonalScope(game: PlatformGame, scope: PersonalParlayScope): boolean {
   if (scope.kind === "all") return true;
   if (scope.kind === "sport") return sportOf(game) === scope.sport;
   return game.league === scope.league;
 }
-
 function conflictGroupFromRow(row: PlatformMarketRow): MatchPick["conflictGroup"] {
   const m = row.market.toLowerCase();
   const s = row.selection.toLowerCase();
@@ -352,7 +342,6 @@ function conflictGroupFromRow(row: PlatformMarketRow): MatchPick["conflictGroup"
   if (s.includes("away") || s === "x2") return "away_side";
   return "independent";
 }
-
 const FALLBACK_TOTAL_UNIT_RE =
   /\b(goles?|puntos?|carreras?|c[oó]rners?|faltas?|tarjetas?|tiros?|remates?)\b/i;
 
@@ -374,7 +363,6 @@ function normalizeFallbackRowLabel(game: PlatformGame, row: PlatformMarketRow): 
   }
   return `${trimmed} ${unit}`;
 }
-
 function fallbackPickFromMarketRow(game: PlatformGame, row: PlatformMarketRow, idx: number): MatchPick {
   const fairDecimal = Math.max(1.01, roundDecimal(row.fairDecimal || 1 / Math.max(0.01, row.p)));
   const marketDecimal =
@@ -416,7 +404,6 @@ function fallbackPickFromMarketRow(game: PlatformGame, row: PlatformMarketRow, i
     isRedacted: false,
   };
 }
-
 function selectTopGameCandidates(
   game: PlatformGame,
   minLegProbability: number,
@@ -427,7 +414,6 @@ function selectTopGameCandidates(
   const seenIds = new Set<string>();
   const seenKeys = new Set<string>();
   const pool: MatchPick[] = [];
-
   const pushIfEligible = (pick: MatchPick) => {
     if (pick.isRedacted || !isPickUnlocked(pick, game.status, viewerRole)) return;
     if (pick.market === "correct_score") return;
@@ -442,7 +428,6 @@ function selectTopGameCandidates(
     seenKeys.add(semanticKey);
     pool.push(pick);
   };
-
   for (const pick of game.picks) pushIfEligible(pick);
   for (const pick of game.parlayCandidates ?? []) pushIfEligible(pick);
   if (viewerRole !== "visitor" || game.status === "FT") {
@@ -459,9 +444,7 @@ function selectTopGameCandidates(
       pushIfEligible(fallbackPickFromMarketRow(game, row, i));
     }
   }
-
   if (pool.length === 0) return [];
-
   const sortedByProb = [...pool].sort((a, b) => {
     if (Math.abs(b.p - a.p) > 1e-6) return b.p - a.p;
     const edgeDiff = clampParlayEdgePts(b.edgePts) - clampParlayEdgePts(a.edgePts);
@@ -472,7 +455,6 @@ function selectTopGameCandidates(
     if (Math.abs(distDiff) > 1e-6) return distDiff;
     return a.id.localeCompare(b.id);
   });
-
   const first = sortedByProb[0]!;
   if (sortedByProb.length === 1) return [first];
 
@@ -489,15 +471,9 @@ function selectTopGameCandidates(
       if (Math.abs(b.p - a.p) > 1e-6) return b.p - a.p;
       return a.id.localeCompare(b.id);
     })[0];
-
   return diverseAlt && diverseAlt.id !== first.id ? [first, diverseAlt] : [first];
 }
 
-/**
- * Optimiza de forma determinista una combinada de `legCount` selecciones (1 por partido)
- * buscando máxima probabilidad combinada dentro de `[targetRange.min, targetRange.max]`
- * sin bajar nunca del piso `minLegProbability` (por defecto `0.52`).
- */
 export function buildTargetOddsParlay(
   options: TargetOddsParlayOptions,
 ): TargetOddsParlayResult {
@@ -511,11 +487,9 @@ export function buildTargetOddsParlay(
     scope = { kind: "all" },
     viewerRole = "member",
   } = options;
-
   const legCount = Math.max(2, Math.round(rawLegCount));
   const minPct = Math.round(minLegProbability * 100);
   const idealLegDecimal = Math.pow(targetRange.target, 1 / legCount);
-
   const filteredGames = games
     .filter((g) => {
       if (dayId !== undefined) {
@@ -527,7 +501,6 @@ export function buildTargetOddsParlay(
     })
     .slice()
     .sort((a, b) => a.kickoffUtc.localeCompare(b.kickoffUtc) || a.id.localeCompare(b.id));
-
   const perGameBuckets: Array<{ game: PlatformGame; candidates: MatchPick[]; topProb: number }> = [];
   for (const game of filteredGames) {
     const candidates = selectTopGameCandidates(
@@ -545,7 +518,6 @@ export function buildTargetOddsParlay(
       });
     }
   }
-
   const eligibleGamesCount = perGameBuckets.length;
   if (eligibleGamesCount < legCount) {
     return {
@@ -564,8 +536,6 @@ export function buildTargetOddsParlay(
       emptyReason: `Solo ${eligibleGamesCount} ${eligibleGamesCount === 1 ? "partido cumple" : "partidos cumplen"} ≥ ${minPct} % con momio ≥ ${minLegDecimal.toFixed(2)}; se necesitan ${legCount}.`,
     };
   }
-
-  // Acotar el universo de partidos según legCount para mantener la búsqueda combinatoria < 1 ms.
   const maxPoolGames =
     legCount >= 7 ? legCount + 2 : legCount === 6 ? 9 : legCount === 5 ? 11 : 14;
   const searchPool = perGameBuckets
@@ -575,7 +545,6 @@ export function buildTargetOddsParlay(
       return a.game.kickoffUtc.localeCompare(b.game.kickoffUtc) || a.game.id.localeCompare(b.game.id);
     })
     .slice(0, maxPoolGames);
-
   interface TargetSearchBest {
     score: number;
     legs: ParlayLeg[];
@@ -586,7 +555,6 @@ export function buildTargetOddsParlay(
   const bestHolder: { current: TargetSearchBest | null } = { current: null };
   let minObservedDecimal = Number.POSITIVE_INFINITY;
   let maxObservedDecimal = 0;
-
   const chosen: ParlayLeg[] = [];
   const search = (startGameIdx: number) => {
     if (chosen.length === legCount) {
@@ -618,7 +586,6 @@ export function buildTargetOddsParlay(
         .map((l) => l.pick.id)
         .sort()
         .join("|");
-
       const prev = bestHolder.current;
       if (
         !prev ||
@@ -640,7 +607,6 @@ export function buildTargetOddsParlay(
       }
       return;
     }
-
     const remainingNeeded = legCount - chosen.length;
     for (let gi = startGameIdx; gi <= searchPool.length - remainingNeeded; gi += 1) {
       const bucket = searchPool[gi]!;
@@ -656,9 +622,7 @@ export function buildTargetOddsParlay(
       }
     }
   };
-
   search(0);
-
   const chosenBest = bestHolder.current;
   if (!chosenBest) {
     const rangeNote =
@@ -681,7 +645,6 @@ export function buildTargetOddsParlay(
       emptyReason: `Ninguna combinación de ${legCount} partidos con ≥ ${minPct} % alcanza la cuota objetivo ${targetRange.min.toFixed(1)}–${targetRange.max.toFixed(1)}.${rangeNote}`,
     };
   }
-
   const orderedLegs = chosenBest.legs.slice().sort(
     (a, b) =>
       b.pick.p - a.pick.p ||
@@ -704,12 +667,6 @@ export function buildTargetOddsParlay(
     eligibleGamesCount,
   };
 }
-
-/**
- * Día del Parlay oficial en «Próximos 7 días»: el primer día con partidos por jugar en el que
- * el estilo elegido sí reúne sus selecciones. Si ninguno alcanza, el primer día con partidos.
- * Con un día elegido en la barra se respeta ese día.
- */
 export function pickOfficialParlayDay(
   games: readonly PlatformGame[],
   selectedDay: string,
@@ -732,12 +689,6 @@ export function pickOfficialParlayDay(
     fallback
   );
 }
-
-/**
- * Determina el `dayId` (`YYYY-MM-DD`) activo para mostrar el Parlay oficial del día en Inicio:
- * - Si el socio eligió un día específico en la barra, usa ese día.
- * - Si eligió «Próximos 7 días», prioriza `today` si tiene partidos abiertos; si no, el próximo día con partidos abiertos.
- */
 export function resolveOfficialParlayDay(
   games: readonly PlatformGame[],
   selectedDay: string,
@@ -748,7 +699,6 @@ export function resolveOfficialParlayDay(
   }
   const hasOpenToday = games.some((g) => g.dayId === today && g.status !== "FT");
   if (hasOpenToday) return today;
-
   const openDaysFuture = Array.from(
     new Set(
       games
@@ -757,21 +707,12 @@ export function resolveOfficialParlayDay(
     ),
   ).sort();
   if (openDaysFuture.length > 0) return openDaysFuture[0]!;
-
   const anyOpenDays = Array.from(
     new Set(games.filter((g) => g.status !== "FT").map((g) => g.dayId)),
   ).sort();
   return anyOpenDays[0] ?? today;
 }
 
-/**
- * Parlay oficial del día (determinista): mismo `dayId`, mismos partidos y mismo estilo
- * siempre producen exactamente las mismas selecciones y momio justo.
- *
- * Se arma con todos los partidos del día, sin importar si ya empezaron o terminaron, y con
- * la regla de un pick por partido: así el parlay que se ve en la mañana es el mismo que se
- * ve en la tarde y el mismo que se califica en Resultados.
- */
 export function buildOfficialDailyParlay(options: {
   dayId: string;
   games: readonly PlatformGame[];
@@ -787,7 +728,6 @@ export function buildOfficialDailyParlay(options: {
     viewerRole = "member",
   } = options;
   const spec = DAILY_PARLAY_MODE_SPECS[risk];
-
   if (risk === "objetivo") {
     const targetRes = buildTargetOddsParlay({
       dayId,
@@ -815,12 +755,10 @@ export function buildOfficialDailyParlay(options: {
       ...(targetRes.emptyReason ? { emptyReason: targetRes.emptyReason } : {}),
     };
   }
-
   const dayGames = games
     .filter((g) => g.dayId === dayId && matchesPersonalScope(g, scope))
     .slice()
     .sort((a, b) => a.kickoffUtc.localeCompare(b.kickoffUtc) || a.id.localeCompare(b.id));
-
   const candidates: CandidateItem[] = [];
   for (const game of dayGames) {
     for (const pick of game.picks) {
@@ -840,13 +778,11 @@ export function buildOfficialDailyParlay(options: {
       });
     }
   }
-
   candidates.sort((a, b) => compareCandidatesDeterministic(a, b, risk));
 
   const legs: ParlayLeg[] = [];
   const diversityCap = maxSameMarketLegsFor(spec.maxLegs);
   const diversityCounts = new Map<string, number>();
-
   for (const item of candidates) {
     if (legs.length >= spec.maxLegs) break;
     const key = parlayMarketDiversityKey(item.pick);
@@ -856,7 +792,6 @@ export function buildOfficialDailyParlay(options: {
       diversityCounts.set(key, (diversityCounts.get(key) ?? 0) + 1);
     }
   }
-
   if (legs.length < spec.maxLegs && diversityCap > 1) {
     for (const item of candidates) {
       if (legs.length >= spec.maxLegs) break;
@@ -877,7 +812,6 @@ export function buildOfficialDailyParlay(options: {
       }
     }
   }
-
   if (legs.length < spec.minLegs) {
     const minPct = Math.round(spec.minProbability * 100);
     const reason =
@@ -900,7 +834,6 @@ export function buildOfficialDailyParlay(options: {
       emptyReason: reason,
     };
   }
-
   const metrics = summarizeIndependentLegs(legs);
   return {
     dayId,
@@ -913,18 +846,12 @@ export function buildOfficialDailyParlay(options: {
     ...metrics,
   };
 }
-
-/**
- * Califica automáticamente los parlays oficiales de los días con partidos finalizados
- * (`status === "FT" && score`), reconstruyendo las mismas selecciones deterministas del día.
- */
 export function gradeOfficialDailyParlays(
   games: readonly PlatformGame[],
   limitDays = 7,
 ): GradedDailyParlayDay[] {
   const byDay = new Map<string, PlatformGame[]>();
   const finishedCountByDay = new Map<string, number>();
-
   for (const game of games) {
     const dayKey = game.dayId || game.kickoffUtc.slice(0, 10);
     const list = byDay.get(dayKey) ?? [];
@@ -934,13 +861,11 @@ export function gradeOfficialDailyParlays(
       finishedCountByDay.set(dayKey, (finishedCountByDay.get(dayKey) ?? 0) + 1);
     }
   }
-
   const dayIds = Array.from(finishedCountByDay.entries())
     .filter(([, count]) => count > 0)
     .map(([dayId]) => dayId)
     .sort((a, b) => b.localeCompare(a))
     .slice(0, limitDays);
-
   return dayIds.map((dayId) => {
     const dayGames = byDay.get(dayId) ?? [];
     const entries: GradedDailyParlayEntry[] = DAILY_PARLAY_MODES.map((risk) => {
@@ -950,7 +875,6 @@ export function gradeOfficialDailyParlays(
         risk,
         viewerRole: "member",
       });
-
       if (parlay.status !== "ready" || parlay.legs.length === 0) {
         return {
           dayId,
@@ -962,7 +886,6 @@ export function gradeOfficialDailyParlays(
           pendingLegs: 0,
         };
       }
-
       let hitLegs = 0;
       let missLegs = 0;
       let pendingLegs = 0;
@@ -971,14 +894,12 @@ export function gradeOfficialDailyParlays(
         else if (pick.result === "miss") missLegs += 1;
         else pendingLegs += 1;
       }
-
       const outcome: GradedParlayOutcome =
         missLegs > 0
           ? "miss"
           : hitLegs === parlay.legs.length
             ? "hit"
             : "pending";
-
       return {
         dayId,
         risk,
@@ -989,7 +910,6 @@ export function gradeOfficialDailyParlays(
         pendingLegs,
       };
     });
-
     return {
       dayId,
       finishedGamesCount: finishedCountByDay.get(dayId) ?? 0,
@@ -997,11 +917,6 @@ export function gradeOfficialDailyParlays(
     };
   });
 }
-
-/**
- * Generador rápido personal: arma entre 2 y 6 selecciones compatibles filtradas por
- * liga, deporte o todo, según el estilo de riesgo y, opcionalmente, una cuota meta.
- */
 export function buildPersonalQuickParlay(options: {
   games: readonly PlatformGame[];
   legCount: number;
@@ -1023,7 +938,6 @@ export function buildPersonalQuickParlay(options: {
   const requestedCount = Math.max(2, Math.round(legCount));
   const preset =
     PARLAY_TARGET_PRESETS.find((p) => p.id === targetPreset) ?? PARLAY_TARGET_PRESETS[0]!;
-
   if (preset.range) {
     const minProb = risk === "conservador" ? 0.6 : 0.52;
     const targeted = buildTargetOddsParlay({
@@ -1049,12 +963,10 @@ export function buildPersonalQuickParlay(options: {
       ...(targeted.emptyReason ? { message: targeted.emptyReason } : {}),
     };
   }
-
   const scopedGames = games
     .filter((g) => g.status !== "FT" && g.status !== "LIVE" && matchesPersonalScope(g, scope))
     .slice()
     .sort((a, b) => a.kickoffUtc.localeCompare(b.kickoffUtc) || a.id.localeCompare(b.id));
-
   const candidates: CandidateItem[] = [];
   for (const game of scopedGames) {
     for (const pick of game.picks) {
@@ -1072,13 +984,10 @@ export function buildPersonalQuickParlay(options: {
       });
     }
   }
-
   candidates.sort((a, b) => compareCandidatesDeterministic(a, b, risk));
-
   const legs: ParlayLeg[] = [];
   const diversityCap = maxSameMarketLegsFor(requestedCount);
   const diversityCounts = new Map<string, number>();
-
   for (const item of candidates) {
     if (legs.length >= requestedCount) break;
     const key = parlayMarketDiversityKey(item.pick);
@@ -1088,7 +997,6 @@ export function buildPersonalQuickParlay(options: {
       diversityCounts.set(key, (diversityCounts.get(key) ?? 0) + 1);
     }
   }
-
   if (legs.length < requestedCount && diversityCap > 1) {
     for (const item of candidates) {
       if (legs.length >= requestedCount) break;
@@ -1109,7 +1017,6 @@ export function buildPersonalQuickParlay(options: {
       }
     }
   }
-
   if (legs.length < 2) {
     return {
       status: "insufficient",
@@ -1126,7 +1033,6 @@ export function buildPersonalQuickParlay(options: {
         "No hay suficientes partidos abiertos con ese filtro para armar un parlay de al menos 2 selecciones.",
     };
   }
-
   const metrics = allowSgp
     ? (() => {
         const s = computeParlaySummary(legs, 1);
@@ -1141,7 +1047,6 @@ export function buildPersonalQuickParlay(options: {
         };
       })()
     : summarizeIndependentLegs(legs);
-
   const partial = legs.length < requestedCount;
   return {
     status: partial ? "partial" : "ready",

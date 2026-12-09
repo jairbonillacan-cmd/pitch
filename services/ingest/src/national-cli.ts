@@ -1,7 +1,3 @@
-/**
- * CLI de generación de snapshots e historial para selecciones nacionales:
- *   pnpm --filter @pitchlab/ingest national:snapshot [--date=YYYY-MM-DD]
- */
 import { mkdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { loadRootEnvFiles } from "./env.js";
@@ -21,24 +17,20 @@ import {
   writeInternationalHistoryFile,
   type NormalizedNationalSeason,
 } from "./adapters/espn-national.js";
-
 const ROOT_DIR = resolve(import.meta.dirname, "..", "..", "..");
 const SNAPSHOTS_ROOT = resolve(ROOT_DIR, "data", "snapshots");
 const HISTORY_FILE = resolve(ROOT_DIR, "data", "history", "international.jsonl");
 const CACHE_DIR = resolve(ROOT_DIR, "services", "ingest", ".cache");
-
 async function main(): Promise<void> {
   loadRootEnvFiles(ROOT_DIR);
   const providers = readProviderConfigs();
   const bzzoiroSource = providers.bzzoiro.enabled
     ? { baseUrl: providers.bzzoiro.baseUrl, headers: providers.bzzoiro.headers }
     : null;
-
   const dateArg = process.argv.find((a) => a.startsWith("--date="))?.split("=")[1];
   const dateStr = dateArg ?? new Date().toISOString().slice(0, 10);
   const updatedAt = new Date().toISOString();
   const nowMs = Date.now();
-
   mkdirSync(CACHE_DIR, { recursive: true });
   mkdirSync(SNAPSHOTS_ROOT, { recursive: true });
 
@@ -58,7 +50,6 @@ async function main(): Promise<void> {
       `  · ${spec.league}: ${season.activeGames.length} visibles / ${season.allGames.length} temporada · ${season.teamRateInputs.length} selecciones`,
     );
   }
-
   const historyRows = writeInternationalHistoryFile(HISTORY_FILE, seasons);
   console.log(`[national] Histórico internacional guardado: ${historyRows.length} partidos -> data/history/international.jsonl`);
 
@@ -67,7 +58,6 @@ async function main(): Promise<void> {
     const eloHistory = historyRowsForCompetition(historyRows, season.league);
     const priorMatches = priorFootballRowsForCompetition(historyRows, season.league);
     const enrichedRates = enrichTeamRatesFromHistory(season.teamRateInputs, historyRows, season.league);
-
     const candidate = buildFootballSnapshot({
       league: season.league,
       leagueName: season.leagueName,
@@ -83,7 +73,6 @@ async function main(): Promise<void> {
       priorMatches,
       history: eloHistory,
     });
-
     const validated = validateLeagueSnapshotCandidate(candidate, previous, { nowMs });
     if (!validated.ok || !validated.value) {
       console.error(`[national] Falló validación para '${season.league}':`);
@@ -93,7 +82,6 @@ async function main(): Promise<void> {
       process.exitCode = 1;
       continue;
     }
-
     const written = writeSnapshotFiles(SNAPSHOTS_ROOT, validated.value, dateStr);
     const scheduledCount = validated.value.games.filter((g) => g.status === "scheduled").length;
     console.log(
@@ -101,7 +89,6 @@ async function main(): Promise<void> {
     );
   }
 }
-
 main().catch((err) => {
   console.error("[national] Error fatal:", err);
   process.exit(1);

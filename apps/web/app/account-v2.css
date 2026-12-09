@@ -1,4 +1,185 @@
 @layer components {
+:is(.pl-acct-card, .pl-acct-prefs-nav) {
+  background: var(--pl-surface);
+  box-shadow: var(--pl-card-shadow);
+}
+.pl-acct-seg {
+  background: var(--pl-glass-input);
+  box-shadow: inset 0 0 0 1px var(--pl-border);
+}
+.pl-acct-seg button[aria-pressed="true"] {
+  background: var(--pl-surface-active);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--pl-brand) 40%, var(--pl-border));
+}
+
+.pl-support-form {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1 1 auto;
+}
+
+.pl-support-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pl-support-label {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--pl-text);
+}
+
+.pl-support-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pl-support-chip {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--pl-border);
+  background: var(--pl-surface-elevated);
+  color: var(--pl-text-secondary);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.pl-support-chip:hover {
+  border-color: var(--pl-border-strong);
+  background: var(--pl-surface-hover);
+  color: var(--pl-text);
+}
+
+.pl-support-chip.is-on {
+  border-color: var(--pl-brand);
+  background: color-mix(in srgb, var(--pl-brand) 16%, var(--pl-surface-elevated));
+  color: var(--pl-brand);
+}
+
+.pl-support-chip:focus-visible {
+  outline: 2px solid var(--pl-brand);
+  outline-offset: 2px;
+}
+
+@media (max-width: 767px), (pointer: coarse) {
+  .pl-support-chip {
+    min-height: 44px;
+    padding: 8px 14px;
+  }
+}
+
+.pl-support-done {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--pl-pill-success-bg);
+  border: 1px solid var(--pl-pill-success-border);
+  color: var(--pl-pill-success-fg);
+  font-size: 0.84rem;
+  font-weight: 650;
+}
+
+/* ---------- Preferencias: búsqueda de ligas + switch en pausa ---------- */
+.pl-prefs-inactive-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.pl-prefs-league-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1px solid var(--pl-border);
+  background: var(--pl-surface-elevated);
+  color: var(--pl-text-muted);
+  margin-bottom: 12px;
+}
+
+.pl-prefs-league-search input {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--pl-text);
+  font: inherit;
+  font-size: 0.84rem;
+  outline: none;
+}
+
+.pl-prefs-pause-tag {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--pl-surface-elevated);
+  border: 1px solid var(--pl-border);
+  color: var(--pl-text-muted);
+}
+
+/* ---------- Mi plan (pasos SPEI) + Invitar amigos (franja de beneficios) ---------- */
+.pl-acct-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pl-acct-steps li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--pl-surface-elevated);
+  border: 1px solid var(--pl-border);
+  font-size: 0.74rem;
+  line-height: 1.35;
+  color: var(--pl-text-secondary);
+}
+
+.pl-acct-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--pl-pill-brand-bg);
+  color: var(--pl-pill-brand-fg);
+  border: 1px solid var(--pl-pill-brand-border);
+  font-size: 0.72rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+@media (max-width: 639px) {
+  .pl-acct-steps,
+  .pl-acct-perk-strip {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .pl-acct {
   position: relative;
   width: 100%;

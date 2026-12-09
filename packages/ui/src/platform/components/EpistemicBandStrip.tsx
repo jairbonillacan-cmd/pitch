@@ -12,7 +12,6 @@ export interface EpistemicBandStripProps {
   readonly drawBand?: EpistemicBandView | null;
   readonly awayBand: EpistemicBandView;
   readonly oddsFormat: OddsFormat;
-  /** Versión compacta de una fila para franjas angostas. */
   readonly compact?: boolean;
 }
 
@@ -50,10 +49,6 @@ function worstGrade(
   return "high";
 }
 
-/**
- * Muestra el intervalo de confianza calibrado al 90 % (`[pLower90, pUpper90]`) para los
- * resultados principales del partido, con explicación secundaria plegada en `<details>`.
- */
 export function EpistemicBandStrip({
   homeLabel,
   awayLabel,
@@ -68,7 +63,6 @@ export function EpistemicBandStrip({
     ...(drawBand ? [{ key: "draw", label: "Empate", band: drawBand }] : []),
     { key: "away", label: awayLabel, band: awayBand },
   ];
-
   const overall = worstGrade(rows.map((r) => r.band));
   const meta = GRADE_META[overall];
 
@@ -112,7 +106,6 @@ export function EpistemicBandStrip({
           <span>{meta.label}</span>
         </span>
       </header>
-
       <div
         className={
           compact
@@ -127,7 +120,6 @@ export function EpistemicBandStrip({
             Math.min(100 - leftPct, (band.pUpper90 - band.pLower90) * 100),
           );
           const pointPct = Math.max(0, Math.min(100, band.pPoint * 100));
-
           return (
             <div
               key={key}
@@ -146,7 +138,6 @@ export function EpistemicBandStrip({
                   {pct1(band.pPoint)}
                 </strong>
               </div>
-
               <div
                 className="relative h-2.5 rounded-full"
                 style={{ background: "var(--pl-surface-hover)" }}
@@ -174,7 +165,6 @@ export function EpistemicBandStrip({
                   }}
                 />
               </div>
-
               <div
                 className="flex flex-wrap items-center justify-between gap-1 text-[11px] num"
                 style={{ color: "var(--pl-text-muted)" }}
@@ -193,7 +183,6 @@ export function EpistemicBandStrip({
           );
         })}
       </div>
-
       <details className="text-xs" style={{ color: "var(--pl-text-secondary)" }}>
         <summary
           className="cursor-pointer font-semibold select-none min-h-9 inline-flex items-center gap-1.5"

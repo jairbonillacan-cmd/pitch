@@ -34,6 +34,7 @@ import { loadCoreSeasonFromBzzoiro } from "./core-league-bzzoiro.js";
 import { fetchEspnLigaMxSeason, normalizeEspnLigaMx } from "./adapters/espn-liga-mx-schedule.js";
 import { espnEventsToFootballData, fetchEspnSoccerEvents } from "./adapters/espn-soccer-results.js";
 import { collectAndWriteLeagueInjuries } from "./adapters/injuries.js";
+import { collectBzzoiroCoreFootballInjuries } from "./adapters/bzzoiro-core-injuries.js";
 import { evaluatePreparedLineupsSlot } from "./adapters/lineups.js";
 import {
   evaluateAndReportDataHealth,
@@ -74,7 +75,6 @@ async function withEspnResults(
     return { season, source: "openfootball" };
   }
 }
-
 async function withFootballData(
   league: keyof typeof FOOTBALL_DATA_COMPETITIONS,
   season: NormalizedOpenFootballSeason,
@@ -101,7 +101,6 @@ async function withFootballData(
     return withEspnResults(league, season, referenceDate, cacheDir);
   }
 }
-
 function withRecentFinishedRound(
   activeRoundGames: readonly GameDTO[],
   allGames: readonly GameDTO[],
@@ -124,9 +123,7 @@ function withRecentFinishedRound(
     .sort((a, b) => a.startTime.localeCompare(b.startTime));
   return [...recentFinished, ...activeRoundGames];
 }
-
 type IngestModeToken = "all" | "schedule" | "injuries" | "lineups";
-
 function parseIngestCliArgs(argv: readonly string[]): {
   runSchedule: boolean;
   runInjuries: boolean;
@@ -135,7 +132,6 @@ function parseIngestCliArgs(argv: readonly string[]): {
 } {
   let rawMode = process.env.SNAPSHOT_MODE?.trim() || "all";
   let matchdayOnly = process.env.SNAPSHOT_MATCHDAY_ONLY === "1";
-
   for (const arg of argv) {
     if (arg === "--matchday-only") {
       matchdayOnly = true;
@@ -143,7 +139,6 @@ function parseIngestCliArgs(argv: readonly string[]): {
       rawMode = arg.slice("--mode=".length).trim() || "all";
     }
   }
-
   const tokens = new Set(
     rawMode
       .split(",")
@@ -151,7 +146,6 @@ function parseIngestCliArgs(argv: readonly string[]): {
       .filter(Boolean) as IngestModeToken[],
   );
   const isAll = tokens.has("all") || tokens.size === 0;
-
   return {
     runSchedule: isAll || tokens.has("schedule"),
     runInjuries: isAll || tokens.has("injuries"),
@@ -159,7 +153,6 @@ function parseIngestCliArgs(argv: readonly string[]): {
     matchdayOnly,
   };
 }
-
 function isLeagueActiveInMatchdayWindow(
   snapshotsRoot: string,
   league: CanonicalLeague,
@@ -171,7 +164,6 @@ function isLeagueActiveInMatchdayWindow(
     const snap = JSON.parse(readFileSync(latestPath, "utf8")) as LeagueSnapshot;
     const updatedMs = parseStrictIsoMs(snap.updatedAt, { requireTimezone: true });
     if (updatedMs === null || nowMs - updatedMs > 24 * 3_600_000) return true;
-
     const windowStart = nowMs - 24 * 3_600_000;
     const windowEnd = nowMs + 36 * 3_600_000;
     return snap.games.some((g) => {
@@ -185,11 +177,9 @@ function isLeagueActiveInMatchdayWindow(
     return true;
   }
 }
-
 const ROOT_DIR = resolve(import.meta.dirname, "..", "..", "..");
 const SNAPSHOTS_ROOT = resolve(ROOT_DIR, "data", "snapshots");
 const CACHE_DIR = resolve(import.meta.dirname, "..", ".cache");
-
 async function publishValidatedLeagueSnapshot(params: {
   league: CanonicalLeague;
   leagueLabel: string;
@@ -224,7 +214,6 @@ async function publishValidatedLeagueSnapshot(params: {
       });
       return false;
     }
-
     const files = writeSnapshotFiles(SNAPSHOTS_ROOT, validation.value!, params.dateStr);
     console.log(
       `[snapshot] ${params.leagueLabel} (${validation.value!.periodLabel}): ${validation.value!.games.length} partidos -> ${files.latestPath}`,
@@ -248,14 +237,12 @@ async function publishValidatedLeagueSnapshot(params: {
     return false;
   }
 }
-
 async function main() {
   const startedAt = performance.now();
   loadRootEnvFiles(ROOT_DIR);
   const { runSchedule, runInjuries, runLineups, matchdayOnly } = parseIngestCliArgs(
     process.argv.slice(2),
   );
-
   const now = new Date();
   const dateStr = (process.env.SNAPSHOT_DATE ?? now.toISOString().slice(0, 10)).trim();
   if (!/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) {
@@ -264,20 +251,16 @@ async function main() {
   const updatedAt = process.env.SNAPSHOT_TIMESTAMP ?? now.toISOString();
   const nowMs = parseStrictIsoMs(updatedAt, { requireTimezone: true }) ?? now.getTime();
   const modelVersion: "v1" | "v2" = process.env.MODEL_VERSION === "v1" ? "v1" : "v2";
-
   const targetLeagues = matchdayOnly
     ? ACTIVE_APP_LEAGUES.filter((lg) => isLeagueActiveInMatchdayWindow(SNAPSHOTS_ROOT, lg, nowMs))
     : [...ACTIVE_APP_LEAGUES];
   const targetSet = new Set<CanonicalLeague>(targetLeagues);
-
   console.log(
     `[snapshot] fecha=${dateStr} (${updatedAt}) · modelo=${modelVersion} · schedule=${runSchedule} · bajas=${runInjuries} · alineaciones=${runLineups} (apagadas) · ligas=${targetLeagues.length}/${ACTIVE_APP_LEAGUES.length}`,
   );
-
   const runtimeIncidents: RuntimeIncidentInput[] = [];
   let scheduleSuccesses = 0;
   let scheduleAttempts = 0;
-
   if (runSchedule) {
     if (targetSet.has("nfl")) {
       scheduleAttempts += 1;
@@ -320,7 +303,6 @@ async function main() {
       });
       if (ok) scheduleSuccesses += 1;
     }
-
     if (targetSet.has("premier-league")) {
       scheduleAttempts += 1;
       const prevPl = loadPreviousSnapshot(SNAPSHOTS_ROOT, "premier-league");
@@ -387,7 +369,6 @@ async function main() {
       });
       if (ok) scheduleSuccesses += 1;
     }
-
     if (targetSet.has("laliga")) {
       scheduleAttempts += 1;
       const prevLl = loadPreviousSnapshot(SNAPSHOTS_ROOT, "laliga");
@@ -441,7 +422,6 @@ async function main() {
       });
       if (ok) scheduleSuccesses += 1;
     }
-
     const extraLeagues = [
       {
         league: "bundesliga" as const,
@@ -462,7 +442,6 @@ async function main() {
         normalize: normalizeOpenFootballLigue1,
       },
     ];
-
     for (const entry of extraLeagues) {
       if (!targetSet.has(entry.league)) continue;
       scheduleAttempts += 1;
@@ -514,7 +493,6 @@ async function main() {
       });
       if (ok) scheduleSuccesses += 1;
     }
-
     if (targetSet.has("liga-mx")) {
       scheduleAttempts += 1;
       const prevMx = loadPreviousSnapshot(SNAPSHOTS_ROOT, "liga-mx");
@@ -568,14 +546,23 @@ async function main() {
       if (ok) scheduleSuccesses += 1;
     }
   }
-
   if (runInjuries) {
+    const bzzoiroApiKey = (process.env.BZZOIRO_API_KEY ?? "").trim();
     for (const league of targetLeagues) {
       const label = LEAGUE_DISPLAY_LABELS[league] ?? league;
+      const bzzoiroEntries =
+        bzzoiroApiKey && league !== "nfl"
+          ? await collectBzzoiroCoreFootballInjuries({
+              league,
+              observedAtIso: updatedAt,
+              apiKey: bzzoiroApiKey,
+            })
+          : [];
       const injRes = await collectAndWriteLeagueInjuries({
         snapshotsRoot: SNAPSHOTS_ROOT,
         league,
         observedAtIso: updatedAt,
+        ...(bzzoiroEntries.length > 0 ? { extraEntries: bzzoiroEntries } : {}),
       });
       if (!injRes.ok) {
         console.warn(
@@ -601,19 +588,16 @@ async function main() {
       }
     }
   }
-
   if (runLineups) {
     const slotChecks = targetLeagues.map((lg) => evaluatePreparedLineupsSlot(lg, updatedAt));
     console.log(
       `[alineaciones] Ranura verificada en ${slotChecks.length} ligas · enabled=${slotChecks[0]?.enabled ?? false} (apagada sin red).`,
     );
   }
-
   const durationMs = performance.now() - startedAt;
   const clearScopes: Array<"schedule" | "injuries"> = [];
   if (runSchedule && !matchdayOnly) clearScopes.push("schedule");
   if (runInjuries && !matchdayOnly) clearScopes.push("injuries");
-
   const allScheduleFailed =
     runSchedule && scheduleAttempts > 0 && scheduleSuccesses === 0;
   const wfStatus = allScheduleFailed
@@ -621,7 +605,6 @@ async function main() {
     : runtimeIncidents.length > 0
       ? "degraded"
       : "ok";
-
   const health = await evaluateAndReportDataHealth({
     rootDir: ROOT_DIR,
     nowIso: updatedAt,
@@ -635,16 +618,13 @@ async function main() {
       errorMessage: runtimeIncidents[0]?.message ?? null,
     },
   });
-
   console.log(
     `[snapshot] Salud de datos=${health.report.overallStatus} · incidencias=${health.report.activeIncidents.length} · correo enviado=${health.emailSent} · duración=${Math.round(durationMs)} ms`,
   );
-
   if (allScheduleFailed) {
     process.exitCode = 1;
   }
 }
-
 main().catch((err) => {
   console.error("[snapshot] Error fatal:", err);
   process.exit(1);

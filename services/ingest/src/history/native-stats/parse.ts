@@ -1,10 +1,3 @@
-/**
- * Parsers de las páginas de native-stats.org.
- *
- * Cada parser devuelve datos ya tipados y **solo** lo que la página publica: los campos
- * ausentes quedan en `null` y se registran como tales en el manifiesto. No se rellenan
- * huecos con ceros ni con medias.
- */
 import {
   extractTeamRefs,
   firstDecimal,
@@ -20,12 +13,10 @@ import {
   textOf,
   type HtmlTeamRef,
 } from "./html.js";
-
 export interface ScorePair {
   home: number;
   away: number;
 }
-
 export interface ParsedStanding {
   position: number;
   team: HtmlTeamRef;
@@ -35,17 +26,14 @@ export interface ParsedStanding {
   goalsFor: number | null;
   goalsAgainst: number | null;
 }
-
 export interface ParsedCompetitionMatch {
   matchId: number;
   status: "finished" | "scheduled";
-  /** Texto original de la fecha/hora, p. ej. `2026/11/21, 16h00`. */
   kickoffText: string | null;
   home: HtmlTeamRef | null;
   away: HtmlTeamRef | null;
   score: ScorePair | null;
 }
-
 export interface ParsedSeasonOption {
   id: string;
   label: string;
@@ -60,8 +48,6 @@ export interface ParsedCompetition {
   standings: ParsedStanding[];
   matches: ParsedCompetitionMatch[];
 }
-
-/** `"2026/11/21, 16h00"` → fecha civil y hora local de la fuente. */
 export function parseKickoff(text: string): { date: string | null; time: string | null } {
   const dateMatch = text.match(/(\d{4})\/(\d{2})\/(\d{2})/);
   const timeMatch = text.match(/(\d{1,2})h(\d{2})/);
@@ -72,7 +58,6 @@ export function parseKickoff(text: string): { date: string | null; time: string 
       : null,
   };
 }
-
 function tablesOf(html: string): string[] {
   const tables: string[] = [];
   const pattern = /<table\b[\s\S]*?<\/table>/gi;
@@ -80,8 +65,6 @@ function tablesOf(html: string): string[] {
   while ((match = pattern.exec(html)) !== null) tables.push(match[0]);
   return tables;
 }
-
-/** Tabla de posiciones: filas cuya primera celda es `1.`, `2.`, … */
 function parseStandingsTable(tableHtml: string): ParsedStanding[] {
   const standings: ParsedStanding[] = [];
   for (const row of tableRows(tableHtml)) {
@@ -91,7 +74,6 @@ function parseStandingsTable(tableHtml: string): ParsedStanding[] {
     if (position === null || !/^\s*\d+\.\s*$/.test(textOf(cells[0]!))) continue;
     const team = extractTeamRefs(cells[1]!)[0];
     if (!team) continue;
-
     const goalsText = textOf(cells[cells.length - 1]!);
     const goals = goalsText.match(/(\d+)\s*:\s*(\d+)/);
     standings.push({
@@ -106,8 +88,6 @@ function parseStandingsTable(tableHtml: string): ParsedStanding[] {
   }
   return standings;
 }
-
-/** Tabla de partidos: filas con dos referencias de equipo y un enlace `/match/<id>`. */
 function parseMatchesTable(tableHtml: string): ParsedCompetitionMatch[] {
   const matches: ParsedCompetitionMatch[] = [];
   for (const row of tableRows(tableHtml)) {
@@ -117,8 +97,6 @@ function parseMatchesTable(tableHtml: string): ParsedCompetitionMatch[] {
     if (teams.length < 2) continue;
     const cells = rowCells(row);
     const kickoffText = textOf(cells[0] ?? "");
-    // El marcador vive entre los dos equipos (`<div class="mx-2">3:1</div>`) o en la
-    // celda de resultado. La fecha (`2026/11/21, 16h00`) no contiene `:` de marcador.
     const scoreMatch = textOf(row).match(/(\d{1,3})\s*:\s*(\d{1,3})/);
     const score = scoreMatch
       ? { home: Number.parseInt(scoreMatch[1]!, 10), away: Number.parseInt(scoreMatch[2]!, 10) }
@@ -134,11 +112,9 @@ function parseMatchesTable(tableHtml: string): ParsedCompetitionMatch[] {
   }
   return matches;
 }
-
 export function parseCompetitionPage(html: string, code: string): ParsedCompetition {
   const name = html.match(/<h4 class="text-lg font-bold">\s*([^<]+?)\s*<\/h4>/)?.[1] ?? null;
   const seasonLabel = html.match(/Season\s+(\d{4}\/\d{2})/)?.[1] ?? null;
-
   const seasons: ParsedSeasonOption[] = [];
   const optionPattern = /<option\b([^>]*)>([^<]*)<\/option>/gi;
   let option: RegExpExecArray | null;
@@ -152,7 +128,6 @@ export function parseCompetitionPage(html: string, code: string): ParsedCompetit
       selected: /\bselected\b/.test(attrs),
     });
   }
-
   let standings: ParsedStanding[] = [];
   let matches: ParsedCompetitionMatch[] = [];
   for (const table of tablesOf(html)) {
@@ -164,10 +139,8 @@ export function parseCompetitionPage(html: string, code: string): ParsedCompetit
     const parsedMatches = parseMatchesTable(table);
     if (parsedMatches.length > 0) matches.push(...parsedMatches);
   }
-
   return { code, name, seasonLabel, seasons, standings, matches };
 }
-
 export interface ParsedAggregate {
   key: string;
   total: number | null;
@@ -176,43 +149,35 @@ export interface ParsedAggregate {
   leagueMax: number | null;
   leagueMin: number | null;
 }
-
 export interface ParsedStreakRecord {
   nativeId: number | null;
   value: number | null;
 }
-
 export interface ParsedStreak {
   key: string;
   current: { total: number | null; home: number | null; away: number | null };
   record: { total: number | null; home: number | null; away: number | null };
-  /** Récord histórico de la competición: tres poseedores (total / local / visitante). */
   leagueHistory: ParsedStreakRecord[];
 }
-
 export interface ParsedTeamOverview {
   leaguePosition: number | null;
   marketValueMillionEur: number | null;
-  /** Chips de los últimos 10 partidos, p. ej. `LLWWD`. */
   last10: string | null;
   lastWin: string | null;
   lastLoss: string | null;
   lastLossOfPoints: string | null;
   lastGainOfPoints: string | null;
 }
-
 export interface ParsedTeam {
   teamId: number;
   name: string | null;
   competitionCode: string | null;
-  /** Competición sobre la que la página agrega ("Showing records for SB only"). */
   scopeCode: string | null;
   crest: string | null;
   overview: ParsedTeamOverview;
   aggregates: ParsedAggregate[];
   streaks: ParsedStreak[];
 }
-
 function parseOverview(html: string): ParsedTeamOverview {
   const values = new Map<string, string>();
   const pattern = /<dt\b[^>]*>([\s\S]*?)<\/dt>\s*<dd\b[^>]*>([\s\S]*?)<\/dd>/gi;
@@ -222,19 +187,16 @@ function parseOverview(html: string): ParsedTeamOverview {
     if (!label) continue;
     values.set(label.toLowerCase(), match[2] ?? "");
   }
-
   const read = (label: string): string | null => {
     const raw = values.get(label.toLowerCase());
     if (raw === undefined) return null;
     const text = textOf(raw);
     return text.length === 0 || text === "-" ? null : text;
   };
-
   const positionText = read("League table position");
   const marketText = read("Est squad market value");
   const last10Html = values.get("last 10") ?? "";
   const chips = [...last10Html.matchAll(/>\s*([WDL])\s*</g)].map((chip) => chip[1]).join("");
-
   return {
     leaguePosition: positionText ? firstInteger(positionText) : null,
     marketValueMillionEur: marketText ? firstDecimal(marketText) : null,
@@ -245,7 +207,6 @@ function parseOverview(html: string): ParsedTeamOverview {
     lastGainOfPoints: read("Last gain of points"),
   };
 }
-
 function parseAggregates(sectionHtml: string): ParsedAggregate[] {
   const aggregates: ParsedAggregate[] = [];
   for (const row of tableRows(sectionHtml)) {
@@ -268,7 +229,6 @@ function parseAggregates(sectionHtml: string): ParsedAggregate[] {
   }
   return aggregates;
 }
-
 function parseStreaks(sectionHtml: string): ParsedStreak[] {
   const streaks: ParsedStreak[] = [];
   for (const row of tableRows(sectionHtml)) {
@@ -277,7 +237,6 @@ function parseStreaks(sectionHtml: string): ParsedStreak[] {
     const key = textOf(cells[0]!);
     if (!key || key === "Category") continue;
     if (!/^[a-z][a-z0-9_]*$/i.test(key)) continue;
-
     const historyCell = cells[3]!;
     const leagueHistory: ParsedStreakRecord[] = [];
     const recordPattern =
@@ -289,7 +248,6 @@ function parseStreaks(sectionHtml: string): ParsedStreak[] {
         value: Number.parseInt(record[2]!, 10),
       });
     }
-
     streaks.push({
       key,
       current: parseTriple(cells[1]!),
@@ -299,18 +257,15 @@ function parseStreaks(sectionHtml: string): ParsedStreak[] {
   }
   return streaks;
 }
-
 export function parseTeamPage(html: string, teamId: number): ParsedTeam {
   const rawName = html.match(/<h2\b[^>]*>\s*([^<]+?)\s*<\/h2>/)?.[1];
   const name = rawName ? textOf(rawName) : null;
   const competitionCode = html.match(/<a href="\/competition\/([A-Z0-9]+)"/)?.[1] ?? null;
   const scopeCode = html.match(/Showing records for\s+([A-Z0-9]+)\s+only/)?.[1] ?? null;
   const crest = html.match(/crests\.football-data\.org\/(\d+)\.png/)?.[1] ?? null;
-
   const overviewSection = sliceFrom(html, 'id="overview"', ['id="aggs"', 'id="streaks"']) ?? "";
   const aggregatesSection = sliceFrom(html, 'id="aggs"', ['id="streaks"']) ?? "";
   const streaksSection = sliceFrom(html, 'id="streaks"', ['id="goal_stats"']) ?? "";
-
   return {
     teamId,
     name,
@@ -322,7 +277,6 @@ export function parseTeamPage(html: string, teamId: number): ParsedTeam {
     streaks: parseStreaks(streaksSection),
   };
 }
-
 export interface ParsedGoalEvent {
   minute: number | null;
   team: string | null;
@@ -330,7 +284,6 @@ export interface ParsedGoalEvent {
   assist: string | null;
   score: ScorePair | null;
 }
-
 export interface ParsedRawEvent {
   minute: number | null;
   team: string | null;
@@ -351,7 +304,6 @@ export interface ParsedMatch {
   bookings: ParsedRawEvent[];
   substitutions: ParsedRawEvent[];
 }
-
 function tableAfterHeading(html: string, heading: string): string | null {
   const start = html.indexOf(`>${heading}<`);
   if (start < 0) return null;
@@ -360,7 +312,6 @@ function tableAfterHeading(html: string, heading: string): string | null {
   const end = html.indexOf("</table>", table);
   return end < 0 ? null : html.slice(table, end + "</table>".length);
 }
-
 function parseGoalTable(tableHtml: string): ParsedGoalEvent[] {
   const goals: ParsedGoalEvent[] = [];
   for (const row of tableRows(tableHtml)) {
@@ -379,7 +330,6 @@ function parseGoalTable(tableHtml: string): ParsedGoalEvent[] {
   }
   return goals;
 }
-
 function parseRawEventTable(tableHtml: string): ParsedRawEvent[] {
   const events: ParsedRawEvent[] = [];
   for (const row of tableRows(tableHtml)) {
@@ -396,14 +346,10 @@ function parseRawEventTable(tableHtml: string): ParsedRawEvent[] {
   }
   return events;
 }
-
 export function parseMatchPage(html: string, matchId: number): ParsedMatch {
-  // El código sale del breadcrumb (`<a href="/competition/PL">`), no del menú superior:
-  // el menú enlaza las nueve competiciones del sitio y siempre empieza por PL.
   const competitionCode = html.match(/<a href="\/competition\/([A-Z0-9]+)"/)?.[1] ?? null;
   const kickoffText = html.match(/<div class="status text-gray-100">\s*([^<]+?)\s*<\/div>/)?.[1] ?? null;
   const { date, time } = parseKickoff(kickoffText ?? "");
-
   const scoreBlock = html.match(/<div id="score"[^>]*>([\s\S]*?)<\/div>/)?.[1] ?? "";
   const scoreText = textOf(scoreBlock);
   const score = parseScorePair(scoreText);
@@ -411,18 +357,12 @@ export function parseMatchPage(html: string, matchId: number): ParsedMatch {
   const halfTime = halfTimeMatch
     ? { home: Number.parseInt(halfTimeMatch[1]!, 10), away: Number.parseInt(halfTimeMatch[2]!, 10) }
     : null;
-
-  // Los dos equipos del encabezado: el local aparece antes del marcador y el visitante
-  // después, así que se buscan en toda la cabecera (hasta la tabla de goles), no solo en
-  // el bloque previo a `#score`.
   const headerEnd = html.indexOf(">Goals<");
   const header = headerEnd > 0 ? html.slice(0, headerEnd) : html;
   const teams = extractTeamRefs(header);
-
   const goalsTable = tableAfterHeading(html, "Goals");
   const bookingsTable = tableAfterHeading(html, "Bookings");
   const substitutionsTable = tableAfterHeading(html, "Substitutions");
-
   return {
     matchId,
     competitionCode,
@@ -438,7 +378,6 @@ export function parseMatchPage(html: string, matchId: number): ParsedMatch {
     substitutions: substitutionsTable ? parseRawEventTable(substitutionsTable) : [],
   };
 }
-
 export interface ParsedFormMetrics {
   avgPoints: { home: number | null; away: number | null };
   avgGoals: { home: number | null; away: number | null };
@@ -446,9 +385,7 @@ export interface ParsedFormMetrics {
   avgScoredGoals: { home: number | null; away: number | null };
   combinedScoredGoals: number | null;
   avgConcededGoals: { home: number | null; away: number | null };
-  /** Percentil combinado de goles en el primer tiempo (`cFHG`). */
   combinedFirstHalfGoalsPercentile: number | null;
-  /** Percentil combinado de goles en el segundo tiempo (`cSHG`). */
   combinedSecondHalfGoalsPercentile: number | null;
   bothTeamsScored: { home: number | null; away: number | null };
   failedToScore: { home: number | null; away: number | null };
@@ -456,7 +393,6 @@ export interface ParsedFormMetrics {
   over25: { home: number | null; away: number | null };
   over35: { home: number | null; away: number | null };
 }
-
 export interface ParsedFormRow {
   competitionCode: string;
   matchId: number | null;
@@ -470,14 +406,6 @@ export interface ParsedFormRow {
   odds: { home: number | null; draw: number | null; away: number | null } | null;
   metrics: ParsedFormMetrics;
 }
-
-/**
- * Cabeceras de la tabla de forma, en orden de columna.
- *
- * Se leen del `thead` que precede a `<tbody id="match-list">`: la última fila de esa
- * cabecera trae `<abbr title="…">clave</abbr>` por columna, y así el mapa de columnas
- * sobrevive a que la fuente agregue o quite métricas.
- */
 function formHeaderKeys(html: string): string[] {
   const bodyStart = html.indexOf('id="match-list"');
   const header = bodyStart < 0 ? html : html.slice(0, bodyStart);
@@ -489,24 +417,19 @@ function formHeaderKeys(html: string): string[] {
     return key.replace(/\s*▿\s*$/, "");
   });
 }
-
 function pairOf(cellHtml: string | undefined): { home: number | null; away: number | null } {
   if (cellHtml === undefined) return { home: null, away: null };
   const values = numbersInCell(cellHtml);
   return { home: values[0] ?? null, away: values[1] ?? null };
 }
-
 function single(cellHtml: string | undefined): number | null {
   if (cellHtml === undefined) return null;
   return numbersInCell(cellHtml)[0] ?? null;
 }
-
 export interface ParsedFormPage {
-  /** Fecha que la página está mostrando (`2026-11-09`), leída del selector de fecha. */
   pageDate: string | null;
   rows: ParsedFormRow[];
 }
-
 export function parseFormPage(html: string): ParsedFormPage {
   const pageDate =
     html.match(/id="pick_date"[^>]*value="(\d{4}-\d{2}-\d{2})"/)?.[1] ?? null;
@@ -515,7 +438,6 @@ export function parseFormPage(html: string): ParsedFormPage {
   const body = html.slice(bodyStart);
   const keys = formHeaderKeys(html);
   const rows: ParsedFormRow[] = [];
-
   for (const row of tableRows(body)) {
     const cells = rowCells(row);
     if (cells.length < 5) continue;
@@ -523,14 +445,9 @@ export function parseFormPage(html: string): ParsedFormPage {
     if (!competitionCode) continue;
     const teams = extractTeamRefs(cells[0]!);
     const matchId = matchIdsIn(cells[1]!)[0] ?? matchIdsIn(row)[0] ?? null;
-
-    // La columna 1 trae el marcador si el partido ya se jugó; si no, la fecha/hora.
     const statusCell = textOf(cells[1]!);
     const score = /^\d{1,3}\s*:\s*\d{1,3}$/.test(statusCell) ? parseScorePair(statusCell) : null;
     const { date, time } = parseKickoff(statusCell);
-
-    // Las métricas son un bloque contiguo al final de la fila; si una fila trae una celda
-    // menos (por ejemplo sin cuota), alinear por la derecha evita correr todas las columnas.
     const metricStart = Math.max(0, keys.findIndex((key) => key === "avgP"));
     const metricKeys = keys.slice(metricStart);
     const offset = Math.max(0, cells.length - metricKeys.length);
@@ -539,7 +456,6 @@ export function parseFormPage(html: string): ParsedFormPage {
       const cell = cells[offset + index];
       if (cell !== undefined) byKey.set(key, cell);
     });
-
     const oddsValues = numbersInCell(cells[3] ?? "");
     rows.push({
       competitionCode,
@@ -572,10 +488,8 @@ export function parseFormPage(html: string): ParsedFormPage {
       },
     });
   }
-
   return { pageDate, rows };
 }
-
 export interface ParsedLeaderboardEntry {
   rank: number | null;
   team: HtmlTeamRef | null;
@@ -588,19 +502,9 @@ export interface ParsedLeaderboardEntry {
 export interface ParsedLeaderboard {
   entries: ParsedLeaderboardEntry[];
 }
-
-/**
- * Ranking histórico de rachas.
- *
- * La página es **un** tablero global (las mejores rachas de todas las competiciones que
- * cubre el sitio), no una tabla por competición: los escudos de `/competition/…` que
- * aparecen arriba son el filtro de la interfaz, no la competición de cada fila. Por eso no
- * se etiqueta ninguna fila con una liga que la página no declara.
- */
 export function parseAlltimeStreaksPage(html: string): ParsedLeaderboard[] {
   const table = html.match(/<table\b[\s\S]*?<\/table>/i)?.[0];
   if (!table) return [];
-
   const entries: ParsedLeaderboardEntry[] = [];
   for (const row of tableRows(table)) {
     const cells = rowCells(row);
@@ -608,8 +512,6 @@ export function parseAlltimeStreaksPage(html: string): ParsedLeaderboard[] {
     const rank = firstInteger(textOf(cells[0]!));
     const team = extractTeamRefs(cells[0]!)[0] ?? null;
     if (!team) continue;
-
-    // Escritorio: días, partidos y periodo en celdas; móvil: lista de definiciones.
     const desktop = cells.slice(1).map((cell) => textOf(cell));
     const mobilePeriod = textOf(cells[0]!).match(
       /(\d{4})[-/](\d{2})[-/](\d{2})\s*-\s*(\d{4})[-/](\d{2})[-/](\d{2})/,
@@ -632,6 +534,5 @@ export function parseAlltimeStreaksPage(html: string): ParsedLeaderboard[] {
       periodEnd: period ? `${period[4]}-${period[5]}-${period[6]}` : null,
     });
   }
-
   return entries.length > 0 ? [{ entries }] : [];
 }

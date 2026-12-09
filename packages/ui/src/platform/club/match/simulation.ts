@@ -1,16 +1,5 @@
-/**
- * Simulación de un partido a partir de lo que espera el modelo.
- * - Fútbol: goles de cada equipo con Poisson (λ = goles esperados).
- * - NFL: total y margen con normales (σ total 10.5, σ margen 13.5); sin empate.
- * - NBA: total y margen con normales (σ total 14.0, σ margen 11.5); sin empate (prórroga si empata).
- * - NHL: goles en regulación con Poisson; si hay empate tras 3 períodos, desempate en prórroga/penales.
- */
-
 import type { PlatformSport } from "@pitchlab/contracts";
-
 export type Rng = () => number;
-
-/** Generador reproducible (mulberry32). */
 export function mulberry32(seed: number): Rng {
   let a = seed >>> 0;
   return () => {
@@ -21,7 +10,6 @@ export function mulberry32(seed: number): Rng {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
-
 function poisson(lambda: number, rng: Rng): number {
   const l = Math.exp(-Math.max(0, lambda));
   let k = 0;
@@ -32,7 +20,6 @@ function poisson(lambda: number, rng: Rng): number {
   } while (p > l && k < 30);
   return k - 1;
 }
-
 function normal(mean: number, sd: number, rng: Rng): number {
   const u = Math.max(rng(), 1e-12);
   const v = rng();
@@ -43,10 +30,8 @@ export interface SimInput {
   sport: PlatformSport;
   homeExpected: number;
   awayExpected: number;
-  /** Probabilidad del local según el modelo (desempate en deportes sin empate). */
   pHome: number;
 }
-
 export function simulateScore(input: SimInput, rng: Rng): { home: number; away: number } {
   if (input.sport === "football") {
     return { home: poisson(input.homeExpected, rng), away: poisson(input.awayExpected, rng) };
@@ -72,18 +57,15 @@ export function simulateScore(input: SimInput, rng: Rng): { home: number; away: 
   }
   return { home, away };
 }
-
 export interface SimSummary {
   runs: number;
   home: number;
   draw: number;
   away: number;
-  /** Marcadores más frecuentes, de mayor a menor. */
+
   topScores: Array<{ score: string; share: number }>;
-  /** Reparto del total en cubetas propias del deporte. */
   totals: Array<{ label: string; share: number }>;
 }
-
 function bucketForTotal(sport: PlatformSport, total: number): number {
   if (sport === "football") return Math.min(total, 6);
   if (sport === "ice-hockey") return Math.min(total, 8);
@@ -97,7 +79,6 @@ function bucketForTotal(sport: PlatformSport, total: number): number {
   }
   return Math.min(Math.floor(total / 7), 9);
 }
-
 function totalLabels(sport: PlatformSport): string[] {
   if (sport === "football") {
     return Array.from({ length: 7 }, (_, i) => (i === 6 ? "6+" : String(i)));
@@ -115,7 +96,6 @@ function totalLabels(sport: PlatformSport): string[] {
   }
   return Array.from({ length: 10 }, (_, i) => (i === 9 ? "63+" : `${i * 7}–${i * 7 + 6}`));
 }
-
 export class SimAccumulator {
   runs = 0;
   private wins = { home: 0, draw: 0, away: 0 };
@@ -123,7 +103,6 @@ export class SimAccumulator {
   private totals = new Map<number, number>();
 
   constructor(private readonly sport: SimInput["sport"]) {}
-
   add(s: { home: number; away: number }): void {
     this.runs += 1;
     if (s.home > s.away) this.wins.home += 1;
@@ -134,7 +113,6 @@ export class SimAccumulator {
     const bucket = bucketForTotal(this.sport, s.home + s.away);
     this.totals.set(bucket, (this.totals.get(bucket) ?? 0) + 1);
   }
-
   summary(): SimSummary {
     const n = Math.max(1, this.runs);
     const topScores = Array.from(this.scores.entries())
@@ -156,15 +134,11 @@ export class SimAccumulator {
     };
   }
 }
-
-/** Un partido jugado minuto a minuto (fútbol), por período (NHL) o por cuarto (NFL/NBA). */
 export interface PlayedMatch {
   final: { home: number; away: number };
   events: Array<{ at: number; side: "home" | "away"; points: number }>;
-  /** Duración en la unidad del deporte (90 min, 3 períodos o 4 cuartos). */
   length: number;
 }
-
 export function playMatch(input: SimInput, rng: Rng): PlayedMatch {
   const final = simulateScore(input, rng);
   if (input.sport === "football") {

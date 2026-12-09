@@ -15,10 +15,6 @@ const DISPOSABLE_DOMAINS = new Set([
   "fakeinbox.com",
 ]);
 
-/**
- * Normalización anti-abuso $0 MXN (Q8 / Q15):
- * - Elimina alias `+tag` y puntos en cuentas Gmail / Googlemail para impedir multicuentas.
- */
 export function normalizeTrialEmail(rawEmail: string): string {
   const clean = rawEmail.trim().toLowerCase();
   const atIdx = clean.indexOf("@");
@@ -37,7 +33,6 @@ export function normalizeTrialEmail(rawEmail: string): string {
   }
   return `${local}@${domain}`;
 }
-
 export function isDisposableEmailDomain(rawEmail: string): boolean {
   const clean = rawEmail.trim().toLowerCase();
   const atIdx = clean.indexOf("@");

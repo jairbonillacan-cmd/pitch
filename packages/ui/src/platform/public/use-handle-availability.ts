@@ -3,10 +3,8 @@
 import { useMemo, useRef, useState } from "react";
 import { useSafeEffect } from "../hooks";
 
-/** Mismas reglas de formato que checkHandleFormat en @pitchlab/db. */
 export const SIGNUP_HANDLE_PATTERN = /^[a-z][a-z0-9_]{2,19}$/;
 
-/** Misma lista reservada que RESERVED_HANDLES en @pitchlab/db (sin importar servidor). */
 const SIGNUP_RESERVED_HANDLES: ReadonlySet<string> = new Set([
   "admin", "administrador", "api", "app", "ayuda", "cuenta", "entrar", "help", "login",
   "me", "mod", "moderador", "null", "pitchlab", "pitch_lab", "precio", "registro", "root",
@@ -32,17 +30,12 @@ function addLocalCandidate(list: string[], seen: Set<string>, raw: string): void
   list.push(clean);
 }
 
-/**
- * Sugerencias locales para vista previa o modo sin cuentas (mismas reglas de formato,
- * sin comprobar disponibilidad contra base de datos).
- */
 export function buildLocalHandleSuggestions(bases: readonly string[], count = 3): string[] {
   const target = Math.max(0, Math.min(10, Math.floor(count)));
   if (target === 0) return [];
   const primary: string[] = [];
   const seen = new Set<string>();
   const fallbackStems: string[] = [];
-
   for (const rawBase of bases) {
     const trimmed = rawBase.trim();
     if (!trimmed) continue;
@@ -53,12 +46,10 @@ export function buildLocalHandleSuggestions(bases: readonly string[], count = 3)
       .map((t) => t.replace(/[^a-z0-9]/g, ""))
       .filter(Boolean);
     if (tokens.length === 0) continue;
-
     const first = tokens[0] ?? "";
     const last = tokens[tokens.length - 1] ?? "";
     const letterFirst = first.replace(/^[^a-z]+/, "");
     const letterLast = last.replace(/^[^a-z]+/, "");
-
     if (tokens.length >= 2 && letterFirst.length > 0 && letterLast.length > 0) {
       addLocalCandidate(primary, seen, `${letterFirst}_${letterLast}`);
       if (letterFirst.length >= 3) addLocalCandidate(primary, seen, letterFirst);
@@ -78,7 +69,6 @@ export function buildLocalHandleSuggestions(bases: readonly string[], count = 3)
     }
     if (primary.length >= target * 4) break;
   }
-
   if (primary.length === 0) {
     for (const stem of fallbackStems) {
       if (primary.length >= target * 4) break;
@@ -88,7 +78,6 @@ export function buildLocalHandleSuggestions(bases: readonly string[], count = 3)
   if (primary.length === 0) {
     addLocalCandidate(primary, seen, "socio");
   }
-
   const result = [...primary];
   const suffixBases = primary.slice(0, 4);
   for (let num = 2; num <= 25 && result.length < target; num += 1) {
@@ -99,13 +88,9 @@ export function buildLocalHandleSuggestions(bases: readonly string[], count = 3)
       addLocalCandidate(result, seen, `${head}${suffix}`);
     }
   }
-
   return result.slice(0, target);
 }
 
-/**
- * Extrae una pista segura para `?name=` sin poner `@dominio` ni correos completos en la URL.
- */
 export function handleSuggestionQueryFromBases(displayName: string, email: string): string {
   const cleanName = displayName.trim();
   if (cleanName) return cleanName.slice(0, 60);
@@ -114,15 +99,12 @@ export function handleSuggestionQueryFromBases(displayName: string, email: strin
   const local = (trimmedEmail.split("@")[0] ?? "").split("+")[0] ?? "";
   return local.replace(/[._-]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 60);
 }
-
 export type HandleStatus = "idle" | "checking" | "free" | "taken" | "reserved" | "invalid";
-
 export function useHandleAvailability(raw: string, accountsEnabled: boolean, ownHandle?: string): HandleStatus {
   const handle = normalizeSignupHandle(raw);
   const valid = SIGNUP_HANDLE_PATTERN.test(handle);
   const needsLookup = accountsEnabled && valid && handle !== ownHandle;
   const [result, setResult] = useState<{ handle: string; status: HandleStatus } | null>(null);
-
   useSafeEffect(() => {
     if (!needsLookup || typeof window === "undefined") return;
     const controller = new AbortController();
@@ -147,20 +129,17 @@ export function useHandleAvailability(raw: string, accountsEnabled: boolean, own
       window.clearTimeout(timer);
     };
   }, [handle, needsLookup]);
-
   if (!handle) return "idle";
   if (!valid) return "invalid";
   if (!needsLookup) return "free";
   return result?.handle === handle ? result.status : "checking";
 }
-
 export interface HandleSuggestionsState {
   suggestions: string[];
   verified: boolean;
   loading: boolean;
   error: boolean;
 }
-
 export function useHandleSuggestions({
   name,
   email,
@@ -186,7 +165,6 @@ export function useHandleSuggestions({
     suggestions: string[];
     failed: boolean;
   } | null>(null);
-
   useSafeEffect(() => {
     if (!enabled || !accountsEnabled || typeof window === "undefined") return;
     const controller = new AbortController();
@@ -221,13 +199,11 @@ export function useHandleSuggestions({
         }
       }
     }, delayMs);
-
     return () => {
       controller.abort();
       window.clearTimeout(timer);
     };
   }, [accountsEnabled, enabled, queryName]);
-
   if (!enabled) {
     return { suggestions: [], verified: false, loading: false, error: false };
   }
@@ -240,7 +216,6 @@ export function useHandleSuggestions({
     }
     return { suggestions: serverState.suggestions, verified: true, loading: false, error: false };
   }
-  // Mientras llega la consulta nueva, conservamos las sugerencias previas si ya había unas libres.
   if (serverState && !serverState.failed && serverState.suggestions.length > 0) {
     return { suggestions: serverState.suggestions, verified: true, loading: true, error: false };
   }

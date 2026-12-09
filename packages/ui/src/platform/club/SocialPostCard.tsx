@@ -9,6 +9,7 @@ import { getExampleAnalystSpec } from "../community-examples";
 import { ExampleBadge, MaestroIcon, VerifiedSeal } from "../components/MaestroPrimitives";
 import { ConfirmActionDialog } from "../components/PlatformOverlays";
 import { useSafeEffect } from "../hooks";
+import { useOptionalPlatformCore } from "../platform-provider";
 import type { RankedAnalyst } from "../profile-stats";
 import { formatUnits } from "../profile-stats";
 import type {
@@ -52,20 +53,45 @@ export function isPlainClick(e: React.MouseEvent<HTMLAnchorElement>): boolean {
   return e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey;
 }
 
-function kickoffShortLabel(iso?: string, timeZone?: string): string {
+const DEFAULT_CARD_TIMEZONE = "America/Mexico_City";
+
+export function kickoffShortLabel(iso?: string, timeZone?: string): string {
   if (!iso) return "";
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return "";
-  const time = d.toLocaleTimeString("es-MX", {
-    hour: "2-digit",
-    minute: "2-digit",
-    ...(timeZone ? { timeZone } : {}),
-  });
-  return `${d.toLocaleDateString("es-MX", {
-    day: "numeric",
-    month: "short",
-    ...(timeZone ? { timeZone } : {}),
-  })} ${time}`;
+  const tz = timeZone || DEFAULT_CARD_TIMEZONE;
+  try {
+    const datePart = new Intl.DateTimeFormat("es-MX", {
+      day: "numeric",
+      month: "short",
+      timeZone: tz,
+    })
+      .format(d)
+      .replace(/\./g, "");
+    const timePart = new Intl.DateTimeFormat("es-MX", {
+      hour: "2-digit",
+      minute: "2-digit",
+      hourCycle: "h23",
+      timeZone: tz,
+    }).format(d);
+    return `${datePart} ${timePart}`;
+  } catch (err) {
+    void err;
+    const datePart = new Intl.DateTimeFormat("es-MX", {
+      day: "numeric",
+      month: "short",
+      timeZone: DEFAULT_CARD_TIMEZONE,
+    })
+      .format(d)
+      .replace(/\./g, "");
+    const timePart = new Intl.DateTimeFormat("es-MX", {
+      hour: "2-digit",
+      minute: "2-digit",
+      hourCycle: "h23",
+      timeZone: DEFAULT_CARD_TIMEZONE,
+    }).format(d);
+    return `${datePart} ${timePart}`;
+  }
 }
 
 const LEAGUE_ID_BY_LABEL: Record<string, LeagueId> = Object.fromEntries(
@@ -259,6 +285,7 @@ export const SocialPostCard = React.memo(function SocialPostCard({
   highlighted = false,
 }: SocialPostCardProps): React.JSX.Element {
   const uid = useId();
+  const userTimezone = useOptionalPlatformCore()?.userTimezone;
   const cardRef = useRef<HTMLElement>(null);
   const inlineReplyInputRef = useRef<HTMLInputElement>(null);
   const replyTriggerRefs = useRef<Map<string, HTMLButtonElement | null>>(new Map());
@@ -329,7 +356,7 @@ export const SocialPostCard = React.memo(function SocialPostCard({
   const pickContextSub =
     pick && pickStatus
       ? pickStatus === "open"
-        ? [meta?.leagueLabel ?? post.leagueLabel, kickoffShortLabel(meta?.kickoffIso)]
+        ? [meta?.leagueLabel ?? post.leagueLabel, kickoffShortLabel(meta?.kickoffIso, userTimezone)]
             .filter(Boolean)
             .join(" · ")
         : [

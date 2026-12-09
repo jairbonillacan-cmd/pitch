@@ -14,10 +14,6 @@ export interface EarlyPayoutStripProps {
 
 const pct1 = (p: number) => `${(p * 100).toFixed(1)} %`;
 
-/**
- * Muestra la probabilidad exacta con promoción de Pago Anticipado (+2 goles, +17 NFL, +20 NBA,
- * +5 MLB) y cuántos puntos porcentuales suma frente al resultado regular.
- */
 export function EarlyPayoutStrip({
   homeLabel,
   awayLabel,
@@ -40,7 +36,6 @@ export function EarlyPayoutStrip({
       fairDec: earlyPayout.fairAwayDecimal,
     },
   ];
-
   return (
     <section
       className="rounded-2xl p-4 space-y-3"
@@ -80,7 +75,6 @@ export function EarlyPayoutStrip({
           </span>
         ) : null}
       </header>
-
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
         {sides.map((s) => (
           <div
@@ -118,7 +112,6 @@ export function EarlyPayoutStrip({
           </div>
         ))}
       </div>
-
       {typeof earlyPayout.bothTriggerProb === "number" &&
       earlyPayout.bothTriggerProb >= 0.001 ? (
         <p

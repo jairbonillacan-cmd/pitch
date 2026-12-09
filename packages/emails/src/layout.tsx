@@ -4,10 +4,8 @@ import type { ReactNode } from "react";
 import { COLORS, FONT_STACK, fontUrl, LEGAL_LINE, logoUrl, siteUrl, supportEmail } from "./brand";
 
 export interface EmailLayoutProps {
-  /** Texto que se ve junto al asunto en la bandeja de entrada. */
   preview: string;
   children: ReactNode;
-  /** Pie opcional sobre el aviso legal (por ejemplo, el enlace para darse de baja). */
   footerNote?: ReactNode;
 }
 
@@ -35,7 +33,6 @@ export function EmailLayout({ preview, children, footerNote }: EmailLayoutProps)
           margin: 0,
           padding: 0,
           backgroundColor: COLORS.page,
-          // Halo violeta arriba, como el de la landing. Donde no se soporta queda el negro liso.
           backgroundImage: `radial-gradient(ellipse 70% 360px at 50% 0, ${COLORS.glow}, transparent)`,
           backgroundRepeat: "no-repeat",
           fontFamily: FONT_STACK,
@@ -44,7 +41,6 @@ export function EmailLayout({ preview, children, footerNote }: EmailLayoutProps)
       >
         <Container style={{ maxWidth: "580px", margin: "0 auto", padding: "40px 16px 48px" }}>
           <Section style={{ padding: "0 8px 28px" }}>
-            {/* Sin enlace: la primera URL del HTML debe ser la del botón principal. */}
             <Img src={logoUrl()} width="150" alt="PitchLab" style={{ display: "block", border: 0 }} />
           </Section>
 

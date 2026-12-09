@@ -11,10 +11,6 @@ export { BZZOIRO_TEAM_IDS };
 export const BZZOIRO_IMAGE_BASE_URL = "https://sports.bzzoiro.com/img";
 export const ESPN_IMAGE_BASE_URL = "/brand/official";
 
-/**
- * Ruta pública del escudo oficial en `/brand/official/{nfl|nhl|mlb|countries}/<slug>.png` (128×128 PNG transparente).
- * Devuelve `null` si la liga o selección no tiene recurso oficial registrado.
- */
 export function getOfficialEspnTeamLogoUrl(league: string, slug?: string): string | null {
   const target = resolveEmblemTarget(league, slug);
   if (target.resolvedLeague && isNationalCompetition(target.resolvedLeague)) {
@@ -31,7 +27,6 @@ export function getOfficialEspnTeamLogoUrl(league: string, slug?: string): strin
     }
     return null;
   }
-
   for (const key of target.keys) {
     const asset = TEAM_ASSETS[key];
     if (!asset) continue;
@@ -40,15 +35,10 @@ export function getOfficialEspnTeamLogoUrl(league: string, slug?: string): strin
   }
   return null;
 }
-
 const LOCAL_CLUB_COMPETITION_ASSETS: ReadonlySet<string> = new Set([
   "concacaf-champions",
   "leagues-cup",
 ]);
-
-/**
- * Ruta pública del escudo oficial de liga/competencia en `/brand/official/{nfl|nhl|mlb|competitions}/<league>.png`.
- */
 export function getOfficialEspnLeagueLogoUrl(league: string): string | null {
   if (league === "nfl" || league === "nhl" || league === "mlb") {
     return `${ESPN_IMAGE_BASE_URL}/${league}/${league}.png`;
@@ -58,7 +48,6 @@ export function getOfficialEspnLeagueLogoUrl(league: string): string | null {
   }
   return null;
 }
-
 export const BZZOIRO_LEAGUE_IDS: Readonly<Record<string, number>> = {
   "liga-mx": 19,
   "premier-league": 1,
@@ -67,7 +56,6 @@ export const BZZOIRO_LEAGUE_IDS: Readonly<Record<string, number>> = {
   bundesliga: 5,
   "serie-a": 4,
   "ligue-1": 6,
-  // Expansión clubes fútbol (ADR-043)
   mls: 18,
   "champions-league": 7,
   "europa-league": 8,
@@ -105,15 +93,12 @@ export const BZZOIRO_LEAGUE_IDS: Readonly<Record<string, number>> = {
   "j1-league": 49,
   nba: 1,
 };
-
 const BZZOIRO_TEAM_IMAGE_SEGMENT: Readonly<Record<string, string>> = {
   nba: "basketball/team",
 };
-
 const BZZOIRO_LEAGUE_IMAGE_SEGMENT: Readonly<Record<string, string>> = {
   nba: "basketball/league",
 };
-
 const LEAGUE_ALIASES: Readonly<Record<string, readonly string[]>> = {
   "la-liga": ["la-liga", "laliga"],
   laliga: ["laliga", "la-liga"],
@@ -144,7 +129,6 @@ function resolveEmblemTarget(
     keys: leagues.map((lg) => `${lg}.${resolvedSlug}`),
   };
 }
-
 function resolveLocalSvgPath(league: string, slug: string): string | null {
   for (const key of resolveEmblemTarget(league, slug).keys) {
     const asset = TEAM_ASSETS[key];
@@ -152,12 +136,6 @@ function resolveLocalSvgPath(league: string, slug: string): string | null {
   }
   return null;
 }
-
-/**
- * Devuelve el id numérico de Bzzoiro Sports Data para un equipo canónico (`liga-mx.america`,
- * `nba.miami-heat` o `(league, slug)`), o `null` si el deporte/equipo no tiene cobertura
- * en Bzzoiro (p. ej. NFL, MLB o NHL).
- */
 export function getBzzoiroTeamId(league: string, slug?: string): number | null {
   for (const key of resolveEmblemTarget(league, slug).keys) {
     const id = BZZOIRO_TEAM_IDS[key];
@@ -167,12 +145,6 @@ export function getBzzoiroTeamId(league: string, slug?: string): number | null {
   }
   return null;
 }
-
-/**
- * URL pública de la Image API de Bzzoiro para el escudo del club con fondo transparente.
- * Usa `/img/team/<id>/` para fútbol y `/img/basketball/team/<id>/` para NBA; devuelve `null`
- * si no existe id mapeado y verificado.
- */
 export function getBzzoiroTeamEmblemUrl(league: string, slug?: string): string | null {
   const id = getBzzoiroTeamId(league, slug);
   if (id === null) return null;
@@ -180,7 +152,6 @@ export function getBzzoiroTeamEmblemUrl(league: string, slug?: string): string |
   return buildBzzoiroTeamEmblemUrlById(resolvedLeague, id);
 }
 
-/** Construye la URL de escudo de Bzzoiro dado el slug de liga y el id numérico del proveedor. */
 export function buildBzzoiroTeamEmblemUrlById(
   league: string,
   bzzoiroTeamId: number,
@@ -190,20 +161,10 @@ export function buildBzzoiroTeamEmblemUrlById(
   const segment = BZZOIRO_TEAM_IMAGE_SEGMENT[canonicalLeague] ?? "team";
   return `${BZZOIRO_IMAGE_BASE_URL}/${segment}/${bzzoiroTeamId}/?bg=transparent`;
 }
-
-/**
- * Devuelve el id numérico de liga en Bzzoiro Sports Data, o `null` si la competición no
- * tiene cobertura en Bzzoiro (p. ej. NFL, MLB o NHL).
- */
 export function getBzzoiroLeagueId(league: string): number | null {
   const id = BZZOIRO_LEAGUE_IDS[league];
   return typeof id === "number" && Number.isInteger(id) && id > 0 ? id : null;
 }
-
-/**
- * URL pública de la Image API de Bzzoiro para el emblema de liga con fondo transparente.
- * Devuelve `null` para ligas sin cobertura en Bzzoiro.
- */
 export function getBzzoiroLeagueEmblemUrl(league: string): string | null {
   const id = getBzzoiroLeagueId(league);
   if (id === null) return null;
@@ -211,8 +172,6 @@ export function getBzzoiroLeagueEmblemUrl(league: string): string | null {
   const segment = BZZOIRO_LEAGUE_IMAGE_SEGMENT[canonicalLeague] ?? "league";
   return `${BZZOIRO_IMAGE_BASE_URL}/${segment}/${id}/?bg=transparent`;
 }
-
-/** Verifica que una URL pertenezca estrictamente a la Image API HTTPS de Bzzoiro. */
 export function isValidBzzoiroImageUrl(value: unknown): value is string {
   if (typeof value !== "string") return false;
   try {
@@ -226,20 +185,12 @@ export function isValidBzzoiroImageUrl(value: unknown): value is string {
     return false;
   }
 }
-
 export interface ResolvedTeamEmblem {
-  /** URL principal (Bzzoiro Image API salvo `editorialOnly`, o SVG editorial local). */
   src: string | null;
-  /** Respaldo local de PitchLab si la fuente externa falla o devuelve imagen mínima 1×1. */
+
   fallbackSrc: string | null;
-  /** `true` cuando `src` apunta a la Image API de Bzzoiro. */
   isExternal: boolean;
 }
-
-/**
- * Resuelve la URL primaria y el respaldo editorial para un club.
- * En superficies de marketing/promoción usar `{ editorialOnly: true }` (Licencia BSD v4.0 §6).
- */
 export function getResolvedTeamEmblem(
   league: string,
   slug: string,
@@ -269,30 +220,20 @@ export function getResolvedTeamEmblem(
     isExternal: false,
   };
 }
-
-/**
- * Convierte una llave neutral de retrato (`pl-p:<id>`, `pl-m:<id>` o URL HTTPS autorizada)
- * en la URL pública de imagen de jugador o entrenador sin exponer nombres de proveedores en datos.
- */
 export function resolvePersonPhotoUrl(photoKey?: string | null): string | null {
   const raw = photoKey?.trim();
   if (!raw) return null;
-
   const playerMatch = /^pl-p:(\d{1,12})$/.exec(raw);
   if (playerMatch) {
     return `${BZZOIRO_IMAGE_BASE_URL}/player/${playerMatch[1]}/`;
   }
-
   const managerMatch = /^pl-m:(\d{1,12})$/.exec(raw);
   if (managerMatch) {
     return `${BZZOIRO_IMAGE_BASE_URL}/manager/${managerMatch[1]}/`;
   }
-
-  // Retratos locales verificados (p. ej. entrenadores MLB/NBA/NFL/NHL en `/brand/official/coaches/...`)
   if (/^\/brand\/official\/coaches\/[a-z0-9-]+\/[a-z0-9-]+\.(webp|png|jpg)$/.test(raw)) {
     return raw;
   }
-
   try {
     const parsed = new URL(raw);
     if (
@@ -306,6 +247,5 @@ export function resolvePersonPhotoUrl(photoKey?: string | null): string | null {
     void err;
     return null;
   }
-
   return null;
 }

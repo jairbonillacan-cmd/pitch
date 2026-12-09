@@ -380,6 +380,7 @@ export function TeamBadge({
   size = 24,
   decorative = true,
   editorialOnly = false,
+  eager = false,
 }: {
   league: LeagueId | string;
   slug: string;
@@ -388,6 +389,7 @@ export function TeamBadge({
   size?: number;
   decorative?: boolean;
   editorialOnly?: boolean;
+  eager?: boolean;
 }): React.JSX.Element {
   const surface = useEmblemSurface();
   const resolved = resolveBadgeEmblem({
@@ -408,6 +410,7 @@ export function TeamBadge({
       alt={name ?? ""}
       size={size}
       decorative={decorative}
+      eager={eager}
     />
   );
 }

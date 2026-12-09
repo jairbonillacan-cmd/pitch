@@ -3,7 +3,6 @@ import type { ReactNode } from "react";
 
 import { COLORS, FONT_STACK } from "./brand";
 
-/** Rótulo violeta en mayúsculas sobre el título, como en la landing. */
 export function Eyebrow({ children }: { children: ReactNode }) {
   return (
     <Text
@@ -58,7 +57,6 @@ export function P({ children, muted = false }: { children: ReactNode; muted?: bo
   );
 }
 
-/** Botón principal: píldora blanca con texto negro, igual que la landing. */
 export function Cta({ href, children }: { href: string; children: ReactNode }) {
   return (
     <Section style={{ margin: "28px 0 8px" }}>
@@ -84,7 +82,6 @@ export function Cta({ href, children }: { href: string; children: ReactNode }) {
   );
 }
 
-/** Enlace en texto bajo el botón, por si el botón no carga. */
 export function FallbackLink({ href }: { href: string }) {
   return (
     <Text
@@ -124,7 +121,6 @@ const TONE_LABEL: Record<Tone, string> = {
   brand: "Nota",
 };
 
-/** Aviso sin caja: filete fino, rótulo de color en mayúsculas y texto. Igual que los rótulos de la landing. */
 export function Notice({ tone = "info", label, children }: { tone?: Tone; label?: string; children: ReactNode }) {
   return (
     <Section style={{ margin: "24px 0 8px", borderTop: `1px solid ${COLORS.rule}`, padding: "18px 0 0" }}>
@@ -157,7 +153,6 @@ export function Notice({ tone = "info", label, children }: { tone?: Tone; label?
   );
 }
 
-/** Cifra grande en verde, como las probabilidades de la landing. */
 export function Stat({ value, label, tone = "success" }: { value: string; label?: string; tone?: Tone }) {
   return (
     <Section style={{ margin: "4px 0 20px" }}>
@@ -183,7 +178,6 @@ export function Stat({ value, label, tone = "success" }: { value: string; label?
   );
 }
 
-/** Cuadrícula de cifras (2 por fila) con filetes finos: el récord del mes. */
 export function StatGrid({
   items,
 }: {
@@ -243,7 +237,6 @@ export function StatGrid({
   );
 }
 
-/** Tabla de datos (recibos, fechas, montos): tarjeta con borde fino. */
 export function Facts({ rows }: { rows: ReadonlyArray<readonly [label: string, value: string]> }) {
   return (
     <Section
@@ -301,7 +294,6 @@ export function TextLink({ href, children }: { href: string; children: ReactNode
   );
 }
 
-/** Lista numerada con círculos (pasos, qué probar). */
 export function Steps({ items }: { items: readonly string[] }) {
   return (
     <Section style={{ margin: "20px 0 8px" }}>

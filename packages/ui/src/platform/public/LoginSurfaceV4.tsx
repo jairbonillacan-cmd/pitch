@@ -32,15 +32,10 @@ export interface LoginSurfaceV4Props {
   nextPath?: string;
   initialPromoCode?: string;
   previewSlot?: React.ReactNode;
-  /**
-   * Better Auth solo tiene enlace mágico y Google activos hoy.
-   * Mientras correo + contraseña no se habilite en el backend, queda en `false`.
-   */
   passwordSignInEnabled?: boolean;
   initialStep?: LoginStep;
   initialEmail?: string;
 }
-
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const RESEND_COOLDOWN_SECONDS = 30;
 
@@ -51,7 +46,6 @@ function sanitizePromoCode(raw: string): string {
     .replace(/[^A-Z0-9_-]/g, "")
     .slice(0, 24);
 }
-
 function isPlainLeftClick(event: React.MouseEvent<HTMLAnchorElement>): boolean {
   return (
     event.button === 0 &&
@@ -61,8 +55,6 @@ function isPlainLeftClick(event: React.MouseEvent<HTMLAnchorElement>): boolean {
     !event.altKey
   );
 }
-
-/** Pide a Better Auth el enlace mágico de acceso. */
 export async function requestLoginMagicLink(
   email: string,
   callbacks: ReturnType<typeof emailConfirmationCallbacks>,
@@ -85,8 +77,6 @@ export async function requestLoginMagicLink(
     return false;
   }
 }
-
-/** Inicia el acceso con Google y redirige al proveedor. */
 export async function startLoginSocialSignIn(
   provider: "google",
   callbackURL: string,
@@ -131,7 +121,6 @@ export async function startLoginSocialSignIn(
     return false;
   }
 }
-
 function GoogleMark(): React.JSX.Element {
   return (
     <svg
@@ -160,8 +149,6 @@ function GoogleMark(): React.JSX.Element {
     </svg>
   );
 }
-
-
 function MailEnvelopeIcon(): React.JSX.Element {
   return (
     <svg
@@ -181,20 +168,15 @@ function MailEnvelopeIcon(): React.JSX.Element {
     </svg>
   );
 }
-
-/** Duración de la coreografía de entrada (`.pl-auth--intro` en `login-motion.css`). */
 const INTRO_MS = 1600;
 
 function prefersReducedMotion(): boolean {
   return typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
-
-/** Onda que nace en el punto del clic dentro de un `.pl-auth-btn`. */
 function spawnRipple(event: React.PointerEvent<HTMLElement>): void {
   if (event.button !== 0 || prefersReducedMotion()) return;
   const button = (event.target as HTMLElement).closest<HTMLButtonElement>(".pl-auth-btn");
   if (!button || button.disabled || typeof button.animate !== "function") return;
-
   const rect = button.getBoundingClientRect();
   const size = Math.max(rect.width, rect.height) * 2.2;
   const ink = document.createElement("span");
@@ -205,7 +187,6 @@ function spawnRipple(event: React.PointerEvent<HTMLElement>): void {
   ink.style.left = `${event.clientX - rect.left - size / 2}px`;
   ink.style.top = `${event.clientY - rect.top - size / 2}px`;
   button.appendChild(ink);
-
   const animation = ink.animate(
     [
       { transform: "scale(0)", opacity: 0.22 },
@@ -217,8 +198,6 @@ function spawnRipple(event: React.PointerEvent<HTMLElement>): void {
   animation.onfinish = cleanup;
   animation.oncancel = cleanup;
 }
-
-/** Sacudida corta (420 ms) del campo cuando el correo no es válido o el envío falla. */
 function shakeElement(element: HTMLElement | null): void {
   if (!element || typeof element.animate !== "function" || prefersReducedMotion()) return;
   element.animate(
@@ -233,7 +212,6 @@ function shakeElement(element: HTMLElement | null): void {
     { duration: 420, easing: "cubic-bezier(0.36, 0.07, 0.19, 0.97)" },
   );
 }
-
 function EyeOffIcon(): React.JSX.Element {
   return (
     <svg
@@ -252,7 +230,6 @@ function EyeOffIcon(): React.JSX.Element {
     </svg>
   );
 }
-
 export function LoginSurfaceV4({
   nextPath = "/app",
   initialPromoCode = "",
@@ -263,7 +240,6 @@ export function LoginSurfaceV4({
 }: LoginSurfaceV4Props): React.JSX.Element {
   const { accountsEnabled } = usePlatformCore();
   const { openBetaPin, navigateTo } = usePlatformActions();
-
   const resolvedInitialStep: LoginStep =
     initialStep === "password" && !passwordSignInEnabled ? "email" : initialStep;
 
@@ -279,19 +255,16 @@ export function LoginSurfaceV4({
   const [resendNotice, setResendNotice] = useState<string>("");
   const [submitting, setSubmitting] = useState<boolean>(false);
   const [resendSecondsLeft, setResendSecondsLeft] = useCountdownSeconds(0);
-
   const [destination, setDestination] = useState<string | null>(null);
   const [confirmationAttempt, setConfirmationAttempt] = useState(0);
   const emailInputRef = useRef<HTMLInputElement | null>(null);
   const sentTitleRef = useRef<HTMLHeadingElement>(null);
   const [intro, setIntro] = useState(true);
-
   useSafeEffect(() => {
     if (typeof window === "undefined") return;
     const timer = window.setTimeout(() => setIntro(false), INTRO_MS);
     return () => window.clearTimeout(timer);
   }, []);
-
   useEmailConfirmation(
     step === "sent" || (step === "confirmed" && !destination) ? step : null,
     step === "sent" ? sentEmail : "",
@@ -319,7 +292,6 @@ export function LoginSurfaceV4({
   if (nextPath && nextPath !== "/app") signupParams.set("next", nextPath);
   const signupQuery = signupParams.toString();
   const signupHref = signupQuery ? `/signup?${signupQuery}` : "/signup";
-
   const validateEmailField = (raw: string): string | null => {
     const clean = raw.trim();
     if (!clean) {
@@ -333,13 +305,11 @@ export function LoginSurfaceV4({
     }
     return null;
   };
-
   const handleSubmit = async (
     event: React.FormEvent<HTMLFormElement>,
   ): Promise<void> => {
     event.preventDefault();
     if (submitting) return;
-
     setBetaNotice("");
     const cleanEmail = email.trim();
     const validationError = validateEmailField(cleanEmail);
@@ -349,7 +319,6 @@ export function LoginSurfaceV4({
       shakeElement(emailInputRef.current);
       return;
     }
-
     if (passwordSignInEnabled && step === "password") {
       if (!password) {
         setFormError("Escribe tu contraseña o entra sin contraseña.");
@@ -358,18 +327,14 @@ export function LoginSurfaceV4({
       setFormError("El acceso con contraseña aún no está activo. Entra sin contraseña.");
       return;
     }
-
     setFormError("");
-
     if (!accountsEnabled) {
       openBetaPin(nextPath);
       return;
     }
-
     setSubmitting(true);
     const ok = await requestLoginMagicLink(cleanEmail, emailConfirmationCallbacks("login", nextPath));
     setSubmitting(false);
-
     if (ok) {
       setSentEmail(cleanEmail);
       setResendNotice("");
@@ -381,14 +346,12 @@ export function LoginSurfaceV4({
       shakeElement(emailInputRef.current);
     }
   };
-
   const handleSocialClick = async (
     providerLabel: "Google",
   ): Promise<void> => {
     if (submitting) return;
     setFormError("");
     setBetaNotice("");
-
     if (accountsEnabled) {
       setSubmitting(true);
       const ok = await startLoginSocialSignIn(
@@ -403,26 +366,21 @@ export function LoginSurfaceV4({
       }
       return;
     }
-
     setBetaNotice(
       `El acceso con ${providerLabel} llega con las cuentas. Durante la beta entra con tu PIN de 4 dígitos.`,
     );
     openBetaPin(nextPath);
   };
-
   const handleResend = async (): Promise<void> => {
     if (submitting || resendSecondsLeft > 0) return;
     setResendNotice("");
-
     if (!accountsEnabled) {
       openBetaPin(nextPath);
       return;
     }
-
     setSubmitting(true);
     const ok = await requestLoginMagicLink(sentEmail, emailConfirmationCallbacks("login", nextPath));
     setSubmitting(false);
-
     if (ok) {
       setResendSecondsLeft(RESEND_COOLDOWN_SECONDS);
       setConfirmationAttempt((current) => current + 1);
@@ -433,7 +391,6 @@ export function LoginSurfaceV4({
       );
     }
   };
-
   const handleUseAnotherEmail = (): void => {
     setFormError("");
     setResendNotice("");
@@ -443,7 +400,6 @@ export function LoginSurfaceV4({
       emailInputRef.current?.focus();
     });
   };
-
   const activeFormMode: "email" | "password" =
     passwordSignInEnabled && step === "password" ? "password" : "email";
   const hasPreview = Boolean(previewSlot);
@@ -453,7 +409,6 @@ export function LoginSurfaceV4({
   ]
     .filter(Boolean)
     .join(" ");
-
   return (
     <div
       className={`pl-stage pl-auth pl-auth--login${intro ? " pl-auth--intro" : ""}`}
@@ -462,11 +417,9 @@ export function LoginSurfaceV4({
       <a className="skip-link" href="#main">
         Saltar al contenido principal
       </a>
-
       <div className="pl-auth-atmo" aria-hidden="true" />
       <div className="pl-auth-beam" aria-hidden="true" />
       <div className="pl-auth-grain" aria-hidden="true" />
-
       <header className="pl-auth-header">
         <a
           href="/"
@@ -481,7 +434,6 @@ export function LoginSurfaceV4({
         >
           <BrandLogo variant="horizontal" width={123} height={24} alt="" />
         </a>
-
         <a
           href="/"
           className="pl-auth-back-link"
@@ -496,7 +448,6 @@ export function LoginSurfaceV4({
           <span className="pl-auth-back-text">Volver al inicio</span>
         </a>
       </header>
-
       <main id="main" tabIndex={-1} className="pl-auth-main">
         <div
           className={[
@@ -523,7 +474,6 @@ export function LoginSurfaceV4({
                   </span>
                 </div>
               ) : null}
-
               {step === "confirmed" || step === "expired" ? (
                 <div className="pl-auth-card">
                   <EmailConfirmationStatus step={step} onRetry={handleUseAnotherEmail} />
@@ -541,7 +491,6 @@ export function LoginSurfaceV4({
                       Lo más probable de cada partido, con su momio justo.
                     </p>
                   </div>
-
                   <div
                     key={`card-${activeFormMode}`}
                     className="pl-auth-card pl-auth-fade"
@@ -557,15 +506,12 @@ export function LoginSurfaceV4({
                         <span>Continuar con Google</span>
                       </button>
                     </div>
-
                     {betaNotice ? (
                       <p className="pl-auth-beta-notice" role="status">
                         {betaNotice}
                       </p>
                     ) : null}
-
                     <p className="pl-auth-divider">o con tu correo</p>
-
                     <form
                       className="pl-auth-form"
                       noValidate
@@ -599,7 +545,6 @@ export function LoginSurfaceV4({
                           }}
                         />
                       </div>
-
                       {activeFormMode === "password" ? (
                         <div className="pl-auth-field">
                           <div className="pl-auth-label-row">
@@ -659,7 +604,6 @@ export function LoginSurfaceV4({
                           Vence en 15 minutos.
                         </p>
                       )}
-
                       <div
                         id="pl-login-error"
                         className="pl-auth-error-slot"
@@ -670,7 +614,6 @@ export function LoginSurfaceV4({
                           <p key={formError} className="pl-auth-error">{formError}</p>
                         ) : null}
                       </div>
-
                       <button
                         type="submit"
                         className="pl-auth-btn pl-auth-btn-primary"
@@ -687,7 +630,6 @@ export function LoginSurfaceV4({
                           : "Entrar"}
                       </button>
                     </form>
-
                     {passwordSignInEnabled ? (
                       <div className="pl-auth-alt-row">
                         <button
@@ -735,7 +677,6 @@ export function LoginSurfaceV4({
                     <strong className="pl-auth-sent-email">{sentEmail}</strong>.
                     Ábrelo en este dispositivo; vence en 15 minutos.
                   </p>
-
                   <div
                     className="pl-auth-error-slot"
                     aria-live="polite"
@@ -745,7 +686,6 @@ export function LoginSurfaceV4({
                       <p className="pl-auth-resend-note">{resendNotice}</p>
                     ) : null}
                   </div>
-
                   <div className="pl-auth-sent-actions">
                     <button
                       type="button"
@@ -769,7 +709,6 @@ export function LoginSurfaceV4({
                   </div>
                 </div>
               )}
-
               <div className="pl-auth-signup-note">
                 <p className="pl-auth-signup-line">
                   ¿No tienes cuenta?{" "}
@@ -790,11 +729,9 @@ export function LoginSurfaceV4({
               </div>
             </div>
           </section>
-
           {previewSlot}
         </div>
       </main>
-
       <footer className="pl-auth-footer">
         <p className="pl-auth-legal">
           Solo mayores de 18. PitchLab no acepta apuestas.
@@ -807,7 +744,6 @@ export function LoginSurfaceV4({
           ¿Eres socio? Entra con tu PIN
         </button>
       </footer>
-
       <BetaPinModal />
       <ToastViewport />
     </div>

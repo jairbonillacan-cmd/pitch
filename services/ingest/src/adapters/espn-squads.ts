@@ -1,8 +1,3 @@
-/**
- * Adaptador de plantillas y estadísticas de jugadores de fútbol (API pública ESPN).
- * Normaliza plantillas completas por equipo, métricas de temporada y picks individuales
- * (`computePlayerApplicablePicks`), guardándolas en `data/snapshots/<league>/squads.json`.
- */
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import {
@@ -22,7 +17,6 @@ import {
 } from "@pitchlab/contracts";
 import { resolveCanonicalTeam, type TeamLeague } from "../mappings.js";
 import { resolveSafeEspnCachePath } from "./espn-liga-mx-schedule.js";
-
 export const SOCCER_SQUAD_LEAGUES: Readonly<Record<string, readonly string[]>> = {
   "liga-mx": ["mex.1"],
   "premier-league": ["eng.1"],
@@ -39,7 +33,6 @@ export const SOCCER_SQUAD_LEAGUES: Readonly<Record<string, readonly string[]>> =
   "copa-africana": ["caf.nations"],
   "copa-asiatica": ["afc.asian.cup"],
 };
-
 interface EspnTeamsListPayload {
   sports?: Array<{
     leagues?: Array<{
@@ -52,7 +45,6 @@ interface EspnTeamsListPayload {
     }>;
   }>;
 }
-
 interface EspnRosterPayload {
   coach?: Array<{
     firstName?: string;
@@ -87,7 +79,6 @@ interface EspnRosterPayload {
     };
   }>;
 }
-
 const COUNTRY_NAME_ES: Readonly<Record<string, string>> = {
   England: "Inglaterra",
   Spain: "España",
@@ -131,7 +122,6 @@ const COUNTRY_NAME_ES: Readonly<Record<string, string>> = {
   Honduras: "Honduras",
   Jamaica: "Jamaica",
 };
-
 function translateNationalityEs(raw: string | undefined): string | null {
   if (!raw?.trim()) return null;
   const trimmed = raw.trim();
@@ -139,7 +129,6 @@ function translateNationalityEs(raw: string | undefined): string | null {
   const national = findNationalTeamDef(trimmed);
   return national?.nameEs ?? trimmed;
 }
-
 function mapPositionGroup(abbr?: string, name?: string): {
   group: PlayerPositionGroup;
   label: string;
@@ -160,7 +149,6 @@ function mapPositionGroup(abbr?: string, name?: string): {
   }
   return { group: "MID", label: "Mediocampista" };
 }
-
 function extractPlayerStats(athlete: NonNullable<EspnRosterPayload["athletes"]>[number]): SquadPlayerStats {
   const byName = new Map<string, number>();
   for (const cat of athlete.statistics?.splits?.categories ?? []) {
@@ -171,7 +159,6 @@ function extractPlayerStats(athlete: NonNullable<EspnRosterPayload["athletes"]>[
     }
   }
   const get = (key: string) => byName.get(key) ?? 0;
-
   return {
     appearances: get("appearances"),
     subIns: get("subIns"),
@@ -189,14 +176,12 @@ function extractPlayerStats(athlete: NonNullable<EspnRosterPayload["athletes"]>[
     goalsConceded: get("goalsConceded"),
   };
 }
-
 const POSITION_ORDER: Readonly<Record<PlayerPositionGroup, number>> = {
   GK: 0,
   DEF: 1,
   MID: 2,
   FWD: 3,
 };
-
 async function fetchCachedJson(url: string, cacheFile: string): Promise<unknown | null> {
   if (existsSync(cacheFile)) {
     try {
@@ -214,7 +199,6 @@ async function fetchCachedJson(url: string, cacheFile: string): Promise<unknown 
   writeFileSync(cacheFile, JSON.stringify(payload), "utf8");
   return payload;
 }
-
 async function runPool<T>(
   items: readonly T[],
   concurrency: number,
@@ -229,24 +213,76 @@ async function runPool<T>(
   };
   await Promise.all(Array.from({ length: Math.min(concurrency, items.length || 1) }, () => runWorker()));
 }
-
+export function mergePreservedSquadEnrichment(
+  freshSquads: LeagueSquadsFile,
+  existingSquads: LeagueSquadsFile | null | undefined,
+): LeagueSquadsFile {
+  if (!existingSquads || existingSquads.teams.length === 0) return freshSquads;
+  const prevTeamById = new Map(existingSquads.teams.map((t) => [t.teamId, t]));
+  const mergedTeams: TeamSquadEntry[] = freshSquads.teams.map((team) => {
+    const prevTeam = prevTeamById.get(team.teamId);
+    if (!prevTeam) return team;
+    const prevBySlug = new Map(prevTeam.players.map((p) => [p.slug, p]));
+    const prevByName = new Map(
+      prevTeam.players.map((p) => [slugifyPlayerName(p.name), p]),
+    );
+    const mergedPlayers: SquadPlayerEntry[] = team.players.map((player) => {
+      const prevPlayer =
+        prevBySlug.get(player.slug) ?? prevByName.get(slugifyPlayerName(player.name));
+      if (!prevPlayer) return player;
+      return {
+        ...player,
+        ...(player.photoKey == null && prevPlayer.photoKey != null
+          ? { photoKey: prevPlayer.photoKey }
+          : {}),
+        ...(player.fallbackPhotoKey == null && prevPlayer.fallbackPhotoKey != null
+          ? { fallbackPhotoKey: prevPlayer.fallbackPhotoKey }
+          : {}),
+        ...(player.birthDate == null && prevPlayer.birthDate != null
+          ? { birthDate: prevPlayer.birthDate }
+          : {}),
+        ...(player.preferredFoot == null && prevPlayer.preferredFoot != null
+          ? { preferredFoot: prevPlayer.preferredFoot }
+          : {}),
+        ...(player.availability == null && prevPlayer.availability != null
+          ? { availability: prevPlayer.availability }
+          : {}),
+        ...(player.injuryDetail == null && prevPlayer.injuryDetail != null
+          ? { injuryDetail: prevPlayer.injuryDetail }
+          : {}),
+        ...(player.expectedReturn == null && prevPlayer.expectedReturn != null
+          ? { expectedReturn: prevPlayer.expectedReturn }
+          : {}),
+      };
+    });
+    return {
+      ...team,
+      coachName: team.coachName ?? prevTeam.coachName,
+      ...(team.coach == null && prevTeam.coach != null ? { coach: prevTeam.coach } : {}),
+      players: mergedPlayers,
+    };
+  });
+  return LeagueSquadsFileSchema.parse({
+    ...freshSquads,
+    teams: mergedTeams,
+  });
+}
 export async function ingestLeagueSquads(options: {
   league: string;
   snapshot: LeagueSnapshot;
   cacheDir: string;
   dateStr: string;
+  existingSquads?: LeagueSquadsFile | null;
 }): Promise<LeagueSquadsFile | null> {
-  const { league, snapshot, cacheDir, dateStr } = options;
+  const { league, snapshot, cacheDir, dateStr, existingSquads } = options;
   const espnSlugs = SOCCER_SQUAD_LEAGUES[league];
   if (!espnSlugs || espnSlugs.length === 0) return null;
-
   const teamTargetById = new Map<string, { id: string; slug: string; name: string; attackMult: number }>();
   const allRates = Object.values(snapshot.teamRates);
   const meanAdjFor =
     allRates.length > 0
       ? allRates.reduce((sum, r) => sum + (r.adjustedFor || 1.3), 0) / allRates.length
       : 1.3;
-
   const addTeamRef = (id: string, name: string) => {
     const slug = id.includes(".") ? id.split(".").slice(1).join(".") : id;
     if (!teamTargetById.has(id)) {
@@ -258,16 +294,13 @@ export async function ingestLeagueSquads(options: {
       teamTargetById.set(id, { id, slug, name, attackMult });
     }
   };
-
   for (const row of snapshot.standings ?? []) addTeamRef(row.teamId, row.name);
   for (const g of snapshot.games) {
     addTeamRef(g.home.id, g.home.name);
     addTeamRef(g.away.id, g.away.name);
   }
   for (const r of allRates) addTeamRef(r.teamId, r.name);
-
   if (teamTargetById.size === 0) return null;
-
   const leagueMeanCap = isNationalCompetition(league) ? 48 : 40;
   const espnTeamsToFetch: Array<{
     espnSlug: string;
@@ -275,7 +308,6 @@ export async function ingestLeagueSquads(options: {
     canonical: { id: string; slug: string; name: string; attackMult: number };
   }> = [];
   const seenCanonicalIds = new Set<string>();
-
   for (const espnSlug of espnSlugs) {
     const slugCache = resolveSafeEspnCachePath(cacheDir, join("espn-squads", espnSlug));
     mkdirSync(slugCache, { recursive: true });
@@ -285,12 +317,10 @@ export async function ingestLeagueSquads(options: {
       listFile,
     )) as EspnTeamsListPayload | null;
     if (!listPayload) continue;
-
     for (const entry of listPayload.sports?.[0]?.leagues?.[0]?.teams ?? []) {
       const espnTeamId = entry.team?.id?.trim();
       const rawName = entry.team?.displayName?.trim();
       if (!espnTeamId || !rawName || !/^\d{1,12}$/.test(espnTeamId)) continue;
-
       let resolvedId: string;
       try {
         resolvedId = resolveCanonicalTeam(league as TeamLeague, rawName).id;
@@ -298,7 +328,6 @@ export async function ingestLeagueSquads(options: {
         void err;
         continue;
       }
-
       const target = teamTargetById.get(resolvedId);
       if (!target || seenCanonicalIds.has(target.id)) continue;
       seenCanonicalIds.add(target.id);
@@ -306,10 +335,8 @@ export async function ingestLeagueSquads(options: {
       if (espnTeamsToFetch.length >= leagueMeanCap) break;
     }
   }
-
   const teamEntries: TeamSquadEntry[] = [];
   const observedAt = new Date().toISOString();
-
   await runPool(espnTeamsToFetch, 8, async (item) => {
     const slugCache = resolveSafeEspnCachePath(cacheDir, join("espn-squads", item.espnSlug));
     const rosterFile = resolveSafeEspnCachePath(slugCache, `roster-${item.espnTeamId}-${dateStr}.json`);
@@ -318,16 +345,13 @@ export async function ingestLeagueSquads(options: {
       rosterFile,
     )) as EspnRosterPayload | null;
     if (!roster || !Array.isArray(roster.athletes) || roster.athletes.length === 0) return;
-
     const latestCoach = roster.coach?.[0];
     const coachName =
       latestCoach && (latestCoach.firstName || latestCoach.lastName)
         ? `${latestCoach.firstName ?? ""} ${latestCoach.lastName ?? ""}`.trim()
         : null;
-
     const seenSlugs = new Set<string>();
     const players: SquadPlayerEntry[] = [];
-
     for (const athlete of roster.athletes) {
       const rawName = (athlete.fullName ?? athlete.displayName ?? "").trim();
       if (!rawName) continue;
@@ -335,7 +359,6 @@ export async function ingestLeagueSquads(options: {
       let pSlug = slugifyPlayerName(rawName);
       if (seenSlugs.has(pSlug)) pSlug = `${pSlug}-${pid.slice(-4)}`;
       seenSlugs.add(pSlug);
-
       const pos = mapPositionGroup(athlete.position?.abbreviation, athlete.position?.name);
       const stats = extractPlayerStats(athlete);
       const heightCm =
@@ -346,7 +369,6 @@ export async function ingestLeagueSquads(options: {
         typeof athlete.weight === "number" && athlete.weight > 70 && athlete.weight < 350
           ? Math.round(athlete.weight * 0.453592)
           : null;
-
       const basePlayer = {
         id: pid,
         slug: pSlug,
@@ -365,7 +387,6 @@ export async function ingestLeagueSquads(options: {
         nationalityCode: athlete.citizenshipCountry?.abbreviation?.trim() || null,
         stats,
       };
-
       const candidatePicks = computePlayerApplicablePicks(basePlayer, {
         attackMultiplier: item.canonical.attackMult,
       });
@@ -375,9 +396,7 @@ export async function ingestLeagueSquads(options: {
         candidatePicks,
       });
     }
-
     if (players.length === 0) return;
-
     players.sort((a, b) => {
       if (b.stats.appearances !== a.stats.appearances) {
         return b.stats.appearances - a.stats.appearances;
@@ -387,7 +406,6 @@ export async function ingestLeagueSquads(options: {
       if (contribB !== contribA) return contribB - contribA;
       return POSITION_ORDER[a.positionGroup] - POSITION_ORDER[b.positionGroup];
     });
-
     teamEntries.push({
       teamId: asTeamId(item.canonical.id),
       teamSlug: item.canonical.slug,
@@ -397,20 +415,18 @@ export async function ingestLeagueSquads(options: {
       players,
     });
   });
-
   if (teamEntries.length === 0) return null;
-
   teamEntries.sort((a, b) => a.teamName.localeCompare(b.teamName, "es-MX"));
 
-  return LeagueSquadsFileSchema.parse({
+  const freshSquads = LeagueSquadsFileSchema.parse({
     schemaVersion: 1,
     league: LeagueIdSchema.parse(league),
     seasonLabel: snapshot.seasonLabel,
     observedAt,
     teams: teamEntries,
   });
+  return mergePreservedSquadEnrichment(freshSquads, existingSquads);
 }
-
 export function writeLeagueSquadsFile(
   snapshotsRoot: string,
   squadsFile: LeagueSquadsFile,

@@ -106,440 +106,51 @@ export {
   type LeagueStandingsMeta,
   type LeagueStandingsSplitMeta,
 } from "./league-standings-zones";
+import {
+  INITIAL_DIRECTORY_TEAMS,
+  INITIAL_LEFT_MATCHES,
+  INITIAL_REFEREE_ROWS,
+  INITIAL_STANDINGS_ROWS,
+  LEAGUE_COUNTRY_META,
+  LEAGUE_SECTIONS,
+  LEAGUE_SPORT_CRUMB,
+  NEWS_CATEGORY_FILTERS,
+  buildFallbackLeagueNews,
+  extractRoundOrder,
+  formatSlashDateFull,
+  groupLeagueCompactMatches,
+  normalizeLeagueSection,
+  resolveFeaturedOutcomeBookQuote,
+  safePublicText,
+  scrollLeagueTabIntoView,
+  type LeagueAttackDefenseTableData,
+  type LeagueHubCapabilitiesData,
+  type LeagueHubEnrichmentData,
+  type LeagueHubSectionKey,
+  type LeagueSeasonProgressData,
+  type LeagueStatLeaderCategoryData,
+  type LeagueStatLeaderEntryData,
+  type LeagueStatLeadersData,
+  type LeagueTeamStatLeaderEntryData,
+  type LeagueTitleCandidateData,
+  type LeagueTitleProjectionData,
+  type NormalizedStandingRow,
+} from "./league-hub-model";
+import { LeagueHubSidebar } from "./LeagueHubSidebar";
 
-export type LeagueHubSectionKey =
-  | "tabla"
-  | "eliminatorias"
-  | "estadisticas"
-  | "partidos"
-  | "equipos"
-  | "arbitros"
-  | "noticias";
-
-export interface LeagueSeasonProgressData {
-  readonly seasonLabel: string;
-  readonly periodLabel: string;
-  readonly startDateIso: string | null;
-  readonly endDateIso: string | null;
-  readonly startLabel: string;
-  readonly endLabel: string;
-  readonly playedRounds: number;
-  readonly totalRounds: number;
-  readonly pct: number;
-  readonly progressSummary: string;
-}
-
-export interface LeagueStatLeaderEntryData {
-  readonly rank: number;
-  readonly playerSlug: string;
-  readonly name: string;
-  readonly shortName: string;
-  readonly teamSlug: string;
-  readonly teamName: string;
-  readonly teamHref: string;
-  readonly playerHref: string;
-  readonly positionLabel: string;
-  readonly appearances: number;
-  readonly primaryValue: number;
-  readonly primaryFormatted: string;
-  readonly secondaryLabel: string | null;
-}
-
-export interface LeagueStatLeaderCategoryData {
-  readonly key: string;
-  readonly label: string;
-  readonly unitLabel: string;
-  readonly entries: readonly LeagueStatLeaderEntryData[];
-}
-
-export interface LeagueTeamStatLeaderEntryData {
-  readonly rank: number;
-  readonly teamSlug: string;
-  readonly name: string;
-  readonly shortName: string;
-  readonly teamHref: string;
-  readonly played: number;
-  readonly primaryValue: number;
-  readonly primaryFormatted: string;
-  readonly secondaryLabel: string | null;
-}
-
-export interface LeagueStatLeadersData {
-  readonly playerCategories: readonly LeagueStatLeaderCategoryData[];
-  readonly teamAttack: readonly LeagueTeamStatLeaderEntryData[];
-  readonly teamDefense: readonly LeagueTeamStatLeaderEntryData[];
-  readonly scoringUnitPlural: string;
-}
-
-export interface LeagueTitleCandidateData {
-  readonly rank: number;
-  readonly teamSlug: string;
-  readonly name: string;
-  readonly shortName: string;
-  readonly code: string;
-  readonly teamHref: string;
-  readonly currentRank: number;
-  readonly played: number;
-  readonly points: number;
-  readonly winPct: number | null;
-  readonly titleProbPct: number;
-  readonly fairDecimal: number;
-  readonly netRatingLabel: string;
-}
-
-export interface LeagueTitleProjectionData {
-  readonly titleLabel: string;
-  readonly subtitle: string;
-  readonly candidates: readonly LeagueTitleCandidateData[];
-}
-
-export interface LeagueHubCapabilitiesData {
-  readonly sport: PlatformSport;
-  readonly tier: "tier1_core" | "tier1_major_cup" | "tier2_expansion";
-  readonly hasStandingsTable: boolean;
-  readonly hasKnockoutBracket: boolean;
-  readonly hasRelegationZones: boolean;
-  readonly hasReferees: boolean;
-  readonly hasPlayerProps: boolean;
-}
-
-export interface LeagueAttackDefenseTableData {
-  readonly league: string;
-  readonly leagueLabel: string;
-  readonly sport: PlatformSport;
-  readonly season: string;
-  readonly updatedAt: string;
-  readonly leagueSize: number;
-  readonly teams: readonly LeagueAttackDefenseTeamData[];
-}
-
-export interface LeagueHubEnrichmentData {
-  readonly league: string;
-  readonly leagueLabel: string;
-  readonly capabilities: LeagueHubCapabilitiesData;
-  readonly seasonProgress: LeagueSeasonProgressData;
-  readonly standingsSplits: LeagueStandingsSplitsData | null;
-  readonly bracket: LeagueKnockoutBracketData | null;
-  readonly attackDefense: LeagueAttackDefenseTableData | null;
-  readonly statLeaders: LeagueStatLeadersData;
-  readonly titleProjection: LeagueTitleProjectionData | null;
-  readonly refereeRanking: LeagueRefereeRankingData | null;
-}
-
-const LEAGUE_SECTIONS: ReadonlyArray<{ key: LeagueHubSectionKey; label: string }> = [
-  { key: "tabla", label: "Clasificaciones" },
-  { key: "eliminatorias", label: "Eliminatorias" },
-  { key: "estadisticas", label: "Estadísticas" },
-  { key: "partidos", label: "Partidos" },
-  { key: "equipos", label: "Equipos" },
-  { key: "arbitros", label: "Árbitros" },
-  { key: "noticias", label: "Noticias" },
-];
-
-const INITIAL_STANDINGS_ROWS = 20;
-const INITIAL_LEFT_MATCHES = 6;
-const INITIAL_DIRECTORY_TEAMS = 24;
-const INITIAL_REFEREE_ROWS = 15;
-
-const LEAGUE_COUNTRY_META: Readonly<Record<string, { country: string; slug: string | null }>> = {
-  ...Object.fromEntries(
-    Object.values(COMPETITION_BY_ID).map((c) => [
-      c.id,
-      { country: c.country, slug: c.countrySlug },
-    ]),
-  ),
-  "la-liga": { country: "España", slug: "espana" },
-  ncaaf: { country: "Estados Unidos", slug: "estados-unidos" },
+export type {
+  LeagueAttackDefenseTableData,
+  LeagueHubCapabilitiesData,
+  LeagueHubEnrichmentData,
+  LeagueHubSectionKey,
+  LeagueSeasonProgressData,
+  LeagueStatLeaderCategoryData,
+  LeagueStatLeaderEntryData,
+  LeagueStatLeadersData,
+  LeagueTeamStatLeaderEntryData,
+  LeagueTitleCandidateData,
+  LeagueTitleProjectionData,
 };
-
-const LEAGUE_SPORT_CRUMB: Readonly<Record<string, string>> = {
-  football: "Fútbol",
-  "american-football": "Fútbol americano",
-  basketball: "Basquetbol",
-  "ice-hockey": "Hockey",
-  baseball: "Béisbol",
-};
-
-function formatSlashDateFull(isoDay: string): string {
-  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(isoDay);
-  if (!m) return isoDay;
-  return `${m[3]}/${m[2]}/${m[1]}`;
-}
-
-function safePublicText(raw: string | null | undefined, fallback: string): string {
-  if (!raw) return fallback;
-  const trimmed = raw.trim();
-  if (!trimmed || !isSafePublicLabel(trimmed)) return fallback;
-  return trimmed;
-}
-
-type NearestScrollIntoViewOptions = ScrollIntoViewOptions & {
-  readonly container?: "all" | "nearest";
-};
-
-function scrollLeagueTabIntoView(element: HTMLButtonElement | null): void {
-  if (!element || typeof element.scrollIntoView !== "function") return;
-  const opts: NearestScrollIntoViewOptions = {
-    block: "nearest",
-    inline: "nearest",
-    container: "nearest",
-  };
-  try {
-    element.scrollIntoView(opts);
-  } catch (err) {
-    void err;
-    element.scrollIntoView({ block: "nearest", inline: "nearest" });
-  }
-}
-
-function extractRoundOrder(label: string): number {
-  const match = /(\d{1,3})/.exec(label);
-  if (!match) return 999;
-  const parsed = parseStrictFiniteNumber(match[1]);
-  return parsed ?? 999;
-}
-
-interface CompactMatchGroup {
-  readonly id: string;
-  readonly label: string;
-  readonly games: readonly PlatformGame[];
-}
-
-function groupLeagueCompactMatches(
-  games: readonly PlatformGame[],
-  mode: "date" | "round",
-): CompactMatchGroup[] {
-  if (games.length === 0) return [];
-  const buckets = new Map<string, { label: string; sortKey: string; order: number; games: PlatformGame[] }>();
-
-  for (const g of games) {
-    if (mode === "round") {
-      const roundLabel = safePublicText(g.round, shortDateLabel(g.dayId));
-      const key = roundLabel.toLowerCase();
-      const existing = buckets.get(key);
-      if (!existing) {
-        buckets.set(key, {
-          label: roundLabel,
-          sortKey: g.dayId,
-          order: extractRoundOrder(roundLabel),
-          games: [g],
-        });
-      } else {
-        existing.games.push(g);
-        if (g.dayId < existing.sortKey) existing.sortKey = g.dayId;
-      }
-    } else {
-      const key = g.dayId;
-      const existing = buckets.get(key);
-      const hasOpen = g.status !== "FT";
-      if (!existing) {
-        buckets.set(key, {
-          label: hasOpen ? shortDateLabel(g.dayId) : `${shortDateLabel(g.dayId)} · FT`,
-          sortKey: g.dayId,
-          order: 0,
-          games: [g],
-        });
-      } else {
-        existing.games.push(g);
-        if (hasOpen && existing.label.endsWith("· FT")) {
-          existing.label = shortDateLabel(g.dayId);
-        }
-      }
-    }
-  }
-
-  return Array.from(buckets.entries())
-    .sort(([, a], [, b]) => {
-      if (mode === "round" && a.order !== b.order) return a.order - b.order;
-      return a.sortKey.localeCompare(b.sortKey);
-    })
-    .map(([id, info]) => ({
-      id,
-      label: info.label,
-      games: info.games.slice().sort((x, y) => x.kickoffUtc.localeCompare(y.kickoffUtc)),
-    }));
-}
-
-function resolveFeaturedOutcomeBookQuote(
-  game: PlatformGame,
-  side: "home" | "draw" | "away",
-  preferredBooks: readonly string[],
-): { readonly bookLabel: string; readonly decimal: number } | null {
-  const matchKeys =
-    side === "home"
-      ? ["home", "1", "local", "h"]
-      : side === "draw"
-        ? ["draw", "x", "empate", "d"]
-        : ["away", "2", "visita", "visitante", "a"];
-
-  for (const pk of game.picks) {
-    const sel = pk.selectionKey.trim().toLowerCase();
-    const grp = pk.marketGroup.trim().toLowerCase();
-    const isMoneylineOr1x2 =
-      grp.includes("1x2") ||
-      grp.includes("ganador") ||
-      grp.includes("moneyline") ||
-      grp.includes("resultado");
-    if (!isMoneylineOr1x2) continue;
-    if (!matchKeys.some((k) => sel === k || sel.endsWith(`_${k}`) || sel.endsWith(`:${k}`))) {
-      continue;
-    }
-    const quote = resolvePreferredBookQuote(pk.bookQuotes, preferredBooks);
-    if (quote) {
-      return { bookLabel: quote.bookLabel, decimal: quote.decimal };
-    }
-  }
-
-  const mkt = game.spacetime?.market;
-  if (mkt) {
-    const bookKey = normalizeBookKey(mkt.bookLabel);
-    if (
-      !isBlockedMarketQuoteBook(bookKey, mkt.bookLabel) &&
-      isPermittedMarketQuoteBook(bookKey, mkt.bookLabel)
-    ) {
-      const dec =
-        side === "home"
-          ? mkt.odds.home
-          : side === "draw"
-            ? mkt.odds.draw
-            : mkt.odds.away;
-      if (typeof dec === "number" && Number.isFinite(dec) && dec > 1.01) {
-        return { bookLabel: mkt.bookLabel, decimal: dec };
-      }
-    }
-  }
-
-  return null;
-}
-
-const NEWS_CATEGORY_FILTERS: ReadonlyArray<{
-  key: LeagueNewsCategory | "all";
-  label: string;
-}> = [
-  { key: "all", label: "Todas" },
-  { key: "jornada", label: "Actualidad y tabla" },
-  { key: "lesiones", label: "Parte médico" },
-  { key: "analisis", label: "Claves y análisis" },
-  { key: "mercado", label: "Mercado" },
-  { key: "resultados", label: "Resultados" },
-];
-
-function normalizeLeagueSection(raw: string | null | undefined): LeagueHubSectionKey {
-  const v = (raw ?? "").trim().toLowerCase();
-  if (v === "tabla" || v === "posiciones" || v === "clasificacion" || v === "clasificaciones" || v === "standings") {
-    return "tabla";
-  }
-  if (v === "eliminatorias" || v === "llaves" || v === "playoffs" || v === "bracket" || v === "liguilla") {
-    return "eliminatorias";
-  }
-  if (v === "estadisticas" || v === "stats" || v === "lideres") {
-    return "estadisticas";
-  }
-  if (v === "noticias" || v === "news") return "noticias";
-  if (v === "equipos" || v === "selecciones" || v === "teams") return "equipos";
-  if (v === "arbitros" || v === "referees") return "arbitros";
-  return "partidos";
-}
-
-function buildFallbackLeagueNews(
-  leagueSummary: PlatformLeagueSummary,
-  leagueGames: readonly PlatformGame[],
-  viewerRole: ViewerRole,
-): LeagueNewsItem[] {
-  const items: LeagueNewsItem[] = [];
-  const league = leagueSummary.league;
-
-  if (leagueSummary.standings.length >= 2) {
-    const leader = leagueSummary.standings[0]!;
-    const second = leagueSummary.standings[1]!;
-    const gap = leader.points - second.points;
-    const leaderSlug = leader.teamId.includes(".")
-      ? leader.teamId.split(".").slice(1).join(".")
-      : leader.teamId;
-    items.push({
-      id: `${league}-fb-leader`,
-      category: "jornada",
-      categoryLabel: "Tabla y liderato",
-      title: `${leader.name} lidera ${leagueSummary.label} con ${leader.points} puntos`,
-      summary:
-        gap > 0
-          ? `Suma ${leader.won}G-${leader.drawn}E-${leader.lost}P en ${leader.played} partidos, con +${gap} pts sobre ${second.name}.`
-          : `Comparte la cima en puntos (${leader.points}) junto a ${second.name} en ${leader.played} partidos.`,
-      publishedAtLabel: "Jornada vigente",
-      badge: `1.º · ${leader.points} pts`,
-      team: {
-        slug: leaderSlug,
-        name: leader.name,
-        logoUrl: leader.logoUrl,
-      },
-      href: canonicalTeamHref(league, leaderSlug),
-      ctaLabel: `Ver perfil de ${leader.shortName || leader.name}`,
-    });
-  }
-
-  for (const g of leagueGames) {
-    if (items.length >= 8) break;
-    const intelUnlocked = g.status === "FT" || isPreGameIntelUnlocked(g, viewerRole);
-    if (intelUnlocked && g.preGame.absences.length > 0 && g.status !== "FT") {
-      const sample = g.preGame.absences
-        .slice(0, 2)
-        .map((a) => `${a.player} (${a.status}${a.impactNote ? ` · ${a.impactNote}` : ""})`)
-        .join("; ");
-      items.push({
-        id: `${league}-fb-abs-${g.id}`,
-        category: "lesiones",
-        categoryLabel: "Parte médico",
-        title: `Disponibilidad rumbo a ${g.home.shortName} vs ${g.away.shortName}`,
-        summary: sample,
-        publishedAtLabel: `${shortDateLabel(g.dayId)} · ${g.kickoffLocal}`,
-        badge: `${g.preGame.absences.length} reportes`,
-        team: {
-          slug: g.home.slug,
-          name: g.home.name,
-          logoUrl: g.home.logoUrl,
-        },
-        href: canonicalGameHref(league, g),
-        ctaLabel: "Ver partido",
-      });
-    } else if (intelUnlocked && g.status !== "FT" && g.preGame.cortexSynthesis) {
-      items.push({
-        id: `${league}-fb-ana-${g.id}`,
-        category: "analisis",
-        categoryLabel: "Claves del modelo",
-        title: `${g.home.name} vs ${g.away.name} (${shortDateLabel(g.dayId)} · ${g.kickoffLocal})`,
-        summary: g.preGame.cortexSynthesis,
-        publishedAtLabel: `${shortDateLabel(g.dayId)} · ${g.kickoffLocal}`,
-        badge: g.round,
-        team: {
-          slug: g.home.slug,
-          name: g.home.name,
-          logoUrl: g.home.logoUrl,
-        },
-        href: canonicalGameHref(league, g),
-        ctaLabel: "Ver análisis y picks",
-      });
-    } else if (g.status === "FT" && g.score) {
-      items.push({
-        id: `${league}-fb-ft-${g.id}`,
-        category: "resultados",
-        categoryLabel: "Resultado verificado FT",
-        title: `${g.home.shortName} ${g.score.home} – ${g.score.away} ${g.away.shortName}`,
-        summary: `Marcador oficial cerrado en ${g.venue || leagueSummary.label}.`,
-        publishedAtLabel: `${shortDateLabel(g.dayId)} · ${g.kickoffLocal}`,
-        badge: "Final FT",
-        team: {
-          slug: g.score.away > g.score.home ? g.away.slug : g.home.slug,
-          name: g.score.away > g.score.home ? g.away.name : g.home.name,
-          logoUrl: g.score.away > g.score.home ? g.away.logoUrl : g.home.logoUrl,
-        },
-        href: canonicalGameHref(league, g),
-        ctaLabel: "Ver resultado",
-      });
-    }
-  }
-
-  return items;
-}
 
 export function LeagueHubClubView({
   leagueId,
@@ -967,27 +578,6 @@ export function LeagueHubClubView({
     }
     return map;
   }, [leagueSummary.standings]);
-
-  interface NormalizedStandingRow {
-    readonly teamId: string;
-    readonly slug: string;
-    readonly name: string;
-    readonly shortName: string;
-    readonly logoUrl?: string;
-    readonly conference?: string | null;
-    readonly played: number;
-    readonly won: number;
-    readonly drawn: number;
-    readonly lost: number;
-    readonly otLosses?: number;
-    readonly goalsFor: number;
-    readonly goalsAgainst: number;
-    readonly points: number;
-    readonly winPct?: number | null;
-    readonly gamesBehind?: string | null;
-    readonly form: readonly string[];
-    readonly expectedFor: number | null;
-  }
 
   const displayedStandings = useMemo<readonly NormalizedStandingRow[]>(() => {
     const splits = enrichment?.standingsSplits;
@@ -1443,409 +1033,29 @@ export function LeagueHubClubView({
           </section>
 
           <div className="pl-lh-grid">
-            <aside
-              className="pl-lh-left-col"
-              aria-label={`Destacado, proyección y partidos de ${leagueSummary.label}`}
-            >
-              {featuredMatch ? (
-                <SofascoreCard
-                  title={featuredMatch.isLive ? "En Vivo · Partido destacado" : "Partido destacado"}
-                  meta={
-                    featuredMatch.isLive ? (
-                      <span className="pl-lh-live-pill">
-                        <i aria-hidden="true" />
-                        <span>
-                          {featuredMatch.liveEntry?.phase === "halftime"
-                            ? "Descanso"
-                            : featuredMatch.liveEntry?.clock || "En juego"}
-                        </span>
-                      </span>
-                    ) : featuredMatch.game.round ? (
-                      <span>{safePublicText(featuredMatch.game.round, "")}</span>
-                    ) : null
-                  }
-                  density="compact"
-                  className="pl-lh-featured-card"
-                >
-                  <div className="pl-lh-featured-body" data-league-featured="">
-                    <div className="pl-lh-featured-duel">
-                      <a
-                        href={canonicalTeamHref(leagueSummary.league, featuredMatch.game.home.slug)}
-                        onClick={(e) => {
-                          e.preventDefault();
-                          navigateTo(canonicalTeamHref(leagueSummary.league, featuredMatch.game.home.slug));
-                        }}
-                        className="pl-lh-featured-team pl-team-link"
-                      >
-                        <TeamBadge
-                          league={leagueSummary.league}
-                          slug={featuredMatch.game.home.slug}
-                          name={featuredMatch.game.home.name}
-                          logoUrl={featuredMatch.game.home.logoUrl || undefined}
-                          size={42}
-                        />
-                        <span className="truncate">
-                          {featuredMatch.game.home.shortName || featuredMatch.game.home.name}
-                        </span>
-                      </a>
-
-                      <div className="pl-lh-featured-center num">
-                        {featuredMatch.isLive ? (
-                          <>
-                            <strong className="is-live">
-                              {featuredMatch.liveEntry?.score?.home ?? featuredMatch.game.score?.home ?? 0} -{" "}
-                              {featuredMatch.liveEntry?.score?.away ?? featuredMatch.game.score?.away ?? 0}
-                            </strong>
-                            <span className="is-live">En curso</span>
-                          </>
-                        ) : featuredMatch.game.status === "FT" && featuredMatch.game.score ? (
-                          <>
-                            <strong>
-                              {featuredMatch.game.score.home} - {featuredMatch.game.score.away}
-                            </strong>
-                            <span>{formatSlashDateFull(featuredMatch.game.dayId)} · FT</span>
-                          </>
-                        ) : (
-                          <>
-                            <strong>{formatSlashDateFull(featuredMatch.game.dayId)}</strong>
-                            <span>
-                              {shortDateLabel(featuredMatch.game.dayId).split(" ")[0]},{" "}
-                              {featuredMatch.game.kickoffLocal}
-                            </span>
-                          </>
-                        )}
-                      </div>
-
-                      <a
-                        href={canonicalTeamHref(leagueSummary.league, featuredMatch.game.away.slug)}
-                        onClick={(e) => {
-                          e.preventDefault();
-                          navigateTo(canonicalTeamHref(leagueSummary.league, featuredMatch.game.away.slug));
-                        }}
-                        className="pl-lh-featured-team pl-team-link"
-                      >
-                        <TeamBadge
-                          league={leagueSummary.league}
-                          slug={featuredMatch.game.away.slug}
-                          name={featuredMatch.game.away.name}
-                          logoUrl={featuredMatch.game.away.logoUrl || undefined}
-                          size={42}
-                        />
-                        <span className="truncate">
-                          {featuredMatch.game.away.shortName || featuredMatch.game.away.name}
-                        </span>
-                      </a>
-                    </div>
-
-                    {featuredMatch.game.x12 &&
-                    (featuredMatch.game.status === "FT" ||
-                      isPreGameIntelUnlocked(featuredMatch.game, viewerRole)) ? (
-                      <div className="pl-lh-featured-odds">
-                        <span className="pl-lh-sublabel">
-                          {hasDraw
-                            ? "1X2 · Probabilidad Spacetime y momio justo"
-                            : "Ganador · Probabilidad Spacetime y momio justo"}
-                        </span>
-                        <div
-                          className={`pl-lh-outcomes ${hasDraw ? "is-three" : "is-two"} num`}
-                        >
-                          {(() => {
-                            const [ph, pd, pa] = featuredMatch.game.x12!;
-                            const items: ReadonlyArray<{
-                              readonly code: string;
-                              readonly side: "home" | "draw" | "away";
-                              readonly p: number;
-                            }> = hasDraw
-                              ? [
-                                  { code: "1", side: "home", p: ph },
-                                  { code: "X", side: "draw", p: pd },
-                                  { code: "2", side: "away", p: pa },
-                                ]
-                              : [
-                                  { code: "1", side: "home", p: ph },
-                                  { code: "2", side: "away", p: pa },
-                                ];
-                            const maxP = Math.max(...items.map((i) => i.p));
-                            return items.map((it) => {
-                              const fairDec = it.p > 0.01 ? 1 / it.p : 99;
-                              const bookQuote = resolveFeaturedOutcomeBookQuote(
-                                featuredMatch.game,
-                                it.side,
-                                preferredBooks,
-                              );
-                              return (
-                                <div
-                                  key={it.code}
-                                  className={`pl-lh-outcome-box ${it.p === maxP ? "is-best" : ""}`.trim()}
-                                >
-                                  <div className="pl-lh-outcome-top">
-                                    <span className="pl-lh-outcome-key">{it.code}</span>
-                                    <strong>{Math.round(it.p * 100)}%</strong>
-                                  </div>
-                                  <span className="pl-lh-outcome-fair">
-                                    Justo {formatOddsValue(fairDec, oddsFormat)}
-                                  </span>
-                                  {bookQuote ? (
-                                    <span className="pl-lh-outcome-book">
-                                      {bookQuote.bookLabel} {formatOddsValue(bookQuote.decimal, oddsFormat)}
-                                    </span>
-                                  ) : null}
-                                </div>
-                              );
-                            });
-                          })()}
-                        </div>
-                      </div>
-                    ) : null}
-
-                    {featuredMatch.game.picks[0] &&
-                    isPickUnlocked(featuredMatch.game.picks[0], featuredMatch.game.status, viewerRole) ? (
-                      <div className="pl-lh-featured-pick">
-                        <span className="pl-lh-sublabel">Selección principal</span>
-                        <div className="pl-lh-featured-pick-row">
-                          <strong className="truncate">{featuredMatch.game.picks[0].label}</strong>
-                          <span className="pl-sf-signal-pill is-positive num">
-                            {Math.round(featuredMatch.game.picks[0].p * 100)}%
-                          </span>
-                        </div>
-                      </div>
-                    ) : null}
-
-                    <a
-                      href={canonicalGameHref(leagueSummary.league, featuredMatch.game)}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        navigateTo(canonicalGameHref(leagueSummary.league, featuredMatch.game));
-                      }}
-                      className="pl-lh-action-link"
-                    >
-                      <span>Abrir estudio del partido</span>
-                      <MaestroIcon name="arrowRight" size={14} />
-                    </a>
-                  </div>
-                </SofascoreCard>
-              ) : null}
-
-              {titleProjection && titleProjection.candidates.length > 0 ? (
-                <SofascoreCard
-                  title={titleProjection.titleLabel}
-                  meta="Spacetime"
-                  density="compact"
-                  className="pl-lh-title-card"
-                >
-                  <div className="pl-lh-title-proj" data-league-title-projection="">
-                    <p className="pl-lh-muted-note">{titleProjection.subtitle}</p>
-                    <ol className="pl-lh-proj-list">
-                      {titleProjection.candidates.map((cand) => {
-                        const maxProb = titleProjection.candidates[0]?.titleProbPct ?? 100;
-                        const barWidth = Math.max(
-                          8,
-                          Math.min(100, Math.round((cand.titleProbPct / Math.max(1, maxProb)) * 100)),
-                        );
-                        return (
-                          <li key={cand.teamSlug} className="pl-lh-proj-row">
-                            <a
-                              href={cand.teamHref}
-                              onClick={(e) => {
-                                e.preventDefault();
-                                navigateTo(cand.teamHref);
-                              }}
-                              className="pl-lh-proj-link"
-                            >
-                              <div className="pl-lh-proj-head">
-                                <span className="pl-lh-proj-team">
-                                  <span className="pl-lh-proj-rank num">{cand.rank}</span>
-                                  <TeamBadge
-                                    league={leagueSummary.league}
-                                    slug={cand.teamSlug}
-                                    name={cand.name}
-                                    logoUrl={standingsLogoBySlug.get(cand.teamSlug)}
-                                    size={20}
-                                  />
-                                  <span className="truncate">{cand.shortName || cand.name}</span>
-                                </span>
-                                <span className="pl-lh-proj-vals num">
-                                  <strong>{cand.titleProbPct.toFixed(1)}%</strong>
-                                  <small>{formatOddsValue(cand.fairDecimal, oddsFormat)}</small>
-                                </span>
-                              </div>
-                              <div className="pl-lh-flat-bar" aria-hidden="true">
-                                <span style={{ width: `${barWidth}%` }} />
-                              </div>
-                            </a>
-                          </li>
-                        );
-                      })}
-                    </ol>
-                    {hasAnyStandings ? (
-                      <button
-                        type="button"
-                        className="pl-lh-action-btn"
-                        onClick={jumpToFullStandings}
-                      >
-                        <span>Ver tabla completa</span>
-                        <MaestroIcon name="arrowRight" size={14} />
-                      </button>
-                    ) : null}
-                  </div>
-                </SofascoreCard>
-              ) : leaderRow ? (
-                <SofascoreCard
-                  title="Líder actual"
-                  meta={seasonProgress.periodLabel || seasonProgress.seasonLabel}
-                  density="compact"
-                  className="pl-lh-title-card"
-                >
-                  <div className="pl-lh-title-proj">
-                    <a
-                      href={canonicalTeamHref(leagueSummary.league, leaderRow.slug)}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        navigateTo(canonicalTeamHref(leagueSummary.league, leaderRow.slug));
-                      }}
-                      className="pl-lh-leader-pill"
-                    >
-                      <TeamBadge
-                        league={leagueSummary.league}
-                        slug={leaderRow.slug}
-                        name={leaderRow.name}
-                        logoUrl={leaderRow.logoUrl || undefined}
-                        size={26}
-                      />
-                      <span className="pl-lh-leader-copy">
-                        <strong className="truncate">{leaderRow.name}</strong>
-                        <small className="num">
-                          {leagueSport === "football" || leagueSport === "ice-hockey"
-                            ? `${leaderRow.points} pts · ${leaderRow.played} PJ`
-                            : `${leaderRow.won}G-${leaderRow.lost}P · ${leaderRow.played} JJ`}
-                        </small>
-                      </span>
-                    </a>
-                    {viewerRole === "visitor" ? (
-                      <p className="pl-lh-muted-note">
-                        La proyección de campeón Spacetime se desbloquea con Pase Ultra.
-                      </p>
-                    ) : null}
-                    <button
-                      type="button"
-                      className="pl-lh-action-btn"
-                      onClick={jumpToFullStandings}
-                    >
-                      <span>Ver tabla completa</span>
-                      <MaestroIcon name="arrowRight" size={14} />
-                    </button>
-                  </div>
-                </SofascoreCard>
-              ) : null}
-
-              {leagueGames.length > 0 ? (
-                <SofascoreCard
-                  title="Partidos"
-                  meta={`${leagueGames.length} en corte`}
-                  density="compact"
-                  className="pl-lh-matches-card"
-                >
-                  <div className="pl-lh-compact-matches" data-league-compact-matches="">
-                    <SofascoreTabs
-                      items={matchModeTabItems}
-                      value={matchGroupMode}
-                      onChange={(next) => {
-                        if (next === "date" || next === "round") {
-                          setMatchGroupMode(next);
-                        }
-                      }}
-                      variant="segmented"
-                      ariaLabel="Agrupar partidos por fecha o por ronda"
-                    />
-
-                    <div className="pl-lh-match-groups">
-                      {leftMatchGroups.map((group) => (
-                        <div key={group.id} className="pl-lh-match-group">
-                          <h3 className="pl-lh-match-group-title">{group.label}</h3>
-                          <ul className="pl-lh-match-list">
-                            {group.games.map((game) => {
-                              const href = canonicalGameHref(leagueSummary.league, game);
-                              const isLive = String(game.status) === "LIVE";
-                              const isFt = game.status === "FT" && game.score !== undefined;
-                              return (
-                                <li key={game.id}>
-                                  <a
-                                    href={href}
-                                    onClick={(e) => {
-                                      e.preventDefault();
-                                      navigateTo(href);
-                                    }}
-                                    className="pl-lh-match-row"
-                                  >
-                                    <span
-                                      className={`pl-lh-match-time num ${isLive ? "is-live" : ""}`.trim()}
-                                    >
-                                      {isLive ? "VIVO" : isFt ? "FT" : game.kickoffLocal}
-                                    </span>
-                                    <span className="pl-lh-match-teams">
-                                      <span className="pl-lh-match-side">
-                                        <TeamBadge
-                                          league={leagueSummary.league}
-                                          slug={game.home.slug}
-                                          name={game.home.name}
-                                          logoUrl={game.home.logoUrl || undefined}
-                                          size={18}
-                                        />
-                                        <span className="truncate">
-                                          {game.home.shortName || game.home.name}
-                                        </span>
-                                        {isFt || isLive ? (
-                                          <strong className="pl-lh-match-score num">
-                                            {game.score?.home ?? 0}
-                                          </strong>
-                                        ) : null}
-                                      </span>
-                                      <span className="pl-lh-match-side">
-                                        <TeamBadge
-                                          league={leagueSummary.league}
-                                          slug={game.away.slug}
-                                          name={game.away.name}
-                                          logoUrl={game.away.logoUrl || undefined}
-                                          size={18}
-                                        />
-                                        <span className="truncate">
-                                          {game.away.shortName || game.away.name}
-                                        </span>
-                                        {isFt || isLive ? (
-                                          <strong className="pl-lh-match-score num">
-                                            {game.score?.away ?? 0}
-                                          </strong>
-                                        ) : null}
-                                      </span>
-                                    </span>
-                                  </a>
-                                </li>
-                              );
-                            })}
-                          </ul>
-                        </div>
-                      ))}
-                    </div>
-
-                    {leagueGames.length > INITIAL_LEFT_MATCHES ? (
-                      <div className="pl-lh-compact-actions">
-                        <button
-                          type="button"
-                          className="pl-lh-action-btn"
-                          onClick={() => setShowAllLeftMatches((prev) => !prev)}
-                        >
-                          <span>
-                            {showAllLeftMatches
-                              ? `Mostrar primeros ${INITIAL_LEFT_MATCHES}`
-                              : `Ver todos los partidos (${leagueGames.length})`}
-                          </span>
-                        </button>
-                      </div>
-                    ) : null}
-                  </div>
-                </SofascoreCard>
-              ) : null}
-            </aside>
+            <LeagueHubSidebar
+              leagueSummary={leagueSummary}
+              leagueSport={leagueSport}
+              leagueGames={leagueGames}
+              featuredMatch={featuredMatch}
+              hasDraw={hasDraw}
+              hasAnyStandings={hasAnyStandings}
+              leaderRow={leaderRow}
+              titleProjection={titleProjection}
+              seasonProgress={seasonProgress}
+              standingsLogoBySlug={standingsLogoBySlug}
+              leftMatchGroups={leftMatchGroups}
+              matchGroupMode={matchGroupMode}
+              matchModeTabItems={matchModeTabItems}
+              showAllLeftMatches={showAllLeftMatches}
+              preferredBooks={preferredBooks}
+              oddsFormat={oddsFormat}
+              viewerRole={viewerRole}
+              navigateTo={navigateTo}
+              jumpToFullStandings={jumpToFullStandings}
+              setMatchGroupMode={setMatchGroupMode}
+              setShowAllLeftMatches={setShowAllLeftMatches}
+            />
 
             <div className="pl-lh-right-col">
               <div className="pl-lh-main-sheet pl-sf-card">
@@ -2138,6 +1348,7 @@ export function LeagueHubClubView({
                                                     name={row.name}
                                                     logoUrl={row.logoUrl || undefined}
                                                     size={22}
+                                                    eager={idx < INITIAL_STANDINGS_ROWS}
                                                   />
                                                   <span className="truncate">{row.name}</span>
                                                 </a>
@@ -3190,3 +2401,4 @@ export function LeagueHubClubView({
     </AtmosphereStage>
   );
 }
+

@@ -1,4 +1,3 @@
-/** Convierte un diccionario de `searchParams` de Next.js en una cadena `?a=1&b=2` o `""`. */
 export function toQueryString(
   params?: Record<string, string | string[] | undefined>,
   excludeKeys?: ReadonlySet<string>,

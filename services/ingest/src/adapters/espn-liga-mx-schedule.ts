@@ -1,14 +1,3 @@
-/**
- * Calendario y resultados de la temporada actual de Liga MX desde el scoreboard público de
- * ESPN (sin clave ni cuota). Sustituye al relleno con partidos de 2024 que hacía el plan
- * gratis de API-Football, que no cubre temporadas posteriores a 2024.
- *
- * - El calendario (`leagues[0].calendar`) lista los días con partidos de la temporada.
- * - Cada día se descarga una vez; los días ya jugados se guardan en caché para siempre y
- *   los futuros se vuelven a pedir en cada corrida (pueden cambiar horario o resultado).
- * - La jornada se deriva del número de partido de cada equipo: el n-ésimo partido de un
- *   equipo es su jornada n. Después de la jornada 17 es fase final (Liguilla).
- */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve, sep } from "node:path";
 import { z } from "zod";
@@ -22,14 +11,11 @@ import {
 import type { FootballTeamRateInput } from "@pitchlab/engines-reference";
 import { listAllTeamsForLeague, resolveCanonicalTeam } from "../mappings.js";
 import type { NormalizedLigaMxSeason } from "./api-football.js";
-
 export const ESPN_LIGA_MX_SCOREBOARD =
   "https://site.api.espn.com/apis/site/v2/sports/soccer/mex.1/scoreboard";
 export const LIGA_MX_REGULAR_ROUNDS = 17;
-
 const SAFE_DAY_KEY_RE = /^\d{8}$/;
 const SAFE_ESPN_ID_RE = /^\d{1,20}$/;
-
 export function resolveSafeEspnCachePath(rootDir: string, relativePath: string): string {
   if (!relativePath || relativePath.includes("..") || relativePath.includes("\0")) {
     throw new Error(`Ruta de caché ESPN insegura rechazada: ${relativePath}`);
@@ -41,7 +27,6 @@ export function resolveSafeEspnCachePath(rootDir: string, relativePath: string):
   }
   return resolvedTarget;
 }
-
 const EspnEventSchema = z.object({
   id: z.string().regex(SAFE_ESPN_ID_RE),
   date: z.string().min(10),
@@ -64,7 +49,6 @@ const EspnEventSchema = z.object({
     .min(1),
 });
 export type EspnLigaMxEvent = z.infer<typeof EspnEventSchema>;
-
 const ScoreboardSchema = z.object({
   leagues: z
     .array(
@@ -76,15 +60,12 @@ const ScoreboardSchema = z.object({
     .optional(),
   events: z.array(z.unknown()).optional(),
 });
-
 export type FetchJson = (url: string) => Promise<unknown>;
-
 const defaultFetchJson: FetchJson = async (url) => {
   const res = await fetch(url, { headers: { accept: "application/json" } });
   if (!res.ok) throw new Error(`ESPN respondió ${res.status} para ${url}`);
   return res.json();
 };
-
 function dayKey(isoDate: string): string {
   return isoDate.slice(0, 10).replaceAll("-", "");
 }
@@ -99,7 +80,6 @@ function parseEvents(payload: unknown): EspnLigaMxEvent[] {
   return out;
 }
 
-/** Descarga todos los partidos de la temporada actual hasta `referenceDate + horizonDays`. */
 export async function fetchEspnLigaMxSeason(options: {
   cacheDir: string;
   referenceDate: string;
@@ -112,7 +92,6 @@ export async function fetchEspnLigaMxSeason(options: {
     new Date(Date.parse(`${options.referenceDate}T12:00:00Z`) + horizon * 86_400_000).toISOString(),
   );
   const todayKey = dayKey(options.referenceDate);
-
   const root = ScoreboardSchema.parse(await fetchJson(ESPN_LIGA_MX_SCOREBOARD));
   const league = root.leagues?.[0];
   const seasonYear =
@@ -128,11 +107,9 @@ export async function fetchEspnLigaMxSeason(options: {
     .filter((d) => SAFE_DAY_KEY_RE.test(d) && d <= limitDay);
   const cacheRoot = resolveSafeEspnCachePath(options.cacheDir, join("espn-liga-mx", String(seasonYear)));
   mkdirSync(cacheRoot, { recursive: true });
-
   const byId = new Map<string, EspnLigaMxEvent>();
   for (const day of [...new Set(calendar)].sort()) {
     const file = resolveSafeEspnCachePath(cacheRoot, `${day}.json`);
-    // Días cerrados (anteriores a ayer) se leen de caché; el resto se refresca.
     const closed = day < todayKey && Number.parseInt(todayKey, 10) - Number.parseInt(day, 10) > 1;
     let payload: unknown;
     if (closed && existsSync(file)) {
@@ -143,7 +120,6 @@ export async function fetchEspnLigaMxSeason(options: {
     }
     for (const ev of parseEvents(payload)) byId.set(ev.id, ev);
   }
-
   const label = league?.season?.displayName ?? `${seasonYear}`;
   return {
     seasonYear,
@@ -151,8 +127,58 @@ export async function fetchEspnLigaMxSeason(options: {
     events: [...byId.values()].sort((a, b) => a.date.localeCompare(b.date)),
   };
 }
-
-/** Convierte la temporada de ESPN al formato normalizado que usa el snapshot de Liga MX. */
+export interface LigaMxTournamentMeta {
+  readonly tournament: "apertura" | "clausura";
+  readonly tournamentYear: number;
+  readonly seasonId: string;
+  readonly seasonLabel: string;
+  readonly events: readonly EspnLigaMxEvent[];
+}
+export function resolveLigaMxTournament(
+  referenceDate: string,
+  events: readonly EspnLigaMxEvent[],
+  fallbackYear: number,
+): LigaMxTournamentMeta {
+  const refYear = parseStrictFiniteNumber(referenceDate.slice(0, 4)) ?? fallbackYear;
+  const refMonth = parseStrictFiniteNumber(referenceDate.slice(5, 7)) ?? 7;
+  const initialIsClausura = refMonth <= 6;
+  const start = initialIsClausura ? `${refYear}-01-01` : `${refYear}-07-01`;
+  const end = initialIsClausura ? `${refYear}-06-30` : `${refYear}-12-31`;
+  const inWindow = events.filter((ev) => {
+    const day = ev.date.slice(0, 10);
+    return day >= start && day <= end;
+  });
+  if (inWindow.length > 0) {
+    const tournament = initialIsClausura ? "clausura" : "apertura";
+    return {
+      tournament,
+      tournamentYear: refYear,
+      seasonId: `liga-mx-${refYear}-${tournament}`,
+      seasonLabel: `${initialIsClausura ? "Clausura" : "Apertura"} ${refYear}`,
+      events: inWindow,
+    };
+  }
+  const latestEvent = [...events].sort((a, b) => a.date.localeCompare(b.date)).at(-1);
+  const latestYear =
+    (latestEvent ? parseStrictFiniteNumber(latestEvent.date.slice(0, 4)) : null) ?? fallbackYear;
+  const latestMonth =
+    (latestEvent ? parseStrictFiniteNumber(latestEvent.date.slice(5, 7)) : null) ?? refMonth;
+  const fallbackIsClausura = latestMonth <= 6;
+  const fbStart = fallbackIsClausura ? `${latestYear}-01-01` : `${latestYear}-07-01`;
+  const fbEnd = fallbackIsClausura ? `${latestYear}-06-30` : `${latestYear}-12-31`;
+  const fbWindow = events.filter((ev) => {
+    const day = ev.date.slice(0, 10);
+    return day >= fbStart && day <= fbEnd;
+  });
+  const tournament = fallbackIsClausura ? "clausura" : "apertura";
+  return {
+    tournament,
+    tournamentYear: latestYear,
+    seasonId: `liga-mx-${latestYear}-${tournament}`,
+    seasonLabel: `${fallbackIsClausura ? "Clausura" : "Apertura"} ${latestYear}`,
+    events: fbWindow.length > 0 ? fbWindow : events,
+  };
+}
 export function normalizeEspnLigaMx(
   season: { seasonYear: number; events: readonly EspnLigaMxEvent[] },
   options: { referenceDate: string; windowBackDays?: number; windowAheadDays?: number },
@@ -160,14 +186,17 @@ export function normalizeEspnLigaMx(
   if (season.events.length === 0) {
     throw new Error("ESPN no devolvió partidos de Liga MX para la temporada actual.");
   }
-  const seasonId = `liga-mx-${season.seasonYear}-apertura`;
-  const seasonLabel = `Apertura ${season.seasonYear}`;
+  const tournamentMeta = resolveLigaMxTournament(
+    options.referenceDate,
+    season.events,
+    season.seasonYear,
+  );
+  const { seasonId, seasonLabel, tournamentYear, events: tournamentEvents } = tournamentMeta;
   const refMs = Date.parse(`${options.referenceDate}T12:00:00Z`);
   const observedAt = new Date(refMs).toISOString();
   const gamesPerTeam = new Map<string, number>();
-
   const allGames: GameDTO[] = [];
-  for (const ev of season.events) {
+  for (const ev of tournamentEvents) {
     const comp = ev.competitions[0]!;
     const homeC = comp.competitors.find((c) => c.homeAway === "home")!;
     const awayC = comp.competitors.find((c) => c.homeAway === "away")!;
@@ -185,9 +214,8 @@ export function normalizeEspnLigaMx(
     const hasScore = final && Number.isFinite(hs) && Number.isFinite(as);
     const homeSlug = home.id.split(".")[1]!;
     const awaySlug = away.id.split(".")[1]!;
-
     allGames.push({
-      id: asGameId(`mx-${season.seasonYear}-${isPlayoff ? "lg" : `j${roundNum}`}-${homeSlug}-${awaySlug}-${ev.id}`),
+      id: asGameId(`mx-${tournamentYear}-${isPlayoff ? "lg" : `j${roundNum}`}-${homeSlug}-${awaySlug}-${ev.id}`),
       league: asLeagueId("liga-mx"),
       season: asSeasonId(seasonId),
       week: roundNum,
@@ -201,8 +229,6 @@ export function normalizeEspnLigaMx(
       result: hasScore ? { home: hs, away: as, observedAt, source: "espn" } : undefined,
     });
   }
-
-  // Ventana activa: lo último jugado y lo que viene en las próximas semanas.
   const back = (options.windowBackDays ?? 5) * 86_400_000;
   const ahead = (options.windowAheadDays ?? 14) * 86_400_000;
   let activeRoundGames = allGames.filter((g) => {
@@ -217,9 +243,21 @@ export function normalizeEspnLigaMx(
   }
   const upcoming = activeRoundGames.find((g) => g.status === "scheduled") ?? activeRoundGames.at(-1)!;
   const activeRound = upcoming.week ?? LIGA_MX_REGULAR_ROUNDS;
+  if (activeRound > LIGA_MX_REGULAR_ROUNDS) {
+    const mergedPlayoffs = new Map<string, GameDTO>();
+    for (const g of allGames) {
+      if ((g.week ?? 0) > LIGA_MX_REGULAR_ROUNDS) {
+        mergedPlayoffs.set(g.id, g);
+      }
+    }
+    for (const g of activeRoundGames) {
+      mergedPlayoffs.set(g.id, g);
+    }
+    activeRoundGames = [...mergedPlayoffs.values()].sort((a, b) =>
+      a.startTime.localeCompare(b.startTime),
+    );
+  }
   const periodLabel = activeRound > LIGA_MX_REGULAR_ROUNDS ? "Liguilla" : `Jornada ${activeRound}`;
-
-  // Tasas de goles con la fase regular ya jugada antes de la ventana activa.
   const stats = new Map<string, { gf: number; ga: number; gp: number }>();
   const catalog = listAllTeamsForLeague("liga-mx");
   for (const t of catalog) stats.set(t.id, { gf: 0, ga: 0, gp: 0 });
@@ -250,7 +288,6 @@ export function normalizeEspnLigaMx(
       gamesPlayed: st.gp,
     };
   });
-
   return {
     seasonId,
     seasonLabel,

@@ -7,13 +7,6 @@ import type {
 } from "./types";
 import { profileRecord } from "./profile-stats";
 
-/**
- * Regla Cero-Fuga (Q1, Q9, Q12):
- * Un visitante sin suscripción activa solo puede ver:
- * 1) Partidos finalizados auditables (FT)
- * 2) El único Pick Abierto promocional del día (isDailyOpenPromo)
- * 3) El único Pick Abierto Semanal del Tipster (isTipsterWeeklyOpen)
- */
 export function isPickUnlocked(
   pick: Pick<MatchPick, "isDailyOpenPromo" | "isTipsterWeeklyOpen" | "isRedacted">,
   gameStatus: "NS" | "FT" | "LIVE",
@@ -30,10 +23,6 @@ export function isPickUnlocked(
   }
   return Boolean(pick.isDailyOpenPromo || pick.isTipsterWeeklyOpen);
 }
-
-/**
- * ¿Puede ver la radiografía previa Cortex IA y el pulso de dinero de un juego por jugarse?
- */
 export function isPreGameIntelUnlocked(
   game: Pick<PlatformGame, "status" | "picks" | "preGame">,
   viewerRole: ViewerRole,
@@ -49,13 +38,6 @@ export function isPreGameIntelUnlocked(
   }
   return game.picks.some((p) => p.isDailyOpenPromo || p.isTipsterWeeklyOpen);
 }
-
-/**
- * Regla Q12: Sellado de Share Card antes del inicio del partido.
- * - Un suscriptor regular que comparte un pick antes de iniciar (NS / LIVE) genera
- *   un boleto con la selección exacta sellada para evitar reventa en grupos externos.
- * - Un partido finalizado (FT) o el boleto semanal oficial de un Tipster sí muestra la selección.
- */
 export function canRevealPickOnShare(
   gameStatus: "NS" | "FT" | "LIVE",
   viewerRole: ViewerRole,
@@ -69,12 +51,6 @@ export function canRevealPickOnShare(
   }
   return false;
 }
-
-/**
- * Redacta en servidor (o en modo Visitante) todos los picks y radiografías bloqueados
- * para que ningún dato sensible (probabilidad, momio justo/mercado, ventaja, lado o señal
- * interna de Spacetime) llegue al DOM ni al payload RSC/HTML público.
- */
 export function redactDatasetForVisitor(
   dataset: PlatformDataset,
   extraUnlockedPickIds: ReadonlySet<string> = new Set(),
@@ -194,7 +170,6 @@ export function redactDatasetForVisitor(
       spacetime: null,
     };
   });
-
   return {
     generatedAt: dataset.generatedAt,
     ...(dataset.serverNowUtc ? { serverNowUtc: dataset.serverNowUtc } : {}),
@@ -207,18 +182,11 @@ export function redactDatasetForVisitor(
     isServerRedactedForVisitor: true,
   };
 }
-
-/** Quién ve la pantalla, para la marca contra filtraciones. */
 export interface WatermarkIdentity {
   handle: string;
-  /** Código único del socio (su código de invitación); sirve de huella. */
+
   referralCode?: string | null;
 }
-
-/**
- * Marca de la sesión: `@usuario · CÓDIGO` con cuenta. Con el PIN de la beta no hay
- * identidad, así que la marca solo dice que es una vista de socio.
- */
 export function getSessionWatermark(
   viewerRole: ViewerRole,
   identity: WatermarkIdentity | null = null,
@@ -230,23 +198,16 @@ export function getSessionWatermark(
   }
   return "PITCHLAB · SOCIO BETA";
 }
-
 const ZW_ZERO = "​";
 const ZW_ONE = "‌";
 const ZW_EDGE = "⁠";
 
-/**
- * Huella invisible: el texto en binario con caracteres de ancho cero, entre dos separadores.
- * Viaja con el texto copiado aunque se borre la línea visible de atribución.
- */
 export function encodeForensicTag(text: string): string {
   const bits = Array.from(new TextEncoder().encode(text))
     .map((b) => b.toString(2).padStart(8, "0"))
     .join("");
   return ZW_EDGE + bits.replace(/0/g, ZW_ZERO).replace(/1/g, ZW_ONE) + ZW_EDGE;
 }
-
-/** Recupera la huella de un texto copiado (o `null` si no trae). */
 export function decodeForensicTag(text: string): string | null {
   const m = new RegExp(`${ZW_EDGE}([${ZW_ZERO}${ZW_ONE}]+)${ZW_EDGE}`).exec(text);
   if (!m || m[1]!.length % 8 !== 0) return null;
@@ -255,7 +216,6 @@ export function decodeForensicTag(text: string): string | null {
   for (let i = 0; i < bytes.length; i++) bytes[i] = parseInt(bits.slice(i * 8, i * 8 + 8), 2);
   return new TextDecoder().decode(bytes);
 }
-
 export { containsExternalLink, isDisposableEmailDomain, normalizeTrialEmail } from "@pitchlab/contracts";
 
 export function formatOddsValue(
@@ -273,7 +233,6 @@ export function formatOddsValue(
   const am = Math.round(-100 / (safeDec - 1));
   return `${am}`;
 }
-
 export function decimalToAmericanInt(decimalOdds: number): number {
   const safeDec = Math.max(1.02, decimalOdds);
   if (safeDec >= 2.0) {
@@ -281,29 +240,19 @@ export function decimalToAmericanInt(decimalOdds: number): number {
   }
   return Math.round(-100 / (safeDec - 1));
 }
-
-/**
- * Momio de referencia de un pick: el real de casa si existe; si no, el momio justo del modelo.
- * Sirve para cálculos (parlays, bitácora); en pantalla se debe distinguir con `hasBookOdds`.
- */
 export function pickReferenceDecimal(pick: {
   marketDecimal: number | null;
   fairDecimal: number;
 }): number {
   return pick.marketDecimal ?? pick.fairDecimal;
 }
-
 export function hasBookOdds(pick: { marketDecimal: number | null }): boolean {
   return pick.marketDecimal !== null;
 }
-
-/** Texto de ventaja en puntos o "Sin momio" cuando no hay mercado verificado. */
 export function formatEdgePts(edgePts: number | null): string {
   if (edgePts === null) return "Sin momio";
   return `${edgePts >= 0 ? "+" : ""}${edgePts.toFixed(1)} pts`;
 }
-
-/** Récord real de la Bitácora: unidades netas y picks liquidados. */
 export function journalRecord(
   journal: ReadonlyArray<{
     status: "pending" | "won" | "lost" | "void";

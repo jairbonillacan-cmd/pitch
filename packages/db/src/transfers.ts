@@ -1,13 +1,3 @@
-/**
- * Solicitudes de pago por transferencia SPEI y emisión de cupón de acceso (COBRO-SPEI-2).
- *
- * - Calcula montos autoritativos en servidor ($299 mensual, $2,390 anual o $209 primer mes referido).
- * - Asigna a cada cuenta una referencia SPEI permanente y única `PL-{@usuario}-{4 chars}` sin `0/O` ni `1/I`.
- * - Máximo 1 solicitud `pending_review` por socio (respaldado por índice único parcial SQL).
- * - Al aprobar, el fundador confirma el pago y se emite de forma atómica e idempotente un cupón
- *   personal de un solo uso (`max_redemptions = 1`) con vigencia (`TRANSFER_COUPON_VALIDITY_DAYS = 30`),
- *   que el socio recibe desde `noreply@pitchlab.mx` y canjea en `/canjear` para activar su periodo.
- */
 import { randomInt } from "node:crypto";
 import { and, asc, desc, eq, ilike, inArray, isNull, or, sql } from "drizzle-orm";
 import type { Db } from "./billing";
@@ -21,20 +11,14 @@ import {
   transferPaymentRequests,
   users,
 } from "./schema";
-
 export type TransferPlanInterval = "monthly" | "annual";
 export type TransferRequestStatus = "pending_review" | "approved" | "rejected" | "canceled";
-
 export const MONTHLY_PRICE_CENTAVOS = 29_900;
 export const MONTHLY_REFERRAL_PRICE_CENTAVOS = 20_900;
 export const ANNUAL_PRICE_CENTAVOS = 239_000;
 export const TRANSFER_COUPON_VALIDITY_DAYS = 30;
-
 const DAY_MS = 86_400_000;
-
-/** Alfabeto sin caracteres ambiguos (`0/O`, `1/I`) para referencias SPEI y cupones legibles. */
 const SAFE_ALPHABET = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
-
 function randomSafeChars(length: number): string {
   let out = "";
   for (let i = 0; i < length; i += 1) {
@@ -42,7 +26,6 @@ function randomSafeChars(length: number): string {
   }
   return out;
 }
-
 function buildReferenceStem(handle: string | null | undefined, email: string | null | undefined): string {
   const source = handle?.trim() || email?.split("@")[0] || "SOCIO";
   const cleaned = source
@@ -52,11 +35,9 @@ function buildReferenceStem(handle: string | null | undefined, email: string | n
     .replace(/[^A-Z0-9]+/g, "");
   return (cleaned || "SOCIO").slice(0, 16);
 }
-
 function generateSingleUseCouponCode(): string {
   return `PL-${randomSafeChars(4)}-${randomSafeChars(4)}`;
 }
-
 function isPgUniqueViolation(error: unknown, expectedConstraint?: string): boolean {
   if (!error || typeof error !== "object") return false;
   const dbErr = "cause" in error ? error.cause : error;
@@ -71,21 +52,18 @@ function isPgUniqueViolation(error: unknown, expectedConstraint?: string): boole
         : null;
   return constraint === expectedConstraint;
 }
-
 function cleanOptionalText(raw: string | null | undefined, maxLen: number): string | null {
   if (!raw) return null;
   const cleaned = raw.trim().replace(/\s+/g, " ");
   if (!cleaned) return null;
   return cleaned.slice(0, maxLen);
 }
-
 function cleanOptionalDateIso(raw: string | null | undefined): string | null {
   if (!raw) return null;
   const trimmed = raw.trim();
   if (!trimmed) return null;
   return /^\d{4}-\d{2}-\d{2}$/.test(trimmed) ? trimmed : null;
 }
-
 export function computeIncludedVatBreakdown(grossCentavos: number): {
   grossCentavos: number;
   netCentavos: number;
@@ -96,15 +74,12 @@ export function computeIncludedVatBreakdown(grossCentavos: number): {
   const vatCentavos = Math.max(0, grossCentavos - netCentavos);
   return { grossCentavos, netCentavos, vatCentavos, gatewayFeeCentavos: 0 };
 }
-
 export interface TransferPriceQuote {
   planInterval: TransferPlanInterval;
   days: number;
   amountCentavosMxn: number;
   referralDiscountApplied: boolean;
 }
-
-/** Calcula el precio exacto que corresponde cobrar al usuario en servidor según plan y referido elegible. */
 export async function quoteTransferAmountCentavos(
   db: Db,
   userId: string,
@@ -123,7 +98,6 @@ export async function quoteTransferAmountCentavos(
     .from(referralGrants)
     .where(and(eq(referralGrants.referredUserId, userId), eq(referralGrants.status, "trial_started")))
     .limit(1);
-
   if (referral) {
     return {
       planInterval: "monthly",
@@ -139,7 +113,6 @@ export async function quoteTransferAmountCentavos(
     referralDiscountApplied: false,
   };
 }
-
 async function isCodeGloballyFree(db: Db, candidate: string): Promise<boolean> {
   const [[byUserSpei], [byCoupon], [byReferral], [byPromo]] = await Promise.all([
     db.select({ id: users.id }).from(users).where(eq(users.speiReferenceCode, candidate)).limit(1),
@@ -153,11 +126,6 @@ async function isCodeGloballyFree(db: Db, candidate: string): Promise<boolean> {
   ]);
   return !byUserSpei && !byCoupon && !byReferral && !byPromo;
 }
-
-/**
- * Devuelve (o genera y persiste una sola vez) la referencia SPEI única ligada a la cuenta del socio.
- * Formato legible sin caracteres ambiguos: `PL-{HANDLE}-{4 CHARS}` (<= 24 caracteres, apto para SPEI).
- */
 export async function ensureUserSpeiReference(db: Db, userId: string): Promise<string> {
   const [user] = await db
     .select({
@@ -169,21 +137,17 @@ export async function ensureUserSpeiReference(db: Db, userId: string): Promise<s
     .from(users)
     .where(eq(users.id, userId))
     .limit(1);
-
   if (!user) {
     throw new Error("Socio no encontrado para asignar referencia SPEI.");
   }
   if (user.speiReferenceCode) {
     return user.speiReferenceCode;
   }
-
   const stem = buildReferenceStem(user.handle, user.email);
-
   for (let attempt = 0; attempt < 16; attempt += 1) {
     const suffixLen = attempt < 10 ? 4 : 6;
     const candidate = `PL-${stem}-${randomSafeChars(suffixLen)}`;
     if (!(await isCodeGloballyFree(db, candidate))) continue;
-
     try {
       const updated = await db
         .update(users)
@@ -194,7 +158,6 @@ export async function ensureUserSpeiReference(db: Db, userId: string): Promise<s
       if (updated[0]?.speiReferenceCode) {
         return updated[0].speiReferenceCode;
       }
-
       const [reread] = await db
         .select({ speiReferenceCode: users.speiReferenceCode })
         .from(users)
@@ -210,23 +173,17 @@ export async function ensureUserSpeiReference(db: Db, userId: string): Promise<s
       throw error;
     }
   }
-
   throw new Error("No se pudo generar una referencia SPEI única para la cuenta.");
 }
-
-/** Alias compatible que garantiza la referencia SPEI permanente del socio. */
 export async function generateTransferReferenceCode(db: Db, userId: string): Promise<string> {
   return ensureUserSpeiReference(db, userId);
 }
-
 export type TransferRequestRow = typeof transferPaymentRequests.$inferSelect;
 export type TransferIssuedCouponRow = typeof accessCoupons.$inferSelect;
-
 export interface UserTransferRequestItem extends TransferRequestRow {
   couponExpiresAt: Date | null;
   couponRedeemedAt: Date | null;
 }
-
 export type CreateTransferResult =
   | { ok: true; request: UserTransferRequestItem }
   | {
@@ -234,7 +191,6 @@ export type CreateTransferResult =
       reason: "plan_invalido" | "monto_reportado_invalido" | "solicitud_pendiente_existente";
       existing?: UserTransferRequestItem;
     };
-
 export async function createTransferRequest(
   db: Db,
   input: {
@@ -259,7 +215,6 @@ export async function createTransferRequest(
     }
     reportedAmount = input.reportedAmountCentavosMxn;
   }
-
   try {
     return await withDbTransaction(db, async (t) => {
       const [existingPending] = await t
@@ -272,7 +227,6 @@ export async function createTransferRequest(
           ),
         )
         .limit(1);
-
       if (existingPending) {
         return {
           ok: false,
@@ -280,12 +234,10 @@ export async function createTransferRequest(
           existing: { ...existingPending, couponExpiresAt: null, couponRedeemedAt: null },
         } as const;
       }
-
       const quote = await quoteTransferAmountCentavos(t, input.userId, input.planInterval);
       const referenceCode = await ensureUserSpeiReference(t, input.userId);
       const now = input.now ?? new Date();
       const amountMismatch = reportedAmount !== null && reportedAmount !== quote.amountCentavosMxn;
-
       const [created] = await t
         .insert(transferPaymentRequests)
         .values({
@@ -306,7 +258,6 @@ export async function createTransferRequest(
           updatedAt: now,
         })
         .returning();
-
       return {
         ok: true,
         request: { ...created!, couponExpiresAt: null, couponRedeemedAt: null },
@@ -336,12 +287,9 @@ export async function createTransferRequest(
     throw error;
   }
 }
-
 export type SubmitTransferReceiptResult =
   | { ok: true; request: UserTransferRequestItem }
   | { ok: false; reason: "monto_reportado_invalido" | "no_encontrada" | "no_pendiente" };
-
-/** Registra o actualiza los datos reportados de la transferencia SPEI (`Ya transferí`). */
 export async function submitTransferReceipt(
   db: Db,
   input: {
@@ -361,23 +309,19 @@ export async function submitTransferReceipt(
       return { ok: false, reason: "monto_reportado_invalido" };
     }
   }
-
   return withDbTransaction(db, async (t) => {
     const [row] = await t
       .select()
       .from(transferPaymentRequests)
       .where(and(eq(transferPaymentRequests.id, input.requestId), eq(transferPaymentRequests.userId, input.userId)))
       .for("update");
-
     if (!row) return { ok: false, reason: "no_encontrada" } as const;
     if (row.status !== "pending_review") return { ok: false, reason: "no_pendiente" } as const;
-
     const nextReported =
       input.reportedAmountCentavosMxn !== undefined
         ? input.reportedAmountCentavosMxn
         : row.reportedAmountCentavosMxn;
     const amountMismatch = nextReported !== null && nextReported !== row.amountCentavosMxn;
-
     const [updated] = await t
       .update(transferPaymentRequests)
       .set({
@@ -398,14 +342,12 @@ export async function submitTransferReceipt(
       })
       .where(eq(transferPaymentRequests.id, row.id))
       .returning();
-
     return {
       ok: true,
       request: { ...updated!, couponExpiresAt: null, couponRedeemedAt: null },
     } as const;
   });
 }
-
 export async function cancelTransferRequest(
   db: Db,
   input: { requestId: string; userId: string; now?: Date },
@@ -428,7 +370,6 @@ export async function cancelTransferRequest(
     request: { ...rows[0], couponExpiresAt: null, couponRedeemedAt: null },
   };
 }
-
 export async function listUserTransferRequests(
   db: Db,
   userId: string,
@@ -452,14 +393,12 @@ export async function listUserTransferRequests(
     .where(eq(transferPaymentRequests.userId, userId))
     .orderBy(desc(transferPaymentRequests.createdAt))
     .limit(Math.min(40, Math.max(1, Number.isFinite(limit) ? Math.trunc(limit) : 20)));
-
   return rows.map((r) => ({
     ...r.request,
     couponExpiresAt: r.couponExpiresAt ?? null,
     couponRedeemedAt: r.couponRedeemedAt ?? null,
   }));
 }
-
 export interface AdminTransferRequestItem extends TransferRequestRow {
   userEmail: string;
   userHandle: string | null;
@@ -468,7 +407,6 @@ export interface AdminTransferRequestItem extends TransferRequestRow {
   couponExpiresAt: Date | null;
   couponRedeemedAt: Date | null;
 }
-
 export async function listAdminTransferRequests(
   db: Db,
   opts?: { status?: TransferRequestStatus | "all"; query?: string; limit?: number },
@@ -487,10 +425,8 @@ export async function listAdminTransferRequests(
         ilike(accessCoupons.code, `%${q}%`),
       )
     : undefined;
-
   const whereClause =
     statusFilter && searchFilter ? and(statusFilter, searchFilter) : statusFilter ?? searchFilter;
-
   const rows = await db
     .select({
       request: transferPaymentRequests,
@@ -527,7 +463,6 @@ export async function listAdminTransferRequests(
         ),
       ),
     );
-
   return rows.map((r) => ({
     ...r.request,
     userEmail: r.userEmail,
@@ -538,7 +473,6 @@ export async function listAdminTransferRequests(
     couponRedeemedAt: r.couponRedeemedAt ?? null,
   }));
 }
-
 export type ApproveTransferResult =
   | {
       ok: true;
@@ -548,7 +482,6 @@ export type ApproveTransferResult =
       user: { id: string; email: string; displayName: string | null; handle: string | null };
     }
   | { ok: false; reason: "no_encontrada" | "estado_invalido" };
-
 export async function approveTransferRequest(
   db: Db,
   input: {
@@ -566,14 +499,11 @@ export async function approveTransferRequest(
       .from(transferPaymentRequests)
       .where(eq(transferPaymentRequests.id, input.requestId))
       .for("update");
-
     if (!row) return { ok: false, reason: "no_encontrada" } as const;
-
     const [member] = await t
       .select({ id: users.id, email: users.email, displayName: users.displayName, handle: users.handle })
       .from(users)
       .where(eq(users.id, row.userId));
-
     if (row.status === "approved") {
       const [existingCoupon] = await t
         .select()
@@ -584,7 +514,6 @@ export async function approveTransferRequest(
             : eq(accessCoupons.transferRequestId, row.id),
         )
         .limit(1);
-
       if (existingCoupon) {
         return {
           ok: true,
@@ -595,14 +524,11 @@ export async function approveTransferRequest(
         } as const;
       }
     }
-
     if (row.status !== "pending_review") {
       return { ok: false, reason: "estado_invalido" } as const;
     }
-
     const days = row.planInterval === "annual" ? 365 : 30;
     const expiresAt = new Date(input.paidAt.getTime() + TRANSFER_COUPON_VALIDITY_DAYS * DAY_MS);
-
     let couponCode = "";
     for (let attempt = 0; attempt < 20; attempt += 1) {
       const candidate = generateSingleUseCouponCode();
@@ -632,7 +558,6 @@ export async function approveTransferRequest(
         updatedAt: input.paidAt,
       })
       .returning();
-
     const cleanNotes = cleanOptionalText(input.adminNotes, 280);
     const [updated] = await t
       .update(transferPaymentRequests)
@@ -646,7 +571,6 @@ export async function approveTransferRequest(
       })
       .where(eq(transferPaymentRequests.id, row.id))
       .returning();
-
     await recordAdminAudit(t, {
       actorUserId: input.adminUserId,
       actorEmail: input.adminEmail,
@@ -664,7 +588,6 @@ export async function approveTransferRequest(
       },
       ipSubnetHash: input.ipSubnetHash ?? null,
     });
-
     return {
       ok: true,
       alreadyApproved: false,
@@ -674,7 +597,6 @@ export async function approveTransferRequest(
     } as const;
   });
 }
-
 export type RejectTransferResult =
   | {
       ok: true;
@@ -682,7 +604,6 @@ export type RejectTransferResult =
       user: { id: string; email: string; displayName: string | null; handle: string | null };
     }
   | { ok: false; reason: "motivo_requerido" | "no_encontrada" | "estado_invalido" };
-
 export async function rejectTransferRequest(
   db: Db,
   input: {
@@ -699,17 +620,14 @@ export async function rejectTransferRequest(
   if (!cleanReason || cleanReason.length < 3) {
     return { ok: false, reason: "motivo_requerido" };
   }
-
   return withDbTransaction(db, async (t) => {
     const [row] = await t
       .select()
       .from(transferPaymentRequests)
       .where(eq(transferPaymentRequests.id, input.requestId))
       .for("update");
-
     if (!row) return { ok: false, reason: "no_encontrada" } as const;
     if (row.status !== "pending_review") return { ok: false, reason: "estado_invalido" } as const;
-
     const cleanNotes = cleanOptionalText(input.adminNotes, 280);
     const [updated] = await t
       .update(transferPaymentRequests)
@@ -723,12 +641,10 @@ export async function rejectTransferRequest(
       })
       .where(eq(transferPaymentRequests.id, row.id))
       .returning();
-
     const [member] = await t
       .select({ id: users.id, email: users.email, displayName: users.displayName, handle: users.handle })
       .from(users)
       .where(eq(users.id, row.userId));
-
     await recordAdminAudit(t, {
       actorUserId: input.adminUserId,
       actorEmail: input.adminEmail,
@@ -741,12 +657,9 @@ export async function rejectTransferRequest(
       },
       ipSubnetHash: input.ipSubnetHash ?? null,
     });
-
     return { ok: true, request: updated!, user: member! } as const;
   });
 }
-
-/** Obtiene resumen mínimo de los socios cuyas solicitudes fueron aprobadas (p. ej. si el referido fue premiado). */
 export async function lookupReferrerByReferredUserId(
   db: Db,
   referredUserId: string,
@@ -763,7 +676,6 @@ export async function lookupReferrerByReferredUserId(
     .limit(1);
   return row ?? null;
 }
-
 export async function lookupTransferUsersByIds(db: Db, ids: string[]) {
   if (ids.length === 0) return [];
   return db

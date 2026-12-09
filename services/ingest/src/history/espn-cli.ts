@@ -1,23 +1,12 @@
-/**
- * CLI de estadísticas ESPN para Liga MX: `pnpm history:espn [flags]`.
- *
- *   --seasons=2024,2023  temporadas iniciales (año de inicio)
- *   --max=400            summaries máximos en esta corrida
- *   --offline            solo caché local
- *   --quiet              sin progreso
- */
 import { resolve } from "node:path";
 import { parseStrictFiniteNumber } from "@pitchlab/contracts";
 import { buildEspnLigaMxStats } from "./espn-liga-mx.js";
-
 const ROOT_DIR = resolve(import.meta.dirname, "..", "..", "..", "..");
-
 async function main(): Promise<void> {
   let seasons = [2024, 2023];
   let maxSummaries = 400;
   let offline = false;
   let quiet = false;
-
   for (const arg of process.argv.slice(2)) {
     if (arg === "--offline") {
       offline = true;
@@ -48,7 +37,6 @@ async function main(): Promise<void> {
       throw new Error(`Flag desconocida: '--${key}'.`);
     }
   }
-
   const result = await buildEspnLigaMxStats({
     rootDir: ROOT_DIR,
     seasons,
@@ -61,7 +49,6 @@ async function main(): Promise<void> {
   console.log(`  dataset : ${result.filePath}`);
   console.log(`  manifiesto: ${result.manifestPath}`);
 }
-
 main().catch((error: unknown) => {
   console.error("[history:espn] Error fatal:", error);
   process.exit(1);

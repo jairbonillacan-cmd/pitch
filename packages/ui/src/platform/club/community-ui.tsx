@@ -123,9 +123,13 @@ export function useLeaderboardRows(): {
   source: "server" | "examples";
   ownJournal: readonly JournalEntry[];
 } {
-  const { viewerRole, viewerIdentity, hasAccountSessionAuth } = usePlatformCore();
+  const { dataset, viewerRole, viewerIdentity, hasAccountSessionAuth } = usePlatformCore();
   const journal = useJournalEntries();
-  const today = useMemo(() => new Date(), []);
+  const anchorIso = dataset.serverNowUtc ?? dataset.generatedAt;
+  const today = useMemo(() => {
+    const parsed = anchorIso ? Date.parse(anchorIso) : Number.NaN;
+    return Number.isFinite(parsed) ? new Date(parsed) : new Date();
+  }, [anchorIso]);
   const own = useMemo(() => ownIdentityFor(viewerRole, viewerIdentity), [viewerRole, viewerIdentity]);
 
   const rankingQuery = useAbortableJson<{ rows?: ServerRankingRow[] }>(
@@ -197,12 +201,27 @@ export function registeredBeforeLabel(entry: JournalEntry, kickoffIso?: string):
   return `registrado ${days} ${days === 1 ? "día" : "días"} antes`;
 }
 
-const SHORT_DATE = new Intl.DateTimeFormat("es-MX", { day: "numeric", month: "short" });
+const DEFAULT_SOCIAL_TIMEZONE = "America/Mexico_City";
 
-export function shortDate(iso?: string): string {
+const SHORT_DATE = new Intl.DateTimeFormat("es-MX", {
+  day: "numeric",
+  month: "short",
+  timeZone: DEFAULT_SOCIAL_TIMEZONE,
+});
+
+export function shortDate(iso?: string, timeZone?: string): string {
   if (!iso) return "";
   const d = new Date(iso);
-  return Number.isNaN(d.getTime()) ? "" : SHORT_DATE.format(d).replace(".", "");
+  if (Number.isNaN(d.getTime())) return "";
+  try {
+    const fmt = timeZone
+      ? new Intl.DateTimeFormat("es-MX", { day: "numeric", month: "short", timeZone })
+      : SHORT_DATE;
+    return fmt.format(d).replace(/\./g, "");
+  } catch (err) {
+    void err;
+    return SHORT_DATE.format(d).replace(/\./g, "");
+  }
 }
 
 export function relativeTime(iso: string | undefined, now: Date = new Date()): string {

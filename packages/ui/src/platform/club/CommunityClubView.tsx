@@ -98,11 +98,14 @@ const TAB_KEYS = TABS.map((t) => t.key);
 const FEED_PAGE = 8;
 const TOP_N = 10;
 
+const DEFAULT_COMMUNITY_TIMEZONE = "America/Mexico_City";
+
 const KICKOFF_FMT = new Intl.DateTimeFormat("es-MX", {
   weekday: "short",
   hour: "2-digit",
   minute: "2-digit",
-  hour12: false,
+  hourCycle: "h23",
+  timeZone: DEFAULT_COMMUNITY_TIMEZONE,
 });
 
 function kickoffLabel(iso?: string, timeZone?: string): string {
@@ -1566,6 +1569,7 @@ const FollowingTab = memo(function FollowingTab({
   seasonRanked: readonly RankedAnalyst[];
 }): React.JSX.Element {
   const { loadFollowingSocialPosts } = usePlatformActions();
+  const { userTimezone } = usePlatformCore();
   const [filter, setFilter] = useState<FollowFilter>("all");
   const { follows, dataset, onToggleFollow, goProfile } = shared;
   const followed = follows.following;
@@ -1763,7 +1767,7 @@ const FollowingTab = memo(function FollowingTab({
             {openPicks.map((p) => (
               <li key={`${p.gameId}-${p.label}`} className="pl-com-open-strip-item">
                 <p className="pl-prof-row-sub num">
-                  {capitalize(kickoffLabel(p.kickoff))} · {p.league}
+                  {capitalize(kickoffLabel(p.kickoff, userTimezone))} · {p.league}
                 </p>
                 <p className="pl-prof-row-title">{p.label}</p>
                 <p className="pl-prof-row-sub">{p.names.join(", ")}</p>
@@ -1789,7 +1793,7 @@ const FollowingTab = memo(function FollowingTab({
               {openPicks.map((p) => (
                 <li key={`${p.gameId}-${p.label}`}>
                   <p className="pl-prof-row-sub num">
-                    {capitalize(kickoffLabel(p.kickoff))} · {p.league}
+                    {capitalize(kickoffLabel(p.kickoff, userTimezone))} · {p.league}
                   </p>
                   <p className="pl-com-open-label">{p.label}</p>
                   <p className="pl-prof-row-sub">{p.names.join(", ")}</p>

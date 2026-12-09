@@ -24,7 +24,6 @@ function countText(n: number, one: string, many: string): string {
   return `${n} ${n === 1 ? one : many}`;
 }
 
-/** Formatea la línea de goles (o puntos en NFL) para mostrarla de un vistazo. */
 export function formatGoalLineHint(
   game: Pick<PlatformGame, "sport" | "status" | "goalLine" | "projection" | "score">,
   unlocked: boolean,
@@ -44,7 +43,6 @@ export function formatGoalLineHint(
   return null;
 }
 
-/** Construye una pista breve de córners o faltas esperadas cuando hay `counts`. */
 export function formatCountsHint(
   game: Pick<PlatformGame, "sport" | "counts">,
   unlocked: boolean,
@@ -62,7 +60,6 @@ export function formatCountsHint(
   return parts.length > 0 ? parts.join(" · ") : null;
 }
 
-/** Botón «Parlay / En parlay» con zona táctil mínima de 44 px y estado en tienda compartida. */
 export function ParlayPickButton({
   pick,
   matchLabel,
@@ -88,10 +85,6 @@ export function ParlayPickButton({
   );
 }
 
-/**
- * Fila de partido de la lista agrupada:
- * hora → equipos → barra de probabilidad 1X2 → línea de goles y pista de córners/faltas → acciones (>= 44 px).
- */
 export const MatchListRow = React.memo(function MatchListRow({
   game,
 }: {
@@ -99,7 +92,6 @@ export const MatchListRow = React.memo(function MatchListRow({
 }): React.JSX.Element {
   const { viewerRole, hasAccountSession, upgradeHref } = usePlatformCore();
   const { setAuraFromGame, navigateTo, prefetchRoute } = usePlatformActions();
-
   const isNfl = !sportHasDraw(game.sport);
   const isFinished = game.status === "FT" && game.score !== undefined;
   const mainPick = game.picks[0];
@@ -110,18 +102,15 @@ export const MatchListRow = React.memo(function MatchListRow({
   const outcome = mostLikelyOutcome(game);
   const hasForecast = game.hasForecast !== false && game.x12 !== null;
   const [ph, pd, pa] = game.x12 ?? [0, 0, 0];
-
   const goalHint = formatGoalLineHint(game, intelUnlocked);
   const countsHint = formatCountsHint(game, intelUnlocked);
   const studioHref = canonicalGameHref(game.league, game);
   const matchLabel = `${game.home.name} contra ${game.away.name}`;
-
   const openStudio = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
     setAuraFromGame(game);
     navigateTo(studioHref);
   };
-
   return (
     <li className="pl-cv-card">
       <article
@@ -134,9 +123,7 @@ export const MatchListRow = React.memo(function MatchListRow({
             {shortDateLabel(game.dayId)} · {isFinished ? "Final" : game.kickoffLocal}
           </span>
           <span className="pl-mlist-round">{game.round}</span>
-          {/* Sin chip numérico de confianza (ADR-054): manda la probabilidad real del pick */}
         </div>
-
         <a
           href={studioHref}
           onPointerEnter={() => prefetchRoute(studioHref)}
@@ -163,7 +150,6 @@ export const MatchListRow = React.memo(function MatchListRow({
                 <strong className="pl-mlist-score num">{game.score.home}</strong>
               ) : null}
             </div>
-
             <div className="pl-mlist-team">
               <TeamBadge
                 league={game.league}
@@ -183,7 +169,6 @@ export const MatchListRow = React.memo(function MatchListRow({
             </div>
           </div>
         </a>
-
         {hasForecast ? (
         <div className="pl-mlist-prob">
           <div
@@ -216,7 +201,6 @@ export const MatchListRow = React.memo(function MatchListRow({
             <span className="pl-mlist-chip">Sin pronóstico publicado</span>
           </div>
         )}
-
         <div className="pl-mlist-lines num">
           {goalHint ? (
             <span className="pl-mlist-chip is-goals" data-goal-line="">
@@ -234,7 +218,6 @@ export const MatchListRow = React.memo(function MatchListRow({
             </span>
           ) : null}
         </div>
-
         <div className="pl-mlist-actions">
           {!isFinished && mainPick && mainUnlocked ? (
             <ParlayPickButton pick={mainPick} matchLabel={matchLabel} />
@@ -265,10 +248,6 @@ export const MatchListRow = React.memo(function MatchListRow({
     </li>
   );
 });
-
-/**
- * Lista de partidos agrupada por día y por liga.
- */
 export function MatchList({
   groups,
   today,
@@ -283,7 +262,6 @@ export function MatchList({
   const { navigateTo } = usePlatformActions();
   const totalGames = groups.reduce((sum, d) => sum + d.count, 0);
   const [limit, setLimit] = useState<number>(initialLimit);
-
   if (groups.length === 0) {
     return (
       <div
@@ -294,7 +272,6 @@ export function MatchList({
       </div>
     );
   }
-
   let remaining = limit;
   const visibleGroups: DayMatchGroup[] = [];
   for (const dayGroup of groups) {
@@ -315,7 +292,6 @@ export function MatchList({
       });
     }
   }
-
   return (
     <div className="pl-mlist">
       {visibleGroups.map((dayGroup) => (
@@ -334,7 +310,6 @@ export function MatchList({
               {countText(dayGroup.count, "partido", "partidos")}
             </span>
           </header>
-
           <div className="pl-mlist-leagues">
             {dayGroup.leagues.map((leagueGroup) => (
               <div
@@ -368,7 +343,6 @@ export function MatchList({
                     </span>
                   </header>
                 )}
-
                 <ul className="pl-mlist-items" role="list">
                   {leagueGroup.games.map((g) => (
                     <MatchListRow key={g.id} game={g} />
@@ -379,7 +353,6 @@ export function MatchList({
           </div>
         </section>
       ))}
-
       {totalGames > limit ? (
         <div className="flex justify-center pt-1">
           <button

@@ -1,9 +1,3 @@
-/**
- * Adaptador de Premier League vía football-data.org v4 (`FOOTBALL_DATA_API_KEY`).
- *
- * Endpoint: https://api.football-data.org/v4/competitions/PL/matches
- * Cabecera: X-Auth-Token: <FOOTBALL_DATA_API_KEY>
- */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { z } from "zod";
@@ -16,9 +10,7 @@ import {
 import type { FootballTeamRateInput } from "@pitchlab/engines-reference";
 import { listAllTeamsForLeague, resolveCanonicalTeam } from "../mappings.js";
 import type { NormalizedPremierLeagueSeason } from "./openfootball.js";
-
 export const FOOTBALL_DATA_BASE_URL = "https://api.football-data.org/v4";
-
 const PL_STADIUMS: Record<string, string> = {
   "premier-league.afc-bournemouth": "Vitality Stadium",
   "premier-league.arsenal": "Emirates Stadium",
@@ -41,7 +33,6 @@ const PL_STADIUMS: Record<string, string> = {
   "premier-league.sunderland": "Stadium of Light",
   "premier-league.tottenham-hotspur": "Tottenham Hotspur Stadium",
 };
-
 export const FootballDataMatchSchema = z.object({
   id: z.number().int(),
   utcDate: z.string().min(10),
@@ -78,12 +69,10 @@ export const FootballDataMatchSchema = z.object({
     })
     .optional(),
 });
-
 export const FootballDataResponseSchema = z.object({
   matches: z.array(FootballDataMatchSchema),
 });
 
-/** Códigos de competición del plan gratuito de football-data.org. */
 export const FOOTBALL_DATA_COMPETITIONS = {
   "premier-league": "PL",
   laliga: "PD",
@@ -91,15 +80,7 @@ export const FOOTBALL_DATA_COMPETITIONS = {
   "serie-a": "SA",
   "ligue-1": "FL1",
 } as const;
-
-/** Minutos que se reutiliza la respuesta en caché (el cron corre cada 3 h en jornada). */
 const FOOTBALL_DATA_CACHE_MINUTES = 90;
-
-/**
- * Partidos de una competición. Reutiliza la caché si tiene menos de 90 minutos, para que
- * los resultados del día lleguen en la siguiente corrida sin pasar el límite gratuito
- * (10 solicitudes por minuto).
- */
 export async function fetchFootballDataCompetition(options: {
   apiKey: string;
   code: string;
@@ -107,7 +88,6 @@ export async function fetchFootballDataCompetition(options: {
 }): Promise<unknown> {
   const { apiKey, code, cacheFilePath } = options;
   const now = Date.now();
-
   if (cacheFilePath && existsSync(cacheFilePath)) {
     const cached = JSON.parse(readFileSync(cacheFilePath, "utf8")) as {
       date?: string;
@@ -123,7 +103,6 @@ export async function fetchFootballDataCompetition(options: {
       return cached.payload;
     }
   }
-
   const url = `${FOOTBALL_DATA_BASE_URL}/competitions/${encodeURIComponent(code)}/matches`;
   const res = await fetch(url, {
     headers: { "X-Auth-Token": apiKey.trim() },
@@ -148,14 +127,12 @@ export async function fetchFootballDataCompetition(options: {
   }
   return payload;
 }
-
 export async function fetchFootballDataPl(options: {
   apiKey: string;
   cacheFilePath?: string;
 }): Promise<unknown> {
   return fetchFootballDataCompetition({ ...options, code: "PL" });
 }
-
 export function normalizeFootballDataPremierLeague(
   rawJson: unknown,
   options: { referenceDate?: string; targetMatchday?: number } = {},
@@ -163,7 +140,6 @@ export function normalizeFootballDataPremierLeague(
   const parsed = FootballDataResponseSchema.parse(rawJson);
   const referenceDate = options.referenceDate ?? "2026-11-08";
   const observedAt = new Date(`${referenceDate}T12:00:00Z`).toISOString();
-
   const allGames: GameDTO[] = parsed.matches.map((m) => {
     const home = resolveCanonicalTeam("premier-league", m.homeTeam.name);
     const away = resolveCanonicalTeam("premier-league", m.awayTeam.name);
@@ -173,7 +149,6 @@ export function normalizeFootballDataPremierLeague(
     const isFinal = m.status === "FINISHED" && ftHome !== null && ftAway !== null;
     const homeSlug = home.id.split(".")[1]!;
     const awaySlug = away.id.split(".")[1]!;
-
     return {
       id: asGameId(`pl-2026-27-md${md}-${homeSlug}-${awaySlug}`),
       league: asLeagueId("premier-league"),
@@ -196,12 +171,10 @@ export function normalizeFootballDataPremierLeague(
         : undefined,
     };
   });
-
   const matchdays = [...new Set(allGames.map((g) => g.week!))].sort((a, b) => a - b);
   const apiCurrentMatchday = parsed.matches.find(
     (m) => typeof m.season?.currentMatchday === "number",
   )?.season?.currentMatchday;
-
   let activeMatchday = options.targetMatchday;
   if (!activeMatchday) {
     if (apiCurrentMatchday && matchdays.includes(apiCurrentMatchday)) {
@@ -212,23 +185,19 @@ export function normalizeFootballDataPremierLeague(
       );
       activeMatchday = scheduledMd ?? matchdays[matchdays.length - 1] ?? 10;
     }
-    // Si la jornada «actual» ya terminó completa, se muestra la siguiente por jugar.
     const current = activeMatchday;
     const currentDone = allGames.filter((g) => g.week === current).every((g) => g.status === "final");
     const nextMd = matchdays.find((md) => md > current);
     if (currentDone && nextMd !== undefined) activeMatchday = nextMd;
   }
-
   const activeRoundGames = allGames
     .filter((g) => g.week === activeMatchday)
     .sort((a, b) => a.startTime.localeCompare(b.startTime));
-
   const allCatalogTeams = listAllTeamsForLeague("premier-league");
   const statsMap = new Map<string, { gf: number; ga: number; gp: number }>();
   for (const t of allCatalogTeams) {
     statsMap.set(t.id, { gf: 0, ga: 0, gp: 0 });
   }
-
   for (const g of allGames) {
     if (g.status === "final" && g.result && (g.week ?? 0) < activeMatchday) {
       const hStat = statsMap.get(g.home.id);
@@ -245,7 +214,6 @@ export function normalizeFootballDataPremierLeague(
       }
     }
   }
-
   const teamRateInputs: FootballTeamRateInput[] = allCatalogTeams.map((t) => {
     const st = statsMap.get(t.id) ?? { gf: 0, ga: 0, gp: 0 };
     return {
@@ -258,7 +226,6 @@ export function normalizeFootballDataPremierLeague(
       gamesPlayed: st.gp,
     };
   });
-
   return {
     seasonId: "premier-league-2026-27",
     seasonLabel: "2026/27",

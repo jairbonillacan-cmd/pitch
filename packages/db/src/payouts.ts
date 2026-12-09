@@ -1,20 +1,9 @@
-/**
- * Pago a tipsters con Stripe Connect (decisión del fundador 2026-11-11, en lugar de SPEI manual).
- *
- * Ciclo de un asiento de comisión:
- *   pending_clearance --(14 días sin reembolso)--> payable --(reclamo atómico)--> processing_payout --(transferencia)--> paid_out
- *   pending_clearance | payable --(reembolso)--> reversed_refund
- */
 import { and, desc, eq, inArray, isNull, lte, or, sql } from "drizzle-orm";
 import type { Db } from "./billing";
 import { withDbTransaction } from "./client";
 import { recordAdminAudit } from "./admin";
 import { tipsterCommissionLedger, tipsterProfiles, users } from "./schema";
-
-/** Plazo tras el cual un asiento en `processing_payout` sin transferencia puede retomarse tras caída. */
 export const PAYOUT_CLAIM_TIMEOUT_MS = 15 * 60_000;
-
-/** Pasa a `payable` los asientos cuya ventana anti-contracargo ya terminó. */
 export async function promoteClearedCommissions(db: Db, now: Date): Promise<number> {
   const rows = await db
     .update(tipsterCommissionLedger)
@@ -23,7 +12,6 @@ export async function promoteClearedCommissions(db: Db, now: Date): Promise<numb
     .returning({ id: tipsterCommissionLedger.id });
   return rows.length;
 }
-
 export interface PendingTransfer {
   ledgerId: string;
   tipsterUserId: string;
@@ -31,8 +19,6 @@ export interface PendingTransfer {
   amountCentavos: number;
   stripeInvoiceId: string;
 }
-
-/** Asientos pagables de tipsters con cuenta conectada lista para recibir dinero (solo lectura). */
 export async function payableTransfers(db: Db): Promise<PendingTransfer[]> {
   const rows = await db
     .select({
@@ -56,13 +42,6 @@ export async function payableTransfers(db: Db): Promise<PendingTransfer[]> {
     );
   return rows.filter((r): r is PendingTransfer => typeof r.connectAccountId === "string");
 }
-
-/**
- * Reclama de forma atómica (`FOR UPDATE SKIP LOCKED`) los asientos listos para pagarse
- * (y los que quedaron en `processing_payout` por más de 15 min tras una caída), pasándolos
- * a `processing_payout` antes de llamar a Stripe para cerrar carreras con `charge.refunded`
- * y corridas paralelas del cron.
- */
 export async function claimPayableTransfers(db: Db, now: Date): Promise<PendingTransfer[]> {
   return withDbTransaction(db, async (t) => {
     const staleCutoff = new Date(now.getTime() - PAYOUT_CLAIM_TIMEOUT_MS);
@@ -99,9 +78,7 @@ export async function claimPayableTransfers(db: Db, now: Date): Promise<PendingT
         ),
       )
       .for("update", { skipLocked: true });
-
     if (candidates.length === 0) return [];
-
     const profiles = await t
       .select({
         userId: tipsterProfiles.userId,
@@ -120,7 +97,6 @@ export async function claimPayableTransfers(db: Db, now: Date): Promise<PendingT
     for (const p of profiles) {
       if (typeof p.connectAccountId === "string") accountByUser.set(p.userId, p.connectAccountId);
     }
-
     const claimed: PendingTransfer[] = [];
     for (const c of candidates) {
       const connectAccountId = accountByUser.get(c.tipsterUserId);
@@ -134,17 +110,13 @@ export async function claimPayableTransfers(db: Db, now: Date): Promise<PendingT
       });
     }
     if (claimed.length === 0) return [];
-
     await t
       .update(tipsterCommissionLedger)
       .set({ status: "processing_payout", claimStartedAt: now })
       .where(inArray(tipsterCommissionLedger.id, claimed.map((c) => c.ledgerId)));
-
     return claimed;
   });
 }
-
-/** Marca el asiento como pagado con su transferencia de Stripe Connect. */
 export async function markCommissionPaid(db: Db, ledgerId: string, transferId: string, now: Date): Promise<boolean> {
   const rows = await db
     .update(tipsterCommissionLedger)
@@ -159,8 +131,6 @@ export async function markCommissionPaid(db: Db, ledgerId: string, transferId: s
     .returning({ id: tipsterCommissionLedger.id });
   return rows.length > 0;
 }
-
-/** Libera un asiento reclamado cuando falla el envío a Stripe antes de registrar transferencia. */
 export async function releaseCommissionClaim(db: Db, ledgerId: string): Promise<boolean> {
   const rows = await db
     .update(tipsterCommissionLedger)
@@ -175,8 +145,6 @@ export async function releaseCommissionClaim(db: Db, ledgerId: string): Promise<
     .returning({ id: tipsterCommissionLedger.id });
   return rows.length > 0;
 }
-
-/** Perfil de tipster activo del usuario (para el alta en Connect). */
 export async function tipsterProfileForUser(db: Db, userId: string) {
   const [row] = await db
     .select({ profile: tipsterProfiles, email: users.email })
@@ -185,15 +153,12 @@ export async function tipsterProfileForUser(db: Db, userId: string) {
     .where(and(eq(tipsterProfiles.userId, userId), eq(tipsterProfiles.isActive, true)));
   return row ?? null;
 }
-
 export async function setConnectAccount(db: Db, userId: string, accountId: string): Promise<void> {
   await db
     .update(tipsterProfiles)
     .set({ stripeConnectAccountId: accountId, payoutMethod: "stripe_connect" })
     .where(and(eq(tipsterProfiles.userId, userId), eq(tipsterProfiles.isActive, true)));
 }
-
-/** Refleja `account.updated`: si Stripe ya permite pagarle. */
 export async function setConnectPayoutsEnabled(db: Db, accountId: string, enabled: boolean): Promise<boolean> {
   const rows = await db
     .update(tipsterProfiles)
@@ -202,7 +167,6 @@ export async function setConnectPayoutsEnabled(db: Db, accountId: string, enable
     .returning({ id: tipsterProfiles.userId });
   return rows.length > 0;
 }
-
 export interface AdminTipsterCommissionRow {
   id: string;
   tipsterUserId: string;
@@ -222,7 +186,6 @@ export interface AdminTipsterCommissionRow {
   paidOutAt: Date | null;
   createdAt: Date;
 }
-
 export interface AdminTipsterSummaryRow {
   tipsterUserId: string;
   handle: string;
@@ -234,7 +197,6 @@ export interface AdminTipsterSummaryRow {
   payableCount: number;
 }
 
-/** Lista las comisiones de tipsters y sus saldos acumulados para liquidación manual en `/app/admin`. */
 export async function listTipsterCommissionsForAdmin(
   db: Db,
   opts?: { limit?: number },
@@ -274,7 +236,6 @@ export async function listTipsterCommissionsForAdmin(
         ),
       ),
     );
-
   const byTipster = new Map<string, AdminTipsterSummaryRow>();
   for (const r of rows) {
     let summary = byTipster.get(r.tipsterUserId);
@@ -300,15 +261,11 @@ export async function listTipsterCommissionsForAdmin(
       summary.paidOutCentavos += r.commissionCentavosMxn;
     }
   }
-
   return { ledger: rows, totalsByTipster: [...byTipster.values()] };
 }
-
 export type ManualPayoutResult =
   | { ok: true; ledgerId: string; reference: string; paidOutAt: Date }
   | { ok: false; reason: "referencia_invalida" | "no_pagable" };
-
-/** Registra el pago manual (SPEI/transferencia fuera de Stripe) de una comisión liberada al tipster. */
 export async function markCommissionPaidManually(
   db: Db,
   input: {
@@ -325,7 +282,6 @@ export async function markCommissionPaidManually(
   if (cleanRef.length < 3) return { ok: false, reason: "referencia_invalida" };
   const cleanNote = input.note?.trim().slice(0, 200) || null;
   const transferKey = `manual:${cleanRef}:${input.ledgerId.slice(0, 8)}`;
-
   return withDbTransaction(db, async (t) => {
     const [updated] = await t
       .update(tipsterCommissionLedger)
@@ -348,9 +304,7 @@ export async function markCommissionPaidManually(
         tipsterUserId: tipsterCommissionLedger.tipsterUserId,
         commissionCentavos: tipsterCommissionLedger.commissionCentavosMxn,
       });
-
     if (!updated) return { ok: false, reason: "no_pagable" } as const;
-
     await recordAdminAudit(t, {
       actorUserId: input.adminUserId,
       actorEmail: input.adminEmail,
@@ -364,7 +318,6 @@ export async function markCommissionPaidManually(
       },
       ipSubnetHash: input.ipSubnetHash ?? null,
     });
-
     return { ok: true, ledgerId: updated.id, reference: cleanRef, paidOutAt: input.now } as const;
   });
 }

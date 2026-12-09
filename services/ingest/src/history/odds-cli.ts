@@ -1,20 +1,8 @@
-/**
- * CLI del dataset de investigación: `pnpm history:odds [flags]`.
- *
- *   --leagues=premier-league,...   ligas con división de football-data.co.uk
- *   --seasons=2010-11,...,2026-27  temporadas a descargar
- *   --offline                      solo caché local
- *   --concurrency=3                descargas simultáneas
- *   --report-dir=<ruta>            destino del reporte Markdown
- *   --quiet                        sin progreso
- */
 import { resolve } from "node:path";
 import { parseStrictFiniteNumber } from "@pitchlab/contracts";
 import { loadRootEnvFiles } from "../env.js";
 import { buildResearchDataset } from "./research.js";
-
 const ROOT_DIR = resolve(import.meta.dirname, "..", "..", "..", "..");
-
 interface CliOptions {
   leagues?: string[];
   seasons?: string[];
@@ -30,7 +18,6 @@ function parseList(value: string): string[] {
     .map((item) => item.trim())
     .filter((item) => item.length > 0);
 }
-
 function parseArgs(argv: readonly string[]): CliOptions {
   const options: CliOptions = { offline: false, quiet: false };
   for (const arg of argv) {
@@ -69,7 +56,6 @@ function parseArgs(argv: readonly string[]): CliOptions {
   }
   return options;
 }
-
 async function main(): Promise<void> {
   loadRootEnvFiles(ROOT_DIR);
   const options = parseArgs(process.argv.slice(2));
@@ -82,7 +68,6 @@ async function main(): Promise<void> {
     ...(options.reportDir ? { reportDir: options.reportDir } : {}),
     log: options.quiet ? () => undefined : (message) => console.log(message),
   });
-
   const { manifest } = result;
   console.log("");
   console.log("[history:odds] Dataset de investigación listo");
@@ -98,7 +83,6 @@ async function main(): Promise<void> {
   console.log(`  manifiesto: ${result.manifestPath}`);
   console.log(`  reporte   : ${result.reportPath}`);
 }
-
 main().catch((error: unknown) => {
   console.error("[history:odds] Error fatal:", error);
   process.exit(1);

@@ -2,10 +2,8 @@
 
 import React, { useEffect, useState } from "react";
 
-/** Isotipo «Campo de corte» (mismo trazo que `pitchlab-isotype-*.svg`). */
 const ISOTYPE_PATH = "M8 8H42L56 22V32L44 44H28L40 32H42L44 30V26L38 20H8ZM8 30H32L20 42V56H8Z";
 
-/** Letras del logotipo oficial, en el orden de `pitchlab-horizontal-*.svg`. */
 const WORDMARK_GLYPHS: ReadonlyArray<readonly [number, string]> = [
   [0, "M0 2H21Q33 2 33 15Q33 28 21 28H8V44H0ZM8 9V21H20Q25 21 25 15Q25 9 20 9Z"],
   [37, "M0 13H8V44H0ZM0 2H8V9H0Z"],
@@ -19,30 +17,16 @@ const WORDMARK_GLYPHS: ReadonlyArray<readonly [number, string]> = [
 
 const STATUS_MESSAGES = ["Preparando tu jornada", "Actualizando momios", "Calculando probabilidades"] as const;
 const STATUS_STEP_MS = 1600;
-/** A partir de aquí se avisa que la carga va lenta y se ofrece reintentar. */
 const SLOW_AFTER_MS = 8000;
 
 export type LaunchScreenVariant = "full" | "inline";
 
 export interface LaunchScreenProps {
-  /**
-   * `full`: pantalla completa con la atmósfera de pitchlab.mx (entrada a la app después del PIN).
-   * `inline`: ocupa solo el área de contenido; el encabezado y la barra lateral siguen visibles.
-   */
   variant?: LaunchScreenVariant;
-  /** Acceso confirmado (PIN o enlace del correo): muestra la marca de listo en el isotipo. */
   confirmed?: boolean;
-  /** Muestra el aviso de carga lenta desde el inicio (para Storybook y pruebas). */
   forceSlow?: boolean;
-  /** Acción de «Reintentar». Por defecto recarga la página. */
   onRetry?: () => void;
 }
-
-/**
- * Pantalla de arranque de PitchLab: el isotipo se traza una vez y se rellena,
- * debajo una frase de estado y una línea de progreso. Si la carga tarda más de
- * 8 s, aparece «Reintentar». Respeta `prefers-reduced-motion`.
- */
 export function LaunchScreen({
   variant = "full",
   confirmed = false,
@@ -51,7 +35,6 @@ export function LaunchScreen({
 }: LaunchScreenProps): React.JSX.Element {
   const [step, setStep] = useState(0);
   const [slow, setSlow] = useState(forceSlow);
-
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const timers: number[] = [];
@@ -63,10 +46,8 @@ export function LaunchScreen({
     timers.push(window.setTimeout(() => setSlow(true), SLOW_AFTER_MS));
     return () => timers.forEach((t) => window.clearTimeout(t));
   }, []);
-
   const status = confirmed && step === 0 ? "Listo. Entrando a PitchLab" : STATUS_MESSAGES[step];
   const retry = onRetry ?? (() => window.location.reload());
-
   return (
     <div className="pl-launch" data-variant={variant} data-confirmed={confirmed || undefined}>
       {variant === "full" && (
@@ -77,7 +58,6 @@ export function LaunchScreen({
           <span className="pl-launch-fieldgrid" />
         </div>
       )}
-
       <div className="pl-launch-body">
         <div className="pl-launch-mark" aria-hidden="true">
           <svg className="pl-launch-ring" viewBox="0 0 64 64" width="56" height="56">
@@ -101,7 +81,6 @@ export function LaunchScreen({
             </span>
           )}
         </div>
-
         {variant === "full" && (
           <svg className="pl-launch-wordmark" viewBox="0 0 249 46" height="22" width="120" aria-hidden="true">
             {WORDMARK_GLYPHS.map(([x, d]) => (
@@ -109,13 +88,11 @@ export function LaunchScreen({
             ))}
           </svg>
         )}
-
         <p className="pl-launch-status" role="status" aria-live="polite">
           <span key={status} className="pl-launch-status-text">
             {status}
           </span>
         </p>
-
         <p className="pl-launch-slow" data-visible={slow || undefined} aria-hidden={!slow}>
           Está tardando más de lo normal.
           <button type="button" onClick={retry} tabIndex={slow ? 0 : -1}>

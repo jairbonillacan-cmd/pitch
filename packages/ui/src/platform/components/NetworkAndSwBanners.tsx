@@ -6,15 +6,9 @@ import { MaestroIcon } from "./MaestroPrimitives";
 export const SW_UPDATE_EVENT = "pl-sw-update-available";
 export const SW_APPLY_UPDATE_EVENT = "pl-sw-apply-update";
 
-/**
- * Indicadores no bloqueantes de red y actualización PWA (ADR-053):
- * 1. Pill discreto «Sin conexión» cuando `navigator.onLine === false`, auto-ocultado al volver la red.
- * 2. Banner discreto «Nueva versión lista · Actualizar» cuando un Service Worker en producción espera activación.
- */
 export function NetworkAndSwBanners(): React.JSX.Element | null {
   const [offline, setOffline] = useState<boolean>(false);
   const [swUpdateReady, setSwUpdateReady] = useState<boolean>(false);
-
   useEffect(() => {
     if (typeof window === "undefined") return;
     setOffline(window.navigator.onLine === false);
@@ -32,9 +26,7 @@ export function NetworkAndSwBanners(): React.JSX.Element | null {
       window.removeEventListener(SW_UPDATE_EVENT, onSwUpdate);
     };
   }, []);
-
   if (!offline && !swUpdateReady) return null;
-
   return (
     <div className="pl-status-banners" aria-live="polite" aria-atomic="false">
       {offline ? (
@@ -43,7 +35,6 @@ export function NetworkAndSwBanners(): React.JSX.Element | null {
           <span>Sin conexión</span>
         </div>
       ) : null}
-
       {swUpdateReady ? (
         <div role="status" className="pl-sw-update-pill glass-ring" data-sw-update-banner="">
           <MaestroIcon name="sparkles" size={14} />

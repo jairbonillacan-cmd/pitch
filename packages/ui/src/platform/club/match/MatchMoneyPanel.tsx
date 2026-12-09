@@ -247,11 +247,6 @@ function OddsMovementSparkline({
   );
 }
 
-/**
- * Pestaña «¿Dónde está el dinero?» en la ficha del partido:
- * muestra la comparativa entre flujo de dinero en casas (cuando existe corte verificado)
- * y la probabilidad justa del modelo, junto con una tabla ordenada de cuotas y valor.
- */
 export function MatchMoneyPanel({
   game,
   markets,
@@ -268,7 +263,6 @@ export function MatchMoneyPanel({
   const hasDraw = sportHasDraw(game.sport);
   const flow = game.preGame.moneyFlow;
   const canReadDetails = unlocked || isFinished;
-
   const flowSides = useMemo(() => {
     if (!flow) return [];
     const list: Array<{
@@ -300,7 +294,6 @@ export function MatchMoneyPanel({
     });
     return list;
   }, [flow, game.away.shortName, game.home.shortName, game.x12, hasDraw]);
-
   const comparisonRows = useMemo<ComparisonRow[]>(() => {
     const out: ComparisonRow[] = [];
     const seen = new Set<string>();
@@ -330,7 +323,6 @@ export function MatchMoneyPanel({
         pick: pk,
       });
     }
-
     if (canReadDetails) {
       for (const m of markets) {
         if (out.length >= 6) break;
@@ -359,10 +351,8 @@ export function MatchMoneyPanel({
         });
       }
     }
-
     return out;
   }, [canReadDetails, game.picks, markets, preferredBooks]);
-
   const modelOutcomes = useMemo(() => {
     if (!game.x12) return [];
     const list = [
@@ -372,7 +362,6 @@ export function MatchMoneyPanel({
     ];
     return list;
   }, [game.away.shortName, game.home.shortName, game.x12, hasDraw]);
-
   const marketOverroundPct = useMemo(() => {
     const h2hRows = markets.filter((m) => m.market === "h2h");
     const expectedWays = hasDraw ? 3 : 2;
@@ -384,10 +373,8 @@ export function MatchMoneyPanel({
     if (decs.length !== expectedWays) return null;
     return computeMarketOverroundPct(decs);
   }, [hasDraw, markets, preferredBooks]);
-
   return (
     <div className="pl-dinero-grid">
-      {/* Izquierda: lectura principal de dónde está el dinero vs. modelo */}
       <section
         className="glass-card glass-ring rounded-2xl p-5 space-y-4 min-w-0"
         data-market-pulse=""
@@ -428,13 +415,11 @@ export function MatchMoneyPanel({
             </span>
           </div>
         </div>
-
         {!flow ? (
           <div className="space-y-4">
             <div className="pl-prematch-empty" data-no-market="">
               Este partido todavía no tiene momios verificados ni reparto de dinero capturado en casas. Mostramos solo la referencia estadística del modelo.
             </div>
-
             {modelOutcomes.length > 0 ? (
               <div className="pl-dinero-sides">
                 {modelOutcomes.map((item) => (
@@ -451,7 +436,6 @@ export function MatchMoneyPanel({
                 ))}
               </div>
             ) : null}
-
             <div className="flex flex-wrap items-center justify-between gap-2 pt-2 hairline-t">
               <span className="text-xs" style={{ color: "var(--pl-text-muted)" }}>
                 Puedes ingresar manualmente el momio de tu casa en Números para calcular ventaja.
@@ -496,7 +480,6 @@ export function MatchMoneyPanel({
                         </span>
                       ) : null}
                     </div>
-
                     <div className="flex items-center justify-between gap-3 text-xs">
                       <span style={{ color: "var(--pl-text-muted)" }}>
                         Dinero en mercado: <strong style={{ color: "var(--pl-text)" }}>{item.moneyShare} %</strong>
@@ -507,13 +490,11 @@ export function MatchMoneyPanel({
                         </span>
                       ) : null}
                     </div>
-
                     <PBar p={item.moneyShare / 100} lead={item.moneyShare >= 50} />
                   </div>
                 );
               })}
             </div>
-
             <div className="flex flex-wrap items-center justify-between gap-2.5 pt-2 hairline-t">
               <p className="m-0 text-xs flex-1 min-w-[200px]" style={{ color: "var(--pl-text-secondary)" }}>
                 {flow.sharpNote}
@@ -530,8 +511,6 @@ export function MatchMoneyPanel({
           </div>
         )}
       </section>
-
-      {/* Derecha: tabla comparativa compacta entre momio justo del modelo y cuota capturada */}
       <section
         className="glass-card glass-ring rounded-2xl p-5 space-y-4 min-w-0"
         aria-labelledby="dinero-lines-heading"
@@ -549,7 +528,6 @@ export function MatchMoneyPanel({
             {comparisonRows.length} {comparisonRows.length === 1 ? "selección" : "selecciones"}
           </span>
         </div>
-
         {comparisonRows.length === 0 ? (
           <div className="pl-num-locked">
             <MaestroIcon name="lock" size={16} />
@@ -708,7 +686,6 @@ export function MatchMoneyPanel({
           </div>
           </div>
         )}
-
         <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
           <span className="text-[11px]" style={{ color: "var(--pl-text-muted)" }}>
             ¿Quieres comparar otro momio o sellar en bitácora?

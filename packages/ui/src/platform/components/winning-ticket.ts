@@ -1,39 +1,26 @@
-/**
- * Boleto ganador en PNG para redes (1080×1350 publicación, 1080×1920 historia).
- * Toma los colores de los tokens del elemento que se le pasa, así no hay colores escritos a
- * mano fuera de @pitchlab/tokens.
- */
-
 export type WinningAspect = "4:5" | "9:16";
-
 export interface WinningTicketContent {
   aspect: WinningAspect;
   kind: "pick" | "parlay";
   leagueLabel: string;
   matchLabel: string;
-  /** Una selección (pick) o varias (parlay). */
   legs: string[];
   decimal: number;
   american: string;
   units: number;
-  /** Ganancia neta en unidades: unidades × (momio − 1). */
   profitUnits: number;
   sealedLabel: string;
   handle: string;
-  /** «pitchlab.mx/i/CODIGO» o «pitchlab.mx». */
   link: string;
 }
-
 const SIZES: Record<WinningAspect, { width: number; height: number }> = {
   "4:5": { width: 1080, height: 1350 },
   "9:16": { width: 1080, height: 1920 },
 };
-
 function token(el: Element, name: string, fallback: string): string {
   const style = getComputedStyle(el);
   return style.getPropertyValue(name).trim() || style.getPropertyValue(fallback).trim() || style.color;
 }
-
 function rr(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number): void {
   ctx.beginPath();
   ctx.moveTo(x + r, y);
@@ -43,7 +30,6 @@ function rr(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: n
   ctx.arcTo(x, y, x + w, y, r);
   ctx.closePath();
 }
-
 function wrap(ctx: CanvasRenderingContext2D, text: string, max: number): string[] {
   const out: string[] = [];
   let line = "";
@@ -57,12 +43,10 @@ function wrap(ctx: CanvasRenderingContext2D, text: string, max: number): string[
   if (line) out.push(line);
   return out;
 }
-
 export function formatUnitsSigned(u: number): string {
   const v = Math.round(u * 100) / 100;
   return `${v >= 0 ? "+" : "−"}${Math.abs(v).toFixed(2)} u`;
 }
-
 export async function renderWinningTicketPng(content: WinningTicketContent, colorSource: Element): Promise<Blob> {
   const { width, height } = SIZES[content.aspect];
   const canvas = document.createElement("canvas");
@@ -70,7 +54,6 @@ export async function renderWinningTicketPng(content: WinningTicketContent, colo
   canvas.height = height;
   const ctx = canvas.getContext("2d");
   if (!ctx) throw new Error("Canvas 2D no disponible");
-
   const c = {
     bg: token(colorSource, "--share-card-bg", "--pl-stage-bg"),
     surface: token(colorSource, "--share-card-surface", "--pl-surface"),
@@ -84,8 +67,6 @@ export async function renderWinningTicketPng(content: WinningTicketContent, colo
   const family = getComputedStyle(colorSource).fontFamily || "sans-serif";
   const font = (w: number, s: number) => `${w} ${s}px ${family}`;
   const tall = content.aspect === "9:16";
-
-  // Fondo con dos halos de color de la marca.
   ctx.fillStyle = c.bg;
   ctx.fillRect(0, 0, width, height);
   const halo = (x: number, y: number, r: number, color: string) => {
@@ -99,8 +80,6 @@ export async function renderWinningTicketPng(content: WinningTicketContent, colo
   };
   halo(width * 0.15, height * 0.1, width * 0.7, c.accent);
   halo(width * 0.9, height * 0.95, width * 0.7, c.success);
-
-  // Cuerpo del boleto.
   const margin = 72;
   const top = tall ? 260 : 96;
   const bodyH = height - top - (tall ? 260 : 96);
@@ -112,12 +91,10 @@ export async function renderWinningTicketPng(content: WinningTicketContent, colo
   ctx.strokeStyle = c.border;
   ctx.lineWidth = 3;
   ctx.stroke();
-
   const pad = 64;
   let y = top + pad;
   ctx.textBaseline = "top";
 
-  // Encabezado: marca y liga.
   ctx.fillStyle = c.fg;
   ctx.font = font(800, 50);
   ctx.fillText("PitchLab", x0 + pad, y);
@@ -129,8 +106,6 @@ export async function renderWinningTicketPng(content: WinningTicketContent, colo
   ctx.fillStyle = c.secondary;
   ctx.fillText(content.leagueLabel, x0 + w - pad - lw + 22, y + 14);
   y += 110;
-
-  // Sello «GANADO».
   ctx.save();
   const stampX = x0 + pad;
   ctx.strokeStyle = c.success;
@@ -144,8 +119,6 @@ export async function renderWinningTicketPng(content: WinningTicketContent, colo
   ctx.fillText(stamp, stampX + 28, y + 16);
   ctx.restore();
   y += 140;
-
-  // Partido.
   ctx.fillStyle = c.muted;
   ctx.font = font(600, 32);
   for (const line of wrap(ctx, content.matchLabel, w - pad * 2).slice(0, 2)) {
@@ -153,8 +126,6 @@ export async function renderWinningTicketPng(content: WinningTicketContent, colo
     y += 44;
   }
   y += 20;
-
-  // Selecciones con palomita.
   const maxLegs = tall ? 8 : 5;
   const legs = content.legs.slice(0, maxLegs);
   const legFont = legs.length > 3 ? 40 : 52;
@@ -185,8 +156,6 @@ export async function renderWinningTicketPng(content: WinningTicketContent, colo
     ctx.fillText(`y ${content.legs.length - maxLegs} más`, x0 + pad + 70, y);
     y += 48;
   }
-
-  // Perforación con muescas.
   const perfY = Math.max(y + 40, top + bodyH - 420);
   ctx.fillStyle = c.bg;
   ctx.beginPath();
@@ -201,8 +170,6 @@ export async function renderWinningTicketPng(content: WinningTicketContent, colo
   ctx.lineTo(x0 + w - 50, perfY);
   ctx.stroke();
   ctx.setLineDash([]);
-
-  // Cifras: momio, unidades y ganancia.
   let sy = perfY + 50;
   const colW = (w - pad * 2) / 3;
   const stats: Array<[string, string, string]> = [
@@ -223,8 +190,6 @@ export async function renderWinningTicketPng(content: WinningTicketContent, colo
     ctx.fillText(sub, sx, sy + 106);
   });
   sy += 170;
-
-  // Pie: quién, cuándo y enlace.
   ctx.fillStyle = c.secondary;
   ctx.font = font(700, 30);
   ctx.fillText(`${content.handle} · ${content.sealedLabel}`, x0 + pad, sy);
@@ -234,7 +199,6 @@ export async function renderWinningTicketPng(content: WinningTicketContent, colo
   ctx.fillStyle = c.accent;
   ctx.font = font(800, 30);
   ctx.fillText(content.link, x0 + pad, sy + 90);
-
   return new Promise<Blob>((resolve, reject) => {
     canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("No se pudo generar el PNG"))), "image/png");
   });

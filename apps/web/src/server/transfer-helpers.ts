@@ -1,11 +1,7 @@
-/**
- * Validaciones compartidas y mensajes en `es-MX` para endpoints de SPEI y cupones (Beta 1.0).
- */
 import { parseStrictFiniteNumber } from "@pitchlab/contracts";
 import type { CouponErrorReason, TransferRequestRow } from "@pitchlab/db";
 import type { AdminTransferRequestItem } from "@pitchlab/db";
 import { serializeTransferRequest } from "./member-plan";
-
 export const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export interface ParsedReceiptFields {
@@ -16,12 +12,10 @@ export interface ParsedReceiptFields {
   transferDate?: string | null;
   userNote?: string | null;
 }
-
 export function parseTransferReceiptFields(
   body: Record<string, unknown> | null,
 ): { ok: true; fields: ParsedReceiptFields } | { ok: false; error: string } {
   if (!body) return { ok: true, fields: {} };
-
   const fields: ParsedReceiptFields = {};
 
   if (body.originBank !== undefined) {
@@ -36,7 +30,6 @@ export function parseTransferReceiptFields(
   if (body.userNote !== undefined) {
     fields.userNote = typeof body.userNote === "string" ? body.userNote : null;
   }
-
   if (body.transferDate !== undefined) {
     if (body.transferDate === null || body.transferDate === "") {
       fields.transferDate = null;
@@ -50,7 +43,6 @@ export function parseTransferReceiptFields(
       return { ok: false, error: "Fecha de transferencia inválida." };
     }
   }
-
   if (body.reportedAmountCentavosMxn !== undefined) {
     if (body.reportedAmountCentavosMxn === null || body.reportedAmountCentavosMxn === "") {
       fields.reportedAmountCentavosMxn = null;
@@ -72,10 +64,8 @@ export function parseTransferReceiptFields(
       fields.reportedAmountCentavosMxn = Math.round(pesos * 100);
     }
   }
-
   return { ok: true, fields };
 }
-
 export function serializeAdminTransferRequest(row: AdminTransferRequestItem) {
   return {
     ...serializeTransferRequest(row),
@@ -88,7 +78,6 @@ export function serializeAdminTransferRequest(row: AdminTransferRequestItem) {
     issuedCouponCode: row.issuedCouponCode ?? null,
   };
 }
-
 export const COUPON_ERROR_COPY: Record<CouponErrorReason, { status: number; message: string }> = {
   no_existe: {
     status: 404,

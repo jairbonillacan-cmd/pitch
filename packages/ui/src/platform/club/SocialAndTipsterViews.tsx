@@ -411,6 +411,7 @@ export function TipsterPortalClubView({
           new Date(row.createdAtIso).toLocaleDateString("es-MX", {
             day: "2-digit",
             month: "short",
+            timeZone: "America/Mexico_City",
           }),
       },
       {
@@ -456,8 +457,8 @@ export function TipsterPortalClubView({
         render: (row) => (
           <span className="pl-ta-muted-text">
             {row.paidOutAtIso
-              ? `Pagado ${new Date(row.paidOutAtIso).toLocaleDateString("es-MX")}${row.payoutNote ? ` · ${row.payoutNote}` : ""}`
-              : `Libera ${new Date(row.clearsAtIso).toLocaleDateString("es-MX")}${row.payoutNote ? ` · ${row.payoutNote}` : ""}`}
+              ? `Pagado ${new Date(row.paidOutAtIso).toLocaleDateString("es-MX", { timeZone: "America/Mexico_City" })}${row.payoutNote ? ` · ${row.payoutNote}` : ""}`
+              : `Libera ${new Date(row.clearsAtIso).toLocaleDateString("es-MX", { timeZone: "America/Mexico_City" })}${row.payoutNote ? ` · ${row.payoutNote}` : ""}`}
           </span>
         ),
       },

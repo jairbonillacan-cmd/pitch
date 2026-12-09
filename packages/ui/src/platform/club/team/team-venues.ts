@@ -67,7 +67,6 @@ const US = { country: "Estados Unidos", flagSlug: "estados-unidos" } as const;
 const CA = { country: "Canadá", flagSlug: "canada" } as const;
 
 const TEAM_VENUE_DIRECTORY: Readonly<Record<string, ClubVenueEntry>> = {
-  // Liga MX (18)
   "liga-mx.america": { ...MX, region: "Ciudad de México", city: "Benito Juárez", stadium: "Estadio Ciudad de los Deportes" },
   "liga-mx.atlante": { ...MX, region: "Morelos", city: "Zacatepec", stadium: "Estadio Agustín Coruco Díaz" },
   "liga-mx.atlas": { ...MX, region: "Jalisco", city: "Guadalajara", stadium: "Estadio Jalisco" },
@@ -87,7 +86,6 @@ const TEAM_VENUE_DIRECTORY: Readonly<Record<string, ClubVenueEntry>> = {
   "liga-mx.tijuana": { ...MX, region: "Baja California", city: "Tijuana", stadium: "Estadio Caliente" },
   "liga-mx.toluca": { ...MX, region: "Estado de México", city: "Toluca", stadium: "Estadio Nemesio Díez" },
 
-  // Premier League (20)
   "premier-league.afc-bournemouth": { ...EN, region: "Dorset", city: "Bournemouth", stadium: "Vitality Stadium" },
   "premier-league.arsenal": { ...EN, region: "Gran Londres", city: "Londres", stadium: "Emirates Stadium" },
   "premier-league.aston-villa": { ...EN, region: "Tierras Medias Occidentales", city: "Birmingham", stadium: "Villa Park" },
@@ -109,7 +107,6 @@ const TEAM_VENUE_DIRECTORY: Readonly<Record<string, ClubVenueEntry>> = {
   "premier-league.sunderland": { ...EN, region: "Tyne y Wear", city: "Sunderland", stadium: "Stadium of Light" },
   "premier-league.tottenham-hotspur": { ...EN, region: "Gran Londres", city: "Londres", stadium: "Tottenham Hotspur Stadium" },
 
-  // LaLiga (20)
   "laliga.alaves": { ...ES, region: "País Vasco", city: "Vitoria-Gasteiz", stadium: "Mendizorroza" },
   "laliga.athletic-club": { ...ES, region: "País Vasco", city: "Bilbao", stadium: "San Mamés" },
   "laliga.atletico-madrid": { ...ES, region: "Comunidad de Madrid", city: "Madrid", stadium: "Riyadh Air Metropolitano" },
@@ -131,7 +128,6 @@ const TEAM_VENUE_DIRECTORY: Readonly<Record<string, ClubVenueEntry>> = {
   "laliga.valencia": { ...ES, region: "Comunidad Valenciana", city: "Valencia", stadium: "Mestalla" },
   "laliga.villarreal": { ...ES, region: "Comunidad Valenciana", city: "Villarreal", stadium: "Estadio de la Cerámica" },
 
-  // Bundesliga (18)
   "bundesliga.augsburg": { ...DE, region: "Baviera", city: "Augsburgo", stadium: "WWK Arena" },
   "bundesliga.bayer-leverkusen": { ...DE, region: "Renania del Norte-Westfalia", city: "Leverkusen", stadium: "BayArena" },
   "bundesliga.bayern-munchen": { ...DE, region: "Baviera", city: "Múnich", stadium: "Allianz Arena" },
@@ -152,7 +148,6 @@ const TEAM_VENUE_DIRECTORY: Readonly<Record<string, ClubVenueEntry>> = {
   "bundesliga.union-berlin": { ...DE, region: "Estado de Berlín", city: "Berlín", stadium: "Stadion An der Alten Försterei" },
   "bundesliga.werder-bremen": { ...DE, region: "Estado de Bremen", city: "Bremen", stadium: "Weserstadion" },
 
-  // Serie A (20)
   "serie-a.atalanta-bc": { ...IT, region: "Lombardía", city: "Bérgamo", stadium: "Gewiss Stadium" },
   "serie-a.bologna": { ...IT, region: "Emilia-Romaña", city: "Bolonia", stadium: "Stadio Renato Dall'Ara" },
   "serie-a.cagliari": { ...IT, region: "Cerdeña", city: "Cagliari", stadium: "Unipol Domus" },
@@ -174,7 +169,6 @@ const TEAM_VENUE_DIRECTORY: Readonly<Record<string, ClubVenueEntry>> = {
   "serie-a.udinese": { ...IT, region: "Friuli-Venecia Julia", city: "Údine", stadium: "Bluenergy Stadium" },
   "serie-a.venezia": { ...IT, region: "Véneto", city: "Venecia", stadium: "Stadio Pier Luigi Penzo" },
 
-  // Ligue 1 (18)
   "ligue-1.aj-auxerre": { ...FR, region: "Borgoña-Franco Condado", city: "Auxerre", stadium: "Stade de l'Abbé-Deschamps" },
   "ligue-1.angers-sco": { ...FR, region: "Países del Loira", city: "Angers", stadium: "Stade Raymond-Kopa" },
   "ligue-1.es-troyes": { ...FR, region: "Gran Este", city: "Troyes", stadium: "Stade de l'Aube" },
@@ -197,7 +191,6 @@ const TEAM_VENUE_DIRECTORY: Readonly<Record<string, ClubVenueEntry>> = {
   "ligue-1.strasbourg": { ...FR, region: "Gran Este", city: "Estrasburgo", stadium: "Stade de la Meinau" },
   "ligue-1.toulouse": { ...FR, region: "Occitania", city: "Toulouse", stadium: "Stadium de Toulouse" },
 
-  // NFL (32)
   "nfl.arizona-cardinals": { ...US, region: "Arizona", city: "Glendale", stadium: "State Farm Stadium" },
   "nfl.atlanta-falcons": { ...US, region: "Georgia", city: "Atlanta", stadium: "Mercedes-Benz Stadium" },
   "nfl.baltimore-ravens": { ...US, region: "Maryland", city: "Baltimore", stadium: "M&T Bank Stadium" },
@@ -231,7 +224,6 @@ const TEAM_VENUE_DIRECTORY: Readonly<Record<string, ClubVenueEntry>> = {
   "nfl.tennessee-titans": { ...US, region: "Tennessee", city: "Nashville", stadium: "Nissan Stadium" },
   "nfl.washington-commanders": { ...US, region: "Maryland", city: "Landover", stadium: "Northwest Stadium" },
 
-  // NBA (30)
   "nba.atlanta-hawks": { ...US, region: "Georgia", city: "Atlanta", stadium: "State Farm Arena" },
   "nba.boston-celtics": { ...US, region: "Massachusetts", city: "Boston", stadium: "TD Garden" },
   "nba.brooklyn-nets": { ...US, region: "Nueva York", city: "Brooklyn", stadium: "Barclays Center" },
@@ -263,7 +255,6 @@ const TEAM_VENUE_DIRECTORY: Readonly<Record<string, ClubVenueEntry>> = {
   "nba.utah-jazz": { ...US, region: "Utah", city: "Salt Lake City", stadium: "Delta Center" },
   "nba.washington-wizards": { ...US, region: "Distrito de Columbia", city: "Washington D. C.", stadium: "Capital One Arena" },
 
-  // NHL (32)
   "nhl.anaheim-ducks": { ...US, region: "California", city: "Anaheim", stadium: "Honda Center" },
   "nhl.boston-bruins": { ...US, region: "Massachusetts", city: "Boston", stadium: "TD Garden" },
   "nhl.buffalo-sabres": { ...US, region: "Nueva York", city: "Búfalo", stadium: "KeyBank Center" },
@@ -319,10 +310,6 @@ function cleanSnapshotVenue(rawVenue: string | null | undefined): {
   return { stadium: trimmed, city: null };
 }
 
-/**
- * Resuelve la jerarquía geográfica completa de un club o selección:
- * País → Estado / Provincia / Región → Ciudad → Estadio.
- */
 export function resolveTeamVenueGeo(
   league: string,
   teamSlug: string,
@@ -333,7 +320,6 @@ export function resolveTeamVenueGeo(
   const cleanSlug = teamSlug.includes(".") ? teamSlug.split(".")[1]! : teamSlug;
   const entry = TEAM_VENUE_DIRECTORY[`${canonicalLeague}.${cleanSlug}`];
   const parsedFallback = cleanSnapshotVenue(fallbackVenueName);
-
   if (entry) {
     const circularFlag = resolveCircularCountryFlag(entry.flagSlug, entry.country);
     return {
@@ -345,7 +331,6 @@ export function resolveTeamVenueGeo(
       flagSrcSet: circularFlag?.srcSet ?? null,
     };
   }
-
   if (isNationalCompetition(canonicalLeague)) {
     const nat = findNationalTeamDef(cleanSlug) ?? findNationalTeamDef(teamName);
     const circularFlag = resolveCircularCountryFlag(
@@ -361,7 +346,6 @@ export function resolveTeamVenueGeo(
       flagSrcSet: circularFlag?.srcSet ?? null,
     };
   }
-
   const def = LEAGUE_DEFAULT_COUNTRY[canonicalLeague];
   if (!def && !parsedFallback.stadium) return null;
   const circularFlag = resolveCircularCountryFlag(def?.flagSlug ?? null, def?.country ?? null);

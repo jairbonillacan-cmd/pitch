@@ -1,21 +1,3 @@
-/**
- * `pnpm --filter @pitchlab/ingest history:providers [flags]`
- *
- * Junta históricos de Bzzoiro (xG, alineaciones, bajas) y 5DollarFootballAPI (córners,
- * tarjetas, momios de Bet365) para entrenar los motores de fútbol.
- *
- *   --provider=bzzoiro|fivedollar|all   (por defecto: all)
- *   --leagues=liga-mx,premier-league    (por defecto: todas las del proveedor)
- *   --seasons=3                         Bzzoiro: temporadas más recientes por liga
- *   --no-details                        Bzzoiro: sin stats ni alineaciones (1 llamada por página)
- *   --max-requests=3000                 tope de peticiones reales por proveedor en la corrida
- *   --max-odds=40                       5Dollar: momios nuevos a pedir (1 petición cada uno)
- *   --offline                           solo caché
- *
- * Salida (ignorada por Git, la licencia no permite redistribuir el dato crudo):
- *   data/history/research/<proveedor>/<liga>.jsonl  y  .../manifest.json
- * Cada corrida suma a lo ya guardado, así la ventana móvil del plan gratis se acumula.
- */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { parseStrictFiniteNumber } from "@pitchlab/contracts";
@@ -34,11 +16,9 @@ import {
   type FiveDollarLeagueKey,
 } from "./fivedollar.js";
 import { createProviderClient, ProviderBudgetExhaustedError } from "./http.js";
-
 const ROOT_DIR = resolve(import.meta.dirname, "..", "..", "..", "..");
 const RAW_DIR = join(ROOT_DIR, "data", "history", "raw");
 const OUT_DIR = join(ROOT_DIR, "data", "history", "research");
-
 interface Flags {
   provider: "bzzoiro" | "fivedollar" | "all";
   leagues: string[] | null;
@@ -48,7 +28,6 @@ interface Flags {
   maxOdds: number;
   offline: boolean;
 }
-
 function parseFlags(argv: readonly string[]): Flags {
   const flags: Flags = {
     provider: "all",
@@ -87,7 +66,6 @@ function parseFlags(argv: readonly string[]): Flags {
   }
   return flags;
 }
-
 function readJsonl<T>(file: string): T[] {
   if (!existsSync(file)) return [];
   return readFileSync(file, "utf8")
@@ -95,8 +73,6 @@ function readJsonl<T>(file: string): T[] {
     .filter((line) => line.trim())
     .map((line) => JSON.parse(line) as T);
 }
-
-/** Une lo nuevo con lo guardado: el registro nuevo gana, salvo que pierda datos que ya había. */
 function upsertById<T extends { providerMatchId: number; kickoffUtc: string }>(
   existing: readonly T[],
   incoming: readonly T[],
@@ -110,12 +86,10 @@ function upsertById<T extends { providerMatchId: number; kickoffUtc: string }>(
   }
   return [...byId.values()].sort((a, b) => a.kickoffUtc.localeCompare(b.kickoffUtc));
 }
-
 function writeJsonl(file: string, rows: readonly unknown[]): void {
   mkdirSync(resolve(file, ".."), { recursive: true });
   writeFileSync(file, rows.map((row) => JSON.stringify(row)).join("\n") + (rows.length ? "\n" : ""), "utf8");
 }
-
 interface ManifestEntry {
   league: string;
   rows: number;
@@ -126,7 +100,6 @@ interface ManifestEntry {
   firstKickoff: string | null;
   lastKickoff: string | null;
 }
-
 function writeManifest(provider: string, entries: ManifestEntry[], extra: Record<string, unknown>): string {
   const file = join(OUT_DIR, provider, "manifest.json");
   const previous = existsSync(file)
@@ -153,7 +126,6 @@ function writeManifest(provider: string, entries: ManifestEntry[], extra: Record
   );
   return file;
 }
-
 async function runBzzoiro(flags: Flags): Promise<void> {
   const cfg = readProviderConfigs().bzzoiro;
   if (!cfg.enabled && !flags.offline) {
@@ -173,7 +145,6 @@ async function runBzzoiro(flags: Flags): Promise<void> {
   const entries: ManifestEntry[] = [];
   let exhausted = false;
   let fatal: unknown = null;
-
   for (const league of leagues) {
     if (exhausted || fatal) break;
     const collected = [];
@@ -199,12 +170,10 @@ async function runBzzoiro(flags: Flags): Promise<void> {
         console.log(`[bzzoiro] ${error.message} Guardo lo juntado y sigo en la próxima corrida.`);
         exhausted = true;
       } else {
-        // Lo bajado ya está en caché; se guarda lo juntado y se reporta el error al final.
         console.log(`[bzzoiro] Error en ${league}; guardo lo juntado. Vuelve a correr para seguir.`);
         fatal = error;
       }
     }
-
     const file = join(OUT_DIR, "bzzoiro", `${league}.jsonl`);
     const rows = upsertById(readJsonl<(typeof collected)[number]>(file), collected, (prev, next) => ({
       ...next,
@@ -222,12 +191,10 @@ async function runBzzoiro(flags: Flags): Promise<void> {
     });
     console.log(`[bzzoiro] ${league}: ${rows.length} partidos → ${file}`);
   }
-
   const manifest = writeManifest("bzzoiro", entries, { requestsThisRun: client.stats.requests });
   console.log(`[bzzoiro] peticiones: ${client.stats.requests} · desde caché: ${client.stats.cacheHits} · ${manifest}`);
   if (fatal) throw fatal;
 }
-
 async function runFiveDollar(flags: Flags): Promise<void> {
   const cfg = readProviderConfigs().fivedollar;
   if (!cfg.enabled && !flags.offline) {
@@ -248,7 +215,6 @@ async function runFiveDollar(flags: Flags): Promise<void> {
   );
   const entries: ManifestEntry[] = [];
   let oddsBudget = flags.maxOdds;
-
   for (const league of leagues) {
     if (!paid && !FIVEDOLLAR_LEAGUES[league].freePlan) {
       console.log(`[fivedollar] ${league}: necesita plan Pro, la salto.`);
@@ -281,7 +247,6 @@ async function runFiveDollar(flags: Flags): Promise<void> {
       `[fivedollar] ${league}: ${rows.length} partidos, ${result.oddsFetched} momios nuevos, ${result.oddsPending} pendientes → ${file}`,
     );
   }
-
   const manifest = writeManifest("fivedollar", entries, {
     plan,
     attributionRequired: !paid,
@@ -289,14 +254,12 @@ async function runFiveDollar(flags: Flags): Promise<void> {
   });
   console.log(`[fivedollar] peticiones: ${client.stats.requests} · desde caché: ${client.stats.cacheHits} · ${manifest}`);
 }
-
 async function main(): Promise<void> {
   loadRootEnvFiles(ROOT_DIR);
   const flags = parseFlags(process.argv.slice(2));
   if (flags.provider === "all" || flags.provider === "bzzoiro") await runBzzoiro(flags);
   if (flags.provider === "all" || flags.provider === "fivedollar") await runFiveDollar(flags);
 }
-
 main().catch((error: unknown) => {
   console.error("[history:providers] Error fatal:", error instanceof Error ? error.message : error);
   process.exit(1);

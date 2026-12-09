@@ -251,10 +251,18 @@ describe("Experiencia progresiva, caché corta SWR y proyección /resultados", (
       path.join(REPO_ROOT, "apps/web/app/shell-ergonomics.css"),
       "utf8",
     );
+    const homeCss = fs.readFileSync(
+      path.join(REPO_ROOT, "apps/web/app/club-home.css"),
+      "utf8",
+    );
     expect(shellCss).toContain("@starting-style");
-    expect(shellCss).toContain(".pl-astro-row.pl-home-md-row");
     expect(shellCss).toContain("prefers-reduced-motion: reduce");
     expect(shellCss).not.toMatch(/backdrop-filter\s*:/i);
     expect(shellCss).not.toMatch(/transition[^;]*box-shadow/i);
+    expect(homeCss).toContain("@starting-style");
+    expect(homeCss).toContain(".pl-astro-row.pl-home-md-row");
+    expect(homeCss).toContain("prefers-reduced-motion: reduce");
+    expect(homeCss).not.toMatch(/backdrop-filter\s*:/i);
+    expect(homeCss).not.toMatch(/transition[^;]*box-shadow/i);
   });
 });

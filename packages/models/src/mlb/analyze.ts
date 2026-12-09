@@ -1,13 +1,3 @@
-/**
- * `GameAnalysis` para MLB a partir de las ratings walk-forward (`ratings.ts`).
- *
- * Mercados publicados:
- *  - Ganador (ML, incluye entradas extra)
- *  - Run line (±1.5 carreras)
- *  - Total de carreras (Over/Under, con resolución de entradas extra)
- *  - Carreras por equipo
- * FD-16: cero menciones a proveedores o algoritmos internos en la copia visible.
- */
 import {
   asMarketKey,
   formatCutTimestamp,
@@ -18,7 +8,6 @@ import {
 } from "@pitchlab/contracts";
 import { candidatesFromGroups, confidenceIndex, selectPicks } from "../picks.js";
 import type { MlbPrediction } from "./ratings.js";
-
 export interface MlbAnalysisInput {
   game: GameDTO;
   prediction: MlbPrediction;
@@ -31,14 +20,11 @@ export interface MlbAnalysisInput {
   publishedAt: string;
   source: string;
 }
-
 const clampP = (p: number) => Math.min(1 - 1e-4, Math.max(1e-4, p));
-
 function halfLine(x: number): number {
   const h = Math.round(x * 2) / 2;
   return Number.isInteger(h) ? h + 0.5 : h;
 }
-
 function poissonPmf(lambda: number, max: number): number[] {
   const out = [Math.exp(-Math.max(0.05, lambda))];
   for (let i = 1; i <= max; i++) {
@@ -47,19 +33,14 @@ function poissonPmf(lambda: number, max: number): number[] {
   return out;
 }
 
-/**
- * Construye el análisis completo de un partido MLB respetando contratos y Cero-Fuga.
- */
 export function analyzeMlbGame(input: MlbAnalysisInput): GameAnalysis {
   const { game, prediction: p, inputsAsOf, publishedAt, source } = input;
   const max = 20;
   const ph = poissonPmf(p.expectedHome, max);
   const pa = poissonPmf(p.expectedAway, max);
-
   const totalLine = halfLine(p.expectedTotal);
   const hLine = halfLine(p.expectedHome);
   const aLine = halfLine(p.expectedAway);
-
   let homeWin = 0;
   let homeByTwo = 0;
   let awayByTwo = 0;
@@ -71,7 +52,6 @@ export function analyzeMlbGame(input: MlbAnalysisInput): GameAnalysis {
     for (let j = 0; j <= max; j++) {
       const pr = ph[i]! * pa[j]!;
       if (i === j) {
-        // Desempate en entradas extra suma al menos +1 carrera al ganador
         homeWin += pr * p.pHome;
         if (i + j + 1 > totalLine) over += pr;
         if (i + 1 > hLine) homeOver += pr * p.pHome;
@@ -88,7 +68,6 @@ export function analyzeMlbGame(input: MlbAnalysisInput): GameAnalysis {
       if (j > aLine) awayOver += pr;
     }
   }
-
   const pHome = clampP(0.5 * p.pHome + 0.5 * homeWin);
   const pAway = clampP(1 - pHome);
   const homeFav = pHome >= 0.5;
@@ -108,7 +87,6 @@ export function analyzeMlbGame(input: MlbAnalysisInput): GameAnalysis {
     p: prob,
     fairOdds: 1 / prob,
   });
-
   const sign = (x: number) => (x > 0 ? "+" : "");
   const marketGroups: AnalysisMarketGroup[] = [
     {
@@ -142,11 +120,9 @@ export function analyzeMlbGame(input: MlbAnalysisInput): GameAnalysis {
       ],
     },
   ];
-
   const probabilities: MarketProbability[] = marketGroups.flatMap((g) =>
     g.rows.map((r) => ({ market: r.market, selection: r.label, line: r.line, p: r.p, fairOdds: r.fairOdds })),
   );
-
   const cut = formatCutTimestamp(inputsAsOf);
   const steps = [
     `Sincronizando MLB · corte ${cut}`,
@@ -156,7 +132,6 @@ export function analyzeMlbGame(input: MlbAnalysisInput): GameAnalysis {
     "Simulando 9 entradas y desempate de entradas extra",
     `${probabilities.length} mercados calculados`,
   ];
-
   const restText = (r: number | null) =>
     r === null ? "sin dato" : r === 0 ? "jugó ayer" : `${r} días de descanso`;
   const factors = [
@@ -179,7 +154,6 @@ export function analyzeMlbGame(input: MlbAnalysisInput): GameAnalysis {
       detail: `${game.away.code}: ${restText(p.restAway)}`,
     },
   ];
-
   if (input.homeStarterName || input.awayStarterName) {
     factors.push({
       key: "pitchers",
@@ -188,20 +162,17 @@ export function analyzeMlbGame(input: MlbAnalysisInput): GameAnalysis {
       detail: `${game.away.code}: ${input.awayStarterName ?? "Por definir"}`,
     });
   }
-
   const picks = selectPicks(candidatesFromGroups(marketGroups), { maxScore: 30 });
   const confidence = confidenceIndex({
     favorite: Math.max(pHome, pAway),
     minGamesPlayed: Math.min(input.homeGamesPlayed, input.awayGamesPlayed),
     outcomes: 2,
   });
-
   const leader = pHome >= pAway ? game.home.shortName : game.away.shortName;
   const why = [
     `${leader} gana en ${Math.round(Math.max(pHome, pAway) * 100)} % de las simulaciones en 9 entradas y entradas extra.`,
     `Carreras esperadas: ${p.expectedTotal.toFixed(1)} totales (${p.expectedHome.toFixed(1)} de ${game.home.shortName} y ${p.expectedAway.toFixed(1)} de ${game.away.shortName}).`,
   ];
-
   return {
     game: game.id,
     picks: picks.map((pk) => ({ ...pk, market: asMarketKey(pk.market) })),

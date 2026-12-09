@@ -4,7 +4,6 @@ import { fileURLToPath } from "node:url";
 
 export const MIGRATIONS_DIR = join(dirname(fileURLToPath(import.meta.url)), "..", "migrations");
 
-/** Ejecuta las migraciones SQL en orden con cualquier cliente que acepte SQL crudo. */
 export async function applyMigrations(exec: (sql: string) => Promise<unknown>): Promise<string[]> {
   const files = readdirSync(MIGRATIONS_DIR)
     .filter((f) => f.endsWith(".sql"))
