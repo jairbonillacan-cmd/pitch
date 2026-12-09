@@ -24,6 +24,7 @@ import "../../../apps/web/app/sport-outlook.css";
 import "../../../apps/web/app/picks-screener.css";
 import "../../../apps/web/app/atomic-kit.css";
 import "../../../apps/web/app/shell-ergonomics.css";
+import "../../../apps/web/app/club-home.css";
 import "../../../apps/web/app/sofascore-kit.css";
 import "../../../apps/web/app/parlays-builder.css";
 import "../../../apps/web/app/props-betlab.css";
