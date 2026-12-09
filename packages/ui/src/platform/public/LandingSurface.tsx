@@ -1,18 +1,21 @@
 import React from "react";
 import type { PlatformDataset } from "../types";
 import { SPACETIME_ENGINES, SPACETIME_METRICS_HEADLINE } from "../spacetime-catalog";
-import { FeatureShowcaseIsland, HeroMatchDemoIsland, PricingCardIsland } from "./LandingClientIslands";
+import {
+  FeatureShowcaseIsland,
+  HeroMatchDemoIsland,
+  PricingCardIsland,
+} from "./LandingCoreIslands";
+import { FaqSection } from "./LandingFaqSection";
+import { ClosingCtaSection, PublicSiteShell } from "./PublicSiteShell";
 import {
   buildFinishedResultItems,
   buildHeroLeagueCards,
   buildParlayDemoData,
-  ClosingCtaSection,
-  FaqSection,
-  PublicSiteShell,
   type LandingFinishedResultItem,
   type LandingHeroLeagueCard,
   type LandingParlayDemoData,
-} from "./PublicSiteSections";
+} from "./landing-builders";
 
 export interface LandingSurfaceProps {
   hasSession?: boolean;
@@ -72,14 +75,27 @@ export function LandingSurface({
             <p className="pl-lp-fine">7 días sin tarjeta · No somos casa de apuestas · Solo mayores de 18.</p>
           </div>
           <figure className="pl-clean-hero-device">
-            <img
-              src="/landing/app-phones.webp"
-              width={913}
-              height={1000}
-              fetchPriority="high"
-              decoding="async"
-              alt="Inicio de PitchLab y ficha del partido Pumas UNAM contra Rayados de Monterrey"
-            />
+            <picture>
+              <source
+                type="image/avif"
+                srcSet="/landing/app-phones-520w.avif 520w, /landing/app-phones.avif 913w"
+                sizes="(max-width: 768px) 92vw, 480px"
+              />
+              <source
+                type="image/webp"
+                srcSet="/landing/app-phones-520w.webp 520w, /landing/app-phones.webp 913w"
+                sizes="(max-width: 768px) 92vw, 480px"
+              />
+              <img
+                src="/landing/app-phones.webp"
+                width={913}
+                height={1000}
+                fetchPriority="high"
+                loading="eager"
+                decoding="async"
+                alt="Inicio de PitchLab y ficha del partido Pumas UNAM contra Rayados de Monterrey"
+              />
+            </picture>
           </figure>
         </div>
       </section>

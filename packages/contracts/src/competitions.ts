@@ -1,4 +1,4 @@
-import { asLeagueId, type LeagueId } from "./ids";
+import { asLeagueId, type LeagueId } from "./ids-pure";
 import { getLeagueCapability } from "./league-capabilities.js";
 import type { PlatformSport } from "./view-models";
 

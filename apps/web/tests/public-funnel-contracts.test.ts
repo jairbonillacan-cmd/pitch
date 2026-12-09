@@ -93,10 +93,11 @@ describe("Contratos del embudo público, ISR y FD-16", () => {
     );
     expect(authOnboarding).toContain("inline-flex min-h-11 sm:min-h-0 items-center");
 
-    const v4Css = readFileSync(join(WEB_ROOT, "app/pitchlab-v4.css"), "utf8");
-    expect(v4Css).toMatch(/\.pl-referral-code-btn\s*\{[^}]*min-height:\s*44px[^}]*min-width:\s*44px/s);
-    expect(v4Css).toMatch(/\.pl-referral-login-link\s*\{[^}]*min-height:\s*44px[^}]*min-width:\s*44px/s);
-    expect(v4Css).toMatch(/\.pl-auth-link\s*\{[^}]*min-height:\s*44px[^}]*min-width:\s*44px/s);
+    const referralCss = readFileSync(join(WEB_ROOT, "app/referral-card.css"), "utf8");
+    const authCss = readFileSync(join(WEB_ROOT, "app/auth-surfaces.css"), "utf8");
+    expect(referralCss).toMatch(/\.pl-referral-code-btn\s*\{[^}]*min-height:\s*44px[^}]*min-width:\s*44px/s);
+    expect(referralCss).toMatch(/\.pl-referral-login-link\s*\{[^}]*min-height:\s*44px[^}]*min-width:\s*44px/s);
+    expect(authCss).toMatch(/\.pl-auth-link\s*\{[^}]*min-height:\s*44px[^}]*min-width:\s*44px/s);
   });
 
   it("resuelve invitación corta /i/SOFIA5 sin BD y mantiene Cero-Fuga en /u y /p", async () => {

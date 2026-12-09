@@ -25,6 +25,11 @@ const PRODUCT_LEAGUE_SET: ReadonlySet<string> = new Set(PRODUCT_LEAGUES);
 const DEFERRED_STATIC_PATHS: ReadonlySet<string> = new Set([
   "/app",
   "/app/picks",
+  "/app/props",
+  "/app/comparar",
+  "/app/alertas",
+  "/app/notifications",
+  "/app/juego-responsable",
   "/app/historial",
   "/app/account",
   "/app/admin",
@@ -153,6 +158,7 @@ export function normalizeClubPath(rawPath: string | null | undefined): string {
 export function shouldDeferLayoutDataset(rawPath: string | null | undefined): boolean {
   const pathOnly = normalizeClubPath(rawPath);
   if (DEFERRED_STATIC_PATHS.has(pathOnly)) return true;
+  if (pathOnly.startsWith("/app/u/")) return true;
   if (!pathOnly.startsWith("/app/")) return false;
   const firstSegment = pathOnly.slice("/app/".length).split("/", 1)[0] ?? "";
   return firstSegment.length > 0 && PRODUCT_LEAGUE_SET.has(firstSegment);

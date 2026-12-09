@@ -2,11 +2,8 @@ import { cache } from "react";
 import { cookies, headers } from "next/headers";
 import {
   createDb,
-  hasActivePaseTotal,
-  isActiveTipsterUser,
-  signupCompleted,
+  loadViewerAccessByAuthUserId,
   suggestHandle,
-  viewerProfile,
   type Db,
 } from "@pitchlab/db";
 import { getAuth } from "./auth";
@@ -85,8 +82,9 @@ export const getViewerAccess = cache(async (): Promise<ViewerAccess> => {
       const session = await auth.api.getSession({ headers: await headers() });
       if (session) {
         db ??= createDb(url);
-        const userId = await profileIdForAuthUser(db, session.user.id);
-        if (!userId) {
+        const now = new Date();
+        const snap = await loadViewerAccessByAuthUserId(db, session.user.id, now);
+        if (!snap) {
           return {
             via: "account",
             signupComplete: false,
@@ -96,30 +94,26 @@ export const getViewerAccess = cache(async (): Promise<ViewerAccess> => {
             profile: null,
           };
         }
-        const now = new Date();
-        const [complete, pass, row, tipster] = await Promise.all([
-          signupCompleted(db, userId),
-          hasActivePaseTotal(db, userId, now),
-          viewerProfile(db, userId),
-          isActiveTipsterUser(db, userId),
-        ]);
         const verifiedAdmin = Boolean(session.user.emailVerified) && isAdminEmail(session.user.email);
         const displayName =
-          row?.displayName?.trim() || session.user.name?.trim() || session.user.email.split("@")[0] || "Socio";
+          snap.profile.displayName?.trim() ||
+          session.user.name?.trim() ||
+          session.user.email.split("@")[0] ||
+          "Socio";
         const profile: AccountProfile = {
-          handle: row?.handle ?? null,
+          handle: snap.profile.handle ?? null,
           displayName,
           initials: initialsOf(displayName),
-          avatarUrl: row?.avatarUrl ?? null,
-          referralCode: row?.referralCode ?? null,
-          suggestedHandle: row?.handle ? null : await suggestHandle(db, displayName),
+          avatarUrl: snap.profile.avatarUrl ?? null,
+          referralCode: snap.profile.referralCode ?? null,
+          suggestedHandle: snap.profile.handle ? null : await suggestHandle(db, displayName),
         };
         return {
           via: "account",
-          signupComplete: complete,
-          fullAccess: complete && (pass || verifiedAdmin),
-          isAdmin: complete && verifiedAdmin,
-          isTipster: complete && tipster,
+          signupComplete: snap.signupComplete,
+          fullAccess: snap.signupComplete && (snap.hasActivePass || verifiedAdmin),
+          isAdmin: snap.signupComplete && verifiedAdmin,
+          isTipster: snap.signupComplete && snap.isTipster,
           profile,
         };
       }

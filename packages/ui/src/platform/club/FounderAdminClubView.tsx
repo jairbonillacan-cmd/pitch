@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useCallback, useId, useMemo, useState } from "react";
-import { Switch } from "@heroui/react";
+import { Switch } from "../../components/ui/switch";
 import type { DataHealthReport } from "@pitchlab/contracts";
 import {
   Button,

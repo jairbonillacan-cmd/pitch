@@ -9,7 +9,7 @@ import {
   type LandingFinishedResultItem,
   type LandingHeroLeagueCard,
   type LandingParlayDemoData,
-} from "@pitchlab/ui/public-sections";
+} from "@pitchlab/ui/landing-builders";
 import { buildServerRawPlatformDataset, withoutGameDetail } from "./platform-data";
 
 export type { LandingFeaturedCommunityPick };

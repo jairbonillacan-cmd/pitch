@@ -5,7 +5,7 @@ import type {
   TeamInjuryEntry,
 } from "./injuries-lineups";
 import { parseStrictFiniteNumber } from "./branded";
-import { asMarketKey, type LeagueId } from "./ids";
+import { asMarketKey, type LeagueId } from "./ids-pure";
 import type {
   AnalysisConfidence,
   AnalysisMarketGroup,

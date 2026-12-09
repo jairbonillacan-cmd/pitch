@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useCallback, useId, useMemo, useRef, useState } from "react";
-import { Switch } from "@heroui/react";
+import { Switch } from "../../../components/ui/switch";
 import {
   COMPETITION_CATALOG,
   isLeagueActiveInWindow,

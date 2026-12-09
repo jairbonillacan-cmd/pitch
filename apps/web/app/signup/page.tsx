@@ -1,3 +1,5 @@
+import "../auth-surfaces.css";
+import "../native-controls.css";
 import "../login-motion.css";
 import React from "react";
 import type { Metadata } from "next";

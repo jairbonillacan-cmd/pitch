@@ -2441,7 +2441,7 @@ html[data-theme="light"] .pl-acct-seg-btn[aria-pressed="true"] {
   border-radius: 50%;
   margin-inline-start: 3px;
   background: var(--share-card-fg);
-  --switch-thumb-offset: calc(100% - 22px - 6px);
+  --switch-thumb-offset: 20px;
 }
 
 .pl-acct-switch[aria-checked="true"] .switch__thumb,

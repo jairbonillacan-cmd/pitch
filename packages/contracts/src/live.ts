@@ -1,4 +1,17 @@
 import { z } from "zod";
+import {
+  LIVE_PHASE_LABEL_ES,
+  isLivePhaseActive,
+  isLivePhaseTerminal,
+  type LivePhase,
+} from "./live-pure";
+
+export {
+  LIVE_PHASE_LABEL_ES,
+  isLivePhaseActive,
+  isLivePhaseTerminal,
+  type LivePhase,
+};
 
 export const LivePhaseSchema = z.enum([
   "scheduled",
@@ -10,7 +23,6 @@ export const LivePhaseSchema = z.enum([
   "cancelled",
   "unknown",
 ]);
-export type LivePhase = z.infer<typeof LivePhaseSchema>;
 
 export const LiveSideSchema = z.enum(["home", "away"]);
 export type LiveSide = z.infer<typeof LiveSideSchema>;
@@ -364,22 +376,3 @@ export interface LiveMatchDetail {
   notice: string | null;
   attribution: string;
 }
-
-export function isLivePhaseActive(phase: LivePhase): boolean {
-  return phase === "live" || phase === "halftime" || phase === "penalties";
-}
-
-export function isLivePhaseTerminal(phase: LivePhase): boolean {
-  return phase === "final" || phase === "postponed" || phase === "cancelled";
-}
-
-export const LIVE_PHASE_LABEL_ES: Record<LivePhase, string> = {
-  scheduled: "Por jugar",
-  live: "En vivo",
-  halftime: "Medio tiempo",
-  penalties: "Penales",
-  final: "Final",
-  postponed: "Pospuesto",
-  cancelled: "Cancelado",
-  unknown: "Sin resultado",
-};

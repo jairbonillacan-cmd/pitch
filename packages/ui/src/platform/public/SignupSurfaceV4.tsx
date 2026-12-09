@@ -1,10 +1,10 @@
 "use client";
 
 import React, { useId, useMemo, useRef, useState } from "react";
-import { parseStrictFiniteNumber } from "@pitchlab/contracts";
+import { parseStrictFiniteNumber } from "@pitchlab/contracts/client";
 import { BrandLogo } from "../../primitives";
 import { isDisposableEmailDomain, normalizeTrialEmail } from "../access-guard";
-import { MaestroIcon } from "../components/MaestroPrimitives";
+import { MaestroIcon } from "../components/MaestroIcon";
 import { BetaPinModal, ToastViewport } from "../components/PlatformOverlays";
 import {
   hasLocalAnalyticsConsent,

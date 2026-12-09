@@ -9,6 +9,7 @@
     "./platform": "./src/platform/index.ts",
     "./account": "./src/platform/club/AccountReferralsClubView.tsx",
     "./landing": "./src/platform/public/LandingSurface.tsx",
+    "./landing-builders": "./src/platform/public/landing-builders.ts",
     "./public-sections": "./src/platform/public/PublicSiteSections.tsx",
     "./auth": "./src/platform/public/AuthAndOnboardingSurfaces.tsx",
     "./login-preview": "./src/platform/public/LoginPreviewPanel.tsx",

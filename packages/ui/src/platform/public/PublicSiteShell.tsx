@@ -100,14 +100,26 @@ export function ClosingCtaSection({
             </a>
           </div>
           <figure className="pl-clean-banner-render">
-            <img
-              src="/landing/cta-ball-cards.webp"
-              width={1480}
-              height={1010}
-              loading="lazy"
-              decoding="async"
-              alt=""
-            />
+            <picture>
+              <source
+                type="image/avif"
+                srcSet="/landing/cta-ball-cards-740w.avif 740w, /landing/cta-ball-cards.avif 1480w"
+                sizes="(max-width: 768px) 92vw, 640px"
+              />
+              <source
+                type="image/webp"
+                srcSet="/landing/cta-ball-cards-740w.webp 740w, /landing/cta-ball-cards.webp 1480w"
+                sizes="(max-width: 768px) 92vw, 640px"
+              />
+              <img
+                src="/landing/cta-ball-cards.webp"
+                width={1480}
+                height={1010}
+                loading="lazy"
+                decoding="async"
+                alt=""
+              />
+            </picture>
           </figure>
         </div>
       </div>

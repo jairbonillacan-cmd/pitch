@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useId } from "react";
-import { Switch } from "@heroui/react";
+import { Switch } from "../../../components/ui/switch";
 import { Button } from "../../../components/ui/primitives";
 import { MaestroIcon } from "../../components/MaestroPrimitives";
 import { usePwaInstallAndPush, type PwaPushTopics } from "../../hooks";

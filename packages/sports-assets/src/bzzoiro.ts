@@ -1,4 +1,4 @@
-import { findNationalTeamDef, isNationalCompetition } from "@pitchlab/contracts";
+import { findNationalTeamDef, isNationalCompetition } from "@pitchlab/contracts/client";
 import { BZZOIRO_TEAM_IDS } from "./bzzoiro-teams.generated";
 import {
   NATIONAL_COMPETITION_ASSETS,

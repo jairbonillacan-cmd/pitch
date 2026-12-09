@@ -8,8 +8,8 @@ import {
   type DailyCalendarCell,
   type MonthlyCalendarGrid,
 } from "../record-stats";
-import { MaestroIcon } from "./MaestroPrimitives";
-import { TopLayerModalDialog } from "./PlatformOverlays";
+import { MaestroIcon } from "./MaestroIcon";
+import { TopLayerModalDialog } from "./TopLayerModalDialog";
 
 const WEEKDAYS_ES = [
   { short: "lun", full: "Lunes" },

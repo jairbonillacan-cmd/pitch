@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useCallback, useId, useMemo, useRef, useState } from "react";
-import { parseStrictFiniteNumber } from "@pitchlab/contracts";
+import { parseStrictFiniteNumber } from "@pitchlab/contracts/client";
 import {
   Button,
   EditorialCard,
@@ -13,9 +13,9 @@ import {
   type EditorialTabItem,
   type EditorialTableColumn,
 } from "../../components/ui/primitives";
-import { LeagueBadge, TeamBadge } from "../../sports";
+import { LeagueBadge, TeamBadge } from "../../sports-badges";
 import { DailyResultsCalendar } from "../components/DailyResultsCalendar";
-import { MaestroIcon } from "../components/MaestroPrimitives";
+import { MaestroIcon } from "../components/MaestroIcon";
 import { buildModelDailyCalendar } from "../record-stats";
 import type { LandingFinishedResultItem } from "./PublicSiteSections";
 

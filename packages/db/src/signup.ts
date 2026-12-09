@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { and, countDistinct, eq, gte, inArray, isNotNull, ne, sql } from "drizzle-orm";
 import { grantDays, type Db } from "./billing";
 import { withDbTransaction } from "./client";
-import { referralGrants, tipsterAttributions, tipsterProfiles, trialFingerprints, users } from "./schema";
+import { entitlementGrants, referralGrants, subscriptions, tipsterAttributions, tipsterProfiles, trialFingerprints, users } from "./schema";
 import { ensureUserSpeiReference } from "./transfers";
 const STRICT_CANONICAL_NUMBER_RE = /^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/;
 function parseStrictDbNumber(raw: unknown): number | null {
@@ -481,6 +481,83 @@ export async function viewerProfile(db: Db, userId: string): Promise<ViewerProfi
     .from(users)
     .where(eq(users.id, userId));
   return row ?? null;
+}
+
+export interface ViewerAccessSnapshot {
+  readonly userId: string;
+  readonly signupComplete: boolean;
+  readonly hasActivePass: boolean;
+  readonly isTipster: boolean;
+  readonly profile: ViewerProfile;
+}
+
+const ACTIVE_SUB_STATUSES: ReadonlySet<string> = new Set([
+  "active",
+  "trialing_card",
+  "trialing_no_card",
+]);
+
+export async function loadViewerAccessByAuthUserId(
+  db: Db,
+  authUserId: string,
+  now: Date = new Date(),
+): Promise<ViewerAccessSnapshot | null> {
+  const [row] = await db
+    .select({
+      id: users.id,
+      handle: users.handle,
+      displayName: users.displayName,
+      email: users.email,
+      referralCode: users.referralCode,
+      avatarUrl: users.avatarUrl,
+      isAdult: users.isAdult,
+      termsAcceptedAt: users.termsAcceptedAt,
+      grantEndsAt: sql<Date | string | null>`(SELECT max(${entitlementGrants.endsAt}) FROM ${entitlementGrants} WHERE ${entitlementGrants.userId} = ${users.id} AND ${entitlementGrants.revokedAt} IS NULL)`,
+      subStatus: subscriptions.status,
+      subPeriodEnd: subscriptions.currentPeriodEnd,
+      subGraceUntil: subscriptions.graceUntil,
+      tipsterActive: tipsterProfiles.isActive,
+    })
+    .from(users)
+    .leftJoin(subscriptions, eq(subscriptions.userId, users.id))
+    .leftJoin(tipsterProfiles, eq(tipsterProfiles.userId, users.id))
+    .where(eq(users.authUserId, authUserId))
+    .limit(1);
+
+  if (!row) return null;
+
+  const candidates: number[] = [];
+  if (row.grantEndsAt) {
+    const t = new Date(row.grantEndsAt).getTime();
+    if (Number.isFinite(t)) candidates.push(t);
+  }
+  if (row.subStatus && ACTIVE_SUB_STATUSES.has(row.subStatus) && row.subPeriodEnd) {
+    const t = new Date(row.subPeriodEnd).getTime();
+    if (Number.isFinite(t)) candidates.push(t);
+  }
+  if (row.subStatus === "past_due_grace" && row.subGraceUntil) {
+    const t = new Date(row.subGraceUntil).getTime();
+    if (Number.isFinite(t)) candidates.push(t);
+  }
+  const bestMs = candidates.length > 0 ? Math.max(...candidates) : null;
+  const hasActivePass = bestMs !== null && bestMs > now.getTime();
+  const signupComplete = Boolean(
+    row.isAdult === true && row.handle !== null && row.termsAcceptedAt !== null,
+  );
+
+  return {
+    userId: row.id,
+    signupComplete,
+    hasActivePass,
+    isTipster: row.tipsterActive === true,
+    profile: {
+      handle: row.handle,
+      displayName: row.displayName,
+      email: row.email,
+      referralCode: row.referralCode,
+      avatarUrl: row.avatarUrl,
+    },
+  };
 }
 
 export interface ReferralHostInfo {

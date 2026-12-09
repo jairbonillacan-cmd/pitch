@@ -150,13 +150,11 @@ const baseConfig = {
     "/resultados": SPACETIME_RUNTIME_DATA_FILES,
     "/precio": SPACETIME_RUNTIME_DATA_FILES,
     "/motores": SPACETIME_RUNTIME_DATA_FILES,
-    "/verificacion": SPACETIME_RUNTIME_DATA_FILES,
     "/canjear": SPACETIME_RUNTIME_DATA_FILES,
     "/login": SPACETIME_RUNTIME_DATA_FILES,
     "/onboarding": SPACETIME_RUNTIME_DATA_FILES,
     "/signup": SPACETIME_RUNTIME_DATA_FILES,
     "/p/**": SPACETIME_RUNTIME_DATA_FILES,
-    "/u/**": SPACETIME_RUNTIME_DATA_FILES,
     "/app": SPACETIME_RUNTIME_DATA_FILES,
     "/app/**": SPACETIME_RUNTIME_DATA_FILES,
     "/api/**": SPACETIME_RUNTIME_DATA_FILES,
@@ -173,7 +171,12 @@ const baseConfig = {
   },
   ...(process.env.PITCHLAB_STANDALONE === "1" ? { output: "standalone" } : {}),
   experimental: {
-    optimizePackageImports: ["@pitchlab/ui", "@heroui/react"],
+    optimizePackageImports: [
+      "@pitchlab/ui",
+      "@pitchlab/contracts",
+      "@pitchlab/sports-assets",
+      "@heroui/react",
+    ],
   },
   webpack: (config) => {
     config.resolve.extensionAlias = {

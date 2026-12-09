@@ -8,7 +8,7 @@ import {
   type LeagueId,
   type PlatformSport,
 } from "@pitchlab/contracts";
-import { Switch } from "@heroui/react";
+import { Switch } from "../../components/ui/switch";
 import {
   Button,
   SofascoreCard,
