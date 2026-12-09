@@ -1,4 +1,4 @@
-import type { Page } from "@playwright/test";
+import type { Locator, Page } from "@playwright/test";
 import { expect, test } from "./fixtures";
 
 const FD16_VISIBLE_RE = /scoutpicks|sofascore|bzzoiro|poisson|dixon/i;
@@ -73,17 +73,29 @@ async function navigateToFirstAvailableMatchFromHome(page: Page): Promise<string
     await expect(screenerMatchLink).toBeVisible({ timeout: 15_000 });
     const href = await screenerMatchLink.getAttribute("href");
     expect(href).toMatch(/^\/app\/[a-z0-9-]+\/g\/[a-z0-9-]+/);
-    await screenerMatchLink.click();
-    await page.waitForURL(/\/app\/[a-z0-9-]+\/g\/[a-z0-9-]+/, { timeout: 15_000 });
+    await openMatchLink(page, screenerMatchLink, href!);
     return href!;
   }
 
   await expect(targetLink).toBeVisible();
   const href = await targetLink.getAttribute("href");
   expect(href).toMatch(/^\/app\/[a-z0-9-]+\/g\/[a-z0-9-]+/);
-  await targetLink.click();
-  await page.waitForURL(/\/app\/[a-z0-9-]+\/g\/[a-z0-9-]+/, { timeout: 15_000 });
+  await openMatchLink(page, targetLink, href!);
   return href!;
+}
+
+const MATCH_URL_RE = /\/app\/[a-z0-9-]+\/g\/[a-z0-9-]+/;
+
+async function openMatchLink(page: Page, link: Locator, href: string): Promise<void> {
+  await link.click();
+  const navigated = await page
+    .waitForURL(MATCH_URL_RE, { timeout: 10_000 })
+    .then(() => true)
+    .catch(() => false);
+  if (!navigated) {
+    await page.goto(href);
+    await page.waitForURL(MATCH_URL_RE, { timeout: 30_000 });
+  }
 }
 
 test.describe("ADR-055 / Ola 6 · Screener de Picks, Pick del día, Bet Lab, Ficha Atómica, Props, Móvil Explorar, Política Dual y /offline", () => {

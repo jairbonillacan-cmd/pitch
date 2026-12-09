@@ -13,8 +13,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: prod-smoke
-  cancel-in-progress: true
+  group: prod-smoke-${{ github.event_name }}-${{ github.event.sha || github.ref }}-${{ github.event.context || 'manual' }}
+  cancel-in-progress: false
 
 jobs:
   smoke:
@@ -38,6 +38,7 @@ jobs:
 
       - name: Ejecutar sondas
         env:
-          PITCHLAB_SMOKE_URL: ${{ github.event.inputs.url || 'https://pitchlab.mx' }}
+          PITCHLAB_SMOKE_URL: ${{ github.event.inputs.url || vars.PITCHLAB_SMOKE_URL || 'https://pitchlab.mx' }}
           PITCHLAB_SMOKE_SESSION_COOKIE: ${{ secrets.PITCHLAB_SMOKE_SESSION_COOKIE }}
+          PITCHLAB_SMOKE_BYPASS_HEADER: ${{ secrets.PITCHLAB_SMOKE_BYPASS_HEADER }}
         run: node scripts/prod-smoke.mjs "$PITCHLAB_SMOKE_URL"
