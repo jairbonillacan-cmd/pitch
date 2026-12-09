@@ -336,7 +336,6 @@ function EmblemGraphic({
     <span
       className={badgeClassName}
       data-emblem-kind={kind}
-      data-emblem-loaded={isEmblemLoaded ? "true" : "false"}
       data-emblem-source={
         currentSrc.startsWith("/brand/official/")
           ? "official"
@@ -345,6 +344,7 @@ function EmblemGraphic({
             : "editorial"
       }
       data-emblem-league={league}
+      data-emblem-loaded={isEmblemLoaded ? "true" : "false"}
       data-emblem-dark-pill={needsDarkContrastPill ? "true" : undefined}
       style={{ width: size, height: size }}
       aria-hidden={decorative ? "true" : undefined}
