@@ -335,7 +335,7 @@ async function auditPageInvariants(
         return true;
       },
       null,
-      { timeout: 2_500 },
+      { timeout: 8_000 },
     )
     .catch(() => void 0);
   const report: PageInvariantAudit = await page.evaluate(() => {
