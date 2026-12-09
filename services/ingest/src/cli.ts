@@ -30,6 +30,7 @@ import {
   normalizeFootballDataPremierLeague,
 } from "./adapters/football-data.js";
 import { mergeFootballDataIntoSeason } from "./adapters/football-data-merge.js";
+import { loadCoreSeasonFromBzzoiro } from "./core-league-bzzoiro.js";
 import { fetchEspnLigaMxSeason, normalizeEspnLigaMx } from "./adapters/espn-liga-mx-schedule.js";
 import { espnEventsToFootballData, fetchEspnSoccerEvents } from "./adapters/espn-soccer-results.js";
 import { collectAndWriteLeagueInjuries } from "./adapters/injuries.js";
@@ -53,10 +54,6 @@ import {
   validateLeagueSnapshotCandidate,
 } from "./validation/snapshot-validator.js";
 
-/**
- * Respaldo sin clave: resultados de ESPN fusionados como si vinieran de football-data.org.
- * Sin esto, la jornada pasada se quedaba «por jugar» hasta que openfootball cargara marcadores.
- */
 async function withEspnResults(
   league: keyof typeof FOOTBALL_DATA_COMPETITIONS,
   season: NormalizedOpenFootballSeason,
@@ -78,10 +75,6 @@ async function withEspnResults(
   }
 }
 
-/**
- * Resultados al día para una liga de openfootball: si hay clave de football-data.org se
- * completan marcadores, estados y horas reales; si falla, se sigue con openfootball.
- */
 async function withFootballData(
   league: keyof typeof FOOTBALL_DATA_COMPETITIONS,
   season: NormalizedOpenFootballSeason,
@@ -109,11 +102,6 @@ async function withFootballData(
   }
 }
 
-/**
- * Si la jornada activa aún no tiene partidos finalizados (p. ej. tras cerrarse la jornada del fin
- * de semana), incluye los resultados de la jornada inmediata anterior para que la sección
- * «Resultados» de la liga seleccionada muestre siempre los marcadores más recientes al día de hoy.
- */
 function withRecentFinishedRound(
   activeRoundGames: readonly GameDTO[],
   allGames: readonly GameDTO[],
@@ -291,7 +279,6 @@ async function main() {
   let scheduleAttempts = 0;
 
   if (runSchedule) {
-    // 1. NFL (nflverse CC-BY 4.0)
     if (targetSet.has("nfl")) {
       scheduleAttempts += 1;
       const prevNfl = loadPreviousSnapshot(SNAPSHOTS_ROOT, "nfl");
@@ -308,7 +295,6 @@ async function main() {
             season: 2026,
             referenceDate: dateStr,
           });
-          // La temporada anterior en NFL empeoró el backtest (0.6515 vs 0.6468): apagada por defecto.
           const priorNfl =
             process.env.MODEL_NFL_PRIOR === "1" ? extractNflSeasonRows(nflCsv, 2025) : [];
           writeSeasonResultsFile(SNAPSHOTS_ROOT, {
@@ -335,7 +321,6 @@ async function main() {
       if (ok) scheduleSuccesses += 1;
     }
 
-    // 2. Premier League (football-data.org si existe FOOTBALL_DATA_API_KEY, si no openfootball CC0 + ESPN)
     if (targetSet.has("premier-league")) {
       scheduleAttempts += 1;
       const prevPl = loadPreviousSnapshot(SNAPSHOTS_ROOT, "premier-league");
@@ -348,7 +333,14 @@ async function main() {
         runtimeIncidents,
         buildCandidate: async () => {
           const footballDataKey = process.env.FOOTBALL_DATA_API_KEY?.trim();
-          const normPl = footballDataKey
+          const bzPl = await loadCoreSeasonFromBzzoiro("premier-league", {
+            snapshotsRoot: SNAPSHOTS_ROOT,
+            referenceDate: dateStr,
+            observedAt: updatedAt,
+          });
+          const normPl = bzPl
+            ? bzPl.season
+            : footballDataKey
             ? normalizeFootballDataPremierLeague(
                 await fetchFootballDataPl({
                   apiKey: footballDataKey,
@@ -383,7 +375,7 @@ async function main() {
             games: withRecentFinishedRound(normPl.activeRoundGames, normPl.allGames),
             teamRateInputs: normPl.teamRateInputs,
             updatedAt,
-            source: footballDataKey ? "football-data" : "openfootball+espn",
+            source: bzPl ? bzPl.source : footballDataKey ? "football-data" : "openfootball+espn",
             previousSnapshot: prevPl,
             seasonGames: normPl.allGames,
             priorMatches: priorPl,
@@ -396,7 +388,6 @@ async function main() {
       if (ok) scheduleSuccesses += 1;
     }
 
-    // 3. LaLiga (openfootball CC0 + football-data/ESPN)
     if (targetSet.has("laliga")) {
       scheduleAttempts += 1;
       const prevLl = loadPreviousSnapshot(SNAPSHOTS_ROOT, "laliga");
@@ -408,14 +399,20 @@ async function main() {
         previousSnapshot: prevLl,
         runtimeIncidents,
         buildCandidate: async () => {
-          const { season: normLl, source: sourceLl } = await withFootballData(
-            "laliga",
-            normalizeOpenFootballLaliga(await fetchOpenFootballLaliga(), {
+          const { season: normLl, source: sourceLl } =
+            (await loadCoreSeasonFromBzzoiro("laliga", {
+              snapshotsRoot: SNAPSHOTS_ROOT,
               referenceDate: dateStr,
-            }),
-            dateStr,
-            CACHE_DIR,
-          );
+              observedAt: updatedAt,
+            })) ??
+            (await withFootballData(
+              "laliga",
+              normalizeOpenFootballLaliga(await fetchOpenFootballLaliga(), {
+                referenceDate: dateStr,
+              }),
+              dateStr,
+              CACHE_DIR,
+            ));
           const priorLl = loadPriorMatches("laliga", dateStr);
           writeSeasonResultsFile(SNAPSHOTS_ROOT, {
             league: "laliga",
@@ -445,7 +442,6 @@ async function main() {
       if (ok) scheduleSuccesses += 1;
     }
 
-    // 4. Bundesliga, Serie A y Ligue 1 (openfootball CC0 + football-data/ESPN)
     const extraLeagues = [
       {
         league: "bundesliga" as const,
@@ -479,12 +475,18 @@ async function main() {
         previousSnapshot: previous,
         runtimeIncidents,
         buildCandidate: async () => {
-          const { season: normalized, source: entrySource } = await withFootballData(
-            entry.league,
-            entry.normalize(await entry.fetchSeason(), { referenceDate: dateStr }),
-            dateStr,
-            CACHE_DIR,
-          );
+          const { season: normalized, source: entrySource } =
+            (await loadCoreSeasonFromBzzoiro(entry.league, {
+              snapshotsRoot: SNAPSHOTS_ROOT,
+              referenceDate: dateStr,
+              observedAt: updatedAt,
+            })) ??
+            (await withFootballData(
+              entry.league,
+              entry.normalize(await entry.fetchSeason(), { referenceDate: dateStr }),
+              dateStr,
+              CACHE_DIR,
+            ));
           writeSeasonResultsFile(SNAPSHOTS_ROOT, {
             league: entry.league,
             season: normalized.seasonId,
@@ -513,7 +515,6 @@ async function main() {
       if (ok) scheduleSuccesses += 1;
     }
 
-    // 5. Liga MX: calendario y resultados de la temporada actual desde ESPN (sin clave).
     if (targetSet.has("liga-mx")) {
       scheduleAttempts += 1;
       const prevMx = loadPreviousSnapshot(SNAPSHOTS_ROOT, "liga-mx");
@@ -525,11 +526,17 @@ async function main() {
         previousSnapshot: prevMx,
         runtimeIncidents,
         buildCandidate: async () => {
-          const espnSeason = await fetchEspnLigaMxSeason({
-            cacheDir: CACHE_DIR,
+          const bzMx = await loadCoreSeasonFromBzzoiro("liga-mx", {
+            snapshotsRoot: SNAPSHOTS_ROOT,
             referenceDate: dateStr,
+            observedAt: updatedAt,
           });
-          const normMx = normalizeEspnLigaMx(espnSeason, { referenceDate: dateStr });
+          const normMx = bzMx
+            ? bzMx.season
+            : normalizeEspnLigaMx(
+                await fetchEspnLigaMxSeason({ cacheDir: CACHE_DIR, referenceDate: dateStr }),
+                { referenceDate: dateStr },
+              );
           writeSeasonResultsFile(SNAPSHOTS_ROOT, {
             league: "liga-mx",
             season: normMx.seasonId,
@@ -544,10 +551,12 @@ async function main() {
             seasonId: normMx.seasonId,
             seasonLabel: normMx.seasonLabel,
             periodLabel: normMx.periodLabel,
-            games: normMx.activeRoundGames,
+            games: bzMx
+              ? withRecentFinishedRound(normMx.activeRoundGames, normMx.allGames)
+              : normMx.activeRoundGames,
             teamRateInputs: normMx.teamRateInputs,
             updatedAt,
-            source: "espn",
+            source: bzMx ? bzMx.source : "espn",
             previousSnapshot: prevMx,
             seasonGames: normMx.allGames,
             priorMatches: priorMx,
@@ -560,7 +569,6 @@ async function main() {
     }
   }
 
-  // Parte 2 · Bajas y lesiones (fuentes públicas permitidas; si no hay parte público, queda vacío honesto)
   if (runInjuries) {
     for (const league of targetLeagues) {
       const label = LEAGUE_DISPLAY_LABELS[league] ?? league;
@@ -594,7 +602,6 @@ async function main() {
     }
   }
 
-  // Parte 2 · Alineaciones confirmadas (ranura preparada pero APAGADA hasta verificar fuente oficial)
   if (runLineups) {
     const slotChecks = targetLeagues.map((lg) => evaluatePreparedLineupsSlot(lg, updatedAt));
     console.log(
