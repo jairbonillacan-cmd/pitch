@@ -69,12 +69,22 @@ function withZone(iso: string): string {
   return /[zZ]|[+-]\d{2}:?\d{2}$/.test(iso) ? iso : `${iso}Z`;
 }
 
+const FORBIDDEN_GAME_ID_BRAND_RE =
+  /(?:^|[-_.:])(espn|bzzoiro|sofascore|openfootball|api-football|nflverse|understat|polymarket|kalshi)(?:$|[-_.:])/i;
+
+export function isCleanPublicGameId(id: string): boolean {
+  return id.trim().length > 0 && !FORBIDDEN_GAME_ID_BRAND_RE.test(id);
+}
+
 export function loadKnownGames(snapshotsRoot: string, league: string): { known: KnownGameRef[]; venues: Map<string, string> } {
   const known: KnownGameRef[] = [];
   const venues = new Map<string, string>();
   const previous = loadPreviousSnapshot(snapshotsRoot, league);
   for (const g of previous?.games ?? []) {
-    known.push({ id: String(g.id), homeId: String(g.home.id), awayId: String(g.away.id), startTime: withZone(g.startTime) });
+    const id = String(g.id);
+    if (isCleanPublicGameId(id)) {
+      known.push({ id, homeId: String(g.home.id), awayId: String(g.away.id), startTime: withZone(g.startTime) });
+    }
     if (g.venue) venues.set(String(g.home.id), g.venue);
   }
   const seasonFile = resolve(snapshotsRoot, league, "season-results.json");
@@ -84,6 +94,7 @@ export function loadKnownGames(snapshotsRoot: string, league: string): { known: 
       for (const m of Array.isArray(parsed.matches) ? parsed.matches : []) {
         const row = m as { id?: unknown; homeTeam?: unknown; awayTeam?: unknown; startTime?: unknown };
         if (typeof row.id !== "string" || typeof row.homeTeam !== "string" || typeof row.awayTeam !== "string" || typeof row.startTime !== "string") continue;
+        if (!isCleanPublicGameId(row.id)) continue;
         known.push({ id: row.id, homeId: row.homeTeam, awayId: row.awayTeam, startTime: withZone(row.startTime) });
       }
     } catch (err) {

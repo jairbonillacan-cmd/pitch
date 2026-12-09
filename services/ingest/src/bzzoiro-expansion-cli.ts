@@ -34,6 +34,7 @@ import {
   getOfficialEspnLeagueLogoUrl,
 } from "@pitchlab/sports-assets";
 import { loadRootEnvFiles } from "./env.js";
+import { mergePreservedSquadEnrichment } from "./adapters/espn-squads.js";
 import {
   formatExpansionBudgetReport,
   isExpansionDeadlineReached,
@@ -960,14 +961,27 @@ async function ingestBzzoiroCompetition(
     }
 
     if (squadTeams.length > 0) {
-      const squadsFile = LeagueSquadsFileSchema.parse({
+      const squadsPath = join(SNAPSHOTS_ROOT, league, "squads.json");
+      let existingSquads = null;
+      if (existsSync(squadsPath)) {
+        try {
+          const parsedExisting = LeagueSquadsFileSchema.safeParse(
+            JSON.parse(readFileSync(squadsPath, "utf8")) as unknown,
+          );
+          if (parsedExisting.success) existingSquads = parsedExisting.data;
+        } catch (err) {
+          void err;
+        }
+      }
+      const freshSquadsFile = LeagueSquadsFileSchema.parse({
         schemaVersion: 1,
         league,
         seasonLabel: meta.season,
         observedAt: updatedAt,
         teams: squadTeams,
       });
-      writeTextAtomic(join(SNAPSHOTS_ROOT, league, "squads.json"), JSON.stringify(squadsFile, null, 2) + "\n");
+      const mergedSquadsFile = mergePreservedSquadEnrichment(freshSquadsFile, existingSquads);
+      writeTextAtomic(squadsPath, JSON.stringify(mergedSquadsFile, null, 2) + "\n");
     }
 
     if (squadTeams.length > 0 || injuries.length > 0) {

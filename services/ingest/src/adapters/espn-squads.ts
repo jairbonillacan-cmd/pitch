@@ -186,8 +186,8 @@ async function fetchCachedJson(url: string, cacheFile: string): Promise<unknown 
   if (existsSync(cacheFile)) {
     try {
       return JSON.parse(readFileSync(cacheFile, "utf8"));
-    } catch {
-      // Cache dañado se re-descarga
+    } catch (err) {
+      void err;
     }
   }
   const res = await fetch(url, {
@@ -219,6 +219,7 @@ export function mergePreservedSquadEnrichment(
 ): LeagueSquadsFile {
   if (!existingSquads || existingSquads.teams.length === 0) return freshSquads;
   const prevTeamById = new Map(existingSquads.teams.map((t) => [t.teamId, t]));
+  const freshTeamIds = new Set(freshSquads.teams.map((t) => t.teamId));
   const mergedTeams: TeamSquadEntry[] = freshSquads.teams.map((team) => {
     const prevTeam = prevTeamById.get(team.teamId);
     if (!prevTeam) return team;
@@ -262,6 +263,12 @@ export function mergePreservedSquadEnrichment(
       players: mergedPlayers,
     };
   });
+  for (const prevTeam of existingSquads.teams) {
+    if (!freshTeamIds.has(prevTeam.teamId)) {
+      mergedTeams.push(prevTeam);
+    }
+  }
+  mergedTeams.sort((a, b) => a.teamName.localeCompare(b.teamName, "es-MX"));
   return LeagueSquadsFileSchema.parse({
     ...freshSquads,
     teams: mergedTeams,

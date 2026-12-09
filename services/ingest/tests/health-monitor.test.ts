@@ -17,6 +17,7 @@ import {
 } from "../src/adapters/injuries.js";
 import { collectBzzoiroCoreFootballInjuries } from "../src/adapters/bzzoiro-core-injuries.js";
 import { mergePreservedSquadEnrichment } from "../src/adapters/espn-squads.js";
+import { isCleanPublicGameId } from "../src/core-league-bzzoiro.js";
 import { evaluatePreparedLineupsSlot } from "../src/adapters/lineups.js";
 import {
   evaluateAndReportDataHealth,
@@ -539,10 +540,29 @@ describe("Salud de datos · 15 ligas Tier 1, resumen Tier 2 y alineaciones reale
         },
       ],
     };
-    const merged = mergePreservedSquadEnrichment(fresh as never, existing as never);
-    expect(merged.teams[0]?.coach?.photoKey).toBe("pl-m:1820");
-    expect(merged.teams[0]?.players[0]?.photoKey).toBe("pl-p:795");
-    expect(merged.teams[0]?.players[0]?.availability).toBe("injured");
+    const existingWithDroppedTeam = {
+      ...existing,
+      teams: [
+        ...existing.teams,
+        {
+          ...existing.teams[0]!,
+          teamId: "premier-league.chelsea",
+          teamSlug: "chelsea",
+          teamName: "Chelsea",
+          coachName: "Enzo Maresca",
+        },
+      ],
+    };
+    const merged = mergePreservedSquadEnrichment(fresh as never, existingWithDroppedTeam as never);
+    expect(merged.teams.length).toBe(2);
+    expect(merged.teams.find((t) => t.teamId === "premier-league.arsenal")?.coach?.photoKey).toBe("pl-m:1820");
+    expect(merged.teams.find((t) => t.teamId === "premier-league.arsenal")?.players[0]?.photoKey).toBe("pl-p:795");
+    expect(merged.teams.find((t) => t.teamId === "premier-league.arsenal")?.players[0]?.availability).toBe("injured");
+    expect(merged.teams.find((t) => t.teamId === "premier-league.chelsea")?.coachName).toBe("Enzo Maresca");
+
+    expect(isCleanPublicGameId("laliga-2026-27-md15-alaves-espanyol")).toBe(true);
+    expect(isCleanPublicGameId("laliga-espn-401882786")).toBe(false);
+    expect(isCleanPublicGameId("liga-mx-sofascore-123")).toBe(false);
 
     const bzEntries = await collectBzzoiroCoreFootballInjuries({
       league: "premier-league",
