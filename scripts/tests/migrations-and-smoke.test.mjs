@@ -138,7 +138,7 @@ test("runSmoke pasa contra un despliegue sano y omite la parte con sesion sin co
 test("runSmoke reconoce el bloqueo del firewall de Vercel y no lo confunde con una caida", async () => {
   const { impl, calls } = fakeFetch({ "GET /api/health": () => fakeResponse(403, { "x-vercel-mitigated": "challenge" }) });
   const { blockedByEdge, results } = await runSmoke("https://ejemplo.test", { fetchImpl: impl });
-  assert.equal(blockedByEdge, "challenge");
+  assert.equal(blockedByEdge, "challenge (x-vercel-mitigated=challenge)");
   assert.deepEqual(results, []);
   assert.equal(calls.length, 1);
 
