@@ -145,9 +145,14 @@ jobs:
             git add data/odds_timeseries data/snapshots data/health
             if ! git diff --staged --quiet; then
               git commit -m "datos(momios): actualizar cuotas verificadas, copas Tier 1, NBA rich y salud"
+              STRAY_DIRTY="$(git status --short --untracked-files=no)"
+              if [ -n "$STRAY_DIRTY" ]; then
+                echo "::warning title=Archivos fuera de alcance::Restaurando cambios no preparados antes del rebase: $STRAY_DIRTY"
+                git checkout -- .
+              fi
               PUSHED="false"
               for attempt in 1 2 3; do
-                if git pull --rebase origin main && git push; then
+                if git pull --rebase --autostash origin main && git push; then
                   PUSHED="true"
                   break
                 fi

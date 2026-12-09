@@ -9,8 +9,8 @@ on:
     # Sábado y domingo: previo a arranque europeo, media jornada + NFL 18:00 UTC y previo a noche América
     - cron: "0 12 * * 0,6"
     - cron: "30 16,21 * * 0,6"
-    # Cierre nocturno de marcadores finales (TNF, viernes Liga MX, fin de semana y MNF)
-    - cron: "30 4 * * 0,1,2,5,6"
+    # Cierre nocturno diario de marcadores finales (NBA/NHL todos los días + NFL/Liga MX)
+    - cron: "30 4 * * *"
   workflow_dispatch:
     inputs:
       mode:
@@ -277,9 +277,14 @@ jobs:
             git add data/snapshots packages/spacetime/data data/health
             if ! git diff --staged --quiet; then
               git commit -m "datos(snapshots): actualizar calendario, bajas y salud en un solo corte"
+              STRAY_DIRTY="$(git status --short --untracked-files=no)"
+              if [ -n "$STRAY_DIRTY" ]; then
+                echo "::warning title=Archivos fuera de alcance::Restaurando cambios no preparados antes del rebase: $STRAY_DIRTY"
+                git checkout -- .
+              fi
               PUSHED="false"
               for attempt in 1 2 3; do
-                if git pull --rebase origin main && git push; then
+                if git pull --rebase --autostash origin main && git push; then
                   PUSHED="true"
                   break
                 fi

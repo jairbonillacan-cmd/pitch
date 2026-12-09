@@ -106,6 +106,17 @@ test.describe("ADR-062 · Pulido Q1–Q6, bordes nativos y paneles profundos", (
     }
 
     await assertCleanBordersAndImages(page, "/app dark");
+    await page.evaluate(async () => {
+      const anims = document.getAnimations?.() ?? [];
+      await Promise.all(
+        anims.map((a) =>
+          Promise.race([
+            a.finished.catch(() => undefined),
+            new Promise<void>((r) => setTimeout(r, 600)),
+          ]),
+        ),
+      );
+    });
     const a11y = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze();
     expect(a11y.violations).toEqual([]);
   });

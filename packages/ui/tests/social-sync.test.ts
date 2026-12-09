@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { shortDate } from "../src/platform/club/community-ui";
+import { kickoffShortLabel } from "../src/platform/club/SocialPostCard";
 import {
   fromServerComment,
   fromServerPost,
@@ -201,5 +203,28 @@ describe("mezcla del feed compartido", () => {
     expect(merged).toHaveLength(1);
     expect(merged[0]?.comments).toHaveLength(35);
     expect(merged[0]?.commentsCount).toBe(35);
+  });
+});
+
+describe("formato determinista SSR/cliente en social", () => {
+  it("kickoffShortLabel usa reloj 24h sin a.m./p.m. y respeta timeZone explicita", () => {
+    const cdmx = kickoffShortLabel("2026-12-09T20:30:00Z", "America/Mexico_City");
+    const utc = kickoffShortLabel("2026-12-09T20:30:00Z", "UTC");
+    const fallback = kickoffShortLabel("2026-12-09T20:30:00Z", "Invalid/Zone");
+
+    expect(cdmx).toMatch(/9 dic 14:30$/);
+    expect(utc).toMatch(/9 dic 20:30$/);
+    expect(fallback).toBe(cdmx);
+    expect(cdmx).not.toMatch(/a\.?\s*m\.|p\.?\s*m\./i);
+    expect(kickoffShortLabel("fecha-invalida")).toBe("");
+  });
+
+  it("shortDate respeta timeZone explicita y evita divergencia UTC vs CDMX en medianoche", () => {
+    const cdmx = shortDate("2026-12-10T02:00:00Z", "America/Mexico_City");
+    const utc = shortDate("2026-12-10T02:00:00Z", "UTC");
+
+    expect(cdmx).toMatch(/^9 dic$/);
+    expect(utc).toMatch(/^10 dic$/);
+    expect(shortDate("2026-12-10T02:00:00Z")).toBe(cdmx);
   });
 });
