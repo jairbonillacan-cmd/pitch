@@ -14,7 +14,7 @@ import { ExampleBadge, MaestroIcon } from "../../components/MaestroPrimitives";
 import { useMediaQuery, useSafeEffect } from "../../hooks";
 import { triggerHaptic } from "../../navigation-helpers";
 import { usePlatformActions, usePlatformCore } from "../../platform-provider";
-import { MEMBERSHIP_SPEC, referralEarnedDays } from "../../spacetime-catalog";
+import { MEMBERSHIP_SPEC, referralEarnedDays } from "../../membership-spec";
 import {
   buildInviteShareMessage,
   buildWhatsAppShareHref,

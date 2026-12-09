@@ -1,5 +1,5 @@
 import React from "react";
-import "../../picks-screener.css";
+import "../../picks-evidence.css";
 import "../../parlays-builder.css";
 import { ParlayBuilderClubView } from "@pitchlab/ui/parlays";
 

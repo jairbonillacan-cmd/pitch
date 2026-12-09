@@ -6,7 +6,7 @@ import { MaestroIcon } from "../../components/MaestroPrimitives";
 import { PlSelect } from "../../components/PlSelect";
 import { useSafeEffect } from "../../hooks";
 import { usePlatformActions, usePlatformCore } from "../../platform-provider";
-import { MEMBERSHIP_SPEC } from "../../spacetime-catalog";
+import { MEMBERSHIP_SPEC } from "../../membership-spec";
 import {
   DEFAULT_CFDI_DRAFT_V1,
   readStoredCfdiDraft,

@@ -40,7 +40,7 @@ import {
 } from "../../platform-provider";
 import { SAVED_SCREENER_VIEWS_STORAGE_KEY } from "../../screener-views";
 import type { MatchPick, PlatformGame } from "../../types";
-import { teamTopicKey, useFollowedTopics } from "../community-ui";
+import { teamTopicKey, useFollowedTopics } from "../followed-topics";
 import { AstroMatchRow, HomeMatchCardsSection } from "./AstroMatchRow";
 import {
   HomeBoardBar,

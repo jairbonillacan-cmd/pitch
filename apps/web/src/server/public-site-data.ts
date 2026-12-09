@@ -15,7 +15,11 @@ import {
   type LandingHeroLeagueCard,
   type LandingParlayDemoData,
 } from "@pitchlab/ui/landing-builders";
-import { buildServerRawPlatformDataset, withoutGameDetail } from "./platform-data";
+import {
+  buildServerRawPlatformDataset,
+  loadSelectivePublicPreviewDataset,
+  withoutGameDetail,
+} from "./platform-data";
 
 export type { LandingFeaturedCommunityPick };
 
@@ -258,9 +262,26 @@ export interface LoginPreviewData {
   secondaryCard: LandingHeroLeagueCard | null;
 }
 
-export async function loadLoginPreviewData(): Promise<LoginPreviewData> {
-  const memo = getPublicSiteMemo();
-  const dataset = getPublicRedactedDataset(memo);
+const LOGIN_PREVIEW_LEAGUE_ORDER: readonly LeagueId[] = [
+  asLeagueId("liga-mx"),
+  asLeagueId("nfl"),
+  asLeagueId("premier-league"),
+  asLeagueId("laliga"),
+  asLeagueId("bundesliga"),
+  asLeagueId("serie-a"),
+  asLeagueId("nba"),
+  asLeagueId("nhl"),
+];
+
+let loginPreviewMemo: {
+  readonly datasetRef: ReturnType<typeof buildServerRawPlatformDataset>;
+  readonly value: LoginPreviewData;
+} | null = null;
+
+function buildLoginPreviewFromDataset(
+  rawDataset: ReturnType<typeof buildServerRawPlatformDataset>,
+): LoginPreviewData {
+  const dataset = redactDatasetForVisitor(rawDataset);
   if (dataset.games.length === 0) {
     return { primaryCard: null, secondaryCard: null };
   }
@@ -278,4 +299,37 @@ export async function loadLoginPreviewData(): Promise<LoginPreviewData> {
     primaryCard,
     secondaryCard,
   };
+}
+
+export async function loadLoginPreviewData(): Promise<LoginPreviewData> {
+  if (publicSiteMemo) {
+    const memo = getPublicSiteMemo();
+    const dataset = getPublicRedactedDataset(memo);
+    if (dataset.games.length === 0) {
+      return { primaryCard: null, secondaryCard: null };
+    }
+    if (loginPreviewMemo && loginPreviewMemo.datasetRef === memo.rawRef) {
+      return loginPreviewMemo.value;
+    }
+    const built = buildLoginPreviewFromDataset(memo.rawRef);
+    loginPreviewMemo = { datasetRef: memo.rawRef, value: built };
+    return built;
+  }
+
+  const selective = loadSelectivePublicPreviewDataset(LOGIN_PREVIEW_LEAGUE_ORDER, 4);
+  if (selective) {
+    if (loginPreviewMemo && loginPreviewMemo.datasetRef === selective) {
+      return loginPreviewMemo.value;
+    }
+    const built = buildLoginPreviewFromDataset(selective);
+    if (built.primaryCard && built.secondaryCard) {
+      loginPreviewMemo = { datasetRef: selective, value: built };
+      return built;
+    }
+  }
+
+  const memo = getPublicSiteMemo();
+  const built = buildLoginPreviewFromDataset(memo.rawRef);
+  loginPreviewMemo = { datasetRef: memo.rawRef, value: built };
+  return built;
 }

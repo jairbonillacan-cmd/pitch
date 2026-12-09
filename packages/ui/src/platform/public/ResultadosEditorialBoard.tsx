@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useMemo, useState } from "react";
+import React, { Suspense, lazy, useMemo, useState } from "react";
 import {
   Button,
   EditorialCard,
@@ -13,10 +13,14 @@ import {
   type EditorialTableColumn,
 } from "../../components/ui/primitives";
 import { PublicLeagueBadge, PublicTeamBadge } from "../../public-badges";
-import { DailyResultsCalendar } from "../components/DailyResultsCalendar";
 import { MaestroIcon } from "../components/MaestroIcon";
-import { buildModelDailyCalendar } from "../record-stats";
 import type { LandingFinishedResultItem } from "./landing-builders";
+
+const LazyPublicResultsCalendar = lazy(() =>
+  import("./PublicResultsCalendar").then((m) => ({
+    default: m.PublicResultsCalendar,
+  })),
+);
 
 const RESULTS_PAGE_SIZE = 20;
 
@@ -175,23 +179,6 @@ export function ResultadosEditorialBoard({
   const remainingCount = Math.max(0, filtered.length - visibleItems.length);
   const hasCalendarDates = filtered.some((item) => Boolean(item.kickoffUtc));
 
-  const buildPublicCalendar = useCallback(
-    (ym: string) =>
-      buildModelDailyCalendar(
-        filtered
-          .filter((item) => Boolean(item.kickoffUtc))
-          .map((item) => ({
-            id: item.id,
-            kickoffUtc: item.kickoffUtc ?? "",
-            label: item.scoreLabel,
-            subtitle: `${item.leagueLabel} · ${item.pickLabel}`,
-            hit: item.hit,
-          })),
-        ym || undefined,
-      ),
-    [filtered],
-  );
-
   const selectLeague = (league: string): void => {
     setSelectedLeague(league);
     setVisibleCount(RESULTS_PAGE_SIZE);
@@ -281,7 +268,22 @@ export function ResultadosEditorialBoard({
           title="Calendario diario de partidos FT"
           meta={`${hitsCount} cumplidos · ${missesCount} no cumplidos`}
         >
-          <DailyResultsCalendar buildMonth={buildPublicCalendar} mode="model" />
+          <Suspense
+            fallback={
+              <div
+                className="pl-skel-card rounded-xl p-4 space-y-2.5"
+                style={{ minHeight: 280 }}
+                role="status"
+                aria-busy="true"
+                aria-label="Cargando calendario de resultados"
+              >
+                <div className="pl-skel-bar h-5 w-44 rounded" />
+                <div className="pl-skel-bar h-52 w-full rounded-xl" />
+              </div>
+            }
+          >
+            <LazyPublicResultsCalendar filtered={filtered} />
+          </Suspense>
         </EditorialCard>
       ) : (
         <div className="pl-ed-table-stack">

@@ -57,7 +57,7 @@ import type {
   PlatformLeagueSummary,
   ViewerRole,
 } from "../../types";
-import { useFollowedTopics } from "../community-ui";
+import { useFollowedTopics } from "../followed-topics";
 import { groupMatchesByDayAndLeague, shortDateLabel } from "../home/home-model";
 import type { LeagueRefereeRankingData, RefereeProfileTier } from "../RefereesClubView";
 import type {

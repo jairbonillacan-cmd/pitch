@@ -7,7 +7,7 @@ import { useMediaQuery } from "../hooks";
 import {
   MEMBERSHIP_SPEC,
   ULTRA_LANDING_FEATURES,
-} from "../spacetime-catalog";
+} from "../membership-spec";
 import { LensGlowOrbs } from "../components/MaestroIcon";
 import { CountUpNumber } from "./CountUpNumber";
 import type {
