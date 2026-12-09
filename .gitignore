@@ -17,9 +17,9 @@ test-results/
 *.log
 *.tsbuildinfo
 .DS_Store
-.env
-.env.*
+.env*
 !.env.example
+.migrations-base/
 !apps/web/.env.example
 linemate-analysis/
 services/ingest/.cache/
