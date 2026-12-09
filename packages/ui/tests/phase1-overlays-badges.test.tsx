@@ -263,8 +263,22 @@ describe("Fase 1: Ergonomía táctil, badges CSS y contraste WCAG AA en toasts",
   });
 
   it("PlatformOverlays y MaestroPrimitives cumplen targets 44px móvil, 16px input y anti-doble-envío", () => {
-    const overlaysTsx = fs.readFileSync(
-      path.join(ROOT, "packages/ui/src/platform/components/PlatformOverlays.tsx"),
+    const overlaysTsx = [
+      "CoreOverlays.tsx",
+      "PickComposerModal.tsx",
+      "ShareTicketModal.tsx",
+      "BetaPinModalBase.tsx",
+      "ParlayFloatingDock.tsx",
+    ]
+      .map((file) =>
+        fs.readFileSync(
+          path.join(ROOT, "packages/ui/src/platform/components", file),
+          "utf8",
+        ),
+      )
+      .join("\n");
+    const modalDialogTsx = fs.readFileSync(
+      path.join(ROOT, "packages/ui/src/platform/components/TopLayerModalDialog.tsx"),
       "utf8",
     );
     const primitivesTsx = fs.readFileSync(
@@ -273,7 +287,7 @@ describe("Fase 1: Ergonomía táctil, badges CSS y contraste WCAG AA en toasts",
     );
     expect(overlaysTsx).toContain("prevRenderedRef");
     expect(overlaysTsx).toContain("inert={t.closing ? true : undefined}");
-    expect(overlaysTsx).toContain("scrollContainerRef?: React.RefObject<HTMLElement | null>");
+    expect(modalDialogTsx).toContain("scrollContainerRef?: React.RefObject<HTMLElement | null>");
     expect(overlaysTsx).toContain("disabled={sealing}");
     expect(overlaysTsx).toContain("autoFocus={!isCompactOrCoarse}");
     expect(overlaysTsx).toContain("text-base md:text-sm");

@@ -1,3 +1,6 @@
+import "../../public-surfaces.css";
+import "../../sofascore-kit.css";
+import "../../badges.css";
 import "../../community-v2.css";
 import "../../community-social.css";
 import "../../record-v2.css";

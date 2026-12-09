@@ -1,3 +1,5 @@
+import "../public-surfaces.css";
+import "../sofascore-kit.css";
 import "../record-v2.css";
 import "../editorial-verificacion.css";
 import React from "react";

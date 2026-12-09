@@ -8,7 +8,7 @@ import {
   type LeagueId,
   type PlatformSport,
 } from "@pitchlab/contracts";
-import { Switch } from "@heroui/react";
+import { Switch } from "../../components/ui/switch";
 import {
   Button,
   SofascoreCard,
@@ -40,7 +40,7 @@ import {
 import { MaestroIcon } from "../components/MaestroPrimitives";
 import { MobileParlaySheet } from "../components/MobileParlaySheet";
 import { MarketCategoryIcon } from "../components/PackSportIcons";
-import { ConfirmActionDialog } from "../components/PlatformOverlays";
+import { ConfirmActionDialog } from "../components/CoreOverlays";
 import { SgpCopulaAuditCard } from "../components/SgpCopulaAuditCard";
 import {
   AtmosphereStage,

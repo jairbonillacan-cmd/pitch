@@ -189,18 +189,33 @@ export async function loadViewerIdentity(): Promise<ViewerIdentity | null> {
 }
 
 let flagDb: Db | null = null;
+const MONTH1_FLAG_TTL_MS = 60_000;
+let cachedMonth1Flag: {
+  readonly value: boolean;
+  readonly expiresAtMs: number;
+} | null = null;
+
+export function invalidateMonth1FlagCache(): void {
+  cachedMonth1Flag = null;
+}
 
 export async function loadMonth1Flag(): Promise<boolean | undefined> {
   const url = process.env.DATABASE_URL;
   if (!accountsEnabled() || !url) return undefined;
+  const nowMs = Date.now();
+  if (cachedMonth1Flag && nowMs < cachedMonth1Flag.expiresAtMs) {
+    return cachedMonth1Flag.value;
+  }
   try {
     flagDb ??= createDb(url);
-    return await getBoolFlag(flagDb, FLAG_MONTH1_NO_CARD, true);
+    const value = await getBoolFlag(flagDb, FLAG_MONTH1_NO_CARD, true);
+    cachedMonth1Flag = { value, expiresAtMs: nowMs + MONTH1_FLAG_TTL_MS };
+    return value;
   } catch (err) {
     logSecurityEvent("warn", "platform_preview_flag_read_failed", {
       error: err instanceof Error ? err.message : String(err),
     });
-    return undefined;
+    return cachedMonth1Flag?.value;
   }
 }
 

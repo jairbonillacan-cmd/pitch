@@ -1,9 +1,13 @@
 /* ==========================================================================
-   Componentes de HeroUI v3 usados únicamente en Storybook (Card, Chip, Tabs).
-   Aislados del bundle de producción de apps/web (ADR-051).
+   HeroUI v3 aislado únicamente a Storybook (0 bytes en el bundle de producción).
    ========================================================================== */
+@import "@heroui/styles/utilities";
+@import "@heroui/styles/variants";
+@import "@heroui/styles/themes/default" layer(theme);
+@import "../../../apps/web/app/heroui-components.css" layer(components);
 @import "@heroui/styles/components/card.css" layer(components);
 @import "@heroui/styles/components/chip.css" layer(components);
 @import "@heroui/styles/components/tabs.css" layer(components);
 
+@source "../../../packages/ui/node_modules/@heroui/react/dist";
 @reference "../../../apps/web/app/globals.css";

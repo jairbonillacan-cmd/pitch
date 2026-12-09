@@ -1,9 +1,9 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import { formatOddsCaptureEs, type LeagueId } from "@pitchlab/contracts";
+import { formatOddsCaptureEs, type LeagueId } from "@pitchlab/contracts/client";
 import { getTeamColors } from "@pitchlab/sports-assets";
-import { LeagueBadge, TeamBadge } from "../../sports";
+import { LeagueBadge, TeamBadge } from "../../sports-badges";
 import { formatEdgePts, formatOddsValue } from "../access-guard";
 import {
   CrestPedestal,
@@ -19,7 +19,7 @@ import {
 import { TIPSTER_CREATORS } from "../spacetime-catalog";
 import type { RiskBand } from "../types";
 import { LoginSurfaceV4, type LoginStep } from "./LoginSurfaceV4";
-import { PublicSiteShell } from "./PublicSiteSections";
+import { PublicSiteShell } from "./PublicSiteShell";
 import { flushSignupDetails, resolveSignupInvite, SignupSurfaceV4 } from "./SignupSurfaceV4";
 
 export function AuthSurfaceV4({

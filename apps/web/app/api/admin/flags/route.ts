@@ -9,6 +9,7 @@ import {
   setBoolFlag,
 } from "@pitchlab/db";
 import { withAdminMutation } from "../../../../src/server/api-guards";
+import { invalidateMonth1FlagCache } from "../../../../src/server/platform-data";
 import { trialHashes } from "../../../../src/server/signup";
 
 export const runtime = "nodejs";
@@ -50,6 +51,9 @@ export const POST = withAdminMutation(
     }
 
     await setBoolFlag(user.db, parsed.data.key, parsed.data.value, user.userId);
+    if (parsed.data.key === FLAG_MONTH1_NO_CARD) {
+      invalidateMonth1FlagCache();
+    }
     const { ipSubnetHash } = trialHashes(request.headers, process.env.BETTER_AUTH_SECRET ?? "");
     await recordAdminAudit(user.db, {
       actorUserId: user.userId,

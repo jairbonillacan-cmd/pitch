@@ -1,3 +1,5 @@
+import "../public-surfaces.css";
+import "../auth-surfaces.css";
 import React from "react";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";

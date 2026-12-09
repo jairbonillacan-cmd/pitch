@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useCallback, useId, useMemo, useState } from "react";
-import { Switch } from "@heroui/react";
+import { Switch } from "../../components/ui/switch";
 import type { DataHealthReport } from "@pitchlab/contracts";
 import {
   Button,
@@ -15,7 +15,7 @@ import {
   type SofascoreTableColumn,
 } from "../../components/ui/primitives";
 import { MaestroIcon } from "../components/MaestroPrimitives";
-import { ConfirmActionDialog } from "../components/PlatformOverlays";
+import { ConfirmActionDialog } from "../components/CoreOverlays";
 import { AtmosphereStage, ClubWorkspaceShell } from "../components/ShellChrome";
 import { useAbortableJson } from "../hooks";
 import {

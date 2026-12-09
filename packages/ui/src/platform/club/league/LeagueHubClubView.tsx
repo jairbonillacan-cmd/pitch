@@ -81,7 +81,7 @@ const LazyRefereeRigorBadge = lazy(() =>
   import("../../components/RefereeRigorBadge").then((m) => ({ default: m.RefereeRigorBadge })),
 );
 const LazyTopLayerModalDialog = lazy(() =>
-  import("../../components/PlatformOverlays").then((m) => ({ default: m.TopLayerModalDialog })),
+  import("../../components/TopLayerModalDialog").then((m) => ({ default: m.TopLayerModalDialog })),
 );
 
 function LeagueSecondaryPanelFallback(): React.JSX.Element {

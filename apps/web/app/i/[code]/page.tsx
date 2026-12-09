@@ -1,3 +1,5 @@
+import "../../public-surfaces.css";
+import "../../referral-card.css";
 import "../../precio-motion.css";
 import "../../account-v2.css";
 import type { Metadata } from "next";

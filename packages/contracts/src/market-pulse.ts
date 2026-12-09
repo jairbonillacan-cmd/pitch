@@ -1,7 +1,21 @@
 import { z } from "zod";
+import {
+  MARKET_PULSE_LEAN_GAP,
+  MARKET_PULSE_MIN_VOLUME,
+  marketPulseLean,
+  type MarketPulseSide,
+  type MarketPulseView,
+} from "./market-pulse-pure";
+
+export {
+  MARKET_PULSE_LEAN_GAP,
+  MARKET_PULSE_MIN_VOLUME,
+  marketPulseLean,
+  type MarketPulseSide,
+  type MarketPulseView,
+};
 
 export const MarketPulseSideSchema = z.enum(["home", "draw", "away"]);
-export type MarketPulseSide = z.infer<typeof MarketPulseSideSchema>;
 
 export const MarketPulseEntrySchema = z.object({
   gameId: z.string().min(1),
@@ -29,23 +43,6 @@ export const MarketPulseFileSchema = z.object({
 });
 export type MarketPulseFile = z.infer<typeof MarketPulseFileSchema>;
 
-export const MARKET_PULSE_MIN_VOLUME = { usd: 5_000, contracts: 10_000 } as const;
-
-export const MARKET_PULSE_LEAN_GAP = 0.12;
-
-export interface MarketPulseView {
-  unit: "usd" | "contracts";
-  observedAt: string;
-  totalVolume: number;
-  thin: boolean;
-  sides: Array<{
-    side: MarketPulseSide;
-    volume: number;
-    share: number;
-    price: number | null;
-  }>;
-}
-
 export function toMarketPulseView(entry: MarketPulseEntry): MarketPulseView {
   const totalVolume = entry.outcomes.reduce((sum, o) => sum + o.volume, 0);
   const order: Record<MarketPulseSide, number> = { home: 0, draw: 1, away: 2 };
@@ -63,21 +60,4 @@ export function toMarketPulseView(entry: MarketPulseEntry): MarketPulseView {
         price: o.price,
       })),
   };
-}
-
-export function marketPulseLean(
-  view: MarketPulseView,
-  model: Partial<Record<MarketPulseSide, number>>,
-): { side: MarketPulseSide; share: number; model: number; gap: number } | null {
-  if (view.thin) return null;
-  let best: { side: MarketPulseSide; share: number; model: number; gap: number } | null = null;
-  for (const s of view.sides) {
-    const p = model[s.side];
-    if (p === undefined) continue;
-    const gap = s.share - p;
-    if (gap >= MARKET_PULSE_LEAN_GAP && (!best || gap > best.gap)) {
-      best = { side: s.side, share: s.share, model: p, gap };
-    }
-  }
-  return best;
 }

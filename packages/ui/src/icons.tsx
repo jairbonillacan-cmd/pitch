@@ -101,11 +101,13 @@ export function Icon({
   size = 18,
   className = "icon",
   label,
+  priority = false,
 }: {
   readonly name: IconName;
   readonly size?: number;
   readonly className?: string;
   readonly label?: string;
+  readonly priority?: boolean;
 }): React.JSX.Element {
   const asset = ICON_PACK_PATHS[name];
   const iconBase = usePackIconBase();
@@ -119,6 +121,7 @@ export function Icon({
       height={size}
       alt={accessibleLabel}
       aria-hidden={accessibleLabel ? undefined : true}
+      loading={priority ? "eager" : "lazy"}
       decoding="async"
       draggable={false}
       className={`pl-maestro-icon inline-block shrink-0 ${className} ${name}`}

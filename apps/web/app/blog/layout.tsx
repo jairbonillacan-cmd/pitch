@@ -1,4 +1,5 @@
 import React from "react";
+import "../public-surfaces.css";
 import "../blog.css";
 
 export default function BlogLayout({

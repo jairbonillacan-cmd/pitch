@@ -1,4 +1,9 @@
 import { asLeagueId, type LeagueId } from "@pitchlab/contracts";
+import {
+  getLeagueEmblemPath,
+  getResolvedTeamEmblem,
+  hasLeagueAsset,
+} from "@pitchlab/sports-assets";
 import { redactDatasetForVisitor } from "@pitchlab/ui/access-guard";
 import {
   buildFeaturedCommunityPick,
@@ -9,7 +14,7 @@ import {
   type LandingFinishedResultItem,
   type LandingHeroLeagueCard,
   type LandingParlayDemoData,
-} from "@pitchlab/ui/public-sections";
+} from "@pitchlab/ui/landing-builders";
 import { buildServerRawPlatformDataset, withoutGameDetail } from "./platform-data";
 
 export type { LandingFeaturedCommunityPick };
@@ -94,16 +99,50 @@ function getPublicFinishedGames(memo: PublicSiteMemo) {
   return memo.finished;
 }
 
+function resolveServerEditorialLeagueEmblem(league: LeagueId): string | null {
+  return hasLeagueAsset(league) ? getLeagueEmblemPath(league) : null;
+}
+
+function resolveServerEditorialTeamEmblem(league: LeagueId, slug: string): string | null {
+  return getResolvedTeamEmblem(league, slug, { editorialOnly: true }).src;
+}
+
 function getPublicHeroCards(memo: PublicSiteMemo): LandingHeroLeagueCard[] {
   if (!memo.heroCards) {
-    memo.heroCards = buildHeroLeagueCards(memo.rawRef.games, memo.rawRef.leagues);
+    memo.heroCards = buildHeroLeagueCards(memo.rawRef.games, memo.rawRef.leagues).map(
+      (card) => ({
+        ...card,
+        leagueEmblemSrc: resolveServerEditorialLeagueEmblem(card.league),
+        home: {
+          ...card.home,
+          emblemSrc: resolveServerEditorialTeamEmblem(card.league, card.home.slug),
+        },
+        away: {
+          ...card.away,
+          emblemSrc: resolveServerEditorialTeamEmblem(card.league, card.away.slug),
+        },
+      }),
+    );
   }
   return memo.heroCards;
 }
 
 function getPublicAllFinishedResults(memo: PublicSiteMemo): LandingFinishedResultItem[] {
   if (!memo.allFinishedResults) {
-    memo.allFinishedResults = buildFinishedResultItems(getPublicFinishedGames(memo));
+    memo.allFinishedResults = buildFinishedResultItems(getPublicFinishedGames(memo)).map(
+      (item) => ({
+        ...item,
+        leagueEmblemSrc: resolveServerEditorialLeagueEmblem(item.league),
+        home: {
+          ...item.home,
+          emblemSrc: resolveServerEditorialTeamEmblem(item.league, item.home.slug),
+        },
+        away: {
+          ...item.away,
+          emblemSrc: resolveServerEditorialTeamEmblem(item.league, item.away.slug),
+        },
+      }),
+    );
   }
   return memo.allFinishedResults;
 }

@@ -16,26 +16,19 @@
 @import "tw-animate-css";
 @import "@pitchlab/tokens/tokens.css" layer(legacy);
 
-/* HeroUI v3: preludio + tema por defecto (sus valores los pisa el puente de abajo) +
-   componentes. Nunca `@import "@heroui/styles"` completo: trae el preflight de Tailwind. */
-@import "@heroui/styles/utilities";
-@import "@heroui/styles/variants";
-@import "@heroui/styles/themes/default" layer(theme);
-@import "./heroui-components.css" layer(components);
+/* HeroUI v3 (utilities/variants/theme/components) y Astryx quedan aislados a Storybook
+   (`packages/ui/.storybook/heroui-storybook.css` y `preview.ts`) tras migrar el 100 %
+   de los controles de producción a primitivas HTML/React nativas (native-controls.css). */
 
-/* Astryx (290.9 KB) se carga únicamente en Storybook (`packages/ui/.storybook/preview.ts`)
-   mientras ninguna ruta de producción utilice componentes de Astryx (P0 rendimiento móvil/web). */
-
-/* Sistema visual PitchLab v4 (core compartido). Las 11 hojas específicas de ruta
-   (blog, login-motion, precio-motion, data-health, account-v2, record-v2,
-   community-v2, community-social, live, pre-match, sport-outlook) se importan
-   por ruta en su layout.tsx/page.tsx (ADR-051) y todas en Storybook preview.ts. */
+/* Sistema visual PitchLab v4 (core compartido). Las hojas de superficie pública,
+   autenticación, tarjeta 3D, controles nativos, badges y kit editorial se cargan
+   únicamente en sus rutas (ADR-051) y todas en Storybook preview.ts. */
 @import "./pitchlab-v4.css" layer(components);
-@import "./badges.css" layer(components);
-@import "./sofascore-kit.css" layer(components);
 
 @source "../../../packages/ui/src";
-@source "../../../packages/ui/node_modules/@heroui/react/dist";
+@source not "../../../packages/ui/src/**/*.stories.tsx";
+@source not "../../../packages/ui/src/**/*.test.ts";
+@source not "../../../packages/ui/src/**/*.test.tsx";
 
 /* Tema oscuro de PitchLab = data-theme en <html> (no la clase .dark de shadcn). */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
@@ -201,9 +194,19 @@
 @font-face {
   font-family: "Inter";
   font-style: normal;
-  font-weight: 100 900;
+  font-weight: 400 900;
   font-display: swap;
   src: url("/fonts/InterVariable.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2190-2199, U+2212, U+2248-2265, U+2605-2606, U+2713, U+2715;
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("/fonts/InterVariable-ext.woff2") format("woff2");
+  unicode-range: U+0100-024F;
 }
 
 @layer legacy {
@@ -287,6 +290,7 @@ body {
   color: var(--text-primary);
   font-family: var(--font-family);
   font-size: var(--type-body);
+  font-size-adjust: from-font;
   line-height: var(--line-body);
   font-feature-settings: "cv11", "ss01";
   overflow-x: clip;

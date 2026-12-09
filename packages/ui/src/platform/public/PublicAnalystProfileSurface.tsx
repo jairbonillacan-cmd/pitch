@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useMemo } from "react";
-import type { PublicMemberProfile } from "@pitchlab/contracts";
+import type { PublicMemberProfile } from "@pitchlab/contracts/client";
 import {
   Button,
   EditorialCard,

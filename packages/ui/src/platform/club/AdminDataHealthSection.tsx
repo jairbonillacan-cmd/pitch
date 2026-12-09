@@ -13,7 +13,7 @@ import {
   type DataWorkflowRunState,
   type LeagueDataHealthRow,
   type LeagueDataTypeCell,
-} from "@pitchlab/contracts";
+} from "@pitchlab/contracts/client";
 import {
   Button,
   SofascoreEmptyState,

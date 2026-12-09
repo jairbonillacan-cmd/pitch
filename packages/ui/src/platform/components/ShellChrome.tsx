@@ -57,12 +57,8 @@ import {
   VerifiedBadge,
   type MaestroIconName,
 } from "./MaestroPrimitives";
-import {
-  ParlayFloatingDock,
-  RoleSimulatorBar,
-  ToastViewport,
-  TopLayerModalDialog,
-} from "./PlatformOverlays";
+import { RoleSimulatorBar, ToastViewport } from "./CoreOverlays";
+import { TopLayerModalDialog } from "./TopLayerModalDialog";
 import { NotificationBell } from "./NotificationInbox";
 import { NetworkAndSwBanners } from "./NetworkAndSwBanners";
 import { useSheetSwipeDismiss } from "./use-sheet-swipe-dismiss";
@@ -73,18 +69,31 @@ const LazyLeagueCategorySheet = lazy(() =>
 const LazyMobileParlaySheet = lazy(() =>
   import("./MobileParlaySheet").then((m) => ({ default: m.MobileParlaySheet })),
 );
+const LazyParlayFloatingDock = lazy(() =>
+  import("./ParlayFloatingDock").then((m) => ({ default: m.ParlayFloatingDock })),
+);
 const LazyPickComposerModal = lazy(() =>
-  import("./PlatformOverlays").then((m) => ({ default: m.PickComposerModal })),
+  import("./PickComposerModal").then((m) => ({ default: m.PickComposerModal })),
 );
 const LazyShareTicketModal = lazy(() =>
-  import("./PlatformOverlays").then((m) => ({ default: m.ShareTicketModal })),
+  import("./ShareTicketModal").then((m) => ({ default: m.ShareTicketModal })),
 );
 const LazyCommandPaletteModal = lazy(() =>
   import("./CommandPaletteModal").then((m) => ({ default: m.CommandPaletteModal })),
 );
 const LazyBetaPinModal = lazy(() =>
-  import("./PlatformOverlays").then((m) => ({ default: m.BetaPinModal })),
+  import("./BetaPinModal").then((m) => ({ default: m.BetaPinModal })),
 );
+
+function LazyParlayDockSlot(): React.JSX.Element | null {
+  const { parlaySummary } = useParlayState();
+  if (parlaySummary.legs.length === 0) return null;
+  return (
+    <Suspense fallback={null}>
+      <LazyParlayFloatingDock />
+    </Suspense>
+  );
+}
 
 function LazyAppOverlays({ inClubApp }: { inClubApp: boolean }): React.JSX.Element {
   const { composerPick, shareTicket, cmdkOpen, betaPinOpen } = useOverlayState();
@@ -458,7 +467,7 @@ function AtmosphereStageImpl({
         {inClubApp ? (
           <>
             <FloatingQuickJumpBar activePath={activePath} />
-            {activePath !== "/app/parlays" ? <ParlayFloatingDock /> : null}
+            {activePath !== "/app/parlays" ? <LazyParlayDockSlot /> : null}
             <RoleSimulatorBar activePath={activePath} />
           </>
         ) : null}

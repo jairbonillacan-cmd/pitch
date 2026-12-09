@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useId, useRef, useState } from "react";
-import { Drawer, Input, Label, Modal, Switch, TextArea, TextField } from "@heroui/react";
 import {
   avatarPresetRef,
   containsExternalLink,
@@ -10,9 +9,11 @@ import {
   profileBioLength,
   type AvatarPresetId,
   type LeagueId,
-} from "@pitchlab/contracts";
+} from "@pitchlab/contracts/client";
 import { Button } from "../../components/ui/primitives";
-import { LeagueBadge } from "../../sports";
+import { Switch } from "../../components/ui/switch";
+import { LeagueBadge } from "../../sports-badges";
+import { TopLayerModalDialog } from "../components/TopLayerModalDialog";
 import { useMediaQuery, useSafeEffect } from "../hooks";
 import { sanitizeInternalHref } from "../navigation-helpers";
 import { normalizeSignupHandle, useHandleAvailability } from "../public/use-handle-availability";
@@ -490,50 +491,59 @@ export function EditProfileDialog({
         onSelect={handleSelectPreset}
       />
 
-      <TextField
-        className="pl-profile-editor-field"
-        isRequired
-        value={displayName}
-        onChange={setDisplayName}
-      >
-        <Label>Nombre</Label>
-        <Input autoComplete="nickname" maxLength={40} />
-      </TextField>
+      <div className="pl-profile-editor-field">
+        <label htmlFor={`${id}-display-name`} className="label">
+          Nombre
+        </label>
+        <input
+          id={`${id}-display-name`}
+          className="input"
+          required
+          autoComplete="nickname"
+          maxLength={40}
+          value={displayName}
+          onChange={(event) => setDisplayName(event.currentTarget.value)}
+        />
+      </div>
 
-      <TextField
-        className="pl-profile-editor-field"
-        isRequired
-        isInvalid={handleInvalid}
-        value={handle}
-        onChange={(value) => {
-          setHandle(value);
-          setSaveIssue("");
-        }}
-      >
-        <Label>Usuario</Label>
-        <Input
+      <div className="pl-profile-editor-field" data-invalid={handleInvalid ? "true" : undefined}>
+        <label htmlFor={`${id}-handle-input`} className="label">
+          Usuario
+        </label>
+        <input
+          id={`${id}-handle-input`}
+          className="input"
+          required
           autoCapitalize="none"
           autoComplete="off"
           spellCheck={false}
           maxLength={21}
+          aria-invalid={handleInvalid || undefined}
           aria-describedby={`${id}-handle`}
+          value={handle}
+          onChange={(event) => {
+            setHandle(event.currentTarget.value);
+            setSaveIssue("");
+          }}
         />
         <p id={`${id}-handle`} className="pl-profile-editor-hint" aria-live="polite">
           {handleText}
         </p>
-      </TextField>
+      </div>
 
-      <TextField
-        className="pl-profile-editor-field"
-        value={bio}
-        onChange={setBio}
-        isInvalid={Boolean(bioError)}
-      >
-        <Label>Bio</Label>
-        <TextArea
+      <div className="pl-profile-editor-field" data-invalid={bioError ? "true" : undefined}>
+        <label htmlFor={`${id}-bio-input`} className="label">
+          Bio
+        </label>
+        <textarea
+          id={`${id}-bio-input`}
+          className="textarea"
           rows={3}
           maxLength={MAX_PROFILE_BIO_LENGTH * 2}
+          aria-invalid={Boolean(bioError) || undefined}
           aria-describedby={`${id}-bio`}
+          value={bio}
+          onChange={(event) => setBio(event.currentTarget.value)}
         />
         <div className="pl-profile-editor-bio-hint" id={`${id}-bio`}>
           <span>{bioError ?? "Opcional"}</span>
@@ -541,7 +551,7 @@ export function EditProfileDialog({
             {bioLength}/{MAX_PROFILE_BIO_LENGTH}
           </span>
         </div>
-      </TextField>
+      </div>
 
       <section className="pl-profile-editor-section" aria-labelledby={`${id}-leagues`}>
         <h3 id={`${id}-leagues`}>Ligas y deportes favoritos</h3>
@@ -675,40 +685,29 @@ export function EditProfileDialog({
     </form>
   );
 
-  const overlayProps = {
-    isOpen: open,
-    onOpenChange: setOpen,
-    variant: "opaque" as const,
-    isDismissable: !pending,
-    isKeyboardDismissDisabled: pending,
-    className: "pl-profile-editor-backdrop",
-  };
-
   return (
     <>
       <Button type="button" variant="primary" size="sm" onClick={openEditor}>
         Editar perfil
       </Button>
-      {isMobile ? (
-        <Drawer.Backdrop {...overlayProps}>
-          <Drawer.Content placement="bottom" className="pl-profile-editor-drawer">
-            <Drawer.Dialog className="pl-profile-editor">
-              <Drawer.Handle />
-              <Drawer.Heading className="pl-profile-editor-title">Editar perfil</Drawer.Heading>
-              {fields}
-            </Drawer.Dialog>
-          </Drawer.Content>
-        </Drawer.Backdrop>
-      ) : (
-        <Modal.Backdrop {...overlayProps}>
-          <Modal.Container placement="center" scroll="inside">
-            <Modal.Dialog className="pl-profile-editor">
-              <Modal.Heading className="pl-profile-editor-title">Editar perfil</Modal.Heading>
-              {fields}
-            </Modal.Dialog>
-          </Modal.Container>
-        </Modal.Backdrop>
-      )}
+      <TopLayerModalDialog
+        open={open}
+        onClose={() => {
+          if (!pending) setOpen(false);
+        }}
+        ariaLabelledBy={`${id}-editor-title`}
+        variant={isMobile ? "drawer" : "modal"}
+        maxWidth="34rem"
+        dialogClassName={isMobile ? "pl-profile-editor-drawer" : "pl-profile-editor-dialog"}
+      >
+        <div className="pl-profile-editor pl-sheet-scroll">
+          {isMobile ? <div className="pl-sheet-drag-zone pl-sheet-handle" aria-hidden="true" /> : null}
+          <h2 id={`${id}-editor-title`} className="pl-profile-editor-title">
+            Editar perfil
+          </h2>
+          {fields}
+        </div>
+      </TopLayerModalDialog>
     </>
   );
 }

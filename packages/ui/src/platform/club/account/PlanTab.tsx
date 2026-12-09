@@ -13,7 +13,7 @@ import {
 } from "../../../components/ui/primitives";
 import { CouponRedeemBox } from "../../components/CanjearCouponView";
 import { ExampleBadge, MaestroIcon } from "../../components/MaestroPrimitives";
-import { ConfirmActionDialog } from "../../components/PlatformOverlays";
+import { ConfirmActionDialog } from "../../components/CoreOverlays";
 import { ACCOUNT_TAB_EVENT } from "../../components/ShellChrome";
 import { useAbortableJson, useSafeEffect } from "../../hooks";
 import { sanitizeInternalHref, triggerHaptic } from "../../navigation-helpers";

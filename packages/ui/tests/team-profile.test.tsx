@@ -6,7 +6,9 @@ import { badgeFactsFromEntries, computeBadges } from "../src/platform/badges";
 import { ProfileBadgesSection } from "../src/platform/club/badges/ProfileBadges";
 import { buildPlatformDataset } from "../src/platform/match-picks-engine";
 import { PlatformProvider } from "../src/platform/platform-provider";
-import { resolveLeagueStandingsZones } from "../src/platform/club/CoreMatchViews";
+import {
+  resolveLeagueStandingsZones,
+} from "../src/platform/club/league/LeagueHubClubView";
 import { PlayerProfileClubView } from "../src/platform/club/team/PlayerProfileClubView";
 import { TeamProfileClubView, type TeamProfileData } from "../src/platform/club/team/TeamProfileClubView";
 

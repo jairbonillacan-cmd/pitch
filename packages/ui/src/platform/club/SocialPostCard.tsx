@@ -1,13 +1,13 @@
 "use client";
 
 import React, { useId, useRef, useState } from "react";
-import { canonicalGameHref, LEAGUE_CATALOG, type LeagueId } from "@pitchlab/contracts";
+import { canonicalGameHref, LEAGUE_CATALOG, type LeagueId } from "@pitchlab/contracts/client";
 import { Button, SofascoreSignalPair } from "../../components/ui/primitives";
 import { LeagueBadge, TeamBadge } from "../../sports";
 import { formatOddsValue } from "../access-guard";
 import { getExampleAnalystSpec } from "../community-examples";
 import { ExampleBadge, MaestroIcon, VerifiedSeal } from "../components/MaestroPrimitives";
-import { ConfirmActionDialog } from "../components/PlatformOverlays";
+import { ConfirmActionDialog } from "../components/CoreOverlays";
 import { useSafeEffect } from "../hooks";
 import { useOptionalPlatformCore } from "../platform-provider";
 import type { RankedAnalyst } from "../profile-stats";

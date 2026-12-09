@@ -1,11 +1,14 @@
 "use client";
 
 import React, { useId, useMemo, useRef, useState } from "react";
-import { parseStrictFiniteNumber } from "@pitchlab/contracts";
-import { BrandLogo } from "../../primitives";
+import { parseStrictFiniteNumber } from "@pitchlab/contracts/client";
+import { BrandLogo } from "../../brand-logo";
 import { isDisposableEmailDomain, normalizeTrialEmail } from "../access-guard";
-import { MaestroIcon } from "../components/MaestroPrimitives";
-import { BetaPinModal, ToastViewport } from "../components/PlatformOverlays";
+import {
+  StandaloneBetaPinSlot,
+  useAuthSurfaceRuntime,
+} from "../auth-runtime-context";
+import { MaestroIcon } from "../components/MaestroIcon";
 import {
   hasLocalAnalyticsConsent,
   sendConsentGatedFunnelStage,
@@ -13,10 +16,6 @@ import {
 } from "../funnel-consent";
 import { useMediaQuery, useSafeEffect } from "../hooks";
 import { useCountdownSeconds } from "../hooks/usePublicSurfaceEffects";
-import {
-  usePlatformActions,
-  usePlatformCore,
-} from "../platform-provider";
 import { TIPSTER_CREATORS } from "../spacetime-catalog";
 import {
   getTurnstileToken,
@@ -325,6 +324,7 @@ export interface SignupSurfaceV4Props {
   initialDisplayName?: string;
   initialHandle?: string;
   nextPath?: string;
+  accountsEnabled?: boolean;
 }
 
 export function SignupSurfaceV4({
@@ -337,9 +337,16 @@ export function SignupSurfaceV4({
   initialDisplayName = "",
   initialHandle = "",
   nextPath = "/app",
+  accountsEnabled: accountsEnabledProp,
 }: SignupSurfaceV4Props): React.JSX.Element {
-  const { accountsEnabled } = usePlatformCore();
-  const { openBetaPin, navigateTo } = usePlatformActions();
+  const {
+    accountsEnabled,
+    openBetaPin,
+    navigateTo,
+    betaPinOpen,
+    closeBetaPin,
+    handleSubmitBetaPin,
+  } = useAuthSurfaceRuntime(accountsEnabledProp);
   const narrow = useMediaQuery("(max-width: 640px)", false);
   const uid = useId();
   const ids = {
@@ -1377,8 +1384,11 @@ export function SignupSurfaceV4({
         <p className="pl-auth-trial-note">Un periodo de prueba por persona.</p>
       </footer>
 
-      <BetaPinModal />
-      <ToastViewport />
+      <StandaloneBetaPinSlot
+        open={betaPinOpen}
+        onClose={closeBetaPin}
+        onSubmitPin={handleSubmitBetaPin}
+      />
     </div>
   );
 }

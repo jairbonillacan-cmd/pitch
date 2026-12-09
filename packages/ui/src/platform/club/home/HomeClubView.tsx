@@ -15,7 +15,7 @@ import {
   getLeagueCapability,
   isLeagueHealthyForUi,
   isSafePublicLabel,
-  LeagueIdSchema,
+  parseLeagueId,
   type LeagueId,
   type LiveScoreboard,
   type LiveScoreboardEntry,
@@ -198,8 +198,7 @@ function parseHomeSportFilter(raw: string): SportFilter {
 }
 
 function parseHomeLeagueFilter(raw: string): LeagueFilter {
-  const parsed = LeagueIdSchema.safeParse(raw);
-  return parsed.success ? parsed.data : ALL;
+  return parseLeagueId(raw) ?? ALL;
 }
 
 function signalFilterForPinnedView(view: HomePinnedViewItem): ModelSignalFilter {

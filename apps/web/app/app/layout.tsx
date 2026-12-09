@@ -1,4 +1,7 @@
 import "../club-legacy.css";
+import "../native-controls.css";
+import "../sofascore-kit.css";
+import "../badges.css";
 import "../shell-ergonomics.css";
 import React from "react";
 import type { Metadata } from "next";

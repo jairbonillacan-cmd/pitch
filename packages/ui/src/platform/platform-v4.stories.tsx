@@ -3,9 +3,11 @@ import { asLeagueId, asMarketKey, type LiveScoreboardEntry, type MatchAnalysis }
 import { STORY_DATASET, makeStoryMatch } from "./story-fixtures";
 import { redactDatasetForVisitor } from "./access-guard";
 import {
-  LeagueHubClubView,
   MatchStudioClubView,
 } from "./club/CoreMatchViews";
+import {
+  LeagueHubClubView,
+} from "./club/league/LeagueHubClubView";
 import { PicksFinderClubView as MultiPicksClubView } from "./club/PicksFinderView";
 import {
   AccountReferralsClubView,

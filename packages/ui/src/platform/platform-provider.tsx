@@ -14,6 +14,7 @@ import React, {
 } from "react";
 import { type LeagueId } from "@pitchlab/contracts";
 import { getTeamColors } from "@pitchlab/sports-assets";
+import { AuthRuntimeProvider, type AuthRuntimeContextValue } from "./auth-runtime-context";
 import {
   containsExternalLink,
   journalRecord,
@@ -2040,32 +2041,43 @@ export function PlatformProvider({
     parlayIdStore.set(new Set(parlayLegs.map((l) => l.pick.id)));
   }, [parlayIdStore, parlayLegs]);
 
+  const authRuntimeValue = useMemo<AuthRuntimeContextValue>(
+    () => ({
+      accountsEnabled,
+      navigateTo,
+      submitBetaPin,
+    }),
+    [accountsEnabled, navigateTo, submitBetaPin],
+  );
+
   return (
-    <PlatformSupplementSetterContext.Provider value={supplementContextValue}>
-      <PlatformActionsContext.Provider value={actions}>
-        <PlatformCoreContext.Provider value={core}>
-          <ParlayIdStoreContext.Provider value={parlayIdStore}>
-            <ParlayStateContext.Provider value={parlayState}>
-              <SocialStateContext.Provider value={socialState}>
-                <OverlayStateContext.Provider value={overlayState}>
-                  <JournalContext.Provider value={journal}>
-                    <WatchlistContext.Provider value={watchlistGameIds}>
-                      <FollowAlertsContext.Provider value={followAlerts}>
-                        <AuraStoreContext.Provider value={auraStore}>
-                          <HomeNavFilterContext.Provider value={homeNavFilter}>
-                            <PlatformContext.Provider value={value}>{children}</PlatformContext.Provider>
-                          </HomeNavFilterContext.Provider>
-                        </AuraStoreContext.Provider>
-                      </FollowAlertsContext.Provider>
-                    </WatchlistContext.Provider>
-                  </JournalContext.Provider>
-                </OverlayStateContext.Provider>
-              </SocialStateContext.Provider>
-            </ParlayStateContext.Provider>
-          </ParlayIdStoreContext.Provider>
-        </PlatformCoreContext.Provider>
-      </PlatformActionsContext.Provider>
-    </PlatformSupplementSetterContext.Provider>
+    <AuthRuntimeProvider value={authRuntimeValue}>
+      <PlatformSupplementSetterContext.Provider value={supplementContextValue}>
+        <PlatformActionsContext.Provider value={actions}>
+          <PlatformCoreContext.Provider value={core}>
+            <ParlayIdStoreContext.Provider value={parlayIdStore}>
+              <ParlayStateContext.Provider value={parlayState}>
+                <SocialStateContext.Provider value={socialState}>
+                  <OverlayStateContext.Provider value={overlayState}>
+                    <JournalContext.Provider value={journal}>
+                      <WatchlistContext.Provider value={watchlistGameIds}>
+                        <FollowAlertsContext.Provider value={followAlerts}>
+                          <AuraStoreContext.Provider value={auraStore}>
+                            <HomeNavFilterContext.Provider value={homeNavFilter}>
+                              <PlatformContext.Provider value={value}>{children}</PlatformContext.Provider>
+                            </HomeNavFilterContext.Provider>
+                          </AuraStoreContext.Provider>
+                        </FollowAlertsContext.Provider>
+                      </WatchlistContext.Provider>
+                    </JournalContext.Provider>
+                  </OverlayStateContext.Provider>
+                </SocialStateContext.Provider>
+              </ParlayStateContext.Provider>
+            </ParlayIdStoreContext.Provider>
+          </PlatformCoreContext.Provider>
+        </PlatformActionsContext.Provider>
+      </PlatformSupplementSetterContext.Provider>
+    </AuthRuntimeProvider>
   );
 }
 

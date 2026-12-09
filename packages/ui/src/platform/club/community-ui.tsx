@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useCallback, useId, useMemo, useRef, useState } from "react";
-import { getAvatarPreset, LEAGUE_CATALOG, parseAvatarPresetRef, type LeagueId } from "@pitchlab/contracts";
+import { getAvatarPreset, LEAGUE_CATALOG, parseAvatarPresetRef, type LeagueId } from "@pitchlab/contracts/client";
 import { Button, SofascoreCard } from "../../components/ui/primitives";
 import {
   exampleLeaderboardRows,
@@ -10,7 +10,7 @@ import {
   OWN_PROFILE_ALIASES,
 } from "../community-examples";
 import { MaestroIcon } from "../components/MaestroPrimitives";
-import { TopLayerModalDialog } from "../components/PlatformOverlays";
+import { TopLayerModalDialog } from "../components/TopLayerModalDialog";
 import { ProgressiveImage } from "../components/ProgressiveImage";
 import { useAbortableJson, useSafeEffect } from "../hooks";
 import {

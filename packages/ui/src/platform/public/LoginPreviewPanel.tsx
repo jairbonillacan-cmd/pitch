@@ -1,7 +1,12 @@
 import React from "react";
-import { LeagueBadge, ProbSplit, TeamBadge } from "../../sports";
+import {
+  getLeagueEmblemPath,
+  getResolvedTeamEmblem,
+  hasLeagueAsset,
+} from "@pitchlab/sports-assets";
+import { ProbSplit, PublicLeagueBadge, PublicTeamBadge } from "../../public-badges";
 import { CountUpNumber } from "./CountUpNumber";
-import type { LandingHeroLeagueCard } from "./PublicSiteSections";
+import type { LandingHeroLeagueCard } from "./landing-builders";
 
 function formatFairAmericanFromProb(probability: number): string {
   const clamped = Math.min(Math.max(probability, 0.01), 0.99);
@@ -52,7 +57,16 @@ export function LoginPreviewPanel({
         <div className="pl-auth-match-card glass-lens glass-ring glass-ring--featured">
           <div className="pl-auth-match-meta">
             <span className="pl-auth-match-league">
-              <LeagueBadge league={primaryCard.league} size={16} />
+              <PublicLeagueBadge
+                league={primaryCard.league}
+                emblemSrc={
+                  primaryCard.leagueEmblemSrc ??
+                  (hasLeagueAsset(primaryCard.league)
+                    ? getLeagueEmblemPath(primaryCard.league)
+                    : null)
+                }
+                size={16}
+              />
               <span>{primaryCard.roundLabel}</span>
             </span>
             <span className="num">{primaryCard.whenLabel}</span>
@@ -60,10 +74,16 @@ export function LoginPreviewPanel({
 
           <div className="pl-auth-match-teams">
             <div className="pl-auth-team">
-              <TeamBadge
+              <PublicTeamBadge
                 league={primaryCard.league}
                 slug={primaryCard.home.slug}
                 name={primaryCard.home.name}
+                emblemSrc={
+                  primaryCard.home.emblemSrc ??
+                  getResolvedTeamEmblem(primaryCard.league, primaryCard.home.slug, {
+                    editorialOnly: true,
+                  }).src
+                }
                 size={32}
                 decorative
               />
@@ -72,10 +92,16 @@ export function LoginPreviewPanel({
             <span className="pl-auth-vs">vs</span>
             <div className="pl-auth-team pl-auth-team--away">
               <span className="pl-auth-team-name">{primaryCard.away.name}</span>
-              <TeamBadge
+              <PublicTeamBadge
                 league={primaryCard.league}
                 slug={primaryCard.away.slug}
                 name={primaryCard.away.name}
+                emblemSrc={
+                  primaryCard.away.emblemSrc ??
+                  getResolvedTeamEmblem(primaryCard.league, primaryCard.away.slug, {
+                    editorialOnly: true,
+                  }).src
+                }
                 size={32}
                 decorative
               />
@@ -115,18 +141,30 @@ export function LoginPreviewPanel({
         {secondaryCard && secondaryPct && secondaryAmerican ? (
           <div className="pl-auth-secondary-card glass-card glass-ring">
             <div className="pl-auth-secondary-badges" aria-hidden="true">
-              <TeamBadge
+              <PublicTeamBadge
                 league={secondaryCard.league}
                 slug={secondaryCard.home.slug}
                 name={secondaryCard.home.name}
+                emblemSrc={
+                  secondaryCard.home.emblemSrc ??
+                  getResolvedTeamEmblem(secondaryCard.league, secondaryCard.home.slug, {
+                    editorialOnly: true,
+                  }).src
+                }
                 size={26}
                 decorative
               />
               <span className="pl-auth-secondary-badge-overlap">
-                <TeamBadge
+                <PublicTeamBadge
                   league={secondaryCard.league}
                   slug={secondaryCard.away.slug}
                   name={secondaryCard.away.name}
+                  emblemSrc={
+                    secondaryCard.away.emblemSrc ??
+                    getResolvedTeamEmblem(secondaryCard.league, secondaryCard.away.slug, {
+                      editorialOnly: true,
+                    }).src
+                  }
                   size={26}
                   decorative
                 />

@@ -1,17 +1,16 @@
 "use client";
 
 import React, { useRef, useState } from "react";
-import { BrandLogo } from "../../primitives";
+import { BrandLogo } from "../../brand-logo";
 import { isDisposableEmailDomain } from "../access-guard";
-import { MaestroIcon } from "../components/MaestroPrimitives";
-import { BetaPinModal, ToastViewport } from "../components/PlatformOverlays";
+import {
+  StandaloneBetaPinSlot,
+  useAuthSurfaceRuntime,
+} from "../auth-runtime-context";
+import { MaestroIcon } from "../components/MaestroIcon";
 import { useSafeEffect } from "../hooks";
 import { useCountdownSeconds } from "../hooks/usePublicSurfaceEffects";
 import { sanitizeInternalHref } from "../navigation-helpers";
-import {
-  usePlatformActions,
-  usePlatformCore,
-} from "../platform-provider";
 import {
   getTurnstileToken,
   TURNSTILE_ACTION_MAGIC_LINK,
@@ -35,6 +34,7 @@ export interface LoginSurfaceV4Props {
   passwordSignInEnabled?: boolean;
   initialStep?: LoginStep;
   initialEmail?: string;
+  accountsEnabled?: boolean;
 }
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const RESEND_COOLDOWN_SECONDS = 30;
@@ -237,9 +237,16 @@ export function LoginSurfaceV4({
   passwordSignInEnabled = false,
   initialStep = "email",
   initialEmail = "",
+  accountsEnabled: accountsEnabledProp,
 }: LoginSurfaceV4Props): React.JSX.Element {
-  const { accountsEnabled } = usePlatformCore();
-  const { openBetaPin, navigateTo } = usePlatformActions();
+  const {
+    accountsEnabled,
+    openBetaPin,
+    navigateTo,
+    betaPinOpen,
+    closeBetaPin,
+    handleSubmitBetaPin,
+  } = useAuthSurfaceRuntime(accountsEnabledProp);
   const resolvedInitialStep: LoginStep =
     initialStep === "password" && !passwordSignInEnabled ? "email" : initialStep;
 
@@ -744,8 +751,11 @@ export function LoginSurfaceV4({
           ¿Eres socio? Entra con tu PIN
         </button>
       </footer>
-      <BetaPinModal />
-      <ToastViewport />
+      <StandaloneBetaPinSlot
+        open={betaPinOpen}
+        onClose={closeBetaPin}
+        onSubmitPin={handleSubmitBetaPin}
+      />
     </div>
   );
 }

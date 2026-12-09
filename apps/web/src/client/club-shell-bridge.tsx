@@ -7,7 +7,7 @@ import { ExpiredPassGate } from "@pitchlab/ui/expired-pass";
 import { clearRouteScroll, readRouteScroll } from "@pitchlab/ui/navigation-helpers";
 import type { PaymentMode } from "@pitchlab/ui/types";
 
-const PRIMARY_ROUTES = ["/app", "/app/parlays", "/app/social", "/app/lab"] as const;
+const PRIMARY_ROUTES = ["/app", "/app/picks", "/app/parlays", "/app/social"] as const;
 
 function isAllowedRecoveryPath(rawPath: string): boolean {
   const pathOnly = (rawPath.split(/[?#]/, 1)[0] ?? "/").replace(/\/+$/, "") || "/";

@@ -6,7 +6,7 @@ import { redactDatasetForVisitor } from "./access-guard";
 import {
   LeagueHubClubView,
   type LeagueHubEnrichmentData,
-} from "./club/CoreMatchViews";
+} from "./club/league/LeagueHubClubView";
 import { SportOutlookCard } from "./club/match/sport-outlook/SportOutlookCard";
 import type { SportOutlookInput } from "./club/match/sport-outlook/sport-outlook-types";
 import { buildPlatformDataset } from "./match-picks-engine";

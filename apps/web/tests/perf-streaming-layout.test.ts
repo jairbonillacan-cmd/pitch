@@ -221,16 +221,18 @@ describe("Streaming RSC inmediato en /app/**, club-shell-viewer y diferimiento d
     expect(shouldDeferLayoutDataset("/app/admin")).toBe(true);
     expect(shouldDeferLayoutDataset("/app/canjear")).toBe(true);
     expect(shouldDeferLayoutDataset("/app/tech")).toBe(true);
+    expect(shouldDeferLayoutDataset("/app/props")).toBe(true);
+    expect(shouldDeferLayoutDataset("/app/comparar")).toBe(true);
+    expect(shouldDeferLayoutDataset("/app/alertas")).toBe(true);
+    expect(shouldDeferLayoutDataset("/app/notifications")).toBe(true);
+    expect(shouldDeferLayoutDataset("/app/juego-responsable")).toBe(true);
+    expect(shouldDeferLayoutDataset("/app/u/sofia_nfl")).toBe(true);
 
     expect(shouldDeferLayoutDataset("/app/parlays")).toBe(false);
     expect(shouldDeferLayoutDataset("/app/social")).toBe(false);
     expect(shouldDeferLayoutDataset("/app/lab")).toBe(false);
-    expect(shouldDeferLayoutDataset("/app/alertas")).toBe(false);
     expect(shouldDeferLayoutDataset("/app/momios")).toBe(false);
-    expect(shouldDeferLayoutDataset("/app/comparar")).toBe(false);
-    expect(shouldDeferLayoutDataset("/app/props")).toBe(false);
     expect(shouldDeferLayoutDataset("/app/tipster")).toBe(false);
-    expect(shouldDeferLayoutDataset("/app/u/sofia_nfl")).toBe(false);
   });
 
   it("loadClubShellViewerState resuelve identidad y emptyShellDataset en < 20 ms sin construir Stage-1 ni filtrar datos a visitantes", async () => {

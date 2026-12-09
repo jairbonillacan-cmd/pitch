@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useCallback, useId, useMemo, useRef, useState } from "react";
-import { Switch } from "@heroui/react";
+import { Switch } from "../../../components/ui/switch";
 import {
   COMPETITION_CATALOG,
   isLeagueActiveInWindow,
@@ -36,10 +36,8 @@ import {
   type AccountSupportModalKind,
 } from "../../components/FeedbackSupportDialog";
 import { ExampleBadge, MaestroIcon } from "../../components/MaestroPrimitives";
-import {
-  ConfirmActionDialog,
-  TopLayerModalDialog,
-} from "../../components/PlatformOverlays";
+import { ConfirmActionDialog } from "../../components/CoreOverlays";
+import { TopLayerModalDialog } from "../../components/TopLayerModalDialog";
 import { SettingsGroup, SettingsRow } from "../../components/SettingsGroup";
 import { type VisualStyle } from "../../components/ShellChrome";
 import { useAbortableJson, useSafeEffect } from "../../hooks";

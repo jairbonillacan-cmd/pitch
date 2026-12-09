@@ -1,7 +1,9 @@
+import "../public-surfaces.css";
+import "../sofascore-kit.css";
 import "../editorial-verificacion.css";
 import React from "react";
 import type { Metadata } from "next";
-import { ClosingCtaSection, PublicSiteShell } from "@pitchlab/ui/public-sections";
+import { ClosingCtaSection, PublicSiteShell } from "@pitchlab/ui/public-shell";
 import { VerificationSurface } from "@pitchlab/ui/verificacion";
 import { JsonLd } from "../../src/server/json-ld";
 import { getSiteUrl } from "../../src/server/site-url";

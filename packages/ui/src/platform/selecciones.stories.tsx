@@ -6,7 +6,12 @@ import {
   type MatchAnalysis,
 } from "@pitchlab/contracts";
 import { EmblemSurfaceProvider } from "../sports";
-import { LeagueHubClubView, MatchStudioClubView } from "./club/CoreMatchViews";
+import {
+  MatchStudioClubView,
+} from "./club/CoreMatchViews";
+import {
+  LeagueHubClubView,
+} from "./club/league/LeagueHubClubView";
 import { HomeMatchCard } from "./components/HomeMatchCard";
 import { buildPlatformDataset } from "./match-picks-engine";
 import { PlatformProvider } from "./platform-provider";

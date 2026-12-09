@@ -13,7 +13,8 @@ import {
   type SofascoreTableColumn,
 } from "../../components/ui/primitives";
 import { MaestroIcon } from "../components/MaestroPrimitives";
-import { ConfirmActionDialog, TopLayerModalDialog } from "../components/PlatformOverlays";
+import { ConfirmActionDialog } from "../components/CoreOverlays";
+import { TopLayerModalDialog } from "../components/TopLayerModalDialog";
 import { useAbortableJson, useSafeEffect } from "../hooks";
 import { usePlatformActions, usePlatformCore } from "../platform-provider";
 import {

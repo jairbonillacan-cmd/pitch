@@ -5,7 +5,7 @@ import type { LeagueId } from "@pitchlab/contracts";
 import { LeagueBadge } from "../../../sports";
 import { formatOddsValue } from "../../access-guard";
 import { MaestroIcon } from "../../components/MaestroPrimitives";
-import { ConfirmActionDialog } from "../../components/PlatformOverlays";
+import { ConfirmActionDialog } from "../../components/CoreOverlays";
 import { useSafeEffect } from "../../hooks";
 import { handleRovingTablistKeyDown } from "../../navigation-helpers";
 import {
