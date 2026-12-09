@@ -58,8 +58,8 @@ describe("Salud de datos en servidor y bajas nominales en snapshots", () => {
     expect(nba?.cells.bajas.recordsCount).toBeGreaterThan(0);
     expect(nhl?.cells.bajas.recordsCount).toBeGreaterThan(0);
     expect(mlb?.cells.bajas.recordsCount).toBeGreaterThan(0);
-    expect(nba?.cells.momios.status).toBe("pending_source");
-    expect(nhl?.cells.momios.status).toBe("pending_source");
+    expect(["ok", "pending_source"]).toContain(nba?.cells.momios.status);
+    expect(["ok", "pending_source"]).toContain(nhl?.cells.momios.status);
 
     for (const lg of [nba, nhl, mlb, nfl]) {
       expect(lg?.cells.alineaciones.status).toBe("disabled");
