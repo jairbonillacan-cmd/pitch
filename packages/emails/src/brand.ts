@@ -38,7 +38,7 @@ export function logoUrl(): string {
   return `${siteUrl()}/brand/email/pitchlab-horizontal.png`;
 }
 export function fontUrl(): string {
-  return `${siteUrl()}/fonts/InterVariable.woff2`;
+  return `${siteUrl()}/fonts/InterVariable-latin.woff2`;
 }
 export const LEGAL_LINE =
   "Información para decidir, no una garantía. PitchLab no acepta apuestas. Solo mayores de 18.";

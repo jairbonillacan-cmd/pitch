@@ -64,7 +64,7 @@ export default function RootLayout({
         <meta name="theme-color" content={DARK_THEME_COLOR} suppressHydrationWarning />
         <link
           rel="preload"
-          href="/fonts/InterVariable.woff2"
+          href="/fonts/InterVariable-latin.woff2"
           as="font"
           type="font/woff2"
           crossOrigin="anonymous"
