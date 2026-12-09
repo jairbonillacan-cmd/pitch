@@ -1,13 +1,7 @@
-/**
- * Registro de correos transaccionales (Resend) y preferencia de avisos de la bitácora.
- * El envío en sí vive en `apps/web/src/server/mailer.ts`; aquí solo se guarda qué se mandó.
- */
 import { and, asc, desc, eq, gte, inArray, isNotNull, lt, lte } from "drizzle-orm";
 import type { Db } from "./billing";
 import { scheduledEmails, sealedPicks, userPreferences, users, watchlist } from "./schema";
-
 const STRICT_CANONICAL_NUMBER_RE = /^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/;
-
 function parseStrictDbNumber(raw: unknown): number | null {
   if (typeof raw === "number") {
     return Number.isFinite(raw) ? (raw === 0 ? 0 : raw) : null;
@@ -20,7 +14,6 @@ function parseStrictDbNumber(raw: unknown): number | null {
   }
   return null;
 }
-
 export type ScheduledEmailKind =
   | "welcome"
   | "trial_ending"
@@ -34,13 +27,8 @@ export type ScheduledEmailKind =
   | "content_removed"
   | "weekly_digest"
   | "monthly_record";
-
 export type ScheduledEmailStatus = "pending" | "scheduled" | "sent" | "canceled" | "failed";
 
-/**
- * Reserva el correo de esta persona, tipo y ciclo (`cycleKey`). Devuelve el id de la fila,
- * o null si ya estaba reservado (así un reintento nunca manda dos veces el mismo correo).
- */
 export async function claimEmail(
   db: Db,
   input: {
@@ -65,7 +53,6 @@ export async function claimEmail(
     .returning({ id: scheduledEmails.id });
   return row?.id ?? null;
 }
-
 export async function markEmail(
   db: Db,
   id: string,
@@ -80,13 +67,10 @@ export async function markEmail(
     })
     .where(eq(scheduledEmails.id, id));
 }
-
-/** Libera la reserva cuando el envío falló, para que un reintento pueda mandarlo. */
 export async function releaseEmail(db: Db, id: string): Promise<void> {
   await db.delete(scheduledEmails).where(eq(scheduledEmails.id, id));
 }
 
-/** Correos que siguen programados en Resend (se pueden cancelar). */
 export async function listScheduledEmails(
   db: Db,
   userId: string,
@@ -103,8 +87,6 @@ export async function listScheduledEmails(
       ),
     );
 }
-
-/** Correos pendientes en cola local o ya programados en Resend para poder cancelarlos si cambia el acceso. */
 export async function listActiveEmailReservations(
   db: Db,
   userId: string,
@@ -127,8 +109,6 @@ export async function listActiveEmailReservations(
       ),
     );
 }
-
-/** Correos en estado `pending` cuya fecha `sendAt` ya entró dentro de la ventana límite (e.g. +28 días para Resend). */
 export async function listDuePendingEmails(
   db: Db,
   maxSendAt: Date,
@@ -162,7 +142,6 @@ export async function listDuePendingEmails(
     .orderBy(asc(scheduledEmails.sendAt))
     .limit(limit);
 }
-
 export interface EmailPreferences {
   pickResults: boolean;
   weeklyDigest?: boolean;
@@ -184,7 +163,6 @@ export async function getEmailPreferences(db: Db, userId: string): Promise<Email
     monthlyRecord: row?.monthlyRecord ?? false,
   };
 }
-
 export async function setEmailPreferences(
   db: Db,
   userId: string,
@@ -208,7 +186,6 @@ export async function setEmailPreferences(
       },
     });
 }
-
 export interface EmailSubscriber {
   userId: string;
   email: string;
@@ -218,8 +195,6 @@ export interface EmailSubscriber {
   favoriteLeagues: string[];
   showInRanking: boolean;
 }
-
-/** Suscriptores activos que aceptaron recibir el resumen semanal o mensual. */
 export async function listEmailSubscribers(
   db: Db,
   kind: "weekly_digest" | "monthly_record",
@@ -256,12 +231,10 @@ export async function listEmailSubscribers(
     showInRanking: r.showInRanking,
   }));
 }
-
 export async function listWatchedGameIds(db: Db, userId: string): Promise<string[]> {
   const rows = await db.select({ gameId: watchlist.gameId }).from(watchlist).where(eq(watchlist.userId, userId));
   return rows.map((r) => r.gameId);
 }
-
 export interface SettledMonthPickRow {
   id: string;
   leagueLabel: string;
@@ -271,7 +244,6 @@ export interface SettledMonthPickRow {
   clvPct: number | null;
   settledAt: Date | null;
 }
-
 export async function listSettledPicksBetween(
   db: Db,
   userId: string,
@@ -299,7 +271,6 @@ export async function listSettledPicksBetween(
       ),
     )
     .orderBy(desc(sealedPicks.settledAt));
-
   return rows.map((r) => ({
     id: r.id,
     leagueLabel: r.leagueLabel,
@@ -310,7 +281,6 @@ export async function listSettledPicksBetween(
     settledAt: r.settledAt,
   }));
 }
-
 export async function applyEmailUnsubscribe(
   db: Db,
   userId: string,

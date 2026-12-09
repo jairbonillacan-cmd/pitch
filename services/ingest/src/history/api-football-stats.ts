@@ -1,11 +1,3 @@
-/**
- * Estadísticas y xG por partido de Liga MX vía API-Football.
- *
- * El endpoint `/fixtures/statistics?fixture=<id>` devuelve, entre otras cosas,
- * `expected_goals`, tiros, tiros a puerta, córners, posesión y tarjetas. El plan Free
- * impone 100 solicitudes/día, así que este descargador es **incremental y reanudable**:
- * cachea cada respuesta y gasta como máximo `maxRequests` por corrida.
- */
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { parseStrictFiniteNumber } from "@pitchlab/contracts";
@@ -18,7 +10,6 @@ import {
   apiFootballGameId,
 } from "./api-football-history.js";
 import { sha256 } from "./http.js";
-
 export interface LigaMxStatsRecord {
   id: string;
   date: string;
@@ -40,18 +31,15 @@ export interface LigaMxStatsRecord {
   redAway: number | null;
   source: "api-football";
 }
-
 export interface ApiFootballStatsItem {
   team: { id: number; name: string };
   statistics: Array<{ type: string; value: number | string | null }>;
 }
-
 function numeric(value: number | string | null): number | null {
   if (value === null) return null;
   if (typeof value === "number") return Number.isFinite(value) ? value : null;
   return parseStrictFiniteNumber(value.trim().replace("%", ""));
 }
-
 function statValue(
   statistics: readonly { type: string; value: number | string | null }[],
   type: string,
@@ -59,11 +47,6 @@ function statValue(
   const found = statistics.find((entry) => entry.type.toLowerCase() === type.toLowerCase());
   return found ? numeric(found.value) : null;
 }
-
-/**
- * Convierte la respuesta de `/fixtures/statistics` en un registro comparable.
- * `homeTeamId`/`awayTeamId` vienen del fixture cacheado.
- */
 export function parseStatistics(
   items: readonly ApiFootballStatsItem[],
   context: { id: string; date: string; season: string; homeTeamId: number; awayTeamId: number },
@@ -95,23 +78,19 @@ export function parseStatistics(
     source: "api-football",
   };
 }
-
 interface CachedFixture {
   fixture: { id: number; date: string; status: { short: string } };
   league: { season: number; round: string };
   teams: { home: { id: number; name: string }; away: { id: number; name: string } };
   goals: { home: number | null; away: number | null };
 }
-
 interface Budget {
   date: string;
   count: number;
 }
-
 function today(): string {
   return new Date().toISOString().slice(0, 10);
 }
-
 function readBudget(path: string): Budget {
   if (!existsSync(path)) return { date: today(), count: 0 };
   const parsed = JSON.parse(readFileSync(path, "utf8")) as Budget;
@@ -122,7 +101,6 @@ function writeBudget(path: string, budget: Budget): void {
   mkdirSync(dirname(path), { recursive: true });
   writeFileSync(path, JSON.stringify(budget, null, 2) + "\n", "utf8");
 }
-
 export interface FetchLigaMxStatsOptions {
   rootDir: string;
   apiKey: string;
@@ -130,7 +108,6 @@ export interface FetchLigaMxStatsOptions {
   seasons?: number[];
   log?: (message: string) => void;
 }
-
 export interface FetchLigaMxStatsResult {
   requested: number;
   fetched: number;
@@ -138,8 +115,6 @@ export interface FetchLigaMxStatsResult {
   available: number;
   errors: string[];
 }
-
-/** Descarga incremental de estadísticas: respeta caché y presupuesto diario. */
 export async function fetchLigaMxStats(
   options: FetchLigaMxStatsOptions,
 ): Promise<FetchLigaMxStatsResult> {
@@ -149,7 +124,6 @@ export async function fetchLigaMxStats(
   const fixturesDir = join(options.rootDir, "data", "history", "raw", "api-football", "liga-mx");
   const statsDir = join(options.rootDir, "data", "history", "raw", "api-football", "stats");
   const budgetPath = join(options.rootDir, "services", "ingest", ".cache", "api-football-budget.json");
-
   const fixtures: CachedFixture[] = [];
   for (const season of seasons) {
     const path = join(fixturesDir, `${season}.json`);
@@ -157,13 +131,11 @@ export async function fetchLigaMxStats(
     const payload = JSON.parse(readFileSync(path, "utf8")) as { response?: CachedFixture[] };
     for (const fixture of payload.response ?? []) fixtures.push(fixture);
   }
-
   const budget = readBudget(budgetPath);
   let fetched = 0;
   let skipped = 0;
   let available = 0;
   const errors: string[] = [];
-
   for (const fixture of fixtures) {
     if (!["FT", "AET", "PEN"].includes(fixture.fixture.status.short)) continue;
     available++;
@@ -204,14 +176,11 @@ export async function fetchLigaMxStats(
     writeFileSync(cachePath, JSON.stringify(payload, null, 2), "utf8");
     fetched++;
   }
-
   log(
     `[api-stats] fixtures=${available} nuevas=${fetched} cacheadas=${skipped} presupuesto=${budget.count}/${API_FOOTBALL_DAILY_LIMIT}`,
   );
   return { requested: maxRequests, fetched, skipped, available, errors };
 }
-
-/** Construye el dataset research de estadísticas de Liga MX desde la caché. */
 export function buildLigaMxStatsDataset(options: {
   rootDir: string;
   log?: (message: string) => void;
@@ -226,7 +195,6 @@ export function buildLigaMxStatsDataset(options: {
   const statsDir = join(options.rootDir, "data", "history", "raw", "api-football", "stats");
   const outDir = join(options.rootDir, "data", "history", "research");
   const records: LigaMxStatsRecord[] = [];
-
   for (const fileName of existsSync(fixturesDir) ? readdirSync(fixturesDir) : []) {
     if (!/^\d{4}\.json$/.test(fileName)) continue;
     const payload = JSON.parse(readFileSync(join(fixturesDir, fileName), "utf8")) as {
@@ -259,7 +227,6 @@ export function buildLigaMxStatsDataset(options: {
       if (record) records.push(record);
     }
   }
-
   records.sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
   const filePath = join(outDir, "liga-mx-stats.jsonl");
   mkdirSync(outDir, { recursive: true });

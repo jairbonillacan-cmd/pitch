@@ -78,10 +78,6 @@ export async function getFrozenMatchMainPick(
   return rows[0] ? mapFrozenRow(rows[0]) : null;
 }
 
-/**
- * Si `now >= kickoffAt - 60 min`, persiste el pick principal una sola vez por partido
- * (`ON CONFLICT DO NOTHING`) y devuelve el registro inmutable. Antes del umbral devuelve `null`.
- */
 export async function getOrFreezeMatchMainPick(
   db: Db,
   candidate: FrozenPickCandidate,
@@ -94,7 +90,6 @@ export async function getOrFreezeMatchMainPick(
   if (now.getTime() < freezeMs) {
     return null;
   }
-
   const existing = await getFrozenMatchMainPick(db, candidate.gameId);
   if (existing) return existing;
 
@@ -118,6 +113,5 @@ export async function getOrFreezeMatchMainPick(
       frozenAt: now,
     })
     .onConflictDoNothing({ target: matchFrozenPicks.gameId });
-
   return getFrozenMatchMainPick(db, candidate.gameId);
 }

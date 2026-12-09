@@ -29,11 +29,6 @@ const LEVEL_COPY: Record<
   },
 };
 
-/**
- * Chip «Conf. N» que abre la explicación del índice: qué significa, por qué tiene ese valor
- * y cuánto aporta cada factor. La confianza no dice si el pick se dará: dice qué tan
- * firme es la probabilidad.
- */
 export function ConfidenceChip({
   game,
   size = "sm",
@@ -59,7 +54,6 @@ export function ConfidenceChip({
   const copy = LEVEL_COPY[game.confidenceLevel];
   const factors = game.confidenceDetail?.factors ?? [];
   const reasons = game.confidenceDetail?.reasons ?? [];
-
   return (
     <>
       <button
@@ -76,7 +70,6 @@ export function ConfidenceChip({
         <span className="num">{size === "lg" ? `Confianza ${score}/100` : `Conf. ${score}`}</span>
         <MaestroIcon name="chevronRight" size={12} className="pl-conf-chip-icon" />
       </button>
-
       <TopLayerModalDialog open={open} onClose={() => setOpen(false)} ariaLabelledBy={titleId} maxWidth="28rem">
         <div className="pl-conf-sheet">
           <div className="flex items-start justify-between gap-3">
@@ -95,7 +88,6 @@ export function ConfidenceChip({
               </span>
             </strong>
           </div>
-
           <p className="m-0 text-sm leading-relaxed" style={{ color: "var(--pl-text-secondary)" }}>
             {copy.meaning}
           </p>
@@ -103,7 +95,6 @@ export function ConfidenceChip({
             La confianza no dice si el pick se va a dar: dice qué tan firme es la probabilidad
             que ves.
           </p>
-
           {factors.length > 0 ? (
             <ul className="pl-conf-factors" aria-label="De dónde sale la confianza">
               {factors.map((f) => (
@@ -130,7 +121,6 @@ export function ConfidenceChip({
               ))}
             </ul>
           ) : null}
-
           <div className="flex justify-end">
             <button type="button" className="pl-btn-primary text-sm min-h-10 px-4" onClick={() => setOpen(false)}>
               Entendido

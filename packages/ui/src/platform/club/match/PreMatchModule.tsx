@@ -47,15 +47,10 @@ import {
 export interface PreMatchModuleProps {
   game: PlatformGame;
   detail?: PlatformGameDetail | null;
-  /** Detalle en vivo opcional para incidencias, calificaciones en cancha y canales MX. */
   liveDetail?: LiveMatchDetail | null;
-  /** Posiciones medias opcionales para vista táctica progresiva. */
   averagePositions?: readonly AtomicAveragePositionPlayer[];
-  /** Mapa de tiros opcional para vista táctica progresiva. */
   shots?: readonly AtomicShotItem[];
-  /** Reloj inyectable para pruebas deterministas y Storybook. */
   now?: Date | number;
-  /** Zona horaria opcional (por defecto la preferencia del socio o `America/Mexico_City`). */
   timeZone?: string;
 }
 
@@ -114,14 +109,6 @@ function formatWindowSummary(
   return "Preparación previa rumbo al saque inicial";
 }
 
-/**
- * Módulo «Antes del partido» en la ficha del encuentro:
- * 1) Pick principal congelado determinísticamente 60 min antes del saque inicial (solo probabilidad y momio justo).
- * 2) Contexto previo (árbitro y rigor, clima/estadio, TV México y rachas `AtomicFormStrip`) cuando existen datos reales.
- * 3) Bajas y lesiones reportadas (con honestidad explícita cuando no hay reporte).
- * 4) Cancha táctica `AtomicLineupPitch` cuando existe alineación verificada o estimada, más vistas tácticas progresivas.
- * 5) Votos de la comunidad (`MatchCommunityPoll`) y aviso opcional en la campana («Avísame 60 min antes»).
- */
 export function PreMatchModule({
   game,
   detail,
@@ -134,22 +121,17 @@ export function PreMatchModule({
   const { dataset, viewerRole, oddsFormat, userTimezone, upgradeHref } = usePlatformCore();
   const { toggleWatchlistGame, navigateTo } = usePlatformActions();
   const watchlistGameIds = useWatchlistGameIds();
-
   const liveSupported = isLiveCapableLeague(game.league);
   const liveSnap = useLiveMatch(game.id, liveSupported && liveDetailProp === undefined);
   const effectiveLiveDetail = liveDetailProp !== undefined ? liveDetailProp : liveSnap.data;
-
   const headingId = useId();
-  // Ancla determinista en SSR para evitar discrepancias de hidratación si el minuto cambia entre servidor y cliente.
   const [liveNowMs, setLiveNowMs] = useState<number | null>(null);
   const [clientFrozen, setClientFrozen] = useState<FrozenMainPickSnapshot | null>(null);
   const stickyFrozenRef = useRef<FrozenMainPickSnapshot | null>(null);
 
-  // Al cambiar de partido, reinicia el respaldo en memoria y lee el snapshot local si existe.
   if (stickyFrozenRef.current && stickyFrozenRef.current.gameId !== game.id) {
     stickyFrozenRef.current = null;
   }
-
   useSafeEffect(() => {
     const stored = readClientFrozenPick(game.id);
     if (stored) {
@@ -159,8 +141,6 @@ export function PreMatchModule({
       setClientFrozen(null);
     }
   }, [game.id]);
-
-  // En vivo actualiza el reloj cada 30 s para sellar puntualmente al cruzar T - 60 min.
   useSafeEffect(() => {
     if (nowProp !== undefined || game.status === "FT") return;
     setLiveNowMs(Date.now());
@@ -169,7 +149,6 @@ export function PreMatchModule({
     }, 30_000);
     return () => window.clearInterval(interval);
   }, [nowProp, game.id, game.status]);
-
   const kickoffAnchorMs = Date.parse(game.kickoffUtc);
   const ssrSafeFallbackNow = Number.isFinite(kickoffAnchorMs)
     ? game.status === "FT"
@@ -178,7 +157,6 @@ export function PreMatchModule({
     : 0;
   const effectiveNow = nowProp ?? liveNowMs ?? ssrSafeFallbackNow;
   const effectiveTimeZone = timeZoneProp || userTimezone || DEFAULT_PRE_MATCH_TIMEZONE;
-
   const existingFrozen = useMemo<FrozenMainPickSnapshot | null>(() => {
     if (isValidFrozenSnapshot(detail?.frozenMainPick, game.id)) {
       return detail.frozenMainPick;
@@ -191,7 +169,6 @@ export function PreMatchModule({
     }
     return null;
   }, [detail?.frozenMainPick, clientFrozen, game.id]);
-
   const freeze = useMemo(
     () =>
       resolvePreMatchFreezeState({
@@ -202,8 +179,6 @@ export function PreMatchModule({
       }),
     [game, effectiveNow, existingFrozen, effectiveTimeZone],
   );
-
-  // Sella el snapshot en memoria de inmediato para que ningún re-render posterior lo cambie.
   if (
     freeze.isFrozen &&
     freeze.snapshotToPersist &&
@@ -211,7 +186,6 @@ export function PreMatchModule({
   ) {
     stickyFrozenRef.current = freeze.snapshotToPersist;
   }
-
   useSafeEffect(() => {
     if (!freeze.isFrozen || !freeze.snapshotToPersist) return;
     const saved = saveClientFrozenPick(freeze.snapshotToPersist);
@@ -224,7 +198,6 @@ export function PreMatchModule({
   const mainPickUnlocked =
     viewerRole !== "visitor" ||
     (mainPickCandidate ? isPickUnlocked(mainPickCandidate, game.status, viewerRole) : false);
-
   const absencesState = useMemo(
     () => resolvePreMatchAbsencesState(game, intelUnlocked),
     [game, intelUnlocked],
@@ -237,12 +210,10 @@ export function PreMatchModule({
     () => resolveProbableLineupSlotState(game.preGame, intelUnlocked),
     [game.preGame, intelUnlocked],
   );
-
   const preContext = game.preGame.matchContext;
   const stadium = game.spacetime?.stadium;
   const effectiveReferee =
     (game.referee ?? preContext?.referee ?? effectiveLiveDetail?.entry.referee ?? "").trim() || null;
-
   const refereeAnalytics = useMemo(() => {
     if (!effectiveReferee) return null;
     const refGame =
@@ -251,7 +222,6 @@ export function PreMatchModule({
   }, [effectiveReferee, game, preContext?.referee, dataset.games]);
 
   const refereeV5 = intelUnlocked ? (detail?.v5?.microCounts?.refereeProfile ?? null) : null;
-
   const broadcastsMx = useMemo(
     () => mergeUniqueChannels(preContext?.broadcastsMx, effectiveLiveDetail?.broadcastsMx),
     [preContext?.broadcastsMx, effectiveLiveDetail?.broadcastsMx],
@@ -261,7 +231,6 @@ export function PreMatchModule({
     () => buildPlayerRatingsMap(effectiveLiveDetail?.playerStats),
     [effectiveLiveDetail?.playerStats],
   );
-
   const weatherSummary = useMemo(() => {
     const w = preContext?.weather;
     if (!w) return null;
@@ -276,12 +245,10 @@ export function PreMatchModule({
     ].filter((part): part is string => Boolean(part));
     return parts.length > 0 ? parts.join(" · ") : null;
   }, [preContext?.weather]);
-
   const stadiumName = (stadium?.name ?? game.venue ?? "").trim() || null;
   const stadiumLocation = [preContext?.venueCity, preContext?.venueCountry]
     .filter((v): v is string => Boolean(v && v.trim()))
     .join(", ");
-
   const homeFactor = game.factors.find((f) => /local/i.test(f.label));
   const awayFactor = game.factors.find((f) => /visit/i.test(f.label));
   const canShowForm = intelUnlocked && !game.preGame.isRedacted;
@@ -302,7 +269,6 @@ export function PreMatchModule({
   const hasContextStrip = Boolean(
     effectiveReferee || hasClimateOrTerrain || broadcastsMx.length > 0 || hasFormStrip,
   );
-
   const activeLineups = lineupSlot.enabled
     ? lineupSlot.lineups
     : probableSlot?.available
@@ -315,12 +281,10 @@ export function PreMatchModule({
     if (liveDetailProp?.shots && liveDetailProp.shots.length > 0) return liveDetailProp.shots;
     return [];
   }, [shotsProp, liveDetailProp?.shots]);
-
   const showShotmap = game.sport === "football" && explicitShots.length > 0;
   const showAvgPositions =
     game.sport === "football" && Boolean(averagePositions && averagePositions.length > 0);
   const hasProgressiveTactics = showShotmap || showAvgPositions;
-
   const watched = watchlistGameIds.includes(game.id);
   const windowSummary = formatWindowSummary(
     freeze.matchStarted,
@@ -328,15 +292,12 @@ export function PreMatchModule({
     freeze.minutesUntilKickoff,
     freeze.isWithinMatchdayHours,
   );
-
   const pollMainPickOverride =
     mainPickUnlocked && freeze.pick
       ? { label: freeze.pick.label, p: freeze.pick.p }
       : null;
-
   const hasManyAbsences =
     absencesState.state === "with_absences" && absencesState.items.length > 2;
-
   return (
     <section
       className="pl-prematch glass-card glass-ring"
@@ -362,7 +323,6 @@ export function PreMatchModule({
           </h2>
           <p className="pl-prematch-subtitle">{windowSummary}</p>
         </div>
-
         <div className="pl-prematch-bell-wrap">
           <button
             type="button"
@@ -388,12 +348,10 @@ export function PreMatchModule({
           </span>
         </div>
       </header>
-
       <div
         className="pl-prematch-grid"
         data-absences-layout={hasManyAbsences ? "wide" : "compact"}
       >
-        {/* 1) Pick principal congelado 1 h antes */}
         <article
           className={`pl-prematch-card pl-prematch-pick ${freeze.isFrozen ? "is-frozen" : ""}`.trim()}
           data-pre-match-pick=""
@@ -413,7 +371,6 @@ export function PreMatchModule({
               <time dateTime={freeze.freezeAtUtc}>{freeze.sealLabel}</time>
             </span>
           </div>
-
           {mainPickUnlocked && freeze.pick ? (
             <div className="pl-prematch-pick-body">
               <div className="pl-prematch-pick-main">
@@ -425,7 +382,6 @@ export function PreMatchModule({
                     {freeze.pick.label}
                   </strong>
                 </div>
-
                 <div className="pl-prematch-metrics num">
                   <div className="pl-prematch-metric">
                     <span className="pl-prematch-metric-label">Probabilidad</span>
@@ -441,9 +397,7 @@ export function PreMatchModule({
                   </div>
                 </div>
               </div>
-
               <PBar p={freeze.pick.p} lead />
-
               <p className="pl-prematch-note">
                 {freeze.isFrozen
                   ? "Selección y probabilidad selladas 60 min antes del inicio. No cambian aunque el motor vuelva a calcularse."
@@ -473,8 +427,6 @@ export function PreMatchModule({
             </p>
           )}
         </article>
-
-        {/* 2) Votos de la comunidad (emparejado a la derecha del pick principal con altura equilibrada) */}
         <div className="pl-prematch-poll-col">
           <MatchCommunityPoll
             game={game}
@@ -484,8 +436,6 @@ export function PreMatchModule({
             nowOverride={nowProp}
           />
         </div>
-
-        {/* 2.5) Contexto previo (árbitro y rigor, sede/clima, TV México y rachas recientes) */}
         {hasContextStrip ? (
           <article
             className="pl-prematch-card"
@@ -507,7 +457,6 @@ export function PreMatchModule({
                 </span>
               ) : null}
             </div>
-
             {effectiveReferee || hasClimateOrTerrain || broadcastsMx.length > 0 ? (
               <dl className="pl-ctx-stats pl-ctx-facts-grid">
                 {effectiveReferee ? (
@@ -553,7 +502,6 @@ export function PreMatchModule({
                     </dd>
                   </div>
                 ) : null}
-
                 {hasClimateOrTerrain ? (
                   <div>
                     <dt>Clima y cancha</dt>
@@ -577,7 +525,6 @@ export function PreMatchModule({
                     </dd>
                   </div>
                 ) : null}
-
                 {broadcastsMx.length > 0 ? (
                   <div data-pre-match-broadcasts-mx="">
                     <dt>TV México</dt>
@@ -586,7 +533,6 @@ export function PreMatchModule({
                 ) : null}
               </dl>
             ) : null}
-
             {hasFormStrip ? (
               <div
                 className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1"
@@ -650,8 +596,6 @@ export function PreMatchModule({
             ) : null}
           </article>
         ) : null}
-
-        {/* 3) Bajas y lesiones (en rejilla multi-columna si supera 2 reportes para aprovechar todo el ancho) */}
         <article
           className={`pl-prematch-card pl-prematch-absences ${hasManyAbsences ? "is-wide" : ""}`.trim()}
           data-pre-match-absences=""
@@ -665,7 +609,6 @@ export function PreMatchModule({
               </span>
             ) : null}
           </div>
-
           {absencesState.state === "with_absences" ? (
             <ul
               role="list"
@@ -724,8 +667,6 @@ export function PreMatchModule({
             </p>
           )}
         </article>
-
-        {/* 4) Ranura «Alineación confirmada» / «Once estimado» con AtomicLineupPitch */}
         <article
           className={`pl-prematch-card pl-prematch-lineup ${hasActiveLineup ? "is-enabled" : "is-off"} ${hasManyAbsences || hasActiveLineup ? "is-wide" : ""}`.trim()}
           data-lineup-slot={lineupSlot.enabled ? "on" : probableSlot?.available ? "estimated" : "off"}
@@ -741,7 +682,6 @@ export function PreMatchModule({
               {lineupSlot.enabled ? lineupSlot.statusBadge : probableSlot?.available ? probableSlot.statusBadge : lineupSlot.statusBadge}
             </span>
           </div>
-
           {activeLineups ? (
             (() => {
               const helper = lineupSlot.enabled ? lineupSlot.helperText : probableSlot!.helperText;
@@ -804,8 +744,6 @@ export function PreMatchModule({
             <p className="pl-prematch-note">{lineupSlot.helperText}</p>
           )}
         </article>
-
-        {/* 5) Vistas tácticas progresivas (mapa de tiros xG y posiciones medias si existen) */}
         {hasProgressiveTactics ? (
           <div
             className={showShotmap && showAvgPositions ? "pl-ctx-split" : "space-y-3"}

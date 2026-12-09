@@ -1,35 +1,22 @@
-/**
- * Auditoría del dataset histórico.
- *
- * Los errores bloquean la publicación del dataset (identidades duplicadas, dos partidos
- * del mismo equipo en la misma jornada, marcadores imposibles). Las advertencias señalan
- * cosas que requieren revisión humana pero no invalidan el corpus: variantes de nombre de
- * un equipo, temporadas incompletas o marcadores atípicos.
- */
 import type { HistoricalGame, LeagueQuality, QualityIssue } from "./schema.js";
 import type { HistoryLeagueConfig } from "./leagues.js";
 import { teamKeyTokens } from "./teams.js";
-
 const SOCCER_SCORE_CEILING = 15;
 const NFL_SCORE_CEILING = 90;
 const MAX_VARIANT_WARNINGS = 12;
-
 interface TeamAccumulator {
   games: number;
   seasons: Set<string>;
 }
-
 export interface HistoryAuditInput {
   league: HistoryLeagueConfig;
   games: readonly HistoricalGame[];
 }
-
 export interface HistoryAuditResult {
   leagues: LeagueQuality[];
   issues: QualityIssue[];
   summary: { errors: number; warnings: number; checks: string[] };
 }
-
 function firstAndLastDates(games: readonly HistoricalGame[]): {
   firstDate: string | null;
   lastDate: string | null;
@@ -43,7 +30,6 @@ function firstAndLastDates(games: readonly HistoricalGame[]): {
   }
   return { firstDate: first, lastDate: last };
 }
-
 function median(values: readonly number[]): number {
   if (values.length === 0) return 0;
   const sorted = [...values].sort((a, b) => a - b);
@@ -51,12 +37,6 @@ function median(values: readonly number[]): number {
   return sorted.length % 2 === 0 ? (sorted[mid - 1]! + sorted[mid]!) / 2 : sorted[mid]!;
 }
 
-/**
- * Pares de claves donde una contiene todos los tokens de la otra y **nunca coinciden en
- * la misma temporada**: el síntoma de "Atlético de Madrid" y "Atlético Madrid" siendo el
- * mismo club con dos nombres. Dos clubes distintos (Barcelona y Espanyol Barcelona)
- * juegan la misma temporada y por eso no se marcan.
- */
 function findVariantPairs(
   league: HistoryLeagueConfig,
   teamSeasons: ReadonlyMap<string, ReadonlySet<string>>,
@@ -66,11 +46,9 @@ function findVariantPairs(
   );
   const isKnownDistinct = (a: string, b: string): boolean =>
     distinctPairs.some((pair) => pair.has(a) && pair.has(b));
-
   const tokenized = [...teamSeasons.entries()]
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([key, seasons]) => ({ key, tokens: new Set(teamKeyTokens(key)), seasons }));
-
   const pairs: Array<{ a: string; b: string }> = [];
   for (let i = 0; i < tokenized.length; i++) {
     for (let j = i + 1; j < tokenized.length; j++) {
@@ -90,7 +68,6 @@ function findVariantPairs(
         }
       }
       if (!subset) continue;
-
       let shareSeason = false;
       for (const season of left.seasons) {
         if (right.seasons.has(season)) {
@@ -103,13 +80,10 @@ function findVariantPairs(
   }
   return pairs;
 }
-
 export function auditLeague(input: HistoryAuditInput): LeagueQuality {
   const { league, games } = input;
   const issues: QualityIssue[] = [];
   const scoreCeiling = league.sport === "soccer" ? SOCCER_SCORE_CEILING : NFL_SCORE_CEILING;
-
-  // 1. Identificadores únicos.
   const byId = new Map<string, HistoricalGame>();
   const duplicateIds: string[] = [];
   for (const game of games) {
@@ -128,8 +102,6 @@ export function auditLeague(input: HistoryAuditInput): LeagueQuality {
       sample: duplicateIds.slice(0, 10),
     });
   }
-
-  // 2. Un equipo no juega dos veces en la misma jornada de la misma temporada.
   const perPeriod = new Map<string, HistoricalGame[]>();
   for (const game of byId.values()) {
     const key = `${game.season}|${game.stage ?? ""}|${game.period}`;
@@ -158,8 +130,6 @@ export function auditLeague(input: HistoryAuditInput): LeagueQuality {
       sample: doubleBooked.slice(0, 10),
     });
   }
-
-  // 3. Marcadores imposibles o atípicos y equipos idénticos en un partido.
   const sameTeam: string[] = [];
   const extremeScores: string[] = [];
   for (const game of byId.values()) {
@@ -186,8 +156,6 @@ export function auditLeague(input: HistoryAuditInput): LeagueQuality {
       sample: extremeScores.slice(0, 10),
     });
   }
-
-  // 4. Cobertura por temporada.
   const seasonStats = new Map<string, { rows: number; first: string; last: string; teams: Set<string> }>();
   for (const game of byId.values()) {
     const stat = seasonStats.get(game.season) ?? {
@@ -203,10 +171,8 @@ export function auditLeague(input: HistoryAuditInput): LeagueQuality {
     if (game.date > stat.last) stat.last = game.date;
     seasonStats.set(game.season, stat);
   }
-
   const orderedSeasons = [...seasonStats.entries()].sort(([a], [b]) => a.localeCompare(b));
   const latestSeason = orderedSeasons.length > 0 ? orderedSeasons[orderedSeasons.length - 1]![0] : null;
-
   const seasons = orderedSeasons.map(([season, stat]) => {
     const expected = league.expectedGamesPerSeason;
     let status: "complete" | "partial" | "missing" = "complete";
@@ -221,7 +187,6 @@ export function auditLeague(input: HistoryAuditInput): LeagueQuality {
       status,
     };
   });
-
   const partialSeasons = seasons.filter((season) => season.status === "partial");
   if (partialSeasons.length > 0) {
     issues.push({
@@ -233,8 +198,6 @@ export function auditLeague(input: HistoryAuditInput): LeagueQuality {
     });
   }
 
-  // 5. Temporadas anómalas por número de equipos. Una liga cambia de 20 a 18 clubes
-  //    (Ligue 1), así que la mediana se calcula dentro de cada tamaño de liga.
   const byTeamCount = new Map<number, Array<{ season: string; rows: number }>>();
   for (const [season, stat] of seasonStats) {
     const count = stat.teams.size;
@@ -242,7 +205,6 @@ export function auditLeague(input: HistoryAuditInput): LeagueQuality {
     list.push({ season, rows: stat.rows });
     byTeamCount.set(count, list);
   }
-
   const underMedian: string[] = [];
   const inProgress: string[] = [];
   for (const [, list] of byTeamCount) {
@@ -272,8 +234,6 @@ export function auditLeague(input: HistoryAuditInput): LeagueQuality {
       sample: inProgress,
     });
   }
-
-  // 6. Equipos: partidos, temporadas y variantes de identidad.
   const teams = new Map<string, TeamAccumulator>();
   const seasonSetByTeam = new Map<string, Set<string>>();
   for (const game of byId.values()) {
@@ -282,13 +242,11 @@ export function auditLeague(input: HistoryAuditInput): LeagueQuality {
       acc.games++;
       acc.seasons.add(game.season);
       teams.set(team, acc);
-
       const seasonSet = seasonSetByTeam.get(team) ?? new Set<string>();
       seasonSet.add(game.season);
       seasonSetByTeam.set(team, seasonSet);
     }
   }
-
   const variantPairs = findVariantPairs(league, seasonSetByTeam);
   if (variantPairs.length > 0) {
     issues.push({
@@ -301,7 +259,6 @@ export function auditLeague(input: HistoryAuditInput): LeagueQuality {
         .map((pair) => `${pair.a} ↔ ${pair.b}`),
     });
   }
-
   const rareTeams = [...teams.entries()].filter(([, acc]) => acc.games < 3);
   if (rareTeams.length > 0) {
     issues.push({
@@ -313,7 +270,6 @@ export function auditLeague(input: HistoryAuditInput): LeagueQuality {
     });
   }
 
-  // 7. Tasas agregadas (control de cordura del corpus).
   let homeGoals = 0;
   let awayGoals = 0;
   let homeWins = 0;
@@ -328,7 +284,6 @@ export function auditLeague(input: HistoryAuditInput): LeagueQuality {
   }
   const total = byId.size || 1;
   const { firstDate, lastDate } = firstAndLastDates([...byId.values()]);
-
   return {
     league: league.id,
     rows: byId.size,
@@ -347,7 +302,6 @@ export function auditLeague(input: HistoryAuditInput): LeagueQuality {
     issues,
   };
 }
-
 const QUALITY_CHECKS = [
   "identificadores únicos por temporada, torneo y jornada",
   "un equipo por jornada y temporada",
@@ -357,7 +311,6 @@ const QUALITY_CHECKS = [
   "posibles identidades duplicadas de equipos (sin coincidencia de temporada)",
   "tasas agregadas de localía y goles",
 ];
-
 export function auditHistory(inputs: readonly HistoryAuditInput[]): HistoryAuditResult {
   const leagues = inputs.map((input) => auditLeague(input));
   const issues = leagues.flatMap((league) => league.issues);

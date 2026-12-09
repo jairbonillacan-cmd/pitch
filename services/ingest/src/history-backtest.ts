@@ -1,13 +1,3 @@
-/**
- * Benchmark walk-forward sobre el corpus histórico (`data/history`).
- *
- * Objetivo: medir si el histórico sirve para entrenar, no lucir un número. Cada jornada
- * se predice con lo que se sabía **antes** de jugarla: ventana móvil de días, sin mirar
- * el futuro, y se compara contra una referencia ingenua (tasas base) y, en la NFL, contra
- * el mercado sin vig de las moneylines de cierre de nflverse (uso interno de investigación).
- *
- * Es una evaluación `retro`: no cuenta como track record (PREDICTION_ARCHITECTURE.md §2).
- */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import {
@@ -32,42 +22,21 @@ import {
 import { HistoricalGameSchema, type HistoricalGame } from "./history/schema.js";
 import { ResearchGameSchema, type ResearchGame } from "./history/research-schema.js";
 import { z } from "zod";
-
 const DAY_MS = 86_400_000;
-
 export interface HistoryBacktestOptions {
   rootDir: string;
   leagues?: readonly string[];
-  /** Ventana de entrenamiento en días (por defecto 3 temporadas ≈ 1095). */
   windowDays?: number;
-  /** Mínimo de partidos para ajustar el modelo en una jornada. */
   minTrainRows?: number;
   bootstrapIterations?: number;
-  /**
-   * Usa el histórico research (1993-94 en adelante, research-only) para **entrenar**.
-   * Desactivado por defecto: el benchmark público debe reproducirse solo con el corpus
-   * versionado. Actívalo con `--include-research-history` para experimentar.
-   */
+
   includeHistoricalResearch?: boolean;
-  /** Fuente de xG en modo research (por defecto `merged`). */
   xgSource?: XgSourcePreference;
-  /**
-   * Suma al corpus la extensión research-only (`research/extended/<liga>.jsonl`, hoy Liga MX
-   * desde Bzzoiro). Las métricas resultantes son de investigación, no del corpus publicable.
-   */
   extendCorpus?: boolean;
-  /**
-   * Añade el stacking logístico (Dixon-Coles + Elo + descanso, forma y tiros).
-   * Desactivado por defecto: es un candidato experimental y alarga el benchmark.
-   */
   includeStack?: boolean;
-  /** Exporta las features as-of a JSONL para entrenar un GBM externo (Python). */
   exportFeaturesPath?: string;
-  /** Recibe cada predicción del modelo NFL (para compararlo o mezclarlo). */
   onNflPrediction?: (row: NflPredictionExport) => void;
 }
-
-/** Fila de features as-of exportable para el GBM. */
 export interface FeatureRow {
   id: string;
   league: string;
@@ -80,17 +49,14 @@ export interface FeatureRow {
   outcome: 0 | 1 | 2;
   market: [number, number, number] | null;
 }
-
 export type BacktestHistoricalGame = Omit<HistoricalGame, "source"> & {
   source: string;
 };
-
 export interface PeriodBlock<G extends BacktestHistoricalGame = HistoricalGame> {
   key: string;
   date: string;
   games: G[];
 }
-
 export interface FootballBacktestResult {
   league: string;
   seasons: number;
@@ -100,7 +66,6 @@ export interface FootballBacktestResult {
   naive: ModelMetrics;
   deltaNaive: { meanDiff: number; lower: number; upper: number };
   brierNaive: number;
-  /** Mercado sin vig sobre los partidos con cuotas (cierre o pre-partido). */
   market: {
     n: number;
     logLoss1x2: number;
@@ -109,23 +74,15 @@ export interface FootballBacktestResult {
     closingShare: number;
   } | null;
   deltaMarket: { meanDiff: number; lower: number; upper: number } | null;
-  /** Totales (más/menos 2.5) frente a la cuota de mercado sin vig. */
+
   totalsMarket: { n: number; modelLogLoss: number; marketLogLoss: number } | null;
-  /** Totales con Dixon-Coles ajustado sobre xG (solo research). */
   totalsXg: { n: number; modelLogLoss: number; marketLogLoss: number } | null;
-  /** Elo incremental evaluado en los mismos partidos que Dixon-Coles. */
   elo: { n: number; logLoss1x2: number; brier1x2: number; accuracy: number } | null;
-  /** Elo actualizado con xG en vez de goles (fallback a goles donde no hay xG). */
   xgElo: { n: number; logLoss1x2: number; brier1x2: number; accuracy: number } | null;
-  /** Mezcla 50/50 de Dixon-Coles y Elo. */
   blend: { n: number; logLoss1x2: number; brier1x2: number; accuracy: number } | null;
-  /** Mezcla 50/50 de Dixon-Coles y Elo-xG. */
   blendXg: { n: number; logLoss1x2: number; brier1x2: number; accuracy: number } | null;
-  /** Mezcla-xG con peso validado temporalmente (0.7 DC / 0.3 Elo-xG); solo research. */
   blendXgTuned: { n: number; logLoss1x2: number; brier1x2: number; accuracy: number } | null;
-  /** Mezcla 50/50 de DC (promedio goles+xG) y Elo-xG. */
   blendDcMix: { n: number; logLoss1x2: number; brier1x2: number; accuracy: number } | null;
-  /** Mezcla 50% DC + 25% Elo + 25% Elo-xG. */
   blendBoth: { n: number; logLoss1x2: number; brier1x2: number; accuracy: number } | null;
   deltaElo: { meanDiff: number; lower: number; upper: number } | null;
   deltaXgElo: { meanDiff: number; lower: number; upper: number } | null;
@@ -134,21 +91,16 @@ export interface FootballBacktestResult {
   deltaBlendXgTuned: { meanDiff: number; lower: number; upper: number } | null;
   deltaBlendXgTunedMarket: { meanDiff: number; lower: number; upper: number } | null;
   deltaBlendDcMix: { meanDiff: number; lower: number; upper: number } | null;
-  /** Contra la mezcla que usa producción (DC + Elo de goles, 0.5/0.5), no contra el DC solo. */
   deltaBlendXgVsBlend: { meanDiff: number; lower: number; upper: number } | null;
   deltaBlendDcMixVsBlend: { meanDiff: number; lower: number; upper: number } | null;
   deltaBlendDcMixMarket: { meanDiff: number; lower: number; upper: number } | null;
   deltaBlendMarket: { meanDiff: number; lower: number; upper: number } | null;
   deltaBlendXgMarket: { meanDiff: number; lower: number; upper: number } | null;
-  /** Regresión logística apilada con Elo, Dixon-Coles y features as-of. */
   stack: { n: number; logLoss1x2: number; brier1x2: number; accuracy: number } | null;
   deltaStack: { meanDiff: number; lower: number; upper: number } | null;
   deltaStackMarket: { meanDiff: number; lower: number; upper: number } | null;
-  /** Partidos research-only usados solo para entrenar (anteriores al corpus). */
   researchTrainingRows: number;
 }
-
-/** Fila exportable del modelo NFL para comparar o mezclar con otros modelos. */
 export interface NflPredictionExport {
   id: string;
   date: string;
@@ -161,7 +113,6 @@ export interface NflPredictionExport {
   homeScore: number;
   awayScore: number;
 }
-
 export interface NflBacktestResult {
   seasons: number;
   blocks: number;
@@ -172,7 +123,6 @@ export interface NflBacktestResult {
   market: { n: number; logLossMl: number; brierMl: number } | null;
   deltaMarket: { meanDiff: number; lower: number; upper: number } | null;
   totals: { n: number; modelLogLoss: number; naiveLogLoss: number };
-  /** Totales con calibración Platt walk-forward (el modelo de totales está sobreconfiado). */
   totalsCalibrated: {
     n: number;
     modelLogLoss: number;
@@ -188,8 +138,6 @@ export interface HistoryBacktestReport {
   nfl: NflBacktestResult | null;
   notes: string[];
 }
-
-/** Carga un archivo JSONL del histórico validando cada fila. */
 export function loadHistoryGames(rootDir: string, league: string): HistoricalGame[] {
   const path = join(rootDir, "data", "history", `${league}.jsonl`);
   if (!existsSync(path)) {
@@ -203,11 +151,6 @@ export function loadHistoryGames(rootDir: string, league: string): HistoricalGam
     .filter((line) => line.length > 0);
   return lines.map((line) => HistoricalGameSchema.parse(JSON.parse(line)));
 }
-
-/**
- * Partidos research-only que extienden el corpus (`data/history/research/extended/<liga>.jsonl`).
- * Mismo formato e `id` que el corpus; se descartan los que ya existen en él.
- */
 export function loadExtendedGames(
   rootDir: string,
   league: string,
@@ -226,7 +169,6 @@ export function loadExtendedGames(
   return out;
 }
 
-/** Fila mínima para entrenar (sirve para el corpus y para el histórico research). */
 export interface TrainingGame {
   id: string;
   date: string;
@@ -237,12 +179,6 @@ export interface TrainingGame {
   awayScore: number;
   stats?: ResearchGame["stats"];
 }
-
-/**
- * Carga el histórico de investigación completo (resultados de 1993-94 en adelante).
- * Estas filas solo se usan para **entrenar**; la evaluación se hace sobre el corpus
- * publicable para que las métricas sigan siendo comparables.
- */
 export function loadResearchHistory(rootDir: string, league: string): TrainingGame[] {
   const path = join(rootDir, "data", "history", "research", `${league}.jsonl`);
   if (!existsSync(path)) return [];
@@ -264,16 +200,7 @@ export function loadResearchHistory(rootDir: string, league: string): TrainingGa
     };
   });
 }
-
 export type XgSourcePreference = "base" | "bzzoiro" | "merged" | "merged-any";
-
-/**
- * Carga el xG research de una liga, por `id`:
- *  - `base`: `data/history/research/xg/<liga>.jsonl` (Understat, football-data o estimado por tiros).
- *  - `bzzoiro`: solo `research/xg-bzzoiro/<liga>.jsonl` (xG medido por tiro, `pnpm history:link`).
- *  - `merged` (por defecto): base, con el xG medido de Bzzoiro encima cuando no es estimado.
- *  - `merged-any`: igual, pero también con el xG que Bzzoiro estima (ligas o años sin medición).
- */
 export function loadXgGames(
   rootDir: string,
   league: string,
@@ -294,7 +221,6 @@ export function loadXgGames(
   if (prefer !== "base") read("xg-bzzoiro", prefer !== "merged-any");
   return map;
 }
-
 export function loadLigaMxEspnStats(
   rootDir: string,
 ): Map<string, { shotsOnTargetHome: number | null; shotsOnTargetAway: number | null }> {
@@ -312,11 +238,6 @@ export function loadLigaMxEspnStats(
   }
   return map;
 }
-
-/**
- * Carga el dataset de investigación completo (cuotas, estadísticas y contexto) por `id`.
- * Solo necesita existir `data/history/research/<liga>.jsonl`.
- */
 export function loadResearchGames(rootDir: string, league: string): Map<string, ResearchGame> {
   const path = join(rootDir, "data", "history", "research", `${league}.jsonl`);
   if (!existsSync(path)) return new Map();
@@ -331,17 +252,10 @@ export function loadResearchGames(rootDir: string, league: string): Map<string, 
   }
   return map;
 }
-
-/**
- * Carga el dataset de investigación (cuotas y stats) de una liga, indexado por `id`.
- * Si no existe, devuelve un mapa vacío: el benchmark sigue funcionando sin mercado.
- */
 export function loadResearchOdds(rootDir: string, league: string): Map<string, ResearchGame> {
   const all = loadResearchGames(rootDir, league);
   return new Map([...all.entries()].filter(([, game]) => game.odds !== null));
 }
-
-/** Agrupa partidos por jornada (temporada + torneo + número) ordenados por fecha. */
 export function groupIntoPeriods<G extends BacktestHistoricalGame>(
   games: readonly G[],
 ): PeriodBlock<G>[] {
@@ -363,14 +277,11 @@ export function groupIntoPeriods<G extends BacktestHistoricalGame>(
     }))
     .sort((a, b) => a.date.localeCompare(b.date) || a.key.localeCompare(b.key));
 }
-
-/** Probabilidad implícita de una cuota americana. */
 export function americanToImplied(odds: number): number | null {
   if (!Number.isFinite(odds) || odds === 0) return null;
   return odds < 0 ? -odds / (-odds + 100) : 100 / (odds + 100);
 }
 
-/** Par de probabilidades sin vig (normalización multiplicativa). */
 export function noVigPair(
   home: number | null,
   away: number | null,
@@ -380,8 +291,6 @@ export function noVigPair(
   if (sum <= 0) return null;
   return { home: home / sum, away: away / sum };
 }
-
-/** Terna 1X2 sin vig a partir de cuotas decimales. */
 export function noVigThree(
   home: number,
   draw: number,
@@ -393,7 +302,6 @@ export function noVigThree(
   if (!(sum > 0)) return null;
   return [inv[0] / sum, inv[1] / sum, inv[2] / sum];
 }
-
 function outcomeOf(game: BacktestHistoricalGame): Outcome {
   return {
     result1x2: game.homeScore > game.awayScore ? 0 : game.homeScore === game.awayScore ? 1 : 2,
@@ -428,7 +336,6 @@ function naiveFootball(train: readonly TrainingGame[]): NaiveFootball {
     pBtts: btts / (train.length + 2),
   };
 }
-
 function runFootballLeague(
   league: string,
   games: readonly BacktestHistoricalGame[],
@@ -450,7 +357,6 @@ function runFootballLeague(
   const naiveRows: Array<{ prediction: FootballPredictionRow; outcome: Outcome }> = [];
   const modelLosses: number[] = [];
   const naiveLosses: number[] = [];
-
   const marketLosses: number[] = [];
   const marketModelLosses: number[] = [];
   const marketBlendLosses: number[] = [];
@@ -462,7 +368,6 @@ function runFootballLeague(
   const totalMarketLosses: number[] = [];
   const totalXgModelLosses: number[] = [];
   const totalXgMarketLosses: number[] = [];
-
   const elo = createEloTracker();
   const eloXg = createEloTracker();
   const eloLosses: number[] = [];
@@ -490,8 +395,6 @@ function runFootballLeague(
   let blendDcMixHits = 0;
   let blendBothBrier = 0;
   let blendBothHits = 0;
-
-  // Estado as-of por equipo para features de contexto (descanso, forma, tiros).
   interface TeamForm {
     lastDate: string | null;
     points: number[];
@@ -543,7 +446,6 @@ function runFootballLeague(
     const average = form.xgDiff.reduce((sum, value) => sum + value, 0) / form.xgDiff.length;
     return Math.min(1, Math.max(0, average / 4 + 0.5));
   };
-
   const stackSamples: LogisticSample[] = [];
   const stackLosses: number[] = [];
   const stackMarketLosses: number[] = [];
@@ -554,9 +456,7 @@ function runFootballLeague(
   const STACK_MIN_SAMPLES = 400;
   const STACK_REFIT_EVERY = 10;
   const trackFeatures = options.includeStack || onFeatureRow !== undefined;
-
   const seasons = new Set<string>();
-
   for (const block of blocks) {
     while (pendingIndex < pending.length && pending[pendingIndex]!.date < block.date) {
       const extra = pending[pendingIndex]!;
@@ -603,12 +503,10 @@ function runFootballLeague(
       history.push(extra);
       pendingIndex++;
     }
-
     const cutoffMs = Date.parse(`${block.date}T00:00:00Z`) - options.windowDays * DAY_MS;
     const train = history.filter((game) => Date.parse(`${game.date}T00:00:00Z`) >= cutoffMs);
     elo.beginSeason(block.games[0]!.season);
     eloXg.beginSeason(block.games[0]!.season);
-
     if (
       options.includeStack &&
       stackSamples.length >= STACK_MIN_SAMPLES &&
@@ -622,7 +520,6 @@ function runFootballLeague(
       blocksSinceFit = 0;
     }
     blocksSinceFit++;
-
     if (train.length >= options.minTrainRows) {
       const model = fitDixonColes(
         train.map((game) => ({
@@ -652,7 +549,6 @@ function runFootballLeague(
               { referenceDate: block.date },
             )
           : null;
-
       for (const game of block.games) {
         const prediction = predictFootball(model, game.homeTeam, game.awayTeam);
         const outcome = outcomeOf(game);
@@ -667,7 +563,6 @@ function runFootballLeague(
         };
         modelRows.push({ prediction: modelRow, outcome });
         naiveRows.push({ prediction: naive, outcome });
-
         modelLosses.push(
           -Math.log(Math.max(modelRow.p1x2[outcome.result1x2]!, 1e-12)),
         );
@@ -675,7 +570,6 @@ function runFootballLeague(
           -Math.log(Math.max(naive.p1x2[outcome.result1x2]!, 1e-12)),
         );
         seasons.add(game.season);
-
         const observed = outcome.result1x2;
         const eloPrediction = elo.predict(game.homeTeam, game.awayTeam);
         const eloProbabilities: [number, number, number] = [
@@ -698,7 +592,6 @@ function runFootballLeague(
               : 2;
         if (eloBest === observed) eloHits++;
         eloCount++;
-
         const blend: [number, number, number] = [
           0.5 * modelRow.p1x2[0] + 0.5 * eloProbabilities[0],
           0.5 * modelRow.p1x2[1] + 0.5 * eloProbabilities[1],
@@ -714,7 +607,6 @@ function runFootballLeague(
         const blendBest =
           blend[0] >= blend[1] && blend[0] >= blend[2] ? 0 : blend[1] >= blend[2] ? 1 : 2;
         if (blendBest === observed) blendHits++;
-
         const xgMatch = xgById.get(game.id);
         const xgEloPrediction = eloXg.predict(game.homeTeam, game.awayTeam);
         const xgEloProbabilities: [number, number, number] = [
@@ -737,7 +629,6 @@ function runFootballLeague(
               ? 1
               : 2;
         if (xgEloBest === observed) xgEloHits++;
-
         const blendXg: [number, number, number] = [
           0.5 * modelRow.p1x2[0] + 0.5 * xgEloProbabilities[0],
           0.5 * modelRow.p1x2[1] + 0.5 * xgEloProbabilities[1],
@@ -753,8 +644,6 @@ function runFootballLeague(
         const blendXgBest =
           blendXg[0] >= blendXg[1] && blendXg[0] >= blendXg[2] ? 0 : blendXg[1] >= blendXg[2] ? 1 : 2;
         if (blendXgBest === observed) blendXgHits++;
-
-        // Peso validado temporalmente para la mezcla con xG (0.7 DC / 0.3 Elo-xG).
         let blendXgTuned: [number, number, number] | null = null;
         if (xgById.size > 0) {
           blendXgTuned = [
@@ -777,7 +666,6 @@ function runFootballLeague(
                 : 2;
           if (tunedBest === observed) blendXgTunedHits++;
         }
-
         const blendBoth: [number, number, number] = [
           0.5 * modelRow.p1x2[0] + 0.25 * eloProbabilities[0] + 0.25 * xgEloProbabilities[0],
           0.5 * modelRow.p1x2[1] + 0.25 * eloProbabilities[1] + 0.25 * xgEloProbabilities[1],
@@ -797,7 +685,6 @@ function runFootballLeague(
               ? 1
               : 2;
         if (blendBothBest === observed) blendBothHits++;
-
         const xgDcProbabilities: [number, number, number] | null = xgDcModel
           ? (() => {
               const prediction = predictFootball(xgDcModel, game.homeTeam, game.awayTeam);
@@ -834,7 +721,6 @@ function runFootballLeague(
               ? 1
               : 2;
         if (blendDcMixBest === observed) blendDcMixHits++;
-
         let stackProbabilities: [number, number, number] | null = null;
         let featureVector: number[] | null = null;
         if (trackFeatures) {          featureVector = [
@@ -877,7 +763,6 @@ function runFootballLeague(
             stackSamples.push({ features: featureVector, outcome: observed });
           }
         }
-
         let marketForRow: [number, number, number] | null = null;
         const research = researchById.get(game.id);
         if (research?.odds) {
@@ -918,7 +803,6 @@ function runFootballLeague(
             marketCount++;
             if (research.odds.timing === "closing") closingCount++;
           }
-
           if (research.odds.over25 && research.odds.under25) {
             const pair = noVigPair(1 / research.odds.over25, 1 / research.odds.under25);
             if (pair) {
@@ -942,7 +826,6 @@ function runFootballLeague(
             }
           }
         }
-
         if (onFeatureRow && featureVector) {
           onFeatureRow({
             id: game.id,
@@ -959,7 +842,6 @@ function runFootballLeague(
         }
       }
     }
-
     for (const game of block.games) {
       elo.update({
         date: game.date,
@@ -978,7 +860,6 @@ function runFootballLeague(
         homeGoals: xg?.homeXg ?? game.homeScore,
         awayGoals: xg?.awayXg ?? game.awayScore,
       });
-
       if (trackFeatures) {
         const stats = researchById.get(game.id)?.stats ?? espnStats.get(game.id);
         const shotsHome = stats?.shotsOnTargetHome ?? null;
@@ -992,15 +873,12 @@ function runFootballLeague(
         updateForm(game.awayTeam, game.date, awayPoints, shotDiff === null ? null : -shotDiff, xgDiff === null ? null : -xgDiff);
       }
     }
-
     history.push(...block.games);
   }
-
   const model = evaluateFootball(modelRows);
   const naive = evaluateFootball(naiveRows);
   const mean = (values: readonly number[]): number =>
     values.length === 0 ? 0 : values.reduce((sum, value) => sum + value, 0) / values.length;
-
   return {
     league,
     seasons: seasons.size,
@@ -1171,17 +1049,13 @@ function runFootballLeague(
     researchTrainingRows: pending.length,
   };
 }
-
 function logit(probability: number): number {
   const p = Math.min(Math.max(probability, 1e-6), 1 - 1e-6);
   return Math.log(p / (1 - p));
 }
-
 function sigmoid(value: number): number {
   return 1 / (1 + Math.exp(-value));
 }
-
-/** Ajuste de Platt (regresión logística sobre el logit) por Newton. */
 export function fitPlatt(rows: readonly { p: number; y: number }[]): { a: number; b: number } {
   let a = 1;
   let b = 0;
@@ -1211,7 +1085,6 @@ export function fitPlatt(rows: readonly { p: number; y: number }[]): { a: number
   }
   return { a, b };
 }
-
 function runNfl(
   games: readonly BacktestHistoricalGame[],
   options: Required<Pick<HistoryBacktestOptions, "windowDays" | "minTrainRows" | "bootstrapIterations">>,
@@ -1222,7 +1095,6 @@ function runNfl(
   const modelRows: Array<{ prediction: NflPredictionRow; outcome: Outcome }> = [];
   const naiveRows: Array<{ prediction: NflPredictionRow; outcome: Outcome }> = [];
   const marketRows: Array<{ prediction: NflPredictionRow; outcome: Outcome }> = [];
-
   const modelLosses: number[] = [];
   const naiveLosses: number[] = [];
   const marketLosses: number[] = [];
@@ -1232,11 +1104,9 @@ function runNfl(
   const calibratedTotalLosses: number[] = [];
   const totalHistory: Array<{ p: number; y: number }> = [];
   const seasons = new Set<string>();
-
   for (const block of blocks) {
     const cutoffMs = Date.parse(`${block.date}T00:00:00Z`) - options.windowDays * DAY_MS;
     const train = history.filter((game) => Date.parse(`${game.date}T00:00:00Z`) >= cutoffMs);
-
     if (train.length >= options.minTrainRows) {
       const platt = totalHistory.length >= 200 ? fitPlatt(totalHistory) : { a: 1, b: 0 };
       const model = fitNflRatings(
@@ -1256,7 +1126,6 @@ function runNfl(
         for (const game of train) if (game.homeScore + game.awayScore > line) over++;
         return over / train.length;
       };
-
       const trainHomeRate = (): number => {
         if (train.length === 0) return 0.5;
         let homeWins = 0;
@@ -1264,20 +1133,17 @@ function runNfl(
         return (homeWins + 1) / (train.length + 2);
       };
       const naiveHome = trainHomeRate();
-
       for (const game of block.games) {
         const prediction = predictNfl(model, game.homeTeam, game.awayTeam, {
           neutralSite: game.neutralSite,
         });
         const outcome = outcomeOf(game);
         const homeWon = game.homeScore > game.awayScore;
-
         const closeTotal = game.odds?.total ?? null;
         const line = closeTotal ?? prediction.totals.line;
         const pOverModel =
           1 - normalCdf((line - prediction.total) / Math.max(1, model.sigmaTotal));
         const pOverNaive = trainTotalRate(line);
-
         const modelPrediction: NflPredictionRow = {
           pHome: prediction.pHome,
           pOver: pOverModel,
@@ -1288,10 +1154,8 @@ function runNfl(
           pOver: pOverNaive,
           totalLine: line,
         };
-
         modelRows.push({ prediction: modelPrediction, outcome });
         naiveRows.push({ prediction: naivePrediction, outcome });
-
         onPrediction?.({
           id: game.id,
           date: game.date,
@@ -1304,14 +1168,12 @@ function runNfl(
           homeScore: game.homeScore,
           awayScore: game.awayScore,
         });
-
         modelLosses.push(
           -Math.log(Math.max(homeWon ? modelPrediction.pHome : 1 - modelPrediction.pHome, 1e-12)),
         );
         naiveLosses.push(
           -Math.log(Math.max(homeWon ? naivePrediction.pHome : 1 - naivePrediction.pHome, 1e-12)),
         );
-
         if (closeTotal !== null) {
           modelTotalLosses.push(
             -Math.log(
@@ -1338,7 +1200,6 @@ function runNfl(
           );
           totalHistory.push({ p: pOverModel, y: overObserved ? 1 : 0 });
         }
-
         const impliedHome =
           game.odds?.moneylineHome !== null && game.odds?.moneylineHome !== undefined
             ? americanToImplied(game.odds.moneylineHome)
@@ -1358,20 +1219,16 @@ function runNfl(
             -Math.log(Math.max(homeWon ? modelPrediction.pHome : 1 - modelPrediction.pHome, 1e-12)),
           );
         }
-
         seasons.add(game.season);
       }
     }
-
     history.push(...block.games);
   }
-
   const model = evaluateNfl(modelRows);
   const naive = evaluateNfl(naiveRows);
   const market = marketRows.length > 0 ? evaluateNfl(marketRows) : null;
   const totalOf = (losses: number[]): number =>
     losses.length === 0 ? 0 : losses.reduce((sum, value) => sum + value, 0) / losses.length;
-
   const deltaMarket =
     market !== null && marketLosses.length > 0
       ? pairedBootstrap(marketLosses, marketModelLosses, options.bootstrapIterations)
@@ -1405,7 +1262,6 @@ function runNfl(
           },
   };
 }
-
 export function runHistoryBacktest(options: HistoryBacktestOptions): HistoryBacktestReport {
   const leagues = options.leagues ?? ["premier-league", "nfl"];
   const resolved = {
@@ -1424,7 +1280,6 @@ export function runHistoryBacktest(options: HistoryBacktestOptions): HistoryBack
           featureRows.push(row);
         }
       : undefined;
-
   for (const league of leagues) {
     const corpusGames = loadHistoryGames(options.rootDir, league);
     const games: readonly BacktestHistoricalGame[] =
@@ -1441,7 +1296,6 @@ export function runHistoryBacktest(options: HistoryBacktestOptions): HistoryBack
         options.includeHistoricalResearch === true
           ? loadResearchHistory(options.rootDir, league)
           : [];
-      // El xG es research-only (Understat): solo entra al benchmark research.
       const xgById =
         options.includeHistoricalResearch === true
           ? loadXgGames(options.rootDir, league, options.xgSource ?? "merged")
@@ -1460,13 +1314,11 @@ export function runHistoryBacktest(options: HistoryBacktestOptions): HistoryBack
       );
     }
   }
-
   if (options.exportFeaturesPath) {
     mkdirSync(dirname(options.exportFeaturesPath), { recursive: true });
     const body = featureRows.map((row) => JSON.stringify(row)).join("\n") + "\n";
     writeFileSync(options.exportFeaturesPath, body, "utf8");
   }
-
   return {
     generatedAt: new Date().toISOString(),
     windowDays: resolved.windowDays,
@@ -1482,12 +1334,9 @@ export function runHistoryBacktest(options: HistoryBacktestOptions): HistoryBack
     ],
   };
 }
-
 function percent(value: number): string {
   return `${(value * 100).toFixed(1)}%`;
 }
-
-/** Reporte Markdown del benchmark, listo para `Reportes/modelos/`. */
 export function renderHistoryBacktestReport(
   report: HistoryBacktestReport,
   windowDays: number,
@@ -1506,7 +1355,6 @@ export function renderHistoryBacktestReport(
     "| Liga | n | Dixon-Coles | Elo | Elo-xG | Mezcla | Mezcla-xG | Stack | Mercado | Δ DC−mercado | Δ mezcla−mercado | Δ mezcla-xG−mercado |",
     "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
   ];
-
   for (const result of report.football) {
     const market = result.market;
     const deltaMarket = result.deltaMarket;
@@ -1516,7 +1364,6 @@ export function renderHistoryBacktestReport(
       `| ${result.league} | ${result.predictions} | ${result.model.logLoss1x2.toFixed(4)} | ${result.elo ? result.elo.logLoss1x2.toFixed(4) : "—"} | ${result.xgElo ? result.xgElo.logLoss1x2.toFixed(4) : "—"} | ${result.blend ? result.blend.logLoss1x2.toFixed(4) : "—"} | ${result.blendXg ? result.blendXg.logLoss1x2.toFixed(4) : "—"} | ${result.stack ? result.stack.logLoss1x2.toFixed(4) : "—"} | ${market ? market.logLoss1x2.toFixed(4) : "—"} | ${deltaMarket ? `${deltaMarket.meanDiff.toFixed(4)} [${deltaMarket.lower.toFixed(4)}, ${deltaMarket.upper.toFixed(4)}]` : "—"} | ${deltaBlendMarket ? `${deltaBlendMarket.meanDiff.toFixed(4)} [${deltaBlendMarket.lower.toFixed(4)}, ${deltaBlendMarket.upper.toFixed(4)}]` : "—"} | ${deltaBlendXgMarket ? `${deltaBlendXgMarket.meanDiff.toFixed(4)} [${deltaBlendXgMarket.lower.toFixed(4)}, ${deltaBlendXgMarket.upper.toFixed(4)}]` : "—"} |`,
     );
   }
-
   const withMarket = report.football.filter((result) => result.market !== null);
   if (withMarket.length > 0) {
     lines.push(
@@ -1529,7 +1376,6 @@ export function renderHistoryBacktestReport(
       "> Las cuotas vienen de football-data.co.uk y son **research-only**; no se publican.",
     );
   }
-
   const comparisons = report.football.filter((result) => result.elo !== null && result.deltaElo !== null);
   if (comparisons.length > 0) {
     const fmt = (delta: { meanDiff: number; lower: number; upper: number }): string =>
@@ -1548,7 +1394,6 @@ export function renderHistoryBacktestReport(
     }
     lines.push("", "Δ negativo = el candidato pierde menos que Dixon-Coles.");
   }
-
   const withDcMix = report.football.filter((result) => result.blendDcMix !== null);
   if (withDcMix.length > 0) {
     const fmt = (delta: { meanDiff: number; lower: number; upper: number }): string =>
@@ -1589,7 +1434,6 @@ export function renderHistoryBacktestReport(
       );
     }
   }
-
   const withTotals = report.football.filter((result) => result.totalsMarket !== null);
   if (withTotals.length > 0) {
     lines.push(
@@ -1607,7 +1451,6 @@ export function renderHistoryBacktestReport(
       );
     }
   }
-
   const researchRows = report.football.reduce((sum, result) => sum + result.researchTrainingRows, 0);
   if (researchRows > 0) {
     lines.push(
@@ -1617,7 +1460,6 @@ export function renderHistoryBacktestReport(
       "> Esos resultados vienen de football-data.co.uk y son research-only: no se publican.",
     );
   }
-
   if (report.nfl) {
     const nfl = report.nfl;
     lines.push(
@@ -1638,7 +1480,6 @@ export function renderHistoryBacktestReport(
       "",
       `Δ LogLoss moneyline frente al ingenuo: **${nfl.deltaNaive.meanDiff.toFixed(4)}**, IC 95% [${nfl.deltaNaive.lower.toFixed(4)}, ${nfl.deltaNaive.upper.toFixed(4)}].`,
     );
-
     if (nfl.totalsCalibrated) {
       lines.push(
         "",
@@ -1657,7 +1498,6 @@ export function renderHistoryBacktestReport(
       );
     }
   }
-
   lines.push("", "## Notas metodológicas", "");
   for (const note of report.notes) lines.push(`- ${note}`);
   lines.push(

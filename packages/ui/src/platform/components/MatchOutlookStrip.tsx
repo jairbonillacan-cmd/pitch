@@ -15,11 +15,6 @@ const QUALITY_COPY: Record<MatchOutlookSummary["quality"]["flag"], string> = {
 
 const pct = (p: number) => `${(p * 100).toFixed(1)} %`;
 
-/**
- * Franja superior de «Mercados»: lo más probable, los marcadores más probables y qué tan
- * completos están los datos. Solo probabilidad y momio justo; la cuota de casa aparece
- * únicamente con captura real de menos de 72 h.
- */
 export function MatchOutlookStrip({
   outlook,
   oddsFormat,
@@ -29,7 +24,6 @@ export function MatchOutlookStrip({
 }): React.JSX.Element {
   const { mostLikely, scorelines, quality, hasRecentQuote } = outlook;
   const partial = quality.flag !== "ok";
-
   return (
     <div
       className="rounded-2xl p-4 grid grid-cols-1 md:grid-cols-3 gap-4"
@@ -51,7 +45,6 @@ export function MatchOutlookStrip({
           </div>
         </div>
       ) : null}
-
       {scorelines.length > 0 ? (
         <div className="min-w-0 space-y-1.5">
           <div className="text-xs font-semibold" style={{ color: "var(--pl-text-muted)" }}>
@@ -77,7 +70,6 @@ export function MatchOutlookStrip({
           </ol>
         </div>
       ) : null}
-
       <div className="min-w-0 space-y-2 text-xs">
         <div className="font-semibold" style={{ color: "var(--pl-text-muted)" }}>
           Calidad de los datos

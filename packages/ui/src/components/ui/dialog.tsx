@@ -1,27 +1,14 @@
 "use client";
 
-/**
- * Dialog · Primitiva modal sobre `<dialog>` nativo de HTML (ADR-053).
- *
- * Aprovecha `showModal()` del navegador para capa superior (top layer), documento subyacente
- * inerte, retorno automático del foco al invocador, cierre con `Escape` y gesto atrás móvil,
- * `closedby="any"` (con respaldo por coordenadas `pointerdown`/`pointerup` en Safari) y
- * contención de scroll vía `overscroll-behavior: contain` sin mutar `html`/`body`.
- *
- * `DialogContent` es el cuadro modal estándar. `DialogPopup` deja el marco al consumidor
- * (usado por los diálogos D1 de PIN y Análisis en Storybook).
- */
 import * as React from "react";
 import { createPortal } from "react-dom";
 import { cn } from "cn";
 import { Icon } from "../../icons";
 import { Button } from "./button";
-
 type RenderElement = React.ReactElement<Record<string, unknown>>;
 type RenderProp =
   | RenderElement
   | ((props: Record<string, unknown>) => React.ReactElement);
-
 export type DialogInitialFocus =
   | boolean
   | React.RefObject<HTMLElement | null>
@@ -38,9 +25,7 @@ interface DialogContextValue {
   registerDescription: () => () => void;
   modal: boolean;
 }
-
 const DialogContext = React.createContext<DialogContextValue | null>(null);
-
 function useDialogContext(componentName: string): DialogContextValue {
   const ctx = React.useContext(DialogContext);
   if (!ctx) {
@@ -57,7 +42,6 @@ function assignRef<T>(ref: React.Ref<T> | undefined, value: T | null): void {
     (ref as React.MutableRefObject<T | null>).current = value;
   }
 }
-
 function mergeRefs<T>(
   ...refs: Array<React.Ref<T> | undefined>
 ): React.RefCallback<T> | undefined {
@@ -92,10 +76,8 @@ function renderTriggerOrClose(
       </button>
     );
   }
-
   const isNativeEl =
     nativeButton ?? (React.isValidElement(render) && render.type === "button");
-
   if (typeof render === "function") {
     return render({
       ...slotProps,
@@ -108,7 +90,6 @@ function renderTriggerOrClose(
       },
     });
   }
-
   const renderProps = render.props ?? {};
   const renderRef = renderProps.ref as React.Ref<HTMLElement> | undefined;
   const renderOnClick = renderProps.onClick as
@@ -120,7 +101,6 @@ function renderTriggerOrClose(
   const slotClassName = typeof slotProps.className === "string" ? slotProps.className : undefined;
   const renderClassName =
     typeof renderProps.className === "string" ? renderProps.className : undefined;
-
   return React.cloneElement(
     render,
     {
@@ -138,7 +118,6 @@ function renderTriggerOrClose(
     children !== undefined ? children : (renderProps.children as React.ReactNode),
   );
 }
-
 export interface DialogProps {
   open?: boolean;
   defaultOpen?: boolean;
@@ -146,7 +125,6 @@ export interface DialogProps {
   modal?: boolean;
   children?: React.ReactNode;
 }
-
 function Dialog({
   open: controlledOpen,
   defaultOpen = false,
@@ -158,13 +136,10 @@ function Dialog({
   const [titleCount, setTitleCount] = React.useState(0);
   const [descriptionCount, setDescriptionCount] = React.useState(0);
   const baseId = React.useId();
-
   const isControlled = controlledOpen !== undefined;
   const open = isControlled ? controlledOpen : uncontrolledOpen;
-
   const onOpenChangeRef = React.useRef(onOpenChange);
   onOpenChangeRef.current = onOpenChange;
-
   const setOpen = React.useCallback(
     (next: boolean) => {
       if (!isControlled) {
@@ -179,7 +154,6 @@ function Dialog({
     setTitleCount((c) => c + 1);
     return () => setTitleCount((c) => Math.max(0, c - 1));
   }, []);
-
   const registerDescription = React.useCallback(() => {
     setDescriptionCount((c) => c + 1);
     return () => setDescriptionCount((c) => Math.max(0, c - 1));
@@ -199,15 +173,12 @@ function Dialog({
     }),
     [open, setOpen, baseId, titleCount, descriptionCount, registerTitle, registerDescription, modal],
   );
-
   return <DialogContext.Provider value={value}>{children}</DialogContext.Provider>;
 }
-
 export type DialogTriggerProps = React.ComponentPropsWithRef<"button"> & {
   render?: RenderProp;
   nativeButton?: boolean;
 };
-
 function DialogTrigger({
   render,
   nativeButton,
@@ -230,12 +201,10 @@ function DialogTrigger({
     () => ctx.setOpen(true),
   );
 }
-
 export interface DialogPortalProps {
   container?: Element | DocumentFragment | null;
   children?: React.ReactNode;
 }
-
 function DialogPortal({ container, children }: DialogPortalProps): React.JSX.Element | null {
   const ctx = useDialogContext("DialogPortal");
   if (!ctx.open) return null;
@@ -244,12 +213,10 @@ function DialogPortal({ container, children }: DialogPortalProps): React.JSX.Ele
   }
   return createPortal(children, container ?? document.body);
 }
-
 export type DialogCloseProps = React.ComponentPropsWithRef<"button"> & {
   render?: RenderProp;
   nativeButton?: boolean;
 };
-
 function DialogClose({
   render,
   nativeButton,
@@ -270,9 +237,7 @@ function DialogClose({
     () => ctx.setOpen(false),
   );
 }
-
 export type DialogOverlayProps = React.ComponentPropsWithRef<"div">;
-
 function DialogOverlay({
   className,
   onClick,
@@ -299,19 +264,16 @@ function DialogOverlay({
     />
   );
 }
-
 function resolveInitialFocusTarget(initialFocus: DialogInitialFocus | undefined): HTMLElement | null {
   if (!initialFocus || initialFocus === true) return null;
   if (typeof initialFocus === "function") return initialFocus();
   return initialFocus.current;
 }
-
 type NativeDialogSurfaceProps = Omit<React.ComponentPropsWithRef<"dialog">, "open"> & {
   initialFocus?: DialogInitialFocus;
   lightDismiss: boolean;
   slotName: "dialog-popup" | "dialog-content";
 };
-
 function NativeDialogSurface({
   className,
   children,
@@ -330,11 +292,9 @@ function NativeDialogSurface({
   initialFocusRef.current = initialFocus;
   const setOpenRef = React.useRef(ctx.setOpen);
   setOpenRef.current = ctx.setOpen;
-
   React.useEffect(() => {
     const dialog = dialogRef.current;
     if (!ctx.open || !dialog) return;
-
     const hasNativeModal = ctx.modal && typeof dialog.showModal === "function";
     if (hasNativeModal) {
       if (!dialog.open) {
@@ -357,20 +317,15 @@ function NativeDialogSurface({
     } else {
       dialog.setAttribute("open", "");
     }
-
     const customFocusTarget = resolveInitialFocusTarget(initialFocusRef.current);
     if (customFocusTarget) {
       customFocusTarget.focus({ preventScroll: true });
     }
-
     const handleNativeClose = () => {
       dialog.returnValue = "";
       setOpenRef.current(false);
     };
     dialog.addEventListener("close", handleNativeClose);
-
-    // Respaldo de light-dismiss para navegadores sin `<dialog closedby>` (p. ej. Safari).
-    // Comprueba tanto `pointerdown` como `pointerup` fuera del recuadro para no cerrar al arrastrar selección de texto.
     let cleanupLightDismiss: (() => void) | undefined;
     const supportsClosedBy =
       typeof HTMLDialogElement !== "undefined" && "closedBy" in HTMLDialogElement.prototype;
@@ -404,8 +359,6 @@ function NativeDialogSurface({
         dialog.removeEventListener("pointerup", onPointerUp);
       };
     }
-
-    // Respaldo de Escape solo en entornos sin `showModal()` nativo (p. ej. jsdom en pruebas).
     let cleanupFallbackEscape: (() => void) | undefined;
     if (!hasNativeModal) {
       const onFallbackKeyDown = (e: KeyboardEvent) => {
@@ -417,7 +370,6 @@ function NativeDialogSurface({
       window.addEventListener("keydown", onFallbackKeyDown);
       cleanupFallbackEscape = () => window.removeEventListener("keydown", onFallbackKeyDown);
     }
-
     return () => {
       dialog.removeEventListener("close", handleNativeClose);
       cleanupLightDismiss?.();
@@ -428,12 +380,9 @@ function NativeDialogSurface({
       }
     };
   }, [ctx.open, ctx.modal, lightDismiss]);
-
   if (!ctx.open) return null;
-
   const resolvedLabelledBy = ariaLabelledBy ?? (ctx.hasTitle ? ctx.titleId : undefined);
   const resolvedDescribedBy = ariaDescribedBy ?? (ctx.hasDescription ? ctx.descriptionId : undefined);
-
   return (
     <dialog
       ref={mergeRefs(dialogRef, ref)}
@@ -452,12 +401,9 @@ function NativeDialogSurface({
     </dialog>
   );
 }
-
 export type DialogPopupProps = Omit<React.ComponentPropsWithRef<"dialog">, "open"> & {
   initialFocus?: DialogInitialFocus;
 };
-
-/** Popup sin marco: ocupa la pantalla en capa superior y el consumidor dibuja su propia ventana. */
 function DialogPopup({ className, ...props }: DialogPopupProps): React.JSX.Element | null {
   return (
     <NativeDialogSurface
@@ -471,12 +417,10 @@ function DialogPopup({ className, ...props }: DialogPopupProps): React.JSX.Eleme
     />
   );
 }
-
 export type DialogContentProps = Omit<React.ComponentPropsWithRef<"dialog">, "open"> & {
   showCloseButton?: boolean;
   initialFocus?: DialogInitialFocus;
 };
-
 function DialogContent({
   className,
   children,
@@ -507,7 +451,6 @@ function DialogContent({
     </DialogPortal>
   );
 }
-
 function DialogHeader({
   className,
   ...props
@@ -520,7 +463,6 @@ function DialogHeader({
     />
   );
 }
-
 function DialogFooter({
   className,
   ...props
@@ -533,7 +475,6 @@ function DialogFooter({
     />
   );
 }
-
 function DialogTitle({
   id,
   className,
@@ -542,7 +483,6 @@ function DialogTitle({
   const ctx = useDialogContext("DialogTitle");
   const { registerTitle } = ctx;
   React.useEffect(() => registerTitle(), [registerTitle]);
-
   return (
     <h2
       id={id ?? ctx.titleId}
@@ -561,7 +501,6 @@ function DialogDescription({
   const ctx = useDialogContext("DialogDescription");
   const { registerDescription } = ctx;
   React.useEffect(() => registerDescription(), [registerDescription]);
-
   return (
     <p
       id={id ?? ctx.descriptionId}

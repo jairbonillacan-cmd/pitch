@@ -1,8 +1,3 @@
-/**
- * Formateadores es-MX (DESIGN_SYSTEM.md §2 y SHARED_CONTRACTS.md §1).
- * Porcentajes con 1 decimal y espacio ("55.8 %"), horas en 24 h ("18:00").
- */
-
 export function formatPct(p: number): string {
   return (
     (p * 100).toLocaleString("es-MX", {
@@ -11,7 +6,6 @@ export function formatPct(p: number): string {
     }) + " %"
   );
 }
-
 export function formatFairOdds(p: number): string {
   if (!Number.isFinite(p) || p <= 0) return "—";
   return (1 / p).toLocaleString("es-MX", {
@@ -19,7 +13,6 @@ export function formatFairOdds(p: number): string {
     maximumFractionDigits: 2,
   });
 }
-
 export function formatDayKey(isoOrDate: string): string {
   const normalized = isoOrDate.length === 10 ? `${isoOrDate}T12:00:00` : isoOrDate;
   return new Date(normalized).toLocaleDateString("es-MX", {
@@ -28,7 +21,6 @@ export function formatDayKey(isoOrDate: string): string {
     month: "long",
   });
 }
-
 export function formatHour(iso: string): string {
   const d = new Date(iso);
   return d.toLocaleTimeString("es-MX", {
@@ -37,7 +29,6 @@ export function formatHour(iso: string): string {
     hour12: false,
   });
 }
-
 export function formatCutTimestamp(iso: string): string {
   const d = new Date(iso);
   const day = d.getDate();

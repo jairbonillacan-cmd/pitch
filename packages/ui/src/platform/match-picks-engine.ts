@@ -37,11 +37,9 @@ export interface RawLeagueInput {
   generatedAt: string;
   games: MatchAnalysis[];
   standings?: StandingRow[];
-  /** Señales de Spacetime v3.0 por id de partido (calculadas en servidor). */
   spacetime?: Readonly<Record<string, SpacetimeSignal>>;
 }
 
-/** Momio decimal justo; sin recortar la probabilidad (una cota mínima evita dividir entre 0). */
 function fairOddsOf(p: number): number {
   return 1 / Math.max(p, 0.001);
 }
@@ -161,7 +159,6 @@ const ENGINE_NAMES = {
   geodesic: "Motor Spacetime",
 } as const;
 
-/** Lado 1X2 / moneyline de una fila de mercado; `null` si no es mercado de ganador. */
 function moneylineSide(market: string, selection: string): Side | null {
   const m = market.toLowerCase();
   if (m !== "h2h" && m !== "1x2" && m !== "moneyline" && m !== "ml") return null;
@@ -172,7 +169,6 @@ function moneylineSide(market: string, selection: string): Side | null {
   return null;
 }
 
-/** Momio real de casa para un lado; `null` si no hay mercado verificado. */
 function realOdds(signal: SpacetimeSignal | null, side: Side | null): number | null {
   if (!signal?.market || !side) return null;
   const odds = signal.market.odds[side];
@@ -184,18 +180,11 @@ function edgeAgainst(p: number, decimal: number | null): number | null {
   return Math.round((p - 1 / decimal) * 1000) / 10;
 }
 
-
-/**
- * Filas de mercado del partido con 1X2 y doble oportunidad alineados a la probabilidad
- * final de Spacetime v3.0 cuando existe. Totales, ambos anotan y marcadores quedan del
- * modelo de goles del snapshot.
- */
 function rowsWithSpacetime(
   match: MatchAnalysis,
   signal: SpacetimeSignal | null,
 ): Array<{ group: string; row: AnalysisMarketRow }> {
   const rows = flattenMarketRows(match);
-  // Con panorama v3.2 los mercados ya traen la probabilidad publicada: no se recalculan.
   if (!signal || signal.outlookDriven) return rows;
   const { home, draw, away } = signal.probs;
   const doubleChance: Record<string, number> = { "1x": home + draw, x2: draw + away, "12": home + away };
@@ -216,8 +205,6 @@ function rowsWithSpacetime(
     return { group, row: { ...row, p, fairOdds: fairOddsOf(p) } };
   });
 }
-
-/** Proyección de marcador: la de Spacetime v3.0 si existe; si no, la del snapshot. */
 function projectionFor(
   match: MatchAnalysis,
   signal: SpacetimeSignal | null,
@@ -229,7 +216,6 @@ function projectionFor(
   }
   return match.projection ?? undefined;
 }
-
 const COUNT_MARKET_KEYS = new Set([
   "corners_total",
   "corners_team",
@@ -239,9 +225,7 @@ const COUNT_MARKET_KEYS = new Set([
   "shots_total",
   "shots_on_target",
 ]);
-
 const TOTAL_UNIT_RE = /\b(goles?|puntos?|carreras?|c[oó]rners?|faltas?|tarjetas?|tiros?|remates?)\b/i;
-
 function unitForTotalMarket(market: string, sport: PlatformSport): string {
   const m = market.toLowerCase();
   if (m.includes("corner")) return "córners";
@@ -250,7 +234,6 @@ function unitForTotalMarket(market: string, sport: PlatformSport): string {
   if (m.includes("shot")) return "tiros";
   return sportScoringUnit(sport).plural;
 }
-
 function isTotalLikeMarket(market: string): boolean {
   const m = market.toLowerCase();
   return (
@@ -261,7 +244,6 @@ function isTotalLikeMarket(market: string): boolean {
     COUNT_MARKET_KEYS.has(m)
   );
 }
-
 function normalizeTotalRowLabel(
   group: string,
   row: Pick<AnalysisMarketRow, "market" | "label" | "line">,
@@ -281,8 +263,6 @@ function normalizeTotalRowLabel(
   }
   return `${trimmed} ${unit}`;
 }
-
-/** Etiqueta que se entiende sola: «Sí»/«No» de ambos anotan llevan el mercado delante. */
 function pickLabelOf(group: string, row: AnalysisMarketRow, sport: PlatformSport): string {
   const m = row.market.toLowerCase();
   if (m === "btts") {
@@ -297,7 +277,6 @@ function pickLabelOf(group: string, row: AnalysisMarketRow, sport: PlatformSport
   if (/^(sí|si|no|más|menos)$/i.test(row.label.trim())) return `${group}: ${row.label}`;
   return row.label;
 }
-
 function assembleMatchPick(input: {
   id: string;
   match: MatchAnalysis;
@@ -329,7 +308,6 @@ function assembleMatchPick(input: {
     match.status === "FT"
       ? gradePick(row.market, row.selection, row.line, conflictGroup, match.score)
       : null;
-
   return {
     id: input.id,
     gameId: match.id,
@@ -368,7 +346,6 @@ function assembleMatchPick(input: {
     result,
   };
 }
-
 function buildMatchPicksAndParlayCandidates(
   match: MatchAnalysis,
   signal: SpacetimeSignal | null,
@@ -377,7 +354,6 @@ function buildMatchPicksAndParlayCandidates(
     match.hasForecast !== false &&
     Boolean(signal || match.x12 || match.projection || match.outcomes.length > 0);
   if (!hasForecast) return { picks: [], parlayCandidates: [] };
-
   const pointsBased = match.sport === "american-football" || match.sport === "basketball";
   const unit = sportScoringUnit(match.sport);
   const allRows = rowsWithSpacetime(match, signal);
@@ -393,7 +369,6 @@ function buildMatchPicksAndParlayCandidates(
         : ENGINE_NAMES[primaryEngine];
   const primaryEngineName = signal?.sportsEngineName ?? snapshotEngineName;
   const finalEngineName = signal?.engineName ?? primaryEngineName;
-
   const usedLabels = new Set<string>();
   const pickRows: Array<{
     category: MatchPick["category"];
@@ -407,7 +382,6 @@ function buildMatchPicksAndParlayCandidates(
     units: number;
     marketDecimal?: number | null;
   }> = [];
-
   const take = (
     predicate: (entry: { group: string; row: AnalysisMarketRow }) => boolean,
   ): { group: string; row: AnalysisMarketRow } | undefined => {
@@ -431,7 +405,6 @@ function buildMatchPicksAndParlayCandidates(
   };
   const groupHas = (group: string, ...needles: string[]) =>
     needles.some((n) => group.toLowerCase().includes(n));
-
   const snapshotIntermedia = fromSnapshotPick("intermedia", 0.5);
   const playableSnapshotMain =
     snapshotIntermedia &&
@@ -442,7 +415,6 @@ function buildMatchPicksAndParlayCandidates(
     )
       ? snapshotIntermedia
       : null;
-
   const main =
     playableSnapshotMain ??
     take(
@@ -476,8 +448,6 @@ function buildMatchPicksAndParlayCandidates(
       units: 1.5,
     });
   }
-
-  // 2) Escudo Conservador: frecuencia alta (72 %–89 %), base de parlays.
   const shield =
     fromSnapshotPick("conservadora") ??
     take(
@@ -500,8 +470,6 @@ function buildMatchPicksAndParlayCandidates(
       units: 2.0,
     });
   }
-
-  // 3) Línea de Totales.
   const totals = take(
     ({ group, row }) =>
       !COUNT_MARKET_KEYS.has(row.market.toLowerCase()) &&
@@ -531,8 +499,6 @@ function buildMatchPicksAndParlayCandidates(
       units: 1.25,
     });
   }
-
-  // 4) Lectura Táctica: ambos anotan, totales por equipo, hándicap, spread o puck line.
   const tactical =
     fromSnapshotPick("arriesgada") ??
     take(
@@ -558,8 +524,6 @@ function buildMatchPicksAndParlayCandidates(
       units: 1.0,
     });
   }
-
-  // 5) Cuota Alta · Valor: solo si Geodesic v2.0 encuentra valor ejecutable contra un momio real.
   const bestValue = (signal?.value ?? [])
     .filter((v) => v.stake > 0 && !v.vetoed && v.decimalOdds >= 1.9)
     .sort((a, b) => b.ev - a.ev)[0];
@@ -583,7 +547,6 @@ function buildMatchPicksAndParlayCandidates(
       });
     }
   }
-
   const picks = pickRows.map((item, idx) =>
     assembleMatchPick({
       id: `${match.id}__p${idx + 1}`,
@@ -605,8 +568,6 @@ function buildMatchPicksAndParlayCandidates(
       explicitMarketDecimal: item.marketDecimal,
     }),
   );
-
-  // Líneas adicionales del partido (`>= 52 %`) para optimizar parlays por cuota objetivo sin tocar las 5 cartas principales.
   const existingKeys = new Set(
     picks.map((pk) => `${pk.market ?? ""}:${pk.selectionKey}:${pk.line ?? ""}`),
   );
@@ -640,10 +601,8 @@ function buildMatchPicksAndParlayCandidates(
     );
     altIdx += 1;
   }
-
   return { picks, parlayCandidates };
 }
-
 function buildPreGameIntel(match: MatchAnalysis, signal: SpacetimeSignal | null): PreGameIntel {
   const hasForecast =
     match.hasForecast !== false &&
@@ -668,12 +627,10 @@ function buildPreGameIntel(match: MatchAnalysis, signal: SpacetimeSignal | null)
   const favName = ph >= pa ? match.home.shortName : match.away.shortName;
   const favP = Math.round(Math.max(ph, pa) * 100);
   const proj = projectionFor(match, signal);
-
   const topDrivers = (signal?.drivers ?? [])
     .filter((d) => Math.abs(d.impactLogit) >= 0.01)
     .sort((a, b) => Math.abs(b.impactLogit) - Math.abs(a.impactLogit))
     .slice(0, 3);
-
   const synthesisParts = [
     `El modelo da ${favP} % a ${favName}${hasDraw && pd > 0 ? ` y ${Math.round(pd * 100)} % al empate` : ""}.`,
   ];
@@ -689,7 +646,6 @@ function buildPreGameIntel(match: MatchAnalysis, signal: SpacetimeSignal | null)
   } else {
     synthesisParts.push("Sin momios verificados para este partido: no se calcula valor.");
   }
-
   const tacticalKeys: string[] = [];
   if (match.restDays?.home !== undefined && match.restDays?.away !== undefined) {
     tacticalKeys.push(
@@ -704,7 +660,6 @@ function buildPreGameIntel(match: MatchAnalysis, signal: SpacetimeSignal | null)
   if (signal?.stadium.name && signal.stadium.elevationM !== null && signal.stadium.elevationM >= 1000) {
     tacticalKeys.push(`${signal.stadium.name} a ${Math.round(signal.stadium.elevationM)} m de altura`);
   }
-
   const absences: LineupAbsenceItem[] = [];
   const realHomeInjuries = match.injuries?.home ?? [];
   const realAwayInjuries = match.injuries?.away ?? [];
@@ -752,7 +707,6 @@ function buildPreGameIntel(match: MatchAnalysis, signal: SpacetimeSignal | null)
       pushAbsence("away", avail.awayInjured, avail.awayMissingValuePct);
     }
   }
-
   let moneyFlow: PreGameIntel["moneyFlow"] = null;
   if (match.marketPulse && match.marketPulse.sides.length >= 2) {
     const share = (side: "home" | "draw" | "away") =>
@@ -776,7 +730,6 @@ function buildPreGameIntel(match: MatchAnalysis, signal: SpacetimeSignal | null)
       sharpNote: `Probabilidad implícita del mercado (${signal.market.bookLabel}) sin margen de la casa.`,
     };
   }
-
   const rawLineups = match.lineups;
   const hasFullLineup =
     Boolean(rawLineups) &&
@@ -825,7 +778,6 @@ function buildPreGameIntel(match: MatchAnalysis, signal: SpacetimeSignal | null)
           })),
         }
       : null;
-
   return {
     cortexSynthesis: synthesisParts.join(" "),
     tacticalKeys,
@@ -844,7 +796,6 @@ function buildPreGameIntel(match: MatchAnalysis, signal: SpacetimeSignal | null)
     moneyFlow,
   };
 }
-
 function parseGoalLineFromRow(row: Pick<PlatformMarketRow, "selection" | "label">): number | null {
   const fromSelection = /over_(\d+(?:\.\d+)?)/i.exec(row.selection)?.[1];
   if (fromSelection) return parseStrictFiniteNumber(fromSelection);
@@ -852,7 +803,6 @@ function parseGoalLineFromRow(row: Pick<PlatformMarketRow, "selection" | "label"
   if (fromLabel) return parseStrictFiniteNumber(fromLabel);
   return null;
 }
-
 function extractGoalLine(
   markets: readonly PlatformMarketRow[],
 ): PlatformGame["goalLine"] {
@@ -872,7 +822,6 @@ function extractGoalLine(
   }
   return best ? { line: best.line, pOver: best.pOver } : null;
 }
-
 function buildPlatformMarkets(
   match: MatchAnalysis,
   signal: SpacetimeSignal | null,
@@ -897,7 +846,6 @@ function buildPlatformMarkets(
             fairOdds: fairOddsOf(o.probability),
           } as AnalysisMarketRow,
         }));
-
   return source.map(({ group, row }) => {
     const fairDecimal = Math.max(1.01, Math.round(row.fairOdds * 100) / 100);
     const currentDecimal = realOdds(signal, moneylineSide(row.market, row.selection));
@@ -921,7 +869,6 @@ function buildPlatformMarkets(
     };
   });
 }
-
 export function buildPlatformDataset(inputs: readonly RawLeagueInput[]): PlatformDataset {
   const leagues: PlatformLeagueSummary[] = [];
   const games: PlatformGame[] = [];
@@ -931,12 +878,10 @@ export function buildPlatformDataset(inputs: readonly RawLeagueInput[]): Platfor
     const leader = standings[0];
     let upcomingCount = 0;
     let finishedCount = 0;
-
     for (const m of leagueInput.games) {
       if (m.scheduleStatus === "canceled") continue;
       if (m.status === "FT") finishedCount += 1;
       else upcomingCount += 1;
-
       const signal = leagueInput.spacetime?.[m.id] ?? null;
       const hasForecast =
         m.hasForecast !== false &&
@@ -971,7 +916,6 @@ export function buildPlatformDataset(inputs: readonly RawLeagueInput[]): Platfor
           : null);
       const markets = buildPlatformMarkets(m, signal);
       const goalLine = extractGoalLine(markets);
-
       const resolvedLeagueLogo = m.leagueLogoUrl ?? leagueInput.leagueLogoUrl;
       const { picks, parlayCandidates } = buildMatchPicksAndParlayCandidates(m, signal);
       games.push({
@@ -1052,7 +996,6 @@ export function buildPlatformDataset(inputs: readonly RawLeagueInput[]): Platfor
         spacetime: signal,
       });
     }
-
     leagues.push({
       league: leagueInput.league,
       label: leagueInput.leagueLabel,
@@ -1069,20 +1012,14 @@ export function buildPlatformDataset(inputs: readonly RawLeagueInput[]): Platfor
       standings,
     });
   }
-
-  // Seleccionar determinísticamente:
-  // 1) El único Pick Abierto del Día (primer juego próximo de alta confianza)
-  // 2) El único Pick Abierto Semanal de Tipster (@sofia_nfl -> preferentemente NFL próximo, o segundo juego próximo)
   const upcomingGames = games.filter((g) => g.status !== "FT" && g.picks.length > 0);
   const promoGame = upcomingGames[0] ?? games[0];
   const tipsterGame =
     upcomingGames.find((g) => g.league === "nfl" && g.id !== promoGame?.id) ??
     upcomingGames[1] ??
     promoGame;
-
   let dailyPromoPickId = "";
   let tipsterWeeklyPickId = "";
-
   if (promoGame && promoGame.picks[0]) {
     promoGame.picks[0].isDailyOpenPromo = true;
     dailyPromoPickId = promoGame.picks[0].id;
@@ -1095,13 +1032,11 @@ export function buildPlatformDataset(inputs: readonly RawLeagueInput[]): Platfor
       tipsterWeeklyPickId = targetSlot.id;
     }
   }
-
   const latestGen =
     inputs
       .map((i) => i.generatedAt)
       .sort()
       .at(-1) ?? new Date().toISOString();
-
   return {
     generatedAt: latestGen,
     leagues,
@@ -1112,25 +1047,19 @@ export function buildPlatformDataset(inputs: readonly RawLeagueInput[]): Platfor
     isServerRedactedForVisitor: false,
   };
 }
-
-/**
- * Catálogo de Player Props Lab. Spacetime v3.0 todavía no proyecta estadísticas por jugador,
- * así que no hay props: la vista muestra un estado "próximamente" en lugar de líneas inventadas.
- */
 export function buildPlayerPropsCatalog(
   _games: readonly PlatformGame[],
   playerProps?: readonly PlayerPropItem[],
 ): PlayerPropItem[] {
   return playerProps ? [...playerProps] : [];
 }
-
 export function evaluatePropLineProbability(
   mean: number,
   sd: number,
   line: number,
 ): { pOver: number; pUnder: number; fairOverDecimal: number; fairUnderDecimal: number } {
   const z = (line - mean) / Math.max(0.25, sd);
-  // Aproximación logística calibrada a la CDF normal: Phi(z) ≈ 1 / (1 + exp(-1.702 * z))
+
   const cdf = 1 / (1 + Math.exp(-1.702 * z));
   const pOver = Math.min(0.92, Math.max(0.08, 1 - cdf));
   const pUnder = Math.min(0.92, Math.max(0.08, 1 - pOver));

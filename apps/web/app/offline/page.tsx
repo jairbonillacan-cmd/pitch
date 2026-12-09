@@ -4,13 +4,8 @@ import React, { useState } from "react";
 import { BrandLogo } from "@pitchlab/ui/brand-logo";
 import { useSafeEffect } from "@pitchlab/ui/hooks";
 
-/**
- * Pantalla pública ligera para navegación sin conexión (ADR-053).
- * Cero dependencias externas, solo tokens `--pl-*`, botón Reintentar y recarga automática al volver `online`.
- */
 export default function OfflinePage(): React.JSX.Element {
   const [reconnecting, setReconnecting] = useState<boolean>(false);
-
   useSafeEffect(() => {
     if (typeof window === "undefined") return;
     const handleOnline = () => {
@@ -20,7 +15,6 @@ export default function OfflinePage(): React.JSX.Element {
     window.addEventListener("online", handleOnline);
     return () => window.removeEventListener("online", handleOnline);
   }, []);
-
   return (
     <main className="pl-notfound" aria-labelledby="offline-title">
       <div className="pl-notfound-card glass-lens glass-ring">

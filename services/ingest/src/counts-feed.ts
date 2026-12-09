@@ -1,15 +1,3 @@
-/**
- * Córners, faltas y amarillas esperados para el análisis de fútbol (`@pitchlab/models` counts,
- * validado en `backtest:counts`, docs/architecture/PLAN_MOTORES_Y_FUENTES_2026_11.md §10).
- *
- * Fuentes (research-only, fuera de Git; en Actions se descargan en el mismo corte):
- *  - Ligas europeas: `data/history/research/<archivo-corpus>.jsonl` de football-data.co.uk
- *    (`pnpm history:odds`), con ids de equipo del corpus.
- *  - Liga MX: `research/bzzoiro/liga-mx.jsonl` + el mapa de equipos de `history:link`.
- *
- * Si faltan los archivos o un equipo no tiene al menos `MIN_SAMPLE` partidos con el dato, ese
- * conteo no se publica: el motor nunca rellena con promedios de liga como si fueran del partido.
- */
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import {
@@ -31,13 +19,10 @@ import {
 } from "@pitchlab/models";
 import type { BzzoiroMatchRow } from "./providers/bzzoiro.js";
 import { remapTeam } from "./prior-season.js";
-
 const ROOT = resolve(import.meta.dirname, "..", "..", "..");
 const RESEARCH = resolve(ROOT, "data", "history", "research");
-
 export const MIN_SAMPLE = 5;
 const STATS: readonly CountStat[] = ["corners", "fouls", "yellow"];
-
 const CORPUS_FILE: Record<string, string> = {
   "premier-league": "premier-league",
   laliga: "la-liga",
@@ -46,7 +31,6 @@ const CORPUS_FILE: Record<string, string> = {
   "ligue-1": "ligue-1",
   "liga-mx": "liga-mx",
 };
-
 export interface CountRow {
   date: string;
   season: string;
@@ -55,18 +39,14 @@ export interface CountRow {
   referee?: string;
   counts: Partial<Record<CountStat, [number, number]>>;
 }
-
 export interface CountFeed {
   readonly games: number;
   predict(home: string, away: string, referee?: string): Partial<Record<CountStat, CountProjection>>;
 }
-
 const pair = (h: number | null | undefined, a: number | null | undefined): [number, number] | undefined =>
   typeof h === "number" && typeof a === "number" ? [h, a] : undefined;
-
 const round = (x: number, d: number) => Math.round(x * 10 ** d) / 10 ** d;
 
-/** Corre los tres trackers sobre toda la historia y predice con lo último. */
 export function buildCountFeed(rows: readonly CountRow[]): CountFeed {
   const ordered = [...rows].sort((a, b) => a.date.localeCompare(b.date));
   const season = ordered.at(-1)?.season ?? "";
@@ -102,15 +82,12 @@ export function buildCountFeed(rows: readonly CountRow[]): CountFeed {
     },
   };
 }
-
 function readJsonl<T>(file: string): T[] {
   return readFileSync(file, "utf8")
     .split(/\r?\n/)
     .filter((l) => l.trim())
     .map((l) => JSON.parse(l) as T);
 }
-
-/** Filas de football-data.co.uk (`history:odds`) con ids del pipeline. */
 export function countRowsFromFootballData(league: string, file: string): CountRow[] {
   type R = {
     date: string;
@@ -142,8 +119,6 @@ export function countRowsFromFootballData(league: string, file: string): CountRo
       },
     }));
 }
-
-/** Filas de Bzzoiro con el mapa de equipos aprendido por `history:link`. */
 export function countRowsFromBzzoiro(
   league: string,
   rows: readonly BzzoiroMatchRow[],
@@ -173,8 +148,6 @@ export function countRowsFromBzzoiro(
   }
   return out;
 }
-
-/** Carga el feed de una liga, o `null` si faltan los archivos (el análisis sigue sin conteos). */
 export function loadCountFeed(league: string, researchDir: string = RESEARCH): CountFeed | null {
   const corpusFile = CORPUS_FILE[league];
   if (!corpusFile) return null;
@@ -197,23 +170,16 @@ export function loadCountFeed(league: string, researchDir: string = RESEARCH): C
     return null;
   }
 }
-
 const LABELS: Record<CountStat, { group: string; noun: string; key: string }> = {
   corners: { group: "Tiros de esquina", noun: "tiros de esquina", key: "corners_total" },
   fouls: { group: "Faltas", noun: "faltas", key: "fouls_total" },
   yellow: { group: "Tarjetas amarillas", noun: "amarillas", key: "yellow_total" },
 };
-
-/**
- * Agrega los conteos al análisis: campo `counts`, un grupo de mercado por conteo (más/menos en
- * la línea equilibrada) y un factor legible. No toca picks, 1X2 ni la confianza.
- */
 export function withCountProjections(analysis: GameAnalysis, game: GameDTO, feed: CountFeed | null): GameAnalysis {
   if (!feed || analysis.counts) return analysis;
   const counts = feed.predict(game.home.id, game.away.id);
   const stats = STATS.filter((s) => counts[s]);
   if (stats.length === 0) return analysis;
-
   const groups: AnalysisMarketGroup[] = [];
   const factors: GameAnalysis["factors"] = [];
   for (const s of stats) {

@@ -148,7 +148,6 @@ export function OfficialDailyParlayCard({
     return "pending" as const;
   }, [isPastDay, active]);
 
-  // Identificar las 1–2 selecciones con mayor probabilidad para destacarlas con texto + ícono (WCAG AA).
   const topProbIds = useMemo(() => {
     if (active.legs.length < 3) return new Set<string>();
     const highlightCount = active.legs.length >= 4 ? 2 : 1;
@@ -158,7 +157,6 @@ export function OfficialDailyParlayCard({
     return new Set(ranked.slice(0, highlightCount).map((l) => l.pick.id));
   }, [active.legs]);
 
-  // Solo se cargan al boleto las selecciones de partidos que no han empezado.
   const openPicks = active.legs.map((l) => l.pick).filter((pick) => pick.gameStatus === "NS");
   const hasOpenLegs = openPicks.length > 0;
   const bookEdgePts =

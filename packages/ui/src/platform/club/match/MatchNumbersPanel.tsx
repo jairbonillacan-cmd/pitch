@@ -85,11 +85,6 @@ function formatLineSummary(
   return `${overRow.label}: ${Math.round(overRow.p * 100)} % (${formatOddsValue(overRow.fairDecimal, oddsFormat)})`;
 }
 
-/**
- * Pestaña «Números» de la ficha del partido:
- * goles (o puntos), córners, faltas y tarjetas amarillas esperadas por equipo,
- * líneas de `corners_total` / `fouls_total` / `yellow_total`, mercados completos y simulador.
- */
 export function MatchNumbersPanel({
   game,
   markets,
@@ -111,7 +106,6 @@ export function MatchNumbersPanel({
   const unit = sportScoringUnit(game.sport);
   const decimals = unit.decimals;
   const canReadNumbers = unlocked || isFinished;
-
   const cards = useMemo<MetricCardItem[]>(() => {
     if (!canReadNumbers) return [];
     const items: MetricCardItem[] = [];
@@ -133,7 +127,6 @@ export function MatchNumbersPanel({
         : proj.away.toFixed(decimals);
     const homeNum = isFinished && game.score ? game.score.home : proj.home;
     const awayNum = isFinished && game.score ? game.score.away : proj.away;
-
     items.push({
       key: "goals",
       title: unit.plural === "puntos" ? "Puntos esperados" : "Goles esperados",
@@ -148,7 +141,6 @@ export function MatchNumbersPanel({
         : undefined,
       marketRows: goalRows.slice(0, 2),
     });
-
     if (!isNfl) {
       const v5Mic = v5?.microCounts;
       const v5ByKey: Record<"corners" | "fouls" | "yellow", { home: number; away: number; total: number } | undefined> = {
@@ -161,7 +153,6 @@ export function MatchNumbersPanel({
         const v5Fallback = v5ByKey[meta.key];
         const marketRows = markets.filter((r) => r.market === meta.market);
         if (!count && !v5Fallback && marketRows.length === 0) continue;
-
         const homeVal = count ? count.home : v5Fallback?.home;
         const awayVal = count ? count.away : v5Fallback?.away;
         const totalVal = count ? count.total : v5Fallback?.total;
@@ -179,7 +170,6 @@ export function MatchNumbersPanel({
           marketRows,
         });
       }
-
       if (v5Mic?.shotsOnTarget) {
         const sotRows = markets.filter((r) => r.market === "sot_total");
         items.push({
@@ -196,17 +186,14 @@ export function MatchNumbersPanel({
         });
       }
     }
-
     return items;
   }, [canReadNumbers, decimals, game.counts, game.goalLine, game.projection, game.score, isFinished, isNfl, markets, oddsFormat, v5]);
-
   const hasCountMetrics = cards.some((card) => card.key !== "goals");
   const hasSimulator =
     !isFinished &&
     unlocked &&
     Boolean(game.projection && game.x12 && game.hasForecast !== false);
   const pairNumbersWithSim = canReadNumbers && cards.length === 1 && hasSimulator;
-
   const expectedSection = (
     <section
       className="glass-card glass-ring rounded-2xl p-5 space-y-4 h-full"
@@ -230,7 +217,6 @@ export function MatchNumbersPanel({
           </span>
         </div>
       </div>
-
       {!canReadNumbers ? (
         <div className="pl-num-locked" data-numbers-locked="">
           <MaestroIcon name="lock" size={16} />
@@ -254,7 +240,6 @@ export function MatchNumbersPanel({
                     Total {card.totalValue}
                   </span>
                 </header>
-
                 <AtomicStatComparisonBar
                   label=""
                   homeValue={card.homeNum}
@@ -267,7 +252,6 @@ export function MatchNumbersPanel({
                   variant="compact"
                   showTeamLabels
                 />
-
                 {card.lineSummary ? (
                   <p className="pl-num-line num m-0">{card.lineSummary}</p>
                 ) : null}
@@ -287,13 +271,11 @@ export function MatchNumbersPanel({
               </article>
             ))}
           </div>
-
           {!isNfl && !hasCountMetrics ? (
             <p className="pl-num-empty m-0 text-xs" data-no-counts="">
               Córners, faltas y tarjetas esperadas se muestran cuando ambos clubes acumulan historial reciente suficiente en la liga.
             </p>
           ) : null}
-
           {v5?.microCounts &&
           (v5.microCounts.redCardMatchProb !== undefined ||
             v5.microCounts.bookingPointsMean !== undefined) ? (
@@ -321,7 +303,6 @@ export function MatchNumbersPanel({
               ) : null}
             </div>
           ) : null}
-
           {v5?.nflSpecials ? (
             <div
               className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1 text-xs num"
@@ -379,7 +360,6 @@ export function MatchNumbersPanel({
               </div>
             </div>
           ) : null}
-
           {v5?.multisportSpecials && v5.multisportSpecials.highlights.length > 0 ? (
             <div
               className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1 text-xs num"
@@ -411,7 +391,6 @@ export function MatchNumbersPanel({
       )}
     </section>
   );
-
   return (
     <div className="pl-num-wrap">
       {pairNumbersWithSim ? (
@@ -424,7 +403,6 @@ export function MatchNumbersPanel({
       ) : (
         expectedSection
       )}
-
       <section className="glass-card glass-ring rounded-2xl p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
@@ -433,7 +411,6 @@ export function MatchNumbersPanel({
               Probabilidad y momio justo de cada mercado. Escribe el momio de tu casa para ver si tiene ventaja.
             </p>
           </div>
-
           <div className="flex flex-wrap items-center gap-2">
             <label htmlFor="studio-market-odds-input" className="text-xs font-bold">
               Probar momio:
@@ -461,7 +438,6 @@ export function MatchNumbersPanel({
             ) : null}
           </div>
         </div>
-
         {outlook && markets.length > 0 ? (
           <MatchOutlookStrip outlook={outlook} oddsFormat={oddsFormat} />
         ) : null}
@@ -486,7 +462,6 @@ export function MatchNumbersPanel({
             ) : null}
           </div>
         ) : null}
-
         <MatchMarketsGrid
           sport={game.sport}
           markets={markets}
@@ -502,7 +477,6 @@ export function MatchNumbersPanel({
           onSealRow={onSealRow}
         />
       </section>
-
       {hasSimulator && !pairNumbersWithSim ? (
         <section aria-label="Simulador de escenarios">
           <MatchSimulator game={game} />

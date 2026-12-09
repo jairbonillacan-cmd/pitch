@@ -2,13 +2,10 @@ import { siteUrl } from "../brand";
 import { Cta, Eyebrow, Facts, greeting, P, Stat, Title } from "../components";
 import { EmailLayout } from "../layout";
 
-/* 18 · Código Tipster activo ------------------------------------------------------------ */
-
 export interface TipsterActivatedProps {
   name?: string;
   promoCode: string;
   trialDays: number;
-  /** En porcentaje: 25. */
   commissionPct: number;
   shareUrl: string;
   dashboardUrl?: string;
@@ -46,14 +43,11 @@ export function TipsterActivatedEmail({
   );
 }
 
-/* 19 · Nueva suscripción con tu código -------------------------------------------------- */
-
 export interface TipsterNewSubscriberProps {
   name?: string;
   promoCode: string;
   planName: string;
   commissionLabel: string;
-  /** Base de la comisión: el cobro sin IVA ni comisión del procesador. */
   netLabel: string;
   payableOn: string;
   commissionsUrl?: string;

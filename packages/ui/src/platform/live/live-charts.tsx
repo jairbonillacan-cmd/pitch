@@ -1,14 +1,5 @@
 "use client";
 
-/**
- * Gráficas del Match Center en vivo (skill `dataviz`):
- * - Momentum: polaridad (local arriba, visita abajo) con la pareja local/visita validada
- *   (violeta/rosa de la marca: ΔE CVD 15.4 en oscuro, 18.4 en claro). Área como lavado + línea 2 px,
- *   cero en gris, retícula de pelo, cruz que sigue al puntero y al teclado, goles como marcas de 8 px
- *   con anillo de superficie y tabla equivalente.
- * - xG acumulado: dos líneas escalonadas de 2 px con etiqueta al final (una sola escala).
- * - Barras pareadas de estadísticas: crecen desde el centro, valor en la punta, texto en tinta.
- */
 import React, { useId, useMemo, useState } from "react";
 import type { LiveIncident, LiveMomentumPoint, LiveTeamStats, LiveXgPoint } from "@pitchlab/contracts";
 import {
@@ -17,20 +8,16 @@ import {
   type StatBarWidths,
 } from "../atomic/AtomicStatComparisonBar";
 import { SportEventIcon } from "../components/SportEventIcons";
-
 export { computeStatBarWidths, type StatBarWidths };
-
 const W = 640;
 const H = 168;
 const PAD_X = 8;
 const PAD_Y = 16;
 const MID_Y = H / 2;
 const AMP_Y = MID_Y - PAD_Y;
-
 function xScale(maxMinute: number) {
   return (m: number) => PAD_X + (Math.min(m, maxMinute) / maxMinute) * (W - PAD_X * 2);
 }
-
 function yScale(v: number): number {
   return MID_Y - (v / 100) * AMP_Y;
 }
@@ -40,7 +27,6 @@ function formatMinute(m: number): string {
   if (m === 90.5) return "Final";
   return `${Math.round(m)}'`;
 }
-
 export interface MomentumChartProps {
   momentum: readonly LiveMomentumPoint[];
   goals: readonly LiveIncident[];
@@ -50,8 +36,6 @@ export interface MomentumChartProps {
   awayCrest?: React.ReactNode;
   liveMinute?: number | null;
 }
-
-/** Curva de momentum: quién empuja minuto a minuto (−100 visita · +100 local). */
 export function MomentumChart({
   momentum,
   goals,
@@ -66,7 +50,6 @@ export function MomentumChart({
   const maxMinute = Math.max(90, ...momentum.map((p) => p.minute));
   const x = xScale(maxMinute);
   const mid = MID_Y;
-
   const { line, area } = useMemo(() => {
     if (momentum.length === 0) return { line: "", area: "" };
     const xAt = xScale(maxMinute);
@@ -78,10 +61,8 @@ export function MomentumChart({
       area: `M${first},${MID_Y} L${pts.join(" L")} L${last},${MID_Y} Z`,
     };
   }, [momentum, maxMinute]);
-
   const active = hover === null ? null : momentum[hover];
   const goalMarks = goals.filter((g) => g.minute !== null && g.side !== null);
-
   const pick = (clientX: number, rect: DOMRect) => {
     if (momentum.length === 0) return;
     const minute = ((clientX - rect.left) / rect.width) * W;
@@ -91,10 +72,8 @@ export function MomentumChart({
     }
     setHover(best);
   };
-
   const describe = (p: LiveMomentumPoint) =>
     p.value === 0 ? "Parejo" : `Empuja ${p.value > 0 ? homeLabel : awayLabel} · ${Math.abs(Math.round(p.value))}`;
-
   return (
     <figure className="pl-live-chart" aria-labelledby={`${uid}-t`}>
       <figcaption className="pl-live-chart-head">
@@ -151,14 +130,12 @@ export function MomentumChart({
                   <rect x="0" y={mid} width={W} height={mid} />
                 </clipPath>
               </defs>
-              {/* Bandas de fondo suaves: local arriba, visita abajo */}
               <rect className="pl-live-band pl-live-band--home" x={PAD_X} y={PAD_Y / 2} width={W - PAD_X * 2} height={mid - PAD_Y / 2} />
               <rect className="pl-live-band pl-live-band--away" x={PAD_X} y={mid} width={W - PAD_X * 2} height={mid - PAD_Y / 2} />
               <path className="pl-live-area pl-live-area--home" d={area} clipPath={`url(#${uid}-up)`} />
               <path className="pl-live-area pl-live-area--away" d={area} clipPath={`url(#${uid}-down)`} />
               <path className="pl-live-line pl-live-line--home" d={line} clipPath={`url(#${uid}-up)`} />
               <path className="pl-live-line pl-live-line--away" d={line} clipPath={`url(#${uid}-down)`} />
-              {/* Divisor limpio de medio tiempo (45') y eje central */}
               <line className="pl-live-ht-split" x1={x(45)} x2={x(45)} y1={PAD_Y / 2} y2={H - PAD_Y / 2} />
               <line className="pl-live-zero" x1={PAD_X} x2={W - PAD_X} y1={mid} y2={mid} />
               {liveMinute !== null && Number.isFinite(liveMinute) && liveMinute > 0 ? (
@@ -174,7 +151,6 @@ export function MomentumChart({
                 <line className="pl-live-crosshair" x1={x(active.minute)} x2={x(active.minute)} y1={0} y2={H} />
               ) : null}
             </svg>
-            {/* Aguja superior del minuto actual en vivo (sin distorsión horizontal del SVG) */}
             {liveMinute !== null && Number.isFinite(liveMinute) && liveMinute > 0 ? (
               <span
                 className="pl-live-now-dot"
@@ -182,7 +158,6 @@ export function MomentumChart({
                 aria-hidden="true"
               />
             ) : null}
-            {/* Balones de gol: fuera del SVG estirado para mantener proporción circular exacta */}
             {goalMarks.map((g, i) => (
               <span
                 key={`${g.order}-${i}`}
@@ -252,7 +227,6 @@ export function MomentumChart({
     </figure>
   );
 }
-
 export interface XgRaceChartProps {
   points: readonly LiveXgPoint[];
   homeLabel: string;
@@ -260,7 +234,6 @@ export interface XgRaceChartProps {
   estimated: boolean | null;
 }
 
-/** xG acumulado de ambos equipos: escalones que suben con cada tiro. */
 export function XgRaceChart({ points, homeLabel, awayLabel, estimated }: XgRaceChartProps): React.JSX.Element | null {
   const uid = useId().replace(/:/g, "");
   if (points.length === 0) return null;
@@ -276,7 +249,6 @@ export function XgRaceChart({ points, homeLabel, awayLabel, estimated }: XgRaceC
       d += ` L${x(p.minute).toFixed(1)},${y(prev).toFixed(1)} L${x(p.minute).toFixed(1)},${y(p[side]).toFixed(1)}`;
       prev = p[side];
     }
-    // La línea termina en el último minuto leído: en vivo no se inventa el resto del partido.
     return `${d} L${x(points[points.length - 1]!.minute).toFixed(1)},${y(prev).toFixed(1)}`;
   };
   const last = points[points.length - 1]!;
@@ -309,9 +281,7 @@ export function XgRaceChart({ points, homeLabel, awayLabel, estimated }: XgRaceC
     </figure>
   );
 }
-
 type StatKey = keyof LiveTeamStats;
-
 const STAT_ROWS: { key: StatKey; label: string; digits?: number; pct?: boolean; signed?: boolean }[] = [
   { key: "possessionPct", label: "Posesión", pct: true },
   { key: "xg", label: "xG", digits: 2 },
@@ -326,8 +296,6 @@ const STAT_ROWS: { key: StatKey; label: string; digits?: number; pct?: boolean; 
   { key: "yellowCards", label: "Amarillas" },
   { key: "redCards", label: "Rojas" },
 ];
-
-/** Barras pareadas planas editoriales con soporte real a métricas negativas. */
 export function LiveStatBars({
   stats,
   homeLabel,
@@ -341,7 +309,6 @@ export function LiveStatBars({
     const h = stats.home[r.key];
     const a = stats.away[r.key];
     if (h == null && a == null) return false;
-    // Al arrancar, la fuente reporta 0 % / 100 % de posesión: es ruido, no un dato.
     if (r.pct && (!h || !a)) return false;
     return true;
   });

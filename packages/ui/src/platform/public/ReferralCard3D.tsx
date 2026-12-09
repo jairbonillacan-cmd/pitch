@@ -648,7 +648,6 @@ function createCardPOTCanvas(
   ctx.fillStyle = "rgb(0, 0, 0)";
   ctx.fillRect(0, 0, width, height);
 
-  // Espacio virtual 1:1 con la proporción geométrica real de la tarjeta (1.737 : 1.101)
   const VW = 3231;
   const VH = 2048;
   ctx.save();
@@ -664,7 +663,6 @@ function createCardPOTCanvas(
     ctx.font = `700 94px ${sysFont}`;
     ctx.textBaseline = "middle";
     if (/^ULTRA/.test(opts.tierLabel)) {
-      // «ULTRA» va en el canal rojo: el shader lo pinta con arcoíris holográfico.
       const rest = opts.tierLabel.slice(5);
       const total = ctx.measureText(opts.tierLabel).width;
       const x0 = VW - 158 - total;
@@ -759,7 +757,6 @@ export interface ReferralCard3DProps {
   flipped?: boolean;
   onFlipChange?: (flipped: boolean) => void;
   asDecorativeChild?: boolean;
-  /** Giro continuo y lento en 360° cuando el usuario no está arrastrando la tarjeta. */
   autoRotate?: boolean;
   themeOverride?: "dark" | "light";
   className?: string;
@@ -1669,7 +1666,6 @@ function tryRenderFrontCardWebGL(opts: {
   return out;
 }
 
-/** Genera un lienzo PNG de 1080 × 1350 para historias desde la textura frontal (o su respaldo 2D sin WebGL). */
 export function renderReferralStoryCanvas(opts: {
   code: string;
   bottomLeftLabel: string;

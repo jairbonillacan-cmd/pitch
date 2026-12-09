@@ -1,11 +1,3 @@
-/**
- * Constructor del dataset de xG (Understat, research-only).
- *
- * Escribe:
- *   data/history/research/xg/<liga>.jsonl   xG por partido emparejado por id con el corpus
- *   data/history/research/xg/manifest.json  snapshots usados, cobertura y empatados
- *   Reportes/datos/XG-QUALITY.md            reporte legible
- */
 import { existsSync, mkdirSync, readdirSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { getHistoryLeague, isHistoryLeagueId } from "./leagues.js";
@@ -21,7 +13,6 @@ import {
   understatSeasonLabel,
   type XgGame,
 } from "./understat.js";
-
 export interface BuildXgOptions {
   rootDir: string;
   leagues?: readonly string[];
@@ -31,7 +22,6 @@ export interface BuildXgOptions {
   now?: () => Date;
   log?: (message: string) => void;
 }
-
 export interface XgManifest {
   schemaVersion: 1;
   datasetId: string;
@@ -51,16 +41,13 @@ export interface XgManifest {
   sources: Array<{ id: string; url: string; snapshot: string | null; status: string; rows: number }>;
   notes: string[];
 }
-
 const XG_LEAGUES = [...Object.keys(UNDERSTAT_LEAGUE_CODES), "liga-mx"];
-
 export interface XgValidationIssue {
   league: string;
   id: string;
   reason: string;
 }
 
-/** Invariantes del dataset xG: ids únicos, xG finito y en rango, fecha y temporada válidas. */
 export function validateXgGames(games: readonly XgGame[]): XgValidationIssue[] {
   const issues: XgValidationIssue[] = [];
   const ids = new Set<string>();
@@ -86,11 +73,9 @@ export function validateXgGames(games: readonly XgGame[]): XgValidationIssue[] {
   }
   return issues;
 }
-
 function sortGames(games: readonly XgGame[]): XgGame[] {
   return [...games].sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
 }
-
 export async function buildXgDataset(options: BuildXgOptions): Promise<{
   manifest: XgManifest;
   manifestPath: string;
@@ -107,12 +92,10 @@ export async function buildXgDataset(options: BuildXgOptions): Promise<{
     return id;
   });
   const seasons = options.seasons ?? UNDERSTAT_SEASONS;
-
   const datasetDir = join(options.rootDir, "data", "history", "research", "xg");
   const cacheDir = join(options.rootDir, "data", "history", "raw", "understat");
   const reportDir = options.reportDir ?? join(options.rootDir, "Reportes", "datos");
   mkdirSync(datasetDir, { recursive: true });
-
   const corpusRows = new Map<string, Set<string>>();
   let corpusDatasetId: string | null = null;
   const corpusManifest = join(options.rootDir, "data", "history", "manifest.json");
@@ -131,12 +114,10 @@ export async function buildXgDataset(options: BuildXgOptions): Promise<{
     }
     corpusRows.set(league, ids);
   }
-
   const gamesByLeague = new Map<string, XgGame[]>();
   const unmatchedByLeague = new Map<string, Set<string>>();
   const seasonReports = new Map<string, XgManifest["leagues"][number]["seasons"]>();
   const sources: XgManifest["sources"] = [];
-
   for (const leagueId of leagues) {
     if (!(leagueId in UNDERSTAT_LEAGUE_CODES)) continue;
     const league = getHistoryLeague(leagueId);
@@ -199,8 +180,6 @@ export async function buildXgDataset(options: BuildXgOptions): Promise<{
       }
     }
   }
-
-  // football-data.co.uk publica HxG/AxG en 2026-27: completa la temporada en curso.
   const fdXgSeason = "2026-27";
   for (const leagueId of leagues) {
     const division = FD_DIVISION_BY_LEAGUE[leagueId];
@@ -231,8 +210,6 @@ export async function buildXgDataset(options: BuildXgOptions): Promise<{
     });
     log(`[xg] ${leagueId} ${fdXgSeason}: +${added} partidos xG de football-data.co.uk`);
   }
-
-  // Relleno: xG estimado por tiros donde no hay xG real (Liga MX, temporadas sin Understat).
   for (const leagueId of leagues) {
     const existingGames = gamesByLeague.get(leagueId) ?? [];
     const knownIds = new Set(existingGames.map((game) => game.id));
@@ -249,7 +226,6 @@ export async function buildXgDataset(options: BuildXgOptions): Promise<{
         shotsOnTargetAway: number | null;
       };
     }> = [];
-
     if (leagueId === "liga-mx") {
       const path = join(options.rootDir, "data", "history", "research", "liga-mx-espn-stats.jsonl");
       if (existsSync(path)) {
@@ -306,7 +282,6 @@ export async function buildXgDataset(options: BuildXgOptions): Promise<{
         }
       }
     }
-
     let estimated = 0;
     for (const candidate of candidates) {
       if (knownIds.has(candidate.id)) continue;
@@ -330,7 +305,6 @@ export async function buildXgDataset(options: BuildXgOptions): Promise<{
     gamesByLeague.set(leagueId, existingGames);
     if (estimated > 0) log(`[xg] ${leagueId}: +${estimated} xG estimados por tiros`);
   }
-
   const files: Array<{ league: string; rows: number; sha256: string }> = [];
   const allGames = [...gamesByLeague.values()].flat();
   const issues = validateXgGames(allGames);
@@ -346,13 +320,11 @@ export async function buildXgDataset(options: BuildXgOptions): Promise<{
     writeFileSync(file, body, "utf8");
     files.push({ league: leagueId, rows: games.length, sha256: sha256(body) });
   }
-  // Limpieza de ligas que ya no se construyen.
   for (const entry of existsSync(datasetDir) ? readdirSync(datasetDir) : []) {
     if (!/^[a-z0-9-]+\.jsonl$/.test(entry)) continue;
     if (files.some((file) => `${file.league}.jsonl` === entry)) continue;
     unlinkSync(join(datasetDir, entry));
   }
-
   const leagueReports = files.map((file) => {
     const games = gamesByLeague.get(file.league) ?? [];
     const corpus = corpusRows.get(file.league) ?? new Set<string>();
@@ -368,7 +340,6 @@ export async function buildXgDataset(options: BuildXgOptions): Promise<{
       seasons: (seasonReports.get(file.league) ?? []).sort((a, b) => a.season.localeCompare(b.season)),
     };
   });
-
   const datasetId = sha256(
     JSON.stringify({
       schemaVersion: 1,
@@ -376,7 +347,6 @@ export async function buildXgDataset(options: BuildXgOptions): Promise<{
       files: files.map((file) => ({ league: file.league, rows: file.rows, sha256: file.sha256 })),
     }),
   );
-
   const manifest: XgManifest = {
     schemaVersion: 1,
     datasetId,
@@ -394,7 +364,6 @@ export async function buildXgDataset(options: BuildXgOptions): Promise<{
   };
   const manifestPath = join(datasetDir, "manifest.json");
   writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + "\n", "utf8");
-
   const lines: string[] = [
     "# Dataset de xG (Understat, research-only)",
     "",
@@ -422,7 +391,6 @@ export async function buildXgDataset(options: BuildXgOptions): Promise<{
   const reportPath = join(reportDir, "XG-QUALITY.md");
   mkdirSync(reportDir, { recursive: true });
   writeFileSync(reportPath, lines.join("\n"), "utf8");
-
   return {
     manifest,
     manifestPath,

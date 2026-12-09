@@ -155,11 +155,9 @@ function pickPrimaryHandicapRow(
       /^(spread|puck line|hándicap)/i.test(m.group),
   );
   if (spreads.length > 0) {
-    // Preferir línea principal (`selection === "home" | "away"`) sobre alternativas.
     const primary = spreads.filter((m) => m.selection === "home" || m.selection === "away");
     const pool = primary.length > 0 ? primary : spreads;
     const chosen = [...pool].sort((a, b) => {
-      // Para empate cercano al 50 %, priorizar al equipo local o favorito con línea negativa.
       const diffA = Math.abs(a.p - 0.5);
       const diffB = Math.abs(b.p - 0.5);
       if (Math.abs(diffA - diffB) < 0.03 && a.selection !== b.selection) {
@@ -183,7 +181,6 @@ function pickPrimaryHandicapRow(
     };
   }
 
-  // En fútbol sin spread asiático, destacamos "Ambos anotan (Sí)" o la doble oportunidad base.
   const bttsYes = markets.find(
     (m) => m.market === "btts" && /^(yes|sí|si)$/i.test(m.selection || m.label),
   );
@@ -364,7 +361,6 @@ export function buildCortexEditorialSections(
   const dogPct = ph >= pa ? awayPct : homePct;
   const gapPts = Math.abs(homePct - awayPct);
 
-  // 1) Resumen
   const customSynthesis = synthesis.trim();
   const isAutoTemplateSynthesis = /^El modelo da \d+ % a /.test(customSynthesis);
   let summaryText = "";
@@ -398,7 +394,6 @@ export function buildCortexEditorialSections(
     },
   ];
 
-  // 2) Puntos / Goles
   if (game.projection) {
     const hVal = game.projection.home.toFixed(decimals);
     const aVal = game.projection.away.toFixed(decimals);
@@ -456,7 +451,6 @@ export function buildCortexEditorialSections(
     });
   }
 
-  // 3) Margen y hándicap / doble oportunidad
   const marginInfo = buildMarginText(game);
   const spreadRows = game.markets.filter(
     (m) =>
@@ -509,7 +503,6 @@ export function buildCortexEditorialSections(
     }
   }
 
-  // 4) Plantel, bajas y forma reciente (strictly grounded in game.preGame.absences + factors)
   {
     const formHome = game.factors.find((f) => /forma local/i.test(f.label));
     const formAway = game.factors.find((f) => /forma visitante/i.test(f.label));
@@ -557,7 +550,6 @@ export function buildCortexEditorialSections(
     });
   }
 
-  // 5) A tener en cuenta
   {
     const watchParts: string[] = [];
     if (game.venue) {

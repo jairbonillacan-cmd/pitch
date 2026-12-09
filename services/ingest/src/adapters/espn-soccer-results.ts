@@ -1,15 +1,3 @@
-/**
- * Resultados, estado y hora real de las ligas europeas desde el scoreboard público de ESPN
- * (sin clave ni cuota). Es el respaldo cuando no hay `FOOTBALL_DATA_API_KEY`: openfootball
- * publica el calendario pero tarda días en cargar los marcadores, y sin marcadores la
- * jornada pasada se quedaba como «por jugar» (P0-02 de la auditoría 2026-11-13).
- *
- * Los eventos se convierten al formato de football-data.org y se fusionan con
- * `mergeFootballDataIntoSeason`, que ya empareja por jornada y por parecido de nombres,
- * recalcula la jornada activa y las tasas por equipo. Solo se descargan los días del
- * calendario de ESPN entre `backDays` atrás (21 por defecto; lo anterior ya lo tiene openfootball) y `horizonDays` adelante; los días cerrados se
- * guardan en caché para siempre.
- */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { z } from "zod";
@@ -17,7 +5,6 @@ import type { GameDTO } from "@pitchlab/contracts";
 import { nameSimilarity } from "./football-data-merge.js";
 import { resolveSafeEspnCachePath } from "./espn-liga-mx-schedule.js";
 import type { NormalizedOpenFootballSeason } from "./openfootball.js";
-
 export const ESPN_SOCCER_SLUGS = {
   "premier-league": "eng.1",
   laliga: "esp.1",
@@ -25,11 +12,8 @@ export const ESPN_SOCCER_SLUGS = {
   "serie-a": "ita.1",
   "ligue-1": "fra.1",
 } as const;
-
 export type EspnSoccerLeague = keyof typeof ESPN_SOCCER_SLUGS;
-
 const SAFE_DAY_KEY_RE = /^\d{8}$/;
-
 const EventSchema = z.object({
   id: z.string().regex(/^\d{1,20}$/),
   date: z.string().min(10),
@@ -51,22 +35,17 @@ const EventSchema = z.object({
     .min(1),
 });
 export type EspnSoccerEvent = z.infer<typeof EventSchema>;
-
 const ScoreboardSchema = z.object({
   leagues: z.array(z.object({ calendar: z.array(z.string()).optional() })).optional(),
   events: z.array(z.unknown()).optional(),
 });
-
 export type FetchJson = (url: string) => Promise<unknown>;
-
 const defaultFetchJson: FetchJson = async (url) => {
   const res = await fetch(url, { headers: { accept: "application/json" } });
   if (!res.ok) throw new Error(`ESPN respondió ${res.status} para ${url}`);
   return res.json();
 };
-
 const dayKey = (iso: string) => iso.slice(0, 10).replaceAll("-", "");
-
 function parseEvents(payload: unknown): EspnSoccerEvent[] {
   const out: EspnSoccerEvent[] = [];
   for (const raw of ScoreboardSchema.parse(payload).events ?? []) {
@@ -76,7 +55,6 @@ function parseEvents(payload: unknown): EspnSoccerEvent[] {
   return out;
 }
 
-/** Partidos de ESPN de una liga en la ventana [referencia − backDays, referencia + horizonDays]. */
 export async function fetchEspnSoccerEvents(options: {
   league: EspnSoccerLeague;
   cacheDir: string;
@@ -93,14 +71,12 @@ export async function fetchEspnSoccerEvents(options: {
   const fromDay = dayKey(new Date(refMs - (options.backDays ?? 21) * 86_400_000).toISOString());
   const toDay = dayKey(new Date(refMs + (options.horizonDays ?? 21) * 86_400_000).toISOString());
   const todayKey = dayKey(options.referenceDate);
-
   const root = ScoreboardSchema.parse(await fetchJson(base));
   const days = [...new Set((root.leagues?.[0]?.calendar ?? []).map(dayKey))]
     .filter((d) => SAFE_DAY_KEY_RE.test(d) && d >= fromDay && d <= toDay)
     .sort();
   const cacheRoot = resolveSafeEspnCachePath(options.cacheDir, join("espn-soccer", slug));
   mkdirSync(cacheRoot, { recursive: true });
-
   const byId = new Map<string, EspnSoccerEvent>();
   for (const day of days) {
     const file = resolveSafeEspnCachePath(cacheRoot, `${day}.json`);
@@ -116,7 +92,6 @@ export async function fetchEspnSoccerEvents(options: {
   }
   return [...byId.values()];
 }
-
 function statusOf(name: string): string {
   if (name === "STATUS_FULL_TIME" || name === "STATUS_FINAL" || name === "STATUS_FINAL_AET" || name === "STATUS_FINAL_PEN") {
     return "FINISHED";
@@ -128,7 +103,6 @@ function statusOf(name: string): string {
   }
   return "SCHEDULED";
 }
-
 function sideScore(game: GameDTO["home"], name: string, short?: string): number {
   return Math.max(
     nameSimilarity(game.name, name),
@@ -136,12 +110,6 @@ function sideScore(game: GameDTO["home"], name: string, short?: string): number 
     short ? nameSimilarity(game.name, short) : 0,
   );
 }
-
-/**
- * Convierte eventos de ESPN al formato de football-data.org. ESPN no trae la jornada, así
- * que se toma de nuestro calendario: el partido con los mismos equipos y fecha a ±4 días.
- * Lo que no empareja se descarta (no inventa jornadas).
- */
 export function espnEventsToFootballData(
   events: readonly EspnSoccerEvent[],
   season: NormalizedOpenFootballSeason,

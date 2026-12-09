@@ -1,26 +1,5 @@
-/**
- * Constructor del dataset de enriquecimiento desde native-stats.org.
- *
- * Escribe en `data/history/research/native-stats/`:
- *
- *   competitions.jsonl          posiciones y calendario visible por competición
- *   teams.jsonl                 agregados de carrera, rachas y contexto por equipo
- *   matches.jsonl               detalle de partido (incluye marcador al descanso)
- *   half-time-corpus.jsonl      emparejamiento con el corpus: qué partido gana descanso
- *   form/<fecha>.jsonl          forma avanzada (percentiles) del día
- *   streak-boards.jsonl         rankings históricos de rachas
- *   manifest.json               procedencia, cobertura y resultado del cotejo
- *
- * Es un dataset **de investigación**: la fuente no publica licencia, así que no se
- * redistribuye ni alimenta el producto. Ver `docs/data/football/18-native-stats.md`.
- *
- * Ética de captura: se lee `robots.txt` antes de empezar y se aborta si prohíbe el
- * rastreo; se hacen peticiones secuenciales con pausa configurable y se cachean los bytes
- * originales para poder reprocesar sin volver a molestar al sitio.
- */
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-
 import { fetchTextCached, sha256, sleep, type FetchedText } from "../http.js";
 import { getHistoryLeague, isHistoryLeagueId, type HistoryLeagueId } from "../leagues.js";
 import {
@@ -70,27 +49,20 @@ import {
   type NativeStatsTeamRef,
 } from "./schema.js";
 import { renderNativeStatsReport } from "./report.js";
-
 export interface BuildNativeStatsOptions {
   rootDir: string;
-  /** Ligas del producto a cubrir; por defecto las seis de fútbol con competición. */
   leagues?: readonly string[];
   offline?: boolean;
   reportDir?: string;
   now?: () => Date;
   log?: (message: string) => void;
-  /** Pausa entre peticiones reales (ms). La fuente es un sitio pequeño y comunitario. */
   requestDelayMs?: number;
   maxTeamsPerLeague?: number;
   maxMatchesPerLeague?: number;
-  /** Captura la forma avanzada del día (`/betting`). */
   includeForm?: boolean;
-  /** Lee las páginas de partido (marcador al descanso, goleadores, tarjetas). */
   includeMatches?: boolean;
-  /** Lee el ranking histórico de rachas. */
   includeStreakBoards?: boolean;
 }
-
 export interface BuildNativeStatsResult {
   manifest: NativeStatsManifest;
   datasetPath: string;
@@ -98,7 +70,6 @@ export interface BuildNativeStatsResult {
   reportPath: string;
   files: Array<{ name: string; rows: number }>;
 }
-
 const SOCCER_LEAGUES: readonly HistoryLeagueId[] = [
   "premier-league",
   "la-liga",
@@ -107,10 +78,8 @@ const SOCCER_LEAGUES: readonly HistoryLeagueId[] = [
   "ligue-1",
   "liga-mx",
 ];
-
 const BASE_URL = NATIVE_STATS_SOURCE;
 const USER_AGENT = "PitchLab-Research/0.1 (+https://pitchlab.mx; dataset de investigación)";
-
 function sortBy<T>(items: readonly T[], ...keys: Array<(item: T) => string | number>): T[] {
   return [...items].sort((a, b) => {
     for (const key of keys) {
@@ -123,28 +92,23 @@ function sortBy<T>(items: readonly T[], ...keys: Array<(item: T) => string | num
     return 0;
   });
 }
-
 function writeJsonl(path: string, rows: readonly unknown[]): { sha256: string; rows: number } {
   mkdirSync(join(path, ".."), { recursive: true });
   const body = rows.map((row) => JSON.stringify(row)).join("\n") + (rows.length > 0 ? "\n" : "");
   writeFileSync(path, body, "utf8");
   return { sha256: sha256(body), rows: rows.length };
 }
-
 interface CapturedPage {
   text: string;
   sha256: string;
   bytes: number;
   status: "fetched" | "cached";
-  /** Fecha de la captura original: se conserva en caché para que `--offline` sea idéntico. */
   retrievedAt: string;
 }
-
 interface PageFetcher {
   get(path: string, label: string): Promise<CapturedPage | null>;
   stats(): { retrieved: number; cached: number; bytes: number };
 }
-
 function createFetcher(options: {
   cacheDir: string;
   offline: boolean;
@@ -154,7 +118,6 @@ function createFetcher(options: {
   let retrieved = 0;
   let cached = 0;
   let bytes = 0;
-
   return {
     async get(path: string, label: string): Promise<CapturedPage | null> {
       const url = `${BASE_URL}${path}`;
@@ -162,14 +125,10 @@ function createFetcher(options: {
       const metaPath = `${cachePath}.meta.json`;
       const unavailablePath = `${cachePath}.unavailable`;
 
-      // Una página que el sitio responde con 5xx deja constancia de su ausencia para que
-      // `--offline` reproduzca la misma corrida en vez de abortar por un hueco que no se
-      // puede llenar.
       if (existsSync(unavailablePath) && !existsSync(cachePath)) {
         options.log(`[native-stats] página marcada como no disponible: ${url}`);
         return null;
       }
-
       let result: FetchedText | null;
       try {
         result = await fetchTextCached(url, cachePath, {
@@ -178,8 +137,6 @@ function createFetcher(options: {
           userAgent: USER_AGENT,
         });
       } catch (error) {
-        // En offline un hueco de caché es un error de configuración y se propaga; en
-        // línea, una página que responde 5xx se declara ausente y la corrida sigue.
         if (options.offline) throw error;
         const message = error instanceof Error ? error.message : String(error);
         mkdirSync(options.cacheDir, { recursive: true });
@@ -195,7 +152,6 @@ function createFetcher(options: {
         options.log(`[native-stats] sin datos: ${url}`);
         return null;
       }
-
       let retrievedAt: string;
       if (result.status === "fetched") {
         retrievedAt = result.retrievedAt ?? new Date().toISOString();
@@ -215,8 +171,6 @@ function createFetcher(options: {
     },
   };
 }
-
-/** Fecha de captura guardada junto a la caché; si falta, la del archivo. */
 function readCaptureTime(metaPath: string, cachePath: string): string {
   if (existsSync(metaPath)) {
     try {
@@ -232,11 +186,6 @@ function readCaptureTime(metaPath: string, cachePath: string): string {
     return new Date().toISOString();
   }
 }
-
-/**
- * Comprueba `robots.txt` antes de rastrear. Devuelve `false` solo si el grupo `*`
- * prohíbe explícitamente la raíz; cualquier otra cosa se considera permitida.
- */
 export function robotsAllowsCrawling(robotsText: string): boolean {
   let inStarGroup = false;
   for (const rawLine of robotsText.split("\n")) {
@@ -256,7 +205,6 @@ export function robotsAllowsCrawling(robotsText: string): boolean {
   }
   return true;
 }
-
 function toTeamRef(team: { teamId: number; name: string; code: string } | null): NativeStatsTeamRef | null {
   if (!team) return null;
   return {
@@ -265,7 +213,6 @@ function toTeamRef(team: { teamId: number; name: string; code: string } | null):
     code: team.code || team.name.slice(0, 3).toUpperCase(),
   };
 }
-
 function sourceOf(fetched: CapturedPage, path: string) {
   return {
     url: `${BASE_URL}${path}`,
@@ -273,7 +220,6 @@ function sourceOf(fetched: CapturedPage, path: string) {
     sha256: fetched.sha256,
   };
 }
-
 interface LeagueWork {
   league: HistoryLeagueId;
   competitionCode: string;
@@ -282,7 +228,6 @@ interface LeagueWork {
   teamIds: number[];
   matchIds: number[];
 }
-
 export async function buildNativeStatsDataset(
   options: BuildNativeStatsOptions,
 ): Promise<BuildNativeStatsResult> {
@@ -305,14 +250,11 @@ export async function buildNativeStatsDataset(
     }
     return id;
   });
-
   const datasetDir = join(options.rootDir, "data", "history", "research", "native-stats");
   const cacheDir = join(options.rootDir, "data", "history", "raw", "native-stats");
   const reportDir = options.reportDir ?? join(options.rootDir, "Reportes", "datos");
   mkdirSync(datasetDir, { recursive: true });
-
   const fetcher = createFetcher({ cacheDir, offline, delayMs, log });
-
   const robots = await fetcher.get("/robots.txt", "robots");
   if (robots && !robotsAllowsCrawling(robots.text)) {
     throw new Error(
@@ -320,17 +262,14 @@ export async function buildNativeStatsDataset(
         "El dataset se puede regenerar con --offline si ya hay caché.",
     );
   }
-
   const corpus = loadCorpus(options.rootDir, leagueIds);
   log(`[native-stats] corpus: ${corpus.rows} partidos, ${corpus.teams.size} equipos`);
-
   const competitions: NativeStatsCompetition[] = [];
   const work: LeagueWork[] = [];
   const codeByLeague = new Map<HistoryLeagueId, string>();
   for (const [code, league] of Object.entries(NATIVE_STATS_COMPETITIONS)) {
     codeByLeague.set(league, code);
   }
-
   for (const league of leagueIds) {
     const code = codeByLeague.get(league);
     if (!code) continue;
@@ -350,14 +289,10 @@ export async function buildNativeStatsDataset(
       matchIds: [],
     });
   }
-
-  // Índice de equipos canónicos para resolver nombres de la fuente.
   const teamIndex: TeamIndex = buildTeamIndex(corpus.teams);
-
   const teams: NativeStatsTeam[] = [];
   const teamSources = new Map<number, { team: ParsedTeam; source: ReturnType<typeof sourceOf> }>();
   const unresolvedNames = new Map<HistoryLeagueId, Set<string>>();
-
   for (const item of work) {
     const { league, competitionCode, competition } = item;
     const seen = new Set<number>();
@@ -371,7 +306,6 @@ export async function buildNativeStatsDataset(
     for (const standing of competition.standings) ordered.push(standing.team.teamId);
     for (const id of seen) if (!ordered.includes(id)) ordered.push(id);
     item.teamIds = ordered.slice(0, maxTeams);
-
     competitions.push(
       NativeStatsCompetitionSchema.parse({
         league,
@@ -398,7 +332,6 @@ export async function buildNativeStatsDataset(
       }),
     );
   }
-
   for (const item of work) {
     for (const teamId of item.teamIds) {
       const fetched = await fetcher.get(`/team/${teamId}`, `team-${teamId}`);
@@ -411,7 +344,6 @@ export async function buildNativeStatsDataset(
     }
     log(`[native-stats] ${item.league}: ${item.teamIds.length} páginas de equipo`);
   }
-
   for (const item of work) {
     const unresolved = unresolvedNames.get(item.league) ?? new Set<string>();
     for (const teamId of item.teamIds) {
@@ -442,8 +374,6 @@ export async function buildNativeStatsDataset(
     }
     unresolvedNames.set(item.league, unresolved);
   }
-
-  // Partidos: los que la fuente enlaza desde la competición y los ya jugados del día.
   const matchRows: NativeStatsMatch[] = [];
   const halfTimePatches: Array<{
     corpusGameId: string;
@@ -455,7 +385,6 @@ export async function buildNativeStatsDataset(
     sourceUrl: string;
   }> = [];
   const seenMatches = new Set<number>();
-
   const captureMatch = async (
     matchId: number,
     leagueHint: string,
@@ -488,7 +417,6 @@ export async function buildNativeStatsDataset(
     }
     return row;
   };
-
   if (includeMatches) {
     for (const item of work) {
       const ids = item.matchIds.slice(0, maxMatches);
@@ -500,8 +428,6 @@ export async function buildNativeStatsDataset(
       log(`[native-stats] ${item.league}: ${ids.length} partidos, ${withHalfTime} con descanso`);
     }
   }
-
-  // Forma avanzada del día.
   const formRows: NativeStatsFormRow[] = [];
   let formDate: string | null = null;
   if (includeForm) {
@@ -545,10 +471,6 @@ export async function buildNativeStatsDataset(
       log(`[native-stats] forma ${formDate}: ${formRows.length} partidos de las ligas cubiertas`);
     }
   }
-
-  // Los partidos de hoy ya jugados son la única vía para capturar su marcador al
-  // descanso: así se construye hacia adelante el histórico de descansos que el corpus
-  // no tiene cuando ese partido entre en él.
   if (includeMatches) {
     const finished = formRows.filter(
       (row): row is NativeStatsFormRow & { nativeMatchId: number } =>
@@ -563,8 +485,6 @@ export async function buildNativeStatsDataset(
       log(`[native-stats] partidos jugados del día: ${captured}/${finished.length} con descanso`);
     }
   }
-
-  // Ranking histórico de rachas (un tablero global del sitio).
   const streakBoards: NativeStatsStreakBoard[] = [];
   if (includeStreakBoards) {
     const fetched = await fetcher.get("/alltime-streaks", "alltime-streaks");
@@ -594,8 +514,6 @@ export async function buildNativeStatsDataset(
       );
     }
   }
-
-  // Cotejo de rachas contra el corpus.
   const leagueReports: NativeStatsLeagueReport[] = [];
   for (const item of work) {
     const leagueTeams = teams.filter((team) => team.league === item.league);
@@ -603,9 +521,6 @@ export async function buildNativeStatsDataset(
     const checks: NativeStatsStreakCheck[] = [];
     const seasonLabel = item.competition.seasonLabel;
     const seasonId = seasonIdFromLabel(seasonLabel);
-
-    // Auditoría de completitud: cuántos partidos declara jugados la fuente en la
-    // temporada frente a los que el corpus tiene para ese equipo.
     const playedByNative = new Map<number, number>();
     for (const standing of item.competition.standings) {
       if (standing.played !== null) playedByNative.set(standing.team.teamId, standing.played);
@@ -623,7 +538,6 @@ export async function buildNativeStatsDataset(
         behind.set(team.teamId, { nativePlayed, corpusPlayed, missing: missingForTeam });
       }
     }
-
     for (const team of leagueTeams) {
       if (!team.teamId) continue;
       const scopeLeague = team.scopeCode ? leagueForCompetition(team.scopeCode) : null;
@@ -693,7 +607,6 @@ export async function buildNativeStatsDataset(
         });
       }
     }
-
     const compared = checks.filter((check) => check.agrees !== null);
     const disagreements = checkedDisagreements(checks);
     leagueReports.push({
@@ -737,33 +650,27 @@ export async function buildNativeStatsDataset(
       },
     });
   }
-
-  // Escritura.
   const files: Array<{ name: string; rows: number; sha256: string }> = [];
   const competitionsFile = writeJsonl(
     join(datasetDir, "competitions.jsonl"),
     sortBy(competitions, (row) => row.league),
   );
   files.push({ name: "competitions.jsonl", rows: competitionsFile.rows, sha256: competitionsFile.sha256 });
-
   const teamsFile = writeJsonl(
     join(datasetDir, "teams.jsonl"),
     sortBy(teams, (row) => row.league, (row) => row.name),
   );
   files.push({ name: "teams.jsonl", rows: teamsFile.rows, sha256: teamsFile.sha256 });
-
   const matchesFile = writeJsonl(
     join(datasetDir, "matches.jsonl"),
     sortBy(matchRows, (row) => row.league, (row) => row.date ?? ""),
   );
   files.push({ name: "matches.jsonl", rows: matchesFile.rows, sha256: matchesFile.sha256 });
-
   const halfTimeFile = writeJsonl(
     join(datasetDir, "half-time-corpus.jsonl"),
     sortBy(halfTimePatches, (row) => row.league, (row) => row.date),
   );
   files.push({ name: "half-time-corpus.jsonl", rows: halfTimeFile.rows, sha256: halfTimeFile.sha256 });
-
   const formFile = writeJsonl(
     join(datasetDir, "form", `${formDate ?? now().toISOString().slice(0, 10)}.jsonl`),
     sortBy(formRows, (row) => row.league, (row) => row.home?.name ?? ""),
@@ -788,7 +695,6 @@ export async function buildNativeStatsDataset(
       files: files.map((file) => ({ name: file.name, rows: file.rows, sha256: file.sha256 })),
     }),
   );
-
   const totals = leagueReports.reduce(
     (acc, league) => ({
       teams: acc.teams + league.teams,
@@ -818,7 +724,6 @@ export async function buildNativeStatsDataset(
       teamsBehind: 0,
     },
   );
-
   const manifest: NativeStatsManifest = NativeStatsManifestSchema.parse({
     schemaVersion: NATIVE_STATS_SCHEMA_VERSION,
     datasetId,
@@ -868,14 +773,11 @@ export async function buildNativeStatsDataset(
       "La forma avanzada es una foto del día de captura: sirve como referencia as-of, nunca como dato previo al partido de días anteriores.",
     ],
   });
-
   const manifestPath = join(datasetDir, "manifest.json");
   writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + "\n", "utf8");
-
   const reportPath = join(reportDir, "NATIVE-STATS.md");
   mkdirSync(reportDir, { recursive: true });
   writeFileSync(reportPath, renderNativeStatsReport(manifest), "utf8");
-
   return {
     manifest,
     datasetPath: datasetDir,
@@ -884,7 +786,6 @@ export async function buildNativeStatsDataset(
     files: files.map((file) => ({ name: file.name, rows: file.rows })),
   };
 }
-
 function buildMatchRow(
   parsed: ParsedMatch,
   league: string,
@@ -900,12 +801,10 @@ function buildMatchRow(
     homeTeamId && awayTeamId && parsed.date
       ? findFixture(corpus, league, parsed.date, homeTeamId, awayTeamId)
       : null;
-
   const sameScore =
     corpusMatch && parsed.score
       ? corpusMatch.homeScore === parsed.score.home && corpusMatch.awayScore === parsed.score.away
       : null;
-
   return NativeStatsMatchSchema.parse({
     nativeMatchId: parsed.matchId,
     league,
@@ -932,14 +831,12 @@ function buildMatchRow(
     source,
   });
 }
-
 function checkedDisagreements(checks: readonly NativeStatsStreakCheck[]): NativeStatsStreakCheck[] {
   return checks
     .filter((check) => check.agrees === false)
     .sort((a, b) => a.teamId.localeCompare(b.teamId) || a.key.localeCompare(b.key))
     .slice(0, 25);
 }
-
 function loadCorpusHalfTimeCount(rootDir: string, leagues: readonly string[]): number {
   let count = 0;
   for (const league of leagues) {
@@ -956,8 +853,6 @@ function loadCorpusHalfTimeCount(rootDir: string, leagues: readonly string[]): n
   }
   return count;
 }
-
-/** Nombre legible de liga para CLI y reportes. */
 export function leagueLabel(league: string): string {
   return isHistoryLeagueId(league) ? getHistoryLeague(league).name : league;
 }

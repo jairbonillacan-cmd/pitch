@@ -1,13 +1,3 @@
-/**
- * Backtest walk-forward de los modelos v2 frente al Baseline 0 y a una referencia ingenua.
- *
- * Regla de oro: para predecir la jornada/semana R solo se usan partidos anteriores a R.
- * Datos: openfootball (CC0) para la Premier League y nflverse (CC-BY 4.0) para la NFL.
- *
- * Uso:
- *   pnpm --filter @pitchlab/ingest backtest
- *   pnpm --filter @pitchlab/ingest backtest -- --seasons=2025-26,2026-27
- */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import {
@@ -39,13 +29,11 @@ import {
 import { OpenFootballSeasonSchema } from "./adapters/openfootball.js";
 import { parseCsv, NflverseCsvRowSchema } from "./adapters/nflverse.js";
 import { loadPriorMatches } from "./prior-season.js";
-
 const ROOT = resolve(import.meta.dirname, "..", "..", "..");
 const OUTPUT_DIR = resolve(ROOT, "Reportes", "modelos");
 const OF_BASE = "https://raw.githubusercontent.com/openfootball/football.json/master";
 const NFL_CSV_URL =
   "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv";
-
 interface FootballRow {
   season: string;
   round: number;
@@ -55,7 +43,6 @@ interface FootballRow {
   homeGoals: number;
   awayGoals: number;
 }
-
 function slug(text: string): string {
   return text
     .normalize("NFD")
@@ -75,7 +62,6 @@ function teamFor(id: string, league: LeagueId, name: string): Team {
     code: (letters.slice(0, 3) || "TEA").toUpperCase(),
   };
 }
-
 async function loadFootballSeason(season: string): Promise<FootballRow[]> {
   const res = await fetch(`${OF_BASE}/${season}/en.1.json`, {
     headers: { "User-Agent": "PitchLab-Backtest/1.0 (+https://pitchlab.mx)" },
@@ -100,7 +86,6 @@ async function loadFootballSeason(season: string): Promise<FootballRow[]> {
   }
   return rows;
 }
-
 function aggregateFootball(rows: readonly FootballRow[]) {
   const stats = new Map<string, { gf: number; ga: number; gp: number; name: string }>();
   const nameOf = new Map<string, string>();
@@ -122,7 +107,6 @@ function aggregateFootball(rows: readonly FootballRow[]) {
   }
   return { stats, nameOf };
 }
-
 function naiveFootball(rows: readonly FootballRow[]) {
   let home = 1;
   let draw = 1;
@@ -144,13 +128,11 @@ function naiveFootball(rows: readonly FootballRow[]) {
     pBtts: btts / total,
   };
 }
-
 interface Losses {
   v2: number[];
   baseline: number[];
   naive: number[];
 }
-
 function footballGameDto(row: FootballRow, league: LeagueId, seasonId: string): GameDTO {
   const home = teamFor(`premier-league.${row.home}`, league, row.home);
   const away = teamFor(`premier-league.${row.away}`, league, row.away);
@@ -173,30 +155,25 @@ function footballGameDto(row: FootballRow, league: LeagueId, seasonId: string): 
     },
   };
 }
-
 async function backtestFootball(seasons: string[]) {
   const all: FootballRow[] = [];
   for (const season of seasons) {
     all.push(...(await loadFootballSeason(season)));
   }
-
   const league = asLeagueId("premier-league");
   const rowsV2: Array<{ prediction: { p1x2: [number, number, number]; pOver25: number; pBtts: number }; outcome: { result1x2: 0 | 1 | 2; homeScore: number; awayScore: number } }> = [];
   const rowsBase = [...rowsV2];
   const rowsNaive = [...rowsV2];
   const losses: Losses = { v2: [], baseline: [], naive: [] };
   let evaluated = 0;
-
   for (const season of seasons) {
     const seasonRows = all.filter((r) => r.season === season);
     const rounds = [...new Set(seasonRows.map((r) => r.round))].sort((a, b) => a - b);
-
     for (const round of rounds) {
       if (round < 4) continue;
       const train = seasonRows.filter((r) => r.round < round);
       const test = seasonRows.filter((r) => r.round === round);
       if (train.length < 30 || test.length === 0) continue;
-
       const referenceDate = test[0]!.date;
       const seasonStart = seasonRows.reduce(
         (min, r) => (r.date < min ? r.date : min),
@@ -219,7 +196,6 @@ async function backtestFootball(seasons: string[]) {
         ],
         { referenceDate },
       );
-
       const { stats, nameOf } = aggregateFootball(train);
       const naive = naiveFootball(train);
       const teams = [...stats.entries()].map(([id, s]) => ({
@@ -231,7 +207,6 @@ async function backtestFootball(seasons: string[]) {
         goalsAgainst: s.ga,
         gamesPlayed: s.gp,
       }));
-
       for (const row of test) {
         const v2 = predictFootball(dc, `premier-league.${row.home}`, `premier-league.${row.away}`);
         const baseAnalysis = analyzeFootballGame({
@@ -243,12 +218,10 @@ async function backtestFootball(seasons: string[]) {
           publishedAt: `${row.date}T12:00:00Z`,
           source: "openfootball",
         });
-
         const pick = (market: string, selection: string) =>
           baseAnalysis.probabilities.find(
             (p) => p.market === market && p.selection.toLowerCase().includes(selection),
           )?.p ?? 0.5;
-
         const basePrediction = {
           p1x2: [
             baseAnalysis.x12[0],
@@ -258,7 +231,6 @@ async function backtestFootball(seasons: string[]) {
           pOver25: pick("totals", "más de 2.5"),
           pBtts: pick("btts", "sí"),
         };
-
         const outcome = {
           result1x2: (row.homeGoals > row.awayGoals
             ? 0
@@ -268,17 +240,14 @@ async function backtestFootball(seasons: string[]) {
           homeScore: row.homeGoals,
           awayScore: row.awayGoals,
         };
-
         const v2Prediction = {
           p1x2: [v2.probabilities.home, v2.probabilities.draw, v2.probabilities.away] as [number, number, number],
           pOver25: v2.totals.find((t) => t.line === 2.5)!.over,
           pBtts: v2.btts.yes,
         };
-
         rowsV2.push({ prediction: v2Prediction, outcome });
         rowsBase.push({ prediction: basePrediction, outcome });
         rowsNaive.push({ prediction: naive, outcome });
-
         const oneHot = (p: [number, number, number]) => -Math.log(Math.max(p[outcome.result1x2], 1e-12));
         losses.v2.push(oneHot(v2Prediction.p1x2));
         losses.baseline.push(oneHot(basePrediction.p1x2));
@@ -306,7 +275,6 @@ interface NflRow {
   homeScore: number;
   awayScore: number;
 }
-
 async function loadNfl(seasons: number[]): Promise<NflRow[]> {
   const res = await fetch(NFL_CSV_URL, {
     headers: { "User-Agent": "PitchLab-Backtest/1.0 (+https://pitchlab.mx)" },
@@ -336,7 +304,6 @@ async function loadNfl(seasons: number[]): Promise<NflRow[]> {
   }
   return rows;
 }
-
 function naiveNfl(rows: readonly NflRow[], line: number) {
   let home = 1;
   let total = 3;
@@ -348,7 +315,6 @@ function naiveNfl(rows: readonly NflRow[], line: number) {
   }
   return { pHome: home / total, pOver: over / total };
 }
-
 async function backtestNfl(seasons: number[]) {
   const all = await loadNfl([...seasons, ...seasons.map((s) => s - 1)]);
   const rowsV2: Array<{ prediction: { pHome: number; pOver: number; totalLine: number }; outcome: { result1x2: 0 | 1 | 2; homeScore: number; awayScore: number } }> = [];
@@ -356,17 +322,14 @@ async function backtestNfl(seasons: number[]) {
   const rowsNaive: typeof rowsV2 = [];
   const losses: Losses = { v2: [], baseline: [], naive: [] };
   let evaluated = 0;
-
   for (const season of seasons.map(String)) {
     const seasonRows = all.filter((r) => r.season === season);
     const weeks = [...new Set(seasonRows.map((r) => r.week))].sort((a, b) => a - b);
-
     for (const week of weeks) {
       if (week < 4) continue;
       const train = seasonRows.filter((r) => r.week < week);
       const test = seasonRows.filter((r) => r.week === week);
       if (train.length < 40 || test.length === 0) continue;
-
       const priorRows = all
         .filter((r) => r.season === String(Number.parseInt(season, 10) - 1))
         .map((r) => ({
@@ -377,7 +340,6 @@ async function backtestNfl(seasons: number[]) {
           homeScore: r.homeScore,
           awayScore: r.awayScore,
         }));
-
       const model = fitNflRatings(
         train.map((r) => ({
           week: r.week,
@@ -391,7 +353,6 @@ async function backtestNfl(seasons: number[]) {
           ? { priorRows, priorWeight: 0.35 }
           : {},
       );
-
       const stats = new Map<string, { pf: number; pa: number; gp: number }>();
       for (const r of train) {
         const h = stats.get(`nfl.${r.home.toLowerCase()}`) ?? { pf: 0, pa: 0, gp: 0 };
@@ -414,7 +375,6 @@ async function backtestNfl(seasons: number[]) {
         pointsAgainst: s.pa,
         gamesPlayed: s.gp,
       }));
-
       for (const row of test) {
         const v2 = predictNfl(model, `nfl.${row.home.toLowerCase()}`, `nfl.${row.away.toLowerCase()}`);
         const league = asLeagueId("nfl");
@@ -448,12 +408,10 @@ async function backtestNfl(seasons: number[]) {
         const baseOver = baseTotal?.p ?? 0.5;
         const naive = naiveNfl(train, line);
         const v2Over = 1 - normalCdf((line - v2.total) / Math.max(1, model.sigmaTotal));
-
         const outcome = { result1x2: 0 as const, homeScore: row.homeScore, awayScore: row.awayScore };
         const v2Prediction = { pHome: v2.pHome, pOver: v2Over, totalLine: line };
         const basePrediction = { pHome: baseAnalysis.x12[0], pOver: baseOver, totalLine: line };
         const naivePrediction = { pHome: naive.pHome, pOver: naive.pOver, totalLine: line };
-
         rowsV2.push({ prediction: v2Prediction, outcome });
         rowsBase.push({ prediction: basePrediction, outcome });
         rowsNaive.push({ prediction: naivePrediction, outcome });
@@ -467,14 +425,8 @@ async function backtestNfl(seasons: number[]) {
       }
     }
   }
-
   return { rowsV2, rowsBase, rowsNaive, losses, evaluated };
 }
-
-/**
- * Ajusta la temperatura con la primera parte del histórico y la evalúa en la parte final
- * (holdout temporal). Nada del holdout se usa para elegir T.
- */
 function holdoutCalibration(
   samples: readonly CalibrationSample[],
   fraction = 0.6,
@@ -501,7 +453,6 @@ function holdoutCalibration(
     calibratedEce: expectedCalibrationError(holdout, temperature),
   };
 }
-
 function fmt(metrics: ModelMetrics): string {  return [
     `n=${metrics.n}`,
     `logLoss=${metrics.logLoss1x2.toFixed(4)}`,
@@ -510,7 +461,6 @@ function fmt(metrics: ModelMetrics): string {  return [
     `ece=${metrics.ece.toFixed(4)}`,
   ].join(" · ");
 }
-
 function reportBlock(name: string, v2: ModelMetrics, base: ModelMetrics, naive: ModelMetrics, bootstrap: ReturnType<typeof pairedBootstrap>) {
   const better1x2 = v2.logLoss1x2 < base.logLoss1x2;
   return {
@@ -523,13 +473,11 @@ function reportBlock(name: string, v2: ModelMetrics, base: ModelMetrics, naive: 
     bootstrap,
   };
 }
-
 async function main() {
   const args = process.argv.slice(2);
   const seasonsArg = args.find((a) => a.startsWith("--seasons="))?.split("=")[1];
   const footballSeasons = seasonsArg ? seasonsArg.split(",") : ["2025-26", "2026-27"];
   const nflSeasons = [2025, 2026];
-
   console.log("[backtest] Fútbol:", footballSeasons.join(", "));
   const football = await backtestFootball(footballSeasons);
   const footballMetrics = {
@@ -538,13 +486,11 @@ async function main() {
     naive: evaluateFootball(football.rowsNaive),
   };
   const footballBoot = pairedBootstrap(football.losses.baseline, football.losses.v2);
-
   const footballSamples = football.rowsV2.map((row) => ({
     probs: row.prediction.p1x2,
     outcome: row.outcome.result1x2,
   }));
   const footballCalibration = holdoutCalibration(footballSamples);
-
   console.log("\n=== FÚTBOL (Premier League, walk-forward) ===");
   console.log("v2      ", fmt(footballMetrics.v2));
   console.log("baseline", fmt(footballMetrics.baseline));
@@ -555,7 +501,6 @@ async function main() {
   console.log(
     `calibración: T=${footballCalibration.temperature.toFixed(2)} · holdout logLoss ${footballCalibration.rawLogLoss.toFixed(4)} -> ${footballCalibration.calibratedLogLoss.toFixed(4)} · ECE ${(footballCalibration.rawEce * 100).toFixed(1)}% -> ${(footballCalibration.calibratedEce * 100).toFixed(1)}%`,
   );
-
   console.log("\n[backtest] NFL:", nflSeasons.join(", "));
   const nfl = await backtestNfl(nflSeasons);
   const nflMetrics = {
@@ -564,13 +509,11 @@ async function main() {
     naive: evaluateNfl(nfl.rowsNaive),
   };
   const nflBoot = pairedBootstrap(nfl.losses.baseline, nfl.losses.v2);
-
   const nflSamples = nfl.rowsV2.map((row) => ({
     probs: [row.prediction.pHome, 1 - row.prediction.pHome],
     outcome: row.outcome.homeScore > row.outcome.awayScore ? 0 : 1,
   }));
   const nflCalibration = holdoutCalibration(nflSamples);
-
   console.log("\n=== NFL (walk-forward) ===");
   console.log("v2      ", fmt(nflMetrics.v2));
   console.log("baseline", fmt(nflMetrics.baseline));
@@ -581,7 +524,6 @@ async function main() {
   console.log(
     `calibración: T=${nflCalibration.temperature.toFixed(2)} · holdout logLoss ${nflCalibration.rawLogLoss.toFixed(4)} -> ${nflCalibration.calibratedLogLoss.toFixed(4)} · ECE ${(nflCalibration.rawEce * 100).toFixed(1)}% -> ${(nflCalibration.calibratedEce * 100).toFixed(1)}%`,
   );
-
   const report = {
     generatedAt: new Date().toISOString(),
     football: {
@@ -599,10 +541,8 @@ async function main() {
         "T se ajusta con el 60% inicial y se evalúa en el 40% final. En fútbol mejora log-loss pero empeora ECE; en NFL no mejora. No se aplica en producción.",
     },
   };
-
   mkdirSync(OUTPUT_DIR, { recursive: true });
   writeFileSync(resolve(OUTPUT_DIR, "backtest-v2.json"), JSON.stringify(report, null, 2) + "\n", "utf8");
-
   const md = [
     "# Backtest walk-forward de los modelos v2",
     "",
@@ -640,11 +580,9 @@ async function main() {
     "> La temperatura mejora el log-loss de fútbol pero empeora su ECE, y en NFL no mejora: **no se aplica en producción**.",
     "",
   ].join("\n");
-
   writeFileSync(resolve(OUTPUT_DIR, "BACKTEST-V2.md"), md, "utf8");
   console.log(`\n[backtest] Reportes en ${OUTPUT_DIR}`);
 }
-
 main().catch((err) => {
   console.error("[backtest] Error:", err);
   process.exit(1);

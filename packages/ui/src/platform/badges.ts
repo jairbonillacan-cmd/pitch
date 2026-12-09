@@ -1,11 +1,3 @@
-/**
- * Insignias: se ganan con lo que el socio hace en PitchLab, nunca por volumen de apuestas,
- * por entrar cada día ni con premios. Módulo puro (sin "use client"): lo usan el servidor
- * (perfil, feed y `/api/me/badges`) y las vistas.
- *
- * Cada insignia que sale de Mi récord hereda la privacidad del dato que la origina: si el
- * socio oculta su porcentaje de acierto, «Ojo fino» tampoco se ve en su perfil.
- */
 import {
   computeRecordStats,
   isShared,
@@ -13,9 +5,7 @@ import {
   type RecordPrivacy,
   type RecordPrivacyBlock,
 } from "./record-stats";
-
 export type BadgeFamily = "precision" | "constancy" | "community" | "origin" | "seniority" | "top";
-
 export const BADGE_FAMILY_LABELS: Record<BadgeFamily, string> = {
   precision: "Precisión",
   constancy: "Constancia",
@@ -24,53 +14,36 @@ export const BADGE_FAMILY_LABELS: Record<BadgeFamily, string> = {
   seniority: "Antigüedad",
   top: "Top",
 };
-
-/** De dónde sale cada insignia, para saber si el socio la comparte. */
 export type BadgePrivacySource =
   | { kind: "record"; block: RecordPrivacyBlock; field: string }
   | { kind: "ranking" }
   | { kind: "public" };
-
 export interface BadgeState {
-  /** Estable; las de liga llevan sufijo: `especialista:Liga MX`. */
   id: string;
   family: BadgeFamily;
   label: string;
-  /** Qué hay que lograr, en palabras simples. */
   criterion: string;
   earned: boolean;
-  /** Avance hacia la meta cuando todavía no se gana; null si no aplica. */
   progress: { current: number; target: number } | null;
-  /** false cuando PitchLab aún no mide ese dato (no se muestra como pendiente del socio). */
   measured: boolean;
   privacy: BadgePrivacySource;
 }
-
-/** Lo que viaja a la pantalla de otros socios. */
 export interface BadgeView {
   id: string;
   family: BadgeFamily;
   label: string;
   criterion: string;
 }
-
 export interface BadgeFacts {
   entries: ReadonlyArray<RecordEntry>;
-  /** Fecha de alta (ISO). */
   joinedAtIso: string | null;
   isTipster: boolean;
-  /** «Me gusta» recibidos en publicaciones con pick. */
   likesOnPickPosts: number;
-  /** Amigos invitados que ya pagaron. */
   paidReferrals: number;
-  /** Partidos en que acertó el pick más votado por la comunidad; null si aún no se mide. */
   pollHits: number | null;
-  /** Semanas en el Top 10 del ranking; null si aún no se mide. */
   topTenWeeks: number | null;
-  /** Está en el Top 10 del mes; null si aún no se mide. */
   topTenMonthly: boolean | null;
 }
-
 export const BADGE_RULES = {
   sharpEyeHitRatePct: 60,
   sharpEyeMinSettled: 30,
@@ -84,19 +57,14 @@ export const BADGE_RULES = {
   ambassadorPaidReferrals: 5,
   maxFeatured: 3,
 } as const;
-
-/** Cuentas creadas hasta esta fecha (fin de la beta) llevan «Fundador beta». */
 export const BETA_FOUNDER_UNTIL_ISO = "2026-12-31T23:59:59-06:00";
-
 const DAY_MS = 86_400_000;
 const WEEK_MS = 7 * DAY_MS;
-
 const SENIORITY = [
   { id: "socio-1-ano", days: 365, label: "Socio 1 año" },
   { id: "socio-90-dias", days: 90, label: "Socio 90 días" },
   { id: "socio-30-dias", days: 30, label: "Socio 30 días" },
 ] as const;
-
 function settledAt(e: RecordEntry): number | null {
   const iso = e.settledAtIso ?? e.sealedAtIso;
   if (!iso) return null;
@@ -104,13 +72,10 @@ function settledAt(e: RecordEntry): number | null {
   return Number.isFinite(t) ? t : null;
 }
 
-/** Lunes 00:00 UTC de la semana de `t`, como número de semana. */
 function weekIndex(t: number): number {
-  // 1970-01-01 fue jueves: se corre 3 días para que la semana empiece en lunes.
   return Math.floor((t + 3 * DAY_MS) / WEEK_MS);
 }
 
-/** Semanas seguidas, hasta esta o la anterior, en que selló al menos un pick. */
 export function journalWeekStreak(entries: ReadonlyArray<RecordEntry>, now: Date): number {
   const weeks = new Set<number>();
   for (const e of entries) {
@@ -127,16 +92,12 @@ export function journalWeekStreak(entries: ReadonlyArray<RecordEntry>, now: Date
   }
   return streak;
 }
-
 const clamp = (current: number, target: number) => ({ current: Math.min(current, target), target });
-
-/** Todas las insignias con su estado. Las de liga solo aparecen si ya se ganaron. */
 export function computeBadges(facts: BadgeFacts, now: Date = new Date()): BadgeState[] {
   const stats = computeRecordStats(facts.entries);
   const R = BADGE_RULES;
   const out: BadgeState[] = [];
 
-  // Precisión
   const hit = stats.hitRatePct ?? 0;
   out.push({
     id: "ojo-fino",
@@ -148,7 +109,6 @@ export function computeBadges(facts: BadgeFacts, now: Date = new Date()): BadgeS
     measured: true,
     privacy: { kind: "record", block: "record", field: "hitRate" },
   });
-
   const since = now.getTime() - R.clvWindowDays * DAY_MS;
   const recent = facts.entries.filter((e) => {
     if (e.status === "pending") return false;
@@ -179,7 +139,6 @@ export function computeBadges(facts: BadgeFacts, now: Date = new Date()): BadgeS
     measured: true,
     privacy: { kind: "record", block: "performance", field: "clv" },
   });
-
   const specialists = stats.byLeague.filter(
     (row) => row.total >= R.specialistMinSettled && (row.won / row.total) * 100 >= R.specialistHitRatePct,
   );
@@ -211,8 +170,6 @@ export function computeBadges(facts: BadgeFacts, now: Date = new Date()): BadgeS
       privacy: { kind: "record", block: "record", field: "byLeague" },
     });
   }
-
-  // Constancia
   out.push({
     id: "racha-5",
     family: "constancy",
@@ -223,7 +180,6 @@ export function computeBadges(facts: BadgeFacts, now: Date = new Date()): BadgeS
     measured: true,
     privacy: { kind: "record", block: "record", field: "streaks" },
   });
-
   const weeks = journalWeekStreak(facts.entries, now);
   out.push({
     id: "bitacora-al-dia",
@@ -235,8 +191,6 @@ export function computeBadges(facts: BadgeFacts, now: Date = new Date()): BadgeS
     measured: true,
     privacy: { kind: "record", block: "history", field: "settledPicks" },
   });
-
-  // Comunidad
   out.push({
     id: "voz-util",
     family: "community",
@@ -267,8 +221,6 @@ export function computeBadges(facts: BadgeFacts, now: Date = new Date()): BadgeS
     measured: true,
     privacy: { kind: "public" },
   });
-
-  // Origen
   const joined = facts.joinedAtIso ? Date.parse(facts.joinedAtIso) : NaN;
   out.push({
     id: "fundador-beta",
@@ -290,8 +242,6 @@ export function computeBadges(facts: BadgeFacts, now: Date = new Date()): BadgeS
     measured: true,
     privacy: { kind: "public" },
   });
-
-  // Antigüedad: solo la más alta ganada (o la siguiente meta).
   const days = Number.isFinite(joined) ? Math.floor((now.getTime() - joined) / DAY_MS) : 0;
   const reached = SENIORITY.find((s) => days >= s.days);
   const next = [...SENIORITY].reverse().find((s) => days < s.days);
@@ -306,9 +256,6 @@ export function computeBadges(facts: BadgeFacts, now: Date = new Date()): BadgeS
     measured: Number.isFinite(joined),
     privacy: { kind: "public" },
   });
-
-  // Top: muestra solo el nivel más alto ganado de la familia Top (mensual supera semanal,
-  // evitando duplicar «Top 10 semanal» + «Top 10 mensual» a la vez).
   const weeksTop = facts.topTenWeeks ?? 0;
   const topMonthlyEarned = facts.topTenMonthly === true;
   const topWeeklyEarned = weeksTop >= 1;
@@ -346,47 +293,29 @@ export function computeBadges(facts: BadgeFacts, now: Date = new Date()): BadgeS
       privacy: { kind: "ranking" },
     });
   }
-
   return out;
 }
-
-/**
- * IDs de insignias que resultan redundantes en un perfil porque la cabecera ya renderiza
- * un sello fijo equivalente (p. ej. `VerifiedSeal` + `TipsterVerifiedBadge` para tipsters).
- */
 export function redundantProfileBadgeIds(isTipster: boolean): readonly string[] {
   return isTipster ? ["tipster-verificado"] : [];
 }
-
 export interface BadgeVisibility {
   privacy: RecordPrivacy;
-  /** «Mostrar mi récord en mi perfil público». */
   recordVisible: boolean;
-  /** «Aparecer en el ranking de Comunidad». */
   showInRanking: boolean;
 }
-
-/** ¿Otros socios pueden ver esta insignia? */
 export function isBadgePublic(badge: Pick<BadgeState, "privacy">, visibility: BadgeVisibility): boolean {
   const src = badge.privacy;
   if (src.kind === "public") return true;
   if (src.kind === "ranking") return visibility.showInRanking;
   return visibility.recordVisible && isShared(visibility.privacy, src.block, src.field as never);
 }
-
 export function toBadgeView(b: BadgeState): BadgeView {
   return { id: b.id, family: b.family, label: b.label, criterion: b.criterion };
 }
-
-/** Insignias ganadas que el socio comparte, en el orden del catálogo. */
 export function publicBadges(badges: ReadonlyArray<BadgeState>, visibility: BadgeVisibility): BadgeView[] {
   return badges.filter((b) => b.earned && isBadgePublic(b, visibility)).map(toBadgeView);
 }
 
-/**
- * Destacadas válidas: sin repetir, como máximo 3 y solo entre las que ve el público.
- * Sirve al guardar y al leer (si el socio oculta un dato, su insignia deja de destacarse).
- */
 export function sanitizeFeaturedBadges(raw: unknown, allowed: ReadonlyArray<Pick<BadgeView, "id">>): string[] {
   if (!Array.isArray(raw)) return [];
   const ok = new Set(allowed.map((b) => b.id));
@@ -398,14 +327,10 @@ export function sanitizeFeaturedBadges(raw: unknown, allowed: ReadonlyArray<Pick
   }
   return out;
 }
-
-/** Destacadas en orden; si el socio no eligió ninguna, no se inventa una selección. */
 export function featuredBadgeViews(publicList: ReadonlyArray<BadgeView>, featuredIds: ReadonlyArray<string>): BadgeView[] {
   const byId = new Map(publicList.map((b) => [b.id, b]));
   return featuredIds.map((id) => byId.get(id)).filter((b): b is BadgeView => Boolean(b));
 }
-
-/** Datos neutros para perfiles de ejemplo o sin servidor. */
 export function badgeFactsFromEntries(
   entries: ReadonlyArray<RecordEntry>,
   extra: Partial<Omit<BadgeFacts, "entries">> = {},

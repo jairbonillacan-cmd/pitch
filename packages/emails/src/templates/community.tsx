@@ -2,12 +2,9 @@ import { siteUrl, supportEmail } from "../brand";
 import { Cta, Eyebrow, Facts, greeting, Notice, P, Title } from "../components";
 import { EmailLayout } from "../layout";
 
-/* 24 · Quitamos una publicación --------------------------------------------------------- */
-
 export interface ContentRemovedProps {
   name?: string;
   removedOn: string;
-  /** Motivo en palabras del usuario: «Incluía un enlace de afiliado». */
   reason: string;
   rulesUrl?: string;
 }

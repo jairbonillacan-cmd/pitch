@@ -1,8 +1,3 @@
-/**
- * Registro legal y transporte HTTP honesto para captura de momios (`v3.2` · `DATOS-AUTO-1`).
- * Portado de los módulos auditados de la rama `web-scraping` (`scrapers/sources/registry.py` y `base.py`)
- * sin dependencias de Scrapling ni navegadores headless, integrado directamente con `mappings.ts`.
- */
 import { createHash } from "node:crypto";
 import { parseStrictFiniteNumber } from "@pitchlab/contracts";
 import type { OddsSnapshotRow } from "@pitchlab/spacetime";
@@ -13,15 +8,12 @@ import {
   type CanonicalLeague,
 } from "../mappings.js";
 import { slugifyTeamName } from "../team-slug.js";
-
 export const TRANSPARENT_USER_AGENT =
   "PitchLab-Bot/1.0 (+https://pitchlab.mx; data-research)";
-
 export type LegalStatus =
   | "public_allowed"
   | "api_only"
   | "blocked_pending_owner_decision";
-
 export interface SourceMetadata {
   readonly sourceId: string;
   readonly displayName: string;
@@ -34,14 +26,12 @@ export interface SourceMetadata {
   readonly legalReason: string;
   readonly inspectedEndpoints: readonly string[];
 }
-
 export class OddsSourceError extends Error {
   constructor(message: string) {
     super(message);
     this.name = "OddsSourceError";
   }
 }
-
 export class SourceBlockedError extends OddsSourceError {
   readonly sourceId: string;
   constructor(sourceId: string, reason: string) {
@@ -50,7 +40,6 @@ export class SourceBlockedError extends OddsSourceError {
     this.sourceId = sourceId;
   }
 }
-
 export class MissingCredentialsError extends OddsSourceError {
   readonly sourceId: string;
   readonly missingVars: readonly string[];
@@ -63,21 +52,18 @@ export class MissingCredentialsError extends OddsSourceError {
     this.missingVars = missingVars;
   }
 }
-
 export class AntiBotChallengeError extends OddsSourceError {
   constructor(message: string) {
     super(message);
     this.name = "AntiBotChallengeError";
   }
 }
-
 export class RobotsDisallowedError extends OddsSourceError {
   constructor(url: string) {
     super(`Bloqueado por directiva robots.txt: ${url}`);
     this.name = "RobotsDisallowedError";
   }
 }
-
 export const SOURCE_LEGAL_REGISTRY: Readonly<Record<string, SourceMetadata>> = Object.freeze({
   the_odds_api: {
     sourceId: "the_odds_api",
@@ -190,7 +176,6 @@ export const SOURCE_LEGAL_REGISTRY: Readonly<Record<string, SourceMetadata>> = O
     inspectedEndpoints: ["https://www.actionnetwork.com/robots.txt"],
   },
 });
-
 export function credentialsPresent(
   meta: SourceMetadata,
   env: Readonly<Record<string, string | undefined>> = process.env,
@@ -198,7 +183,6 @@ export function credentialsPresent(
   if (meta.requiredEnvVars.length === 0) return false;
   return meta.requiredEnvVars.every((key) => Boolean(env[key]?.trim()));
 }
-
 export function assertSourceLegallyAllowed(
   sourceId: string,
   env: Readonly<Record<string, string | undefined>> = process.env,
@@ -221,7 +205,6 @@ export function assertSourceLegallyAllowed(
   }
   return meta;
 }
-
 export function sha256Hex(payload: string): string {
   return createHash("sha256").update(payload, "utf8").digest("hex");
 }
@@ -234,7 +217,6 @@ const ANTIBOT_MARKERS = [
   "attention required! | cloudflare",
   "_cf_chl_opt",
 ];
-
 export interface HttpResponseSnapshot {
   readonly url: string;
   readonly status: number;
@@ -242,7 +224,6 @@ export interface HttpResponseSnapshot {
   readonly bodyText: string;
   readonly sha256: string;
 }
-
 export function detectAntiBotChallenge(resp: HttpResponseSnapshot): string | null {
   const safeUrl = resp.url.split("?")[0] ?? resp.url;
   const cfMitigated = (resp.headers["cf-mitigated"] ?? "").trim().toLowerCase();
@@ -259,24 +240,20 @@ export function detectAntiBotChallenge(resp: HttpResponseSnapshot): string | nul
   }
   return null;
 }
-
 export class RobotsTxtPolicy {
   private readonly rules: Array<{ specificity: number; allow: boolean; regex: RegExp }> = [];
-
   constructor(robotsTxtBody: string, userAgentToken = "pitchlab-bot") {
     const uaToken = userAgentToken.toLowerCase();
     let currentAgents: string[] = [];
     let sawRuleInGroup = false;
     const specificRules: typeof this.rules = [];
     const wildcardRules: typeof this.rules = [];
-
     for (const rawLine of robotsTxtBody.split(/\r?\n/)) {
       const line = rawLine.split("\u0023", 1)[0]!.trim();
       if (!line || !line.includes(":")) continue;
       const idx = line.indexOf(":");
       const field = line.slice(0, idx).trim().toLowerCase();
       const val = line.slice(idx + 1).trim();
-
       if (field === "user-agent") {
         if (sawRuleInGroup) {
           currentAgents = [];
@@ -304,10 +281,8 @@ export class RobotsTxtPolicy {
         }
       }
     }
-
     this.rules = specificRules.length > 0 ? specificRules : wildcardRules;
   }
-
   isAllowed(urlOrPath: string): boolean {
     let path = urlOrPath;
     if (path.includes("://")) {
@@ -316,7 +291,6 @@ export class RobotsTxtPolicy {
       path = slashIdx >= 0 ? afterScheme.slice(slashIdx) : "/";
     }
     if (!path.startsWith("/")) path = `/${path}`;
-
     const matched = this.rules.filter((r) => r.regex.test(path));
     if (matched.length === 0) return true;
     matched.sort((a, b) => {
@@ -326,7 +300,6 @@ export class RobotsTxtPolicy {
     return matched[0]!.allow;
   }
 }
-
 export class PerSourceRateLimiter {
   private lastRequestMs: number | null = null;
   readonly minIntervalMs: number;
@@ -342,7 +315,6 @@ export class PerSourceRateLimiter {
     }
     this.minIntervalMs = 1000 / maxRequestsPerSecond;
   }
-
   async acquire(): Promise<void> {
     const now = this.nowFn();
     if (this.lastRequestMs !== null) {
@@ -354,7 +326,6 @@ export class PerSourceRateLimiter {
     this.lastRequestMs = this.nowFn();
   }
 }
-
 export type HttpRequesterFn = (input: {
   method: "GET" | "POST";
   url: string;
@@ -362,7 +333,6 @@ export type HttpRequesterFn = (input: {
   body?: string;
   timeoutMs: number;
 }) => Promise<HttpResponseSnapshot>;
-
 export const defaultFetchRequester: HttpRequesterFn = async ({
   method,
   url,
@@ -395,10 +365,8 @@ export const defaultFetchRequester: HttpRequesterFn = async ({
     clearTimeout(timer);
   }
 };
-
 export class CleanHttpTransport {
   private readonly limiter: PerSourceRateLimiter;
-
   constructor(
     private readonly options: {
       rateLimitRps?: number;
@@ -416,7 +384,6 @@ export class CleanHttpTransport {
       options.sleepFn,
     );
   }
-
   async request(params: {
     method: "GET" | "POST";
     url: string;
@@ -433,7 +400,6 @@ export class CleanHttpTransport {
       const encoded = qs.toString();
       if (encoded) fullUrl += (fullUrl.includes("?") ? "&" : "?") + encoded;
     }
-
     if (this.options.robotsPolicy && !this.options.robotsPolicy.isAllowed(fullUrl)) {
       throw new RobotsDisallowedError(fullUrl);
     }
@@ -444,13 +410,11 @@ export class CleanHttpTransport {
       ...(params.jsonBody !== undefined ? { "content-type": "application/json" } : {}),
       ...(params.headers ?? {}),
     };
-
     const requester = this.options.requester ?? defaultFetchRequester;
     const maxRetries = this.options.maxRetries ?? 2;
     const baseDelayMs = this.options.baseDelayMs ?? 1200;
     const sleep =
       this.options.sleepFn ?? ((ms: number) => new Promise((r) => setTimeout(r, ms)));
-
     let attempt = 0;
     while (true) {
       await this.limiter.acquire();
@@ -461,12 +425,10 @@ export class CleanHttpTransport {
         body: params.jsonBody !== undefined ? JSON.stringify(params.jsonBody) : undefined,
         timeoutMs: this.options.timeoutMs ?? 15_000,
       });
-
       const challenge = detectAntiBotChallenge(resp);
       if (challenge) {
         throw new AntiBotChallengeError(challenge);
       }
-
       if (resp.status >= 200 && resp.status < 300) {
         return resp;
       }
@@ -481,14 +443,12 @@ export class CleanHttpTransport {
         await sleep(delayMs);
         continue;
       }
-
       throw new OddsSourceError(
         `Respuesta HTTP ${resp.status} no recuperable desde ${params.url}.`,
       );
     }
   }
 }
-
 export const APP_LEAGUE_TO_ODDS_CODE: Readonly<Record<CanonicalLeague, { sport: "football" | "nfl"; code: string }>> = {
   "liga-mx": { sport: "football", code: "MEX" },
   "premier-league": { sport: "football", code: "E0" },
@@ -498,7 +458,6 @@ export const APP_LEAGUE_TO_ODDS_CODE: Readonly<Record<CanonicalLeague, { sport: 
   "ligue-1": { sport: "football", code: "F1" },
   nfl: { sport: "nfl", code: "NFL" },
 };
-
 export const ODDS_CODE_TO_APP_LEAGUE: Readonly<Record<string, CanonicalLeague>> = {
   MEX: "liga-mx",
   E0: "premier-league",
@@ -508,8 +467,6 @@ export const ODDS_CODE_TO_APP_LEAGUE: Readonly<Record<string, CanonicalLeague>> 
   F1: "ligue-1",
   NFL: "nfl",
 };
-
-/** Alias comunes en casas internacionales para resolver al nombre exacto de `mappings.ts`. */
 const BOOKMAKER_TEAM_ALIASES: Readonly<Record<string, Readonly<Record<string, string>>>> = {
   "premier-league": {
     "brighton and hove albion": "Brighton & Hove Albion",
@@ -552,7 +509,6 @@ const BOOKMAKER_TEAM_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "ny jets": "New York Jets",
   },
 };
-
 function normalizeLookupKey(raw: string): string {
   return raw
     .normalize("NFD")
@@ -561,7 +517,6 @@ function normalizeLookupKey(raw: string): string {
     .replace(/[^a-z0-9]+/g, " ")
     .trim();
 }
-
 export function normalizeUtcIsoSeconds(rawIso: string): string {
   const ms = Date.parse(rawIso);
   if (!Number.isFinite(ms)) {
@@ -569,12 +524,10 @@ export function normalizeUtcIsoSeconds(rawIso: string): string {
   }
   return new Date(ms).toISOString().replace(/\.\d{3}Z$/, "Z");
 }
-
 export function resolveOddsTeamSlug(appLeague: CanonicalLeague, rawTeamName: string): string | null {
   const cleaned = rawTeamName.trim();
   if (!cleaned) return null;
 
-  // Bloquea clubes históricos/descendidos en eventos en vivo
   const historic = HISTORIC_TEAMS[appLeague];
   if (historic) {
     if (historic[cleaned]) return null;
@@ -585,10 +538,8 @@ export function resolveOddsTeamSlug(appLeague: CanonicalLeague, rawTeamName: str
       }
     }
   }
-
   const aliasTable = BOOKMAKER_TEAM_ALIASES[appLeague];
   const candidate = aliasTable?.[normalizeLookupKey(cleaned)] ?? cleaned;
-
   try {
     const team = resolveCanonicalTeam(appLeague, candidate);
     const slug = team.id.split(".")[1];
@@ -602,7 +553,6 @@ export function resolveOddsTeamSlug(appLeague: CanonicalLeague, rawTeamName: str
     return null;
   }
 }
-
 export function buildCanonicalOddsEventId(params: {
   appLeague: CanonicalLeague;
   commenceTimeIso: string;
@@ -623,7 +573,6 @@ export function buildCanonicalOddsEventId(params: {
   const homeSlug = resolveOddsTeamSlug(params.appLeague, params.homeTeamRaw);
   const awaySlug = resolveOddsTeamSlug(params.appLeague, params.awayTeamRaw);
   if (!homeSlug || !awaySlug || homeSlug === awaySlug) return null;
-
   return {
     eventId: `ws:${mapping.sport}:${mapping.code}:${ymd}:${homeSlug}:${awaySlug}`,
     sport: mapping.sport,
@@ -633,7 +582,6 @@ export function buildCanonicalOddsEventId(params: {
     tsEventStart,
   };
 }
-
 export interface OddsSourceAdapter {
   readonly metadata: SourceMetadata;
   fetchSnapshots(options?: {

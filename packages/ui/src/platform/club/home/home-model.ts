@@ -1,7 +1,3 @@
-/**
- * Lógica pura del Inicio del Club: días, deportes, ligas, agrupación y picks destacados.
- * Sin React ni estado, para probarla aparte de la vista.
- */
 import {
   COMPETITION_BY_ID,
   COMPETITION_CATALOG,
@@ -11,18 +7,13 @@ import {
   type LeagueId,
 } from "@pitchlab/contracts";
 import type { MatchPick, PlatformGame, PlatformLeagueSummary } from "../../types";
-
 export type SportId = "futbol" | "selecciones" | "nfl" | "nba" | "nhl" | "mlb";
 export const ALL = "all" as const;
 export type SportFilter = SportId | typeof ALL;
 export type LeagueFilter = LeagueId | typeof ALL;
-
-/** Selección de la barra de días: la ventana de próximos días o un día concreto (`YYYY-MM-DD`). */
 export const UPCOMING = "proximos" as const;
 export type DaySelection = typeof UPCOMING | string;
-
 export const UPCOMING_WINDOW_DAYS = 7;
-
 export const SPORTS: ReadonlyArray<{ id: SportId; label: string; shortLabel: string }> = [
   { id: "futbol", label: "Fútbol", shortLabel: "Fútbol" },
   { id: "selecciones", label: "Selecciones", shortLabel: "Selecciones" },
@@ -31,8 +22,6 @@ export const SPORTS: ReadonlyArray<{ id: SportId; label: string; shortLabel: str
   { id: "nhl", label: "Hockey", shortLabel: "NHL" },
   { id: "mlb", label: "Béisbol", shortLabel: "MLB" },
 ];
-
-/** Orden fijo de ligas y competencias derivado del catálogo maestro (ADR-043). */
 const LEAGUE_ORDER: readonly string[] = COMPETITION_CATALOG.map((c) => c.id);
 
 export function sportOf(game: Pick<PlatformGame, "sport">): SportId {
@@ -42,7 +31,6 @@ export function sportOf(game: Pick<PlatformGame, "sport">): SportId {
   if (game.sport === "baseball") return "mlb";
   return "futbol";
 }
-
 export function matchesSportFilter(
   game: Pick<PlatformGame, "sport" | "league">,
   sport: SportFilter,
@@ -51,13 +39,10 @@ export function matchesSportFilter(
   if (sport === "selecciones") return isNationalCompetition(game.league);
   return sportOf(game) === sport;
 }
-
 export function leagueRank(league: string): number {
   const i = LEAGUE_ORDER.indexOf(league);
   return i === -1 ? LEAGUE_ORDER.length : i;
 }
-
-/** Fecha `YYYY-MM-DD` de hoy en la zona horaria del socio. */
 export function todayId(timeZone: string, now: Date = new Date()): string {
   try {
     return new Intl.DateTimeFormat("en-CA", {
@@ -71,17 +56,14 @@ export function todayId(timeZone: string, now: Date = new Date()): string {
     return now.toISOString().slice(0, 10);
   }
 }
-
 function dateOf(dayId: string): Date {
   return new Date(`${dayId}T12:00:00Z`);
 }
-
 export function addDays(dayId: string, days: number): string {
   const d = dateOf(dayId);
   d.setUTCDate(d.getUTCDate() + days);
   return d.toISOString().slice(0, 10);
 }
-
 const WEEKDAY_SHORT = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
 const WEEKDAY_LONG = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
 const MONTHS = [
@@ -98,7 +80,6 @@ const MONTHS = [
   "noviembre",
   "diciembre",
 ];
-
 const SHORT_MONTHS_ES = [
   "ene",
   "feb",
@@ -113,16 +94,12 @@ const SHORT_MONTHS_ES = [
   "nov",
   "dic",
 ] as const;
-
 export function shortWeekday(dayId: string): string {
   return WEEKDAY_SHORT[dateOf(dayId).getUTCDay()] ?? "";
 }
-
 export function dayNumber(dayId: string): number {
   return dateOf(dayId).getUTCDate();
 }
-
-/** «lun 16 nov» o «sáb 21 nov». */
 export function shortDateLabel(dayId: string): string {
   if (!dayId || dayId.length < 10) return dayId;
   const d = dateOf(dayId);
@@ -131,18 +108,13 @@ export function shortDateLabel(dayId: string): string {
   const mon = SHORT_MONTHS_ES[d.getUTCMonth()] ?? "";
   return `${wd} ${d.getUTCDate()} ${mon}`.trim();
 }
-
-/** «Sábado 21 de noviembre». */
 export function longDayLabel(dayId: string): string {
   const d = dateOf(dayId);
   return `${WEEKDAY_LONG[d.getUTCDay()]} ${d.getUTCDate()} de ${MONTHS[d.getUTCMonth()]}`;
 }
-
 export function isInUpcomingWindow(dayId: string, today: string, windowDays = UPCOMING_WINDOW_DAYS): boolean {
   return dayId >= today && dayId <= addDays(today, windowDays - 1);
 }
-
-/** Ligas disponibles para un deporte dado con conteo de partidos en el día seleccionado. */
 export interface HomeSportLeagueItem {
   league: LeagueId;
   label: string;
@@ -150,7 +122,6 @@ export interface HomeSportLeagueItem {
   dayCount: number;
   totalCount: number;
 }
-
 export function buildHomeSportLeagues(
   leagues: readonly PlatformLeagueSummary[],
   games: readonly PlatformGame[],
@@ -187,7 +158,6 @@ export function buildHomeSportLeagues(
       return leagueRank(a.league) - leagueRank(b.league);
     });
 }
-
 export function gamesForSelection(
   games: readonly PlatformGame[],
   selection: DaySelection,
@@ -199,8 +169,6 @@ export function gamesForSelection(
   }
   return games.filter((g) => g.dayId === selection);
 }
-
-/** Resuelve el día activo en /app a partir de una selección explícita o del calendario disponible. */
 export function resolveHomeDay(
   games: readonly PlatformGame[],
   chosenDay: DaySelection | null,
@@ -211,11 +179,9 @@ export function resolveHomeDay(
   const last = games.reduce<string>((acc, g) => (g.dayId > acc ? g.dayId : acc), "");
   return last || today;
 }
-
 export function leaguesIn(games: readonly PlatformGame[]): LeagueId[] {
   return Array.from(new Set(games.map((g) => g.league))).sort((a, b) => leagueRank(a) - leagueRank(b));
 }
-
 export interface DayOption {
   key: DaySelection;
   isUpcoming: boolean;
@@ -224,8 +190,6 @@ export interface DayOption {
   count: number;
   leagues: LeagueId[];
 }
-
-/** «Próximos 7 días» primero y luego cada día con partidos, en orden; los pasados son resultados. */
 export function buildDayOptions(
   games: readonly PlatformGame[],
   today: string,
@@ -255,7 +219,6 @@ export function buildDayOptions(
     }),
   ];
 }
-
 export function filterGames(
   games: readonly PlatformGame[],
   sport: SportFilter,
@@ -265,7 +228,6 @@ export function filterGames(
     (g) => matchesSportFilter(g, sport) && (league === ALL || g.league === league),
   );
 }
-
 function mostCommon(values: readonly string[]): string {
   const counts = new Map<string, number>();
   for (const v of values) counts.set(v, (counts.get(v) ?? 0) + 1);
@@ -279,11 +241,9 @@ function mostCommon(values: readonly string[]): string {
   }
   return best;
 }
-
 function byKickoff(a: PlatformGame, b: PlatformGame): number {
   return a.kickoffUtc.localeCompare(b.kickoffUtc) || a.id.localeCompare(b.id);
 }
-
 export interface HomeLeagueGroup {
   league: LeagueId;
   label: string;
@@ -291,35 +251,26 @@ export interface HomeLeagueGroup {
   count: number;
   days: Array<{ dayId: string; games: PlatformGame[] }>;
 }
-
 export interface HomeSportSection {
   sport: SportId;
   label: string;
   count: number;
   leagues: HomeLeagueGroup[];
 }
-
 export interface DayLeagueMatchGroup {
   league: LeagueId;
   label: string;
-  /** Escudo de la liga (Bzzoiro) cuando el snapshot lo trae. */
   logoUrl?: string;
   sport: SportId;
   round: string;
   count: number;
   games: PlatformGame[];
 }
-
 export interface DayMatchGroup {
   dayId: string;
   count: number;
   leagues: DayLeagueMatchGroup[];
 }
-
-/**
- * Agrupa los partidos primero por día (orden cronológico) y luego por liga (`LEAGUE_ORDER`),
- * ordenando los encuentros por hora de inicio dentro de cada liga.
- */
 export function groupMatchesByDayAndLeague(
   games: readonly PlatformGame[],
 ): DayMatchGroup[] {
@@ -350,8 +301,6 @@ export function groupMatchesByDayAndLeague(
     })
     .filter((d) => d.count > 0);
 }
-
-/** Deporte → liga → día, cada nivel en orden fijo y los partidos por hora de inicio. */
 export function buildSections(games: readonly PlatformGame[]): HomeSportSection[] {
   return SPORTS.map((sport) => {
     const sportGames = games.filter((g) => sportOf(g) === sport.id);
@@ -369,14 +318,12 @@ export function buildSections(games: readonly PlatformGame[]): HomeSportSection[
     return { sport: sport.id, label: sport.label, count: sportGames.length, leagues };
   }).filter((s) => s.count > 0);
 }
-
 export interface MostLikelyOutcome {
   side: "home" | "draw" | "away";
   label: string;
   p: number;
 }
 
-/** Resultado ganador más probable. Solo el fútbol contempla empate en el partido. */
 export function mostLikelyOutcome(
   game: Pick<PlatformGame, "x12" | "sport" | "home" | "away">,
 ): MostLikelyOutcome | null {
@@ -389,13 +336,11 @@ export function mostLikelyOutcome(
   if (sportOf(game) === "futbol") options.splice(1, 0, { side: "draw", label: "Empate", p: pd });
   return options.reduce((best, o) => (o.p > best.p ? o : best));
 }
-
 export interface GamePick {
   game: PlatformGame;
   pick: MatchPick;
 }
 
-/** Pick principal de cada partido abierto, de mayor a menor probabilidad. */
 export function topPrincipalPicks(
   games: readonly PlatformGame[],
   limit: number,
@@ -407,8 +352,6 @@ export function topPrincipalPicks(
     .sort((a, b) => b.pick.p - a.pick.p)
     .slice(0, limit);
 }
-
-/** Picks con momio real de casa por encima del momio justo del modelo. */
 export function valuePicks(
   games: readonly PlatformGame[],
   isUnlocked: (pick: MatchPick, game: PlatformGame) => boolean,
@@ -427,22 +370,11 @@ export function valuePicks(
       (b.pick.marketDecimal ?? 0) / b.pick.fairDecimal - (a.pick.marketDecimal ?? 0) / a.pick.fairDecimal,
   );
 }
-
-/** Segunda selección del partido para mostrar como alternativa: la más probable que no sea la principal. */
 export function alternativePick(game: Pick<PlatformGame, "picks">): MatchPick | null {
   const [main, ...rest] = game.picks;
   if (!main) return null;
   return rest.reduce<MatchPick | null>((best, p) => (best === null || p.p > best.p ? p : best), null);
 }
-
-/**
- * Motor de relevancia para la barra de «Tendencias» (Imagen 1 · ADR-043).
- *
- * - En `Todos` muestra los próximos partidos más relevantes de TODOS los deportes
- *   (asegurando variedad multideporte cuando hay acción en varios deportes).
- * - En `Fútbol` + `Todas las ligas` muestra los próximos más relevantes de todas las ligas de fútbol.
- * - En cualquier deporte o liga específica aplica la misma lógica de proximidad + prestigio + derbi + señal.
- */
 export function getTrendingMatches(params: {
   games: readonly PlatformGame[];
   sport: SportFilter;
@@ -458,7 +390,6 @@ export function getTrendingMatches(params: {
     return true;
   });
   if (scoped.length === 0) return [];
-
   const horizon30 = addDays(today, 30);
   const upcomingOrLive = scoped.filter((g) => {
     const isLive = Boolean(liveIds?.has(g.id)) || String(g.status) === "LIVE";
@@ -468,7 +399,6 @@ export function getTrendingMatches(params: {
   });
   const pool = upcomingOrLive.length > 0 ? upcomingOrLive : scoped.filter((g) => g.status !== "FT");
   const effectivePool = pool.length > 0 ? pool : scoped;
-
   const todayMs = Date.parse(`${today}T12:00:00Z`);
   const scoreOf = (g: PlatformGame): number => {
     const isLive = Boolean(liveIds?.has(g.id)) || String(g.status) === "LIVE";
@@ -484,7 +414,6 @@ export function getTrendingMatches(params: {
     else if (deltaDays <= 7) score += 180;
     else if (deltaDays <= 14) score += 100;
     else score += 40;
-
     score += competitionPrestigeScore(g.league);
     if (g.preGame?.matchContext?.isLocalDerby) score += 75;
     if (typeof g.confidenceScore === "number") score += Math.round(g.confidenceScore * 0.5);
@@ -494,14 +423,11 @@ export function getTrendingMatches(params: {
     }
     return score;
   };
-
   const ranked = [...effectivePool].sort((a, b) => {
     const diff = scoreOf(b) - scoreOf(a);
     if (diff !== 0) return diff;
     return a.kickoffUtc.localeCompare(b.kickoffUtc) || a.id.localeCompare(b.id);
   });
-
-  // En vista amplia (Todos los deportes o Todas las ligas de fútbol), balanceamos para no repetir una sola liga 10 veces
   if (league === ALL && ranked.length > maxItems) {
     const picked: PlatformGame[] = [];
     const seenIds = new Set<string>();
@@ -523,6 +449,5 @@ export function getTrendingMatches(params: {
     }
     return picked;
   }
-
   return ranked.slice(0, maxItems);
 }

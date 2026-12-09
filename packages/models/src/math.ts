@@ -1,20 +1,12 @@
-/**
- * Utilidades numéricas compartidas por los modelos v2.
- * Sin dependencias externas: todo determinista y testeable.
- */
-
 export function clamp(value: number, min: number, max: number): number {
   return value < min ? min : value > max ? max : value;
 }
-
 export function mean(values: readonly number[]): number {
   if (values.length === 0) return 0;
   let sum = 0;
   for (const v of values) sum += v;
   return sum / values.length;
 }
-
-/** Desviación estándar muestral (n-1). Devuelve 0 con menos de 2 valores. */
 export function sampleSd(values: readonly number[]): number {
   const n = values.length;
   if (n < 2) return 0;
@@ -26,8 +18,6 @@ export function sampleSd(values: readonly number[]): number {
   }
   return Math.sqrt(acc / (n - 1));
 }
-
-/** Cuantil empírico por interpolación lineal sobre valores ya ordenados. */
 export function quantileSorted(sorted: readonly number[], q: number): number {
   if (sorted.length === 0) return 0;
   if (sorted.length === 1) return sorted[0]!;
@@ -37,8 +27,6 @@ export function quantileSorted(sorted: readonly number[], q: number): number {
   const frac = pos - lo;
   return sorted[lo]! + (sorted[hi]! - sorted[lo]!) * frac;
 }
-
-/** PRNG determinista (mulberry32). Semilla estable a partir de un texto. */
 export function makeRng(seedText: string): () => number {
   let h = 1779033703 ^ seedText.length;
   for (let i = 0; i < seedText.length; i++) {
@@ -54,8 +42,6 @@ export function makeRng(seedText: string): () => number {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
-
-/** Muestra normal estándar con Box-Muller a partir de un PRNG uniforme. */
 export function gaussian(rng: () => number): number {
   let u = 0;
   let v = 0;
@@ -63,8 +49,6 @@ export function gaussian(rng: () => number): number {
   while (v === 0) v = rng();
   return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
 }
-
-/** CDF normal estándar (aproximación de Abramowitz-Stegun 7.1.26). */
 export function normalCdf(x: number): number {
   const t = 1 / (1 + 0.2316419 * Math.abs(x));
   const d = 0.3989422804014327 * Math.exp((-x * x) / 2);
@@ -75,8 +59,6 @@ export function normalCdf(x: number): number {
       t * (-0.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429))));
   return x >= 0 ? 1 - p : p;
 }
-
-/** Cuantil normal estándar (algoritmo de Acklam, error relativo < 1.15e-9). */
 export function normalQuantile(p: number): number {
   if (p <= 0) return -Infinity;
   if (p >= 1) return Infinity;
@@ -101,8 +83,6 @@ export function normalQuantile(p: number): number {
   return ((((((a[0]! * r + a[1]!) * r + a[2]!) * r + a[3]!) * r + a[4]!) * r + a[5]!) * q) /
     (((((b[0]! * r + b[1]!) * r + b[2]!) * r + b[3]!) * r + b[4]!) * r + 1);
 }
-
-/** PMF de Poisson 0..n-1. */
 export function poissonPmf(lambda: number, n: number): number[] {
   const out: number[] = [];
   let p = Math.exp(-lambda);
@@ -113,14 +93,10 @@ export function poissonPmf(lambda: number, n: number): number[] {
   }
   return out;
 }
-
-/** Log-verosimilitud binomial/categórica de un vector de probabilidades. */
 export function logScore(probs: readonly number[], outcome: number): number {
   const p = probs[outcome];
   return p === undefined ? 0 : -Math.log(Math.max(p, 1e-12));
 }
-
-/** Brier multiclase: suma de (p_i - y_i)^2. */
 export function brierScore(probs: readonly number[], outcome: number): number {
   let acc = 0;
   for (let i = 0; i < probs.length; i++) {

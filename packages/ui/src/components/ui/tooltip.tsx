@@ -1,32 +1,22 @@
 "use client";
 
-/**
- * Tooltip · Primitiva accesible (hover + foco + `Escape`, WCAG 1.4.13) sin dependencias
- * externas (ADR-053). Mantiene `role="tooltip"` y `aria-describedby`, permite mover el puntero
- * sobre el contenido sin cerrarlo, nunca roba foco (WCAG 3.2.1) y soporta `render` en el trigger.
- */
 import * as React from "react";
 import { createPortal } from "react-dom";
 import { cn } from "cn";
-
 type TooltipSide = "top" | "bottom" | "left" | "right";
 type TooltipAlign = "start" | "center" | "end";
-
 type RenderElement = React.ReactElement<Record<string, unknown>>;
 type RenderProp =
   | RenderElement
   | ((props: Record<string, unknown>) => React.ReactElement);
-
 interface TooltipProviderContextValue {
   delay: number;
   closeDelay: number;
 }
-
 const TooltipProviderContext = React.createContext<TooltipProviderContextValue>({
   delay: 150,
   closeDelay: 100,
 });
-
 interface TooltipContextValue {
   open: boolean;
   tooltipId: string;
@@ -37,9 +27,7 @@ interface TooltipContextValue {
   closeNow: () => void;
   cancelTimers: () => void;
 }
-
 const TooltipContext = React.createContext<TooltipContextValue | null>(null);
-
 function useTooltipContext(componentName: string): TooltipContextValue {
   const ctx = React.useContext(TooltipContext);
   if (!ctx) {
@@ -47,7 +35,6 @@ function useTooltipContext(componentName: string): TooltipContextValue {
   }
   return ctx;
 }
-
 function assignRef<T>(ref: React.Ref<T> | undefined, value: T | null): void {
   if (!ref) return;
   if (typeof ref === "function") {
@@ -56,7 +43,6 @@ function assignRef<T>(ref: React.Ref<T> | undefined, value: T | null): void {
     (ref as React.MutableRefObject<T | null>).current = value;
   }
 }
-
 function mergeRefs<T>(
   ...refs: Array<React.Ref<T> | undefined>
 ): React.RefCallback<T> | undefined {
@@ -66,13 +52,11 @@ function mergeRefs<T>(
     for (const r of active) assignRef(r, node);
   };
 }
-
 export interface TooltipProviderProps {
   delay?: number;
   closeDelay?: number;
   children?: React.ReactNode;
 }
-
 function TooltipProvider({
   delay = 150,
   closeDelay = 100,
@@ -85,7 +69,6 @@ function TooltipProvider({
     </TooltipProviderContext.Provider>
   );
 }
-
 export interface TooltipProps {
   open?: boolean;
   defaultOpen?: boolean;
@@ -93,7 +76,6 @@ export interface TooltipProps {
   delay?: number;
   children?: React.ReactNode;
 }
-
 function Tooltip({
   open: controlledOpen,
   defaultOpen = false,
@@ -104,19 +86,15 @@ function Tooltip({
   const provider = React.useContext(TooltipProviderContext);
   const delay = overrideDelay ?? provider.delay;
   const closeDelay = provider.closeDelay;
-
   const [uncontrolledOpen, setUncontrolledOpen] = React.useState(defaultOpen);
   const tooltipId = React.useId();
   const triggerRef = React.useRef<HTMLElement | null>(null);
   const openTimerRef = React.useRef<number | null>(null);
   const closeTimerRef = React.useRef<number | null>(null);
-
   const isControlled = controlledOpen !== undefined;
   const open = isControlled ? controlledOpen : uncontrolledOpen;
-
   const onOpenChangeRef = React.useRef(onOpenChange);
   onOpenChangeRef.current = onOpenChange;
-
   const setOpen = React.useCallback(
     (next: boolean) => {
       if (!isControlled) {
@@ -126,7 +104,6 @@ function Tooltip({
     },
     [isControlled],
   );
-
   const cancelTimers = React.useCallback(() => {
     if (openTimerRef.current !== null) {
       window.clearTimeout(openTimerRef.current);
@@ -137,17 +114,14 @@ function Tooltip({
       closeTimerRef.current = null;
     }
   }, []);
-
   const openNow = React.useCallback(() => {
     cancelTimers();
     setOpen(true);
   }, [cancelTimers, setOpen]);
-
   const closeNow = React.useCallback(() => {
     cancelTimers();
     setOpen(false);
   }, [cancelTimers, setOpen]);
-
   const scheduleOpen = React.useCallback(() => {
     cancelTimers();
     if (delay <= 0 || typeof window === "undefined") {
@@ -159,7 +133,6 @@ function Tooltip({
       setOpen(true);
     }, delay);
   }, [cancelTimers, delay, setOpen]);
-
   const scheduleClose = React.useCallback(() => {
     cancelTimers();
     if (closeDelay <= 0 || typeof window === "undefined") {
@@ -171,7 +144,6 @@ function Tooltip({
       setOpen(false);
     }, closeDelay);
   }, [cancelTimers, closeDelay, setOpen]);
-
   React.useEffect(() => {
     if (!open) return;
     const onKeyDown = (event: KeyboardEvent) => {
@@ -182,9 +154,7 @@ function Tooltip({
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [open, closeNow]);
-
   React.useEffect(() => cancelTimers, [cancelTimers]);
-
   const ctxValue = React.useMemo<TooltipContextValue>(
     () => ({
       open,
@@ -198,10 +168,8 @@ function Tooltip({
     }),
     [open, tooltipId, openNow, scheduleOpen, scheduleClose, closeNow, cancelTimers],
   );
-
   return <TooltipContext.Provider value={ctxValue}>{children}</TooltipContext.Provider>;
 }
-
 export type TooltipTriggerProps = React.ComponentPropsWithRef<"button"> & {
   render?: RenderProp;
 };
@@ -219,7 +187,6 @@ function TooltipTrigger({
   ...props
 }: TooltipTriggerProps): React.JSX.Element {
   const ctx = useTooltipContext("TooltipTrigger");
-
   const mergedDescribedBy = ctx.open
     ? [ariaDescribedBy, ctx.tooltipId].filter(Boolean).join(" ")
     : ariaDescribedBy;
@@ -229,23 +196,19 @@ function TooltipTrigger({
     if (event.pointerType === "touch") return;
     ctx.scheduleOpen();
   };
-
   const handlePointerLeave = (event: React.PointerEvent<HTMLElement>) => {
     onPointerLeave?.(event as React.PointerEvent<HTMLButtonElement>);
     if (event.pointerType === "touch") return;
     ctx.scheduleClose();
   };
-
   const handleFocus = (event: React.FocusEvent<HTMLElement>) => {
     onFocus?.(event as React.FocusEvent<HTMLButtonElement>);
     ctx.openNow();
   };
-
   const handleBlur = (event: React.FocusEvent<HTMLElement>) => {
     onBlur?.(event as React.FocusEvent<HTMLButtonElement>);
     ctx.closeNow();
   };
-
   const triggerSlotProps: Record<string, unknown> = {
     ...props,
     "data-slot": "tooltip-trigger",
@@ -258,7 +221,6 @@ function TooltipTrigger({
     onFocus: handleFocus,
     onBlur: handleBlur,
   };
-
   if (render !== undefined) {
     if (typeof render === "function") {
       return render({
@@ -267,7 +229,6 @@ function TooltipTrigger({
         children,
       });
     }
-
     const renderProps = render.props ?? {};
     const renderRef = renderProps.ref as React.Ref<HTMLElement> | undefined;
     const renderClassName =
@@ -279,7 +240,6 @@ function TooltipTrigger({
     const combinedDescribedBy = ctx.open
       ? [renderDescribedBy, ariaDescribedBy, ctx.tooltipId].filter(Boolean).join(" ")
       : [renderDescribedBy, ariaDescribedBy].filter(Boolean).join(" ") || undefined;
-
     const rEnter = renderProps.onPointerEnter as
       | ((e: React.PointerEvent<HTMLElement>) => void)
       | undefined;
@@ -292,7 +252,6 @@ function TooltipTrigger({
     const rBlur = renderProps.onBlur as
       | ((e: React.FocusEvent<HTMLElement>) => void)
       | undefined;
-
     return React.cloneElement(
       render,
       {
@@ -324,7 +283,6 @@ function TooltipTrigger({
       children !== undefined ? children : (renderProps.children as React.ReactNode),
     );
   }
-
   return (
     <button
       ref={mergeRefs(ctx.triggerRef, ref as React.Ref<HTMLElement> | undefined)}
@@ -344,16 +302,13 @@ function TooltipTrigger({
     </button>
   );
 }
-
 export interface TooltipContentProps extends React.ComponentPropsWithRef<"div"> {
   side?: TooltipSide;
   sideOffset?: number;
   align?: TooltipAlign;
   alignOffset?: number;
 }
-
 const VIEWPORT_MARGIN = 8;
-
 function computeTooltipCoords(
   triggerRect: DOMRect,
   contentRect: DOMRect,
@@ -364,7 +319,6 @@ function computeTooltipCoords(
 ): { top: number; left: number; resolvedSide: TooltipSide } {
   const vw = window.innerWidth;
   const vh = window.innerHeight;
-
   let resolvedSide: TooltipSide = side;
   if (side === "top" && triggerRect.top - contentRect.height - sideOffset < VIEWPORT_MARGIN) {
     if (triggerRect.bottom + contentRect.height + sideOffset <= vh - VIEWPORT_MARGIN) {
@@ -392,16 +346,13 @@ function computeTooltipCoords(
       resolvedSide = "left";
     }
   }
-
   let top = 0;
   let left = 0;
-
   if (resolvedSide === "top" || resolvedSide === "bottom") {
     top =
       resolvedSide === "top"
         ? triggerRect.top - contentRect.height - sideOffset
         : triggerRect.bottom + sideOffset;
-
     if (align === "start") {
       left = triggerRect.left + alignOffset;
     } else if (align === "end") {
@@ -414,7 +365,6 @@ function computeTooltipCoords(
       resolvedSide === "left"
         ? triggerRect.left - contentRect.width - sideOffset
         : triggerRect.right + sideOffset;
-
     if (align === "start") {
       top = triggerRect.top + alignOffset;
     } else if (align === "end") {
@@ -423,15 +373,12 @@ function computeTooltipCoords(
       top = triggerRect.top + (triggerRect.height - contentRect.height) / 2 + alignOffset;
     }
   }
-
   const maxLeft = Math.max(VIEWPORT_MARGIN, vw - contentRect.width - VIEWPORT_MARGIN);
   const maxTop = Math.max(VIEWPORT_MARGIN, vh - contentRect.height - VIEWPORT_MARGIN);
   left = Math.min(Math.max(VIEWPORT_MARGIN, left), maxLeft);
   top = Math.min(Math.max(VIEWPORT_MARGIN, top), maxTop);
-
   return { top, left, resolvedSide };
 }
-
 function TooltipContent({
   className,
   side = "top",
@@ -453,7 +400,6 @@ function TooltipContent({
     resolvedSide: TooltipSide;
     ready: boolean;
   }>({ top: 0, left: 0, resolvedSide: side, ready: false });
-
   React.useLayoutEffect(() => {
     if (!ctx.open) {
       setCoords((prev) => (prev.ready ? { ...prev, ready: false } : prev));
@@ -473,7 +419,6 @@ function TooltipContent({
       );
       setCoords({ ...next, ready: true });
     };
-
     updatePosition();
     window.addEventListener("scroll", updatePosition, { capture: true, passive: true });
     window.addEventListener("resize", updatePosition, { passive: true });
@@ -482,7 +427,6 @@ function TooltipContent({
       window.removeEventListener("resize", updatePosition);
     };
   }, [ctx.open, ctx.triggerRef, side, sideOffset, align, alignOffset]);
-
   if (!ctx.open || typeof document === "undefined") {
     return null;
   }
@@ -523,5 +467,4 @@ function TooltipContent({
     document.body,
   );
 }
-
 export { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider };

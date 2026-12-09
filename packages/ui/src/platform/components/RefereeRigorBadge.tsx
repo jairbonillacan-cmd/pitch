@@ -5,15 +5,10 @@ import type { RefereeAnalyticsItem } from "../referee-stats";
 
 export interface RefereeRigorBadgeProps {
   readonly referee: RefereeAnalyticsItem;
-  /** `compact`: para la ficha del partido (`MatchContextPanel`); `card`: para el directorio de liga. */
   readonly variant?: "compact" | "card";
   readonly onNavigate?: (href: string) => void;
 }
 
-/**
- * Termómetro visual de rigurosidad arbitral (`Permisivo ↔ Estricto`) basado en
- * contracción Empirical Bayes (κ = 15) contra la media de amarillas de su liga (ADR-048).
- */
 export function RefereeRigorBadge({
   referee,
   variant = "compact",
@@ -25,9 +20,7 @@ export function RefereeRigorBadge({
       : referee.rigorTier === "permisivo"
         ? "is-lenient"
         : "is-average";
-
   const clampedPct = Math.max(4, Math.min(96, referee.rigorPercentile));
-
   if (variant === "compact") {
     return (
       <div className="pl-ref-rigor-compact" data-referee-rigor={referee.rigorTier}>
@@ -62,7 +55,6 @@ export function RefereeRigorBadge({
       </div>
     );
   }
-
   return (
     <article className="pl-ref-card glass-card glass-ring" data-referee-card={referee.name}>
       <header className="pl-ref-card-head">
@@ -80,7 +72,6 @@ export function RefereeRigorBadge({
         </div>
         <span className={`pl-ref-rigor-pill ${toneClass}`}>{referee.rigorLabel}</span>
       </header>
-
       <div
         className="pl-ref-thermo"
         role="img"
@@ -98,7 +89,6 @@ export function RefereeRigorBadge({
           <span>Estricto</span>
         </span>
       </div>
-
       <dl className="pl-ref-kpis num">
         <div>
           <dt>Amarillas ajust.</dt>
@@ -117,7 +107,6 @@ export function RefereeRigorBadge({
           <dd>{referee.avgGoals !== null ? referee.avgGoals.toFixed(2) : "—"}</dd>
         </div>
       </dl>
-
       {referee.upcoming.length > 0 ? (
         <div className="pl-ref-upcoming">
           <span className="text-[11px] font-semibold" style={{ color: "var(--pl-text-muted)" }}>

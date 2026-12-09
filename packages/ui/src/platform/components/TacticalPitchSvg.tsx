@@ -9,27 +9,20 @@ export interface TacticalPitchSvgProps {
   homeName: string;
   awayName: string;
   lineups: VerifiedMatchLineups;
-  /** `"confirmed"` para XI oficial 60 min antes, `"estimated"` para once proyectado. */
   mode?: "confirmed" | "estimated";
 }
 
-/**
- * Convierte una cadena de formación (p. ej. `"4-2-3-1"`, `"4-3-3"`, `"3-4-2-1"`)
- * en líneas desde portero hasta delanteros `[1, ...outfield]`.
- */
 export function parseFormationRows(formation?: string | null, totalPlayers = 11): number[] {
   const clean = (formation ?? "").trim();
   const parts = clean
     .split(/[^0-9]+/)
     .map((s) => parseStrictFiniteNumber(s))
     .filter((n): n is number => n !== null && Number.isInteger(n) && n > 0 && n <= 6);
-
   if (parts.length >= 2) {
     const sum = parts.reduce((acc, n) => acc + n, 0);
     if (sum === 10) return [1, ...parts];
     if (sum === 11 && parts[0] === 1) return parts;
   }
-
   if (totalPlayers <= 1) return [Math.max(1, totalPlayers)];
   if (totalPlayers === 11) return [1, 4, 3, 3];
   const rest = totalPlayers - 1;
@@ -38,16 +31,12 @@ export function parseFormationRows(formation?: string | null, totalPlayers = 11)
   const fwd = Math.max(1, rest - def - mid);
   return [1, def, mid, fwd];
 }
-
 export interface PitchNode {
   player: ConfirmedLineupPlayer;
   shortLabel: string;
-  /** Coordenada normalizada 0..100 a lo ancho del campo. */
   xPct: number;
-  /** Coordenada normalizada 0..100 desde la línea de fondo propia hacia mediocampo. */
   yPct: number;
 }
-
 function shortSurname(name: string): string {
   const parts = name.trim().split(/\s+/).filter(Boolean);
   if (parts.length <= 1) return (parts[0] ?? "").slice(0, 12);
@@ -56,8 +45,6 @@ function shortSurname(name: string): string {
     ? `${parts[parts.length - 2]} ${last}`.slice(0, 13)
     : last.slice(0, 12);
 }
-
-/** Distribuye un XI en coordenadas limpias `(xPct, yPct)` dentro de su mitad de cancha. */
 export function layoutTeamOnHalfPitch(
   starters: readonly ConfirmedLineupPlayer[],
   formation?: string | null,
@@ -67,14 +54,12 @@ export function layoutTeamOnHalfPitch(
   const rows = parseFormationRows(formation, players.length);
   const nodes: PitchNode[] = [];
   let cursor = 0;
-
   const rowCount = rows.length;
   for (let r = 0; r < rowCount && cursor < players.length; r += 1) {
     const remainingPlayers = players.length - cursor;
     const isLast = r === rowCount - 1;
     const countInRow = isLast ? remainingPlayers : Math.min(rows[r]!, remainingPlayers);
     const yPct = rowCount === 1 ? 50 : 12 + (r / Math.max(1, rowCount - 1)) * 74;
-
     for (let i = 0; i < countInRow && cursor < players.length; i += 1) {
       const player = players[cursor]!;
       cursor += 1;
@@ -89,7 +74,6 @@ export function layoutTeamOnHalfPitch(
   }
   return nodes;
 }
-
 function SingleHalfPitch({
   teamName,
   formation,
@@ -134,12 +118,6 @@ function SingleHalfPitch({
     </div>
   );
 }
-
-/**
- * Cancha táctica responsiva con `@container` (`size-aware-styling`):
- * - Contenedores angostos (< 560 px / móvil): alterna Local / Visita para conservar lectura nítida.
- * - Contenedores amplios (≥ 560 px / escritorio): muestra ambos XI lado a lado en espejo.
- */
 export function TacticalPitchSvg({
   homeName,
   awayName,
@@ -148,7 +126,6 @@ export function TacticalPitchSvg({
 }: TacticalPitchSvgProps): React.JSX.Element {
   const [mobileSide, setMobileSide] = useState<"home" | "away">("home");
   const groupId = useId();
-
   const homeNodes = useMemo(
     () => layoutTeamOnHalfPitch(lineups.homeStarters, lineups.homeFormation),
     [lineups.homeStarters, lineups.homeFormation],
@@ -157,7 +134,6 @@ export function TacticalPitchSvg({
     () => layoutTeamOnHalfPitch(lineups.awayStarters, lineups.awayFormation),
     [lineups.awayStarters, lineups.awayFormation],
   );
-
   return (
     <div
       className="pl-pitch-wrap"
@@ -203,7 +179,6 @@ export function TacticalPitchSvg({
           {lineups.awayFormation ? ` · ${lineups.awayFormation}` : ""}
         </button>
       </div>
-
       <div className="pl-pitch-board">
         <div className={`pl-pitch-pane ${mobileSide === "home" ? "is-mobile-visible" : ""}`.trim()}>
           <SingleHalfPitch

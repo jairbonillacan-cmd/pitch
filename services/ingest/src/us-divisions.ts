@@ -1,16 +1,10 @@
-/**
- * Metadatos canónicos de conferencias y divisiones para ligas de Norteamérica
- * (NFL, NBA, NHL, MLB) más cálculo compartido de sembrados y juegos detrás.
- */
 import type { GameDTO, StandingFormToken, StandingRow } from "@pitchlab/contracts";
 import type { NflTeamRateInput } from "@pitchlab/engines-reference";
 import { NFL_SHORT_NAMES } from "./mappings.js";
-
 export interface TeamDivisionMeta {
   conference: string;
   division: string;
 }
-
 export const NFL_DIVISIONS: Readonly<Record<string, TeamDivisionMeta>> = {
   "buffalo-bills": { conference: "AFC", division: "AFC Este" },
   "miami-dolphins": { conference: "AFC", division: "AFC Este" },
@@ -45,7 +39,6 @@ export const NFL_DIVISIONS: Readonly<Record<string, TeamDivisionMeta>> = {
   "san-francisco-49ers": { conference: "NFC", division: "NFC Oeste" },
   "seattle-seahawks": { conference: "NFC", division: "NFC Oeste" },
 };
-
 export const NBA_DIVISIONS: Readonly<Record<string, TeamDivisionMeta>> = {
   "boston-celtics": { conference: "Este", division: "Atlántico" },
   "brooklyn-nets": { conference: "Este", division: "Atlántico" },
@@ -79,7 +72,6 @@ export const NBA_DIVISIONS: Readonly<Record<string, TeamDivisionMeta>> = {
   "new-orleans-pelicans": { conference: "Oeste", division: "Suroeste" },
   "san-antonio-spurs": { conference: "Oeste", division: "Suroeste" },
 };
-
 export const NHL_DIVISIONS: Readonly<Record<string, TeamDivisionMeta>> = {
   "boston-bruins": { conference: "Este", division: "Atlántico" },
   "buffalo-sabres": { conference: "Este", division: "Atlántico" },
@@ -115,7 +107,6 @@ export const NHL_DIVISIONS: Readonly<Record<string, TeamDivisionMeta>> = {
   "vancouver-canucks": { conference: "Oeste", division: "Pacífico" },
   "vegas-golden-knights": { conference: "Oeste", division: "Pacífico" },
 };
-
 export const MLB_DIVISIONS: Readonly<Record<string, TeamDivisionMeta>> = {
   "baltimore-orioles": { conference: "Liga Americana", division: "AL Este" },
   "boston-red-sox": { conference: "Liga Americana", division: "AL Este" },
@@ -148,7 +139,6 @@ export const MLB_DIVISIONS: Readonly<Record<string, TeamDivisionMeta>> = {
   "san-diego-padres": { conference: "Liga Nacional", division: "NL Oeste" },
   "san-francisco-giants": { conference: "Liga Nacional", division: "NL Oeste" },
 };
-
 export function divisionMetaForTeam(
   league: "nfl" | "nba" | "nhl" | "mlb",
   teamIdOrSlug: string,
@@ -159,7 +149,6 @@ export function divisionMetaForTeam(
   if (league === "nhl") return NHL_DIVISIONS[slug] ?? null;
   return MLB_DIVISIONS[slug] ?? null;
 }
-
 export function compareStandingsBySport(
   league: "nfl" | "nba" | "nhl" | "mlb",
   a: StandingRow,
@@ -185,10 +174,6 @@ export function compareStandingsBySport(
     a.name.localeCompare(b.name)
   );
 }
-
-/**
- * Ordena las filas según la liga y asigna `seed` y `gamesBehind` por conferencia.
- */
 export function finalizeConferenceStandings(
   league: "nfl" | "nba" | "nhl" | "mlb",
   rows: StandingRow[],
@@ -201,7 +186,6 @@ export function finalizeConferenceStandings(
     list.push(row);
     byConf.set(confKey, list);
   }
-
   const annotated: StandingRow[] = [];
   for (const group of byConf.values()) {
     group.sort((a, b) => compareStandingsBySport(league, a, b));
@@ -219,13 +203,8 @@ export function finalizeConferenceStandings(
       });
     });
   }
-
   return annotated.sort((a, b) => compareStandingsBySport(league, a, b));
 }
-
-/**
- * Construye la tabla de posiciones de la NFL desde los partidos regulares jugados (`seasonGames`).
- */
 export function computeNflStandings(
   seasonGames: readonly GameDTO[],
   teamInputs: readonly NflTeamRateInput[],
@@ -233,7 +212,6 @@ export function computeNflStandings(
 ): StandingRow[] {
   const table = new Map<string, StandingRow>();
   const formMap = new Map<string, StandingFormToken[]>();
-
   for (const t of teamInputs) {
     const slug = t.teamId.includes(".") ? t.teamId.split(".").slice(1).join(".") : t.teamId;
     const meta = divisionMetaForTeam("nfl", slug);
@@ -255,12 +233,10 @@ export function computeNflStandings(
     });
     formMap.set(t.teamId, []);
   }
-
   const playedGames = seasonGames
     .filter((g) => g.status === "final" && g.result)
     .slice()
     .sort((a, b) => a.startTime.localeCompare(b.startTime));
-
   for (const g of playedGames) {
     const home = table.get(g.home.id);
     const away = table.get(g.away.id);
@@ -296,7 +272,6 @@ export function computeNflStandings(
       formMap.get(away.teamId)?.push("D");
     }
   }
-
   const rows: StandingRow[] = [...table.values()]
     .filter((r) => r.played > 0)
     .map((r) => {
@@ -308,6 +283,5 @@ export function computeNflStandings(
         ...(form.length > 0 ? { form } : {}),
       };
     });
-
   return finalizeConferenceStandings("nfl", rows);
 }

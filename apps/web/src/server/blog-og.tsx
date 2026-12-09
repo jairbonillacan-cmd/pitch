@@ -11,7 +11,6 @@ const text = BRAND_TOKENS["--text-primary"];
 const muted = BRAND_TOKENS["--text-secondary"];
 const rule = BRAND_TOKENS["--border-default"];
 
-/** Tarjeta para redes sociales (1200×630) de las páginas del blog. */
 export function renderBlogOgImage({
   eyebrow,
   title,

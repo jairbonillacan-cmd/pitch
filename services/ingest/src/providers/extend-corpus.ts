@@ -1,14 +1,4 @@
-/**
- * Extensión **research-only** del corpus de Liga MX con partidos de Bzzoiro que openfootball
- * no publica (2021-22 a 2023-24, liguillas y de 2025-26 en adelante).
- *
- * Las filas tienen la misma forma e `id` que el corpus (`liga-mx:<temporada>:<torneo>:<local>:<visitante>`)
- * para que el backtest pueda evaluarlas con `--extend-corpus`, pero viven en
- * `data/history/research/extended/` (ignorado por Git): la licencia de Bzzoiro no permite
- * redistribuir el dato crudo, así que nunca entran al corpus publicable.
- */
 import type { BzzoiroMatchRow } from "./bzzoiro.js";
-
 export interface ExtendedGame {
   id: string;
   sport: "soccer";
@@ -30,12 +20,9 @@ export interface ExtendedGame {
   availableAt: string;
   usage: "research-only";
 }
-
-/** Ids de liga de Bzzoiro para Liga MX. */
 const APERTURA_LEAGUE = 19;
 const CLAUSURA_LEAGUE = 20;
 const REGULAR_STAGES = new Set(["regular-season", "league-phase"]);
-
 const MX_FORMAT = new Intl.DateTimeFormat("en-CA", {
   timeZone: "America/Mexico_City",
   year: "numeric",
@@ -45,14 +32,10 @@ const MX_FORMAT = new Intl.DateTimeFormat("en-CA", {
   minute: "2-digit",
   hourCycle: "h23",
 });
-
-/** Fecha y hora civil en Ciudad de México (el corpus usa la fecha local del partido). */
 export function mexicoCityDateTime(iso: string): { date: string; time: string } {
   const parts = Object.fromEntries(MX_FORMAT.formatToParts(new Date(iso)).map((p) => [p.type, p.value]));
   return { date: `${parts.year}-${parts.month}-${parts.day}`, time: `${parts.hour}:${parts.minute}` };
 }
-
-/** Temporada y torneo: Apertura jul–dic del año Y → `Y-(Y+1)`; Clausura ene–may del año Y → `(Y-1)-Y`. */
 export function ligaMxSeason(row: Pick<BzzoiroMatchRow, "providerLeagueId" | "kickoffUtc">): {
   season: string;
   tournament: "Apertura" | "Clausura";
@@ -64,20 +47,15 @@ export function ligaMxSeason(row: Pick<BzzoiroMatchRow, "providerLeagueId" | "ki
   if (row.providerLeagueId === CLAUSURA_LEAGUE) return { season: label(year - 1), tournament: "Clausura" };
   return null;
 }
-
 function slugOf(team: string): string {
   return team.slice(team.indexOf(".") + 1);
 }
-
 export interface ExtendOptions {
-  /** providerTeamId → equipo del corpus (`liga-mx.<slug>`), aprendido por `linkProviderGames`. */
   readonly teamMap: ReadonlyMap<number, string>;
-  /** providerMatchIds ya emparejados con el corpus (no se duplican). */
+
   readonly linked: ReadonlySet<number>;
-  /** ids del corpus, para no chocar. */
   readonly corpusIds: ReadonlySet<string>;
 }
-
 export function buildLigaMxExtension(rows: readonly BzzoiroMatchRow[], options: ExtendOptions): ExtendedGame[] {
   const finished = rows.filter(
     (r) =>
@@ -86,8 +64,6 @@ export function buildLigaMxExtension(rows: readonly BzzoiroMatchRow[], options: 
       r.score.home !== null &&
       r.score.away !== null,
   );
-
-  // Orden de las fases de liguilla dentro de cada torneo, por fecha de su primer partido.
   const stageStart = new Map<string, string>();
   for (const r of finished) {
     const s = ligaMxSeason(r);
@@ -105,7 +81,6 @@ export function buildLigaMxExtension(rows: readonly BzzoiroMatchRow[], options: 
     }
     return order;
   };
-
   const out: ExtendedGame[] = [];
   const usedIds = new Set(options.corpusIds);
   for (const r of [...finished].sort((a, b) => a.kickoffUtc.localeCompare(b.kickoffUtc))) {

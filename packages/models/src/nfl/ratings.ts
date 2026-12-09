@@ -1,15 +1,4 @@
-/**
- * Modelo NFL v2 — ratings de ofensiva/defensiva ajustados por rival.
- *
- * Diferencias con el Baseline 0 (`@pitchlab/engines-reference`):
- *  - Los ratings se estiman resolviendo un sistema de mínimos cuadrados regularizado (ridge)
- *    sobre los marcadores, no con puntos brutos por partido.
- *  - El ajuste es por rival y por calendario (fuerza de calendario emergente).
- *  - La localía y la desviación de margen/total se estiman de los residuales.
- *  - Permite arrastrar la temporada anterior con peso reducido.
- */
 import { normalCdf, sampleSd } from "../math.js";
-
 export interface NflMatchRow {
   date?: string;
   week?: number;
@@ -20,21 +9,16 @@ export interface NflMatchRow {
 }
 
 export interface NflRatingsOptions {
-  /** Penalización ridge sobre ofensiva/defensiva (en partidos equivalentes). */
   ridge?: number;
   maxIterations?: number;
   tolerance?: number;
-  /** Filas de la temporada anterior (se ponderan con `priorWeight`). */
   priorRows?: readonly NflMatchRow[];
   priorWeight?: number;
 }
-
 export interface NflRatingsModel {
   offense: Record<string, number>;
   defense: Record<string, number>;
-  /** Puntos esperados por equipo contra una defensa promedio en campo neutral. */
   intercept: number;
-  /** Mitad de la ventaja de local (el total del local es `intercept + homeHalf`). */
   homeHalf: number;
   sigmaMargin: number;
   sigmaTotal: number;
@@ -44,7 +28,6 @@ export interface NflRatingsModel {
   iterations: number;
   converged: boolean;
 }
-
 interface WeightedGame {
   home: string;
   away: string;
@@ -72,9 +55,7 @@ export function fitNflRatings(
     if (!Number.isFinite(r.homeScore) || !Number.isFinite(r.awayScore)) continue;
     games.push({ ...r, weight: priorWeight, current: false });
   }
-
   const teams = [...new Set(games.flatMap((g) => [g.home, g.away]))].sort();
-
   if (games.length === 0 || teams.length === 0) {
     return {
       offense: {},
@@ -90,40 +71,33 @@ export function fitNflRatings(
       converged: true,
     };
   }
-
   const offense: Record<string, number> = {};
   const defense: Record<string, number> = {};
   for (const t of teams) {
     offense[t] = 0;
     defense[t] = 0;
   }
-
   const weightSum = games.reduce((s, g) => s + g.weight, 0);
   let intercept =
     games.reduce((s, g) => s + g.weight * (g.homeScore + g.awayScore), 0) / (2 * weightSum);
   let homeHalf =
     games.reduce((s, g) => s + g.weight * (g.homeScore - g.awayScore), 0) / (2 * weightSum);
-
   const gamesByTeam = new Map<string, WeightedGame[]>();
   for (const t of teams) gamesByTeam.set(t, []);
   for (const g of games) {
     gamesByTeam.get(g.home)!.push(g);
     gamesByTeam.get(g.away)!.push(g);
   }
-
   let converged = false;
   let iterations = 0;
-
   for (let iter = 1; iter <= maxIterations; iter++) {
     iterations = iter;
     let maxDelta = 0;
-
     for (const t of teams) {
       let offNum = 0;
       let offDen = ridge;
       let defNum = 0;
       let defDen = ridge;
-
       for (const g of gamesByTeam.get(t)!) {
         const w = g.weight;
         offDen += w;
@@ -136,14 +110,12 @@ export function fitNflRatings(
           defNum += w * (intercept + homeHalf + offense[g.home]! - g.homeScore);
         }
       }
-
       const nextOff = offNum / Math.max(offDen, 1e-9);
       const nextDef = defNum / Math.max(defDen, 1e-9);
       maxDelta = Math.max(maxDelta, Math.abs(nextOff - offense[t]!), Math.abs(nextDef - defense[t]!));
       offense[t] = nextOff;
       defense[t] = nextDef;
     }
-
     let interceptNum = 0;
     let halfNum = 0;
     for (const g of games) {
@@ -155,8 +127,6 @@ export function fitNflRatings(
         (g.homeScore - g.awayScore - (offense[g.home]! - defense[g.away]!) + (offense[g.away]! - defense[g.home]!));
     }
     const nextIntercept = interceptNum / (2 * weightSum);
-    // Prior de localía: con pocas semanas el estimador libre puede dar valores negativos.
-    // Se contrae hacia 1.5 puntos totales (0.75 por lado) con el peso de ~40 partidos.
     const homePriorTotal = 1.5;
     const homePriorWeight = 40;
     const nextHalf =
@@ -168,17 +138,11 @@ export function fitNflRatings(
     );
     intercept = nextIntercept;
     homeHalf = nextHalf;
-
-    // Sin centrado: el ridge ya identifica el modelo (ofensiva + defensiva comparten un
-    // grado de libertad). Restar medias distintas a ofensiva y defensiva desplazaba las
-    // predicciones en cada iteración y hacía divergir el solver con muestras grandes.
-
     if (maxDelta < tolerance) {
       converged = true;
       break;
     }
   }
-
   const marginResiduals: number[] = [];
   const totalResiduals: number[] = [];
   for (const g of games) {
@@ -194,9 +158,7 @@ export function fitNflRatings(
     marginResiduals.push(g.homeScore - g.awayScore - predictedMargin);
     totalResiduals.push(g.homeScore + g.awayScore - predictedTotal);
   }
-
   const currentGames = games.filter((g) => g.current).length;
-
   return {
     offense,
     defense,
@@ -211,7 +173,6 @@ export function fitNflRatings(
     converged,
   };
 }
-
 export interface NflPrediction {
   homePoints: number;
   awayPoints: number;
@@ -223,7 +184,6 @@ export interface NflPrediction {
   totals: { line: number; over: number; under: number };
   intervals: { margin: [number, number]; total: [number, number] };
 }
-
 export function predictNfl(
   model: NflRatingsModel,
   home: string,
@@ -235,22 +195,18 @@ export function predictNfl(
   const defH = model.defense[home] ?? 0;
   const offA = model.offense[away] ?? 0;
   const defA = model.defense[away] ?? 0;
-
   const homePoints = model.intercept + homeHalf + offH - defA;
   const awayPoints = model.intercept - homeHalf + offA - defH;
   const margin = homePoints - awayPoints;
   const total = homePoints + awayPoints;
-
   const sigmaMargin = Math.max(1, model.sigmaMargin);
   const sigmaTotal = Math.max(1, model.sigmaTotal);
-
   const pHome = normalCdf(margin / sigmaMargin);
   const line = Math.max(1.5, Math.floor(Math.abs(margin)) + 0.5);
   const homeLine = margin >= 0 ? -line : line;
   const homeCover = normalCdf((margin + homeLine) / sigmaMargin);
   const totalLine = Math.floor(total) + 0.5;
   const overP = 1 - normalCdf((totalLine - total) / sigmaTotal);
-
   return {
     homePoints,
     awayPoints,

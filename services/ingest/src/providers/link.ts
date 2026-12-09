@@ -1,29 +1,12 @@
-/**
- * Empareja partidos de proveedores (Bzzoiro, 5Dollar) con el `id` canónico del corpus.
- *
- * Nunca se usa el id del proveedor como llave: se guarda una tabla `provider_ids` aparte.
- *
- * Método (sin depender de que los nombres coincidan):
- *  1. **Ancla:** fecha ±1 día, marcador idéntico y al menos un equipo con nombre parecido.
- *     Si hay un único candidato, se acepta y cada equipo del proveedor «vota» por su
- *     equipo del corpus.
- *  2. **Mapa de equipos:** cada id de equipo del proveedor se queda con el equipo del corpus
- *     más votado (mínimo 2 votos y 75 % de ellos).
- *  3. **Segunda pasada:** con ambos equipos traducidos por el mapa, fecha ±1 día. Así entran
- *     partidos sin marcador igual en el corpus (correcciones) y nombres muy distintos
- *     («Querétaro FC» ↔ `gallos-blancos`, «Man Utd» ↔ `manchester-united`).
- */
 import { slugifyTeamName } from "../team-slug.js";
-
 export interface CorpusGame {
   id: string;
-  date: string; // AAAA-MM-DD
-  homeTeam: string; // "<liga>.<slug>"
+  date: string;
+  homeTeam: string;
   awayTeam: string;
   homeScore: number;
   awayScore: number;
 }
-
 export interface ProviderGame {
   providerMatchId: number;
   kickoffUtc: string;
@@ -32,23 +15,16 @@ export interface ProviderGame {
   homeScore: number | null;
   awayScore: number | null;
 }
-
 export interface LinkResult {
-  /** providerMatchId → id del corpus. */
   links: Map<number, string>;
-  /** providerTeamId → equipo del corpus, con votos. */
   teamMap: Map<number, { team: string; votes: number; total: number; names: string[] }>;
   unmatched: ProviderGame[];
   stats: { anchored: number; secondPass: number; ambiguous: number };
 }
-
 const DAY_MS = 86_400_000;
-
 function tokens(text: string): Set<string> {
   return new Set(text.split("-").filter((t) => t.length > 1));
 }
-
-/** Parecido 0–1 entre un nombre del proveedor y un equipo del corpus. */
 export function teamSimilarity(providerName: string, corpusTeam: string): number {
   const a = slugifyTeamName(providerName);
   const b = corpusTeam.includes(".") ? corpusTeam.slice(corpusTeam.indexOf(".") + 1) : corpusTeam;
@@ -59,23 +35,16 @@ export function teamSimilarity(providerName: string, corpusTeam: string): number
   if (ta.size === 0 || tb.size === 0) return 0;
   let inter = 0;
   for (const t of ta) if (tb.has(t)) inter++;
-  if (inter === ta.size || inter === tb.size) return 0.85; // uno contiene al otro
+  if (inter === ta.size || inter === tb.size) return 0.85;
   return inter / (ta.size + tb.size - inter);
 }
-
 function dayOf(iso: string): number {
   return Date.parse(`${iso.slice(0, 10)}T00:00:00Z`);
 }
-
-/**
- * Las fechas del proveedor vienen en UTC y las del corpus en fecha local del partido; por eso
- * se acepta ±1 día.
- */
 function candidatesNear(byDay: Map<number, CorpusGame[]>, kickoffUtc: string): CorpusGame[] {
   const day = dayOf(kickoffUtc);
   return [day - DAY_MS, day, day + DAY_MS].flatMap((d) => byDay.get(d) ?? []);
 }
-
 export function linkProviderGames(
   corpus: readonly CorpusGame[],
   rows: readonly ProviderGame[],
@@ -87,7 +56,6 @@ export function linkProviderGames(
     if (list) list.push(game);
     else byDay.set(day, [game]);
   }
-
   const links = new Map<number, string>();
   const used = new Set<string>();
   const votes = new Map<number, Map<string, number>>();
@@ -102,8 +70,6 @@ export function linkProviderGames(
   };
   let anchored = 0;
   let ambiguous = 0;
-
-  // 1. Anclas por marcador + fecha + un nombre parecido.
   for (const row of rows) {
     if (row.homeScore === null || row.awayScore === null) continue;
     const matches = candidatesNear(byDay, row.kickoffUtc).filter(
@@ -124,8 +90,6 @@ export function linkProviderGames(
     vote(row.away.providerTeamId, row.away.name, game.awayTeam);
     anchored++;
   }
-
-  // 2. Mapa de equipos por mayoría.
   const teamMap: LinkResult["teamMap"] = new Map();
   for (const [teamId, perTeam] of votes) {
     const total = [...perTeam.values()].reduce((s, v) => s + v, 0);
@@ -134,8 +98,6 @@ export function linkProviderGames(
       teamMap.set(teamId, { team, votes: best, total, names: [...(names.get(teamId) ?? [])] });
     }
   }
-
-  // 3. Segunda pasada con el mapa.
   let secondPass = 0;
   for (const row of rows) {
     if (links.has(row.providerMatchId)) continue;
@@ -150,7 +112,6 @@ export function linkProviderGames(
     used.add(matches[0]!.id);
     secondPass++;
   }
-
   return {
     links,
     teamMap,

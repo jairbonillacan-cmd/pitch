@@ -1,15 +1,4 @@
-/**
- * Mercados derivados de la salida de Spacetime v3.0 (goles/puntos esperados y margen).
- *
- * - Fútbol: goles esperados por equipo λ_local = (T + M) / 2, λ_visita = (T − M) / 2 y una
- *   matriz de marcadores Poisson con la corrección de Dixon-Coles para marcadores bajos.
- * - NFL: margen ~ Normal(M, σ_m) con σ_m calibrada para que P(margen > 0) coincida con la
- *   probabilidad de victoria del motor; total ~ Normal(T, σ_t) y puntos por equipo
- *   ~ Normal(λ, σ_e). σ_t y σ_e son las dispersiones típicas de la NFL.
- */
-
 import { parseStrictFiniteNumber } from "@pitchlab/contracts";
-
 const DC_RHO = -0.11;
 const MAX_GOALS = 10;
 const NFL_TOTAL_SD = 13.5;
@@ -20,7 +9,6 @@ export interface GoalModel {
   kind: "goals";
   lambdaHome: number;
   lambdaAway: number;
-  /** matrix[h][a] = P(marcador h–a). */
   matrix: number[][];
 }
 
@@ -30,14 +18,12 @@ export interface PointsModel {
   expectedMargin: number;
   marginSd: number;
 }
-
 function poissonRow(lambda: number): number[] {
   const out = new Array<number>(MAX_GOALS + 1);
   out[0] = Math.exp(-lambda);
   for (let k = 1; k <= MAX_GOALS; k += 1) out[k] = (out[k - 1]! * lambda) / k;
   return out;
 }
-
 export function buildGoalModel(expectedTotal: number, expectedMargin: number): GoalModel | null {
   const lambdaHome = (expectedTotal + expectedMargin) / 2;
   const lambdaAway = (expectedTotal - expectedMargin) / 2;
@@ -63,7 +49,6 @@ export function buildGoalModel(expectedTotal: number, expectedMargin: number): G
   for (const row of matrix) for (let a = 0; a < row.length; a += 1) row[a] = row[a]! / total;
   return { kind: "goals", lambdaHome, lambdaAway, matrix };
 }
-
 function sumMatrix(model: GoalModel, keep: (h: number, a: number) => boolean): number {
   let s = 0;
   model.matrix.forEach((row, h) => row.forEach((p, a) => {
@@ -72,7 +57,6 @@ function sumMatrix(model: GoalModel, keep: (h: number, a: number) => boolean): n
   return s;
 }
 
-/** Φ: distribución normal estándar acumulada. */
 export function normalCdf(x: number): number {
   const t = 1 / (1 + 0.2316419 * Math.abs(x));
   const d = 0.3989422804014327 * Math.exp((-x * x) / 2);
@@ -80,8 +64,6 @@ export function normalCdf(x: number): number {
     d * t * (0.31938153 + t * (-0.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429))));
   return x >= 0 ? 1 - p : p;
 }
-
-/** Inversa de Φ por bisección (suficiente para calibrar una desviación). */
 function normalInv(p: number): number {
   let lo = -8;
   let hi = 8;
@@ -92,7 +74,6 @@ function normalInv(p: number): number {
   }
   return (lo + hi) / 2;
 }
-
 export function buildPointsModel(
   expectedTotal: number,
   expectedMargin: number,
@@ -107,15 +88,9 @@ export function buildPointsModel(
   }
   return { kind: "points", expectedTotal, expectedMargin, marginSd };
 }
-
 function overLine(value: number, line: number): boolean {
   return value > line;
 }
-
-/**
- * Probabilidad de una fila de mercado según el modelo; `null` si el mercado no se cubre
- * (la fila conserva entonces la probabilidad del snapshot).
- */
 export function derivedMarketProbability(
   model: GoalModel | PointsModel,
   market: string,
@@ -123,7 +98,6 @@ export function derivedMarketProbability(
   line: number | undefined,
 ): number | null {
   const sel = selection.toLowerCase();
-
   if (model.kind === "goals") {
     if (market === "totals") {
       const m = sel.match(/^(over|under)_(\d+(?:\.\d+)?)$/);
@@ -154,8 +128,6 @@ export function derivedMarketProbability(
     }
     return null;
   }
-
-  // NFL (puntos)
   if (market === "totals" && line !== undefined) {
     const over = 1 - normalCdf((line - model.expectedTotal) / NFL_TOTAL_SD);
     if (sel.startsWith("over")) return over;
@@ -163,7 +135,6 @@ export function derivedMarketProbability(
     return null;
   }
   if (market === "spreads" && line !== undefined) {
-    // La línea es del lado elegido: local −1.5 cubre si margen > 1.5.
     const homeSide = sel.startsWith("home");
     const awaySide = sel.startsWith("away");
     if (!homeSide && !awaySide) return null;

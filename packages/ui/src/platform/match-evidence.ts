@@ -1,8 +1,3 @@
-/**
- * Motor puro de Evidencia Histórica y Agrupación de Picks por Mercado (ADR-054).
- * Calcula tasas reales verificables (`X/5`, `X/N H2H`, ritmo proyectado, árbitro y conteos reales)
- * estrictamente a partir de datos presentes en el partido — cero números inventados.
- */
 import { parseStrictFiniteNumber } from "@pitchlab/contracts";
 import type {
   MatchIntelligenceV5View,
@@ -10,16 +5,13 @@ import type {
   PlatformGame,
   PlatformMarketRow,
 } from "./types";
-
 type HeadToHeadView = PlatformGame["headToHead"][number];
-
 export type MatchPickMarketGroupKey =
   | "resultado"
   | "goles"
   | "ambos"
   | "conteos"
   | "otros";
-
 export const MATCH_PICK_GROUP_LABELS: Readonly<Record<MatchPickMarketGroupKey, string>> = {
   resultado: "Resultado del partido",
   goles: "Goles y totales",
@@ -27,7 +19,6 @@ export const MATCH_PICK_GROUP_LABELS: Readonly<Record<MatchPickMarketGroupKey, s
   conteos: "Córners, faltas y tarjetas",
   otros: "Hándicaps y especiales",
 };
-
 export const MATCH_PICK_GROUP_ORDER: readonly MatchPickMarketGroupKey[] = [
   "resultado",
   "goles",
@@ -35,15 +26,12 @@ export const MATCH_PICK_GROUP_ORDER: readonly MatchPickMarketGroupKey[] = [
   "conteos",
   "otros",
 ];
-
 export type EvidenceTone = "high" | "mid" | "low" | "neutral";
-
 export interface PickEvidenceBullet {
   readonly label: string;
   readonly ratePct: number | null;
   readonly tone: EvidenceTone;
 }
-
 export interface EnrichedMatchPick {
   readonly id: string;
   readonly pick: MatchPick;
@@ -54,18 +42,14 @@ export interface EnrichedMatchPick {
   readonly evidenceAvgPct: number | null;
   readonly houseDecimal: number | null;
   readonly houseBookLabel: string | null;
-  /** Valor esperado implícito frente a la cuota de casa: `(p * cuotaCasa - 1) * 100`. */
   readonly valuePct: number | null;
-  /** Ventaja en puntos de probabilidad frente a la casa: `(p - 1 / cuotaCasa) * 100`. */
   readonly edgePts: number | null;
 }
-
 function toneForRate(pct: number): EvidenceTone {
   if (pct >= 70) return "high";
   if (pct >= 45) return "mid";
   return "low";
 }
-
 function parseFormLetters(raw: string | undefined): Array<"G" | "E" | "P"> {
   if (!raw) return [];
   const head = raw.split("·")[0] ?? raw;
@@ -76,14 +60,12 @@ function parseFormLetters(raw: string | undefined): Array<"G" | "E" | "P"> {
     .slice(0, 5)
     .map((ch) => (ch === "W" || ch === "G" ? "G" : ch === "D" || ch === "E" ? "E" : "P"));
 }
-
 function norm(value: string): string {
   return value
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase();
 }
-
 export function classifyPickGroup(pick: Pick<MatchPick, "market" | "marketGroup" | "label">): MatchPickMarketGroupKey {
   const hay = norm(`${pick.market ?? ""} ${pick.marketGroup} ${pick.label}`);
   if (
@@ -122,14 +104,12 @@ export function classifyPickGroup(pick: Pick<MatchPick, "market" | "marketGroup"
   }
   return "resultado";
 }
-
 function extractLineNumber(pick: Pick<MatchPick, "line" | "label" | "selectionKey">): number | null {
   if (typeof pick.line === "number" && Number.isFinite(pick.line)) return pick.line;
   const m = /(\d+(?:\.\d+)?)/.exec(`${pick.label} ${pick.selectionKey}`);
   if (!m) return null;
   return parseStrictFiniteNumber(m[1]);
 }
-
 function evaluateH2hForPick(
   h2h: readonly HeadToHeadView[],
   pick: MatchPick,
@@ -141,10 +121,8 @@ function evaluateH2hForPick(
   const sel = norm(pick.selectionKey);
   const homeNorm = norm(game.home.shortName || game.home.name);
   const awayNorm = norm(game.away.shortName || game.away.name);
-
   let hits = 0;
   let evaluated = 0;
-
   for (const row of recent) {
     const total = row.homeGoals + row.awayGoals;
     const hName = norm(row.home);
@@ -152,7 +130,6 @@ function evaluateH2hForPick(
     const awayWon = row.awayGoals > row.homeGoals;
     const drew = row.homeGoals === row.awayGoals;
     const currentHomeWasRowHome = hName.includes(homeNorm) || homeNorm.includes(hName);
-
     const group = classifyPickGroup(pick);
     if (group === "goles") {
       const line = extractLineNumber(pick);
@@ -171,7 +148,6 @@ function evaluateH2hForPick(
       const targetAway = sel.includes("away") || label.includes(awayNorm);
       const isDoubleChance = label.includes("o empate") || sel.includes("1x") || sel.includes("x2");
       const isDrawOnly = (sel === "draw" || label === "empate") && !isDoubleChance;
-
       if (isDrawOnly) {
         evaluated += 1;
         if (drew) hits += 1;
@@ -186,7 +162,6 @@ function evaluateH2hForPick(
       }
     }
   }
-
   if (evaluated < 2) return null;
   const pct = Math.round((hits / evaluated) * 100);
   return {
@@ -195,28 +170,23 @@ function evaluateH2hForPick(
     tone: toneForRate(pct),
   };
 }
-
 function evaluateFormForPick(
   game: PlatformGame,
   pick: MatchPick,
 ): PickEvidenceBullet | null {
   const group = classifyPickGroup(pick);
   if (group !== "resultado") return null;
-
   const homeFactor = game.factors.find((f) => /local/i.test(f.label));
   const awayFactor = game.factors.find((f) => /visit/i.test(f.label));
   const homeForm = parseFormLetters(homeFactor?.value);
   const awayForm = parseFormLetters(awayFactor?.value);
-
   const label = norm(pick.label);
   const sel = norm(pick.selectionKey);
   const homeNorm = norm(game.home.shortName || game.home.name);
   const awayNorm = norm(game.away.shortName || game.away.name);
   const isDoubleChance = label.includes("o empate") || sel.includes("1x") || sel.includes("x2");
-
   const picksHome = (sel.includes("home") || label.includes(homeNorm)) && !label.includes(awayNorm);
   const picksAway = (sel.includes("away") || label.includes(awayNorm)) && !label.includes(homeNorm);
-
   if (picksHome && homeForm.length >= 3) {
     const hits = homeForm.filter((r) => (isDoubleChance ? r === "G" || r === "E" : r === "G")).length;
     const pct = Math.round((hits / homeForm.length) * 100);
@@ -237,7 +207,6 @@ function evaluateFormForPick(
   }
   return null;
 }
-
 function evaluateModelContextBullets(
   game: PlatformGame,
   pick: MatchPick,
@@ -245,7 +214,6 @@ function evaluateModelContextBullets(
 ): PickEvidenceBullet[] {
   const bullets: PickEvidenceBullet[] = [];
   const group = classifyPickGroup(pick);
-
   if (group === "goles" && game.projection) {
     const line = extractLineNumber(pick);
     bullets.push({
@@ -257,7 +225,6 @@ function evaluateModelContextBullets(
       tone: "neutral",
     });
   }
-
   if (group === "conteos") {
     const hay = norm(`${pick.market ?? ""} ${pick.label}`);
     if (hay.includes("corner") && game.counts?.corners) {
@@ -290,7 +257,6 @@ function evaluateModelContextBullets(
       });
     }
   }
-
   if (bullets.length === 0 && pick.rationale) {
     bullets.push({
       label: pick.rationale.length > 88 ? `${pick.rationale.slice(0, 85)}…` : pick.rationale,
@@ -298,10 +264,8 @@ function evaluateModelContextBullets(
       tone: "neutral",
     });
   }
-
   return bullets;
 }
-
 function marketRowToPick(game: PlatformGame, row: PlatformMarketRow, idx: number): MatchPick {
   const isOver = row.selection.includes("over") || norm(row.label).includes("mas de");
   const isUnder = row.selection.includes("under") || norm(row.label).includes("menos de");
@@ -339,11 +303,6 @@ function marketRowToPick(game: PlatformGame, row: PlatformMarketRow, idx: number
     suggestedUnits: 1.0,
   };
 }
-
-/**
- * Combina los picks principales del partido con los mejores mercados adicionales (p >= 45 %),
- * deduplica por etiqueta y adjunta evidencia real verificable + cálculo de valor vs casa.
- */
 export function buildEnrichedMatchPicks(
   game: PlatformGame,
   markets: readonly PlatformMarketRow[],
@@ -351,7 +310,6 @@ export function buildEnrichedMatchPicks(
 ): EnrichedMatchPick[] {
   const seenLabels = new Set<string>();
   const combined: Array<{ pick: MatchPick; primary: boolean }> = [];
-
   for (const pk of game.picks) {
     const key = pk.isRedacted ? pk.id : norm(pk.label);
     if (seenLabels.has(key)) continue;
@@ -359,12 +317,10 @@ export function buildEnrichedMatchPicks(
     combined.push({ pick: pk, primary: true });
   }
 
-  // Añadir mercados adicionales con probabilidad accionable (>= 44 %) o con valor positivo real
   const extraMarkets = markets
     .filter((m) => m.p >= 0.44 || (m.edgePts !== null && m.edgePts > 0))
     .slice()
     .sort((a, b) => (b.edgePts ?? -99) - (a.edgePts ?? -99) || b.p - a.p);
-
   for (let i = 0; i < extraMarkets.length && combined.length < 18; i += 1) {
     const row = extraMarkets[i]!;
     const key = norm(row.label);
@@ -372,7 +328,6 @@ export function buildEnrichedMatchPicks(
     seenLabels.add(key);
     combined.push({ pick: marketRowToPick(game, row, i), primary: false });
   }
-
   return combined.map(({ pick, primary }) => {
     const groupKey = classifyPickGroup(pick);
     const evidence: PickEvidenceBullet[] = [];
@@ -383,7 +338,6 @@ export function buildEnrichedMatchPicks(
     for (const ctx of evaluateModelContextBullets(game, pick, v5)) {
       if (evidence.length < 3) evidence.push(ctx);
     }
-
     const numericRates = evidence
       .map((e) => e.ratePct)
       .filter((r): r is number => r !== null && Number.isFinite(r));
@@ -391,7 +345,6 @@ export function buildEnrichedMatchPicks(
       numericRates.length > 0
         ? Math.round(numericRates.reduce((s, n) => s + n, 0) / numericRates.length)
         : null;
-
     const houseDecimal =
       pick.marketDecimal !== null && pick.marketDecimal > 1 ? pick.marketDecimal : null;
     const valuePct =
@@ -402,7 +355,6 @@ export function buildEnrichedMatchPicks(
       houseDecimal !== null
         ? Math.round((pick.p - 1 / houseDecimal) * 1000) / 10
         : pick.edgePts;
-
     return {
       id: pick.id,
       pick,

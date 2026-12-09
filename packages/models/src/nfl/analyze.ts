@@ -1,7 +1,3 @@
-/**
- * Productor de `GameAnalysis` para NFL con el modelo v2 (ratings ajustados por rival).
- * Mantiene el contrato visible del pre-MVP. FD-16: sin nombres de proveedores ni algoritmos.
- */
 import {
   asMarketKey,
   formatCutTimestamp,
@@ -15,7 +11,6 @@ import { normalCdf } from "../math.js";
 import { predictNfl, type NflMatchRow, type NflPrediction, type NflRatingsModel } from "./ratings.js";
 import { formatNflForm, recentNflForm } from "./form.js";
 import { candidatesFromGroups, confidenceIndex, selectPicks } from "../picks.js";
-
 export interface NflAnalysisInput {
   game: GameDTO;
   model: NflRatingsModel;
@@ -24,21 +19,17 @@ export interface NflAnalysisInput {
   publishedAt: string;
   source: string;
   version?: string;
-  /** Partidos de la temporada (para mostrar la forma reciente). */
   recentResults?: readonly NflMatchRow[];
 }
-
 export function analyzeNflGameV2(input: NflAnalysisInput): GameAnalysis {
   const { game, model, teamRates, inputsAsOf, publishedAt, source } = input;
   const prediction = predictNfl(model, game.home.id, game.away.id, {
     neutralSite: game.neutralSite,
   });
-
   const pHome = prediction.pHome;
   const pAway = prediction.pAway;
   const homeSpread = prediction.spread.line;
   const spreadSign = homeSpread > 0 ? "+" : "";
-
   const marketGroups: AnalysisMarketGroup[] = [
     {
       group: "Ganador",
@@ -104,7 +95,6 @@ export function analyzeNflGameV2(input: NflAnalysisInput): GameAnalysis {
     ...alternateSpreadGroups(game, prediction, model),
     teamTotalsGroup(game, prediction, model),
   ];
-
   const probabilities: MarketProbability[] = marketGroups.flatMap((group) =>
     group.rows.map((row) => ({
       market: row.market,
@@ -114,12 +104,10 @@ export function analyzeNflGameV2(input: NflAnalysisInput): GameAnalysis {
       fairOdds: row.fairOdds,
     })),
   );
-
   const homeRate = teamRates[game.home.id];
   const awayRate = teamRates[game.away.id];
   const cut = formatCutTimestamp(inputsAsOf);
   const marginPrefix = prediction.margin > 0 ? "+" : "";
-
   const steps: string[] = [
     `Sincronizando NFL · corte ${cut}`,
     `Ofensiva y defensa ajustadas por rival · ${game.home.code} ${prediction.homePoints.toFixed(1)} / ${prediction.awayPoints.toFixed(1)}`,
@@ -128,7 +116,6 @@ export function analyzeNflGameV2(input: NflAnalysisInput): GameAnalysis {
     `Simulando escenarios de margen (σ ${model.sigmaMargin.toFixed(1)}) y total (σ ${model.sigmaTotal.toFixed(1)})`,
     `${probabilities.length} mercados listos`,
   ];
-
   const factors = [
     {
       key: "home_offense",
@@ -169,8 +156,6 @@ export function analyzeNflGameV2(input: NflAnalysisInput): GameAnalysis {
       detail: `total ${prediction.intervals.total[0].toFixed(1)} a ${prediction.intervals.total[1].toFixed(1)}`,
     },
   ];
-
-  // Forma reciente (informativa): últimos cinco resultados antes del partido.
   if (input.recentResults && input.recentResults.length > 0) {
     const matchDate = game.startTime.slice(0, 10);
     const homeForm = recentNflForm(input.recentResults, game.home.id, matchDate);
@@ -192,7 +177,6 @@ export function analyzeNflGameV2(input: NflAnalysisInput): GameAnalysis {
       });
     }
   }
-
   const picks = selectPicks(candidatesFromGroups(marketGroups), { maxScore: 70 });
   const homeRateN = teamRates[game.home.id];
   const awayRateN = teamRates[game.away.id];
@@ -206,7 +190,6 @@ export function analyzeNflGameV2(input: NflAnalysisInput): GameAnalysis {
     `${leaderName} gana en ${(Math.max(pHome, pAway) * 100).toFixed(0)} % de los escenarios, por ${Math.abs(prediction.margin).toFixed(1)} puntos en promedio.`,
     `Se esperan ${prediction.total.toFixed(1)} puntos: ${prediction.homePoints.toFixed(1)} de ${game.home.shortName} y ${prediction.awayPoints.toFixed(1)} de ${game.away.shortName}.`,
   ];
-
   return {
     game: game.id,
     picks: picks.map((pk) => ({ ...pk, market: asMarketKey(pk.market) })),
@@ -234,8 +217,6 @@ export function analyzeNflGameV2(input: NflAnalysisInput): GameAnalysis {
     source,
   };
 }
-
-/** Hándicaps alternativos (±3.5 y ±7.5) derivados de la normal del margen. */
 function alternateSpreadGroups(
   game: GameDTO,
   prediction: NflPrediction,
@@ -243,14 +224,12 @@ function alternateSpreadGroups(
 ): AnalysisMarketGroup[] {
   const sigma = Math.max(1, model.sigmaMargin);
   const coverAt = (line: number) => normalCdf((prediction.margin + line) / sigma);
-
   return [3.5, 7.5].map((abs) => {
     const homeLine = prediction.margin >= 0 ? -abs : abs;
     const awayLine = -homeLine;
     const pHome = coverAt(homeLine);
     const pAway = 1 - pHome;
     const fmt = (line: number) => `${line > 0 ? "+" : ""}${line.toFixed(1)}`;
-
     return {
       group: `Hándicap alternativo ${fmt(homeLine)}`,
       rows: [
@@ -274,8 +253,6 @@ function alternateSpreadGroups(
     };
   });
 }
-
-/** Puntos por equipo con la mitad de la varianza del total. */
 function teamTotalsGroup(
   game: GameDTO,
   prediction: NflPrediction,
@@ -286,7 +263,6 @@ function teamTotalsGroup(
   const awayLine = Math.floor(prediction.awayPoints) + 0.5;
   const homeOver = 1 - normalCdf((homeLine - prediction.homePoints) / sigma);
   const awayOver = 1 - normalCdf((awayLine - prediction.awayPoints) / sigma);
-
   return {
     group: "Puntos por equipo",
     rows: [

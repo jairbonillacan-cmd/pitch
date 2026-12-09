@@ -1,6 +1,5 @@
 import { loadAllActiveLeagueSnapshots, PRODUCT_LEAGUES } from "./snapshots";
 
-/** Hora de inicio de un partido según los snapshots del servidor (fuente de verdad). */
 export function findGameKickoff(gameId: string): Date | null {
   const envelopes = loadAllActiveLeagueSnapshots();
   for (const league of PRODUCT_LEAGUES) {

@@ -2,7 +2,6 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { canonicalTeamHref } from "@pitchlab/contracts";
 import { teamExistsInSnapshots } from "../../../../../src/server/team-profile";
 
-/** Redirección permanente 308 desde `/app/<league>/teams/<teamId>` hacia `/app/<league>/t/<teamSlug>`. */
 export default async function LegacyTeamRedirectPage({
   params,
   searchParams,

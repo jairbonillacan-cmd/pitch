@@ -1,16 +1,3 @@
-/**
- * Adaptador legal `api_only` para The Odds API v4 (`https://api.the-odds-api.com/v4/`).
- * Portado de `web-scraping:scrapers/sources/the_odds_api.py` e integrado con `mappings.ts`,
- * presupuesto mensual para plan gratuito y el validador común de Parte 3.
- *
- * Presupuesto de créditos (plan gratuito Starter = 500 créditos/mes):
- * - Cada llamada a `/odds` cuesta `n_mercados × n_regiones` créditos por liga. `/events` es gratis.
- * - Por defecto pide `regions=eu` y `markets=h2h`: 1 crédito por liga consultada.
- * - Variables opcionales: `THE_ODDS_API_MONTHLY_CREDITS` (`500`; `0` = sin tope),
- *   `THE_ODDS_API_RESERVE_CREDITS` (`25`), `THE_ODDS_API_MIN_INTERVAL_MINUTES` (`180`),
- *   `THE_ODDS_API_LOOKAHEAD_HOURS` (`48`), `THE_ODDS_API_REGIONS` (`eu`),
- *   `THE_ODDS_API_MARKETS` (`h2h`) y `THE_ODDS_API_LEAGUES` (CSV).
- */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { parseStrictFiniteNumber } from "@pitchlab/contracts";
@@ -27,12 +14,10 @@ import {
   SOURCE_LEGAL_REGISTRY,
   type OddsSourceAdapter,
 } from "./legal-registry.js";
-
 export const THE_ODDS_API_BASE_URL = "https://api.the-odds-api.com/v4";
 export const DEFAULT_THE_ODDS_API_REGIONS = "eu";
 export const DEFAULT_THE_ODDS_API_MARKETS = "h2h";
 export const THE_ODDS_API_BUDGET_FILENAME = "the_odds_api_budget.json";
-
 export const LEAGUE_TO_THE_ODDS_SPORT_KEY: Readonly<Record<CanonicalLeague, string>> = {
   "liga-mx": "soccer_mexico_ligamx",
   "premier-league": "soccer_epl",
@@ -42,15 +27,13 @@ export const LEAGUE_TO_THE_ODDS_SPORT_KEY: Readonly<Record<CanonicalLeague, stri
   "ligue-1": "soccer_france_ligue_one",
   nfl: "americanfootball_nfl",
 };
-
 const BOOKMAKER_KEY_MAP: Readonly<Record<string, string>> = {
-  // Casas sharp
+
   pinnacle: "pinnacle",
   smarkets: "smarkets",
   betfair_ex_eu: "betfair_exchange",
   betfair_ex_uk: "betfair_exchange",
   betfair_ex_au: "betfair_exchange",
-  // Casas recreativas autorizadas vía API oficial
   bet365: "bet365",
   draftkings: "draftkings",
   fanduel: "fanduel",
@@ -63,23 +46,19 @@ const BOOKMAKER_KEY_MAP: Readonly<Record<string, string>> = {
   unibet_eu: "unibet",
   betonlineag: "betonline",
 };
-
 interface RawOutcome {
   name?: unknown;
   price?: unknown;
   point?: unknown;
 }
-
 interface RawMarket {
   key?: unknown;
   outcomes?: unknown;
 }
-
 interface RawBookmaker {
   key?: unknown;
   markets?: unknown;
 }
-
 interface RawOddsEvent {
   home_team?: unknown;
   away_team?: unknown;
@@ -96,7 +75,6 @@ export function parseTheOddsApiEvents(params: {
 }): OddsSnapshotRow[] {
   const capturedIso = normalizeUtcIsoSeconds(params.capturedAtIso);
   const candidates: OddsSnapshotRow[] = [];
-
   for (const rawEv of params.eventsPayload) {
     if (!rawEv || typeof rawEv !== "object") continue;
     const ev = rawEv as RawOddsEvent;
@@ -104,7 +82,6 @@ export function parseTheOddsApiEvents(params: {
     const awayRaw = String(ev.away_team ?? "").trim();
     const commenceRaw = String(ev.commence_time ?? "").trim();
     if (!homeRaw || !awayRaw || !commenceRaw) continue;
-
     let resolvedEvent: ReturnType<typeof buildCanonicalOddsEventId>;
     try {
       resolvedEvent = buildCanonicalOddsEventId({
@@ -118,7 +95,6 @@ export function parseTheOddsApiEvents(params: {
       continue;
     }
     if (!resolvedEvent) continue;
-
     const bookmakers = Array.isArray(ev.bookmakers) ? ev.bookmakers : [];
     for (const rawBm of bookmakers) {
       if (!rawBm || typeof rawBm !== "object") continue;
@@ -126,7 +102,6 @@ export function parseTheOddsApiEvents(params: {
       const bmKey = String(bm.key ?? "").trim().toLowerCase();
       const canonBook = BOOKMAKER_KEY_MAP[bmKey];
       if (!canonBook) continue;
-
       const markets = Array.isArray(bm.markets) ? bm.markets : [];
       for (const rawMkt of markets) {
         if (!rawMkt || typeof rawMkt !== "object") continue;
@@ -136,7 +111,6 @@ export function parseTheOddsApiEvents(params: {
           (o): o is RawOutcome => Boolean(o && typeof o === "object"),
         );
         if (outcomes.length === 0) continue;
-
         if (mKey === "h2h") {
           const hasDraw = outcomes.some((o) => {
             const n = String(o.name ?? "").trim().toLowerCase();
@@ -144,7 +118,6 @@ export function parseTheOddsApiEvents(params: {
           });
           const canonMkt =
             hasDraw || resolvedEvent.sport === "football" ? "1x2" : "moneyline";
-
           for (const out of outcomes) {
             const oName = String(out.name ?? "").trim();
             const oLow = oName.toLowerCase();
@@ -158,7 +131,6 @@ export function parseTheOddsApiEvents(params: {
               else if (oSlug === resolvedEvent.awaySlug) sel = "away";
             }
             if (!sel) continue;
-
             candidates.push({
               event_id: resolvedEvent.eventId,
               sport: resolvedEvent.sport,
@@ -177,7 +149,6 @@ export function parseTheOddsApiEvents(params: {
           const canonMkt = resolvedEvent.sport === "football" ? "ah" : "spread";
           const mappedSides: Array<{ sel: string; price: number }> = [];
           let homeLine: number | null = null;
-
           for (const out of outcomes) {
             const oName = String(out.name ?? "").trim();
             const oSlug = resolveOddsTeamSlug(params.appLeague, oName);
@@ -248,25 +219,20 @@ export function parseTheOddsApiEvents(params: {
       }
     }
   }
-
   return validateOddsTickBatch(candidates, { nowMs: params.nowMs }).acceptedRows;
 }
-
 export interface OddsApiBudgetConfig {
-  /** Créditos mensuales; `null` desactiva el tope (planes de pago). */
   monthlyCredits: number | null;
   reserveCredits: number;
   minIntervalMinutes: number;
   lookaheadHours: number;
 }
-
 export const UNLIMITED_ODDS_API_BUDGET: OddsApiBudgetConfig = {
   monthlyCredits: null,
   reserveCredits: 0,
   minIntervalMinutes: 0,
   lookaheadHours: 48,
 };
-
 export interface OddsApiBudgetReport {
   creditsPerCall: number;
   regions: string;
@@ -292,31 +258,25 @@ function readEnvNumber(
   }
   return parsed;
 }
-
 function csvCount(value: string): number {
   return value
     .split(",")
     .map((p) => p.trim())
     .filter(Boolean).length;
 }
-
 function parseIntHeader(value: string | undefined): number | null {
   if (!value) return null;
   const parsed = parseStrictFiniteNumber(value);
   return parsed !== null ? Math.trunc(parsed) : null;
 }
-
 function utcMonthKey(ms: number): string {
   const d = new Date(ms);
   return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}`;
 }
-
 function utcDayKey(ms: number): string {
   const d = new Date(ms);
   return `${utcMonthKey(ms)}-${String(d.getUTCDate()).padStart(2, "0")}`;
 }
-
-/** Construye la configuración de presupuesto mensual de The Odds API desde el entorno. */
 export function resolveOddsApiBudgetConfig(
   env: Readonly<Record<string, string | undefined>>,
 ): OddsApiBudgetConfig {
@@ -328,20 +288,16 @@ export function resolveOddsApiBudgetConfig(
     lookaheadHours: readEnvNumber(env, "THE_ODDS_API_LOOKAHEAD_HOURS", 48),
   };
 }
-
-/** Libro de gasto mensual persistido en JSON para no agotar créditos del plan gratuito. */
 export class OddsApiBudget {
   month = "";
   creditsUsed = 0;
   byDay: Record<string, number> = {};
   lastCallByLeague: Record<string, string> = {};
   remainingHeader: number | null = null;
-
   constructor(
     readonly config: OddsApiBudgetConfig,
     readonly path: string | null = null,
   ) {}
-
   static load(config: OddsApiBudgetConfig, path: string | null = null): OddsApiBudget {
     const budget = new OddsApiBudget(config, path);
     if (path && existsSync(path)) {
@@ -366,18 +322,15 @@ export class OddsApiBudget {
     }
     return budget;
   }
-
   private rollMonth(nowMs: number): void {
     const m = utcMonthKey(nowMs);
     if (this.month !== m) {
       this.month = m;
       this.creditsUsed = 0;
       this.byDay = {};
-      // Al reiniciar el mes, descartar el encabezado del ciclo previo evita bloqueo permanente por reserva.
       this.remainingHeader = null;
     }
   }
-
   dailyAllowance(nowMs: number): number | null {
     if (this.config.monthlyCredits === null) return null;
     this.rollMonth(nowMs);
@@ -390,7 +343,6 @@ export class OddsApiBudget {
     const daysLeft = Math.max(1, daysInMonth - d.getUTCDate() + 1);
     return Math.max(0, available / daysLeft);
   }
-
   check(sportKey: string, cost: number, nowMs: number): string | null {
     this.rollMonth(nowMs);
     const lastIso = this.lastCallByLeague[sportKey];
@@ -414,7 +366,6 @@ export class OddsApiBudget {
     }
     return null;
   }
-
   record(sportKey: string, cost: number, nowMs: number, remaining: number | null): void {
     this.rollMonth(nowMs);
     const today = utcDayKey(nowMs);
@@ -425,7 +376,6 @@ export class OddsApiBudget {
       this.remainingHeader = Math.trunc(remaining);
     }
   }
-
   save(): void {
     if (!this.path) return;
     mkdirSync(dirname(this.path), { recursive: true });
@@ -441,7 +391,6 @@ export class OddsApiBudget {
     writeFileSync(this.path, JSON.stringify(payload, null, 2) + "\n", "utf8");
   }
 }
-
 export class TheOddsApiAdapter implements OddsSourceAdapter {
   readonly metadata = SOURCE_LEGAL_REGISTRY.the_odds_api!;
   readonly lastQuotaHeaders: Record<string, string> = {};
@@ -454,14 +403,12 @@ export class TheOddsApiAdapter implements OddsSourceAdapter {
   private readonly precheckEvents: boolean;
   private readonly leagueFilter: Set<string> | null;
   private memoryBudget: OddsApiBudget | null = null;
-
   constructor(
     private readonly options: {
       env?: Readonly<Record<string, string | undefined>>;
       transport?: CleanHttpTransport;
       regions?: string;
       markets?: string;
-      /** Ligas que cubre otra fuente y no se piden aquí (ahorra cuota). */
       excludeLeagues?: readonly CanonicalLeague[];
       budget?: OddsApiBudgetConfig;
       budgetPath?: string | null;
@@ -488,11 +435,9 @@ export class TheOddsApiAdapter implements OddsSourceAdapter {
       ? new Set(rawFilter.split(",").map((p) => p.trim()).filter(Boolean))
       : null;
   }
-
   get creditsPerCall(): number {
     return Math.max(1, csvCount(this.markets)) * Math.max(1, csvCount(this.regions));
   }
-
   private async hasEventsInWindow(
     apiKey: string,
     sportKey: string,
@@ -515,7 +460,6 @@ export class TheOddsApiAdapter implements OddsSourceAdapter {
     const payload = JSON.parse(resp.bodyText) as unknown;
     return Array.isArray(payload) && payload.length > 0;
   }
-
   async fetchSnapshots(
     params: {
       activeLeagues?: readonly CanonicalLeague[];
@@ -529,7 +473,6 @@ export class TheOddsApiAdapter implements OddsSourceAdapter {
       params.capturedAtIso ?? new Date().toISOString(),
     );
     const nowMs = Date.parse(capturedAtIso);
-
     if (this.budgetPath !== null || this.memoryBudget === null) {
       this.memoryBudget = OddsApiBudget.load(this.budgetConfig, this.budgetPath);
     }
@@ -537,7 +480,6 @@ export class TheOddsApiAdapter implements OddsSourceAdapter {
     const cost = this.creditsPerCall;
     const fetched: string[] = [];
     const skipped: Record<string, string> = {};
-
     const targetLeagues: readonly CanonicalLeague[] =
       params.activeLeagues ??
       (Object.keys(LEAGUE_TO_THE_ODDS_SPORT_KEY) as CanonicalLeague[]);
@@ -551,7 +493,6 @@ export class TheOddsApiAdapter implements OddsSourceAdapter {
         if (this.leagueFilter && !this.leagueFilter.has(sportKey) && !this.leagueFilter.has(league)) {
           continue;
         }
-
         let skipReason = budget.check(sportKey, cost, nowMs);
         if (skipReason === null && this.precheckEvents) {
           const hasUpcoming = await this.hasEventsInWindow(apiKey, sportKey, nowMs);
@@ -585,7 +526,6 @@ export class TheOddsApiAdapter implements OddsSourceAdapter {
         const remaining = parseIntHeader(resp.headers["x-requests-remaining"]);
         budget.record(sportKey, actualCost, nowMs, remaining);
         fetched.push(sportKey);
-
         const payload = JSON.parse(resp.bodyText) as unknown;
         if (Array.isArray(payload)) {
           const rows = parseTheOddsApiEvents({
@@ -613,7 +553,6 @@ export class TheOddsApiAdapter implements OddsSourceAdapter {
       todayAllowance: allowance === null ? null : Math.round(allowance * 100) / 100,
       remainingHeader: budget.remainingHeader,
     };
-
     return allRows;
   }
 }

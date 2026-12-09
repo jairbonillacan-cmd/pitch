@@ -1,22 +1,12 @@
-/**
- * Perfiles de ejemplo de Comunidad (marcados «Ejemplo» en la UI).
- *
- * Su bitácora se genera de forma determinista a partir de su récord publicado
- * (picks cerrados, cumplidos, saldo y ventaja contra el cierre), para que el
- * perfil, las estadísticas y el ranking cuadren entre sí. Nada de esto se usa
- * para perfiles reales: esos salen del journal de cada persona.
- */
 import { parseStrictFiniteNumber, type LeagueId } from "@pitchlab/contracts";
 import type { LeaderboardAnalyst } from "./profile-stats";
 import { TIPSTER_CREATORS } from "./spacetime-catalog";
 import { formatOddsValue } from "./access-guard";
 import type { JournalEntry, MatchPick, PlatformGame, SocialPost } from "./types";
-
 export interface ExampleTeam {
   slug: string;
   name: string;
 }
-
 export interface ExampleGameMeta {
   league: LeagueId;
   leagueLabel: string;
@@ -25,7 +15,6 @@ export interface ExampleGameMeta {
   score?: { home: number; away: number };
   kickoffIso: string;
 }
-
 interface LeagueTemplate {
   league: LeagueId;
   label: string;
@@ -33,7 +22,6 @@ interface LeagueTemplate {
   picks: readonly ((home: ExampleTeam, away: ExampleTeam) => string)[];
   sport: "soccer" | "football";
 }
-
 const LEAGUES: Record<string, LeagueTemplate> = {
   nfl: {
     league: "nfl" as LeagueId,
@@ -120,7 +108,6 @@ const LEAGUES: Record<string, LeagueTemplate> = {
     ],
   },
 };
-
 export interface ExampleAnalystSpec {
   handle: string;
   name: string;
@@ -138,23 +125,19 @@ export interface ExampleAnalystSpec {
   followers: number;
   following: number;
 }
-
 function parseNum(raw: string): number {
   return Number.parseFloat(raw.replace(/[^0-9.-]/g, "")) || 0;
 }
-
 const TIPSTER_LEAGUES: Record<string, readonly (keyof typeof LEAGUES)[]> = {
   sofia_nfl: ["nfl", "liga-mx", "premier-league"],
   carlos_quant: ["premier-league", "laliga"],
   diego_tactico: ["liga-mx", "nfl"],
 };
-
 const TIPSTER_FOLLOWERS: Record<string, [number, number]> = {
   sofia_nfl: [763, 28],
   carlos_quant: [612, 41],
   diego_tactico: [438, 35],
 };
-
 const EXAMPLE_SOCIOS: readonly ExampleAnalystSpec[] = [
   {
     handle: "mariana_t",
@@ -259,7 +242,6 @@ const EXAMPLE_SOCIOS: readonly ExampleAnalystSpec[] = [
     following: 12,
   },
 ];
-
 export const EXAMPLE_ANALYST_SPECS: readonly ExampleAnalystSpec[] = [
   ...TIPSTER_CREATORS.filter((c) => c.isExample).map<ExampleAnalystSpec>((c) => ({
     handle: c.handle,
@@ -280,11 +262,6 @@ export const EXAMPLE_ANALYST_SPECS: readonly ExampleAnalystSpec[] = [
   })),
   ...EXAMPLE_SOCIOS,
 ];
-
-/* ---------------------------------------------------------------------------
-   Generador determinista
-   ------------------------------------------------------------------------- */
-
 function hashString(value: string): number {
   let h = 2166136261;
   for (let i = 0; i < value.length; i += 1) {
@@ -303,22 +280,12 @@ function mulberry32(seed: number): () => number {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
-
 const exampleGameMeta = new Map<string, ExampleGameMeta>();
 const journalCache = new Map<string, JournalEntry[]>();
-
-/** Partido de un pick de ejemplo (escudos, marcador e inicio). */
 export function getExampleGameMeta(gameId: string): ExampleGameMeta | undefined {
   return exampleGameMeta.get(gameId);
 }
-
 const PARLAYS_PER_ANALYST = 4;
-
-/**
- * Bitácora cerrada de un perfil de ejemplo: exactamente `settled` picks, `won`
- * cumplidos, saldo `netUnits` (1u por pick) y ventaja media ≈ `clvAvg`.
- * Las fechas caen entre `joinedAt` y `today`, más densas cerca de hoy.
- */
 export function generateExampleJournal(
   spec: ExampleAnalystSpec,
   today: Date = new Date(),
@@ -327,12 +294,9 @@ export function generateExampleJournal(
   const cacheKey = `${spec.handle}:${dayKey}`;
   const cached = journalCache.get(cacheKey);
   if (cached) return cached;
-
   const rand = mulberry32(hashString(spec.handle));
   const n = spec.settled;
   const lost = n - spec.won;
-
-  // Quiénes se cumplen: barajado determinista.
   const order = Array.from({ length: n }, (_, i) => i);
   for (let i = n - 1; i > 0; i -= 1) {
     const j = Math.floor(rand() * (i + 1));
@@ -340,17 +304,14 @@ export function generateExampleJournal(
   }
   const wonSet = new Set(order.slice(0, spec.won));
 
-  // Momios: se escalan los cumplidos para que el saldo cuadre exacto.
   const raw = Array.from({ length: n }, () => 1.55 + rand() * 0.8);
   const targetWonProfit = spec.netUnits + lost;
   const wonRawProfit = raw.reduce((s, d, i) => (wonSet.has(i) ? s + (d - 1) : s), 0);
   const k = spec.won > 0 && wonRawProfit > 0 ? targetWonProfit / wonRawProfit : 1;
   const decimals = raw.map((d, i) => (wonSet.has(i) ? 1 + (d - 1) * k : d));
-
   const joined = new Date(`${spec.joinedAt}T12:00:00Z`).getTime();
   const end = today.getTime() - 30 * 60 * 60 * 1000;
   const span = Math.max(end - joined, 24 * 60 * 60 * 1000);
-
   const entries: JournalEntry[] = [];
   for (let i = 0; i < n; i += 1) {
     const leagueKey = spec.leagues[Math.floor(rand() * spec.leagues.length)]!;
@@ -361,17 +322,14 @@ export function generateExampleJournal(
     const home = tpl.teams[hi]!;
     const away = tpl.teams[ai]!;
     const pickLabel = tpl.picks[Math.floor(rand() * tpl.picks.length)]!(home, away);
-
     const sealedMs = end - span * Math.pow(rand(), 1.6);
     const leadHours = 6 + Math.floor(rand() * 60);
     const kickoffMs = Math.min(sealedMs + leadHours * 60 * 60 * 1000, today.getTime() - 4 * 60 * 60 * 1000);
-
     const userDecimal = Math.round(decimals[i]! * 100) / 100;
     const clvPct = Math.round((spec.clvAvg + (rand() - 0.5) * 6) * 10) / 10;
     const p = Math.min(0.92, Math.max(0.3, 1 / userDecimal + clvPct / 100));
     const fairDecimal = Math.round((1 / p) * 100) / 100;
     const status: JournalEntry["status"] = wonSet.has(i) ? "won" : "lost";
-
     const gameId = `ex-${spec.handle}-${i}`;
     exampleGameMeta.set(gameId, {
       league: tpl.league,
@@ -380,7 +338,6 @@ export function generateExampleJournal(
       away,
       kickoffIso: new Date(kickoffMs).toISOString(),
     });
-
     const sealedIso = new Date(sealedMs).toISOString();
     entries.push({
       id: `${gameId}-j`,
@@ -399,8 +356,6 @@ export function generateExampleJournal(
       sealedAtIso: sealedIso,
     });
   }
-
-  // Algunos boletos combinados: reutilizan picks existentes como piernas.
   const parlayCount = Math.min(PARLAYS_PER_ANALYST, Math.floor(n / 20));
   for (let i = 0; i < parlayCount; i += 1) {
     const idx = Math.floor((i + 0.5) * (n / parlayCount));
@@ -435,18 +390,14 @@ export function generateExampleJournal(
       fairDecimal: Math.round((1 / legsP) * 100) / 100,
     };
   }
-
   entries.sort((a, b) => (b.sealedAtIso ?? "").localeCompare(a.sealedAtIso ?? ""));
   journalCache.set(cacheKey, entries);
   return entries;
 }
-
 export function getExampleAnalystSpec(handle: string): ExampleAnalystSpec | undefined {
   const clean = handle.toLowerCase();
   return EXAMPLE_ANALYST_SPECS.find((s) => s.handle === clean);
 }
-
-/** Filas de ejemplo para el leaderboard compartido. */
 export function exampleLeaderboardRows(today: Date = new Date()): LeaderboardAnalyst[] {
   return EXAMPLE_ANALYST_SPECS.map((spec) => ({
     handle: spec.handle,
@@ -461,11 +412,6 @@ export function exampleLeaderboardRows(today: Date = new Date()): LeaderboardAna
     journal: generateExampleJournal(spec, today),
   }));
 }
-
-/**
- * Picks abiertos de un perfil de ejemplo sobre partidos próximos reales del
- * dataset (máx. `limit`), registrados antes del inicio.
- */
 export function exampleOpenEntries(
   spec: ExampleAnalystSpec,
   games: ReadonlyArray<PlatformGame>,
@@ -507,33 +453,19 @@ export function exampleOpenEntries(
     };
   });
 }
-
-/* ---------------------------------------------------------------------------
-   Publicaciones de ejemplo con su pick real del dataset
-   ------------------------------------------------------------------------- */
-
 function bestPickOf(game: PlatformGame): MatchPick | null {
   const picks = [...game.picks].filter((p) => p.p >= 0.5 && p.p <= 0.85);
   if (picks.length === 0) return null;
   picks.sort((a, b) => (b.edgePts ?? -1) - (a.edgePts ?? -1) || b.p - a.p);
   return picks[0]!;
 }
-
 function unitsFromBadge(badge: string): number {
   const m = badge.match(/(\d+(?:\.\d+)?)u/);
   return m ? (parseStrictFiniteNumber(m[1]) ?? 1) : 1;
 }
-
 function pct(p: number): string {
   return `${(p * 100).toFixed(1)} %`;
 }
-
-/**
- * Les da a las publicaciones de ejemplo un pick de un partido real del
- * dataset (mismo deporte/liga cuando se puede) y reescribe su texto con datos:
- * momio, momio justo y probabilidad. Las que no encuentran partido se quedan
- * sin pick (y sin «Copiar a mi bitácora»).
- */
 export function attachExamplePostPicks(
   posts: ReadonlyArray<SocialPost>,
   games: ReadonlyArray<PlatformGame>,
@@ -557,7 +489,6 @@ export function attachExamplePostPicks(
     }
     return null;
   };
-
   return posts.map((post) => {
     if (!post.isExample || post.pick) return post;
     const closed = /cumplid/i.test(post.pickBadge) || /cumplid/i.test(post.createdAt);
@@ -612,9 +543,4 @@ export function attachExamplePostPicks(
     };
   });
 }
-
-/**
- * Alias de la beta con PIN que también apuntan a tu perfil (con cuenta no hay alias). Vive en
- * este módulo plano (no "use client") para que el servidor lo use sin arrastrar la UI.
- */
 export const OWN_PROFILE_ALIASES = ["jair", "jair_founder", "socio_pl"] as const;

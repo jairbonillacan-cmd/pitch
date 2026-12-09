@@ -119,7 +119,6 @@ export function OnboardingSurfaceV4({
       `Perfil guardado (${favoriteLeagues.length} ligas · 1.0u = $${unitMxn} MXN simulados).`,
       "success",
     );
-    // Con cuentas, el servidor decide el acceso al entrar a /app (sesión, registro y Pase).
     if (accountsEnabled) {
       navigateTo("/app");
       return;
@@ -165,7 +164,6 @@ export function OnboardingSurfaceV4({
               </p>
             </div>
 
-            {/* 1. Ligas prioritarias */}
             <div className="space-y-3">
               <h2 className="m-0 text-base font-extrabold">
                 1. Elige tus ligas prioritarias
@@ -206,7 +204,6 @@ export function OnboardingSurfaceV4({
 
             <div className="ticket-perf" />
 
-            {/* 2. Perfil de riesgo */}
             <div className="space-y-3">
               <h2 className="m-0 text-base font-extrabold">
                 2. Tu perfil de riesgo predeterminado
@@ -270,7 +267,6 @@ export function OnboardingSurfaceV4({
 
             <div className="ticket-perf" />
 
-            {/* 3. Unidad base MXN y formato de momio */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-2">
                 <h2 className="m-0 text-sm font-extrabold">
@@ -324,7 +320,6 @@ export function OnboardingSurfaceV4({
               </div>
             </div>
 
-            {/* Confirmación +18 (solo si aún no tiene cuenta) y CTA blanco */}
             <div
               className="glass-ring rounded-xl p-4 space-y-2.5 text-xs"
               style={{
@@ -461,7 +456,6 @@ export function PublicSharedPickSurface({
   return (
     <PublicSiteShell hasSession={hasSession || hasAccountSession}>
       <div className="pl-page-enter max-w-3xl mx-auto px-4 sm:px-6 pt-8 sm:pt-10 space-y-6">
-        {/* Boleto oscuro auténtico estilo shows.link */}
         <article className="share-ticket-card glass-ring glass-ring--featured p-6 sm:p-8 space-y-5">
           <LensGlowOrbs primaryColor={homeColor} secondaryColor={awayColor} />
 
@@ -584,7 +578,6 @@ export function PublicSharedPickSurface({
                   </span>
                 </div>
 
-                {/* Duelo de escudos */}
                 <div className="flex flex-wrap items-center justify-between gap-3 py-1">
                   <div className="flex items-center gap-3">
                     <CrestPedestal glowColor={homeColor} size="sm">
@@ -632,7 +625,6 @@ export function PublicSharedPickSurface({
                   </div>
                 </div>
 
-                {/* Pick semanal desbloqueado o protegido */}
                 {canRevealUnlockedPick ? (
                   <div
                     className="rounded-2xl p-4 sm:p-5 space-y-2.5"
@@ -719,7 +711,6 @@ export function PublicSharedPickSurface({
 
                 <div className="ticket-perf" />
 
-                {/* Candado explícito sobre los otros 4 picks del mismo partido */}
                 <div className="space-y-2.5">
                   <div className="flex items-center justify-between gap-2">
                     <h2
@@ -790,7 +781,6 @@ export function PublicSharedPickSurface({
 
             <div className="ticket-perf" />
 
-            {/* CTA 1-clic para canjear código o activar prueba */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
               <div className="text-xs space-y-0.5">
                 <strong className="block text-sm" style={{ color: "var(--share-card-fg)" }}>

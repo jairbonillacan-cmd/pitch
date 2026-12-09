@@ -2,7 +2,6 @@ import React from "react";
 import { LeagueBadge, ProbSplit, TeamBadge } from "../../sports";
 import type { LandingHeroLeagueCard } from "./PublicSiteSections";
 
-/** Momio americano de ejemplo para «Tu momio» en la vista previa de /signup. */
 export const SIGNUP_EXAMPLE_HOUSE_AMERICAN = -200;
 
 function americanToImpliedProbability(american: number): number {
@@ -26,15 +25,10 @@ export interface SignupOddsComparison {
   houseAmerican: string;
   impliedPct: string;
   modelPct: string;
-  /** Diferencia en puntos con signo y un decimal, p. ej. «+5.6». */
   diffPts: string;
   diffPositive: boolean;
 }
 
-/**
- * Compara la probabilidad del modelo con la implícita de un momio de casa.
- * Diferencia = (p − implícita) × 100, en puntos, con un decimal y signo.
- */
 export function compareModelWithHouseOdds(
   probability: number,
   houseAmerican: number = SIGNUP_EXAMPLE_HOUSE_AMERICAN,
@@ -50,7 +44,6 @@ export function compareModelWithHouseOdds(
     diffPositive: diff > 0,
   };
 }
-
 function CheckIcon(): React.JSX.Element {
   return (
     <svg
@@ -69,18 +62,11 @@ function CheckIcon(): React.JSX.Element {
     </svg>
   );
 }
-
 export interface SignupPreviewMarket {
   label: string;
   p: number;
   fairAmerican: string;
 }
-
-/**
- * Mercado de la vista previa: en fútbol, «{favorito} o empate» (doble
- * oportunidad, suma del favorito y el empate); si no hay empate, lo más
- * probable tal cual.
- */
 export function selectSignupPreviewMarket(
   card: LandingHeroLeagueCard,
 ): SignupPreviewMarket {
@@ -104,11 +90,6 @@ export function selectSignupPreviewMarket(
       fairAmericanFromProbability(card.mostProbable.p),
   };
 }
-
-/**
- * Momio de casa de ejemplo: −200 cuando el mercado pasa de 60 %; si no, uno
- * cercano al justo (4 pts menos de probabilidad, redondeado a 5).
- */
 export function exampleHouseAmerican(probability: number): number {
   if (probability >= 0.6) return SIGNUP_EXAMPLE_HOUSE_AMERICAN;
   const implied = Math.min(Math.max(probability - 0.04, 0.05), 0.95);
@@ -120,12 +101,9 @@ export function exampleHouseAmerican(probability: number): number {
   if (rounded > -100 && rounded < 100) return rounded < 0 ? -100 : 100;
   return rounded;
 }
-
 export interface SignupPreviewPanelProps {
   card: LandingHeroLeagueCard;
 }
-
-/** Columna derecha de /signup: «Así se ve un partido». Server Component. */
 export function SignupPreviewPanel({
   card,
 }: SignupPreviewPanelProps): React.JSX.Element {
@@ -135,14 +113,12 @@ export function SignupPreviewPanel({
     exampleHouseAmerican(market.p),
   );
   const fairAmerican = market.fairAmerican;
-
   return (
     <aside
       className="pl-auth-preview glass-card glass-ring"
       aria-label="Así se ve un partido en PitchLab"
     >
       <div className="pl-auth-preview-glow pl-auth-preview-glow--signup" aria-hidden="true" />
-
       <div className="pl-auth-preview-inner">
         <p className="pl-auth-eyebrow">Así se ve un partido</p>
         <p className="pl-auth-preview-title">
@@ -150,7 +126,6 @@ export function SignupPreviewPanel({
           <br />
           con el de tu casa.
         </p>
-
         <div className="pl-auth-match-card glass-lens glass-ring glass-ring--featured">
           <div className="pl-auth-match-meta">
             <span className="pl-auth-match-league">
@@ -159,7 +134,6 @@ export function SignupPreviewPanel({
             </span>
             <span className="num">{card.whenLabel}</span>
           </div>
-
           <div className="pl-auth-match-teams">
             <div className="pl-auth-team">
               <TeamBadge
@@ -183,16 +157,13 @@ export function SignupPreviewPanel({
               />
             </div>
           </div>
-
           <div className="pl-auth-split">
             <ProbSplit
               probabilities={card.splitProbabilities}
               labels={card.splitLabels}
             />
           </div>
-
           <div className="pl-auth-match-rule" aria-hidden="true" />
-
           <div className="pl-auth-most-row">
             <div className="pl-auth-most-copy">
               <p className="pl-auth-eyebrow pl-auth-eyebrow--ok">
@@ -205,7 +176,6 @@ export function SignupPreviewPanel({
               <span className="pl-auth-most-pct-unit">%</span>
             </p>
           </div>
-
           <div className="pl-auth-odds-grid num">
             <div className="pl-auth-odds-cell glass-card glass-ring">
               <p className="pl-auth-odds-label">Momio justo</p>
@@ -234,7 +204,6 @@ export function SignupPreviewPanel({
             modelo ve {comparison.modelPct} %.
           </p>
         </div>
-
         <ul className="pl-auth-incl">
           <li>
             <CheckIcon />

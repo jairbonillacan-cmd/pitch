@@ -1,11 +1,7 @@
-/**
- * Embudo mínimo propio (privacidad primero, solo con consentimiento `analyticsConsent`).
- */
 import { createHash } from "node:crypto";
 import { countDistinct, gte } from "drizzle-orm";
 import type { Db } from "./billing";
 import { funnelEvents } from "./schema";
-
 const STRICT_CANONICAL_NUMBER_RE = /^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/;
 
 function parseStrictDbNumber(raw: unknown): number | null {
@@ -20,7 +16,6 @@ function parseStrictDbNumber(raw: unknown): number | null {
   }
   return null;
 }
-
 export const FUNNEL_STAGE_NAMES = [
   "landing",
   "signup_step1",
@@ -29,7 +24,6 @@ export const FUNNEL_STAGE_NAMES = [
   "spei_transfer",
   "coupon_redeemed",
 ] as const;
-
 export type FunnelStageName = (typeof FUNNEL_STAGE_NAMES)[number];
 
 export const FUNNEL_STAGE_ORDER: Readonly<Record<FunnelStageName, number>> = {
@@ -40,7 +34,6 @@ export const FUNNEL_STAGE_ORDER: Readonly<Record<FunnelStageName, number>> = {
   spei_transfer: 5,
   coupon_redeemed: 6,
 };
-
 export const FUNNEL_STAGE_LABELS: Readonly<Record<FunnelStageName, string>> = {
   landing: "Visita a landing",
   signup_step1: "Inicio paso 1 (cuenta)",
@@ -49,16 +42,12 @@ export const FUNNEL_STAGE_LABELS: Readonly<Record<FunnelStageName, string>> = {
   spei_transfer: "Solicitud SPEI",
   coupon_redeemed: "Cupón canjeado",
 };
-
 export function isFunnelStageName(raw: unknown): raw is FunnelStageName {
   return typeof raw === "string" && (FUNNEL_STAGE_NAMES as readonly string[]).includes(raw);
 }
-
-/** Deriva un identificador anónimo estable por sesión o usuario sin guardar PII cruda. */
 export function sessionHashFromRaw(raw: string): string {
   return createHash("sha256").update(`pl-funnel:${raw.trim()}`).digest("hex").slice(0, 32);
 }
-
 export async function recordFunnelEvent(
   db: Db,
   input: {
@@ -87,7 +76,6 @@ export async function recordFunnelEvent(
     .returning({ id: funnelEvents.id });
   return inserted.length > 0;
 }
-
 export interface AdminFunnelStageSummary {
   stage: FunnelStageName;
   order: number;
@@ -96,13 +84,11 @@ export interface AdminFunnelStageSummary {
   conversionFromPrevPct: number | null;
   conversionFromLandingPct: number | null;
 }
-
 export interface AdminFunnelSummary {
   windowDays: number;
   generatedAtIso: string;
   stages: AdminFunnelStageSummary[];
 }
-
 export async function getAdminFunnelSummary(
   db: Db,
   now = new Date(),
@@ -117,12 +103,10 @@ export async function getAdminFunnelSummary(
     .from(funnelEvents)
     .where(gte(funnelEvents.createdAt, since))
     .groupBy(funnelEvents.eventName);
-
   const byStage = new Map<string, number>();
   for (const r of rows) {
     byStage.set(r.eventName, parseStrictDbNumber(r.sessions) ?? 0);
   }
-
   const landingCount = byStage.get("landing") ?? 0;
   let prevCount: number | null = null;
   const stages: AdminFunnelStageSummary[] = FUNNEL_STAGE_NAMES.map((stage) => {
@@ -141,7 +125,6 @@ export async function getAdminFunnelSummary(
       conversionFromLandingPct,
     };
   });
-
   return {
     windowDays,
     generatedAtIso: now.toISOString(),

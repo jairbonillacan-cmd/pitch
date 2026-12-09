@@ -20,7 +20,6 @@ export function hasLocalAnalyticsConsent(): boolean {
   }
 }
 
-/** Guarda o borra la autorización local de analítica anónima; nunca crea ID si no se aceptó. */
 export function syncLocalAnalyticsConsent(consented: boolean): string | null {
   if (typeof window === "undefined") return null;
   try {
@@ -41,7 +40,6 @@ export function syncLocalAnalyticsConsent(consented: boolean): string | null {
   }
 }
 
-/** Envía un hito del embudo propio solo si la persona aceptó `analyticsConsent`. */
 export function sendConsentGatedFunnelStage(
   stage: ClientFunnelStage,
   sourcePath: string,

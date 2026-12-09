@@ -2,11 +2,8 @@ import { siteUrl } from "../brand";
 import { Cta, Eyebrow, Facts, greeting, P, Title } from "../components";
 import { EmailLayout } from "../layout";
 
-/* 22 · Ya eres embajador ---------------------------------------------------------------- */
-
 export interface ReferralAmbassadorProps {
   name?: string;
-  /** Invitados que se quedaron: 5. */
   count: number;
   bonusDays: number;
   planName: string;
@@ -44,11 +41,8 @@ export function ReferralAmbassadorEmail({
   );
 }
 
-/* 23 · Revertimos una recompensa -------------------------------------------------------- */
-
 export interface ReferralReversedProps {
   name?: string;
-  /** Sin nombre se dice «Una persona que invitaste». */
   friendName?: string;
   days: number;
   accessUntil?: string;

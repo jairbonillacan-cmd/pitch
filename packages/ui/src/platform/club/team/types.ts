@@ -46,7 +46,6 @@ export interface TeamRecentAverages {
   losses: number;
   homeRecord: TeamSplitRecord;
   awayRecord: TeamSplitRecord;
-  /** Racha reciente del más antiguo al más reciente (`["P","G","E",...]`). */
   streak: Array<"G" | "E" | "P">;
 }
 
@@ -66,7 +65,6 @@ export interface TeamVenueInfo {
 
 export interface TeamMatchHistoryRow {
   id: string;
-  /** Enlace a la ficha del partido solo si existe en el snapshot vigente. */
   gameHref: string | null;
   date: string;
   dateLabel: string;

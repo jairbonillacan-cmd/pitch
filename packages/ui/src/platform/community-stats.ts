@@ -2,26 +2,19 @@ import { sportHasDraw } from "@pitchlab/contracts";
 import type { PlatformGame, SocialPost } from "./types";
 
 export const CONSENSUS_MIN_PICKS = 10;
-/** Votos mínimos de «¿Quién gana?» para mostrar el consenso de un partido. */
 export const CONSENSUS_MIN_VOTES = 5;
-/** Por debajo de esta diferencia, socios y modelo «coinciden». */
 export const CONSENSUS_AGREE_PTS = 3;
-/** Desde esta diferencia, la ficha va destacada. */
 export const CONSENSUS_STRONG_PTS = 10;
 
 export interface ConsensusOutcome {
   pickId: string;
   label: string;
   picks: number;
-  /** % de los picks publicados del partido (0–100, entero). */
   fansPct: number;
-  /** Probabilidad del modelo (0–100, entero). */
   modelPct: number;
-  /** fansPct − modelPct, en puntos enteros con signo. */
   diffPts: number;
 }
 
-/** Conteo de «¿Quién gana?» de un partido (lo manda `/api/social/consensus`). */
 export interface WinnerVoteTally {
   gameId: string;
   home: number;
@@ -32,15 +25,11 @@ export interface WinnerVoteTally {
 export interface ConsensusGame {
   game: PlatformGame;
   totalPicks: number;
-  /** Picks publicados por resultado; vacío si el partido solo tiene votos. */
   outcomes: ConsensusOutcome[];
-  /** Votos de «¿Quién gana?» contra la probabilidad del modelo. */
   votes: { total: number; outcomes: ConsensusOutcome[]; top: ConsensusOutcome } | null;
-  /** Lo más elegido: el pick más publicado o, si no hay picks suficientes, el más votado. */
   top: ConsensusOutcome;
 }
 
-/** Votos de «¿Quién gana?» de un partido contra el 1X2 del modelo. */
 export function voteConsensus(
   tally: WinnerVoteTally,
   game: PlatformGame,
@@ -63,14 +52,6 @@ export function voteConsensus(
   return { total, outcomes, top };
 }
 
-/**
- * Consenso por partido próximo, con dos fuentes:
- * - Picks publicados: % de socios = picks de un resultado entre los picks del partido;
- *   % del modelo = `p` de ese pick. Cuenta con al menos `minPicks` picks.
- * - Votos de «¿Quién gana?»: % de votos contra el 1X2 del modelo. Cuenta con `minVotes`.
- * Entra el partido que cumpla cualquiera de las dos. Orden: diferencia absoluta de lo más
- * elegido, de mayor a menor.
- */
 export function computeConsensus(
   posts: ReadonlyArray<Pick<SocialPost, "pick">>,
   games: ReadonlyArray<PlatformGame>,
@@ -88,7 +69,6 @@ export function computeConsensus(
     counts.set(pick.pickId, (counts.get(pick.pickId) ?? 0) + 1);
     byGame.set(pick.gameId, counts);
   }
-
   const votesByGame = new Map(voteTallies.map((t) => [t.gameId, t]));
   const out: ConsensusGame[] = [];
   const gameIds = new Set([...byGame.keys(), ...votesByGame.keys()]);
@@ -117,7 +97,6 @@ export function computeConsensus(
     if (!top) continue;
     out.push({ game, totalPicks: total, outcomes, votes: shownVotes, top });
   }
-
   return out.sort(
     (a, b) =>
       Math.abs(b.top.diffPts) - Math.abs(a.top.diffPts) ||
@@ -125,14 +104,11 @@ export function computeConsensus(
       a.game.kickoffUtc.localeCompare(b.game.kickoffUtc),
   );
 }
-
-/** «+17 pts» / «−4 pts» / «0 pts». */
 export function formatDiffPts(diff: number): string {
   if (diff === 0) return "0 pts";
   return `${diff > 0 ? "+" : "−"}${Math.abs(diff)} pts`;
 }
 
-/** Lectura en una línea de la diferencia del resultado más elegido. */
 export function consensusReading(outcome: ConsensusOutcome): string {
   const abs = Math.abs(outcome.diffPts);
   if (abs < CONSENSUS_AGREE_PTS) return `Socios y modelo coinciden en «${outcome.label}».`;

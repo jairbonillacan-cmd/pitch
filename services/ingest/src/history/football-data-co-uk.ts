@@ -1,28 +1,9 @@
-/**
- * Histórico de cuotas de cierre y estadísticas de partido desde football-data.co.uk.
- *
- * Por qué existe: el corpus canónico (openfootball) trae resultados, pero no cuotas ni
- * estadísticas de partido. Sin cuotas no hay forma de saber si el modelo le gana al
- * mercado, y sin tiros/córners no hay features para un GBM.
- *
- * Licencia: los términos del sitio no están localizados, así que este dataset es
- * **research-only** (`FREE_DATA_STRATEGY.md` §1): se usa para backtests y features
- * internas, no se publica ni se redistribuye.
- *
- * Cobertura observada (2026-11-09):
- *  - Cuotas de cierre (columnas `*C*`) desde 2020-21.
- *  - Cuotas pre-partido (Pinnacle desde 2012-13; B365 desde 2010-11) antes de esa fecha.
- *  - Tiros, tiros a puerta, córners y tarjetas en todas las temporadas descargadas.
- */
 import { parseStrictFiniteNumber } from "@pitchlab/contracts";
 import { parseCsv } from "../adapters/nflverse.js";
 import type { HistoryLeagueConfig } from "./leagues.js";
 import { slugifyTeamName } from "./teams.js";
 import type { ResearchGame, ResearchMatchStats, ResearchOdds } from "./research-schema.js";
-
 export const FOOTBALL_DATA_CO_UK_BASE = "https://www.football-data.co.uk/mmz4281";
-
-/** División de football-data.co.uk por liga del catálogo histórico. */
 export const FD_DIVISION_BY_LEAGUE: Readonly<Record<string, string>> = {
   "premier-league": "E0",
   "la-liga": "SP1",
@@ -30,8 +11,6 @@ export const FD_DIVISION_BY_LEAGUE: Readonly<Record<string, string>> = {
   "serie-a": "I1",
   "ligue-1": "F1",
 };
-
-/** Temporadas que publica football-data.co.uk (desde 1993-94 para las cinco grandes). */
 export const FD_SEASONS = [
   "1993-94",
   "1994-95",
@@ -68,8 +47,6 @@ export const FD_SEASONS = [
   "2025-26",
   "2026-27",
 ] as const;
-
-/** Convierte `2010-11` en el código `1011` que usa el sitio. */
 export function fdSeasonCode(season: string): string {
   const match = season.match(/^(\d{4})-(\d{2}|\d{4})$/);
   if (!match) throw new Error(`Temporada inválida para football-data.co.uk: '${season}'.`);
@@ -77,16 +54,9 @@ export function fdSeasonCode(season: string): string {
   const end = match[2]!;
   return start.slice(2) + (end.length === 4 ? end.slice(2) : end);
 }
-
 export function fdSeasonUrl(season: string, division: string): string {
   return `${FOOTBALL_DATA_CO_UK_BASE}/${fdSeasonCode(season)}/${division}.csv`;
 }
-
-/**
- * Nombre de football-data.co.uk → slug del corpus histórico.
- * Solo se listan los clubes que existen en el corpus; los demás se reportan como no
- * emparejados (temporadas antiguas con clubes que ya no están en la liga).
- */
 export const FD_TEAM_SLUGS: Readonly<Record<string, Readonly<Record<string, string>>>> = {
   "premier-league": {
     Arsenal: "arsenal",
@@ -281,44 +251,30 @@ export const FD_TEAM_SLUGS: Readonly<Record<string, Readonly<Record<string, stri
     Troyes: "estac-troyes",
   },
 };
-
 export interface FdNormalizeOptions {
   league: HistoryLeagueConfig;
   season: string;
-  /**
-   * Para temporadas anteriores al corpus (1993-94…2009-10): los clubes que no existen
-   * en el corpus canónico reciben un slug derivado del nombre en vez de descartarse.
-   * Solo se usa en el dataset research; nunca en el corpus publicable.
-   */
   slugifyUnmapped?: boolean;
 }
-
 export interface FdSeasonResult {
   games: ResearchGame[];
-  /** Nombres de equipo sin slug en el corpus (se descartan sus partidos). */
   unmatchedNames: string[];
-  /** Nombres resueltos por slug derivado (temporadas antiguas, research-only). */
   fallbackNames: string[];
   skippedRows: number;
 }
-
 function parseNumber(raw: string | undefined): number | null {
   return parseStrictFiniteNumber(raw);
 }
-
 function asOdd(raw: string | undefined): number | null {
   const value = parseNumber(raw);
   if (value === null) return null;
   return value > 1 && value < 1000 ? value : null;
 }
-
 function asCount(raw: string | undefined): number | null {
   const value = parseNumber(raw);
   if (value === null) return null;
   return Number.isInteger(value) && value >= 0 && value <= 100 ? value : null;
 }
-
-/** Fecha `DD/MM/YYYY` o `DD/MM/YY` → `YYYY-MM-DD`. */
 export function parseFdDate(raw: string): string | null {
   const match = raw.trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})$/);
   if (!match) return null;
@@ -329,7 +285,6 @@ export function parseFdDate(raw: string): string | null {
   if (month < 1 || month > 12 || day < 1 || day > 31) return null;
   return `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
 }
-
 interface OddsSet {
   bookmaker: ResearchOdds["bookmaker"];
   timing: ResearchOdds["timing"];
@@ -339,7 +294,6 @@ interface OddsSet {
   over: string;
   under: string;
 }
-
 const CLOSING_SETS: readonly OddsSet[] = [
   {
     bookmaker: "Pinnacle",
@@ -369,7 +323,6 @@ const CLOSING_SETS: readonly OddsSet[] = [
     under: "AvgC<2.5",
   },
 ];
-
 const PRE_MATCH_SETS: readonly OddsSet[] = [
   {
     bookmaker: "Pinnacle",
@@ -399,8 +352,6 @@ const PRE_MATCH_SETS: readonly OddsSet[] = [
     under: "Avg<2.5",
   },
 ];
-
-/** Elige el mejor conjunto de cuotas disponible: cierre > pre-partido, Pinnacle > B365 > Avg. */
 export function selectOdds(row: Readonly<Record<string, string>>): ResearchOdds | null {
   for (const set of [...CLOSING_SETS, ...PRE_MATCH_SETS]) {
     const home = asOdd(row[set.home]);
@@ -421,7 +372,6 @@ export function selectOdds(row: Readonly<Record<string, string>>): ResearchOdds 
   }
   return null;
 }
-
 function readReferee(row: Readonly<Record<string, string>>): string | undefined {
   const raw = row.Referee;
   if (!raw) return undefined;
@@ -431,7 +381,6 @@ function readReferee(row: Readonly<Record<string, string>>): string | undefined 
     .trim();
   return cleaned.length > 0 ? cleaned : undefined;
 }
-
 function readStats(row: Readonly<Record<string, string>>): ResearchMatchStats | undefined {
   const stats: ResearchMatchStats = {
     shotsHome: asCount(row.HS),
@@ -450,7 +399,6 @@ function readStats(row: Readonly<Record<string, string>>): ResearchMatchStats | 
   const hasAny = Object.values(stats).some((value) => value !== null);
   return hasAny ? stats : undefined;
 }
-
 export function normalizeFdSeason(csvText: string, options: FdNormalizeOptions): FdSeasonResult {
   const { league, season } = options;
   const division = FD_DIVISION_BY_LEAGUE[league.id];
@@ -461,13 +409,11 @@ export function normalizeFdSeason(csvText: string, options: FdNormalizeOptions):
   if (!slugByFdName) {
     throw new Error(`La liga '${league.id}' no tiene tabla de nombres de football-data.co.uk.`);
   }
-
   const sourceUrl = fdSeasonUrl(season, division);
   const games: ResearchGame[] = [];
   const unmatched = new Set<string>();
   const fallback = new Set<string>();
   let skippedRows = 0;
-
   const resolveSlug = (raw: string | undefined): string | null => {
     const name = (raw ?? "").trim();
     if (!name) return null;
@@ -482,7 +428,6 @@ export function normalizeFdSeason(csvText: string, options: FdNormalizeOptions):
       return null;
     }
   };
-
   for (const row of parseCsv(csvText)) {
     const homeName = row.HomeTeam?.trim() ?? "";
     const awayName = row.AwayTeam?.trim() ?? "";
@@ -494,7 +439,6 @@ export function normalizeFdSeason(csvText: string, options: FdNormalizeOptions):
       skippedRows++;
       continue;
     }
-
     const date = parseFdDate(row.Date ?? "");
     const homeScore = asCount(row.FTHG);
     const awayScore = asCount(row.FTAG);
@@ -502,7 +446,6 @@ export function normalizeFdSeason(csvText: string, options: FdNormalizeOptions):
       skippedRows++;
       continue;
     }
-
     const referee = readReferee(row);
     const stats = readStats(row);
     games.push({
@@ -521,7 +464,6 @@ export function normalizeFdSeason(csvText: string, options: FdNormalizeOptions):
       sourceUrl,
     });
   }
-
   return {
     games,
     unmatchedNames: [...unmatched].sort(),
@@ -529,7 +471,6 @@ export function normalizeFdSeason(csvText: string, options: FdNormalizeOptions):
     skippedRows,
   };
 }
-
 export interface FdXgGame {
   id: string;
   league: string;
@@ -540,11 +481,6 @@ export interface FdXgGame {
   homeXg: number;
   awayXg: number;
 }
-
-/**
- * xG de football-data.co.uk (`HxG`/`AxG`). Solo la temporada 2026-27 publica estas
- * columnas; sirve para completar el xG de la temporada en curso sin depender de Understat.
- */
 export function normalizeFdXg(
   csvText: string,
   options: { league: HistoryLeagueConfig; season: string },

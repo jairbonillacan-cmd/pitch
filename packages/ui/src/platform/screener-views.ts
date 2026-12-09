@@ -1,8 +1,3 @@
-/**
- * Escala no lineal de momios (101 pasos, 68 % del recorrido en [1.30, 3.00]),
- * ponderación suave C^1 y vistas guardadas multi-deporte para `/app/picks` (ADR-048).
- */
-
 export type ScreenerSportFilter = "all" | "futbol" | "nfl" | "nba" | "nhl" | "mlb";
 export type ScreenerBandFilter = "all" | "alta" | "media" | "baja";
 export type ScreenerKindFilter =
@@ -14,7 +9,6 @@ export type ScreenerKindFilter =
   | "handicap";
 export type ScreenerSortKey = "p" | "hora" | "momio" | "ventaja" | "relevancia";
 export type ScreenerWindowFilter = "all" | "today" | "next48h";
-
 export interface SavedScreenerView {
   readonly id: string;
   readonly name: string;
@@ -28,18 +22,9 @@ export interface SavedScreenerView {
   readonly maxOddsStep: number;
   readonly window: ScreenerWindowFilter;
 }
-
 export const SAVED_SCREENER_VIEWS_STORAGE_KEY = "pl-screener-views-v1";
 export const MAX_SAVED_SCREENER_VIEWS = 12;
 
-/**
- * Mapea un paso entero `0..100` a cuota decimal no lineal:
- * - `0..11`: `[1.01, 1.30)` (~0.024)
- * - `12..80`: `[1.30, 3.00]` (resolución fina de `0.025`, 68 % del track)
- * - `81..92`: `(3.00, 6.00]` (`0.25`)
- * - `93..99`: `(6.00, 25.00)` (escala logarítmica)
- * - `100`: `null` (sin tope superior, `"25.00+"`)
- */
 export function sliderStepToOdds(step: number): number | null {
   const s = Math.max(0, Math.min(100, Math.round(step)));
   if (s >= 100) return null;
@@ -48,8 +33,6 @@ export function sliderStepToOdds(step: number): number | null {
   if (s <= 92) return Math.round((3.0 + 0.25 * (s - 80)) * 100) / 100;
   return Math.round(6.0 * Math.pow(25.0 / 6.0, (s - 92) / 8) * 100) / 100;
 }
-
-/** Inversa biyectiva de `sliderStepToOdds`. */
 export function oddsToSliderStep(odds: number | null | undefined): number {
   if (odds == null || !Number.isFinite(odds) || odds >= 25.0) return 100;
   if (odds <= 1.01) return 0;
@@ -63,18 +46,12 @@ function smoothstep01(u: number): number {
   const x = Math.max(0, Math.min(1, u));
   return x * x * (3 - 2 * x);
 }
-
-/**
- * Ponderación suave C^1 por zona de liquidez de cuota (sin saltos discontinuos).
- * Favorece cuotas ejecutables entre ~1.35 y ~2.80 y atenúa gradualmente extremos.
- */
 export function smoothOddsWeight(odds: number): number {
   if (!Number.isFinite(odds) || odds <= 1.01) return 0;
   const rise = smoothstep01((odds - 1.15) / (1.45 - 1.15));
   const decay = 1 - 0.65 * smoothstep01((odds - 2.6) / (6.0 - 2.6));
   return Math.round(rise * decay * 10_000) / 10_000;
 }
-
 const VALID_SPORTS = new Set<ScreenerSportFilter>(["all", "futbol", "nfl", "nba", "nhl", "mlb"]);
 const VALID_BANDS = new Set<ScreenerBandFilter>(["all", "alta", "media", "baja"]);
 const VALID_KINDS = new Set<ScreenerKindFilter>([
@@ -92,7 +69,6 @@ export function sanitizeSavedScreenerViews(raw: unknown): SavedScreenerView[] {
   if (!Array.isArray(raw)) return [];
   const out: SavedScreenerView[] = [];
   const seenIds = new Set<string>();
-
   for (const item of raw) {
     if (!item || typeof item !== "object" || Array.isArray(item)) continue;
     const obj = item as Record<string, unknown>;
@@ -106,7 +82,6 @@ export function sanitizeSavedScreenerViews(raw: unknown): SavedScreenerView[] {
         : "";
     if (!id || !name || seenIds.has(id)) continue;
     seenIds.add(id);
-
     const sport = VALID_SPORTS.has(obj.sport as ScreenerSportFilter)
       ? (obj.sport as ScreenerSportFilter)
       : "all";
@@ -126,7 +101,6 @@ export function sanitizeSavedScreenerViews(raw: unknown): SavedScreenerView[] {
     const windowVal = VALID_WINDOWS.has(obj.window as ScreenerWindowFilter)
       ? (obj.window as ScreenerWindowFilter)
       : "all";
-
     const rawMin = typeof obj.minOddsStep === "number" && Number.isFinite(obj.minOddsStep)
       ? Math.max(0, Math.min(99, Math.round(obj.minOddsStep)))
       : 0;
@@ -135,7 +109,6 @@ export function sanitizeSavedScreenerViews(raw: unknown): SavedScreenerView[] {
       : 100;
     const minOddsStep = Math.min(rawMin, rawMax - 1);
     const maxOddsStep = Math.max(rawMax, minOddsStep + 1);
-
     out.push({
       id,
       name,
@@ -151,10 +124,8 @@ export function sanitizeSavedScreenerViews(raw: unknown): SavedScreenerView[] {
     });
     if (out.length >= MAX_SAVED_SCREENER_VIEWS) break;
   }
-
   return out;
 }
-
 export function readSavedScreenerViews(): SavedScreenerView[] {
   if (typeof window === "undefined") return [];
   try {
@@ -166,7 +137,6 @@ export function readSavedScreenerViews(): SavedScreenerView[] {
     return [];
   }
 }
-
 export function writeSavedScreenerViews(views: readonly SavedScreenerView[]): void {
   if (typeof window === "undefined") return;
   try {

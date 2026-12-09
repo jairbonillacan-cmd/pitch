@@ -1,13 +1,3 @@
-/**
- * CLI del benchmark histórico: `pnpm backtest:history [flags]`.
- *
- *   --leagues=premier-league,nfl   ligas a evaluar (por defecto PL y NFL)
- *   --window-days=1095             ventana móvil de entrenamiento
- *   --min-train=200                mínimo de partidos para ajustar
- *   --bootstrap=2000               iteraciones del bootstrap pareado
- *   --extend-corpus                suma la extensión research-only (Liga MX desde Bzzoiro)
- *   --xg-source=merged             base | bzzoiro | merged | merged-any (xG de Bzzoiro encima)
- */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { parseStrictFiniteNumber } from "@pitchlab/contracts";
@@ -16,10 +6,8 @@ import {
   runHistoryBacktest,
   type NflPredictionExport,
 } from "./history-backtest.js";
-
 const ROOT_DIR = resolve(import.meta.dirname, "..", "..", "..");
 const OUTPUT_DIR = resolve(ROOT_DIR, "Reportes", "modelos");
-
 interface CliOptions {
   leagues?: string[];
   windowDays?: number;
@@ -32,7 +20,6 @@ interface CliOptions {
   exportFeaturesPath?: string;
   exportNflPath?: string;
 }
-
 function parsePositiveInt(raw: string, flag: string): number {
   const value = parseStrictFiniteNumber(raw);
   if (value === null || !Number.isInteger(value) || value <= 0) {
@@ -40,7 +27,6 @@ function parsePositiveInt(raw: string, flag: string): number {
   }
   return value;
 }
-
 function parseArgs(argv: readonly string[]): CliOptions {
   const options: CliOptions = {};
   for (const arg of argv) {
@@ -93,12 +79,10 @@ function parseArgs(argv: readonly string[]): CliOptions {
   }
   return options;
 }
-
 function main(): void {
   const options = parseArgs(process.argv.slice(2));
   const nflPredictions: NflPredictionExport[] = [];
   console.log("[backtest-histórico] Ejecutando walk-forward sobre data/history…");
-
   const report = runHistoryBacktest({
     rootDir: ROOT_DIR,
     ...(options.leagues ? { leagues: options.leagues } : {}),
@@ -120,7 +104,6 @@ function main(): void {
       ? { onNflPrediction: (row: NflPredictionExport) => nflPredictions.push(row) }
       : {}),
   });
-
   if (options.exportNflPath) {
     mkdirSync(dirname(options.exportNflPath), { recursive: true });
     writeFileSync(
@@ -131,7 +114,6 @@ function main(): void {
     );
     console.log(`[NFL] ${nflPredictions.length} predicciones exportadas a ${options.exportNflPath}`);
   }
-
   mkdirSync(OUTPUT_DIR, { recursive: true });
   writeFileSync(
     resolve(OUTPUT_DIR, "backtest-historico.json"),
@@ -143,7 +125,6 @@ function main(): void {
     renderHistoryBacktestReport(report, options.windowDays ?? 1095),
     "utf8",
   );
-
   for (const result of report.football) {
     console.log(
       `[fútbol] ${result.league}: n=${result.predictions} · LogLoss ${result.model.logLoss1x2.toFixed(4)} vs ingenuo ${result.naive.logLoss1x2.toFixed(4)} · Δ ${result.deltaNaive.meanDiff.toFixed(4)} [${result.deltaNaive.lower.toFixed(4)}, ${result.deltaNaive.upper.toFixed(4)}]`,
@@ -161,7 +142,6 @@ function main(): void {
   }
   console.log(`\n[backtest-histórico] Reportes en ${OUTPUT_DIR}`);
 }
-
 try {
   main();
 } catch (error) {

@@ -1,17 +1,3 @@
-/**
- * Adaptador de Bzzoiro Sports Data (API v2) para entrenar los motores de fútbol.
- *
- * Por partido terminado guarda: marcador final y al medio tiempo, xG y xG a puerta (con la
- * bandera de si es estimado), tiros, ocasiones claras, córners, faltas, tarjetas, posesión,
- * alineación confirmada (ids del XI) y jugadores no disponibles con su motivo.
- *
- * Cada fila lleva `source: "bzzoiro"` y los ids del proveedor; el emparejamiento con el
- * `match_id` canónico de PitchLab se hace aparte, nunca usando el id del proveedor como llave.
- *
- * Licencia (API Data Usage and License v4.0): se permite guardar, entrenar modelos y mostrar
- * resultados derivados; no se permite redistribuir el dato crudo. Por eso el JSONL vive en
- * `data/history/research/` (ignorado por Git).
- */
 import {
   buildBzzoiroTeamEmblemUrlById,
   getBzzoiroLeagueEmblemUrl,
@@ -20,8 +6,6 @@ import {
 } from "@pitchlab/sports-assets";
 import { slugifyTeamName } from "../team-slug.js";
 import type { ProviderClient } from "./http.js";
-
-/** Ligas de Bzzoiro por liga de PitchLab (ids de `/api/v2/leagues/`). */
 export const BZZOIRO_LEAGUES = {
   "liga-mx": [19, 20],
   "premier-league": [1],
@@ -29,7 +13,6 @@ export const BZZOIRO_LEAGUES = {
   bundesliga: [5],
   "serie-a": [4],
   "ligue-1": [6],
-  // Expansión clubes fútbol (ADR-043)
   mls: [18],
   "champions-league": [7],
   "europa-league": [8],
@@ -66,11 +49,7 @@ export const BZZOIRO_LEAGUES = {
   "saudi-pro-league": [17],
   "j1-league": [49],
 } as const satisfies Record<string, readonly number[]>;
-
 export type BzzoiroLeagueKey = keyof typeof BZZOIRO_LEAGUES;
-
-// ---------- Formas de la API (solo los campos que usamos) ----------
-
 export interface BzImageFields {
   logo?: string | null;
   logo_url?: string | null;
@@ -112,16 +91,13 @@ export interface BzEvent extends BzImageFields {
   pitch_condition?: number | null;
   has_xg?: boolean | null;
 }
-
 export interface BzPage<T> {
   count: number;
   next: string | null;
   results: T[];
 }
-
 type Ratio = { value?: number; total?: number; pct?: number };
 export type BzTeamStatsRaw = Record<string, number | Ratio | { actual?: number; estimated?: boolean } | null | undefined>;
-
 export interface BzStatsResponse {
   event_id: number;
   stats?: { home?: BzTeamStatsRaw; away?: BzTeamStatsRaw } | null;
@@ -139,7 +115,6 @@ export interface BzStatsResponse {
   average_positions?: unknown;
   averagePositions?: unknown;
 }
-
 export interface BzRefereeRaw {
   id?: number | null;
   name?: string | null;
@@ -165,7 +140,6 @@ export interface BzRefereeRaw {
   avg_goals?: number | null;
   avg_penalties_per_match?: number | null;
 }
-
 export interface BzH2hMatchRaw {
   id?: number | null;
   event_id?: number | null;
@@ -179,13 +153,11 @@ export interface BzH2hMatchRaw {
   competition?: string | null;
   status?: string | null;
 }
-
 export interface BzLineupPlayer {
   id: number;
   name?: string;
   position?: string | null;
 }
-
 export interface BzUnavailable {
   id: number;
   name?: string;
@@ -202,9 +174,6 @@ export interface BzLineupsResponse {
   } | null;
   unavailable_players?: { home?: BzUnavailable[]; away?: BzUnavailable[] } | null;
 }
-
-// ---------- Filas normalizadas ----------
-
 export interface TeamMatchStats {
   xg: number | null;
   xgEstimated: boolean | null;
@@ -222,13 +191,11 @@ export interface TeamMatchStats {
   passAccuracyPct: number | null;
   goalsPrevented: number | null;
 }
-
 export interface TeamLineup {
   formation: string | null;
   starterIds: number[];
   unavailable: { id: number; name: string; status: string | null; reason: string | null }[];
 }
-
 export interface BzzoiroMatchRow {
   source: "bzzoiro";
   league: BzzoiroLeagueKey;
@@ -256,15 +223,11 @@ export interface BzzoiroMatchRow {
   stats: { home: TeamMatchStats; away: TeamMatchStats } | null;
   lineups: { status: string; home: TeamLineup; away: TeamLineup } | null;
 }
-
 function num(value: unknown): number | null {
   return typeof value === "number" && Number.isFinite(value) ? value : null;
 }
-
 const UNCOVERED_BZZOIRO_LEAGUES = new Set(["nfl", "mlb", "nhl"]);
 const EXPLICIT_IMAGE_KEYS = ["logoUrl", "logo_url", "logo", "image_url", "image", "crest", "badge"] as const;
-
-/** Extrae una URL explícita si algún payload de Bzzoiro incluye campo de imagen válido. */
 export function pickExplicitBzzoiroImageUrl(raw: unknown): string | undefined {
   if (typeof raw === "string") {
     return isValidBzzoiroImageUrl(raw) ? raw : undefined;
@@ -277,12 +240,6 @@ export function pickExplicitBzzoiroImageUrl(raw: unknown): string | undefined {
   }
   return undefined;
 }
-
-/**
- * Resuelve la URL de escudo de un club desde el campo explícito de Bzzoiro (si existe),
- * su `providerTeamId`, o el catálogo canónico en `@pitchlab/sports-assets`.
- * Devuelve `undefined` para ligas sin cobertura (NFL, MLB, NHL).
- */
 export function mapBzzoiroTeamLogoUrl(
   league: string,
   teamSlugOrId: string,
@@ -298,11 +255,6 @@ export function mapBzzoiroTeamLogoUrl(
   const cleanSlug = teamSlugOrId.includes(".") ? teamSlugOrId.split(".")[1]! : teamSlugOrId;
   return getBzzoiroTeamEmblemUrl(league, cleanSlug) ?? undefined;
 }
-
-/**
- * Resuelve la URL de emblema de una competición desde Bzzoiro o su id canónico.
- * Devuelve `undefined` para ligas sin cobertura (NFL, MLB, NHL).
- */
 export function mapBzzoiroLeagueLogoUrl(
   league: string,
   options?: { providerLeagueId?: number | null; raw?: unknown },
@@ -320,14 +272,12 @@ export function mapBzzoiroLeagueLogoUrl(
   }
   return getBzzoiroLeagueEmblemUrl(league) ?? undefined;
 }
-
 function plain(raw: BzTeamStatsRaw | undefined, key: string): number | null {
   const value = raw?.[key];
   if (typeof value === "number") return num(value);
   if (value && typeof value === "object" && "value" in value) return num((value as Ratio).value);
   return null;
 }
-
 export function parseTeamStats(raw: BzTeamStatsRaw | undefined): TeamMatchStats {
   const xgNode = raw?.xg;
   const xgObj = xgNode && typeof xgNode === "object" && "actual" in xgNode ? xgNode : null;
@@ -349,7 +299,6 @@ export function parseTeamStats(raw: BzTeamStatsRaw | undefined): TeamMatchStats 
     goalsPrevented: plain(raw, "goals_prevented"),
   };
 }
-
 function parseSide(
   side: { formation?: string | null; players?: BzLineupPlayer[] } | null | undefined,
   unavailable: BzUnavailable[] | undefined,
@@ -365,7 +314,6 @@ function parseSide(
     })),
   };
 }
-
 export function parseLineups(raw: BzLineupsResponse | null): BzzoiroMatchRow["lineups"] {
   if (!raw) return null;
   return {
@@ -374,7 +322,6 @@ export function parseLineups(raw: BzLineupsResponse | null): BzzoiroMatchRow["li
     away: parseSide(raw.lineups?.away, raw.unavailable_players?.away),
   };
 }
-
 export function toMatchRow(
   league: BzzoiroLeagueKey,
   event: BzEvent,
@@ -434,22 +381,16 @@ export function toMatchRow(
     lineups: parseLineups(lineups),
   };
 }
-
-// ---------- Recolección ----------
-
 export interface BzSeason {
   id: number;
   name: string;
   year: number | null;
   is_current: boolean;
 }
-
 export async function listSeasons(client: ProviderClient, leagueId: number): Promise<BzSeason[]> {
-  // La temporada en curso cambia; la lista se pide fresca.
   const res = await client.get<{ seasons?: BzSeason[] }>(`/leagues/${leagueId}/seasons/`, { cache: false });
   return res?.seasons ?? [];
 }
-
 export async function listFinishedEvents(
   client: ProviderClient,
   seasonId: number,
@@ -468,12 +409,10 @@ export async function listFinishedEvents(
   }
   return events;
 }
-
 export interface CollectSeasonOptions {
   readonly withDetails: boolean;
   readonly onProgress?: (done: number, total: number) => void;
 }
-
 export async function collectSeason(
   client: ProviderClient,
   league: BzzoiroLeagueKey,
@@ -486,7 +425,6 @@ export async function collectSeason(
     let stats: BzStatsResponse | null = null;
     let lineups: BzLineupsResponse | null = null;
     if (options.withDetails) {
-      // Un partido terminado ya no cambia: se cachea para siempre.
       stats = await client.get<BzStatsResponse>(`/events/${event.id}/stats/`);
       lineups = await client.get<BzLineupsResponse>(`/events/${event.id}/lineups/`);
     }

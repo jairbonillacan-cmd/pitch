@@ -4,7 +4,6 @@ import { useCallback, useEffect, useRef } from "react";
 
 export type PinSoundCue = "key" | "back" | "success" | "handoff" | "error";
 
-// Progresión musical ascendente por casilla (D5 -> E5 -> F#5 -> A5)
 const STEP_NOTES = [587.33, 659.25, 739.99, 880.0] as const;
 
 const SUCCESS_NOTES = [
@@ -43,14 +42,12 @@ export function usePinSound(): (cue: PinSoundCue, stepIndex?: number) => void {
     if (typeof AudioContext === "undefined") return;
 
     try {
-      // La primera interacción con el teclado desbloquea el audio en navegadores con autoplay policy.
       const audio = (audioRef.current ??= new AudioContext());
       const play = () => {
         if (audioRef.current !== audio || audio.state !== "running") return;
         const now = audio.currentTime;
 
         if (cue === "key") {
-          // 1. Transiente táctil corto (clic mecánico suave)
           const clickOsc = audio.createOscillator();
           const clickGain = audio.createGain();
           clickOsc.type = "triangle";
@@ -67,7 +64,6 @@ export function usePinSound(): (cue: PinSoundCue, stepIndex?: number) => void {
           clickOsc.start(now);
           clickOsc.stop(now + 0.02);
 
-          // 2. Tono armónico progresivo según la casilla (0..3)
           const freq = STEP_NOTES[Math.min(3, Math.max(0, stepIndex))] ?? 659.25;
           const toneOsc = audio.createOscillator();
           const filter = audio.createBiquadFilter();
@@ -206,7 +202,6 @@ export function usePinSound(): (cue: PinSoundCue, stepIndex?: number) => void {
       if (audio.state === "running") play();
       else void audio.resume().then(play).catch(() => undefined);
     } catch {
-      // El audio es opcional; el estado visual siempre permanece disponible.
       return;
     }
   }, []);

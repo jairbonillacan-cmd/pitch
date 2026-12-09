@@ -1,24 +1,12 @@
 #!/usr/bin/env node
-/**
- * Catálogo e integridad de los datasets de datos.
- *
- * Recorre corpus, research, xG y estadísticas auxiliares; cuenta filas, tamaño,
- * duplicados y rango de fechas, y escribe:
- *   Reportes/datos/DATA-CATALOG.md
- *   Reportes/datos/data-catalog.json
- *
- * No descarga nada ni modifica datasets: solo lee. Uso: `pnpm data:catalog`.
- */
 import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { join } from "node:path";
-
 const ROOT = process.cwd();
 const HISTORY = join(ROOT, "data", "history");
 const RESEARCH = join(HISTORY, "research");
 const XG = join(RESEARCH, "xg");
 const OUT = join(ROOT, "Reportes", "datos");
-
 const CORPUS_LEAGUES = ["premier-league", "la-liga", "bundesliga", "serie-a", "ligue-1", "liga-mx", "nfl"];
 const RESEARCH_FILES = [
   ...CORPUS_LEAGUES.filter((league) => league !== "nfl").map((league) => `${league}.jsonl`),
@@ -26,12 +14,9 @@ const RESEARCH_FILES = [
   "liga-mx-espn-stats.jsonl",
   "liga-mx-stats.jsonl",
 ];
-
 function sha256File(path) {
   return createHash("sha256").update(readFileSync(path)).digest("hex");
 }
-
-/** Hashes y filas declarados por los manifests de corpus, research y xG. */
 function readManifestExpected() {
   const expected = new Map();
   const add = (manifestPath, directory, fileName, source) => {
@@ -65,7 +50,6 @@ function readManifestExpected() {
   addAux(join(RESEARCH, "liga-mx-stats.manifest.json"), "liga-mx-stats.jsonl");
   return expected;
 }
-
 function summarizeFile(path, { license, builder, expected }) {
   if (!existsSync(path)) return null;
   const bytes = statSync(path).size;
@@ -124,7 +108,6 @@ function summarizeFile(path, { license, builder, expected }) {
     manifestSource: declared?.source ?? null,
   };
 }
-
 function corpusEntries() {
   return CORPUS_LEAGUES.map((league) => ({
     name: `Corpus ${league}`,
@@ -147,7 +130,6 @@ function researchEntries() {
           : "pnpm history:odds",
   }));
 }
-
 function xgEntries() {
   if (!existsSync(XG)) return [];
   return readdirSync(XG)
@@ -160,7 +142,6 @@ function xgEntries() {
       builder: "pnpm history:xg",
     }));
 }
-
 const entries = [
   ...corpusEntries(),
   ...researchEntries(),
@@ -182,7 +163,6 @@ const expected = readManifestExpected();
 const datasets = entries
   .map((entry) => ({ name: entry.name, ...summarizeFile(entry.path, { ...entry, expected }) }))
   .filter((entry) => entry !== null);
-
 const totals = datasets.reduce(
   (acc, dataset) => ({
     rows: acc.rows + dataset.rows,
@@ -192,7 +172,6 @@ const totals = datasets.reduce(
   }),
   { rows: 0, bytes: 0, duplicates: 0, manifestMismatches: 0 },
 );
-
 const generatedAt = new Date().toISOString();
 const lines = [
   "# Catálogo de datos",
@@ -213,18 +192,14 @@ lines.push(
   "",
   "> Los datasets research-only no se publican ni se redistribuyen; solo se usan en backtests.",
 );
-
 writeFileSync(join(OUT, "DATA-CATALOG.md"), lines.join("\n"), "utf8");
 writeFileSync(join(OUT, "data-catalog.json"), JSON.stringify({ generatedAt, totals, datasets }, null, 2) + "\n", "utf8");
-
 console.log(`[catalog] ${datasets.length} datasets, ${totals.rows} filas, ${totals.duplicates} duplicados, ${totals.manifestMismatches} discrepancias`);
 for (const dataset of datasets) {
   if (dataset.duplicates > 0 || dataset.parseErrors > 0 || (dataset.manifestStatus !== "ok" && dataset.manifestStatus !== "—")) {
     console.log(`[catalog] AVISO ${dataset.file}: duplicados=${dataset.duplicates}, errores=${dataset.parseErrors}, manifiesto=${dataset.manifestStatus}`);
   }
 }
-
-// `--verify` convierte el catálogo en un chequeo de integridad con umbrales mínimos.
 if (process.argv.includes("--verify")) {
   const failures = [];
   if (datasets.length < 20) failures.push(`datasets=${datasets.length} < 20`);

@@ -1,10 +1,6 @@
-/**
- * Cuotas de cierre congeladas justo antes del inicio de cada partido para calcular el CLV real.
- */
 import { and, desc, eq, inArray, lte } from "drizzle-orm";
 import type { Db } from "./billing";
 import { closingOdds } from "./schema";
-
 const STRICT_CANONICAL_NUMBER_RE = /^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/;
 
 function parseStrictDbNumber(raw: unknown): number | null {
@@ -19,7 +15,6 @@ function parseStrictDbNumber(raw: unknown): number | null {
   }
   return null;
 }
-
 export interface ClosingOddsInput {
   gameId: string;
   market: string;
@@ -33,7 +28,6 @@ export interface ClosingOddsInput {
   kickoffAt: Date;
   capturedAt: Date;
 }
-
 export interface ClosingOddsRow {
   gameId: string;
   market: string;
@@ -47,8 +41,6 @@ export interface ClosingOddsRow {
   kickoffAt: Date;
   capturedAt: Date;
 }
-
-/** Guarda o actualiza la última cuota observada antes del kickoff (`capturedAt <= kickoffAt`). */
 export async function upsertClosingOdds(db: Db, rows: readonly ClosingOddsInput[], now = new Date()): Promise<number> {
   const valid = rows.filter(
     (r) =>
@@ -61,7 +53,6 @@ export async function upsertClosingOdds(db: Db, rows: readonly ClosingOddsInput[
       r.capturedAt.getTime() <= r.kickoffAt.getTime(),
   );
   if (valid.length === 0) return 0;
-
   let written = 0;
   for (const r of valid) {
     const lineKey = (r.lineKey ?? "").trim();
@@ -79,11 +70,9 @@ export async function upsertClosingOdds(db: Db, rows: readonly ClosingOddsInput[
         ),
       )
       .limit(1);
-
     if (existing && existing.capturedAt.getTime() >= r.capturedAt.getTime()) {
       continue;
     }
-
     const values = {
       gameId: r.gameId.trim(),
       market,
@@ -104,7 +93,6 @@ export async function upsertClosingOdds(db: Db, rows: readonly ClosingOddsInput[
       capturedAt: r.capturedAt,
       updatedAt: now,
     };
-
     await db
       .insert(closingOdds)
       .values(values)
@@ -123,10 +111,8 @@ export async function upsertClosingOdds(db: Db, rows: readonly ClosingOddsInput[
       });
     written += 1;
   }
-
   return written;
 }
-
 export async function listClosingOddsForGames(db: Db, gameIds: readonly string[]): Promise<ClosingOddsRow[]> {
   const uniqueIds = Array.from(new Set(gameIds.map((id) => id.trim()).filter(Boolean)));
   if (uniqueIds.length === 0) return [];

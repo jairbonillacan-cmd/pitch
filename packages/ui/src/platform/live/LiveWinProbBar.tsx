@@ -14,10 +14,6 @@ export interface LiveWinProbBarProps {
 
 const pct0 = (p: number) => `${Math.round(p * 100)} %`;
 
-/**
- * Barra viva de probabilidad 1X2 + «Siguiente gol» actualizada minuto a minuto según
- * marcador y expulsiones reales (`inPlayWinProb` del servidor).
- */
 export function LiveWinProbBar({
   homeLabel,
   awayLabel,
@@ -31,9 +27,7 @@ export function LiveWinProbBar({
   const wH = (pH / total) * 100;
   const wD = (pD / total) * 100;
   const wA = Math.max(0, 100 - wH - wD);
-
   const hasReds = (inPlay.redCardsHome ?? 0) > 0 || (inPlay.redCardsAway ?? 0) > 0;
-
   return (
     <div
       className="rounded-xl p-3.5 space-y-2.5"
@@ -54,7 +48,6 @@ export function LiveWinProbBar({
           </span>
         ) : null}
       </div>
-
       <div
         className="flex h-2 w-full overflow-hidden rounded-full"
         style={{ background: "var(--pl-surface-hover)" }}
@@ -72,7 +65,6 @@ export function LiveWinProbBar({
         ) : null}
         <span style={{ width: `${wA}%`, background: "var(--pl-live-away, var(--pl-info))" }} />
       </div>
-
       <div className="grid grid-cols-3 gap-2 text-xs num">
         <div className="min-w-0">
           <span className="block truncate font-semibold" style={{ color: "var(--pl-text-secondary)" }}>
@@ -106,7 +98,6 @@ export function LiveWinProbBar({
           </span>
         </div>
       </div>
-
       {typeof inPlay.pNextGoalHome === "number" &&
       typeof inPlay.pNextGoalAway === "number" &&
       typeof inPlay.pNoMoreGoals === "number" ? (

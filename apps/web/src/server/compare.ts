@@ -53,7 +53,6 @@ export function buildCompareLeagueCatalog(options?: { todayIso?: string }): Comp
     const env = loadLeagueSnapshotEnvelope(meta.id as ProductLeague);
     const snap = env.data;
     if (!snap) continue;
-    // Oculta competencias sin partidos en los próximos 30 días (ni en vivo) del comparador activo.
     const active = isLeagueActiveInWindow(
       snap.games.map((g) => ({
         league: meta.id,
@@ -251,7 +250,6 @@ export function loadTeamComparison(
     });
   }
 
-  // Historial directo real (H2H) desde `profA.recentMatches` filtrando rival === teamB
   const directMatches = profA.recentMatches
     .filter((m) => m.opponent.slug === profB.team.slug)
     .slice(0, 8);

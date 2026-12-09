@@ -184,7 +184,6 @@ export function computePlayerApplicablePicks(
 
   const starts = Math.max(0, app - stats.subIns);
   const starterRatio = app > 0 ? starts / app : 0.7;
-  // Suaviza jugadores con muchas entradas de cambio para evitar sobreproyectar volumen por juego.
   const roleFactor = 0.62 + 0.38 * starterRatio;
   const attackMult = Math.min(1.25, Math.max(0.78, options.attackMultiplier ?? 1));
   const shotOppMult = Math.min(1.25, Math.max(0.78, options.opponentShotMultiplier ?? 1));

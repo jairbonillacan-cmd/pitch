@@ -23,7 +23,6 @@ import { serverDb } from "../../src/server/session-user";
 import { getSiteUrl } from "../../src/server/site-url";
 import { getViewerAccess, getViewerAccountUserId } from "../../src/server/viewer-access";
 
-// Dinámico por diseño (ADR-053): entrega referencia SPEI, cotización con referido y estado del pase por cuenta.
 export const dynamic = "force-dynamic";
 
 const TITLE = "Precio · PitchLab";

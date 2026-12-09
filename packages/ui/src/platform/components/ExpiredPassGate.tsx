@@ -40,10 +40,6 @@ function formatEndedDate(iso: string | null | undefined): string | null {
   return DATE_FMT_MX.format(new Date(ms)).replace(/\./g, "");
 }
 
-/**
- * Puerta de recuperación dentro de `/app/*` cuando el usuario tiene cuenta
- * confirmada pero su prueba o pase venció y no es admin.
- */
 export function ExpiredPassGate({
   memberHandle,
   accessEndedIso,
@@ -52,7 +48,6 @@ export function ExpiredPassGate({
 }: ExpiredPassGateProps): React.JSX.Element {
   const { paymentMode: ctxPaymentMode, hasAccountSessionAuth, viewerIdentity } = usePlatformCore();
   const { navigateTo, logoutSession } = usePlatformActions();
-
   const [fetchedEndedIso, setFetchedEndedIso] = useState<string | null>(null);
   const [redeemedPayload, setRedeemedPayload] = useState<{
     code: string;
@@ -67,7 +62,6 @@ export function ExpiredPassGate({
         }
       : null,
   );
-
   const effectiveHandle =
     storyOverride?.memberHandle !== undefined
       ? storyOverride.memberHandle
@@ -80,7 +74,6 @@ export function ExpiredPassGate({
       : accessEndedIso !== undefined
         ? accessEndedIso
         : fetchedEndedIso;
-
   useEffect(() => {
     if (storyOverride || accessEndedIso !== undefined || !hasAccountSessionAuth) return;
     let active = true;
@@ -97,11 +90,9 @@ export function ExpiredPassGate({
       active = false;
     };
   }, [accessEndedIso, hasAccountSessionAuth, storyOverride]);
-
   const endedText = formatEndedDate(effectiveEndedIso);
   const planHref =
     effectivePaymentMode === "transfer" ? "/app/account?tab=plan#transfer" : "/app/account?tab=plan";
-
   const enterClubNow = () => {
     if (typeof window !== "undefined" && !storyOverride) {
       window.location.assign("/app");
@@ -109,7 +100,6 @@ export function ExpiredPassGate({
     }
     navigateTo("/app");
   };
-
   return (
     <AtmosphereStage activePath="/precio">
       <header className="w-full max-w-4xl mx-auto px-4 sm:px-6 pt-4 sm:pt-6 flex items-center justify-between gap-3">
@@ -124,7 +114,6 @@ export function ExpiredPassGate({
         >
           <BrandLogo variant="horizontal" alt="PitchLab" />
         </a>
-
         <div className="flex items-center gap-2">
           {effectiveHandle ? (
             <span
@@ -146,7 +135,6 @@ export function ExpiredPassGate({
           </button>
         </div>
       </header>
-
       <main id="main" tabIndex={-1} className="pl-page-enter px-4 sm:px-6 pt-6 sm:pt-10 pb-16">
         <section
           aria-labelledby="expired-pass-heading"
@@ -165,18 +153,14 @@ export function ExpiredPassGate({
                 </span>
               ) : null}
             </div>
-
             <h1 id="expired-pass-heading" className="m-0 text-2xl sm:text-3xl font-extrabold tracking-tight">
               Tu pase terminó, pero tus datos siguen intactos
             </h1>
-
             <p className="m-0 text-sm leading-relaxed" style={{ color: "var(--pl-text-secondary)" }}>
               Tu bitácora personal, tu watchlist, tu racha y tus datos de cuenta se conservan guardados. Activa de nuevo
               cuando tú decidas — sin cargos automáticos ni renovaciones sorpresa.
             </p>
           </div>
-
-          {/* CTA principal de renovación */}
           <div className="relative z-10 glass-ring rounded-2xl p-4 sm:p-5 space-y-3" style={{ background: "var(--pl-surface)" }}>
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
@@ -193,7 +177,6 @@ export function ExpiredPassGate({
                 $299 MXN / mes
               </span>
             </div>
-
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 pt-1">
               <a
                 href={planHref}
@@ -212,7 +195,6 @@ export function ExpiredPassGate({
                 </span>
                 <MaestroIcon name="arrowRight" size={15} />
               </a>
-
               <a
                 href="/app/account?tab=prefs"
                 onClick={(e) => {
@@ -225,8 +207,6 @@ export function ExpiredPassGate({
               </a>
             </div>
           </div>
-
-          {/* Cupón directo */}
           <div className="relative z-10 glass-ring rounded-2xl p-4 sm:p-5 space-y-3" style={{ background: "var(--pl-surface)" }}>
             <div>
               <h2 className="m-0 text-base font-bold">¿Tienes un cupón de acceso?</h2>
@@ -234,7 +214,6 @@ export function ExpiredPassGate({
                 Ingresa aquí el cupón que recibiste desde <strong className="num">noreply@pitchlab.mx</strong> al confirmar tu transferencia (o un cupón promocional) para activar tus días al instante.
               </p>
             </div>
-
             <CouponRedeemBox
               compact
               hasAccountSessionOverride={storyOverride?.hasAccountSession}
@@ -249,7 +228,6 @@ export function ExpiredPassGate({
                   : undefined
               }
             />
-
             {redeemedPayload ? (
               <div className="pt-1">
                 <button
@@ -264,7 +242,6 @@ export function ExpiredPassGate({
               </div>
             ) : null}
           </div>
-
           <div
             className="relative z-10 hairline-t pt-4 flex flex-wrap items-center justify-between gap-2 text-xs"
             style={{ color: "var(--pl-text-muted)" }}
@@ -301,7 +278,6 @@ export function ExpiredPassGate({
                 Ver planes
               </a>
             </div>
-
             <button
               type="button"
               onClick={() => {

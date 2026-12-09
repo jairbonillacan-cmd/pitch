@@ -32,7 +32,6 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
       canonical: path,
       types: { "application/rss+xml": [{ url: "/blog/rss.xml", title: "Blog de PitchLab" }] },
     },
-    // Una categoría sin artículos no aporta nada al buscador: se muestra, pero no se indexa.
     robots: posts.length === 0 ? { index: false, follow: true } : undefined,
     openGraph: {
       type: "website",

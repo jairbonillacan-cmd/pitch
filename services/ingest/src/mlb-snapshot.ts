@@ -1,10 +1,3 @@
-/**
- * Generador de snapshot y resultados de temporada para MLB.
- *
- * Corre el estimador walk-forward (`createMlbTracker`) partido a partido sobre la temporada
- * completa y publica pronósticos pre-partido (`analyzeMlbGame`) junto con tasas reales
- * de carreras anotadas/permitidas y la clasificación oficial AL/NL.
- */
 import {
   GameAnalysisSchema,
   LeagueSnapshotSchema,
@@ -26,7 +19,6 @@ import {
 } from "@pitchlab/sports-assets";
 import type { MlbFetchedGame } from "./adapters/mlb-statsapi.js";
 import { shouldPreservePublishedAnalysis } from "./pipeline.js";
-
 const MX_DAY = new Intl.DateTimeFormat("es-MX", {
   timeZone: "America/Mexico_City",
   day: "numeric",
@@ -41,7 +33,6 @@ export interface BuildMlbSnapshotParams {
   now: Date;
   previousSnapshot: LeagueSnapshot | null;
 }
-
 export function buildMlbRecentFormMap(
   seasonGames: readonly MlbFetchedGame[],
 ): Map<string, StandingFormToken[]> {
@@ -50,7 +41,6 @@ export function buildMlbRecentFormMap(
     .filter((g) => g.gameType === "R" && g.dto.status === "final" && g.dto.result)
     .slice()
     .sort((a, b) => a.dto.startTime.localeCompare(b.dto.startTime));
-
   for (const item of regFinals) {
     const { home, away, result } = item.dto;
     if (!result) continue;
@@ -65,7 +55,6 @@ export function buildMlbRecentFormMap(
   }
   return map;
 }
-
 export function buildMlbLeagueSnapshot(params: BuildMlbSnapshotParams): {
   snapshot: LeagueSnapshot;
   allPlayedForResults: GameDTO[];
@@ -73,27 +62,21 @@ export function buildMlbLeagueSnapshot(params: BuildMlbSnapshotParams): {
   const { seasonYear, seasonGames, upcomingGames = [], standings, now, previousSnapshot } = params;
   const updatedAt = now.toISOString();
   const seasonStr = String(seasonYear);
-
   const tracker = createMlbTracker();
   const playedReg = new Map<string, number>();
   const rsReg = new Map<string, number>();
   const raReg = new Map<string, number>();
   const teamMeta = new Map<string, GameDTO["home"]>();
   let gamesSeen = 0;
-
-  // Pasada walk-forward sobre todos los juegos disputados de la temporada
   const chronological = [...seasonGames].sort((a, b) => a.dto.startTime.localeCompare(b.dto.startTime));
   const analysesBySeasonGameId = new Map<string, GameAnalysis>();
   const allPlayedForResults: GameDTO[] = [];
-
   for (const item of chronological) {
     const g = item.dto;
     if (!teamMeta.has(g.home.id)) teamMeta.set(g.home.id, g.home);
     if (!teamMeta.has(g.away.id)) teamMeta.set(g.away.id, g.away);
-
     if (g.status === "final" && g.result) {
       allPlayedForResults.push(g);
-      // Pre-cálculo honesto antes de actualizar el tracker con el resultado real
       if (item.gameType !== "R") {
         const pred = tracker.predict({
           date: g.startTime.slice(0, 10),
@@ -119,7 +102,6 @@ export function buildMlbLeagueSnapshot(params: BuildMlbSnapshotParams): {
           ),
         );
       }
-
       tracker.update({
         date: g.startTime.slice(0, 10),
         season: seasonStr,
@@ -131,7 +113,6 @@ export function buildMlbLeagueSnapshot(params: BuildMlbSnapshotParams): {
         awayStarterName: item.awayStarterName,
       });
       gamesSeen += 1;
-
       if (item.gameType === "R") {
         playedReg.set(g.home.id, (playedReg.get(g.home.id) ?? 0) + 1);
         playedReg.set(g.away.id, (playedReg.get(g.away.id) ?? 0) + 1);
@@ -142,18 +123,13 @@ export function buildMlbLeagueSnapshot(params: BuildMlbSnapshotParams): {
       }
     }
   }
-
-  // Ventana de partidos visibles: juegos cercanos a `now` si estamos en temporada;
-  // en receso entre temporadas, postemporada reciente + primeros duelos oficiales programados.
   const nowMs = now.getTime();
   const inSeasonWindow = chronological.filter((item) => {
     const t = Date.parse(item.dto.startTime);
     return t >= nowMs - 4 * 86_400_000 && t <= nowMs + 7 * 86_400_000;
   });
-
   const visibleGames: GameDTO[] = [];
   const analyses: Record<string, GameAnalysis> = {};
-
   const pushAnalyzedGame = (item: MlbFetchedGame, nextSeasonId?: string) => {
     const g = item.dto;
     visibleGames.push(g);
@@ -188,7 +164,6 @@ export function buildMlbLeagueSnapshot(params: BuildMlbSnapshotParams): {
       }),
     );
   };
-
   if (inSeasonWindow.length > 0) {
     for (const item of inSeasonWindow) pushAnalyzedGame(item);
   } else {
@@ -198,10 +173,7 @@ export function buildMlbLeagueSnapshot(params: BuildMlbSnapshotParams): {
       postseason.length > 0
         ? postseason.slice(-24)
         : chronological.filter((item) => item.dto.startTime.slice(0, 10) >= lastRegCutoff).slice(-24);
-
     for (const item of seedRecent) pushAnalyzedGame(item);
-
-    // Duelos inaugurales programados sin duplicar equipo en un mismo día UTC (regla validador)
     const scheduledDayTeams = new Set<string>();
     const nextSeasonTag = String(seasonYear + 1);
     for (const item of upcomingGames) {
@@ -217,8 +189,6 @@ export function buildMlbLeagueSnapshot(params: BuildMlbSnapshotParams): {
       if (visibleGames.filter((x) => x.status === "scheduled").length >= 30) break;
     }
   }
-
-  // Tasas por equipo
   const trackerRatings = tracker.ratings();
   const teamRates: Record<string, TeamSeasonRate> = {};
   for (const row of standings) {
@@ -245,7 +215,6 @@ export function buildMlbLeagueSnapshot(params: BuildMlbSnapshotParams): {
       adjustedAgainst: rat ? Math.max(1.8, 4.42 - rat.def) : ra,
     };
   }
-
   const days = [...new Set(visibleGames.map((g) => MX_DAY.format(new Date(g.startTime))))];
   const periodLabel =
     inSeasonWindow.length > 0 && days.length > 0
@@ -253,7 +222,6 @@ export function buildMlbLeagueSnapshot(params: BuildMlbSnapshotParams): {
         ? days[0]!
         : `${days[0]} – ${days.at(-1)}`
       : `Serie Mundial ${seasonYear}`;
-
   const snapshot = LeagueSnapshotSchema.parse({
     schemaVersion: 1,
     league: asLeagueId("mlb"),
@@ -270,6 +238,5 @@ export function buildMlbLeagueSnapshot(params: BuildMlbSnapshotParams): {
     analyses,
     standings: standings.length > 0 ? [...standings] : undefined,
   });
-
   return { snapshot, allPlayedForResults };
 }

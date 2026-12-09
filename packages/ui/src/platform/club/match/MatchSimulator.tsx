@@ -44,10 +44,6 @@ function clampPct100(value: number): number {
   return Math.max(0, Math.min(100, value));
 }
 
-/**
- * Acota cada probabilidad a [0, 1] y normaliza el reparto para garantizar suma exacta = 1.
- * En deportes sin empate fuerza `draw = 0` y redistribuye únicamente entre local y visita.
- */
 export function normalizeOutcomeProbs(
   home: number,
   draw: number,
@@ -69,17 +65,10 @@ export function normalizeOutcomeProbs(
     away: clamp01(a / total),
   };
 }
-
 const pct = (v: number) => `${(clamp01(v) * 100).toFixed(1)} %`;
-
 const signedPctLabel = (delta: number): string =>
   delta > 0 ? `+${delta} %` : `${delta} %`;
 
-/**
- * Simulador del partido: «Simular 10,000 partidos» reparte escenarios con la proyección
- * esperada del modelo (o un ajuste manual «¿Qué pasa si…?») y «Jugar un partido» narra uno al azar.
- * No se muestra si el snapshot aún no incluye pronóstico ni probabilidades válidas.
- */
 export function MatchSimulator({ game }: { game: PlatformGame }): React.JSX.Element | null {
   if (
     !game.projection ||
@@ -102,7 +91,6 @@ export function MatchSimulator({ game }: { game: PlatformGame }): React.JSX.Elem
   }
   return <MatchSimulatorInner game={game} projection={game.projection} x12={game.x12} />;
 }
-
 function MatchSimulatorInner({
   game,
   projection,
@@ -120,7 +108,6 @@ function MatchSimulatorInner({
   const isHockey = game.sport === "ice-hockey";
   const isBaseball = game.sport === "baseball";
   const unitPlural = unit.plural;
-
   const [homeAdjPct, setHomeAdjPct] = useState(0);
   const [awayAdjPct, setAwayAdjPct] = useState(0);
   const [summary, setSummary] = useState<SimSummary | null>(null);
@@ -129,7 +116,6 @@ function MatchSimulatorInner({
   const [clock, setClock] = useState(0);
   const raf = useRef<number | null>(null);
   const timer = useRef<number | null>(null);
-
   const cancelPending = useCallback(() => {
     if (raf.current !== null) {
       cancelAnimationFrame(raf.current);
@@ -141,7 +127,6 @@ function MatchSimulatorInner({
     }
     setRunning(false);
   }, []);
-
   useSafeEffect(
     () => () => {
       if (raf.current !== null) cancelAnimationFrame(raf.current);
@@ -149,8 +134,6 @@ function MatchSimulatorInner({
     },
     [],
   );
-
-  // Al cambiar de partido, reinicia el escenario y cancela corridas previas.
   useSafeEffect(() => {
     cancelPending();
     setHomeAdjPct(0);
@@ -159,16 +142,13 @@ function MatchSimulatorInner({
     setPlayed(null);
     setClock(0);
   }, [game.id, cancelPending]);
-
   const baseHomeExpected = Math.max(0.05, Number.isFinite(projection.home) ? projection.home : 0.05);
   const baseAwayExpected = Math.max(0.05, Number.isFinite(projection.away) ? projection.away : 0.05);
   const isAdjusted = homeAdjPct !== 0 || awayAdjPct !== 0;
-
   const modelProbs = useMemo(
     () => normalizeOutcomeProbs(x12[0], x12[1], x12[2], hasDraw),
     [x12, hasDraw],
   );
-
   const simInput = useMemo<SimInput>(() => {
     const homeExpected = Math.max(0.05, baseHomeExpected * (1 + homeAdjPct / 100));
     const awayExpected = Math.max(0.05, baseAwayExpected * (1 + awayAdjPct / 100));
@@ -187,7 +167,6 @@ function MatchSimulatorInner({
       pHome,
     };
   }, [game.sport, baseHomeExpected, baseAwayExpected, homeAdjPct, awayAdjPct, modelProbs, isAdjusted, isPoints]);
-
   const handleAdjustHome = useCallback(
     (next: number) => {
       cancelPending();
@@ -197,7 +176,6 @@ function MatchSimulatorInner({
     },
     [cancelPending],
   );
-
   const handleAdjustAway = useCallback(
     (next: number) => {
       cancelPending();
@@ -207,7 +185,6 @@ function MatchSimulatorInner({
     },
     [cancelPending],
   );
-
   const handleResetScenario = useCallback(() => {
     cancelPending();
     setHomeAdjPct(0);
@@ -215,7 +192,6 @@ function MatchSimulatorInner({
     setSummary(null);
     setPlayed(null);
   }, [cancelPending]);
-
   const runMany = useCallback(() => {
     if (running) return;
     if (raf.current !== null) {
@@ -244,7 +220,6 @@ function MatchSimulatorInner({
     };
     raf.current = requestAnimationFrame(step);
   }, [running, simInput]);
-
   const playOne = useCallback(() => {
     if (timer.current !== null) {
       window.clearInterval(timer.current);
@@ -271,12 +246,10 @@ function MatchSimulatorInner({
       });
     }, tick);
   }, [simInput, isFootball, isBaseball]);
-
   const liveEvents = played ? played.events.filter((e) => e.at <= clock) : [];
   const liveHome = liveEvents.filter((e) => e.side === "home").reduce((s, e) => s + e.points, 0);
   const liveAway = liveEvents.filter((e) => e.side === "away").reduce((s, e) => s + e.points, 0);
   const finished = played ? clock >= played.length : false;
-
   const normalizedSummary = useMemo(
     () =>
       summary ? normalizeOutcomeProbs(summary.home, summary.draw, summary.away, hasDraw) : null,
@@ -286,11 +259,9 @@ function MatchSimulatorInner({
   const maxTotal = summary
     ? Math.max(...summary.totals.map((t) => clamp01(t.share)), 0.0001)
     : 1;
-
   const titleId = `${uid}-sim-title`;
   const homeSliderId = `${uid}-sim-home-adj`;
   const awaySliderId = `${uid}-sim-away-adj`;
-
   return (
     <section className="pl-sim glass-card glass-ring" aria-labelledby={titleId} data-match-simulator="">
       <header className="flex items-start justify-between gap-3">
@@ -309,7 +280,6 @@ function MatchSimulatorInner({
         </div>
         <MaestroIcon name="activity" size={18} style={{ color: "var(--pl-text-muted)" }} />
       </header>
-
       <div className="flex flex-wrap gap-2">
         <button
           type="button"
@@ -329,7 +299,6 @@ function MatchSimulatorInner({
           <span>Jugar un partido</span>
         </button>
       </div>
-
       <details className="pl-atom-disclosure" data-sim-scenario="">
         <summary className="min-h-11 sm:min-h-9">
           Ajustar escenario ({isAdjusted ? `${signedPctLabel(homeAdjPct)} / ${signedPctLabel(awayAdjPct)}` : "modelo base"})
@@ -360,7 +329,6 @@ function MatchSimulatorInner({
               style={{ accentColor: "var(--pl-brand)" }}
             />
           </div>
-
           <div className="space-y-1 min-w-0">
             <div className="flex items-center justify-between gap-2 text-xs">
               <label htmlFor={awaySliderId} className="font-semibold truncate">
@@ -386,7 +354,6 @@ function MatchSimulatorInner({
               style={{ accentColor: "var(--pl-info)" }}
             />
           </div>
-
           {isAdjusted ? (
             <div className="sm:col-span-2 flex justify-end">
               <button
@@ -400,7 +367,6 @@ function MatchSimulatorInner({
           ) : null}
         </div>
       </details>
-
       {played ? (
         <div className="pl-sim-live" aria-live="polite">
           <div className="pl-sim-board num">
@@ -461,7 +427,6 @@ function MatchSimulatorInner({
           ) : null}
         </div>
       ) : null}
-
       {summary && normalizedSummary ? (
         <div className="pl-sim-results">
           <div className="pl-sim-split num">
@@ -518,7 +483,6 @@ function MatchSimulatorInner({
     </section>
   );
 }
-
 function SplitCell({ label, value, model }: { label: string; value: number; model: number }): React.JSX.Element {
   return (
     <div className="pl-sim-cell">

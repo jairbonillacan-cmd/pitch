@@ -1,29 +1,12 @@
-/**
- * CLI del enriquecimiento de native-stats: `pnpm history:native-stats [flags]`.
- *
- *   --leagues=premier-league,...  ligas a cubrir (por defecto las seis de fútbol)
- *   --offline                     solo caché local (reproducible, sin red)
- *   --delay-ms=400                pausa entre peticiones reales
- *   --max-teams=24                tope de páginas de equipo por liga
- *   --max-matches=20              tope de páginas de partido por liga
- *   --no-form                     no captura la forma avanzada del día
- *   --no-matches                  no lee páginas de partido
- *   --no-streaks                  no lee el ranking histórico de rachas
- *   --report-dir=<ruta>           destino del reporte Markdown
- *   --quiet                       sin progreso
- */
 import { resolve } from "node:path";
 import { buildNativeStatsDataset } from "./builder.js";
-
 const ROOT_DIR = resolve(import.meta.dirname, "..", "..", "..", "..", "..");
-
 function parseList(value: string): string[] {
   return value
     .split(",")
     .map((item) => item.trim())
     .filter((item) => item.length > 0);
 }
-
 function parsePositiveInteger(value: string, flag: string): number {
   const parsed = Number.parseInt(value, 10);
   if (!Number.isInteger(parsed) || parsed < 0) {
@@ -31,7 +14,6 @@ function parsePositiveInteger(value: string, flag: string): number {
   }
   return parsed;
 }
-
 function parseArgs(argv: readonly string[]) {
   const options: {
     leagues?: string[];
@@ -51,7 +33,6 @@ function parseArgs(argv: readonly string[]) {
     includeMatches: true,
     includeStreakBoards: true,
   };
-
   for (const arg of argv) {
     if (arg === "--offline") {
       options.offline = true;
@@ -84,13 +65,10 @@ function parseArgs(argv: readonly string[]) {
     else if (key === "max-matches") options.maxMatchesPerLeague = parsePositiveInteger(value, key);
     else throw new Error(`Flag desconocida: '--${key}'.`);
   }
-
   return options;
 }
-
 async function main(): Promise<void> {
   const options = parseArgs(process.argv.slice(2));
-
   const result = await buildNativeStatsDataset({
     rootDir: ROOT_DIR,
     ...(options.leagues ? { leagues: options.leagues } : {}),
@@ -108,7 +86,6 @@ async function main(): Promise<void> {
     includeStreakBoards: options.includeStreakBoards,
     log: options.quiet ? () => undefined : (message) => console.log(message),
   });
-
   const { manifest } = result;
   console.log("");
   console.log("[history:native-stats] Dataset listo");
@@ -125,7 +102,6 @@ async function main(): Promise<void> {
   console.log(`  manifiesto: ${result.manifestPath}`);
   console.log(`  reporte   : ${result.reportPath}`);
 }
-
 main().catch((error: unknown) => {
   console.error("[history:native-stats] Error fatal:", error);
   process.exit(1);

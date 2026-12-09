@@ -1,15 +1,3 @@
-/**
- * Adaptador para MLB Stats API (`statsapi.mlb.com/api`).
- *
- * Descarga:
- *  - Equipos activos (`sportId=1`)
- *  - Tabla oficial por divisiones y ligas (`/v1/standings?leagueId=103,104`)
- *  - Calendario y resultados de temporada regular y postemporada (`/v1/schedule`)
- *
- * Respeta las reglas del proyecto (`PLAN_MOTORES_Y_FUENTES_2026_11.md` §4):
- *  - Solo escudos locales propios (`/brand/sports/mlb/r1/svg/<slug>.svg`), cero URLs a `mlbstatic.com`.
- *  - Identificadores canónicos propios (`mlb.<slug>`), nunca ids crudos del proveedor como llave.
- */
 import {
   asGameId,
   asLeagueId,
@@ -24,7 +12,6 @@ import { getEmblemPath, getOfficialEspnTeamLogoUrl } from "@pitchlab/sports-asse
 import { resolveCanonicalTeam, UnmappedTeamError } from "../mappings.js";
 import { readProviderConfigs } from "../providers/config.js";
 import { divisionMetaForTeam, finalizeConferenceStandings } from "../us-divisions.js";
-
 export interface MlbFetchedGame {
   dto: GameDTO;
   gameType: string;
@@ -32,13 +19,11 @@ export interface MlbFetchedGame {
   awayStarterName?: string;
   seriesDescription?: string;
 }
-
 interface RawMlbScheduleTeam {
   score?: number;
   team?: { id?: number; name?: string };
   probablePitcher?: { fullName?: string };
 }
-
 interface RawMlbScheduleGame {
   gamePk?: number;
   gameType?: string;
@@ -57,14 +42,12 @@ interface RawMlbScheduleGame {
   seriesDescription?: string;
   gameNumber?: number;
 }
-
 interface RawMlbSchedulePayload {
   dates?: Array<{
     date?: string;
     games?: RawMlbScheduleGame[];
   }>;
 }
-
 interface RawMlbStandingsPayload {
   records?: Array<{
     league?: { id?: number; name?: string };
@@ -83,7 +66,6 @@ interface RawMlbStandingsPayload {
     }>;
   }>;
 }
-
 function roundLabelForGame(gameType: string, seriesDescription?: string): string {
   const desc = (seriesDescription ?? "").toLowerCase();
   if (gameType === "W" || desc.includes("world series")) return "Serie Mundial";
@@ -92,7 +74,6 @@ function roundLabelForGame(gameType: string, seriesDescription?: string): string
   if (gameType === "F" || desc.includes("wild card")) return "Comodines";
   return "Temporada regular";
 }
-
 function mapMlbStatus(raw?: RawMlbScheduleGame["status"]): GameDTO["status"] {
   const code = (raw?.abstractGameCode ?? "").toUpperCase();
   const detailed = (raw?.detailedState ?? "").toLowerCase();
@@ -102,7 +83,6 @@ function mapMlbStatus(raw?: RawMlbScheduleGame["status"]): GameDTO["status"] {
   if (code === "L" || raw?.abstractGameState === "Live") return "in_progress";
   return "scheduled";
 }
-
 function withMlbLocalLogo(team: Team): Team {
   const slug = team.id.includes(".") ? team.id.split(".").slice(1).join(".") : team.id;
   return {
@@ -110,7 +90,6 @@ function withMlbLocalLogo(team: Team): Team {
     logoUrl: getOfficialEspnTeamLogoUrl("mlb", slug) ?? getEmblemPath("mlb", slug),
   };
 }
-
 function tryResolveMlbTeam(rawName: string | undefined): Team | null {
   if (!rawName?.trim()) return null;
   try {
@@ -120,7 +99,6 @@ function tryResolveMlbTeam(rawName: string | undefined): Team | null {
     throw err;
   }
 }
-
 async function fetchMlbJson<T>(pathAndQuery: string): Promise<T> {
   const cfg = readProviderConfigs().mlb_statsapi;
   if (!cfg.enabled) {
@@ -136,8 +114,6 @@ async function fetchMlbJson<T>(pathAndQuery: string): Promise<T> {
   }
   return (await res.json()) as T;
 }
-
-/** Descarga juegos oficiales de MLB (`R` regular y `F,D,L,W` postemporada). */
 export async function fetchMlbSchedule(params: {
   season?: number;
   startDate?: string;
@@ -155,12 +131,10 @@ export async function fetchMlbSchedule(params: {
   if (params.season) query.set("season", String(params.season));
   if (params.startDate) query.set("startDate", params.startDate);
   if (params.endDate) query.set("endDate", params.endDate);
-
   const payload = await fetchMlbJson<RawMlbSchedulePayload>(`/v1/schedule?${query.toString()}`);
   const seasonId = asSeasonId(params.seasonTag ?? `mlb-${params.season ?? 2026}`);
   const out: MlbFetchedGame[] = [];
   const seenKeys = new Set<string>();
-
   for (const dateBucket of payload.dates ?? []) {
     for (const g of dateBucket.games ?? []) {
       const home = tryResolveMlbTeam(g.teams?.home?.team?.name);
@@ -170,10 +144,8 @@ export async function fetchMlbSchedule(params: {
       const gameIso = g.gameDate?.trim();
       const parsedMs = gameIso ? Date.parse(gameIso) : Number.NaN;
       if (!Number.isFinite(parsedMs)) continue;
-
       const status = mapMlbStatus(g.status);
       if (status === "postponed" || status === "canceled") continue;
-
       const utcDate = new Date(parsedMs).toISOString().slice(0, 10);
       const homeSlug = home.id.split(".")[1]!;
       const awaySlug = away.id.split(".")[1]!;
@@ -183,7 +155,6 @@ export async function fetchMlbSchedule(params: {
       if (seenKeys.has(idKey)) continue;
       seenKeys.add(idKey);
       seenKeys.add(baseKey);
-
       const hScore = g.teams?.home?.score;
       const aScore = g.teams?.away?.score;
       const hasResult =
@@ -192,7 +163,6 @@ export async function fetchMlbSchedule(params: {
         Number.isFinite(hScore) &&
         typeof aScore === "number" &&
         Number.isFinite(aScore);
-
       const dto: GameDTO = {
         id: asGameId(idKey),
         league: asLeagueId("mlb"),
@@ -215,7 +185,6 @@ export async function fetchMlbSchedule(params: {
             }
           : {}),
       };
-
       out.push({
         dto,
         gameType: g.gameType ?? "R",
@@ -225,14 +194,8 @@ export async function fetchMlbSchedule(params: {
       });
     }
   }
-
   return out.sort((a, b) => a.dto.startTime.localeCompare(b.dto.startTime));
 }
-
-/**
- * Descarga clasificación oficial MLB (Liga Americana + Liga Nacional) e integra racha reciente
- * desde el calendario cronológico disputado.
- */
 export async function fetchMlbStandings(
   season: number,
   recentFormByTeam: ReadonlyMap<string, StandingFormToken[]>,
@@ -240,7 +203,6 @@ export async function fetchMlbStandings(
   const payload = await fetchMlbJson<RawMlbStandingsPayload>(
     `/v1/standings?leagueId=103,104&season=${season}&hydrate=team,division,league`,
   );
-
   const rows: StandingRow[] = [];
   for (const record of payload.records ?? []) {
     const rawLeagueName = record.league?.name ?? "";
@@ -249,7 +211,6 @@ export async function fetchMlbStandings(
       : rawLeagueName.includes("National")
         ? "Liga Nacional"
         : undefined;
-
     for (const tr of record.teamRecords ?? []) {
       const team = tryResolveMlbTeam(tr.team?.name);
       if (!team) continue;
@@ -268,7 +229,6 @@ export async function fetchMlbStandings(
       const winPct = Number.isFinite(rawPct) ? Math.round(rawPct * 1000) / 1000 : 0;
       const gb = tr.gamesBack?.trim() || "-";
       const form = (recentFormByTeam.get(team.id) ?? []).slice(-5);
-
       rows.push({
         teamId: team.id,
         name: team.name,
@@ -290,6 +250,5 @@ export async function fetchMlbStandings(
       });
     }
   }
-
   return finalizeConferenceStandings("mlb", rows, { computeGamesBehind: true });
 }

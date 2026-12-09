@@ -1,13 +1,3 @@
-/**
- * Histórico de Liga MX desde API-Football (plan Free).
- *
- * Por qué: openfootball solo publica 4 temporadas de Liga MX (2018-19, 2019-20, 2020-21
- * y 2024-25). API-Football cubre las temporadas que faltan con ~1 solicitud por temporada.
- *
- * Licencia: el plan Free traslada al usuario la obtención de licencias de las
- * competiciones (`FREE_DATA_STRATEGY.md` §1), así que estas filas van al dataset
- * **research-only**, igual que football-data.co.uk.
- */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import {
@@ -18,11 +8,7 @@ import {
 } from "../adapters/api-football.js";
 import type { HistoryLeagueConfig } from "./leagues.js";
 import type { ResearchGame } from "./research-schema.js";
-
-/** Temporadas de API-Football accesibles con el plan Free (2019 y 2021 están bloqueadas). */
 export const API_FOOTBALL_HISTORY_SEASONS = [2021, 2022, 2023, 2024, 2025, 2026] as const;
-
-/** `2022` → `2022-23` (Apertura 2022 + Clausura 2023). */
 export function apiFootballSeasonLabel(season: number): string {
   const end = String((season + 1) % 100).padStart(2, "0");
   return `${season}-${end}`;
@@ -42,21 +28,17 @@ export interface ParsedApiRound {
   period: number;
   phase: "regular" | "postseason";
 }
-
-/** `Apertura - 12` → jornada 12; `Clausura - Final` → playoffs, fase final. */
 export function parseApiRound(round: string): ParsedApiRound | null {
   const parts = round.split(" - ");
   if (parts.length < 2) return null;
   const tournament = parts[0]!.trim();
   const rest = parts.slice(1).join(" - ").trim();
   if (!tournament || !rest) return null;
-
   if (/^\d+$/.test(rest)) {
     const period = Number.parseInt(rest, 10);
     if (!Number.isInteger(period) || period < 1) return null;
     return { stage: tournament, period, phase: "regular" };
   }
-
   const key = rest
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
@@ -75,7 +57,6 @@ function stageSlug(stage: string): string {
     .replace(/^-|-$/g, "");
 }
 
-/** Id canónico (`liga-mx:<temporada>:<torneo>:<local>:<visitante>`) desde una ronda. */
 export function apiFootballGameId(options: {
   leagueId: string;
   season: number;
@@ -87,12 +68,6 @@ export function apiFootballGameId(options: {
   if (!parsed) return null;
   return `${options.leagueId}:${apiFootballSeasonLabel(options.season)}:${stageSlug(parsed.stage)}:${options.homeSlug}:${options.awaySlug}`;
 }
-
-/**
- * Nombres de API-Football → slug del corpus.
- * El corpus usa los nombres de openfootball (`Deportivo Guadalajara`, `UANL Tigres`,
- * `Gallos Blancos`), así que se mapean las variantes de API a esos slugs.
- */
 export const API_FOOTBALL_LIGA_MX_SLUGS: Readonly<Record<string, string>> = {
   "Club America": "america",
   América: "america",
@@ -143,19 +118,15 @@ export const API_FOOTBALL_LIGA_MX_SLUGS: Readonly<Record<string, string>> = {
   "Tigres UANL": "uanl-tigres",
   Tigres: "uanl-tigres",
 };
-
 export interface NormalizeApiFootballOptions {
   league: HistoryLeagueConfig;
-  /** Temporada inicial (2022 = Apertura 2022 + Clausura 2023). */
   season: number;
 }
-
 export interface ApiFootballHistoryResult {
   games: ResearchGame[];
   unmatchedNames: string[];
   skipped: { notFinished: number; withoutGoals: number; withoutRound: number };
 }
-
 export function normalizeApiFootballHistory(
   payload: unknown,
   options: NormalizeApiFootballOptions,
@@ -169,7 +140,6 @@ export function normalizeApiFootballHistory(
   const games: ResearchGame[] = [];
   const unmatched = new Set<string>();
   const skipped = { notFinished: 0, withoutGoals: 0, withoutRound: 0 };
-
   for (const item of parsed.response) {
     if (!["FT", "AET", "PEN"].includes(item.fixture.status.short)) {
       skipped.notFinished++;
@@ -184,7 +154,6 @@ export function normalizeApiFootballHistory(
       skipped.withoutRound++;
       continue;
     }
-
     const homeSlug = API_FOOTBALL_LIGA_MX_SLUGS[item.teams.home.name.trim()];
     const awaySlug = API_FOOTBALL_LIGA_MX_SLUGS[item.teams.away.name.trim()];
     if (!homeSlug || !awaySlug) {
@@ -192,7 +161,6 @@ export function normalizeApiFootballHistory(
       if (!awaySlug) unmatched.add(item.teams.away.name);
       continue;
     }
-
     games.push({
       id: `${options.league.id}:${seasonLabel}:${stageSlug(round.stage)}:${homeSlug}:${awaySlug}`,
       league: options.league.id,
@@ -210,10 +178,8 @@ export function normalizeApiFootballHistory(
       sourceUrl,
     });
   }
-
   return { games, unmatchedNames: [...unmatched].sort(), skipped };
 }
-
 export interface FetchApiFootballSeasonOptions {
   apiKey: string;
   season: number;
@@ -221,14 +187,11 @@ export interface FetchApiFootballSeasonOptions {
   budgetFilePath?: string;
   offline?: boolean;
 }
-
 export interface ApiFootballSeasonPayload {
   payload: unknown;
   errors: string[];
   status: "fetched" | "cached" | "error";
 }
-
-/** Descarga una temporada respetando el presupuesto diario y la caché en disco. */
 export async function fetchApiFootballSeason(
   options: FetchApiFootballSeasonOptions,
 ): Promise<ApiFootballSeasonPayload> {
@@ -246,7 +209,6 @@ export async function fetchApiFootballSeason(
     );
   }
   if (!apiKey.trim()) throw new Error("API_FOOTBALL_KEY vacía.");
-
   const today = new Date().toISOString().slice(0, 10);
   let usedToday = 0;
   if (budgetFilePath && existsSync(budgetFilePath)) {
@@ -258,14 +220,12 @@ export async function fetchApiFootballSeason(
       `Presupuesto diario de API-Football alcanzado (${usedToday}/${API_FOOTBALL_DAILY_LIMIT}).`,
     );
   }
-
   const url = `${API_FOOTBALL_BASE_URL}/fixtures?league=${LIGA_MX_LEAGUE_ID}&season=${season}`;
   const res = await fetch(url, {
     headers: { "x-apisports-key": apiKey.trim() },
     redirect: "error",
     signal: AbortSignal.timeout(15_000),
   });
-
   usedToday += 1;
   if (budgetFilePath) {
     mkdirSync(dirname(budgetFilePath), { recursive: true });
@@ -275,11 +235,9 @@ export async function fetchApiFootballSeason(
       "utf8",
     );
   }
-
   if (!res.ok) {
     throw new Error(`Error de API-Football (${res.status}): ${url}`);
   }
-
   const payload = (await res.json()) as {
     response?: unknown[];
     errors?: Record<string, string> | unknown[];
@@ -289,11 +247,9 @@ export async function fetchApiFootballSeason(
       ? payload.errors.map(String)
       : Object.entries(payload.errors).map(([key, value]) => `${key}: ${value}`)
     : [];
-
   if (errors.length > 0) {
     return { payload: { response: [] }, errors, status: "error" };
   }
-
   if (cacheFilePath) {
     mkdirSync(dirname(cacheFilePath), { recursive: true });
     writeFileSync(cacheFilePath, JSON.stringify(payload, null, 2), "utf8");

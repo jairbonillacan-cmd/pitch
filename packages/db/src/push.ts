@@ -1,11 +1,7 @@
-/**
- * Suscripciones Web Push (RFC 8291 + VAPID) del socio en Neon.
- */
 import { and, desc, eq, inArray } from "drizzle-orm";
 import type { Db } from "./billing";
 import { pushSubscriptions, userPreferences } from "./schema";
 import { sanitizeFollowedTopics } from "./preferences";
-
 export type PushTopic = "picks" | "live" | "social";
 
 export interface PushSubscriptionInput {
@@ -18,7 +14,6 @@ export interface PushSubscriptionInput {
   topicSocial?: boolean;
   userAgent?: string | null;
 }
-
 export interface StoredPushSubscription {
   id: string;
   userId: string;
@@ -31,18 +26,15 @@ export interface StoredPushSubscription {
   createdAt: Date;
   updatedAt: Date;
 }
-
 export const MAX_PUSH_SUBSCRIPTIONS_PER_USER = 5;
 
 export class PushEndpointConflictError extends Error {
   readonly code = "push_endpoint_conflict" as const;
-
   constructor(message = "El endpoint de notificación ya pertenece a otra cuenta.") {
     super(message);
     this.name = "PushEndpointConflictError";
   }
 }
-
 export async function upsertPushSubscription(
   db: Db,
   input: PushSubscriptionInput,
@@ -76,17 +68,14 @@ export async function upsertPushSubscription(
       setWhere: eq(pushSubscriptions.userId, input.userId),
     })
     .returning();
-
   if (!row) {
     throw new PushEndpointConflictError();
   }
-
   const owned = await db
     .select({ id: pushSubscriptions.id })
     .from(pushSubscriptions)
     .where(eq(pushSubscriptions.userId, input.userId))
     .orderBy(desc(pushSubscriptions.updatedAt), desc(pushSubscriptions.createdAt));
-
   if (owned.length > MAX_PUSH_SUBSCRIPTIONS_PER_USER) {
     const others = owned.filter((item) => item.id !== row.id);
     const staleIds = others.slice(MAX_PUSH_SUBSCRIPTIONS_PER_USER - 1).map((item) => item.id);
@@ -96,7 +85,6 @@ export async function upsertPushSubscription(
         .where(and(eq(pushSubscriptions.userId, input.userId), inArray(pushSubscriptions.id, staleIds)));
     }
   }
-
   return {
     id: row.id,
     userId: row.userId,
@@ -110,7 +98,6 @@ export async function upsertPushSubscription(
     updatedAt: row.updatedAt,
   };
 }
-
 export async function deletePushSubscription(
   db: Db,
   userId: string,
@@ -127,7 +114,6 @@ export async function deletePushSubscription(
         .returning({ id: pushSubscriptions.id });
   return deleted.length;
 }
-
 export async function listUserPushSubscriptions(
   db: Db,
   userId: string,
@@ -149,7 +135,6 @@ export async function listUserPushSubscriptions(
     .where(eq(pushSubscriptions.userId, userId))
     .orderBy(desc(pushSubscriptions.updatedAt));
 }
-
 export async function listPushSubscriptionsForUsers(
   db: Db,
   userIds: readonly string[],
@@ -179,7 +164,6 @@ export async function listPushSubscriptionsForUsers(
     .from(pushSubscriptions)
     .where(and(inArray(pushSubscriptions.userId, ids), topicFilter));
 }
-
 export async function markPushSent(db: Db, endpoints: readonly string[], now = new Date()): Promise<void> {
   if (endpoints.length === 0) return;
   await db
@@ -187,12 +171,10 @@ export async function markPushSent(db: Db, endpoints: readonly string[], now = n
     .set({ lastSentAt: now })
     .where(inArray(pushSubscriptions.endpoint, [...endpoints]));
 }
-
 export async function deleteInvalidPushSubscriptions(db: Db, endpoints: readonly string[]): Promise<void> {
   if (endpoints.length === 0) return;
   await db.delete(pushSubscriptions).where(inArray(pushSubscriptions.endpoint, [...endpoints]));
 }
-
 export interface PushAlertRecipient {
   userId: string;
   favoriteLeagues: string[];
@@ -200,8 +182,6 @@ export interface PushAlertRecipient {
   lineMoveAlerts: boolean;
   emailValueAlerts: boolean;
 }
-
-/** Lista usuarios con al menos una suscripción Web Push activa para despachar alertas programadas. */
 export async function listPushAlertRecipients(
   db: Db,
   topic: PushTopic = "picks",
@@ -212,14 +192,12 @@ export async function listPushAlertRecipients(
       : topic === "live"
         ? eq(pushSubscriptions.topicLive, true)
         : eq(pushSubscriptions.topicSocial, true);
-
   const subRows = await db
     .select({ userId: pushSubscriptions.userId })
     .from(pushSubscriptions)
     .where(topicFilter);
   const userIds = Array.from(new Set(subRows.map((r) => r.userId).filter(Boolean)));
   if (userIds.length === 0) return [];
-
   const prefs = await db
     .select({
       userId: userPreferences.userId,
@@ -230,7 +208,6 @@ export async function listPushAlertRecipients(
     })
     .from(userPreferences)
     .where(inArray(userPreferences.userId, userIds));
-
   const prefByUser = new Map(prefs.map((p) => [p.userId, p]));
   const out: PushAlertRecipient[] = [];
   for (const uid of userIds) {

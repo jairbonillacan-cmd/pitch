@@ -26,7 +26,6 @@ export function emailConfirmationCallbacks(mode: "login" | "signup", next?: stri
   return { callbackURL, newUserCallbackURL: callbackURL, errorCallbackURL: `/${mode}?${expired}` };
 }
 
-/** The broadcast is only a signal. Both tabs verify the server session before continuing. */
 export function useEmailConfirmation(
   step: EmailConfirmationStep | null,
   expectedEmail: string,

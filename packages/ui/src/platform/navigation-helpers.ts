@@ -1,9 +1,3 @@
-/**
- * Helpers livianos de navegación nativa, restauración de scroll,
- * View Transitions API progresiva y micro-háptica (ADR-053).
- * Cero dependencias externas y 100 % seguros en SSR.
- */
-
 const SCROLL_STORAGE_KEY = "pl-route-scroll-v1";
 const MAX_SCROLL_ENTRIES = 40;
 const CONTROL_CHAR_RE = /[\u0000-\u001f\u007f]/;
@@ -21,9 +15,7 @@ export function sanitizeInternalHref(raw: string | null | undefined): string | n
   }
   return trimmed;
 }
-
 type ScrollMap = Record<string, number>;
-
 function getSessionStorage(storage?: Storage | null): Storage | null {
   if (storage !== undefined) return storage;
   if (typeof window === "undefined") return null;
@@ -34,7 +26,6 @@ function getSessionStorage(storage?: Storage | null): Storage | null {
     return null;
   }
 }
-
 function readScrollMap(storage?: Storage | null): ScrollMap {
   const store = getSessionStorage(storage);
   if (!store) return {};
@@ -55,7 +46,6 @@ function readScrollMap(storage?: Storage | null): ScrollMap {
     return {};
   }
 }
-
 function writeScrollMap(map: ScrollMap, storage?: Storage | null): void {
   const store = getSessionStorage(storage);
   if (!store) return;
@@ -74,19 +64,14 @@ function writeScrollMap(map: ScrollMap, storage?: Storage | null): void {
     void err;
   }
 }
-
 export function normalizeScrollRouteKey(path: string): string {
   const clean = path.split("#", 1)[0]?.trim() || "/";
   return clean.length > 1 && clean.endsWith("/") ? clean.slice(0, -1) : clean;
 }
-
-/** Determina si una ruta corresponde a una vista de detalle (`/g/`, `/t/`, `/p/`). */
 export function isDetailRoutePath(path: string): boolean {
   const clean = path.split(/[?#]/, 1)[0] ?? "";
   return /\/app\/[^/]+\/(?:g|games|t|p)\//.test(clean);
 }
-
-/** Calcula la ruta de respaldo segura para el botón `← Atrás` si el usuario llegó directo. */
 export function resolveContextualBackHref(currentPath: string): string {
   const clean = currentPath.split(/[?#]/, 1)[0] ?? "";
   const playerMatch = clean.match(/^\/app\/([^/]+)\/t\/([^/]+)\/p\//);
@@ -99,27 +84,20 @@ export function resolveContextualBackHref(currentPath: string): string {
   }
   return "/app";
 }
-
-/** Guarda `window.scrollY` por ruta (con tope acotado y validación finita). */
 export function saveRouteScroll(path: string, scrollY: number, storage?: Storage | null): void {
   if (!Number.isFinite(scrollY) || scrollY < 0) return;
   const key = normalizeScrollRouteKey(path);
   const map = readScrollMap(storage);
-  // Reinsertar al final para comportamiento LRU simple
   delete map[key];
   map[key] = Math.round(scrollY);
   writeScrollMap(map, storage);
 }
-
-/** Recupera el scroll guardado para una ruta o `null` si no existe. */
 export function readRouteScroll(path: string, storage?: Storage | null): number | null {
   const key = normalizeScrollRouteKey(path);
   const map = readScrollMap(storage);
   const val = map[key];
   return typeof val === "number" && Number.isFinite(val) && val >= 0 ? val : null;
 }
-
-/** Limpia la posición guardada tras restaurarla o resetearla. */
 export function clearRouteScroll(path: string, storage?: Storage | null): void {
   const key = normalizeScrollRouteKey(path);
   const map = readScrollMap(storage);
@@ -127,7 +105,6 @@ export function clearRouteScroll(path: string, storage?: Storage | null): void {
   delete map[key];
   writeScrollMap(map, storage);
 }
-
 export function prefersReducedMotion(): boolean {
   if (typeof window === "undefined" || typeof window.matchMedia !== "function") return false;
   try {
@@ -137,14 +114,7 @@ export function prefersReducedMotion(): boolean {
     return false;
   }
 }
-
 let activeSharedEl: HTMLElement | null = null;
-
-/**
- * Asigna temporalmente un `view-transition-name` único al elemento tocado (Regla 6 · ADR-054)
- * para lograr Shared Element Transitions sin duplicar nombres en la lista.
- * Se limpia automáticamente al finalizar la transición o tras un respaldo de 600 ms.
- */
 export function setActiveSharedTransition(
   el: HTMLElement | null | undefined,
   transitionName: "pl-match-hero" | "pl-team-hero",
@@ -162,7 +132,6 @@ export function setActiveSharedTransition(
     }
   }, 600);
 }
-
 export function clearActiveSharedTransition(): void {
   if (activeSharedEl) {
     activeSharedEl.style.viewTransitionName = "";
@@ -170,10 +139,6 @@ export function clearActiveSharedTransition(): void {
   }
 }
 
-/**
- * Envuelve una actualización de vista en `document.startViewTransition` solo cuando el navegador
- * la soporta y el usuario no prefiere movimiento reducido (degradación progresiva a 0 KB).
- */
 export function runWithViewTransition(update: () => void): void {
   if (typeof document === "undefined" || prefersReducedMotion()) {
     clearActiveSharedTransition();
@@ -201,8 +166,6 @@ export function runWithViewTransition(update: () => void): void {
     update();
   }
 }
-
-/** Micro-háptica sutil en dispositivos compatibles (silenciosa en iOS/escritorio o sin soporte). */
 export function triggerHaptic(pattern: number | number[] = 8): boolean {
   if (typeof navigator === "undefined" || prefersReducedMotion()) return false;
   if (typeof navigator.vibrate !== "function") return false;
@@ -213,7 +176,6 @@ export function triggerHaptic(pattern: number | number[] = 8): boolean {
     return false;
   }
 }
-
 export function handleRovingTablistKeyDown<K extends string>(
   event: {
     key: string;

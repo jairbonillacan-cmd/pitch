@@ -1,10 +1,6 @@
 import React from "react";
 import { getLogoPath } from "@pitchlab/sports-assets/brand";
 
-/**
- * Marca PitchLab pura (compatible con React Server Components — 0 JS cliente y sin arrastrar
- * el registro de emblemas de equipos).
- */
 export function BrandLogo({
   variant = "horizontal",
   width = 133,

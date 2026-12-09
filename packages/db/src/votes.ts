@@ -2,24 +2,16 @@ import { and, eq, sql } from "drizzle-orm";
 import type { Db } from "./billing";
 import { matchVotes } from "./schema";
 
-/**
- * Votos de la comunidad por partido. Cada socio tiene un voto por pregunta y puede cambiarlo
- * hasta que empiece el partido (eso lo valida la ruta, que conoce la hora de inicio).
- */
 export const MATCH_VOTE_CHOICES = {
   ganador: ["home", "draw", "away"],
   pick: ["si", "no"],
 } as const;
-
 export type MatchVoteQuestion = keyof typeof MATCH_VOTE_CHOICES;
-
 export interface MatchVoteTally {
   ganador: { home: number; draw: number; away: number };
   pick: { si: number; no: number };
-  /** Lo que votó quien consulta (si tiene sesión). */
   mine: { ganador: string | null; pick: string | null };
 }
-
 const GAME_ID_RE = /^[a-zA-Z0-9._-]{1,128}$/;
 const STRICT_CANONICAL_NUMBER_RE = /^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/;
 
@@ -35,12 +27,10 @@ function parseStrictDbNumber(raw: unknown): number | null {
   }
   return null;
 }
-
 export function isValidMatchVote(question: unknown, choice: unknown): question is MatchVoteQuestion {
   if (question !== "ganador" && question !== "pick") return false;
   return (MATCH_VOTE_CHOICES[question] as readonly string[]).includes(String(choice));
 }
-
 export async function castMatchVote(
   db: Db,
   userId: string,
@@ -59,7 +49,6 @@ export async function castMatchVote(
     });
   return { ok: true };
 }
-
 export async function matchVoteTally(db: Db, gameId: string, viewerUserId: string | null): Promise<MatchVoteTally> {
   const tally: MatchVoteTally = {
     ganador: { home: 0, draw: 0, away: 0 },

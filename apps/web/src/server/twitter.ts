@@ -29,7 +29,6 @@ export async function twitterUserInfo(tokens: { accessToken?: string | null }) {
     const profile = parseTwitterProfile(raw);
     if (!profile) return null;
     return {
-      // Better Auth's linking branch can verify the provider account without an email.
       user: { name: profile.name, emailVerified: false },
       data: { data: profile },
     };

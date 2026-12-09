@@ -10,13 +10,9 @@ import { parseKickoffUtcMs } from "./pre-match-logic";
 
 export interface MatchCommunityPollProps {
   game: PlatformGame;
-  /** Nivel de encabezado (`3` cuando vive dentro del módulo «Antes del partido»). */
   headingLevel?: 2 | 3;
-  /** Integra la tarjeta dentro de un módulo contenedor sin duplicar marco pesado. */
   embedded?: boolean;
-  /** Pick principal congelado para mantener la segunda pregunta alineada tras `T - 60 min`. */
   mainPickOverride?: { label: string; p: number } | null;
-  /** Reloj opcional para pruebas deterministas y Storybook. */
   nowOverride?: Date | number;
 }
 
@@ -32,11 +28,6 @@ function pct(n: number, total: number): number {
   return total > 0 ? Math.round((n / total) * 100) : 0;
 }
 
-/**
- * Votación de la comunidad: «¿Quién gana?» y «¿Se dará el pick principal?». Los resultados
- * se ven después de votar (para no inducir el voto) junto a lo que dice el modelo. Con
- * cuenta se guarda en el servidor; con el PIN de la beta el voto queda solo en esta vista.
- */
 export function MatchCommunityPoll({
   game,
   headingLevel = 2,
@@ -73,7 +64,6 @@ export function MatchCommunityPoll({
     game.status !== "NS" ||
     (nowMs !== null && Number.isFinite(kickoffMs) && kickoffMs <= nowMs);
   const HeadingTag = headingLevel === 3 ? "h3" : "h2";
-
   useSafeEffect(() => {
     if (!hasAccountSession) return;
     let alive = true;
@@ -92,20 +82,17 @@ export function MatchCommunityPoll({
       controller.abort();
     };
   }, [game.id, hasAccountSession]);
-
   const vote = useCallback(
     async (question: "ganador" | "pick", choice: string) => {
       if (closed || busy) return;
       setError("");
       const previous = tally.mine[question];
       if (previous === choice) return;
-      // Snapshot para rollback silencioso ante error de red (Regla 2 · ADR-054).
       const prevTally: Tally = {
         ganador: { ...tally.ganador },
         pick: { ...tally.pick },
         mine: { ...tally.mine },
       };
-      // Optimista: mueve el voto en el conteo local al instante (0 ms).
       setTally((t) => {
         const next: Tally = { ganador: { ...t.ganador }, pick: { ...t.pick }, mine: { ...t.mine, [question]: choice } };
         const bucket = next[question] as Record<string, number>;
@@ -139,7 +126,6 @@ export function MatchCommunityPoll({
     },
     [busy, closed, game.id, hasAccountSession, tally],
   );
-
   const winnerOptions = [
     { key: "home", label: game.home.shortName, model: game.x12 ? game.x12[0] : null },
     ...(hasDraw ? [{ key: "draw", label: "Empate", model: game.x12 ? game.x12[1] : null }] : []),
@@ -147,7 +133,6 @@ export function MatchCommunityPoll({
   ];
   const winnerTotal = tally.ganador.home + tally.ganador.draw + tally.ganador.away;
   const pickTotal = tally.pick.si + tally.pick.no;
-
   return (
     <section
       className={embedded ? "pl-poll pl-poll--embedded" : "pl-poll glass-card glass-ring"}
@@ -165,7 +150,6 @@ export function MatchCommunityPoll({
         </div>
         <MaestroIcon name="users" size={18} style={{ color: "var(--pl-text-muted)" }} />
       </header>
-
       <PollQuestion
         title="¿Quién gana?"
         options={winnerOptions.map((o) => ({
@@ -179,7 +163,6 @@ export function MatchCommunityPoll({
         disabled={closed}
         onVote={(k) => vote("ganador", k)}
       />
-
       {activeMainPick ? (
         <PollQuestion
           title={`¿Se dará «${activeMainPick.label}»?`}
@@ -193,7 +176,6 @@ export function MatchCommunityPoll({
           onVote={(k) => vote("pick", k)}
         />
       ) : null}
-
       {error ? (
         <p role="alert" className="m-0 text-xs font-semibold" style={{ color: "var(--pl-danger)" }}>
           {error}
@@ -207,7 +189,6 @@ export function MatchCommunityPoll({
     </section>
   );
 }
-
 function PollQuestion({
   title,
   options,

@@ -40,11 +40,6 @@ export interface HomeParlayHubCardProps {
   readonly activeLeague: LeagueId | null;
 }
 
-/**
- * Centro unificado de Parlay en el riel derecho de Inicio:
- * alterna «Tu parlay» (boleto personal + termómetro de riesgo + armado automático)
- * y «Parlay del día» (selección oficial curada), sin duplicar tarjetas.
- */
 export function HomeParlayHubCard({
   visibleGames,
   allGames,
@@ -71,14 +66,12 @@ export function HomeParlayHubCard({
   const customPanelRef = useRef<HTMLDivElement | null>(null);
   const dailyPanelRef = useRef<HTMLDivElement | null>(null);
   const riskHint = RISKS.find((r) => r.id === risk)?.hint ?? "";
-
   useSafeEffect(() => {
     if (legs.length > prevLegCountRef.current) {
       setActiveTab("custom");
     }
     prevLegCountRef.current = legs.length;
   }, [legs.length]);
-
   useSafeEffect(() => {
     const customEl = customPanelRef.current;
     const dailyEl = dailyPanelRef.current;
@@ -91,7 +84,6 @@ export function HomeParlayHubCard({
       dailyEl?.removeEventListener("beforematch", onDailyMatch);
     };
   }, []);
-
   useSafeEffect(() => {
     const customEl = customPanelRef.current;
     const dailyEl = dailyPanelRef.current;
@@ -104,16 +96,13 @@ export function HomeParlayHubCard({
       else dailyEl.removeAttribute("hidden");
     }
   }, [activeTab]);
-
   const openGamesCount = useMemo(
     () => visibleGames.filter((g) => g.status !== "FT" && g.status !== "LIVE").length,
     [visibleGames],
   );
   const maxAutoLegs = Math.max(2, openGamesCount);
   const effectiveAutoCount = Math.min(maxAutoLegs, Math.max(2, autoCount));
-
   const activeRiskInfo = useMemo(() => assessParlayRisk(parlaySummary), [parlaySummary]);
-
   const previewAutoRisk = useMemo(() => {
     const previewLegs = buildSmartAutoParlay(visibleGames, {
       leagues: [],
@@ -124,7 +113,6 @@ export function HomeParlayHubCard({
     });
     return assessParlayRisk(computeParlaySummary(previewLegs, 1));
   }, [visibleGames, risk, effectiveAutoCount, viewerRole]);
-
   const autoBuilderControls = (
     <div className="pl-parlay-auto-box">
       <div className="flex items-center justify-between gap-2">
@@ -217,7 +205,6 @@ export function HomeParlayHubCard({
       </button>
     </div>
   );
-
   return (
     <section
       aria-label="Centro de parlays"
@@ -268,7 +255,6 @@ export function HomeParlayHubCard({
           <span>Parlay del día</span>
         </button>
       </div>
-
       <div
         ref={customPanelRef}
         role="tabpanel"
@@ -285,7 +271,6 @@ export function HomeParlayHubCard({
               {countLabel(legs.length, "selección", "selecciones")}
             </span>
           </div>
-
           {legs.length === 0 ? (
             <>
               <p className="m-0 text-xs leading-relaxed" style={{ color: "var(--pl-text-muted)" }}>
@@ -339,7 +324,6 @@ export function HomeParlayHubCard({
                   );
                 })}
               </ul>
-
               <div
                 className="rounded-xl p-3 flex flex-col gap-2"
                 style={{
@@ -387,7 +371,6 @@ export function HomeParlayHubCard({
                   </span>
                 ) : null}
               </div>
-
               <div className="grid grid-cols-2 gap-2.5">
                 <div className="pl-home-stat">
                   <span>Probabilidad combinada</span>
@@ -404,7 +387,6 @@ export function HomeParlayHubCard({
                   </strong>
                 </div>
               </div>
-
               <div className="flex flex-wrap gap-2">
                 <a
                   href="/app/parlays"
@@ -433,7 +415,6 @@ export function HomeParlayHubCard({
                   Vaciar
                 </button>
               </div>
-
               <ConfirmActionDialog
                 open={confirmClearOpen}
                 title={`¿Vaciar parlay de ${legs.length} selecciones?`}
@@ -442,7 +423,6 @@ export function HomeParlayHubCard({
                 onConfirm={clearParlay}
                 onCancel={() => setConfirmClearOpen(false)}
               />
-
               <details className="pl-parlay-auto-details">
                 <summary className="pl-parlay-auto-summary">
                   <MaestroIcon name="layers" size={13} />
@@ -454,7 +434,6 @@ export function HomeParlayHubCard({
           )}
         </div>
       </div>
-
       <div
         ref={dailyPanelRef}
         role="tabpanel"

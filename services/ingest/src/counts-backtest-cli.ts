@@ -1,17 +1,3 @@
-/**
- * `pnpm --filter @pitchlab/ingest backtest:counts`
- *
- * Walk-forward de tiros de esquina, faltas y amarillas por equipo (`@pitchlab/models` counts):
- *  1. Datos: football-data.co.uk para las 5 ligas europeas (`pnpm history:odds`, temporadas desde
- *     2010-11) y Bzzoiro para Liga MX (`history:providers`). Todo research-only, nada se publica.
- *  2. Parámetros (k, regresión, media de liga) elegidos SOLO con las temporadas de ajuste
- *     (europeas hasta 2017-18), compartidos entre ligas. La dispersión también sale del ajuste.
- *  3. Evaluación en 2018-19 en adelante (Liga MX: todo, con los parámetros europeos), contra la
- *     media de la liga sin ratings de equipo, con bootstrap pareado de la log-verosimilitud del
- *     total, error absoluto y Brier del más/menos en la línea equilibrada.
- *
- * Escribe `Reportes/modelos/BACKTEST-CORNERS-FOULS.json`.
- */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import {
@@ -26,7 +12,6 @@ import {
   type CountOptions,
   type RefereeCountOptions,
 } from "@pitchlab/models";
-
 const ROOT = resolve(import.meta.dirname, "..", "..", "..");
 const RESEARCH = join(ROOT, "data", "history", "research");
 const EUROPE = ["premier-league", "la-liga", "bundesliga", "serie-a", "ligue-1"] as const;
@@ -34,7 +19,6 @@ const TEST_FROM = "2018-19";
 const STATS = ["corners", "fouls", "yellow"] as const;
 const REFEREE_STATS = new Set<Stat>(["fouls", "yellow"]);
 type Stat = (typeof STATS)[number];
-
 function readJsonl<T>(file: string): T[] {
   if (!existsSync(file)) return [];
   return readFileSync(file, "utf8")
@@ -42,14 +26,11 @@ function readJsonl<T>(file: string): T[] {
     .filter((l) => l.trim())
     .map((l) => JSON.parse(l) as T);
 }
-
 interface Row extends Omit<CountGame, "homeCount" | "awayCount"> {
   counts: Partial<Record<Stat, [number, number]>>;
 }
-
 const pair = (h: number | null | undefined, a: number | null | undefined): [number, number] | undefined =>
   typeof h === "number" && typeof a === "number" ? [h, a] : undefined;
-
 function loadEurope(league: string): Row[] {
   type R = {
     date: string;
@@ -82,7 +63,6 @@ function loadEurope(league: string): Row[] {
     }))
     .sort((a, b) => a.date.localeCompare(b.date));
 }
-
 function loadLigaMx(): Row[] {
   type S = { corners: number | null; fouls: number | null; yellowCards: number | null };
   type R = {
@@ -110,7 +90,6 @@ function loadLigaMx(): Row[] {
     }))
     .sort((a, b) => a.date.localeCompare(b.date));
 }
-
 interface Scored {
   expHome: number;
   expAway: number;
@@ -124,8 +103,6 @@ interface Scored {
   refActive: boolean;
   test: boolean;
 }
-
-/** Corre modelo actual, modelo con árbitro (si se pide) y base (media de liga) en orden cronológico. */
 function run(
   rows: readonly Row[],
   stat: Stat,
@@ -163,7 +140,6 @@ function run(
   }
   return out;
 }
-
 function sideDispersion(scored: readonly Scored[], variant: "model" | "base" | "ref" = "model"): number {
   return estimateDispersion(
     scored.flatMap((s) => {
@@ -182,10 +158,8 @@ function totalLoglik(s: Scored, size: number, variant: "model" | "base" | "ref" 
   const a = variant === "base" ? s.baseAway : variant === "ref" ? s.refAway : s.expAway;
   return countLogLik(h + a, sumDispersion(h, a, size), s.obsHome + s.obsAway);
 }
-
 const mean = (xs: readonly number[]) => (xs.length ? xs.reduce((s, x) => s + x, 0) / xs.length : NaN);
 const round = (x: number, d = 4) => (Number.isFinite(x) ? Math.round(x * 10 ** d) / 10 ** d : x);
-
 function grid(): Array<Pick<CountOptions, "k" | "seasonRegression" | "meanAlpha">> {
   const out = [];
   for (const k of [0.01, 0.02, 0.03, 0.05, 0.08])
@@ -193,7 +167,6 @@ function grid(): Array<Pick<CountOptions, "k" | "seasonRegression" | "meanAlpha"
       for (const meanAlpha of [0.005, 0.01, 0.02]) out.push({ k, seasonRegression, meanAlpha });
   return out;
 }
-
 function refGrid(): RefereeCountOptions[] {
   const out: RefereeCountOptions[] = [];
   for (const k of [0.02, 0.03, 0.05])
@@ -204,9 +177,8 @@ function refGrid(): RefereeCountOptions[] {
         }
   return out;
 }
-
 function bootstrapDelta(candidateNll: readonly number[], referenceNll: readonly number[]) {
-  // pairedBootstrap(a, b) calcula mean(b - a); pasamos candidate como `b` para que negativo = mejora.
+
   const d = pairedBootstrap([...referenceNll], [...candidateNll]);
   return {
     mean: round(d.meanDiff),
@@ -215,7 +187,6 @@ function bootstrapDelta(candidateNll: readonly number[], referenceNll: readonly 
     significant: d.upper < 0,
   };
 }
-
 function main(): void {
   const europe = Object.fromEntries(EUROPE.map((l) => [l, loadEurope(l)])) as Record<string, Row[]>;
   const missing = EUROPE.filter((l) => europe[l]!.length === 0);
@@ -224,21 +195,18 @@ function main(): void {
   }
   const ligaMx = loadLigaMx();
   const isTestEurope = (r: Row) => r.season >= TEST_FROM;
-
   const report: Record<string, unknown> = {
     generatedAt: new Date().toISOString(),
     method:
       "Ratings log-lineales incrementales (genera/concede) por equipo con media de liga EWMA y regresión entre temporadas; binomial negativa por momentos. Ajuste en temporadas europeas < 2018-19, evaluación desde 2018-19; Liga MX con parámetros europeos.",
     stats: {},
   };
-
   for (const stat of STATS) {
     const initial = (() => {
       const first = EUROPE.flatMap((l) => europe[l]!.slice(0, 380)).map((r) => r.counts[stat]).filter(Boolean) as [number, number][];
       return { initialHome: mean(first.map((c) => c[0])), initialAway: mean(first.map((c) => c[1])) };
     })();
 
-    // 1. Parámetros con el tramo de ajuste (todas las ligas europeas juntas).
     let best: { opts: CountOptions; ll: number } | null = null;
     for (const g of grid()) {
       const opts: CountOptions = { ...g, ...initial };
@@ -251,12 +219,9 @@ function main(): void {
       if (!best || ll > best.ll) best = { opts, ll };
     }
     const opts = best!.opts;
-
-    // 2. Dispersión del tramo de ajuste (y ajuste del multiplicador de árbitro para faltas/amarillas).
     const train = EUROPE.flatMap((l) => run(europe[l]!, stat, opts, isTestEurope).filter((s) => !s.test));
     const size = sideDispersion(train, "model");
     const baseSize = sideDispersion(train, "base");
-
     let refOpts: RefereeCountOptions | undefined;
     let refSize = size;
     if (REFEREE_STATS.has(stat)) {
@@ -275,8 +240,6 @@ function main(): void {
       const trainRef = EUROPE.flatMap((l) => run(europe[l]!, stat, opts, isTestEurope, refOpts).filter((s) => !s.test));
       refSize = sideDispersion(trainRef, "ref");
     }
-
-    // 3. Evaluación.
     const brierFor = (s: Scored, variant: "model" | "base" | "ref", disp: number) => {
       const m = variant === "base" ? s.baseHome + s.baseAway : variant === "ref" ? s.refHome + s.refAway : s.expHome + s.expAway;
       const a = variant === "base" ? s.baseHome : variant === "ref" ? s.refHome : s.expHome;
@@ -286,19 +249,15 @@ function main(): void {
       const p = overProbability(m, r, line);
       return (p - (s.obsHome + s.obsAway > line ? 1 : 0)) ** 2;
     };
-
     const evaluate = (scored: readonly Scored[]) => {
       const test = scored.filter((s) => s.test);
       const llModel = test.map((s) => totalLoglik(s, size, "model"));
       const llBase = test.map((s) => totalLoglik(s, baseSize, "base"));
       const brier = test.map((s) => brierFor(s, "model", size));
       const brierBase = test.map((s) => brierFor(s, "base", baseSize));
-      // Pérdida = −log-verosimilitud; delta negativo = el modelo mejora a la base.
       const delta = pairedBootstrap(llModel.map((x) => -x), llBase.map((x) => -x));
-
       const refereeComparison = (() => {
         if (!refOpts) return undefined;
-        // Sin árbitro activo el motor coincide con el actual y conserva su dispersión.
         const llRef = test.map((s) => totalLoglik(s, s.refActive ? refSize : size, "ref"));
         const nllRef = llRef.map((x) => -x);
         const nllMod = llModel.map((x) => -x);
@@ -331,7 +290,6 @@ function main(): void {
           ...(onActive ? { onActiveReferee: onActive } : {}),
         };
       })();
-
       return {
         n: test.length,
         meanTotal: round(mean(test.map((s) => s.obsHome + s.obsAway)), 2),
@@ -345,7 +303,6 @@ function main(): void {
         ...(refereeComparison ? { referee: refereeComparison } : {}),
       };
     };
-
     const perLeague: Record<string, unknown> = {};
     const allEurope: Scored[] = [];
     for (const l of EUROPE) {
@@ -355,11 +312,9 @@ function main(): void {
     }
     perLeague["europa-5"] = evaluate(allEurope);
     if (ligaMx.length) {
-      // Liga MX: sin tramo de ajuste propio; se evalúa desde el partido 100 para no castigar el arranque en frío.
       let i = 0;
       perLeague["liga-mx"] = evaluate(run(ligaMx, stat, opts, () => i++ >= 100, refOpts));
     }
-
     (report.stats as Record<string, unknown>)[stat] = {
       params: { k: opts.k, seasonRegression: opts.seasonRegression, meanAlpha: opts.meanAlpha },
       ...(refOpts ? { refereeParams: refOpts } : {}),
@@ -402,11 +357,9 @@ function main(): void {
       );
     }
   }
-
   const outDir = join(ROOT, "Reportes", "modelos");
   mkdirSync(outDir, { recursive: true });
   writeFileSync(join(outDir, "BACKTEST-CORNERS-FOULS.json"), JSON.stringify(report, null, 2) + "\n", "utf8");
   console.log("[counts] → Reportes/modelos/BACKTEST-CORNERS-FOULS.json");
 }
-
 main();

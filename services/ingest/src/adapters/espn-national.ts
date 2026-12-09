@@ -1,8 +1,3 @@
-/**
- * Adaptador de selecciones nacionales y competencias internacionales (API pública ESPN).
- * Construye temporadas normalizadas con nombres oficiales en español (`es-MX`), historial
- * internacional compartido (`data/history/international.jsonl`) y caché diaria determinista.
- */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { z } from "zod";
@@ -20,9 +15,7 @@ import type { FootballTeamRateInput } from "@pitchlab/engines-reference";
 import type { EloMatch } from "@pitchlab/models";
 import { resolveCanonicalTeam } from "../mappings.js";
 import { resolveSafeEspnCachePath } from "./espn-liga-mx-schedule.js";
-
 const SAFE_DAY_RE = /^\d{8}$/;
-
 export interface NationalCompetitionSpec {
   readonly league: NationalCompetitionId;
   readonly leagueName: string;
@@ -36,7 +29,6 @@ export interface NationalCompetitionSpec {
   readonly maxSnapshotGames: number;
   readonly fixedRanges?: ReadonlyArray<readonly [startYmd: string, endYmd: string]>;
 }
-
 export const NATIONAL_COMPETITION_SPECS: readonly NationalCompetitionSpec[] = [
   {
     league: "uefa-nations",
@@ -186,7 +178,6 @@ export const NATIONAL_COMPETITION_SPECS: readonly NationalCompetitionSpec[] = [
     maxSnapshotGames: 48,
   },
 ];
-
 const EventSchema = z.object({
   id: z.string().regex(/^\d{1,20}$/),
   date: z.string().min(10),
@@ -226,7 +217,6 @@ const EventSchema = z.object({
     .min(1),
 });
 type EspnRawEvent = z.infer<typeof EventSchema>;
-
 const ScoreboardSchema = z.object({
   leagues: z
     .array(
@@ -237,7 +227,6 @@ const ScoreboardSchema = z.object({
     .optional(),
   events: z.array(z.unknown()).optional(),
 });
-
 const TeamsListSchema = z.object({
   sports: z
     .array(
@@ -261,9 +250,7 @@ const TeamsListSchema = z.object({
     )
     .optional(),
 });
-
 export type JsonFetcher = (url: string) => Promise<unknown>;
-
 const defaultFetchJson: JsonFetcher = async (url) => {
   const res = await fetch(url, {
     headers: { accept: "application/json" },
@@ -274,7 +261,6 @@ const defaultFetchJson: JsonFetcher = async (url) => {
   }
   return res.json();
 };
-
 function expandDateRange(startYmd: string, endYmd: string): string[] {
   const parseYmd = (s: string) =>
     Date.UTC(
@@ -290,7 +276,6 @@ function expandDateRange(startYmd: string, endYmd: string): string[] {
   }
   return days;
 }
-
 async function runPool<T>(
   items: readonly T[],
   concurrency: number,
@@ -305,7 +290,6 @@ async function runPool<T>(
   };
   await Promise.all(Array.from({ length: Math.min(concurrency, items.length || 1) }, () => runWorker()));
 }
-
 async function fetchCachedEspnJson(params: {
   cacheFile: string;
   url: string;
@@ -319,7 +303,6 @@ async function fetchCachedEspnJson(params: {
   writeFileSync(params.cacheFile, JSON.stringify(payload), "utf8");
   return payload;
 }
-
 function isSeniorTeam(rawName: string): boolean {
   return !/\b(?:U-?\d+|Sub-?\d+|Olympic|Olympics)\b/i.test(rawName);
 }
@@ -339,7 +322,6 @@ function translateStageLabelEs(rawSlug: string | undefined, fallback: string): s
   if (s.includes("group")) return "Fase de grupos";
   return fallback;
 }
-
 export interface NormalizedNationalSeason {
   league: NationalCompetitionId;
   leagueName: string;
@@ -350,12 +332,10 @@ export interface NormalizedNationalSeason {
   allGames: GameDTO[];
   teamRateInputs: FootballTeamRateInput[];
 }
-
 export interface BzzoiroNationalSource {
   readonly baseUrl: string;
   readonly headers: Readonly<Record<string, string>>;
 }
-
 interface BzNationalEventRaw {
   id: number;
   event_date: string;
@@ -377,10 +357,8 @@ interface BzNationalEventRaw {
     }>;
   } | null;
 }
-
 const MAX_ACTIVE_FUTURE_MS = 385 * 86_400_000;
 const MAX_ACTIVE_ARCHIVE_MS = 1040 * 86_400_000;
-
 async function fetchBzzoiroCompetitionPayload(params: {
   bzzoiro: BzzoiroNationalSource;
   bzLeagueId: number;
@@ -389,7 +367,6 @@ async function fetchBzzoiroCompetitionPayload(params: {
 }): Promise<{ teams: string[]; events: BzNationalEventRaw[] }> {
   const bzCache = resolveSafeEspnCachePath(params.cacheDir, join("bzzoiro-national", String(params.bzLeagueId)));
   mkdirSync(bzCache, { recursive: true });
-
   const requestBz = async (pathAndQuery: string) => {
     const res = await fetch(`${params.bzzoiro.baseUrl}${pathAndQuery}`, {
       headers: params.bzzoiro.headers,
@@ -400,7 +377,6 @@ async function fetchBzzoiroCompetitionPayload(params: {
     }
     return res.json();
   };
-
   let teams: string[] = [];
   const teamsFile = resolveSafeEspnCachePath(bzCache, "teams.json");
   try {
@@ -418,7 +394,6 @@ async function fetchBzzoiroCompetitionPayload(params: {
   } catch (err) {
     console.warn(`[national][bzzoiro] teams ${params.bzLeagueId}:`, err instanceof Error ? err.message : String(err));
   }
-
   const events: BzNationalEventRaw[] = [];
   const eventsFile = resolveSafeEspnCachePath(bzCache, `events-${params.todayKey}.json`);
   try {
@@ -448,10 +423,8 @@ async function fetchBzzoiroCompetitionPayload(params: {
   } catch (err) {
     console.warn(`[national][bzzoiro] events ${params.bzLeagueId}:`, err instanceof Error ? err.message : String(err));
   }
-
   return { teams, events };
 }
-
 function translateBzRoundEs(ev: BzNationalEventRaw, fallback: string): string {
   const stage = (ev.stage ?? ev.stage_name ?? ev.round_name ?? "").toLowerCase();
   if (stage.includes("final") && !stage.includes("semi") && !stage.includes("quarter")) return "Final";
@@ -464,7 +437,6 @@ function translateBzRoundEs(ev: BzNationalEventRaw, fallback: string): string {
   if (stage.includes("qualification")) return "Eliminatoria";
   return fallback;
 }
-
 export async function fetchNationalCompetition(options: {
   spec: NationalCompetitionSpec;
   cacheDir: string;
@@ -477,15 +449,12 @@ export async function fetchNationalCompetition(options: {
   const todayKey = referenceDate.replaceAll("-", "");
   const refMs = Date.parse(`${referenceDate}T12:00:00Z`);
   const observedAt = new Date(refMs).toISOString();
-
   const teamRoster = new Map<string, Team>();
   const eventsById = new Map<string, { event: EspnRawEvent; sourceSlug: string }>();
-
   for (const espnSlug of spec.espnSlugs) {
     const slugCache = resolveSafeEspnCachePath(cacheDir, join("espn-national", espnSlug));
     mkdirSync(slugCache, { recursive: true });
 
-    // 1. Catálogo oficial de selecciones participantes
     const teamsCache = resolveSafeEspnCachePath(slugCache, "teams.json");
     try {
       const teamsPayload = await fetchCachedEspnJson({
@@ -508,8 +477,6 @@ export async function fetchNationalCompetition(options: {
     } catch (err) {
       console.warn(`[national] ${espnSlug} teams:`, err instanceof Error ? err.message : String(err));
     }
-
-    // 2. Días con partidos a consultar
     const daySet = new Set<string>();
     if (spec.fixedRanges) {
       for (const [start, end] of spec.fixedRanges) {
@@ -541,7 +508,6 @@ export async function fetchNationalCompetition(options: {
         console.warn(`[national] ${espnSlug} scoreboard:`, err instanceof Error ? err.message : String(err));
       }
     }
-
     const days = [...daySet].sort();
     await runPool(days, 8, async (day) => {
       const dayFile = resolveSafeEspnCachePath(slugCache, `${day}.json`);
@@ -567,8 +533,6 @@ export async function fetchNationalCompetition(options: {
       }
     });
   }
-
-  // 3. Normalizar eventos a GameDTO
   const allGames: GameDTO[] = [];
   const seenMatchKeys = new Set<string>();
   const stats = new Map<string, { gf: number; ga: number; gp: number }>();
@@ -579,12 +543,10 @@ export async function fetchNationalCompetition(options: {
     prev.gp += 1;
     stats.set(teamId, prev);
   };
-
   const orderedEvents = [...eventsById.values()].sort((a, b) =>
     a.event.date.localeCompare(b.event.date),
   );
   const scheduledTeamDays = new Set<string>();
-
   for (const { event } of orderedEvents) {
     const comp = event.competitions[0]!;
     const homeComp = comp.competitors.find((c) => c.homeAway === "home");
@@ -593,13 +555,11 @@ export async function fetchNationalCompetition(options: {
     if (!isSeniorTeam(homeComp.team.displayName) || !isSeniorTeam(awayComp.team.displayName)) {
       continue;
     }
-
     const home = resolveCanonicalTeam(spec.league, homeComp.team.displayName);
     const away = resolveCanonicalTeam(spec.league, awayComp.team.displayName);
     if (home.id === away.id) continue;
     if (!teamRoster.has(home.id)) teamRoster.set(home.id, home);
     if (!teamRoster.has(away.id)) teamRoster.set(away.id, away);
-
     const statusName = event.status.type.name;
     const isFinal =
       statusName === "STATUS_FULL_TIME" ||
@@ -610,17 +570,14 @@ export async function fetchNationalCompetition(options: {
     const isCanceled = statusName === "STATUS_CANCELED" || statusName === "STATUS_ABANDONED";
     const isPostponed = statusName === "STATUS_POSTPONED";
     if (isCanceled || isPostponed) continue;
-
     const hs = parseStrictFiniteNumber(homeComp.score) ?? Number.NaN;
     const as = parseStrictFiniteNumber(awayComp.score) ?? Number.NaN;
     const hasScore = isFinal && Number.isFinite(hs) && Number.isFinite(as) && hs >= 0 && as >= 0;
 
     const startMs = Date.parse(event.date);
     if (!Number.isFinite(startMs)) continue;
-    // Evita publicar partidos pasados sin marcador final que activarían alertas de atraso.
     if (!hasScore && startMs < refMs - 4 * 3_600_000) continue;
     if (!hasScore && startMs > refMs + MAX_ACTIVE_FUTURE_MS) continue;
-
     const dayKey = new Date(startMs).toISOString().slice(0, 10);
     if (!hasScore) {
       const hk = `${home.id}::${dayKey}`;
@@ -629,12 +586,10 @@ export async function fetchNationalCompetition(options: {
       scheduledTeamDays.add(hk);
       scheduledTeamDays.add(ak);
     }
-
     if (hasScore) {
       bumpStats(home.id, hs, as);
       bumpStats(away.id, as, hs);
     }
-
     const homeSlug = home.id.split(".")[1]!;
     const awaySlug = away.id.split(".")[1]!;
     seenMatchKeys.add(`${dayKey}|${homeSlug}|${awaySlug}`);
@@ -648,7 +603,6 @@ export async function fetchNationalCompetition(options: {
         ? [city]
         : [];
     const round = translateStageLabelEs(event.season?.slug, spec.defaultPeriod);
-
     allGames.push({
       id: asGameId(`${spec.league}-${dayKey}-${homeSlug}-${awaySlug}-${event.id}`),
       league: asLeagueId(spec.league),
@@ -665,8 +619,6 @@ export async function fetchNationalCompetition(options: {
         : {}),
     });
   }
-
-  // 3b. Enriquecer selecciones y partidos desde Bzzoiro API v2 (solo cuando hay clave configurada)
   if (options.bzzoiro && spec.bzzoiroLeagueIds && spec.bzzoiroLeagueIds.length > 0) {
     for (const bzLeagueId of spec.bzzoiroLeagueIds) {
       const bz = await fetchBzzoiroCompetitionPayload({
@@ -675,7 +627,6 @@ export async function fetchNationalCompetition(options: {
         cacheDir,
         todayKey,
       });
-
       for (const teamName of bz.teams) {
         if (!isSeniorTeam(teamName) || !findNationalTeamDef(teamName)) continue;
         const canonical = resolveCanonicalTeam(spec.league, teamName);
@@ -683,18 +634,15 @@ export async function fetchNationalCompetition(options: {
           teamRoster.set(canonical.id, canonical);
         }
       }
-
       const sortedBz = bz.events.slice().sort((a, b) => a.event_date.localeCompare(b.event_date));
       for (const ev of sortedBz) {
         if (!isSeniorTeam(ev.home_team) || !isSeniorTeam(ev.away_team)) continue;
         if (!findNationalTeamDef(ev.home_team) || !findNationalTeamDef(ev.away_team)) continue;
-
         const home = resolveCanonicalTeam(spec.league, ev.home_team);
         const away = resolveCanonicalTeam(spec.league, ev.away_team);
         if (home.id === away.id) continue;
         if (!teamRoster.has(home.id)) teamRoster.set(home.id, home);
         if (!teamRoster.has(away.id)) teamRoster.set(away.id, away);
-
         const startMs = Date.parse(ev.event_date);
         if (!Number.isFinite(startMs)) continue;
         const dayKey = new Date(startMs).toISOString().slice(0, 10);
@@ -702,12 +650,10 @@ export async function fetchNationalCompetition(options: {
         const awaySlug = away.id.split(".")[1]!;
         const pairKey = `${dayKey}|${homeSlug}|${awaySlug}`;
         if (seenMatchKeys.has(pairKey)) continue;
-
         const statusLow = (ev.status ?? "").toLowerCase();
         const isFinal = statusLow === "finished" || statusLow === "ended" || statusLow === "ft";
         const isScheduled = statusLow === "notstarted" || statusLow === "scheduled";
         if (!isFinal && !isScheduled) continue;
-
         let hs = typeof ev.home_score === "number" ? ev.home_score : NaN;
         let as = typeof ev.away_score === "number" ? ev.away_score : NaN;
         if (isFinal && (!(hs >= 0) || !(as >= 0))) {
@@ -725,7 +671,6 @@ export async function fetchNationalCompetition(options: {
           }
         }
         const hasScore = isFinal && Number.isInteger(hs) && Number.isInteger(as) && hs >= 0 && as >= 0;
-
         if (!hasScore) {
           if (startMs < refMs - 4 * 3_600_000 || startMs > refMs + MAX_ACTIVE_FUTURE_MS) continue;
           const hk = `${home.id}::${dayKey}`;
@@ -737,7 +682,6 @@ export async function fetchNationalCompetition(options: {
           bumpStats(home.id, hs, as);
           bumpStats(away.id, as, hs);
         }
-
         seenMatchKeys.add(pairKey);
         const round = translateBzRoundEs(ev, spec.defaultPeriod);
         allGames.push({
@@ -759,8 +703,6 @@ export async function fetchNationalCompetition(options: {
     }
     allGames.sort((a, b) => a.startTime.localeCompare(b.startTime));
   }
-
-  // 4. Ventana visible para la UI (respetando cotas del validador de ciclo/futuro)
   const snapshotEligible = allGames.filter((g) => {
     const ms = Date.parse(g.startTime);
     if (!Number.isFinite(ms)) return false;
@@ -769,7 +711,6 @@ export async function fetchNationalCompetition(options: {
     }
     return ms >= refMs - 4 * 3_600_000 && ms - refMs <= MAX_ACTIVE_FUTURE_MS;
   });
-
   let activeGames: GameDTO[];
   if (spec.mode === "active_window") {
     const winStart = refMs - 8 * 86_400_000;
@@ -797,7 +738,6 @@ export async function fetchNationalCompetition(options: {
       .sort((a, b) => a.startTime.localeCompare(b.startTime))
       .slice(-spec.maxSnapshotGames);
   }
-
   const teamRateInputs: FootballTeamRateInput[] = [...teamRoster.values()].map((t) => {
     const s = stats.get(t.id) ?? { gf: 0, ga: 0, gp: 0 };
     return {
@@ -810,12 +750,10 @@ export async function fetchNationalCompetition(options: {
       gamesPlayed: s.gp,
     };
   });
-
   const periodLabel =
     spec.mode === "active_window" && activeGames.some((g) => g.status === "scheduled")
       ? spec.defaultPeriod
       : activeGames[activeGames.length - 1]?.round ?? allGames[allGames.length - 1]?.round ?? spec.defaultPeriod;
-
   return {
     league: spec.league,
     leagueName: spec.leagueName,
@@ -827,7 +765,6 @@ export async function fetchNationalCompetition(options: {
     teamRateInputs,
   };
 }
-
 export interface InternationalHistoryRow {
   id: string;
   season: string;
@@ -839,13 +776,11 @@ export interface InternationalHistoryRow {
   neutralSite: boolean;
   stage?: string | null;
 }
-
 export function writeInternationalHistoryFile(
   historyFilePath: string,
   seasons: readonly NormalizedNationalSeason[],
 ): InternationalHistoryRow[] {
   const dedupe = new Map<string, InternationalHistoryRow>();
-
   if (existsSync(historyFilePath)) {
     try {
       const existingLines = readFileSync(historyFilePath, "utf8").split(/\r?\n/);
@@ -870,7 +805,6 @@ export function writeInternationalHistoryFile(
       console.warn("[national] aviso leyendo international.jsonl previo:", err);
     }
   }
-
   for (const season of seasons) {
     for (const g of season.allGames) {
       if (g.status !== "final" || !g.result) continue;
@@ -899,7 +833,6 @@ export function writeInternationalHistoryFile(
   writeFileSync(historyFilePath, content, "utf8");
   return sorted;
 }
-
 export function historyRowsForCompetition(
   historyRows: readonly InternationalHistoryRow[],
   league: NationalCompetitionId,
@@ -914,7 +847,6 @@ export function historyRowsForCompetition(
     neutralSite: row.neutralSite,
   }));
 }
-
 export function priorFootballRowsForCompetition(
   historyRows: readonly InternationalHistoryRow[],
   league: NationalCompetitionId,
@@ -927,7 +859,6 @@ export function priorFootballRowsForCompetition(
     awayGoals: row.awayScore,
   }));
 }
-
 export function enrichTeamRatesFromHistory(
   teamRateInputs: readonly FootballTeamRateInput[],
   historyRows: readonly InternationalHistoryRow[],
@@ -941,14 +872,12 @@ export function enrichTeamRatesFromHistory(
     h.ga += r.awayScore;
     h.gp += 1;
     agg.set(r.homeTeam, h);
-
     const a = agg.get(r.awayTeam) ?? { gf: 0, ga: 0, gp: 0 };
     a.gf += r.awayScore;
     a.ga += r.homeScore;
     a.gp += 1;
     agg.set(r.awayTeam, a);
   }
-
   return teamRateInputs.map((input) => {
     const slug = input.teamId.split(".")[1] ?? input.teamId;
     const hist = agg.get(slug);

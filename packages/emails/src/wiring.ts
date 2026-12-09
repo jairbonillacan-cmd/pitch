@@ -1,26 +1,13 @@
 import type { EmailTemplateId } from "./registry";
 
-/**
- * Estado de conexión de cada correo:
- * - `live`: ya se envía hoy.
- * - `ready`: el evento que lo dispara ya existe en el código; falta engancharlo.
- * - `blocked`: depende de algo que todavía no está construido (ver `needs`).
- *
- * Es la lista de pendientes de los correos: al conectar uno, cambia su estado aquí y la galería
- * y `docs/architecture/CORREOS.md` lo reflejan.
- */
 export type EmailWiringState = "live" | "ready" | "blocked";
-
 export interface EmailWiring {
   state: EmailWiringState;
-  /** Qué evento lo manda. */
   trigger: string;
-  /** Lo que debe existir antes (solo si `state` no es `live`). */
   needs?: string;
 }
 
 const STRIPE_REAL = "Stripe en modo real con sus claves (F4).";
-
 export const EMAIL_WIRING = {
   "magic-link": { state: "live", trigger: "Al pedir entrar con correo (Better Auth, `auth.ts`)." },
   welcome: { state: "live", trigger: "Al terminar el paso 2 del registro (`POST /api/me/signup`)." },
@@ -35,7 +22,6 @@ export const EMAIL_WIRING = {
     trigger: "Programado en Resend al registrarse: día 7, cuando termina la prueba sin tarjeta.",
     needs: "Lo mismo que el aviso del día 5: cancelarlo con `cancelTrialEmails` si la persona se suscribe antes.",
   },
-
   "pick-graded": {
     state: "live",
     trigger:
@@ -56,7 +42,6 @@ export const EMAIL_WIRING = {
     trigger: "Inicio de sesión desde un dispositivo nuevo; vincular o desvincular Google o X.",
     needs: "Comparar el dispositivo de cada sesión con los anteriores y un gancho al vincular o desvincular cuentas.",
   },
-
   "referral-signed-up": {
     state: "live",
     trigger: "Al completar el registro con código de amigo en `POST /api/me/signup`.",
@@ -79,7 +64,6 @@ export const EMAIL_WIRING = {
     trigger: "Cuando alguien emite una invitación.",
     needs: "La tabla de invitaciones (`invite`) y la pantalla para emitirlas; hoy no existen.",
   },
-
   "payment-receipt": {
     state: "live",
     trigger: "Al canjear en `/canjear` el cupón de un pago SPEI confirmado (`/api/me/redeem`) o al liquidar factura de Stripe.",
@@ -112,7 +96,6 @@ export const EMAIL_WIRING = {
     state: "live",
     trigger: "Se registra en `scheduled_emails` al finalizar el periodo aprobado por transferencia SPEI y se envía/programa en el cron diario.",
   },
-
   "tipster-activated": {
     state: "live",
     trigger: "Al crear el perfil Tipster Oficial en `POST /api/admin/tipsters`.",

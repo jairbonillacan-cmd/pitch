@@ -1,20 +1,8 @@
-/**
- * xG histórico desde Understat, vía snapshots de la Wayback Machine.
- *
- * Por qué Wayback: el sitio en vivo respondió «We will come back soon» (2026-11-09), pero
- * sus páginas de liga archivadas contienen `datesData` con xG por partido. Se elige el
- * snapshot más reciente **anterior a 2026** (los de 2026 capturaron la página de
- * mantenimiento) y se exige que traiga al menos el 90 % de los partidos de la temporada.
- *
- * Licencia: Understat no publica una licencia de reutilización; el dataset es
- * **research-only**, igual que las cuotas.
- */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { parseStrictFiniteNumber } from "@pitchlab/contracts";
 import type { HistoryLeagueConfig } from "./leagues.js";
 import { slugifyTeamName } from "./teams.js";
-
 export const UNDERSTAT_LEAGUE_CODES: Readonly<Record<string, string>> = {
   "premier-league": "EPL",
   "la-liga": "La_liga",
@@ -22,10 +10,7 @@ export const UNDERSTAT_LEAGUE_CODES: Readonly<Record<string, string>> = {
   "serie-a": "Serie_A",
   "ligue-1": "Ligue_1",
 };
-
-/** Temporadas de Understat (año inicial) con datos utilizables. */
 export const UNDERSTAT_SEASONS = [2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025] as const;
-
 export const UNDERSTAT_EXPECTED_MATCHES: Readonly<Record<string, number>> = {
   "premier-league": 380,
   "la-liga": 380,
@@ -33,8 +18,6 @@ export const UNDERSTAT_EXPECTED_MATCHES: Readonly<Record<string, number>> = {
   "serie-a": 380,
   "ligue-1": 306,
 };
-
-/** Understat → slug del corpus. Los nombres no listados caen a `slugifyTeamName`. */
 export const UNDERSTAT_TEAM_SLUGS: Readonly<Record<string, Readonly<Record<string, string>>>> = {
   "premier-league": {
     Arsenal: "arsenal",
@@ -227,7 +210,6 @@ export const UNDERSTAT_TEAM_SLUGS: Readonly<Record<string, Readonly<Record<strin
     "Le Mans": "le-mans",
   },
 };
-
 export interface UnderstatMatch {
   understatId: string;
   datetime: string;
@@ -238,8 +220,6 @@ export interface UnderstatMatch {
   homeXg: number;
   awayXg: number;
 }
-
-/** Extrae y decodifica `datesData` del HTML de Understat. */
 export function parseUnderstatLeagueHtml(html: string): UnderstatMatch[] | null {
   const match = html.match(/datesData\s*=\s*JSON\.parse\('([\s\S]*?)'\)/);
   if (!match) return null;
@@ -279,7 +259,6 @@ export function parseUnderstatLeagueHtml(html: string): UnderstatMatch[] | null 
   }
   return matches;
 }
-
 export interface XgGame {
   id: string;
   league: string;
@@ -292,11 +271,9 @@ export interface XgGame {
   source: "understat" | "football-data.co.uk" | "estimated-from-shots";
   snapshot: string | null;
 }
-
 export function understatSeasonLabel(year: number): string {
   return `${year}-${String((year + 1) % 100).padStart(2, "0")}`;
 }
-
 export interface NormalizeUnderstatOptions {
   league: HistoryLeagueConfig;
   year: number;
@@ -310,7 +287,6 @@ export function normalizeUnderstatMatches(
   const slugByTitle = UNDERSTAT_TEAM_SLUGS[options.league.id] ?? {};
   const unresolved = new Set<string>();
   const games: XgGame[] = [];
-
   for (const match of matches) {
     const homeSlug = slugByTitle[match.homeTitle] ?? slugifyTeamName(match.homeTitle);
     const awaySlug = slugByTitle[match.awayTitle] ?? slugifyTeamName(match.awayTitle);
@@ -329,19 +305,14 @@ export function normalizeUnderstatMatches(
       snapshot: options.snapshot,
     });
   }
-
   return { games, unmatchedNames: [...unresolved].sort() };
 }
-
 export interface SnapshotCandidate {
   timestamp: string;
   url: string;
 }
-
 const WAYBACK_TIMESTAMP_RE = /^\d{14}$/;
 const UNDERSTAT_CODE_RE = /^[A-Za-z0-9_]{2,32}$/;
-
-/** Lista de snapshots de Wayback para una página de liga, del más reciente al más viejo. */
 export async function listUnderstatSnapshots(
   leagueCode: string,
   year: number,
@@ -377,25 +348,18 @@ export async function listUnderstatSnapshots(
   }
   return [];
 }
-
 export interface FetchUnderstatOptions {
   league: HistoryLeagueConfig;
   year: number;
   cacheDir: string;
   offline?: boolean;
 }
-
 export interface FetchUnderstatResult {
   html: string;
   snapshot: string;
   url: string;
   status: "fetched" | "cached";
 }
-
-/**
- * Descarga (o lee de caché) la mejor página de liga disponible: la más reciente con al
- * menos el 90 % de los partidos esperados. Prueba hasta 5 snapshots.
- */
 export async function fetchUnderstatSeason(
   options: FetchUnderstatOptions,
 ): Promise<FetchUnderstatResult | null> {
@@ -403,7 +367,6 @@ export async function fetchUnderstatSeason(
   if (!code) throw new Error(`La liga '${options.league.id}' no tiene código de Understat.`);
   const cachePath = join(options.cacheDir, options.league.id, `${options.year}.html`);
   const metaPath = join(options.cacheDir, options.league.id, `${options.year}.json`);
-
   if (existsSync(cachePath) && existsSync(metaPath)) {
     const meta = JSON.parse(readFileSync(metaPath, "utf8")) as { snapshot: string; url: string };
     return {
@@ -414,13 +377,11 @@ export async function fetchUnderstatSeason(
     };
   }
   if (options.offline) return null;
-
   const snapshots = await listUnderstatSnapshots(code, options.year);
   if (snapshots.length === 0) return null;
   const preferred = snapshots.filter((snapshot) => snapshot.timestamp < "20260101");
   const candidates = [...preferred, ...snapshots.filter((snapshot) => snapshot.timestamp >= "20260101")].slice(0, 5);
   const expected = UNDERSTAT_EXPECTED_MATCHES[options.league.id] ?? 380;
-
   let best: { html: string; snapshot: string; url: string; finished: number } | null = null;
   for (const candidate of candidates) {
     for (let attempt = 0; attempt <= 2; attempt++) {
@@ -446,7 +407,6 @@ export async function fetchUnderstatSeason(
     }
     if ((best?.finished ?? 0) >= expected * 0.9) break;
   }
-
   if (!best || best.finished === 0) return null;
   mkdirSync(dirname(cachePath), { recursive: true });
   writeFileSync(cachePath, best.html, "utf8");

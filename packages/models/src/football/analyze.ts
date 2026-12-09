@@ -1,10 +1,3 @@
-/**
- * Productor de `GameAnalysis` para fútbol con el modelo v2.
- *
- * Mantiene exactamente el contrato visible del pre-MVP (grupos de mercado, factores y
- * pasos), pero con las probabilidades del modelo Dixon-Coles estimado.
- * FD-16: no se exponen nombres de proveedores ni de algoritmos en los textos.
- */
 import {
   asMarketKey,
   formatCutTimestamp,
@@ -26,14 +19,11 @@ import {
 } from "./dixon-coles.js";
 import { formatForm, recentForm } from "./form.js";
 import { candidatesFromGroups, confidenceIndex, featuredPick, selectPicks } from "../picks.js";
-
-/** «10 % más que la media» a partir de un índice multiplicativo. */
 function vsAverage(index: number, more: string, less: string): string {
   const diff = Math.round((index - 1) * 100);
   if (Math.abs(diff) < 3) return "en la media de la liga";
   return `${Math.abs(diff)} % ${diff > 0 ? more : less} que la media`;
 }
-
 export interface FootballAnalysisInput {
   league: LeagueId | string;
   leagueName: string;
@@ -44,33 +34,25 @@ export interface FootballAnalysisInput {
   publishedAt: string;
   source: string;
   version?: string;
-  /** Partidos de la temporada (para mostrar la forma reciente de cada equipo). */
   recentResults?: readonly FootballMatchRow[];
-  /** Tabla de posiciones del corte (para mostrar la posición de cada equipo). */
   standings?: readonly StandingRow[];
-  /** 1X2 de la fuerza histórica larga (ratings incrementales) para mezclar. */
   outcomeBlend?: OutcomeBlend;
 }
-
 function pct(value: number): string {
   return `${(value * 100).toFixed(0)}%`;
 }
-
 export function analyzeFootballGameV2(input: FootballAnalysisInput): GameAnalysis {
   const { league, leagueName, game, model, teamRates, inputsAsOf, publishedAt, source } = input;
-
   const prediction = predictFootball(model, game.home.id, game.away.id, {
     outcomeBlend: input.outcomeBlend,
   });
   const { home, draw, away } = prediction.probabilities;
-
   const over15 = prediction.totals.find((t) => t.line === 1.5);
   const over25 = prediction.totals.find((t) => t.line === 2.5);
   const over35 = prediction.totals.find((t) => t.line === 3.5);
   if (!over15 || !over25 || !over35) {
     throw new Error("Faltan líneas de goles en la predicción");
   }
-
   const marketGroups: AnalysisMarketGroup[] = [
     {
       group: "Resultado",
@@ -236,7 +218,6 @@ export function analyzeFootballGameV2(input: FootballAnalysisInput): GameAnalysi
       })),
     },
   ];
-
   const probabilities: MarketProbability[] = marketGroups.flatMap((group) =>
     group.rows.map((row) => ({
       market: row.market,
@@ -246,7 +227,6 @@ export function analyzeFootballGameV2(input: FootballAnalysisInput): GameAnalysi
       fairOdds: row.fairOdds,
     })),
   );
-
   const homeRate = teamRates[game.home.id];
   const awayRate = teamRates[game.away.id];
   const cut = formatCutTimestamp(inputsAsOf);
@@ -254,7 +234,6 @@ export function analyzeFootballGameV2(input: FootballAnalysisInput): GameAnalysi
   const defenseHome = model.defense[game.home.id] ?? 1;
   const attackAway = model.attack[game.away.id] ?? 1;
   const defenseAway = model.defense[game.away.id] ?? 1;
-
   const steps: string[] = [
     `Sincronizando ${leagueName} · corte ${cut}`,
     `Fuerza ajustada por rival · ${game.home.code} ${attackHome.toFixed(2)} / ${defenseHome.toFixed(2)} · ${game.away.code} ${attackAway.toFixed(2)} / ${defenseAway.toFixed(2)}`,
@@ -263,7 +242,6 @@ export function analyzeFootballGameV2(input: FootballAnalysisInput): GameAnalysi
     `Simulando ${model.gridSize * model.gridSize} marcadores con incertidumbre del ajuste`,
     `${probabilities.length} mercados listos · marcador proyectado ${prediction.projectedScore.home}–${prediction.projectedScore.away}`,
   ];
-
   const factors = [
     {
       key: "home_attack",
@@ -302,8 +280,6 @@ export function analyzeFootballGameV2(input: FootballAnalysisInput): GameAnalysi
       detail: `local ${pct(prediction.intervals.homeWin[0])}–${pct(prediction.intervals.homeWin[1])} · ${model.matches} partidos`,
     },
   ];
-
-  // Posición en la tabla (informativa) calculada en el mismo corte.
   if (input.standings && input.standings.length > 0) {
     const tableIndex = new Map(
       input.standings.map((row, index) => [row.teamId, { position: index + 1, points: row.points }]),
@@ -327,8 +303,6 @@ export function analyzeFootballGameV2(input: FootballAnalysisInput): GameAnalysi
       });
     }
   }
-
-  // Forma reciente (informativa): últimos cinco resultados antes del partido.
   if (input.recentResults && input.recentResults.length > 0) {
     const matchDate = game.startTime.slice(0, 10);
     const homeForm = recentForm(input.recentResults, game.home.id, matchDate);
@@ -350,8 +324,6 @@ export function analyzeFootballGameV2(input: FootballAnalysisInput): GameAnalysi
       });
     }
   }
-
-  // Memoria larga: cuánto mueve la historia al 1X2 de la temporada.
   const blend = input.outcomeBlend;
   const season = prediction.seasonProbabilities;
   if (blend && blend.weight > 0) {
@@ -366,7 +338,6 @@ export function analyzeFootballGameV2(input: FootballAnalysisInput): GameAnalysi
       detail: `historia ${pct(blend.home)} / ${pct(blend.draw)} / ${pct(blend.away)} · temporada ${pct(season.home)} / ${pct(season.draw)} / ${pct(season.away)}`,
     });
   }
-
   const picks = selectPicks(candidatesFromGroups(marketGroups), { maxScore: 10 });
   const rawIntervalWidth = prediction.intervals.homeWin[1] - prediction.intervals.homeWin[0];
   const rawDisagreement = blend
@@ -386,8 +357,6 @@ export function analyzeFootballGameV2(input: FootballAnalysisInput): GameAnalysi
         : undefined,
     outcomes: 3,
   });
-
-  // «Por qué»: el motivo del pick destacado y los factores más alejados de la media.
   const why: string[] = [];
   const featured = featuredPick(picks);
   if (featured) {
@@ -416,7 +385,6 @@ export function analyzeFootballGameV2(input: FootballAnalysisInput): GameAnalysi
       `La historia larga ${home > season.home ? "favorece más" : "favorece menos"} a ${game.home.shortName} que esta temporada.`,
     );
   }
-
   return {
     game: game.id,
     picks: picks.map((pk) => ({ ...pk, market: asMarketKey(pk.market) })),

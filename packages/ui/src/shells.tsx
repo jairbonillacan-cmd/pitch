@@ -546,7 +546,6 @@ export function AnalysisDialog({
 }): React.JSX.Element {
   const winRef = useRef<HTMLDivElement | null>(null);
   const seenRef = useRef<Set<string>>(new Set());
-  // Conserva el último partido para que la animación de salida no muestre una ventana vacía.
   const lastMatchRef = useRef<MatchAnalysis | null>(null);
   if (match) lastMatchRef.current = match;
   const [phase, setPhase] = useState<"calc" | "result">("result");
@@ -634,7 +633,6 @@ export function AnalysisDialog({
     { id: "contexto", label: "Contexto" },
     { id: "picks", label: "Picks" },
   ];
-  // Resumen de las pestañas anteriores para explicar de dónde salen los picks.
   const favorite = [...(shown?.outcomes ?? [])].sort((a, b) => b.probability - a.probability)[0];
   const pulseTop = shown?.marketPulse
     ? [...shown.marketPulse.sides].sort((a, b) => b.share - a.share)[0]

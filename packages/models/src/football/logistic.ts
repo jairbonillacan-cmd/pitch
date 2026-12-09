@@ -1,30 +1,15 @@
-/**
- * Regresión logística multinomial (softmax) para apilar modelos.
- *
- * Es el paso de "regresión" del plan antes de un GBM: barato, determinista y suficiente
- * para aprender a combinar Dixon-Coles, Elo y features de contexto (descanso, forma,
- * tiros a puerta) sin sobreajustar con muestras pequeñas.
- *
- * Se estandarizan las features con la media y desviación del conjunto de entrenamiento;
- * el modelo guarda esos parámetros para predecir con la misma escala.
- */
-
 export interface LogisticSample {
   features: readonly number[];
-  /** 0 local, 1 empate, 2 visitante. */
   outcome: 0 | 1 | 2;
 }
-
 export interface MultinomialLogisticOptions {
   classes?: 3;
-  /** Penalización L2 sobre los pesos (sin el sesgo). */
+
   l2?: number;
   iterations?: number;
   learningRate?: number;
 }
-
 export interface MultinomialLogisticModel {
-  /** Una fila por clase; la última columna es el sesgo. */
   weights: number[][];
   means: number[];
   sds: number[];
@@ -32,9 +17,7 @@ export interface MultinomialLogisticModel {
   trainingSamples: number;
   logLoss: number;
 }
-
 const EPS = 1e-12;
-
 function standardize(features: readonly number[], means: readonly number[], sds: readonly number[]): number[] {
   return features.map((value, index) => {
     const mean = means[index] ?? 0;
@@ -42,14 +25,12 @@ function standardize(features: readonly number[], means: readonly number[], sds:
     return sd > 0 ? (value - mean) / sd : 0;
   });
 }
-
 function softmax(scores: readonly number[]): number[] {
   const max = Math.max(...scores);
   const exps = scores.map((score) => Math.exp(score - max));
   const sum = exps.reduce((acc, value) => acc + value, 0);
   return exps.map((value) => value / (sum > 0 ? sum : 1));
 }
-
 function logLossOf(
   weights: readonly number[][],
   samples: readonly { x: number[]; outcome: 0 | 1 | 2 }[],
@@ -66,7 +47,6 @@ function logLossOf(
   }
   return loss / Math.max(1, samples.length);
 }
-
 export function fitMultinomialLogistic(
   samples: readonly LogisticSample[],
   options: MultinomialLogisticOptions = {},
@@ -79,13 +59,11 @@ export function fitMultinomialLogistic(
   const iterations = options.iterations ?? 200;
   const learningRate = options.learningRate ?? 0.5;
   const dimension = samples[0]!.features.length;
-
   const means = new Array<number>(dimension).fill(0);
   for (const sample of samples) {
     for (let j = 0; j < dimension; j++) means[j]! += sample.features[j] ?? 0;
   }
   for (let j = 0; j < dimension; j++) means[j]! /= samples.length;
-
   const sds = new Array<number>(dimension).fill(0);
   for (const sample of samples) {
     for (let j = 0; j < dimension; j++) {
@@ -96,12 +74,10 @@ export function fitMultinomialLogistic(
   for (let j = 0; j < dimension; j++) {
     sds[j] = Math.sqrt(sds[j]! / Math.max(1, samples.length - 1)) || 1;
   }
-
   const prepared = samples.map((sample) => ({
     x: [...standardize(sample.features, means, sds), 1],
     outcome: sample.outcome,
   }));
-
   const weights: number[][] = Array.from({ length: classes }, () =>
     new Array<number>(dimension + 1).fill(0),
   );
@@ -127,7 +103,6 @@ export function fitMultinomialLogistic(
       }
     }
   }
-
   return {
     weights,
     means,
@@ -137,7 +112,6 @@ export function fitMultinomialLogistic(
     logLoss: logLossOf(weights, prepared),
   };
 }
-
 export function predictMultinomialLogistic(
   model: MultinomialLogisticModel,
   features: readonly number[],

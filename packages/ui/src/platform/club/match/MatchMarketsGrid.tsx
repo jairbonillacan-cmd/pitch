@@ -225,9 +225,6 @@ function buildPickFromMarketRow(
   };
 }
 
-/**
- * Controles 1-clic de Parlay y Bet Builder; solo se montan cuando existe `<PlatformProvider>`.
- */
 function MarketRowParlayControls({
   pick,
   onInspect,
@@ -237,7 +234,6 @@ function MarketRowParlayControls({
 }): React.JSX.Element {
   const { addPickToParlay, removePickFromParlay } = usePlatformActions();
   const inParlay = useIsPickInParlay(pick.id);
-
   return (
     <span className="pl-mkt-builder-group">
       <button
@@ -254,7 +250,6 @@ function MarketRowParlayControls({
     </span>
   );
 }
-
 interface MarketCardGroup {
   readonly id: string;
   readonly title: string;
@@ -266,14 +261,6 @@ interface MarketCardGroup {
     readonly isMostLikely: boolean;
   }[];
 }
-
-/**
- * Vista agrupada de mercados del partido:
- * Resultado · Goles · Córners y conteos · Hándicap · Marcador · Mitades.
- * Integra `BookmakerComparePill` (`Momio justo` vs casa, `Valor +X.X %`, movimiento),
- * `EvidenceWindowPills` (`L5 / H2H / xG`) y acción 1-clic de Bet Builder / Parlay
- * manteniendo compatibilidad 100 % standalone (sin exigir `<PlatformProvider>`).
- */
 export const MatchMarketsGrid = memo(function MatchMarketsGrid({
   sport,
   markets,
@@ -295,8 +282,6 @@ export const MatchMarketsGrid = memo(function MatchMarketsGrid({
     "all" | MarketCardCategory
   >("all");
   const [builderPick, setBuilderPick] = useState<MatchPick | null>(null);
-
-  // Resolver el partido cuando el grid vive dentro de PlatformProvider sin prop `game` explícito
   const resolvedGame = useMemo<PlatformGame | null>(() => {
     if (game) return game;
     if (!optionalCore || markets.length === 0) return null;
@@ -319,7 +304,6 @@ export const MatchMarketsGrid = memo(function MatchMarketsGrid({
       ) ?? null
     );
   }, [game, markets, optionalCore, sport]);
-
   const grouped = useMemo(() => {
     const cardsById = new Map<
       string,
@@ -330,7 +314,6 @@ export const MatchMarketsGrid = memo(function MatchMarketsGrid({
         items: Array<{ row: PlatformMarketRow; key: string }>;
       }
     >();
-
     markets.forEach((row, index) => {
       const category = inferCardCategory(row);
       const title = row.cardTitle?.trim() || row.group;
@@ -349,12 +332,10 @@ export const MatchMarketsGrid = memo(function MatchMarketsGrid({
         });
       }
     });
-
     const cardsByCategory = new Map<MarketCardCategory, MarketCardGroup[]>();
     for (const cat of CATEGORY_ORDER) {
       cardsByCategory.set(cat, []);
     }
-
     for (const [id, entry] of cardsById) {
       const hasExplicitLeader = entry.items.some(
         (item) => item.row.isMostLikely === true,
@@ -374,7 +355,6 @@ export const MatchMarketsGrid = memo(function MatchMarketsGrid({
           ? item.row.isMostLikely === true
           : idx === topIdx,
       }));
-
       cardsByCategory.get(entry.category)!.push({
         id,
         title: entry.title,
@@ -383,10 +363,8 @@ export const MatchMarketsGrid = memo(function MatchMarketsGrid({
         rows,
       });
     }
-
     return cardsByCategory;
   }, [markets]);
-
   if (locked) {
     return (
       <div
@@ -399,7 +377,6 @@ export const MatchMarketsGrid = memo(function MatchMarketsGrid({
       </div>
     );
   }
-
   if (markets.length === 0) {
     return (
       <div
@@ -413,7 +390,6 @@ export const MatchMarketsGrid = memo(function MatchMarketsGrid({
       </div>
     );
   }
-
   const availableCategories = CATEGORY_ORDER.filter(
     (cat) => (grouped.get(cat)?.length ?? 0) > 0,
   );
@@ -423,9 +399,7 @@ export const MatchMarketsGrid = memo(function MatchMarketsGrid({
       : "all";
   const visibleCategories =
     activeFilter === "all" ? availableCategories : [activeFilter];
-
   const canUseBuilder = Boolean(optionalActions && resolvedGame && !isFinished);
-
   return (
     <div className="pl-mkt-wrap" data-watermark={watermark}>
       <div className="pl-mkt-toolbar">
@@ -464,7 +438,6 @@ export const MatchMarketsGrid = memo(function MatchMarketsGrid({
           {watermark}
         </span>
       </div>
-
       <div className="pl-mkt-sections">
         {visibleCategories.map((cat) => {
           const cards = grouped.get(cat) ?? [];
@@ -484,7 +457,6 @@ export const MatchMarketsGrid = memo(function MatchMarketsGrid({
                   {cards.length} {cards.length === 1 ? "tarjeta" : "tarjetas"}
                 </span>
               </header>
-
               <div className="pl-mkt-grid" data-card-count={cards.length}>
                 {cards.map((card) => (
                   <article
@@ -499,7 +471,6 @@ export const MatchMarketsGrid = memo(function MatchMarketsGrid({
                         </span>
                       ) : null}
                     </header>
-
                     <div className="pl-mkt-rows" data-row-count={card.rows.length}>
                       {card.rows.map(({ row, key, isMostLikely }) => {
                         const pct = Math.round(row.p * 1000) / 10;
@@ -512,7 +483,6 @@ export const MatchMarketsGrid = memo(function MatchMarketsGrid({
                             ? edgeAgainstBook(row.p, houseDecimal)
                             : row.edgePts;
                         const isSealed = sealedKeys?.has(key) ?? false;
-
                         const rowPick =
                           resolvedGame !== null
                             ? buildPickFromMarketRow(resolvedGame, row, key)
@@ -524,7 +494,6 @@ export const MatchMarketsGrid = memo(function MatchMarketsGrid({
                                 pick: rowPick,
                               }).slice(0, 3)
                             : [];
-
                         return (
                           <div
                             key={key}
@@ -542,12 +511,10 @@ export const MatchMarketsGrid = memo(function MatchMarketsGrid({
                                   </span>
                                 ) : null}
                               </div>
-
                               <div className="pl-mkt-row-metrics">
                                 <span className="pl-mkt-row-prob num">
                                   {pct.toFixed(1)} %
                                 </span>
-
                                 <BookmakerComparePill
                                   probability={row.p}
                                   fairDecimal={row.fairDecimal}
@@ -572,7 +539,6 @@ export const MatchMarketsGrid = memo(function MatchMarketsGrid({
                                   showCaptureStamp={!effectiveRaw}
                                 />
                               </div>
-
                               {rowWindows.length > 0 ? (
                                 <EvidenceWindowPills
                                   windows={rowWindows}
@@ -581,7 +547,6 @@ export const MatchMarketsGrid = memo(function MatchMarketsGrid({
                                 />
                               ) : null}
                             </div>
-
                             <div className="pl-mkt-bar" aria-hidden="true">
                               <span
                                 style={{
@@ -609,7 +574,6 @@ export const MatchMarketsGrid = memo(function MatchMarketsGrid({
                                     />
                                   </label>
                                 ) : null}
-
                                 {edgePts !== null ? (
                                   <span
                                     className="pl-mkt-edge num"
@@ -620,14 +584,12 @@ export const MatchMarketsGrid = memo(function MatchMarketsGrid({
                                     {edgePts > 0 ? `+${edgePts}` : edgePts} pts
                                   </span>
                                 ) : null}
-
                                 {canUseBuilder && rowPick ? (
                                   <MarketRowParlayControls
                                     pick={rowPick}
                                     onInspect={setBuilderPick}
                                   />
                                 ) : null}
-
                                 {onSealRow && canSeal ? (
                                   <button
                                     type="button"
@@ -651,7 +613,6 @@ export const MatchMarketsGrid = memo(function MatchMarketsGrid({
           );
         })}
       </div>
-
       {canUseBuilder && builderPick ? (
         <BetBuilderDrawer
           open={Boolean(builderPick)}

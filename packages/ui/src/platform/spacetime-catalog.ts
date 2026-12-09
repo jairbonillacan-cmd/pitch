@@ -7,32 +7,19 @@ import type {
   TipsterCreator,
 } from "./types";
 
-/**
- * Cifras públicas de los motores. Cada una sale del reporte A26 de la rama prediction-lab
- * (research/prediction-lab/reports/A26_web_scraping_feature_store_integration.md):
- * evaluación fuera de muestra sobre la temporada 2024–25. No agregar cifras sin fuente.
- */
 export const SPACETIME_METRICS_HEADLINE = {
   suiteName: "PitchLab Spacetime Suite v3.0",
-  /** Partidos históricos en los motores entrenados: 98,102 fútbol (Tachyon v3.0) + 6,218 NFL (Minkowski v3.0) = 104,320. */
   historicalMatches: "+100,000",
-  /** Partidos de fútbol de la prueba fuera de muestra 2024–25 (reporte A26). */
   holdoutTestMatches: "16,126",
-  /** Variables evaluadas por partido en el motor de fútbol. */
   variablesPerMatch: "136",
-  /** Datos posteriores al partido incluidos al entrenar o evaluar. */
   postMatchData: "Cero",
-  /** Registros normalizados de las 28 fuentes del feature store v2.0. */
   telemetryPoints: "108,167",
-  /** Diferencial fuera de muestra de Geodesic v2.0 sobre 3,670 momios evaluados. */
   closingLineBeatPct: "+1.35 %",
-  /** ECE uno-contra-todos de los candidatos finales: todos por debajo de 0.02. */
   calibrationError: "< 0.02 ECE",
   retrainSchedule: "Recalibración en laboratorio con validación fuera de muestra",
   activeLeaguesCount: 7,
   picksPerMatchRange: "3 a 5",
 } as const;
-
 export const SPACETIME_ENGINES: readonly SpacetimeEngineSpec[] = [
   {
     key: "tachyon",
@@ -137,11 +124,6 @@ export const SPACETIME_ENGINES: readonly SpacetimeEngineSpec[] = [
     retrainCadence: "Se genera con cada corte de datos.",
   },
 ] as const;
-
-/**
- * Cubos de precisión. La tasa real se publica cuando haya picks auditados de PitchLab;
- * hasta entonces los campos auditados van en null y la UI lo indica.
- */
 export const PRECISION_BUCKETS: readonly PrecisionBucket[] = [
   {
     id: "shield",
@@ -184,7 +166,6 @@ export const PRECISION_BUCKETS: readonly PrecisionBucket[] = [
     closingBeatRate: null,
   },
 ] as const;
-
 export const MEMBERSHIP_SPEC = {
   name: "Pase PitchLab Ultra",
   monthlyMxn: 299,
@@ -201,8 +182,6 @@ export const MEMBERSHIP_SPEC = {
   referralAmbassadorBonusDays: 30,
   cfdiNote: "IVA incluido · Factura CFDI 4.0 bajo solicitud por correo",
 } as const;
-
-/** Días acumulados por invitar amigos que pagaron su primer mes. */
 export function referralEarnedDays(paidFriends: number): number {
   const count = Math.max(0, Math.floor(Number.isFinite(paidFriends) ? paidFriends : 0));
   const base = count * MEMBERSHIP_SPEC.referralBothRewardDays;
@@ -212,12 +191,9 @@ export function referralEarnedDays(paidFriends: number): number {
       : 0;
   return base + bonus;
 }
-
-/** Ahorro anual en pesos al elegir el ciclo anual frente a 12 meses sueltos. */
 export function annualSavingsMxn(): number {
   return MEMBERSHIP_SPEC.monthlyMxn * 12 - MEMBERSHIP_SPEC.annualMxn;
 }
-
 export const SPACETIME_VS_TIPSTER_ROWS: readonly SpacetimeVsTipsterRow[] = [
   {
     criterion: "De dónde sale el pick",
@@ -245,10 +221,8 @@ export const SPACETIME_VS_TIPSTER_ROWS: readonly SpacetimeVsTipsterRow[] = [
     tipster: "Por pick o grupo VIP",
   },
 ] as const;
-
 export const CORTEX_SAMPLE_QUOTE =
   "«Monterrey llega con mejor ataque (1.7 goles por partido) y Querétaro sin su central titular. Por eso el modelo inclina el partido hacia Monterrey o empate.»";
-
 export const ULTRA_LANDING_FEATURES = [
   "Lo más probable y el momio justo de cada partido, en todas las ligas",
   "Todos los mercados del partido: resultado, totales, ambos anotan y hándicap",
@@ -278,7 +252,6 @@ export const LANDING_FAQS: readonly LandingFaqItem[] = [
       "Sí. El precio incluye IVA y puedes solicitar tu CFDI por correo a soporte@pitchlab.mx con tus datos fiscales.",
   },
 ] as const;
-
 export const TIPSTER_CREATORS: readonly TipsterCreator[] = [
   {
     isExample: true,
@@ -356,7 +329,6 @@ export const TIPSTER_CREATORS: readonly TipsterCreator[] = [
       "Altura y rotación corta de media semana favorecen el escudo conservador local más línea de goles controlada.",
   },
 ] as const;
-
 export const INITIAL_SOCIAL_POSTS: readonly SocialPost[] = [
   {
     isExample: true,

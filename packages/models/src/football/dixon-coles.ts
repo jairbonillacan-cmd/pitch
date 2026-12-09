@@ -1,73 +1,42 @@
-/**
- * Modelo de fútbol v2 — Dixon-Coles con parámetros estimados.
- *
- * Diferencias con el Baseline 0 (`@pitchlab/engines-reference`):
- *  - Ataque y defensa se estiman por máxima verosimilitud (IPF) en vez de ser goles brutos.
- *  - El ajuste es por rival: cada gol se pondera por la calidad del contrario.
- *  - Decaimiento temporal exponencial (ξ) sobre los partidos.
- *  - Ventaja de local (H) y dependencia de marcadores bajos (ρ) estimadas de los datos.
- *  - Incertidumbre por información de Fisher y simulación determinista.
- *
- * Todo el cálculo es determinista: mismos datos → mismos números.
- */
 import { clamp, gaussian, makeRng, mean, poissonPmf, quantileSorted } from "../math.js";
 import { coherentScore } from "../picks.js";
-
 export interface FootballMatchRow {
-  date: string; // ISO (yyyy-mm-dd)
+  date: string;
   home: string;
   away: string;
   homeGoals: number;
   awayGoals: number;
-  /**
-   * Peso relativo opcional (0..1). Se multiplica por el decaimiento temporal.
-   * Sirve para incorporar la temporada anterior con menos influencia que la actual.
-   */
   weight?: number;
 }
-
 export interface DixonColesOptions {
-  /** Decaimiento temporal por día (Dixon-Coles clásico ≈ 0.0019). */
   xi?: number;
-  /** Pseudo-partidos de contracción hacia la media (regularización). */
   priorMatches?: number;
   maxIterations?: number;
   tolerance?: number;
-  /** Fecha de corte; por defecto, el partido más reciente. */
   referenceDate?: string;
-  /** Prior de la ventaja de local (multiplicador). */
   priorHomeAdvantage?: number;
-  /** Rejilla máxima de goles para probabilidades. */
   gridSize?: number;
-  /** Callback de diagnóstico por iteración (usado en pruebas). */
+
   onIteration?: (info: { iteration: number; delta: number; baseRate: number; homeAdvantage: number }) => void;
 }
-
 export interface DixonColesModel {
   attack: Record<string, number>;
   defense: Record<string, number>;
-  /** Multiplicador de localía sobre los goles esperados del local. */
   homeAdvantage: number;
-  /** Goles por equipo por partido (nivel de la liga). */
   baseRate: number;
-  /** Dependencia de marcadores bajos. */
   rho: number;
   matches: number;
   weightedMatches: number;
   xi: number;
   converged: boolean;
   iterations: number;
-  /** Última variación máxima de parámetros (diagnóstico de convergencia). */
   lastDelta: number;
-  /** Error estándar de log(ataque) por equipo (información de Fisher). */
   seLogAttack: Record<string, number>;
   seLogDefense: Record<string, number>;
   seLogHomeAdvantage: number;
   gridSize: number;
 }
-
 const EPS = 1e-9;
-
 export function fitDixonColes(
   matches: readonly FootballMatchRow[],
   options: DixonColesOptions = {},
@@ -77,7 +46,6 @@ export function fitDixonColes(
   const tolerance = options.tolerance ?? 1e-6;
   const priorHome = options.priorHomeAdvantage ?? 1.15;
   const gridSize = options.gridSize ?? 11;
-
   const valid = matches.filter(
     (m) =>
       Number.isFinite(m.homeGoals) &&
@@ -85,9 +53,7 @@ export function fitDixonColes(
       m.homeGoals >= 0 &&
       m.awayGoals >= 0,
   );
-
   const teams = [...new Set(valid.flatMap((m) => [m.home, m.away]))].sort();
-
   if (valid.length === 0 || teams.length === 0) {
     return {
       attack: {},
@@ -107,22 +73,18 @@ export function fitDixonColes(
       gridSize,
     };
   }
-
   const referenceMs = options.referenceDate
     ? Date.parse(options.referenceDate)
     : Math.max(...valid.map((m) => Date.parse(m.date)));
-
   const rows = valid.map((m) => {
     const ms = Date.parse(m.date);
     const days = Number.isFinite(ms) ? Math.max(0, (referenceMs - ms) / 86_400_000) : 0;
     const extra = m.weight ?? 1;
     return { ...m, weight: Math.exp(-xi * days) * Math.max(0, extra) };
   });
-
   const weightSum = rows.reduce((s, r) => s + r.weight, 0);
   const observedGoals = rows.reduce((s, r) => s + r.weight * (r.homeGoals + r.awayGoals), 0);
   let baseRate = weightSum > EPS ? observedGoals / (weightSum * 2) : 1.4;
-
   const avgTeamMatches = teams.length > 0 ? (2 * weightSum) / teams.length : 0;
   const priorMatches = options.priorMatches ?? clamp(12 - avgTeamMatches * 0.2, 6, 10);
 
@@ -133,16 +95,12 @@ export function fitDixonColes(
     defense[t] = 1;
   }
   let homeAdvantage = priorHome;
-
   const k = Math.max(0, priorMatches);
   let converged = false;
   let iterations = 0;
   let lastDelta = Number.POSITIVE_INFINITY;
-
   for (let iter = 1; iter <= maxIterations; iter++) {
     iterations = iter;
-
-    // 1) Estado de referencia para medir convergencia en la parametrización canónica.
     const prevAttack: Record<string, number> = { ...attack };
     const prevDefense: Record<string, number> = { ...defense };
     const prevHome = homeAdvantage;
@@ -166,7 +124,6 @@ export function fitDixonColes(
       defenseNum[t] = 0;
       defenseDen[t] = 0;
     }
-
     let homeGoalsWeighted = 0;
     let homeExpectation = 0;
 
@@ -176,19 +133,15 @@ export function fitDixonColes(
       attackNum[r.away]! += (w * r.awayGoals) / mu;
       defenseNum[r.home]! += (w * r.awayGoals) / mu;
       defenseNum[r.away]! += (w * r.homeGoals) / mu;
-
       attackDen[r.home]! += w * defense[r.away]! * homeAdvantage;
       attackDen[r.away]! += w * defense[r.home]!;
       defenseDen[r.home]! += w * attack[r.away]!;
       defenseDen[r.away]! += w * attack[r.home]! * homeAdvantage;
-
       homeGoalsWeighted += w * r.homeGoals;
       homeExpectation += w * attack[r.home]! * defense[r.away]!;
     }
-
     let maxDelta = 0;
     for (const t of teams) {
-      // Actualización IPF pura y contracción posterior hacia 1 con peso k/(exposición+k).
       const exposureAttack = attackDen[t]!;
       const exposureDefense = defenseDen[t]!;
       const rawAttack = attackNum[t]! / Math.max(exposureAttack, EPS);
@@ -196,13 +149,10 @@ export function fitDixonColes(
       attack[t] = (exposureAttack * rawAttack + k) / (exposureAttack + k);
       defense[t] = (exposureDefense * rawDefense + k) / (exposureDefense + k);
     }
-
     const rawHome = homeGoalsWeighted / Math.max(mu * homeExpectation, EPS);
     const nextHome =
       (homeExpectation * rawHome + k * priorHome) / Math.max(homeExpectation + k, EPS);
     homeAdvantage = nextHome;
-
-    // 3) Identificación estable: media geométrica 1 y nivel absorbido por baseRate.
     const gmAttack = Math.exp(mean(teams.map((t) => Math.log(Math.max(attack[t]!, EPS)))));
     const gmDefense = Math.exp(mean(teams.map((t) => Math.log(Math.max(defense[t]!, EPS)))));
     for (const t of teams) {
@@ -218,8 +168,6 @@ export function fitDixonColes(
     if (canonicalTotalIndex > EPS) {
       baseRate = observedGoals / canonicalTotalIndex;
     }
-
-    // Convergencia medida sobre la parametrización canónica (gm = 1), no sobre el paso interno.
     for (const t of teams) {
       maxDelta = Math.max(
         maxDelta,
@@ -234,21 +182,17 @@ export function fitDixonColes(
     );
     lastDelta = maxDelta;
     options.onIteration?.({ iteration: iter, delta: maxDelta, baseRate, homeAdvantage });
-
     if (maxDelta < tolerance) {
       converged = true;
       break;
     }
   }
-
   const lambdaHome = (h: string, a: string) =>
     Math.max(EPS, baseRate * attack[h]! * defense[a]! * homeAdvantage);
   const lambdaAway = (h: string, a: string) =>
     Math.max(EPS, baseRate * attack[a]! * defense[h]!);
-
   const rho = estimateRho(rows, lambdaHome, lambdaAway, gridSize);
 
-  // Información de Fisher para log(ataque), log(defensa) y log(localía).
   const seLogAttack: Record<string, number> = {};
   const seLogDefense: Record<string, number> = {};
   const exposureAttack: Record<string, number> = {};
@@ -270,7 +214,6 @@ export function fitDixonColes(
     seLogDefense[t] = 1 / Math.sqrt(Math.max(baseRate * defense[t]! * exposureDefense[t]!, EPS));
   }
   const seLogHomeAdvantage = 1 / Math.sqrt(Math.max(baseRate * homeAdvantage * homeInfo, EPS));
-
   return {
     attack,
     defense,
@@ -289,12 +232,9 @@ export function fitDixonColes(
     gridSize,
   };
 }
-
 interface WeightedRow extends FootballMatchRow {
   weight: number;
 }
-
-/** ρ por máxima verosimilitud ponderada sobre una rejilla. */
 export function estimateRho(
   rows: readonly WeightedRow[],
   lambdaHome: (h: string, a: string) => number,
@@ -311,10 +251,8 @@ export function estimateRho(
     matrix: poissonPmf(Math.min(lambdaHome(r.home, r.away), 8), gridSize),
     matrixAway: poissonPmf(Math.min(lambdaAway(r.home, r.away), 8), gridSize),
   }));
-
   let bestRho = 0;
   let bestLl = -Infinity;
-
   for (const rho of grid) {
     let ll = 0;
     for (const c of cached) {
@@ -326,8 +264,6 @@ export function estimateRho(
         }
       }
       if (total <= 0) continue;
-      // Los goles observados pueden venir como xG (valores continuos): para la rejilla
-      // de ρ se redondean al marcador entero más cercano.
       const hi = Math.min(Math.round(row.homeGoals), gridSize - 1);
       const ai = Math.min(Math.round(row.awayGoals), gridSize - 1);
       const p =
@@ -339,11 +275,8 @@ export function estimateRho(
       bestRho = rho;
     }
   }
-
   return Math.round(bestRho * 1000) / 1000;
 }
-
-/** Factor de dependencia de Dixon-Coles para marcadores bajos. */
 export function tau(i: number, j: number, lambdaHome: number, lambdaAway: number, rho: number): number {
   if (i === 0 && j === 0) return Math.max(EPS, 1 - lambdaHome * lambdaAway * rho);
   if (i === 0 && j === 1) return Math.max(EPS, 1 + lambdaHome * rho);
@@ -351,7 +284,6 @@ export function tau(i: number, j: number, lambdaHome: number, lambdaAway: number
   if (i === 1 && j === 1) return Math.max(EPS, 1 - rho);
   return 1;
 }
-
 export interface FootballPrediction {
   lambdaHome: number;
   lambdaAway: number;
@@ -366,32 +298,20 @@ export interface FootballPrediction {
   };
   topScores: Array<{ home: number; away: number; p: number }>;
   mostLikelyScore: { home: number; away: number; p: number };
-  /** Marcador más probable dentro del resultado y del lado de 2.5 favoritos. */
   projectedScore: { home: number; away: number; p: number };
-  /** 1X2 del modelo de temporada antes de mezclar con la memoria larga. */
   seasonProbabilities: { home: number; draw: number; away: number };
   intervals: {
     homeWin: [number, number];
     total: [number, number];
   };
 }
-
 const TOTAL_LINES = [1.5, 2.5, 3.5] as const;
-
-/** Probabilidades 1X2 externas (p. ej. Elo) para mezclar con las del modelo. */
 export interface OutcomeBlend {
   home: number;
   draw: number;
   away: number;
-  /** Peso de la fuente externa (0 = solo el modelo, 1 = solo la externa). */
   weight: number;
 }
-
-/**
- * Reescala las tres regiones de la matriz (local gana, empate, visita gana) para que
- * sumen el 1X2 objetivo. Dentro de cada región se conserva la forma de la matriz, así
- * que totales, ambos anotan, hándicap y marcadores siguen siendo coherentes con el 1X2.
- */
 export function rescaleMatrixToOutcome(
   matrix: number[][],
   target: { home: number; draw: number; away: number },
@@ -415,12 +335,6 @@ export function rescaleMatrixToOutcome(
     row.map((p, j) => p * (i > j ? fh : i === j ? fd : fa)),
   );
 }
-
-/**
- * Marcador coherente a partir de una proyección ya publicada (goles esperados y 1X2).
- * Se usa para análisis anteriores a esta función: reconstruye la rejilla con los goles
- * esperados, la ajusta al 1X2 publicado y elige el marcador dentro de lo favorito.
- */
 export function coherentScoreFromProjection(
   lambdaHome: number,
   lambdaAway: number,
@@ -431,7 +345,6 @@ export function coherentScoreFromProjection(
   const matrix = scoreMatrix(lambdaHome, lambdaAway, rho, size);
   return coherentScore(rescaleMatrixToOutcome(matrix, { home: x12[0], draw: x12[1], away: x12[2] }));
 }
-
 function blendTarget(
   model: { home: number; draw: number; away: number },
   blend: OutcomeBlend,
@@ -445,11 +358,6 @@ function blendTarget(
   const total = raw.home + raw.draw + raw.away;
   return { home: raw.home / total, draw: raw.draw / total, away: raw.away / total };
 }
-
-/**
- * Predice un partido con el modelo estimado.
- * La incertidumbre se propaga con 240 simulaciones deterministas de los parámetros.
- */
 export function predictFootball(
   model: DixonColesModel,
   home: string,
@@ -459,7 +367,6 @@ export function predictFootball(
   const { gridSize } = model;
   const lambdaHome = baseLambdaHome(model, home, away);
   const lambdaAway = baseLambdaAway(model, home, away);
-
   const rawJoint = scoreMatrix(lambdaHome, lambdaAway, model.rho, gridSize);
   const rawOutcome = summarise(rawJoint, gridSize);
   const blend = options.outcomeBlend;
@@ -468,14 +375,12 @@ export function predictFootball(
       ? rescaleMatrixToOutcome(rawJoint, blendTarget(rawOutcome, blend))
       : rawJoint;
   const outcome = joint === rawJoint ? rawOutcome : summarise(joint, gridSize);
-  // Desplazamiento del intervalo de victoria local para seguir al 1X2 mezclado.
   const homeShift = outcome.home - rawOutcome.home;
 
   const simulations = options.simulations ?? 240;
   const rng = makeRng(`${home}|${away}|${model.matches}|${model.baseRate.toFixed(4)}`);
   const homeDraws: number[] = [];
   const totalDraws: number[] = [];
-
   const baseAttackHome =
     typeof model.attack[home] === "number" && Number.isFinite(model.attack[home]) && model.attack[home]! > 0
       ? model.attack[home]!
@@ -492,7 +397,6 @@ export function predictFootball(
     typeof model.defense[away] === "number" && Number.isFinite(model.defense[away]) && model.defense[away]! > 0
       ? model.defense[away]!
       : 1;
-
   const seAttackHome =
     typeof model.seLogAttack[home] === "number" && Number.isFinite(model.seLogAttack[home])
       ? model.seLogAttack[home]!
@@ -510,7 +414,6 @@ export function predictFootball(
       ? model.seLogDefense[away]!
       : 0.2;
   const seHome = Number.isFinite(model.seLogHomeAdvantage) ? model.seLogHomeAdvantage : 0.15;
-
   for (let s = 0; s < simulations; s++) {
     const aH = baseAttackHome * Math.exp(gaussian(rng) * seAttackHome);
     const aA = baseAttackAway * Math.exp(gaussian(rng) * seAttackAway);
@@ -525,10 +428,8 @@ export function predictFootball(
     homeDraws.push(o.home);
     totalDraws.push(lh + la);
   }
-
   homeDraws.sort((a, b) => a - b);
   totalDraws.sort((a, b) => a - b);
-
   return {
     lambdaHome,
     lambdaAway,
@@ -577,7 +478,6 @@ export function predictFootball(
     },
   };
 }
-
 export function baseLambdaHome(model: DixonColesModel, home: string, away: string): number {
   return clamp(
     model.baseRate * (model.attack[home] ?? 1) * (model.defense[away] ?? 1) * model.homeAdvantage,
@@ -585,7 +485,6 @@ export function baseLambdaHome(model: DixonColesModel, home: string, away: strin
     6,
   );
 }
-
 export function baseLambdaAway(model: DixonColesModel, home: string, away: string): number {
   return clamp(
     model.baseRate * (model.attack[away] ?? 1) * (model.defense[home] ?? 1),
@@ -593,8 +492,6 @@ export function baseLambdaAway(model: DixonColesModel, home: string, away: strin
     6,
   );
 }
-
-/** Matriz de marcadores (normalizada) con ajuste de Dixon-Coles. */
 export function scoreMatrix(
   lambdaHome: number,
   lambdaAway: number,
@@ -621,7 +518,6 @@ export function scoreMatrix(
   }
   return matrix;
 }
-
 function summarise(
   matrix: number[][],
   size: number,
@@ -645,7 +541,6 @@ function summarise(
   const homeGoals = new Array<number>(size).fill(0);
   const awayGoals = new Array<number>(size).fill(0);
   const cells: Array<{ home: number; away: number; p: number }> = [];
-
   for (let i = 0; i < size; i++) {
     for (let j = 0; j < size; j++) {
       const p = matrix[i]![j]!;
@@ -661,15 +556,12 @@ function summarise(
       if (p > 0) cells.push({ home: i, away: j, p });
     }
   }
-
   const overFrom = (marginal: number[], line: number): number => {
     let acc = 0;
     for (let k = 0; k <= Math.floor(line); k++) acc += marginal[k] ?? 0;
     return 1 - acc;
   };
-
   cells.sort((a, b) => b.p - a.p);
-
   return {
     home,
     draw,

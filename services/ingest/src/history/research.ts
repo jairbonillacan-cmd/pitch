@@ -1,13 +1,3 @@
-/**
- * Constructor del dataset de investigación: cuotas de cierre y estadísticas de partido.
- *
- * Escribe:
- *   data/history/research/<liga>.jsonl        una fila por partido con odds/stats
- *   data/history/research/manifest.json       procedencia, cobertura y emparejamiento
- *   Reportes/datos/ODDS-QUALITY.md            reporte legible
- *
- * Es un dataset **separado** del corpus canónico por licencia: no se publica.
- */
 import { existsSync, mkdirSync, readdirSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { getHistoryLeague, isHistoryLeagueId, type HistoryLeagueId } from "./leagues.js";
@@ -33,7 +23,6 @@ import {
   type ResearchSourceRecord,
 } from "./research-schema.js";
 import { renderOddsReport } from "./odds-report.js";
-
 export interface BuildResearchOptions {
   rootDir: string;
   leagues?: readonly string[];
@@ -44,7 +33,6 @@ export interface BuildResearchOptions {
   now?: () => Date;
   log?: (message: string) => void;
 }
-
 export interface BuildResearchResult {
   manifest: ResearchManifest;
   datasetPath: string;
@@ -52,10 +40,8 @@ export interface BuildResearchResult {
   reportPath: string;
   files: Array<{ league: string; path: string; rows: number }>;
 }
-
 const FD_LEAGUES = Object.keys(FD_DIVISION_BY_LEAGUE) as HistoryLeagueId[];
 const RESEARCH_LEAGUES: HistoryLeagueId[] = [...FD_LEAGUES, "liga-mx"];
-
 interface CorpusSummary {
   datasetId: string | null;
   gamesById: Map<string, { league: string }>;
@@ -68,13 +54,11 @@ function loadCorpus(rootDir: string): CorpusSummary {
     gamesById: new Map(),
     rowsByLeague: new Map(),
   };
-
   const manifestPath = join(rootDir, "data", "history", "manifest.json");
   if (existsSync(manifestPath)) {
     const manifest = JSON.parse(readFileSync(manifestPath, "utf8")) as { datasetId?: string };
     summary.datasetId = manifest.datasetId ?? null;
   }
-
   for (const leagueId of RESEARCH_LEAGUES) {
     const file = join(rootDir, "data", "history", `${leagueId}.jsonl`);
     if (!existsSync(file)) continue;
@@ -88,27 +72,22 @@ function loadCorpus(rootDir: string): CorpusSummary {
       summary.gamesById.set(row.id, { league: leagueId });
     }
   }
-
   return summary;
 }
-
 function sortGames(games: readonly ResearchGame[]): ResearchGame[] {
   return [...games].sort((a, b) => {
     if (a.date !== b.date) return a.date.localeCompare(b.date);
     return a.id.localeCompare(b.id);
   });
 }
-
 const RESEARCH_FILE_NAMES: ReadonlySet<string> = new Set(
   RESEARCH_LEAGUES.map((leagueId) => `${leagueId}.jsonl`),
 );
-
 export function pruneStaleFiles(directory: string, keep: ReadonlySet<string>): string[] {
   if (!existsSync(directory)) return [];
   const removed: string[] = [];
   for (const entry of readdirSync(directory)) {
-    // Solo se podan los JSONL de ligas que este constructor posee: hay otros datasets
-    // auxiliares en el mismo directorio (estadísticas ESPN, API-Football, etc.).
+
     if (!RESEARCH_FILE_NAMES.has(entry)) continue;
     if (keep.has(entry)) continue;
     unlinkSync(join(directory, entry));
@@ -116,18 +95,11 @@ export function pruneStaleFiles(directory: string, keep: ReadonlySet<string>): s
   }
   return removed;
 }
-
 export interface ResearchValidationIssue {
   id: string;
   reason: string;
   severity: "error" | "warning";
 }
-
-/**
- * Invariantes que el esquema Zod no cubre: unicidad, cuotas coherentes, marcadores
- * razonables y estadísticas compatibles (tiros a puerta ≤ tiros). Los errores bloquean la
- * escritura; los avisos se registran porque la fuente publica alguna inconsistencia aislada.
- */
 export function validateResearchGames(games: readonly ResearchGame[]): ResearchValidationIssue[] {
   const issues: ResearchValidationIssue[] = [];
   const ids = new Set<string>();
@@ -168,14 +140,12 @@ export function validateResearchGames(games: readonly ResearchGame[]): ResearchV
   }
   return issues;
 }
-
 function writeJsonl(path: string, games: readonly ResearchGame[]): { sha256: string; rows: number } {
   mkdirSync(join(path, ".."), { recursive: true });
   const body = games.map((game) => JSON.stringify(game)).join("\n") + "\n";
   writeFileSync(path, body, "utf8");
   return { sha256: sha256(body), rows: games.length };
 }
-
 export async function buildResearchDataset(
   options: BuildResearchOptions,
 ): Promise<BuildResearchResult> {
@@ -183,7 +153,6 @@ export async function buildResearchDataset(
   const log = options.log ?? ((message: string) => console.log(message));
   const offline = options.offline ?? false;
   const concurrency = options.concurrency ?? 3;
-
   const requested = options.leagues ?? RESEARCH_LEAGUES;
   const leagueIds = requested.map((id) => {
     if (!isHistoryLeagueId(id) || !RESEARCH_LEAGUES.includes(id)) {
@@ -191,7 +160,6 @@ export async function buildResearchDataset(
     }
     return id;
   });
-
   const fdSeasons = options.seasons ?? FD_SEASONS;
   for (const season of fdSeasons) {
     if (!(FD_SEASONS as readonly string[]).includes(season)) {
@@ -205,23 +173,19 @@ export async function buildResearchDataset(
         (options.seasons as readonly string[]).includes(apiFootballSeasonLabel(season)),
       )
     : [...API_FOOTBALL_HISTORY_SEASONS];
-
   const datasetDir = join(options.rootDir, "data", "history", "research");
   const rawDir = join(options.rootDir, "data", "history", "raw", "football-data.co.uk");
   const apiRawDir = join(options.rootDir, "data", "history", "raw", "api-football");
   const reportDir = options.reportDir ?? join(options.rootDir, "Reportes", "datos");
   mkdirSync(datasetDir, { recursive: true });
-
   const apiKey = process.env.API_FOOTBALL_KEY?.trim() ?? "";
   const apiBudgetFile = join(options.rootDir, "services", "ingest", ".cache", "api-football-budget.json");
-
   const corpus = loadCorpus(options.rootDir);
   const sources: ResearchSourceRecord[] = [];
   const gamesByLeague = new Map<string, ResearchGame[]>();
   const unmatchedByLeague = new Map<string, Set<string>>();
   const fallbackByLeague = new Map<string, Set<string>>();
   const seasonRows = new Map<string, Map<string, number>>();
-
   const fdLeagueIds = leagueIds.filter((leagueId) => leagueId in FD_DIVISION_BY_LEAGUE);
   const wantsLigaMx = leagueIds.includes("liga-mx");
 
@@ -229,7 +193,6 @@ export async function buildResearchDataset(
   for (const leagueId of fdLeagueIds) {
     for (const season of fdSeasons) tasks.push({ leagueId, season });
   }
-
   const fetched = await mapLimit(tasks, concurrency, async ({ leagueId, season }) => {
     const division = FD_DIVISION_BY_LEAGUE[leagueId]!;
     const url = fdSeasonUrl(season, division);
@@ -240,7 +203,6 @@ export async function buildResearchDataset(
     });
     return { leagueId, season, division, url, result };
   });
-
   for (const { leagueId, season, url, result } of fetched) {
     if (!result) {
       sources.push({
@@ -255,7 +217,6 @@ export async function buildResearchDataset(
       });
       continue;
     }
-
     sources.push({
       id: `football-data-${FD_DIVISION_BY_LEAGUE[leagueId]}-${season}`,
       provider: "football-data.co.uk",
@@ -266,29 +227,23 @@ export async function buildResearchDataset(
       status: result.status,
       retrievedAt: result.retrievedAt,
     });
-
     const normalized = normalizeFdSeason(result.text, {
       league: getHistoryLeague(leagueId),
       season,
       slugifyUnmapped: true,
     });
-
     const leagueGames = gamesByLeague.get(leagueId) ?? [];
     leagueGames.push(...normalized.games);
     gamesByLeague.set(leagueId, leagueGames);
-
     const unmatched = unmatchedByLeague.get(leagueId) ?? new Set<string>();
     for (const name of normalized.unmatchedNames) unmatched.add(name);
     unmatchedByLeague.set(leagueId, unmatched);
-
     const fallback = fallbackByLeague.get(leagueId) ?? new Set<string>();
     for (const name of normalized.fallbackNames) fallback.add(name);
     fallbackByLeague.set(leagueId, fallback);
-
     const perSeason = seasonRows.get(leagueId) ?? new Map<string, number>();
     perSeason.set(season, normalized.games.length);
     seasonRows.set(leagueId, perSeason);
-
     log(
       `[research] ${leagueId} ${season}: ${normalized.games.length} partidos (${normalized.unmatchedNames.length} nombres sin mapear)`,
     );
@@ -329,15 +284,12 @@ export async function buildResearchDataset(
           const leagueGames = gamesByLeague.get("liga-mx") ?? [];
           leagueGames.push(...normalized.games);
           gamesByLeague.set("liga-mx", leagueGames);
-
           const unmatched = unmatchedByLeague.get("liga-mx") ?? new Set<string>();
           for (const name of normalized.unmatchedNames) unmatched.add(name);
           unmatchedByLeague.set("liga-mx", unmatched);
-
           const perSeason = seasonRows.get("liga-mx") ?? new Map<string, number>();
           perSeason.set(label, normalized.games.length);
           seasonRows.set("liga-mx", perSeason);
-
           log(
             `[research] liga-mx ${label}: ${normalized.games.length} partidos (${normalized.unmatchedNames.length} nombres sin mapear)`,
           );
@@ -349,7 +301,6 @@ export async function buildResearchDataset(
       }
     }
   }
-
   const files: Array<{ league: string; rows: number; sha256: string }> = [];
   for (const leagueId of leagueIds) {
     const games = sortGames(gamesByLeague.get(leagueId) ?? []);
@@ -366,13 +317,9 @@ export async function buildResearchDataset(
     const written = writeJsonl(join(datasetDir, `${leagueId}.jsonl`), games);
     files.push({ league: leagueId, rows: written.rows, sha256: written.sha256 });
   }
-
-  // Solo se poda en una construcción completa: una corrida parcial no debe borrar ligas
-  // que no se pidieron (ni datasets auxiliares del mismo directorio).
   if (options.leagues === undefined) {
     pruneStaleFiles(datasetDir, new Set(files.map((file) => `${file.league}.jsonl`)));
   }
-
   const leagues = files.map((file) => {
     const games = gamesByLeague.get(file.league) ?? [];
     const withOdds = games.filter((game) => game.odds !== null).length;
@@ -383,7 +330,6 @@ export async function buildResearchDataset(
     const corpusMatchedWithOdds = games.filter(
       (game) => game.odds !== null && corpus.gamesById.has(game.id),
     ).length;
-
     const perSeason = seasonRows.get(file.league) ?? new Map<string, number>();
     return {
       id: file.league,
@@ -411,7 +357,6 @@ export async function buildResearchDataset(
       corpusMatchedWithOdds,
     };
   });
-
   const totals = leagues.reduce(
     (acc, league) => ({
       rows: acc.rows + league.rows,
@@ -421,8 +366,6 @@ export async function buildResearchDataset(
       matchedCorpus: acc.matchedCorpus + league.matchedCorpus,
       matchedWithOdds: acc.matchedWithOdds + league.corpusMatchedWithOdds,
       corpusRows: acc.corpusRows + league.corpusRows,
-      // La cobertura global se mide sobre las ligas que sí tienen mercado (las cinco
-      // grandes); Liga MX no tiene cuotas y no debe diluir el indicador.
       oddsCorpusRows: acc.oddsCorpusRows + (league.withOdds > 0 ? league.corpusRows : 0),
     }),
     {
@@ -436,7 +379,6 @@ export async function buildResearchDataset(
       oddsCorpusRows: 0,
     },
   );
-
   const datasetId = sha256(
     JSON.stringify({
       schemaVersion: RESEARCH_SCHEMA_VERSION,
@@ -445,7 +387,6 @@ export async function buildResearchDataset(
       config: { leagues: leagueIds, fdSeasons, apiSeasons },
     }),
   );
-
   const manifest: ResearchManifest = ResearchManifestSchema.parse({
     schemaVersion: RESEARCH_SCHEMA_VERSION,
     datasetId,
@@ -474,14 +415,11 @@ export async function buildResearchDataset(
       "Las estadísticas de partido (tiros, córners, tarjetas) sirven como features, no como dato publicable.",
     ],
   });
-
   const manifestPath = join(datasetDir, "manifest.json");
   writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + "\n", "utf8");
-
   const reportPath = join(reportDir, "ODDS-QUALITY.md");
   mkdirSync(reportDir, { recursive: true });
   writeFileSync(reportPath, renderOddsReport(manifest), "utf8");
-
   return {
     manifest,
     datasetPath: datasetDir,
