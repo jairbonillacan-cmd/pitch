@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "serie-a",
   "season": "serie-a-2026-27",
-  "updatedAt": "2026-12-08T22:21:44.270Z",
+  "updatedAt": "2026-12-09T14:05:35.223Z",
   "matches": [
     {
       "id": "serie-a:2026-27:genoa-cfc:napoli",
@@ -225,10 +225,10 @@
       "neutralSite": false
     },
     {
-      "id": "serie-a-espn-401874744",
+      "id": "serie-a:2026-27:genoa-cfc:como",
       "date": "2026-09-04",
-      "startTime": "2026-09-04T18:45Z",
-      "round": null,
+      "startTime": "2026-09-04T12:00:00Z",
+      "round": "Jornada 3",
       "homeTeam": "serie-a.genoa-cfc",
       "awayTeam": "serie-a.como",
       "homeScore": 1,
@@ -1437,7 +1437,7 @@
     {
       "id": "serie-a-2026-27-md14-bologna-roma",
       "date": "2026-12-04",
-      "startTime": "2026-12-04T19:45:00Z",
+      "startTime": "2026-12-04T19:45:00.000Z",
       "round": "Jornada 14",
       "homeTeam": "serie-a.bologna",
       "awayTeam": "serie-a.roma",
@@ -1448,7 +1448,7 @@
     {
       "id": "serie-a-2026-27-md14-monza-como",
       "date": "2026-12-05",
-      "startTime": "2026-12-05T14:00:00Z",
+      "startTime": "2026-12-05T14:00:00.000Z",
       "round": "Jornada 14",
       "homeTeam": "serie-a.monza",
       "awayTeam": "serie-a.como",
@@ -1459,7 +1459,7 @@
     {
       "id": "serie-a-2026-27-md14-frosinone-internazionale-milano",
       "date": "2026-12-05",
-      "startTime": "2026-12-05T17:00:00Z",
+      "startTime": "2026-12-05T17:00:00.000Z",
       "round": "Jornada 14",
       "homeTeam": "serie-a.frosinone",
       "awayTeam": "serie-a.internazionale-milano",
@@ -1470,7 +1470,7 @@
     {
       "id": "serie-a-2026-27-md14-napoli-lecce",
       "date": "2026-12-05",
-      "startTime": "2026-12-05T19:45:00Z",
+      "startTime": "2026-12-05T19:45:00.000Z",
       "round": "Jornada 14",
       "homeTeam": "serie-a.napoli",
       "awayTeam": "serie-a.lecce",
@@ -1481,7 +1481,7 @@
     {
       "id": "serie-a-2026-27-md14-genoa-cfc-torino",
       "date": "2026-12-06",
-      "startTime": "2026-12-06T11:30:00Z",
+      "startTime": "2026-12-06T11:30:00.000Z",
       "round": "Jornada 14",
       "homeTeam": "serie-a.genoa-cfc",
       "awayTeam": "serie-a.torino",
@@ -1492,7 +1492,7 @@
     {
       "id": "serie-a-2026-27-md14-lazio-atalanta-bc",
       "date": "2026-12-06",
-      "startTime": "2026-12-06T14:00:00Z",
+      "startTime": "2026-12-06T14:00:00.000Z",
       "round": "Jornada 14",
       "homeTeam": "serie-a.lazio",
       "awayTeam": "serie-a.atalanta-bc",
@@ -1503,7 +1503,7 @@
     {
       "id": "serie-a-2026-27-md14-juventus-udinese",
       "date": "2026-12-06",
-      "startTime": "2026-12-06T17:00:00Z",
+      "startTime": "2026-12-06T17:00:00.000Z",
       "round": "Jornada 14",
       "homeTeam": "serie-a.juventus",
       "awayTeam": "serie-a.udinese",
@@ -1514,7 +1514,7 @@
     {
       "id": "serie-a-2026-27-md14-milan-parma",
       "date": "2026-12-06",
-      "startTime": "2026-12-06T19:45:00Z",
+      "startTime": "2026-12-06T19:45:00.000Z",
       "round": "Jornada 14",
       "homeTeam": "serie-a.milan",
       "awayTeam": "serie-a.parma",
@@ -1525,7 +1525,7 @@
     {
       "id": "serie-a-2026-27-md14-venezia-sassuolo",
       "date": "2026-12-07",
-      "startTime": "2026-12-07T17:30:00Z",
+      "startTime": "2026-12-07T17:30:00.000Z",
       "round": "Jornada 14",
       "homeTeam": "serie-a.venezia",
       "awayTeam": "serie-a.sassuolo",
@@ -1536,7 +1536,7 @@
     {
       "id": "serie-a-2026-27-md14-fiorentina-cagliari",
       "date": "2026-12-07",
-      "startTime": "2026-12-07T19:45:00Z",
+      "startTime": "2026-12-07T19:45:00.000Z",
       "round": "Jornada 14",
       "homeTeam": "serie-a.fiorentina",
       "awayTeam": "serie-a.cagliari",

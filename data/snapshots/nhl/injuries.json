@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "league": "nhl",
-  "observedAt": "2026-12-08T22:13:27.937Z",
+  "observedAt": "2026-12-09T13:57:14.854Z",
   "source": "espn-public-nhl",
   "coverageStatus": "ok",
   "entries": [
@@ -9,11 +9,11 @@
       "teamId": "nhl.anaheim-ducks",
       "player": "Tim Washe",
       "position": "C",
-      "status": "Duda",
-      "detail": "Leg",
-      "injuryType": "Leg",
-      "returnDate": "2026-12-08",
-      "reportedAt": "2026-12-07T03:56:00.000Z"
+      "status": "Baja",
+      "detail": "Isquiotibiales",
+      "injuryType": "Hamstring",
+      "returnDate": "2026-12-27",
+      "reportedAt": "2026-12-08T23:38:00.000Z"
     },
     {
       "teamId": "nhl.boston-bruins",
@@ -112,8 +112,18 @@
       "status": "Duda",
       "detail": "Lower Body",
       "injuryType": "Lower Body",
-      "returnDate": "2026-12-08",
-      "reportedAt": "2026-12-06T13:46:00.000Z"
+      "returnDate": "2026-12-11",
+      "reportedAt": "2026-12-09T04:08:00.000Z"
+    },
+    {
+      "teamId": "nhl.carolina-hurricanes",
+      "player": "William Carrier",
+      "position": "LW",
+      "status": "Duda",
+      "detail": "Parte médico reservado",
+      "injuryType": "Undisclosed",
+      "returnDate": "2026-12-11",
+      "reportedAt": "2026-12-09T03:37:00.000Z"
     },
     {
       "teamId": "nhl.chicago-blackhawks",
@@ -157,6 +167,26 @@
     },
     {
       "teamId": "nhl.colorado-avalanche",
+      "player": "Josh Manson",
+      "position": "D",
+      "status": "Baja",
+      "detail": "Tobillo",
+      "injuryType": "Ankle",
+      "returnDate": "2026-12-27",
+      "reportedAt": "2026-12-09T01:59:00.000Z"
+    },
+    {
+      "teamId": "nhl.colorado-avalanche",
+      "player": "Fedor Svechkov",
+      "position": "C",
+      "status": "Baja",
+      "detail": "Lower Body",
+      "injuryType": "Lower Body",
+      "returnDate": "2026-12-12",
+      "reportedAt": "2026-12-09T00:47:00.000Z"
+    },
+    {
+      "teamId": "nhl.colorado-avalanche",
       "player": "Zachary L'Heureux",
       "position": "LW",
       "status": "Baja",
@@ -164,16 +194,6 @@
       "injuryType": "Upper Body",
       "returnDate": "2026-12-27",
       "reportedAt": "2026-12-08T18:51:00.000Z"
-    },
-    {
-      "teamId": "nhl.colorado-avalanche",
-      "player": "Fedor Svechkov",
-      "position": "C",
-      "status": "Duda",
-      "detail": "Lower Body",
-      "injuryType": "Lower Body",
-      "returnDate": "2026-12-08",
-      "reportedAt": "2026-12-08T14:11:00.000Z"
     },
     {
       "teamId": "nhl.colorado-avalanche",
@@ -194,16 +214,6 @@
       "injuryType": "Lower Body",
       "returnDate": "2027-02-13",
       "reportedAt": "2026-11-28T18:52:00.000Z"
-    },
-    {
-      "teamId": "nhl.colorado-avalanche",
-      "player": "Josh Manson",
-      "position": "D",
-      "status": "Baja",
-      "detail": "Tobillo",
-      "injuryType": "Ankle",
-      "returnDate": "2026-12-27",
-      "reportedAt": "2026-11-09T22:18:00.000Z"
     },
     {
       "teamId": "nhl.dallas-stars",
@@ -327,6 +337,16 @@
     },
     {
       "teamId": "nhl.florida-panthers",
+      "player": "Lars Eller",
+      "position": "C",
+      "status": "Duda",
+      "detail": "Parte médico reservado",
+      "injuryType": "Undisclosed",
+      "returnDate": "2026-12-10",
+      "reportedAt": "2026-12-09T03:22:00.000Z"
+    },
+    {
+      "teamId": "nhl.florida-panthers",
       "player": "Garnet Hathaway",
       "position": "RW",
       "status": "Baja",
@@ -387,23 +407,13 @@
     },
     {
       "teamId": "nhl.montreal-canadiens",
-      "player": "Kaiden Guhle",
-      "position": "D",
-      "status": "Duda",
-      "detail": "Upper Body",
-      "injuryType": "Upper Body",
-      "returnDate": "2026-12-08",
-      "reportedAt": "2026-12-08T17:50:00.000Z"
-    },
-    {
-      "teamId": "nhl.montreal-canadiens",
       "player": "Ivan Demidov",
       "position": "RW",
       "status": "Duda",
       "detail": "Parte médico reservado",
       "injuryType": "Undisclosed",
-      "returnDate": "2026-12-08",
-      "reportedAt": "2026-12-08T17:27:00.000Z"
+      "returnDate": "2026-12-10",
+      "reportedAt": "2026-12-09T04:07:00.000Z"
     },
     {
       "teamId": "nhl.montreal-canadiens",
@@ -436,6 +446,36 @@
       "reportedAt": "2026-11-15T18:04:00.000Z"
     },
     {
+      "teamId": "nhl.nashville-predators",
+      "player": "Mavrik Bourque",
+      "position": "C",
+      "status": "Duda",
+      "detail": "Upper Body",
+      "injuryType": "Upper Body",
+      "returnDate": "2026-12-10",
+      "reportedAt": "2026-12-09T04:04:00.000Z"
+    },
+    {
+      "teamId": "nhl.new-jersey-devils",
+      "player": "Brett Pesce",
+      "position": "D",
+      "status": "Baja",
+      "detail": "Cuello",
+      "injuryType": "Neck",
+      "returnDate": "2027-01-12",
+      "reportedAt": "2026-12-08T22:28:00.000Z"
+    },
+    {
+      "teamId": "nhl.new-jersey-devils",
+      "player": "Amadeus Lombardi",
+      "position": "C",
+      "status": "Baja",
+      "detail": "Protocolo de conmoción",
+      "injuryType": "Concussion",
+      "returnDate": "2026-12-12",
+      "reportedAt": "2026-12-08T22:23:00.000Z"
+    },
+    {
       "teamId": "nhl.new-jersey-devils",
       "player": "Cody Glass",
       "position": "C",
@@ -447,16 +487,6 @@
     },
     {
       "teamId": "nhl.new-jersey-devils",
-      "player": "Brett Pesce",
-      "position": "D",
-      "status": "Baja",
-      "detail": "Cuello",
-      "injuryType": "Neck",
-      "returnDate": "2027-01-12",
-      "reportedAt": "2026-12-08T18:17:00.000Z"
-    },
-    {
-      "teamId": "nhl.new-jersey-devils",
       "player": "Evan Rodrigues",
       "position": "C",
       "status": "Duda",
@@ -464,16 +494,6 @@
       "injuryType": "Illness",
       "returnDate": "2026-12-09",
       "reportedAt": "2026-12-08T18:03:00.000Z"
-    },
-    {
-      "teamId": "nhl.new-jersey-devils",
-      "player": "Amadeus Lombardi",
-      "position": "C",
-      "status": "Baja",
-      "detail": "Protocolo de conmoción",
-      "injuryType": "Concussion",
-      "returnDate": "2026-12-12",
-      "reportedAt": "2026-12-05T19:20:00.000Z"
     },
     {
       "teamId": "nhl.new-jersey-devils",
@@ -687,6 +707,16 @@
     },
     {
       "teamId": "nhl.philadelphia-flyers",
+      "player": "Porter Martone",
+      "position": "RW",
+      "status": "Duda",
+      "detail": "Enfermedad",
+      "injuryType": "Illness",
+      "returnDate": "2026-12-11",
+      "reportedAt": "2026-12-09T04:07:00.000Z"
+    },
+    {
+      "teamId": "nhl.philadelphia-flyers",
       "player": "Dan Vladar",
       "position": "G",
       "status": "Baja",
@@ -704,16 +734,6 @@
       "injuryType": "Back",
       "returnDate": "2027-02-13",
       "reportedAt": "2026-10-10T16:58:00.000Z"
-    },
-    {
-      "teamId": "nhl.pittsburgh-penguins",
-      "player": "Hendrix Lapierre",
-      "position": "C",
-      "status": "Duda",
-      "detail": "Lower Body",
-      "injuryType": "Lower Body",
-      "returnDate": "2026-12-08",
-      "reportedAt": "2026-12-08T17:21:00.000Z"
     },
     {
       "teamId": "nhl.pittsburgh-penguins",
@@ -794,6 +814,16 @@
       "injuryType": "Upper Body",
       "returnDate": "2026-12-29",
       "reportedAt": "2026-09-28T22:10:00.000Z"
+    },
+    {
+      "teamId": "nhl.seattle-kraken",
+      "player": "Mackie Samoskevich",
+      "position": "RW",
+      "status": "Duda",
+      "detail": "Upper Body",
+      "injuryType": "Upper Body",
+      "returnDate": "2026-12-10",
+      "reportedAt": "2026-12-09T04:11:00.000Z"
     },
     {
       "teamId": "nhl.seattle-kraken",
@@ -1204,6 +1234,16 @@
       "injuryType": "Upper Body",
       "returnDate": "2026-12-10",
       "reportedAt": "2026-11-27T15:11:00.000Z"
+    },
+    {
+      "teamId": "nhl.winnipeg-jets",
+      "player": "Alex Iafallo",
+      "position": "LW",
+      "status": "Baja",
+      "detail": "Parte médico reservado",
+      "injuryType": "Undisclosed",
+      "returnDate": "2026-12-10",
+      "reportedAt": "2026-12-08T23:36:00.000Z"
     },
     {
       "teamId": "nhl.winnipeg-jets",

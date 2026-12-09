@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "league": "nba",
-  "observedAt": "2026-12-08T22:13:27.937Z",
+  "observedAt": "2026-12-09T13:57:14.854Z",
   "source": "espn-public-nba",
   "coverageStatus": "ok",
   "entries": [
@@ -399,21 +399,11 @@
       "teamId": "nba.memphis-grizzlies",
       "player": "Ty Jerome",
       "position": "G",
-      "status": "Baja",
+      "status": "Duda",
       "detail": "Isquiotibiales",
       "injuryType": "Hamstring",
-      "returnDate": "2026-12-11",
-      "reportedAt": "2026-12-08T17:55:00.000Z"
-    },
-    {
-      "teamId": "nba.memphis-grizzlies",
-      "player": "Cedric Coward",
-      "position": "F",
-      "status": "Duda",
-      "detail": "Gemelo",
-      "injuryType": "Calf",
-      "returnDate": "2026-12-08",
-      "reportedAt": "2026-12-07T23:14:00.000Z"
+      "returnDate": "2026-12-12",
+      "reportedAt": "2026-12-09T05:33:00.000Z"
     },
     {
       "teamId": "nba.memphis-grizzlies",
@@ -422,18 +412,8 @@
       "status": "Baja",
       "detail": "Gemelo",
       "injuryType": "Calf",
-      "returnDate": "2026-12-08",
-      "reportedAt": "2026-12-07T23:09:00.000Z"
-    },
-    {
-      "teamId": "nba.memphis-grizzlies",
-      "player": "Scotty Pippen Jr.",
-      "position": "G",
-      "status": "Baja",
-      "detail": "Espalda",
-      "injuryType": "Back",
-      "returnDate": "2026-12-08",
-      "reportedAt": "2026-12-07T23:08:00.000Z"
+      "returnDate": "2026-12-12",
+      "reportedAt": "2026-12-09T01:36:00.000Z"
     },
     {
       "teamId": "nba.memphis-grizzlies",
@@ -592,7 +572,7 @@
       "status": "Duda",
       "detail": "Rodilla",
       "injuryType": "Knee",
-      "returnDate": "2026-12-08",
+      "returnDate": "2026-12-11",
       "reportedAt": "2026-12-07T16:31:00.000Z"
     },
     {
@@ -819,11 +799,31 @@
       "teamId": "nba.san-antonio-spurs",
       "player": "Luke Kornet",
       "position": "C",
-      "status": "Baja",
+      "status": "Duda",
       "detail": "Personal",
       "injuryType": "Personal",
-      "returnDate": "2026-12-13",
-      "reportedAt": "2026-12-08T18:19:00.000Z"
+      "returnDate": "2026-12-11",
+      "reportedAt": "2026-12-09T05:33:00.000Z"
+    },
+    {
+      "teamId": "nba.san-antonio-spurs",
+      "player": "Keldon Johnson",
+      "position": "F",
+      "status": "Duda",
+      "detail": "Isquiotibiales",
+      "injuryType": "Hamstring",
+      "returnDate": "2026-12-11",
+      "reportedAt": "2026-12-09T05:03:00.000Z"
+    },
+    {
+      "teamId": "nba.san-antonio-spurs",
+      "player": "Dylan Harper",
+      "position": "G",
+      "status": "Duda",
+      "detail": "Tobillo",
+      "injuryType": "Ankle",
+      "returnDate": "2026-12-11",
+      "reportedAt": "2026-12-09T03:43:00.000Z"
     },
     {
       "teamId": "nba.san-antonio-spurs",
@@ -832,7 +832,7 @@
       "status": "Baja",
       "detail": "Gemelo",
       "injuryType": "Calf",
-      "returnDate": "2026-12-13",
+      "returnDate": "2026-12-11",
       "reportedAt": "2026-12-07T22:59:00.000Z"
     },
     {

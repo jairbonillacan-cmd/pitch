@@ -1,8 +1,657 @@
 {
   "schemaVersion": 1,
   "league": "ligue-1",
-  "observedAt": "2026-12-08T22:21:44.270Z",
-  "source": "espn-public-fra.1",
-  "coverageStatus": "no_public_feed",
-  "entries": []
+  "observedAt": "2026-12-09T14:05:35.223Z",
+  "source": "espn-public-fra.1+bzzoiro",
+  "coverageStatus": "ok",
+  "entries": [
+    {
+      "teamId": "ligue-1.le-havre",
+      "player": "Ally Samatta",
+      "position": "F",
+      "status": "Baja",
+      "detail": "red_card_suspension",
+      "injuryType": "red_card_suspension",
+      "returnDate": "2026-12-12",
+      "reportedAt": "2026-12-09T14:05:35.223Z"
+    },
+    {
+      "teamId": "ligue-1.le-havre",
+      "player": "Felix Mambimbi",
+      "position": "F",
+      "status": "Baja",
+      "detail": "Achilles Tendon Injury",
+      "injuryType": "Achilles Tendon Injury",
+      "returnDate": "2026-12-20",
+      "reportedAt": "2026-12-09T14:05:35.223Z"
+    },
+    {
+      "teamId": "ligue-1.le-havre",
+      "player": "Lionel Mpasi Nzau",
+      "position": "G",
+      "status": "Baja",
+      "detail": "Achilles Tendon Injury",
+      "injuryType": "Achilles Tendon Injury",
+      "returnDate": "2026-12-10",
+      "reportedAt": "2026-12-09T14:05:35.223Z"
+    },
+    {
+      "teamId": "ligue-1.le-havre",
+      "player": "Timothee Pembele",
+      "position": "D",
+      "status": "Baja",
+      "detail": "Groin Injury",
+      "injuryType": "Groin Injury",
+      "returnDate": "2026-12-10",
+      "reportedAt": "2026-12-09T14:05:35.223Z"
+    },
+    {
+      "teamId": "ligue-1.aj-auxerre",
+      "player": "Assane Dioussé",
+      "position": "M",
+      "status": "Baja",
+      "detail": "Cruciate Ligament Injury",
+      "injuryType": "Cruciate Ligament Injury",
+      "returnDate": "2027-05-10",
+      "reportedAt": "2026-12-09T14:05:35.223Z"
+    },
+    {
+      "teamId": "ligue-1.aj-auxerre",
+      "player": "Axel Tuanzebe",
+      "position": "D",
+      "status": "Baja",
+      "detail": "red_card_suspension",
+      "injuryType": "red_card_suspension",
+      "returnDate": "2026-12-11",
+      "reportedAt": "2026-12-09T14:05:35.223Z"
+    },
+    {
+      "teamId": "ligue-1.aj-auxerre",
+      "player": "Danny Namaso",
+      "position": "F",
+      "status": "Baja",
+      "detail": "Ankle Injury",
+      "injuryType": "Ankle Injury",
+      "returnDate": "2026-12-10",
+      "reportedAt": "2026-12-09T14:05:35.223Z"
+    },
+    {
+      "teamId": "ligue-1.aj-auxerre",
+      "player": "Kévin Danois",
+      "position": "M",
+      "status": "Baja",
+      "detail": "Abdominal Injury",
+      "injuryType": "Abdominal Injury",
+      "returnDate": "2026-12-27",
+      "reportedAt": "2026-12-09T14:05:35.223Z"
+    },
+    {
+      "teamId": "ligue-1.aj-auxerre",
+      "player": "Lamine Sy",
+      "position": "D",
+      "status": "Baja",
+      "detail": "Meniscus Injury",
+      "injuryType": "Meniscus Injury",
+      "returnDate": "2027-01-20",
+      "reportedAt": "2026-12-09T14:05:35.223Z"
+    },
+    {
+      "teamId": "ligue-1.aj-auxerre",
+      "player": "Romain Faivre",
+      "position": "M",
+      "status": "Baja",
+      "detail": "Hamstring Injury",
+      "injuryType": "Hamstring Injury",
+      "returnDate": "2026-12-31",
+      "reportedAt": "2026-12-09T14:05:35.223Z"
+    },
+    {
+      "teamId": "ligue-1.aj-auxerre",
+      "player": "Sekou Fofana",
+      "position": "D",
+      "status": "Baja",
+      "detail": "Groin Injury",
+      "injuryType": "Groin Injury",
+      "returnDate": "2026-12-10",
+      "reportedAt": "2026-12-09T14:05:35.223Z"
+    },
+    {
+      "teamId": "ligue-1.angers-sco",
+      "player": "Bané Diatta",
+      "position": "M",
+      "status": "Baja",
+      "detail": "Ankle Injury",
+      "injuryType": "Ankle Injury",
+      "returnDate": "2026-12-10",
+      "reportedAt": "2026-12-09T14:05:35.223Z"
+    },
+    {
+      "teamId": "ligue-1.angers-sco",
+      "player": "Jordan Lefort",
+      "position": "D",
+      "status": "Baja",
+      "detail": "Groin Injury",
+      "injuryType": "Groin Injury",
+      "returnDate": "2026-12-26",
+      "reportedAt": "2026-12-09T14:05:35.223Z"
+    },
+    {
+      "teamId": "ligue-1.angers-sco",
+      "player": "Maël Gernigon",
+      "position": "D",
+      "status": "Baja",
+      "detail": "Unknown",
+      "injuryType": "Unknown",
+      "returnDate": "2026-12-20",
+      "reportedAt": "2026-12-09T14:05:35.223Z"
+    },
+    {
+      "teamId": "ligue-1.stade-brestois",
+      "player": "Mamady Diambou",
+      "position": "M",
+      "status": "Baja",
+      "detail": "Muscle Injury",
+      "injuryType": "Muscle Injury",
+      "returnDate": "2026-12-11",
+      "reportedAt": "2026-12-09T14:05:35.223Z"
+    },
+    {
+      "teamId": "ligue-1.stade-brestois",
+      "player": "Raphaël Le Guen",
+      "position": "D",
+      "status": "Baja",
+      "detail": "Broken Ankle",
+      "injuryType": "Broken Ankle",
+      "returnDate": "2027-01-31",
+      "reportedAt": "2026-12-09T14:05:35.223Z"
+    },
+    {
+      "teamId": "ligue-1.racing-lens",
+      "player": "Maik Nawrocki",
+      "position": "D",
+      "status": "Baja",
+      "detail": "Cruciate Ligament Injury",
+      "injuryType": "Cruciate Ligament Injury",
+      "returnDate": "2027-05-20",
+      "reportedAt": "2026-12-09T14:05:35.223Z"
+    },
+    {
+      "teamId": "ligue-1.racing-lens",
+      "player": "Odsonne Édouard",
+      "position": "F",
+      "status": "Baja",
+      "detail": "Groin Injury",
+      "injuryType": "Groin Injury",
+      "returnDate": "2027-01-10",
+      "reportedAt": "2026-12-09T14:05:35.223Z"
+    },
+    {
+      "teamId": "ligue-1.racing-lens",
+      "player": "Ruben Aguilar",
+      "position": "M",
+      "status": "Baja",
+      "detail": "Hamstring Injury",
+      "injuryType": "Hamstring Injury",
+      "returnDate": "2026-12-10",
+      "reportedAt": "2026-12-09T14:05:35.223Z"
+    },
+    {
+      "teamId": "ligue-1.racing-lens",
+      "player": "Samson Baidoo",
+      "position": "D",
+      "status": "Baja",
+      "detail": "Illness",
+      "injuryType": "Illness",
+      "returnDate": "2026-12-19",
+      "reportedAt": "2026-12-09T14:05:35.223Z"
+    },
+    {
+      "teamId": "ligue-1.lille-osc",
+      "player": "Hamza Igamane",
+      "position": "F",
+      "status": "Baja",
+      "detail": "Cruciate Ligament Injury",
+      "injuryType": "Cruciate Ligament Injury",
+      "returnDate": "2026-12-10",
+      "reportedAt": "2026-12-09T14:05:35.223Z"
+    },
+    {
+      "teamId": "ligue-1.lille-osc",
+      "player": "Tiago Santos",
+      "position": "D",
+      "status": "Baja",
+      "detail": "Cruciate Ligament Injury",
+      "injuryType": "Cruciate Ligament Injury",
+      "returnDate": "2027-06-30",
+      "reportedAt": "2026-12-09T14:05:35.223Z"
+    },
+    {
+      "teamId": "ligue-1.le-mans",
+      "player": "Adil Bourabaa",
+      "position": "F",
+      "status": "Baja",
+      "detail": "Ankle Injury",
+      "injuryType": "Ankle Injury",
+      "returnDate": "2027-01-10",
+      "reportedAt": "2026-12-09T14:05:35.223Z"
+    },
+    {
+      "teamId": "ligue-1.le-mans",
+      "player": "Djibril Sidibé",
+      "position": "M",
+      "status": "Baja",
+      "detail": "Foot Injury",
+      "injuryType": "Foot Injury",
+      "returnDate": "2027-01-31",
+      "reportedAt": "2026-12-09T14:05:35.223Z"
+    },
+    {
+      "teamId": "ligue-1.le-mans",
+      "player": "Martin Rossignol",
+      "position": "M",
+      "status": "Baja",
+      "detail": "Unknown",
+      "injuryType": "Unknown",
+      "returnDate": "2026-12-10",
+      "reportedAt": "2026-12-09T14:05:35.223Z"
+    },
+    {
+      "teamId": "ligue-1.le-mans",
+      "player": "Théo Eyoum",
+      "position": "D",
+      "status": "Baja",
+      "detail": "Unknown",
+      "injuryType": "Unknown",
+      "returnDate": "2026-12-10",
+      "reportedAt": "2026-12-09T14:05:35.223Z"
+    },
+    {
+      "teamId": "ligue-1.lorient",
+      "player": "Bandiougou Fadiga",
+      "position": "M",
+      "status": "Baja",
+      "detail": "Hamstring Injury",
+      "injuryType": "Hamstring Injury",
+      "returnDate": "2026-12-10",
+      "reportedAt": "2026-12-09T14:05:35.223Z"
+    },
+    {
+      "teamId": "ligue-1.lorient",
+      "player": "Panos Katseris",
+      "position": "M",
+      "status": "Baja",
+      "detail": "Groin Injury",
+      "injuryType": "Groin Injury",
+      "returnDate": "2026-12-10",
+      "reportedAt": "2026-12-09T14:05:35.223Z"
+    },
+    {
+      "teamId": "ligue-1.olympique-lyonnais",
+      "player": "Alejandro Gomes Rodriguez",
+      "position": "F",
+      "status": "Baja",
+      "detail": "Thigh Injury",
+      "injuryType": "Thigh Injury",
+      "returnDate": "2027-01-10",
+      "reportedAt": "2026-12-09T14:05:35.223Z"
+    },
+    {
+      "teamId": "ligue-1.olympique-lyonnais",
+      "player": "Julien Duranville",
+      "position": "F",
+      "status": "Baja",
+      "detail": "Physical Discomfort",
+      "injuryType": "Physical Discomfort",
+      "returnDate": "2026-12-10",
+      "reportedAt": "2026-12-09T14:05:35.223Z"
+    },
+    {
+      "teamId": "ligue-1.olympique-lyonnais",
+      "player": "Loïs Openda",
+      "position": "F",
+      "status": "Baja",
+      "detail": "Knock Injury",
+      "injuryType": "Knock Injury",
+      "returnDate": "2026-12-13",
+      "reportedAt": "2026-12-09T14:05:35.223Z"
+    },
+    {
+      "teamId": "ligue-1.olympique-lyonnais",
+      "player": "Mads Bidstrup",
+      "position": "M",
+      "status": "Baja",
+      "detail": "Foot Injury",
+      "injuryType": "Foot Injury",
+      "returnDate": "2026-12-10",
+      "reportedAt": "2026-12-09T14:05:35.223Z"
+    },
+    {
+      "teamId": "ligue-1.olympique-lyonnais",
+      "player": "Mohamed Ouédraogo",
+      "position": "M",
+      "status": "Baja",
+      "detail": "Cruciate Ligament Injury",
+      "injuryType": "Cruciate Ligament Injury",
+      "returnDate": "2027-06-30",
+      "reportedAt": "2026-12-09T14:05:35.223Z"
+    },
+    {
+      "teamId": "ligue-1.olympique-lyonnais",
+      "player": "Pavel Šulc",
+      "position": "F",
+      "status": "Baja",
+      "detail": "Meniscus Injury",
+      "injuryType": "Meniscus Injury",
+      "returnDate": "2027-01-10",
+      "reportedAt": "2026-12-09T14:05:35.223Z"
+    },
+    {
+      "teamId": "ligue-1.olympique-lyonnais",
+      "player": "Tyler Morton",
+      "position": "M",
+      "status": "Baja",
+      "detail": "Groin Injury",
+      "injuryType": "Groin Injury",
+      "returnDate": "2027-02-10",
+      "reportedAt": "2026-12-09T14:05:35.223Z"
+    },
+    {
+      "teamId": "ligue-1.olympique-marseille",
+      "player": "Derek Cornelius",
+      "position": "D",
+      "status": "Baja",
+      "detail": "Hip Injury",
+      "injuryType": "Hip Injury",
+      "returnDate": "2027-01-10",
+      "reportedAt": "2026-12-09T14:05:35.223Z"
+    },
+    {
+      "teamId": "ligue-1.olympique-marseille",
+      "player": "Emerson",
+      "position": "D",
+      "status": "Baja",
+      "detail": "Knee Surgery",
+      "injuryType": "Knee Surgery",
+      "returnDate": "2026-12-31",
+      "reportedAt": "2026-12-09T14:05:35.223Z"
+    },
+    {
+      "teamId": "ligue-1.olympique-marseille",
+      "player": "Geoffrey Kondogbia",
+      "position": "M",
+      "status": "Duda",
+      "detail": "Tendon Injury",
+      "injuryType": "Tendon Injury",
+      "returnDate": "2026-12-13",
+      "reportedAt": "2026-12-09T14:05:35.223Z"
+    },
+    {
+      "teamId": "ligue-1.monaco",
+      "player": "Ansu Fati",
+      "position": "F",
+      "status": "Baja",
+      "detail": "Hamstring Injury",
+      "injuryType": "Hamstring Injury",
+      "returnDate": "2026-12-31",
+      "reportedAt": "2026-12-09T14:05:35.223Z"
+    },
+    {
+      "teamId": "ligue-1.monaco",
+      "player": "Mohammed Salisu",
+      "position": "D",
+      "status": "Baja",
+      "detail": "Sprained Knee Injury",
+      "injuryType": "Sprained Knee Injury",
+      "returnDate": "2026-12-31",
+      "reportedAt": "2026-12-09T14:05:35.223Z"
+    },
+    {
+      "teamId": "ligue-1.monaco",
+      "player": "Paris Brunner",
+      "position": "F",
+      "status": "Baja",
+      "detail": "Hamstring Injury",
+      "injuryType": "Hamstring Injury",
+      "returnDate": "2027-02-28",
+      "reportedAt": "2026-12-09T14:05:35.223Z"
+    },
+    {
+      "teamId": "ligue-1.ogc-nice",
+      "player": "Antoine Mendy",
+      "position": "D",
+      "status": "Baja",
+      "detail": "Cruciate Ligament Injury",
+      "injuryType": "Cruciate Ligament Injury",
+      "returnDate": "2027-05-31",
+      "reportedAt": "2026-12-09T14:05:35.223Z"
+    },
+    {
+      "teamId": "ligue-1.ogc-nice",
+      "player": "Laurent Abergel",
+      "position": "M",
+      "status": "Baja",
+      "detail": "Cruciate Ligament Injury",
+      "injuryType": "Cruciate Ligament Injury",
+      "returnDate": "2027-04-30",
+      "reportedAt": "2026-12-09T14:05:35.223Z"
+    },
+    {
+      "teamId": "ligue-1.ogc-nice",
+      "player": "Moise Bombito",
+      "position": "D",
+      "status": "Baja",
+      "detail": "Leg Injury",
+      "injuryType": "Leg Injury",
+      "returnDate": "2026-12-10",
+      "reportedAt": "2026-12-09T14:05:35.223Z"
+    },
+    {
+      "teamId": "ligue-1.ogc-nice",
+      "player": "Sofiane Diop",
+      "position": "M",
+      "status": "Baja",
+      "detail": "Ankle Injury",
+      "injuryType": "Ankle Injury",
+      "returnDate": "2026-12-31",
+      "reportedAt": "2026-12-09T14:05:35.223Z"
+    },
+    {
+      "teamId": "ligue-1.paris",
+      "player": "Nhoa Sangui",
+      "position": "D",
+      "status": "Baja",
+      "detail": "Thigh Injury",
+      "injuryType": "Thigh Injury",
+      "returnDate": "2026-12-10",
+      "reportedAt": "2026-12-09T14:05:35.223Z"
+    },
+    {
+      "teamId": "ligue-1.paris",
+      "player": "Samir Chergui",
+      "position": "D",
+      "status": "Duda",
+      "detail": "Thigh Injury",
+      "injuryType": "Thigh Injury",
+      "returnDate": "2026-12-20",
+      "reportedAt": "2026-12-09T14:05:35.223Z"
+    },
+    {
+      "teamId": "ligue-1.paris-saint-germain",
+      "player": "Désiré Doué",
+      "position": "F",
+      "status": "Baja",
+      "detail": "Cruciate Ligament Injury",
+      "injuryType": "Cruciate Ligament Injury",
+      "reportedAt": "2026-12-09T14:05:35.223Z"
+    },
+    {
+      "teamId": "ligue-1.paris-saint-germain",
+      "player": "Fabián Ruiz",
+      "position": "M",
+      "status": "Baja",
+      "detail": "Thigh Injury",
+      "injuryType": "Thigh Injury",
+      "returnDate": "2026-12-18",
+      "reportedAt": "2026-12-09T14:05:35.223Z"
+    },
+    {
+      "teamId": "ligue-1.paris-saint-germain",
+      "player": "Khvicha Kvaratskhelia",
+      "position": "F",
+      "status": "Baja",
+      "detail": "Cruciate Ligament Injury",
+      "injuryType": "Cruciate Ligament Injury",
+      "reportedAt": "2026-12-09T14:05:35.223Z"
+    },
+    {
+      "teamId": "ligue-1.paris-saint-germain",
+      "player": "Senny Mayulu",
+      "position": "M",
+      "status": "Baja",
+      "detail": "yellow_or_red_card_suspension",
+      "injuryType": "yellow_or_red_card_suspension",
+      "returnDate": "2026-12-12",
+      "reportedAt": "2026-12-09T14:05:35.223Z"
+    },
+    {
+      "teamId": "ligue-1.stade-rennais",
+      "player": "Brice Samba",
+      "position": "G",
+      "status": "Baja",
+      "detail": "Hip Injury",
+      "injuryType": "Hip Injury",
+      "returnDate": "2026-12-24",
+      "reportedAt": "2026-12-09T14:05:35.223Z"
+    },
+    {
+      "teamId": "ligue-1.stade-rennais",
+      "player": "Djaoui Cissé",
+      "position": "M",
+      "status": "Baja",
+      "detail": "Unknown",
+      "injuryType": "Unknown",
+      "returnDate": "2026-12-20",
+      "reportedAt": "2026-12-09T14:05:35.223Z"
+    },
+    {
+      "teamId": "ligue-1.stade-rennais",
+      "player": "Quentin Merlin",
+      "position": "D",
+      "status": "Baja",
+      "detail": "Muscle Injury",
+      "injuryType": "Muscle Injury",
+      "returnDate": "2026-12-17",
+      "reportedAt": "2026-12-09T14:05:35.223Z"
+    },
+    {
+      "teamId": "ligue-1.strasbourg-alsace",
+      "player": "Dário Essugo",
+      "position": "M",
+      "status": "Baja",
+      "detail": "Unknown",
+      "injuryType": "Unknown",
+      "returnDate": "2026-12-10",
+      "reportedAt": "2026-12-09T14:05:35.223Z"
+    },
+    {
+      "teamId": "ligue-1.strasbourg-alsace",
+      "player": "Genesis Antwi",
+      "position": "D",
+      "status": "Baja",
+      "detail": "Groin Injury",
+      "injuryType": "Groin Injury",
+      "returnDate": "2027-01-10",
+      "reportedAt": "2026-12-09T14:05:35.223Z"
+    },
+    {
+      "teamId": "ligue-1.strasbourg-alsace",
+      "player": "Ismael Doukouré",
+      "position": "D",
+      "status": "Baja",
+      "detail": "Ankle Injury",
+      "injuryType": "Ankle Injury",
+      "returnDate": "2026-12-20",
+      "reportedAt": "2026-12-09T14:05:35.223Z"
+    },
+    {
+      "teamId": "ligue-1.strasbourg-alsace",
+      "player": "Jeyland Mitchell",
+      "position": "D",
+      "status": "Baja",
+      "detail": "Muscle Injury",
+      "injuryType": "Muscle Injury",
+      "returnDate": "2026-12-26",
+      "reportedAt": "2026-12-09T14:05:35.223Z"
+    },
+    {
+      "teamId": "ligue-1.strasbourg-alsace",
+      "player": "Joaquin Panichelli",
+      "position": "F",
+      "status": "Baja",
+      "detail": "Cruciate Ligament Injury",
+      "injuryType": "Cruciate Ligament Injury",
+      "returnDate": "2026-12-10",
+      "reportedAt": "2026-12-09T14:05:35.223Z"
+    },
+    {
+      "teamId": "ligue-1.toulouse",
+      "player": "Rafik Messali",
+      "position": "M",
+      "status": "Baja",
+      "detail": "Thigh Injury",
+      "injuryType": "Thigh Injury",
+      "returnDate": "2026-12-10",
+      "reportedAt": "2026-12-09T14:05:35.223Z"
+    },
+    {
+      "teamId": "ligue-1.toulouse",
+      "player": "Rasmus Nicolaisen",
+      "position": "D",
+      "status": "Baja",
+      "detail": "Knee Injury",
+      "injuryType": "Knee Injury",
+      "returnDate": "2026-12-31",
+      "reportedAt": "2026-12-09T14:05:35.223Z"
+    },
+    {
+      "teamId": "ligue-1.es-troyes",
+      "player": "Ismaël Boura",
+      "position": "D",
+      "status": "Duda",
+      "detail": "Unknown",
+      "injuryType": "Unknown",
+      "returnDate": "2026-12-21",
+      "reportedAt": "2026-12-09T14:05:35.223Z"
+    },
+    {
+      "teamId": "ligue-1.es-troyes",
+      "player": "Jérémy Le Douaron",
+      "position": "F",
+      "status": "Baja",
+      "detail": "Calf Injury",
+      "injuryType": "Calf Injury",
+      "returnDate": "2027-01-10",
+      "reportedAt": "2026-12-09T14:05:35.223Z"
+    },
+    {
+      "teamId": "ligue-1.es-troyes",
+      "player": "Paolo Gozzi",
+      "position": "D",
+      "status": "Baja",
+      "detail": "Hamstring Injury",
+      "injuryType": "Hamstring Injury",
+      "returnDate": "2026-12-20",
+      "reportedAt": "2026-12-09T14:05:35.223Z"
+    },
+    {
+      "teamId": "ligue-1.es-troyes",
+      "player": "Yvann Titi",
+      "position": "D",
+      "status": "Baja",
+      "detail": "Muscle Injury",
+      "injuryType": "Muscle Injury",
+      "returnDate": "2027-03-10",
+      "reportedAt": "2026-12-09T14:05:35.223Z"
+    }
+  ]
 }

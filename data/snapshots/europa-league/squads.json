@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "europa-league",
   "seasonLabel": "2026/27",
-  "observedAt": "2026-12-08T22:14:22.285Z",
+  "observedAt": "2026-12-09T13:58:12.891Z",
   "teams": [
     {
       "teamId": "europa-league.olympique-marseille",
@@ -10,7 +10,7 @@
       "teamName": "Olympique de Marseille",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-08T22:14:22.285Z",
+      "updatedAt": "2026-12-09T13:58:12.891Z",
       "players": [
         {
           "id": "europa-league.olympique-marseille.alexi-koum",
@@ -1093,7 +1093,7 @@
       "teamName": "Levski Sofia",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-08T22:14:22.285Z",
+      "updatedAt": "2026-12-09T13:58:12.891Z",
       "players": [
         {
           "id": "europa-league.levski-sofia.adrian-raychev",
@@ -2102,7 +2102,7 @@
       "teamName": "Olympiacos FC",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-08T22:14:22.285Z",
+      "updatedAt": "2026-12-09T13:58:12.891Z",
       "players": [
         {
           "id": "europa-league.olympiacos.armando-gonzalez",
@@ -2919,6 +2919,43 @@
           "candidatePicks": []
         },
         {
+          "id": "europa-league.olympiacos.nikolaos-avramoulis",
+          "slug": "nikolaos-avramoulis",
+          "name": "Nikolaos Avramoulis",
+          "shortName": "N. Avramoulis",
+          "jersey": "26",
+          "positionGroup": "DEF",
+          "positionLabel": "Defensa",
+          "age": 18,
+          "birthDate": "2008-08-06",
+          "heightCm": 192,
+          "weightKg": null,
+          "preferredFoot": "L",
+          "nationality": "Greece",
+          "nationalityCode": null,
+          "photoKey": "pl-p:104741",
+          "availability": "available",
+          "injuryDetail": null,
+          "expectedReturn": null,
+          "stats": {
+            "appearances": 0,
+            "subIns": 0,
+            "goals": 0,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsSuffered": 0,
+            "yellowCards": 0,
+            "redCards": 0,
+            "offsides": 0,
+            "saves": 0,
+            "shotsFaced": 0,
+            "goalsConceded": 0
+          },
+          "candidatePicks": []
+        },
+        {
           "id": "europa-league.olympiacos.onyemaechi-bruno",
           "slug": "onyemaechi-bruno",
           "name": "Onyemaechi Bruno",
@@ -3250,43 +3287,6 @@
             "goalsConceded": 0
           },
           "candidatePicks": []
-        },
-        {
-          "id": "europa-league.olympiacos.zinedin-smajlovic",
-          "slug": "zinedin-smajlovic",
-          "name": "Zinedin Smajlović",
-          "shortName": "Z. Smajlović",
-          "jersey": "4",
-          "positionGroup": "DEF",
-          "positionLabel": "Defensa",
-          "age": 22,
-          "birthDate": "2003-12-20",
-          "heightCm": 191,
-          "weightKg": null,
-          "preferredFoot": "R",
-          "nationality": "Bosnia & Herzegovina",
-          "nationalityCode": null,
-          "photoKey": "pl-p:50124",
-          "availability": "available",
-          "injuryDetail": null,
-          "expectedReturn": null,
-          "stats": {
-            "appearances": 0,
-            "subIns": 0,
-            "goals": 0,
-            "assists": 0,
-            "shots": 0,
-            "shotsOnTarget": 0,
-            "foulsCommitted": 0,
-            "foulsSuffered": 0,
-            "yellowCards": 0,
-            "redCards": 0,
-            "offsides": 0,
-            "saves": 0,
-            "shotsFaced": 0,
-            "goalsConceded": 0
-          },
-          "candidatePicks": []
         }
       ]
     },
@@ -3296,7 +3296,7 @@
       "teamName": "AC Milan",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-08T22:14:22.285Z",
+      "updatedAt": "2026-12-09T13:58:12.891Z",
       "players": [
         {
           "id": "europa-league.milan.adrien-rabiot",
@@ -4490,7 +4490,7 @@
       "teamName": "GNK Dinamo Zagreb",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-08T22:14:22.285Z",
+      "updatedAt": "2026-12-09T13:58:12.891Z",
       "players": [
         {
           "id": "europa-league.gnk-dinamo-zagreb.aleks-stojakovic",
@@ -5684,7 +5684,7 @@
       "teamName": "Bayer 04 Leverkusen",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-08T22:14:22.285Z",
+      "updatedAt": "2026-12-09T13:58:12.891Z",
       "players": [
         {
           "id": "europa-league.bayer-leverkusen.afonso-moreira",
@@ -6767,7 +6767,7 @@
       "teamName": "FC Viktoria Plzeň",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-08T22:14:22.285Z",
+      "updatedAt": "2026-12-09T13:58:12.891Z",
       "players": [
         {
           "id": "europa-league.viktoria-plzen.adam-gabriel",
@@ -7673,8 +7673,8 @@
           "nationality": "Slovakia",
           "nationalityCode": null,
           "photoKey": "pl-p:62500",
-          "availability": "available",
-          "injuryDetail": null,
+          "availability": "suspended",
+          "injuryDetail": "red_card_suspension",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -7813,7 +7813,7 @@
       "teamName": "Benfica",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-08T22:14:22.285Z",
+      "updatedAt": "2026-12-09T13:58:12.891Z",
       "players": [
         {
           "id": "europa-league.benfica.alessandro-circati",
@@ -7860,7 +7860,7 @@
           "jersey": "6",
           "positionGroup": "DEF",
           "positionLabel": "Defensa",
-          "age": 28,
+          "age": 29,
           "birthDate": "1997-12-09",
           "heightCm": 183,
           "weightKg": null,

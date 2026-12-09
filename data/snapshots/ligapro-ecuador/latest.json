@@ -5,99 +5,11 @@
   "season": "ligapro-ecuador-2026",
   "seasonLabel": "2026",
   "periodLabel": "Regular season · Matchday 7",
-  "updatedAt": "2026-12-08T22:14:22.285Z",
+  "updatedAt": "2026-12-09T13:58:12.891Z",
   "source": "pitchlab-football-v2",
   "provenance": "derived",
   "isDemo": false,
   "teamRates": {
-    "ligapro-ecuador.tecnico-universitario": {
-      "teamId": "ligapro-ecuador.tecnico-universitario",
-      "name": "Técnico Universitario",
-      "shortName": "Técnico Universitario",
-      "code": "TEC",
-      "forPerGame": 1,
-      "againstPerGame": 1.5,
-      "gamesPlayed": 22,
-      "adjustedFor": 0.930991578760349,
-      "adjustedAgainst": 1.2862375937841812
-    },
-    "ligapro-ecuador.macara": {
-      "teamId": "ligapro-ecuador.macara",
-      "name": "Macará",
-      "shortName": "Macará",
-      "code": "MAC",
-      "forPerGame": 1.7272727272727273,
-      "againstPerGame": 1.0454545454545454,
-      "gamesPlayed": 22,
-      "adjustedFor": 1.4698709876783917,
-      "adjustedAgainst": 0.9494229802454267
-    },
-    "ligapro-ecuador.manta": {
-      "teamId": "ligapro-ecuador.manta",
-      "name": "Manta FC",
-      "shortName": "Manta",
-      "code": "MAN",
-      "forPerGame": 1.1363636363636365,
-      "againstPerGame": 1.7272727272727273,
-      "gamesPlayed": 22,
-      "adjustedFor": 1.0252633412243233,
-      "adjustedAgainst": 1.5502053073601252
-    },
-    "ligapro-ecuador.orense": {
-      "teamId": "ligapro-ecuador.orense",
-      "name": "Orense SC",
-      "shortName": "Orense",
-      "code": "ORE",
-      "forPerGame": 1.1818181818181819,
-      "againstPerGame": 1.5,
-      "gamesPlayed": 22,
-      "adjustedFor": 1.047263458620223,
-      "adjustedAgainst": 1.3019518895429032
-    },
-    "ligapro-ecuador.mushuc-runa": {
-      "teamId": "ligapro-ecuador.mushuc-runa",
-      "name": "Mushuc Runa SC",
-      "shortName": "Mushuc Runa",
-      "code": "MUS",
-      "forPerGame": 1.3181818181818181,
-      "againstPerGame": 1.5909090909090908,
-      "gamesPlayed": 22,
-      "adjustedFor": 1.124909463010901,
-      "adjustedAgainst": 1.419717368034383
-    },
-    "ligapro-ecuador.independiente-valle": {
-      "teamId": "ligapro-ecuador.independiente-valle",
-      "name": "Independiente del Valle",
-      "shortName": "Independiente del Vall",
-      "code": "IND",
-      "forPerGame": 2.1818181818181817,
-      "againstPerGame": 1.0909090909090908,
-      "gamesPlayed": 22,
-      "adjustedFor": 1.7918008658486888,
-      "adjustedAgainst": 1.0106973076384178
-    },
-    "ligapro-ecuador.guayaquil-city": {
-      "teamId": "ligapro-ecuador.guayaquil-city",
-      "name": "Guayaquil City",
-      "shortName": "Guayaquil City",
-      "code": "GUA",
-      "forPerGame": 1.3157894736842106,
-      "againstPerGame": 1.263157894736842,
-      "gamesPlayed": 19,
-      "adjustedFor": 1.1641061174531873,
-      "adjustedAgainst": 1.1735166451596986
-    },
-    "ligapro-ecuador.delfin": {
-      "teamId": "ligapro-ecuador.delfin",
-      "name": "Delfín",
-      "shortName": "Delfín",
-      "code": "DEL",
-      "forPerGame": 1.0909090909090908,
-      "againstPerGame": 1.5,
-      "gamesPlayed": 22,
-      "adjustedFor": 0.981037277042961,
-      "adjustedAgainst": 1.3149787170179463
-    },
     "ligapro-ecuador.ldu": {
       "teamId": "ligapro-ecuador.ldu",
       "name": "LDU",
@@ -106,8 +18,8 @@
       "forPerGame": 1.0454545454545454,
       "againstPerGame": 0.9090909090909091,
       "gamesPlayed": 22,
-      "adjustedFor": 1.0258392307934923,
-      "adjustedAgainst": 0.8615571807579627
+      "adjustedFor": 1.0212586626138158,
+      "adjustedAgainst": 0.8652677691653773
     },
     "ligapro-ecuador.libertad": {
       "teamId": "ligapro-ecuador.libertad",
@@ -117,8 +29,8 @@
       "forPerGame": 1.368421052631579,
       "againstPerGame": 0.7894736842105263,
       "gamesPlayed": 19,
-      "adjustedFor": 1.187700683062995,
-      "adjustedAgainst": 0.8640084119249192
+      "adjustedFor": 1.1837573145788,
+      "adjustedAgainst": 0.8650276429825027
     },
     "ligapro-ecuador.deportivo-cuenca": {
       "teamId": "ligapro-ecuador.deportivo-cuenca",
@@ -128,8 +40,8 @@
       "forPerGame": 0.8636363636363636,
       "againstPerGame": 1.1363636363636365,
       "gamesPlayed": 22,
-      "adjustedFor": 0.827674247256162,
-      "adjustedAgainst": 1.051379050580365
+      "adjustedFor": 0.824377708008396,
+      "adjustedAgainst": 1.0411180044199355
     },
     "ligapro-ecuador.aucas": {
       "teamId": "ligapro-ecuador.aucas",
@@ -139,8 +51,19 @@
       "forPerGame": 1.0909090909090908,
       "againstPerGame": 1.2272727272727273,
       "gamesPlayed": 22,
-      "adjustedFor": 1.096150167844392,
-      "adjustedAgainst": 1.0622358224693296
+      "adjustedFor": 1.0875798420460072,
+      "adjustedAgainst": 1.0638423744672079
+    },
+    "ligapro-ecuador.orense": {
+      "teamId": "ligapro-ecuador.orense",
+      "name": "Orense SC",
+      "shortName": "Orense",
+      "code": "ORE",
+      "forPerGame": 1.2380952380952381,
+      "againstPerGame": 1.5714285714285714,
+      "gamesPlayed": 21,
+      "adjustedFor": 1.0886602666833936,
+      "adjustedAgainst": 1.3365049627198722
     },
     "ligapro-ecuador.emelec": {
       "teamId": "ligapro-ecuador.emelec",
@@ -150,8 +73,19 @@
       "forPerGame": 0.9473684210526315,
       "againstPerGame": 1.368421052631579,
       "gamesPlayed": 19,
-      "adjustedFor": 0.9479812002250223,
-      "adjustedAgainst": 1.1636685624353102
+      "adjustedFor": 0.9446556617927605,
+      "adjustedAgainst": 1.1609128087795917
+    },
+    "ligapro-ecuador.tecnico-universitario": {
+      "teamId": "ligapro-ecuador.tecnico-universitario",
+      "name": "Técnico Universitario",
+      "shortName": "Técnico Universitario",
+      "code": "TEC",
+      "forPerGame": 1.0476190476190477,
+      "againstPerGame": 1.4761904761904763,
+      "gamesPlayed": 21,
+      "adjustedFor": 0.9532507790751586,
+      "adjustedAgainst": 1.2686406571129896
     },
     "ligapro-ecuador.barcelona-guayaquil": {
       "teamId": "ligapro-ecuador.barcelona-guayaquil",
@@ -161,8 +95,52 @@
       "forPerGame": 1.0909090909090908,
       "againstPerGame": 1.0909090909090908,
       "gamesPlayed": 22,
-      "adjustedFor": 1.078759308844172,
-      "adjustedAgainst": 0.982091678687735
+      "adjustedFor": 1.0702248713222604,
+      "adjustedAgainst": 0.9839273163259253
+    },
+    "ligapro-ecuador.macara": {
+      "teamId": "ligapro-ecuador.macara",
+      "name": "Macará",
+      "shortName": "Macará",
+      "code": "MAC",
+      "forPerGame": 1.7142857142857142,
+      "againstPerGame": 1.0952380952380953,
+      "gamesPlayed": 21,
+      "adjustedFor": 1.4533534799114145,
+      "adjustedAgainst": 0.976236881956271
+    },
+    "ligapro-ecuador.mushuc-runa": {
+      "teamId": "ligapro-ecuador.mushuc-runa",
+      "name": "Mushuc Runa SC",
+      "shortName": "Mushuc Runa",
+      "code": "MUS",
+      "forPerGame": 1.3333333333333333,
+      "againstPerGame": 1.4761904761904763,
+      "gamesPlayed": 21,
+      "adjustedFor": 1.1231222616329022,
+      "adjustedAgainst": 1.3533203122505688
+    },
+    "ligapro-ecuador.manta": {
+      "teamId": "ligapro-ecuador.manta",
+      "name": "Manta FC",
+      "shortName": "Manta",
+      "code": "MAN",
+      "forPerGame": 1.1904761904761905,
+      "againstPerGame": 1.8095238095238095,
+      "gamesPlayed": 21,
+      "adjustedFor": 1.0662343274238175,
+      "adjustedAgainst": 1.582244102663008
+    },
+    "ligapro-ecuador.delfin": {
+      "teamId": "ligapro-ecuador.delfin",
+      "name": "Delfín",
+      "shortName": "Delfín",
+      "code": "DEL",
+      "forPerGame": 1.0952380952380953,
+      "againstPerGame": 1.4761904761904763,
+      "gamesPlayed": 21,
+      "adjustedFor": 0.978098276133207,
+      "adjustedAgainst": 1.2925509632575625
     },
     "ligapro-ecuador.leones-norte": {
       "teamId": "ligapro-ecuador.leones-norte",
@@ -172,8 +150,8 @@
       "forPerGame": 1.1666666666666667,
       "againstPerGame": 1.2222222222222223,
       "gamesPlayed": 18,
-      "adjustedFor": 1.0670608778343926,
-      "adjustedAgainst": 1.131664239761358
+      "adjustedFor": 1.0642404993428098,
+      "adjustedAgainst": 1.1288104267544616
     },
     "ligapro-ecuador.universidad-catolica-ecuador": {
       "teamId": "ligapro-ecuador.universidad-catolica-ecuador",
@@ -183,8 +161,30 @@
       "forPerGame": 1.380952380952381,
       "againstPerGame": 0.9047619047619048,
       "gamesPlayed": 21,
-      "adjustedFor": 1.2202162979764164,
-      "adjustedAgainst": 0.8483801719052128
+      "adjustedFor": 1.2089823812251532,
+      "adjustedAgainst": 0.8511804706239429
+    },
+    "ligapro-ecuador.guayaquil-city": {
+      "teamId": "ligapro-ecuador.guayaquil-city",
+      "name": "Guayaquil City",
+      "shortName": "Guayaquil City",
+      "code": "GUA",
+      "forPerGame": 1.2777777777777777,
+      "againstPerGame": 1.2777777777777777,
+      "gamesPlayed": 18,
+      "adjustedFor": 1.1491340642225603,
+      "adjustedAgainst": 1.1684040980048769
+    },
+    "ligapro-ecuador.independiente-valle": {
+      "teamId": "ligapro-ecuador.independiente-valle",
+      "name": "Independiente del Valle",
+      "shortName": "Independiente del Vall",
+      "code": "IND",
+      "forPerGame": 2.0952380952380953,
+      "againstPerGame": 1.0952380952380953,
+      "gamesPlayed": 21,
+      "adjustedFor": 1.727861888161455,
+      "adjustedAgainst": 1.015464087841573
     }
   },
   "games": [
@@ -218,7 +218,7 @@
       "result": {
         "home": 2,
         "away": 2,
-        "observedAt": "2026-12-08T22:14:22.285Z",
+        "observedAt": "2026-12-09T13:58:12.891Z",
         "source": "pitchlab-feed"
       }
     },
@@ -252,7 +252,7 @@
       "result": {
         "home": 2,
         "away": 3,
-        "observedAt": "2026-12-08T22:14:22.285Z",
+        "observedAt": "2026-12-09T13:58:12.891Z",
         "source": "pitchlab-feed"
       }
     },
@@ -286,7 +286,7 @@
       "result": {
         "home": 0,
         "away": 1,
-        "observedAt": "2026-12-08T22:14:22.285Z",
+        "observedAt": "2026-12-09T13:58:12.891Z",
         "source": "pitchlab-feed"
       }
     },
@@ -320,7 +320,7 @@
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-12-08T22:14:22.285Z",
+        "observedAt": "2026-12-09T13:58:12.891Z",
         "source": "pitchlab-feed"
       }
     },
@@ -354,7 +354,7 @@
       "result": {
         "home": 0,
         "away": 3,
-        "observedAt": "2026-12-08T22:14:22.285Z",
+        "observedAt": "2026-12-09T13:58:12.891Z",
         "source": "pitchlab-feed"
       }
     },
@@ -388,7 +388,7 @@
       "result": {
         "home": 3,
         "away": 0,
-        "observedAt": "2026-12-08T22:14:22.285Z",
+        "observedAt": "2026-12-09T13:58:12.891Z",
         "source": "pitchlab-feed"
       }
     },
@@ -422,7 +422,7 @@
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-12-08T22:14:22.285Z",
+        "observedAt": "2026-12-09T13:58:12.891Z",
         "source": "pitchlab-feed"
       }
     },
@@ -456,7 +456,7 @@
       "result": {
         "home": 0,
         "away": 2,
-        "observedAt": "2026-12-08T22:14:22.285Z",
+        "observedAt": "2026-12-09T13:58:12.891Z",
         "source": "pitchlab-feed"
       }
     },
@@ -490,7 +490,7 @@
       "result": {
         "home": 1,
         "away": 3,
-        "observedAt": "2026-12-08T22:14:22.285Z",
+        "observedAt": "2026-12-09T13:58:12.891Z",
         "source": "pitchlab-feed"
       }
     },
@@ -524,7 +524,7 @@
       "result": {
         "home": 1,
         "away": 3,
-        "observedAt": "2026-12-08T22:14:22.285Z",
+        "observedAt": "2026-12-09T13:58:12.891Z",
         "source": "pitchlab-feed"
       }
     },
@@ -558,7 +558,7 @@
       "result": {
         "home": 3,
         "away": 4,
-        "observedAt": "2026-12-08T22:14:22.285Z",
+        "observedAt": "2026-12-09T13:58:12.891Z",
         "source": "pitchlab-feed"
       }
     },
@@ -592,7 +592,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-08T22:14:22.285Z",
+        "observedAt": "2026-12-09T13:58:12.891Z",
         "source": "pitchlab-feed"
       }
     },
@@ -626,7 +626,7 @@
       "result": {
         "home": 0,
         "away": 0,
-        "observedAt": "2026-12-08T22:14:22.285Z",
+        "observedAt": "2026-12-09T13:58:12.891Z",
         "source": "pitchlab-feed"
       }
     },
@@ -660,7 +660,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-12-08T22:14:22.285Z",
+        "observedAt": "2026-12-09T13:58:12.891Z",
         "source": "pitchlab-feed"
       }
     },
@@ -694,7 +694,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-12-08T22:14:22.285Z",
+        "observedAt": "2026-12-09T13:58:12.891Z",
         "source": "pitchlab-feed"
       }
     },
@@ -728,7 +728,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-08T22:14:22.285Z",
+        "observedAt": "2026-12-09T13:58:12.891Z",
         "source": "pitchlab-feed"
       }
     },
@@ -11810,13 +11810,13 @@
       "name": "Macará",
       "shortName": "Macará",
       "code": "MAC",
-      "played": 22,
-      "won": 15,
+      "played": 21,
+      "won": 14,
       "drawn": 2,
       "lost": 5,
-      "goalsFor": 38,
+      "goalsFor": 36,
       "goalsAgainst": 23,
-      "points": 47,
+      "points": 44,
       "form": [
         "W",
         "D",
@@ -11830,13 +11830,13 @@
       "name": "Independiente del Valle",
       "shortName": "Independiente del Vall",
       "code": "IND",
-      "played": 22,
-      "won": 14,
+      "played": 21,
+      "won": 13,
       "drawn": 4,
       "lost": 4,
-      "goalsFor": 48,
-      "goalsAgainst": 24,
-      "points": 46,
+      "goalsFor": 44,
+      "goalsAgainst": 23,
+      "points": 43,
       "form": [
         "W",
         "L",
@@ -11926,36 +11926,16 @@
       ]
     },
     {
-      "teamId": "ligapro-ecuador.guayaquil-city",
-      "name": "Guayaquil City",
-      "shortName": "Guayaquil City",
-      "code": "GUA",
-      "played": 19,
-      "won": 7,
-      "drawn": 8,
-      "lost": 4,
-      "goalsFor": 25,
-      "goalsAgainst": 24,
-      "points": 29,
-      "form": [
-        "W",
-        "L",
-        "W",
-        "D",
-        "D"
-      ]
-    },
-    {
       "teamId": "ligapro-ecuador.mushuc-runa",
       "name": "Mushuc Runa SC",
       "shortName": "Mushuc Runa",
       "code": "MUS",
-      "played": 22,
+      "played": 21,
       "won": 7,
       "drawn": 7,
-      "lost": 8,
-      "goalsFor": 29,
-      "goalsAgainst": 35,
+      "lost": 7,
+      "goalsFor": 28,
+      "goalsAgainst": 31,
       "points": 28,
       "form": [
         "L",
@@ -11983,6 +11963,26 @@
         "D",
         "L",
         "W"
+      ]
+    },
+    {
+      "teamId": "ligapro-ecuador.guayaquil-city",
+      "name": "Guayaquil City",
+      "shortName": "Guayaquil City",
+      "code": "GUA",
+      "played": 18,
+      "won": 6,
+      "drawn": 8,
+      "lost": 4,
+      "goalsFor": 23,
+      "goalsAgainst": 23,
+      "points": 26,
+      "form": [
+        "W",
+        "L",
+        "W",
+        "D",
+        "D"
       ]
     },
     {
@@ -12030,12 +12030,12 @@
       "name": "Técnico Universitario",
       "shortName": "Técnico Universitario",
       "code": "TEC",
-      "played": 22,
+      "played": 21,
       "won": 7,
       "drawn": 2,
-      "lost": 13,
+      "lost": 12,
       "goalsFor": 22,
-      "goalsAgainst": 33,
+      "goalsAgainst": 31,
       "points": 23,
       "form": [
         "D",
@@ -12043,6 +12043,26 @@
         "W",
         "W",
         "W"
+      ]
+    },
+    {
+      "teamId": "ligapro-ecuador.delfin",
+      "name": "Delfín",
+      "shortName": "Delfín",
+      "code": "DEL",
+      "played": 21,
+      "won": 6,
+      "drawn": 4,
+      "lost": 11,
+      "goalsFor": 23,
+      "goalsAgainst": 31,
+      "points": 22,
+      "form": [
+        "W",
+        "L",
+        "D",
+        "L",
+        "L"
       ]
     },
     {
@@ -12066,37 +12086,17 @@
       ]
     },
     {
-      "teamId": "ligapro-ecuador.delfin",
-      "name": "Delfín",
-      "shortName": "Delfín",
-      "code": "DEL",
-      "played": 22,
-      "won": 6,
-      "drawn": 4,
-      "lost": 12,
-      "goalsFor": 24,
-      "goalsAgainst": 33,
-      "points": 22,
-      "form": [
-        "W",
-        "L",
-        "D",
-        "L",
-        "L"
-      ]
-    },
-    {
       "teamId": "ligapro-ecuador.manta",
       "name": "Manta FC",
       "shortName": "Manta",
       "code": "MAN",
-      "played": 22,
+      "played": 21,
       "won": 6,
-      "drawn": 4,
+      "drawn": 3,
       "lost": 12,
       "goalsFor": 25,
       "goalsAgainst": 38,
-      "points": 22,
+      "points": 21,
       "form": [
         "W",
         "W",
@@ -12110,13 +12110,13 @@
       "name": "Orense SC",
       "shortName": "Orense",
       "code": "ORE",
-      "played": 22,
+      "played": 21,
       "won": 5,
-      "drawn": 5,
+      "drawn": 4,
       "lost": 12,
       "goalsFor": 26,
       "goalsAgainst": 33,
-      "points": 20,
+      "points": 19,
       "form": [
         "D",
         "L",

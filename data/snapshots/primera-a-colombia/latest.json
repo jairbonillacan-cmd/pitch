@@ -4,8 +4,8 @@
   "logoUrl": "https://sports.bzzoiro.com/img/league/80/?bg=transparent",
   "season": "primera-a-colombia-2026",
   "seasonLabel": "2026",
-  "periodLabel": "Group B · Matchday 2",
-  "updatedAt": "2026-12-08T22:14:22.285Z",
+  "periodLabel": "Group A · Matchday 2",
+  "updatedAt": "2026-12-09T13:58:12.891Z",
   "source": "pitchlab-football-v2",
   "provenance": "derived",
   "isDemo": false,
@@ -18,8 +18,8 @@
       "forPerGame": 1.105263157894737,
       "againstPerGame": 1.263157894736842,
       "gamesPlayed": 19,
-      "adjustedFor": 0.9500574946703062,
-      "adjustedAgainst": 1.0591056863146893
+      "adjustedFor": 0.9572851375579712,
+      "adjustedAgainst": 1.0655235732253916
     },
     "primera-a-colombia.deportivo-pereira": {
       "teamId": "primera-a-colombia.deportivo-pereira",
@@ -29,19 +29,19 @@
       "forPerGame": 0.8421052631578947,
       "againstPerGame": 1.4736842105263157,
       "gamesPlayed": 19,
-      "adjustedFor": 0.8121060400434895,
-      "adjustedAgainst": 1.1885631777536474
+      "adjustedFor": 0.8188899391835399,
+      "adjustedAgainst": 1.195663134938149
     },
     "primera-a-colombia.deportivo-cali": {
       "teamId": "primera-a-colombia.deportivo-cali",
       "name": "Deportivo Cali",
       "shortName": "Cali",
       "code": "DEP",
-      "forPerGame": 1.375,
-      "againstPerGame": 0.875,
-      "gamesPlayed": 24,
-      "adjustedFor": 1.139230987319264,
-      "adjustedAgainst": 0.7885448438013984
+      "forPerGame": 1.4,
+      "againstPerGame": 0.92,
+      "gamesPlayed": 25,
+      "adjustedFor": 1.1834223733974962,
+      "adjustedAgainst": 0.8167891454535449
     },
     "primera-a-colombia.jaguares-cordoba": {
       "teamId": "primera-a-colombia.jaguares-cordoba",
@@ -51,8 +51,8 @@
       "forPerGame": 0.8947368421052632,
       "againstPerGame": 1.9473684210526316,
       "gamesPlayed": 19,
-      "adjustedFor": 0.8407044196446144,
-      "adjustedAgainst": 1.4427921368470527
+      "adjustedFor": 0.8480843962333926,
+      "adjustedAgainst": 1.450900917314609
     },
     "primera-a-colombia.boyaca-chico": {
       "teamId": "primera-a-colombia.boyaca-chico",
@@ -62,8 +62,8 @@
       "forPerGame": 0.7894736842105263,
       "againstPerGame": 1.5263157894736843,
       "gamesPlayed": 19,
-      "adjustedFor": 0.7627235514213115,
-      "adjustedAgainst": 1.179640947462415
+      "adjustedFor": 0.7702177941684091,
+      "adjustedAgainst": 1.1862471236246634
     },
     "primera-a-colombia.atletico-nacional": {
       "teamId": "primera-a-colombia.atletico-nacional",
@@ -73,8 +73,8 @@
       "forPerGame": 1.7916666666666667,
       "againstPerGame": 0.9583333333333334,
       "gamesPlayed": 24,
-      "adjustedFor": 1.4032491856664677,
-      "adjustedAgainst": 0.8553782447880145
+      "adjustedFor": 1.4135758520080395,
+      "adjustedAgainst": 0.8615013084577857
     },
     "primera-a-colombia.independiente-medellin": {
       "teamId": "primera-a-colombia.independiente-medellin",
@@ -84,8 +84,8 @@
       "forPerGame": 1.4583333333333333,
       "againstPerGame": 1.25,
       "gamesPlayed": 24,
-      "adjustedFor": 1.2015335676693777,
-      "adjustedAgainst": 1.0116051756876951
+      "adjustedFor": 1.210695857838933,
+      "adjustedAgainst": 1.0189266364593397
     },
     "primera-a-colombia.deportivo-pasto": {
       "teamId": "primera-a-colombia.deportivo-pasto",
@@ -95,30 +95,30 @@
       "forPerGame": 0.6842105263157895,
       "againstPerGame": 1.5789473684210527,
       "gamesPlayed": 19,
-      "adjustedFor": 0.700130446617312,
-      "adjustedAgainst": 1.1944023610378594
+      "adjustedFor": 0.7069005965770041,
+      "adjustedAgainst": 1.202510457709684
     },
     "primera-a-colombia.millonarios": {
       "teamId": "primera-a-colombia.millonarios",
       "name": "Millonarios",
       "shortName": "Millonarios",
       "code": "MIL",
-      "forPerGame": 1.3333333333333333,
-      "againstPerGame": 0.75,
-      "gamesPlayed": 24,
-      "adjustedFor": 1.1217011412818676,
-      "adjustedAgainst": 0.6865902895634034
+      "forPerGame": 1.36,
+      "againstPerGame": 0.8,
+      "gamesPlayed": 25,
+      "adjustedFor": 1.1540457386307663,
+      "adjustedAgainst": 0.7250306122495171
     },
     "primera-a-colombia.atletico-bucaramanga": {
       "teamId": "primera-a-colombia.atletico-bucaramanga",
       "name": "Atlético Bucaramanga",
       "shortName": "Bucaramanga",
       "code": "ATL",
-      "forPerGame": 1.6666666666666667,
-      "againstPerGame": 1.0416666666666667,
-      "gamesPlayed": 24,
-      "adjustedFor": 1.3552743176567996,
-      "adjustedAgainst": 0.9193502903604068
+      "forPerGame": 1.68,
+      "againstPerGame": 1.04,
+      "gamesPlayed": 25,
+      "adjustedFor": 1.386899977483114,
+      "adjustedAgainst": 0.90845567176131
     },
     "primera-a-colombia.deportes-tolima": {
       "teamId": "primera-a-colombia.deportes-tolima",
@@ -128,8 +128,8 @@
       "forPerGame": 1.3157894736842106,
       "againstPerGame": 1.2105263157894737,
       "gamesPlayed": 19,
-      "adjustedFor": 1.0880544020310694,
-      "adjustedAgainst": 1.017573329882809
+      "adjustedFor": 1.09590759817121,
+      "adjustedAgainst": 1.023990794841018
     },
     "primera-a-colombia.junior-barranquilla": {
       "teamId": "primera-a-colombia.junior-barranquilla",
@@ -139,8 +139,8 @@
       "forPerGame": 1.368421052631579,
       "againstPerGame": 1.4210526315789473,
       "gamesPlayed": 19,
-      "adjustedFor": 1.1204626310245418,
-      "adjustedAgainst": 1.124952554487063
+      "adjustedFor": 1.1290781635000613,
+      "adjustedAgainst": 1.1319905680587767
     },
     "primera-a-colombia.internacional-bogota": {
       "teamId": "primera-a-colombia.internacional-bogota",
@@ -150,19 +150,19 @@
       "forPerGame": 1.3157894736842106,
       "againstPerGame": 1.3157894736842106,
       "gamesPlayed": 19,
-      "adjustedFor": 1.0685145134154246,
-      "adjustedAgainst": 1.095491659174084
+      "adjustedFor": 1.077339049146535,
+      "adjustedAgainst": 1.1015875138879032
     },
     "primera-a-colombia.america-cali": {
       "teamId": "primera-a-colombia.america-cali",
       "name": "América de Cali",
       "shortName": "América de Cali",
       "code": "AME",
-      "forPerGame": 1.5416666666666667,
-      "againstPerGame": 0.875,
-      "gamesPlayed": 24,
-      "adjustedFor": 1.2492038530368337,
-      "adjustedAgainst": 0.7862225507187078
+      "forPerGame": 1.52,
+      "againstPerGame": 0.92,
+      "gamesPlayed": 25,
+      "adjustedFor": 1.2409429703856387,
+      "adjustedAgainst": 0.8140442414455105
     },
     "primera-a-colombia.rionegro-aguilas-doradas": {
       "teamId": "primera-a-colombia.rionegro-aguilas-doradas",
@@ -172,8 +172,8 @@
       "forPerGame": 1.1578947368421053,
       "againstPerGame": 1.1578947368421053,
       "gamesPlayed": 19,
-      "adjustedFor": 0.9721212596816372,
-      "adjustedAgainst": 0.9634978001425804
+      "adjustedFor": 0.98005653881909,
+      "adjustedAgainst": 0.9701139256204208
     },
     "primera-a-colombia.independiente-santa-fe": {
       "teamId": "primera-a-colombia.independiente-santa-fe",
@@ -183,8 +183,8 @@
       "forPerGame": 1.5,
       "againstPerGame": 0.875,
       "gamesPlayed": 24,
-      "adjustedFor": 1.2194444805559572,
-      "adjustedAgainst": 0.77429782671333
+      "adjustedFor": 1.2287507159707551,
+      "adjustedAgainst": 0.780314360097024
     },
     "primera-a-colombia.alianza-valledupar": {
       "teamId": "primera-a-colombia.alianza-valledupar",
@@ -194,8 +194,8 @@
       "forPerGame": 0.9473684210526315,
       "againstPerGame": 1.736842105263158,
       "gamesPlayed": 19,
-      "adjustedFor": 0.864983648835984,
-      "adjustedAgainst": 1.3234032343125521
+      "adjustedFor": 0.8726951398731425,
+      "adjustedAgainst": 1.330476849659479
     },
     "primera-a-colombia.fortaleza": {
       "teamId": "primera-a-colombia.fortaleza",
@@ -205,8 +205,8 @@
       "forPerGame": 0.8947368421052632,
       "againstPerGame": 1.5263157894736843,
       "gamesPlayed": 19,
-      "adjustedFor": 0.8385189636937637,
-      "adjustedAgainst": 1.1928431407397655
+      "adjustedFor": 0.8450360529511516,
+      "adjustedAgainst": 1.2003072860541524
     },
     "primera-a-colombia.once-caldas": {
       "teamId": "primera-a-colombia.once-caldas",
@@ -216,8 +216,8 @@
       "forPerGame": 1.0416666666666667,
       "againstPerGame": 1.0416666666666667,
       "gamesPlayed": 24,
-      "adjustedFor": 0.9073604028097441,
-      "adjustedAgainst": 0.8692393669229749
+      "adjustedFor": 0.9150903899639151,
+      "adjustedAgainst": 0.8753826505311901
     },
     "primera-a-colombia.cucuta-deportivo": {
       "teamId": "primera-a-colombia.cucuta-deportivo",
@@ -227,79 +227,11 @@
       "forPerGame": 1.105263157894737,
       "againstPerGame": 1.368421052631579,
       "gamesPlayed": 19,
-      "adjustedFor": 0.9472727409342068,
-      "adjustedAgainst": 1.0934287183011884
+      "adjustedFor": 0.9553443801994794,
+      "adjustedAgainst": 1.1002218360810792
     }
   },
   "games": [
-    {
-      "id": "primera-a-colombia-2026-11-24-millonarios-atletico-bucar-9oarno",
-      "league": "primera-a-colombia",
-      "season": "primera-a-colombia-2026",
-      "week": 2,
-      "round": "Group B · Matchday 2",
-      "phase": "Group stage",
-      "startTime": "2026-11-24T23:20:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "primera-a-colombia.millonarios",
-        "league": "primera-a-colombia",
-        "name": "Millonarios",
-        "shortName": "Millonarios",
-        "code": "MIL",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/736/?bg=transparent"
-      },
-      "away": {
-        "id": "primera-a-colombia.atletico-bucaramanga",
-        "league": "primera-a-colombia",
-        "name": "Atlético Bucaramanga",
-        "shortName": "Bucaramanga",
-        "code": "ATL",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/771/?bg=transparent"
-      },
-      "referee": "Ferney Ossa Orozco",
-      "neutralSite": false,
-      "result": {
-        "home": 4,
-        "away": 1,
-        "observedAt": "2026-12-08T22:14:22.285Z",
-        "source": "pitchlab-feed"
-      }
-    },
-    {
-      "id": "primera-a-colombia-2026-11-25-america-cali-deportivo-cali-7b0fr4",
-      "league": "primera-a-colombia",
-      "season": "primera-a-colombia-2026",
-      "week": 2,
-      "round": "Group B · Matchday 2",
-      "phase": "Group stage",
-      "startTime": "2026-11-25T01:30:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "primera-a-colombia.america-cali",
-        "league": "primera-a-colombia",
-        "name": "América de Cali",
-        "shortName": "América de Cali",
-        "code": "AME",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/753/?bg=transparent"
-      },
-      "away": {
-        "id": "primera-a-colombia.deportivo-cali",
-        "league": "primera-a-colombia",
-        "name": "Deportivo Cali",
-        "shortName": "Cali",
-        "code": "DEP",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/3733/?bg=transparent"
-      },
-      "referee": "Wilmar Roldan",
-      "neutralSite": false,
-      "result": {
-        "home": 2,
-        "away": 1,
-        "observedAt": "2026-12-08T22:14:22.285Z",
-        "source": "pitchlab-feed"
-      }
-    },
     {
       "id": "primera-a-colombia-2026-11-25-independiente--once-caldas-0k7duh",
       "league": "primera-a-colombia",
@@ -330,7 +262,7 @@
       "result": {
         "home": 3,
         "away": 0,
-        "observedAt": "2026-12-08T22:14:22.285Z",
+        "observedAt": "2026-12-09T13:58:12.891Z",
         "source": "pitchlab-feed"
       }
     },
@@ -364,7 +296,7 @@
       "result": {
         "home": 3,
         "away": 1,
-        "observedAt": "2026-12-08T22:14:22.285Z",
+        "observedAt": "2026-12-09T13:58:12.891Z",
         "source": "pitchlab-feed"
       }
     },
@@ -398,7 +330,7 @@
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-12-08T22:14:22.285Z",
+        "observedAt": "2026-12-09T13:58:12.891Z",
         "source": "pitchlab-feed"
       }
     },
@@ -432,7 +364,7 @@
       "result": {
         "home": 0,
         "away": 0,
-        "observedAt": "2026-12-08T22:14:22.285Z",
+        "observedAt": "2026-12-09T13:58:12.891Z",
         "source": "pitchlab-feed"
       }
     },
@@ -466,7 +398,7 @@
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-12-08T22:14:22.285Z",
+        "observedAt": "2026-12-09T13:58:12.891Z",
         "source": "pitchlab-feed"
       }
     },
@@ -500,7 +432,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-12-08T22:14:22.285Z",
+        "observedAt": "2026-12-09T13:58:12.891Z",
         "source": "pitchlab-feed"
       }
     },
@@ -534,7 +466,7 @@
       "result": {
         "home": 4,
         "away": 1,
-        "observedAt": "2026-12-08T22:14:22.285Z",
+        "observedAt": "2026-12-09T13:58:12.891Z",
         "source": "pitchlab-feed"
       }
     },
@@ -568,7 +500,7 @@
       "result": {
         "home": 0,
         "away": 1,
-        "observedAt": "2026-12-08T22:14:22.285Z",
+        "observedAt": "2026-12-09T13:58:12.891Z",
         "source": "pitchlab-feed"
       }
     },
@@ -602,7 +534,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-08T22:14:22.285Z",
+        "observedAt": "2026-12-09T13:58:12.891Z",
         "source": "pitchlab-feed"
       }
     },
@@ -636,7 +568,7 @@
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-12-08T22:14:22.285Z",
+        "observedAt": "2026-12-09T13:58:12.891Z",
         "source": "pitchlab-feed"
       }
     },
@@ -670,7 +602,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-12-08T22:14:22.285Z",
+        "observedAt": "2026-12-09T13:58:12.891Z",
         "source": "pitchlab-feed"
       }
     },
@@ -704,7 +636,7 @@
       "result": {
         "home": 2,
         "away": 2,
-        "observedAt": "2026-12-08T22:14:22.285Z",
+        "observedAt": "2026-12-09T13:58:12.891Z",
         "source": "pitchlab-feed"
       }
     },
@@ -738,7 +670,7 @@
       "result": {
         "home": 2,
         "away": 0,
-        "observedAt": "2026-12-08T22:14:22.285Z",
+        "observedAt": "2026-12-09T13:58:12.891Z",
         "source": "pitchlab-feed"
       }
     },
@@ -772,7 +704,7 @@
       "result": {
         "home": 0,
         "away": 1,
-        "observedAt": "2026-12-08T22:14:22.285Z",
+        "observedAt": "2026-12-09T13:58:12.891Z",
         "source": "pitchlab-feed"
       }
     },
@@ -784,7 +716,7 @@
       "round": "Group B · Matchday 6",
       "phase": "Group stage",
       "startTime": "2026-12-09T01:15:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "primera-a-colombia.millonarios",
         "league": "primera-a-colombia",
@@ -802,7 +734,13 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/3733/?bg=transparent"
       },
       "referee": "Jose Alexander Ortiz Novoa",
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 2,
+        "away": 2,
+        "observedAt": "2026-12-09T13:58:12.891Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "primera-a-colombia-2026-12-09-america-cali-atletico-bucar-oco4wa",
@@ -812,7 +750,7 @@
       "round": "Group B · Matchday 6",
       "phase": "Group stage",
       "startTime": "2026-12-09T01:15:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "primera-a-colombia.america-cali",
         "league": "primera-a-colombia",
@@ -830,7 +768,13 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/771/?bg=transparent"
       },
       "referee": "Bismark Elias Santiago Pitalua",
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 1,
+        "away": 2,
+        "observedAt": "2026-12-09T13:58:12.891Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "primera-a-colombia-2026-12-10-independiente--independiente--wayybc",
@@ -890,1002 +834,6 @@
     }
   ],
   "analyses": {
-    "primera-a-colombia-2026-11-24-millonarios-atletico-bucar-9oarno": {
-      "game": "primera-a-colombia-2026-11-24-millonarios-atletico-bucar-9oarno",
-      "model": {
-        "id": "pitchlab-statistical-primera-a-colombia",
-        "version": "2.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 1.350410749762937,
-        "away": 1.1061531723460256,
-        "total": 2.4565639221089626,
-        "margin": 0.24425757741691134
-      },
-      "x12": [
-        0.42269221075709473,
-        0.2716150246448461,
-        0.30569276459805966
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Millonarios gana",
-          "p": 0.42269221075709473,
-          "fairOdds": 2.3657876217043947
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.2716150246448461,
-          "fairOdds": 3.6816814581872395
-        },
-        {
-          "market": "h2h",
-          "selection": "Bucaramanga gana",
-          "p": 0.30569276459805966,
-          "fairOdds": 3.271258321455042
-        },
-        {
-          "market": "double_chance",
-          "selection": "Millonarios o empate",
-          "p": 0.6943072354019408,
-          "fairOdds": 1.440284572896739
-        },
-        {
-          "market": "double_chance",
-          "selection": "Bucaramanga o empate",
-          "p": 0.5773077892429057,
-          "fairOdds": 1.7321782567864228
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.7283849753551543,
-          "fairOdds": 1.3729003670241942
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.7043123989658278,
-          "fairOdds": 1.4198245004181995
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.4449973270587875,
-          "fairOdds": 2.2472045093158335
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.5550026729412125,
-          "fairOdds": 1.801793124167391
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.23318028433886362,
-          "fairOdds": 4.288527234775879
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.7668197156611364,
-          "fairOdds": 1.3040874922442758
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.49640631048019795,
-          "fairOdds": 2.014478822867202
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.5035936895198021,
-          "fairOdds": 1.9857278214775533
-        },
-        {
-          "market": "team_totals",
-          "selection": "Millonarios más de 1.5",
-          "line": 1.5,
-          "p": 0.39092901051111784,
-          "fairOdds": 2.5580091860989183
-        },
-        {
-          "market": "team_totals",
-          "selection": "Millonarios menos de 1.5",
-          "line": 1.5,
-          "p": 0.6090709894888822,
-          "fairOdds": 1.641844739377878
-        },
-        {
-          "market": "team_totals",
-          "selection": "Bucaramanga más de 1.5",
-          "line": 1.5,
-          "p": 0.3032230976677057,
-          "fairOdds": 3.2979018013194823
-        },
-        {
-          "market": "team_totals",
-          "selection": "Bucaramanga menos de 1.5",
-          "line": 1.5,
-          "p": 0.6967769023322943,
-          "fairOdds": 1.435179605771573
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–1",
-          "p": 0.12869899632235615,
-          "fairOdds": 7.770068365531544
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–0",
-          "p": 0.11512911890532218,
-          "fairOdds": 8.685899879268268
-        },
-        {
-          "market": "correct_score",
-          "selection": "0–1",
-          "p": 0.09418915214224866,
-          "fairOdds": 10.616933874611753
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Millonarios gana",
-              "p": 0.42269221075709473,
-              "fairOdds": 2.3657876217043947
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.2716150246448461,
-              "fairOdds": 3.6816814581872395
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Bucaramanga gana",
-              "p": 0.30569276459805966,
-              "fairOdds": 3.271258321455042
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Millonarios o empate",
-              "p": 0.6943072354019408,
-              "fairOdds": 1.440284572896739
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Bucaramanga o empate",
-              "p": 0.5773077892429057,
-              "fairOdds": 1.7321782567864228
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.7283849753551543,
-              "fairOdds": 1.3729003670241942
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.7043123989658278,
-              "fairOdds": 1.4198245004181995
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.4449973270587875,
-              "fairOdds": 2.2472045093158335
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.5550026729412125,
-              "fairOdds": 1.801793124167391
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.23318028433886362,
-              "fairOdds": 4.288527234775879
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.7668197156611364,
-              "fairOdds": 1.3040874922442758
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.49640631048019795,
-              "fairOdds": 2.014478822867202
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.5035936895198021,
-              "fairOdds": 1.9857278214775533
-            }
-          ]
-        },
-        {
-          "group": "Goles por equipo (1.5)",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "Millonarios más de 1.5",
-              "line": 1.5,
-              "p": 0.39092901051111784,
-              "fairOdds": 2.5580091860989183
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "Millonarios menos de 1.5",
-              "line": 1.5,
-              "p": 0.6090709894888822,
-              "fairOdds": 1.641844739377878
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "Bucaramanga más de 1.5",
-              "line": 1.5,
-              "p": 0.3032230976677057,
-              "fairOdds": 3.2979018013194823
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "Bucaramanga menos de 1.5",
-              "line": 1.5,
-              "p": 0.6967769023322943,
-              "fairOdds": 1.435179605771573
-            }
-          ]
-        },
-        {
-          "group": "Marcador exacto (más probables)",
-          "rows": [
-            {
-              "market": "correct_score",
-              "selection": "1-1",
-              "label": "1–1",
-              "p": 0.12869899632235615,
-              "fairOdds": 7.770068365531544
-            },
-            {
-              "market": "correct_score",
-              "selection": "1-0",
-              "label": "1–0",
-              "p": 0.11512911890532218,
-              "fairOdds": 8.685899879268268
-            },
-            {
-              "market": "correct_score",
-              "selection": "0-1",
-              "label": "0–1",
-              "p": 0.09418915214224866,
-              "fairOdds": 10.616933874611753
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 1,
-        "away": 1,
-        "p": 0.12869899632235615
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "1.04 goles/partido",
-          "detail": "15 % más que la media · 19 partidos"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "0.91 concedidos/partido",
-          "detail": "21 % menos que la media · 19 partidos"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "1.11 goles/partido",
-          "detail": "28 % más que la media · ajustado por rival"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "0.87 concedidos/partido",
-          "detail": "24 % menos que la media · ajustado por rival"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "×1.30",
-          "detail": "estimada de 190 partidos"
-        },
-        {
-          "key": "uncertainty",
-          "label": "Intervalo 90%",
-          "value": "goles 1.8–3.6",
-          "detail": "local 23%–69% · 190 partidos"
-        },
-        {
-          "key": "home_position",
-          "label": "Posición local",
-          "value": "7.º · 30 pts",
-          "detail": "de 20 equipos"
-        },
-        {
-          "key": "away_position",
-          "label": "Posición visitante",
-          "value": "4.º · 35 pts",
-          "detail": "de 20 equipos"
-        },
-        {
-          "key": "home_form",
-          "label": "Forma local",
-          "value": "G-E-E-P-G · 8 pts",
-          "detail": "8 goles a favor · 4 en contra"
-        },
-        {
-          "key": "away_form",
-          "label": "Forma visitante",
-          "value": "P-G-E-G-G · 10 pts",
-          "detail": "9 goles a favor · 4 en contra"
-        }
-      ],
-      "steps": [
-        "Sincronizando Categoría Primera A · corte 19 nov 2026, 10:05",
-        "Fuerza ajustada por rival · MIL 1.15 / 0.76 · ATL 1.28 / 0.79",
-        "Ponderando 170.7 partidos por antigüedad y calidad del rival",
-        "Proyección de goles 1.35 – 1.11 · total 2.46",
-        "Simulando 121 marcadores con incertidumbre del ajuste",
-        "20 mercados listos · marcador proyectado 1–0"
-      ],
-      "inputsAsOf": "2026-11-19T16:05:39.021Z",
-      "publishedAt": "2026-11-19T16:05:39.021Z",
-      "source": "pitchlab-football-v2",
-      "picks": [
-        {
-          "profile": "conservadora",
-          "market": "totals",
-          "selection": "under_3.5",
-          "label": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.7668197156611364,
-          "fairOdds": 1.3040874922442758
-        },
-        {
-          "profile": "intermedia",
-          "market": "team_totals",
-          "selection": "away_under",
-          "label": "Bucaramanga menos de 1.5",
-          "line": 1.5,
-          "p": 0.6967769023322943,
-          "fairOdds": 1.435179605771573
-        },
-        {
-          "profile": "arriesgada",
-          "market": "btts",
-          "selection": "no",
-          "label": "Ambos anotan: No",
-          "p": 0.5035936895198021,
-          "fairOdds": 1.9857278214775533
-        }
-      ],
-      "confidence": {
-        "score": 38,
-        "level": "baja",
-        "reasons": [
-          "Muestra suficiente",
-          "Rango de incertidumbre amplio"
-        ]
-      },
-      "projectedScore": {
-        "home": 1,
-        "away": 0,
-        "p": 0.11512911890532218
-      },
-      "insights": {
-        "why": [
-          "Se esperan 2.5 goles: 1.4 de Millonarios y 1.1 de Bucaramanga.",
-          "Millonarios concede 24 % menos que la media.",
-          "Bucaramanga anota 28 % más que la media."
-        ],
-        "headToHead": [
-          {
-            "date": "2026-07-25",
-            "homeTeamId": "primera-a-colombia.millonarios",
-            "awayTeamId": "primera-a-colombia.atletico-bucaramanga",
-            "homeGoals": 0,
-            "awayGoals": 1
-          }
-        ],
-        "restDays": {
-          "home": 10,
-          "away": 10
-        }
-      },
-      "picksAt": "2026-11-19T16:05:39.021Z",
-      "matchContext": {
-        "referee": "Ferney Ossa Orozco",
-        "refereeStats": {
-          "country": "Colombia",
-          "matches": 7,
-          "avgYellow": 4.57,
-          "avgRed": 0.29,
-          "avgFouls": 26.6,
-          "avgGoals": 4.14
-        },
-        "weather": {
-          "description": "cloudy",
-          "temperatureC": 16,
-          "windSpeedKmh": 14
-        },
-        "travelDistanceKm": 297,
-        "halfTimeScore": {
-          "home": 2,
-          "away": 1
-        },
-        "groupName": "Group B",
-        "stageName": "Group stage",
-        "venueCity": "Bogota",
-        "venueCountry": "Colombia",
-        "venueCapacity": 36343
-      }
-    },
-    "primera-a-colombia-2026-11-25-america-cali-deportivo-cali-7b0fr4": {
-      "game": "primera-a-colombia-2026-11-25-america-cali-deportivo-cali-7b0fr4",
-      "model": {
-        "id": "pitchlab-statistical-primera-a-colombia",
-        "version": "2.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 1.1230095076718818,
-        "away": 0.9489958955986109,
-        "total": 2.0720054032704924,
-        "margin": 0.17401361207327093
-      },
-      "x12": [
-        0.3939594977876344,
-        0.3017726967038333,
-        0.30426780550853244
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "América de Cali gana",
-          "p": 0.3939594977876344,
-          "fairOdds": 2.538332000156662
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.3017726967038333,
-          "fairOdds": 3.3137524067706603
-        },
-        {
-          "market": "h2h",
-          "selection": "Cali gana",
-          "p": 0.30426780550853244,
-          "fairOdds": 3.286578408545946
-        },
-        {
-          "market": "double_chance",
-          "selection": "América de Cali o empate",
-          "p": 0.6957321944914676,
-          "fairOdds": 1.4373346639951472
-        },
-        {
-          "market": "double_chance",
-          "selection": "Cali o empate",
-          "p": 0.6060405022123657,
-          "fairOdds": 1.650054734542453
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.6982273032961668,
-          "fairOdds": 1.4321983618790548
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.6138042381324347,
-          "fairOdds": 1.6291839284828131
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.34280503276997343,
-          "fairOdds": 2.9171100316692633
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.6571949672300266,
-          "fairOdds": 1.5216184691962003
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.15609790246942523,
-          "fairOdds": 6.406235985111134
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.8439020975305748,
-          "fairOdds": 1.184971577776852
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.4141751516084152,
-          "fairOdds": 2.414437457478031
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.5858248483915848,
-          "fairOdds": 1.7069948513545585
-        },
-        {
-          "market": "team_totals",
-          "selection": "América de Cali más de 1.5",
-          "line": 1.5,
-          "p": 0.3093864090893753,
-          "fairOdds": 3.232204035540297
-        },
-        {
-          "market": "team_totals",
-          "selection": "América de Cali menos de 1.5",
-          "line": 1.5,
-          "p": 0.6906135909106247,
-          "fairOdds": 1.4479877215874462
-        },
-        {
-          "market": "team_totals",
-          "selection": "Cali más de 1.5",
-          "line": 1.5,
-          "p": 0.24548609766974083,
-          "fairOdds": 4.073550435207649
-        },
-        {
-          "market": "team_totals",
-          "selection": "Cali menos de 1.5",
-          "line": 1.5,
-          "p": 0.7545139023302592,
-          "fairOdds": 1.3253566261822023
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–0",
-          "p": 0.14075288768481675,
-          "fairOdds": 7.104649975205245
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–1",
-          "p": 0.13488179361272332,
-          "fairOdds": 7.413899038674042
-        },
-        {
-          "market": "correct_score",
-          "selection": "0–0",
-          "p": 0.12660404039134315,
-          "fairOdds": 7.898642072629913
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "América de Cali gana",
-              "p": 0.3939594977876344,
-              "fairOdds": 2.538332000156662
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.3017726967038333,
-              "fairOdds": 3.3137524067706603
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Cali gana",
-              "p": 0.30426780550853244,
-              "fairOdds": 3.286578408545946
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "América de Cali o empate",
-              "p": 0.6957321944914676,
-              "fairOdds": 1.4373346639951472
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Cali o empate",
-              "p": 0.6060405022123657,
-              "fairOdds": 1.650054734542453
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.6982273032961668,
-              "fairOdds": 1.4321983618790548
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.6138042381324347,
-              "fairOdds": 1.6291839284828131
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.34280503276997343,
-              "fairOdds": 2.9171100316692633
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.6571949672300266,
-              "fairOdds": 1.5216184691962003
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.15609790246942523,
-              "fairOdds": 6.406235985111134
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.8439020975305748,
-              "fairOdds": 1.184971577776852
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.4141751516084152,
-              "fairOdds": 2.414437457478031
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.5858248483915848,
-              "fairOdds": 1.7069948513545585
-            }
-          ]
-        },
-        {
-          "group": "Goles por equipo (1.5)",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "América de Cali más de 1.5",
-              "line": 1.5,
-              "p": 0.3093864090893753,
-              "fairOdds": 3.232204035540297
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "América de Cali menos de 1.5",
-              "line": 1.5,
-              "p": 0.6906135909106247,
-              "fairOdds": 1.4479877215874462
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "Cali más de 1.5",
-              "line": 1.5,
-              "p": 0.24548609766974083,
-              "fairOdds": 4.073550435207649
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "Cali menos de 1.5",
-              "line": 1.5,
-              "p": 0.7545139023302592,
-              "fairOdds": 1.3253566261822023
-            }
-          ]
-        },
-        {
-          "group": "Marcador exacto (más probables)",
-          "rows": [
-            {
-              "market": "correct_score",
-              "selection": "1-0",
-              "label": "1–0",
-              "p": 0.14075288768481675,
-              "fairOdds": 7.104649975205245
-            },
-            {
-              "market": "correct_score",
-              "selection": "1-1",
-              "label": "1–1",
-              "p": 0.13488179361272332,
-              "fairOdds": 7.413899038674042
-            },
-            {
-              "market": "correct_score",
-              "selection": "0-0",
-              "label": "0–0",
-              "p": 0.12660404039134315,
-              "fairOdds": 7.898642072629913
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 1,
-        "away": 0,
-        "p": 0.14075288768481675
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "0.87 goles/partido",
-          "detail": "26 % más que la media · 19 partidos"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "0.69 concedidos/partido",
-          "detail": "40 % menos que la media · 19 partidos"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "0.95 goles/partido",
-          "detail": "17 % más que la media · ajustado por rival"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "0.81 concedidos/partido",
-          "detail": "29 % menos que la media · ajustado por rival"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "×1.30",
-          "detail": "estimada de 190 partidos"
-        },
-        {
-          "key": "uncertainty",
-          "label": "Intervalo 90%",
-          "value": "goles 1.4–3.0",
-          "detail": "local 22%–62% · 190 partidos"
-        },
-        {
-          "key": "home_position",
-          "label": "Posición local",
-          "value": "2.º · 36 pts",
-          "detail": "de 20 equipos"
-        },
-        {
-          "key": "away_position",
-          "label": "Posición visitante",
-          "value": "3.º · 35 pts",
-          "detail": "de 20 equipos"
-        },
-        {
-          "key": "home_form",
-          "label": "Forma local",
-          "value": "G-G-E-E-G · 11 pts",
-          "detail": "7 goles a favor · 2 en contra"
-        },
-        {
-          "key": "away_form",
-          "label": "Forma visitante",
-          "value": "G-E-G-E-E · 9 pts",
-          "detail": "8 goles a favor · 3 en contra"
-        }
-      ],
-      "steps": [
-        "Sincronizando Categoría Primera A · corte 19 nov 2026, 10:05",
-        "Fuerza ajustada por rival · AME 1.26 / 0.71 · DEP 1.17 / 0.60",
-        "Ponderando 170.7 partidos por antigüedad y calidad del rival",
-        "Proyección de goles 1.12 – 0.95 · total 2.07",
-        "Simulando 121 marcadores con incertidumbre del ajuste",
-        "20 mercados listos · marcador proyectado 1–0"
-      ],
-      "inputsAsOf": "2026-11-19T16:05:39.021Z",
-      "publishedAt": "2026-11-19T16:05:39.021Z",
-      "source": "pitchlab-football-v2",
-      "picks": [
-        {
-          "profile": "conservadora",
-          "market": "totals",
-          "selection": "under_3.5",
-          "label": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.8439020975305748,
-          "fairOdds": 1.184971577776852
-        },
-        {
-          "profile": "intermedia",
-          "market": "double_chance",
-          "selection": "12",
-          "label": "Sin empate",
-          "p": 0.6982273032961668,
-          "fairOdds": 1.4321983618790548
-        },
-        {
-          "profile": "arriesgada",
-          "market": "btts",
-          "selection": "yes",
-          "label": "Ambos anotan: Sí",
-          "p": 0.4141751516084152,
-          "fairOdds": 2.414437457478031
-        }
-      ],
-      "confidence": {
-        "score": 36,
-        "level": "baja",
-        "reasons": [
-          "Partido parejo",
-          "Muestra suficiente",
-          "Rango de incertidumbre amplio"
-        ]
-      },
-      "projectedScore": {
-        "home": 1,
-        "away": 0,
-        "p": 0.14075288768481675
-      },
-      "insights": {
-        "why": [
-          "América de Cali gana en 39% de los escenarios; el empate, en 30%.",
-          "Cali concede 40 % menos que la media.",
-          "América de Cali concede 29 % menos que la media."
-        ],
-        "headToHead": [
-          {
-            "date": "2026-11-08",
-            "homeTeamId": "primera-a-colombia.america-cali",
-            "awayTeamId": "primera-a-colombia.deportivo-cali",
-            "homeGoals": 0,
-            "awayGoals": 0
-          }
-        ],
-        "restDays": {
-          "home": 11,
-          "away": 11
-        }
-      },
-      "picksAt": "2026-11-19T16:05:39.021Z",
-      "matchContext": {
-        "referee": "Wilmar Roldan",
-        "refereeStats": {
-          "country": "Colombia",
-          "matches": 84,
-          "avgYellow": 4.75,
-          "avgRed": 0.5,
-          "avgFouls": 19.2,
-          "avgGoals": 2.37
-        },
-        "weather": {
-          "description": "cloudy",
-          "temperatureC": 22,
-          "windSpeedKmh": 10
-        },
-        "travelDistanceKm": 17,
-        "halfTimeScore": {
-          "home": 1,
-          "away": 0
-        },
-        "groupName": "Group B",
-        "stageName": "Group stage",
-        "venueCity": "Santiago de Cali",
-        "venueCountry": "Colombia",
-        "venueCapacity": 38000
-      }
-    },
     "primera-a-colombia-2026-11-25-independiente--once-caldas-0k7duh": {
       "game": "primera-a-colombia-2026-11-25-independiente--once-caldas-0k7duh",
       "model": {
@@ -2860,11 +1808,11 @@
         "referee": "Carlos Betancur",
         "refereeStats": {
           "country": "Colombia",
-          "matches": 52,
-          "avgYellow": 5.17,
+          "matches": 53,
+          "avgYellow": 5.09,
           "avgRed": 0.4,
           "avgFouls": 21.2,
-          "avgGoals": 2.81
+          "avgGoals": 2.75
         },
         "weather": {
           "description": "clear",
@@ -3358,11 +2306,11 @@
         "referee": "Jose Alexander Ortiz Novoa",
         "refereeStats": {
           "country": "Colombia",
-          "matches": 35,
-          "avgYellow": 6.23,
-          "avgRed": 0.69,
-          "avgFouls": 22.8,
-          "avgGoals": 2.31
+          "matches": 36,
+          "avgYellow": 6.17,
+          "avgRed": 0.67,
+          "avgFouls": 22.9,
+          "avgGoals": 2.36
         },
         "weather": {
           "description": "cloudy",
@@ -3855,11 +2803,11 @@
         "referee": "Carlos Ortega",
         "refereeStats": {
           "country": "Colombia",
-          "matches": 72,
-          "avgYellow": 6.31,
-          "avgRed": 0.44,
+          "matches": 74,
+          "avgYellow": 6.27,
+          "avgRed": 0.43,
           "avgFouls": 22.9,
-          "avgGoals": 2.44
+          "avgGoals": 2.41
         },
         "weather": {
           "description": "cloudy",
@@ -4354,11 +3302,11 @@
         "referee": "Bismark Elias Santiago Pitalua",
         "refereeStats": {
           "country": "Colombia",
-          "matches": 35,
-          "avgYellow": 5.51,
-          "avgRed": 0.29,
-          "avgFouls": 24.8,
-          "avgGoals": 2.09
+          "matches": 36,
+          "avgYellow": 5.56,
+          "avgRed": 0.31,
+          "avgFouls": 25,
+          "avgGoals": 2.11
         },
         "weather": {
           "description": "cloudy",
@@ -4853,11 +3801,11 @@
         "referee": "Diego Ulloa Angulo",
         "refereeStats": {
           "country": "Colombia",
-          "matches": 36,
-          "avgYellow": 5.08,
-          "avgRed": 0.28,
+          "matches": 37,
+          "avgYellow": 5.24,
+          "avgRed": 0.27,
           "avgFouls": 23.6,
-          "avgGoals": 2.75
+          "avgGoals": 2.68
         },
         "weather": {
           "description": "cloudy",
@@ -5352,11 +4300,11 @@
         "referee": "Bismark Elias Santiago Pitalua",
         "refereeStats": {
           "country": "Colombia",
-          "matches": 35,
-          "avgYellow": 5.51,
-          "avgRed": 0.29,
-          "avgFouls": 24.8,
-          "avgGoals": 2.09
+          "matches": 36,
+          "avgYellow": 5.56,
+          "avgRed": 0.31,
+          "avgFouls": 25,
+          "avgGoals": 2.11
         },
         "weather": {
           "description": "cloudy",
@@ -5850,10 +4798,10 @@
         "referee": "Wilmar Roldan",
         "refereeStats": {
           "country": "Colombia",
-          "matches": 84,
-          "avgYellow": 4.75,
-          "avgRed": 0.5,
-          "avgFouls": 19.2,
+          "matches": 86,
+          "avgYellow": 4.79,
+          "avgRed": 0.49,
+          "avgFouls": 19.1,
           "avgGoals": 2.37
         },
         "weather": {
@@ -6349,11 +5297,11 @@
         "referee": "Jose Alexander Ortiz Novoa",
         "refereeStats": {
           "country": "Colombia",
-          "matches": 35,
-          "avgYellow": 6.23,
-          "avgRed": 0.69,
-          "avgFouls": 22.8,
-          "avgGoals": 2.31
+          "matches": 36,
+          "avgYellow": 6.17,
+          "avgRed": 0.67,
+          "avgFouls": 22.9,
+          "avgGoals": 2.36
         },
         "weather": {
           "description": "cloudy",
@@ -6847,11 +5795,11 @@
         "referee": "Carlos Betancur",
         "refereeStats": {
           "country": "Colombia",
-          "matches": 52,
-          "avgYellow": 5.17,
+          "matches": 53,
+          "avgYellow": 5.09,
           "avgRed": 0.4,
           "avgFouls": 21.2,
-          "avgGoals": 2.81
+          "avgGoals": 2.75
         },
         "weather": {
           "description": "cloudy",
@@ -7857,11 +6805,11 @@
         "referee": "Diego Ulloa Angulo",
         "refereeStats": {
           "country": "Colombia",
-          "matches": 36,
-          "avgYellow": 5.08,
-          "avgRed": 0.28,
+          "matches": 37,
+          "avgYellow": 5.24,
+          "avgRed": 0.27,
           "avgFouls": 23.6,
-          "avgGoals": 2.75
+          "avgGoals": 2.68
         },
         "weather": {
           "description": "rain",
@@ -8360,10 +7308,10 @@
         "referee": "Wilmar Roldan",
         "refereeStats": {
           "country": "Colombia",
-          "matches": 84,
-          "avgYellow": 4.75,
-          "avgRed": 0.5,
-          "avgFouls": 19.2,
+          "matches": 86,
+          "avgYellow": 4.79,
+          "avgRed": 0.49,
+          "avgFouls": 19.1,
           "avgGoals": 2.37
         },
         "weather": {
@@ -8828,11 +7776,11 @@
         "referee": "Bismark Elias Santiago Pitalua",
         "refereeStats": {
           "country": "Colombia",
-          "matches": 35,
-          "avgYellow": 5.51,
-          "avgRed": 0.29,
-          "avgFouls": 24.8,
-          "avgGoals": 2.09
+          "matches": 36,
+          "avgYellow": 5.56,
+          "avgRed": 0.31,
+          "avgFouls": 25,
+          "avgGoals": 2.11
         },
         "weather": {
           "description": "rain",
@@ -9329,17 +8277,22 @@
         "referee": "Jose Alexander Ortiz Novoa",
         "refereeStats": {
           "country": "Colombia",
-          "matches": 35,
-          "avgYellow": 6.23,
-          "avgRed": 0.69,
-          "avgFouls": 22.8,
-          "avgGoals": 2.31
+          "matches": 36,
+          "avgYellow": 6.17,
+          "avgRed": 0.67,
+          "avgFouls": 22.9,
+          "avgGoals": 2.36
         },
         "weather": {
+          "description": "cloudy",
           "temperatureC": 16,
           "windSpeedKmh": 17
         },
         "travelDistanceKm": 289,
+        "halfTimeScore": {
+          "home": 1,
+          "away": 2
+        },
         "groupName": "Group B",
         "stageName": "Group stage"
       }
@@ -9824,17 +8777,22 @@
         "referee": "Bismark Elias Santiago Pitalua",
         "refereeStats": {
           "country": "Colombia",
-          "matches": 35,
-          "avgYellow": 5.51,
-          "avgRed": 0.29,
-          "avgFouls": 24.8,
-          "avgGoals": 2.09
+          "matches": 36,
+          "avgYellow": 5.56,
+          "avgRed": 0.31,
+          "avgFouls": 25,
+          "avgGoals": 2.11
         },
         "weather": {
+          "description": "cloudy",
           "temperatureC": 24,
           "windSpeedKmh": 19
         },
         "travelDistanceKm": 561,
+        "halfTimeScore": {
+          "home": 0,
+          "away": 1
+        },
         "groupName": "Group B",
         "stageName": "Group stage"
       }
@@ -10319,16 +9277,17 @@
         "referee": "Carlos Ortega",
         "refereeStats": {
           "country": "Colombia",
-          "matches": 72,
-          "avgYellow": 6.31,
-          "avgRed": 0.44,
+          "matches": 74,
+          "avgYellow": 6.27,
+          "avgRed": 0.43,
           "avgFouls": 22.9,
-          "avgGoals": 2.44
+          "avgGoals": 2.41
         },
         "weather": {
           "temperatureC": 15,
           "windSpeedKmh": 17
         },
+        "travelDistanceKm": 246,
         "groupName": "Group A",
         "stageName": "Group stage",
         "venueCity": "Bogota",
@@ -10816,16 +9775,17 @@
         "referee": "Diego Ulloa Angulo",
         "refereeStats": {
           "country": "Colombia",
-          "matches": 36,
-          "avgYellow": 5.08,
-          "avgRed": 0.28,
+          "matches": 37,
+          "avgYellow": 5.24,
+          "avgRed": 0.27,
           "avgFouls": 23.6,
-          "avgGoals": 2.75
+          "avgGoals": 2.68
         },
         "weather": {
           "temperatureC": 20,
           "windSpeedKmh": 3
         },
+        "travelDistanceKm": 134,
         "groupName": "Group A",
         "stageName": "Group stage",
         "venueCity": "Medellin",
@@ -10860,17 +9820,17 @@
       "name": "Atlético Bucaramanga",
       "shortName": "Bucaramanga",
       "code": "ATL",
-      "played": 24,
-      "won": 11,
+      "played": 25,
+      "won": 12,
       "drawn": 10,
       "lost": 3,
-      "goalsFor": 40,
-      "goalsAgainst": 25,
-      "points": 43,
+      "goalsFor": 42,
+      "goalsAgainst": 26,
+      "points": 46,
       "form": [
-        "D",
         "L",
         "D",
+        "W",
         "W",
         "W"
       ]
@@ -10880,19 +9840,19 @@
       "name": "América de Cali",
       "shortName": "América de Cali",
       "code": "AME",
-      "played": 24,
+      "played": 25,
       "won": 11,
       "drawn": 9,
-      "lost": 4,
-      "goalsFor": 37,
-      "goalsAgainst": 21,
+      "lost": 5,
+      "goalsFor": 38,
+      "goalsAgainst": 23,
       "points": 42,
       "form": [
-        "D",
         "W",
         "D",
         "L",
-        "D"
+        "D",
+        "L"
       ]
     },
     {
@@ -10940,19 +9900,19 @@
       "name": "Millonarios",
       "shortName": "Millonarios",
       "code": "MIL",
-      "played": 24,
+      "played": 25,
       "won": 9,
-      "drawn": 11,
+      "drawn": 12,
       "lost": 4,
-      "goalsFor": 32,
-      "goalsAgainst": 18,
-      "points": 38,
+      "goalsFor": 34,
+      "goalsAgainst": 20,
+      "points": 39,
       "form": [
-        "D",
         "W",
         "D",
         "W",
-        "L"
+        "L",
+        "D"
       ]
     },
     {
@@ -10960,18 +9920,18 @@
       "name": "Deportivo Cali",
       "shortName": "Cali",
       "code": "DEP",
-      "played": 24,
+      "played": 25,
       "won": 9,
-      "drawn": 11,
+      "drawn": 12,
       "lost": 4,
-      "goalsFor": 33,
-      "goalsAgainst": 21,
-      "points": 38,
+      "goalsFor": 35,
+      "goalsAgainst": 23,
+      "points": 39,
       "form": [
-        "D",
         "L",
         "D",
         "L",
+        "D",
         "D"
       ]
     },
