@@ -3,7 +3,7 @@ import test from "node:test";
 
 import { auditMigrations } from "../check-migrations.mjs";
 import { computePending } from "../db-migration-status.mjs";
-import { runSmoke } from "../prod-smoke.mjs";
+import { parseExtraHeader, runSmoke } from "../prod-smoke.mjs";
 
 function journal(tags, start = 1000) {
   return tags.map((tag, idx) => ({ idx, tag, when: start + idx }));
@@ -129,21 +129,44 @@ function fakeFetch(overrides = {}) {
 
 test("runSmoke pasa contra un despliegue sano y omite la parte con sesion sin cookie", async () => {
   const { impl, calls } = fakeFetch();
-  const results = await runSmoke("https://ejemplo.test/", { fetchImpl: impl });
+  const { blockedByEdge, results } = await runSmoke("https://ejemplo.test/", { fetchImpl: impl });
+  assert.equal(blockedByEdge, null);
   assert.equal(results.filter((result) => !result.ok).length, 0);
   assert.equal(calls.some((call) => call.init.headers?.cookie), false);
 });
 
+test("runSmoke reconoce el bloqueo del firewall de Vercel y no lo confunde con una caida", async () => {
+  const { impl, calls } = fakeFetch({ "GET /api/health": () => fakeResponse(403, { "x-vercel-mitigated": "challenge" }) });
+  const { blockedByEdge, results } = await runSmoke("https://ejemplo.test", { fetchImpl: impl });
+  assert.equal(blockedByEdge, "challenge");
+  assert.deepEqual(results, []);
+  assert.equal(calls.length, 1);
+
+  const down = fakeFetch({ "GET /api/health": () => fakeResponse(403) });
+  const outcome = await runSmoke("https://ejemplo.test", { fetchImpl: down.impl });
+  assert.equal(outcome.blockedByEdge, null);
+  assert.equal(outcome.results[0].ok, false);
+});
+
+test("runSmoke envia la cabecera de bypass en todas las sondas", async () => {
+  const { impl, calls } = fakeFetch();
+  await runSmoke("https://ejemplo.test", { fetchImpl: impl, extraHeaders: parseExtraHeader("x-bypass: abc123") });
+  assert.ok(calls.length >= 6);
+  assert.ok(calls.every((call) => call.init.headers?.["x-bypass"] === "abc123"));
+  assert.deepEqual(parseExtraHeader("sin-separador"), {});
+  assert.deepEqual(parseExtraHeader(": vacio"), {});
+});
+
 test("runSmoke marca falla si una API privada responde sin no-store", async () => {
   const { impl } = fakeFetch({ "GET /api/social/blocks": () => fakeResponse(401, { "cache-control": "public, max-age=60" }) });
-  const results = await runSmoke("https://ejemplo.test", { fetchImpl: impl });
+  const { results } = await runSmoke("https://ejemplo.test", { fetchImpl: impl });
   const failed = results.filter((result) => !result.ok).map((result) => result.name);
   assert.deepEqual(failed, ["GET /api/social/blocks anonimo es 401 privado"]);
 });
 
 test("runSmoke valida las rutas privadas con cookie de sesion", async () => {
   const { impl } = fakeFetch({ "GET /api/me/notifications +cookie": () => fakeResponse(401) });
-  const results = await runSmoke("https://ejemplo.test", { fetchImpl: impl, sessionCookie: "s=1" });
+  const { results } = await runSmoke("https://ejemplo.test", { fetchImpl: impl, sessionCookie: "s=1" });
   const failed = results.filter((result) => !result.ok).map((result) => result.name);
   assert.deepEqual(failed, ["GET /api/me/notifications con sesion es 200"]);
 });

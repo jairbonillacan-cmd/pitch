@@ -40,4 +40,5 @@ jobs:
         env:
           PITCHLAB_SMOKE_URL: ${{ github.event.inputs.url || 'https://pitchlab.mx' }}
           PITCHLAB_SMOKE_SESSION_COOKIE: ${{ secrets.PITCHLAB_SMOKE_SESSION_COOKIE }}
+          PITCHLAB_SMOKE_BYPASS_HEADER: ${{ secrets.PITCHLAB_SMOKE_BYPASS_HEADER }}
         run: node scripts/prod-smoke.mjs "$PITCHLAB_SMOKE_URL"

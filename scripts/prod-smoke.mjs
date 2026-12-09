@@ -6,11 +6,25 @@ function check(results, name, ok, detail) {
   results.push({ name, ok: Boolean(ok), detail });
 }
 
-export async function runSmoke(baseUrl, { fetchImpl = fetch, sessionCookie = "" } = {}) {
+export function parseExtraHeader(raw) {
+  const separator = raw.indexOf(":");
+  if (separator <= 0) return {};
+  const name = raw.slice(0, separator).trim();
+  const value = raw.slice(separator + 1).trim();
+  return name && value ? { [name]: value } : {};
+}
+
+export async function runSmoke(baseUrl, { fetchImpl = fetch, sessionCookie = "", extraHeaders = {} } = {}) {
   const base = baseUrl.replace(/\/+$/, "");
   const results = [];
+  const rawFetch = fetchImpl;
+  fetchImpl = (url, init = {}) => rawFetch(url, { ...init, headers: { ...extraHeaders, ...(init.headers ?? {}) } });
 
   const health = await fetchImpl(`${base}/api/health`, { redirect: "manual" });
+  const mitigation = health.headers.get("x-vercel-mitigated");
+  if (health.status === 403 && mitigation) {
+    return { blockedByEdge: mitigation, results };
+  }
   const healthBody = await health.json().catch(() => null);
   check(results, "GET /api/health", health.status === 200 && healthBody?.ok === true, `status=${health.status}`);
 
@@ -56,12 +70,21 @@ export async function runSmoke(baseUrl, { fetchImpl = fetch, sessionCookie = "" 
     }
   }
 
-  return results;
+  return { blockedByEdge: null, results };
 }
 
 async function main() {
   const baseUrl = process.argv[2] ?? process.env.PITCHLAB_SMOKE_URL ?? "https://pitchlab.mx";
-  const results = await runSmoke(baseUrl, { sessionCookie: process.env.PITCHLAB_SMOKE_SESSION_COOKIE ?? "" });
+  const { blockedByEdge, results } = await runSmoke(baseUrl, {
+    sessionCookie: process.env.PITCHLAB_SMOKE_SESSION_COOKIE ?? "",
+    extraHeaders: parseExtraHeader(process.env.PITCHLAB_SMOKE_BYPASS_HEADER ?? ""),
+  });
+  if (blockedByEdge) {
+    const message = `El firewall de Vercel bloqueo la sonda (x-vercel-mitigated: ${blockedByEdge}); resultado no concluyente. Configura una regla de bypass y el secreto PITCHLAB_SMOKE_BYPASS_HEADER.`;
+    process.stdout.write(process.env.GITHUB_ACTIONS === "true" ? `::warning::${message}\n` : `AVISO: ${message}\n`);
+    process.exitCode = process.env.PITCHLAB_SMOKE_STRICT === "1" ? 1 : 0;
+    return;
+  }
   for (const result of results) {
     process.stdout.write(`${result.ok ? "OK  " : "FALLA"} ${result.name} (${result.detail})\n`);
   }
