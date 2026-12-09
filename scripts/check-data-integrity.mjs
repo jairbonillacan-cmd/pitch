@@ -348,13 +348,15 @@ export function runDataIntegrityAudit(rootDir = DEFAULT_ROOT) {
   const publicRoot = path.join(rootDir, "apps/web/public");
   const packSportPath = path.join(rootDir, "packages/ui/src/platform/components/PackSportIcons.tsx");
   const sportEventPath = path.join(rootDir, "packages/ui/src/platform/components/SportEventIcons.tsx");
+  const maestroIconPath = path.join(rootDir, "packages/ui/src/platform/components/MaestroIcon.tsx");
   const maestroPath = path.join(rootDir, "packages/ui/src/platform/components/MaestroPrimitives.tsx");
+  const maestroSourcePath = existsSync(maestroIconPath) ? maestroIconPath : maestroPath;
 
   const packRelAssets = [];
-  if (existsSync(packSportPath) && existsSync(sportEventPath) && existsSync(maestroPath)) {
+  if (existsSync(packSportPath) && existsSync(sportEventPath) && existsSync(maestroSourcePath)) {
     const packText = readFileSync(packSportPath, "utf8");
     const eventText = readFileSync(sportEventPath, "utf8");
-    const maestroText = readFileSync(maestroPath, "utf8");
+    const maestroText = readFileSync(maestroSourcePath, "utf8");
 
     for (const slug of extractFrozenStringArray(packText, "MATCH_CONTEXT_ICON_NAMES")) {
       packRelAssets.push(`contexto/${slug}.webp`);
