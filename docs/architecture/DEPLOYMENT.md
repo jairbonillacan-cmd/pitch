@@ -18,7 +18,8 @@
 | Workflow | Disparador | Pasos |
 |---|---|---|
 | `ci.yml` | PR y push | install (pnpm, caché) → lint (ESLint, boundaries, solo tokens, sin `catch {}`) → typecheck → Vitest → build → Storybook build y test (interacción y axe) → snapshots visuales de Playwright → E2E sobre el preview → gitleaks → `pnpm audit` |
-| `db-migrate.yml` | Merge a `main` y a staging | Drizzle migrate. Si una migración es destructiva, requiere la etiqueta `migration-approved`. |
+| `db-migrate.yml` | Push a `main` que toca `packages/db/migrations/**`, o manual | Guardián de migraciones → estado → `drizzle-kit migrate` sobre Neon `main` (secreto `NEON_DATABASE_URL` en el entorno `production`) → confirma `0` pendientes. Las operaciones destructivas las frena antes `ci.yml` (`scripts/check-migrations.mjs`) salvo `PITCHLAB_ALLOW_DESTRUCTIVE_MIGRATION=1`. Sin secreto, avisa y no migra (usar `scripts/migrate-prod.ps1`). |
+| `prod-smoke.yml` | Estado `Vercel` = `success` en un commit de `main`, o manual | `scripts/prod-smoke.mjs`: salud, cabeceras de seguridad, redirección a login y APIs privadas `401` + `no-store`; con `PITCHLAB_SMOKE_SESSION_COOKIE`, también GET autenticados de solo lectura. `pitchlab.mx` pasa por Cloudflare con Bot Fight Mode (plan gratuito, sin excepciones por WAF), que desafía a los runners de GitHub: la sonda lo detecta (`cf-mitigated`) y termina con aviso, no en rojo. Para que sea concluyente: variable `PITCHLAB_SMOKE_URL` con el dominio `*.vercel.app` de producción y secreto `PITCHLAB_SMOKE_BYPASS_HEADER="x-vercel-protection-bypass: <secreto>"` (Vercel → Settings → Deployment Protection → Protection Bypass for Automation). |
 | `ingest-*.yml` | cron (`DATA_ARCHITECTURE.md` §2) | Jobs de ingesta con presupuesto y registro en `ingestion_run` |
 | `models-*.yml` | cron / manual | Predicción, evaluación y backtests (Python con uv) |
 | `backup.yml` | Diario | `pg_dump` a R2 |

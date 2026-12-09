@@ -1,0 +1,69 @@
+name: Migraciones de produccion (Neon)
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "packages/db/migrations/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: db-migrate-production
+  cancel-in-progress: false
+
+jobs:
+  migrate:
+    name: Aplicar migraciones pendientes en Neon (main)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: production
+    env:
+      DATABASE_URL: ${{ secrets.NEON_DATABASE_URL }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Verificar que el secreto exista
+        id: secret
+        run: |
+          if [ -z "$DATABASE_URL" ]; then
+            echo "::warning::Falta el secreto NEON_DATABASE_URL en el entorno production; no se migra. Usa scripts/migrate-prod.ps1 o configura el secreto."
+            echo "present=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: pnpm/action-setup@v4
+        if: steps.secret.outputs.present == 'true'
+        with:
+          version: 12.11.2
+
+      - uses: actions/setup-node@v4
+        if: steps.secret.outputs.present == 'true'
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Instalar dependencias de @pitchlab/db
+        if: steps.secret.outputs.present == 'true'
+        run: pnpm install --frozen-lockfile --filter @pitchlab/db...
+
+      - name: Guardian de migraciones
+        if: steps.secret.outputs.present == 'true'
+        run: node scripts/check-migrations.mjs
+
+      - name: Estado antes de migrar
+        if: steps.secret.outputs.present == 'true'
+        run: node scripts/db-migration-status.mjs
+
+      - name: Aplicar migraciones (drizzle-kit migrate)
+        if: steps.secret.outputs.present == 'true'
+        run: pnpm --filter @pitchlab/db migrate
+
+      - name: Confirmar que no quedan pendientes
+        if: steps.secret.outputs.present == 'true'
+        run: node scripts/db-migration-status.mjs --require-up-to-date

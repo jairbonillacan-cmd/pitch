@@ -57,6 +57,17 @@ jobs:
       - name: Typecheck del monorepo
         run: pnpm -r --workspace-concurrency=1 typecheck
 
+      - name: Migraciones publicadas como referencia (rama base)
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.base_ref || 'main' }}
+          path: .migrations-base
+          sparse-checkout: packages/db/migrations
+          persist-credentials: false
+
+      - name: Guardian de migraciones (journal, inmutabilidad y operaciones destructivas)
+        run: node scripts/check-migrations.mjs --base-dir=.migrations-base/packages/db/migrations
+
   unit-tests:
     name: Pruebas unitarias del monorepo
     runs-on: ubuntu-latest

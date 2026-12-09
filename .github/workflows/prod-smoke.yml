@@ -1,0 +1,44 @@
+name: Prueba de humo en produccion
+
+on:
+  status:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: URL base a probar
+        required: false
+        default: https://pitchlab.mx
+
+permissions:
+  contents: read
+
+concurrency:
+  group: prod-smoke-${{ github.event_name }}-${{ github.event.sha || github.ref }}-${{ github.event.context || 'manual' }}
+  cancel-in-progress: false
+
+jobs:
+  smoke:
+    name: Sondas HTTP sobre el despliegue de produccion
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.context == 'Vercel' &&
+       github.event.state == 'success' &&
+       contains(github.event.branches.*.name, 'main'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Ejecutar sondas
+        env:
+          PITCHLAB_SMOKE_URL: ${{ github.event.inputs.url || vars.PITCHLAB_SMOKE_URL || 'https://pitchlab.mx' }}
+          PITCHLAB_SMOKE_SESSION_COOKIE: ${{ secrets.PITCHLAB_SMOKE_SESSION_COOKIE }}
+          PITCHLAB_SMOKE_BYPASS_HEADER: ${{ secrets.PITCHLAB_SMOKE_BYPASS_HEADER }}
+        run: node scripts/prod-smoke.mjs "$PITCHLAB_SMOKE_URL"

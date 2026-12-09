@@ -30,6 +30,7 @@ import {
   normalizeFootballDataPremierLeague,
 } from "./adapters/football-data.js";
 import { mergeFootballDataIntoSeason } from "./adapters/football-data-merge.js";
+import { loadCoreSeasonFromBzzoiro } from "./core-league-bzzoiro.js";
 import { fetchEspnLigaMxSeason, normalizeEspnLigaMx } from "./adapters/espn-liga-mx-schedule.js";
 import { espnEventsToFootballData, fetchEspnSoccerEvents } from "./adapters/espn-soccer-results.js";
 import { collectAndWriteLeagueInjuries } from "./adapters/injuries.js";
@@ -261,7 +262,6 @@ async function main() {
   let scheduleSuccesses = 0;
   let scheduleAttempts = 0;
   if (runSchedule) {
-
     if (targetSet.has("nfl")) {
       scheduleAttempts += 1;
       const prevNfl = loadPreviousSnapshot(SNAPSHOTS_ROOT, "nfl");
@@ -315,7 +315,14 @@ async function main() {
         runtimeIncidents,
         buildCandidate: async () => {
           const footballDataKey = process.env.FOOTBALL_DATA_API_KEY?.trim();
-          const normPl = footballDataKey
+          const bzPl = await loadCoreSeasonFromBzzoiro("premier-league", {
+            snapshotsRoot: SNAPSHOTS_ROOT,
+            referenceDate: dateStr,
+            observedAt: updatedAt,
+          });
+          const normPl = bzPl
+            ? bzPl.season
+            : footballDataKey
             ? normalizeFootballDataPremierLeague(
                 await fetchFootballDataPl({
                   apiKey: footballDataKey,
@@ -350,7 +357,7 @@ async function main() {
             games: withRecentFinishedRound(normPl.activeRoundGames, normPl.allGames),
             teamRateInputs: normPl.teamRateInputs,
             updatedAt,
-            source: footballDataKey ? "football-data" : "openfootball+espn",
+            source: bzPl ? bzPl.source : footballDataKey ? "football-data" : "openfootball+espn",
             previousSnapshot: prevPl,
             seasonGames: normPl.allGames,
             priorMatches: priorPl,
@@ -373,14 +380,20 @@ async function main() {
         previousSnapshot: prevLl,
         runtimeIncidents,
         buildCandidate: async () => {
-          const { season: normLl, source: sourceLl } = await withFootballData(
-            "laliga",
-            normalizeOpenFootballLaliga(await fetchOpenFootballLaliga(), {
+          const { season: normLl, source: sourceLl } =
+            (await loadCoreSeasonFromBzzoiro("laliga", {
+              snapshotsRoot: SNAPSHOTS_ROOT,
               referenceDate: dateStr,
-            }),
-            dateStr,
-            CACHE_DIR,
-          );
+              observedAt: updatedAt,
+            })) ??
+            (await withFootballData(
+              "laliga",
+              normalizeOpenFootballLaliga(await fetchOpenFootballLaliga(), {
+                referenceDate: dateStr,
+              }),
+              dateStr,
+              CACHE_DIR,
+            ));
           const priorLl = loadPriorMatches("laliga", dateStr);
           writeSeasonResultsFile(SNAPSHOTS_ROOT, {
             league: "laliga",
@@ -441,12 +454,18 @@ async function main() {
         previousSnapshot: previous,
         runtimeIncidents,
         buildCandidate: async () => {
-          const { season: normalized, source: entrySource } = await withFootballData(
-            entry.league,
-            entry.normalize(await entry.fetchSeason(), { referenceDate: dateStr }),
-            dateStr,
-            CACHE_DIR,
-          );
+          const { season: normalized, source: entrySource } =
+            (await loadCoreSeasonFromBzzoiro(entry.league, {
+              snapshotsRoot: SNAPSHOTS_ROOT,
+              referenceDate: dateStr,
+              observedAt: updatedAt,
+            })) ??
+            (await withFootballData(
+              entry.league,
+              entry.normalize(await entry.fetchSeason(), { referenceDate: dateStr }),
+              dateStr,
+              CACHE_DIR,
+            ));
           writeSeasonResultsFile(SNAPSHOTS_ROOT, {
             league: entry.league,
             season: normalized.seasonId,
@@ -485,11 +504,17 @@ async function main() {
         previousSnapshot: prevMx,
         runtimeIncidents,
         buildCandidate: async () => {
-          const espnSeason = await fetchEspnLigaMxSeason({
-            cacheDir: CACHE_DIR,
+          const bzMx = await loadCoreSeasonFromBzzoiro("liga-mx", {
+            snapshotsRoot: SNAPSHOTS_ROOT,
             referenceDate: dateStr,
+            observedAt: updatedAt,
           });
-          const normMx = normalizeEspnLigaMx(espnSeason, { referenceDate: dateStr });
+          const normMx = bzMx
+            ? bzMx.season
+            : normalizeEspnLigaMx(
+                await fetchEspnLigaMxSeason({ cacheDir: CACHE_DIR, referenceDate: dateStr }),
+                { referenceDate: dateStr },
+              );
           writeSeasonResultsFile(SNAPSHOTS_ROOT, {
             league: "liga-mx",
             season: normMx.seasonId,
@@ -504,10 +529,12 @@ async function main() {
             seasonId: normMx.seasonId,
             seasonLabel: normMx.seasonLabel,
             periodLabel: normMx.periodLabel,
-            games: normMx.activeRoundGames,
+            games: bzMx
+              ? withRecentFinishedRound(normMx.activeRoundGames, normMx.allGames)
+              : normMx.activeRoundGames,
             teamRateInputs: normMx.teamRateInputs,
             updatedAt,
-            source: "espn",
+            source: bzMx ? bzMx.source : "espn",
             previousSnapshot: prevMx,
             seasonGames: normMx.allGames,
             priorMatches: priorMx,
