@@ -60,7 +60,7 @@ function makeGame(partial: Partial<PlatformGame>): PlatformGame {
 }
 
 describe("Goal 3 · Active-first HomeSportStrip & HomeLeagueStrip", () => {
-  it("orders active sports with matches first and pushes 0-match sports to the end", () => {
+  it("preserves canonical sport order to prevent streaming CLS while reporting exact counts", () => {
     const dayGames = [
       makeGame({ id: "nba-1", sport: "basketball", league: asLeagueId("nba") }),
       makeGame({ id: "nba-2", sport: "basketball", league: asLeagueId("nba") }),
@@ -68,14 +68,13 @@ describe("Goal 3 · Active-first HomeSportStrip & HomeLeagueStrip", () => {
       makeGame({ id: "fut-1", sport: "football", league: asLeagueId("mls") }),
     ];
     const ordered = orderHomeSports(dayGames, "all");
-    expect(ordered[0]?.def.id).toBe("all");
-    expect(ordered[0]?.count).toBe(4);
-    expect(ordered[1]?.def.id).toBe("nba");
-    expect(ordered[1]?.count).toBe(3);
-    expect(ordered[2]?.def.id).toBe("futbol");
-    expect(ordered[2]?.count).toBe(1);
-    // Deportes en 0 aparecen al final
-    expect(ordered.slice(3).every((s) => s.count === 0)).toBe(true);
+    expect(ordered.map((s) => s.def.id)).toEqual(["all", "futbol", "nfl", "nba", "nhl", "mlb"]);
+    expect(ordered.find((s) => s.def.id === "all")?.count).toBe(4);
+    expect(ordered.find((s) => s.def.id === "futbol")?.count).toBe(1);
+    expect(ordered.find((s) => s.def.id === "nba")?.count).toBe(3);
+    expect(ordered.find((s) => s.def.id === "nfl")?.count).toBe(0);
+    expect(ordered.find((s) => s.def.id === "nhl")?.count).toBe(0);
+    expect(ordered.find((s) => s.def.id === "mlb")?.count).toBe(0);
   });
 
   it("hides 0-match leagues from inline HomeLeagueStrip and puts active playing leagues first", () => {
