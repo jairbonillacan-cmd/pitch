@@ -1636,9 +1636,10 @@ export function HomeMatchDetailPanel({
       </div>
 
       <div
+        key={`${game.id}:${activeTab}`}
         role="tabpanel"
         aria-labelledby={activeTabId}
-        className="pl-home-md-tabpanel"
+        className="pl-home-md-tabpanel pl-home-md-pane-reveal"
         data-home-detail-tabpanel={activeTab}
       >
         {previewError && !isPreviewLoading ? (
@@ -1938,6 +1939,7 @@ export function HomeMatchDetailPanel({
                 aria-label="Cargando análisis ampliado"
               >
                 <span className="pl-home-md-skel-bar" />
+                <span className="pl-home-md-skel-bar is-wide" />
                 <span className="pl-home-md-skel-bar is-short" />
               </div>
             ) : null}

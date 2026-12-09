@@ -524,21 +524,33 @@ dialog.pl-native-dialog .glass-lens {
 
 :root {
   --pl-ease-rail: cubic-bezier(0.32, 0.72, 0, 1);
+  --pl-ease-reveal: cubic-bezier(0.23, 1, 0.32, 1);
+  --pl-skel-tone: color-mix(in oklab, var(--pl-surface) 84%, var(--pl-text));
+  --pl-skel-highlight: color-mix(in oklab, var(--pl-surface) 64%, var(--pl-text));
 }
 
-/* Entrada suave al cambiar de página. «backwards» no deja transform al terminar,
-   así los elementos fijos dentro de la página siguen anclados a la ventana. */
 @keyframes pl-page-enter {
   from {
     opacity: 0;
-    translate: 0 10px;
+    translate: 0 5px;
+    filter: blur(2.5px);
+  }
+}
+@keyframes pl-soft-reveal {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+    filter: blur(3.5px);
   }
 }
 .pl-page-enter {
   min-height: 100vh;
   min-height: 100dvh;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: pl-page-enter 200ms var(--pl-ease-reveal) backwards;
+  }
   @media (prefers-reduced-motion: no-preference) and (min-width: 768px) {
-    animation: pl-page-enter 280ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+    animation: pl-page-enter 220ms var(--pl-ease-reveal) backwards;
   }
 }
 
@@ -7018,11 +7030,11 @@ body {
   }
 }
 
-/* Skeletons contextuales ultraligeros (100 % tokens, 0 backdrop-filter) */
 .pl-route-skel {
   width: 100%;
   min-block-size: 100dvh;
   padding-block: 4px 16px;
+  opacity: 1;
 }
 
 .pl-skel-card {
@@ -7033,29 +7045,173 @@ body {
 @keyframes pl-skel-pulse {
   0%,
   100% {
-    opacity: 0.45;
+    opacity: 0.55;
   }
   50% {
-    opacity: 0.85;
+    opacity: 0.88;
+  }
+}
+
+@keyframes pl-skel-shimmer {
+  from {
+    background-position: 180% 0;
+  }
+  to {
+    background-position: -120% 0;
   }
 }
 
 .pl-skel-bar {
-  background: var(--pl-surface-2);
-  animation: pl-skel-pulse 1.35s ease-in-out infinite;
+  display: block;
+  background-color: var(--pl-skel-tone);
 }
 
-/* View Transitions API nativa progresiva (sutil cross-fade) */
+.pl-soft-reveal {
+  opacity: 1;
+  translate: none;
+  filter: none;
+}
+
+.pl-soft-busy {
+  opacity: 1;
+  filter: none;
+}
+
+.badge[data-emblem-loaded] {
+  position: relative;
+}
+
+.badge[data-emblem-loaded]::before {
+  content: "";
+  position: absolute;
+  inset: 8%;
+  border-radius: 999px;
+  background-color: var(--pl-skel-tone);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.badge[data-emblem-loaded="false"]::before {
+  opacity: 1;
+}
+
+.badge[data-emblem-loaded="false"] img {
+  opacity: 0.14;
+  transform: scale(0.92);
+}
+
+.badge[data-emblem-loaded="true"] img {
+  opacity: 1;
+  transform: scale(1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pl-route-skel {
+    transition: opacity 150ms ease-out;
+  }
+  @starting-style {
+    .pl-route-skel {
+      opacity: 0;
+    }
+  }
+  .pl-skel-bar,
+  .badge[data-emblem-loaded="false"]::before {
+    background-image: linear-gradient(
+      110deg,
+      transparent 22%,
+      var(--pl-skel-highlight) 50%,
+      transparent 78%
+    );
+    background-size: 220% 100%;
+    background-attachment: fixed;
+    animation: pl-skel-shimmer 1.65s linear infinite;
+  }
+  .pl-soft-reveal,
+  #main > .pl-page-enter > :not(.pl-route-skel) {
+    animation: pl-soft-reveal 220ms var(--pl-ease-reveal) backwards;
+  }
+  .pl-reveal-stagger > :nth-child(1) {
+    animation: pl-soft-reveal 210ms var(--pl-ease-reveal) 0ms backwards;
+  }
+  .pl-reveal-stagger > :nth-child(2) {
+    animation: pl-soft-reveal 210ms var(--pl-ease-reveal) 28ms backwards;
+  }
+  .pl-reveal-stagger > :nth-child(3) {
+    animation: pl-soft-reveal 210ms var(--pl-ease-reveal) 56ms backwards;
+  }
+  .pl-reveal-stagger > :nth-child(4) {
+    animation: pl-soft-reveal 210ms var(--pl-ease-reveal) 84ms backwards;
+  }
+  .pl-reveal-stagger > :nth-child(5) {
+    animation: pl-soft-reveal 210ms var(--pl-ease-reveal) 112ms backwards;
+  }
+  .pl-reveal-stagger > :nth-child(n + 6) {
+    animation: pl-soft-reveal 210ms var(--pl-ease-reveal) 140ms backwards;
+  }
+  .pl-soft-busy {
+    transition:
+      opacity 170ms ease-out,
+      filter 170ms ease-out;
+  }
+  .pl-soft-busy[aria-busy="true"],
+  .pl-soft-busy[data-loading-soft="true"] {
+    opacity: 0.56;
+    filter: blur(1.5px);
+  }
+  .badge[data-emblem-loaded]::before {
+    transition: opacity 200ms ease-out;
+  }
+  .badge[data-emblem-loaded] img {
+    transition:
+      opacity 200ms var(--pl-ease-reveal),
+      transform 200ms var(--pl-ease-reveal);
+  }
+}
+
+@media (forced-colors: active) {
+  :root {
+    --pl-skel-tone: GrayText;
+    --pl-skel-highlight: GrayText;
+  }
+  .pl-skel-bar,
+  .badge[data-emblem-loaded="false"]::before {
+    forced-color-adjust: none;
+    background-image: none;
+    animation: none;
+  }
+}
+
 ::view-transition-old(root),
 ::view-transition-new(root) {
-  animation-duration: 140ms;
-  animation-timing-function: ease-out;
+  animation-duration: 160ms;
+  animation-timing-function: var(--pl-ease-reveal);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .pl-skel-bar {
+    background-image: none;
     animation: none;
-    opacity: 0.65;
+    opacity: 0.72;
+  }
+  .pl-soft-reveal,
+  #main > .pl-page-enter > :not(.pl-route-skel),
+  .pl-reveal-stagger > * {
+    animation: none;
+    opacity: 1;
+    translate: none;
+    filter: none;
+  }
+  .pl-soft-busy[aria-busy="true"],
+  .pl-soft-busy[data-loading-soft="true"] {
+    opacity: 0.7;
+    filter: none;
+  }
+  .badge[data-emblem-loaded]::before {
+    display: none;
+  }
+  .badge[data-emblem-loaded="false"] img {
+    opacity: 1;
+    transform: none;
   }
   .pl-back-btn:active {
     transform: none;
@@ -7138,20 +7294,22 @@ body {
   vertical-align: middle;
 }
 
-/* Regla 9 (10/10): Blur placeholder sobre la propia <img> (0 backdrop-filter, CLS = 0) */
 .pl-prog-img {
-  background: var(--pl-surface-elevated);
+  background-color: var(--pl-skel-tone);
   transition:
-    opacity 260ms ease-out,
-    filter 280ms ease-out;
+    opacity 240ms var(--pl-ease-reveal),
+    filter 240ms var(--pl-ease-reveal),
+    transform 240ms var(--pl-ease-reveal);
 }
 .pl-prog-img[data-loaded="false"] {
-  opacity: 0.35;
-  filter: blur(8px);
+  opacity: 0.25;
+  filter: blur(6px);
+  transform: scale(1.03);
 }
 .pl-prog-img[data-loaded="true"] {
   opacity: 1;
   filter: blur(0);
+  transform: scale(1);
 }
 @media (prefers-reduced-motion: reduce) {
   .pl-prog-img {
@@ -7160,6 +7318,7 @@ body {
   .pl-prog-img[data-loaded="false"] {
     opacity: 1;
     filter: none;
+    transform: none;
   }
 }
 

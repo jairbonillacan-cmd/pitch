@@ -2329,10 +2329,8 @@ export function LeagueHubClubView({
                 </p>
 
                 {summaryLoading ? (
-                  <div className="space-y-2 pt-1" role="status" aria-live="polite">
-                    <p className="m-0 text-xs" style={{ color: "var(--pl-text-muted)" }}>
-                      Cargando resumen ampliado de la nota…
-                    </p>
+                  <div className="space-y-2 pt-1" role="status" aria-busy="true" aria-live="polite">
+                    <span className="sr-only">Cargando resumen ampliado de la nota</span>
                     <div className="pl-news-skel" aria-hidden="true">
                       <span />
                       <span />
@@ -2340,7 +2338,7 @@ export function LeagueHubClubView({
                     </div>
                   </div>
                 ) : loadedNewsSummary && loadedNewsSummary.paragraphs.length > 0 ? (
-                  <div className="space-y-2.5">
+                  <div className="space-y-2.5 pl-soft-reveal">
                     {loadedNewsSummary.paragraphs.map((paragraph, idx) => (
                       <p
                         key={idx}

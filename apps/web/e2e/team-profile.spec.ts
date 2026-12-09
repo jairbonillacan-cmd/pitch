@@ -37,15 +37,21 @@ async function assertNoHorizontalOverflow(page: Page): Promise<void> {
 }
 
 async function assertAxeClean(page: Page): Promise<void> {
-  // Esperar a que concluya la animación de entrada (.pl-page-enter, 280 ms en ≥768 px) antes de medir contraste.
   await expect
     .poll(async () =>
       page.evaluate(() => {
-        const el = document.querySelector(".pl-page-enter");
-        return el ? Number(getComputedStyle(el).opacity) : 1;
+        const targets = Array.from(
+          document.querySelectorAll(
+            ".pl-page-enter, #main > .pl-page-enter > *, #main .pl-soft-reveal",
+          ),
+        );
+        return targets.every((el) => {
+          const st = getComputedStyle(el);
+          return Number.parseFloat(st.opacity || "1") >= 0.99 && st.filter === "none";
+        });
       }),
     )
-    .toBe(1);
+    .toBe(true);
   const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze();
   expect(results.violations).toEqual([]);
 }

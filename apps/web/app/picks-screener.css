@@ -3711,10 +3711,60 @@
 }
 
 .pl-pick-lab-skeleton {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 20px 16px 14px;
   block-size: 248px;
   border-radius: 10px;
   border: 1px solid var(--pl-border);
   background: var(--pl-surface);
+  overflow: hidden;
+}
+
+.pl-pick-lab-skel-line {
+  position: absolute;
+  inset-inline: 14px;
+  inset-block-start: 46%;
+  block-size: 1px;
+  border-block-start: 1px dashed var(--pl-border-strong);
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+.pl-pick-lab-skel-col {
+  flex: 1 1 0;
+  min-inline-size: 12px;
+  border-radius: 6px 6px 3px 3px;
+  background-color: var(--pl-skel-tone, var(--pl-surface-hover));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pl-pick-lab-skel-col {
+    background-image: linear-gradient(
+      110deg,
+      transparent 22%,
+      var(--pl-skel-highlight, var(--pl-surface-hover)) 50%,
+      transparent 78%
+    );
+    background-size: 220% 100%;
+    background-attachment: fixed;
+    animation: pl-skel-shimmer 1.65s linear infinite;
+  }
+
+  .pl-pick-lab-plot-wrap {
+    animation: pl-soft-reveal 220ms var(--pl-ease-reveal, cubic-bezier(0.23, 1, 0.32, 1)) backwards;
+  }
+}
+
+@media (forced-colors: active) {
+  .pl-pick-lab-skel-col {
+    forced-color-adjust: none;
+    background-image: none;
+    animation: none;
+  }
 }
 
 .pl-pick-lab-fallback {

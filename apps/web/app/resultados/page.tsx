@@ -80,7 +80,9 @@ async function ResultadosStreamContent(): Promise<React.JSX.Element> {
   return (
     <>
       <JsonLd data={jsonLdNodes} />
-      <ResultadosPageSurface results={props.results} boardResults={boardResults} />
+      <div className="pl-soft-reveal">
+        <ResultadosPageSurface results={props.results} boardResults={boardResults} />
+      </div>
     </>
   );
 }

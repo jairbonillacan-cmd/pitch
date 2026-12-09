@@ -3948,9 +3948,9 @@ dialog.pl-native-dialog.pl-home-fmodal-dialog[open] {
 .pl-home-md-skeleton {
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    padding: 12px;
-    min-block-size: 64px;
+    gap: 10px;
+    padding: 14px;
+    min-block-size: 96px;
     border-radius: 12px;
     border: 1px solid var(--pl-border);
     background: var(--pl-surface-elevated);
@@ -3959,14 +3959,46 @@ dialog.pl-native-dialog.pl-home-fmodal-dialog[open] {
 .pl-home-md-skel-bar {
     display: block;
     block-size: 12px;
-    inline-size: 72%;
+    inline-size: 76%;
     border-radius: 6px;
-    background: var(--pl-surface-hover);
+    background-color: var(--pl-skel-tone, var(--pl-surface-hover));
+  }
+
+.pl-home-md-skel-bar.is-wide {
+    block-size: 44px;
+    inline-size: 100%;
+    border-radius: 10px;
   }
 
 .pl-home-md-skel-bar.is-short {
-    inline-size: 44%;
+    inline-size: 46%;
   }
+
+@media (prefers-reduced-motion: no-preference) {
+  .pl-home-md-skel-bar {
+    background-image: linear-gradient(
+      110deg,
+      transparent 22%,
+      var(--pl-skel-highlight, var(--pl-surface-hover)) 50%,
+      transparent 78%
+    );
+    background-size: 220% 100%;
+    background-attachment: fixed;
+    animation: pl-skel-shimmer 1.65s linear infinite;
+  }
+
+  .pl-home-md-pane-reveal {
+    animation: pl-soft-reveal 210ms var(--pl-ease-reveal, cubic-bezier(0.23, 1, 0.32, 1)) backwards;
+  }
+}
+
+@media (forced-colors: active) {
+  .pl-home-md-skel-bar {
+    forced-color-adjust: none;
+    background-image: none;
+    animation: none;
+  }
+}
 
 .pl-home-md-stats-grid,
   .pl-home-md-injuries-grid {
@@ -4736,21 +4768,24 @@ dialog.pl-native-dialog.pl-home-fmodal-dialog[open] {
 .pl-astro-league-block {
     opacity: 1;
     translate: none;
+    filter: none;
   }
 
 @media (prefers-reduced-motion: no-preference) {
 .pl-home-md-panel,
 .pl-astro-league-block {
       transition:
-        opacity var(--time-mid, 200ms) cubic-bezier(0.22, 1, 0.36, 1),
-        translate var(--time-mid, 200ms) cubic-bezier(0.22, 1, 0.36, 1);
+        opacity var(--time-mid, 210ms) var(--pl-ease-reveal, cubic-bezier(0.23, 1, 0.32, 1)),
+        translate var(--time-mid, 210ms) var(--pl-ease-reveal, cubic-bezier(0.23, 1, 0.32, 1)),
+        filter var(--time-mid, 210ms) var(--pl-ease-reveal, cubic-bezier(0.23, 1, 0.32, 1));
     }
 
 @starting-style {
 .pl-home-md-panel,
 .pl-astro-league-block {
         opacity: 0;
-        translate: 0 6px;
+        translate: 0 5px;
+        filter: blur(3px);
       }
 }
 
@@ -4759,7 +4794,7 @@ dialog.pl-native-dialog.pl-home-fmodal-dialog[open] {
       transition:
         background-color 140ms ease,
         border-color 140ms ease,
-        opacity var(--time-fast, 160ms) ease-out;
+        opacity var(--time-fast, 170ms) ease-out;
     }
 
 @starting-style {
@@ -4774,6 +4809,7 @@ dialog.pl-native-dialog.pl-home-fmodal-dialog[open] {
 .pl-astro-league-block {
       opacity: 1;
       translate: none;
+      filter: none;
       transition: none;
     }
 
@@ -4791,6 +4827,7 @@ dialog.pl-native-dialog.pl-home-fmodal-dialog[open] {
 .pl-astro-row.pl-home-md-row {
         opacity: 1;
         translate: none;
+        filter: none;
       }
 }
 }
