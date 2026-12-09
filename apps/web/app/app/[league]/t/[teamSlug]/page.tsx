@@ -10,6 +10,8 @@ import {
 } from "../../../../../src/server/standings-brackets";
 import { loadTeamProfile } from "../../../../../src/server/team-profile";
 import { getViewerAccess } from "../../../../../src/server/viewer-access";
+import "../../../../team-profile.css";
+import "../../../../referee-rigor.css";
 import "../../../../alerts-referees.css";
 import "../../../../atomic-kit.css";
 

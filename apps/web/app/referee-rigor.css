@@ -1,0 +1,178 @@
+@layer components {
+/* 3) RefereeRigorBadge + Directorio arbitral de liga */
+.pl-ref-rigor-compact {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 4px;
+  max-width: 260px;
+}
+
+.pl-ref-rigor-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.pl-ref-rigor-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  border: 1px solid var(--pl-border);
+  background: var(--pl-surface-elevated);
+  color: var(--pl-text-secondary);
+}
+
+.pl-ref-rigor-pill.is-strict {
+  color: var(--pl-danger);
+  border-color: color-mix(in srgb, var(--pl-danger) 42%, var(--pl-border));
+  background: color-mix(in srgb, var(--pl-danger) 12%, var(--pl-surface));
+}
+
+.pl-ref-rigor-pill.is-average {
+  color: var(--pl-brand);
+  border-color: color-mix(in srgb, var(--pl-brand) 42%, var(--pl-border));
+  background: color-mix(in srgb, var(--pl-brand) 12%, var(--pl-surface));
+}
+
+.pl-ref-rigor-pill.is-lenient {
+  color: var(--pl-success);
+  border-color: color-mix(in srgb, var(--pl-success) 42%, var(--pl-border));
+  background: color-mix(in srgb, var(--pl-success) 12%, var(--pl-surface));
+}
+
+.pl-ref-thermo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pl-ref-thermo-track {
+  position: relative;
+  display: block;
+  inline-size: 100%;
+  block-size: 6px;
+  border-radius: 999px;
+  background: var(--pl-surface-elevated);
+  border: 1px solid var(--pl-border);
+}
+
+.pl-ref-thermo-marker {
+  position: absolute;
+  top: 50%;
+  inline-size: 12px;
+  block-size: 12px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  border: 2px solid var(--pl-bg);
+  background: var(--pl-text);
+}
+
+.pl-ref-thermo-marker.is-strict {
+  background: var(--pl-danger);
+}
+
+.pl-ref-thermo-marker.is-average {
+  background: var(--pl-brand);
+}
+
+.pl-ref-thermo-marker.is-lenient {
+  background: var(--pl-success);
+}
+
+.pl-ref-thermo-ends {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.66rem;
+  color: var(--pl-text-muted);
+}
+
+.pl-ref-dir-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: 12px;
+}
+
+.pl-ref-card {
+  container-type: inline-size;
+  padding: 14px;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pl-ref-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.pl-ref-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0;
+}
+
+@container (inline-size < 250px) {
+  .pl-ref-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.pl-ref-kpis > div {
+  padding: 6px 8px;
+  border-radius: 10px;
+  background: var(--pl-surface);
+  border: 1px solid var(--pl-row-rule);
+}
+
+.pl-ref-kpis dt {
+  font-size: 0.65rem;
+  color: var(--pl-text-muted);
+}
+
+.pl-ref-kpis dd {
+  margin: 2px 0 0;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--pl-text);
+}
+
+.pl-ref-upcoming {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 8px;
+  border-top: 1px solid var(--pl-row-rule);
+}
+
+.pl-ref-upcoming-link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 6px 10px;
+  min-block-size: 38px;
+  border-radius: 10px;
+  background: var(--pl-surface);
+  border: 1px solid var(--pl-border);
+  text-decoration: none;
+  color: var(--pl-text);
+  font-size: 0.76rem;
+}
+
+.pl-ref-upcoming-link:hover {
+  border-color: var(--pl-brand);
+  color: var(--pl-brand);
+}
+}

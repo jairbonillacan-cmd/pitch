@@ -1,3 +1,5 @@
+import "../../../../match-studio.css";
+import "../../../../referee-rigor.css";
 import "../../../../live.css";
 import "../../../../pre-match.css";
 import "../../../../sport-outlook.css";
