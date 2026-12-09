@@ -1185,18 +1185,33 @@ export function PlanTab({
 
   if (accountsEnabled && loadingPlan) {
     return (
-      <div className="pl-acct-stack">
-        <SofascoreCard as="section">
-          <p className="pl-acct-generating" aria-live="polite">
-            Cargando tu plan…
-          </p>
-        </SofascoreCard>
+      <div
+        className="pl-acct-stack"
+        role="status"
+        aria-busy="true"
+        aria-label="Cargando tu plan"
+      >
+        <span className="sr-only">Cargando tu plan</span>
+        <div className="pl-skel-card rounded-2xl p-5 space-y-4">
+          <div className="flex items-center justify-between gap-3">
+            <div className="space-y-2 flex-1">
+              <span className="pl-skel-bar h-3.5 w-28 rounded" />
+              <span className="pl-skel-bar h-6 w-52 max-w-full rounded-lg" />
+            </div>
+            <span className="pl-skel-bar h-7 w-20 rounded-full shrink-0" />
+          </div>
+          <span className="pl-skel-bar h-14 w-full rounded-xl" />
+          <div className="grid grid-cols-2 gap-3">
+            <span className="pl-skel-bar h-11 rounded-xl" />
+            <span className="pl-skel-bar h-11 rounded-xl" />
+          </div>
+        </div>
       </div>
     );
   }
 
   return (
-    <div className="pl-acct-stack">
+    <div className="pl-acct-stack pl-soft-reveal">
       {!accountsEnabled ? (
         <div className="pl-acct-example-notice">
           <div className="pl-acct-example-head">

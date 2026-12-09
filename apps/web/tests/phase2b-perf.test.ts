@@ -5,6 +5,7 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ProgressiveImage } from "../../../packages/ui/src/platform/components/ProgressiveImage";
+import { TeamBadge } from "../../../packages/ui/src/sports";
 import { loadGameDetail, loadScreenerApiPage, clearPlatformDataCachesForTests } from "../src/server/platform-data";
 import { clearSnapshotCausalityCachesForTests } from "../src/server/snapshots";
 import type { ViewerAccess } from "../src/server/viewer-access";
@@ -239,5 +240,36 @@ describe("Fase 2B · Performance web/móvil, contratos C1/C3/C4, lazy views, dra
     expect(hero.width).toBe(1536);
     expect(hero.height).toBe(1024);
     expect(hero.bytes).toBeLessThanOrEqual(95 * 1024);
+  });
+
+  it("shimmer sincronizado, blur-reveal suave y carga progresiva en TeamBadge respetan reduced-motion y forced-colors", () => {
+    const eagerBadge = renderToStaticMarkup(
+      React.createElement(TeamBadge, {
+        league: "liga-mx",
+        slug: "america",
+        name: "América",
+        eager: true,
+      }),
+    );
+    expect(eagerBadge).toContain('data-emblem-loaded="true"');
+
+    const lazyBadge = renderToStaticMarkup(
+      React.createElement(TeamBadge, {
+        league: "liga-mx",
+        slug: "america",
+        name: "América",
+      }),
+    );
+    expect(lazyBadge).toContain('data-emblem-loaded="false"');
+
+    const v4Css = readText(path.join(WEB_ROOT, "app/pitchlab-v4.css"));
+    const v4NoComments = v4Css.replace(/\/\*[\s\S]*?\*\//g, "");
+    expect(v4NoComments).toContain("--pl-skel-tone:");
+    expect(v4NoComments).toContain("@keyframes pl-skel-shimmer");
+    expect(v4NoComments).toContain("@keyframes pl-soft-reveal");
+    expect(v4NoComments).toContain("#main > .pl-page-enter > :not(.pl-route-skel)");
+    expect(v4NoComments).toContain("@media (forced-colors: active)");
+    expect(v4NoComments).toContain("forced-color-adjust: none");
+    expect(v4NoComments).not.toMatch(/backdrop-filter\s*:/i);
   });
 });

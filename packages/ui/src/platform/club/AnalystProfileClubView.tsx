@@ -884,18 +884,33 @@ function ProfileContent({
       <section aria-label="Récord" className="pl-prof-record-block">
         {!isOwn && !profile.isExample ? (
           publicRecord === undefined ? (
-            <SofascoreEmptyState title="Cargando récord…" />
+            <div
+              className="pl-skel-card rounded-2xl p-4 grid grid-cols-2 sm:grid-cols-4 gap-3"
+              role="status"
+              aria-busy="true"
+              aria-label="Cargando récord"
+            >
+              <span className="sr-only">Cargando récord</span>
+              {[0, 1, 2, 3].map((idx) => (
+                <div key={`rec-sk-${idx}`} className="space-y-2">
+                  <span className="pl-skel-bar h-3 w-16 rounded" />
+                  <span className="pl-skel-bar h-6 w-20 rounded-md" />
+                </div>
+              ))}
+            </div>
           ) : publicRecord === null ? (
             <SofascoreEmptyState title="Sin picks cerrados todavía" />
           ) : (
-            <PublicRecordPreviewCard
-              handle={profile.handle}
-              hidden={publicRecord.hidden}
-              settled={publicRecord.hidden ? 0 : publicRecord.settled}
-              view={publicRecord.hidden ? null : publicRecord.view}
-              oddsFormat={oddsFormat}
-              summaryOnly
-            />
+            <div className="pl-soft-reveal">
+              <PublicRecordPreviewCard
+                handle={profile.handle}
+                hidden={publicRecord.hidden}
+                settled={publicRecord.hidden ? 0 : publicRecord.settled}
+                view={publicRecord.hidden ? null : publicRecord.view}
+                oddsFormat={oddsFormat}
+                summaryOnly
+              />
+            </div>
           )
         ) : hasSettled ? (
           <div className="pl-prof-kpi-wrap">
@@ -1727,7 +1742,19 @@ function SharedPicksPanel({
   );
 
   if (publicRecord === undefined) {
-    return <SofascoreEmptyState title="Cargando picks…" />;
+    return (
+      <div
+        className="pl-skel-card rounded-2xl p-4 space-y-2.5"
+        role="status"
+        aria-busy="true"
+        aria-label="Cargando picks"
+      >
+        <span className="sr-only">Cargando picks</span>
+        {[0, 1, 2, 3].map((idx) => (
+          <span key={`pk-sk-${idx}`} className="pl-skel-bar h-11 w-full rounded-xl" />
+        ))}
+      </div>
+    );
   }
   if (!publicRecord || publicRecord.hidden || publicRecord.view.settledPicks === null) {
     return (
@@ -1741,14 +1768,16 @@ function SharedPicksPanel({
     return <SofascoreEmptyState title="Todavía no hay picks cerrados para mostrar" />;
   }
   return (
-    <SofascoreTable
-      caption={`Picks cerrados de @${handle}`}
-      columns={columns}
-      rows={singles}
-      rowKey={(p, idx) => `${p.pickLabel}-${p.day ?? idx}-${idx}`}
-      density="compact"
-      className="pl-prof-picks-table"
-    />
+    <div className="pl-soft-reveal">
+      <SofascoreTable
+        caption={`Picks cerrados de @${handle}`}
+        columns={columns}
+        rows={singles}
+        rowKey={(p, idx) => `${p.pickLabel}-${p.day ?? idx}-${idx}`}
+        density="compact"
+        className="pl-prof-picks-table"
+      />
+    </div>
   );
 }
 
@@ -1762,7 +1791,24 @@ function SharedParlaysPanel({
   oddsFormat: OddsFormat;
 }): React.JSX.Element {
   if (publicRecord === undefined) {
-    return <SofascoreEmptyState title="Cargando parlays…" />;
+    return (
+      <div
+        className="grid gap-3 sm:grid-cols-2"
+        role="status"
+        aria-busy="true"
+        aria-label="Cargando parlays"
+      >
+        <span className="sr-only">Cargando parlays</span>
+        {[0, 1].map((idx) => (
+          <div key={`pl-sk-${idx}`} className="pl-skel-card rounded-2xl p-4 space-y-2.5">
+            <span className="pl-skel-bar h-4 w-36 rounded" />
+            <span className="pl-skel-bar h-3.5 w-full rounded" />
+            <span className="pl-skel-bar h-3.5 w-4/5 rounded" />
+            <span className="pl-skel-bar h-5 w-24 rounded-md" />
+          </div>
+        ))}
+      </div>
+    );
   }
   if (!publicRecord || publicRecord.hidden || publicRecord.view.settledPicks === null) {
     return <SofascoreEmptyState title={`@${handle} mantiene sus parlays en privado.`} />;
@@ -1772,7 +1818,7 @@ function SharedParlaysPanel({
     return <SofascoreEmptyState title="Todavía no hay parlays cerrados para mostrar" />;
   }
   return (
-    <div className="pl-prof-parlays">
+    <div className="pl-prof-parlays pl-soft-reveal">
       {parlays.map((entry, idx) => {
         const legs = splitLegs(entry.pickLabel);
         const outcome = outcomeOf(entry.status);
@@ -1823,7 +1869,22 @@ function SharedStatsPanel({
   publicRecord: PublicRecordPayload | null | undefined;
 }): React.JSX.Element {
   if (publicRecord === undefined) {
-    return <SofascoreEmptyState title="Cargando estadísticas…" />;
+    return (
+      <div
+        className="pl-skel-card rounded-2xl p-4 space-y-3"
+        role="status"
+        aria-busy="true"
+        aria-label="Cargando estadísticas"
+      >
+        <span className="sr-only">Cargando estadísticas</span>
+        <span className="pl-skel-bar h-4 w-44 rounded" />
+        <span className="pl-skel-bar h-28 w-full rounded-xl" />
+        <div className="grid grid-cols-2 gap-2.5">
+          <span className="pl-skel-bar h-12 rounded-xl" />
+          <span className="pl-skel-bar h-12 rounded-xl" />
+        </div>
+      </div>
+    );
   }
   if (!publicRecord || publicRecord.hidden) {
     return <SofascoreEmptyState title={`@${handle} mantiene sus estadísticas en privado.`} />;

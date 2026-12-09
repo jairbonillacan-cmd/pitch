@@ -37,8 +37,7 @@
   display: block;
   height: 12px;
   border-radius: 999px;
-  background: var(--pl-surface-hover);
-  animation: pl-skel-pulse 1.4s ease-in-out infinite;
+  background-color: var(--pl-skel-tone, var(--pl-surface-hover));
 }
 .pl-news-skel > span:nth-child(2) {
   width: 92%;
@@ -47,8 +46,24 @@
   width: 74%;
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: no-preference) {
   .pl-news-skel > span {
+    background-image: linear-gradient(
+      110deg,
+      transparent 22%,
+      var(--pl-skel-highlight, var(--pl-surface-hover)) 50%,
+      transparent 78%
+    );
+    background-size: 220% 100%;
+    background-attachment: fixed;
+    animation: pl-skel-shimmer 1.65s linear infinite;
+  }
+}
+
+@media (forced-colors: active) {
+  .pl-news-skel > span {
+    forced-color-adjust: none;
+    background-image: none;
     animation: none;
   }
 }

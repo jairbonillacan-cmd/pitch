@@ -58,9 +58,23 @@ export function BlockedUsersSection({ enabled, initialBlocked, fetcher }: Blocke
       {!enabled ? (
         <SofascoreEmptyState title="Inicia sesión para administrar a quién bloqueas en Comunidad." />
       ) : remote.loading && blocked.length === 0 ? (
-        <p className="pl-acct-blocked-status" role="status">
-          Cargando usuarios bloqueados…
-        </p>
+        <div
+          className="space-y-2.5 py-1"
+          role="status"
+          aria-busy="true"
+          aria-label="Cargando usuarios bloqueados"
+        >
+          <span className="sr-only">Cargando usuarios bloqueados</span>
+          {[0, 1].map((idx) => (
+            <div key={`blk-sk-${idx}`} className="flex items-center justify-between gap-3">
+              <div className="space-y-1.5 flex-1">
+                <span className="pl-skel-bar h-4 w-36 rounded" />
+                <span className="pl-skel-bar h-3 w-24 rounded" />
+              </div>
+              <span className="pl-skel-bar h-9 w-24 rounded-xl shrink-0" />
+            </div>
+          ))}
+        </div>
       ) : remote.error && blocked.length === 0 ? (
         <p className="pl-acct-blocked-status" role="alert">
           No pudimos cargar la lista. Inténtalo de nuevo más tarde.
@@ -68,7 +82,7 @@ export function BlockedUsersSection({ enabled, initialBlocked, fetcher }: Blocke
       ) : blocked.length === 0 ? (
         <SofascoreEmptyState title="No has bloqueado a nadie. Puedes hacerlo desde el menú de cualquier publicación o perfil." />
       ) : (
-        <ul className="pl-acct-blocked-list" aria-label="Usuarios bloqueados">
+        <ul className="pl-acct-blocked-list pl-soft-reveal" aria-label="Usuarios bloqueados">
           {blocked.map((user) => (
             <li key={user.userId} className="pl-acct-blocked-row" data-blocked-user={user.handle}>
               <span className="pl-acct-blocked-copy">

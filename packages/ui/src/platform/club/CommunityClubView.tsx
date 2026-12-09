@@ -457,7 +457,7 @@ function CommunityContent(): React.JSX.Element {
         idPrefix="pl-com"
         className="pl-com-tabs"
       />
-      <TabPanel tabKey={tab} idPrefix="pl-com" className="pl-com-panel">
+      <TabPanel key={tab} tabKey={tab} idPrefix="pl-com" className="pl-com-panel pl-soft-reveal">
         {tab === "para-ti" ? (
           <div className="pl-com-cols">
             <div className="pl-com-main">

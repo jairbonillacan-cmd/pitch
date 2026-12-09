@@ -968,7 +968,8 @@ export function CompareHubView({
                       </div>
 
                       <div
-                        className="pl-mc-metrics-stack"
+                        key={`team-cmp:${activeTeamComparison.teamA.slug}:${activeTeamComparison.teamB.slug}`}
+                        className="pl-mc-metrics-stack pl-soft-reveal pl-soft-busy"
                         aria-busy={loading ? "true" : undefined}
                       >
                         {activeTeamComparison.metrics.map((row) => {
@@ -1187,7 +1188,8 @@ export function CompareHubView({
 
                     {activePlayerComparison.metrics.length > 0 ? (
                       <div
-                        className="pl-mc-metrics-stack"
+                        key={`player-cmp:${activePlayerComparison.playerA.ref}:${activePlayerComparison.playerB.ref}`}
+                        className="pl-mc-metrics-stack pl-soft-reveal pl-soft-busy"
                         aria-busy={loading ? "true" : undefined}
                       >
                         {activePlayerComparison.metrics.map((row) => {
@@ -1226,14 +1228,35 @@ export function CompareHubView({
                     )}
                   </div>
                 </SofascoreCard>
+              ) : loading ? (
+                <div
+                  className="pl-skel-card rounded-2xl p-5 space-y-4"
+                  role="status"
+                  aria-busy="true"
+                  aria-label="Cargando comparativa de jugadores"
+                >
+                  <span className="sr-only">Cargando jugadores</span>
+                  <div className="grid grid-cols-2 gap-4">
+                    {[0, 1].map((idx) => (
+                      <div key={`pl-cmp-sk-${idx}`} className="flex items-center gap-3">
+                        <span className="pl-skel-bar h-12 w-12 rounded-full shrink-0" />
+                        <div className="flex-1 space-y-1.5">
+                          <span className="pl-skel-bar h-4 w-3/4 rounded" />
+                          <span className="pl-skel-bar h-3 w-1/2 rounded" />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="space-y-2.5 pt-1">
+                    {[0, 1, 2, 3, 4].map((idx) => (
+                      <span key={`pl-m-sk-${idx}`} className="pl-skel-bar h-8 w-full rounded-lg" />
+                    ))}
+                  </div>
+                </div>
               ) : (
                 <SofascoreEmptyState
-                  title={loading ? "Cargando jugadores…" : "Elige dos jugadores"}
-                  description={
-                    loading
-                      ? "Consultando las nóminas activas de la competencia seleccionada."
-                      : "Selecciona dos jugadores de la liga para comparar sus métricas de temporada."
-                  }
+                  title="Elige dos jugadores"
+                  description="Selecciona dos jugadores de la liga para comparar sus métricas de temporada."
                 />
               )}
             </div>

@@ -35,7 +35,9 @@ export function LazyCalibrationCurveChart(
         </div>
       }
     >
-      <LazyCalibrationCurveChartImpl {...props} />
+      <div className="pl-soft-reveal">
+        <LazyCalibrationCurveChartImpl {...props} />
+      </div>
     </Suspense>
   );
 }
@@ -59,7 +61,9 @@ export function LazyCalibrationHonestyLab(
         </div>
       }
     >
-      <LazyCalibrationHonestyLabImpl {...props} />
+      <div className="pl-soft-reveal">
+        <LazyCalibrationHonestyLabImpl {...props} />
+      </div>
     </Suspense>
   );
 }

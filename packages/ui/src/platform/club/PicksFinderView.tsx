@@ -1591,7 +1591,12 @@ export function PicksFinderClubView({
                   />
                 </div>
               ) : groupMode === "match" ? (
-                <div className="pl-scr-groups" data-screener-view="match">
+                <div
+                  key={`match:${timing}`}
+                  className="pl-scr-groups pl-soft-reveal pl-soft-busy"
+                  data-screener-view="match"
+                  data-loading-soft={screenerPageFetch.loading ? "true" : undefined}
+                >
                   {visibleMatchGroups.map(({ game, liveEntry, items }) => {
                     const isCollapsed = collapsedGroups.has(`m:${game.id}`);
                     const matchCap = perMatchVisibleCounts[game.id] ?? PER_MATCH_INITIAL_PICKS;
@@ -1672,7 +1677,12 @@ export function PicksFinderClubView({
                   ) : null}
                 </div>
               ) : groupMode === "market" ? (
-                <div className="pl-scr-groups" data-screener-view="market">
+                <div
+                  key={`market:${timing}`}
+                  className="pl-scr-groups pl-soft-reveal pl-soft-busy"
+                  data-screener-view="market"
+                  data-loading-soft={screenerPageFetch.loading ? "true" : undefined}
+                >
                   {groupedByMarket.map((grp) => {
                     const isCollapsed = collapsedGroups.has(`k:${grp.key}`);
                     return (

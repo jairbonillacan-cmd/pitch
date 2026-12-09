@@ -1496,7 +1496,17 @@ export function PickEvidenceLabDrawer({
                   role="progressbar"
                   aria-label="Cargando serie histórica de partidos"
                   aria-busy="true"
-                />
+                >
+                  <span className="pl-pick-lab-skel-line" aria-hidden="true" />
+                  {[42, 68, 54, 82, 48, 74, 62, 86, 52, 70].map((pct, idx) => (
+                    <span
+                      key={`lab-skel-${idx}`}
+                      className="pl-pick-lab-skel-col"
+                      style={{ height: `${pct}%` }}
+                      aria-hidden="true"
+                    />
+                  ))}
+                </div>
               ) : filteredBars.length > 0 ? (
                 <>
                   <div className="pl-pick-lab-plot-wrap">

@@ -244,6 +244,7 @@ function EmblemGraphic({
     key: string;
     stage: "fallback" | "initials";
   } | null>(null);
+  const [loadedSrc, setLoadedSrc] = useState<string | null>(null);
   const imgRef = useRef<HTMLImageElement | null>(null);
 
   const stage: "primary" | "fallback" | "initials" = !resolved.src
@@ -260,6 +261,7 @@ function EmblemGraphic({
         : null;
 
   const isCurrentExternal = Boolean(currentSrc && !currentSrc.startsWith("/"));
+  const isEmblemLoaded = Boolean(eager || (currentSrc && loadedSrc === currentSrc));
 
   const advanceFallback = () => {
     if (
@@ -281,7 +283,9 @@ function EmblemGraphic({
       (isCurrentExternal && (img.naturalWidth <= 1 || img.naturalHeight <= 1))
     ) {
       advanceFallback();
+      return;
     }
+    setLoadedSrc((prev) => (prev === currentSrc ? prev : currentSrc));
   }, [
     currentSrc,
     isCurrentExternal,
@@ -332,6 +336,7 @@ function EmblemGraphic({
     <span
       className={badgeClassName}
       data-emblem-kind={kind}
+      data-emblem-loaded={isEmblemLoaded ? "true" : "false"}
       data-emblem-source={
         currentSrc.startsWith("/brand/official/")
           ? "official"
@@ -365,7 +370,9 @@ function EmblemGraphic({
               event.currentTarget.naturalHeight <= 1)
           ) {
             advanceFallback();
+            return;
           }
+          setLoadedSrc(currentSrc);
         }}
       />
     </span>
