@@ -3,7 +3,7 @@
 import React, { Suspense, lazy, useId, useRef, useState } from "react";
 import { LeagueBadge, TeamBadge } from "../../sports-badges";
 import { useSafeEffect } from "../hooks";
-import { MEMBERSHIP_SPEC } from "../spacetime-catalog";
+import { MEMBERSHIP_SPEC } from "../membership-spec";
 import {
   cancelPreviewTransfer,
   createOrUpdatePreviewTransfer,

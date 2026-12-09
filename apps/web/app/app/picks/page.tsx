@@ -1,4 +1,5 @@
 import "../../atomic-kit.css";
+import "../../picks-evidence.css";
 import "../../picks-screener.css";
 import React, { Suspense } from "react";
 import { PlatformGamesSupplement } from "@pitchlab/ui/games-supplement";

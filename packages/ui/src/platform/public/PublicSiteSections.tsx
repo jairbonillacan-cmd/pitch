@@ -10,6 +10,7 @@ import {
   type EditorialKpiItem,
 } from "../../components/ui/primitives";
 import { ProbSplit, PublicLeagueBadge, PublicTeamBadge } from "../../public-badges";
+import { computeModelCalibration } from "../calibration-math";
 import {
   LazyCalibrationCurveChart as CalibrationCurveChart,
   LazyCalibrationHonestyLab as CalibrationHonestyLab,
@@ -1117,6 +1118,7 @@ export function ResultadosPageSurface({
   hasSession?: boolean;
 }): React.JSX.Element {
   const stats = computePublicResultsSummary(results);
+  const calibrationSummary = results.length > 0 ? computeModelCalibration(results) : null;
   const effectiveBoardResults = boardResults ?? results;
   const coveredLeagueCount = new Set(effectiveBoardResults.map((item) => item.league)).size;
   const kpiItems: EditorialKpiItem[] = [
@@ -1202,9 +1204,9 @@ export function ResultadosPageSurface({
             </a>
           </div>
 
-          {results.length > 0 ? (
+          {calibrationSummary ? (
             <CalibrationCurveChart
-              samples={results.map((r) => ({ p: r.p, hit: r.hit }))}
+              summaryOverride={calibrationSummary}
               title="Curva de calibración observada"
               subtitle="Comparación directa entre la probabilidad publicada antes del partido y el porcentaje real cumplido."
             />

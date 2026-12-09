@@ -3,7 +3,7 @@ import "../../../../referee-rigor.css";
 import "../../../../live.css";
 import "../../../../pre-match.css";
 import "../../../../sport-outlook.css";
-import "../../../../picks-screener.css";
+import "../../../../picks-evidence.css";
 import "../../../../atomic-kit.css";
 import "../../../../match-deep-panels.css";
 import React, { Suspense } from "react";

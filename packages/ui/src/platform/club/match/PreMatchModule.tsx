@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useId, useMemo, useRef, useState } from "react";
+import React, { Suspense, lazy, useId, useMemo, useRef, useState } from "react";
 import { isLiveCapableLeague, type LiveMatchDetail } from "@pitchlab/contracts";
 import { PBar, TeamBadge } from "../../../sports";
 import {
@@ -8,13 +8,37 @@ import {
   isPickUnlocked,
   isPreGameIntelUnlocked,
 } from "../../access-guard";
-import {
-  AtomicAveragePositionsPitch,
-  type AtomicAveragePositionPlayer,
-} from "../../atomic/AtomicAveragePositionsPitch";
+import type { AtomicAveragePositionPlayer } from "../../atomic/AtomicAveragePositionsPitch";
 import { AtomicFormStrip, parseAtomicForm } from "../../atomic/AtomicFormStrip";
 import { AtomicLineupPitch } from "../../atomic/AtomicLineupPitch";
-import { AtomicShotmapPitch, type AtomicShotItem } from "../../atomic/AtomicShotmapPitch";
+import type { AtomicShotItem } from "../../atomic/AtomicShotmapPitch";
+
+const LazyAtomicShotmapPitch = lazy(() =>
+  import("../../atomic/AtomicShotmapPitch").then((m) => ({
+    default: m.AtomicShotmapPitch,
+  })),
+);
+
+const LazyAtomicAveragePositionsPitch = lazy(() =>
+  import("../../atomic/AtomicAveragePositionsPitch").then((m) => ({
+    default: m.AtomicAveragePositionsPitch,
+  })),
+);
+
+function PitchCanvasFallback({ label }: { readonly label: string }): React.JSX.Element {
+  return (
+    <div
+      className="pl-skel-card rounded-2xl p-4 space-y-2.5"
+      style={{ minHeight: 220 }}
+      role="status"
+      aria-busy="true"
+      aria-label={label}
+    >
+      <div className="pl-skel-bar h-3.5 w-36 rounded" />
+      <div className="pl-skel-bar h-40 w-full rounded-xl" />
+    </div>
+  );
+}
 import { MaestroIcon } from "../../components/MaestroPrimitives";
 import { RefereeRigorBadge } from "../../components/RefereeRigorBadge";
 import { useSafeEffect } from "../../hooks";
@@ -751,20 +775,24 @@ export function PreMatchModule({
             data-pre-match-tactics=""
           >
             {showShotmap ? (
-              <AtomicShotmapPitch
-                shots={explicitShots}
-                homeLabel={game.home.shortName}
-                awayLabel={game.away.shortName}
-              />
+              <Suspense fallback={<PitchCanvasFallback label="Cargando mapa de tiros" />}>
+                <LazyAtomicShotmapPitch
+                  shots={explicitShots}
+                  homeLabel={game.home.shortName}
+                  awayLabel={game.away.shortName}
+                />
+              </Suspense>
             ) : null}
             {showAvgPositions && averagePositions ? (
-              <AtomicAveragePositionsPitch
-                players={averagePositions}
-                homeLabel={game.home.shortName}
-                awayLabel={game.away.shortName}
-                homeFormation={activeLineups?.homeFormation}
-                awayFormation={activeLineups?.awayFormation}
-              />
+              <Suspense fallback={<PitchCanvasFallback label="Cargando posiciones promedio" />}>
+                <LazyAtomicAveragePositionsPitch
+                  players={averagePositions}
+                  homeLabel={game.home.shortName}
+                  awayLabel={game.away.shortName}
+                  homeFormation={activeLineups?.homeFormation}
+                  awayFormation={activeLineups?.awayFormation}
+                />
+              </Suspense>
             ) : null}
           </div>
         ) : null}

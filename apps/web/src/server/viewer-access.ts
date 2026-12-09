@@ -48,10 +48,32 @@ export function initialsOf(name: string): string {
 
 let db: Db | null = null;
 
-async function hasValidBetaCookie(): Promise<boolean> {
-  if (!isBetaPinEnabled()) return false;
+function hasBetterAuthSessionHint(requestHeaders: Headers): boolean {
+  const cookieHeader = requestHeaders.get("cookie") ?? "";
+  if (!cookieHeader) return false;
+  return /(?:^|;\s*)(?:__Secure-|__Host-)?better-auth\./i.test(cookieHeader);
+}
+
+async function readRequestHeadersSafe(): Promise<Headers | null> {
   try {
-    const token = (await cookies()).get(getBetaCookieName())?.value;
+    return await headers();
+  } catch (err) {
+    void err;
+    return null;
+  }
+}
+
+async function hasValidBetaCookie(requestHeaders?: Headers | null): Promise<boolean> {
+  if (!isBetaPinEnabled()) return false;
+  const betaCookieName = getBetaCookieName();
+  if (requestHeaders) {
+    const rawCookie = requestHeaders.get("cookie") ?? "";
+    if (!rawCookie || !rawCookie.includes(`${betaCookieName}=`)) {
+      return false;
+    }
+  }
+  try {
+    const token = (await cookies()).get(betaCookieName)?.value;
     return await verifyBetaCookieToken(token);
   } catch (err) {
     void err;
@@ -60,11 +82,14 @@ async function hasValidBetaCookie(): Promise<boolean> {
 }
 
 export const getViewerAccountUserId = cache(async (): Promise<string | null> => {
-  const auth = getAuth();
   const url = process.env.DATABASE_URL;
-  if (!auth || !url) return null;
+  if (!url) return null;
+  const requestHeaders = await readRequestHeadersSafe();
+  if (!requestHeaders || !hasBetterAuthSessionHint(requestHeaders)) return null;
+  const auth = getAuth();
+  if (!auth) return null;
   try {
-    const session = await auth.api.getSession({ headers: await headers() });
+    const session = await auth.api.getSession({ headers: requestHeaders });
     if (!session) return null;
     db ??= createDb(url);
     return await profileIdForAuthUser(db, session.user.id);
@@ -75,54 +100,57 @@ export const getViewerAccountUserId = cache(async (): Promise<string | null> => 
 });
 
 export const getViewerAccess = cache(async (): Promise<ViewerAccess> => {
-  const auth = getAuth();
+  const requestHeaders = await readRequestHeadersSafe();
   const url = process.env.DATABASE_URL;
-  if (auth && url) {
-    try {
-      const session = await auth.api.getSession({ headers: await headers() });
-      if (session) {
-        db ??= createDb(url);
-        const now = new Date();
-        const snap = await loadViewerAccessByAuthUserId(db, session.user.id, now);
-        if (!snap) {
+  if (url && requestHeaders && hasBetterAuthSessionHint(requestHeaders)) {
+    const auth = getAuth();
+    if (auth) {
+      try {
+        const session = await auth.api.getSession({ headers: requestHeaders });
+        if (session) {
+          db ??= createDb(url);
+          const now = new Date();
+          const snap = await loadViewerAccessByAuthUserId(db, session.user.id, now);
+          if (!snap) {
+            return {
+              via: "account",
+              signupComplete: false,
+              fullAccess: false,
+              isAdmin: false,
+              isTipster: false,
+              profile: null,
+            };
+          }
+          const verifiedAdmin = Boolean(session.user.emailVerified) && isAdminEmail(session.user.email);
+          const displayName =
+            snap.profile.displayName?.trim() ||
+            session.user.name?.trim() ||
+            session.user.email.split("@")[0] ||
+            "Socio";
+          const profile: AccountProfile = {
+            handle: snap.profile.handle ?? null,
+            displayName,
+            initials: initialsOf(displayName),
+            avatarUrl: snap.profile.avatarUrl ?? null,
+            referralCode: snap.profile.referralCode ?? null,
+            suggestedHandle: snap.profile.handle ? null : await suggestHandle(db, displayName),
+          };
           return {
             via: "account",
-            signupComplete: false,
-            fullAccess: false,
-            isAdmin: false,
-            isTipster: false,
-            profile: null,
+            signupComplete: snap.signupComplete,
+            fullAccess: snap.signupComplete && (snap.hasActivePass || verifiedAdmin),
+            isAdmin: snap.signupComplete && verifiedAdmin,
+            isTipster: snap.signupComplete && snap.isTipster,
+            profile,
           };
         }
-        const verifiedAdmin = Boolean(session.user.emailVerified) && isAdminEmail(session.user.email);
-        const displayName =
-          snap.profile.displayName?.trim() ||
-          session.user.name?.trim() ||
-          session.user.email.split("@")[0] ||
-          "Socio";
-        const profile: AccountProfile = {
-          handle: snap.profile.handle ?? null,
-          displayName,
-          initials: initialsOf(displayName),
-          avatarUrl: snap.profile.avatarUrl ?? null,
-          referralCode: snap.profile.referralCode ?? null,
-          suggestedHandle: snap.profile.handle ? null : await suggestHandle(db, displayName),
-        };
-        return {
-          via: "account",
-          signupComplete: snap.signupComplete,
-          fullAccess: snap.signupComplete && (snap.hasActivePass || verifiedAdmin),
-          isAdmin: snap.signupComplete && verifiedAdmin,
-          isTipster: snap.signupComplete && snap.isTipster,
-          profile,
-        };
+      } catch (err) {
+        logSecurityEvent("warn", "viewer_access_session_read_failed", { error: err });
       }
-    } catch (err) {
-      logSecurityEvent("warn", "viewer_access_session_read_failed", { error: err });
     }
   }
 
-  if (await hasValidBetaCookie()) {
+  if (await hasValidBetaCookie(requestHeaders)) {
     return {
       via: "beta",
       signupComplete: true,

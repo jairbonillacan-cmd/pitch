@@ -3,7 +3,7 @@
 import React, { useRef, useState } from "react";
 import { UltraTag } from "../components/MaestroPrimitives";
 import { useSafeEffect } from "../hooks";
-import { MEMBERSHIP_SPEC } from "../spacetime-catalog";
+import { MEMBERSHIP_SPEC } from "../membership-spec";
 
 const PL_ISOTYPE_PATH =
   "M8 8H42L56 22V32L44 44H28L44 28V26L38 20H8ZM8 30H32L20 42V56H8Z";

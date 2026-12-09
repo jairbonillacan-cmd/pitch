@@ -219,16 +219,19 @@ describe("Fase 2B · Performance web/móvil, contratos C1/C3/C4, lazy views, dra
     expect(screenerSrc).toContain('leagueRef.current === "all"');
   });
 
-  it("picks-screener.css elimina transición content-visibility y aplica animación top-layer y overscroll-behavior-y", () => {
-    const css = readText(path.join(WEB_ROOT, "app/picks-screener.css"));
-    expect(css).not.toContain("block-size, content-visibility");
-    expect(css).toContain(":where(:not([data-closing]))");
-    expect(css).toContain(".pl-bb-dialog");
-    expect(css).toContain(".pl-pick-lab-dialog");
-    expect(css).toContain(".pl-pick-lab-backdrop");
-    expect(css).toContain("overscroll-behavior-y: contain");
-    expect(css).toContain("@starting-style");
-    expect(css).not.toMatch(/backdrop-filter\s*:/i);
+  it("picks-screener.css y picks-evidence.css eliminan transición content-visibility y aplican animación top-layer y overscroll-behavior-y", () => {
+    const screenerCss = readText(path.join(WEB_ROOT, "app/picks-screener.css"));
+    const evidenceCss = readText(path.join(WEB_ROOT, "app/picks-evidence.css"));
+    for (const css of [screenerCss, evidenceCss]) {
+      expect(css).not.toContain("block-size, content-visibility");
+      expect(css).toContain(":where(:not([data-closing]))");
+      expect(css).toContain("overscroll-behavior-y: contain");
+      expect(css).toContain("@starting-style");
+      expect(css).not.toMatch(/backdrop-filter\s*:/i);
+    }
+    expect(evidenceCss).toContain(".pl-bb-dialog");
+    expect(screenerCss).toContain(".pl-pick-lab-dialog");
+    expect(screenerCss).toContain(".pl-pick-lab-backdrop");
   });
 
   it("cta-ball-cards.webp y hero-light.webp están comprimidas <= 95 KB conservando dimensiones intrínsecas", () => {

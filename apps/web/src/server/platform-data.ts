@@ -520,6 +520,7 @@ const singleLeagueBundleCache = new BoundedStampCache<DatasetMemoBundle>(24);
 let stage1MemberSelectiveMemo: { readonly key: string; readonly at: number; readonly dataset: PlatformDataset } | null = null;
 let stage1VisitorSelectiveMemo: { readonly key: string; readonly at: number; readonly dataset: PlatformDataset } | null = null;
 let propsSelectiveMemo: { readonly key: string; readonly at: number; readonly items: PlayerPropItem[] } | null = null;
+let publicPreviewSelectiveMemo: { readonly key: string; readonly at: number; readonly dataset: PlatformDataset } | null = null;
 const previewStaticCache = new BoundedStampCache<Omit<GamePreviewPayload, "detail" | "ok"> & { readonly staticDetail: PlatformGameDetail }>(256);
 const previewWireCache = new BoundedStampCache<string>(256);
 
@@ -530,6 +531,7 @@ export function clearPlatformDataCachesForTests(): void {
   stage1MemberSelectiveMemo = null;
   stage1VisitorSelectiveMemo = null;
   propsSelectiveMemo = null;
+  publicPreviewSelectiveMemo = null;
   previewStaticCache.clear();
   previewWireCache.clear();
   clearPropsExplorerCachesForTests();
@@ -1000,6 +1002,88 @@ export function loadExtendedShellSerializedJson(
 export const buildServerRawPlatformDataset = cache(function buildServerRawPlatformDatasetCached(): PlatformDataset {
   return getDatasetMemoBundle().value;
 });
+
+export function loadSelectivePublicPreviewDataset(
+  preferredLeagues: readonly string[],
+  maxLeagues = 4,
+): PlatformDataset | null {
+  const now = Date.now();
+  const mxDay = mxDayId(new Date(now));
+  if (datasetMemo) {
+    const fullStamp = getPlatformDataFilesStamp();
+    if (isDatasetMemoFresh(datasetMemo, now, fullStamp, mxDay)) {
+      return datasetMemo.value;
+    }
+  }
+
+  const shellIndex = readShellIndexEntryFast();
+  const validProductSet = new Set<string>(PRODUCT_LEAGUES);
+  const candidateOrder: ProductLeague[] = [];
+  const seen = new Set<ProductLeague>();
+  for (const raw of preferredLeagues) {
+    if (validProductSet.has(raw)) {
+      const league = raw as ProductLeague;
+      if (!seen.has(league)) {
+        seen.add(league);
+        candidateOrder.push(league);
+      }
+    }
+  }
+  for (const lg of PRODUCT_LEAGUES) {
+    if (!seen.has(lg)) {
+      seen.add(lg);
+      candidateOrder.push(lg);
+    }
+  }
+
+  const selectedLeagues: ProductLeague[] = [];
+  if (shellIndex) {
+    for (const lg of candidateOrder) {
+      const data = shellIndex.leagues[lg]?.data;
+      if (!data || data.games.length === 0) continue;
+      const hasUsable = data.games.some(
+        (g) => g.status === "FT" || Boolean(g.x12 || g.projection || (g.picks?.length ?? 0) > 0),
+      );
+      if (!hasUsable) continue;
+      selectedLeagues.push(lg);
+      if (selectedLeagues.length >= maxLeagues) break;
+    }
+  } else {
+    for (const lg of candidateOrder) {
+      selectedLeagues.push(lg);
+      if (selectedLeagues.length >= maxLeagues) break;
+    }
+  }
+
+  if (selectedLeagues.length === 0) return null;
+
+  const stamp = getPlatformDataFilesStamp(selectedLeagues);
+  const memoKey = `${selectedLeagues.join(",")}|${stamp}|${mxDay}`;
+  if (
+    publicPreviewSelectiveMemo &&
+    publicPreviewSelectiveMemo.key === memoKey &&
+    now - publicPreviewSelectiveMemo.at < DATASET_WINDOW_MS
+  ) {
+    return publicPreviewSelectiveMemo.dataset;
+  }
+
+  const selectedEnvelopes = loadSelectedLeagueSnapshots(selectedLeagues);
+  const inputs = buildInputsFromEnvelopes(selectedEnvelopes, selectedLeagues);
+  const dataset = buildPlatformDataset(inputs);
+  const result: PlatformDataset = {
+    ...dataset,
+    serverNowUtc: new Date(now).toISOString(),
+    teams: [],
+    playerProps: [],
+  };
+  const resolvedStamp = getPlatformDataFilesStamp(selectedLeagues);
+  publicPreviewSelectiveMemo = {
+    key: `${selectedLeagues.join(",")}|${resolvedStamp}|${mxDay}`,
+    at: now,
+    dataset: result,
+  };
+  return result;
+}
 
 function buildServerRawPlatformDatasetUncachedWithEnvelopes(): {
   readonly dataset: PlatformDataset;

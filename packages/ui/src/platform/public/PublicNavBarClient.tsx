@@ -16,6 +16,17 @@ export const PUBLIC_NAV_ITEMS: ReadonlyArray<{
   { href: "/precio", label: "Precio" },
 ];
 
+interface PriorityRequestInit extends RequestInit {
+  priority?: "high" | "low" | "auto";
+}
+
+interface BackgroundTaskScheduler {
+  postTask?: (
+    callback: () => void,
+    options?: { priority?: "user-blocking" | "user-visible" | "background"; signal?: AbortSignal },
+  ) => Promise<void>;
+}
+
 const LANDING_NAV_ITEMS = [
   { href: "#que-obtienes", label: "Funciones" },
   { href: "#motores", label: "Motores" },
@@ -51,21 +62,43 @@ export function PublicNavBarClient({
     if (typeof window === "undefined" || typeof fetch !== "function") return;
     const controller = new AbortController();
     let alive = true;
-    fetch("/api/public/session", {
-      credentials: "same-origin",
-      signal: controller.signal,
-    })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data: { authenticated?: boolean } | null) => {
-        if (alive && !controller.signal.aborted && data?.authenticated === true) {
-          setDetectedSession(true);
-        }
-      })
-      .catch((err: unknown) => {
-        void err;
-      });
+    let fallbackTimer: number | null = null;
+
+    const runSessionCheck = (): void => {
+      if (!alive || controller.signal.aborted) return;
+      const init: PriorityRequestInit = {
+        credentials: "same-origin",
+        signal: controller.signal,
+        priority: "low",
+      };
+      fetch("/api/public/session", init)
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data: { authenticated?: boolean } | null) => {
+          if (alive && !controller.signal.aborted && data?.authenticated === true) {
+            setDetectedSession(true);
+          }
+        })
+        .catch((err: unknown) => {
+          void err;
+        });
+    };
+
+    const sched = (window as Window & { scheduler?: BackgroundTaskScheduler }).scheduler;
+    if (sched && typeof sched.postTask === "function") {
+      sched
+        .postTask(runSessionCheck, { priority: "background", signal: controller.signal })
+        .catch((err: unknown) => {
+          void err;
+        });
+    } else {
+      fallbackTimer = window.setTimeout(runSessionCheck, 0);
+    }
+
     return () => {
       alive = false;
+      if (fallbackTimer !== null) {
+        window.clearTimeout(fallbackTimer);
+      }
       controller.abort();
     };
   }, [hasSession]);

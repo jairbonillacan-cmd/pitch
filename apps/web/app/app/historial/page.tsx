@@ -1,3 +1,4 @@
+import "../../daily-calendar.css";
 import "../../record-v2.css";
 import React from "react";
 import { PlatformGamesSupplement } from "@pitchlab/ui/games-supplement";
