@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "serie-a",
   "season": "serie-a-2026-27",
-  "updatedAt": "2026-12-09T14:05:35.223Z",
+  "updatedAt": "2026-12-10T01:26:08.893Z",
   "matches": [
     {
       "id": "serie-a:2026-27:genoa-cfc:napoli",
@@ -236,10 +236,10 @@
       "neutralSite": false
     },
     {
-      "id": "serie-a-sr-401874939",
+      "id": "serie-a:2026-27:fiorentina:torino",
       "date": "2026-09-05",
-      "startTime": "2026-09-05T13:00Z",
-      "round": null,
+      "startTime": "2026-09-05T12:00:00Z",
+      "round": "Jornada 3",
       "homeTeam": "serie-a.fiorentina",
       "awayTeam": "serie-a.torino",
       "homeScore": 1,
@@ -247,10 +247,10 @@
       "neutralSite": false
     },
     {
-      "id": "serie-a-sr-401874937",
+      "id": "serie-a:2026-27:inter:napoli",
       "date": "2026-09-05",
-      "startTime": "2026-09-05T16:00Z",
-      "round": null,
+      "startTime": "2026-09-05T12:00:00Z",
+      "round": "Jornada 3",
       "homeTeam": "serie-a.internazionale-milano",
       "awayTeam": "serie-a.napoli",
       "homeScore": 3,
@@ -258,10 +258,10 @@
       "neutralSite": false
     },
     {
-      "id": "serie-a-sr-401874781",
+      "id": "serie-a:2026-27:roma:atalanta",
       "date": "2026-09-05",
-      "startTime": "2026-09-05T18:45Z",
-      "round": null,
+      "startTime": "2026-09-05T12:00:00Z",
+      "round": "Jornada 3",
       "homeTeam": "serie-a.roma",
       "awayTeam": "serie-a.atalanta-bc",
       "homeScore": 2,

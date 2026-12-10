@@ -5,7 +5,7 @@
   "season": "coppa-italia-2026-27",
   "seasonLabel": "2026/27",
   "periodLabel": "Round of 64",
-  "updatedAt": "2026-12-08T22:14:22.285Z",
+  "updatedAt": "2026-12-10T01:18:54.991Z",
   "source": "pitchlab-football-v2",
   "provenance": "derived",
   "isDemo": false,
@@ -471,6 +471,17 @@
       "gamesPlayed": 0,
       "adjustedFor": 1.45,
       "adjustedAgainst": 1.45
+    },
+    "coppa-italia.milan": {
+      "teamId": "coppa-italia.milan",
+      "name": "AC Milan",
+      "shortName": "Milan",
+      "code": "MIL",
+      "forPerGame": 1.45,
+      "againstPerGame": 1.45,
+      "gamesPlayed": 0,
+      "adjustedFor": 1.45,
+      "adjustedAgainst": 1.45
     }
   },
   "games": [
@@ -504,7 +515,7 @@
       "result": {
         "home": 0,
         "away": 2,
-        "observedAt": "2026-12-08T22:14:22.285Z",
+        "observedAt": "2026-12-10T01:18:54.991Z",
         "source": "pitchlab-feed"
       }
     },
@@ -538,7 +549,7 @@
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-12-08T22:14:22.285Z",
+        "observedAt": "2026-12-10T01:18:54.991Z",
         "source": "pitchlab-feed"
       }
     },
@@ -572,7 +583,7 @@
       "result": {
         "home": 3,
         "away": 0,
-        "observedAt": "2026-12-08T22:14:22.285Z",
+        "observedAt": "2026-12-10T01:18:54.991Z",
         "source": "pitchlab-feed"
       }
     },
@@ -606,7 +617,7 @@
       "result": {
         "home": 2,
         "away": 0,
-        "observedAt": "2026-12-08T22:14:22.285Z",
+        "observedAt": "2026-12-10T01:18:54.991Z",
         "source": "pitchlab-feed"
       }
     },
@@ -640,7 +651,7 @@
       "result": {
         "home": 2,
         "away": 0,
-        "observedAt": "2026-12-08T22:14:22.285Z",
+        "observedAt": "2026-12-10T01:18:54.991Z",
         "source": "pitchlab-feed"
       }
     },
@@ -674,7 +685,7 @@
       "result": {
         "home": 0,
         "away": 2,
-        "observedAt": "2026-12-08T22:14:22.285Z",
+        "observedAt": "2026-12-10T01:18:54.991Z",
         "source": "pitchlab-feed"
       }
     },
@@ -708,7 +719,7 @@
       "result": {
         "home": 0,
         "away": 1,
-        "observedAt": "2026-12-08T22:14:22.285Z",
+        "observedAt": "2026-12-10T01:18:54.991Z",
         "source": "pitchlab-feed"
       }
     },
@@ -742,7 +753,7 @@
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-12-08T22:14:22.285Z",
+        "observedAt": "2026-12-10T01:18:54.991Z",
         "source": "pitchlab-feed"
       }
     },
@@ -776,7 +787,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-08T22:14:22.285Z",
+        "observedAt": "2026-12-10T01:18:54.991Z",
         "source": "pitchlab-feed"
       }
     },
@@ -810,7 +821,7 @@
       "result": {
         "home": 5,
         "away": 2,
-        "observedAt": "2026-12-08T22:14:22.285Z",
+        "observedAt": "2026-12-10T01:18:54.991Z",
         "source": "pitchlab-feed"
       }
     },
@@ -844,7 +855,7 @@
       "result": {
         "home": 1,
         "away": 2,
-        "observedAt": "2026-12-08T22:14:22.285Z",
+        "observedAt": "2026-12-10T01:18:54.991Z",
         "source": "pitchlab-feed"
       }
     },
@@ -878,7 +889,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-12-08T22:14:22.285Z",
+        "observedAt": "2026-12-10T01:18:54.991Z",
         "source": "pitchlab-feed"
       }
     },
@@ -912,7 +923,7 @@
       "result": {
         "home": 3,
         "away": 0,
-        "observedAt": "2026-12-08T22:14:22.285Z",
+        "observedAt": "2026-12-10T01:18:54.991Z",
         "source": "pitchlab-feed"
       }
     },
@@ -946,7 +957,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-12-08T22:14:22.285Z",
+        "observedAt": "2026-12-10T01:18:54.991Z",
         "source": "pitchlab-feed"
       }
     },
@@ -980,7 +991,7 @@
       "result": {
         "home": 0,
         "away": 2,
-        "observedAt": "2026-12-08T22:14:22.285Z",
+        "observedAt": "2026-12-10T01:18:54.991Z",
         "source": "pitchlab-feed"
       }
     },
@@ -1014,7 +1025,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-08T22:14:22.285Z",
+        "observedAt": "2026-12-10T01:18:54.991Z",
         "source": "pitchlab-feed"
       }
     },
@@ -1096,6 +1107,33 @@
         "shortName": "Hellas Verona",
         "code": "HEL",
         "logoUrl": "https://sports.bzzoiro.com/img/team/76/?bg=transparent"
+      },
+      "neutralSite": false
+    },
+    {
+      "id": "coppa-italia-2027-01-13-milan-monza-rmxnuc",
+      "league": "coppa-italia",
+      "season": "coppa-italia-2026-27",
+      "week": 5,
+      "round": "Round of 16",
+      "phase": "Round of 16",
+      "startTime": "2027-01-13T20:00:00.000Z",
+      "status": "scheduled",
+      "home": {
+        "id": "coppa-italia.milan",
+        "league": "coppa-italia",
+        "name": "AC Milan",
+        "shortName": "Milan",
+        "code": "MIL",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/63/?bg=transparent"
+      },
+      "away": {
+        "id": "coppa-italia.monza",
+        "league": "coppa-italia",
+        "name": "Monza",
+        "shortName": "Monza",
+        "code": "MON",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/1286/?bg=transparent"
       },
       "neutralSite": false
     }
@@ -1380,11 +1418,11 @@
         "referee": "Giuseppe Mucera",
         "refereeStats": {
           "country": "Italy",
-          "matches": 42,
-          "avgYellow": 0.76,
-          "avgRed": 0.02,
-          "avgFouls": 23.3,
-          "avgGoals": 2.24
+          "matches": 43,
+          "avgYellow": 3.07,
+          "avgRed": 0.37,
+          "avgFouls": 26.1,
+          "avgGoals": 2.26
         },
         "weather": {
           "description": "unknown",
@@ -1681,9 +1719,9 @@
         "refereeStats": {
           "country": "Italy",
           "matches": 40,
-          "avgYellow": 0.97,
-          "avgRed": 0.05,
-          "avgFouls": 27.7,
+          "avgYellow": 4.3,
+          "avgRed": 0.2,
+          "avgFouls": 29.7,
           "avgGoals": 2.45
         },
         "weather": {
@@ -1985,9 +2023,9 @@
         "refereeStats": {
           "country": "Italy",
           "matches": 36,
-          "avgYellow": 0.67,
-          "avgRed": 0.03,
-          "avgFouls": 23.9,
+          "avgYellow": 3.72,
+          "avgRed": 0.17,
+          "avgFouls": 25.7,
           "avgGoals": 2.25
         },
         "weather": {
@@ -2285,9 +2323,9 @@
         "refereeStats": {
           "country": "Italy",
           "matches": 47,
-          "avgYellow": 1.34,
-          "avgRed": 0.09,
-          "avgFouls": 26.8,
+          "avgYellow": 4.15,
+          "avgRed": 0.3,
+          "avgFouls": 26.2,
           "avgGoals": 2.19
         },
         "halfTimeScore": {
@@ -2579,11 +2617,11 @@
         "referee": "Alberto Ruben Arena",
         "refereeStats": {
           "country": "Italy",
-          "matches": 44,
-          "avgYellow": 1.55,
-          "avgRed": 0.05,
-          "avgFouls": 22.8,
-          "avgGoals": 2.75
+          "matches": 45,
+          "avgYellow": 3.69,
+          "avgRed": 0.13,
+          "avgFouls": 25.1,
+          "avgGoals": 2.71
         },
         "halfTimeScore": {
           "home": 2,
@@ -2875,9 +2913,9 @@
         "refereeStats": {
           "country": "Italy",
           "matches": 50,
-          "avgYellow": 1.58,
-          "avgRed": 0.1,
-          "avgFouls": 27.3,
+          "avgYellow": 3.92,
+          "avgRed": 0.24,
+          "avgFouls": 28.4,
           "avgGoals": 2.84
         },
         "weather": {
@@ -3174,9 +3212,9 @@
         "refereeStats": {
           "country": "Italy",
           "matches": 47,
-          "avgYellow": 1.34,
-          "avgRed": 0.09,
-          "avgFouls": 26.8,
+          "avgYellow": 4.15,
+          "avgRed": 0.3,
+          "avgFouls": 26.2,
           "avgGoals": 2.19
         },
         "weather": {
@@ -3473,9 +3511,9 @@
         "refereeStats": {
           "country": "Italy",
           "matches": 43,
-          "avgYellow": 1.07,
-          "avgRed": 0.02,
-          "avgFouls": 28,
+          "avgYellow": 4.67,
+          "avgRed": 0.21,
+          "avgFouls": 30.2,
           "avgGoals": 2.14
         },
         "weather": {
@@ -3777,11 +3815,11 @@
         "referee": "Matteo Marchetti",
         "refereeStats": {
           "country": "Italy",
-          "matches": 54,
-          "avgYellow": 2.8,
-          "avgRed": 0.22,
-          "avgFouls": 25.7,
-          "avgGoals": 2.39
+          "matches": 55,
+          "avgYellow": 3.98,
+          "avgRed": 0.35,
+          "avgFouls": 27.3,
+          "avgGoals": 2.42
         },
         "weather": {
           "description": "clear",
@@ -4078,11 +4116,11 @@
         "referee": "Davide Di Marco",
         "refereeStats": {
           "country": "Italy",
-          "matches": 38,
-          "avgYellow": 1.71,
-          "avgRed": 0.05,
+          "matches": 39,
+          "avgYellow": 3.92,
+          "avgRed": 0.18,
           "avgFouls": 26.3,
-          "avgGoals": 2.82
+          "avgGoals": 2.85
         },
         "weather": {
           "description": "cloudy",
@@ -4379,9 +4417,9 @@
         "refereeStats": {
           "country": "Italy",
           "matches": 40,
-          "avgYellow": 0.97,
-          "avgRed": 0.05,
-          "avgFouls": 27.7,
+          "avgYellow": 4.3,
+          "avgRed": 0.2,
+          "avgFouls": 29.7,
           "avgGoals": 2.45
         },
         "weather": {
@@ -4679,11 +4717,11 @@
         "referee": "Gianluca Manganiello",
         "refereeStats": {
           "country": "Italy",
-          "matches": 47,
-          "avgYellow": 2.38,
-          "avgRed": 0.11,
-          "avgFouls": 23.7,
-          "avgGoals": 2.51
+          "matches": 49,
+          "avgYellow": 3.49,
+          "avgRed": 0.2,
+          "avgFouls": 25.6,
+          "avgGoals": 2.47
         },
         "weather": {
           "description": "clear",
@@ -4980,11 +5018,11 @@
         "referee": "Livio Marinelli",
         "refereeStats": {
           "country": "Italy",
-          "matches": 53,
-          "avgYellow": 2.3,
-          "avgRed": 0.11,
-          "avgFouls": 26.1,
-          "avgGoals": 2.51
+          "matches": 54,
+          "avgYellow": 3.7,
+          "avgRed": 0.3,
+          "avgFouls": 26.7,
+          "avgGoals": 2.52
         },
         "weather": {
           "description": "cloudy",
@@ -5282,9 +5320,9 @@
         "refereeStats": {
           "country": "Italy",
           "matches": 45,
-          "avgYellow": 1.53,
-          "avgRed": 0.04,
-          "avgFouls": 25.8,
+          "avgYellow": 3.64,
+          "avgRed": 0.13,
+          "avgFouls": 27.3,
           "avgGoals": 2.62
         },
         "weather": {
@@ -5583,9 +5621,9 @@
         "refereeStats": {
           "country": "Italy",
           "matches": 42,
-          "avgYellow": 0.9,
-          "avgRed": 0.07,
-          "avgFouls": 25.6,
+          "avgYellow": 4.38,
+          "avgRed": 0.17,
+          "avgFouls": 27,
           "avgGoals": 2.6
         },
         "weather": {
@@ -5883,11 +5921,11 @@
         "referee": "Davide Di Marco",
         "refereeStats": {
           "country": "Italy",
-          "matches": 38,
-          "avgYellow": 1.71,
-          "avgRed": 0.05,
+          "matches": 39,
+          "avgYellow": 3.92,
+          "avgRed": 0.18,
           "avgFouls": 26.3,
-          "avgGoals": 2.82
+          "avgGoals": 2.85
         },
         "weather": {
           "description": "cloudy",
@@ -6743,6 +6781,285 @@
       ],
       "inputsAsOf": "2026-12-08T00:20:18.371Z",
       "publishedAt": "2026-12-08T00:20:18.371Z",
+      "source": "pitchlab-football-v2",
+      "matchContext": {
+        "stageName": "Round of 16"
+      }
+    },
+    "coppa-italia-2027-01-13-milan-monza-rmxnuc": {
+      "game": "coppa-italia-2027-01-13-milan-monza-rmxnuc",
+      "model": {
+        "id": "pitchlab-statistical-coppa-italia",
+        "version": "1.0.0",
+        "status": "reference",
+        "label": "Modelo PitchLab · en validación"
+      },
+      "projection": {
+        "home": 1.1623193327201682,
+        "away": 1.4853114814495108,
+        "total": 2.6476308141696787
+      },
+      "x12": [
+        0.2869035085154933,
+        0.276704773592712,
+        0.43639171712714
+      ],
+      "probabilities": [
+        {
+          "market": "h2h",
+          "selection": "Milan gana",
+          "p": 0.2869035085154933,
+          "fairOdds": 3.4854924053534124
+        },
+        {
+          "market": "h2h",
+          "selection": "Empate",
+          "p": 0.276704773592712,
+          "fairOdds": 3.6139600593660974
+        },
+        {
+          "market": "h2h",
+          "selection": "Monza gana",
+          "p": 0.43639171712714,
+          "fairOdds": 2.2915192033964664
+        },
+        {
+          "market": "double_chance",
+          "selection": "Milan o empate",
+          "p": 0.5636082821082053,
+          "fairOdds": 1.7742819467795068
+        },
+        {
+          "market": "double_chance",
+          "selection": "Monza o empate",
+          "p": 0.713096490719852,
+          "fairOdds": 1.4023347653702887
+        },
+        {
+          "market": "double_chance",
+          "selection": "Sin empate",
+          "p": 0.7232952256426333,
+          "fairOdds": 1.3825613173535332
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 1.5",
+          "line": 1.5,
+          "p": 0.7416791725487971,
+          "fairOdds": 1.3482918720280057
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 2.5",
+          "line": 2.5,
+          "p": 0.49346109624654877,
+          "fairOdds": 2.0265022057592326
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 2.5",
+          "line": 2.5,
+          "p": 0.5065389037534512,
+          "fairOdds": 1.974182027461275
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 3.5",
+          "line": 3.5,
+          "p": 0.2743978204292976,
+          "fairOdds": 3.64434381598036
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 3.5",
+          "line": 3.5,
+          "p": 0.7256021795707024,
+          "fairOdds": 1.3781656507587163
+        },
+        {
+          "market": "btts",
+          "selection": "Sí",
+          "p": 0.5316270523251888,
+          "fairOdds": 1.8810178970883409
+        },
+        {
+          "market": "btts",
+          "selection": "No",
+          "p": 0.4683729476748112,
+          "fairOdds": 2.135050721789967
+        }
+      ],
+      "marketGroups": [
+        {
+          "group": "Resultado",
+          "rows": [
+            {
+              "market": "h2h",
+              "selection": "home",
+              "label": "Milan gana",
+              "p": 0.2869035085154933,
+              "fairOdds": 3.4854924053534124
+            },
+            {
+              "market": "h2h",
+              "selection": "draw",
+              "label": "Empate",
+              "p": 0.276704773592712,
+              "fairOdds": 3.6139600593660974
+            },
+            {
+              "market": "h2h",
+              "selection": "away",
+              "label": "Monza gana",
+              "p": 0.43639171712714,
+              "fairOdds": 2.2915192033964664
+            }
+          ]
+        },
+        {
+          "group": "Doble oportunidad",
+          "rows": [
+            {
+              "market": "double_chance",
+              "selection": "1x",
+              "label": "Milan o empate",
+              "p": 0.5636082821082053,
+              "fairOdds": 1.7742819467795068
+            },
+            {
+              "market": "double_chance",
+              "selection": "x2",
+              "label": "Monza o empate",
+              "p": 0.713096490719852,
+              "fairOdds": 1.4023347653702887
+            },
+            {
+              "market": "double_chance",
+              "selection": "12",
+              "label": "Sin empate",
+              "p": 0.7232952256426333,
+              "fairOdds": 1.3825613173535332
+            }
+          ]
+        },
+        {
+          "group": "Goles totales",
+          "rows": [
+            {
+              "market": "totals",
+              "selection": "over_1.5",
+              "label": "Más de 1.5",
+              "line": 1.5,
+              "p": 0.7416791725487971,
+              "fairOdds": 1.3482918720280057
+            },
+            {
+              "market": "totals",
+              "selection": "over_2.5",
+              "label": "Más de 2.5",
+              "line": 2.5,
+              "p": 0.49346109624654877,
+              "fairOdds": 2.0265022057592326
+            },
+            {
+              "market": "totals",
+              "selection": "under_2.5",
+              "label": "Menos de 2.5",
+              "line": 2.5,
+              "p": 0.5065389037534512,
+              "fairOdds": 1.974182027461275
+            },
+            {
+              "market": "totals",
+              "selection": "over_3.5",
+              "label": "Más de 3.5",
+              "line": 3.5,
+              "p": 0.2743978204292976,
+              "fairOdds": 3.64434381598036
+            },
+            {
+              "market": "totals",
+              "selection": "under_3.5",
+              "label": "Menos de 3.5",
+              "line": 3.5,
+              "p": 0.7256021795707024,
+              "fairOdds": 1.3781656507587163
+            }
+          ]
+        },
+        {
+          "group": "Ambos anotan",
+          "rows": [
+            {
+              "market": "btts",
+              "selection": "yes",
+              "label": "Sí",
+              "p": 0.5316270523251888,
+              "fairOdds": 1.8810178970883409
+            },
+            {
+              "market": "btts",
+              "selection": "no",
+              "label": "No",
+              "p": 0.4683729476748112,
+              "fairOdds": 2.135050721789967
+            }
+          ]
+        }
+      ],
+      "mostLikelyScore": {
+        "home": 1,
+        "away": 1,
+        "p": 0.13204297551914407
+      },
+      "factors": [
+        {
+          "key": "home_attack",
+          "label": "Ataque local",
+          "value": "1.45 goles/partido",
+          "detail": "0 partidos · ajustado a 1.45"
+        },
+        {
+          "key": "away_defense",
+          "label": "Defensa visitante",
+          "value": "0.00 recibidos/partido",
+          "detail": "ajustado a 1.09"
+        },
+        {
+          "key": "away_attack",
+          "label": "Ataque visitante",
+          "value": "2.00 goles/partido",
+          "detail": "ajustado a 1.59"
+        },
+        {
+          "key": "home_defense",
+          "label": "Defensa local",
+          "value": "1.45 recibidos/partido",
+          "detail": "ajustado a 1.45"
+        },
+        {
+          "key": "home_advantage",
+          "label": "Localía",
+          "value": "Incluida",
+          "detail": "Ajuste del modelo PitchLab"
+        },
+        {
+          "key": "sample_size",
+          "label": "Muestra",
+          "value": "0 y 2 partidos",
+          "detail": "Temporada actual"
+        }
+      ],
+      "steps": [
+        "Sincronizando Coppa Italia · corte 10 dic 2026, 01:18",
+        "Fuerza de ataque y defensa · MIL 1.45 / 1.45 · MON 2.00 / 0.00",
+        "Ajuste por localía y tamaño de muestra (0 partidos)",
+        "Proyección de goles 1.16 – 1.49",
+        "Evaluando 196 marcadores posibles",
+        "13 mercados listos · marcador más probable 1–1"
+      ],
+      "inputsAsOf": "2026-12-10T01:18:54.991Z",
+      "publishedAt": "2026-12-10T01:18:54.991Z",
       "source": "pitchlab-football-v2",
       "matchContext": {
         "stageName": "Round of 16"

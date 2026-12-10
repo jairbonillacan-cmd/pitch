@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "bundesliga",
   "season": "bundesliga-2026-27",
-  "updatedAt": "2026-12-09T14:05:35.223Z",
+  "updatedAt": "2026-12-10T01:26:08.893Z",
   "matches": [
     {
       "id": "bundesliga:2026-27:bayern-munchen:stuttgart",
@@ -104,10 +104,10 @@
       "neutralSite": false
     },
     {
-      "id": "bundesliga-sr-401884806",
+      "id": "bundesliga:2026-27:bayer-leverkusen:union-berlin",
       "date": "2026-09-05",
-      "startTime": "2026-09-05T13:30Z",
-      "round": null,
+      "startTime": "2026-09-05T12:00:00Z",
+      "round": "Jornada 2",
       "homeTeam": "bundesliga.bayer-leverkusen",
       "awayTeam": "bundesliga.union-berlin",
       "homeScore": 4,
@@ -115,10 +115,10 @@
       "neutralSite": false
     },
     {
-      "id": "bundesliga-sr-401884804",
+      "id": "bundesliga:2026-27:borussia-monchengladbach:elversberg",
       "date": "2026-09-05",
-      "startTime": "2026-09-05T13:30Z",
-      "round": null,
+      "startTime": "2026-09-05T12:00:00Z",
+      "round": "Jornada 2",
       "homeTeam": "bundesliga.borussia-monchengladbach",
       "awayTeam": "bundesliga.elversberg",
       "homeScore": 3,
@@ -126,10 +126,10 @@
       "neutralSite": false
     },
     {
-      "id": "bundesliga-sr-401884807",
+      "id": "bundesliga:2026-27:hoffenheim:borussia-dortmund",
       "date": "2026-09-05",
-      "startTime": "2026-09-05T13:30Z",
-      "round": null,
+      "startTime": "2026-09-05T12:00:00Z",
+      "round": "Jornada 2",
       "homeTeam": "bundesliga.hoffenheim",
       "awayTeam": "bundesliga.borussia-dortmund",
       "homeScore": 2,
@@ -137,10 +137,10 @@
       "neutralSite": false
     },
     {
-      "id": "bundesliga-sr-401884800",
+      "id": "bundesliga:2026-27:paderborn:freiburg",
       "date": "2026-09-05",
-      "startTime": "2026-09-05T13:30Z",
-      "round": null,
+      "startTime": "2026-09-05T12:00:00Z",
+      "round": "Jornada 2",
       "homeTeam": "bundesliga.paderborn",
       "awayTeam": "bundesliga.freiburg",
       "homeScore": 0,
@@ -148,25 +148,14 @@
       "neutralSite": false
     },
     {
-      "id": "bundesliga-sr-401884802",
+      "id": "bundesliga:2026-27:werder-bremen:rb-leipzig",
       "date": "2026-09-05",
-      "startTime": "2026-09-05T13:30Z",
-      "round": null,
+      "startTime": "2026-09-05T12:00:00Z",
+      "round": "Jornada 2",
       "homeTeam": "bundesliga.werder-bremen",
       "awayTeam": "bundesliga.rb-leipzig",
       "homeScore": 3,
       "awayScore": 1,
-      "neutralSite": false
-    },
-    {
-      "id": "bundesliga-sr-401884801",
-      "date": "2026-09-05",
-      "startTime": "2026-09-05T16:30Z",
-      "round": null,
-      "homeTeam": "bundesliga.schalke",
-      "awayTeam": "bundesliga.bayern-munchen",
-      "homeScore": 0,
-      "awayScore": 0,
       "neutralSite": false
     },
     {

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "serie-b",
   "season": "2026/27",
-  "updatedAt": "2026-12-08T22:14:22.285Z",
+  "updatedAt": "2026-12-10T01:18:54.991Z",
   "matches": [
     {
       "id": "serie-b-2026-08-21-l-r-vicenza-catanzaro-j05jn1",
@@ -1707,6 +1707,61 @@
       "awayTeam": "serie-b.modena",
       "homeScore": 1,
       "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "serie-b-2026-12-09-hellas-verona-avellino-rabpe6",
+      "date": "2026-12-09",
+      "startTime": "2026-12-09T18:00:00.000Z",
+      "round": "Regular season · Matchday 16",
+      "homeTeam": "serie-b.hellas-verona",
+      "awayTeam": "serie-b.avellino",
+      "homeScore": 1,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "serie-b-2026-12-09-palermo-cremonese-a366ai",
+      "date": "2026-12-09",
+      "startTime": "2026-12-09T19:00:00.000Z",
+      "round": "Regular season · Matchday 16",
+      "homeTeam": "serie-b.palermo",
+      "awayTeam": "serie-b.cremonese",
+      "homeScore": 2,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "serie-b-2026-12-09-empoli-sudtirol-q0wudd",
+      "date": "2026-12-09",
+      "startTime": "2026-12-09T19:00:00.000Z",
+      "round": "Regular season · Matchday 16",
+      "homeTeam": "serie-b.empoli",
+      "awayTeam": "serie-b.sudtirol",
+      "homeScore": 0,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "serie-b-2026-12-09-catanzaro-virtus-entella-wfz0qk",
+      "date": "2026-12-09",
+      "startTime": "2026-12-09T19:00:00.000Z",
+      "round": "Regular season · Matchday 16",
+      "homeTeam": "serie-b.catanzaro",
+      "awayTeam": "serie-b.virtus-entella",
+      "homeScore": 3,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "serie-b-2026-12-09-arezzo-cesena-fnngxf",
+      "date": "2026-12-09",
+      "startTime": "2026-12-09T19:00:00.000Z",
+      "round": "Regular season · Matchday 16",
+      "homeTeam": "serie-b.arezzo",
+      "awayTeam": "serie-b.cesena",
+      "homeScore": 2,
+      "awayScore": 1,
       "neutralSite": false
     }
   ]

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "ligue-1",
   "season": "ligue-1-2026-27",
-  "updatedAt": "2026-12-09T14:05:35.223Z",
+  "updatedAt": "2026-12-10T01:26:08.893Z",
   "matches": [
     {
       "id": "ligue-1:2026-27:olympique-marseille:strasbourg",
@@ -214,21 +214,10 @@
       "neutralSite": false
     },
     {
-      "id": "ligue-1-sr-401876473",
+      "id": "ligue-1:2026-27:le-havre:stade-brestois",
       "date": "2026-09-05",
-      "startTime": "2026-09-05T15:15Z",
-      "round": null,
-      "homeTeam": "ligue-1.racing-lens",
-      "awayTeam": "ligue-1.lorient",
-      "homeScore": 0,
-      "awayScore": 1,
-      "neutralSite": false
-    },
-    {
-      "id": "ligue-1-sr-401876474",
-      "date": "2026-09-05",
-      "startTime": "2026-09-05T18:45Z",
-      "round": null,
+      "startTime": "2026-09-05T12:00:00Z",
+      "round": "Jornada 3",
       "homeTeam": "ligue-1.le-havre",
       "awayTeam": "ligue-1.stade-brestois",
       "homeScore": 1,
@@ -236,10 +225,21 @@
       "neutralSite": false
     },
     {
-      "id": "ligue-1-sr-401876470",
+      "id": "ligue-1:2026-27:lens:lorient",
       "date": "2026-09-05",
-      "startTime": "2026-09-05T18:45Z",
-      "round": null,
+      "startTime": "2026-09-05T12:00:00Z",
+      "round": "Jornada 3",
+      "homeTeam": "ligue-1.racing-lens",
+      "awayTeam": "ligue-1.lorient",
+      "homeScore": 0,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "ligue-1:2026-27:ogc-nice:le-mans",
+      "date": "2026-09-05",
+      "startTime": "2026-09-05T12:00:00Z",
+      "round": "Jornada 3",
       "homeTeam": "ligue-1.ogc-nice",
       "awayTeam": "ligue-1.le-mans",
       "homeScore": 1,

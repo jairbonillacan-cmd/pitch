@@ -1,163 +1,10 @@
 {
   "schemaVersion": 1,
   "league": "segunda-espana",
-  "observedAt": "2026-12-08T22:14:22.285Z",
+  "observedAt": "2026-12-10T01:18:54.991Z",
   "source": "pitchlab-availability",
   "coverageStatus": "ok",
   "entries": [
-    {
-      "teamId": "segunda-espana.granada",
-      "player": "Owen Emeka",
-      "position": "Delantero",
-      "status": "Baja",
-      "detail": "national_team",
-      "injuryType": "national_team",
-      "reportedAt": "2026-12-08T22:14:22.285Z"
-    },
-    {
-      "teamId": "segunda-espana.granada",
-      "player": "Pau Casadesús",
-      "position": "Defensa",
-      "status": "Duda",
-      "detail": "Physical Discomfort",
-      "injuryType": "Physical Discomfort",
-      "reportedAt": "2026-12-08T22:14:22.285Z"
-    },
-    {
-      "teamId": "segunda-espana.granada",
-      "player": "Sergio López",
-      "position": "Defensa",
-      "status": "Duda",
-      "detail": "Muscle Injury",
-      "injuryType": "Muscle Injury",
-      "reportedAt": "2026-12-08T22:14:22.285Z"
-    },
-    {
-      "teamId": "segunda-espana.ad-ceuta",
-      "player": "Jordi Escobar",
-      "position": "Delantero",
-      "status": "Baja",
-      "detail": "Cruciate Ligament Injury",
-      "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-12-08T22:14:22.285Z"
-    },
-    {
-      "teamId": "segunda-espana.ad-ceuta",
-      "player": "Kialy Abdoul Kone",
-      "position": "Delantero",
-      "status": "Duda",
-      "detail": "Physical Discomfort",
-      "injuryType": "Physical Discomfort",
-      "reportedAt": "2026-12-08T22:14:22.285Z"
-    },
-    {
-      "teamId": "segunda-espana.ad-ceuta",
-      "player": "Toni Abad",
-      "position": "Defensa",
-      "status": "Duda",
-      "detail": "Physical Discomfort",
-      "injuryType": "Physical Discomfort",
-      "reportedAt": "2026-12-08T22:14:22.285Z"
-    },
-    {
-      "teamId": "segunda-espana.mallorca",
-      "player": "Manu Morlanes",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Ligament Injury",
-      "injuryType": "Ligament Injury",
-      "reportedAt": "2026-12-08T22:14:22.285Z"
-    },
-    {
-      "teamId": "segunda-espana.castellon",
-      "player": "Fabrizio Brignani",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "Cruciate Ligament Injury",
-      "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-12-08T22:14:22.285Z"
-    },
-    {
-      "teamId": "segunda-espana.castellon",
-      "player": "Francisco Castillo",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Hamstring Injury",
-      "injuryType": "Hamstring Injury",
-      "reportedAt": "2026-12-08T22:14:22.285Z"
-    },
-    {
-      "teamId": "segunda-espana.castellon",
-      "player": "Rodrigo Rego",
-      "position": "Delantero",
-      "status": "Duda",
-      "detail": "Muscle Injury",
-      "injuryType": "Muscle Injury",
-      "reportedAt": "2026-12-08T22:14:22.285Z"
-    },
-    {
-      "teamId": "segunda-espana.cadiz",
-      "player": "Cristian Gutiérrez",
-      "position": "Defensa",
-      "status": "Duda",
-      "detail": "Physical Discomfort",
-      "injuryType": "Physical Discomfort",
-      "reportedAt": "2026-12-08T22:14:22.285Z"
-    },
-    {
-      "teamId": "segunda-espana.cadiz",
-      "player": "Damián Rodríguez",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "yellow_card_accumulation_suspension",
-      "injuryType": "yellow_card_accumulation_suspension",
-      "reportedAt": "2026-12-08T22:14:22.285Z"
-    },
-    {
-      "teamId": "segunda-espana.cordoba",
-      "player": "Álex Martín",
-      "position": "Defensa",
-      "status": "Duda",
-      "detail": "Muscle Injury",
-      "injuryType": "Muscle Injury",
-      "reportedAt": "2026-12-08T22:14:22.285Z"
-    },
-    {
-      "teamId": "segunda-espana.cordoba",
-      "player": "Cristian Carracedo",
-      "position": "Delantero",
-      "status": "Duda",
-      "detail": "Muscle Injury",
-      "injuryType": "Muscle Injury",
-      "reportedAt": "2026-12-08T22:14:22.285Z"
-    },
-    {
-      "teamId": "segunda-espana.cordoba",
-      "player": "Franck Fomeyem",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "Knee Injury",
-      "injuryType": "Knee Injury",
-      "reportedAt": "2026-12-08T22:14:22.285Z"
-    },
-    {
-      "teamId": "segunda-espana.cordoba",
-      "player": "Jacobo Martí",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "Anterior Cruciate Ligament",
-      "injuryType": "Anterior Cruciate Ligament",
-      "reportedAt": "2026-12-08T22:14:22.285Z"
-    },
-    {
-      "teamId": "segunda-espana.cordoba",
-      "player": "Youssouf Diarra",
-      "position": "Mediocampista",
-      "status": "Duda",
-      "detail": "Muscle Injury",
-      "injuryType": "Muscle Injury",
-      "reportedAt": "2026-12-08T22:14:22.285Z"
-    },
     {
       "teamId": "segunda-espana.almeria",
       "player": "Nicolás Melamed",
@@ -165,7 +12,7 @@
       "status": "Baja",
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
-      "reportedAt": "2026-12-08T22:14:22.285Z"
+      "reportedAt": "2026-12-10T01:18:54.991Z"
     },
     {
       "teamId": "segunda-espana.sporting-gijon",
@@ -174,7 +21,7 @@
       "status": "Duda",
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
-      "reportedAt": "2026-12-08T22:14:22.285Z"
+      "reportedAt": "2026-12-10T01:18:54.991Z"
     },
     {
       "teamId": "segunda-espana.sporting-gijon",
@@ -183,7 +30,7 @@
       "status": "Baja",
       "detail": "red_card_suspension",
       "injuryType": "red_card_suspension",
-      "reportedAt": "2026-12-08T22:14:22.285Z"
+      "reportedAt": "2026-12-10T01:18:54.991Z"
     },
     {
       "teamId": "segunda-espana.sporting-gijon",
@@ -192,7 +39,178 @@
       "status": "Duda",
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
-      "reportedAt": "2026-12-08T22:14:22.285Z"
+      "reportedAt": "2026-12-10T01:18:54.991Z"
+    },
+    {
+      "teamId": "segunda-espana.real-oviedo",
+      "player": "Aisar Ahmed",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Calf Injury",
+      "injuryType": "Calf Injury",
+      "reportedAt": "2026-12-10T01:18:54.991Z"
+    },
+    {
+      "teamId": "segunda-espana.real-oviedo",
+      "player": "Chris Ramos",
+      "position": "Delantero",
+      "status": "Baja",
+      "detail": "Cruciate Ligament Injury",
+      "injuryType": "Cruciate Ligament Injury",
+      "reportedAt": "2026-12-10T01:18:54.991Z"
+    },
+    {
+      "teamId": "segunda-espana.real-oviedo",
+      "player": "Dani Calvo",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Knee Injury",
+      "injuryType": "Knee Injury",
+      "reportedAt": "2026-12-10T01:18:54.991Z"
+    },
+    {
+      "teamId": "segunda-espana.real-oviedo",
+      "player": "Pablo Sáenz",
+      "position": "Delantero",
+      "status": "Baja",
+      "detail": "Calf Injury",
+      "injuryType": "Calf Injury",
+      "reportedAt": "2026-12-10T01:18:54.991Z"
+    },
+    {
+      "teamId": "segunda-espana.celta-fortuna",
+      "player": "Bernard Somuah",
+      "position": "Delantero",
+      "status": "Baja",
+      "detail": "Ankle Injury",
+      "injuryType": "Ankle Injury",
+      "reportedAt": "2026-12-10T01:18:54.991Z"
+    },
+    {
+      "teamId": "segunda-espana.celta-fortuna",
+      "player": "Germain Milla",
+      "position": "Mediocampista",
+      "status": "Duda",
+      "detail": "Muscle Injury",
+      "injuryType": "Muscle Injury",
+      "reportedAt": "2026-12-10T01:18:54.991Z"
+    },
+    {
+      "teamId": "segunda-espana.celta-fortuna",
+      "player": "Joel López Salguero",
+      "position": "Defensa",
+      "status": "Duda",
+      "detail": "Muscle Injury",
+      "injuryType": "Muscle Injury",
+      "reportedAt": "2026-12-10T01:18:54.991Z"
+    },
+    {
+      "teamId": "segunda-espana.celta-fortuna",
+      "player": "Mateo Sobral",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "national_team",
+      "injuryType": "national_team",
+      "reportedAt": "2026-12-10T01:18:54.991Z"
+    },
+    {
+      "teamId": "segunda-espana.celta-fortuna",
+      "player": "Óscar Marcos",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "fa_charge_of_improper_conduct",
+      "injuryType": "fa_charge_of_improper_conduct",
+      "reportedAt": "2026-12-10T01:18:54.991Z"
+    },
+    {
+      "teamId": "segunda-espana.celta-fortuna",
+      "player": "Pablo Gavián",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Cruciate Ligament Injury",
+      "injuryType": "Cruciate Ligament Injury",
+      "reportedAt": "2026-12-10T01:18:54.991Z"
+    },
+    {
+      "teamId": "segunda-espana.real-sociedad-b",
+      "player": "Ekain Orobengoa",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Muscle Injury",
+      "injuryType": "Muscle Injury",
+      "reportedAt": "2026-12-10T01:18:54.991Z"
+    },
+    {
+      "teamId": "segunda-espana.leganes",
+      "player": "Álvaro Morata",
+      "position": "Delantero",
+      "status": "Baja",
+      "detail": "Muscle Injury",
+      "injuryType": "Muscle Injury",
+      "reportedAt": "2026-12-10T01:18:54.991Z"
+    },
+    {
+      "teamId": "segunda-espana.leganes",
+      "player": "Marvel",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "yellow_or_red_card_suspension",
+      "injuryType": "yellow_or_red_card_suspension",
+      "reportedAt": "2026-12-10T01:18:54.991Z"
+    },
+    {
+      "teamId": "segunda-espana.leganes",
+      "player": "Rubén Peña",
+      "position": "Defensa",
+      "status": "Duda",
+      "detail": "Physical Discomfort",
+      "injuryType": "Physical Discomfort",
+      "reportedAt": "2026-12-10T01:18:54.991Z"
+    },
+    {
+      "teamId": "segunda-espana.ce-sabadell",
+      "player": "Albert Orriols",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "red_card_suspension",
+      "injuryType": "red_card_suspension",
+      "reportedAt": "2026-12-10T01:18:54.991Z"
+    },
+    {
+      "teamId": "segunda-espana.ce-sabadell",
+      "player": "Nicholas Gioacchini",
+      "position": "Delantero",
+      "status": "Baja",
+      "detail": "Cruciate Ligament Injury",
+      "injuryType": "Cruciate Ligament Injury",
+      "reportedAt": "2026-12-10T01:18:54.991Z"
+    },
+    {
+      "teamId": "segunda-espana.ce-sabadell",
+      "player": "Patrick Amiamo Nuamah",
+      "position": "Delantero",
+      "status": "Baja",
+      "detail": "Muscle Injury",
+      "injuryType": "Muscle Injury",
+      "reportedAt": "2026-12-10T01:18:54.991Z"
+    },
+    {
+      "teamId": "segunda-espana.eibar",
+      "player": "Elijah Gift",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Muscle Injury",
+      "injuryType": "Muscle Injury",
+      "reportedAt": "2026-12-10T01:18:54.991Z"
+    },
+    {
+      "teamId": "segunda-espana.eibar",
+      "player": "Imanol García de Albéniz",
+      "position": "Defensa",
+      "status": "Duda",
+      "detail": "Muscle Injury",
+      "injuryType": "Muscle Injury",
+      "reportedAt": "2026-12-10T01:18:54.991Z"
     }
   ]
 }

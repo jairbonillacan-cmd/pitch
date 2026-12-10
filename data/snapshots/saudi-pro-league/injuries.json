@@ -1,27 +1,8 @@
 {
   "schemaVersion": 1,
   "league": "saudi-pro-league",
-  "observedAt": "2026-12-03T13:08:04.071Z",
+  "observedAt": "2026-12-10T01:18:54.991Z",
   "source": "pitchlab-availability",
-  "coverageStatus": "ok",
-  "entries": [
-    {
-      "teamId": "saudi-pro-league.abha",
-      "player": "Basil Yousef Al-Sayyali",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Ligament Injury",
-      "injuryType": "Ligament Injury",
-      "reportedAt": "2026-12-03T13:08:04.071Z"
-    },
-    {
-      "teamId": "saudi-pro-league.al-ittihad",
-      "player": "Hamed Al-Ghamdi",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Cruciate Ligament Injury",
-      "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-12-03T13:08:04.071Z"
-    }
-  ]
+  "coverageStatus": "partial",
+  "entries": []
 }

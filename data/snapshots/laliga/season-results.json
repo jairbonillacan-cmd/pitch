@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "laliga",
   "season": "laliga-2026-27",
-  "updatedAt": "2026-12-09T14:05:35.223Z",
+  "updatedAt": "2026-12-10T01:26:08.893Z",
   "matches": [
     {
       "id": "la-liga:2026-27:alaves:getafe",
@@ -324,21 +324,10 @@
       "neutralSite": false
     },
     {
-      "id": "la-liga:2026-27:villarreal:deportivo-la-coruna",
+      "id": "la-liga:2026-27:athletic:atletico-madrid",
       "date": "2026-09-05",
       "startTime": "2026-09-05T12:00:00Z",
       "round": "Jornada 4",
-      "homeTeam": "laliga.villarreal",
-      "awayTeam": "laliga.deportivo-la-coruna",
-      "homeScore": 2,
-      "awayScore": 3,
-      "neutralSite": false
-    },
-    {
-      "id": "laliga-sr-401882895",
-      "date": "2026-09-05",
-      "startTime": "2026-09-05T14:15Z",
-      "round": null,
       "homeTeam": "laliga.athletic-club",
       "awayTeam": "laliga.atletico-madrid",
       "homeScore": 3,
@@ -346,10 +335,10 @@
       "neutralSite": false
     },
     {
-      "id": "laliga-sr-401882889",
+      "id": "la-liga:2026-27:rayo-vallecano:real-racing-santander",
       "date": "2026-09-05",
-      "startTime": "2026-09-05T16:30Z",
-      "round": null,
+      "startTime": "2026-09-05T12:00:00Z",
+      "round": "Jornada 4",
       "homeTeam": "laliga.rayo-vallecano",
       "awayTeam": "laliga.racing-santander",
       "homeScore": 3,
@@ -357,12 +346,12 @@
       "neutralSite": false
     },
     {
-      "id": "laliga-sr-401882887",
+      "id": "la-liga:2026-27:villarreal:deportivo-la-coruna",
       "date": "2026-09-05",
-      "startTime": "2026-09-05T19:00Z",
-      "round": null,
+      "startTime": "2026-09-05T12:00:00Z",
+      "round": "Jornada 4",
       "homeTeam": "laliga.villarreal",
-      "awayTeam": "laliga.alaves",
+      "awayTeam": "laliga.deportivo-la-coruna",
       "homeScore": 2,
       "awayScore": 3,
       "neutralSite": false
@@ -1729,6 +1718,17 @@
       "awayTeam": "laliga.malaga",
       "homeScore": 6,
       "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "laliga-sr-401882849",
+      "date": "2026-12-09",
+      "startTime": "2026-12-09T19:00Z",
+      "round": null,
+      "homeTeam": "laliga.rayo-vallecano",
+      "awayTeam": "laliga.athletic-club",
+      "homeScore": 0,
+      "awayScore": 5,
       "neutralSite": false
     }
   ]

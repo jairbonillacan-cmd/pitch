@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "league": "bundesliga-2",
-  "observedAt": "2026-12-08T22:14:22.285Z",
+  "observedAt": "2026-12-10T01:18:54.991Z",
   "source": "pitchlab-availability",
   "coverageStatus": "ok",
   "entries": [
@@ -12,7 +12,7 @@
       "status": "Baja",
       "detail": "Physical Discomfort",
       "injuryType": "Physical Discomfort",
-      "reportedAt": "2026-12-08T22:14:22.285Z"
+      "reportedAt": "2026-12-10T01:18:54.991Z"
     },
     {
       "teamId": "bundesliga-2.sg-dynamo-dresden",
@@ -21,7 +21,7 @@
       "status": "Baja",
       "detail": "Cruciate Ligament Injury",
       "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-12-08T22:14:22.285Z"
+      "reportedAt": "2026-12-10T01:18:54.991Z"
     },
     {
       "teamId": "bundesliga-2.sg-dynamo-dresden",
@@ -30,7 +30,16 @@
       "status": "Baja",
       "detail": "Physical Discomfort",
       "injuryType": "Physical Discomfort",
-      "reportedAt": "2026-12-08T22:14:22.285Z"
+      "reportedAt": "2026-12-10T01:18:54.991Z"
+    },
+    {
+      "teamId": "bundesliga-2.kaiserslautern",
+      "player": "Alex Murphy",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "yellow_or_red_card_suspension",
+      "injuryType": "yellow_or_red_card_suspension",
+      "reportedAt": "2026-12-10T01:18:54.991Z"
     },
     {
       "teamId": "bundesliga-2.kaiserslautern",
@@ -39,7 +48,7 @@
       "status": "Baja",
       "detail": "Eye Injury",
       "injuryType": "Eye Injury",
-      "reportedAt": "2026-12-08T22:14:22.285Z"
+      "reportedAt": "2026-12-10T01:18:54.991Z"
     },
     {
       "teamId": "bundesliga-2.kaiserslautern",
@@ -48,7 +57,7 @@
       "status": "Baja",
       "detail": "Foot Injury",
       "injuryType": "Foot Injury",
-      "reportedAt": "2026-12-08T22:14:22.285Z"
+      "reportedAt": "2026-12-10T01:18:54.991Z"
     },
     {
       "teamId": "bundesliga-2.karlsruher",
@@ -57,7 +66,7 @@
       "status": "Baja",
       "detail": "Ankle Injury",
       "injuryType": "Ankle Injury",
-      "reportedAt": "2026-12-08T22:14:22.285Z"
+      "reportedAt": "2026-12-10T01:18:54.991Z"
     },
     {
       "teamId": "bundesliga-2.hannover",
@@ -66,7 +75,7 @@
       "status": "Baja",
       "detail": "Unknown",
       "injuryType": "Unknown",
-      "reportedAt": "2026-12-08T22:14:22.285Z"
+      "reportedAt": "2026-12-10T01:18:54.991Z"
     },
     {
       "teamId": "bundesliga-2.hannover",
@@ -75,7 +84,7 @@
       "status": "Baja",
       "detail": "Unknown",
       "injuryType": "Unknown",
-      "reportedAt": "2026-12-08T22:14:22.285Z"
+      "reportedAt": "2026-12-10T01:18:54.991Z"
     }
   ]
 }

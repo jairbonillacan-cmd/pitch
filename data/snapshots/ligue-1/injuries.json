@@ -1,50 +1,10 @@
 {
   "schemaVersion": 1,
   "league": "ligue-1",
-  "observedAt": "2026-12-09T14:05:35.223Z",
+  "observedAt": "2026-12-10T01:26:08.893Z",
   "source": "espn-public-fra.1+bzzoiro",
   "coverageStatus": "ok",
   "entries": [
-    {
-      "teamId": "ligue-1.le-havre",
-      "player": "Ally Samatta",
-      "position": "F",
-      "status": "Baja",
-      "detail": "red_card_suspension",
-      "injuryType": "red_card_suspension",
-      "returnDate": "2026-12-12",
-      "reportedAt": "2026-12-09T14:05:35.223Z"
-    },
-    {
-      "teamId": "ligue-1.le-havre",
-      "player": "Felix Mambimbi",
-      "position": "F",
-      "status": "Baja",
-      "detail": "Achilles Tendon Injury",
-      "injuryType": "Achilles Tendon Injury",
-      "returnDate": "2026-12-20",
-      "reportedAt": "2026-12-09T14:05:35.223Z"
-    },
-    {
-      "teamId": "ligue-1.le-havre",
-      "player": "Lionel Mpasi Nzau",
-      "position": "G",
-      "status": "Baja",
-      "detail": "Achilles Tendon Injury",
-      "injuryType": "Achilles Tendon Injury",
-      "returnDate": "2026-12-10",
-      "reportedAt": "2026-12-09T14:05:35.223Z"
-    },
-    {
-      "teamId": "ligue-1.le-havre",
-      "player": "Timothee Pembele",
-      "position": "D",
-      "status": "Baja",
-      "detail": "Groin Injury",
-      "injuryType": "Groin Injury",
-      "returnDate": "2026-12-10",
-      "reportedAt": "2026-12-09T14:05:35.223Z"
-    },
     {
       "teamId": "ligue-1.aj-auxerre",
       "player": "Assane Dioussé",
@@ -53,7 +13,7 @@
       "detail": "Cruciate Ligament Injury",
       "injuryType": "Cruciate Ligament Injury",
       "returnDate": "2027-05-10",
-      "reportedAt": "2026-12-09T14:05:35.223Z"
+      "reportedAt": "2026-12-10T01:26:08.893Z"
     },
     {
       "teamId": "ligue-1.aj-auxerre",
@@ -63,7 +23,7 @@
       "detail": "red_card_suspension",
       "injuryType": "red_card_suspension",
       "returnDate": "2026-12-11",
-      "reportedAt": "2026-12-09T14:05:35.223Z"
+      "reportedAt": "2026-12-10T01:26:08.893Z"
     },
     {
       "teamId": "ligue-1.aj-auxerre",
@@ -73,7 +33,7 @@
       "detail": "Ankle Injury",
       "injuryType": "Ankle Injury",
       "returnDate": "2026-12-10",
-      "reportedAt": "2026-12-09T14:05:35.223Z"
+      "reportedAt": "2026-12-10T01:26:08.893Z"
     },
     {
       "teamId": "ligue-1.aj-auxerre",
@@ -83,7 +43,7 @@
       "detail": "Abdominal Injury",
       "injuryType": "Abdominal Injury",
       "returnDate": "2026-12-27",
-      "reportedAt": "2026-12-09T14:05:35.223Z"
+      "reportedAt": "2026-12-10T01:26:08.893Z"
     },
     {
       "teamId": "ligue-1.aj-auxerre",
@@ -93,7 +53,7 @@
       "detail": "Meniscus Injury",
       "injuryType": "Meniscus Injury",
       "returnDate": "2027-01-20",
-      "reportedAt": "2026-12-09T14:05:35.223Z"
+      "reportedAt": "2026-12-10T01:26:08.893Z"
     },
     {
       "teamId": "ligue-1.aj-auxerre",
@@ -103,7 +63,7 @@
       "detail": "Hamstring Injury",
       "injuryType": "Hamstring Injury",
       "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-09T14:05:35.223Z"
+      "reportedAt": "2026-12-10T01:26:08.893Z"
     },
     {
       "teamId": "ligue-1.aj-auxerre",
@@ -113,37 +73,47 @@
       "detail": "Groin Injury",
       "injuryType": "Groin Injury",
       "returnDate": "2026-12-10",
-      "reportedAt": "2026-12-09T14:05:35.223Z"
+      "reportedAt": "2026-12-10T01:26:08.893Z"
     },
     {
-      "teamId": "ligue-1.angers-sco",
-      "player": "Bané Diatta",
-      "position": "M",
+      "teamId": "ligue-1.le-havre",
+      "player": "Ally Samatta",
+      "position": "F",
       "status": "Baja",
-      "detail": "Ankle Injury",
-      "injuryType": "Ankle Injury",
-      "returnDate": "2026-12-10",
-      "reportedAt": "2026-12-09T14:05:35.223Z"
+      "detail": "red_card_suspension",
+      "injuryType": "red_card_suspension",
+      "returnDate": "2026-12-12",
+      "reportedAt": "2026-12-10T01:26:08.893Z"
     },
     {
-      "teamId": "ligue-1.angers-sco",
-      "player": "Jordan Lefort",
+      "teamId": "ligue-1.le-havre",
+      "player": "Felix Mambimbi",
+      "position": "F",
+      "status": "Baja",
+      "detail": "Achilles Tendon Injury",
+      "injuryType": "Achilles Tendon Injury",
+      "returnDate": "2026-12-20",
+      "reportedAt": "2026-12-10T01:26:08.893Z"
+    },
+    {
+      "teamId": "ligue-1.le-havre",
+      "player": "Lionel Mpasi Nzau",
+      "position": "G",
+      "status": "Baja",
+      "detail": "Achilles Tendon Injury",
+      "injuryType": "Achilles Tendon Injury",
+      "returnDate": "2026-12-10",
+      "reportedAt": "2026-12-10T01:26:08.893Z"
+    },
+    {
+      "teamId": "ligue-1.le-havre",
+      "player": "Timothee Pembele",
       "position": "D",
       "status": "Baja",
       "detail": "Groin Injury",
       "injuryType": "Groin Injury",
-      "returnDate": "2026-12-26",
-      "reportedAt": "2026-12-09T14:05:35.223Z"
-    },
-    {
-      "teamId": "ligue-1.angers-sco",
-      "player": "Maël Gernigon",
-      "position": "D",
-      "status": "Baja",
-      "detail": "Unknown",
-      "injuryType": "Unknown",
-      "returnDate": "2026-12-20",
-      "reportedAt": "2026-12-09T14:05:35.223Z"
+      "returnDate": "2026-12-10",
+      "reportedAt": "2026-12-10T01:26:08.893Z"
     },
     {
       "teamId": "ligue-1.stade-brestois",
@@ -153,7 +123,7 @@
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
       "returnDate": "2026-12-11",
-      "reportedAt": "2026-12-09T14:05:35.223Z"
+      "reportedAt": "2026-12-10T01:26:08.893Z"
     },
     {
       "teamId": "ligue-1.stade-brestois",
@@ -163,7 +133,37 @@
       "detail": "Broken Ankle",
       "injuryType": "Broken Ankle",
       "returnDate": "2027-01-31",
-      "reportedAt": "2026-12-09T14:05:35.223Z"
+      "reportedAt": "2026-12-10T01:26:08.893Z"
+    },
+    {
+      "teamId": "ligue-1.angers-sco",
+      "player": "Bané Diatta",
+      "position": "M",
+      "status": "Baja",
+      "detail": "Ankle Injury",
+      "injuryType": "Ankle Injury",
+      "returnDate": "2026-12-10",
+      "reportedAt": "2026-12-10T01:26:08.893Z"
+    },
+    {
+      "teamId": "ligue-1.angers-sco",
+      "player": "Jordan Lefort",
+      "position": "D",
+      "status": "Baja",
+      "detail": "Groin Injury",
+      "injuryType": "Groin Injury",
+      "returnDate": "2026-12-26",
+      "reportedAt": "2026-12-10T01:26:08.893Z"
+    },
+    {
+      "teamId": "ligue-1.angers-sco",
+      "player": "Maël Gernigon",
+      "position": "D",
+      "status": "Baja",
+      "detail": "Unknown",
+      "injuryType": "Unknown",
+      "returnDate": "2026-12-20",
+      "reportedAt": "2026-12-10T01:26:08.893Z"
     },
     {
       "teamId": "ligue-1.racing-lens",
@@ -173,7 +173,7 @@
       "detail": "Cruciate Ligament Injury",
       "injuryType": "Cruciate Ligament Injury",
       "returnDate": "2027-05-20",
-      "reportedAt": "2026-12-09T14:05:35.223Z"
+      "reportedAt": "2026-12-10T01:26:08.893Z"
     },
     {
       "teamId": "ligue-1.racing-lens",
@@ -183,7 +183,7 @@
       "detail": "Groin Injury",
       "injuryType": "Groin Injury",
       "returnDate": "2027-01-10",
-      "reportedAt": "2026-12-09T14:05:35.223Z"
+      "reportedAt": "2026-12-10T01:26:08.893Z"
     },
     {
       "teamId": "ligue-1.racing-lens",
@@ -193,7 +193,7 @@
       "detail": "Hamstring Injury",
       "injuryType": "Hamstring Injury",
       "returnDate": "2026-12-10",
-      "reportedAt": "2026-12-09T14:05:35.223Z"
+      "reportedAt": "2026-12-10T01:26:08.893Z"
     },
     {
       "teamId": "ligue-1.racing-lens",
@@ -203,27 +203,7 @@
       "detail": "Illness",
       "injuryType": "Illness",
       "returnDate": "2026-12-19",
-      "reportedAt": "2026-12-09T14:05:35.223Z"
-    },
-    {
-      "teamId": "ligue-1.lille-osc",
-      "player": "Hamza Igamane",
-      "position": "F",
-      "status": "Baja",
-      "detail": "Cruciate Ligament Injury",
-      "injuryType": "Cruciate Ligament Injury",
-      "returnDate": "2026-12-10",
-      "reportedAt": "2026-12-09T14:05:35.223Z"
-    },
-    {
-      "teamId": "ligue-1.lille-osc",
-      "player": "Tiago Santos",
-      "position": "D",
-      "status": "Baja",
-      "detail": "Cruciate Ligament Injury",
-      "injuryType": "Cruciate Ligament Injury",
-      "returnDate": "2027-06-30",
-      "reportedAt": "2026-12-09T14:05:35.223Z"
+      "reportedAt": "2026-12-10T01:26:08.893Z"
     },
     {
       "teamId": "ligue-1.le-mans",
@@ -233,7 +213,7 @@
       "detail": "Ankle Injury",
       "injuryType": "Ankle Injury",
       "returnDate": "2027-01-10",
-      "reportedAt": "2026-12-09T14:05:35.223Z"
+      "reportedAt": "2026-12-10T01:26:08.893Z"
     },
     {
       "teamId": "ligue-1.le-mans",
@@ -243,7 +223,7 @@
       "detail": "Foot Injury",
       "injuryType": "Foot Injury",
       "returnDate": "2027-01-31",
-      "reportedAt": "2026-12-09T14:05:35.223Z"
+      "reportedAt": "2026-12-10T01:26:08.893Z"
     },
     {
       "teamId": "ligue-1.le-mans",
@@ -253,7 +233,7 @@
       "detail": "Unknown",
       "injuryType": "Unknown",
       "returnDate": "2026-12-10",
-      "reportedAt": "2026-12-09T14:05:35.223Z"
+      "reportedAt": "2026-12-10T01:26:08.893Z"
     },
     {
       "teamId": "ligue-1.le-mans",
@@ -263,27 +243,27 @@
       "detail": "Unknown",
       "injuryType": "Unknown",
       "returnDate": "2026-12-10",
-      "reportedAt": "2026-12-09T14:05:35.223Z"
+      "reportedAt": "2026-12-10T01:26:08.893Z"
     },
     {
-      "teamId": "ligue-1.lorient",
-      "player": "Bandiougou Fadiga",
-      "position": "M",
+      "teamId": "ligue-1.lille-osc",
+      "player": "Hamza Igamane",
+      "position": "F",
       "status": "Baja",
-      "detail": "Hamstring Injury",
-      "injuryType": "Hamstring Injury",
+      "detail": "Cruciate Ligament Injury",
+      "injuryType": "Cruciate Ligament Injury",
       "returnDate": "2026-12-10",
-      "reportedAt": "2026-12-09T14:05:35.223Z"
+      "reportedAt": "2026-12-10T01:26:08.893Z"
     },
     {
-      "teamId": "ligue-1.lorient",
-      "player": "Panos Katseris",
-      "position": "M",
+      "teamId": "ligue-1.lille-osc",
+      "player": "Tiago Santos",
+      "position": "D",
       "status": "Baja",
-      "detail": "Groin Injury",
-      "injuryType": "Groin Injury",
-      "returnDate": "2026-12-10",
-      "reportedAt": "2026-12-09T14:05:35.223Z"
+      "detail": "Cruciate Ligament Injury",
+      "injuryType": "Cruciate Ligament Injury",
+      "returnDate": "2027-06-30",
+      "reportedAt": "2026-12-10T01:26:08.893Z"
     },
     {
       "teamId": "ligue-1.olympique-lyonnais",
@@ -293,7 +273,7 @@
       "detail": "Thigh Injury",
       "injuryType": "Thigh Injury",
       "returnDate": "2027-01-10",
-      "reportedAt": "2026-12-09T14:05:35.223Z"
+      "reportedAt": "2026-12-10T01:26:08.893Z"
     },
     {
       "teamId": "ligue-1.olympique-lyonnais",
@@ -303,7 +283,7 @@
       "detail": "Physical Discomfort",
       "injuryType": "Physical Discomfort",
       "returnDate": "2026-12-10",
-      "reportedAt": "2026-12-09T14:05:35.223Z"
+      "reportedAt": "2026-12-10T01:26:08.893Z"
     },
     {
       "teamId": "ligue-1.olympique-lyonnais",
@@ -313,7 +293,7 @@
       "detail": "Knock Injury",
       "injuryType": "Knock Injury",
       "returnDate": "2026-12-13",
-      "reportedAt": "2026-12-09T14:05:35.223Z"
+      "reportedAt": "2026-12-10T01:26:08.893Z"
     },
     {
       "teamId": "ligue-1.olympique-lyonnais",
@@ -323,7 +303,7 @@
       "detail": "Foot Injury",
       "injuryType": "Foot Injury",
       "returnDate": "2026-12-10",
-      "reportedAt": "2026-12-09T14:05:35.223Z"
+      "reportedAt": "2026-12-10T01:26:08.893Z"
     },
     {
       "teamId": "ligue-1.olympique-lyonnais",
@@ -333,7 +313,7 @@
       "detail": "Cruciate Ligament Injury",
       "injuryType": "Cruciate Ligament Injury",
       "returnDate": "2027-06-30",
-      "reportedAt": "2026-12-09T14:05:35.223Z"
+      "reportedAt": "2026-12-10T01:26:08.893Z"
     },
     {
       "teamId": "ligue-1.olympique-lyonnais",
@@ -343,7 +323,7 @@
       "detail": "Meniscus Injury",
       "injuryType": "Meniscus Injury",
       "returnDate": "2027-01-10",
-      "reportedAt": "2026-12-09T14:05:35.223Z"
+      "reportedAt": "2026-12-10T01:26:08.893Z"
     },
     {
       "teamId": "ligue-1.olympique-lyonnais",
@@ -353,7 +333,27 @@
       "detail": "Groin Injury",
       "injuryType": "Groin Injury",
       "returnDate": "2027-02-10",
-      "reportedAt": "2026-12-09T14:05:35.223Z"
+      "reportedAt": "2026-12-10T01:26:08.893Z"
+    },
+    {
+      "teamId": "ligue-1.lorient",
+      "player": "Bandiougou Fadiga",
+      "position": "M",
+      "status": "Baja",
+      "detail": "Hamstring Injury",
+      "injuryType": "Hamstring Injury",
+      "returnDate": "2026-12-10",
+      "reportedAt": "2026-12-10T01:26:08.893Z"
+    },
+    {
+      "teamId": "ligue-1.lorient",
+      "player": "Panos Katseris",
+      "position": "M",
+      "status": "Baja",
+      "detail": "Groin Injury",
+      "injuryType": "Groin Injury",
+      "returnDate": "2026-12-10",
+      "reportedAt": "2026-12-10T01:26:08.893Z"
     },
     {
       "teamId": "ligue-1.olympique-marseille",
@@ -363,7 +363,7 @@
       "detail": "Hip Injury",
       "injuryType": "Hip Injury",
       "returnDate": "2027-01-10",
-      "reportedAt": "2026-12-09T14:05:35.223Z"
+      "reportedAt": "2026-12-10T01:26:08.893Z"
     },
     {
       "teamId": "ligue-1.olympique-marseille",
@@ -373,7 +373,7 @@
       "detail": "Knee Surgery",
       "injuryType": "Knee Surgery",
       "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-09T14:05:35.223Z"
+      "reportedAt": "2026-12-10T01:26:08.893Z"
     },
     {
       "teamId": "ligue-1.olympique-marseille",
@@ -383,17 +383,17 @@
       "detail": "Tendon Injury",
       "injuryType": "Tendon Injury",
       "returnDate": "2026-12-13",
-      "reportedAt": "2026-12-09T14:05:35.223Z"
+      "reportedAt": "2026-12-10T01:26:08.893Z"
     },
     {
       "teamId": "ligue-1.monaco",
       "player": "Ansu Fati",
       "position": "F",
       "status": "Baja",
-      "detail": "Hamstring Injury",
-      "injuryType": "Hamstring Injury",
-      "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-09T14:05:35.223Z"
+      "detail": "other",
+      "injuryType": "other",
+      "returnDate": "2026-12-10",
+      "reportedAt": "2026-12-10T01:26:08.893Z"
     },
     {
       "teamId": "ligue-1.monaco",
@@ -403,7 +403,7 @@
       "detail": "Sprained Knee Injury",
       "injuryType": "Sprained Knee Injury",
       "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-09T14:05:35.223Z"
+      "reportedAt": "2026-12-10T01:26:08.893Z"
     },
     {
       "teamId": "ligue-1.monaco",
@@ -413,7 +413,7 @@
       "detail": "Hamstring Injury",
       "injuryType": "Hamstring Injury",
       "returnDate": "2027-02-28",
-      "reportedAt": "2026-12-09T14:05:35.223Z"
+      "reportedAt": "2026-12-10T01:26:08.893Z"
     },
     {
       "teamId": "ligue-1.ogc-nice",
@@ -423,7 +423,7 @@
       "detail": "Cruciate Ligament Injury",
       "injuryType": "Cruciate Ligament Injury",
       "returnDate": "2027-05-31",
-      "reportedAt": "2026-12-09T14:05:35.223Z"
+      "reportedAt": "2026-12-10T01:26:08.893Z"
     },
     {
       "teamId": "ligue-1.ogc-nice",
@@ -433,7 +433,7 @@
       "detail": "Cruciate Ligament Injury",
       "injuryType": "Cruciate Ligament Injury",
       "returnDate": "2027-04-30",
-      "reportedAt": "2026-12-09T14:05:35.223Z"
+      "reportedAt": "2026-12-10T01:26:08.893Z"
     },
     {
       "teamId": "ligue-1.ogc-nice",
@@ -443,7 +443,7 @@
       "detail": "Leg Injury",
       "injuryType": "Leg Injury",
       "returnDate": "2026-12-10",
-      "reportedAt": "2026-12-09T14:05:35.223Z"
+      "reportedAt": "2026-12-10T01:26:08.893Z"
     },
     {
       "teamId": "ligue-1.ogc-nice",
@@ -453,27 +453,7 @@
       "detail": "Ankle Injury",
       "injuryType": "Ankle Injury",
       "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-09T14:05:35.223Z"
-    },
-    {
-      "teamId": "ligue-1.paris",
-      "player": "Nhoa Sangui",
-      "position": "D",
-      "status": "Baja",
-      "detail": "Thigh Injury",
-      "injuryType": "Thigh Injury",
-      "returnDate": "2026-12-10",
-      "reportedAt": "2026-12-09T14:05:35.223Z"
-    },
-    {
-      "teamId": "ligue-1.paris",
-      "player": "Samir Chergui",
-      "position": "D",
-      "status": "Duda",
-      "detail": "Thigh Injury",
-      "injuryType": "Thigh Injury",
-      "returnDate": "2026-12-20",
-      "reportedAt": "2026-12-09T14:05:35.223Z"
+      "reportedAt": "2026-12-10T01:26:08.893Z"
     },
     {
       "teamId": "ligue-1.paris-saint-germain",
@@ -482,7 +462,7 @@
       "status": "Baja",
       "detail": "Cruciate Ligament Injury",
       "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-12-09T14:05:35.223Z"
+      "reportedAt": "2026-12-10T01:26:08.893Z"
     },
     {
       "teamId": "ligue-1.paris-saint-germain",
@@ -492,7 +472,7 @@
       "detail": "Thigh Injury",
       "injuryType": "Thigh Injury",
       "returnDate": "2026-12-18",
-      "reportedAt": "2026-12-09T14:05:35.223Z"
+      "reportedAt": "2026-12-10T01:26:08.893Z"
     },
     {
       "teamId": "ligue-1.paris-saint-germain",
@@ -501,7 +481,7 @@
       "status": "Baja",
       "detail": "Cruciate Ligament Injury",
       "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-12-09T14:05:35.223Z"
+      "reportedAt": "2026-12-10T01:26:08.893Z"
     },
     {
       "teamId": "ligue-1.paris-saint-germain",
@@ -511,7 +491,27 @@
       "detail": "yellow_or_red_card_suspension",
       "injuryType": "yellow_or_red_card_suspension",
       "returnDate": "2026-12-12",
-      "reportedAt": "2026-12-09T14:05:35.223Z"
+      "reportedAt": "2026-12-10T01:26:08.893Z"
+    },
+    {
+      "teamId": "ligue-1.paris",
+      "player": "Nhoa Sangui",
+      "position": "D",
+      "status": "Baja",
+      "detail": "Thigh Injury",
+      "injuryType": "Thigh Injury",
+      "returnDate": "2026-12-10",
+      "reportedAt": "2026-12-10T01:26:08.893Z"
+    },
+    {
+      "teamId": "ligue-1.paris",
+      "player": "Samir Chergui",
+      "position": "D",
+      "status": "Duda",
+      "detail": "Thigh Injury",
+      "injuryType": "Thigh Injury",
+      "returnDate": "2026-12-20",
+      "reportedAt": "2026-12-10T01:26:08.893Z"
     },
     {
       "teamId": "ligue-1.stade-rennais",
@@ -521,7 +521,7 @@
       "detail": "Hip Injury",
       "injuryType": "Hip Injury",
       "returnDate": "2026-12-24",
-      "reportedAt": "2026-12-09T14:05:35.223Z"
+      "reportedAt": "2026-12-10T01:26:08.893Z"
     },
     {
       "teamId": "ligue-1.stade-rennais",
@@ -531,7 +531,17 @@
       "detail": "Unknown",
       "injuryType": "Unknown",
       "returnDate": "2026-12-20",
-      "reportedAt": "2026-12-09T14:05:35.223Z"
+      "reportedAt": "2026-12-10T01:26:08.893Z"
+    },
+    {
+      "teamId": "ligue-1.stade-rennais",
+      "player": "Henrick Do Marcolino",
+      "position": "M",
+      "status": "Baja",
+      "detail": "Ankle Injury",
+      "injuryType": "Ankle Injury",
+      "returnDate": "2026-12-31",
+      "reportedAt": "2026-12-10T01:26:08.893Z"
     },
     {
       "teamId": "ligue-1.stade-rennais",
@@ -541,7 +551,7 @@
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
       "returnDate": "2026-12-17",
-      "reportedAt": "2026-12-09T14:05:35.223Z"
+      "reportedAt": "2026-12-10T01:26:08.893Z"
     },
     {
       "teamId": "ligue-1.strasbourg-alsace",
@@ -551,7 +561,7 @@
       "detail": "Unknown",
       "injuryType": "Unknown",
       "returnDate": "2026-12-10",
-      "reportedAt": "2026-12-09T14:05:35.223Z"
+      "reportedAt": "2026-12-10T01:26:08.893Z"
     },
     {
       "teamId": "ligue-1.strasbourg-alsace",
@@ -561,7 +571,7 @@
       "detail": "Groin Injury",
       "injuryType": "Groin Injury",
       "returnDate": "2027-01-10",
-      "reportedAt": "2026-12-09T14:05:35.223Z"
+      "reportedAt": "2026-12-10T01:26:08.893Z"
     },
     {
       "teamId": "ligue-1.strasbourg-alsace",
@@ -571,7 +581,7 @@
       "detail": "Ankle Injury",
       "injuryType": "Ankle Injury",
       "returnDate": "2026-12-20",
-      "reportedAt": "2026-12-09T14:05:35.223Z"
+      "reportedAt": "2026-12-10T01:26:08.893Z"
     },
     {
       "teamId": "ligue-1.strasbourg-alsace",
@@ -581,7 +591,7 @@
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
       "returnDate": "2026-12-26",
-      "reportedAt": "2026-12-09T14:05:35.223Z"
+      "reportedAt": "2026-12-10T01:26:08.893Z"
     },
     {
       "teamId": "ligue-1.strasbourg-alsace",
@@ -591,7 +601,7 @@
       "detail": "Cruciate Ligament Injury",
       "injuryType": "Cruciate Ligament Injury",
       "returnDate": "2026-12-10",
-      "reportedAt": "2026-12-09T14:05:35.223Z"
+      "reportedAt": "2026-12-10T01:26:08.893Z"
     },
     {
       "teamId": "ligue-1.toulouse",
@@ -601,7 +611,7 @@
       "detail": "Thigh Injury",
       "injuryType": "Thigh Injury",
       "returnDate": "2026-12-10",
-      "reportedAt": "2026-12-09T14:05:35.223Z"
+      "reportedAt": "2026-12-10T01:26:08.893Z"
     },
     {
       "teamId": "ligue-1.toulouse",
@@ -611,7 +621,7 @@
       "detail": "Knee Injury",
       "injuryType": "Knee Injury",
       "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-09T14:05:35.223Z"
+      "reportedAt": "2026-12-10T01:26:08.893Z"
     },
     {
       "teamId": "ligue-1.es-troyes",
@@ -621,7 +631,7 @@
       "detail": "Unknown",
       "injuryType": "Unknown",
       "returnDate": "2026-12-21",
-      "reportedAt": "2026-12-09T14:05:35.223Z"
+      "reportedAt": "2026-12-10T01:26:08.893Z"
     },
     {
       "teamId": "ligue-1.es-troyes",
@@ -631,7 +641,7 @@
       "detail": "Calf Injury",
       "injuryType": "Calf Injury",
       "returnDate": "2027-01-10",
-      "reportedAt": "2026-12-09T14:05:35.223Z"
+      "reportedAt": "2026-12-10T01:26:08.893Z"
     },
     {
       "teamId": "ligue-1.es-troyes",
@@ -641,7 +651,7 @@
       "detail": "Hamstring Injury",
       "injuryType": "Hamstring Injury",
       "returnDate": "2026-12-20",
-      "reportedAt": "2026-12-09T14:05:35.223Z"
+      "reportedAt": "2026-12-10T01:26:08.893Z"
     },
     {
       "teamId": "ligue-1.es-troyes",
@@ -651,7 +661,7 @@
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
       "returnDate": "2027-03-10",
-      "reportedAt": "2026-12-09T14:05:35.223Z"
+      "reportedAt": "2026-12-10T01:26:08.893Z"
     }
   ]
 }

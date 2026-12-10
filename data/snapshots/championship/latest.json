@@ -5,7 +5,7 @@
   "season": "championship-2026-27",
   "seasonLabel": "2026/27",
   "periodLabel": "Regular season · Matchday 19",
-  "updatedAt": "2026-12-08T22:14:22.285Z",
+  "updatedAt": "2026-12-10T01:18:54.991Z",
   "source": "pitchlab-football-v2",
   "provenance": "derived",
   "isDemo": false,
@@ -18,8 +18,8 @@
       "forPerGame": 1.8,
       "againstPerGame": 1,
       "gamesPlayed": 20,
-      "adjustedFor": 1.4646705838424583,
-      "adjustedAgainst": 0.9762632092978525
+      "adjustedFor": 1.4567776957988374,
+      "adjustedAgainst": 0.9692442591289266
     },
     "championship.blackburn-rovers": {
       "teamId": "championship.blackburn-rovers",
@@ -29,8 +29,8 @@
       "forPerGame": 1.45,
       "againstPerGame": 1.5,
       "gamesPlayed": 20,
-      "adjustedFor": 1.254334619136637,
-      "adjustedAgainst": 1.2981143658083525
+      "adjustedFor": 1.2447894507987238,
+      "adjustedAgainst": 1.2911325923532242
     },
     "championship.bolton-wanderers": {
       "teamId": "championship.bolton-wanderers",
@@ -40,30 +40,30 @@
       "forPerGame": 1.55,
       "againstPerGame": 1.85,
       "gamesPlayed": 20,
-      "adjustedFor": 1.3539425452843166,
-      "adjustedAgainst": 1.4803312458851006
+      "adjustedFor": 1.343570726519542,
+      "adjustedAgainst": 1.4712288506641542
     },
     "championship.preston-north-end": {
       "teamId": "championship.preston-north-end",
       "name": "Preston North End",
       "shortName": "Preston North End",
       "code": "PRE",
-      "forPerGame": 1.0526315789473684,
-      "againstPerGame": 1.736842105263158,
-      "gamesPlayed": 19,
-      "adjustedFor": 1.0293349102453342,
-      "adjustedAgainst": 1.3873124906558154
+      "forPerGame": 1,
+      "againstPerGame": 1.7,
+      "gamesPlayed": 20,
+      "adjustedFor": 0.9823627534326901,
+      "adjustedAgainst": 1.373053328654812
     },
     "championship.stoke-city": {
       "teamId": "championship.stoke-city",
       "name": "Stoke City",
       "shortName": "Stoke City",
       "code": "STO",
-      "forPerGame": 1.4736842105263157,
-      "againstPerGame": 1.0526315789473684,
-      "gamesPlayed": 19,
-      "adjustedFor": 1.2530196642533131,
-      "adjustedAgainst": 0.9854991123035954
+      "forPerGame": 1.4,
+      "againstPerGame": 1.1,
+      "gamesPlayed": 20,
+      "adjustedFor": 1.1929806689812377,
+      "adjustedAgainst": 1.0131288693405152
     },
     "championship.swansea-city": {
       "teamId": "championship.swansea-city",
@@ -73,19 +73,19 @@
       "forPerGame": 1.65,
       "againstPerGame": 1.3,
       "gamesPlayed": 20,
-      "adjustedFor": 1.3798073715021724,
-      "adjustedAgainst": 1.1787799169906858
+      "adjustedFor": 1.3709367823150465,
+      "adjustedAgainst": 1.1706029690915913
     },
     "championship.portsmouth": {
       "teamId": "championship.portsmouth",
       "name": "Portsmouth",
       "shortName": "Portsmouth",
       "code": "POR",
-      "forPerGame": 1.1578947368421053,
-      "againstPerGame": 1.1578947368421053,
-      "gamesPlayed": 19,
-      "adjustedFor": 1.0633777312564439,
-      "adjustedAgainst": 1.0603755067748546
+      "forPerGame": 1.15,
+      "againstPerGame": 1.1,
+      "gamesPlayed": 20,
+      "adjustedFor": 1.0478629364455325,
+      "adjustedAgainst": 1.0152776434538193
     },
     "championship.queens-park-rangers": {
       "teamId": "championship.queens-park-rangers",
@@ -95,8 +95,8 @@
       "forPerGame": 1.35,
       "againstPerGame": 1.1,
       "gamesPlayed": 20,
-      "adjustedFor": 1.1772334992640348,
-      "adjustedAgainst": 1.012947793043177
+      "adjustedFor": 1.1717575968520757,
+      "adjustedAgainst": 1.005431720272708
     },
     "championship.norwich-city": {
       "teamId": "championship.norwich-city",
@@ -106,8 +106,8 @@
       "forPerGame": 1.95,
       "againstPerGame": 1.5,
       "gamesPlayed": 20,
-      "adjustedFor": 1.5740486322949951,
-      "adjustedAgainst": 1.2974899626689476
+      "adjustedFor": 1.5641581505122748,
+      "adjustedAgainst": 1.2916539336310078
     },
     "championship.west-bromwich-albion": {
       "teamId": "championship.west-bromwich-albion",
@@ -117,8 +117,8 @@
       "forPerGame": 1.6,
       "againstPerGame": 0.95,
       "gamesPlayed": 20,
-      "adjustedFor": 1.3375946716720681,
-      "adjustedAgainst": 0.9311034273364788
+      "adjustedFor": 1.3281341677769323,
+      "adjustedAgainst": 0.9237816690500753
     },
     "championship.middlesbrough": {
       "teamId": "championship.middlesbrough",
@@ -128,19 +128,19 @@
       "forPerGame": 1.85,
       "againstPerGame": 1.15,
       "gamesPlayed": 20,
-      "adjustedFor": 1.4781786836101358,
-      "adjustedAgainst": 1.051348442314236
+      "adjustedFor": 1.4673335106129508,
+      "adjustedAgainst": 1.0433893221858497
     },
     "championship.lincoln-city": {
       "teamId": "championship.lincoln-city",
       "name": "Lincoln City",
       "shortName": "Lincoln City",
       "code": "LIN",
-      "forPerGame": 0.8947368421052632,
-      "againstPerGame": 1.7894736842105263,
-      "gamesPlayed": 19,
-      "adjustedFor": 0.9238925312533309,
-      "adjustedAgainst": 1.4682864615343818
+      "forPerGame": 0.95,
+      "againstPerGame": 1.7,
+      "gamesPlayed": 20,
+      "adjustedFor": 0.9523848829695949,
+      "adjustedAgainst": 1.4122807719214188
     },
     "championship.charlton-athletic": {
       "teamId": "championship.charlton-athletic",
@@ -150,30 +150,30 @@
       "forPerGame": 1,
       "againstPerGame": 1.45,
       "gamesPlayed": 20,
-      "adjustedFor": 0.976951356055819,
-      "adjustedAgainst": 1.2559623910617752
+      "adjustedFor": 0.969991778575346,
+      "adjustedAgainst": 1.2465649511545482
     },
     "championship.derby-county": {
       "teamId": "championship.derby-county",
       "name": "Derby County",
       "shortName": "Derby County",
       "code": "DER",
-      "forPerGame": 0.7894736842105263,
-      "againstPerGame": 1.894736842105263,
-      "gamesPlayed": 19,
-      "adjustedFor": 0.8729132229927121,
-      "adjustedAgainst": 1.4653679620687774
+      "forPerGame": 0.9,
+      "againstPerGame": 1.8,
+      "gamesPlayed": 20,
+      "adjustedFor": 0.924015252043189,
+      "adjustedAgainst": 1.419619772585364
     },
     "championship.bristol-city": {
       "teamId": "championship.bristol-city",
       "name": "Bristol City",
       "shortName": "Bristol City",
       "code": "BRI",
-      "forPerGame": 1,
-      "againstPerGame": 1.6842105263157894,
-      "gamesPlayed": 19,
-      "adjustedFor": 0.9852073961745299,
-      "adjustedAgainst": 1.3992744063955165
+      "forPerGame": 0.95,
+      "againstPerGame": 1.75,
+      "gamesPlayed": 20,
+      "adjustedFor": 0.938634064900488,
+      "adjustedAgainst": 1.4500260835996317
     },
     "championship.millwall": {
       "teamId": "championship.millwall",
@@ -183,8 +183,8 @@
       "forPerGame": 1.4,
       "againstPerGame": 1.7,
       "gamesPlayed": 20,
-      "adjustedFor": 1.217535368242975,
-      "adjustedAgainst": 1.415632016906478
+      "adjustedFor": 1.2107318163491074,
+      "adjustedAgainst": 1.409099145011402
     },
     "championship.sheffield-united": {
       "teamId": "championship.sheffield-united",
@@ -194,8 +194,8 @@
       "forPerGame": 1.5,
       "againstPerGame": 1.2,
       "gamesPlayed": 20,
-      "adjustedFor": 1.2900056134521656,
-      "adjustedAgainst": 1.11573988281462
+      "adjustedFor": 1.2809675504218727,
+      "adjustedAgainst": 1.10947631820969
     },
     "championship.birmingham-city": {
       "teamId": "championship.birmingham-city",
@@ -205,8 +205,8 @@
       "forPerGame": 1.8,
       "againstPerGame": 1.2,
       "gamesPlayed": 20,
-      "adjustedFor": 1.4714087462825416,
-      "adjustedAgainst": 1.1269872144204676
+      "adjustedFor": 1.4609767240748195,
+      "adjustedAgainst": 1.1190304001896116
     },
     "championship.watford": {
       "teamId": "championship.watford",
@@ -216,30 +216,30 @@
       "forPerGame": 0.85,
       "againstPerGame": 1.65,
       "gamesPlayed": 20,
-      "adjustedFor": 0.879909878396027,
-      "adjustedAgainst": 1.3661856858623043
+      "adjustedFor": 0.8726522145341377,
+      "adjustedAgainst": 1.3565027830762493
     },
     "championship.southampton": {
       "teamId": "championship.southampton",
       "name": "Southampton",
       "shortName": "Southampton",
       "code": "SOU",
-      "forPerGame": 1.8421052631578947,
-      "againstPerGame": 1.0526315789473684,
-      "gamesPlayed": 19,
-      "adjustedFor": 1.511058616065629,
-      "adjustedAgainst": 1.0059741797818966
+      "forPerGame": 1.8,
+      "againstPerGame": 1.05,
+      "gamesPlayed": 20,
+      "adjustedFor": 1.4541820811267925,
+      "adjustedAgainst": 0.9978663094083899
     },
     "championship.burnley": {
       "teamId": "championship.burnley",
       "name": "Burnley",
       "shortName": "Burnley",
       "code": "BUR",
-      "forPerGame": 1.368421052631579,
-      "againstPerGame": 1.894736842105263,
-      "gamesPlayed": 19,
-      "adjustedFor": 1.1992907352873177,
-      "adjustedAgainst": 1.5428966720097208
+      "forPerGame": 1.35,
+      "againstPerGame": 1.85,
+      "gamesPlayed": 20,
+      "adjustedFor": 1.1918654226181529,
+      "adjustedAgainst": 1.4839677921253485
     },
     "championship.west-ham-united": {
       "teamId": "championship.west-ham-united",
@@ -249,8 +249,8 @@
       "forPerGame": 2,
       "againstPerGame": 1.4,
       "gamesPlayed": 20,
-      "adjustedFor": 1.5900567428503742,
-      "adjustedAgainst": 1.244814094222125
+      "adjustedFor": 1.5837856899500362,
+      "adjustedAgainst": 1.2360353945695568
     },
     "championship.cardiff-city": {
       "teamId": "championship.cardiff-city",
@@ -260,8 +260,8 @@
       "forPerGame": 1.6,
       "againstPerGame": 1.95,
       "gamesPlayed": 20,
-      "adjustedFor": 1.3669707977903227,
-      "adjustedAgainst": 1.575160213213367
+      "adjustedFor": 1.3612587692857643,
+      "adjustedAgainst": 1.5621572978539517
     },
     "championship.wrexham": {
       "teamId": "championship.wrexham",
@@ -271,147 +271,11 @@
       "forPerGame": 1.2,
       "againstPerGame": 1.1,
       "gamesPlayed": 20,
-      "adjustedFor": 1.098312558801416,
-      "adjustedAgainst": 1.0202779596920875
+      "adjustedFor": 1.092540374808227,
+      "adjustedAgainst": 1.0113687057321419
     }
   },
   "games": [
-    {
-      "id": "championship-2026-12-05-bolton-wandere-blackburn-rove-hfj6x3",
-      "league": "championship",
-      "season": "championship-2026-27",
-      "week": 19,
-      "round": "Regular season · Matchday 19",
-      "phase": "Regular season",
-      "startTime": "2026-12-05T12:30:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "championship.bolton-wanderers",
-        "league": "championship",
-        "name": "Bolton Wanderers",
-        "shortName": "Bolton Wanderers",
-        "code": "BOL",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/1247/?bg=transparent"
-      },
-      "away": {
-        "id": "championship.blackburn-rovers",
-        "league": "championship",
-        "name": "Blackburn Rovers",
-        "shortName": "Blackburn Rovers",
-        "code": "BLA",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/218/?bg=transparent"
-      },
-      "referee": "James Bell",
-      "neutralSite": false,
-      "result": {
-        "home": 3,
-        "away": 1,
-        "observedAt": "2026-12-08T22:14:22.285Z",
-        "source": "pitchlab-feed"
-      }
-    },
-    {
-      "id": "championship-2026-12-05-wolverhampton-southampton-punl22",
-      "league": "championship",
-      "season": "championship-2026-27",
-      "week": 19,
-      "round": "Regular season · Matchday 19",
-      "phase": "Regular season",
-      "startTime": "2026-12-05T15:00:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "championship.wolverhampton",
-        "league": "championship",
-        "name": "Wolverhampton",
-        "shortName": "Wolverhampton",
-        "code": "WOL",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/11/?bg=transparent"
-      },
-      "away": {
-        "id": "championship.southampton",
-        "league": "championship",
-        "name": "Southampton",
-        "shortName": "Southampton",
-        "code": "SOU",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/205/?bg=transparent"
-      },
-      "referee": "Robert Jones",
-      "neutralSite": false,
-      "result": {
-        "home": 4,
-        "away": 1,
-        "observedAt": "2026-12-08T22:14:22.285Z",
-        "source": "pitchlab-feed"
-      }
-    },
-    {
-      "id": "championship-2026-12-05-stoke-city-queens-park-ra-z4p49m",
-      "league": "championship",
-      "season": "championship-2026-27",
-      "week": 19,
-      "round": "Regular season · Matchday 19",
-      "phase": "Regular season",
-      "startTime": "2026-12-05T15:00:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "championship.stoke-city",
-        "league": "championship",
-        "name": "Stoke City",
-        "shortName": "Stoke City",
-        "code": "STO",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/215/?bg=transparent"
-      },
-      "away": {
-        "id": "championship.queens-park-rangers",
-        "league": "championship",
-        "name": "Queens Park Rangers",
-        "shortName": "Queens Park Rangers",
-        "code": "QUE",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/213/?bg=transparent"
-      },
-      "referee": "Farai Hallam",
-      "neutralSite": false,
-      "result": {
-        "home": 1,
-        "away": 0,
-        "observedAt": "2026-12-08T22:14:22.285Z",
-        "source": "pitchlab-feed"
-      }
-    },
-    {
-      "id": "championship-2026-12-05-portsmouth-west-bromwich--ut4gb3",
-      "league": "championship",
-      "season": "championship-2026-27",
-      "week": 19,
-      "round": "Regular season · Matchday 19",
-      "phase": "Regular season",
-      "startTime": "2026-12-05T15:00:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "championship.portsmouth",
-        "league": "championship",
-        "name": "Portsmouth",
-        "shortName": "Portsmouth",
-        "code": "POR",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/212/?bg=transparent"
-      },
-      "away": {
-        "id": "championship.west-bromwich-albion",
-        "league": "championship",
-        "name": "West Bromwich Albion",
-        "shortName": "West Bromwich Albion",
-        "code": "WES",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/217/?bg=transparent"
-      },
-      "referee": "Michael Salisbury",
-      "neutralSite": false,
-      "result": {
-        "home": 0,
-        "away": 2,
-        "observedAt": "2026-12-08T22:14:22.285Z",
-        "source": "pitchlab-feed"
-      }
-    },
     {
       "id": "championship-2026-12-05-norwich-city-wrexham-savjv7",
       "league": "championship",
@@ -442,7 +306,7 @@
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-12-08T22:14:22.285Z",
+        "observedAt": "2026-12-10T01:18:54.991Z",
         "source": "pitchlab-feed"
       }
     },
@@ -476,7 +340,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-08T22:14:22.285Z",
+        "observedAt": "2026-12-10T01:18:54.991Z",
         "source": "pitchlab-feed"
       }
     },
@@ -510,7 +374,7 @@
       "result": {
         "home": 3,
         "away": 2,
-        "observedAt": "2026-12-08T22:14:22.285Z",
+        "observedAt": "2026-12-10T01:18:54.991Z",
         "source": "pitchlab-feed"
       }
     },
@@ -544,7 +408,7 @@
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-12-08T22:14:22.285Z",
+        "observedAt": "2026-12-10T01:18:54.991Z",
         "source": "pitchlab-feed"
       }
     },
@@ -578,7 +442,7 @@
       "result": {
         "home": 2,
         "away": 0,
-        "observedAt": "2026-12-08T22:14:22.285Z",
+        "observedAt": "2026-12-10T01:18:54.991Z",
         "source": "pitchlab-feed"
       }
     },
@@ -612,7 +476,7 @@
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-12-08T22:14:22.285Z",
+        "observedAt": "2026-12-10T01:18:54.991Z",
         "source": "pitchlab-feed"
       }
     },
@@ -646,7 +510,7 @@
       "result": {
         "home": 1,
         "away": 2,
-        "observedAt": "2026-12-08T22:14:22.285Z",
+        "observedAt": "2026-12-10T01:18:54.991Z",
         "source": "pitchlab-feed"
       }
     },
@@ -680,7 +544,7 @@
       "result": {
         "home": 0,
         "away": 1,
-        "observedAt": "2026-12-08T22:14:22.285Z",
+        "observedAt": "2026-12-10T01:18:54.991Z",
         "source": "pitchlab-feed"
       }
     },
@@ -714,7 +578,7 @@
       "result": {
         "home": 2,
         "away": 2,
-        "observedAt": "2026-12-08T22:14:22.285Z",
+        "observedAt": "2026-12-10T01:18:54.991Z",
         "source": "pitchlab-feed"
       }
     },
@@ -748,7 +612,7 @@
       "result": {
         "home": 2,
         "away": 2,
-        "observedAt": "2026-12-08T22:14:22.285Z",
+        "observedAt": "2026-12-10T01:18:54.991Z",
         "source": "pitchlab-feed"
       }
     },
@@ -782,7 +646,7 @@
       "result": {
         "home": 0,
         "away": 2,
-        "observedAt": "2026-12-08T22:14:22.285Z",
+        "observedAt": "2026-12-10T01:18:54.991Z",
         "source": "pitchlab-feed"
       }
     },
@@ -816,7 +680,7 @@
       "result": {
         "home": 3,
         "away": 3,
-        "observedAt": "2026-12-08T22:14:22.285Z",
+        "observedAt": "2026-12-10T01:18:54.991Z",
         "source": "pitchlab-feed"
       }
     },
@@ -828,7 +692,7 @@
       "round": "Regular season · Matchday 20",
       "phase": "Regular season",
       "startTime": "2026-12-09T19:45:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "championship.preston-north-end",
         "league": "championship",
@@ -846,7 +710,13 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/212/?bg=transparent"
       },
       "referee": "Matt Donohue",
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 0,
+        "away": 1,
+        "observedAt": "2026-12-10T01:18:54.991Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "championship-2026-12-09-lincoln-city-stoke-city-gd3yax",
@@ -856,7 +726,7 @@
       "round": "Regular season · Matchday 20",
       "phase": "Regular season",
       "startTime": "2026-12-09T19:45:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "championship.lincoln-city",
         "league": "championship",
@@ -874,7 +744,13 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/215/?bg=transparent"
       },
       "referee": "Matthew Corlett",
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 2,
+        "away": 0,
+        "observedAt": "2026-12-10T01:18:54.991Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "championship-2026-12-09-derby-county-bristol-city-474eiq",
@@ -884,7 +760,7 @@
       "round": "Regular season · Matchday 20",
       "phase": "Regular season",
       "startTime": "2026-12-09T19:45:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "championship.derby-county",
         "league": "championship",
@@ -902,7 +778,13 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/220/?bg=transparent"
       },
       "referee": "Anthony Backhouse",
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 3,
+        "away": 0,
+        "observedAt": "2026-12-10T01:18:54.991Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "championship-2026-12-09-southampton-burnley-y7urcv",
@@ -912,7 +794,7 @@
       "round": "Regular season · Matchday 20",
       "phase": "Regular season",
       "startTime": "2026-12-09T20:00:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "championship.southampton",
         "league": "championship",
@@ -930,7 +812,13 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/10/?bg=transparent"
       },
       "referee": "Andrew Kitchen",
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 1,
+        "away": 1,
+        "observedAt": "2026-12-10T01:18:54.991Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "championship-2026-12-11-bolton-wandere-wrexham-0fc8uw",
@@ -1687,1964 +1575,117 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/209/?bg=transparent"
       },
       "neutralSite": false
+    },
+    {
+      "id": "championship-2026-12-26-stoke-city-wrexham-qs9tec",
+      "league": "championship",
+      "season": "championship-2026-27",
+      "week": 23,
+      "round": "Regular season · Matchday 23",
+      "phase": "Regular season",
+      "startTime": "2026-12-26T15:00:00.000Z",
+      "status": "scheduled",
+      "home": {
+        "id": "championship.stoke-city",
+        "league": "championship",
+        "name": "Stoke City",
+        "shortName": "Stoke City",
+        "code": "STO",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/215/?bg=transparent"
+      },
+      "away": {
+        "id": "championship.wrexham",
+        "league": "championship",
+        "name": "Wrexham",
+        "shortName": "Wrexham",
+        "code": "WRE",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/206/?bg=transparent"
+      },
+      "neutralSite": false
+    },
+    {
+      "id": "championship-2026-12-26-queens-park-ra-bristol-city-pwaokb",
+      "league": "championship",
+      "season": "championship-2026-27",
+      "week": 23,
+      "round": "Regular season · Matchday 23",
+      "phase": "Regular season",
+      "startTime": "2026-12-26T15:00:00.000Z",
+      "status": "scheduled",
+      "home": {
+        "id": "championship.queens-park-rangers",
+        "league": "championship",
+        "name": "Queens Park Rangers",
+        "shortName": "Queens Park Rangers",
+        "code": "QUE",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/213/?bg=transparent"
+      },
+      "away": {
+        "id": "championship.bristol-city",
+        "league": "championship",
+        "name": "Bristol City",
+        "shortName": "Bristol City",
+        "code": "BRI",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/220/?bg=transparent"
+      },
+      "neutralSite": false
+    },
+    {
+      "id": "championship-2026-12-26-preston-north--derby-county-mgvuvh",
+      "league": "championship",
+      "season": "championship-2026-27",
+      "week": 23,
+      "round": "Regular season · Matchday 23",
+      "phase": "Regular season",
+      "startTime": "2026-12-26T15:00:00.000Z",
+      "status": "scheduled",
+      "home": {
+        "id": "championship.preston-north-end",
+        "league": "championship",
+        "name": "Preston North End",
+        "shortName": "Preston North End",
+        "code": "PRE",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/214/?bg=transparent"
+      },
+      "away": {
+        "id": "championship.derby-county",
+        "league": "championship",
+        "name": "Derby County",
+        "shortName": "Derby County",
+        "code": "DER",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/216/?bg=transparent"
+      },
+      "neutralSite": false
+    },
+    {
+      "id": "championship-2026-12-26-portsmouth-watford-n1z3xs",
+      "league": "championship",
+      "season": "championship-2026-27",
+      "week": 23,
+      "round": "Regular season · Matchday 23",
+      "phase": "Regular season",
+      "startTime": "2026-12-26T15:00:00.000Z",
+      "status": "scheduled",
+      "home": {
+        "id": "championship.portsmouth",
+        "league": "championship",
+        "name": "Portsmouth",
+        "shortName": "Portsmouth",
+        "code": "POR",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/212/?bg=transparent"
+      },
+      "away": {
+        "id": "championship.watford",
+        "league": "championship",
+        "name": "Watford",
+        "shortName": "Watford",
+        "code": "WAT",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/202/?bg=transparent"
+      },
+      "neutralSite": false
     }
   ],
   "analyses": {
-    "championship-2026-12-05-bolton-wandere-blackburn-rove-hfj6x3": {
-      "game": "championship-2026-12-05-bolton-wandere-blackburn-rove-hfj6x3",
-      "model": {
-        "id": "pitchlab-statistical-championship",
-        "version": "2.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 1.7204611984892173,
-        "away": 1.7594412970220448,
-        "total": 3.4799024955112623,
-        "margin": -0.03898009853282747
-      },
-      "x12": [
-        0.38164495396354337,
-        0.22067952147739583,
-        0.3976755245590608
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Bolton Wanderers gana",
-          "p": 0.38164495396354337,
-          "fairOdds": 2.620236399340747
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.22067952147739583,
-          "fairOdds": 4.531458076876562
-        },
-        {
-          "market": "h2h",
-          "selection": "Blackburn Rovers gana",
-          "p": 0.3976755245590608,
-          "fairOdds": 2.5146128897643156
-        },
-        {
-          "market": "double_chance",
-          "selection": "Bolton Wanderers o empate",
-          "p": 0.6023244754409391,
-          "fairOdds": 1.660234708655891
-        },
-        {
-          "market": "double_chance",
-          "selection": "Blackburn Rovers o empate",
-          "p": 0.6183550460364566,
-          "fairOdds": 1.6171938862791175
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.7793204785226042,
-          "fairOdds": 1.2831691551282582
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.8605727381729984,
-          "fairOdds": 1.1620168239619193
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.6754180924717346,
-          "fairOdds": 1.4805644254219452
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.32458190752826543,
-          "fairOdds": 3.0808864474767974
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.4590219538614302,
-          "fairOdds": 2.178545038178894
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.5409780461385698,
-          "fairOdds": 1.8485038480542206
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.6782861848179409,
-          "fairOdds": 1.4743039477774569
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.3217138151820591,
-          "fairOdds": 3.1083526811992703
-        },
-        {
-          "market": "team_totals",
-          "selection": "Bolton Wanderers más de 1.5",
-          "line": 1.5,
-          "p": 0.51308111591381,
-          "fairOdds": 1.9490095600555783
-        },
-        {
-          "market": "team_totals",
-          "selection": "Bolton Wanderers menos de 1.5",
-          "line": 1.5,
-          "p": 0.48691888408619,
-          "fairOdds": 2.053730164679727
-        },
-        {
-          "market": "team_totals",
-          "selection": "Blackburn Rovers más de 1.5",
-          "line": 1.5,
-          "p": 0.5249857827011373,
-          "fairOdds": 1.9048134881955037
-        },
-        {
-          "market": "team_totals",
-          "selection": "Blackburn Rovers menos de 1.5",
-          "line": 1.5,
-          "p": 0.47501421729886273,
-          "fairOdds": 2.1052001468217827
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–1",
-          "p": 0.09186613078523544,
-          "fairOdds": 10.885404571329984
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–2",
-          "p": 0.08204724076201596,
-          "fairOdds": 12.188100303099446
-        },
-        {
-          "market": "correct_score",
-          "selection": "2–1",
-          "p": 0.08022949922402708,
-          "fairOdds": 12.464243322866468
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Bolton Wanderers gana",
-              "p": 0.38164495396354337,
-              "fairOdds": 2.620236399340747
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.22067952147739583,
-              "fairOdds": 4.531458076876562
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Blackburn Rovers gana",
-              "p": 0.3976755245590608,
-              "fairOdds": 2.5146128897643156
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Bolton Wanderers o empate",
-              "p": 0.6023244754409391,
-              "fairOdds": 1.660234708655891
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Blackburn Rovers o empate",
-              "p": 0.6183550460364566,
-              "fairOdds": 1.6171938862791175
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.7793204785226042,
-              "fairOdds": 1.2831691551282582
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.8605727381729984,
-              "fairOdds": 1.1620168239619193
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.6754180924717346,
-              "fairOdds": 1.4805644254219452
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.32458190752826543,
-              "fairOdds": 3.0808864474767974
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.4590219538614302,
-              "fairOdds": 2.178545038178894
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.5409780461385698,
-              "fairOdds": 1.8485038480542206
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.6782861848179409,
-              "fairOdds": 1.4743039477774569
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.3217138151820591,
-              "fairOdds": 3.1083526811992703
-            }
-          ]
-        },
-        {
-          "group": "Goles por equipo (1.5)",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "Bolton Wanderers más de 1.5",
-              "line": 1.5,
-              "p": 0.51308111591381,
-              "fairOdds": 1.9490095600555783
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "Bolton Wanderers menos de 1.5",
-              "line": 1.5,
-              "p": 0.48691888408619,
-              "fairOdds": 2.053730164679727
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "Blackburn Rovers más de 1.5",
-              "line": 1.5,
-              "p": 0.5249857827011373,
-              "fairOdds": 1.9048134881955037
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "Blackburn Rovers menos de 1.5",
-              "line": 1.5,
-              "p": 0.47501421729886273,
-              "fairOdds": 2.1052001468217827
-            }
-          ]
-        },
-        {
-          "group": "Marcador exacto (más probables)",
-          "rows": [
-            {
-              "market": "correct_score",
-              "selection": "1-1",
-              "label": "1–1",
-              "p": 0.09186613078523544,
-              "fairOdds": 10.885404571329984
-            },
-            {
-              "market": "correct_score",
-              "selection": "1-2",
-              "label": "1–2",
-              "p": 0.08204724076201596,
-              "fairOdds": 12.188100303099446
-            },
-            {
-              "market": "correct_score",
-              "selection": "2-1",
-              "label": "2–1",
-              "p": 0.08022949922402708,
-              "fairOdds": 12.464243322866468
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 1,
-        "away": 1,
-        "p": 0.09186613078523544
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "1.32 goles/partido",
-          "detail": "6 % menos que la media · 16 partidos"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.41 concedidos/partido",
-          "detail": "5 % más que la media · 15 partidos"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "1.76 goles/partido",
-          "detail": "5 % más que la media · ajustado por rival"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "1.67 concedidos/partido",
-          "detail": "24 % más que la media · ajustado por rival"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "×1.30",
-          "detail": "estimada de 191 partidos"
-        },
-        {
-          "key": "uncertainty",
-          "label": "Intervalo 90%",
-          "value": "goles 2.7–4.8",
-          "detail": "local 18%–66% · 191 partidos"
-        },
-        {
-          "key": "home_position",
-          "label": "Posición local",
-          "value": "17.º · 18 pts",
-          "detail": "de 24 equipos"
-        },
-        {
-          "key": "away_position",
-          "label": "Posición visitante",
-          "value": "13.º · 21 pts",
-          "detail": "de 24 equipos"
-        },
-        {
-          "key": "home_form",
-          "label": "Forma local",
-          "value": "P-P-G-P-E · 4 pts",
-          "detail": "6 goles a favor · 12 en contra"
-        },
-        {
-          "key": "away_form",
-          "label": "Forma visitante",
-          "value": "P-G-P-P-G · 6 pts",
-          "detail": "7 goles a favor · 10 en contra"
-        }
-      ],
-      "steps": [
-        "Sincronizando EFL Championship · corte 21 nov 2026, 17:52",
-        "Fuerza ajustada por rival · BOL 0.94 / 1.24 · BLA 1.05 / 1.05",
-        "Ponderando 173.3 partidos por antigüedad y calidad del rival",
-        "Proyección de goles 1.72 – 1.76 · total 3.48",
-        "Simulando 121 marcadores con incertidumbre del ajuste",
-        "20 mercados listos · marcador proyectado 1–2"
-      ],
-      "inputsAsOf": "2026-11-21T17:52:46.097Z",
-      "publishedAt": "2026-11-21T17:52:46.097Z",
-      "source": "pitchlab-football-v2",
-      "picks": [
-        {
-          "profile": "conservadora",
-          "market": "totals",
-          "selection": "over_1.5",
-          "label": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.8605727381729984,
-          "fairOdds": 1.1620168239619193
-        },
-        {
-          "profile": "intermedia",
-          "market": "btts",
-          "selection": "yes",
-          "label": "Ambos anotan: Sí",
-          "p": 0.6782861848179409,
-          "fairOdds": 1.4743039477774569
-        },
-        {
-          "profile": "arriesgada",
-          "market": "team_totals",
-          "selection": "home_over",
-          "label": "Bolton Wanderers más de 1.5",
-          "line": 1.5,
-          "p": 0.51308111591381,
-          "fairOdds": 1.9490095600555783
-        }
-      ],
-      "confidence": {
-        "score": 33,
-        "level": "baja",
-        "reasons": [
-          "Partido parejo",
-          "Muestra suficiente",
-          "Rango de incertidumbre amplio"
-        ]
-      },
-      "projectedScore": {
-        "home": 1,
-        "away": 2,
-        "p": 0.08204724076201596
-      },
-      "insights": {
-        "why": [
-          "Se esperan 3.5 goles: 1.7 de Bolton Wanderers y 1.8 de Blackburn Rovers.",
-          "Bolton Wanderers concede 24 % más que la media."
-        ],
-        "restDays": {
-          "home": 14,
-          "away": 28
-        }
-      },
-      "picksAt": "2026-11-21T17:52:46.097Z",
-      "matchContext": {
-        "referee": "James Bell",
-        "refereeStats": {
-          "country": "England",
-          "matches": 61,
-          "avgYellow": 4.08,
-          "avgRed": 0.18,
-          "avgFouls": 21.1,
-          "avgGoals": 2.48
-        },
-        "weather": {
-          "description": "cloudy",
-          "temperatureC": 2,
-          "windSpeedKmh": 29
-        },
-        "travelDistanceKm": 17,
-        "isLocalDerby": true,
-        "halfTimeScore": {
-          "home": 3,
-          "away": 0
-        },
-        "stageName": "Regular season",
-        "venueCity": "Horwich",
-        "venueCountry": "England",
-        "venueCapacity": 28723
-      }
-    },
-    "championship-2026-12-05-wolverhampton-southampton-punl22": {
-      "game": "championship-2026-12-05-wolverhampton-southampton-punl22",
-      "model": {
-        "id": "pitchlab-statistical-championship",
-        "version": "2.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 1.5099906027251584,
-        "away": 1.4991404535087285,
-        "total": 3.009131056233887,
-        "margin": 0.010850149216429905
-      },
-      "x12": [
-        0.3827698543788304,
-        0.23922593736403833,
-        0.37800420825713105
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Wolverhampton gana",
-          "p": 0.3827698543788304,
-          "fairOdds": 2.612535936569059
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.23922593736403833,
-          "fairOdds": 4.18014873729292
-        },
-        {
-          "market": "h2h",
-          "selection": "Southampton gana",
-          "p": 0.37800420825713105,
-          "fairOdds": 2.6454731935676405
-        },
-        {
-          "market": "double_chance",
-          "selection": "Wolverhampton o empate",
-          "p": 0.6219957917428687,
-          "fairOdds": 1.6077279191840532
-        },
-        {
-          "market": "double_chance",
-          "selection": "Southampton o empate",
-          "p": 0.6172301456211694,
-          "fairOdds": 1.6201412181409542
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.7607740626359614,
-          "fairOdds": 1.3144507010861526
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.8005360108608796,
-          "fairOdds": 1.249163043801891
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.578852061981624,
-          "fairOdds": 1.7275571180944427
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.421147938018376,
-          "fairOdds": 2.3744625337720797
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.35481310658185317,
-          "fairOdds": 2.8183851764486785
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.6451868934181468,
-          "fairOdds": 1.5499384910038743
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.6034250737916924,
-          "fairOdds": 1.6572065753190903
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.3965749262083076,
-          "fairOdds": 2.5215915931980364
-        },
-        {
-          "market": "team_totals",
-          "selection": "Wolverhampton más de 1.5",
-          "line": 1.5,
-          "p": 0.44551249448213337,
-          "fairOdds": 2.2446059591715977
-        },
-        {
-          "market": "team_totals",
-          "selection": "Wolverhampton menos de 1.5",
-          "line": 1.5,
-          "p": 0.5544875055178666,
-          "fairOdds": 1.8034671476790889
-        },
-        {
-          "market": "team_totals",
-          "selection": "Southampton más de 1.5",
-          "line": 1.5,
-          "p": 0.44188656606404886,
-          "fairOdds": 2.263024216615483
-        },
-        {
-          "market": "team_totals",
-          "selection": "Southampton menos de 1.5",
-          "line": 1.5,
-          "p": 0.5581134339359511,
-          "fairOdds": 1.7917504564399351
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–1",
-          "p": 0.11000293664003583,
-          "fairOdds": 9.090666399864526
-        },
-        {
-          "market": "correct_score",
-          "selection": "2–1",
-          "p": 0.08431644700437822,
-          "fairOdds": 11.860082291513942
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–2",
-          "p": 0.08371058493494174,
-          "fairOdds": 11.945920587906306
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Wolverhampton gana",
-              "p": 0.3827698543788304,
-              "fairOdds": 2.612535936569059
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.23922593736403833,
-              "fairOdds": 4.18014873729292
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Southampton gana",
-              "p": 0.37800420825713105,
-              "fairOdds": 2.6454731935676405
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Wolverhampton o empate",
-              "p": 0.6219957917428687,
-              "fairOdds": 1.6077279191840532
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Southampton o empate",
-              "p": 0.6172301456211694,
-              "fairOdds": 1.6201412181409542
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.7607740626359614,
-              "fairOdds": 1.3144507010861526
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.8005360108608796,
-              "fairOdds": 1.249163043801891
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.578852061981624,
-              "fairOdds": 1.7275571180944427
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.421147938018376,
-              "fairOdds": 2.3744625337720797
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.35481310658185317,
-              "fairOdds": 2.8183851764486785
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.6451868934181468,
-              "fairOdds": 1.5499384910038743
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.6034250737916924,
-              "fairOdds": 1.6572065753190903
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.3965749262083076,
-              "fairOdds": 2.5215915931980364
-            }
-          ]
-        },
-        {
-          "group": "Goles por equipo (1.5)",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "Wolverhampton más de 1.5",
-              "line": 1.5,
-              "p": 0.44551249448213337,
-              "fairOdds": 2.2446059591715977
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "Wolverhampton menos de 1.5",
-              "line": 1.5,
-              "p": 0.5544875055178666,
-              "fairOdds": 1.8034671476790889
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "Southampton más de 1.5",
-              "line": 1.5,
-              "p": 0.44188656606404886,
-              "fairOdds": 2.263024216615483
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "Southampton menos de 1.5",
-              "line": 1.5,
-              "p": 0.5581134339359511,
-              "fairOdds": 1.7917504564399351
-            }
-          ]
-        },
-        {
-          "group": "Marcador exacto (más probables)",
-          "rows": [
-            {
-              "market": "correct_score",
-              "selection": "1-1",
-              "label": "1–1",
-              "p": 0.11000293664003583,
-              "fairOdds": 9.090666399864526
-            },
-            {
-              "market": "correct_score",
-              "selection": "2-1",
-              "label": "2–1",
-              "p": 0.08431644700437822,
-              "fairOdds": 11.860082291513942
-            },
-            {
-              "market": "correct_score",
-              "selection": "1-2",
-              "label": "1–2",
-              "p": 0.08371058493494174,
-              "fairOdds": 11.945920587906306
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 1,
-        "away": 1,
-        "p": 0.11000293664003583
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "1.16 goles/partido",
-          "detail": "18 % más que la media · 16 partidos"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "0.99 concedidos/partido",
-          "detail": "26 % menos que la media · 16 partidos"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "1.50 goles/partido",
-          "detail": "29 % más que la media · ajustado por rival"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "1.17 concedidos/partido",
-          "detail": "13 % menos que la media · ajustado por rival"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "×1.30",
-          "detail": "estimada de 191 partidos"
-        },
-        {
-          "key": "uncertainty",
-          "label": "Intervalo 90%",
-          "value": "goles 2.3–4.3",
-          "detail": "local 18%–64% · 191 partidos"
-        },
-        {
-          "key": "home_position",
-          "label": "Posición local",
-          "value": "4.º · 31 pts",
-          "detail": "de 24 equipos"
-        },
-        {
-          "key": "away_position",
-          "label": "Posición visitante",
-          "value": "3.º · 31 pts",
-          "detail": "de 24 equipos"
-        },
-        {
-          "key": "home_form",
-          "label": "Forma local",
-          "value": "G-G-G-E-G · 13 pts",
-          "detail": "9 goles a favor · 3 en contra"
-        },
-        {
-          "key": "away_form",
-          "label": "Forma visitante",
-          "value": "G-G-E-P-G · 10 pts",
-          "detail": "10 goles a favor · 5 en contra"
-        }
-      ],
-      "steps": [
-        "Sincronizando EFL Championship · corte 21 nov 2026, 17:52",
-        "Fuerza ajustada por rival · WOL 1.18 / 0.87 · SOU 1.29 / 0.74",
-        "Ponderando 173.3 partidos por antigüedad y calidad del rival",
-        "Proyección de goles 1.51 – 1.50 · total 3.01",
-        "Simulando 121 marcadores con incertidumbre del ajuste",
-        "20 mercados listos · marcador proyectado 2–1"
-      ],
-      "inputsAsOf": "2026-11-21T17:52:46.097Z",
-      "publishedAt": "2026-11-21T17:52:46.097Z",
-      "source": "pitchlab-football-v2",
-      "picks": [
-        {
-          "profile": "conservadora",
-          "market": "totals",
-          "selection": "over_1.5",
-          "label": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.8005360108608796,
-          "fairOdds": 1.249163043801891
-        },
-        {
-          "profile": "intermedia",
-          "market": "totals",
-          "selection": "under_3.5",
-          "label": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.6451868934181468,
-          "fairOdds": 1.5499384910038743
-        },
-        {
-          "profile": "arriesgada",
-          "market": "team_totals",
-          "selection": "home_over",
-          "label": "Wolverhampton más de 1.5",
-          "line": 1.5,
-          "p": 0.44551249448213337,
-          "fairOdds": 2.2446059591715977
-        }
-      ],
-      "confidence": {
-        "score": 32,
-        "level": "baja",
-        "reasons": [
-          "Partido parejo",
-          "Muestra suficiente",
-          "Rango de incertidumbre amplio"
-        ]
-      },
-      "projectedScore": {
-        "home": 2,
-        "away": 1,
-        "p": 0.08431644700437822
-      },
-      "insights": {
-        "why": [
-          "Se esperan 3.0 goles: 1.5 de Wolverhampton y 1.5 de Southampton.",
-          "Southampton concede 26 % menos que la media.",
-          "Southampton anota 29 % más que la media."
-        ],
-        "restDays": {
-          "home": 14,
-          "away": 14
-        }
-      },
-      "picksAt": "2026-11-21T17:52:46.097Z",
-      "matchContext": {
-        "referee": "Robert Jones",
-        "refereeStats": {
-          "country": "England",
-          "matches": 74,
-          "avgYellow": 4.27,
-          "avgRed": 0.12,
-          "avgFouls": 23.6,
-          "avgGoals": 2.77
-        },
-        "weather": {
-          "description": "cloudy",
-          "temperatureC": 6,
-          "windSpeedKmh": 65
-        },
-        "travelDistanceKm": 195,
-        "halfTimeScore": {
-          "home": 2,
-          "away": 0
-        },
-        "stageName": "Regular season",
-        "venueCity": "Wolverhampton",
-        "venueCountry": "England",
-        "venueCapacity": 32050
-      }
-    },
-    "championship-2026-12-05-stoke-city-queens-park-ra-z4p49m": {
-      "game": "championship-2026-12-05-stoke-city-queens-park-ra-z4p49m",
-      "model": {
-        "id": "pitchlab-statistical-championship",
-        "version": "2.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 1.576171821562961,
-        "away": 1.1622590351594109,
-        "total": 2.738430856722372,
-        "margin": 0.4139127864035501
-      },
-      "x12": [
-        0.47099478059668476,
-        0.2462558929029877,
-        0.28274932650032714
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Stoke City gana",
-          "p": 0.47099478059668476,
-          "fairOdds": 2.123165778468159
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.2462558929029877,
-          "fairOdds": 4.060816527927513
-        },
-        {
-          "market": "h2h",
-          "selection": "Queens Park Rangers gana",
-          "p": 0.28274932650032714,
-          "fairOdds": 3.5367016161534273
-        },
-        {
-          "market": "double_chance",
-          "selection": "Stoke City o empate",
-          "p": 0.7172506734996724,
-          "fairOdds": 1.3942127026813544
-        },
-        {
-          "market": "double_chance",
-          "selection": "Queens Park Rangers o empate",
-          "p": 0.5290052194033148,
-          "fairOdds": 1.89034051710858
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.7537441070970119,
-          "fairOdds": 1.326710206533387
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.7564518179009662,
-          "fairOdds": 1.3219612622187114
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.5157418664649265,
-          "fairOdds": 1.9389544751415018
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.4842581335350735,
-          "fairOdds": 2.0650143606262685
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.2943971885185359,
-          "fairOdds": 3.3967715691586426
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.7056028114814641,
-          "fairOdds": 1.417227913109399
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.5433505828354015,
-          "fairOdds": 1.8404323683277108
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.4566494171645985,
-          "fairOdds": 2.189863738815529
-        },
-        {
-          "market": "team_totals",
-          "selection": "Stoke City más de 1.5",
-          "line": 1.5,
-          "p": 0.46733705418971283,
-          "fairOdds": 2.139783248588835
-        },
-        {
-          "market": "team_totals",
-          "selection": "Stoke City menos de 1.5",
-          "line": 1.5,
-          "p": 0.5326629458102872,
-          "fairOdds": 1.877359797345767
-        },
-        {
-          "market": "team_totals",
-          "selection": "Queens Park Rangers más de 1.5",
-          "line": 1.5,
-          "p": 0.32369117466806263,
-          "fairOdds": 3.0893644259083537
-        },
-        {
-          "market": "team_totals",
-          "selection": "Queens Park Rangers menos de 1.5",
-          "line": 1.5,
-          "p": 0.6763088253319374,
-          "fairOdds": 1.4786144473409653
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–1",
-          "p": 0.11669646907977106,
-          "fairOdds": 8.569239565564084
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–0",
-          "p": 0.1037109832897383,
-          "fairOdds": 9.642180300289807
-        },
-        {
-          "market": "correct_score",
-          "selection": "2–1",
-          "p": 0.09336735342102971,
-          "fairOdds": 10.710381770067007
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Stoke City gana",
-              "p": 0.47099478059668476,
-              "fairOdds": 2.123165778468159
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.2462558929029877,
-              "fairOdds": 4.060816527927513
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Queens Park Rangers gana",
-              "p": 0.28274932650032714,
-              "fairOdds": 3.5367016161534273
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Stoke City o empate",
-              "p": 0.7172506734996724,
-              "fairOdds": 1.3942127026813544
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Queens Park Rangers o empate",
-              "p": 0.5290052194033148,
-              "fairOdds": 1.89034051710858
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.7537441070970119,
-              "fairOdds": 1.326710206533387
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.7564518179009662,
-              "fairOdds": 1.3219612622187114
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.5157418664649265,
-              "fairOdds": 1.9389544751415018
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.4842581335350735,
-              "fairOdds": 2.0650143606262685
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.2943971885185359,
-              "fairOdds": 3.3967715691586426
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.7056028114814641,
-              "fairOdds": 1.417227913109399
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.5433505828354015,
-              "fairOdds": 1.8404323683277108
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.4566494171645985,
-              "fairOdds": 2.189863738815529
-            }
-          ]
-        },
-        {
-          "group": "Goles por equipo (1.5)",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "Stoke City más de 1.5",
-              "line": 1.5,
-              "p": 0.46733705418971283,
-              "fairOdds": 2.139783248588835
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "Stoke City menos de 1.5",
-              "line": 1.5,
-              "p": 0.5326629458102872,
-              "fairOdds": 1.877359797345767
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "Queens Park Rangers más de 1.5",
-              "line": 1.5,
-              "p": 0.32369117466806263,
-              "fairOdds": 3.0893644259083537
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "Queens Park Rangers menos de 1.5",
-              "line": 1.5,
-              "p": 0.6763088253319374,
-              "fairOdds": 1.4786144473409653
-            }
-          ]
-        },
-        {
-          "group": "Marcador exacto (más probables)",
-          "rows": [
-            {
-              "market": "correct_score",
-              "selection": "1-1",
-              "label": "1–1",
-              "p": 0.11669646907977106,
-              "fairOdds": 8.569239565564084
-            },
-            {
-              "market": "correct_score",
-              "selection": "1-0",
-              "label": "1–0",
-              "p": 0.1037109832897383,
-              "fairOdds": 9.642180300289807
-            },
-            {
-              "market": "correct_score",
-              "selection": "2-1",
-              "label": "2–1",
-              "p": 0.09336735342102971,
-              "fairOdds": 10.710381770067007
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 1,
-        "away": 1,
-        "p": 0.11669646907977106
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "1.21 goles/partido",
-          "detail": "9 % más que la media · 16 partidos"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.12 concedidos/partido",
-          "detail": "17 % menos que la media · 16 partidos"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "1.16 goles/partido",
-          "detail": "5 % más que la media · ajustado por rival"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "1.10 concedidos/partido",
-          "detail": "18 % menos que la media · ajustado por rival"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "×1.30",
-          "detail": "estimada de 191 partidos"
-        },
-        {
-          "key": "uncertainty",
-          "label": "Intervalo 90%",
-          "value": "goles 2.0–4.0",
-          "detail": "local 27%–70% · 191 partidos"
-        },
-        {
-          "key": "home_position",
-          "label": "Posición local",
-          "value": "2.º · 32 pts",
-          "detail": "de 24 equipos"
-        },
-        {
-          "key": "away_position",
-          "label": "Posición visitante",
-          "value": "7.º · 27 pts",
-          "detail": "de 24 equipos"
-        },
-        {
-          "key": "home_form",
-          "label": "Forma local",
-          "value": "E-G-G-G-G · 13 pts",
-          "detail": "7 goles a favor · 2 en contra"
-        },
-        {
-          "key": "away_form",
-          "label": "Forma visitante",
-          "value": "G-P-E-G-G · 10 pts",
-          "detail": "10 goles a favor · 6 en contra"
-        }
-      ],
-      "steps": [
-        "Sincronizando EFL Championship · corte 21 nov 2026, 17:52",
-        "Fuerza ajustada por rival · STO 1.09 / 0.82 · QUE 1.05 / 0.83",
-        "Ponderando 173.3 partidos por antigüedad y calidad del rival",
-        "Proyección de goles 1.58 – 1.16 · total 2.74",
-        "Simulando 121 marcadores con incertidumbre del ajuste",
-        "20 mercados listos · marcador proyectado 2–1"
-      ],
-      "inputsAsOf": "2026-11-21T17:52:46.097Z",
-      "publishedAt": "2026-11-21T17:52:46.097Z",
-      "source": "pitchlab-football-v2",
-      "picks": [
-        {
-          "profile": "conservadora",
-          "market": "totals",
-          "selection": "over_1.5",
-          "label": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.7564518179009662,
-          "fairOdds": 1.3219612622187114
-        },
-        {
-          "profile": "intermedia",
-          "market": "team_totals",
-          "selection": "away_under",
-          "label": "Queens Park Rangers menos de 1.5",
-          "line": 1.5,
-          "p": 0.6763088253319374,
-          "fairOdds": 1.4786144473409653
-        },
-        {
-          "profile": "arriesgada",
-          "market": "totals",
-          "selection": "over_2.5",
-          "label": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.5157418664649265,
-          "fairOdds": 1.9389544751415018
-        }
-      ],
-      "confidence": {
-        "score": 46,
-        "level": "media",
-        "reasons": [
-          "Muestra suficiente",
-          "Rango de incertidumbre amplio"
-        ]
-      },
-      "projectedScore": {
-        "home": 2,
-        "away": 1,
-        "p": 0.09336735342102971
-      },
-      "insights": {
-        "why": [
-          "Se esperan 2.7 goles: 1.6 de Stoke City y 1.2 de Queens Park Rangers.",
-          "Stoke City concede 18 % menos que la media.",
-          "Queens Park Rangers concede 17 % menos que la media."
-        ],
-        "restDays": {
-          "home": 14,
-          "away": 14
-        }
-      },
-      "picksAt": "2026-11-21T17:52:46.097Z",
-      "matchContext": {
-        "referee": "Farai Hallam",
-        "refereeStats": {
-          "country": "England",
-          "matches": 80,
-          "avgYellow": 3.69,
-          "avgRed": 0.03,
-          "avgFouls": 21.4,
-          "avgGoals": 2.65
-        },
-        "weather": {
-          "description": "rain",
-          "temperatureC": 5,
-          "windSpeedKmh": 76
-        },
-        "halfTimeScore": {
-          "home": 1,
-          "away": 0
-        },
-        "stageName": "Regular season",
-        "venueCity": "Stoke",
-        "venueCountry": "England",
-        "venueCapacity": 30089
-      }
-    },
-    "championship-2026-12-05-portsmouth-west-bromwich--ut4gb3": {
-      "game": "championship-2026-12-05-portsmouth-west-bromwich--ut4gb3",
-      "model": {
-        "id": "pitchlab-statistical-championship",
-        "version": "2.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 1.2546658254455425,
-        "away": 1.2618146243957524,
-        "total": 2.516480449841295,
-        "margin": -0.0071487989502099225
-      },
-      "x12": [
-        0.365716372214901,
-        0.26516962432600955,
-        0.36911400345908907
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Portsmouth gana",
-          "p": 0.365716372214901,
-          "fairOdds": 2.7343593997273477
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.26516962432600955,
-          "fairOdds": 3.7711710100345517
-        },
-        {
-          "market": "h2h",
-          "selection": "West Bromwich Albion gana",
-          "p": 0.36911400345908907,
-          "fairOdds": 2.7091900893183953
-        },
-        {
-          "market": "double_chance",
-          "selection": "Portsmouth o empate",
-          "p": 0.6308859965409106,
-          "fairOdds": 1.5850724306497643
-        },
-        {
-          "market": "double_chance",
-          "selection": "West Bromwich Albion o empate",
-          "p": 0.6342836277850986,
-          "fairOdds": 1.5765817627864258
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.73483037567399,
-          "fairOdds": 1.3608582784602434
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.7141503140069565,
-          "fairOdds": 1.4002654348623014
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.46040724927542787,
-          "fairOdds": 2.171990127379105
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.5395927507245721,
-          "fairOdds": 1.8532495083693898
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.2459523633847256,
-          "fairOdds": 4.0658279767605725
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.7540476366152744,
-          "fairOdds": 1.3261761610827962
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.5105149115840066,
-          "fairOdds": 1.9588066426840252
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.48948508841599336,
-          "fairOdds": 2.042963153864538
-        },
-        {
-          "market": "team_totals",
-          "selection": "Portsmouth más de 1.5",
-          "line": 1.5,
-          "p": 0.35703433834871756,
-          "fairOdds": 2.8008510459385954
-        },
-        {
-          "market": "team_totals",
-          "selection": "Portsmouth menos de 1.5",
-          "line": 1.5,
-          "p": 0.6429656616512824,
-          "fairOdds": 1.5552930111878323
-        },
-        {
-          "market": "team_totals",
-          "selection": "West Bromwich Albion más de 1.5",
-          "line": 1.5,
-          "p": 0.35959026715555453,
-          "fairOdds": 2.7809428990118126
-        },
-        {
-          "market": "team_totals",
-          "selection": "West Bromwich Albion menos de 1.5",
-          "line": 1.5,
-          "p": 0.6404097328444455,
-          "fairOdds": 1.5615003156782103
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–1",
-          "p": 0.12591178161320646,
-          "fairOdds": 7.942068543450055
-        },
-        {
-          "market": "correct_score",
-          "selection": "0–1",
-          "p": 0.10380051929077551,
-          "fairOdds": 9.633863171712163
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–0",
-          "p": 0.10322330164853326,
-          "fairOdds": 9.687735075602568
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Portsmouth gana",
-              "p": 0.365716372214901,
-              "fairOdds": 2.7343593997273477
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.26516962432600955,
-              "fairOdds": 3.7711710100345517
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "West Bromwich Albion gana",
-              "p": 0.36911400345908907,
-              "fairOdds": 2.7091900893183953
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Portsmouth o empate",
-              "p": 0.6308859965409106,
-              "fairOdds": 1.5850724306497643
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "West Bromwich Albion o empate",
-              "p": 0.6342836277850986,
-              "fairOdds": 1.5765817627864258
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.73483037567399,
-              "fairOdds": 1.3608582784602434
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.7141503140069565,
-              "fairOdds": 1.4002654348623014
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.46040724927542787,
-              "fairOdds": 2.171990127379105
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.5395927507245721,
-              "fairOdds": 1.8532495083693898
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.2459523633847256,
-              "fairOdds": 4.0658279767605725
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.7540476366152744,
-              "fairOdds": 1.3261761610827962
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.5105149115840066,
-              "fairOdds": 1.9588066426840252
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.48948508841599336,
-              "fairOdds": 2.042963153864538
-            }
-          ]
-        },
-        {
-          "group": "Goles por equipo (1.5)",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "Portsmouth más de 1.5",
-              "line": 1.5,
-              "p": 0.35703433834871756,
-              "fairOdds": 2.8008510459385954
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "Portsmouth menos de 1.5",
-              "line": 1.5,
-              "p": 0.6429656616512824,
-              "fairOdds": 1.5552930111878323
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "West Bromwich Albion más de 1.5",
-              "line": 1.5,
-              "p": 0.35959026715555453,
-              "fairOdds": 2.7809428990118126
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "West Bromwich Albion menos de 1.5",
-              "line": 1.5,
-              "p": 0.6404097328444455,
-              "fairOdds": 1.5615003156782103
-            }
-          ]
-        },
-        {
-          "group": "Marcador exacto (más probables)",
-          "rows": [
-            {
-              "market": "correct_score",
-              "selection": "1-1",
-              "label": "1–1",
-              "p": 0.12591178161320646,
-              "fairOdds": 7.942068543450055
-            },
-            {
-              "market": "correct_score",
-              "selection": "0-1",
-              "label": "0–1",
-              "p": 0.10380051929077551,
-              "fairOdds": 9.633863171712163
-            },
-            {
-              "market": "correct_score",
-              "selection": "1-0",
-              "label": "1–0",
-              "p": 0.10322330164853326,
-              "fairOdds": 9.687735075602568
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 1,
-        "away": 1,
-        "p": 0.12591178161320646
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "0.97 goles/partido",
-          "detail": "8 % menos que la media · 16 partidos"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.05 concedidos/partido",
-          "detail": "22 % menos que la media · 16 partidos"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "1.26 goles/partido",
-          "detail": "10 % más que la media · ajustado por rival"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "1.15 concedidos/partido",
-          "detail": "14 % menos que la media · ajustado por rival"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "×1.30",
-          "detail": "estimada de 192 partidos"
-        },
-        {
-          "key": "uncertainty",
-          "label": "Intervalo 90%",
-          "value": "goles 1.8–3.6",
-          "detail": "local 20%–57% · 192 partidos"
-        },
-        {
-          "key": "home_position",
-          "label": "Posición local",
-          "value": "12.º · 23 pts",
-          "detail": "de 24 equipos"
-        },
-        {
-          "key": "away_position",
-          "label": "Posición visitante",
-          "value": "6.º · 29 pts",
-          "detail": "de 24 equipos"
-        },
-        {
-          "key": "home_form",
-          "label": "Forma local",
-          "value": "G-E-G-P-E · 8 pts",
-          "detail": "7 goles a favor · 5 en contra"
-        },
-        {
-          "key": "away_form",
-          "label": "Forma visitante",
-          "value": "E-G-E-G-E · 9 pts",
-          "detail": "10 goles a favor · 5 en contra"
-        }
-      ],
-      "steps": [
-        "Sincronizando EFL Championship · corte 22 nov 2026, 18:13",
-        "Fuerza ajustada por rival · POR 0.92 / 0.86 · WES 1.10 / 0.78",
-        "Ponderando 174.0 partidos por antigüedad y calidad del rival",
-        "Proyección de goles 1.25 – 1.26 · total 2.52",
-        "Simulando 121 marcadores con incertidumbre del ajuste",
-        "20 mercados listos · marcador proyectado 0–1"
-      ],
-      "inputsAsOf": "2026-11-22T18:13:11.873Z",
-      "publishedAt": "2026-11-22T18:13:11.873Z",
-      "source": "pitchlab-football-v2",
-      "picks": [
-        {
-          "profile": "conservadora",
-          "market": "totals",
-          "selection": "under_3.5",
-          "label": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.7540476366152744,
-          "fairOdds": 1.3261761610827962
-        },
-        {
-          "profile": "intermedia",
-          "market": "team_totals",
-          "selection": "home_under",
-          "label": "Portsmouth menos de 1.5",
-          "line": 1.5,
-          "p": 0.6429656616512824,
-          "fairOdds": 1.5552930111878323
-        },
-        {
-          "profile": "arriesgada",
-          "market": "btts",
-          "selection": "yes",
-          "label": "Ambos anotan: Sí",
-          "p": 0.5105149115840066,
-          "fairOdds": 1.9588066426840252
-        }
-      ],
-      "confidence": {
-        "score": 34,
-        "level": "baja",
-        "reasons": [
-          "Partido parejo",
-          "Muestra suficiente"
-        ]
-      },
-      "projectedScore": {
-        "home": 0,
-        "away": 1,
-        "p": 0.10380051929077551
-      },
-      "insights": {
-        "why": [
-          "Se esperan 2.5 goles: 1.3 de Portsmouth y 1.3 de West Bromwich Albion.",
-          "West Bromwich Albion concede 22 % menos que la media.",
-          "Portsmouth concede 14 % menos que la media."
-        ],
-        "restDays": {
-          "home": 14,
-          "away": 14
-        }
-      },
-      "picksAt": "2026-11-22T18:13:11.873Z",
-      "matchContext": {
-        "referee": "Michael Salisbury",
-        "refereeStats": {
-          "country": "England",
-          "matches": 52,
-          "avgYellow": 3.75,
-          "avgRed": 0.17,
-          "avgFouls": 22.3,
-          "avgGoals": 3.23
-        },
-        "weather": {
-          "description": "cloudy",
-          "temperatureC": 9,
-          "windSpeedKmh": 60
-        },
-        "travelDistanceKm": 201,
-        "halfTimeScore": {
-          "home": 0,
-          "away": 1
-        },
-        "stageName": "Regular season",
-        "venueCity": "Portsmouth",
-        "venueCountry": "England",
-        "venueCapacity": 20688
-      }
-    },
     "championship-2026-12-05-norwich-city-wrexham-savjv7": {
       "game": "championship-2026-12-05-norwich-city-wrexham-savjv7",
       "model": {
@@ -4113,7 +2154,7 @@
           "matches": 77,
           "avgYellow": 3.44,
           "avgRed": 0.12,
-          "avgFouls": 22.5,
+          "avgFouls": 22.1,
           "avgGoals": 2.43
         },
         "weather": {
@@ -4599,7 +2640,7 @@
           "matches": 73,
           "avgYellow": 4.26,
           "avgRed": 0.16,
-          "avgFouls": 22.1,
+          "avgFouls": 23,
           "avgGoals": 2.95
         },
         "weather": {
@@ -5088,7 +3129,7 @@
           "matches": 67,
           "avgYellow": 3.66,
           "avgRed": 0.09,
-          "avgFouls": 21.2,
+          "avgFouls": 21.3,
           "avgGoals": 2.94
         },
         "weather": {
@@ -5574,7 +3615,7 @@
           "matches": 57,
           "avgYellow": 3.82,
           "avgRed": 0.14,
-          "avgFouls": 21.1,
+          "avgFouls": 21.4,
           "avgGoals": 2.25
         },
         "weather": {
@@ -6062,7 +4103,7 @@
           "matches": 91,
           "avgYellow": 3.55,
           "avgRed": 0.08,
-          "avgFouls": 20.5,
+          "avgFouls": 21.5,
           "avgGoals": 2.69
         },
         "weather": {
@@ -6550,7 +4591,7 @@
           "matches": 73,
           "avgYellow": 4.26,
           "avgRed": 0.16,
-          "avgFouls": 22.1,
+          "avgFouls": 23,
           "avgGoals": 2.95
         },
         "weather": {
@@ -7036,7 +5077,7 @@
           "matches": 69,
           "avgYellow": 3.52,
           "avgRed": 0.19,
-          "avgFouls": 19.5,
+          "avgFouls": 20.9,
           "avgGoals": 2.94
         },
         "weather": {
@@ -7523,7 +5564,7 @@
           "matches": 77,
           "avgYellow": 3.66,
           "avgRed": 0.13,
-          "avgFouls": 22.7,
+          "avgFouls": 24,
           "avgGoals": 2.66
         },
         "halfTimeScore": {
@@ -8006,7 +6047,7 @@
           "matches": 71,
           "avgYellow": 2.63,
           "avgRed": 0.03,
-          "avgFouls": 20,
+          "avgFouls": 20.3,
           "avgGoals": 2.73
         },
         "weather": {
@@ -8493,7 +6534,7 @@
           "matches": 80,
           "avgYellow": 3.69,
           "avgRed": 0.03,
-          "avgFouls": 21.4,
+          "avgFouls": 23.1,
           "avgGoals": 2.65
         },
         "weather": {
@@ -8981,7 +7022,7 @@
           "matches": 81,
           "avgYellow": 4.65,
           "avgRed": 0.14,
-          "avgFouls": 21.9,
+          "avgFouls": 22.7,
           "avgGoals": 2.78
         },
         "weather": {
@@ -9468,7 +7509,7 @@
           "matches": 72,
           "avgYellow": 3.57,
           "avgRed": 0.18,
-          "avgFouls": 20.7,
+          "avgFouls": 21.3,
           "avgGoals": 2.75
         },
         "weather": {
@@ -9953,17 +7994,22 @@
         "referee": "Matt Donohue",
         "refereeStats": {
           "country": "England",
-          "matches": 66,
-          "avgYellow": 4.15,
-          "avgRed": 0.18,
-          "avgFouls": 22.4,
-          "avgGoals": 2.3
+          "matches": 69,
+          "avgYellow": 4.25,
+          "avgRed": 0.19,
+          "avgFouls": 22.7,
+          "avgGoals": 2.35
         },
         "weather": {
+          "description": "cloudy",
           "temperatureC": 8,
           "windSpeedKmh": 100
         },
         "travelDistanceKm": 350,
+        "halfTimeScore": {
+          "home": 0,
+          "away": 0
+        },
         "stageName": "Regular season",
         "venueCity": "Preston",
         "venueCountry": "England",
@@ -10435,16 +8481,20 @@
         "referee": "Matthew Corlett",
         "refereeStats": {
           "country": "England",
-          "matches": 66,
-          "avgYellow": 4.71,
-          "avgRed": 0.14,
-          "avgFouls": 22.1,
-          "avgGoals": 2.94
+          "matches": 67,
+          "avgYellow": 4.72,
+          "avgRed": 0.13,
+          "avgFouls": 22.6,
+          "avgGoals": 2.93
         },
         "weather": {
-          "description": "cloudy",
+          "description": "clear",
           "temperatureC": 5,
           "windSpeedKmh": 80
+        },
+        "halfTimeScore": {
+          "home": 2,
+          "away": 0
         },
         "stageName": "Regular season",
         "venueCity": "Lincoln",
@@ -10918,17 +8968,22 @@
         "referee": "Anthony Backhouse",
         "refereeStats": {
           "country": "England",
-          "matches": 64,
-          "avgYellow": 4.23,
+          "matches": 65,
+          "avgYellow": 4.2,
           "avgRed": 0.09,
-          "avgFouls": 20.9,
+          "avgFouls": 20.4,
           "avgGoals": 2.88
         },
         "weather": {
+          "description": "cloudy",
           "temperatureC": 5,
           "windSpeedKmh": 65
         },
         "travelDistanceKm": 183,
+        "halfTimeScore": {
+          "home": 1,
+          "away": 0
+        },
         "stageName": "Regular season",
         "venueCity": "Derby",
         "venueCountry": "England",
@@ -11400,11 +9455,11 @@
         "referee": "Andrew Kitchen",
         "refereeStats": {
           "country": "England",
-          "matches": 76,
-          "avgYellow": 3.21,
+          "matches": 77,
+          "avgYellow": 3.23,
           "avgRed": 0.09,
-          "avgFouls": 21.2,
-          "avgGoals": 2.46
+          "avgFouls": 22.7,
+          "avgGoals": 2.45
         },
         "weather": {
           "description": "clear",
@@ -11412,6 +9467,10 @@
           "windSpeedKmh": 65
         },
         "travelDistanceKm": 326,
+        "halfTimeScore": {
+          "home": 0,
+          "away": 0
+        },
         "stageName": "Regular season",
         "venueCity": "Southampton",
         "venueCountry": "England",
@@ -24586,6 +22645,1866 @@
       "matchContext": {
         "stageName": "Regular season"
       }
+    },
+    "championship-2026-12-26-stoke-city-wrexham-qs9tec": {
+      "game": "championship-2026-12-26-stoke-city-wrexham-qs9tec",
+      "model": {
+        "id": "pitchlab-statistical-championship",
+        "version": "2.0.0",
+        "status": "candidate",
+        "label": "Modelo PitchLab · en validación"
+      },
+      "projection": {
+        "home": 1.273418025559145,
+        "away": 0.9156790911758635,
+        "total": 2.1890971167350086,
+        "margin": 0.3577389343832814
+      },
+      "x12": [
+        0.4453760298831691,
+        0.288634186997834,
+        0.2659897831189972
+      ],
+      "probabilities": [
+        {
+          "market": "h2h",
+          "selection": "Stoke City gana",
+          "p": 0.4453760298831691,
+          "fairOdds": 2.245293713409587
+        },
+        {
+          "market": "h2h",
+          "selection": "Empate",
+          "p": 0.288634186997834,
+          "fairOdds": 3.4645930560107363
+        },
+        {
+          "market": "h2h",
+          "selection": "Wrexham gana",
+          "p": 0.2659897831189972,
+          "fairOdds": 3.759542897753426
+        },
+        {
+          "market": "double_chance",
+          "selection": "Stoke City o empate",
+          "p": 0.7340102168810031,
+          "fairOdds": 1.362378856590383
+        },
+        {
+          "market": "double_chance",
+          "selection": "Wrexham o empate",
+          "p": 0.5546239701168312,
+          "fairOdds": 1.8030234066323363
+        },
+        {
+          "market": "double_chance",
+          "selection": "Sin empate",
+          "p": 0.7113658130021663,
+          "fairOdds": 1.405746497402954
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.6440703571207393,
+          "fairOdds": 1.5526254064391556
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 2.5 goles",
+          "line": 2.5,
+          "p": 0.3743612132600953,
+          "fairOdds": 2.671216901162325
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 2.5 goles",
+          "line": 2.5,
+          "p": 0.6256387867399047,
+          "fairOdds": 1.5983663756060054
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 3.5 goles",
+          "line": 3.5,
+          "p": 0.17850782522704112,
+          "fairOdds": 5.601995311567528
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 3.5 goles",
+          "line": 3.5,
+          "p": 0.8214921747729589,
+          "fairOdds": 1.2172970488445327
+        },
+        {
+          "market": "btts",
+          "selection": "Sí",
+          "p": 0.433205895740713,
+          "fairOdds": 2.308371169072294
+        },
+        {
+          "market": "btts",
+          "selection": "No",
+          "p": 0.566794104259287,
+          "fairOdds": 1.7643091071083858
+        },
+        {
+          "market": "team_totals",
+          "selection": "Stoke City más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.36373076296003526,
+          "fairOdds": 2.74928629039242
+        },
+        {
+          "market": "team_totals",
+          "selection": "Stoke City menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.6362692370399647,
+          "fairOdds": 1.5716617145474046
+        },
+        {
+          "market": "team_totals",
+          "selection": "Wrexham más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.23325953409206268,
+          "fairOdds": 4.287070210837859
+        },
+        {
+          "market": "team_totals",
+          "selection": "Wrexham menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.7667404659079373,
+          "fairOdds": 1.304222281806723
+        },
+        {
+          "market": "correct_score",
+          "selection": "1–0",
+          "p": 0.14133938021477643,
+          "fairOdds": 7.075168990273061
+        },
+        {
+          "market": "correct_score",
+          "selection": "1–1",
+          "p": 0.13192372837164942,
+          "fairOdds": 7.580137495681188
+        },
+        {
+          "market": "correct_score",
+          "selection": "0–0",
+          "p": 0.11332403052979703,
+          "fairOdds": 8.824253737931281
+        }
+      ],
+      "marketGroups": [
+        {
+          "group": "Resultado",
+          "rows": [
+            {
+              "market": "h2h",
+              "selection": "home",
+              "label": "Stoke City gana",
+              "p": 0.4453760298831691,
+              "fairOdds": 2.245293713409587
+            },
+            {
+              "market": "h2h",
+              "selection": "draw",
+              "label": "Empate",
+              "p": 0.288634186997834,
+              "fairOdds": 3.4645930560107363
+            },
+            {
+              "market": "h2h",
+              "selection": "away",
+              "label": "Wrexham gana",
+              "p": 0.2659897831189972,
+              "fairOdds": 3.759542897753426
+            }
+          ]
+        },
+        {
+          "group": "Doble oportunidad",
+          "rows": [
+            {
+              "market": "double_chance",
+              "selection": "1x",
+              "label": "Stoke City o empate",
+              "p": 0.7340102168810031,
+              "fairOdds": 1.362378856590383
+            },
+            {
+              "market": "double_chance",
+              "selection": "x2",
+              "label": "Wrexham o empate",
+              "p": 0.5546239701168312,
+              "fairOdds": 1.8030234066323363
+            },
+            {
+              "market": "double_chance",
+              "selection": "12",
+              "label": "Sin empate",
+              "p": 0.7113658130021663,
+              "fairOdds": 1.405746497402954
+            }
+          ]
+        },
+        {
+          "group": "Goles totales",
+          "rows": [
+            {
+              "market": "totals",
+              "selection": "over_1.5",
+              "label": "Más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.6440703571207393,
+              "fairOdds": 1.5526254064391556
+            },
+            {
+              "market": "totals",
+              "selection": "over_2.5",
+              "label": "Más de 2.5 goles",
+              "line": 2.5,
+              "p": 0.3743612132600953,
+              "fairOdds": 2.671216901162325
+            },
+            {
+              "market": "totals",
+              "selection": "under_2.5",
+              "label": "Menos de 2.5 goles",
+              "line": 2.5,
+              "p": 0.6256387867399047,
+              "fairOdds": 1.5983663756060054
+            },
+            {
+              "market": "totals",
+              "selection": "over_3.5",
+              "label": "Más de 3.5 goles",
+              "line": 3.5,
+              "p": 0.17850782522704112,
+              "fairOdds": 5.601995311567528
+            },
+            {
+              "market": "totals",
+              "selection": "under_3.5",
+              "label": "Menos de 3.5 goles",
+              "line": 3.5,
+              "p": 0.8214921747729589,
+              "fairOdds": 1.2172970488445327
+            }
+          ]
+        },
+        {
+          "group": "Ambos anotan",
+          "rows": [
+            {
+              "market": "btts",
+              "selection": "yes",
+              "label": "Sí",
+              "p": 0.433205895740713,
+              "fairOdds": 2.308371169072294
+            },
+            {
+              "market": "btts",
+              "selection": "no",
+              "label": "No",
+              "p": 0.566794104259287,
+              "fairOdds": 1.7643091071083858
+            }
+          ]
+        },
+        {
+          "group": "Goles por equipo (1.5)",
+          "rows": [
+            {
+              "market": "team_totals",
+              "selection": "home_over",
+              "label": "Stoke City más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.36373076296003526,
+              "fairOdds": 2.74928629039242
+            },
+            {
+              "market": "team_totals",
+              "selection": "home_under",
+              "label": "Stoke City menos de 1.5 goles",
+              "line": 1.5,
+              "p": 0.6362692370399647,
+              "fairOdds": 1.5716617145474046
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_over",
+              "label": "Wrexham más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.23325953409206268,
+              "fairOdds": 4.287070210837859
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_under",
+              "label": "Wrexham menos de 1.5 goles",
+              "line": 1.5,
+              "p": 0.7667404659079373,
+              "fairOdds": 1.304222281806723
+            }
+          ]
+        },
+        {
+          "group": "Marcador exacto (más probables)",
+          "rows": [
+            {
+              "market": "correct_score",
+              "selection": "1-0",
+              "label": "1–0",
+              "p": 0.14133938021477643,
+              "fairOdds": 7.075168990273061
+            },
+            {
+              "market": "correct_score",
+              "selection": "1-1",
+              "label": "1–1",
+              "p": 0.13192372837164942,
+              "fairOdds": 7.580137495681188
+            },
+            {
+              "market": "correct_score",
+              "selection": "0-0",
+              "label": "0–0",
+              "p": 0.11332403052979703,
+              "fairOdds": 8.824253737931281
+            }
+          ]
+        }
+      ],
+      "mostLikelyScore": {
+        "home": 1,
+        "away": 0,
+        "p": 0.14133938021477643
+      },
+      "factors": [
+        {
+          "key": "home_attack",
+          "label": "Ataque local",
+          "value": "1.00 goles/partido",
+          "detail": "en la media de la liga · 20 partidos"
+        },
+        {
+          "key": "away_defense",
+          "label": "Defensa visitante",
+          "value": "1.01 concedidos/partido",
+          "detail": "16 % menos que la media · 20 partidos"
+        },
+        {
+          "key": "away_attack",
+          "label": "Ataque visitante",
+          "value": "0.92 goles/partido",
+          "detail": "10 % menos que la media · ajustado por rival"
+        },
+        {
+          "key": "home_defense",
+          "label": "Defensa local",
+          "value": "1.01 concedidos/partido",
+          "detail": "16 % menos que la media · ajustado por rival"
+        },
+        {
+          "key": "home_advantage",
+          "label": "Localía",
+          "value": "×1.28",
+          "detail": "estimada de 240 partidos"
+        },
+        {
+          "key": "uncertainty",
+          "label": "Intervalo 90%",
+          "value": "goles 1.7–3.0",
+          "detail": "local 28%–61% · 240 partidos"
+        },
+        {
+          "key": "home_position",
+          "label": "Posición local",
+          "value": "4.º · 38 pts",
+          "detail": "de 24 equipos"
+        },
+        {
+          "key": "away_position",
+          "label": "Posición visitante",
+          "value": "10.º · 29 pts",
+          "detail": "de 24 equipos"
+        },
+        {
+          "key": "home_form",
+          "label": "Forma local",
+          "value": "G-G-P-G-P · 9 pts",
+          "detail": "4 goles a favor · 4 en contra"
+        },
+        {
+          "key": "away_form",
+          "label": "Forma visitante",
+          "value": "G-E-G-E-G · 11 pts",
+          "detail": "6 goles a favor · 2 en contra"
+        }
+      ],
+      "steps": [
+        "Sincronizando EFL Championship · corte 10 dic 2026, 01:18",
+        "Fuerza ajustada por rival · STO 0.99 / 0.84 · WRE 0.90 / 0.84",
+        "Ponderando 215.3 partidos por antigüedad y calidad del rival",
+        "Proyección de goles 1.27 – 0.92 · total 2.19",
+        "Simulando 121 marcadores con incertidumbre del ajuste",
+        "20 mercados listos · marcador proyectado 1–0"
+      ],
+      "inputsAsOf": "2026-12-10T01:18:54.991Z",
+      "publishedAt": "2026-12-10T01:18:54.991Z",
+      "source": "pitchlab-football-v2",
+      "picks": [
+        {
+          "profile": "conservadora",
+          "market": "totals",
+          "selection": "under_3.5",
+          "label": "Menos de 3.5 goles",
+          "line": 3.5,
+          "p": 0.8214921747729589,
+          "fairOdds": 1.2172970488445327
+        },
+        {
+          "profile": "intermedia",
+          "market": "totals",
+          "selection": "over_1.5",
+          "label": "Más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.6440703571207393,
+          "fairOdds": 1.5526254064391556
+        },
+        {
+          "profile": "arriesgada",
+          "market": "h2h",
+          "selection": "home",
+          "label": "Stoke City gana",
+          "p": 0.4453760298831691,
+          "fairOdds": 2.245293713409587
+        }
+      ],
+      "confidence": {
+        "score": 47,
+        "level": "media",
+        "reasons": [
+          "Muestra suficiente"
+        ]
+      },
+      "projectedScore": {
+        "home": 1,
+        "away": 0,
+        "p": 0.14133938021477643
+      },
+      "insights": {
+        "why": [
+          "Se esperan 2.2 goles: 1.3 de Stoke City y 0.9 de Wrexham.",
+          "Wrexham concede 16 % menos que la media.",
+          "Stoke City concede 16 % menos que la media."
+        ],
+        "restDays": {
+          "home": 17,
+          "away": 18
+        }
+      },
+      "picksAt": "2026-12-10T01:18:54.991Z",
+      "matchContext": {
+        "stageName": "Regular season"
+      }
+    },
+    "championship-2026-12-26-queens-park-ra-bristol-city-pwaokb": {
+      "game": "championship-2026-12-26-queens-park-ra-bristol-city-pwaokb",
+      "model": {
+        "id": "pitchlab-statistical-championship",
+        "version": "2.0.0",
+        "status": "candidate",
+        "label": "Modelo PitchLab · en validación"
+      },
+      "projection": {
+        "home": 1.793253419911222,
+        "away": 0.7807104734477557,
+        "total": 2.573963893358978,
+        "margin": 1.0125429464634663
+      },
+      "x12": [
+        0.6136950991724446,
+        0.22879827950510626,
+        0.15750662132244905
+      ],
+      "probabilities": [
+        {
+          "market": "h2h",
+          "selection": "Queens Park Rangers gana",
+          "p": 0.6136950991724446,
+          "fairOdds": 1.6294736610223541
+        },
+        {
+          "market": "h2h",
+          "selection": "Empate",
+          "p": 0.22879827950510626,
+          "fairOdds": 4.370662236460053
+        },
+        {
+          "market": "h2h",
+          "selection": "Bristol City gana",
+          "p": 0.15750662132244905,
+          "fairOdds": 6.348939438887401
+        },
+        {
+          "market": "double_chance",
+          "selection": "Queens Park Rangers o empate",
+          "p": 0.8424933786775508,
+          "fairOdds": 1.1869529486032104
+        },
+        {
+          "market": "double_chance",
+          "selection": "Bristol City o empate",
+          "p": 0.3863049008275553,
+          "fairOdds": 2.5886288210627577
+        },
+        {
+          "market": "double_chance",
+          "selection": "Sin empate",
+          "p": 0.7712017204948937,
+          "fairOdds": 1.2966776051255209
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.728613291625685,
+          "fairOdds": 1.372470158715875
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 2.5 goles",
+          "line": 2.5,
+          "p": 0.4750131591649933,
+          "fairOdds": 2.105204836341503
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 2.5 goles",
+          "line": 2.5,
+          "p": 0.5249868408350067,
+          "fairOdds": 1.9048096489608601
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 3.5 goles",
+          "line": 3.5,
+          "p": 0.25834300331657456,
+          "fairOdds": 3.8708228485468057
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 3.5 goles",
+          "line": 3.5,
+          "p": 0.7416569966834254,
+          "fairOdds": 1.3483321865388505
+        },
+        {
+          "market": "btts",
+          "selection": "Sí",
+          "p": 0.45280146331333443,
+          "fairOdds": 2.208473428249522
+        },
+        {
+          "market": "btts",
+          "selection": "No",
+          "p": 0.5471985366866656,
+          "fairOdds": 1.8274902671616893
+        },
+        {
+          "market": "team_totals",
+          "selection": "Queens Park Rangers más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.5351513392893325,
+          "fairOdds": 1.868630285645879
+        },
+        {
+          "market": "team_totals",
+          "selection": "Queens Park Rangers menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.46484866071066755,
+          "fairOdds": 2.151237778057024
+        },
+        {
+          "market": "team_totals",
+          "selection": "Bristol City más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.18429135917243433,
+          "fairOdds": 5.426190378596853
+        },
+        {
+          "market": "team_totals",
+          "selection": "Bristol City menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.8157086408275657,
+          "fairOdds": 1.2259279232171234
+        },
+        {
+          "market": "correct_score",
+          "selection": "1–0",
+          "p": 0.13563781193839314,
+          "fairOdds": 7.3725754323890245
+        },
+        {
+          "market": "correct_score",
+          "selection": "2–0",
+          "p": 0.12257342865910498,
+          "fairOdds": 8.158375032333879
+        },
+        {
+          "market": "correct_score",
+          "selection": "1–1",
+          "p": 0.10779436084449802,
+          "fairOdds": 9.276923135548621
+        }
+      ],
+      "marketGroups": [
+        {
+          "group": "Resultado",
+          "rows": [
+            {
+              "market": "h2h",
+              "selection": "home",
+              "label": "Queens Park Rangers gana",
+              "p": 0.6136950991724446,
+              "fairOdds": 1.6294736610223541
+            },
+            {
+              "market": "h2h",
+              "selection": "draw",
+              "label": "Empate",
+              "p": 0.22879827950510626,
+              "fairOdds": 4.370662236460053
+            },
+            {
+              "market": "h2h",
+              "selection": "away",
+              "label": "Bristol City gana",
+              "p": 0.15750662132244905,
+              "fairOdds": 6.348939438887401
+            }
+          ]
+        },
+        {
+          "group": "Doble oportunidad",
+          "rows": [
+            {
+              "market": "double_chance",
+              "selection": "1x",
+              "label": "Queens Park Rangers o empate",
+              "p": 0.8424933786775508,
+              "fairOdds": 1.1869529486032104
+            },
+            {
+              "market": "double_chance",
+              "selection": "x2",
+              "label": "Bristol City o empate",
+              "p": 0.3863049008275553,
+              "fairOdds": 2.5886288210627577
+            },
+            {
+              "market": "double_chance",
+              "selection": "12",
+              "label": "Sin empate",
+              "p": 0.7712017204948937,
+              "fairOdds": 1.2966776051255209
+            }
+          ]
+        },
+        {
+          "group": "Goles totales",
+          "rows": [
+            {
+              "market": "totals",
+              "selection": "over_1.5",
+              "label": "Más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.728613291625685,
+              "fairOdds": 1.372470158715875
+            },
+            {
+              "market": "totals",
+              "selection": "over_2.5",
+              "label": "Más de 2.5 goles",
+              "line": 2.5,
+              "p": 0.4750131591649933,
+              "fairOdds": 2.105204836341503
+            },
+            {
+              "market": "totals",
+              "selection": "under_2.5",
+              "label": "Menos de 2.5 goles",
+              "line": 2.5,
+              "p": 0.5249868408350067,
+              "fairOdds": 1.9048096489608601
+            },
+            {
+              "market": "totals",
+              "selection": "over_3.5",
+              "label": "Más de 3.5 goles",
+              "line": 3.5,
+              "p": 0.25834300331657456,
+              "fairOdds": 3.8708228485468057
+            },
+            {
+              "market": "totals",
+              "selection": "under_3.5",
+              "label": "Menos de 3.5 goles",
+              "line": 3.5,
+              "p": 0.7416569966834254,
+              "fairOdds": 1.3483321865388505
+            }
+          ]
+        },
+        {
+          "group": "Ambos anotan",
+          "rows": [
+            {
+              "market": "btts",
+              "selection": "yes",
+              "label": "Sí",
+              "p": 0.45280146331333443,
+              "fairOdds": 2.208473428249522
+            },
+            {
+              "market": "btts",
+              "selection": "no",
+              "label": "No",
+              "p": 0.5471985366866656,
+              "fairOdds": 1.8274902671616893
+            }
+          ]
+        },
+        {
+          "group": "Goles por equipo (1.5)",
+          "rows": [
+            {
+              "market": "team_totals",
+              "selection": "home_over",
+              "label": "Queens Park Rangers más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.5351513392893325,
+              "fairOdds": 1.868630285645879
+            },
+            {
+              "market": "team_totals",
+              "selection": "home_under",
+              "label": "Queens Park Rangers menos de 1.5 goles",
+              "line": 1.5,
+              "p": 0.46484866071066755,
+              "fairOdds": 2.151237778057024
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_over",
+              "label": "Bristol City más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.18429135917243433,
+              "fairOdds": 5.426190378596853
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_under",
+              "label": "Bristol City menos de 1.5 goles",
+              "line": 1.5,
+              "p": 0.8157086408275657,
+              "fairOdds": 1.2259279232171234
+            }
+          ]
+        },
+        {
+          "group": "Marcador exacto (más probables)",
+          "rows": [
+            {
+              "market": "correct_score",
+              "selection": "1-0",
+              "label": "1–0",
+              "p": 0.13563781193839314,
+              "fairOdds": 7.3725754323890245
+            },
+            {
+              "market": "correct_score",
+              "selection": "2-0",
+              "label": "2–0",
+              "p": 0.12257342865910498,
+              "fairOdds": 8.158375032333879
+            },
+            {
+              "market": "correct_score",
+              "selection": "1-1",
+              "label": "1–1",
+              "p": 0.10779436084449802,
+              "fairOdds": 9.276923135548621
+            }
+          ]
+        }
+      ],
+      "mostLikelyScore": {
+        "home": 1,
+        "away": 0,
+        "p": 0.13563781193839314
+      },
+      "factors": [
+        {
+          "key": "home_attack",
+          "label": "Ataque local",
+          "value": "1.41 goles/partido",
+          "detail": "3 % menos que la media · 20 partidos"
+        },
+        {
+          "key": "away_defense",
+          "label": "Defensa visitante",
+          "value": "1.45 concedidos/partido",
+          "detail": "20 % más que la media · 20 partidos"
+        },
+        {
+          "key": "away_attack",
+          "label": "Ataque visitante",
+          "value": "0.78 goles/partido",
+          "detail": "22 % menos que la media · ajustado por rival"
+        },
+        {
+          "key": "home_defense",
+          "label": "Defensa local",
+          "value": "1.01 concedidos/partido",
+          "detail": "17 % menos que la media · ajustado por rival"
+        },
+        {
+          "key": "home_advantage",
+          "label": "Localía",
+          "value": "×1.28",
+          "detail": "estimada de 240 partidos"
+        },
+        {
+          "key": "uncertainty",
+          "label": "Intervalo 90%",
+          "value": "goles 2.0–3.5",
+          "detail": "local 43%–77% · 240 partidos"
+        },
+        {
+          "key": "home_position",
+          "label": "Posición local",
+          "value": "9.º · 29 pts",
+          "detail": "de 24 equipos"
+        },
+        {
+          "key": "away_position",
+          "label": "Posición visitante",
+          "value": "20.º · 19 pts",
+          "detail": "de 24 equipos"
+        },
+        {
+          "key": "home_form",
+          "label": "Forma local",
+          "value": "G-E-E-P-P · 5 pts",
+          "detail": "3 goles a favor · 4 en contra"
+        },
+        {
+          "key": "away_form",
+          "label": "Forma visitante",
+          "value": "P-E-P-P-P · 1 pts",
+          "detail": "3 goles a favor · 11 en contra"
+        }
+      ],
+      "steps": [
+        "Sincronizando EFL Championship · corte 10 dic 2026, 01:18",
+        "Fuerza ajustada por rival · QUE 0.97 / 0.83 · BRI 0.78 / 1.20",
+        "Ponderando 215.3 partidos por antigüedad y calidad del rival",
+        "Proyección de goles 1.79 – 0.78 · total 2.57",
+        "Simulando 121 marcadores con incertidumbre del ajuste",
+        "20 mercados listos · marcador proyectado 1–0"
+      ],
+      "inputsAsOf": "2026-12-10T01:18:54.991Z",
+      "publishedAt": "2026-12-10T01:18:54.991Z",
+      "source": "pitchlab-football-v2",
+      "picks": [
+        {
+          "profile": "conservadora",
+          "market": "double_chance",
+          "selection": "1x",
+          "label": "Queens Park Rangers o empate",
+          "p": 0.8424933786775508,
+          "fairOdds": 1.1869529486032104
+        },
+        {
+          "profile": "intermedia",
+          "market": "h2h",
+          "selection": "home",
+          "label": "Queens Park Rangers gana",
+          "p": 0.6136950991724446,
+          "fairOdds": 1.6294736610223541
+        },
+        {
+          "profile": "arriesgada",
+          "market": "totals",
+          "selection": "over_2.5",
+          "label": "Más de 2.5 goles",
+          "line": 2.5,
+          "p": 0.4750131591649933,
+          "fairOdds": 2.105204836341503
+        }
+      ],
+      "confidence": {
+        "score": 71,
+        "level": "alta",
+        "reasons": [
+          "Favorito claro",
+          "Muestra suficiente"
+        ]
+      },
+      "projectedScore": {
+        "home": 1,
+        "away": 0,
+        "p": 0.13563781193839314
+      },
+      "insights": {
+        "why": [
+          "Queens Park Rangers gana en 61% de los escenarios; el empate, en 23%.",
+          "Bristol City anota 22 % menos que la media.",
+          "Queens Park Rangers concede 17 % menos que la media."
+        ],
+        "restDays": {
+          "home": 18,
+          "away": 17
+        }
+      },
+      "picksAt": "2026-12-10T01:18:54.991Z",
+      "matchContext": {
+        "stageName": "Regular season"
+      }
+    },
+    "championship-2026-12-26-preston-north--derby-county-mgvuvh": {
+      "game": "championship-2026-12-26-preston-north--derby-county-mgvuvh",
+      "model": {
+        "id": "pitchlab-statistical-championship",
+        "version": "2.0.0",
+        "status": "candidate",
+        "label": "Modelo PitchLab · en validación"
+      },
+      "projection": {
+        "home": 1.471878639388092,
+        "away": 1.0495609321592045,
+        "total": 2.5214395715472966,
+        "margin": 0.4223177072288875
+      },
+      "x12": [
+        0.4675252766067991,
+        0.2639521562925586,
+        0.2685225671006417
+      ],
+      "probabilities": [
+        {
+          "market": "h2h",
+          "selection": "Preston North End gana",
+          "p": 0.4675252766067991,
+          "fairOdds": 2.1389217867701
+        },
+        {
+          "market": "h2h",
+          "selection": "Empate",
+          "p": 0.2639521562925586,
+          "fairOdds": 3.7885653750508586
+        },
+        {
+          "market": "h2h",
+          "selection": "Derby County gana",
+          "p": 0.2685225671006417,
+          "fairOdds": 3.7240817812724174
+        },
+        {
+          "market": "double_chance",
+          "selection": "Preston North End o empate",
+          "p": 0.7314774328993576,
+          "fairOdds": 1.36709617415851
+        },
+        {
+          "market": "double_chance",
+          "selection": "Derby County o empate",
+          "p": 0.5324747233932003,
+          "fairOdds": 1.8780234179521054
+        },
+        {
+          "market": "double_chance",
+          "selection": "Sin empate",
+          "p": 0.7360478437074408,
+          "fairOdds": 1.3586073358533919
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.7183149815447709,
+          "fairOdds": 1.3921469351084004
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 2.5 goles",
+          "line": 2.5,
+          "p": 0.46167430503175655,
+          "fairOdds": 2.1660291445745816
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 2.5 goles",
+          "line": 2.5,
+          "p": 0.5383256949682435,
+          "fairOdds": 1.8576114968076924
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 3.5 goles",
+          "line": 3.5,
+          "p": 0.24701616740485832,
+          "fairOdds": 4.048318012970401
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 3.5 goles",
+          "line": 3.5,
+          "p": 0.7529838325951417,
+          "fairOdds": 1.328049762441144
+        },
+        {
+          "market": "btts",
+          "selection": "Sí",
+          "p": 0.501999590625683,
+          "fairOdds": 1.9920334969867575
+        },
+        {
+          "market": "btts",
+          "selection": "No",
+          "p": 0.498000409374317,
+          "fairOdds": 2.008030477839146
+        },
+        {
+          "market": "team_totals",
+          "selection": "Preston North End más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.4327185622137867,
+          "fairOdds": 2.310970888061754
+        },
+        {
+          "market": "team_totals",
+          "selection": "Preston North End menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.5672814377862133,
+          "fairOdds": 1.7627934450005074
+        },
+        {
+          "market": "team_totals",
+          "selection": "Derby County más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.2824662721749289,
+          "fairOdds": 3.540245680662039
+        },
+        {
+          "market": "team_totals",
+          "selection": "Derby County menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.7175337278250711,
+          "fairOdds": 1.3936627105057728
+        },
+        {
+          "market": "correct_score",
+          "selection": "1–1",
+          "p": 0.12535854632547888,
+          "fairOdds": 7.977118667311412
+        },
+        {
+          "market": "correct_score",
+          "selection": "1–0",
+          "p": 0.1170152979055703,
+          "fairOdds": 8.545891160376192
+        },
+        {
+          "market": "correct_score",
+          "selection": "2–1",
+          "p": 0.0913428547530767,
+          "fairOdds": 10.94776381473141
+        }
+      ],
+      "marketGroups": [
+        {
+          "group": "Resultado",
+          "rows": [
+            {
+              "market": "h2h",
+              "selection": "home",
+              "label": "Preston North End gana",
+              "p": 0.4675252766067991,
+              "fairOdds": 2.1389217867701
+            },
+            {
+              "market": "h2h",
+              "selection": "draw",
+              "label": "Empate",
+              "p": 0.2639521562925586,
+              "fairOdds": 3.7885653750508586
+            },
+            {
+              "market": "h2h",
+              "selection": "away",
+              "label": "Derby County gana",
+              "p": 0.2685225671006417,
+              "fairOdds": 3.7240817812724174
+            }
+          ]
+        },
+        {
+          "group": "Doble oportunidad",
+          "rows": [
+            {
+              "market": "double_chance",
+              "selection": "1x",
+              "label": "Preston North End o empate",
+              "p": 0.7314774328993576,
+              "fairOdds": 1.36709617415851
+            },
+            {
+              "market": "double_chance",
+              "selection": "x2",
+              "label": "Derby County o empate",
+              "p": 0.5324747233932003,
+              "fairOdds": 1.8780234179521054
+            },
+            {
+              "market": "double_chance",
+              "selection": "12",
+              "label": "Sin empate",
+              "p": 0.7360478437074408,
+              "fairOdds": 1.3586073358533919
+            }
+          ]
+        },
+        {
+          "group": "Goles totales",
+          "rows": [
+            {
+              "market": "totals",
+              "selection": "over_1.5",
+              "label": "Más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.7183149815447709,
+              "fairOdds": 1.3921469351084004
+            },
+            {
+              "market": "totals",
+              "selection": "over_2.5",
+              "label": "Más de 2.5 goles",
+              "line": 2.5,
+              "p": 0.46167430503175655,
+              "fairOdds": 2.1660291445745816
+            },
+            {
+              "market": "totals",
+              "selection": "under_2.5",
+              "label": "Menos de 2.5 goles",
+              "line": 2.5,
+              "p": 0.5383256949682435,
+              "fairOdds": 1.8576114968076924
+            },
+            {
+              "market": "totals",
+              "selection": "over_3.5",
+              "label": "Más de 3.5 goles",
+              "line": 3.5,
+              "p": 0.24701616740485832,
+              "fairOdds": 4.048318012970401
+            },
+            {
+              "market": "totals",
+              "selection": "under_3.5",
+              "label": "Menos de 3.5 goles",
+              "line": 3.5,
+              "p": 0.7529838325951417,
+              "fairOdds": 1.328049762441144
+            }
+          ]
+        },
+        {
+          "group": "Ambos anotan",
+          "rows": [
+            {
+              "market": "btts",
+              "selection": "yes",
+              "label": "Sí",
+              "p": 0.501999590625683,
+              "fairOdds": 1.9920334969867575
+            },
+            {
+              "market": "btts",
+              "selection": "no",
+              "label": "No",
+              "p": 0.498000409374317,
+              "fairOdds": 2.008030477839146
+            }
+          ]
+        },
+        {
+          "group": "Goles por equipo (1.5)",
+          "rows": [
+            {
+              "market": "team_totals",
+              "selection": "home_over",
+              "label": "Preston North End más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.4327185622137867,
+              "fairOdds": 2.310970888061754
+            },
+            {
+              "market": "team_totals",
+              "selection": "home_under",
+              "label": "Preston North End menos de 1.5 goles",
+              "line": 1.5,
+              "p": 0.5672814377862133,
+              "fairOdds": 1.7627934450005074
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_over",
+              "label": "Derby County más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.2824662721749289,
+              "fairOdds": 3.540245680662039
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_under",
+              "label": "Derby County menos de 1.5 goles",
+              "line": 1.5,
+              "p": 0.7175337278250711,
+              "fairOdds": 1.3936627105057728
+            }
+          ]
+        },
+        {
+          "group": "Marcador exacto (más probables)",
+          "rows": [
+            {
+              "market": "correct_score",
+              "selection": "1-1",
+              "label": "1–1",
+              "p": 0.12535854632547888,
+              "fairOdds": 7.977118667311412
+            },
+            {
+              "market": "correct_score",
+              "selection": "1-0",
+              "label": "1–0",
+              "p": 0.1170152979055703,
+              "fairOdds": 8.545891160376192
+            },
+            {
+              "market": "correct_score",
+              "selection": "2-1",
+              "label": "2–1",
+              "p": 0.0913428547530767,
+              "fairOdds": 10.94776381473141
+            }
+          ]
+        }
+      ],
+      "mostLikelyScore": {
+        "home": 1,
+        "away": 1,
+        "p": 0.12535854632547888
+      },
+      "factors": [
+        {
+          "key": "home_attack",
+          "label": "Ataque local",
+          "value": "1.15 goles/partido",
+          "detail": "19 % menos que la media · 20 partidos"
+        },
+        {
+          "key": "away_defense",
+          "label": "Defensa visitante",
+          "value": "1.42 concedidos/partido",
+          "detail": "17 % más que la media · 20 partidos"
+        },
+        {
+          "key": "away_attack",
+          "label": "Ataque visitante",
+          "value": "1.05 goles/partido",
+          "detail": "24 % menos que la media · ajustado por rival"
+        },
+        {
+          "key": "home_defense",
+          "label": "Defensa local",
+          "value": "1.37 concedidos/partido",
+          "detail": "14 % más que la media · ajustado por rival"
+        },
+        {
+          "key": "home_advantage",
+          "label": "Localía",
+          "value": "×1.28",
+          "detail": "estimada de 240 partidos"
+        },
+        {
+          "key": "uncertainty",
+          "label": "Intervalo 90%",
+          "value": "goles 2.0–3.5",
+          "detail": "local 28%–68% · 240 partidos"
+        },
+        {
+          "key": "home_position",
+          "label": "Posición local",
+          "value": "24.º · 14 pts",
+          "detail": "de 24 equipos"
+        },
+        {
+          "key": "away_position",
+          "label": "Posición visitante",
+          "value": "23.º · 15 pts",
+          "detail": "de 24 equipos"
+        },
+        {
+          "key": "home_form",
+          "label": "Forma local",
+          "value": "E-G-E-E-P · 6 pts",
+          "detail": "7 goles a favor · 4 en contra"
+        },
+        {
+          "key": "away_form",
+          "label": "Forma visitante",
+          "value": "P-P-E-E-G · 5 pts",
+          "detail": "4 goles a favor · 6 en contra"
+        }
+      ],
+      "steps": [
+        "Sincronizando EFL Championship · corte 10 dic 2026, 01:18",
+        "Fuerza ajustada por rival · PRE 0.81 / 1.14 · DER 0.76 / 1.17",
+        "Ponderando 215.3 partidos por antigüedad y calidad del rival",
+        "Proyección de goles 1.47 – 1.05 · total 2.52",
+        "Simulando 121 marcadores con incertidumbre del ajuste",
+        "20 mercados listos · marcador proyectado 1–0"
+      ],
+      "inputsAsOf": "2026-12-10T01:18:54.991Z",
+      "publishedAt": "2026-12-10T01:18:54.991Z",
+      "source": "pitchlab-football-v2",
+      "picks": [
+        {
+          "profile": "conservadora",
+          "market": "totals",
+          "selection": "under_3.5",
+          "label": "Menos de 3.5 goles",
+          "line": 3.5,
+          "p": 0.7529838325951417,
+          "fairOdds": 1.328049762441144
+        },
+        {
+          "profile": "intermedia",
+          "market": "team_totals",
+          "selection": "home_under",
+          "label": "Preston North End menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.5672814377862133,
+          "fairOdds": 1.7627934450005074
+        },
+        {
+          "profile": "arriesgada",
+          "market": "btts",
+          "selection": "yes",
+          "label": "Ambos anotan: Sí",
+          "p": 0.501999590625683,
+          "fairOdds": 1.9920334969867575
+        }
+      ],
+      "confidence": {
+        "score": 47,
+        "level": "media",
+        "reasons": [
+          "Muestra suficiente"
+        ]
+      },
+      "projectedScore": {
+        "home": 1,
+        "away": 0,
+        "p": 0.1170152979055703
+      },
+      "insights": {
+        "why": [
+          "Se esperan 2.5 goles: 1.5 de Preston North End y 1.0 de Derby County.",
+          "Derby County anota 24 % menos que la media.",
+          "Preston North End anota 19 % menos que la media."
+        ],
+        "restDays": {
+          "home": 17,
+          "away": 17
+        }
+      },
+      "picksAt": "2026-12-10T01:18:54.991Z",
+      "matchContext": {
+        "stageName": "Regular season"
+      }
+    },
+    "championship-2026-12-26-portsmouth-watford-n1z3xs": {
+      "game": "championship-2026-12-26-portsmouth-watford-n1z3xs",
+      "model": {
+        "id": "pitchlab-statistical-championship",
+        "version": "2.0.0",
+        "status": "candidate",
+        "label": "Modelo PitchLab · en validación"
+      },
+      "projection": {
+        "home": 1.500214103084428,
+        "away": 0.7329378157463342,
+        "total": 2.233151918830762,
+        "margin": 0.7672762873380938
+      },
+      "x12": [
+        0.5547328152651033,
+        0.2640516828055853,
+        0.18121550192931116
+      ],
+      "probabilities": [
+        {
+          "market": "h2h",
+          "selection": "Portsmouth gana",
+          "p": 0.5547328152651033,
+          "fairOdds": 1.8026696320860454
+        },
+        {
+          "market": "h2h",
+          "selection": "Empate",
+          "p": 0.2640516828055853,
+          "fairOdds": 3.7871373867981566
+        },
+        {
+          "market": "h2h",
+          "selection": "Watford gana",
+          "p": 0.18121550192931116,
+          "fairOdds": 5.518291698853013
+        },
+        {
+          "market": "double_chance",
+          "selection": "Portsmouth o empate",
+          "p": 0.8187844980706886,
+          "fairOdds": 1.221322585315564
+        },
+        {
+          "market": "double_chance",
+          "selection": "Watford o empate",
+          "p": 0.44526718473489646,
+          "fairOdds": 2.2458425733649805
+        },
+        {
+          "market": "double_chance",
+          "selection": "Sin empate",
+          "p": 0.7359483171944144,
+          "fairOdds": 1.3587910681176698
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.6546167391583118,
+          "fairOdds": 1.5276114101294944
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 2.5 goles",
+          "line": 2.5,
+          "p": 0.3861613384477174,
+          "fairOdds": 2.589591190096288
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 2.5 goles",
+          "line": 2.5,
+          "p": 0.6138386615522826,
+          "fairOdds": 1.629092565579346
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 3.5 goles",
+          "line": 3.5,
+          "p": 0.18720478907520222,
+          "fairOdds": 5.341743685832145
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 3.5 goles",
+          "line": 3.5,
+          "p": 0.8127952109247978,
+          "fairOdds": 1.2303222097755728
+        },
+        {
+          "market": "btts",
+          "selection": "Sí",
+          "p": 0.40479090176130517,
+          "fairOdds": 2.470411255907314
+        },
+        {
+          "market": "btts",
+          "selection": "No",
+          "p": 0.5952090982386948,
+          "fairOdds": 1.6800818451181894
+        },
+        {
+          "market": "team_totals",
+          "selection": "Portsmouth más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.44224594818865726,
+          "fairOdds": 2.26118521627113
+        },
+        {
+          "market": "team_totals",
+          "selection": "Portsmouth menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.5577540518113427,
+          "fairOdds": 1.7929049493274583
+        },
+        {
+          "market": "team_totals",
+          "selection": "Watford más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.16733151037679717,
+          "fairOdds": 5.97616072279632
+        },
+        {
+          "market": "team_totals",
+          "selection": "Watford menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.8326684896232028,
+          "fairOdds": 1.2009581393580988
+        },
+        {
+          "market": "correct_score",
+          "selection": "1–0",
+          "p": 0.1596294794635141,
+          "fairOdds": 6.2645070532136025
+        },
+        {
+          "market": "correct_score",
+          "selection": "2–0",
+          "p": 0.12062329190053207,
+          "fairOdds": 8.290272834077653
+        },
+        {
+          "market": "correct_score",
+          "selection": "1–1",
+          "p": 0.11904096306128426,
+          "fairOdds": 8.400469672655316
+        }
+      ],
+      "marketGroups": [
+        {
+          "group": "Resultado",
+          "rows": [
+            {
+              "market": "h2h",
+              "selection": "home",
+              "label": "Portsmouth gana",
+              "p": 0.5547328152651033,
+              "fairOdds": 1.8026696320860454
+            },
+            {
+              "market": "h2h",
+              "selection": "draw",
+              "label": "Empate",
+              "p": 0.2640516828055853,
+              "fairOdds": 3.7871373867981566
+            },
+            {
+              "market": "h2h",
+              "selection": "away",
+              "label": "Watford gana",
+              "p": 0.18121550192931116,
+              "fairOdds": 5.518291698853013
+            }
+          ]
+        },
+        {
+          "group": "Doble oportunidad",
+          "rows": [
+            {
+              "market": "double_chance",
+              "selection": "1x",
+              "label": "Portsmouth o empate",
+              "p": 0.8187844980706886,
+              "fairOdds": 1.221322585315564
+            },
+            {
+              "market": "double_chance",
+              "selection": "x2",
+              "label": "Watford o empate",
+              "p": 0.44526718473489646,
+              "fairOdds": 2.2458425733649805
+            },
+            {
+              "market": "double_chance",
+              "selection": "12",
+              "label": "Sin empate",
+              "p": 0.7359483171944144,
+              "fairOdds": 1.3587910681176698
+            }
+          ]
+        },
+        {
+          "group": "Goles totales",
+          "rows": [
+            {
+              "market": "totals",
+              "selection": "over_1.5",
+              "label": "Más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.6546167391583118,
+              "fairOdds": 1.5276114101294944
+            },
+            {
+              "market": "totals",
+              "selection": "over_2.5",
+              "label": "Más de 2.5 goles",
+              "line": 2.5,
+              "p": 0.3861613384477174,
+              "fairOdds": 2.589591190096288
+            },
+            {
+              "market": "totals",
+              "selection": "under_2.5",
+              "label": "Menos de 2.5 goles",
+              "line": 2.5,
+              "p": 0.6138386615522826,
+              "fairOdds": 1.629092565579346
+            },
+            {
+              "market": "totals",
+              "selection": "over_3.5",
+              "label": "Más de 3.5 goles",
+              "line": 3.5,
+              "p": 0.18720478907520222,
+              "fairOdds": 5.341743685832145
+            },
+            {
+              "market": "totals",
+              "selection": "under_3.5",
+              "label": "Menos de 3.5 goles",
+              "line": 3.5,
+              "p": 0.8127952109247978,
+              "fairOdds": 1.2303222097755728
+            }
+          ]
+        },
+        {
+          "group": "Ambos anotan",
+          "rows": [
+            {
+              "market": "btts",
+              "selection": "yes",
+              "label": "Sí",
+              "p": 0.40479090176130517,
+              "fairOdds": 2.470411255907314
+            },
+            {
+              "market": "btts",
+              "selection": "no",
+              "label": "No",
+              "p": 0.5952090982386948,
+              "fairOdds": 1.6800818451181894
+            }
+          ]
+        },
+        {
+          "group": "Goles por equipo (1.5)",
+          "rows": [
+            {
+              "market": "team_totals",
+              "selection": "home_over",
+              "label": "Portsmouth más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.44224594818865726,
+              "fairOdds": 2.26118521627113
+            },
+            {
+              "market": "team_totals",
+              "selection": "home_under",
+              "label": "Portsmouth menos de 1.5 goles",
+              "line": 1.5,
+              "p": 0.5577540518113427,
+              "fairOdds": 1.7929049493274583
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_over",
+              "label": "Watford más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.16733151037679717,
+              "fairOdds": 5.97616072279632
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_under",
+              "label": "Watford menos de 1.5 goles",
+              "line": 1.5,
+              "p": 0.8326684896232028,
+              "fairOdds": 1.2009581393580988
+            }
+          ]
+        },
+        {
+          "group": "Marcador exacto (más probables)",
+          "rows": [
+            {
+              "market": "correct_score",
+              "selection": "1-0",
+              "label": "1–0",
+              "p": 0.1596294794635141,
+              "fairOdds": 6.2645070532136025
+            },
+            {
+              "market": "correct_score",
+              "selection": "2-0",
+              "label": "2–0",
+              "p": 0.12062329190053207,
+              "fairOdds": 8.290272834077653
+            },
+            {
+              "market": "correct_score",
+              "selection": "1-1",
+              "label": "1–1",
+              "p": 0.11904096306128426,
+              "fairOdds": 8.400469672655316
+            }
+          ]
+        }
+      ],
+      "mostLikelyScore": {
+        "home": 1,
+        "away": 0,
+        "p": 0.1596294794635141
+      },
+      "factors": [
+        {
+          "key": "home_attack",
+          "label": "Ataque local",
+          "value": "1.18 goles/partido",
+          "detail": "13 % menos que la media · 20 partidos"
+        },
+        {
+          "key": "away_defense",
+          "label": "Defensa visitante",
+          "value": "1.36 concedidos/partido",
+          "detail": "12 % más que la media · 20 partidos"
+        },
+        {
+          "key": "away_attack",
+          "label": "Ataque visitante",
+          "value": "0.73 goles/partido",
+          "detail": "28 % menos que la media · ajustado por rival"
+        },
+        {
+          "key": "home_defense",
+          "label": "Defensa local",
+          "value": "1.02 concedidos/partido",
+          "detail": "16 % menos que la media · ajustado por rival"
+        },
+        {
+          "key": "home_advantage",
+          "label": "Localía",
+          "value": "×1.28",
+          "detail": "estimada de 240 partidos"
+        },
+        {
+          "key": "uncertainty",
+          "label": "Intervalo 90%",
+          "value": "goles 1.7–3.1",
+          "detail": "local 38%–74% · 240 partidos"
+        },
+        {
+          "key": "home_position",
+          "label": "Posición local",
+          "value": "11.º · 29 pts",
+          "detail": "de 24 equipos"
+        },
+        {
+          "key": "away_position",
+          "label": "Posición visitante",
+          "value": "21.º · 17 pts",
+          "detail": "de 24 equipos"
+        },
+        {
+          "key": "home_form",
+          "label": "Forma local",
+          "value": "E-G-P-P-G · 7 pts",
+          "detail": "3 goles a favor · 4 en contra"
+        },
+        {
+          "key": "away_form",
+          "label": "Forma visitante",
+          "value": "P-P-E-P-E · 2 pts",
+          "detail": "4 goles a favor · 10 en contra"
+        }
+      ],
+      "steps": [
+        "Sincronizando EFL Championship · corte 10 dic 2026, 01:18",
+        "Fuerza ajustada por rival · POR 0.87 / 0.84 · WAT 0.72 / 1.12",
+        "Ponderando 215.3 partidos por antigüedad y calidad del rival",
+        "Proyección de goles 1.50 – 0.73 · total 2.23",
+        "Simulando 121 marcadores con incertidumbre del ajuste",
+        "20 mercados listos · marcador proyectado 1–0"
+      ],
+      "inputsAsOf": "2026-12-10T01:18:54.991Z",
+      "publishedAt": "2026-12-10T01:18:54.991Z",
+      "source": "pitchlab-football-v2",
+      "picks": [
+        {
+          "profile": "conservadora",
+          "market": "team_totals",
+          "selection": "away_under",
+          "label": "Watford menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.8326684896232028,
+          "fairOdds": 1.2009581393580988
+        },
+        {
+          "profile": "intermedia",
+          "market": "totals",
+          "selection": "over_1.5",
+          "label": "Más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.6546167391583118,
+          "fairOdds": 1.5276114101294944
+        },
+        {
+          "profile": "arriesgada",
+          "market": "double_chance",
+          "selection": "x2",
+          "label": "Watford o empate",
+          "p": 0.44526718473489646,
+          "fairOdds": 2.2458425733649805
+        }
+      ],
+      "confidence": {
+        "score": 62,
+        "level": "alta",
+        "reasons": [
+          "Muestra suficiente"
+        ]
+      },
+      "projectedScore": {
+        "home": 1,
+        "away": 0,
+        "p": 0.1596294794635141
+      },
+      "insights": {
+        "why": [
+          "Se esperan 2.2 goles: 1.5 de Portsmouth y 0.7 de Watford.",
+          "Watford anota 28 % menos que la media.",
+          "Portsmouth concede 16 % menos que la media."
+        ],
+        "restDays": {
+          "home": 17,
+          "away": 18
+        }
+      },
+      "picksAt": "2026-12-10T01:18:54.991Z",
+      "matchContext": {
+        "stageName": "Regular season"
+      }
     }
   },
   "standings": [
@@ -24654,19 +24573,19 @@
       "name": "Stoke City",
       "shortName": "Stoke City",
       "code": "STO",
-      "played": 19,
+      "played": 20,
       "won": 12,
       "drawn": 2,
-      "lost": 5,
+      "lost": 6,
       "goalsFor": 28,
-      "goalsAgainst": 20,
+      "goalsAgainst": 22,
       "points": 38,
       "form": [
         "W",
         "W",
-        "W",
         "L",
-        "W"
+        "W",
+        "L"
       ]
     },
     {
@@ -24674,19 +24593,19 @@
       "name": "Southampton",
       "shortName": "Southampton",
       "code": "SOU",
-      "played": 19,
+      "played": 20,
       "won": 10,
-      "drawn": 5,
+      "drawn": 6,
       "lost": 4,
-      "goalsFor": 35,
-      "goalsAgainst": 20,
-      "points": 35,
+      "goalsFor": 36,
+      "goalsAgainst": 21,
+      "points": 36,
       "form": [
-        "L",
         "W",
         "D",
         "W",
-        "L"
+        "L",
+        "D"
       ]
     },
     {
@@ -24790,6 +24709,26 @@
       ]
     },
     {
+      "teamId": "championship.portsmouth",
+      "name": "Portsmouth",
+      "shortName": "Portsmouth",
+      "code": "POR",
+      "played": 20,
+      "won": 8,
+      "drawn": 5,
+      "lost": 7,
+      "goalsFor": 23,
+      "goalsAgainst": 22,
+      "points": 29,
+      "form": [
+        "D",
+        "W",
+        "L",
+        "L",
+        "W"
+      ]
+    },
+    {
       "teamId": "championship.blackburn-rovers",
       "name": "Blackburn Rovers",
       "shortName": "Blackburn Rovers",
@@ -24870,26 +24809,6 @@
       ]
     },
     {
-      "teamId": "championship.portsmouth",
-      "name": "Portsmouth",
-      "shortName": "Portsmouth",
-      "code": "POR",
-      "played": 19,
-      "won": 7,
-      "drawn": 5,
-      "lost": 7,
-      "goalsFor": 22,
-      "goalsAgainst": 22,
-      "points": 26,
-      "form": [
-        "L",
-        "D",
-        "W",
-        "L",
-        "L"
-      ]
-    },
-    {
       "teamId": "championship.charlton-athletic",
       "name": "Charlton Athletic",
       "shortName": "Charlton Athletic",
@@ -24950,21 +24869,41 @@
       ]
     },
     {
-      "teamId": "championship.bristol-city",
-      "name": "Bristol City",
-      "shortName": "Bristol City",
-      "code": "BRI",
-      "played": 19,
+      "teamId": "championship.lincoln-city",
+      "name": "Lincoln City",
+      "shortName": "Lincoln City",
+      "code": "LIN",
+      "played": 20,
       "won": 5,
       "drawn": 4,
-      "lost": 10,
+      "lost": 11,
       "goalsFor": 19,
-      "goalsAgainst": 32,
+      "goalsAgainst": 34,
       "points": 19,
       "form": [
         "L",
         "L",
         "D",
+        "L",
+        "W"
+      ]
+    },
+    {
+      "teamId": "championship.bristol-city",
+      "name": "Bristol City",
+      "shortName": "Bristol City",
+      "code": "BRI",
+      "played": 20,
+      "won": 5,
+      "drawn": 4,
+      "lost": 11,
+      "goalsFor": 19,
+      "goalsAgainst": 35,
+      "points": 19,
+      "form": [
+        "L",
+        "D",
+        "L",
         "L",
         "L"
       ]
@@ -24990,60 +24929,20 @@
       ]
     },
     {
-      "teamId": "championship.lincoln-city",
-      "name": "Lincoln City",
-      "shortName": "Lincoln City",
-      "code": "LIN",
-      "played": 19,
-      "won": 4,
-      "drawn": 4,
-      "lost": 11,
-      "goalsFor": 17,
-      "goalsAgainst": 34,
-      "points": 16,
-      "form": [
-        "L",
-        "L",
-        "L",
-        "D",
-        "L"
-      ]
-    },
-    {
       "teamId": "championship.burnley",
       "name": "Burnley",
       "shortName": "Burnley",
       "code": "BUR",
-      "played": 19,
+      "played": 20,
       "won": 2,
-      "drawn": 9,
+      "drawn": 10,
       "lost": 8,
-      "goalsFor": 26,
-      "goalsAgainst": 36,
-      "points": 15,
+      "goalsFor": 27,
+      "goalsAgainst": 37,
+      "points": 16,
       "form": [
-        "L",
         "D",
         "L",
-        "W",
-        "D"
-      ]
-    },
-    {
-      "teamId": "championship.preston-north-end",
-      "name": "Preston North End",
-      "shortName": "Preston North End",
-      "code": "PRE",
-      "played": 19,
-      "won": 3,
-      "drawn": 5,
-      "lost": 11,
-      "goalsFor": 20,
-      "goalsAgainst": 33,
-      "points": 14,
-      "form": [
-        "W",
-        "D",
         "W",
         "D",
         "D"
@@ -25054,19 +24953,39 @@
       "name": "Derby County",
       "shortName": "Derby County",
       "code": "DER",
-      "played": 19,
-      "won": 2,
+      "played": 20,
+      "won": 3,
       "drawn": 6,
       "lost": 11,
-      "goalsFor": 15,
+      "goalsFor": 18,
       "goalsAgainst": 36,
-      "points": 12,
+      "points": 15,
       "form": [
-        "W",
         "L",
         "L",
         "D",
-        "D"
+        "D",
+        "W"
+      ]
+    },
+    {
+      "teamId": "championship.preston-north-end",
+      "name": "Preston North End",
+      "shortName": "Preston North End",
+      "code": "PRE",
+      "played": 20,
+      "won": 3,
+      "drawn": 5,
+      "lost": 12,
+      "goalsFor": 20,
+      "goalsAgainst": 34,
+      "points": 14,
+      "form": [
+        "D",
+        "W",
+        "D",
+        "D",
+        "L"
       ]
     }
   ]

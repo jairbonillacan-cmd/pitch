@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "premier-league",
   "season": "premier-league-2026-27",
-  "updatedAt": "2026-12-09T14:05:35.223Z",
+  "updatedAt": "2026-12-10T01:26:08.893Z",
   "matches": [
     {
       "id": "premier-league:2026-27:arsenal:coventry-city",
@@ -236,21 +236,10 @@
       "neutralSite": false
     },
     {
-      "id": "premier-league-sr-401879286",
+      "id": "premier-league:2026-27:brentford:sunderland",
       "date": "2026-09-05",
-      "startTime": "2026-09-05T11:30Z",
-      "round": null,
-      "homeTeam": "premier-league.newcastle-united",
-      "awayTeam": "premier-league.afc-bournemouth",
-      "homeScore": 2,
-      "awayScore": 2,
-      "neutralSite": false
-    },
-    {
-      "id": "premier-league-sr-401879311",
-      "date": "2026-09-05",
-      "startTime": "2026-09-05T14:00Z",
-      "round": null,
+      "startTime": "2026-09-05T12:00:00Z",
+      "round": "Jornada 3",
       "homeTeam": "premier-league.brentford",
       "awayTeam": "premier-league.sunderland",
       "homeScore": 1,
@@ -258,10 +247,10 @@
       "neutralSite": false
     },
     {
-      "id": "premier-league-sr-401879290",
+      "id": "premier-league:2026-27:brighton-hove-albion:leeds-united",
       "date": "2026-09-05",
-      "startTime": "2026-09-05T14:00Z",
-      "round": null,
+      "startTime": "2026-09-05T12:00:00Z",
+      "round": "Jornada 3",
       "homeTeam": "premier-league.brighton-hove-albion",
       "awayTeam": "premier-league.leeds-united",
       "homeScore": 1,
@@ -269,10 +258,10 @@
       "neutralSite": false
     },
     {
-      "id": "premier-league-sr-401879289",
+      "id": "premier-league:2026-27:fulham:crystal-palace",
       "date": "2026-09-05",
-      "startTime": "2026-09-05T14:00Z",
-      "round": null,
+      "startTime": "2026-09-05T12:00:00Z",
+      "round": "Jornada 3",
       "homeTeam": "premier-league.fulham",
       "awayTeam": "premier-league.crystal-palace",
       "homeScore": 2,
@@ -280,10 +269,10 @@
       "neutralSite": false
     },
     {
-      "id": "premier-league-sr-401879287",
+      "id": "premier-league:2026-27:manchester-city:coventry-city",
       "date": "2026-09-05",
-      "startTime": "2026-09-05T14:00Z",
-      "round": null,
+      "startTime": "2026-09-05T12:00:00Z",
+      "round": "Jornada 3",
       "homeTeam": "premier-league.manchester-city",
       "awayTeam": "premier-league.coventry-city",
       "homeScore": 1,
@@ -291,25 +280,14 @@
       "neutralSite": false
     },
     {
-      "id": "premier-league-sr-401878780",
+      "id": "premier-league:2026-27:newcastle-united:bournemouth",
       "date": "2026-09-05",
-      "startTime": "2026-09-05T14:00Z",
-      "round": null,
-      "homeTeam": "premier-league.nottingham-forest",
-      "awayTeam": "premier-league.tottenham-hotspur",
-      "homeScore": 0,
-      "awayScore": 0,
-      "neutralSite": false
-    },
-    {
-      "id": "premier-league-sr-401878781",
-      "date": "2026-09-05",
-      "startTime": "2026-09-05T16:30Z",
-      "round": null,
-      "homeTeam": "premier-league.hull-city",
-      "awayTeam": "premier-league.aston-villa",
-      "homeScore": 0,
-      "awayScore": 0,
+      "startTime": "2026-09-05T12:00:00Z",
+      "round": "Jornada 3",
+      "homeTeam": "premier-league.newcastle-united",
+      "awayTeam": "premier-league.afc-bournemouth",
+      "homeScore": 2,
+      "awayScore": 2,
       "neutralSite": false
     },
     {

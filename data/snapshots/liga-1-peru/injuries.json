@@ -1,36 +1,54 @@
 {
   "schemaVersion": 1,
   "league": "liga-1-peru",
-  "observedAt": "2026-12-08T22:14:22.285Z",
+  "observedAt": "2026-12-10T01:18:54.991Z",
   "source": "pitchlab-availability",
   "coverageStatus": "ok",
   "entries": [
     {
-      "teamId": "liga-1-peru.cienciano",
-      "player": "Alejandro Hohberg",
+      "teamId": "liga-1-peru.alianza-lima",
+      "player": "Esteban Pavez",
       "position": "Mediocampista",
       "status": "Baja",
-      "detail": "Calf Injury",
-      "injuryType": "Calf Injury",
-      "reportedAt": "2026-12-08T22:14:22.285Z"
+      "detail": "Muscle Injury",
+      "injuryType": "Muscle Injury",
+      "reportedAt": "2026-12-10T01:18:54.991Z"
     },
     {
-      "teamId": "liga-1-peru.cienciano",
-      "player": "Carlos Cabello",
+      "teamId": "liga-1-peru.alianza-lima",
+      "player": "Mateo Antoni",
       "position": "Defensa",
       "status": "Baja",
-      "detail": "Cruciate Ligament Injury",
-      "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-12-08T22:14:22.285Z"
+      "detail": "Muscle Injury",
+      "injuryType": "Muscle Injury",
+      "reportedAt": "2026-12-10T01:18:54.991Z"
     },
     {
-      "teamId": "liga-1-peru.sport-huancayo",
-      "player": "Franco Javier Caballero",
+      "teamId": "liga-1-peru.universitario-deportes",
+      "player": "Álex Valera",
       "position": "Delantero",
       "status": "Baja",
-      "detail": "Achilles Tendon Injury",
-      "injuryType": "Achilles Tendon Injury",
-      "reportedAt": "2026-12-08T22:14:22.285Z"
+      "detail": "red_card_suspension",
+      "injuryType": "red_card_suspension",
+      "reportedAt": "2026-12-10T01:18:54.991Z"
+    },
+    {
+      "teamId": "liga-1-peru.universitario-deportes",
+      "player": "Anderson Santamaría",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Muscle Injury",
+      "injuryType": "Muscle Injury",
+      "reportedAt": "2026-12-10T01:18:54.991Z"
+    },
+    {
+      "teamId": "liga-1-peru.universitario-deportes",
+      "player": "Gianluca Lapadula",
+      "position": "Delantero",
+      "status": "Baja",
+      "detail": "Muscle Injury",
+      "injuryType": "Muscle Injury",
+      "reportedAt": "2026-12-10T01:18:54.991Z"
     }
   ]
 }

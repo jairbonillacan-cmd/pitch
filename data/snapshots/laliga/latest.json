@@ -5,7 +5,7 @@
   "season": "laliga-2026-27",
   "seasonLabel": "2026/27",
   "periodLabel": "Jornada 16",
-  "updatedAt": "2026-12-09T14:05:35.223Z",
+  "updatedAt": "2026-12-10T01:26:08.893Z",
   "source": "bzzoiro",
   "provenance": "derived",
   "isDemo": false,
@@ -16,11 +16,11 @@
       "shortName": "Athletic Club",
       "code": "ATH",
       "logoUrl": "https://sports.bzzoiro.com/img/team/51/?bg=transparent",
-      "forPerGame": 1.4285714285714286,
-      "againstPerGame": 1.1428571428571428,
-      "gamesPlayed": 14,
-      "adjustedFor": 1.2141756995196784,
-      "adjustedAgainst": 1.1367168673166506
+      "forPerGame": 1.6666666666666667,
+      "againstPerGame": 1.0666666666666667,
+      "gamesPlayed": 15,
+      "adjustedFor": 1.3334585888098485,
+      "adjustedAgainst": 1.1141070046453179
     },
     "laliga.atletico-madrid": {
       "teamId": "laliga.atletico-madrid",
@@ -31,8 +31,8 @@
       "forPerGame": 2.2666666666666666,
       "againstPerGame": 1.2,
       "gamesPlayed": 15,
-      "adjustedFor": 1.7110601296147303,
-      "adjustedAgainst": 1.0725164917610641
+      "adjustedFor": 1.7270997529873613,
+      "adjustedAgainst": 1.0815137447424823
     },
     "laliga.osasuna": {
       "teamId": "laliga.osasuna",
@@ -43,8 +43,8 @@
       "forPerGame": 1.0666666666666667,
       "againstPerGame": 1.6,
       "gamesPlayed": 15,
-      "adjustedFor": 1.0957194932685141,
-      "adjustedAgainst": 1.309205443335226
+      "adjustedFor": 1.1047823947643542,
+      "adjustedAgainst": 1.3179891855701098
     },
     "laliga.celta-vigo": {
       "teamId": "laliga.celta-vigo",
@@ -55,8 +55,8 @@
       "forPerGame": 0.8666666666666667,
       "againstPerGame": 1.2,
       "gamesPlayed": 15,
-      "adjustedFor": 1.0888124868261233,
-      "adjustedAgainst": 1.1154666368131843
+      "adjustedFor": 1.0975977624361128,
+      "adjustedAgainst": 1.125412298845442
     },
     "laliga.alaves": {
       "teamId": "laliga.alaves",
@@ -67,8 +67,8 @@
       "forPerGame": 1.4666666666666666,
       "againstPerGame": 1.4,
       "gamesPlayed": 15,
-      "adjustedFor": 1.2355150028077855,
-      "adjustedAgainst": 1.2098484538513232
+      "adjustedFor": 1.2510889224876727,
+      "adjustedAgainst": 1.215841508576131
     },
     "laliga.elche": {
       "teamId": "laliga.elche",
@@ -79,8 +79,8 @@
       "forPerGame": 1.1333333333333333,
       "againstPerGame": 1.7333333333333334,
       "gamesPlayed": 15,
-      "adjustedFor": 1.1733935437023606,
-      "adjustedAgainst": 1.3492366339653514
+      "adjustedFor": 1.1806868764377856,
+      "adjustedAgainst": 1.3602829342604654
     },
     "laliga.barcelona": {
       "teamId": "laliga.barcelona",
@@ -91,8 +91,8 @@
       "forPerGame": 4,
       "againstPerGame": 1.1333333333333333,
       "gamesPlayed": 15,
-      "adjustedFor": 2.599592525991523,
-      "adjustedAgainst": 1.0136155025348004
+      "adjustedFor": 2.6153705009422747,
+      "adjustedAgainst": 1.0217542332769198
     },
     "laliga.getafe": {
       "teamId": "laliga.getafe",
@@ -103,8 +103,8 @@
       "forPerGame": 0.5333333333333333,
       "againstPerGame": 1.6,
       "gamesPlayed": 15,
-      "adjustedFor": 0.7801680075145971,
-      "adjustedAgainst": 1.191041598586613
+      "adjustedFor": 0.7867678815273454,
+      "adjustedAgainst": 1.1997176737198403
     },
     "laliga.levante": {
       "teamId": "laliga.levante",
@@ -115,8 +115,8 @@
       "forPerGame": 1.2666666666666666,
       "againstPerGame": 1.8,
       "gamesPlayed": 15,
-      "adjustedFor": 1.1878789922592004,
-      "adjustedAgainst": 1.423829321947544
+      "adjustedFor": 1.1960640911324019,
+      "adjustedAgainst": 1.4345566532219256
     },
     "laliga.malaga": {
       "teamId": "laliga.malaga",
@@ -127,8 +127,8 @@
       "forPerGame": 0.8666666666666667,
       "againstPerGame": 2.2666666666666666,
       "gamesPlayed": 15,
-      "adjustedFor": 0.9732241134952078,
-      "adjustedAgainst": 1.729580043609433
+      "adjustedFor": 0.9853182373865762,
+      "adjustedAgainst": 1.7397889817916583
     },
     "laliga.racing-santander": {
       "teamId": "laliga.racing-santander",
@@ -139,8 +139,8 @@
       "forPerGame": 1.6,
       "againstPerGame": 2.3333333333333335,
       "gamesPlayed": 15,
-      "adjustedFor": 1.383506605665937,
-      "adjustedAgainst": 1.762568249637346
+      "adjustedFor": 1.392884973455708,
+      "adjustedAgainst": 1.7798664856138917
     },
     "laliga.rayo-vallecano": {
       "teamId": "laliga.rayo-vallecano",
@@ -148,11 +148,11 @@
       "shortName": "Rayo Vallecano",
       "code": "RAY",
       "logoUrl": "https://sports.bzzoiro.com/img/team/40/?bg=transparent",
-      "forPerGame": 1.2857142857142858,
-      "againstPerGame": 1.6428571428571428,
-      "gamesPlayed": 14,
-      "adjustedFor": 1.161763255902236,
-      "adjustedAgainst": 1.2382254830567478
+      "forPerGame": 1.2,
+      "againstPerGame": 1.8666666666666667,
+      "gamesPlayed": 15,
+      "adjustedFor": 1.1336637748041165,
+      "adjustedAgainst": 1.3601539151526143
     },
     "laliga.deportivo-la-coruna": {
       "teamId": "laliga.deportivo-la-coruna",
@@ -163,8 +163,8 @@
       "forPerGame": 1.2666666666666666,
       "againstPerGame": 1.5333333333333334,
       "gamesPlayed": 15,
-      "adjustedFor": 1.1625019002431378,
-      "adjustedAgainst": 1.288509538907854
+      "adjustedFor": 1.1739469694002471,
+      "adjustedAgainst": 1.3014989771188874
     },
     "laliga.espanyol": {
       "teamId": "laliga.espanyol",
@@ -175,8 +175,8 @@
       "forPerGame": 1.0666666666666667,
       "againstPerGame": 1.0666666666666667,
       "gamesPlayed": 15,
-      "adjustedFor": 1.0739245978395293,
-      "adjustedAgainst": 1.1264313265361872
+      "adjustedFor": 1.082123713624773,
+      "adjustedAgainst": 1.1373249582044567
     },
     "laliga.real-betis": {
       "teamId": "laliga.real-betis",
@@ -187,8 +187,8 @@
       "forPerGame": 1.8,
       "againstPerGame": 1.4666666666666666,
       "gamesPlayed": 15,
-      "adjustedFor": 1.5414646611957852,
-      "adjustedAgainst": 1.2224933177927158
+      "adjustedFor": 1.5498298958080021,
+      "adjustedAgainst": 1.235193529449844
     },
     "laliga.real-madrid": {
       "teamId": "laliga.real-madrid",
@@ -199,8 +199,8 @@
       "forPerGame": 2.3333333333333335,
       "againstPerGame": 0.9333333333333333,
       "gamesPlayed": 15,
-      "adjustedFor": 1.860829840604978,
-      "adjustedAgainst": 0.8716590833249702
+      "adjustedFor": 1.8700034364332796,
+      "adjustedAgainst": 0.8748957427624747
     },
     "laliga.real-sociedad": {
       "teamId": "laliga.real-sociedad",
@@ -211,8 +211,8 @@
       "forPerGame": 1.7333333333333334,
       "againstPerGame": 2,
       "gamesPlayed": 15,
-      "adjustedFor": 1.4249857703992488,
-      "adjustedAgainst": 1.5660532299444763
+      "adjustedFor": 1.4337670729171472,
+      "adjustedAgainst": 1.5785076733612806
     },
     "laliga.sevilla": {
       "teamId": "laliga.sevilla",
@@ -223,8 +223,8 @@
       "forPerGame": 1.8666666666666667,
       "againstPerGame": 1.5333333333333334,
       "gamesPlayed": 15,
-      "adjustedFor": 1.4024703705002606,
-      "adjustedAgainst": 1.3131138268613827
+      "adjustedFor": 1.4125811575197205,
+      "adjustedAgainst": 1.3226823662212919
     },
     "laliga.valencia": {
       "teamId": "laliga.valencia",
@@ -235,8 +235,8 @@
       "forPerGame": 0.8666666666666667,
       "againstPerGame": 1.4,
       "gamesPlayed": 15,
-      "adjustedFor": 1.0510387372748138,
-      "adjustedAgainst": 1.185013866116546
+      "adjustedFor": 1.0588502272210938,
+      "adjustedAgainst": 1.1939890974718586
     },
     "laliga.villarreal": {
       "teamId": "laliga.villarreal",
@@ -247,8 +247,8 @@
       "forPerGame": 1.6,
       "againstPerGame": 1.3333333333333333,
       "gamesPlayed": 15,
-      "adjustedFor": 1.5023415045997055,
-      "adjustedAgainst": 1.1124687052822744
+      "adjustedFor": 1.5151213782543895,
+      "adjustedAgainst": 1.1237626421708091
     }
   },
   "games": [
@@ -281,7 +281,7 @@
       "result": {
         "home": 2,
         "away": 2,
-        "observedAt": "2026-12-09T14:05:35.223Z",
+        "observedAt": "2026-12-10T01:26:08.893Z",
         "source": "bzzoiro"
       }
     },
@@ -314,7 +314,7 @@
       "result": {
         "home": 1,
         "away": 2,
-        "observedAt": "2026-12-09T14:05:35.223Z",
+        "observedAt": "2026-12-10T01:26:08.893Z",
         "source": "bzzoiro"
       }
     },
@@ -347,7 +347,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-09T14:05:35.223Z",
+        "observedAt": "2026-12-10T01:26:08.893Z",
         "source": "bzzoiro"
       }
     },
@@ -380,7 +380,7 @@
       "result": {
         "home": 3,
         "away": 1,
-        "observedAt": "2026-12-09T14:05:35.223Z",
+        "observedAt": "2026-12-10T01:26:08.893Z",
         "source": "bzzoiro"
       }
     },
@@ -413,7 +413,7 @@
       "result": {
         "home": 4,
         "away": 1,
-        "observedAt": "2026-12-09T14:05:35.223Z",
+        "observedAt": "2026-12-10T01:26:08.893Z",
         "source": "bzzoiro"
       }
     },
@@ -446,7 +446,7 @@
       "result": {
         "home": 2,
         "away": 0,
-        "observedAt": "2026-12-09T14:05:35.223Z",
+        "observedAt": "2026-12-10T01:26:08.893Z",
         "source": "bzzoiro"
       }
     },
@@ -479,7 +479,7 @@
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-12-09T14:05:35.223Z",
+        "observedAt": "2026-12-10T01:26:08.893Z",
         "source": "bzzoiro"
       }
     },
@@ -512,7 +512,7 @@
       "result": {
         "home": 0,
         "away": 3,
-        "observedAt": "2026-12-09T14:05:35.223Z",
+        "observedAt": "2026-12-10T01:26:08.893Z",
         "source": "bzzoiro"
       }
     },
@@ -545,7 +545,7 @@
       "result": {
         "home": 5,
         "away": 6,
-        "observedAt": "2026-12-09T14:05:35.223Z",
+        "observedAt": "2026-12-10T01:26:08.893Z",
         "source": "bzzoiro"
       }
     },
@@ -578,7 +578,7 @@
       "result": {
         "home": 6,
         "away": 1,
-        "observedAt": "2026-12-09T14:05:35.223Z",
+        "observedAt": "2026-12-10T01:26:08.893Z",
         "source": "bzzoiro"
       }
     },
@@ -1479,6 +1479,17 @@
           "home": 6,
           "away": 4
         }
+      },
+      "matchContext": {
+        "referee": "Alejandro Hernandez",
+        "refereeStats": {
+          "country": "Spain",
+          "matches": 83,
+          "avgYellow": 4.59,
+          "avgRed": 0.24,
+          "avgFouls": 24,
+          "avgGoals": 3.39
+        }
       }
     },
     "laliga-2026-27-md15-racing-santander-deportivo-la-coruna": {
@@ -2069,6 +2080,17 @@
         "restDays": {
           "home": 8,
           "away": 6
+        }
+      },
+      "matchContext": {
+        "referee": "Ricardo De Burgos Bengoetxea",
+        "refereeStats": {
+          "country": "Spain",
+          "matches": 79,
+          "avgYellow": 3.71,
+          "avgRed": 0.25,
+          "avgFouls": 22.7,
+          "avgGoals": 3.06
         }
       }
     },
@@ -2695,6 +2717,17 @@
         "restDays": {
           "home": 7,
           "away": 8
+        }
+      },
+      "matchContext": {
+        "referee": "Jesus Gil Manzano",
+        "refereeStats": {
+          "country": "Spain",
+          "matches": 79,
+          "avgYellow": 4.82,
+          "avgRed": 0.3,
+          "avgFouls": 24.1,
+          "avgGoals": 2.99
         }
       }
     },
@@ -3323,6 +3356,17 @@
           "home": 6,
           "away": 3
         }
+      },
+      "matchContext": {
+        "referee": "José Luis Munuera Montero",
+        "refereeStats": {
+          "country": "Spain",
+          "matches": 69,
+          "avgYellow": 4.14,
+          "avgRed": 0.19,
+          "avgFouls": 25.3,
+          "avgGoals": 2.94
+        }
       }
     },
     "laliga-2026-27-md15-barcelona-celta-vigo": {
@@ -3949,6 +3993,17 @@
         "restDays": {
           "home": 3,
           "away": 6
+        }
+      },
+      "matchContext": {
+        "referee": "José María Sánchez Martínez",
+        "refereeStats": {
+          "country": "Spain",
+          "matches": 89,
+          "avgYellow": 4.72,
+          "avgRed": 0.19,
+          "avgFouls": 25.4,
+          "avgGoals": 2.69
         }
       }
     },
@@ -4577,6 +4632,17 @@
           "home": 7,
           "away": 8
         }
+      },
+      "matchContext": {
+        "referee": "Mateo Busquets Ferrer",
+        "refereeStats": {
+          "country": "Spain",
+          "matches": 58,
+          "avgYellow": 5.28,
+          "avgRed": 0.29,
+          "avgFouls": 25.8,
+          "avgGoals": 2.86
+        }
       }
     },
     "laliga-2026-27-md15-athletic-club-real-madrid": {
@@ -5203,6 +5269,17 @@
         "restDays": {
           "home": 8,
           "away": 4
+        }
+      },
+      "matchContext": {
+        "referee": "Victor Garcia Verdura",
+        "refereeStats": {
+          "country": "Spain",
+          "matches": 56,
+          "avgYellow": 4.27,
+          "avgRed": 0.16,
+          "avgFouls": 25.7,
+          "avgGoals": 2.23
         }
       }
     },
@@ -5831,6 +5908,17 @@
           "home": 6,
           "away": 7
         }
+      },
+      "matchContext": {
+        "referee": "Manuel Jesus Orellana Cid",
+        "refereeStats": {
+          "country": "Spain",
+          "matches": 56,
+          "avgYellow": 5.93,
+          "avgRed": 0.34,
+          "avgFouls": 28.4,
+          "avgGoals": 2.38
+        }
       }
     },
     "laliga-2026-27-md15-atletico-madrid-real-betis": {
@@ -6458,6 +6546,17 @@
           "home": 4,
           "away": 8
         }
+      },
+      "matchContext": {
+        "referee": "Adrian Cordero Vega",
+        "refereeStats": {
+          "country": "Spain",
+          "matches": 53,
+          "avgYellow": 4.7,
+          "avgRed": 0.15,
+          "avgFouls": 24.4,
+          "avgGoals": 2.77
+        }
       }
     },
     "laliga-2026-27-md15-sevilla-malaga": {
@@ -7084,6 +7183,17 @@
         "restDays": {
           "home": 8,
           "away": 9
+        }
+      },
+      "matchContext": {
+        "referee": "Francisco Hernandez Maeso",
+        "refereeStats": {
+          "country": "Spain",
+          "matches": 55,
+          "avgYellow": 4.09,
+          "avgRed": 0.16,
+          "avgFouls": 25.2,
+          "avgGoals": 3.04
         }
       }
     },
@@ -11427,6 +11537,84 @@
     },
     "laliga-2026-27-md16-deportivo-la-coruna-athletic-club": {
       "game": "laliga-2026-27-md16-deportivo-la-coruna-athletic-club",
+      "cortex": {
+        "headline": "Deportivo y Athletic, separados por un punto de probabilidad",
+        "headlineOrigin": "ia",
+        "sections": [
+          {
+            "key": "lectura",
+            "title": "La lectura",
+            "text": "El Athletic llega mejor: sexto con 23 puntos y diferencia de +9, frente al duodécimo del Deportivo con 18 y -4. Aun así, la localía acerca al Deportivo hasta el 36 % por 35 % del visitante, con el empate en 29 %.",
+            "origin": "ia"
+          },
+          {
+            "key": "goles",
+            "title": "Goles",
+            "text": "Se espera un partido de 2.54 goles, con 72 % de pasar de 1.5 y solo 46 % de superar 2.5. El reparto es casi idéntico: 1.29 para el Deportivo y 1.25 para el Athletic, y ambos anotan en 52 %.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Goles esperados",
+                "home": 1.29,
+                "away": 1.25
+              },
+              {
+                "label": "Ambos anotan",
+                "value": "52 %"
+              },
+              {
+                "label": "Más de 2.5 goles",
+                "value": "46 %"
+              }
+            ]
+          },
+          {
+            "key": "ritmo",
+            "title": "Ritmo del partido",
+            "text": "Los córners llegan parejos, 5.3 del Deportivo por 5.2 del Athletic, con 10.4 de total: ninguno empuja claramente. Las faltas suman 24.0, con el Athletic cortando más (12.7) que un Deportivo que comete 11.3.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Tiros de esquina",
+                "home": 5.3,
+                "away": 5.2
+              },
+              {
+                "label": "Faltas",
+                "home": 11.3,
+                "away": 12.7
+              },
+              {
+                "label": "Amarillas",
+                "home": 2.1,
+                "away": 2.3
+              }
+            ]
+          },
+          {
+            "key": "tabla",
+            "title": "Tabla y descanso",
+            "text": "El Athletic es sexto con 23 puntos y +9 tras 15 jornadas; el Deportivo es duodécimo con 18 y -4. El descanso es similar: 8 días para el local y 7 para el visitante.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Puntos",
+                "home": 18,
+                "away": 23
+              }
+            ]
+          },
+          {
+            "key": "cambia",
+            "title": "Qué podría cambiarlo",
+            "text": "Las alineaciones pueden inclinar una balanza tan corta. También el criterio del árbitro sobre las faltas y quién anota primero, porque el guion cambia según quién tenga que abrirse.",
+            "origin": "ia"
+          }
+        ],
+        "fingerprint": "50dc7fb5bb1b8b9c",
+        "generatedAt": "2026-12-10T01:27:43.875Z",
+        "version": "2"
+      },
       "counts": {
         "corners": {
           "home": 5.28,
@@ -12090,6 +12278,84 @@
     },
     "laliga-2026-27-md16-real-sociedad-getafe": {
       "game": "laliga-2026-27-md16-real-sociedad-getafe",
+      "cortex": {
+        "headline": "La Real Sociedad empuja en casa; el Getafe llega con menos",
+        "headlineOrigin": "ia",
+        "sections": [
+          {
+            "key": "lectura",
+            "title": "La lectura",
+            "text": "La Real Sociedad llega mejor: 53 % de probabilidad y 22 puntos en el séptimo lugar, con ocho días de descanso. El Getafe es decimoséptimo con 13 puntos y una diferencia de menos dieciséis, y juega con siete días de pausa.",
+            "origin": "ia"
+          },
+          {
+            "key": "goles",
+            "title": "Goles",
+            "text": "Se ve abierto: 2.63 goles esperados en total, con 74 % de superar 1.5 y 51 % de que anoten ambos. La Real Sociedad aporta más con 1.66 por 0.97 del Getafe, que anota poco y concede.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Goles esperados",
+                "home": 1.66,
+                "away": 0.97
+              },
+              {
+                "label": "Ambos anotan",
+                "value": "51 %"
+              },
+              {
+                "label": "Más de 2.5 goles",
+                "value": "49 %"
+              }
+            ]
+          },
+          {
+            "key": "ritmo",
+            "title": "Ritmo del partido",
+            "text": "La Real Sociedad empuja por fuera y suma 6.4 tiros de esquina por 3.9 del Getafe, con 10.3 en total. Las faltas van parejas, 12.5 y 13.1, y el total de 25.6 anticipa un partido cortado y con pocas pausas.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Tiros de esquina",
+                "home": 6.4,
+                "away": 3.9
+              },
+              {
+                "label": "Faltas",
+                "home": 12.5,
+                "away": 13.1
+              },
+              {
+                "label": "Amarillas",
+                "home": 2.3,
+                "away": 2.8
+              }
+            ]
+          },
+          {
+            "key": "tabla",
+            "title": "Tabla y descanso",
+            "text": "La Real Sociedad es séptimo con 22 puntos en 16 partidos y llega con ocho días de descanso. El Getafe es decimoséptimo con 13 puntos en 15 partidos y siete días de pausa.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Puntos",
+                "home": 22,
+                "away": 13
+              }
+            ]
+          },
+          {
+            "key": "cambia",
+            "title": "Qué podría cambiarlo",
+            "text": "Las alineaciones pueden quitar peso al ataque local si falta su referencia. El criterio del árbitro define qué tan cortado se juega, y el primer gol cambia el guion: si el Getafe anota primero, se cierra.",
+            "origin": "ia"
+          }
+        ],
+        "fingerprint": "660602e2d2cfb934",
+        "generatedAt": "2026-12-10T01:27:47.522Z",
+        "version": "2"
+      },
       "counts": {
         "corners": {
           "home": 6.41,
@@ -12753,6 +13019,84 @@
     },
     "laliga-2026-27-md16-real-madrid-osasuna": {
       "game": "laliga-2026-27-md16-real-madrid-osasuna",
+      "cortex": {
+        "headline": "Real Madrid manda en casa ante un Osasuna que corta el juego",
+        "headlineOrigin": "ia",
+        "sections": [
+          {
+            "key": "lectura",
+            "title": "La lectura",
+            "text": "El Real Madrid llega segundo con 37 puntos y una diferencia de 25, mientras Osasuna es undécimo con 19 y diferencia de -8. La probabilidad de 77 % frente al 8 % del visitante describe un partido con un solo lado dominante.",
+            "origin": "ia"
+          },
+          {
+            "key": "goles",
+            "title": "Goles",
+            "text": "Se espera un total de 3.14 goles, con 2.38 del Real Madrid y 0.76 de Osasuna. El 62 % de más de 2.5 y el 48 % de ambos anotan dicen que el gol visitante es posible pero no probable.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Goles esperados",
+                "home": 2.38,
+                "away": 0.76
+              },
+              {
+                "label": "Ambos anotan",
+                "value": "48 %"
+              },
+              {
+                "label": "Más de 2.5 goles",
+                "value": "62 %"
+              }
+            ]
+          },
+          {
+            "key": "ritmo",
+            "title": "Ritmo del partido",
+            "text": "El Real Madrid empuja con 7.0 tiros de esquina por 3.3 de Osasuna, total 10.3. Las faltas se cargan al visitante, 16.7 contra 8.6, así que el juego se cortará del lado de Osasuna.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Tiros de esquina",
+                "home": 7,
+                "away": 3.3
+              },
+              {
+                "label": "Faltas",
+                "home": 8.6,
+                "away": 16.7
+              },
+              {
+                "label": "Amarillas",
+                "home": 2,
+                "away": 2.8
+              }
+            ]
+          },
+          {
+            "key": "tabla",
+            "title": "Tabla y descanso",
+            "text": "Real Madrid es segundo con 37 puntos en 16 partidos y diferencia de 25. Osasuna es undécimo con 19 puntos en 15 y diferencia de -8. Ambos llegan con 7 días de descanso.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Puntos",
+                "home": 37,
+                "away": 19
+              }
+            ]
+          },
+          {
+            "key": "cambia",
+            "title": "Qué podría cambiarlo",
+            "text": "Las alineaciones pueden ajustar el peso ofensivo del local. El criterio del árbitro importa con un visitante que acumula faltas. Un primer gol temprano de Osasuna cambiaría el guion.",
+            "origin": "ia"
+          }
+        ],
+        "fingerprint": "59e9bf2d041fee67",
+        "generatedAt": "2026-12-10T01:27:51.662Z",
+        "version": "2"
+      },
       "counts": {
         "corners": {
           "home": 7.05,
@@ -14187,6 +14531,27 @@
       ]
     },
     {
+      "teamId": "laliga.athletic-club",
+      "name": "Athletic Club",
+      "shortName": "Athletic Club",
+      "code": "ATH",
+      "logoUrl": "https://sports.bzzoiro.com/img/team/51/?bg=transparent",
+      "played": 15,
+      "won": 6,
+      "drawn": 5,
+      "lost": 4,
+      "goalsFor": 25,
+      "goalsAgainst": 16,
+      "points": 23,
+      "form": [
+        "D",
+        "L",
+        "W",
+        "D",
+        "W"
+      ]
+    },
+    {
       "teamId": "laliga.real-sociedad",
       "name": "Real Sociedad",
       "shortName": "Real Sociedad",
@@ -14226,27 +14591,6 @@
         "L",
         "W",
         "W"
-      ]
-    },
-    {
-      "teamId": "laliga.athletic-club",
-      "name": "Athletic Club",
-      "shortName": "Athletic Club",
-      "code": "ATH",
-      "logoUrl": "https://sports.bzzoiro.com/img/team/51/?bg=transparent",
-      "played": 14,
-      "won": 5,
-      "drawn": 5,
-      "lost": 4,
-      "goalsFor": 20,
-      "goalsAgainst": 16,
-      "points": 20,
-      "form": [
-        "W",
-        "D",
-        "L",
-        "W",
-        "D"
       ]
     },
     {
@@ -14339,19 +14683,19 @@
       "shortName": "Rayo Vallecano",
       "code": "RAY",
       "logoUrl": "https://sports.bzzoiro.com/img/team/40/?bg=transparent",
-      "played": 14,
+      "played": 15,
       "won": 5,
       "drawn": 3,
-      "lost": 6,
+      "lost": 7,
       "goalsFor": 18,
-      "goalsAgainst": 23,
+      "goalsAgainst": 28,
       "points": 18,
       "form": [
-        "W",
         "L",
         "L",
         "W",
-        "W"
+        "W",
+        "L"
       ]
     },
     {

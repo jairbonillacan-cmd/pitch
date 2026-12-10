@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "championship",
   "season": "2026/27",
-  "updatedAt": "2026-12-08T22:14:22.285Z",
+  "updatedAt": "2026-12-10T01:18:54.991Z",
   "matches": [
     {
       "id": "championship-2026-08-14-wolverhampton-blackburn-rove-i5q670",
@@ -2598,6 +2598,50 @@
       "awayTeam": "championship.watford",
       "homeScore": 3,
       "awayScore": 3,
+      "neutralSite": false
+    },
+    {
+      "id": "championship-2026-12-09-preston-north--portsmouth-x0yytc",
+      "date": "2026-12-09",
+      "startTime": "2026-12-09T19:45:00.000Z",
+      "round": "Regular season · Matchday 20",
+      "homeTeam": "championship.preston-north-end",
+      "awayTeam": "championship.portsmouth",
+      "homeScore": 0,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "championship-2026-12-09-lincoln-city-stoke-city-gd3yax",
+      "date": "2026-12-09",
+      "startTime": "2026-12-09T19:45:00.000Z",
+      "round": "Regular season · Matchday 20",
+      "homeTeam": "championship.lincoln-city",
+      "awayTeam": "championship.stoke-city",
+      "homeScore": 2,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "championship-2026-12-09-derby-county-bristol-city-474eiq",
+      "date": "2026-12-09",
+      "startTime": "2026-12-09T19:45:00.000Z",
+      "round": "Regular season · Matchday 20",
+      "homeTeam": "championship.derby-county",
+      "awayTeam": "championship.bristol-city",
+      "homeScore": 3,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "championship-2026-12-09-southampton-burnley-y7urcv",
+      "date": "2026-12-09",
+      "startTime": "2026-12-09T20:00:00.000Z",
+      "round": "Regular season · Matchday 20",
+      "homeTeam": "championship.southampton",
+      "awayTeam": "championship.burnley",
+      "homeScore": 1,
+      "awayScore": 1,
       "neutralSite": false
     }
   ]

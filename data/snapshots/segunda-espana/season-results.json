@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "segunda-espana",
   "season": "2026/27",
-  "updatedAt": "2026-12-08T22:14:22.285Z",
+  "updatedAt": "2026-12-10T01:18:54.991Z",
   "matches": [
     {
       "id": "segunda-espana-2026-08-14-real-sociedad--castellon-ifica8",
@@ -2026,6 +2026,39 @@
       "awayTeam": "segunda-espana.las-palmas",
       "homeScore": 4,
       "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "segunda-espana-2026-12-09-granada-tenerife-njw0hd",
+      "date": "2026-12-09",
+      "startTime": "2026-12-09T20:00:00.000Z",
+      "round": "Regular season · Matchday 13",
+      "homeTeam": "segunda-espana.granada",
+      "awayTeam": "segunda-espana.tenerife",
+      "homeScore": 0,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "segunda-espana-2026-12-09-castellon-eibar-wc2558",
+      "date": "2026-12-09",
+      "startTime": "2026-12-09T20:00:00.000Z",
+      "round": "Regular season · Matchday 13",
+      "homeTeam": "segunda-espana.castellon",
+      "awayTeam": "segunda-espana.eibar",
+      "homeScore": 2,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "segunda-espana-2026-12-09-andorra-mallorca-46cr58",
+      "date": "2026-12-09",
+      "startTime": "2026-12-09T20:00:00.000Z",
+      "round": "Regular season · Matchday 13",
+      "homeTeam": "segunda-espana.andorra",
+      "awayTeam": "segunda-espana.mallorca",
+      "homeScore": 1,
+      "awayScore": 0,
       "neutralSite": false
     }
   ]

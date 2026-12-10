@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "liga-f",
   "season": "2026/27",
-  "updatedAt": "2026-12-08T22:14:22.285Z",
+  "updatedAt": "2026-12-10T01:18:54.991Z",
   "matches": [
     {
       "id": "liga-f-2026-08-29-real-sociedad-logrono-united-3z20hf",
@@ -1101,6 +1101,39 @@
       "homeTeam": "liga-f.real-madrid",
       "awayTeam": "liga-f.madrid-cff",
       "homeScore": 8,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "liga-f-2026-12-09-real-deportivo-real-sociedad-mhoztw",
+      "date": "2026-12-09",
+      "startTime": "2026-12-09T17:00:00.000Z",
+      "round": "Regular season · Matchday 13",
+      "homeTeam": "liga-f.real-deportivo-a-coruna",
+      "awayTeam": "liga-f.real-sociedad",
+      "homeScore": 2,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "liga-f-2026-12-09-sd-eibar-logrono-united-eo0wbk",
+      "date": "2026-12-09",
+      "startTime": "2026-12-09T18:00:00.000Z",
+      "round": "Regular season · Matchday 13",
+      "homeTeam": "liga-f.sd-eibar",
+      "awayTeam": "liga-f.logrono-united",
+      "homeScore": 0,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "liga-f-2026-12-09-sevilla-granada-r9ggly",
+      "date": "2026-12-09",
+      "startTime": "2026-12-09T19:00:00.000Z",
+      "round": "Regular season · Matchday 13",
+      "homeTeam": "liga-f.sevilla",
+      "awayTeam": "liga-f.granada",
+      "homeScore": 1,
       "awayScore": 0,
       "neutralSite": false
     }

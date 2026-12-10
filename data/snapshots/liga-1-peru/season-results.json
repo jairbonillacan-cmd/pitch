@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "liga-1-peru",
   "season": "2026",
-  "updatedAt": "2026-12-08T22:14:22.285Z",
+  "updatedAt": "2026-12-10T01:18:54.991Z",
   "matches": [
     {
       "id": "liga-1-peru-2026-07-17-cajamarca-acd-juan-pablo-8g5jl2",
@@ -1706,6 +1706,17 @@
       "homeTeam": "liga-1-peru.universitario-deportes",
       "awayTeam": "liga-1-peru.sport-huancayo",
       "homeScore": 3,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "liga-1-peru-2026-12-08-universitario--alianza-lima-ndcfcm",
+      "date": "2026-12-08",
+      "startTime": "2026-12-08T23:00:00.000Z",
+      "round": "Final",
+      "homeTeam": "liga-1-peru.universitario-deportes",
+      "awayTeam": "liga-1-peru.alianza-lima",
+      "homeScore": 0,
       "awayScore": 1,
       "neutralSite": false
     }

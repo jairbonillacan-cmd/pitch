@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "serie-a",
   "seasonLabel": "2026/27",
-  "observedAt": "2026-12-09T14:07:32.083Z",
+  "observedAt": "2026-12-10T01:26:46.044Z",
   "teams": [
     {
       "teamId": "serie-a.milan",
@@ -26,7 +26,7 @@
           "winPct": 50.9
         }
       },
-      "updatedAt": "2026-12-09T14:07:32.083Z",
+      "updatedAt": "2026-12-10T01:26:46.044Z",
       "players": [
         {
           "id": "288896",
@@ -82,11 +82,11 @@
               "marketLabel": "Tiros totales",
               "selectionLabel": "Más de 2.5 tiros",
               "line": 2.5,
-              "projectionMean": 2.76,
+              "projectionMean": 2.75,
               "projectionSd": 1.53,
-              "p": 0.572,
-              "fairDecimal": 1.75,
-              "fairAmerican": -133,
+              "p": 0.569,
+              "fairDecimal": 1.76,
+              "fairAmerican": -132,
               "rationale": "33 remates totales en 14 partidos (2.36 p/p)."
             },
             {
@@ -344,9 +344,9 @@
               "marketLabel": "Anota o asiste",
               "selectionLabel": "Anota o asiste: Sí",
               "line": 0.5,
-              "projectionMean": 1.1,
+              "projectionMean": 1.09,
               "projectionSd": 0.65,
-              "p": 0.626,
+              "p": 0.625,
               "fairDecimal": 1.6,
               "fairAmerican": -167,
               "rationale": "6 goles y 6 asistencias en 12 apariciones (100 % de producción por partido)."
@@ -433,11 +433,11 @@
               "marketLabel": "Anota o asiste",
               "selectionLabel": "Anota o asiste: Sí",
               "line": 0.5,
-              "projectionMean": 0.46,
+              "projectionMean": 0.45,
               "projectionSd": 0.65,
-              "p": 0.362,
-              "fairDecimal": 2.76,
-              "fairAmerican": 176,
+              "p": 0.361,
+              "fairDecimal": 2.77,
+              "fairAmerican": 177,
               "rationale": "6 goles y 0 asistencias en 12 apariciones (50 % de producción por partido)."
             },
             {
@@ -446,7 +446,7 @@
               "marketLabel": "Anotador",
               "selectionLabel": "Anota en cualquier momento: Sí",
               "line": 0.5,
-              "projectionMean": 0.46,
+              "projectionMean": 0.45,
               "projectionSd": 0.55,
               "p": 0.341,
               "fairDecimal": 2.93,
@@ -665,9 +665,9 @@
               "line": 0.5,
               "projectionMean": 0.49,
               "projectionSd": 0.55,
-              "p": 0.362,
-              "fairDecimal": 2.76,
-              "fairAmerican": 176,
+              "p": 0.361,
+              "fairDecimal": 2.77,
+              "fairAmerican": 177,
               "rationale": "5 goles en 11 apariciones (0.45 por partido)."
             }
           ]
@@ -798,11 +798,11 @@
               "marketLabel": "Tiros totales",
               "selectionLabel": "Más de 1.5 tiros",
               "line": 1.5,
-              "projectionMean": 1.95,
+              "projectionMean": 1.94,
               "projectionSd": 1.28,
-              "p": 0.645,
-              "fairDecimal": 1.55,
-              "fairAmerican": -182,
+              "p": 0.642,
+              "fairDecimal": 1.56,
+              "fairAmerican": -179,
               "rationale": "18 remates totales en 10 partidos (1.80 p/p)."
             },
             {
@@ -887,11 +887,11 @@
               "marketLabel": "Tiros totales",
               "selectionLabel": "Más de 0.5 tiros",
               "line": 0.5,
-              "projectionMean": 0.52,
+              "projectionMean": 0.51,
               "projectionSd": 0.66,
-              "p": 0.513,
-              "fairDecimal": 1.95,
-              "fairAmerican": -105,
+              "p": 0.506,
+              "fairDecimal": 1.98,
+              "fairAmerican": -102,
               "rationale": "6 remates totales en 10 partidos (0.60 p/p)."
             }
           ]
@@ -1089,9 +1089,9 @@
               "marketLabel": "Tiros totales",
               "selectionLabel": "Más de 0.5 tiros",
               "line": 0.5,
-              "projectionMean": 0.92,
+              "projectionMean": 0.91,
               "projectionSd": 0.88,
-              "p": 0.692,
+              "p": 0.689,
               "fairDecimal": 1.45,
               "fairAmerican": -222,
               "rationale": "7 remates totales en 7 partidos (1.00 p/p)."
@@ -1141,11 +1141,11 @@
               "marketLabel": "Tiros totales",
               "selectionLabel": "Más de 0.5 tiros",
               "line": 0.5,
-              "projectionMean": 0.6,
+              "projectionMean": 0.59,
               "projectionSd": 0.71,
-              "p": 0.559,
-              "fairDecimal": 1.79,
-              "fairAmerican": -127,
+              "p": 0.554,
+              "fairDecimal": 1.81,
+              "fairAmerican": -123,
               "rationale": "3 remates totales en 5 partidos (0.60 p/p)."
             }
           ]
@@ -1231,9 +1231,9 @@
               "line": 0.5,
               "projectionMean": 0.24,
               "projectionSd": 0.65,
-              "p": 0.226,
-              "fairDecimal": 4.42,
-              "fairAmerican": 342,
+              "p": 0.225,
+              "fairDecimal": 4.44,
+              "fairAmerican": 344,
               "rationale": "0 goles y 1 asistencias en 4 apariciones (25 % de producción por partido)."
             }
           ]
@@ -1790,7 +1790,7 @@
           "winPct": 36.4
         }
       },
-      "updatedAt": "2026-12-09T14:07:32.083Z",
+      "updatedAt": "2026-12-10T01:26:46.044Z",
       "players": [
         {
           "id": "259871",
@@ -1909,11 +1909,11 @@
               "marketLabel": "Tiros a puerta",
               "selectionLabel": "Más de 1.5 tiros a puerta",
               "line": 1.5,
-              "projectionMean": 1.55,
-              "projectionSd": 1.1,
-              "p": 0.519,
-              "fairDecimal": 1.93,
-              "fairAmerican": -108,
+              "projectionMean": 1.54,
+              "projectionSd": 1.09,
+              "p": 0.516,
+              "fairDecimal": 1.94,
+              "fairAmerican": -106,
               "rationale": "20 tiros a puerta en 13 partidos (1.54 p/p)."
             },
             {
@@ -2303,11 +2303,11 @@
               "marketLabel": "Tiros totales",
               "selectionLabel": "Más de 1.5 tiros",
               "line": 1.5,
-              "projectionMean": 1.44,
+              "projectionMean": 1.43,
               "projectionSd": 1.1,
-              "p": 0.477,
-              "fairDecimal": 2.1,
-              "fairAmerican": 110,
+              "p": 0.473,
+              "fairDecimal": 2.11,
+              "fairAmerican": 111,
               "rationale": "19 remates totales en 11 partidos (1.73 p/p)."
             },
             {
@@ -2318,9 +2318,9 @@
               "line": 0.5,
               "projectionMean": 0.23,
               "projectionSd": 0.65,
-              "p": 0.219,
-              "fairDecimal": 4.57,
-              "fairAmerican": 357,
+              "p": 0.218,
+              "fairDecimal": 4.59,
+              "fairAmerican": 359,
               "rationale": "0 goles y 3 asistencias en 11 apariciones (27 % de producción por partido)."
             }
           ]
@@ -3173,11 +3173,11 @@
               "marketLabel": "Tiros totales",
               "selectionLabel": "Más de 0.5 tiros",
               "line": 0.5,
-              "projectionMean": 0.42,
-              "projectionSd": 0.6,
-              "p": 0.443,
-              "fairDecimal": 2.26,
-              "fairAmerican": 126,
+              "projectionMean": 0.41,
+              "projectionSd": 0.59,
+              "p": 0.435,
+              "fairDecimal": 2.3,
+              "fairAmerican": 130,
               "rationale": "2 remates totales en 3 partidos (0.67 p/p)."
             }
           ]
@@ -3422,7 +3422,7 @@
           "winPct": 34.8
         }
       },
-      "updatedAt": "2026-12-09T14:07:32.083Z",
+      "updatedAt": "2026-12-10T01:26:46.044Z",
       "players": [
         {
           "id": "312757",
@@ -3478,9 +3478,9 @@
               "marketLabel": "Tiros totales",
               "selectionLabel": "Más de 1.5 tiros",
               "line": 1.5,
-              "projectionMean": 1.87,
-              "projectionSd": 1.26,
-              "p": 0.623,
+              "projectionMean": 1.86,
+              "projectionSd": 1.25,
+              "p": 0.62,
               "fairDecimal": 1.61,
               "fairAmerican": -164,
               "rationale": "29 remates totales en 14 partidos (2.07 p/p)."
@@ -3582,9 +3582,9 @@
               "line": 0.5,
               "projectionMean": 0.27,
               "projectionSd": 0.65,
-              "p": 0.25,
-              "fairDecimal": 4,
-              "fairAmerican": 300,
+              "p": 0.249,
+              "fairDecimal": 4.02,
+              "fairAmerican": 302,
               "rationale": "4 goles y 0 asistencias en 14 apariciones (29 % de producción por partido)."
             },
             {
@@ -3883,11 +3883,11 @@
               "marketLabel": "Tiros totales",
               "selectionLabel": "Más de 1.5 tiros",
               "line": 1.5,
-              "projectionMean": 1.44,
+              "projectionMean": 1.43,
               "projectionSd": 1.1,
-              "p": 0.477,
-              "fairDecimal": 2.1,
-              "fairAmerican": 110,
+              "p": 0.473,
+              "fairDecimal": 2.11,
+              "fairAmerican": 111,
               "rationale": "20 remates totales en 12 partidos (1.67 p/p)."
             },
             {
@@ -5012,7 +5012,7 @@
           "winPct": 57.7
         }
       },
-      "updatedAt": "2026-12-09T14:07:32.083Z",
+      "updatedAt": "2026-12-10T01:26:46.044Z",
       "players": [
         {
           "id": "323974",
@@ -7900,7 +7900,7 @@
           "winPct": 46.1
         }
       },
-      "updatedAt": "2026-12-09T14:07:32.083Z",
+      "updatedAt": "2026-12-10T01:26:46.044Z",
       "players": [
         {
           "id": "180956",
@@ -9565,7 +9565,7 @@
           "winPct": 31
         }
       },
-      "updatedAt": "2026-12-09T14:07:32.083Z",
+      "updatedAt": "2026-12-10T01:26:46.044Z",
       "players": [
         {
           "id": "290545",
@@ -11105,7 +11105,7 @@
           "winPct": 50.6
         }
       },
-      "updatedAt": "2026-12-09T14:07:32.083Z",
+      "updatedAt": "2026-12-10T01:26:46.044Z",
       "players": [
         {
           "id": "262071",
@@ -11189,7 +11189,7 @@
               "line": 0.5,
               "projectionMean": 0.55,
               "projectionSd": 0.55,
-              "p": 0.39,
+              "p": 0.391,
               "fairDecimal": 2.56,
               "fairAmerican": 156,
               "rationale": "7 goles en 14 apariciones (0.50 por partido)."
@@ -11265,9 +11265,9 @@
               "line": 0.5,
               "projectionMean": 0.23,
               "projectionSd": 0.55,
-              "p": 0.204,
-              "fairDecimal": 4.9,
-              "fairAmerican": 390,
+              "p": 0.205,
+              "fairDecimal": 4.88,
+              "fairAmerican": 388,
               "rationale": "3 goles en 14 apariciones (0.21 por partido)."
             }
           ]
@@ -11514,11 +11514,11 @@
               "marketLabel": "Tiros totales",
               "selectionLabel": "Más de 0.5 tiros",
               "line": 0.5,
-              "projectionMean": 0.78,
-              "projectionSd": 0.81,
-              "p": 0.643,
-              "fairDecimal": 1.56,
-              "fairAmerican": -179,
+              "projectionMean": 0.79,
+              "projectionSd": 0.82,
+              "p": 0.646,
+              "fairDecimal": 1.55,
+              "fairAmerican": -182,
               "rationale": "9 remates totales en 13 partidos (0.69 p/p)."
             },
             {
@@ -11618,9 +11618,9 @@
               "line": 0.5,
               "projectionMean": 0.24,
               "projectionSd": 0.55,
-              "p": 0.21,
-              "fairDecimal": 4.76,
-              "fairAmerican": 376,
+              "p": 0.211,
+              "fairDecimal": 4.74,
+              "fairAmerican": 374,
               "rationale": "3 goles en 13 apariciones (0.23 por partido)."
             }
           ]
@@ -12102,9 +12102,9 @@
               "line": 0.5,
               "projectionMean": 0.43,
               "projectionSd": 0.65,
-              "p": 0.349,
-              "fairDecimal": 2.87,
-              "fairAmerican": 187,
+              "p": 0.35,
+              "fairDecimal": 2.86,
+              "fairAmerican": 186,
               "rationale": "2 goles y 1 asistencias en 7 apariciones (43 % de producción por partido)."
             },
             {
@@ -13945,7 +13945,7 @@
           "winPct": 50.6
         }
       },
-      "updatedAt": "2026-12-09T14:07:32.083Z",
+      "updatedAt": "2026-12-10T01:26:46.044Z",
       "players": [
         {
           "id": "236038",
@@ -16917,7 +16917,7 @@
           "winPct": 49.1
         }
       },
-      "updatedAt": "2026-12-09T14:07:32.083Z",
+      "updatedAt": "2026-12-10T01:26:46.044Z",
       "players": [
         {
           "id": "258307",
@@ -17112,11 +17112,11 @@
               "marketLabel": "Tiros totales",
               "selectionLabel": "Más de 1.5 tiros",
               "line": 1.5,
-              "projectionMean": 1.83,
-              "projectionSd": 1.24,
-              "p": 0.611,
-              "fairDecimal": 1.64,
-              "fairAmerican": -156,
+              "projectionMean": 1.84,
+              "projectionSd": 1.25,
+              "p": 0.614,
+              "fairDecimal": 1.63,
+              "fairAmerican": -159,
               "rationale": "22 remates totales en 13 partidos (1.69 p/p)."
             },
             {
@@ -17127,9 +17127,9 @@
               "line": 0.5,
               "projectionMean": 0.33,
               "projectionSd": 0.65,
-              "p": 0.289,
-              "fairDecimal": 3.46,
-              "fairAmerican": 246,
+              "p": 0.29,
+              "fairDecimal": 3.45,
+              "fairAmerican": 245,
               "rationale": "2 goles y 2 asistencias en 13 apariciones (31 % de producción por partido)."
             }
           ]
@@ -17175,11 +17175,11 @@
               "marketLabel": "Tiros a puerta",
               "selectionLabel": "Más de 0.5 tiros a puerta",
               "line": 0.5,
-              "projectionMean": 0.27,
+              "projectionMean": 0.28,
               "projectionSd": 0.48,
-              "p": 0.307,
-              "fairDecimal": 3.26,
-              "fairAmerican": 226,
+              "p": 0.315,
+              "fairDecimal": 3.17,
+              "fairAmerican": 217,
               "rationale": "4 tiros a puerta en 13 partidos (0.31 p/p)."
             },
             {
@@ -17188,11 +17188,11 @@
               "marketLabel": "Tiros totales",
               "selectionLabel": "Más de 0.5 tiros",
               "line": 0.5,
-              "projectionMean": 0.82,
-              "projectionSd": 0.83,
-              "p": 0.658,
-              "fairDecimal": 1.52,
-              "fairAmerican": -192,
+              "projectionMean": 0.83,
+              "projectionSd": 0.84,
+              "p": 0.662,
+              "fairDecimal": 1.51,
+              "fairAmerican": -196,
               "rationale": "12 remates totales en 13 partidos (0.92 p/p)."
             }
           ]
@@ -17352,9 +17352,9 @@
               "marketLabel": "Tiros totales",
               "selectionLabel": "Más de 0.5 tiros",
               "line": 0.5,
-              "projectionMean": 1.19,
-              "projectionSd": 1,
-              "p": 0.763,
+              "projectionMean": 1.2,
+              "projectionSd": 1.01,
+              "p": 0.765,
               "fairDecimal": 1.31,
               "fairAmerican": -323,
               "rationale": "17 remates totales en 12 partidos (1.42 p/p)."
@@ -17643,11 +17643,11 @@
               "marketLabel": "Tiros totales",
               "selectionLabel": "Más de 1.5 tiros",
               "line": 1.5,
-              "projectionMean": 1.35,
+              "projectionMean": 1.36,
               "projectionSd": 1.07,
-              "p": 0.441,
-              "fairDecimal": 2.27,
-              "fairAmerican": 127,
+              "p": 0.445,
+              "fairDecimal": 2.25,
+              "fairAmerican": 125,
               "rationale": "19 remates totales en 10 partidos (1.90 p/p)."
             },
             {
@@ -17860,11 +17860,11 @@
               "marketLabel": "Tiros totales",
               "selectionLabel": "Más de 1.5 tiros",
               "line": 1.5,
-              "projectionMean": 1.87,
+              "projectionMean": 1.88,
               "projectionSd": 1.26,
-              "p": 0.623,
-              "fairDecimal": 1.61,
-              "fairAmerican": -164,
+              "p": 0.625,
+              "fairDecimal": 1.6,
+              "fairAmerican": -167,
               "rationale": "17 remates totales en 9 partidos (1.89 p/p)."
             },
             {
@@ -18022,11 +18022,11 @@
               "marketLabel": "Tiros totales",
               "selectionLabel": "Más de 1.5 tiros",
               "line": 1.5,
-              "projectionMean": 1.79,
+              "projectionMean": 1.8,
               "projectionSd": 1.23,
-              "p": 0.599,
-              "fairDecimal": 1.67,
-              "fairAmerican": -149,
+              "p": 0.602,
+              "fairDecimal": 1.66,
+              "fairAmerican": -152,
               "rationale": "13 remates totales en 7 partidos (1.86 p/p)."
             }
           ]
@@ -18802,7 +18802,7 @@
           "winPct": 21.1
         }
       },
-      "updatedAt": "2026-12-09T14:07:32.083Z",
+      "updatedAt": "2026-12-10T01:26:46.044Z",
       "players": [
         {
           "id": "366526",
@@ -20289,7 +20289,7 @@
           "winPct": 54.5
         }
       },
-      "updatedAt": "2026-12-09T14:07:32.083Z",
+      "updatedAt": "2026-12-10T01:26:46.044Z",
       "players": [
         {
           "id": "291550",
@@ -20345,11 +20345,11 @@
               "marketLabel": "Tiros totales",
               "selectionLabel": "Más de 1.5 tiros",
               "line": 1.5,
-              "projectionMean": 2.1,
+              "projectionMean": 2.09,
               "projectionSd": 1.33,
-              "p": 0.683,
-              "fairDecimal": 1.46,
-              "fairAmerican": -217,
+              "p": 0.68,
+              "fairDecimal": 1.47,
+              "fairAmerican": -213,
               "rationale": "28 remates totales en 14 partidos (2.00 p/p)."
             },
             {
@@ -20788,11 +20788,11 @@
               "marketLabel": "Tiros totales",
               "selectionLabel": "Más de 2.5 tiros",
               "line": 2.5,
-              "projectionMean": 3.04,
+              "projectionMean": 3.03,
               "projectionSd": 1.6,
-              "p": 0.639,
-              "fairDecimal": 1.56,
-              "fairAmerican": -179,
+              "p": 0.637,
+              "fairDecimal": 1.57,
+              "fairAmerican": -175,
               "rationale": "31 remates totales en 12 partidos (2.58 p/p)."
             },
             {
@@ -20803,9 +20803,9 @@
               "line": 0.5,
               "projectionMean": 0.98,
               "projectionSd": 0.65,
-              "p": 0.59,
-              "fairDecimal": 1.69,
-              "fairAmerican": -145,
+              "p": 0.589,
+              "fairDecimal": 1.7,
+              "fairAmerican": -143,
               "rationale": "3 goles y 7 asistencias en 12 apariciones (83 % de producción por partido)."
             },
             {
@@ -20816,9 +20816,9 @@
               "line": 0.5,
               "projectionMean": 0.29,
               "projectionSd": 0.55,
-              "p": 0.247,
-              "fairDecimal": 4.05,
-              "fairAmerican": 305,
+              "p": 0.246,
+              "fairDecimal": 4.07,
+              "fairAmerican": 307,
               "rationale": "3 goles en 12 apariciones (0.25 por partido)."
             }
           ]
@@ -21070,9 +21070,9 @@
               "line": 0.5,
               "projectionMean": 0.41,
               "projectionSd": 0.65,
-              "p": 0.338,
-              "fairDecimal": 2.96,
-              "fairAmerican": 196,
+              "p": 0.337,
+              "fairDecimal": 2.97,
+              "fairAmerican": 197,
               "rationale": "1 goles y 3 asistencias en 11 apariciones (36 % de producción por partido)."
             }
           ]
@@ -21922,7 +21922,7 @@
           "winPct": 51.2
         }
       },
-      "updatedAt": "2026-12-09T14:07:32.083Z",
+      "updatedAt": "2026-12-10T01:26:46.044Z",
       "players": [
         {
           "id": "188306",
@@ -22219,7 +22219,7 @@
               "marketLabel": "Anotador",
               "selectionLabel": "Anota en cualquier momento: Sí",
               "line": 0.5,
-              "projectionMean": 0.27,
+              "projectionMean": 0.26,
               "projectionSd": 0.55,
               "p": 0.228,
               "fairDecimal": 4.39,
@@ -22471,9 +22471,9 @@
               "marketLabel": "Tiros totales",
               "selectionLabel": "Más de 2.5 tiros",
               "line": 2.5,
-              "projectionMean": 3.19,
+              "projectionMean": 3.18,
               "projectionSd": 1.64,
-              "p": 0.671,
+              "p": 0.669,
               "fairDecimal": 1.49,
               "fairAmerican": -204,
               "rationale": "37 remates totales en 11 partidos (3.36 p/p)."
@@ -22499,9 +22499,9 @@
               "line": 0.5,
               "projectionMean": 0.26,
               "projectionSd": 0.55,
-              "p": 0.224,
-              "fairDecimal": 4.46,
-              "fairAmerican": 346,
+              "p": 0.223,
+              "fairDecimal": 4.48,
+              "fairAmerican": 348,
               "rationale": "3 goles en 11 apariciones (0.27 por partido)."
             }
           ]
@@ -22851,9 +22851,9 @@
               "line": 0.5,
               "projectionMean": 0.2,
               "projectionSd": 0.65,
-              "p": 0.199,
-              "fairDecimal": 5.03,
-              "fairAmerican": 403,
+              "p": 0.198,
+              "fairDecimal": 5.05,
+              "fairAmerican": 405,
               "rationale": "1 goles y 1 asistencias en 8 apariciones (25 % de producción por partido)."
             }
           ]
@@ -23242,11 +23242,11 @@
               "marketLabel": "Tiros a puerta",
               "selectionLabel": "Más de 0.5 tiros a puerta",
               "line": 0.5,
-              "projectionMean": 0.8,
-              "projectionSd": 0.79,
-              "p": 0.657,
-              "fairDecimal": 1.52,
-              "fairAmerican": -192,
+              "projectionMean": 0.79,
+              "projectionSd": 0.78,
+              "p": 0.653,
+              "fairDecimal": 1.53,
+              "fairAmerican": -189,
               "rationale": "4 tiros a puerta en 4 partidos (1.00 p/p)."
             },
             {
@@ -23648,7 +23648,7 @@
           "winPct": 35.6
         }
       },
-      "updatedAt": "2026-12-09T14:07:32.083Z",
+      "updatedAt": "2026-12-10T01:26:46.044Z",
       "players": [
         {
           "id": "189974",
@@ -23769,11 +23769,11 @@
               "marketLabel": "Tiros totales",
               "selectionLabel": "Más de 0.5 tiros",
               "line": 0.5,
-              "projectionMean": 1.03,
+              "projectionMean": 1.02,
               "projectionSd": 0.93,
-              "p": 0.724,
-              "fairDecimal": 1.38,
-              "fairAmerican": -263,
+              "p": 0.722,
+              "fairDecimal": 1.39,
+              "fairAmerican": -256,
               "rationale": "17 remates totales en 14 partidos (1.21 p/p)."
             }
           ]
@@ -24279,11 +24279,11 @@
               "marketLabel": "Tiros a puerta",
               "selectionLabel": "Más de 0.5 tiros a puerta",
               "line": 0.5,
-              "projectionMean": 0.6,
+              "projectionMean": 0.59,
               "projectionSd": 0.68,
-              "p": 0.562,
-              "fairDecimal": 1.78,
-              "fairAmerican": -128,
+              "p": 0.556,
+              "fairDecimal": 1.8,
+              "fairAmerican": -125,
               "rationale": "6 tiros a puerta en 9 partidos (0.67 p/p)."
             },
             {
@@ -25194,7 +25194,7 @@
           "winPct": 34.8
         }
       },
-      "updatedAt": "2026-12-09T14:07:32.083Z",
+      "updatedAt": "2026-12-10T01:26:46.044Z",
       "players": [
         {
           "id": "193919",
@@ -26681,7 +26681,7 @@
           "winPct": 26.5
         }
       },
-      "updatedAt": "2026-12-09T14:07:32.083Z",
+      "updatedAt": "2026-12-10T01:26:46.044Z",
       "players": [
         {
           "id": "307391",
@@ -28399,7 +28399,7 @@
           "winPct": 35.3
         }
       },
-      "updatedAt": "2026-12-09T14:07:32.083Z",
+      "updatedAt": "2026-12-10T01:26:46.044Z",
       "players": [
         {
           "id": "272719",
@@ -29479,11 +29479,11 @@
               "marketLabel": "Tiros totales",
               "selectionLabel": "Más de 0.5 tiros",
               "line": 0.5,
-              "projectionMean": 0.76,
+              "projectionMean": 0.75,
               "projectionSd": 0.8,
-              "p": 0.635,
-              "fairDecimal": 1.57,
-              "fairAmerican": -175,
+              "p": 0.63,
+              "fairDecimal": 1.59,
+              "fairAmerican": -169,
               "rationale": "5 remates totales en 5 partidos (1.00 p/p)."
             },
             {
@@ -30123,7 +30123,7 @@
           "winPct": 44.4
         }
       },
-      "updatedAt": "2026-12-09T14:07:32.083Z",
+      "updatedAt": "2026-12-10T01:26:46.044Z",
       "players": [
         {
           "id": "346916",
