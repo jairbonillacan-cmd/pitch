@@ -1,159 +1,29 @@
 {
   "schemaVersion": 1,
   "league": "bundesliga",
-  "observedAt": "2026-12-10T01:26:08.893Z",
+  "observedAt": "2026-12-10T20:06:09.963Z",
   "source": "espn-public-ger.1+bzzoiro",
   "coverageStatus": "ok",
   "entries": [
     {
-      "teamId": "bundesliga.borussia-dortmund",
-      "player": "Alexander Meyer",
-      "position": "G",
-      "status": "Duda",
-      "detail": "Stomach Trouble",
-      "injuryType": "Stomach Trouble",
-      "returnDate": "2026-12-14",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
-    },
-    {
-      "teamId": "bundesliga.borussia-dortmund",
-      "player": "Daniel Svensson",
-      "position": "M",
-      "status": "Baja",
-      "detail": "Hip Injury",
-      "injuryType": "Hip Injury",
-      "returnDate": "2026-12-21",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
-    },
-    {
-      "teamId": "bundesliga.borussia-dortmund",
-      "player": "Emre Can",
+      "teamId": "bundesliga.augsburg",
+      "player": "Calvin Brackelmann",
       "position": "D",
-      "status": "Baja",
-      "detail": "Cruciate Ligament Injury",
-      "injuryType": "Cruciate Ligament Injury",
-      "returnDate": "2027-01-10",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
-    },
-    {
-      "teamId": "bundesliga.borussia-dortmund",
-      "player": "Giannis Konstantelias",
-      "position": "M",
-      "status": "Baja",
-      "detail": "Cruciate Ligament Injury",
-      "injuryType": "Cruciate Ligament Injury",
-      "returnDate": "2027-05-31",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
-    },
-    {
-      "teamId": "bundesliga.borussia-dortmund",
-      "player": "Julian Ryerson",
-      "position": "M",
       "status": "Duda",
-      "detail": "Illness",
-      "injuryType": "Illness",
-      "returnDate": "2026-12-21",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
+      "detail": "Knock Injury",
+      "injuryType": "Knock Injury",
+      "returnDate": "2026-12-24",
+      "reportedAt": "2026-12-10T20:06:09.963Z"
     },
     {
-      "teamId": "bundesliga.borussia-dortmund",
-      "player": "Justin Lerma",
-      "position": "M",
-      "status": "Baja",
-      "detail": "Muscle Injury",
-      "injuryType": "Muscle Injury",
-      "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
-    },
-    {
-      "teamId": "bundesliga.borussia-dortmund",
-      "player": "Konstantinos Karetsas",
+      "teamId": "bundesliga.augsburg",
+      "player": "Faik Sakar",
       "position": "M",
       "status": "Baja",
       "detail": "Ankle Injury",
       "injuryType": "Ankle Injury",
-      "returnDate": "2026-12-13",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
-    },
-    {
-      "teamId": "bundesliga.borussia-dortmund",
-      "player": "Luca Reggiani",
-      "position": "D",
-      "status": "Baja",
-      "detail": "Broken Foot",
-      "injuryType": "Broken Foot",
-      "returnDate": "2027-03-10",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
-    },
-    {
-      "teamId": "bundesliga.borussia-dortmund",
-      "player": "Marcel Sabitzer",
-      "position": "M",
-      "status": "Baja",
-      "detail": "Calf Injury",
-      "injuryType": "Calf Injury",
-      "returnDate": "2026-12-16",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
-    },
-    {
-      "teamId": "bundesliga.borussia-dortmund",
-      "player": "Maximilian Beier",
-      "position": "F",
-      "status": "Duda",
-      "detail": "Illness",
-      "injuryType": "Illness",
-      "returnDate": "2026-12-23",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
-    },
-    {
-      "teamId": "bundesliga.borussia-dortmund",
-      "player": "Samuele Inacio",
-      "position": "F",
-      "status": "Baja",
-      "detail": "Meniscus Injury",
-      "injuryType": "Meniscus Injury",
-      "returnDate": "2027-01-10",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
-    },
-    {
-      "teamId": "bundesliga.borussia-dortmund",
-      "player": "Waldemar Anton",
-      "position": "D",
-      "status": "Baja",
-      "detail": "Illness",
-      "injuryType": "Illness",
-      "returnDate": "2026-12-21",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
-    },
-    {
-      "teamId": "bundesliga.bayer-leverkusen",
-      "player": "Facundo Medina",
-      "position": "D",
-      "status": "Baja",
-      "detail": "red_card_suspension",
-      "injuryType": "red_card_suspension",
-      "returnDate": "2026-12-19",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
-    },
-    {
-      "teamId": "bundesliga.bayer-leverkusen",
-      "player": "Martin Terrier",
-      "position": "F",
-      "status": "Baja",
-      "detail": "Hamstring Injury",
-      "injuryType": "Hamstring Injury",
-      "returnDate": "2026-12-10",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
-    },
-    {
-      "teamId": "bundesliga.bayer-leverkusen",
-      "player": "Robert Andrich",
-      "position": "D",
-      "status": "Baja",
-      "detail": "Calf Injury",
-      "injuryType": "Calf Injury",
-      "returnDate": "2027-01-10",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
+      "returnDate": "2026-12-20",
+      "reportedAt": "2026-12-10T20:06:09.963Z"
     },
     {
       "teamId": "bundesliga.augsburg",
@@ -163,7 +33,7 @@
       "detail": "Knee Injury",
       "injuryType": "Knee Injury",
       "returnDate": "2026-12-10",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
+      "reportedAt": "2026-12-10T20:06:09.963Z"
     },
     {
       "teamId": "bundesliga.augsburg",
@@ -173,7 +43,7 @@
       "detail": "Unknown",
       "injuryType": "Unknown",
       "returnDate": "2026-12-10",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
+      "reportedAt": "2026-12-10T20:06:09.963Z"
     },
     {
       "teamId": "bundesliga.augsburg",
@@ -183,7 +53,167 @@
       "detail": "Unknown",
       "injuryType": "Unknown",
       "returnDate": "2026-12-10",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
+      "reportedAt": "2026-12-10T20:06:09.963Z"
+    },
+    {
+      "teamId": "bundesliga.bayer-leverkusen",
+      "player": "Facundo Medina",
+      "position": "D",
+      "status": "Baja",
+      "detail": "red_card_suspension",
+      "injuryType": "red_card_suspension",
+      "returnDate": "2026-12-19",
+      "reportedAt": "2026-12-10T20:06:09.963Z"
+    },
+    {
+      "teamId": "bundesliga.bayer-leverkusen",
+      "player": "Martin Terrier",
+      "position": "F",
+      "status": "Baja",
+      "detail": "Hamstring Injury",
+      "injuryType": "Hamstring Injury",
+      "returnDate": "2026-12-10",
+      "reportedAt": "2026-12-10T20:06:09.963Z"
+    },
+    {
+      "teamId": "bundesliga.bayer-leverkusen",
+      "player": "Robert Andrich",
+      "position": "D",
+      "status": "Baja",
+      "detail": "Calf Injury",
+      "injuryType": "Calf Injury",
+      "returnDate": "2027-01-10",
+      "reportedAt": "2026-12-10T20:06:09.963Z"
+    },
+    {
+      "teamId": "bundesliga.borussia-dortmund",
+      "player": "Alexander Meyer",
+      "position": "G",
+      "status": "Duda",
+      "detail": "Stomach Trouble",
+      "injuryType": "Stomach Trouble",
+      "returnDate": "2026-12-14",
+      "reportedAt": "2026-12-10T20:06:09.963Z"
+    },
+    {
+      "teamId": "bundesliga.borussia-dortmund",
+      "player": "Daniel Svensson",
+      "position": "M",
+      "status": "Baja",
+      "detail": "Hip Injury",
+      "injuryType": "Hip Injury",
+      "returnDate": "2026-12-21",
+      "reportedAt": "2026-12-10T20:06:09.963Z"
+    },
+    {
+      "teamId": "bundesliga.borussia-dortmund",
+      "player": "Emre Can",
+      "position": "D",
+      "status": "Baja",
+      "detail": "Cruciate Ligament Injury",
+      "injuryType": "Cruciate Ligament Injury",
+      "returnDate": "2027-01-10",
+      "reportedAt": "2026-12-10T20:06:09.963Z"
+    },
+    {
+      "teamId": "bundesliga.borussia-dortmund",
+      "player": "Giannis Konstantelias",
+      "position": "M",
+      "status": "Baja",
+      "detail": "Cruciate Ligament Injury",
+      "injuryType": "Cruciate Ligament Injury",
+      "returnDate": "2027-05-31",
+      "reportedAt": "2026-12-10T20:06:09.963Z"
+    },
+    {
+      "teamId": "bundesliga.borussia-dortmund",
+      "player": "Gregor Kobel",
+      "position": "G",
+      "status": "Baja",
+      "detail": "Knee Surgery",
+      "injuryType": "Knee Surgery",
+      "returnDate": "2027-01-10",
+      "reportedAt": "2026-12-10T20:06:09.963Z"
+    },
+    {
+      "teamId": "bundesliga.borussia-dortmund",
+      "player": "Julian Ryerson",
+      "position": "M",
+      "status": "Duda",
+      "detail": "Illness",
+      "injuryType": "Illness",
+      "returnDate": "2026-12-21",
+      "reportedAt": "2026-12-10T20:06:09.963Z"
+    },
+    {
+      "teamId": "bundesliga.borussia-dortmund",
+      "player": "Justin Lerma",
+      "position": "M",
+      "status": "Baja",
+      "detail": "Muscle Injury",
+      "injuryType": "Muscle Injury",
+      "returnDate": "2026-12-31",
+      "reportedAt": "2026-12-10T20:06:09.963Z"
+    },
+    {
+      "teamId": "bundesliga.borussia-dortmund",
+      "player": "Konstantinos Karetsas",
+      "position": "M",
+      "status": "Baja",
+      "detail": "Ankle Injury",
+      "injuryType": "Ankle Injury",
+      "returnDate": "2026-12-13",
+      "reportedAt": "2026-12-10T20:06:09.963Z"
+    },
+    {
+      "teamId": "bundesliga.borussia-dortmund",
+      "player": "Luca Reggiani",
+      "position": "D",
+      "status": "Baja",
+      "detail": "Broken Foot",
+      "injuryType": "Broken Foot",
+      "returnDate": "2027-03-10",
+      "reportedAt": "2026-12-10T20:06:09.963Z"
+    },
+    {
+      "teamId": "bundesliga.borussia-dortmund",
+      "player": "Marcel Sabitzer",
+      "position": "M",
+      "status": "Baja",
+      "detail": "Calf Injury",
+      "injuryType": "Calf Injury",
+      "returnDate": "2026-12-16",
+      "reportedAt": "2026-12-10T20:06:09.963Z"
+    },
+    {
+      "teamId": "bundesliga.borussia-dortmund",
+      "player": "Maximilian Beier",
+      "position": "F",
+      "status": "Duda",
+      "detail": "Illness",
+      "injuryType": "Illness",
+      "returnDate": "2026-12-23",
+      "reportedAt": "2026-12-10T20:06:09.963Z"
+    },
+    {
+      "teamId": "bundesliga.borussia-dortmund",
+      "player": "Samuele Inacio",
+      "position": "F",
+      "status": "Baja",
+      "detail": "Meniscus Injury",
+      "injuryType": "Meniscus Injury",
+      "returnDate": "2027-01-10",
+      "reportedAt": "2026-12-10T20:06:09.963Z"
+    },
+    {
+      "teamId": "bundesliga.borussia-dortmund",
+      "player": "Waldemar Anton",
+      "position": "D",
+      "status": "Baja",
+      "detail": "Illness",
+      "injuryType": "Illness",
+      "returnDate": "2026-12-21",
+      "reportedAt": "2026-12-10T20:06:09.963Z"
     },
     {
       "teamId": "bundesliga.bayern-munchen",
@@ -193,7 +223,7 @@
       "detail": "Ankle Injury",
       "injuryType": "Ankle Injury",
       "returnDate": "2027-03-10",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
+      "reportedAt": "2026-12-10T20:06:09.963Z"
     },
     {
       "teamId": "bundesliga.bayern-munchen",
@@ -203,7 +233,7 @@
       "detail": "Ankle Injury",
       "injuryType": "Ankle Injury",
       "returnDate": "2027-02-10",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
+      "reportedAt": "2026-12-10T20:06:09.963Z"
     },
     {
       "teamId": "bundesliga.bayern-munchen",
@@ -213,7 +243,7 @@
       "detail": "Thigh Injury",
       "injuryType": "Thigh Injury",
       "returnDate": "2027-01-10",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
+      "reportedAt": "2026-12-10T20:06:09.963Z"
     },
     {
       "teamId": "bundesliga.bayern-munchen",
@@ -223,7 +253,7 @@
       "detail": "Concussion",
       "injuryType": "Concussion",
       "returnDate": "2026-12-16",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
+      "reportedAt": "2026-12-10T20:06:09.963Z"
     },
     {
       "teamId": "bundesliga.bayern-munchen",
@@ -233,7 +263,7 @@
       "detail": "red_card_suspension",
       "injuryType": "red_card_suspension",
       "returnDate": "2026-12-18",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
+      "reportedAt": "2026-12-10T20:06:09.963Z"
     },
     {
       "teamId": "bundesliga.bayern-munchen",
@@ -243,7 +273,7 @@
       "detail": "Ankle Injury",
       "injuryType": "Ankle Injury",
       "returnDate": "2027-03-10",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
+      "reportedAt": "2026-12-10T20:06:09.963Z"
     },
     {
       "teamId": "bundesliga.bayern-munchen",
@@ -253,7 +283,7 @@
       "detail": "Foot Injury",
       "injuryType": "Foot Injury",
       "returnDate": "2027-01-10",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
+      "reportedAt": "2026-12-10T20:06:09.963Z"
     },
     {
       "teamId": "bundesliga.bayern-munchen",
@@ -263,7 +293,7 @@
       "detail": "Hamstring Injury",
       "injuryType": "Hamstring Injury",
       "returnDate": "2027-01-10",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
+      "reportedAt": "2026-12-10T20:06:09.963Z"
     },
     {
       "teamId": "bundesliga.borussia-monchengladbach",
@@ -273,7 +303,7 @@
       "detail": "Cruciate Ligament Injury",
       "injuryType": "Cruciate Ligament Injury",
       "returnDate": "2027-05-31",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
+      "reportedAt": "2026-12-10T20:06:09.963Z"
     },
     {
       "teamId": "bundesliga.borussia-monchengladbach",
@@ -283,7 +313,7 @@
       "detail": "Physical Discomfort",
       "injuryType": "Physical Discomfort",
       "returnDate": "2026-12-15",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
+      "reportedAt": "2026-12-10T20:06:09.963Z"
     },
     {
       "teamId": "bundesliga.borussia-monchengladbach",
@@ -293,7 +323,7 @@
       "detail": "Meniscus Injury",
       "injuryType": "Meniscus Injury",
       "returnDate": "2026-12-10",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
+      "reportedAt": "2026-12-10T20:06:09.963Z"
     },
     {
       "teamId": "bundesliga.borussia-monchengladbach",
@@ -303,7 +333,7 @@
       "detail": "Broken Collarbone",
       "injuryType": "Broken Collarbone",
       "returnDate": "2026-12-10",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
+      "reportedAt": "2026-12-10T20:06:09.963Z"
     },
     {
       "teamId": "bundesliga.borussia-monchengladbach",
@@ -313,37 +343,7 @@
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
       "returnDate": "2026-12-11",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
-    },
-    {
-      "teamId": "bundesliga.elversberg",
-      "player": "Cole Campbell",
-      "position": "M",
-      "status": "Baja",
-      "detail": "Ankle Injury",
-      "injuryType": "Ankle Injury",
-      "returnDate": "2026-12-20",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
-    },
-    {
-      "teamId": "bundesliga.elversberg",
-      "player": "Jan Gyamerah",
-      "position": "D",
-      "status": "Duda",
-      "detail": "Illness",
-      "injuryType": "Illness",
-      "returnDate": "2026-12-21",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
-    },
-    {
-      "teamId": "bundesliga.elversberg",
-      "player": "Nicholas Mickelson",
-      "position": "D",
-      "status": "Baja",
-      "detail": "Medial Collateral Ligament Injury",
-      "injuryType": "Medial Collateral Ligament Injury",
-      "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
+      "reportedAt": "2026-12-10T20:06:09.963Z"
     },
     {
       "teamId": "bundesliga.eintracht-frankfurt",
@@ -353,7 +353,7 @@
       "detail": "Knee Injury",
       "injuryType": "Knee Injury",
       "returnDate": "2026-12-20",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
+      "reportedAt": "2026-12-10T20:06:09.963Z"
     },
     {
       "teamId": "bundesliga.eintracht-frankfurt",
@@ -363,7 +363,7 @@
       "detail": "Ankle Injury",
       "injuryType": "Ankle Injury",
       "returnDate": "2026-12-13",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
+      "reportedAt": "2026-12-10T20:06:09.963Z"
     },
     {
       "teamId": "bundesliga.eintracht-frankfurt",
@@ -373,7 +373,37 @@
       "detail": "Thigh Injury",
       "injuryType": "Thigh Injury",
       "returnDate": "2027-01-10",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
+      "reportedAt": "2026-12-10T20:06:09.963Z"
+    },
+    {
+      "teamId": "bundesliga.elversberg",
+      "player": "Cole Campbell",
+      "position": "M",
+      "status": "Baja",
+      "detail": "Ankle Injury",
+      "injuryType": "Ankle Injury",
+      "returnDate": "2026-12-31",
+      "reportedAt": "2026-12-10T20:06:09.963Z"
+    },
+    {
+      "teamId": "bundesliga.elversberg",
+      "player": "Jan Gyamerah",
+      "position": "D",
+      "status": "Duda",
+      "detail": "Illness",
+      "injuryType": "Illness",
+      "returnDate": "2026-12-21",
+      "reportedAt": "2026-12-10T20:06:09.963Z"
+    },
+    {
+      "teamId": "bundesliga.elversberg",
+      "player": "Nicholas Mickelson",
+      "position": "D",
+      "status": "Baja",
+      "detail": "Medial Collateral Ligament Injury",
+      "injuryType": "Medial Collateral Ligament Injury",
+      "returnDate": "2026-12-31",
+      "reportedAt": "2026-12-10T20:06:09.963Z"
     },
     {
       "teamId": "bundesliga.freiburg",
@@ -383,7 +413,7 @@
       "detail": "Toe Injury",
       "injuryType": "Toe Injury",
       "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
+      "reportedAt": "2026-12-10T20:06:09.963Z"
     },
     {
       "teamId": "bundesliga.freiburg",
@@ -393,7 +423,7 @@
       "detail": "Cruciate Ligament Injury",
       "injuryType": "Cruciate Ligament Injury",
       "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
+      "reportedAt": "2026-12-10T20:06:09.963Z"
     },
     {
       "teamId": "bundesliga.freiburg",
@@ -403,67 +433,7 @@
       "detail": "Ankle Injury",
       "injuryType": "Ankle Injury",
       "returnDate": "2026-12-19",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
-    },
-    {
-      "teamId": "bundesliga.hamburger",
-      "player": "Albert Sambi Lokonga",
-      "position": "M",
-      "status": "Baja",
-      "detail": "Calf Injury",
-      "injuryType": "Calf Injury",
-      "returnDate": "2026-12-10",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
-    },
-    {
-      "teamId": "bundesliga.hamburger",
-      "player": "Bilal Nadir",
-      "position": "M",
-      "status": "Baja",
-      "detail": "Thigh Injury",
-      "injuryType": "Thigh Injury",
-      "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
-    },
-    {
-      "teamId": "bundesliga.hamburger",
-      "player": "Miro Muheim",
-      "position": "M",
-      "status": "Baja",
-      "detail": "Calf Injury",
-      "injuryType": "Calf Injury",
-      "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
-    },
-    {
-      "teamId": "bundesliga.hamburger",
-      "player": "Nicolai Remberg",
-      "position": "M",
-      "status": "Baja",
-      "detail": "Cruciate Ligament Injury",
-      "injuryType": "Cruciate Ligament Injury",
-      "returnDate": "2027-06-30",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
-    },
-    {
-      "teamId": "bundesliga.hamburger",
-      "player": "Warmed Omari",
-      "position": "D",
-      "status": "Baja",
-      "detail": "Ankle Injury",
-      "injuryType": "Ankle Injury",
-      "returnDate": "2027-02-10",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
-    },
-    {
-      "teamId": "bundesliga.hamburger",
-      "player": "Yussuf Poulsen",
-      "position": "F",
-      "status": "Baja",
-      "detail": "Calf Injury",
-      "injuryType": "Calf Injury",
-      "returnDate": "2027-01-10",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
+      "reportedAt": "2026-12-10T20:06:09.963Z"
     },
     {
       "teamId": "bundesliga.hoffenheim",
@@ -473,7 +443,17 @@
       "detail": "Meniscus Injury",
       "injuryType": "Meniscus Injury",
       "returnDate": "2027-01-10",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
+      "reportedAt": "2026-12-10T20:06:09.963Z"
+    },
+    {
+      "teamId": "bundesliga.hoffenheim",
+      "player": "Andrej Kramarić",
+      "position": "F",
+      "status": "Baja",
+      "detail": "Knock Injury",
+      "injuryType": "Knock Injury",
+      "returnDate": "2026-12-20",
+      "reportedAt": "2026-12-10T20:06:09.963Z"
     },
     {
       "teamId": "bundesliga.hoffenheim",
@@ -483,7 +463,7 @@
       "detail": "Groin Injury",
       "injuryType": "Groin Injury",
       "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
+      "reportedAt": "2026-12-10T20:06:09.963Z"
     },
     {
       "teamId": "bundesliga.hoffenheim",
@@ -493,7 +473,7 @@
       "detail": "Meniscus Injury",
       "injuryType": "Meniscus Injury",
       "returnDate": "2026-12-20",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
+      "reportedAt": "2026-12-10T20:06:09.963Z"
     },
     {
       "teamId": "bundesliga.hoffenheim",
@@ -503,17 +483,7 @@
       "detail": "red_card_suspension",
       "injuryType": "red_card_suspension",
       "returnDate": "2026-12-20",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
-    },
-    {
-      "teamId": "bundesliga.hoffenheim",
-      "player": "Robin Hranáč",
-      "position": "D",
-      "status": "Baja",
-      "detail": "Knee Injury",
-      "injuryType": "Knee Injury",
-      "returnDate": "2026-12-10",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
+      "reportedAt": "2026-12-10T20:06:09.963Z"
     },
     {
       "teamId": "bundesliga.hoffenheim",
@@ -523,7 +493,7 @@
       "detail": "Broken Ankle",
       "injuryType": "Broken Ankle",
       "returnDate": "2027-01-10",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
+      "reportedAt": "2026-12-10T20:06:09.963Z"
     },
     {
       "teamId": "bundesliga.hoffenheim",
@@ -533,7 +503,67 @@
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
       "returnDate": "2026-12-24",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
+      "reportedAt": "2026-12-10T20:06:09.963Z"
+    },
+    {
+      "teamId": "bundesliga.hamburger",
+      "player": "Albert Sambi Lokonga",
+      "position": "M",
+      "status": "Baja",
+      "detail": "Calf Injury",
+      "injuryType": "Calf Injury",
+      "returnDate": "2026-12-10",
+      "reportedAt": "2026-12-10T20:06:09.963Z"
+    },
+    {
+      "teamId": "bundesliga.hamburger",
+      "player": "Bilal Nadir",
+      "position": "M",
+      "status": "Baja",
+      "detail": "Thigh Injury",
+      "injuryType": "Thigh Injury",
+      "returnDate": "2026-12-31",
+      "reportedAt": "2026-12-10T20:06:09.963Z"
+    },
+    {
+      "teamId": "bundesliga.hamburger",
+      "player": "Miro Muheim",
+      "position": "M",
+      "status": "Baja",
+      "detail": "Calf Injury",
+      "injuryType": "Calf Injury",
+      "returnDate": "2026-12-31",
+      "reportedAt": "2026-12-10T20:06:09.963Z"
+    },
+    {
+      "teamId": "bundesliga.hamburger",
+      "player": "Nicolai Remberg",
+      "position": "M",
+      "status": "Baja",
+      "detail": "Cruciate Ligament Injury",
+      "injuryType": "Cruciate Ligament Injury",
+      "returnDate": "2027-06-30",
+      "reportedAt": "2026-12-10T20:06:09.963Z"
+    },
+    {
+      "teamId": "bundesliga.hamburger",
+      "player": "Warmed Omari",
+      "position": "D",
+      "status": "Baja",
+      "detail": "Ankle Injury",
+      "injuryType": "Ankle Injury",
+      "returnDate": "2027-02-10",
+      "reportedAt": "2026-12-10T20:06:09.963Z"
+    },
+    {
+      "teamId": "bundesliga.hamburger",
+      "player": "Yussuf Poulsen",
+      "position": "F",
+      "status": "Baja",
+      "detail": "Calf Injury",
+      "injuryType": "Calf Injury",
+      "returnDate": "2027-01-10",
+      "reportedAt": "2026-12-10T20:06:09.963Z"
     },
     {
       "teamId": "bundesliga.koln",
@@ -543,7 +573,7 @@
       "detail": "Calf Injury",
       "injuryType": "Calf Injury",
       "returnDate": "2026-12-20",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
+      "reportedAt": "2026-12-10T20:06:09.963Z"
     },
     {
       "teamId": "bundesliga.koln",
@@ -553,7 +583,7 @@
       "detail": "Ankle Injury",
       "injuryType": "Ankle Injury",
       "returnDate": "2027-01-10",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
+      "reportedAt": "2026-12-10T20:06:09.963Z"
     },
     {
       "teamId": "bundesliga.koln",
@@ -563,7 +593,7 @@
       "detail": "Thigh Injury",
       "injuryType": "Thigh Injury",
       "returnDate": "2026-12-10",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
+      "reportedAt": "2026-12-10T20:06:09.963Z"
     },
     {
       "teamId": "bundesliga.koln",
@@ -573,7 +603,7 @@
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
       "returnDate": "2027-01-10",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
+      "reportedAt": "2026-12-10T20:06:09.963Z"
     },
     {
       "teamId": "bundesliga.koln",
@@ -583,7 +613,7 @@
       "detail": "Cruciate Ligament Injury",
       "injuryType": "Cruciate Ligament Injury",
       "returnDate": "2027-06-30",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
+      "reportedAt": "2026-12-10T20:06:09.963Z"
     },
     {
       "teamId": "bundesliga.koln",
@@ -593,7 +623,7 @@
       "detail": "Knee Surgery",
       "injuryType": "Knee Surgery",
       "returnDate": "2027-01-10",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
+      "reportedAt": "2026-12-10T20:06:09.963Z"
     },
     {
       "teamId": "bundesliga.mainz",
@@ -603,7 +633,7 @@
       "detail": "Ankle Injury",
       "injuryType": "Ankle Injury",
       "returnDate": "2027-01-10",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
+      "reportedAt": "2026-12-10T20:06:09.963Z"
     },
     {
       "teamId": "bundesliga.mainz",
@@ -613,7 +643,7 @@
       "detail": "Thigh Injury",
       "injuryType": "Thigh Injury",
       "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
+      "reportedAt": "2026-12-10T20:06:09.963Z"
     },
     {
       "teamId": "bundesliga.mainz",
@@ -623,7 +653,7 @@
       "detail": "Knee Injury",
       "injuryType": "Knee Injury",
       "returnDate": "2026-12-10",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
+      "reportedAt": "2026-12-10T20:06:09.963Z"
     },
     {
       "teamId": "bundesliga.mainz",
@@ -633,7 +663,7 @@
       "detail": "Broken Ankle",
       "injuryType": "Broken Ankle",
       "returnDate": "2027-01-10",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
+      "reportedAt": "2026-12-10T20:06:09.963Z"
     },
     {
       "teamId": "bundesliga.paderborn",
@@ -643,7 +673,7 @@
       "detail": "Unknown",
       "injuryType": "Unknown",
       "returnDate": "2026-12-19",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
+      "reportedAt": "2026-12-10T20:06:09.963Z"
     },
     {
       "teamId": "bundesliga.paderborn",
@@ -653,7 +683,7 @@
       "detail": "Broken Leg",
       "injuryType": "Broken Leg",
       "returnDate": "2027-04-10",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
+      "reportedAt": "2026-12-10T20:06:09.963Z"
     },
     {
       "teamId": "bundesliga.paderborn",
@@ -663,7 +693,7 @@
       "detail": "Knee Injury",
       "injuryType": "Knee Injury",
       "returnDate": "2026-12-10",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
+      "reportedAt": "2026-12-10T20:06:09.963Z"
     },
     {
       "teamId": "bundesliga.paderborn",
@@ -673,7 +703,7 @@
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
       "returnDate": "2026-12-19",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
+      "reportedAt": "2026-12-10T20:06:09.963Z"
     },
     {
       "teamId": "bundesliga.paderborn",
@@ -683,47 +713,7 @@
       "detail": "Groin Injury",
       "injuryType": "Groin Injury",
       "returnDate": "2026-12-10",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
-    },
-    {
-      "teamId": "bundesliga.schalke",
-      "player": "Bryan Lasme",
-      "position": "F",
-      "status": "Baja",
-      "detail": "Thigh Injury",
-      "injuryType": "Thigh Injury",
-      "returnDate": "2026-12-20",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
-    },
-    {
-      "teamId": "bundesliga.schalke",
-      "player": "Eric Ebimbe",
-      "position": "M",
-      "status": "Baja",
-      "detail": "Thigh Injury",
-      "injuryType": "Thigh Injury",
-      "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
-    },
-    {
-      "teamId": "bundesliga.schalke",
-      "player": "Maximilian Wöber",
-      "position": "D",
-      "status": "Baja",
-      "detail": "Thigh Injury",
-      "injuryType": "Thigh Injury",
-      "returnDate": "2027-01-10",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
-    },
-    {
-      "teamId": "bundesliga.schalke",
-      "player": "Timo Becker",
-      "position": "D",
-      "status": "Baja",
-      "detail": "Foot Injury",
-      "injuryType": "Foot Injury",
-      "returnDate": "2026-12-10",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
+      "reportedAt": "2026-12-10T20:06:09.963Z"
     },
     {
       "teamId": "bundesliga.rb-leipzig",
@@ -733,7 +723,7 @@
       "detail": "Shoulder Injury",
       "injuryType": "Shoulder Injury",
       "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
+      "reportedAt": "2026-12-10T20:06:09.963Z"
     },
     {
       "teamId": "bundesliga.rb-leipzig",
@@ -743,7 +733,7 @@
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
       "returnDate": "2027-01-10",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
+      "reportedAt": "2026-12-10T20:06:09.963Z"
     },
     {
       "teamId": "bundesliga.rb-leipzig",
@@ -753,7 +743,7 @@
       "detail": "Concussion",
       "injuryType": "Concussion",
       "returnDate": "2026-12-19",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
+      "reportedAt": "2026-12-10T20:06:09.963Z"
     },
     {
       "teamId": "bundesliga.rb-leipzig",
@@ -763,7 +753,47 @@
       "detail": "Calf Injury",
       "injuryType": "Calf Injury",
       "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
+      "reportedAt": "2026-12-10T20:06:09.963Z"
+    },
+    {
+      "teamId": "bundesliga.schalke",
+      "player": "Bryan Lasme",
+      "position": "F",
+      "status": "Baja",
+      "detail": "Thigh Injury",
+      "injuryType": "Thigh Injury",
+      "returnDate": "2026-12-20",
+      "reportedAt": "2026-12-10T20:06:09.963Z"
+    },
+    {
+      "teamId": "bundesliga.schalke",
+      "player": "Eric Ebimbe",
+      "position": "M",
+      "status": "Baja",
+      "detail": "Thigh Injury",
+      "injuryType": "Thigh Injury",
+      "returnDate": "2026-12-31",
+      "reportedAt": "2026-12-10T20:06:09.963Z"
+    },
+    {
+      "teamId": "bundesliga.schalke",
+      "player": "Maximilian Wöber",
+      "position": "D",
+      "status": "Baja",
+      "detail": "Thigh Injury",
+      "injuryType": "Thigh Injury",
+      "returnDate": "2027-01-10",
+      "reportedAt": "2026-12-10T20:06:09.963Z"
+    },
+    {
+      "teamId": "bundesliga.schalke",
+      "player": "Timo Becker",
+      "position": "D",
+      "status": "Baja",
+      "detail": "Foot Injury",
+      "injuryType": "Foot Injury",
+      "returnDate": "2026-12-10",
+      "reportedAt": "2026-12-10T20:06:09.963Z"
     },
     {
       "teamId": "bundesliga.stuttgart",
@@ -773,7 +803,7 @@
       "detail": "Knock Injury",
       "injuryType": "Knock Injury",
       "returnDate": "2026-12-16",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
+      "reportedAt": "2026-12-10T20:06:09.963Z"
     },
     {
       "teamId": "bundesliga.stuttgart",
@@ -783,7 +813,7 @@
       "detail": "Thigh Injury",
       "injuryType": "Thigh Injury",
       "returnDate": "2027-01-10",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
+      "reportedAt": "2026-12-10T20:06:09.963Z"
     },
     {
       "teamId": "bundesliga.stuttgart",
@@ -793,7 +823,7 @@
       "detail": "Thigh Injury",
       "injuryType": "Thigh Injury",
       "returnDate": "2026-12-10",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
+      "reportedAt": "2026-12-10T20:06:09.963Z"
     },
     {
       "teamId": "bundesliga.stuttgart",
@@ -803,7 +833,7 @@
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
       "returnDate": "2026-12-21",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
+      "reportedAt": "2026-12-10T20:06:09.963Z"
     },
     {
       "teamId": "bundesliga.stuttgart",
@@ -813,7 +843,7 @@
       "detail": "Knock Injury",
       "injuryType": "Knock Injury",
       "returnDate": "2026-12-21",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
+      "reportedAt": "2026-12-10T20:06:09.963Z"
     },
     {
       "teamId": "bundesliga.stuttgart",
@@ -823,57 +853,7 @@
       "detail": "Hip Injury",
       "injuryType": "Hip Injury",
       "returnDate": "2027-01-10",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
-    },
-    {
-      "teamId": "bundesliga.union-berlin",
-      "player": "Andrik Markgraf",
-      "position": "D",
-      "status": "Baja",
-      "detail": "Cruciate Ligament Injury",
-      "injuryType": "Cruciate Ligament Injury",
-      "returnDate": "2027-03-10",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
-    },
-    {
-      "teamId": "bundesliga.union-berlin",
-      "player": "Felix Uduokhai",
-      "position": "D",
-      "status": "Baja",
-      "detail": "Hamstring Injury",
-      "injuryType": "Hamstring Injury",
-      "returnDate": "2026-12-10",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
-    },
-    {
-      "teamId": "bundesliga.union-berlin",
-      "player": "Rani Khedira",
-      "position": "M",
-      "status": "Baja",
-      "detail": "Unknown",
-      "injuryType": "Unknown",
-      "returnDate": "2026-12-20",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
-    },
-    {
-      "teamId": "bundesliga.union-berlin",
-      "player": "Robert Skov",
-      "position": "M",
-      "status": "Baja",
-      "detail": "Unknown",
-      "injuryType": "Unknown",
-      "returnDate": "2026-12-10",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
-    },
-    {
-      "teamId": "bundesliga.union-berlin",
-      "player": "Stanley Nsoki",
-      "position": "D",
-      "status": "Baja",
-      "detail": "Calf Injury",
-      "injuryType": "Calf Injury",
-      "returnDate": "2026-12-10",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
+      "reportedAt": "2026-12-10T20:06:09.963Z"
     },
     {
       "teamId": "bundesliga.werder-bremen",
@@ -883,7 +863,7 @@
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
       "returnDate": "2026-12-20",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
+      "reportedAt": "2026-12-10T20:06:09.963Z"
     },
     {
       "teamId": "bundesliga.werder-bremen",
@@ -893,7 +873,7 @@
       "detail": "Calf Injury",
       "injuryType": "Calf Injury",
       "returnDate": "2026-12-10",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
+      "reportedAt": "2026-12-10T20:06:09.963Z"
     },
     {
       "teamId": "bundesliga.werder-bremen",
@@ -903,7 +883,7 @@
       "detail": "Thigh Injury",
       "injuryType": "Thigh Injury",
       "returnDate": "2026-12-10",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
+      "reportedAt": "2026-12-10T20:06:09.963Z"
     },
     {
       "teamId": "bundesliga.werder-bremen",
@@ -913,7 +893,7 @@
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
       "returnDate": "2026-12-10",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
+      "reportedAt": "2026-12-10T20:06:09.963Z"
     },
     {
       "teamId": "bundesliga.werder-bremen",
@@ -923,7 +903,7 @@
       "detail": "Cruciate Ligament Injury",
       "injuryType": "Cruciate Ligament Injury",
       "returnDate": "2027-01-10",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
+      "reportedAt": "2026-12-10T20:06:09.963Z"
     },
     {
       "teamId": "bundesliga.werder-bremen",
@@ -933,7 +913,7 @@
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
       "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
+      "reportedAt": "2026-12-10T20:06:09.963Z"
     },
     {
       "teamId": "bundesliga.werder-bremen",
@@ -943,7 +923,7 @@
       "detail": "Groin Injury",
       "injuryType": "Groin Injury",
       "returnDate": "2026-12-10",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
+      "reportedAt": "2026-12-10T20:06:09.963Z"
     },
     {
       "teamId": "bundesliga.werder-bremen",
@@ -953,7 +933,7 @@
       "detail": "Illness",
       "injuryType": "Illness",
       "returnDate": "2026-12-19",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
+      "reportedAt": "2026-12-10T20:06:09.963Z"
     },
     {
       "teamId": "bundesliga.werder-bremen",
@@ -963,7 +943,7 @@
       "detail": "Thigh Injury",
       "injuryType": "Thigh Injury",
       "returnDate": "2027-01-10",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
+      "reportedAt": "2026-12-10T20:06:09.963Z"
     },
     {
       "teamId": "bundesliga.werder-bremen",
@@ -973,7 +953,57 @@
       "detail": "Calf Injury",
       "injuryType": "Calf Injury",
       "returnDate": "2026-12-10",
-      "reportedAt": "2026-12-10T01:26:08.893Z"
+      "reportedAt": "2026-12-10T20:06:09.963Z"
+    },
+    {
+      "teamId": "bundesliga.union-berlin",
+      "player": "Andrik Markgraf",
+      "position": "D",
+      "status": "Baja",
+      "detail": "Cruciate Ligament Injury",
+      "injuryType": "Cruciate Ligament Injury",
+      "returnDate": "2027-03-10",
+      "reportedAt": "2026-12-10T20:06:09.963Z"
+    },
+    {
+      "teamId": "bundesliga.union-berlin",
+      "player": "Felix Uduokhai",
+      "position": "D",
+      "status": "Baja",
+      "detail": "Hamstring Injury",
+      "injuryType": "Hamstring Injury",
+      "returnDate": "2026-12-10",
+      "reportedAt": "2026-12-10T20:06:09.963Z"
+    },
+    {
+      "teamId": "bundesliga.union-berlin",
+      "player": "Rani Khedira",
+      "position": "M",
+      "status": "Baja",
+      "detail": "Unknown",
+      "injuryType": "Unknown",
+      "returnDate": "2026-12-20",
+      "reportedAt": "2026-12-10T20:06:09.963Z"
+    },
+    {
+      "teamId": "bundesliga.union-berlin",
+      "player": "Robert Skov",
+      "position": "M",
+      "status": "Baja",
+      "detail": "Unknown",
+      "injuryType": "Unknown",
+      "returnDate": "2026-12-10",
+      "reportedAt": "2026-12-10T20:06:09.963Z"
+    },
+    {
+      "teamId": "bundesliga.union-berlin",
+      "player": "Stanley Nsoki",
+      "position": "D",
+      "status": "Baja",
+      "detail": "Calf Injury",
+      "injuryType": "Calf Injury",
+      "returnDate": "2026-12-10",
+      "reportedAt": "2026-12-10T20:06:09.963Z"
     }
   ]
 }

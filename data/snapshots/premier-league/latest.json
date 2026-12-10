@@ -14026,6 +14026,84 @@
     },
     "pl-2026-27-md15-coventry-city-aston-villa": {
       "game": "pl-2026-27-md15-coventry-city-aston-villa",
+      "cortex": {
+        "headline": "Villa llega con más peso ofensivo y mejor diferencia",
+        "headlineOrigin": "ia",
+        "sections": [
+          {
+            "key": "lectura",
+            "title": "La lectura",
+            "text": "Aston Villa parte adelante: gana en 41 % de los escenarios, contra 33 % de Coventry City; el empate se queda en 26 %.",
+            "origin": "plantilla"
+          },
+          {
+            "key": "goles",
+            "title": "Goles",
+            "text": "Se espera un partido abierto: 3.23 goles en total, con 1.73 para el Aston Villa y 1.50 para el Coventry City. El 62 % de más de 2.5 y el 65 % de ambos anotan apuntan a que el visitante aporta más en ataque.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Goles esperados",
+                "home": 1.5,
+                "away": 1.73
+              },
+              {
+                "label": "Ambos anotan",
+                "value": "65 %"
+              },
+              {
+                "label": "Más de 2.5 goles",
+                "value": "62 %"
+              }
+            ]
+          },
+          {
+            "key": "ritmo",
+            "title": "Ritmo del partido",
+            "text": "Los tiros de esquina suman 9.5, con el Coventry City empujando algo más (4.9 por 4.6). Las faltas llegan a 24.1 y el local comete más (12.8 por 11.3), así que será un juego cortado y con 4.1 amarillas.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Tiros de esquina",
+                "home": 4.9,
+                "away": 4.6
+              },
+              {
+                "label": "Faltas",
+                "home": 12.8,
+                "away": 11.3
+              },
+              {
+                "label": "Amarillas",
+                "home": 1.9,
+                "away": 2.2
+              }
+            ]
+          },
+          {
+            "key": "tabla",
+            "title": "Tabla y descanso",
+            "text": "El Coventry City es 14.º con 15 puntos y diferencia de -11 en 14 partidos. El Aston Villa es 11.º con 19 puntos y diferencia de -2 en los mismos 14. Los dos descansan 8 días.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Puntos",
+                "home": 15,
+                "away": 19
+              }
+            ]
+          },
+          {
+            "key": "cambia",
+            "title": "Qué podría cambiarlo",
+            "text": "Las alineaciones pueden ajustar el peso ofensivo de cada lado. El criterio del árbitro importa con 24.1 faltas y 4.1 amarillas en juego. El primer gol define si el Coventry City se estira o el Aston Villa controla.",
+            "origin": "ia"
+          }
+        ],
+        "fingerprint": "3f8423632e6e4961",
+        "generatedAt": "2026-12-10T20:07:24.875Z",
+        "version": "2"
+      },
       "counts": {
         "corners": {
           "home": 4.87,
@@ -14653,6 +14731,84 @@
     },
     "pl-2026-27-md15-crystal-palace-manchester-united": {
       "game": "pl-2026-27-md15-crystal-palace-manchester-united",
+      "cortex": {
+        "headline": "Palace y United llegan igualados y hundidos en la tabla",
+        "headlineOrigin": "ia",
+        "sections": [
+          {
+            "key": "lectura",
+            "title": "La lectura",
+            "text": "Ninguno llega mejor: las probabilidades están idénticas y ambos suman 14 partidos jugados. Crystal Palace es último con 8 puntos y diferencia de -17; Manchester United es penúltimo con 11 puntos y -12, así que el de visita sostiene una ligera mejor posición.",
+            "origin": "ia"
+          },
+          {
+            "key": "goles",
+            "title": "Goles",
+            "text": "El total esperado es 3.64, con 69 % de más de 2.5 y 71 % de ambos anotan: se ve abierto para los dos lados. El aporte está repartido, con 1.83 esperados para Crystal Palace y 1.80 para Manchester United.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Goles esperados",
+                "home": 1.83,
+                "away": 1.8
+              },
+              {
+                "label": "Ambos anotan",
+                "value": "71 %"
+              },
+              {
+                "label": "Más de 2.5 goles",
+                "value": "69 %"
+              }
+            ]
+          },
+          {
+            "key": "ritmo",
+            "title": "Ritmo del partido",
+            "text": "Manchester United empuja un poco más con 5.1 tiros de esquina por 4.6 de Crystal Palace, en un total de 9.7. Las faltas suman 21.6, con Palace en 11.1 y United en 10.5, y 3.9 amarillas: partido cortado.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Tiros de esquina",
+                "home": 4.6,
+                "away": 5.1
+              },
+              {
+                "label": "Faltas",
+                "home": 11.1,
+                "away": 10.5
+              },
+              {
+                "label": "Amarillas",
+                "home": 1.7,
+                "away": 2.2
+              }
+            ]
+          },
+          {
+            "key": "tabla",
+            "title": "Tabla y descanso",
+            "text": "Crystal Palace es 20º con 8 puntos, 14 jugados y -17. Manchester United es 19º con 11 puntos, 14 jugados y -12. Los dos llegan con 8 días de descanso, sin ventaja física de un lado.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Puntos",
+                "home": 8,
+                "away": 11
+              }
+            ]
+          },
+          {
+            "key": "cambia",
+            "title": "Qué podría cambiarlo",
+            "text": "Las alineaciones pueden alterar el reparto ofensivo, sobre todo si algún equipo pierde su referencia arriba. El criterio del árbitro define cuánto se corta el juego con 21.6 faltas. El primer gol mueve la lectura: obliga a uno a abrirse.",
+            "origin": "ia"
+          }
+        ],
+        "fingerprint": "37833110b93a0755",
+        "generatedAt": "2026-12-10T20:07:31.130Z",
+        "version": "2"
+      },
       "counts": {
         "corners": {
           "home": 4.62,

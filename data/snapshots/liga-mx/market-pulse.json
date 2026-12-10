@@ -1,28 +1,51 @@
 {
   "schemaVersion": 1,
   "league": "liga-mx",
-  "observedAt": "2026-12-10T01:28:46.245Z",
+  "observedAt": "2026-12-10T20:08:18.923Z",
   "entries": [
+    {
+      "gameId": "mx-2026-lg-chivas-cruz-azul-bz656725",
+      "source": "polymarket",
+      "unit": "usd",
+      "observedAt": "2026-12-10T20:08:18.923Z",
+      "outcomes": [
+        {
+          "side": "home",
+          "volume": 6.166667,
+          "price": 0.35
+        },
+        {
+          "side": "draw",
+          "volume": 0,
+          "price": 0.44
+        },
+        {
+          "side": "away",
+          "volume": 0,
+          "price": 0.29
+        }
+      ]
+    },
     {
       "gameId": "mx-2026-lg-cruz-azul-chivas-bz656724",
       "source": "polymarket",
       "unit": "usd",
-      "observedAt": "2026-12-10T01:28:46.245Z",
+      "observedAt": "2026-12-10T20:08:18.923Z",
       "outcomes": [
         {
           "side": "home",
-          "volume": 382.419288,
+          "volume": 1397.7672320000001,
           "price": 0.445
         },
         {
           "side": "draw",
-          "volume": 360.592223,
-          "price": 0.275
+          "volume": 840.41991,
+          "price": 0.285
         },
         {
           "side": "away",
-          "volume": 548.3527909999999,
-          "price": 0.295
+          "volume": 1020.639087,
+          "price": 0.285
         }
       ]
     }

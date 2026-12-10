@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
   "league": "laliga",
-  "observedAt": "2026-12-10T01:28:46.245Z",
+  "observedAt": "2026-12-10T20:08:18.923Z",
   "entries": [
     {
       "gameId": "laliga-2026-27-md16-atletico-madrid-valencia",
       "source": "polymarket",
       "unit": "usd",
-      "observedAt": "2026-12-10T01:28:46.245Z",
+      "observedAt": "2026-12-10T20:08:18.923Z",
       "outcomes": [
         {
           "side": "home",
-          "volume": 176.384872,
+          "volume": 351.980463,
           "price": 0.735
         },
         {
@@ -21,7 +21,7 @@
         },
         {
           "side": "away",
-          "volume": 700,
+          "volume": 844.615377,
           "price": 0.095
         }
       ]
@@ -30,21 +30,21 @@
       "gameId": "laliga-2026-27-md16-deportivo-la-coruna-athletic-club",
       "source": "polymarket",
       "unit": "usd",
-      "observedAt": "2026-12-10T01:28:46.245Z",
+      "observedAt": "2026-12-10T20:08:18.923Z",
       "outcomes": [
         {
           "side": "home",
-          "volume": 204.32999999999998,
-          "price": 0.295
-        },
-        {
-          "side": "draw",
-          "volume": 6.896552,
+          "volume": 486.31591299999997,
           "price": 0.285
         },
         {
+          "side": "draw",
+          "volume": 346.131546,
+          "price": 0.275
+        },
+        {
           "side": "away",
-          "volume": 938.8359,
+          "volume": 1070.835901,
           "price": 0.445
         }
       ]
@@ -53,21 +53,21 @@
       "gameId": "laliga-2026-27-md16-elche-sevilla",
       "source": "polymarket",
       "unit": "usd",
-      "observedAt": "2026-12-10T01:28:46.245Z",
+      "observedAt": "2026-12-10T20:08:18.923Z",
       "outcomes": [
         {
           "side": "home",
-          "volume": 279.384924,
-          "price": 0.235
+          "volume": 616.7192520000001,
+          "price": 0.24
         },
         {
           "side": "draw",
-          "volume": 34.091158,
+          "volume": 48.905972999999996,
           "price": 0.265
         },
         {
           "side": "away",
-          "volume": 544.943625,
+          "volume": 743.8651980000001,
           "price": 0.495
         }
       ]
@@ -76,11 +76,11 @@
       "gameId": "laliga-2026-27-md16-espanyol-celta-vigo",
       "source": "polymarket",
       "unit": "usd",
-      "observedAt": "2026-12-10T01:28:46.245Z",
+      "observedAt": "2026-12-10T20:08:18.923Z",
       "outcomes": [
         {
           "side": "home",
-          "volume": 43.036985,
+          "volume": 118.086985,
           "price": 0.375
         },
         {
@@ -90,7 +90,7 @@
         },
         {
           "side": "away",
-          "volume": 0,
+          "volume": 6.060607,
           "price": 0.325
         }
       ]
@@ -99,21 +99,21 @@
       "gameId": "laliga-2026-27-md16-levante-alaves",
       "source": "polymarket",
       "unit": "usd",
-      "observedAt": "2026-12-10T01:28:46.245Z",
+      "observedAt": "2026-12-10T20:08:18.923Z",
       "outcomes": [
         {
           "side": "home",
           "volume": 0,
-          "price": 0.35
+          "price": 0.355
         },
         {
           "side": "draw",
-          "volume": 0,
+          "volume": 4.166667,
           "price": 0.285
         },
         {
           "side": "away",
-          "volume": 8.027028,
+          "volume": 16.135137,
           "price": 0.365
         }
       ]
@@ -122,21 +122,21 @@
       "gameId": "laliga-2026-27-md16-malaga-barcelona",
       "source": "polymarket",
       "unit": "usd",
-      "observedAt": "2026-12-10T01:28:46.245Z",
+      "observedAt": "2026-12-10T20:08:18.923Z",
       "outcomes": [
         {
           "side": "home",
-          "volume": 48213.830323999995,
-          "price": 0.055
+          "volume": 52831.394748000006,
+          "price": 0.045
         },
         {
           "side": "draw",
-          "volume": 6469.196316000001,
+          "volume": 11423.654981,
           "price": 0.075
         },
         {
           "side": "away",
-          "volume": 32940.688736,
+          "volume": 125115.946866,
           "price": 0.875
         }
       ]
@@ -145,21 +145,21 @@
       "gameId": "laliga-2026-27-md16-real-madrid-osasuna",
       "source": "polymarket",
       "unit": "usd",
-      "observedAt": "2026-12-10T01:28:46.245Z",
+      "observedAt": "2026-12-10T20:08:18.923Z",
       "outcomes": [
         {
           "side": "home",
-          "volume": 365.93113400000004,
+          "volume": 4320.993866000001,
           "price": 0.865
         },
         {
           "side": "draw",
           "volume": 732.9669980000001,
-          "price": 0.09
+          "price": 0.085
         },
         {
           "side": "away",
-          "volume": 463.7122339999999,
+          "volume": 680.3755679999999,
           "price": 0.055
         }
       ]
@@ -168,11 +168,11 @@
       "gameId": "laliga-2026-27-md16-real-sociedad-getafe",
       "source": "polymarket",
       "unit": "usd",
-      "observedAt": "2026-12-10T01:28:46.245Z",
+      "observedAt": "2026-12-10T20:08:18.923Z",
       "outcomes": [
         {
           "side": "home",
-          "volume": 32.070644,
+          "volume": 38.657946,
           "price": 0.625
         },
         {
@@ -182,7 +182,7 @@
         },
         {
           "side": "away",
-          "volume": 0,
+          "volume": 12.5,
           "price": 0.155
         }
       ]
@@ -191,11 +191,11 @@
       "gameId": "laliga-2026-27-md16-villarreal-rayo-vallecano",
       "source": "polymarket",
       "unit": "usd",
-      "observedAt": "2026-12-10T01:28:46.245Z",
+      "observedAt": "2026-12-10T20:08:18.923Z",
       "outcomes": [
         {
           "side": "home",
-          "volume": 1049.484747,
+          "volume": 1051.179663,
           "price": 0.585
         },
         {
@@ -205,7 +205,7 @@
         },
         {
           "side": "away",
-          "volume": 15.55,
+          "volume": 1261.3500000000001,
           "price": 0.195
         }
       ]

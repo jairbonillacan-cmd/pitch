@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "league": "mlb",
-  "observedAt": "2026-12-10T01:18:02.163Z",
+  "observedAt": "2026-12-10T20:05:03.327Z",
   "source": "espn-public-mlb",
   "coverageStatus": "ok",
   "entries": [
@@ -707,6 +707,16 @@
     },
     {
       "teamId": "mlb.los-angeles-angels",
+      "player": "Samy Natera Jr.",
+      "position": "RP",
+      "status": "Baja",
+      "detail": "Elbow",
+      "injuryType": "Elbow",
+      "returnDate": "2028-02-01",
+      "reportedAt": "2026-12-10T18:35:00.000Z"
+    },
+    {
+      "teamId": "mlb.los-angeles-angels",
       "player": "Jack Kochanowicz",
       "position": "SP",
       "status": "Baja",
@@ -1124,6 +1134,16 @@
       "injuryType": "Elbow",
       "returnDate": "2027-02-01",
       "reportedAt": "2026-08-26T21:06:00.000Z"
+    },
+    {
+      "teamId": "mlb.san-francisco-giants",
+      "player": "Kenley Jansen",
+      "position": "RP",
+      "status": "Baja",
+      "detail": "Ingle",
+      "injuryType": "Groin",
+      "returnDate": "2027-02-01",
+      "reportedAt": "2026-12-10T16:24:00.000Z"
     },
     {
       "teamId": "mlb.san-francisco-giants",
