@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "bundesliga",
   "season": "bundesliga-2026-27",
-  "updatedAt": "2026-12-10T20:06:09.963Z",
+  "updatedAt": "2026-12-11T04:17:04.142Z",
   "matches": [
     {
       "id": "bundesliga:2026-27:bayern-munchen:stuttgart",
@@ -159,25 +159,25 @@
       "neutralSite": false
     },
     {
-      "id": "bundesliga-sr-401884803",
+      "id": "bundesliga:2026-27:eintracht-frankfurt:augsburg",
       "date": "2026-09-06",
-      "startTime": "2026-09-06T13:30Z",
-      "round": null,
-      "homeTeam": "bundesliga.hamburger",
-      "awayTeam": "bundesliga.mainz",
-      "homeScore": 0,
-      "awayScore": 5,
-      "neutralSite": false
-    },
-    {
-      "id": "bundesliga-sr-401884805",
-      "date": "2026-09-06",
-      "startTime": "2026-09-06T15:30Z",
-      "round": null,
+      "startTime": "2026-09-06T12:00:00Z",
+      "round": "Jornada 2",
       "homeTeam": "bundesliga.eintracht-frankfurt",
       "awayTeam": "bundesliga.augsburg",
       "homeScore": 1,
       "awayScore": 4,
+      "neutralSite": false
+    },
+    {
+      "id": "bundesliga:2026-27:hamburger:mainz",
+      "date": "2026-09-06",
+      "startTime": "2026-09-06T12:00:00Z",
+      "round": "Jornada 2",
+      "homeTeam": "bundesliga.hamburger",
+      "awayTeam": "bundesliga.mainz",
+      "homeScore": 0,
+      "awayScore": 5,
       "neutralSite": false
     },
     {

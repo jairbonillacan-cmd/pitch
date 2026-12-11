@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "serie-b",
   "seasonLabel": "2026/27",
-  "observedAt": "2026-12-10T01:18:54.991Z",
+  "observedAt": "2026-12-11T04:09:52.373Z",
   "teams": [
     {
       "teamId": "serie-b.arezzo",
@@ -2250,7 +2250,7 @@
       "teamName": "Benevento",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-10T01:18:54.991Z",
+      "updatedAt": "2026-12-11T04:09:52.373Z",
       "players": [
         {
           "id": "serie-b.benevento.angelo-talia",
@@ -3444,7 +3444,7 @@
       "teamName": "Catanzaro",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-10T01:18:54.991Z",
+      "updatedAt": "2026-12-11T04:09:52.373Z",
       "players": [
         {
           "id": "serie-b.catanzaro.alejo-garnica",
@@ -3980,8 +3980,8 @@
           "nationality": "Italy",
           "nationalityCode": null,
           "photoKey": "pl-p:39426",
-          "availability": "available",
-          "injuryDetail": null,
+          "availability": "suspended",
+          "injuryDetail": "yellow_card_accumulation_suspension",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -4527,7 +4527,7 @@
       "teamName": "Cremonese",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-10T01:18:54.991Z",
+      "updatedAt": "2026-12-11T04:09:52.373Z",
       "players": [
         {
           "id": "serie-b.cremonese.adin-licina",
@@ -5684,7 +5684,7 @@
       "teamName": "Juve Stabia",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-10T01:18:54.991Z",
+      "updatedAt": "2026-12-11T04:09:52.373Z",
       "players": [
         {
           "id": "serie-b.juve-stabia.alessandro-signorini",
@@ -6841,45 +6841,8 @@
       "teamName": "L.R. Vicenza",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-10T01:18:54.991Z",
+      "updatedAt": "2026-12-11T04:09:52.373Z",
       "players": [
-        {
-          "id": "serie-b.l-r-vicenza.achille-rensi",
-          "slug": "achille-rensi",
-          "name": "Achille Rensi",
-          "shortName": "A. Rensi",
-          "jersey": "30",
-          "positionGroup": "DEF",
-          "positionLabel": "Defensa",
-          "age": null,
-          "birthDate": null,
-          "heightCm": 195,
-          "weightKg": null,
-          "preferredFoot": null,
-          "nationality": "Italy",
-          "nationalityCode": null,
-          "photoKey": "pl-p:241998",
-          "availability": "available",
-          "injuryDetail": null,
-          "expectedReturn": null,
-          "stats": {
-            "appearances": 0,
-            "subIns": 0,
-            "goals": 0,
-            "assists": 0,
-            "shots": 0,
-            "shotsOnTarget": 0,
-            "foulsCommitted": 0,
-            "foulsSuffered": 0,
-            "yellowCards": 0,
-            "redCards": 0,
-            "offsides": 0,
-            "saves": 0,
-            "shotsFaced": 0,
-            "goalsConceded": 0
-          },
-          "candidatePicks": []
-        },
         {
           "id": "serie-b.l-r-vicenza.alessandro-bellemo",
           "slug": "alessandro-bellemo",
@@ -7140,43 +7103,6 @@
           "candidatePicks": []
         },
         {
-          "id": "serie-b.l-r-vicenza.federico-tonin",
-          "slug": "federico-tonin",
-          "name": "Federico Tonin",
-          "shortName": "F. Tonin",
-          "jersey": null,
-          "positionGroup": "FWD",
-          "positionLabel": "Delantero",
-          "age": null,
-          "birthDate": null,
-          "heightCm": 183,
-          "weightKg": null,
-          "preferredFoot": null,
-          "nationality": "Italy",
-          "nationalityCode": null,
-          "photoKey": "pl-p:241993",
-          "availability": "available",
-          "injuryDetail": null,
-          "expectedReturn": null,
-          "stats": {
-            "appearances": 0,
-            "subIns": 0,
-            "goals": 0,
-            "assists": 0,
-            "shots": 0,
-            "shotsOnTarget": 0,
-            "foulsCommitted": 0,
-            "foulsSuffered": 0,
-            "yellowCards": 0,
-            "redCards": 0,
-            "offsides": 0,
-            "saves": 0,
-            "shotsFaced": 0,
-            "goalsConceded": 0
-          },
-          "candidatePicks": []
-        },
-        {
           "id": "serie-b.l-r-vicenza.filippo-alessio",
           "slug": "filippo-alessio",
           "name": "Filippo Alessio",
@@ -7266,7 +7192,7 @@
           "nationality": "Italy",
           "nationalityCode": null,
           "photoKey": "pl-p:28827",
-          "availability": "injured",
+          "availability": "available",
           "injuryDetail": "Hip Injury",
           "expectedReturn": null,
           "stats": {
@@ -10275,7 +10201,7 @@
       "teamName": "Padova",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-10T01:18:54.991Z",
+      "updatedAt": "2026-12-11T04:09:52.373Z",
       "players": [
         {
           "id": "serie-b.padova.alessandro-capelli",
@@ -13820,7 +13746,7 @@
       "teamName": "Südtirol",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-10T01:18:54.991Z",
+      "updatedAt": "2026-12-11T04:09:52.373Z",
       "players": [
         {
           "id": "serie-b.sudtirol.alessandro-plizzari",
@@ -14940,7 +14866,7 @@
       "teamName": "US Avellino 1912",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-10T01:18:54.991Z",
+      "updatedAt": "2026-12-11T04:09:52.373Z",
       "players": [
         {
           "id": "serie-b.avellino.alessandro-di-bitonto",
@@ -14995,7 +14921,7 @@
           "nationality": "Italy",
           "nationalityCode": null,
           "photoKey": "pl-p:49331",
-          "availability": "injured",
+          "availability": "available",
           "injuryDetail": "Unknown",
           "expectedReturn": null,
           "stats": {

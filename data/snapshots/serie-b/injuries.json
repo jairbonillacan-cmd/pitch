@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "league": "serie-b",
-  "observedAt": "2026-12-10T01:18:54.991Z",
+  "observedAt": "2026-12-11T04:09:52.373Z",
   "source": "pitchlab-availability",
   "coverageStatus": "ok",
   "entries": [
@@ -12,7 +12,7 @@
       "status": "Baja",
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
-      "reportedAt": "2026-12-10T01:18:54.991Z"
+      "reportedAt": "2026-12-11T04:09:52.373Z"
     },
     {
       "teamId": "serie-b.padova",
@@ -21,16 +21,7 @@
       "status": "Baja",
       "detail": "Achilles Tendon Injury",
       "injuryType": "Achilles Tendon Injury",
-      "reportedAt": "2026-12-10T01:18:54.991Z"
-    },
-    {
-      "teamId": "serie-b.l-r-vicenza",
-      "player": "Frank Tsadjout",
-      "position": "Delantero",
-      "status": "Baja",
-      "detail": "Hip Injury",
-      "injuryType": "Hip Injury",
-      "reportedAt": "2026-12-10T01:18:54.991Z"
+      "reportedAt": "2026-12-11T04:09:52.373Z"
     },
     {
       "teamId": "serie-b.juve-stabia",
@@ -39,7 +30,7 @@
       "status": "Baja",
       "detail": "Unknown",
       "injuryType": "Unknown",
-      "reportedAt": "2026-12-10T01:18:54.991Z"
+      "reportedAt": "2026-12-11T04:09:52.373Z"
     },
     {
       "teamId": "serie-b.juve-stabia",
@@ -48,16 +39,7 @@
       "status": "Baja",
       "detail": "Unknown",
       "injuryType": "Unknown",
-      "reportedAt": "2026-12-10T01:18:54.991Z"
-    },
-    {
-      "teamId": "serie-b.avellino",
-      "player": "Andrea Favilli",
-      "position": "Delantero",
-      "status": "Baja",
-      "detail": "Unknown",
-      "injuryType": "Unknown",
-      "reportedAt": "2026-12-10T01:18:54.991Z"
+      "reportedAt": "2026-12-11T04:09:52.373Z"
     },
     {
       "teamId": "serie-b.avellino",
@@ -66,7 +48,7 @@
       "status": "Baja",
       "detail": "Calf Injury",
       "injuryType": "Calf Injury",
-      "reportedAt": "2026-12-10T01:18:54.991Z"
+      "reportedAt": "2026-12-11T04:09:52.373Z"
     },
     {
       "teamId": "serie-b.sudtirol",
@@ -75,7 +57,7 @@
       "status": "Baja",
       "detail": "Broken Foot",
       "injuryType": "Broken Foot",
-      "reportedAt": "2026-12-10T01:18:54.991Z"
+      "reportedAt": "2026-12-11T04:09:52.373Z"
     },
     {
       "teamId": "serie-b.sudtirol",
@@ -84,7 +66,7 @@
       "status": "Baja",
       "detail": "Strain Injury",
       "injuryType": "Strain Injury",
-      "reportedAt": "2026-12-10T01:18:54.991Z"
+      "reportedAt": "2026-12-11T04:09:52.373Z"
     },
     {
       "teamId": "serie-b.cremonese",
@@ -93,7 +75,16 @@
       "status": "Baja",
       "detail": "Unknown",
       "injuryType": "Unknown",
-      "reportedAt": "2026-12-10T01:18:54.991Z"
+      "reportedAt": "2026-12-11T04:09:52.373Z"
+    },
+    {
+      "teamId": "serie-b.catanzaro",
+      "player": "Jacopo Petriccione",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "yellow_card_accumulation_suspension",
+      "injuryType": "yellow_card_accumulation_suspension",
+      "reportedAt": "2026-12-11T04:09:52.373Z"
     },
     {
       "teamId": "serie-b.catanzaro",
@@ -102,7 +93,7 @@
       "status": "Baja",
       "detail": "Unknown",
       "injuryType": "Unknown",
-      "reportedAt": "2026-12-10T01:18:54.991Z"
+      "reportedAt": "2026-12-11T04:09:52.373Z"
     }
   ]
 }

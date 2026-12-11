@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "serie-a",
   "season": "serie-a-2026-27",
-  "updatedAt": "2026-12-10T20:06:09.963Z",
+  "updatedAt": "2026-12-11T04:17:04.142Z",
   "matches": [
     {
       "id": "serie-a:2026-27:genoa-cfc:napoli",
@@ -269,32 +269,10 @@
       "neutralSite": false
     },
     {
-      "id": "serie-a-sr-401874768",
+      "id": "serie-a:2026-27:bologna:sassuolo",
       "date": "2026-09-06",
-      "startTime": "2026-09-06T13:00Z",
-      "round": null,
-      "homeTeam": "serie-a.frosinone",
-      "awayTeam": "serie-a.venezia",
-      "homeScore": 3,
-      "awayScore": 2,
-      "neutralSite": false
-    },
-    {
-      "id": "serie-a-sr-401874987",
-      "date": "2026-09-06",
-      "startTime": "2026-09-06T13:00Z",
-      "round": null,
-      "homeTeam": "serie-a.parma",
-      "awayTeam": "serie-a.monza",
-      "homeScore": 1,
-      "awayScore": 1,
-      "neutralSite": false
-    },
-    {
-      "id": "serie-a-sr-401874751",
-      "date": "2026-09-06",
-      "startTime": "2026-09-06T16:00Z",
-      "round": null,
+      "startTime": "2026-09-06T12:00:00Z",
+      "round": "Jornada 3",
       "homeTeam": "serie-a.bologna",
       "awayTeam": "serie-a.sassuolo",
       "homeScore": 2,
@@ -302,12 +280,34 @@
       "neutralSite": false
     },
     {
-      "id": "serie-a-sr-401874954",
+      "id": "serie-a:2026-27:frosinone:venezia",
       "date": "2026-09-06",
-      "startTime": "2026-09-06T18:45Z",
-      "round": null,
+      "startTime": "2026-09-06T12:00:00Z",
+      "round": "Jornada 3",
+      "homeTeam": "serie-a.frosinone",
+      "awayTeam": "serie-a.venezia",
+      "homeScore": 3,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "serie-a:2026-27:juventus:milan",
+      "date": "2026-09-06",
+      "startTime": "2026-09-06T12:00:00Z",
+      "round": "Jornada 3",
       "homeTeam": "serie-a.juventus",
       "awayTeam": "serie-a.milan",
+      "homeScore": 1,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "serie-a:2026-27:parma:monza",
+      "date": "2026-09-06",
+      "startTime": "2026-09-06T12:00:00Z",
+      "round": "Jornada 3",
+      "homeTeam": "serie-a.parma",
+      "awayTeam": "serie-a.monza",
       "homeScore": 1,
       "awayScore": 1,
       "neutralSite": false

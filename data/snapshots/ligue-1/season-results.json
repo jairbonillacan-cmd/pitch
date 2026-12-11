@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "ligue-1",
   "season": "ligue-1-2026-27",
-  "updatedAt": "2026-12-10T20:06:09.963Z",
+  "updatedAt": "2026-12-11T04:17:04.142Z",
   "matches": [
     {
       "id": "ligue-1:2026-27:olympique-marseille:strasbourg",
@@ -247,21 +247,10 @@
       "neutralSite": false
     },
     {
-      "id": "ligue-1-sr-401876467",
+      "id": "ligue-1:2026-27:angers-sco:stade-rennais",
       "date": "2026-09-06",
-      "startTime": "2026-09-06T13:00Z",
-      "round": null,
-      "homeTeam": "ligue-1.es-troyes",
-      "awayTeam": "ligue-1.strasbourg-alsace",
-      "homeScore": 2,
-      "awayScore": 6,
-      "neutralSite": false
-    },
-    {
-      "id": "ligue-1-sr-401876475",
-      "date": "2026-09-06",
-      "startTime": "2026-09-06T15:15Z",
-      "round": null,
+      "startTime": "2026-09-06T12:00:00Z",
+      "round": "Jornada 3",
       "homeTeam": "ligue-1.angers-sco",
       "awayTeam": "ligue-1.stade-rennais",
       "homeScore": 1,
@@ -269,10 +258,21 @@
       "neutralSite": false
     },
     {
-      "id": "ligue-1-sr-401876471",
+      "id": "ligue-1:2026-27:estac-troyes:strasbourg",
       "date": "2026-09-06",
-      "startTime": "2026-09-06T18:45Z",
-      "round": null,
+      "startTime": "2026-09-06T12:00:00Z",
+      "round": "Jornada 3",
+      "homeTeam": "ligue-1.es-troyes",
+      "awayTeam": "ligue-1.strasbourg-alsace",
+      "homeScore": 2,
+      "awayScore": 6,
+      "neutralSite": false
+    },
+    {
+      "id": "ligue-1:2026-27:olympique-marseille:paris",
+      "date": "2026-09-06",
+      "startTime": "2026-09-06T12:00:00Z",
+      "round": "Jornada 3",
       "homeTeam": "ligue-1.olympique-marseille",
       "awayTeam": "ligue-1.paris",
       "homeScore": 2,

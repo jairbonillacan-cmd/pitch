@@ -5,55 +5,11 @@
   "season": "brasileirao-b-2026",
   "seasonLabel": "2026",
   "periodLabel": "League phase · Matchday 37",
-  "updatedAt": "2026-12-10T01:18:54.991Z",
+  "updatedAt": "2026-12-11T04:09:52.373Z",
   "source": "pitchlab-football-v2",
   "provenance": "derived",
   "isDemo": false,
   "teamRates": {
-    "brasileirao-b.america-mineiro": {
-      "teamId": "brasileirao-b.america-mineiro",
-      "name": "América Mineiro",
-      "shortName": "América Mineiro",
-      "code": "AME",
-      "forPerGame": 0.7727272727272727,
-      "againstPerGame": 1.3636363636363635,
-      "gamesPlayed": 22,
-      "adjustedFor": 0.7118271371986751,
-      "adjustedAgainst": 1.0815398587790093
-    },
-    "brasileirao-b.londrina": {
-      "teamId": "brasileirao-b.londrina",
-      "name": "Londrina",
-      "shortName": "Londrina",
-      "code": "LON",
-      "forPerGame": 1.0454545454545454,
-      "againstPerGame": 1.5909090909090908,
-      "gamesPlayed": 22,
-      "adjustedFor": 0.9028930042193716,
-      "adjustedAgainst": 1.2473445605296472
-    },
-    "brasileirao-b.ceara": {
-      "teamId": "brasileirao-b.ceara",
-      "name": "Ceará",
-      "shortName": "Ceará",
-      "code": "CEA",
-      "forPerGame": 1.0909090909090908,
-      "againstPerGame": 1.2727272727272727,
-      "gamesPlayed": 22,
-      "adjustedFor": 0.9125292003555262,
-      "adjustedAgainst": 1.0241466565508717
-    },
-    "brasileirao-b.athletic": {
-      "teamId": "brasileirao-b.athletic",
-      "name": "Athletic Club",
-      "shortName": "Athletic",
-      "code": "ATH",
-      "forPerGame": 1.3636363636363635,
-      "againstPerGame": 1.3636363636363635,
-      "gamesPlayed": 22,
-      "adjustedFor": 1.1163205302421078,
-      "adjustedAgainst": 1.0953190151024004
-    },
     "brasileirao-b.crb": {
       "teamId": "brasileirao-b.crb",
       "name": "CRB",
@@ -62,8 +18,8 @@
       "forPerGame": 1.5238095238095237,
       "againstPerGame": 1,
       "gamesPlayed": 21,
-      "adjustedFor": 1.171743817366181,
-      "adjustedAgainst": 0.8965794603335608
+      "adjustedFor": 1.1715661165079612,
+      "adjustedAgainst": 0.8970459945056483
     },
     "brasileirao-b.nautico": {
       "teamId": "brasileirao-b.nautico",
@@ -73,8 +29,8 @@
       "forPerGame": 0.9523809523809523,
       "againstPerGame": 1.4285714285714286,
       "gamesPlayed": 21,
-      "adjustedFor": 0.8267437126073932,
-      "adjustedAgainst": 1.1414658019667623
+      "adjustedFor": 0.8279248061927501,
+      "adjustedAgainst": 1.1434157220915975
     },
     "brasileirao-b.sao-bernardo": {
       "teamId": "brasileirao-b.sao-bernardo",
@@ -84,8 +40,8 @@
       "forPerGame": 1.4761904761904763,
       "againstPerGame": 1.3333333333333333,
       "gamesPlayed": 21,
-      "adjustedFor": 1.1678185456214547,
-      "adjustedAgainst": 1.0644313650901795
+      "adjustedFor": 1.1669219546682126,
+      "adjustedAgainst": 1.0650394707091415
     },
     "brasileirao-b.avai": {
       "teamId": "brasileirao-b.avai",
@@ -95,8 +51,8 @@
       "forPerGame": 0.9047619047619048,
       "againstPerGame": 1.0952380952380953,
       "gamesPlayed": 21,
-      "adjustedFor": 0.8043526603631288,
-      "adjustedAgainst": 0.9198004718085879
+      "adjustedFor": 0.8055645226315702,
+      "adjustedAgainst": 0.9216484480710471
     },
     "brasileirao-b.juventude": {
       "teamId": "brasileirao-b.juventude",
@@ -106,8 +62,8 @@
       "forPerGame": 1.619047619047619,
       "againstPerGame": 0.8571428571428571,
       "gamesPlayed": 21,
-      "adjustedFor": 1.2612327704940045,
-      "adjustedAgainst": 0.7924846366156956
+      "adjustedFor": 1.2618773494798237,
+      "adjustedAgainst": 0.7941981210705402
     },
     "brasileirao-b.cuiaba": {
       "teamId": "brasileirao-b.cuiaba",
@@ -117,8 +73,41 @@
       "forPerGame": 0.9523809523809523,
       "againstPerGame": 1.0476190476190477,
       "gamesPlayed": 21,
-      "adjustedFor": 0.8382308277722378,
-      "adjustedAgainst": 0.8763810178656832
+      "adjustedFor": 0.8397924961970098,
+      "adjustedAgainst": 0.8783277244098161
+    },
+    "brasileirao-b.america-mineiro": {
+      "teamId": "brasileirao-b.america-mineiro",
+      "name": "América Mineiro",
+      "shortName": "América Mineiro",
+      "code": "AME",
+      "forPerGame": 0.7619047619047619,
+      "againstPerGame": 1.380952380952381,
+      "gamesPlayed": 21,
+      "adjustedFor": 0.719382227815779,
+      "adjustedAgainst": 1.0824031420737508
+    },
+    "brasileirao-b.ceara": {
+      "teamId": "brasileirao-b.ceara",
+      "name": "Ceará",
+      "shortName": "Ceará",
+      "code": "CEA",
+      "forPerGame": 1.1428571428571428,
+      "againstPerGame": 1.3333333333333333,
+      "gamesPlayed": 21,
+      "adjustedFor": 0.9511924661986495,
+      "adjustedAgainst": 1.056277577024339
+    },
+    "brasileirao-b.londrina": {
+      "teamId": "brasileirao-b.londrina",
+      "name": "Londrina",
+      "shortName": "Londrina",
+      "code": "LON",
+      "forPerGame": 1.0476190476190477,
+      "againstPerGame": 1.619047619047619,
+      "gamesPlayed": 21,
+      "adjustedFor": 0.9050690648984603,
+      "adjustedAgainst": 1.254967510660792
     },
     "brasileirao-b.botafogo-sp": {
       "teamId": "brasileirao-b.botafogo-sp",
@@ -128,8 +117,8 @@
       "forPerGame": 1.1904761904761905,
       "againstPerGame": 1.0952380952380953,
       "gamesPlayed": 21,
-      "adjustedFor": 0.9733784389765007,
-      "adjustedAgainst": 0.9081401867189728
+      "adjustedFor": 0.9744399651127912,
+      "adjustedAgainst": 0.9099804589846908
     },
     "brasileirao-b.fortaleza": {
       "teamId": "brasileirao-b.fortaleza",
@@ -139,8 +128,8 @@
       "forPerGame": 1.173913043478261,
       "againstPerGame": 0.7391304347826086,
       "gamesPlayed": 23,
-      "adjustedFor": 0.9856397957197247,
-      "adjustedAgainst": 0.7123210161011454
+      "adjustedFor": 0.9866280978561153,
+      "adjustedAgainst": 0.7145615292797872
     },
     "brasileirao-b.gremio-novorizontino": {
       "teamId": "brasileirao-b.gremio-novorizontino",
@@ -150,8 +139,8 @@
       "forPerGame": 1.8571428571428572,
       "againstPerGame": 0.7619047619047619,
       "gamesPlayed": 21,
-      "adjustedFor": 1.3851540864196763,
-      "adjustedAgainst": 0.7390733800828004
+      "adjustedFor": 1.3862730358918551,
+      "adjustedAgainst": 0.7408166962285896
     },
     "brasileirao-b.sport-recife": {
       "teamId": "brasileirao-b.sport-recife",
@@ -161,8 +150,8 @@
       "forPerGame": 1.5238095238095237,
       "againstPerGame": 1.2857142857142858,
       "gamesPlayed": 21,
-      "adjustedFor": 1.1876875932381812,
-      "adjustedAgainst": 1.0360638487987566
+      "adjustedFor": 1.1889605449839427,
+      "adjustedAgainst": 1.037344063036982
     },
     "brasileirao-b.operario-pr": {
       "teamId": "brasileirao-b.operario-pr",
@@ -172,8 +161,8 @@
       "forPerGame": 1.380952380952381,
       "againstPerGame": 1.5238095238095237,
       "gamesPlayed": 21,
-      "adjustedFor": 1.0792822457028914,
-      "adjustedAgainst": 1.1775955438552543
+      "adjustedFor": 1.079955856948003,
+      "adjustedAgainst": 1.1791359520106082
     },
     "brasileirao-b.ponte-preta": {
       "teamId": "brasileirao-b.ponte-preta",
@@ -183,8 +172,8 @@
       "forPerGame": 0.47619047619047616,
       "againstPerGame": 2.2857142857142856,
       "gamesPlayed": 21,
-      "adjustedFor": 0.5635416069635477,
-      "adjustedAgainst": 1.6042299032668244
+      "adjustedFor": 0.5656550252741355,
+      "adjustedAgainst": 1.605337349483138
     },
     "brasileirao-b.goias": {
       "teamId": "brasileirao-b.goias",
@@ -194,8 +183,8 @@
       "forPerGame": 1,
       "againstPerGame": 1,
       "gamesPlayed": 21,
-      "adjustedFor": 0.8408050060706987,
-      "adjustedAgainst": 0.874750927692729
+      "adjustedFor": 0.8422788362255611,
+      "adjustedAgainst": 0.876342256124603
     },
     "brasileirao-b.criciuma": {
       "teamId": "brasileirao-b.criciuma",
@@ -205,8 +194,8 @@
       "forPerGame": 0.8260869565217391,
       "againstPerGame": 0.9565217391304348,
       "gamesPlayed": 23,
-      "adjustedFor": 0.7692555343548163,
-      "adjustedAgainst": 0.8163538560399725
+      "adjustedFor": 0.7711824364789046,
+      "adjustedAgainst": 0.8182210583135475
     },
     "brasileirao-b.vila-nova": {
       "teamId": "brasileirao-b.vila-nova",
@@ -216,8 +205,8 @@
       "forPerGame": 1.3478260869565217,
       "againstPerGame": 0.9130434782608695,
       "gamesPlayed": 23,
-      "adjustedFor": 1.102274471136379,
-      "adjustedAgainst": 0.8142639746766409
+      "adjustedFor": 1.1034549617802756,
+      "adjustedAgainst": 0.8164422529139977
     },
     "brasileirao-b.atletico-goianiense": {
       "teamId": "brasileirao-b.atletico-goianiense",
@@ -227,8 +216,19 @@
       "forPerGame": 1.2173913043478262,
       "againstPerGame": 0.8260869565217391,
       "gamesPlayed": 23,
-      "adjustedFor": 1.0074472937507517,
-      "adjustedAgainst": 0.7578757192060553
+      "adjustedFor": 1.0074063818710466,
+      "adjustedAgainst": 0.7593092505438707
+    },
+    "brasileirao-b.athletic": {
+      "teamId": "brasileirao-b.athletic",
+      "name": "Athletic Club",
+      "shortName": "Athletic",
+      "code": "ATH",
+      "forPerGame": 1.4285714285714286,
+      "againstPerGame": 1.4285714285714286,
+      "gamesPlayed": 21,
+      "adjustedFor": 1.1488281964120988,
+      "adjustedAgainst": 1.134095707275344
     }
   },
   "games": [
@@ -262,7 +262,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-12-10T01:18:54.991Z",
+        "observedAt": "2026-12-11T04:09:52.373Z",
         "source": "pitchlab-feed"
       }
     },
@@ -296,7 +296,7 @@
       "result": {
         "home": 0,
         "away": 1,
-        "observedAt": "2026-12-10T01:18:54.991Z",
+        "observedAt": "2026-12-11T04:09:52.373Z",
         "source": "pitchlab-feed"
       }
     },
@@ -330,7 +330,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-10T01:18:54.991Z",
+        "observedAt": "2026-12-11T04:09:52.373Z",
         "source": "pitchlab-feed"
       }
     },
@@ -363,7 +363,7 @@
       "result": {
         "home": 0,
         "away": 2,
-        "observedAt": "2026-12-10T01:18:54.991Z",
+        "observedAt": "2026-12-11T04:09:52.373Z",
         "source": "pitchlab-feed"
       }
     },
@@ -396,7 +396,7 @@
       "result": {
         "home": 2,
         "away": 2,
-        "observedAt": "2026-12-10T01:18:54.991Z",
+        "observedAt": "2026-12-11T04:09:52.373Z",
         "source": "pitchlab-feed"
       }
     },
@@ -430,7 +430,7 @@
       "result": {
         "home": 3,
         "away": 0,
-        "observedAt": "2026-12-10T01:18:54.991Z",
+        "observedAt": "2026-12-11T04:09:52.373Z",
         "source": "pitchlab-feed"
       }
     },
@@ -464,7 +464,7 @@
       "result": {
         "home": 2,
         "away": 0,
-        "observedAt": "2026-12-10T01:18:54.991Z",
+        "observedAt": "2026-12-11T04:09:52.373Z",
         "source": "pitchlab-feed"
       }
     },
@@ -498,7 +498,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-12-10T01:18:54.991Z",
+        "observedAt": "2026-12-11T04:09:52.373Z",
         "source": "pitchlab-feed"
       }
     },
@@ -532,7 +532,7 @@
       "result": {
         "home": 0,
         "away": 1,
-        "observedAt": "2026-12-10T01:18:54.991Z",
+        "observedAt": "2026-12-11T04:09:52.373Z",
         "source": "pitchlab-feed"
       }
     },
@@ -566,7 +566,7 @@
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-12-10T01:18:54.991Z",
+        "observedAt": "2026-12-11T04:09:52.373Z",
         "source": "pitchlab-feed"
       }
     },
@@ -600,7 +600,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-12-10T01:18:54.991Z",
+        "observedAt": "2026-12-11T04:09:52.373Z",
         "source": "pitchlab-feed"
       }
     },
@@ -634,7 +634,7 @@
       "result": {
         "home": 0,
         "away": 2,
-        "observedAt": "2026-12-10T01:18:54.991Z",
+        "observedAt": "2026-12-11T04:09:52.373Z",
         "source": "pitchlab-feed"
       }
     },
@@ -668,7 +668,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-12-10T01:18:54.991Z",
+        "observedAt": "2026-12-11T04:09:52.373Z",
         "source": "pitchlab-feed"
       }
     },
@@ -702,7 +702,7 @@
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-12-10T01:18:54.991Z",
+        "observedAt": "2026-12-11T04:09:52.373Z",
         "source": "pitchlab-feed"
       }
     },
@@ -736,7 +736,7 @@
       "result": {
         "home": 2,
         "away": 0,
-        "observedAt": "2026-12-10T01:18:54.991Z",
+        "observedAt": "2026-12-11T04:09:52.373Z",
         "source": "pitchlab-feed"
       }
     },
@@ -770,7 +770,7 @@
       "result": {
         "home": 2,
         "away": 0,
-        "observedAt": "2026-12-10T01:18:54.991Z",
+        "observedAt": "2026-12-11T04:09:52.373Z",
         "source": "pitchlab-feed"
       }
     }
@@ -1214,11 +1214,11 @@
         "referee": "Wagner do Nascimento Magalhaes",
         "refereeStats": {
           "country": "Brazil",
-          "matches": 74,
-          "avgYellow": 5.05,
-          "avgRed": 0.16,
+          "matches": 75,
+          "avgYellow": 5.04,
+          "avgRed": 0.19,
           "avgFouls": 27.5,
-          "avgGoals": 2.66
+          "avgGoals": 2.68
         },
         "weather": {
           "description": "cloudy",
@@ -3494,7 +3494,7 @@
         "referee": "Anderson Daronco",
         "refereeStats": {
           "country": "Brazil",
-          "matches": 111,
+          "matches": 113,
           "avgYellow": 4.85,
           "avgRed": 0.32,
           "avgFouls": 26.3,
@@ -4414,11 +4414,11 @@
         "referee": "Raphael Claus",
         "refereeStats": {
           "country": "Brazil",
-          "matches": 102,
-          "avgYellow": 3.93,
-          "avgRed": 0.25,
+          "matches": 103,
+          "avgYellow": 3.96,
+          "avgRed": 0.24,
           "avgFouls": 22.8,
-          "avgGoals": 2.27
+          "avgGoals": 2.29
         },
         "weather": {
           "description": "clear",
@@ -4874,10 +4874,10 @@
         "referee": "Wilton Pereira Sampaio",
         "refereeStats": {
           "country": "Brazil",
-          "matches": 102,
-          "avgYellow": 5.1,
-          "avgRed": 0.21,
-          "avgFouls": 26.6,
+          "matches": 103,
+          "avgYellow": 5.09,
+          "avgRed": 0.2,
+          "avgFouls": 26.5,
           "avgGoals": 2.43
         },
         "weather": {
@@ -5334,11 +5334,11 @@
         "referee": "Paulo Cesar Zanovelli da Silva",
         "refereeStats": {
           "country": "Brazil",
-          "matches": 78,
-          "avgYellow": 5.13,
-          "avgRed": 0.41,
-          "avgFouls": 28,
-          "avgGoals": 2.36
+          "matches": 80,
+          "avgYellow": 5.1,
+          "avgRed": 0.4,
+          "avgFouls": 27.9,
+          "avgGoals": 2.4
         },
         "weather": {
           "description": "clear",
@@ -6750,11 +6750,11 @@
         "referee": "Rafael Rodrigo Klein",
         "refereeStats": {
           "country": "Brazil",
-          "matches": 98,
-          "avgYellow": 4.83,
+          "matches": 100,
+          "avgYellow": 4.84,
           "avgRed": 0.42,
-          "avgFouls": 26.6,
-          "avgGoals": 2.19
+          "avgFouls": 26.4,
+          "avgGoals": 2.21
         },
         "weather": {
           "description": "clear",
@@ -7742,7 +7742,7 @@
         "referee": "Anderson Daronco",
         "refereeStats": {
           "country": "Brazil",
-          "matches": 111,
+          "matches": 113,
           "avgYellow": 4.85,
           "avgRed": 0.32,
           "avgFouls": 26.3,
@@ -8237,11 +8237,11 @@
         "referee": "Raphael Claus",
         "refereeStats": {
           "country": "Brazil",
-          "matches": 102,
-          "avgYellow": 3.93,
-          "avgRed": 0.25,
+          "matches": 103,
+          "avgYellow": 3.96,
+          "avgRed": 0.24,
           "avgFouls": 22.8,
-          "avgGoals": 2.27
+          "avgGoals": 2.29
         },
         "weather": {
           "description": "cloudy",
@@ -8482,26 +8482,6 @@
       ]
     },
     {
-      "teamId": "brasileirao-b.ceara",
-      "name": "Ceará",
-      "shortName": "Ceará",
-      "code": "CEA",
-      "played": 22,
-      "won": 7,
-      "drawn": 6,
-      "lost": 9,
-      "goalsFor": 24,
-      "goalsAgainst": 28,
-      "points": 27,
-      "form": [
-        "D",
-        "L",
-        "L",
-        "L",
-        "D"
-      ]
-    },
-    {
       "teamId": "brasileirao-b.avai",
       "name": "Avaí",
       "shortName": "Avaí",
@@ -8522,26 +8502,6 @@
       ]
     },
     {
-      "teamId": "brasileirao-b.athletic",
-      "name": "Athletic Club",
-      "shortName": "Athletic",
-      "code": "ATH",
-      "played": 22,
-      "won": 6,
-      "drawn": 8,
-      "lost": 8,
-      "goalsFor": 30,
-      "goalsAgainst": 30,
-      "points": 26,
-      "form": [
-        "D",
-        "L",
-        "W",
-        "L",
-        "D"
-      ]
-    },
-    {
       "teamId": "brasileirao-b.operario-pr",
       "name": "Operário-PR",
       "shortName": "Operário-PR",
@@ -8559,6 +8519,46 @@
         "L",
         "W",
         "W"
+      ]
+    },
+    {
+      "teamId": "brasileirao-b.ceara",
+      "name": "Ceará",
+      "shortName": "Ceará",
+      "code": "CEA",
+      "played": 21,
+      "won": 7,
+      "drawn": 5,
+      "lost": 9,
+      "goalsFor": 24,
+      "goalsAgainst": 28,
+      "points": 26,
+      "form": [
+        "D",
+        "L",
+        "L",
+        "L",
+        "D"
+      ]
+    },
+    {
+      "teamId": "brasileirao-b.athletic",
+      "name": "Athletic Club",
+      "shortName": "Athletic",
+      "code": "ATH",
+      "played": 21,
+      "won": 6,
+      "drawn": 7,
+      "lost": 8,
+      "goalsFor": 30,
+      "goalsAgainst": 30,
+      "points": 25,
+      "form": [
+        "D",
+        "L",
+        "W",
+        "L",
+        "D"
       ]
     },
     {
@@ -8606,13 +8606,13 @@
       "name": "América Mineiro",
       "shortName": "América Mineiro",
       "code": "AME",
-      "played": 22,
+      "played": 21,
       "won": 7,
-      "drawn": 2,
+      "drawn": 1,
       "lost": 13,
-      "goalsFor": 17,
-      "goalsAgainst": 30,
-      "points": 23,
+      "goalsFor": 16,
+      "goalsAgainst": 29,
+      "points": 22,
       "form": [
         "W",
         "W",
@@ -8626,13 +8626,13 @@
       "name": "Londrina",
       "shortName": "Londrina",
       "code": "LON",
-      "played": 22,
+      "played": 21,
       "won": 4,
-      "drawn": 5,
+      "drawn": 4,
       "lost": 13,
-      "goalsFor": 23,
-      "goalsAgainst": 35,
-      "points": 17,
+      "goalsFor": 22,
+      "goalsAgainst": 34,
+      "points": 16,
       "form": [
         "W",
         "L",

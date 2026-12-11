@@ -5,7 +5,7 @@
   "season": "nfl-2026",
   "seasonLabel": "2026",
   "periodLabel": "Semana 14",
-  "updatedAt": "2026-12-10T20:06:09.963Z",
+  "updatedAt": "2026-12-11T04:17:04.142Z",
   "source": "nflverse",
   "provenance": "derived",
   "isDemo": false,
@@ -1175,7 +1175,10 @@
           "away": 5
         }
       },
-      "picksAt": "2026-12-08T05:47:43.858Z"
+      "picksAt": "2026-12-08T05:47:43.858Z",
+      "matchContext": {
+        "referee": "Bill Vinovich"
+      }
     },
     "nfl-2026-w14-tampa-bay-buccaneers-baltimore-ravens": {
       "game": "nfl-2026-w14-tampa-bay-buccaneers-baltimore-ravens",

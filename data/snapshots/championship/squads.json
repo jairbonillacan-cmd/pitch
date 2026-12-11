@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "championship",
   "seasonLabel": "2026/27",
-  "observedAt": "2026-12-10T01:18:54.991Z",
+  "observedAt": "2026-12-11T04:09:52.373Z",
   "teams": [
     {
       "teamId": "championship.birmingham-city",
@@ -10,7 +10,7 @@
       "teamName": "Birmingham City",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-10T01:18:54.991Z",
+      "updatedAt": "2026-12-11T04:09:52.373Z",
       "players": [
         {
           "id": "championship.birmingham-city.alex-cochrane",
@@ -3185,7 +3185,7 @@
       "teamName": "Burnley",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-10T01:18:54.991Z",
+      "updatedAt": "2026-12-11T04:09:52.373Z",
       "players": [
         {
           "id": "championship.burnley.aaron-ramsey",
@@ -3240,8 +3240,8 @@
           "nationality": "Benin",
           "nationalityCode": null,
           "photoKey": "pl-p:2486",
-          "availability": "available",
-          "injuryDetail": null,
+          "availability": "injured",
+          "injuryDetail": "Muscle Injury",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -3980,8 +3980,8 @@
           "nationality": "England",
           "nationalityCode": null,
           "photoKey": "pl-p:403",
-          "availability": "available",
-          "injuryDetail": null,
+          "availability": "injured",
+          "injuryDetail": "Muscle Injury",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -4379,7 +4379,7 @@
       "teamName": "Cardiff City",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-10T01:18:54.991Z",
+      "updatedAt": "2026-12-11T04:09:52.373Z",
       "players": [
         {
           "id": "championship.cardiff-city.alex-robertson",
@@ -4619,6 +4619,43 @@
           "nationality": "Wales",
           "nationalityCode": null,
           "photoKey": "pl-p:26939",
+          "availability": "available",
+          "injuryDetail": null,
+          "expectedReturn": null,
+          "stats": {
+            "appearances": 0,
+            "subIns": 0,
+            "goals": 0,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsSuffered": 0,
+            "yellowCards": 0,
+            "redCards": 0,
+            "offsides": 0,
+            "saves": 0,
+            "shotsFaced": 0,
+            "goalsConceded": 0
+          },
+          "candidatePicks": []
+        },
+        {
+          "id": "championship.cardiff-city.dakarai-mafico",
+          "slug": "dakarai-mafico",
+          "name": "Dakarai Mafico",
+          "shortName": "D. Mafico",
+          "jersey": "22",
+          "positionGroup": "MID",
+          "positionLabel": "Mediocampista",
+          "age": 20,
+          "birthDate": "2006-12-07",
+          "heightCm": null,
+          "weightKg": null,
+          "preferredFoot": "L",
+          "nationality": "Wales",
+          "nationalityCode": null,
+          "photoKey": "pl-p:30015",
           "availability": "available",
           "injuryDetail": null,
           "expectedReturn": null,
@@ -5462,7 +5499,7 @@
       "teamName": "Charlton Athletic",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-10T01:18:54.991Z",
+      "updatedAt": "2026-12-11T04:09:52.373Z",
       "players": [
         {
           "id": "championship.charlton-athletic.alan-mwamba",
@@ -5513,7 +5550,7 @@
           "birthDate": "2006-09-15",
           "heightCm": 180,
           "weightKg": null,
-          "preferredFoot": null,
+          "preferredFoot": "R",
           "nationality": "England",
           "nationalityCode": null,
           "photoKey": "pl-p:62879",
@@ -6323,7 +6360,7 @@
           "jersey": "15",
           "positionGroup": "MID",
           "positionLabel": "Mediocampista",
-          "age": 31,
+          "age": 32,
           "birthDate": "1994-12-11",
           "heightCm": 185,
           "weightKg": null,
@@ -6656,7 +6693,7 @@
       "teamName": "Lincoln City",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-10T01:18:54.991Z",
+      "updatedAt": "2026-12-11T04:09:52.373Z",
       "players": [
         {
           "id": "championship.lincoln-city.adam-reach",
@@ -6822,43 +6859,6 @@
           "nationality": "England",
           "nationalityCode": null,
           "photoKey": "pl-p:43878",
-          "availability": "available",
-          "injuryDetail": null,
-          "expectedReturn": null,
-          "stats": {
-            "appearances": 0,
-            "subIns": 0,
-            "goals": 0,
-            "assists": 0,
-            "shots": 0,
-            "shotsOnTarget": 0,
-            "foulsCommitted": 0,
-            "foulsSuffered": 0,
-            "yellowCards": 0,
-            "redCards": 0,
-            "offsides": 0,
-            "saves": 0,
-            "shotsFaced": 0,
-            "goalsConceded": 0
-          },
-          "candidatePicks": []
-        },
-        {
-          "id": "championship.lincoln-city.charlie-ward",
-          "slug": "charlie-ward",
-          "name": "Charlie Ward",
-          "shortName": "C. Ward",
-          "jersey": null,
-          "positionGroup": "MID",
-          "positionLabel": "Mediocampista",
-          "age": 33,
-          "birthDate": "1993-01-03",
-          "heightCm": 188,
-          "weightKg": null,
-          "preferredFoot": "R",
-          "nationality": "England",
-          "nationalityCode": null,
-          "photoKey": "pl-p:148643",
           "availability": "available",
           "injuryDetail": null,
           "expectedReturn": null,
@@ -7192,8 +7192,8 @@
           "nationality": "Ukraine",
           "nationalityCode": null,
           "photoKey": "pl-p:33537",
-          "availability": "available",
-          "injuryDetail": null,
+          "availability": "injured",
+          "injuryDetail": "Muscle Injury",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -7776,7 +7776,7 @@
       "teamName": "Norwich City",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-10T01:18:54.991Z",
+      "updatedAt": "2026-12-11T04:09:52.373Z",
       "players": [
         {
           "id": "championship.norwich-city.ali-ahmed",
@@ -10127,7 +10127,7 @@
       "teamName": "Preston North End",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-10T01:18:54.991Z",
+      "updatedAt": "2026-12-11T04:09:52.373Z",
       "players": [
         {
           "id": "championship.preston-north-end.alfie-devine",
@@ -11181,8 +11181,8 @@
           "nationality": "England",
           "nationalityCode": null,
           "photoKey": "pl-p:6363",
-          "availability": "available",
-          "injuryDetail": null,
+          "availability": "suspended",
+          "injuryDetail": "yellow_or_red_card_suspension",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -16514,7 +16514,7 @@
       "teamName": "Wrexham",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-10T01:18:54.991Z",
+      "updatedAt": "2026-12-11T04:09:52.373Z",
       "players": [
         {
           "id": "championship.wrexham.aaron-james",
@@ -17014,7 +17014,7 @@
           "nationalityCode": null,
           "photoKey": "pl-p:6933",
           "availability": "doubtful",
-          "injuryDetail": "Muscle Injury",
+          "injuryDetail": "Hamstring Injury",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -17383,7 +17383,7 @@
           "nationality": "Wales",
           "nationalityCode": null,
           "photoKey": "pl-p:6555",
-          "availability": "injured",
+          "availability": "available",
           "injuryDetail": "Thigh Injury",
           "expectedReturn": null,
           "stats": {
@@ -17568,7 +17568,7 @@
           "nationality": "England",
           "nationalityCode": null,
           "photoKey": "pl-p:33822",
-          "availability": "injured",
+          "availability": "available",
           "injuryDetail": "Hamstring Injury",
           "expectedReturn": null,
           "stats": {

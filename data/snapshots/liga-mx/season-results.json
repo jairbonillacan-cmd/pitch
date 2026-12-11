@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "liga-mx",
   "season": "liga-mx-2026-apertura",
-  "updatedAt": "2026-12-10T20:06:09.963Z",
+  "updatedAt": "2026-12-11T04:17:04.142Z",
   "matches": [
     {
       "id": "mx-2026-j1-necaxa-atlante-401877045",
@@ -1816,6 +1816,17 @@
       "homeTeam": "liga-mx.chivas",
       "awayTeam": "liga-mx.monterrey",
       "homeScore": 1,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "mx-2026-lg-cruz-azul-chivas-401938871",
+      "date": "2026-12-11",
+      "startTime": "2026-12-11T02:00Z",
+      "round": "Liguilla",
+      "homeTeam": "liga-mx.cruz-azul",
+      "awayTeam": "liga-mx.chivas",
+      "homeScore": 2,
       "awayScore": 1,
       "neutralSite": false
     }

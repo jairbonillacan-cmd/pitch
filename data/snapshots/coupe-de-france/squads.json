@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "coupe-de-france",
   "seasonLabel": "2026/27",
-  "observedAt": "2026-12-10T01:18:54.991Z",
+  "observedAt": "2026-12-11T04:09:52.373Z",
   "teams": [
     {
       "teamId": "coupe-de-france.furiani-agliani",
@@ -10,7 +10,7 @@
       "teamName": "AS Furiani Agliani",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-10T01:18:54.991Z",
+      "updatedAt": "2026-12-11T04:09:52.373Z",
       "players": [
         {
           "id": "coupe-de-france.furiani-agliani.adrien-pianelli-balisoni",
@@ -1019,7 +1019,7 @@
       "teamName": "FC Bressuire",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-10T01:18:54.991Z",
+      "updatedAt": "2026-12-11T04:09:52.373Z",
       "players": []
     },
     {
@@ -1028,7 +1028,7 @@
       "teamName": "La Baule Le Pouliguen",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-10T01:18:54.991Z",
+      "updatedAt": "2026-12-11T04:09:52.373Z",
       "players": []
     },
     {
@@ -1037,7 +1037,7 @@
       "teamName": "Nancy",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-10T01:18:54.991Z",
+      "updatedAt": "2026-12-11T04:09:52.373Z",
       "players": [
         {
           "id": "coupe-de-france.nancy.adrian-dabasse",
@@ -2231,7 +2231,7 @@
       "teamName": "Puissalicon Magalas",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-10T01:18:54.991Z",
+      "updatedAt": "2026-12-11T04:09:52.373Z",
       "players": []
     },
     {
@@ -2240,7 +2240,7 @@
       "teamName": "Riviera FC",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-10T01:18:54.991Z",
+      "updatedAt": "2026-12-11T04:09:52.373Z",
       "players": [
         {
           "id": "coupe-de-france.riviera.akram-el-mardi",
@@ -2946,43 +2946,6 @@
           "candidatePicks": []
         },
         {
-          "id": "coupe-de-france.riviera.loic-gagnon",
-          "slug": "loic-gagnon",
-          "name": "Loic Gagnon",
-          "shortName": "L. Gagnon",
-          "jersey": "7",
-          "positionGroup": "FWD",
-          "positionLabel": "Delantero",
-          "age": 35,
-          "birthDate": "1991-01-21",
-          "heightCm": 173,
-          "weightKg": null,
-          "preferredFoot": "B",
-          "nationality": "France",
-          "nationalityCode": null,
-          "photoKey": "pl-p:40760",
-          "availability": "available",
-          "injuryDetail": null,
-          "expectedReturn": null,
-          "stats": {
-            "appearances": 0,
-            "subIns": 0,
-            "goals": 0,
-            "assists": 0,
-            "shots": 0,
-            "shotsOnTarget": 0,
-            "foulsCommitted": 0,
-            "foulsSuffered": 0,
-            "yellowCards": 0,
-            "redCards": 0,
-            "offsides": 0,
-            "saves": 0,
-            "shotsFaced": 0,
-            "goalsConceded": 0
-          },
-          "candidatePicks": []
-        },
-        {
           "id": "coupe-de-france.riviera.ludovic-ouedraogo",
           "slug": "ludovic-ouedraogo",
           "name": "Ludovic Ouedraogo",
@@ -3425,6 +3388,43 @@
             "goalsConceded": 0
           },
           "candidatePicks": []
+        },
+        {
+          "id": "coupe-de-france.riviera.yacine-atarsia",
+          "slug": "yacine-atarsia",
+          "name": "Yacine Atarsia",
+          "shortName": "Y. Atarsia",
+          "jersey": "17",
+          "positionGroup": "FWD",
+          "positionLabel": "Delantero",
+          "age": null,
+          "birthDate": null,
+          "heightCm": null,
+          "weightKg": null,
+          "preferredFoot": null,
+          "nationality": "",
+          "nationalityCode": null,
+          "photoKey": "pl-p:129218",
+          "availability": "available",
+          "injuryDetail": null,
+          "expectedReturn": null,
+          "stats": {
+            "appearances": 0,
+            "subIns": 0,
+            "goals": 0,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsSuffered": 0,
+            "yellowCards": 0,
+            "redCards": 0,
+            "offsides": 0,
+            "saves": 0,
+            "shotsFaced": 0,
+            "goalsConceded": 0
+          },
+          "candidatePicks": []
         }
       ]
     },
@@ -3434,7 +3434,7 @@
       "teamName": "SC Massay",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-10T01:18:54.991Z",
+      "updatedAt": "2026-12-11T04:09:52.373Z",
       "players": []
     },
     {
@@ -3443,7 +3443,7 @@
       "teamName": "US Orléans",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-10T01:18:54.991Z",
+      "updatedAt": "2026-12-11T04:09:52.373Z",
       "players": [
         {
           "id": "coupe-de-france.orleans.abou-ba",

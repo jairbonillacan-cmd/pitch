@@ -1,0 +1,2173 @@
+{
+  "schemaVersion": 1,
+  "league": "liga-mx",
+  "logoUrl": "https://sports.bzzoiro.com/img/league/19/?bg=transparent",
+  "season": "liga-mx-2026-apertura",
+  "seasonLabel": "Apertura 2026",
+  "periodLabel": "Liguilla · Final",
+  "updatedAt": "2026-12-11T04:17:04.142Z",
+  "source": "bzzoiro",
+  "provenance": "derived",
+  "isDemo": false,
+  "teamRates": {
+    "liga-mx.america": {
+      "teamId": "liga-mx.america",
+      "name": "Club América",
+      "shortName": "América",
+      "code": "AME",
+      "logoUrl": "https://sports.bzzoiro.com/img/team/307/?bg=transparent",
+      "forPerGame": 2,
+      "againstPerGame": 1.368421052631579,
+      "gamesPlayed": 19,
+      "adjustedFor": 1.7078930105497605,
+      "adjustedAgainst": 1.2982581686684744
+    },
+    "liga-mx.atlante": {
+      "teamId": "liga-mx.atlante",
+      "name": "Atlante",
+      "shortName": "Atlante",
+      "code": "ATE",
+      "logoUrl": "https://sports.bzzoiro.com/img/team/3840/?bg=transparent",
+      "forPerGame": 0.9411764705882353,
+      "againstPerGame": 1.588235294117647,
+      "gamesPlayed": 17,
+      "adjustedFor": 1.0558064592414798,
+      "adjustedAgainst": 1.430519848218491
+    },
+    "liga-mx.atlas": {
+      "teamId": "liga-mx.atlas",
+      "name": "Atlas",
+      "shortName": "Atlas",
+      "code": "ATS",
+      "logoUrl": "https://sports.bzzoiro.com/img/team/305/?bg=transparent",
+      "forPerGame": 1.6842105263157894,
+      "againstPerGame": 1.9473684210526316,
+      "gamesPlayed": 19,
+      "adjustedFor": 1.530356052470214,
+      "adjustedAgainst": 1.6599732732040937
+    },
+    "liga-mx.atletico-san-luis": {
+      "teamId": "liga-mx.atletico-san-luis",
+      "name": "Atlético de San Luis",
+      "shortName": "Atl. San Luis",
+      "code": "ASL",
+      "logoUrl": "https://sports.bzzoiro.com/img/team/319/?bg=transparent",
+      "forPerGame": 1.1764705882352942,
+      "againstPerGame": 1.4705882352941178,
+      "gamesPlayed": 17,
+      "adjustedFor": 1.1857674241142806,
+      "adjustedAgainst": 1.3431154139496881
+    },
+    "liga-mx.chivas": {
+      "teamId": "liga-mx.chivas",
+      "name": "Chivas Guadalajara",
+      "shortName": "Chivas",
+      "code": "GDL",
+      "logoUrl": "https://sports.bzzoiro.com/img/team/320/?bg=transparent",
+      "forPerGame": 1.5454545454545454,
+      "againstPerGame": 0.9545454545454546,
+      "gamesPlayed": 22,
+      "adjustedFor": 1.4246257028013891,
+      "adjustedAgainst": 1.0009235452510328
+    },
+    "liga-mx.cruz-azul": {
+      "teamId": "liga-mx.cruz-azul",
+      "name": "Cruz Azul",
+      "shortName": "Cruz Azul",
+      "code": "CAZ",
+      "logoUrl": "https://sports.bzzoiro.com/img/team/314/?bg=transparent",
+      "forPerGame": 2.1818181818181817,
+      "againstPerGame": 1.4545454545454546,
+      "gamesPlayed": 22,
+      "adjustedFor": 1.8789370077627858,
+      "adjustedAgainst": 1.3256928132496841
+    },
+    "liga-mx.fc-juarez": {
+      "teamId": "liga-mx.fc-juarez",
+      "name": "FC Juárez",
+      "shortName": "Juárez",
+      "code": "JUA",
+      "logoUrl": "https://sports.bzzoiro.com/img/team/306/?bg=transparent",
+      "forPerGame": 0.9411764705882353,
+      "againstPerGame": 2.176470588235294,
+      "gamesPlayed": 17,
+      "adjustedFor": 1.0709851058389683,
+      "adjustedAgainst": 1.7430467713206894
+    },
+    "liga-mx.leon": {
+      "teamId": "liga-mx.leon",
+      "name": "Club León",
+      "shortName": "León",
+      "code": "LEO",
+      "logoUrl": "https://sports.bzzoiro.com/img/team/318/?bg=transparent",
+      "forPerGame": 1.4210526315789473,
+      "againstPerGame": 1.4736842105263157,
+      "gamesPlayed": 19,
+      "adjustedFor": 1.3418181102013633,
+      "adjustedAgainst": 1.337173154634191
+    },
+    "liga-mx.monterrey": {
+      "teamId": "liga-mx.monterrey",
+      "name": "Rayados de Monterrey",
+      "shortName": "Monterrey",
+      "code": "MTY",
+      "logoUrl": "https://sports.bzzoiro.com/img/team/317/?bg=transparent",
+      "forPerGame": 1.5238095238095237,
+      "againstPerGame": 1.2380952380952381,
+      "gamesPlayed": 21,
+      "adjustedFor": 1.43085415577456,
+      "adjustedAgainst": 1.1606770617054174
+    },
+    "liga-mx.necaxa": {
+      "teamId": "liga-mx.necaxa",
+      "name": "Necaxa",
+      "shortName": "Necaxa",
+      "code": "NEC",
+      "logoUrl": "https://sports.bzzoiro.com/img/team/311/?bg=transparent",
+      "forPerGame": 1.1176470588235294,
+      "againstPerGame": 1.7647058823529411,
+      "gamesPlayed": 17,
+      "adjustedFor": 1.1770196066232999,
+      "adjustedAgainst": 1.5393479291048477
+    },
+    "liga-mx.pachuca": {
+      "teamId": "liga-mx.pachuca",
+      "name": "Pachuca",
+      "shortName": "Pachuca",
+      "code": "PAC",
+      "logoUrl": "https://sports.bzzoiro.com/img/team/316/?bg=transparent",
+      "forPerGame": 1.7894736842105263,
+      "againstPerGame": 1.3157894736842106,
+      "gamesPlayed": 19,
+      "adjustedFor": 1.62356900286201,
+      "adjustedAgainst": 1.2747243183806514
+    },
+    "liga-mx.puebla": {
+      "teamId": "liga-mx.puebla",
+      "name": "Club Puebla",
+      "shortName": "Puebla",
+      "code": "PUE",
+      "logoUrl": "https://sports.bzzoiro.com/img/team/304/?bg=transparent",
+      "forPerGame": 1.1764705882352942,
+      "againstPerGame": 1.411764705882353,
+      "gamesPlayed": 17,
+      "adjustedFor": 1.1728596883495965,
+      "adjustedAgainst": 1.3151693101570197
+    },
+    "liga-mx.pumas-unam": {
+      "teamId": "liga-mx.pumas-unam",
+      "name": "Pumas UNAM",
+      "shortName": "Pumas",
+      "code": "PUM",
+      "logoUrl": "https://sports.bzzoiro.com/img/team/313/?bg=transparent",
+      "forPerGame": 1.411764705882353,
+      "againstPerGame": 1.6470588235294117,
+      "gamesPlayed": 17,
+      "adjustedFor": 1.3337500679056256,
+      "adjustedAgainst": 1.4710792269862125
+    },
+    "liga-mx.queretaro": {
+      "teamId": "liga-mx.queretaro",
+      "name": "Querétaro",
+      "shortName": "Querétaro",
+      "code": "QRO",
+      "logoUrl": "https://sports.bzzoiro.com/img/team/309/?bg=transparent",
+      "forPerGame": 1.1764705882352942,
+      "againstPerGame": 1.5294117647058822,
+      "gamesPlayed": 17,
+      "adjustedFor": 1.1896124684741358,
+      "adjustedAgainst": 1.4113608597575884
+    },
+    "liga-mx.santos-laguna": {
+      "teamId": "liga-mx.santos-laguna",
+      "name": "Santos Laguna",
+      "shortName": "Santos Laguna",
+      "code": "SAN",
+      "logoUrl": "https://sports.bzzoiro.com/img/team/312/?bg=transparent",
+      "forPerGame": 1.411764705882353,
+      "againstPerGame": 1.2941176470588236,
+      "gamesPlayed": 17,
+      "adjustedFor": 1.328780219304077,
+      "adjustedAgainst": 1.2727154145170079
+    },
+    "liga-mx.tigres-uanl": {
+      "teamId": "liga-mx.tigres-uanl",
+      "name": "Tigres UANL",
+      "shortName": "Tigres",
+      "code": "TIG",
+      "logoUrl": "https://sports.bzzoiro.com/img/team/321/?bg=transparent",
+      "forPerGame": 1.0588235294117647,
+      "againstPerGame": 1.4705882352941178,
+      "gamesPlayed": 17,
+      "adjustedFor": 1.1220255740946266,
+      "adjustedAgainst": 1.320436075175664
+    },
+    "liga-mx.tijuana": {
+      "teamId": "liga-mx.tijuana",
+      "name": "Xolos de Tijuana",
+      "shortName": "Tijuana",
+      "code": "TIJ",
+      "logoUrl": "https://sports.bzzoiro.com/img/team/308/?bg=transparent",
+      "forPerGame": 1.5294117647058822,
+      "againstPerGame": 1.2941176470588236,
+      "gamesPlayed": 17,
+      "adjustedFor": 1.4181805662273252,
+      "adjustedAgainst": 1.252399491234155
+    },
+    "liga-mx.toluca": {
+      "teamId": "liga-mx.toluca",
+      "name": "Deportivo Toluca",
+      "shortName": "Toluca",
+      "code": "TOL",
+      "logoUrl": "https://sports.bzzoiro.com/img/team/310/?bg=transparent",
+      "forPerGame": 1.9523809523809523,
+      "againstPerGame": 1.3333333333333333,
+      "gamesPlayed": 21,
+      "adjustedFor": 1.6579534991354337,
+      "adjustedAgainst": 1.2400071725538326
+    }
+  },
+  "games": [
+    {
+      "id": "mx-2026-lg-cruz-azul-chivas-bz656724",
+      "league": "liga-mx",
+      "season": "liga-mx-2026-apertura",
+      "week": 29,
+      "round": "Final",
+      "startTime": "2026-12-11T02:00:00.000Z",
+      "status": "final",
+      "home": {
+        "id": "liga-mx.cruz-azul",
+        "league": "liga-mx",
+        "name": "Cruz Azul",
+        "shortName": "Cruz Azul",
+        "code": "CAZ",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/314/?bg=transparent"
+      },
+      "away": {
+        "id": "liga-mx.chivas",
+        "league": "liga-mx",
+        "name": "Chivas Guadalajara",
+        "shortName": "Chivas",
+        "code": "GDL",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/320/?bg=transparent"
+      },
+      "venue": "Estadio Banorte",
+      "neutralSite": false,
+      "result": {
+        "home": 2,
+        "away": 1,
+        "observedAt": "2026-12-11T04:17:04.142Z",
+        "source": "bzzoiro"
+      }
+    },
+    {
+      "id": "mx-2026-lg-chivas-cruz-azul-bz656725",
+      "league": "liga-mx",
+      "season": "liga-mx-2026-apertura",
+      "week": 29,
+      "round": "Final",
+      "startTime": "2026-12-14T02:05:00.000Z",
+      "status": "scheduled",
+      "home": {
+        "id": "liga-mx.chivas",
+        "league": "liga-mx",
+        "name": "Chivas Guadalajara",
+        "shortName": "Chivas",
+        "code": "GDL",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/320/?bg=transparent"
+      },
+      "away": {
+        "id": "liga-mx.cruz-azul",
+        "league": "liga-mx",
+        "name": "Cruz Azul",
+        "shortName": "Cruz Azul",
+        "code": "CAZ",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/314/?bg=transparent"
+      },
+      "venue": "Estadio Akron",
+      "neutralSite": false
+    }
+  ],
+  "analyses": {
+    "mx-2026-lg-cruz-azul-chivas-bz656724": {
+      "game": "mx-2026-lg-cruz-azul-chivas-bz656724",
+      "cortex": {
+        "headline": "Cruz Azul favorito leve en casa ante Chivas",
+        "headlineOrigin": "ia",
+        "sections": [
+          {
+            "key": "lectura",
+            "title": "La lectura",
+            "text": "Cruz Azul llega con 50 % de probabilidad de victoria frente al 26 % de Chivas, y además es primero con 39 puntos contra 38 del visitante. La localía y un día más de descanso sostienen esa ventaja mínima en un partido parejo.",
+            "origin": "ia"
+          },
+          {
+            "key": "goles",
+            "title": "Goles",
+            "text": "Se espera un partido abierto: 2.93 goles totales, 57 % de más de 2.5 y 59 % de ambos anotan. Cruz Azul aporta 1.51 esperados y Chivas 1.41, reparto casi igualado.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Goles esperados",
+                "home": 1.51,
+                "away": 1.41
+              },
+              {
+                "label": "Ambos anotan",
+                "value": "59 %"
+              },
+              {
+                "label": "Más de 2.5 goles",
+                "value": "57 %"
+              }
+            ]
+          },
+          {
+            "key": "ritmo",
+            "title": "Ritmo del partido",
+            "text": "Cruz Azul empuja más con 5.4 tiros de esquina por 4.9 de Chivas, 10.3 en total. Las faltas suman 24.8, con 12.7 del local y 12.1 del visitante, así que el juego se corta seguido.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Tiros de esquina",
+                "home": 5.4,
+                "away": 4.9
+              },
+              {
+                "label": "Faltas",
+                "home": 12.7,
+                "away": 12.1
+              },
+              {
+                "label": "Amarillas",
+                "home": 2.2,
+                "away": 2.1
+              }
+            ]
+          },
+          {
+            "key": "tabla",
+            "title": "Tabla y descanso",
+            "text": "Cruz Azul es primero con 39 puntos y diferencia de 15 en 21 partidos. Chivas es segundo con 38 puntos y diferencia de 14. El local descansa 5 días y el visitante 4.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Puntos",
+                "home": 39,
+                "away": 38
+              }
+            ]
+          },
+          {
+            "key": "cambia",
+            "title": "Qué podría cambiarlo",
+            "text": "Las alineaciones confirmadas, el criterio del árbitro y quién anota primero pueden ajustar la lectura de un partido con margen tan corto entre ambos.",
+            "origin": "ia"
+          }
+        ],
+        "fingerprint": "8fd4498633fa3719",
+        "generatedAt": "2026-12-10T01:27:12.393Z",
+        "version": "2"
+      },
+      "counts": {
+        "corners": {
+          "home": 5.36,
+          "away": 4.9,
+          "total": 10.26,
+          "line": 9.5,
+          "pOver": 0.5492,
+          "sample": {
+            "home": 64,
+            "away": 60
+          }
+        },
+        "fouls": {
+          "home": 12.67,
+          "away": 12.11,
+          "total": 24.79,
+          "line": 24.5,
+          "pOver": 0.507,
+          "sample": {
+            "home": 64,
+            "away": 60
+          }
+        },
+        "yellow": {
+          "home": 2.19,
+          "away": 2.15,
+          "total": 4.34,
+          "line": 4.5,
+          "pOver": 0.4376,
+          "sample": {
+            "home": 85,
+            "away": 77
+          }
+        }
+      },
+      "model": {
+        "id": "pitchlab-statistical-liga-mx",
+        "version": "2.0.0",
+        "status": "candidate",
+        "label": "Modelo PitchLab · en validación"
+      },
+      "projection": {
+        "home": 1.5140313264950245,
+        "away": 1.4138528698223938,
+        "total": 2.927884196317418,
+        "margin": 0.1001784566726307
+      },
+      "x12": [
+        0.5031620511874652,
+        0.23647882645957982,
+        0.26035912235295516
+      ],
+      "probabilities": [
+        {
+          "market": "h2h",
+          "selection": "Cruz Azul gana",
+          "p": 0.5031620511874652,
+          "fairOdds": 1.9874312811150894
+        },
+        {
+          "market": "h2h",
+          "selection": "Empate",
+          "p": 0.23647882645957982,
+          "fairOdds": 4.228708400542258
+        },
+        {
+          "market": "h2h",
+          "selection": "Chivas gana",
+          "p": 0.26035912235295516,
+          "fairOdds": 3.8408487129725097
+        },
+        {
+          "market": "double_chance",
+          "selection": "Cruz Azul o empate",
+          "p": 0.739640877647045,
+          "fairOdds": 1.3520074812268525
+        },
+        {
+          "market": "double_chance",
+          "selection": "Chivas o empate",
+          "p": 0.49683794881253496,
+          "fairOdds": 2.0127287023667275
+        },
+        {
+          "market": "double_chance",
+          "selection": "Sin empate",
+          "p": 0.7635211735404204,
+          "fairOdds": 1.309721373361574
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.7958726670733816,
+          "fairOdds": 1.2564824014842029
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 2.5 goles",
+          "line": 2.5,
+          "p": 0.5675314331645767,
+          "fairOdds": 1.7620169413770834
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 2.5 goles",
+          "line": 2.5,
+          "p": 0.43246856683542334,
+          "fairOdds": 2.3123067817794762
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 3.5 goles",
+          "line": 3.5,
+          "p": 0.3385565844058549,
+          "fairOdds": 2.9537159992174895
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 3.5 goles",
+          "line": 3.5,
+          "p": 0.6614434155941451,
+          "fairOdds": 1.5118451199665275
+        },
+        {
+          "market": "btts",
+          "selection": "Sí",
+          "p": 0.5897504873785739,
+          "fairOdds": 1.695632341814544
+        },
+        {
+          "market": "btts",
+          "selection": "No",
+          "p": 0.41024951262142606,
+          "fairOdds": 2.4375409823406406
+        },
+        {
+          "market": "team_totals",
+          "selection": "Cruz Azul más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.5156434037480158,
+          "fairOdds": 1.9393247207883983
+        },
+        {
+          "market": "team_totals",
+          "selection": "Cruz Azul menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.48435659625198424,
+          "fairOdds": 2.064594572961601
+        },
+        {
+          "market": "team_totals",
+          "selection": "Chivas más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.3510319134509766,
+          "fairOdds": 2.848743836903749
+        },
+        {
+          "market": "team_totals",
+          "selection": "Chivas menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.6489680865490234,
+          "fairOdds": 1.540907820779966
+        },
+        {
+          "market": "correct_score",
+          "selection": "2–1",
+          "p": 0.11055454969987309,
+          "fairOdds": 9.04530842660696
+        },
+        {
+          "market": "correct_score",
+          "selection": "1–1",
+          "p": 0.11037657850422421,
+          "fairOdds": 9.059893081952428
+        },
+        {
+          "market": "correct_score",
+          "selection": "1–0",
+          "p": 0.0974506031580285,
+          "fairOdds": 10.26160913933363
+        },
+        {
+          "market": "corners_total",
+          "selection": "Más de 9.5",
+          "line": 9.5,
+          "p": 0.5492,
+          "fairOdds": 1.8208302986161689
+        },
+        {
+          "market": "corners_total",
+          "selection": "Menos de 9.5",
+          "line": 9.5,
+          "p": 0.4508,
+          "fairOdds": 2.218278615794144
+        },
+        {
+          "market": "fouls_total",
+          "selection": "Más de 24.5",
+          "line": 24.5,
+          "p": 0.507,
+          "fairOdds": 1.9723865877712032
+        },
+        {
+          "market": "fouls_total",
+          "selection": "Menos de 24.5",
+          "line": 24.5,
+          "p": 0.493,
+          "fairOdds": 2.028397565922921
+        },
+        {
+          "market": "yellow_total",
+          "selection": "Más de 4.5",
+          "line": 4.5,
+          "p": 0.4376,
+          "fairOdds": 2.2851919561243146
+        },
+        {
+          "market": "yellow_total",
+          "selection": "Menos de 4.5",
+          "line": 4.5,
+          "p": 0.5624,
+          "fairOdds": 1.7780938833570412
+        }
+      ],
+      "marketGroups": [
+        {
+          "group": "Resultado",
+          "rows": [
+            {
+              "market": "h2h",
+              "selection": "home",
+              "label": "Cruz Azul gana",
+              "p": 0.5031620511874652,
+              "fairOdds": 1.9874312811150894
+            },
+            {
+              "market": "h2h",
+              "selection": "draw",
+              "label": "Empate",
+              "p": 0.23647882645957982,
+              "fairOdds": 4.228708400542258
+            },
+            {
+              "market": "h2h",
+              "selection": "away",
+              "label": "Chivas gana",
+              "p": 0.26035912235295516,
+              "fairOdds": 3.8408487129725097
+            }
+          ]
+        },
+        {
+          "group": "Doble oportunidad",
+          "rows": [
+            {
+              "market": "double_chance",
+              "selection": "1x",
+              "label": "Cruz Azul o empate",
+              "p": 0.739640877647045,
+              "fairOdds": 1.3520074812268525
+            },
+            {
+              "market": "double_chance",
+              "selection": "x2",
+              "label": "Chivas o empate",
+              "p": 0.49683794881253496,
+              "fairOdds": 2.0127287023667275
+            },
+            {
+              "market": "double_chance",
+              "selection": "12",
+              "label": "Sin empate",
+              "p": 0.7635211735404204,
+              "fairOdds": 1.309721373361574
+            }
+          ]
+        },
+        {
+          "group": "Goles totales",
+          "rows": [
+            {
+              "market": "totals",
+              "selection": "over_1.5",
+              "label": "Más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.7958726670733816,
+              "fairOdds": 1.2564824014842029
+            },
+            {
+              "market": "totals",
+              "selection": "over_2.5",
+              "label": "Más de 2.5 goles",
+              "line": 2.5,
+              "p": 0.5675314331645767,
+              "fairOdds": 1.7620169413770834
+            },
+            {
+              "market": "totals",
+              "selection": "under_2.5",
+              "label": "Menos de 2.5 goles",
+              "line": 2.5,
+              "p": 0.43246856683542334,
+              "fairOdds": 2.3123067817794762
+            },
+            {
+              "market": "totals",
+              "selection": "over_3.5",
+              "label": "Más de 3.5 goles",
+              "line": 3.5,
+              "p": 0.3385565844058549,
+              "fairOdds": 2.9537159992174895
+            },
+            {
+              "market": "totals",
+              "selection": "under_3.5",
+              "label": "Menos de 3.5 goles",
+              "line": 3.5,
+              "p": 0.6614434155941451,
+              "fairOdds": 1.5118451199665275
+            }
+          ]
+        },
+        {
+          "group": "Ambos anotan",
+          "rows": [
+            {
+              "market": "btts",
+              "selection": "yes",
+              "label": "Sí",
+              "p": 0.5897504873785739,
+              "fairOdds": 1.695632341814544
+            },
+            {
+              "market": "btts",
+              "selection": "no",
+              "label": "No",
+              "p": 0.41024951262142606,
+              "fairOdds": 2.4375409823406406
+            }
+          ]
+        },
+        {
+          "group": "Goles por equipo (1.5)",
+          "rows": [
+            {
+              "market": "team_totals",
+              "selection": "home_over",
+              "label": "Cruz Azul más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.5156434037480158,
+              "fairOdds": 1.9393247207883983
+            },
+            {
+              "market": "team_totals",
+              "selection": "home_under",
+              "label": "Cruz Azul menos de 1.5 goles",
+              "line": 1.5,
+              "p": 0.48435659625198424,
+              "fairOdds": 2.064594572961601
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_over",
+              "label": "Chivas más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.3510319134509766,
+              "fairOdds": 2.848743836903749
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_under",
+              "label": "Chivas menos de 1.5 goles",
+              "line": 1.5,
+              "p": 0.6489680865490234,
+              "fairOdds": 1.540907820779966
+            }
+          ]
+        },
+        {
+          "group": "Marcador exacto (más probables)",
+          "rows": [
+            {
+              "market": "correct_score",
+              "selection": "2-1",
+              "label": "2–1",
+              "p": 0.11055454969987309,
+              "fairOdds": 9.04530842660696
+            },
+            {
+              "market": "correct_score",
+              "selection": "1-1",
+              "label": "1–1",
+              "p": 0.11037657850422421,
+              "fairOdds": 9.059893081952428
+            },
+            {
+              "market": "correct_score",
+              "selection": "1-0",
+              "label": "1–0",
+              "p": 0.0974506031580285,
+              "fairOdds": 10.26160913933363
+            }
+          ]
+        },
+        {
+          "group": "Tiros de esquina 9.5",
+          "rows": [
+            {
+              "market": "corners_total",
+              "selection": "over",
+              "label": "Más de 9.5",
+              "line": 9.5,
+              "p": 0.5492,
+              "fairOdds": 1.8208302986161689
+            },
+            {
+              "market": "corners_total",
+              "selection": "under",
+              "label": "Menos de 9.5",
+              "line": 9.5,
+              "p": 0.4508,
+              "fairOdds": 2.218278615794144
+            }
+          ]
+        },
+        {
+          "group": "Faltas 24.5",
+          "rows": [
+            {
+              "market": "fouls_total",
+              "selection": "over",
+              "label": "Más de 24.5",
+              "line": 24.5,
+              "p": 0.507,
+              "fairOdds": 1.9723865877712032
+            },
+            {
+              "market": "fouls_total",
+              "selection": "under",
+              "label": "Menos de 24.5",
+              "line": 24.5,
+              "p": 0.493,
+              "fairOdds": 2.028397565922921
+            }
+          ]
+        },
+        {
+          "group": "Tarjetas amarillas 4.5",
+          "rows": [
+            {
+              "market": "yellow_total",
+              "selection": "over",
+              "label": "Más de 4.5",
+              "line": 4.5,
+              "p": 0.4376,
+              "fairOdds": 2.2851919561243146
+            },
+            {
+              "market": "yellow_total",
+              "selection": "under",
+              "label": "Menos de 4.5",
+              "line": 4.5,
+              "p": 0.5624,
+              "fairOdds": 1.7780938833570412
+            }
+          ]
+        }
+      ],
+      "mostLikelyScore": {
+        "home": 2,
+        "away": 1,
+        "p": 0.11055454969987309
+      },
+      "factors": [
+        {
+          "key": "home_attack",
+          "label": "Ataque local",
+          "value": "1.36 goles/partido",
+          "detail": "38 % más que la media · 21 partidos"
+        },
+        {
+          "key": "away_defense",
+          "label": "Defensa visitante",
+          "value": "0.99 concedidos/partido",
+          "detail": "27 % menos que la media · 21 partidos"
+        },
+        {
+          "key": "away_attack",
+          "label": "Ataque visitante",
+          "value": "1.41 goles/partido",
+          "detail": "6 % más que la media · ajustado por rival"
+        },
+        {
+          "key": "home_defense",
+          "label": "Defensa local",
+          "value": "1.33 concedidos/partido",
+          "detail": "en la media de la liga · ajustado por rival"
+        },
+        {
+          "key": "home_advantage",
+          "label": "Localía",
+          "value": "×1.11",
+          "detail": "estimada de 208 partidos"
+        },
+        {
+          "key": "uncertainty",
+          "label": "Intervalo 90%",
+          "value": "goles 2.3–3.8",
+          "detail": "local 33%–69% · 208 partidos"
+        },
+        {
+          "key": "home_position",
+          "label": "Posición local",
+          "value": "1.º · 39 pts",
+          "detail": "de 18 equipos"
+        },
+        {
+          "key": "away_position",
+          "label": "Posición visitante",
+          "value": "2.º · 38 pts",
+          "detail": "de 18 equipos"
+        },
+        {
+          "key": "home_form",
+          "label": "Forma local",
+          "value": "P-G-E-P-G · 7 pts",
+          "detail": "9 goles a favor · 5 en contra"
+        },
+        {
+          "key": "away_form",
+          "label": "Forma visitante",
+          "value": "G-P-G-E-E · 8 pts",
+          "detail": "7 goles a favor · 4 en contra"
+        },
+        {
+          "key": "long_memory",
+          "label": "Memoria larga",
+          "value": "+11 pts al local",
+          "detail": "historia 61% / 22% / 17% · temporada 39% / 26% / 35%"
+        },
+        {
+          "key": "corners_expected",
+          "label": "Tiros de esquina",
+          "value": "10.3 tiros de esquina esperados",
+          "detail": "Cruz Azul 5.4 · Chivas 4.9"
+        },
+        {
+          "key": "fouls_expected",
+          "label": "Faltas",
+          "value": "24.8 faltas esperados",
+          "detail": "Cruz Azul 12.7 · Chivas 12.1"
+        },
+        {
+          "key": "yellow_expected",
+          "label": "Tarjetas amarillas",
+          "value": "4.3 amarillas esperados",
+          "detail": "Cruz Azul 2.2 · Chivas 2.1"
+        }
+      ],
+      "steps": [
+        "Sincronizando Liga MX · corte 9 dic 2026, 14:05",
+        "Fuerza ajustada por rival · CAZ 1.38 / 0.99 · GDL 1.06 / 0.73",
+        "Ponderando 149.9 partidos por antigüedad y calidad del rival",
+        "Proyección de goles 1.51 – 1.41 · total 2.93",
+        "Simulando 121 marcadores con incertidumbre del ajuste",
+        "20 mercados listos · marcador proyectado 2–1"
+      ],
+      "inputsAsOf": "2026-12-09T14:05:35.223Z",
+      "publishedAt": "2026-12-09T14:05:35.223Z",
+      "source": "bzzoiro",
+      "picks": [
+        {
+          "profile": "conservadora",
+          "market": "totals",
+          "selection": "over_1.5",
+          "label": "Más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.7958726670733816,
+          "fairOdds": 1.2564824014842029
+        },
+        {
+          "profile": "intermedia",
+          "market": "totals",
+          "selection": "under_3.5",
+          "label": "Menos de 3.5 goles",
+          "line": 3.5,
+          "p": 0.6614434155941451,
+          "fairOdds": 1.5118451199665275
+        },
+        {
+          "profile": "arriesgada",
+          "market": "team_totals",
+          "selection": "home_over",
+          "label": "Cruz Azul más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.5156434037480158,
+          "fairOdds": 1.9393247207883983
+        }
+      ],
+      "confidence": {
+        "score": 46,
+        "level": "media",
+        "reasons": [
+          "Muestra suficiente",
+          "La temporada y la historia no coinciden"
+        ]
+      },
+      "projectedScore": {
+        "home": 2,
+        "away": 1,
+        "p": 0.11055454969987309
+      },
+      "insights": {
+        "why": [
+          "Se esperan 2.9 goles: 1.5 de Cruz Azul y 1.4 de Chivas.",
+          "Cruz Azul anota 38 % más que la media.",
+          "Chivas concede 27 % menos que la media.",
+          "La historia larga favorece más a Cruz Azul que esta temporada."
+        ],
+        "headToHead": [
+          {
+            "date": "2026-11-22",
+            "homeTeamId": "liga-mx.chivas",
+            "awayTeamId": "liga-mx.cruz-azul",
+            "homeGoals": 1,
+            "awayGoals": 0
+          },
+          {
+            "date": "2025-03-29",
+            "homeTeamId": "liga-mx.chivas",
+            "awayTeamId": "liga-mx.cruz-azul",
+            "homeGoals": 0,
+            "awayGoals": 1
+          },
+          {
+            "date": "2024-09-21",
+            "homeTeamId": "liga-mx.cruz-azul",
+            "awayTeamId": "liga-mx.chivas",
+            "homeGoals": 1,
+            "awayGoals": 0
+          },
+          {
+            "date": "2021-04-10",
+            "homeTeamId": "liga-mx.cruz-azul",
+            "awayTeamId": "liga-mx.chivas",
+            "homeGoals": 1,
+            "awayGoals": 0
+          },
+          {
+            "date": "2020-10-25",
+            "homeTeamId": "liga-mx.chivas",
+            "awayTeamId": "liga-mx.cruz-azul",
+            "homeGoals": 0,
+            "awayGoals": 2
+          }
+        ],
+        "restDays": {
+          "home": 5,
+          "away": 4
+        }
+      },
+      "picksAt": "2026-12-09T14:05:35.223Z",
+      "matchContext": {
+        "referee": "César Ramos Palazuelos",
+        "refereeStats": {
+          "country": "Mexico",
+          "matches": 66,
+          "avgYellow": 4.44,
+          "avgRed": 0.45,
+          "avgFouls": 23.9,
+          "avgGoals": 3.12
+        }
+      }
+    },
+    "mx-2026-lg-chivas-cruz-azul-bz656725": {
+      "game": "mx-2026-lg-chivas-cruz-azul-bz656725",
+      "cortex": {
+        "headline": "Cruz Azul, un punto arriba y favorito mínimo de visita",
+        "headlineOrigin": "ia",
+        "sections": [
+          {
+            "key": "lectura",
+            "title": "La lectura",
+            "text": "Cruz Azul llega como líder con 42 puntos y 37 % de probabilidad, apenas por encima del 36 % de Chivas, segundo con 38. La ventaja es mínima y el descanso casi no separa: 8 días para el visitante contra 7 del local.",
+            "origin": "ia"
+          },
+          {
+            "key": "goles",
+            "title": "Goles",
+            "text": "Se espera un partido con 2.93 goles en total y 56 % de que pase de 2.5. Chivas aporta 1.57 y Cruz Azul 1.36, con 60 % de que ambos anoten.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Goles esperados",
+                "home": 1.57,
+                "away": 1.36
+              },
+              {
+                "label": "Ambos anotan",
+                "value": "60 %"
+              },
+              {
+                "label": "Más de 2.5 goles",
+                "value": "56 %"
+              }
+            ]
+          },
+          {
+            "key": "ritmo",
+            "title": "Ritmo del partido",
+            "text": "Chivas empuja más desde los costados con 6.1 tiros de esquina por 4.3 de Cruz Azul, 10.4 en total. Las faltas están parejas en 12.4 por lado, 24.8 en conjunto: un juego cortado.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Tiros de esquina",
+                "home": 6.1,
+                "away": 4.3
+              },
+              {
+                "label": "Faltas",
+                "home": 12.4,
+                "away": 12.4
+              },
+              {
+                "label": "Amarillas",
+                "home": 2,
+                "away": 2.4
+              }
+            ]
+          },
+          {
+            "key": "tabla",
+            "title": "Tabla y descanso",
+            "text": "Cruz Azul es primero con 42 puntos en 22 partidos y diferencia de 16, con 8 días de descanso. Chivas es segundo con 38, diferencia de 13 y 7 días.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Puntos",
+                "home": 38,
+                "away": 42
+              }
+            ]
+          },
+          {
+            "key": "cambia",
+            "title": "Qué podría cambiarlo",
+            "text": "Las alineaciones de último momento, el criterio del árbitro y quién anota primero pueden mover la lectura de un partido tan parejo.",
+            "origin": "ia"
+          }
+        ],
+        "fingerprint": "6ddda7bf7f540d8c",
+        "generatedAt": "2026-12-11T04:18:34.146Z",
+        "version": "2"
+      },
+      "counts": {
+        "corners": {
+          "home": 6.1,
+          "away": 4.31,
+          "total": 10.41,
+          "line": 10.5,
+          "pOver": 0.4583,
+          "sample": {
+            "home": 60,
+            "away": 64
+          }
+        },
+        "fouls": {
+          "home": 12.4,
+          "away": 12.38,
+          "total": 24.78,
+          "line": 24.5,
+          "pOver": 0.5065,
+          "sample": {
+            "home": 60,
+            "away": 64
+          }
+        },
+        "yellow": {
+          "home": 1.99,
+          "away": 2.37,
+          "total": 4.36,
+          "line": 4.5,
+          "pOver": 0.4408,
+          "sample": {
+            "home": 77,
+            "away": 85
+          }
+        }
+      },
+      "model": {
+        "id": "pitchlab-statistical-liga-mx",
+        "version": "2.0.0",
+        "status": "candidate",
+        "label": "Modelo PitchLab · en validación"
+      },
+      "projection": {
+        "home": 1.5731584691023035,
+        "away": 1.3607132262953163,
+        "total": 2.93387169539762,
+        "margin": 0.21244524280698718
+      },
+      "x12": [
+        0.3646738293088167,
+        0.26821704964314835,
+        0.36710912104803517
+      ],
+      "probabilities": [
+        {
+          "market": "h2h",
+          "selection": "Chivas gana",
+          "p": 0.3646738293088167,
+          "fairOdds": 2.7421764865752682
+        },
+        {
+          "market": "h2h",
+          "selection": "Empate",
+          "p": 0.26821704964314835,
+          "fairOdds": 3.7283237636476074
+        },
+        {
+          "market": "h2h",
+          "selection": "Cruz Azul gana",
+          "p": 0.36710912104803517,
+          "fairOdds": 2.7239857106932326
+        },
+        {
+          "market": "double_chance",
+          "selection": "Chivas o empate",
+          "p": 0.632890878951965,
+          "fairOdds": 1.5800512114441416
+        },
+        {
+          "market": "double_chance",
+          "selection": "Cruz Azul o empate",
+          "p": 0.6353261706911835,
+          "fairOdds": 1.5739946599588066
+        },
+        {
+          "market": "double_chance",
+          "selection": "Sin empate",
+          "p": 0.7317829503568518,
+          "fairOdds": 1.3665254151006838
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.7939272567298712,
+          "fairOdds": 1.2595612400548226
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 2.5 goles",
+          "line": 2.5,
+          "p": 0.5561782670607416,
+          "fairOdds": 1.7979846736636107
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 2.5 goles",
+          "line": 2.5,
+          "p": 0.4438217329392584,
+          "fairOdds": 2.2531569001305765
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 3.5 goles",
+          "line": 3.5,
+          "p": 0.33614159241300856,
+          "fairOdds": 2.974936819991397
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 3.5 goles",
+          "line": 3.5,
+          "p": 0.6638584075869914,
+          "fairOdds": 1.506345311848688
+        },
+        {
+          "market": "btts",
+          "selection": "Sí",
+          "p": 0.598010044295326,
+          "fairOdds": 1.6722127153873558
+        },
+        {
+          "market": "btts",
+          "selection": "No",
+          "p": 0.401989955704674,
+          "fairOdds": 2.4876243443621266
+        },
+        {
+          "market": "team_totals",
+          "selection": "Chivas más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.4316823597941071,
+          "fairOdds": 2.3165181001997737
+        },
+        {
+          "market": "team_totals",
+          "selection": "Chivas menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.5683176402058929,
+          "fairOdds": 1.7595793782464944
+        },
+        {
+          "market": "team_totals",
+          "selection": "Cruz Azul más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.42371528232975497,
+          "fairOdds": 2.3600753659429103
+        },
+        {
+          "market": "team_totals",
+          "selection": "Cruz Azul menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.576284717670245,
+          "fairOdds": 1.7352533727472683
+        },
+        {
+          "market": "correct_score",
+          "selection": "1–1",
+          "p": 0.1251904057514789,
+          "fairOdds": 7.987832565900815
+        },
+        {
+          "market": "correct_score",
+          "selection": "1–2",
+          "p": 0.087222363622628,
+          "fairOdds": 11.464949566450079
+        },
+        {
+          "market": "correct_score",
+          "selection": "2–1",
+          "p": 0.07771642663395484,
+          "fairOdds": 12.867292582944017
+        },
+        {
+          "market": "corners_total",
+          "selection": "Más de 10.5",
+          "line": 10.5,
+          "p": 0.4583,
+          "fairOdds": 2.181976871045167
+        },
+        {
+          "market": "corners_total",
+          "selection": "Menos de 10.5",
+          "line": 10.5,
+          "p": 0.5417000000000001,
+          "fairOdds": 1.846040243677312
+        },
+        {
+          "market": "fouls_total",
+          "selection": "Más de 24.5",
+          "line": 24.5,
+          "p": 0.5065,
+          "fairOdds": 1.974333662388944
+        },
+        {
+          "market": "fouls_total",
+          "selection": "Menos de 24.5",
+          "line": 24.5,
+          "p": 0.49350000000000005,
+          "fairOdds": 2.0263424518743665
+        },
+        {
+          "market": "yellow_total",
+          "selection": "Más de 4.5",
+          "line": 4.5,
+          "p": 0.4408,
+          "fairOdds": 2.268602540834846
+        },
+        {
+          "market": "yellow_total",
+          "selection": "Menos de 4.5",
+          "line": 4.5,
+          "p": 0.5591999999999999,
+          "fairOdds": 1.7882689556509301
+        }
+      ],
+      "marketGroups": [
+        {
+          "group": "Resultado",
+          "rows": [
+            {
+              "market": "h2h",
+              "selection": "home",
+              "label": "Chivas gana",
+              "p": 0.3646738293088167,
+              "fairOdds": 2.7421764865752682
+            },
+            {
+              "market": "h2h",
+              "selection": "draw",
+              "label": "Empate",
+              "p": 0.26821704964314835,
+              "fairOdds": 3.7283237636476074
+            },
+            {
+              "market": "h2h",
+              "selection": "away",
+              "label": "Cruz Azul gana",
+              "p": 0.36710912104803517,
+              "fairOdds": 2.7239857106932326
+            }
+          ]
+        },
+        {
+          "group": "Doble oportunidad",
+          "rows": [
+            {
+              "market": "double_chance",
+              "selection": "1x",
+              "label": "Chivas o empate",
+              "p": 0.632890878951965,
+              "fairOdds": 1.5800512114441416
+            },
+            {
+              "market": "double_chance",
+              "selection": "x2",
+              "label": "Cruz Azul o empate",
+              "p": 0.6353261706911835,
+              "fairOdds": 1.5739946599588066
+            },
+            {
+              "market": "double_chance",
+              "selection": "12",
+              "label": "Sin empate",
+              "p": 0.7317829503568518,
+              "fairOdds": 1.3665254151006838
+            }
+          ]
+        },
+        {
+          "group": "Goles totales",
+          "rows": [
+            {
+              "market": "totals",
+              "selection": "over_1.5",
+              "label": "Más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.7939272567298712,
+              "fairOdds": 1.2595612400548226
+            },
+            {
+              "market": "totals",
+              "selection": "over_2.5",
+              "label": "Más de 2.5 goles",
+              "line": 2.5,
+              "p": 0.5561782670607416,
+              "fairOdds": 1.7979846736636107
+            },
+            {
+              "market": "totals",
+              "selection": "under_2.5",
+              "label": "Menos de 2.5 goles",
+              "line": 2.5,
+              "p": 0.4438217329392584,
+              "fairOdds": 2.2531569001305765
+            },
+            {
+              "market": "totals",
+              "selection": "over_3.5",
+              "label": "Más de 3.5 goles",
+              "line": 3.5,
+              "p": 0.33614159241300856,
+              "fairOdds": 2.974936819991397
+            },
+            {
+              "market": "totals",
+              "selection": "under_3.5",
+              "label": "Menos de 3.5 goles",
+              "line": 3.5,
+              "p": 0.6638584075869914,
+              "fairOdds": 1.506345311848688
+            }
+          ]
+        },
+        {
+          "group": "Ambos anotan",
+          "rows": [
+            {
+              "market": "btts",
+              "selection": "yes",
+              "label": "Sí",
+              "p": 0.598010044295326,
+              "fairOdds": 1.6722127153873558
+            },
+            {
+              "market": "btts",
+              "selection": "no",
+              "label": "No",
+              "p": 0.401989955704674,
+              "fairOdds": 2.4876243443621266
+            }
+          ]
+        },
+        {
+          "group": "Goles por equipo (1.5)",
+          "rows": [
+            {
+              "market": "team_totals",
+              "selection": "home_over",
+              "label": "Chivas más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.4316823597941071,
+              "fairOdds": 2.3165181001997737
+            },
+            {
+              "market": "team_totals",
+              "selection": "home_under",
+              "label": "Chivas menos de 1.5 goles",
+              "line": 1.5,
+              "p": 0.5683176402058929,
+              "fairOdds": 1.7595793782464944
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_over",
+              "label": "Cruz Azul más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.42371528232975497,
+              "fairOdds": 2.3600753659429103
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_under",
+              "label": "Cruz Azul menos de 1.5 goles",
+              "line": 1.5,
+              "p": 0.576284717670245,
+              "fairOdds": 1.7352533727472683
+            }
+          ]
+        },
+        {
+          "group": "Marcador exacto (más probables)",
+          "rows": [
+            {
+              "market": "correct_score",
+              "selection": "1-1",
+              "label": "1–1",
+              "p": 0.1251904057514789,
+              "fairOdds": 7.987832565900815
+            },
+            {
+              "market": "correct_score",
+              "selection": "1-2",
+              "label": "1–2",
+              "p": 0.087222363622628,
+              "fairOdds": 11.464949566450079
+            },
+            {
+              "market": "correct_score",
+              "selection": "2-1",
+              "label": "2–1",
+              "p": 0.07771642663395484,
+              "fairOdds": 12.867292582944017
+            }
+          ]
+        },
+        {
+          "group": "Tiros de esquina 10.5",
+          "rows": [
+            {
+              "market": "corners_total",
+              "selection": "over",
+              "label": "Más de 10.5",
+              "line": 10.5,
+              "p": 0.4583,
+              "fairOdds": 2.181976871045167
+            },
+            {
+              "market": "corners_total",
+              "selection": "under",
+              "label": "Menos de 10.5",
+              "line": 10.5,
+              "p": 0.5417000000000001,
+              "fairOdds": 1.846040243677312
+            }
+          ]
+        },
+        {
+          "group": "Faltas 24.5",
+          "rows": [
+            {
+              "market": "fouls_total",
+              "selection": "over",
+              "label": "Más de 24.5",
+              "line": 24.5,
+              "p": 0.5065,
+              "fairOdds": 1.974333662388944
+            },
+            {
+              "market": "fouls_total",
+              "selection": "under",
+              "label": "Menos de 24.5",
+              "line": 24.5,
+              "p": 0.49350000000000005,
+              "fairOdds": 2.0263424518743665
+            }
+          ]
+        },
+        {
+          "group": "Tarjetas amarillas 4.5",
+          "rows": [
+            {
+              "market": "yellow_total",
+              "selection": "over",
+              "label": "Más de 4.5",
+              "line": 4.5,
+              "p": 0.4408,
+              "fairOdds": 2.268602540834846
+            },
+            {
+              "market": "yellow_total",
+              "selection": "under",
+              "label": "Menos de 4.5",
+              "line": 4.5,
+              "p": 0.5591999999999999,
+              "fairOdds": 1.7882689556509301
+            }
+          ]
+        }
+      ],
+      "mostLikelyScore": {
+        "home": 1,
+        "away": 1,
+        "p": 0.1251904057514789
+      },
+      "factors": [
+        {
+          "key": "home_attack",
+          "label": "Ataque local",
+          "value": "1.41 goles/partido",
+          "detail": "6 % más que la media · 21 partidos"
+        },
+        {
+          "key": "away_defense",
+          "label": "Defensa visitante",
+          "value": "1.33 concedidos/partido",
+          "detail": "en la media de la liga · 21 partidos"
+        },
+        {
+          "key": "away_attack",
+          "label": "Ataque visitante",
+          "value": "1.36 goles/partido",
+          "detail": "38 % más que la media · ajustado por rival"
+        },
+        {
+          "key": "home_defense",
+          "label": "Defensa local",
+          "value": "0.99 concedidos/partido",
+          "detail": "27 % menos que la media · ajustado por rival"
+        },
+        {
+          "key": "home_advantage",
+          "label": "Localía",
+          "value": "×1.11",
+          "detail": "estimada de 208 partidos"
+        },
+        {
+          "key": "uncertainty",
+          "label": "Intervalo 90%",
+          "value": "goles 2.3–3.9",
+          "detail": "local 18%–55% · 208 partidos"
+        },
+        {
+          "key": "home_position",
+          "label": "Posición local",
+          "value": "2.º · 38 pts",
+          "detail": "de 18 equipos"
+        },
+        {
+          "key": "away_position",
+          "label": "Posición visitante",
+          "value": "1.º · 39 pts",
+          "detail": "de 18 equipos"
+        },
+        {
+          "key": "home_form",
+          "label": "Forma local",
+          "value": "G-P-G-E-E · 8 pts",
+          "detail": "7 goles a favor · 4 en contra"
+        },
+        {
+          "key": "away_form",
+          "label": "Forma visitante",
+          "value": "P-G-E-P-G · 7 pts",
+          "detail": "9 goles a favor · 5 en contra"
+        },
+        {
+          "key": "long_memory",
+          "label": "Memoria larga",
+          "value": "−6 pts al local",
+          "detail": "historia 31% / 28% / 41% · temporada 42% / 25% / 33%"
+        },
+        {
+          "key": "corners_expected",
+          "label": "Tiros de esquina",
+          "value": "10.4 tiros de esquina esperados",
+          "detail": "Chivas 6.1 · Cruz Azul 4.3"
+        },
+        {
+          "key": "fouls_expected",
+          "label": "Faltas",
+          "value": "24.8 faltas esperados",
+          "detail": "Chivas 12.4 · Cruz Azul 12.4"
+        },
+        {
+          "key": "yellow_expected",
+          "label": "Tarjetas amarillas",
+          "value": "4.4 amarillas esperados",
+          "detail": "Chivas 2.0 · Cruz Azul 2.4"
+        }
+      ],
+      "steps": [
+        "Sincronizando Liga MX · corte 9 dic 2026, 14:05",
+        "Fuerza ajustada por rival · GDL 1.06 / 0.73 · CAZ 1.38 / 0.99",
+        "Ponderando 149.9 partidos por antigüedad y calidad del rival",
+        "Proyección de goles 1.57 – 1.36 · total 2.93",
+        "Simulando 121 marcadores con incertidumbre del ajuste",
+        "20 mercados listos · marcador proyectado 1–2"
+      ],
+      "inputsAsOf": "2026-12-09T14:05:35.223Z",
+      "publishedAt": "2026-12-09T14:05:35.223Z",
+      "source": "bzzoiro",
+      "picks": [
+        {
+          "profile": "conservadora",
+          "market": "totals",
+          "selection": "over_1.5",
+          "label": "Más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.7939272567298712,
+          "fairOdds": 1.2595612400548226
+        },
+        {
+          "profile": "intermedia",
+          "market": "totals",
+          "selection": "under_3.5",
+          "label": "Menos de 3.5 goles",
+          "line": 3.5,
+          "p": 0.6638584075869914,
+          "fairOdds": 1.506345311848688
+        },
+        {
+          "profile": "arriesgada",
+          "market": "totals",
+          "selection": "under_2.5",
+          "label": "Menos de 2.5 goles",
+          "line": 2.5,
+          "p": 0.4438217329392584,
+          "fairOdds": 2.2531569001305765
+        }
+      ],
+      "confidence": {
+        "score": 36,
+        "level": "baja",
+        "reasons": [
+          "Partido parejo",
+          "Muestra suficiente"
+        ]
+      },
+      "projectedScore": {
+        "home": 1,
+        "away": 2,
+        "p": 0.087222363622628
+      },
+      "insights": {
+        "why": [
+          "Se esperan 2.9 goles: 1.6 de Chivas y 1.4 de Cruz Azul.",
+          "Cruz Azul anota 38 % más que la media.",
+          "Chivas concede 27 % menos que la media.",
+          "La historia larga favorece menos a Chivas que esta temporada."
+        ],
+        "headToHead": [
+          {
+            "date": "2026-11-22",
+            "homeTeamId": "liga-mx.chivas",
+            "awayTeamId": "liga-mx.cruz-azul",
+            "homeGoals": 1,
+            "awayGoals": 0
+          },
+          {
+            "date": "2025-03-29",
+            "homeTeamId": "liga-mx.chivas",
+            "awayTeamId": "liga-mx.cruz-azul",
+            "homeGoals": 0,
+            "awayGoals": 1
+          },
+          {
+            "date": "2024-09-21",
+            "homeTeamId": "liga-mx.cruz-azul",
+            "awayTeamId": "liga-mx.chivas",
+            "homeGoals": 1,
+            "awayGoals": 0
+          },
+          {
+            "date": "2021-04-10",
+            "homeTeamId": "liga-mx.cruz-azul",
+            "awayTeamId": "liga-mx.chivas",
+            "homeGoals": 1,
+            "awayGoals": 0
+          },
+          {
+            "date": "2020-10-25",
+            "homeTeamId": "liga-mx.chivas",
+            "awayTeamId": "liga-mx.cruz-azul",
+            "homeGoals": 0,
+            "awayGoals": 2
+          }
+        ],
+        "restDays": {
+          "home": 7,
+          "away": 8
+        }
+      },
+      "picksAt": "2026-12-09T14:05:35.223Z"
+    }
+  },
+  "standings": [
+    {
+      "teamId": "liga-mx.cruz-azul",
+      "name": "Cruz Azul",
+      "shortName": "Cruz Azul",
+      "code": "CAZ",
+      "logoUrl": "https://sports.bzzoiro.com/img/team/314/?bg=transparent",
+      "played": 22,
+      "won": 13,
+      "drawn": 3,
+      "lost": 6,
+      "goalsFor": 48,
+      "goalsAgainst": 32,
+      "points": 42,
+      "form": [
+        "W",
+        "D",
+        "L",
+        "W",
+        "W"
+      ]
+    },
+    {
+      "teamId": "liga-mx.chivas",
+      "name": "Chivas Guadalajara",
+      "shortName": "Chivas",
+      "code": "GDL",
+      "logoUrl": "https://sports.bzzoiro.com/img/team/320/?bg=transparent",
+      "played": 22,
+      "won": 10,
+      "drawn": 8,
+      "lost": 4,
+      "goalsFor": 34,
+      "goalsAgainst": 21,
+      "points": 38,
+      "form": [
+        "L",
+        "W",
+        "D",
+        "D",
+        "L"
+      ]
+    },
+    {
+      "teamId": "liga-mx.toluca",
+      "name": "Deportivo Toluca",
+      "shortName": "Toluca",
+      "code": "TOL",
+      "logoUrl": "https://sports.bzzoiro.com/img/team/310/?bg=transparent",
+      "played": 21,
+      "won": 9,
+      "drawn": 7,
+      "lost": 5,
+      "goalsFor": 41,
+      "goalsAgainst": 28,
+      "points": 34,
+      "form": [
+        "L",
+        "W",
+        "D",
+        "W",
+        "L"
+      ]
+    },
+    {
+      "teamId": "liga-mx.monterrey",
+      "name": "Rayados de Monterrey",
+      "shortName": "Monterrey",
+      "code": "MTY",
+      "logoUrl": "https://sports.bzzoiro.com/img/team/317/?bg=transparent",
+      "played": 21,
+      "won": 9,
+      "drawn": 6,
+      "lost": 6,
+      "goalsFor": 32,
+      "goalsAgainst": 26,
+      "points": 33,
+      "form": [
+        "W",
+        "D",
+        "W",
+        "D",
+        "D"
+      ]
+    },
+    {
+      "teamId": "liga-mx.america",
+      "name": "Club América",
+      "shortName": "América",
+      "code": "AME",
+      "logoUrl": "https://sports.bzzoiro.com/img/team/307/?bg=transparent",
+      "played": 19,
+      "won": 8,
+      "drawn": 7,
+      "lost": 4,
+      "goalsFor": 38,
+      "goalsAgainst": 26,
+      "points": 31,
+      "form": [
+        "D",
+        "D",
+        "L",
+        "D",
+        "L"
+      ]
+    },
+    {
+      "teamId": "liga-mx.atlas",
+      "name": "Atlas",
+      "shortName": "Atlas",
+      "code": "ATS",
+      "logoUrl": "https://sports.bzzoiro.com/img/team/305/?bg=transparent",
+      "played": 19,
+      "won": 8,
+      "drawn": 5,
+      "lost": 6,
+      "goalsFor": 32,
+      "goalsAgainst": 37,
+      "points": 29,
+      "form": [
+        "W",
+        "L",
+        "D",
+        "L",
+        "D"
+      ]
+    },
+    {
+      "teamId": "liga-mx.pachuca",
+      "name": "Pachuca",
+      "shortName": "Pachuca",
+      "code": "PAC",
+      "logoUrl": "https://sports.bzzoiro.com/img/team/316/?bg=transparent",
+      "played": 19,
+      "won": 8,
+      "drawn": 4,
+      "lost": 7,
+      "goalsFor": 34,
+      "goalsAgainst": 25,
+      "points": 28,
+      "form": [
+        "W",
+        "W",
+        "W",
+        "W",
+        "L"
+      ]
+    },
+    {
+      "teamId": "liga-mx.leon",
+      "name": "Club León",
+      "shortName": "León",
+      "code": "LEO",
+      "logoUrl": "https://sports.bzzoiro.com/img/team/318/?bg=transparent",
+      "played": 19,
+      "won": 7,
+      "drawn": 6,
+      "lost": 6,
+      "goalsFor": 27,
+      "goalsAgainst": 28,
+      "points": 27,
+      "form": [
+        "L",
+        "D",
+        "W",
+        "L",
+        "D"
+      ]
+    },
+    {
+      "teamId": "liga-mx.tijuana",
+      "name": "Xolos de Tijuana",
+      "shortName": "Tijuana",
+      "code": "TIJ",
+      "logoUrl": "https://sports.bzzoiro.com/img/team/308/?bg=transparent",
+      "played": 17,
+      "won": 6,
+      "drawn": 7,
+      "lost": 4,
+      "goalsFor": 26,
+      "goalsAgainst": 22,
+      "points": 25,
+      "form": [
+        "W",
+        "D",
+        "D",
+        "L",
+        "W"
+      ]
+    },
+    {
+      "teamId": "liga-mx.santos-laguna",
+      "name": "Santos Laguna",
+      "shortName": "Santos Laguna",
+      "code": "SAN",
+      "logoUrl": "https://sports.bzzoiro.com/img/team/312/?bg=transparent",
+      "played": 17,
+      "won": 8,
+      "drawn": 1,
+      "lost": 8,
+      "goalsFor": 24,
+      "goalsAgainst": 22,
+      "points": 25,
+      "form": [
+        "W",
+        "L",
+        "W",
+        "W",
+        "L"
+      ]
+    },
+    {
+      "teamId": "liga-mx.pumas-unam",
+      "name": "Pumas UNAM",
+      "shortName": "Pumas",
+      "code": "PUM",
+      "logoUrl": "https://sports.bzzoiro.com/img/team/313/?bg=transparent",
+      "played": 17,
+      "won": 5,
+      "drawn": 6,
+      "lost": 6,
+      "goalsFor": 24,
+      "goalsAgainst": 28,
+      "points": 21,
+      "form": [
+        "L",
+        "D",
+        "W",
+        "D",
+        "L"
+      ]
+    },
+    {
+      "teamId": "liga-mx.queretaro",
+      "name": "Querétaro",
+      "shortName": "Querétaro",
+      "code": "QRO",
+      "logoUrl": "https://sports.bzzoiro.com/img/team/309/?bg=transparent",
+      "played": 17,
+      "won": 6,
+      "drawn": 3,
+      "lost": 8,
+      "goalsFor": 20,
+      "goalsAgainst": 26,
+      "points": 21,
+      "form": [
+        "L",
+        "L",
+        "L",
+        "L",
+        "D"
+      ]
+    },
+    {
+      "teamId": "liga-mx.puebla",
+      "name": "Club Puebla",
+      "shortName": "Puebla",
+      "code": "PUE",
+      "logoUrl": "https://sports.bzzoiro.com/img/team/304/?bg=transparent",
+      "played": 17,
+      "won": 5,
+      "drawn": 5,
+      "lost": 7,
+      "goalsFor": 20,
+      "goalsAgainst": 24,
+      "points": 20,
+      "form": [
+        "L",
+        "L",
+        "L",
+        "W",
+        "D"
+      ]
+    },
+    {
+      "teamId": "liga-mx.atletico-san-luis",
+      "name": "Atlético de San Luis",
+      "shortName": "Atl. San Luis",
+      "code": "ASL",
+      "logoUrl": "https://sports.bzzoiro.com/img/team/319/?bg=transparent",
+      "played": 17,
+      "won": 5,
+      "drawn": 5,
+      "lost": 7,
+      "goalsFor": 20,
+      "goalsAgainst": 25,
+      "points": 20,
+      "form": [
+        "W",
+        "W",
+        "L",
+        "L",
+        "D"
+      ]
+    },
+    {
+      "teamId": "liga-mx.tigres-uanl",
+      "name": "Tigres UANL",
+      "shortName": "Tigres",
+      "code": "TIG",
+      "logoUrl": "https://sports.bzzoiro.com/img/team/321/?bg=transparent",
+      "played": 17,
+      "won": 4,
+      "drawn": 6,
+      "lost": 7,
+      "goalsFor": 18,
+      "goalsAgainst": 25,
+      "points": 18,
+      "form": [
+        "L",
+        "D",
+        "L",
+        "L",
+        "W"
+      ]
+    },
+    {
+      "teamId": "liga-mx.necaxa",
+      "name": "Necaxa",
+      "shortName": "Necaxa",
+      "code": "NEC",
+      "logoUrl": "https://sports.bzzoiro.com/img/team/311/?bg=transparent",
+      "played": 17,
+      "won": 3,
+      "drawn": 5,
+      "lost": 9,
+      "goalsFor": 19,
+      "goalsAgainst": 30,
+      "points": 14,
+      "form": [
+        "L",
+        "D",
+        "L",
+        "W",
+        "D"
+      ]
+    },
+    {
+      "teamId": "liga-mx.atlante",
+      "name": "Atlante",
+      "shortName": "Atlante",
+      "code": "ATE",
+      "logoUrl": "https://sports.bzzoiro.com/img/team/3840/?bg=transparent",
+      "played": 17,
+      "won": 3,
+      "drawn": 5,
+      "lost": 9,
+      "goalsFor": 16,
+      "goalsAgainst": 27,
+      "points": 14,
+      "form": [
+        "W",
+        "L",
+        "L",
+        "L",
+        "L"
+      ]
+    },
+    {
+      "teamId": "liga-mx.fc-juarez",
+      "name": "FC Juárez",
+      "shortName": "Juárez",
+      "code": "JUA",
+      "logoUrl": "https://sports.bzzoiro.com/img/team/306/?bg=transparent",
+      "played": 17,
+      "won": 3,
+      "drawn": 3,
+      "lost": 11,
+      "goalsFor": 16,
+      "goalsAgainst": 37,
+      "points": 12,
+      "form": [
+        "L",
+        "D",
+        "W",
+        "W",
+        "D"
+      ]
+    }
+  ]
+}

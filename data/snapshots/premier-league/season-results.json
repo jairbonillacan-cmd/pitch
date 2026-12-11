@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "premier-league",
   "season": "premier-league-2026-27",
-  "updatedAt": "2026-12-10T01:26:08.893Z",
+  "updatedAt": "2026-12-11T04:17:04.142Z",
   "matches": [
     {
       "id": "premier-league:2026-27:arsenal:coventry-city",
@@ -291,25 +291,25 @@
       "neutralSite": false
     },
     {
-      "id": "premier-league-sr-401879291",
+      "id": "premier-league:2026-27:arsenal:chelsea",
       "date": "2026-09-06",
-      "startTime": "2026-09-06T13:00Z",
-      "round": null,
-      "homeTeam": "premier-league.everton",
-      "awayTeam": "premier-league.manchester-united",
-      "homeScore": 2,
-      "awayScore": 2,
-      "neutralSite": false
-    },
-    {
-      "id": "premier-league-sr-401879292",
-      "date": "2026-09-06",
-      "startTime": "2026-09-06T15:30Z",
-      "round": null,
+      "startTime": "2026-09-06T12:00:00Z",
+      "round": "Jornada 3",
       "homeTeam": "premier-league.arsenal",
       "awayTeam": "premier-league.chelsea",
       "homeScore": 2,
       "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "premier-league:2026-27:everton:manchester-united",
+      "date": "2026-09-06",
+      "startTime": "2026-09-06T12:00:00Z",
+      "round": "Jornada 3",
+      "homeTeam": "premier-league.everton",
+      "awayTeam": "premier-league.manchester-united",
+      "homeScore": 2,
+      "awayScore": 2,
       "neutralSite": false
     },
     {
