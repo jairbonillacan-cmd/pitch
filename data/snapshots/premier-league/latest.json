@@ -5,7 +5,7 @@
   "season": "premier-league-2026-27",
   "seasonLabel": "2026/27",
   "periodLabel": "Jornada 15",
-  "updatedAt": "2026-12-11T08:41:56.047Z",
+  "updatedAt": "2026-12-11T21:20:55.132Z",
   "source": "bzzoiro",
   "provenance": "derived",
   "isDemo": false,
@@ -281,7 +281,7 @@
       "result": {
         "home": 3,
         "away": 0,
-        "observedAt": "2026-12-11T08:41:56.047Z",
+        "observedAt": "2026-12-11T21:20:55.132Z",
         "source": "bzzoiro"
       }
     },
@@ -314,7 +314,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-11T08:41:56.047Z",
+        "observedAt": "2026-12-11T21:20:55.132Z",
         "source": "bzzoiro"
       }
     },
@@ -347,7 +347,7 @@
       "result": {
         "home": 0,
         "away": 2,
-        "observedAt": "2026-12-11T08:41:56.047Z",
+        "observedAt": "2026-12-11T21:20:55.132Z",
         "source": "bzzoiro"
       }
     },
@@ -380,7 +380,7 @@
       "result": {
         "home": 3,
         "away": 3,
-        "observedAt": "2026-12-11T08:41:56.047Z",
+        "observedAt": "2026-12-11T21:20:55.132Z",
         "source": "bzzoiro"
       }
     },
@@ -413,7 +413,7 @@
       "result": {
         "home": 3,
         "away": 1,
-        "observedAt": "2026-12-11T08:41:56.047Z",
+        "observedAt": "2026-12-11T21:20:55.132Z",
         "source": "bzzoiro"
       }
     },
@@ -446,7 +446,7 @@
       "result": {
         "home": 0,
         "away": 0,
-        "observedAt": "2026-12-11T08:41:56.047Z",
+        "observedAt": "2026-12-11T21:20:55.132Z",
         "source": "bzzoiro"
       }
     },
@@ -479,7 +479,7 @@
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-12-11T08:41:56.047Z",
+        "observedAt": "2026-12-11T21:20:55.132Z",
         "source": "bzzoiro"
       }
     },
@@ -512,7 +512,7 @@
       "result": {
         "home": 0,
         "away": 1,
-        "observedAt": "2026-12-11T08:41:56.047Z",
+        "observedAt": "2026-12-11T21:20:55.132Z",
         "source": "bzzoiro"
       }
     },
@@ -545,7 +545,7 @@
       "result": {
         "home": 2,
         "away": 2,
-        "observedAt": "2026-12-11T08:41:56.047Z",
+        "observedAt": "2026-12-11T21:20:55.132Z",
         "source": "bzzoiro"
       }
     },
@@ -578,7 +578,7 @@
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-12-11T08:41:56.047Z",
+        "observedAt": "2026-12-11T21:20:55.132Z",
         "source": "bzzoiro"
       }
     },
@@ -11978,6 +11978,84 @@
     },
     "pl-2026-27-md15-sunderland-nottingham-forest": {
       "game": "pl-2026-27-md15-sunderland-nottingham-forest",
+      "cortex": {
+        "headline": "Nottingham Forest llega con mínima ventaja sobre un Sunderland necesitado",
+        "headlineOrigin": "ia",
+        "sections": [
+          {
+            "key": "lectura",
+            "title": "La lectura",
+            "text": "Nottingham Forest arriba con la probabilidad más alta, 36 %, y una diferencia de menos cinco que sostiene un rendimiento más ordenado que el de su rival. Sunderland, 35 %, está en el puesto 18 con menos once y necesita el partido en casa para no seguir cayendo.",
+            "origin": "ia"
+          },
+          {
+            "key": "goles",
+            "title": "Goles",
+            "text": "El total esperado es de 2.18, con 64 % de superar 1.5 goles y solo 37 % de pasar 2.5. Sunderland aporta 1.11 y Nottingham Forest 1.07: el reparto es casi parejo y ambos anotan aparece en 44 %.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Goles esperados",
+                "home": 1.11,
+                "away": 1.07
+              },
+              {
+                "label": "Ambos anotan",
+                "value": "44 %"
+              },
+              {
+                "label": "Más de 2.5 goles",
+                "value": "37 %"
+              }
+            ]
+          },
+          {
+            "key": "ritmo",
+            "title": "Ritmo del partido",
+            "text": "Los córners se reparten parejo, 4.6 de Sunderland por 4.3 de Nottingham Forest, con 8.9 en total. La diferencia está en las faltas: 14.2 del visitante frente a 11.1 del local, y 25.3 en conjunto, así que el juego se corta más del lado de Forest.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Tiros de esquina",
+                "home": 4.6,
+                "away": 4.3
+              },
+              {
+                "label": "Faltas",
+                "home": 11.1,
+                "away": 14.2
+              },
+              {
+                "label": "Amarillas",
+                "home": 1.8,
+                "away": 2.2
+              }
+            ]
+          },
+          {
+            "key": "tabla",
+            "title": "Tabla y descanso",
+            "text": "Sunderland es 18º con 12 puntos y diferencia de menos 11 tras 14 jornadas. Nottingham Forest es 15º con 14 puntos y menos 5. El descanso favorece apenas al visitante: 8 días por 7 del local.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Puntos",
+                "home": 12,
+                "away": 14
+              }
+            ]
+          },
+          {
+            "key": "cambia",
+            "title": "Qué podría cambiarlo",
+            "text": "Las alineaciones pueden ajustar el peso ofensivo de cada lado. El criterio del árbitro importa con un partido de muchas faltas. El primer gol definiría si Sunderland se estira o Nottingham Forest administra.",
+            "origin": "ia"
+          }
+        ],
+        "fingerprint": "bfb851732bd33194",
+        "generatedAt": "2026-12-11T21:21:42.887Z",
+        "version": "2"
+      },
       "counts": {
         "corners": {
           "home": 4.62,
