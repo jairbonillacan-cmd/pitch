@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "nfl",
   "season": "nfl-2026",
-  "updatedAt": "2026-12-11T04:17:04.142Z",
+  "updatedAt": "2026-12-11T08:41:56.047Z",
   "matches": [
     {
       "id": "nfl-2026-w1-new-england-patriots-seattle-seahawks",
@@ -2124,6 +2124,17 @@
       "homeTeam": "nfl.seattle-seahawks",
       "awayTeam": "nfl.dallas-cowboys",
       "homeScore": 36,
+      "awayScore": 10,
+      "neutralSite": false
+    },
+    {
+      "id": "nfl-2026-w14-minnesota-vikings-new-england-patriots",
+      "date": "2026-12-11",
+      "startTime": "2026-12-11T01:15:00.000Z",
+      "round": "Semana 14",
+      "homeTeam": "nfl.new-england-patriots",
+      "awayTeam": "nfl.minnesota-vikings",
+      "homeScore": 9,
       "awayScore": 10,
       "neutralSite": false
     }

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "league": "nba",
-  "observedAt": "2026-12-11T04:08:58.498Z",
+  "observedAt": "2026-12-11T08:40:59.769Z",
   "source": "espn-public-nba",
   "coverageStatus": "ok",
   "entries": [
@@ -109,21 +109,21 @@
       "teamId": "nba.cleveland-cavaliers",
       "player": "Meleek Thomas",
       "position": "G",
-      "status": "Baja",
+      "status": "Duda",
       "detail": "Enfermedad",
       "injuryType": "Illness",
       "returnDate": "2026-12-12",
-      "reportedAt": "2026-12-10T23:15:00.000Z"
+      "reportedAt": "2026-12-11T04:14:00.000Z"
     },
     {
       "teamId": "nba.cleveland-cavaliers",
       "player": "Craig Porter Jr.",
       "position": "G",
-      "status": "Baja",
+      "status": "Duda",
       "detail": "Enfermedad",
       "injuryType": "Illness",
       "returnDate": "2026-12-12",
-      "reportedAt": "2026-12-09T22:09:00.000Z"
+      "reportedAt": "2026-12-11T04:14:00.000Z"
     },
     {
       "teamId": "nba.cleveland-cavaliers",
@@ -237,13 +237,23 @@
     },
     {
       "teamId": "nba.golden-state-warriors",
+      "player": "De'Anthony Melton",
+      "position": "G",
+      "status": "Duda",
+      "detail": "Espalda",
+      "injuryType": "Back",
+      "returnDate": "2026-12-12",
+      "reportedAt": "2026-12-11T05:54:00.000Z"
+    },
+    {
+      "teamId": "nba.golden-state-warriors",
       "player": "Draymond Green",
       "position": "F",
-      "status": "Baja",
+      "status": "Duda",
       "detail": "Cuello",
       "injuryType": "Neck",
       "returnDate": "2026-12-12",
-      "reportedAt": "2026-12-11T03:19:00.000Z"
+      "reportedAt": "2026-12-11T05:54:00.000Z"
     },
     {
       "teamId": "nba.golden-state-warriors",
@@ -329,11 +339,11 @@
       "teamId": "nba.los-angeles-lakers",
       "player": "Luka Doncic",
       "position": "G",
-      "status": "Baja",
+      "status": "Duda",
       "detail": "Gemelo",
       "injuryType": "Calf",
       "returnDate": "2026-12-14",
-      "reportedAt": "2026-12-10T01:16:00.000Z"
+      "reportedAt": "2026-12-11T05:55:00.000Z"
     },
     {
       "teamId": "nba.memphis-grizzlies",
@@ -389,11 +399,11 @@
       "teamId": "nba.milwaukee-bucks",
       "player": "Gary Trent Jr.",
       "position": "G",
-      "status": "Baja",
+      "status": "Duda",
       "detail": "Ingle",
       "injuryType": "Groin",
       "returnDate": "2026-12-12",
-      "reportedAt": "2026-12-10T20:48:00.000Z"
+      "reportedAt": "2026-12-11T04:19:00.000Z"
     },
     {
       "teamId": "nba.milwaukee-bucks",
@@ -409,11 +419,11 @@
       "teamId": "nba.minnesota-timberwolves",
       "player": "Joan Beringer",
       "position": "F",
-      "status": "Baja",
+      "status": "Duda",
       "detail": "Rodilla",
       "injuryType": "Knee",
       "returnDate": "2026-12-12",
-      "reportedAt": "2026-12-10T19:51:00.000Z"
+      "reportedAt": "2026-12-11T05:53:00.000Z"
     },
     {
       "teamId": "nba.minnesota-timberwolves",
@@ -489,11 +499,11 @@
       "teamId": "nba.new-york-knicks",
       "player": "OG Anunoby",
       "position": "F",
-      "status": "Baja",
+      "status": "Duda",
       "detail": "Isquiotibiales",
       "injuryType": "Hamstring",
       "returnDate": "2026-12-12",
-      "reportedAt": "2026-12-10T21:45:00.000Z"
+      "reportedAt": "2026-12-11T07:03:00.000Z"
     },
     {
       "teamId": "nba.new-york-knicks",
@@ -572,8 +582,8 @@
       "status": "Baja",
       "detail": "Tobillo",
       "injuryType": "Ankle",
-      "returnDate": "2026-12-14",
-      "reportedAt": "2026-12-05T17:16:00.000Z"
+      "returnDate": "2027-01-01",
+      "reportedAt": "2026-12-11T04:48:00.000Z"
     },
     {
       "teamId": "nba.orlando-magic",
@@ -639,11 +649,11 @@
       "teamId": "nba.phoenix-suns",
       "player": "Luke Kennard",
       "position": "G",
-      "status": "Baja",
+      "status": "Duda",
       "detail": "Espalda",
       "injuryType": "Back",
       "returnDate": "2026-12-12",
-      "reportedAt": "2026-12-11T03:27:00.000Z"
+      "reportedAt": "2026-12-11T08:01:00.000Z"
     },
     {
       "teamId": "nba.phoenix-suns",
@@ -659,11 +669,11 @@
       "teamId": "nba.portland-trail-blazers",
       "player": "Jrue Holiday",
       "position": "G",
-      "status": "Baja",
+      "status": "Duda",
       "detail": "Hombro",
       "injuryType": "Shoulder",
       "returnDate": "2026-12-12",
-      "reportedAt": "2026-12-09T22:59:00.000Z"
+      "reportedAt": "2026-12-11T04:17:00.000Z"
     },
     {
       "teamId": "nba.portland-trail-blazers",
@@ -783,7 +793,7 @@
       "detail": "Rodilla",
       "injuryType": "Knee",
       "returnDate": "2026-12-22",
-      "reportedAt": "2026-12-09T19:14:00.000Z"
+      "reportedAt": "2026-12-11T04:28:00.000Z"
     },
     {
       "teamId": "nba.toronto-raptors",

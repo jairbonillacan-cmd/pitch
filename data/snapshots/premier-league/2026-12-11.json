@@ -5,7 +5,7 @@
   "season": "premier-league-2026-27",
   "seasonLabel": "2026/27",
   "periodLabel": "Jornada 15",
-  "updatedAt": "2026-12-11T04:17:04.142Z",
+  "updatedAt": "2026-12-11T08:41:56.047Z",
   "source": "bzzoiro",
   "provenance": "derived",
   "isDemo": false,
@@ -281,7 +281,7 @@
       "result": {
         "home": 3,
         "away": 0,
-        "observedAt": "2026-12-11T04:17:04.142Z",
+        "observedAt": "2026-12-11T08:41:56.047Z",
         "source": "bzzoiro"
       }
     },
@@ -314,7 +314,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-11T04:17:04.142Z",
+        "observedAt": "2026-12-11T08:41:56.047Z",
         "source": "bzzoiro"
       }
     },
@@ -347,7 +347,7 @@
       "result": {
         "home": 0,
         "away": 2,
-        "observedAt": "2026-12-11T04:17:04.142Z",
+        "observedAt": "2026-12-11T08:41:56.047Z",
         "source": "bzzoiro"
       }
     },
@@ -380,7 +380,7 @@
       "result": {
         "home": 3,
         "away": 3,
-        "observedAt": "2026-12-11T04:17:04.142Z",
+        "observedAt": "2026-12-11T08:41:56.047Z",
         "source": "bzzoiro"
       }
     },
@@ -413,7 +413,7 @@
       "result": {
         "home": 3,
         "away": 1,
-        "observedAt": "2026-12-11T04:17:04.142Z",
+        "observedAt": "2026-12-11T08:41:56.047Z",
         "source": "bzzoiro"
       }
     },
@@ -446,7 +446,7 @@
       "result": {
         "home": 0,
         "away": 0,
-        "observedAt": "2026-12-11T04:17:04.142Z",
+        "observedAt": "2026-12-11T08:41:56.047Z",
         "source": "bzzoiro"
       }
     },
@@ -479,7 +479,7 @@
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-12-11T04:17:04.142Z",
+        "observedAt": "2026-12-11T08:41:56.047Z",
         "source": "bzzoiro"
       }
     },
@@ -512,7 +512,7 @@
       "result": {
         "home": 0,
         "away": 1,
-        "observedAt": "2026-12-11T04:17:04.142Z",
+        "observedAt": "2026-12-11T08:41:56.047Z",
         "source": "bzzoiro"
       }
     },
@@ -545,7 +545,7 @@
       "result": {
         "home": 2,
         "away": 2,
-        "observedAt": "2026-12-11T04:17:04.142Z",
+        "observedAt": "2026-12-11T08:41:56.047Z",
         "source": "bzzoiro"
       }
     },
@@ -578,7 +578,7 @@
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-12-11T04:17:04.142Z",
+        "observedAt": "2026-12-11T08:41:56.047Z",
         "source": "bzzoiro"
       }
     },
@@ -15552,6 +15552,84 @@
     },
     "pl-2026-27-md15-hull-city-tottenham-hotspur-bz642951": {
       "game": "pl-2026-27-md15-hull-city-tottenham-hotspur-bz642951",
+      "cortex": {
+        "headline": "Hull City llega mejor y su localía sostiene el favoritismo",
+        "headlineOrigin": "ia",
+        "sections": [
+          {
+            "key": "lectura",
+            "title": "La lectura",
+            "text": "Hull City es el favorito con 40 % y llega por delante en la tabla: noveno con 21 puntos y diferencia de más cinco. Tottenham es décimo con 20 puntos y diferencia de más tres, así que el margen entre ambos es mínimo y el orden de la tabla pesa poco.",
+            "origin": "ia"
+          },
+          {
+            "key": "goles",
+            "title": "Goles",
+            "text": "El total esperado es de 2.27 goles, con 39 % de pasar de 2.5 y 44 % de que anoten ambos. Hull City aporta 1.40 y Tottenham 0.87: el peso ofensivo se inclina al local, aunque sin una cifra que asegure un partido abierto.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Goles esperados",
+                "home": 1.4,
+                "away": 0.87
+              },
+              {
+                "label": "Ambos anotan",
+                "value": "44 %"
+              },
+              {
+                "label": "Más de 2.5 goles",
+                "value": "39 %"
+              }
+            ]
+          },
+          {
+            "key": "ritmo",
+            "title": "Ritmo del partido",
+            "text": "Los tiros de esquina llegan parejos: 4.9 de Hull City y 5.2 de Tottenham, con 10.1 de total. Las faltas suman 24.0, con 12.3 del visitante, así que se espera un juego cortado y con pocas interrupciones limpias.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Tiros de esquina",
+                "home": 4.9,
+                "away": 5.2
+              },
+              {
+                "label": "Faltas",
+                "home": 11.6,
+                "away": 12.3
+              },
+              {
+                "label": "Amarillas",
+                "home": 2,
+                "away": 2.2
+              }
+            ]
+          },
+          {
+            "key": "tabla",
+            "title": "Tabla y descanso",
+            "text": "Hull City es noveno con 21 puntos en 14 partidos y diferencia de más cinco. Tottenham es décimo con 20 puntos y diferencia de más tres. El descanso es casi idéntico: 9 días para el local y 8 para el visitante.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Puntos",
+                "home": 21,
+                "away": 20
+              }
+            ]
+          },
+          {
+            "key": "cambia",
+            "title": "Qué podría cambiarlo",
+            "text": "Las alineaciones pueden ajustar el peso ofensivo de cada lado. El criterio del árbitro influye en un partido con muchas faltas previstas. El primer gol definiría si Tottenham se estira o si el juego se cierra.",
+            "origin": "ia"
+          }
+        ],
+        "fingerprint": "85f023e148bc1997",
+        "generatedAt": "2026-12-11T08:42:27.527Z",
+        "version": "2"
+      },
       "counts": {
         "corners": {
           "home": 4.9,

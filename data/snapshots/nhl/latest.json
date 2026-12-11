@@ -5,7 +5,7 @@
   "season": "nhl-2026-27",
   "seasonLabel": "Temporada 2026-27",
   "periodLabel": "9 dic – 13 dic",
-  "updatedAt": "2026-12-11T04:08:58.498Z",
+  "updatedAt": "2026-12-11T08:40:59.769Z",
   "source": "bzzoiro",
   "provenance": "derived",
   "isDemo": false,
@@ -26,11 +26,11 @@
       "name": "Florida Panthers",
       "shortName": "Panthers",
       "code": "FLA",
-      "forPerGame": 3.2903225806451615,
-      "againstPerGame": 2.870967741935484,
-      "gamesPlayed": 31,
-      "adjustedFor": 3.2903225806451615,
-      "adjustedAgainst": 2.870967741935484
+      "forPerGame": 3.25,
+      "againstPerGame": 2.78125,
+      "gamesPlayed": 32,
+      "adjustedFor": 3.25,
+      "adjustedAgainst": 2.78125
     },
     "nhl.toronto-maple-leafs": {
       "teamId": "nhl.toronto-maple-leafs",
@@ -48,22 +48,22 @@
       "name": "Montréal Canadiens",
       "shortName": "Canadiens",
       "code": "MTL",
-      "forPerGame": 2.78125,
-      "againstPerGame": 3.03125,
-      "gamesPlayed": 32,
-      "adjustedFor": 2.78125,
-      "adjustedAgainst": 3.03125
+      "forPerGame": 2.787878787878788,
+      "againstPerGame": 3.0606060606060606,
+      "gamesPlayed": 33,
+      "adjustedFor": 2.787878787878788,
+      "adjustedAgainst": 3.0606060606060606
     },
     "nhl.boston-bruins": {
       "teamId": "nhl.boston-bruins",
       "name": "Boston Bruins",
       "shortName": "Bruins",
       "code": "BOS",
-      "forPerGame": 3.5172413793103448,
-      "againstPerGame": 3,
-      "gamesPlayed": 29,
-      "adjustedFor": 3.5172413793103448,
-      "adjustedAgainst": 3
+      "forPerGame": 3.566666666666667,
+      "againstPerGame": 2.933333333333333,
+      "gamesPlayed": 30,
+      "adjustedFor": 3.566666666666667,
+      "adjustedAgainst": 2.933333333333333
     },
     "nhl.new-york-rangers": {
       "teamId": "nhl.new-york-rangers",
@@ -81,55 +81,55 @@
       "name": "Edmonton Oilers",
       "shortName": "Oilers",
       "code": "EDM",
-      "forPerGame": 3.787878787878788,
-      "againstPerGame": 2.878787878787879,
-      "gamesPlayed": 33,
-      "adjustedFor": 3.787878787878788,
-      "adjustedAgainst": 2.878787878787879
+      "forPerGame": 3.764705882352941,
+      "againstPerGame": 2.823529411764706,
+      "gamesPlayed": 34,
+      "adjustedFor": 3.764705882352941,
+      "adjustedAgainst": 2.823529411764706
     },
     "nhl.vancouver-canucks": {
       "teamId": "nhl.vancouver-canucks",
       "name": "Vancouver Canucks",
       "shortName": "Canucks",
       "code": "VAN",
-      "forPerGame": 2.6666666666666665,
-      "againstPerGame": 4.424242424242424,
-      "gamesPlayed": 33,
-      "adjustedFor": 2.6666666666666665,
-      "adjustedAgainst": 4.424242424242424
+      "forPerGame": 2.6176470588235294,
+      "againstPerGame": 4.4411764705882355,
+      "gamesPlayed": 34,
+      "adjustedFor": 2.6176470588235294,
+      "adjustedAgainst": 4.4411764705882355
     },
     "nhl.vegas-golden-knights": {
       "teamId": "nhl.vegas-golden-knights",
       "name": "Vegas Golden Knights",
       "shortName": "Golden Knights",
       "code": "VGK",
-      "forPerGame": 3.5625,
-      "againstPerGame": 2.9375,
-      "gamesPlayed": 32,
-      "adjustedFor": 3.5625,
-      "adjustedAgainst": 2.9375
+      "forPerGame": 3.515151515151515,
+      "againstPerGame": 3,
+      "gamesPlayed": 33,
+      "adjustedFor": 3.515151515151515,
+      "adjustedAgainst": 3
     },
     "nhl.chicago-blackhawks": {
       "teamId": "nhl.chicago-blackhawks",
       "name": "Chicago Blackhawks",
       "shortName": "Blackhawks",
       "code": "CHI",
-      "forPerGame": 2.5,
-      "againstPerGame": 3.75,
-      "gamesPlayed": 32,
-      "adjustedFor": 2.5,
-      "adjustedAgainst": 3.75
+      "forPerGame": 2.484848484848485,
+      "againstPerGame": 3.787878787878788,
+      "gamesPlayed": 33,
+      "adjustedFor": 2.484848484848485,
+      "adjustedAgainst": 3.787878787878788
     },
     "nhl.new-york-islanders": {
       "teamId": "nhl.new-york-islanders",
       "name": "New York Islanders",
       "shortName": "Islanders",
       "code": "NYI",
-      "forPerGame": 2.933333333333333,
-      "againstPerGame": 2.8666666666666667,
-      "gamesPlayed": 30,
-      "adjustedFor": 2.933333333333333,
-      "adjustedAgainst": 2.8666666666666667
+      "forPerGame": 2.903225806451613,
+      "againstPerGame": 2.870967741935484,
+      "gamesPlayed": 31,
+      "adjustedFor": 2.903225806451613,
+      "adjustedAgainst": 2.870967741935484
     },
     "nhl.philadelphia-flyers": {
       "teamId": "nhl.philadelphia-flyers",
@@ -147,11 +147,11 @@
       "name": "Pittsburgh Penguins",
       "shortName": "Penguins",
       "code": "PIT",
-      "forPerGame": 3.129032258064516,
-      "againstPerGame": 3.5806451612903225,
-      "gamesPlayed": 31,
-      "adjustedFor": 3.129032258064516,
-      "adjustedAgainst": 3.5806451612903225
+      "forPerGame": 3.03125,
+      "againstPerGame": 3.53125,
+      "gamesPlayed": 32,
+      "adjustedFor": 3.03125,
+      "adjustedAgainst": 3.53125
     },
     "nhl.colorado-avalanche": {
       "teamId": "nhl.colorado-avalanche",
@@ -180,11 +180,11 @@
       "name": "Tampa Bay Lightning",
       "shortName": "Lightning",
       "code": "TBL",
-      "forPerGame": 3.206896551724138,
-      "againstPerGame": 2.9655172413793105,
-      "gamesPlayed": 29,
-      "adjustedFor": 3.206896551724138,
-      "adjustedAgainst": 2.9655172413793105
+      "forPerGame": 3.1333333333333333,
+      "againstPerGame": 3.033333333333333,
+      "gamesPlayed": 30,
+      "adjustedFor": 3.1333333333333333,
+      "adjustedAgainst": 3.033333333333333
     },
     "nhl.new-jersey-devils": {
       "teamId": "nhl.new-jersey-devils",
@@ -202,77 +202,77 @@
       "name": "Columbus Blue Jackets",
       "shortName": "Blue Jackets",
       "code": "CBJ",
-      "forPerGame": 2.5357142857142856,
-      "againstPerGame": 3,
-      "gamesPlayed": 28,
-      "adjustedFor": 2.5357142857142856,
-      "adjustedAgainst": 3
+      "forPerGame": 2.689655172413793,
+      "againstPerGame": 3.0344827586206895,
+      "gamesPlayed": 29,
+      "adjustedFor": 2.689655172413793,
+      "adjustedAgainst": 3.0344827586206895
     },
     "nhl.buffalo-sabres": {
       "teamId": "nhl.buffalo-sabres",
       "name": "Buffalo Sabres",
       "shortName": "Sabres",
       "code": "BUF",
-      "forPerGame": 3.2,
-      "againstPerGame": 3.4,
-      "gamesPlayed": 30,
-      "adjustedFor": 3.2,
-      "adjustedAgainst": 3.4
+      "forPerGame": 3.129032258064516,
+      "againstPerGame": 3.3870967741935485,
+      "gamesPlayed": 31,
+      "adjustedFor": 3.129032258064516,
+      "adjustedAgainst": 3.3870967741935485
     },
     "nhl.nashville-predators": {
       "teamId": "nhl.nashville-predators",
       "name": "Nashville Predators",
       "shortName": "Predators",
       "code": "NSH",
-      "forPerGame": 3.225806451612903,
-      "againstPerGame": 3.032258064516129,
-      "gamesPlayed": 31,
-      "adjustedFor": 3.225806451612903,
-      "adjustedAgainst": 3.032258064516129
+      "forPerGame": 3.28125,
+      "againstPerGame": 2.96875,
+      "gamesPlayed": 32,
+      "adjustedFor": 3.28125,
+      "adjustedAgainst": 2.96875
     },
     "nhl.minnesota-wild": {
       "teamId": "nhl.minnesota-wild",
       "name": "Minnesota Wild",
       "shortName": "Wild",
       "code": "MIN",
-      "forPerGame": 3.515151515151515,
-      "againstPerGame": 2.484848484848485,
-      "gamesPlayed": 33,
-      "adjustedFor": 3.515151515151515,
-      "adjustedAgainst": 2.484848484848485
+      "forPerGame": 3.5294117647058822,
+      "againstPerGame": 2.6176470588235294,
+      "gamesPlayed": 34,
+      "adjustedFor": 3.5294117647058822,
+      "adjustedAgainst": 2.6176470588235294
     },
     "nhl.calgary-flames": {
       "teamId": "nhl.calgary-flames",
       "name": "Calgary Flames",
       "shortName": "Flames",
       "code": "CGY",
-      "forPerGame": 2.5625,
-      "againstPerGame": 3.59375,
-      "gamesPlayed": 32,
-      "adjustedFor": 2.5625,
-      "adjustedAgainst": 3.59375
+      "forPerGame": 2.5757575757575757,
+      "againstPerGame": 3.5454545454545454,
+      "gamesPlayed": 33,
+      "adjustedFor": 2.5757575757575757,
+      "adjustedAgainst": 3.5454545454545454
     },
     "nhl.seattle-kraken": {
       "teamId": "nhl.seattle-kraken",
       "name": "Seattle Kraken",
       "shortName": "Kraken",
       "code": "SEA",
-      "forPerGame": 3.310344827586207,
-      "againstPerGame": 3.5517241379310347,
-      "gamesPlayed": 29,
-      "adjustedFor": 3.310344827586207,
-      "adjustedAgainst": 3.5517241379310347
+      "forPerGame": 3.3,
+      "againstPerGame": 3.6333333333333333,
+      "gamesPlayed": 30,
+      "adjustedFor": 3.3,
+      "adjustedAgainst": 3.6333333333333333
     },
     "nhl.utah-mammoth": {
       "teamId": "nhl.utah-mammoth",
       "name": "Utah Mammoth",
       "shortName": "Mammoth",
       "code": "UTA",
-      "forPerGame": 3.28125,
-      "againstPerGame": 3.59375,
-      "gamesPlayed": 32,
-      "adjustedFor": 3.28125,
-      "adjustedAgainst": 3.59375
+      "forPerGame": 3.272727272727273,
+      "againstPerGame": 3.515151515151515,
+      "gamesPlayed": 33,
+      "adjustedFor": 3.272727272727273,
+      "adjustedAgainst": 3.515151515151515
     },
     "nhl.san-jose-sharks": {
       "teamId": "nhl.san-jose-sharks",
@@ -301,22 +301,22 @@
       "name": "Washington Capitals",
       "shortName": "Capitals",
       "code": "WSH",
-      "forPerGame": 3.7142857142857144,
-      "againstPerGame": 3.5357142857142856,
-      "gamesPlayed": 28,
-      "adjustedFor": 3.7142857142857144,
-      "adjustedAgainst": 3.5357142857142856
+      "forPerGame": 3.793103448275862,
+      "againstPerGame": 3.5172413793103448,
+      "gamesPlayed": 29,
+      "adjustedFor": 3.793103448275862,
+      "adjustedAgainst": 3.5172413793103448
     },
     "nhl.winnipeg-jets": {
       "teamId": "nhl.winnipeg-jets",
       "name": "Winnipeg Jets",
       "shortName": "Jets",
       "code": "WPG",
-      "forPerGame": 3.121212121212121,
-      "againstPerGame": 3.272727272727273,
-      "gamesPlayed": 33,
-      "adjustedFor": 3.121212121212121,
-      "adjustedAgainst": 3.272727272727273
+      "forPerGame": 3.176470588235294,
+      "againstPerGame": 3.235294117647059,
+      "gamesPlayed": 34,
+      "adjustedFor": 3.176470588235294,
+      "adjustedAgainst": 3.235294117647059
     },
     "nhl.dallas-stars": {
       "teamId": "nhl.dallas-stars",
@@ -334,33 +334,33 @@
       "name": "St. Louis Blues",
       "shortName": "Blues",
       "code": "STL",
-      "forPerGame": 3.3870967741935485,
-      "againstPerGame": 3.096774193548387,
-      "gamesPlayed": 31,
-      "adjustedFor": 3.3870967741935485,
-      "adjustedAgainst": 3.096774193548387
+      "forPerGame": 3.3125,
+      "againstPerGame": 3.09375,
+      "gamesPlayed": 32,
+      "adjustedFor": 3.3125,
+      "adjustedAgainst": 3.09375
     },
     "nhl.anaheim-ducks": {
       "teamId": "nhl.anaheim-ducks",
       "name": "Anaheim Ducks",
       "shortName": "Ducks",
       "code": "ANA",
-      "forPerGame": 3.71875,
-      "againstPerGame": 3.84375,
-      "gamesPlayed": 32,
-      "adjustedFor": 3.71875,
-      "adjustedAgainst": 3.84375
+      "forPerGame": 3.727272727272727,
+      "againstPerGame": 3.8181818181818183,
+      "gamesPlayed": 33,
+      "adjustedFor": 3.727272727272727,
+      "adjustedAgainst": 3.8181818181818183
     },
     "nhl.ottawa-senators": {
       "teamId": "nhl.ottawa-senators",
       "name": "Ottawa Senators",
       "shortName": "Senators",
       "code": "OTT",
-      "forPerGame": 3.272727272727273,
-      "againstPerGame": 2.727272727272727,
-      "gamesPlayed": 33,
-      "adjustedFor": 3.272727272727273,
-      "adjustedAgainst": 2.727272727272727
+      "forPerGame": 3.323529411764706,
+      "againstPerGame": 2.7058823529411766,
+      "gamesPlayed": 34,
+      "adjustedFor": 3.323529411764706,
+      "adjustedAgainst": 2.7058823529411766
     }
   },
   "games": [
@@ -388,7 +388,7 @@
       "result": {
         "home": 7,
         "away": 1,
-        "observedAt": "2026-12-11T04:07:51.886Z",
+        "observedAt": "2026-12-11T08:39:53.023Z",
         "source": "bzzoiro"
       }
     },
@@ -416,7 +416,7 @@
       "result": {
         "home": 3,
         "away": 0,
-        "observedAt": "2026-12-11T04:07:51.886Z",
+        "observedAt": "2026-12-11T08:39:53.023Z",
         "source": "bzzoiro"
       }
     },
@@ -444,7 +444,7 @@
       "result": {
         "home": 6,
         "away": 3,
-        "observedAt": "2026-12-11T04:07:51.886Z",
+        "observedAt": "2026-12-11T08:39:53.023Z",
         "source": "bzzoiro"
       }
     },
@@ -453,7 +453,7 @@
       "league": "nhl",
       "season": "nhl-2026-27",
       "startTime": "2026-12-11T00:00:00.000Z",
-      "status": "in_progress",
+      "status": "final",
       "home": {
         "id": "nhl.tampa-bay-lightning",
         "league": "nhl",
@@ -468,14 +468,20 @@
         "shortName": "Bruins",
         "code": "BOS"
       },
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 1,
+        "away": 5,
+        "observedAt": "2026-12-11T08:39:53.023Z",
+        "source": "bzzoiro"
+      }
     },
     {
       "id": "nhl-2026-12-11-pit-fla",
       "league": "nhl",
       "season": "nhl-2026-27",
       "startTime": "2026-12-11T00:00:00.000Z",
-      "status": "in_progress",
+      "status": "final",
       "home": {
         "id": "nhl.florida-panthers",
         "league": "nhl",
@@ -490,15 +496,20 @@
         "shortName": "Penguins",
         "code": "PIT"
       },
-      "referee": "Garrett Rank",
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 2,
+        "away": 0,
+        "observedAt": "2026-12-11T08:39:53.023Z",
+        "source": "bzzoiro"
+      }
     },
     {
       "id": "nhl-2026-12-11-ana-mtl",
       "league": "nhl",
       "season": "nhl-2026-27",
       "startTime": "2026-12-11T00:00:00.000Z",
-      "status": "in_progress",
+      "status": "final",
       "home": {
         "id": "nhl.montreal-canadiens",
         "league": "nhl",
@@ -513,15 +524,20 @@
         "shortName": "Ducks",
         "code": "ANA"
       },
-      "referee": "Michael Markovic",
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 3,
+        "away": 4,
+        "observedAt": "2026-12-11T08:39:53.023Z",
+        "source": "bzzoiro"
+      }
     },
     {
       "id": "nhl-2026-12-11-edm-buf",
       "league": "nhl",
       "season": "nhl-2026-27",
       "startTime": "2026-12-11T00:00:00.000Z",
-      "status": "in_progress",
+      "status": "final",
       "home": {
         "id": "nhl.buffalo-sabres",
         "league": "nhl",
@@ -536,15 +552,20 @@
         "shortName": "Oilers",
         "code": "EDM"
       },
-      "referee": "Kelly Sutherland",
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 1,
+        "away": 3,
+        "observedAt": "2026-12-11T08:39:53.023Z",
+        "source": "bzzoiro"
+      }
     },
     {
       "id": "nhl-2026-12-11-vgk-ott",
       "league": "nhl",
       "season": "nhl-2026-27",
       "startTime": "2026-12-11T00:00:00.000Z",
-      "status": "in_progress",
+      "status": "final",
       "home": {
         "id": "nhl.ottawa-senators",
         "league": "nhl",
@@ -559,15 +580,20 @@
         "shortName": "Golden Knights",
         "code": "VGK"
       },
-      "referee": "TJ Luxmore",
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 5,
+        "away": 2,
+        "observedAt": "2026-12-11T08:39:53.023Z",
+        "source": "bzzoiro"
+      }
     },
     {
       "id": "nhl-2026-12-11-min-cbj",
       "league": "nhl",
       "season": "nhl-2026-27",
       "startTime": "2026-12-11T00:00:00.000Z",
-      "status": "in_progress",
+      "status": "final",
       "home": {
         "id": "nhl.columbus-blue-jackets",
         "league": "nhl",
@@ -582,15 +608,20 @@
         "shortName": "Wild",
         "code": "MIN"
       },
-      "referee": "Jon McIsaac",
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 7,
+        "away": 4,
+        "observedAt": "2026-12-11T08:39:53.023Z",
+        "source": "bzzoiro"
+      }
     },
     {
       "id": "nhl-2026-12-11-cgy-nyi",
       "league": "nhl",
       "season": "nhl-2026-27",
       "startTime": "2026-12-11T00:00:00.000Z",
-      "status": "in_progress",
+      "status": "final",
       "home": {
         "id": "nhl.new-york-islanders",
         "league": "nhl",
@@ -605,15 +636,20 @@
         "shortName": "Flames",
         "code": "CGY"
       },
-      "referee": "Carter Sandlak",
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 2,
+        "away": 3,
+        "observedAt": "2026-12-11T08:39:53.023Z",
+        "source": "bzzoiro"
+      }
     },
     {
       "id": "nhl-2026-12-11-chi-wpg",
       "league": "nhl",
       "season": "nhl-2026-27",
       "startTime": "2026-12-11T00:00:00.000Z",
-      "status": "in_progress",
+      "status": "final",
       "home": {
         "id": "nhl.winnipeg-jets",
         "league": "nhl",
@@ -628,15 +664,20 @@
         "shortName": "Blackhawks",
         "code": "CHI"
       },
-      "referee": "Kyle Rehman",
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 5,
+        "away": 2,
+        "observedAt": "2026-12-11T08:39:53.023Z",
+        "source": "bzzoiro"
+      }
     },
     {
       "id": "nhl-2026-12-11-nsh-van",
       "league": "nhl",
       "season": "nhl-2026-27",
       "startTime": "2026-12-11T02:00:00.000Z",
-      "status": "in_progress",
+      "status": "final",
       "home": {
         "id": "nhl.vancouver-canucks",
         "league": "nhl",
@@ -651,15 +692,20 @@
         "shortName": "Predators",
         "code": "NSH"
       },
-      "referee": "Francois St. Laurent",
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 1,
+        "away": 5,
+        "observedAt": "2026-12-11T08:39:53.023Z",
+        "source": "bzzoiro"
+      }
     },
     {
       "id": "nhl-2026-12-11-stl-uta",
       "league": "nhl",
       "season": "nhl-2026-27",
       "startTime": "2026-12-11T02:00:00.000Z",
-      "status": "in_progress",
+      "status": "final",
       "home": {
         "id": "nhl.utah-mammoth",
         "league": "nhl",
@@ -674,15 +720,20 @@
         "shortName": "Blues",
         "code": "STL"
       },
-      "referee": "Chris Schlenker",
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 3,
+        "away": 1,
+        "observedAt": "2026-12-11T08:39:53.023Z",
+        "source": "bzzoiro"
+      }
     },
     {
       "id": "nhl-2026-12-11-wsh-sea",
       "league": "nhl",
       "season": "nhl-2026-27",
       "startTime": "2026-12-11T02:30:00.000Z",
-      "status": "in_progress",
+      "status": "final",
       "home": {
         "id": "nhl.seattle-kraken",
         "league": "nhl",
@@ -697,8 +748,13 @@
         "shortName": "Capitals",
         "code": "WSH"
       },
-      "referee": "Francis Charron",
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 3,
+        "away": 6,
+        "observedAt": "2026-12-11T08:39:53.023Z",
+        "source": "bzzoiro"
+      }
     },
     {
       "id": "nhl-2026-12-12-nyi-car",
@@ -10649,6 +10705,32 @@
       ]
     },
     {
+      "teamId": "nhl.nashville-predators",
+      "name": "Nashville Predators",
+      "shortName": "Predators",
+      "code": "NSH",
+      "logoUrl": "/brand/official/nhl/nashville-predators.png",
+      "played": 32,
+      "won": 16,
+      "drawn": 0,
+      "lost": 9,
+      "goalsFor": 105,
+      "goalsAgainst": 95,
+      "points": 39,
+      "conference": "Oeste",
+      "division": "Central",
+      "otLosses": 7,
+      "winPct": 0.5,
+      "seed": 6,
+      "form": [
+        "W",
+        "L",
+        "L",
+        "L",
+        "W"
+      ]
+    },
+    {
       "teamId": "nhl.boston-bruins",
       "name": "Boston Bruins",
       "shortName": "Bruins",
@@ -10706,50 +10788,50 @@
       "shortName": "Blues",
       "code": "STL",
       "logoUrl": "/brand/official/nhl/st-louis-blues.png",
-      "played": 31,
+      "played": 32,
       "won": 17,
       "drawn": 0,
-      "lost": 11,
-      "goalsFor": 105,
-      "goalsAgainst": 96,
+      "lost": 12,
+      "goalsFor": 106,
+      "goalsAgainst": 99,
       "points": 37,
       "conference": "Oeste",
       "division": "Central",
       "otLosses": 3,
-      "winPct": 0.548,
-      "seed": 6,
-      "form": [
-        "L",
-        "L",
-        "W",
-        "W",
-        "W"
-      ]
-    },
-    {
-      "teamId": "nhl.nashville-predators",
-      "name": "Nashville Predators",
-      "shortName": "Predators",
-      "code": "NSH",
-      "logoUrl": "/brand/official/nhl/nashville-predators.png",
-      "played": 31,
-      "won": 15,
-      "drawn": 0,
-      "lost": 9,
-      "goalsFor": 100,
-      "goalsAgainst": 94,
-      "points": 37,
-      "conference": "Oeste",
-      "division": "Central",
-      "otLosses": 7,
-      "winPct": 0.484,
+      "winPct": 0.531,
       "seed": 7,
       "form": [
         "L",
         "W",
-        "L",
-        "L",
+        "W",
+        "W",
         "L"
+      ]
+    },
+    {
+      "teamId": "nhl.utah-mammoth",
+      "name": "Utah Mammoth",
+      "shortName": "Mammoth",
+      "code": "UTA",
+      "logoUrl": "/brand/official/nhl/utah-mammoth.png",
+      "played": 33,
+      "won": 17,
+      "drawn": 0,
+      "lost": 13,
+      "goalsFor": 108,
+      "goalsAgainst": 116,
+      "points": 37,
+      "conference": "Oeste",
+      "division": "Central",
+      "otLosses": 3,
+      "winPct": 0.515,
+      "seed": 8,
+      "form": [
+        "W",
+        "W",
+        "L",
+        "L",
+        "W"
       ]
     },
     {
@@ -10769,7 +10851,7 @@
       "division": "Central",
       "otLosses": 5,
       "winPct": 0.471,
-      "seed": 8,
+      "seed": 9,
       "form": [
         "L",
         "L",
@@ -10805,32 +10887,6 @@
       ]
     },
     {
-      "teamId": "nhl.utah-mammoth",
-      "name": "Utah Mammoth",
-      "shortName": "Mammoth",
-      "code": "UTA",
-      "logoUrl": "/brand/official/nhl/utah-mammoth.png",
-      "played": 32,
-      "won": 16,
-      "drawn": 0,
-      "lost": 13,
-      "goalsFor": 105,
-      "goalsAgainst": 115,
-      "points": 35,
-      "conference": "Oeste",
-      "division": "Central",
-      "otLosses": 3,
-      "winPct": 0.5,
-      "seed": 9,
-      "form": [
-        "L",
-        "W",
-        "W",
-        "L",
-        "L"
-      ]
-    },
-    {
       "teamId": "nhl.new-york-islanders",
       "name": "New York Islanders",
       "shortName": "Islanders",
@@ -10857,6 +10913,32 @@
       ]
     },
     {
+      "teamId": "nhl.washington-capitals",
+      "name": "Washington Capitals",
+      "shortName": "Capitals",
+      "code": "WSH",
+      "logoUrl": "/brand/official/nhl/washington-capitals.png",
+      "played": 29,
+      "won": 16,
+      "drawn": 0,
+      "lost": 13,
+      "goalsFor": 110,
+      "goalsAgainst": 102,
+      "points": 32,
+      "conference": "Este",
+      "division": "Metropolitana",
+      "otLosses": 0,
+      "winPct": 0.552,
+      "seed": 9,
+      "form": [
+        "W",
+        "L",
+        "W",
+        "W",
+        "W"
+      ]
+    },
+    {
       "teamId": "nhl.new-york-rangers",
       "name": "New York Rangers",
       "shortName": "Rangers",
@@ -10873,7 +10955,7 @@
       "division": "Metropolitana",
       "otLosses": 2,
       "winPct": 0.484,
-      "seed": 9,
+      "seed": 10,
       "form": [
         "L",
         "W",
@@ -10914,23 +10996,23 @@
       "shortName": "Kraken",
       "code": "SEA",
       "logoUrl": "/brand/official/nhl/seattle-kraken.png",
-      "played": 29,
+      "played": 30,
       "won": 14,
       "drawn": 0,
-      "lost": 12,
-      "goalsFor": 96,
-      "goalsAgainst": 103,
+      "lost": 13,
+      "goalsFor": 99,
+      "goalsAgainst": 109,
       "points": 31,
       "conference": "Oeste",
       "division": "Pacífico",
       "otLosses": 3,
-      "winPct": 0.483,
+      "winPct": 0.467,
       "seed": 11,
       "form": [
-        "L",
         "W",
         "L",
         "W",
+        "L",
         "L"
       ]
     },
@@ -10951,7 +11033,7 @@
       "division": "Atlántico",
       "otLosses": 5,
       "winPct": 0.419,
-      "seed": 10,
+      "seed": 11,
       "form": [
         "L",
         "W",
@@ -10984,32 +11066,6 @@
         "L",
         "W",
         "L"
-      ]
-    },
-    {
-      "teamId": "nhl.washington-capitals",
-      "name": "Washington Capitals",
-      "shortName": "Capitals",
-      "code": "WSH",
-      "logoUrl": "/brand/official/nhl/washington-capitals.png",
-      "played": 28,
-      "won": 15,
-      "drawn": 0,
-      "lost": 13,
-      "goalsFor": 104,
-      "goalsAgainst": 99,
-      "points": 30,
-      "conference": "Este",
-      "division": "Metropolitana",
-      "otLosses": 0,
-      "winPct": 0.536,
-      "seed": 11,
-      "form": [
-        "W",
-        "W",
-        "L",
-        "W",
-        "W"
       ]
     },
     {
@@ -11226,17 +11282,17 @@
       "shortName": "Canucks",
       "code": "VAN",
       "logoUrl": "/brand/official/nhl/vancouver-canucks.png",
-      "played": 33,
+      "played": 34,
       "won": 6,
       "drawn": 0,
-      "lost": 25,
-      "goalsFor": 88,
-      "goalsAgainst": 146,
+      "lost": 26,
+      "goalsFor": 89,
+      "goalsAgainst": 151,
       "points": 14,
       "conference": "Oeste",
       "division": "Pacífico",
       "otLosses": 2,
-      "winPct": 0.182,
+      "winPct": 0.176,
       "seed": 16,
       "form": [
         "L",
