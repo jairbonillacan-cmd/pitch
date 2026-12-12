@@ -154,25 +154,27 @@ interface SummaryCacheEntry {
 
 interface NewsCacheStore {
   entries: Map<ProductLeague, LeagueCacheEntry>;
+  retryAt: Map<ProductLeague, number>;
   inflight: Map<ProductLeague, Promise<LeagueCacheEntry | null>>;
   summaries: Map<string, SummaryCacheEntry>;
   opaqueIndex: Map<OpaqueResourceId, OpaqueIndexEntry>;
 }
 
 declare global {
-  var __pitchlabEspnNewsCache_v3: NewsCacheStore | undefined;
+  var __pitchlabEspnNewsCache_v4: NewsCacheStore | undefined;
 }
 
 function getCacheStore(): NewsCacheStore {
-  if (!globalThis.__pitchlabEspnNewsCache_v3) {
-    globalThis.__pitchlabEspnNewsCache_v3 = {
+  if (!globalThis.__pitchlabEspnNewsCache_v4) {
+    globalThis.__pitchlabEspnNewsCache_v4 = {
       entries: new Map(),
+      retryAt: new Map(),
       inflight: new Map(),
       summaries: new Map(),
       opaqueIndex: new Map(),
     };
   }
-  return globalThis.__pitchlabEspnNewsCache_v3;
+  return globalThis.__pitchlabEspnNewsCache_v4;
 }
 
 export function lookupLeagueForOpaqueNewsId(
@@ -336,6 +338,7 @@ async function loadOrRefreshFeed(
     return cached;
   }
 
+  if ((store.retryAt.get(league) ?? 0) > nowMs) return null;
   const pending = store.inflight.get(league);
   if (pending) return pending;
 
@@ -363,11 +366,19 @@ async function loadOrRefreshFeed(
         articlesByOpaqueId,
         urlsByOpaqueId,
       };
+      store.retryAt.delete(league);
       store.entries.set(league, next);
       return next;
     } catch (err) {
-      logSecurityEvent("warn", "news_feed_fetch_failed", { league, error: err });
-      return cached ?? null;
+      const denied = err instanceof Error && /\b(401|403|429)\b/.test(err.message);
+      const timeout = err instanceof Error && err.name === "TimeoutError";
+      store.retryAt.set(league, nowMs + (denied ? 60_000 : 15_000));
+      store.entries.delete(league);
+      logSecurityEvent("warn", "news_feed_fetch_failed", {
+        league, reason: denied ? "denied" : timeout ? "timeout" : "unavailable",
+        ageMs: cached ? nowMs - cached.fetchedAtMs : null,
+      });
+      return null;
     } finally {
       store.inflight.delete(league);
     }
@@ -865,6 +876,7 @@ export async function resolveVerifiedNewsArticleUrl(
 export function clearEspnNewsCacheForTest(): void {
   const store = getCacheStore();
   store.entries.clear();
+  store.retryAt.clear();
   store.inflight.clear();
   store.summaries.clear();
   store.opaqueIndex.clear();

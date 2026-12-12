@@ -28,7 +28,7 @@ import { getViewerAccess, getViewerAccountUserId } from "../../src/server/viewer
 export const dynamic = "force-dynamic";
 
 const TITLE = "Precio · PitchLab";
-const DESCRIPTION = `Pase PitchLab Ultra: $${MEMBERSHIP_SPEC.monthlyMxn} MXN/mes o $${MEMBERSHIP_SPEC.annualMxn.toLocaleString("en-US")} MXN/año con IVA incluido y factura CFDI. 7 días gratis sin tarjeta y pago vía SPEI.`;
+const DESCRIPTION = `Pase PitchLab Ultra: $${MEMBERSHIP_SPEC.monthlyMxn} MXN/mes o $${MEMBERSHIP_SPEC.annualMxn.toLocaleString("en-US")} MXN/año con IVA incluido y CFDI bajo solicitud. 7 días gratis sin tarjeta y pago vía SPEI.`;
 
 export const metadata: Metadata = {
   title: TITLE,

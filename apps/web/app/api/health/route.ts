@@ -17,6 +17,11 @@ function detectRuntimeLabel(): string {
   return "node";
 }
 
+function deploymentRevision(): string | null {
+  const revision = process.env.PITCHLAB_REVISION ?? process.env.VERCEL_GIT_COMMIT_SHA;
+  return revision && /^[a-f0-9]{40}$/i.test(revision) ? revision.toLowerCase() : null;
+}
+
 export const GET = withPublicRead(
   {
     bucket: "health",
@@ -29,6 +34,7 @@ export const GET = withPublicRead(
         ok: true,
         service: "pitchlab-web",
         runtime: detectRuntimeLabel(),
+        revision: deploymentRevision(),
       },
       { status: 200 },
     ),

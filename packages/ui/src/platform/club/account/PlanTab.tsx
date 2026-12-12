@@ -650,7 +650,7 @@ export function PlanTab({
         title: "Factura CFDI 4.0",
         detail: isTransferMode
           ? "Solicítala por correo a soporte@pitchlab.mx con tus datos fiscales"
-          : "Automática en cada cobro",
+          : "Bajo solicitud tras la confirmación del pago",
       },
     ],
     [isTransferMode],
@@ -761,7 +761,7 @@ export function PlanTab({
         align: "end",
         render: (item) => {
           const meta = item.awaitingCouponRedemption
-            ? { label: "Cupón enviado", pillClass: "pl-pill--info" }
+            ? { label: "Cupón generado", pillClass: "pl-pill--info" }
             : item.status === "approved"
               ? { label: "Suscripción activa", pillClass: "pl-pill--success" }
               : TRANSFER_STATUS_META[item.status];
@@ -1426,7 +1426,7 @@ export function PlanTab({
         meta={
           isTransferMode
             ? "IVA incluido · SPEI sin cargo automático"
-            : "IVA incluido · CFDI 4.0 en cada cobro"
+            : "IVA incluido · CFDI bajo solicitud"
         }
       >
         <div className="space-y-4">
@@ -1543,7 +1543,7 @@ export function PlanTab({
             activePending ? (
               <span className="pl-pill pl-pill--warning">En revisión</span>
             ) : transferHistory.some((item) => item.awaitingCouponRedemption) ? (
-              <span className="pl-pill pl-pill--info">Cupón enviado</span>
+              <span className="pl-pill pl-pill--info">Cupón generado</span>
             ) : undefined
           }
         >
@@ -1588,13 +1588,13 @@ export function PlanTab({
                   Pago confirmado · Revisa tu correo para canjear tu cupón
                 </strong>
                 <p className="m-0 leading-relaxed text-[var(--pl-text-secondary)]">
-                  Te enviamos un cupón personal de un solo uso (vigencia de 30 días) desde{" "}
+                  Tu cupón personal es de un solo uso y vence en 30 días. Busca un correo de{" "}
                   <strong className="num">noreply@pitchlab.mx</strong>. Ingrésalo en la caja de
                   canje de abajo o en{" "}
                   <a href="/canjear" className="underline font-bold text-[var(--pl-brand)]">
                     /canjear
                   </a>{" "}
-                  para activar tus días pagados.
+                  para activar tus días pagados. Si no llega, conserva tu referencia y solicita ayuda. Evita repetir el pago.
                 </p>
               </div>
             ) : null}

@@ -166,6 +166,7 @@ function deriveKnockoutFirstLeg(game: PlatformGame): {
     prevHomeLower.includes(homeKey) || homeKey.includes(prevHomeLower);
   const legHomeForCurrent = currentHomeWasPrevHome ? first.homeGoals : first.awayGoals;
   const legAwayForCurrent = currentHomeWasPrevHome ? first.awayGoals : first.homeGoals;
+  if (game.status !== "NS" && !game.score) return null;
   const curHome = game.score?.home ?? 0;
   const curAway = game.score?.away ?? 0;
   return {
@@ -267,14 +268,14 @@ export function MatchHeroScoreboard({
   const { pushToast, prefetchRoute } = usePlatformActions();
   const hasDraw = sportHasDraw(game.sport);
   const unit = sportScoringUnit(game.sport);
-  const isFinished = game.status === "FT" && game.score !== undefined;
+  const isFinished = game.status === "FT" || liveDetail?.entry.phase === "final";
   const hasForecast = game.hasForecast !== false && Boolean(game.x12 && game.projection);
   const overtimeFactor = game.factors.find((f) => /tiempo extra/i.test(f.label));
 
   const liveEntry = liveDetail?.entry ?? null;
-  const liveActive = Boolean(liveEntry && isLivePhaseActive(liveEntry.phase));
+  const liveActive = !isFinished && liveEntry?.phase !== "final" && (game.status === "LIVE" || Boolean(liveEntry && isLivePhaseActive(liveEntry.phase)));
   const resolvedScore =
-    liveEntry?.score ?? (isFinished && game.score ? game.score : null);
+    isFinished ? game.score ?? (liveEntry?.phase === "final" ? liveEntry.score : null) : liveEntry?.score ?? (liveActive ? game.score : null);
   const homeGoalsList = liveDetail ? summarizeGoalScorers(liveDetail.incidents, "home") : [];
   const awayGoalsList = liveDetail ? summarizeGoalScorers(liveDetail.incidents, "away") : [];
 
@@ -416,6 +417,11 @@ export function MatchHeroScoreboard({
                   shotmapSummary={liveDetail.shotmapSummary}
                 />
               ) : null}
+            </>
+          ) : liveActive || isFinished ? (
+            <>
+              <strong className="pl-match-hero-score num">—</strong>
+              <span className="pl-match-hero-sub">Marcador pendiente</span>
             </>
           ) : !hasForecast || !game.projection ? (
             <>
@@ -593,7 +599,7 @@ export function MatchLeftRail({
   readonly onSelectTab: (tab: MatchTabKey) => void;
 }): React.JSX.Element {
   const [showSubsInRail, setShowSubsInRail] = useState(false);
-  const isFinished = game.status === "FT" && game.score !== undefined;
+  const isFinished = game.status === "FT" || liveDetail?.entry.phase === "final";
   const flow = game.preGame.moneyFlow;
   void markets;
   void oddsFormat;
@@ -746,7 +752,7 @@ export function MatchLeftRail({
                   size={18}
                 />
                 <strong>
-                  {firstLeg.aggHome} – {firstLeg.aggAway}
+                  {game.status === "LIVE" && !game.score ? "—" : `${firstLeg.aggHome} – ${firstLeg.aggAway}`}
                 </strong>
                 <TeamBadge
                   league={game.league}

@@ -161,11 +161,13 @@ export function runDataIntegrityAudit(rootDir = DEFAULT_ROOT) {
 
   let shellRaw = "";
   let shellLeagueKeys = new Set();
+  let projections = {};
   if (existsSync(shellIndexPath)) {
     shellRaw = readFileSync(shellIndexPath, "utf8");
     const shellParsed = safeReadJson(shellIndexPath, "data/snapshots/shell-index.json", errors);
     if (shellParsed && shellParsed.leagues && typeof shellParsed.leagues === "object") {
-      shellLeagueKeys = new Set(Object.keys(shellParsed.leagues));
+      projections = shellParsed.leagues;
+      shellLeagueKeys = new Set(Object.keys(projections));
       scanBlockedBooks(
         shellParsed,
         blockedBooks,
@@ -250,6 +252,14 @@ export function runDataIntegrityAudit(rootDir = DEFAULT_ROOT) {
       const latestParsed = safeReadJson(latestFile, `data/snapshots/${id}/latest.json`, errors);
       if (latestParsed) {
         scanBlockedBooks(latestParsed, blockedBooks, `data/snapshots/${id}/latest.json`, errors);
+        const projected = projections[id]?.data;
+        if (Array.isArray(latestParsed.games) && Array.isArray(projected?.games)) {
+          const ids = new Set(projected.games.map((game) => game?.id));
+          if (projected.generatedAt !== latestParsed.updatedAt || ids.size !== latestParsed.games.length ||
+              latestParsed.games.some((game) => !ids.has(game?.id))) errors.push("Índice desactualizado en " + id);
+        } else if (latestParsed.games?.length) {
+          errors.push("Falta la proyección en el índice de " + id);
+        }
         if (!Array.isArray(latestParsed.games)) {
           errors.push(`data/snapshots/${id}/latest.json no tiene arreglo games`);
         } else {

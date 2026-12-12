@@ -101,6 +101,7 @@ export const PublicTechPrecision = {
 };
 
 export const PublicPaseTotalPricing = {
+  globals: { theme: "dark" },
   render: () => (
     <StoryShell role="visitor" redacted>
       <PricingSurface />
@@ -228,6 +229,7 @@ export const ClubMultiPicks = {
 };
 
 export const ClubLeagueHub = {
+  globals: { theme: "dark" },
   render: () => (
     <StoryShell role="member">
       <LeagueHubClubView leagueId={asLeagueId("liga-mx")} />
@@ -236,6 +238,7 @@ export const ClubLeagueHub = {
 };
 
 export const ClubMatchStudio5Picks = {
+  globals: { theme: "dark" },
   render: () => (
     <StoryShell role="member">
       <MatchStudioClubView leagueId={asLeagueId("liga-mx")} gameId="lmx-ame-tig" />
@@ -1124,3 +1127,26 @@ export const TiraDeportesYLigasClaro = {
   ...TiraDeportesYLigasOscuro,
   globals: { theme: "light" },
 };
+
+export const ClubLeagueHubClaro = { ...ClubLeagueHub, globals: { theme: "light" } };
+
+export const ClubMatchStudio5PicksClaro = { ...ClubMatchStudio5Picks, globals: { theme: "light" } };
+
+export const PublicPaseTotalPricingClaro = { ...PublicPaseTotalPricing, globals: { theme: "light" } };
+
+const pendingScore = {
+  ...STORY_DATASET,
+  games: STORY_DATASET.games.map((game) => game.id === "lmx-ame-tig"
+    ? { ...game, status: "LIVE" as const, score: undefined } : game),
+};
+
+export const MarcadorPendienteOscuro = {
+  globals: { theme: "dark" },
+  render: () => (
+    <PlatformProvider dataset={pendingScore} initialRole="member">
+      <MatchStudioClubView leagueId={asLeagueId("liga-mx")} gameId="lmx-ame-tig" />
+    </PlatformProvider>
+  ),
+};
+
+export const MarcadorPendienteClaro = { ...MarcadorPendienteOscuro, globals: { theme: "light" } };

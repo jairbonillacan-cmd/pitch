@@ -86,11 +86,12 @@ export const POST: GuardedRouteHandler<{ id: string }> = withAdminMutation(
       );
     }
 
-    await sendTransferApprovedEmails(user.db, getMailer(), res, now);
+    const delivery = await sendTransferApprovedEmails(user.db, getMailer(), res, now);
 
     return NextResponse.json({
       ok: true,
       alreadyApproved: res.alreadyApproved,
+      delivery,
       request: serializeTransferRequest({
         ...res.request,
         couponExpiresAt: res.coupon.expiresAt,

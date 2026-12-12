@@ -1,3 +1,5 @@
+import { GET as retryCoupons } from "../app/api/cron/transfer-coupons/route";
+import { dispatchDueScheduledEmails } from "../src/server/transfer-emails";
 import { PGlite } from "@electric-sql/pglite";
 import { drizzle } from "drizzle-orm/pglite";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from "vitest";
@@ -416,6 +418,7 @@ describe("Beta 1.0 · Endpoints SPEI, cupones, preferencias, tipster y cron", ()
     };
     expect(approveJson1.ok).toBe(true);
     expect(approveJson1.alreadyApproved).toBe(false);
+    expect(approveJson1).toMatchObject({ delivery: "accepted" });
     expect(approveJson1.coupon.code).toMatch(
       /^PL-[23456789ABCDEFGHJKLMNPQRSTUVWXYZ]{4}-[23456789ABCDEFGHJKLMNPQRSTUVWXYZ]{4}$/,
     );
@@ -459,7 +462,7 @@ describe("Beta 1.0 · Endpoints SPEI, cupones, preferencias, tipster y cron", ()
       { params: Promise.resolve({ id: created3.request.id }) },
     );
     expect(approve2.status).toBe(200);
-    expect(((await approve2.json()) as { alreadyApproved: boolean }).alreadyApproved).toBe(true);
+    expect(await approve2.json()).toMatchObject({ alreadyApproved: true, delivery: "already_approved" });
     expect(sentEmails.length).toBe(mailsAfterApprove);
 
     // Otra cuenta (`host`) no puede previsualizar ni canjear el cupón personal de `friend` (y no filtra metadatos)
@@ -907,4 +910,32 @@ describe("Beta 1.0 · Endpoints SPEI, cupones, preferencias, tipster y cron", ()
     expect(tv2Json.totals.payableCentavos).toBe(0);
     expect(tv2Json.totals.paidOutCentavos).toBeGreaterThan(0);
   });
+});
+
+it("recupera un pago confirmado sin acuse del proveedor y procesa la reserva una vez", async () => {
+  const admin = await signInUser(sharedDb, "admin@example.com", { handle: "admin_pl", emailVerified: true });
+  const member = await signInUser(sharedDb, "demo@example.com", { handle: "member_pl", emailVerified: true });
+  const created = await postTransfers(jsonReq("/api/me/transfers", "POST", member.cookieHeader, { planInterval: "monthly" }));
+  expect(created.status).toBe(201);
+  const { request } = await created.json();
+  setMailerForTests({ async send() { return { id: "   " }; }, async cancel() {} });
+  const approved = await postAdminApproveTransfer(
+    jsonReq("/api/admin/transfers/" + request.id + "/approve", "POST", admin.cookieHeader, {}),
+    { params: Promise.resolve({ id: request.id }) },
+  );
+  expect(await approved.json()).toMatchObject({ ok: true, delivery: "pending" });
+  const retryUrl = ORIGIN + "/api/cron/transfer-coupons";
+  expect((await retryCoupons(new Request(retryUrl))).status).toBe(401);
+  const early = await retryCoupons(new Request(retryUrl, { headers: { authorization: "Bearer cron-secret-test-123" } }));
+  expect(await early.json()).toMatchObject({ checked: 0, partial: false });
+  const sent: OutgoingEmail[] = [];
+  const retry = () => dispatchDueScheduledEmails(sharedDb, {
+    async send(email) { sent.push(email); return { id: "accepted-test" }; },
+    async cancel() {},
+  }, new Date(Date.now() + 3_600_000));
+  await Promise.all([retry(), retry()]);
+  expect(await retry()).toBe(0);
+  const [reservation] = await sharedDb.select().from(scheduledEmails).where(eq(scheduledEmails.cycleKey, request.id)).limit(1);
+  expect(reservation).toMatchObject({ status: "sent", providerId: "accepted-test" });
+  expect(sent.filter((mail) => mail.idempotencyKey === "transfer-coupon:" + request.id)).toHaveLength(1);
 });

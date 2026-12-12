@@ -4072,7 +4072,11 @@
       "awayTeam": "fa-cup.newport-county",
       "homeScore": 2,
       "awayScore": 2,
-      "neutralSite": false
+      "neutralSite": false,
+      "extraTimeScore": {
+        "home": 0,
+        "away": 1
+      }
     },
     {
       "id": "fa-cup-2026-12-05-shrewsbury-tow-burton-albion-94082f",
@@ -4226,7 +4230,11 @@
       "awayTeam": "fa-cup.plymouth-argyle",
       "homeScore": 2,
       "awayScore": 2,
-      "neutralSite": false
+      "neutralSite": false,
+      "extraTimeScore": {
+        "home": 1,
+        "away": 0
+      }
     },
     {
       "id": "fa-cup-2026-12-06-plymouth-parkw-barnet-ocsns2",

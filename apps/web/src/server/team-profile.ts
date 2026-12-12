@@ -15,7 +15,7 @@ import {
   type LeagueSquadsFile,
   type TeamSquadEntry,
 } from "@pitchlab/contracts";
-import type { NbaPlayerPropSeed } from "@pitchlab/ingest/providers/bzzoiro-nba-rich";
+import { unambiguousNbaSeeds, type NbaPlayerPropSeed } from "@pitchlab/ingest/providers/bzzoiro-nba-rich";
 import { resolvePersonPhotoUrl } from "@pitchlab/sports-assets";
 import type { PlatformGame, PlayerPropItem } from "@pitchlab/ui/types";
 import { resolveTeamVenueGeo } from "@pitchlab/ui/team-venues";
@@ -1767,7 +1767,7 @@ function readCachedNbaPropSeeds(): NbaPlayerPropSeed[] {
     const raw = JSON.parse(fs.readFileSync(nbaFile, "utf8")) as
       | NbaPlayerPropSeed[]
       | { seeds?: NbaPlayerPropSeed[] };
-    const seeds = Array.isArray(raw) ? raw : Array.isArray(raw.seeds) ? raw.seeds : [];
+    const seeds = unambiguousNbaSeeds(Array.isArray(raw) ? raw : Array.isArray(raw.seeds) ? raw.seeds : []);
     nbaPropsFileCache = { mtimeMs, seeds };
     return seeds;
   } catch (err) {

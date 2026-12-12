@@ -1779,7 +1779,7 @@
       "id": "mx-2026-lg-toluca-cruz-azul-401931984",
       "date": "2026-12-03",
       "startTime": "2026-12-03T02:00Z",
-      "round": "Liguilla",
+      "round": "Semifinales",
       "homeTeam": "liga-mx.toluca",
       "awayTeam": "liga-mx.cruz-azul",
       "homeScore": 2,
@@ -1790,7 +1790,7 @@
       "id": "mx-2026-lg-monterrey-chivas-401931999",
       "date": "2026-12-04",
       "startTime": "2026-12-04T03:00Z",
-      "round": "Liguilla",
+      "round": "Semifinales",
       "homeTeam": "liga-mx.monterrey",
       "awayTeam": "liga-mx.chivas",
       "homeScore": 0,
@@ -1801,7 +1801,7 @@
       "id": "mx-2026-lg-cruz-azul-toluca-401931985",
       "date": "2026-12-06",
       "startTime": "2026-12-06T03:00Z",
-      "round": "Liguilla",
+      "round": "Semifinales",
       "homeTeam": "liga-mx.cruz-azul",
       "awayTeam": "liga-mx.toluca",
       "homeScore": 2,
@@ -1812,7 +1812,7 @@
       "id": "mx-2026-lg-chivas-monterrey-401931987",
       "date": "2026-12-07",
       "startTime": "2026-12-07T02:07Z",
-      "round": "Liguilla",
+      "round": "Semifinales",
       "homeTeam": "liga-mx.chivas",
       "awayTeam": "liga-mx.monterrey",
       "homeScore": 1,
@@ -1828,7 +1828,10 @@
       "awayTeam": "liga-mx.chivas",
       "homeScore": 2,
       "awayScore": 1,
-      "neutralSite": false
+      "neutralSite": false,
+      "aliases": [
+        "mx-2026-lg-cruz-azul-chivas-bz656724"
+      ]
     }
   ]
 }

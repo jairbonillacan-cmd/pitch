@@ -15,6 +15,7 @@ import {
   evaluateFreshnessStatus,
   formatOddsCaptureEs,
   getLeagueCapability,
+  isOverdueEvent,
   readMarketLinesOddsInput,
   readSquadsObservation,
   summarizeTier2LeagueHealth,
@@ -99,8 +100,10 @@ export function buildTier2CalendarioRows(
       typeof raw === "object" && raw !== null && "updatedAt" in raw && typeof raw.updatedAt === "string"
         ? raw.updatedAt
         : null;
-    const gamesCount =
-      typeof raw === "object" && raw !== null && "games" in raw && Array.isArray(raw.games) ? raw.games.length : 0;
+    const games: unknown[] = typeof raw === "object" && raw !== null && "games" in raw && Array.isArray(raw.games) ? raw.games : [];
+    const gamesCount = games.length;
+    const overdue = games.filter((g) => typeof g === "object" && g && "status" in g && "startTime" in g &&
+      typeof g.status === "string" && typeof g.startTime === "string" && isOverdueEvent(league, g.status, g.startTime, nowMs)).length;
     const ageHours = computeDataAgeHours(updatedAt, nowMs);
     const staleHours = Math.max(DATA_FRESHNESS_THRESHOLDS_HOURS.calendario.staleHours, capability.minFreshnessHours);
     const pendingCell = (dataType: "bajas" | "momios" | "alineaciones"): LeagueDataTypeCell => ({
@@ -119,7 +122,7 @@ export function buildTier2CalendarioRows(
       cells: {
         calendario: {
           dataType: "calendario",
-          status: evaluateFreshnessStatus({
+          status: overdue ? "stale" : evaluateFreshnessStatus({
             ageHours,
             warningHours: Math.round(staleHours * 0.75),
             staleHours,
@@ -127,7 +130,8 @@ export function buildTier2CalendarioRows(
           updatedAtUtc: updatedAt,
           ageHours,
           maxHours: staleHours,
-          sourceLabel: "Snapshot Tier 2",
+          sourceLabel: typeof raw === "object" && raw && "source" in raw && typeof raw.source === "string" ? raw.source : "Snapshot Tier 2",
+          ...(overdue ? { note: `Partidos pendientes de resultado: ${overdue}` } : {}),
           recordsCount: gamesCount,
           lastError: null,
         },
@@ -258,15 +262,6 @@ function defaultWorkflowEntry(workflowId: DataWorkflowId): DataHealthWorkflowSta
     cadenceLabel: "Diario 11:00 UTC + cortes previos en días de partido",
     lastError: null,
   };
-}
-
-function hasOverdueUnfinishedMatch(snapshot: LeagueSnapshot, nowMs: number): boolean {
-  const fourHoursAgo = nowMs - 4 * 3_600_000;
-  return snapshot.games.some((g) => {
-    if (g.status === "final") return false;
-    const startMs = parseStrictIsoMs(g.startTime);
-    return startMs !== null && startMs < fourHoursAgo;
-  });
 }
 
 function incidentKindLabelEs(kind: DataIncidentKind): string {
@@ -502,7 +497,7 @@ export async function evaluateAndReportDataHealth(
       ) ?? null);
     const calUpdated = snap?.updatedAt ?? null;
     const calAge = computeDataAgeHours(calUpdated, nowMs);
-    const overdueMatchday = snap ? hasOverdueUnfinishedMatch(snap, nowMs) : false;
+    const overdueMatchday = snap?.games.filter((g) => isOverdueEvent(league, g.status, g.startTime, nowMs)).length ?? 0;
     const calMaxHours = overdueMatchday
       ? DATA_FRESHNESS_THRESHOLDS_HOURS.calendario.matchdayPendingResultHours
       : DATA_FRESHNESS_THRESHOLDS_HOURS.calendario.staleHours;
@@ -510,7 +505,7 @@ export async function evaluateAndReportDataHealth(
       ? Math.min(8, calMaxHours)
       : DATA_FRESHNESS_THRESHOLDS_HOURS.calendario.warningHours;
 
-    const calStatus = evaluateFreshnessStatus({
+    const calStatus = overdueMatchday && !calRuntimeErr ? "stale" : evaluateFreshnessStatus({
       ageHours: calAge,
       warningHours: calWarnHours,
       staleHours: calMaxHours,
@@ -552,7 +547,7 @@ export async function evaluateAndReportDataHealth(
       maxHours: calMaxHours,
       sourceLabel: snap?.source ?? "sin fuente",
       recordsCount: snap?.games.length ?? 0,
-      ...(snap?.periodLabel ? { note: snap.periodLabel } : {}),
+      ...(overdueMatchday ? { note: `Partidos pendientes de resultado: ${overdueMatchday}` } : snap?.periodLabel ? { note: snap.periodLabel } : {}),
       lastError: calErrorInfo,
     };
 
@@ -644,7 +639,7 @@ export async function evaluateAndReportDataHealth(
     const marketLinesMs = marketLines ? parseStrictIsoMs(marketLines.updatedAtUtc, { requireTimezone: true }) : null;
     const ledgerOdds = latestOddsByLeague.get(league) ?? null;
     const leagueOdds =
-      marketLines && marketLines.updatedAtUtc && marketLinesMs !== null && (!ledgerOdds || marketLinesMs > ledgerOdds.capturedMs)
+      marketLines && marketLines.linesCount > 0 && marketLines.updatedAtUtc && marketLinesMs !== null && (!ledgerOdds || marketLinesMs > ledgerOdds.capturedMs)
         ? {
             capturedAtUtc: marketLines.updatedAtUtc,
             capturedMs: marketLinesMs,
@@ -670,6 +665,8 @@ export async function evaluateAndReportDataHealth(
     let oddsStatus: DataHealthCellStatus;
     if (oddsRuntimeErr) {
       oddsStatus = "error";
+    } else if (!leagueOdds && marketLines?.linesCount === 0) {
+      oddsStatus = "pending_source";
     } else if (offSeasonExpiredOdds) {
       oddsStatus = "ok";
     } else if (leagueOdds !== null) {
@@ -722,7 +719,7 @@ export async function evaluateAndReportDataHealth(
       sourceLabel: booksList || (hasOddsApiCredentials ? "Bzzoiro / The Odds API / Betfair" : "Sin clave activa"),
       recordsCount: offSeasonExpiredOdds ? 0 : (leagueOdds?.count ?? 0),
       note:
-        offSeasonExpiredOdds
+        !leagueOdds && marketLines?.linesCount === 0 ? "Archivo publicado sin cuotas" : offSeasonExpiredOdds
           ? "Fuera de temporada · sin partidos próximos"
           : leagueOdds !== null
             ? oddsWithinHardExpire

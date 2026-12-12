@@ -5,6 +5,7 @@ import { EmblemSurfaceProvider } from "../sports";
 import { redactDatasetForVisitor } from "./access-guard";
 import { ClubTechView } from "./club/ClubTechView";
 import { OddsCompareClubView } from "./club/OddsCompareView";
+import { BetaPinModalBase } from "./components/BetaPinModalBase";
 import { ParlayBuilderClubView } from "./club/ParlayAndQuantViews";
 import { PersonalParlayQuickBar } from "./club/PersonalParlayQuickBar";
 import { PicksFinderClubView } from "./club/PicksFinderView";
@@ -1063,5 +1064,25 @@ export const ParlayBuilderMovilOscuro: Story = {
 
 export const ParlayBuilderMovilClaro: Story = {
   ...ParlayBuilderMovilOscuro,
+  globals: { theme: "light" },
+};
+
+export const AccesoPinOscuro: Story = {
+  globals: { theme: "dark" },
+  render: () => <BetaPinModalBase open onClose={() => undefined} onSubmitPin={async () => ({ ok: false })} />,
+};
+
+export const AccesoPinClaro: Story = {
+  ...AccesoPinOscuro,
+  globals: { theme: "light" },
+};
+
+export const ParlayTemporalOscuro: Story = {
+  globals: { theme: "dark" },
+  render: () => <ParlayBuilderStoryShell initialPicks={SIX_LEG_CAP_PICKS.slice(0, 2)} />,
+};
+
+export const ParlayTemporalClaro: Story = {
+  ...ParlayTemporalOscuro,
   globals: { theme: "light" },
 };

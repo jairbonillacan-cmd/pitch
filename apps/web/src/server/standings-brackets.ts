@@ -340,9 +340,10 @@ function loadUnifiedMatches(
         for (const row of parsed.data.matches) {
           const homeMeta = resolveOrCreateTeamMeta(league, registry, row.homeTeam);
           const awayMeta = resolveOrCreateTeamMeta(league, registry, row.awayTeam);
+          if (homeMeta.teamId === awayMeta.teamId) continue;
           const dateIso = normalizeIsoUtc(row.startTime ?? `${row.date.slice(0, 10)}T12:00:00.000Z`);
           const dayKey = row.date.slice(0, 10);
-          const dedupeKey = `${dayKey}|${canonicalSlug(homeMeta.teamSlug)}|${canonicalSlug(awayMeta.teamSlug)}`;
+          const dedupeKey = `${league === "mlb" ? dayKey + (/-g\d+$/i.exec(row.id ?? "")?.[0] ?? "-g1") : dayKey}|${canonicalSlug(homeMeta.teamSlug)}|${canonicalSlug(awayMeta.teamSlug)}`;
           const rawId = row.id ?? `${league}-${dedupeKey}`;
           const urlGame = {
             id: rawId,
@@ -384,7 +385,7 @@ function loadUnifiedMatches(
       const awayMeta = resolveOrCreateTeamMeta(league, registry, game.away.id);
       const dateIso = normalizeIsoUtc(game.startTime);
       const dayKey = dateIso.slice(0, 10);
-      const dedupeKey = `${dayKey}|${canonicalSlug(homeMeta.teamSlug)}|${canonicalSlug(awayMeta.teamSlug)}`;
+      const dedupeKey = `${league === "mlb" ? dayKey + (/-g\d+$/i.exec(game.id ?? "")?.[0] ?? "-g1") : dayKey}|${canonicalSlug(homeMeta.teamSlug)}|${canonicalSlug(awayMeta.teamSlug)}`;
       const mc = snapshot.analyses[game.id]?.matchContext;
       const urlGame = {
         id: game.id,

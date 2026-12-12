@@ -619,6 +619,7 @@ export function AdminPaymentsCouponsSection({
         body: JSON.stringify({ adminNotes }),
       });
       const json = (await res.json().catch(() => null)) as {
+        delivery?: "accepted" | "failed" | "already_approved" | "pending";
         coupon?: { code: string; days: number; expiresAtIso: string | null };
         error?: string;
       } | null;
@@ -626,10 +627,16 @@ export function AdminPaymentsCouponsSection({
         pushToast(json?.error ?? "No se pudo confirmar la transferencia.", "danger");
         return;
       }
-      const couponText = json?.coupon?.code ? ` · Cupón ${json.coupon.code}` : "";
+      const message = json?.delivery === "accepted"
+        ? "El proveedor aceptó el correo del cupón."
+        : json?.delivery === "already_approved"
+          ? "Ya estaba aprobado. Se conservó el cupón original."
+          : json?.delivery === "failed"
+            ? "Revisa el cupón y contacta al socio."
+            : "El correo sigue pendiente. Revisa el cupón antes de reenviarlo.";
       pushToast(
-        `Pago ${row.referenceCode} confirmado${couponText} enviado desde noreply@pitchlab.mx.`,
-        "success",
+        `Pago ${row.referenceCode} confirmado. ${message}`,
+        json?.delivery === "accepted" ? "success" : "warning",
       );
       transfersReq.reload();
       couponsReq.reload();

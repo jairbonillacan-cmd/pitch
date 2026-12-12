@@ -148,7 +148,12 @@
     }
 
     .pl-pb-league-select-wrap {
-      flex: 0 0 auto;
+      flex: 0 0 230px;
+    }
+
+    .pl-pb-scope-bar .pl-sf-filter-count {
+      min-inline-size: 108px;
+      text-align: end;
     }
   }
 
@@ -368,42 +373,9 @@
   }
 
   @media (min-width: 768px) and (pointer: fine) {
-    .pl-pb-scope-bar .pl-pb-filter-bar.is-auto {
-      min-block-size: 58px;
-    }
-
-    .pl-pb-scope-bar .pl-pb-chip-row,
-    .pl-pb-scope-bar .pl-sf-filter-trailing {
-      min-block-size: 36px;
-    }
-
-    .pl-pb-league-strip {
-      min-block-size: 34px;
-    }
-
-    .pl-pb-chip {
-      min-inline-size: 36px;
-      min-block-size: 36px;
-      padding: 0 10px;
-      font-size: 0.78rem;
-    }
-
+    .pl-pb-chip,
     .pl-pb-league-chip {
-      min-inline-size: 34px;
-      min-block-size: 34px;
-      padding: 0 10px;
-      font-size: 0.75rem;
-    }
-
-    .pl-pb-select,
-    .pl-pb-input {
-      min-block-size: 36px;
-      font-size: 0.8125rem;
-    }
-
-    .pl-pb-select-league {
-      inline-size: auto;
-      max-inline-size: 230px;
+      padding-inline: 10px;
     }
 
     .pl-pb-input-odds {
@@ -707,6 +679,19 @@
     align-items: flex-end;
     gap: 2px;
     min-inline-size: 0;
+  }
+
+  @container parlays-main (inline-size < 450px) {
+    .pl-pb-preview-side {
+      flex-direction: column;
+      align-items: flex-end;
+      inline-size: 100%;
+    }
+
+    .pl-pb-preview-metrics {
+      min-block-size: 3.5rem;
+      justify-content: center;
+    }
   }
 
   .pl-pb-preview-prob {

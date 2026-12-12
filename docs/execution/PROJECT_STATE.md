@@ -1,7 +1,9 @@
 # Estado del proyecto PitchLab
 
 > **Propósito:** que cualquier sesión retome el trabajo sin reconstruir el contexto. Se actualiza al cerrar cada fase.
-> **Última actualización:** 2026-12-09 · **Rama:** `perf/block-5-ttfb-css-js` (Bloque 5 de velocidad: TTFB frío `/login`/`/signup`, fast-path anónimo en `viewer-access.ts`, recorte RSC flight de `/resultados` y poda cruzada de CSS/JS en rutas públicas y `/app/**`).
+> **Última actualización del trabajo local** · 2026-12-12 · `main` sobre `b968d77c`. [Plan y avance de remediación](../audits/2026-12-11/PLAN.md). Hay cambios sin publicar en validación de cortes, liquidación, avisos, SPEI y experiencia de uso. La conciliación local cubre 9,176 de 9,176 finales. Se retiró la segunda descarga que sobrescribía la temporada del proveedor principal. Queda integrar los cortes posteriores a la base sin reemplazar partidos nuevos. Ninguna migración nueva. La salida comercial sigue pendiente de las comprobaciones operativas T17 y T18.
+>
+> **Corte anterior integrado** · 2026-12-09 · **Rama:** `perf/block-5-ttfb-css-js` (Bloque 5 de velocidad: TTFB frío `/login`/`/signup`, fast-path anónimo en `viewer-access.ts`, recorte RSC flight de `/resultados` y poda cruzada de CSS/JS en rutas públicas y `/app/**`).
 > **Siguiente paso prioritario:** en negocio/legal siguen abiertas las decisiones humanas de `FOUNDER_DECISIONS.md` (`FD-06`–`FD-10`, `FD-13`, `FD-14`), más alinear `CRON_SECRET` entre GitHub Secrets y Vercel Production para `/api/cron/settle-picks` y `/api/cron/push-alerts`.
 
 ## Estado actual

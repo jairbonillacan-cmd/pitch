@@ -742,7 +742,7 @@ export function PricingSection({
               Un solo pase. Todo incluido.
             </h1>
             <p className="pl-lp-lede text-pretty">
-              Pase PitchLab Ultra: todos los partidos, todos los mercados, parlays y comunidad. IVA incluido y factura CFDI.
+              Pase PitchLab Ultra: todos los partidos, todos los mercados, parlays y comunidad. IVA incluido y CFDI bajo solicitud.
             </p>
             <UltraPassCardStageIsland />
           </div>
@@ -755,7 +755,7 @@ export function PricingSection({
             <p className="pl-lp-eyebrow">Precio</p>
             <h2 className="pl-lp-h2 text-balance">Elige tu plan.</h2>
             <p className="pl-lp-lede text-pretty">
-              Un solo pase desbloquea las 7 ligas, los 5 motores y el armador de parlays. IVA incluido y factura CFDI.
+              Un solo pase desbloquea las 7 ligas, los 5 motores y el armador de parlays. IVA incluido y CFDI bajo solicitud.
             </p>
           </div>
 

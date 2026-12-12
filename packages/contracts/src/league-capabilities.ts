@@ -916,3 +916,9 @@ export function summarizeTier2LeagueHealth<TLeague extends string>(
     hiddenLeagues,
   };
 }
+export function isOverdueEvent(league: string, status: string, kickoff: string, nowMs: number): boolean {
+  if (!["scheduled", "in_progress", "NS", "LIVE"].includes(status)) return false;
+  const hours = league === "mlb" || league === "nfl" ? 6 : 4;
+  const start = Date.parse(kickoff);
+  return Number.isFinite(start) && nowMs - start > hours * 3_600_000;
+}

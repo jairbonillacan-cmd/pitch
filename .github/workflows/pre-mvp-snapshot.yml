@@ -177,13 +177,6 @@ jobs:
           fi
           pnpm --filter @pitchlab/ingest exec tsx src/cli.ts "$MODE_ARG" $MATCHDAY_ARG
 
-      # Hidrata `Últimas 5` (`StandingRow.form`) y `season-results.json` para Liga MX y las 5 ligas europeas
-      # respetando `ADR-029` (sin tocar `data/history/*.jsonl`).
-      - name: Hidratar Últimas 5 y resultados de temporada (Fútbol)
-        if: inputs.mode != 'injuries'
-        continue-on-error: true
-        run: pnpm --filter @pitchlab/ingest exec tsx src/season-form-cli.ts
-
       - name: Refrescar plantillas de fútbol preservando retratos y DT (2×/semana)
         if: >-
           inputs.mode != 'injuries' && inputs.mode != 'odds' &&
@@ -236,13 +229,21 @@ jobs:
         continue-on-error: true
         run: pnpm --filter @pitchlab/ingest exec tsx src/market-pulse-cli.ts
 
+      - name: Actualizar selecciones internacionales
+        if: github.event.schedule == '0 11 * * *' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'all')
+        timeout-minutes: 4
+        continue-on-error: true
+        env:
+          BZZOIRO_API_KEY: ${{ secrets.BZZOIRO_API_KEY }}
+          BZZOIRO_UNLIMITED: ${{ vars.BZZOIRO_UNLIMITED }}
+        run: pnpm --filter @pitchlab/ingest national:snapshot
+
       - name: Regenerar panorama vivo Spacetime (live-outlooks.json)
         continue-on-error: true
         run: pnpm --filter @pitchlab/ingest snapshot:live-outlooks
 
       # Índice precompilado único para arranque en frío instantáneo en Vercel (< 50 ms).
       - name: Precompilar shell-index.json (57 competencias)
-        continue-on-error: true
         run: pnpm --filter @pitchlab/ingest snapshot:shell-index
 
       - name: Respaldo de Salud de datos ante caída abrupta
@@ -257,9 +258,11 @@ jobs:
         run: pnpm --filter @pitchlab/ingest health:check --workflow=pre-mvp-snapshot --workflow-outcome=${{ steps.ingest.outcome }}
 
       - name: Un solo commit por corrida si hubo cambios reales
-        if: always() && github.ref == 'refs/heads/main'
+        if: success() && github.ref == 'refs/heads/main'
         id: commit
         run: |
+          node scripts/check-data-integrity.mjs
+          node scripts/check-prod-readiness.mjs
           git config user.name "pitchlab-bot"
           git config user.email "bot@pitchlab.app"
 
@@ -284,7 +287,7 @@ jobs:
               fi
               PUSHED="false"
               for attempt in 1 2 3; do
-                if git pull --rebase --autostash origin main && git push; then
+                if git pull --rebase --autostash origin main && node scripts/check-prod-readiness.mjs && git push; then
                   PUSHED="true"
                   break
                 fi

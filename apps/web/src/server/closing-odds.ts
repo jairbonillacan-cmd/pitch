@@ -18,7 +18,7 @@ import {
 import { isCredibleClvPct } from "@pitchlab/ui/record-stats";
 import type { PlatformDataset, PlatformGame } from "@pitchlab/ui/types";
 import { buildServerRawPlatformDataset } from "./platform-data";
-import { findGameKickoff } from "./game-kickoff";
+import { indexGameKickoffs } from "./game-kickoff";
 
 const SHARP_CLOSING_BOOK_PRIORITY: Readonly<Record<string, number>> = {
   pinnacle: 3,
@@ -923,8 +923,10 @@ export function collectPreKickoffClosingOdds(
 ): ClosingOddsInput[] {
   const rows: ClosingOddsInput[] = [];
 
+  if (!dataset.games.length) return rows;
+  const kickoffs = indexGameKickoffs();
   for (const game of dataset.games) {
-    const snapKickoff = findGameKickoff(game.id);
+    const snapKickoff = kickoffs.get(game.id);
     const parsedKoMs = parseIsoUtcEpochMs(game.kickoffUtc);
     const kickoffAt = snapKickoff ?? (parsedKoMs !== null ? new Date(parsedKoMs) : null);
     if (!kickoffAt || Number.isNaN(kickoffAt.getTime())) continue;

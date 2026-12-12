@@ -1,4 +1,6 @@
-import { mkdtempSync, rmSync } from "node:fs";
+import { writeSeasonResultsFile } from "../src/pipeline.js";
+import { SeasonFinalSchema } from "@pitchlab/contracts";
+import { readFileSync, writeFileSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
@@ -133,7 +135,8 @@ describe("estados y temporada vigente", () => {
   it("mapea estados de Bzzoiro sin inventar marcadores", () => {
     const base = { home_team: "A", away_team: "B", event_date: "2026-12-01T00:00:00Z" };
     expect(mapBzzoiroStatus(ev({ ...base, status: "finished", home_score: 2, away_score: 1 }))).toBe("final");
-    expect(mapBzzoiroStatus(ev({ ...base, status: "finished" }))).toBe("scheduled");
+    expect(mapBzzoiroStatus(ev({ ...base, status: "finished" }))).toBeNull();
+    expect(mapBzzoiroStatus(ev({ ...base, status: "unknown" }))).toBeNull();
     expect(mapBzzoiroStatus(ev({ ...base, status: "postponed" }))).toBe("postponed");
     expect(mapBzzoiroStatus(ev({ ...base, status: "canceled" }))).toBe("canceled");
     expect(mapBzzoiroStatus(ev({ ...base, status: "inprogress" }))).toBe("in_progress");
@@ -217,4 +220,72 @@ describe("loadCoreSeasonFromBzzoiro", () => {
     }));
     expect(out).toBeNull();
   });
+});
+
+it("retiene la fase precisa al cambiar de proveedor y rechaza un marcador incompatible", () => {
+  const root = mkdtempSync(join(tmpdir(), "pl-round-"));
+  try {
+    const { season } = normalizeBzzoiroSeason(ligaMxEvents(), LIGA_MX, { referenceDate: "2026-12-09" });
+    const semi = season.allGames[1]!;
+    const options = { league: LIGA_MX.league, season: LIGA_MX.seasonId, updatedAt: "2026-12-09T00:00:00Z" };
+    const output = writeSeasonResultsFile(root, { ...options, games: [semi] });
+    const changed = { ...semi, id: season.allGames[0]!.id, round: "Liguilla" };
+    writeSeasonResultsFile(root, { ...options, games: [changed] });
+    const file = readFileSync(output, "utf8");
+    const row = SeasonFinalSchema.parse(JSON.parse(file).matches[0]);
+    expect(row.round).toBe("Semifinales");
+    expect(row.aliases).toEqual([semi.id]);
+    const conflict = { ...changed, result: { ...semi.result!, home: 6 } };
+    expect(() => writeSeasonResultsFile(root, { ...options, games: [conflict] })).toThrow(/incompatibles/);
+    expect(readFileSync(output, "utf8")).toBe(file);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+it("retiene el reglamentario confirmado si un corte anterior incluyó la prórroga", () => {
+  const root = mkdtempSync(join(tmpdir(), "pl-extra-"));
+  try {
+    const { season } = normalizeBzzoiroSeason(ligaMxEvents(), LIGA_MX, { referenceDate: "2026-12-09" });
+    const game = season.allGames[1]!;
+    const options = { league: LIGA_MX.league, season: LIGA_MX.seasonId, updatedAt: "2026-12-09T00:00:00Z" };
+    const output = writeSeasonResultsFile(root, { ...options, games: [game] });
+    const regulation = { ...game, result: { ...game.result!, home: 1, away: 1 } };
+    expect(() => writeSeasonResultsFile(root, { ...options, games: [regulation] })).toThrow(/incompatibles/);
+    writeSeasonResultsFile(root, { ...options, games: [regulation], extraTimeById: new Map([[game.id, { home: 1, away: 0 }]]) });
+    writeSeasonResultsFile(root, { ...options, games: [regulation] });
+    const { matches } = JSON.parse(readFileSync(output, "utf8"));
+    expect(matches[0]).toMatchObject({ homeScore: 1, awayScore: 1, extraTimeScore: { home: 1, away: 0 } });
+    expect(() => writeSeasonResultsFile(root, { ...options, games: [game] })).toThrow(/incompatibles/);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+it("recupera el ID publicado solo al coincidir edición, rivales, inicio y resultado", () => {
+  const root = mkdtempSync(join(tmpdir(), "pl-published-"));
+  try {
+    const { season } = normalizeBzzoiroSeason(ligaMxEvents(), LIGA_MX, { referenceDate: "2026-12-09" });
+    const game = season.allGames[1]!;
+    const options = { league: LIGA_MX.league, season: LIGA_MX.seasonId, updatedAt: "2026-12-09T00:00:00Z", games: [game] };
+    const output = writeSeasonResultsFile(root, options);
+    const latest = join(root, LIGA_MX.league, "latest.json");
+    const publish = (changes: object) => writeFileSync(latest, JSON.stringify({
+      ...options, schemaVersion: 1, leagueName: "Liga MX", seasonLabel: "Apertura", periodLabel: "Liguilla",
+      source: "test-fixture", provenance: "provider", isDemo: false, teamRates: {}, analyses: {},
+      games: [{ ...game, id: "published", ...changes }],
+    }));
+    for (const change of [{ startTime: "2026-12-03T03:00:00Z" }, { season: "other" }, { home: game.away }]) {
+      publish(change);
+      writeSeasonResultsFile(root, options);
+      expect(JSON.parse(readFileSync(output, "utf8")).matches[0].aliases).toBeUndefined();
+    }
+    publish({ result: { ...game.result!, home: 4 } });
+    expect(() => writeSeasonResultsFile(root, options)).toThrow(/incompatibles/);
+    publish({});
+    writeSeasonResultsFile(root, options);
+    expect(JSON.parse(readFileSync(output, "utf8")).matches[0].aliases).toEqual(["published"]);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
 });

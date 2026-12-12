@@ -1,0 +1,234 @@
+# PitchLab · Plan de remediación · 11 de diciembre de 2026
+
+Base `b968d77c`. [Hallazgos y evidencia](INFORME.md) · [Recetas y cobertura](COBERTURA.md). El informe y la cobertura describen el corte anterior a las correcciones. Esta bitácora distingue lo implementado en local de las tareas abiertas. Esfuerzo en jornadas netas de una persona familiarizada con el monorepo, con pruebas y revisión, sin esperas de terceros. Los intervalos altos cubren falta de fixtures o cambios de proveedor.
+
+## Avance local del 12 de diciembre
+
+**Alcance.** Cambios locales sobre `b968d77c`. La auditoría y la entrada del 11 quedan como evidencia del estado anterior. Ningún cambio en cuentas, históricos fechados, registros de producción o credenciales. No se publicaron los cambios.
+
+### T03, T04 y T16 · Fuente y liquidación
+
+- El paso secundario de `pre-mvp-snapshot.yml` descargaba ESPN y reconstruía los resultados de las cinco ligas europeas y Liga MX después del proveedor principal. Se retiró ese paso y su CLI. `buildFootballSnapshot` ya calcula las últimas cinco actuaciones con la misma temporada que consume `writeSeasonResultsFile`. Se conserva el respaldo existente en `services/ingest/src/cli.ts`. Sigue pendiente probar el primer corte hospedado.
+- El comparador exige liga, edición, local, visitante e instante UTC exacto. La coincidencia de marcador permite conservar el ID publicado como alias de temporada. La muestra local incorpora 1 de Liga MX, 13 de NBA y 11 de NHL que diferían entre `latest` y temporada. Se conserva además el alias histórico del encuentro de Montreal. Los partidos reprogramados sin prueba de identidad siguen separados.
+- Ejecutar `pnpm --filter @pitchlab/web exec tsx scripts/audit-final-scores.ts`. El CI incorpora este control. En local se pasó de 9,174 coincidencias sobre 9,179 filas a **9,176 de 9,176** en 47 archivos. La reducción neta de tres resulta de consolidar siete duplicados y reponer cuatro empates. Quedaron 46,687 claves entre IDs, alias e históricos, sin archivos o filas inválidas, faltantes ni disputas. Cuatro observaciones anteriores quedaron superadas con evidencia. La conciliación mide consistencia interna. Solo las muestras citadas aquí tuvieron contraste externo.
+- LaLiga se contrastó con las páginas de resultados de los 20 clubes, agrupando por inicio, rivales y marcador. El corte local del 11 a las 21:20 UTC tenía 152 finales y Elche–Sevilla en juego. Se corrigieron 11 asignaciones del [RC Deportivo](https://www.laliga.com/es-MX/clubes/rc-deportivo/resultados) al [Alavés](https://www.laliga.com/es-MX/clubes/d-alaves/resultados) y 7 del [Espanyol](https://www.laliga.com/es-MX/clubes/rcd-espanyol/resultados) al Barcelona. Se conservaron las claves anteriores y se sustituyeron horas sintéticas de mediodía. Los 0–0 omitidos son Valencia–Celta y Osasuna–Levante en J2, Málaga–Levante en J4 y Real Sociedad–Celta en J6, comprobables en [Celta](https://www.laliga.com/es-MX/clubes/rc-celta/resultados), [Osasuna](https://www.laliga.com/es-MX/clubes/c-a-osasuna/resultados) y [Málaga](https://www.laliga.com/es-MX/clubes/malaga-cf/resultados). Cuadran partidos, empates y goles a favor y en contra de los 20 equipos. Se corrigió la forma de Alavés, Deportivo y Racing en `latest.json`.
+- FA Cup conserva el 2–2 a 90 minutos y registra por separado los goles de prórroga. [Rochdale–Newport](https://rochdaleafc.co.uk/newport-report-facup-051226/) acabó 2–3 y [Crewe–Plymouth](https://www.thefa.com/news/2026/dec/06/emirates-fa-cup-second-round-wrap-20261206) 3–2. Solo se explica el total si la suma es exacta, hay empate reglamentario y la evidencia es posterior. La [NHL](https://www.nhl.com/news/florida-panthers-montreal-canadiens-game-recap-december-5-2026) confirma Montreal 4–2 Florida y [Ouest-France](https://www.ouest-france.fr/sport/football/resultats-matchs/match-reipertswiller-sundhoffen-1421-26200/) y [Foot Mercato](https://www.footmercato.net/live/562282403547548480-reipertswiller-vs-sundhoffen) coinciden en Reipertswiller 6–1 Sundhoffen. Para estos dos últimos casos `reviewed-finals.ts` acota la revisión a la clave, hora de observación y pares de tanteos exactos. Una discrepancia nueva continúa en cuarentena. La fuente francesa es secundaria.
+- La caché de estadísticas finales se separa de la de directo. Se acepta la clave anterior si acredita fase final y coinciden partido y resultado. Con identidad de temporada se requieren además liga e inicio. Se consultan alias en bloques de 40. Sin recuento de rojas de ambos equipos no se liquidan puntos por tarjetas. El cron declara ejecución parcial ante conflictos o filas ilegibles. Quedan pendientes la captura automática sin visita y la evidencia para mercados individuales. No se recalificaron picks existentes.
+
+### T08, T10, T11, T14 y T17 · Comportamiento comprobado
+
+- La entrega del cupón exige ID no vacío. PGlite y correo simulado cubren acuse en blanco, espera, dos reintentos simultáneos y lectura posterior de una única reserva enviada. Un acuse de API tampoco prueba recepción en el buzón.
+- El guardado de picks y parlays con cuenta espera una respuesta HTTP correcta, éxito booleano e ID válido para confirmar en Mi récord. El rechazo conserva el boleto. Se evita publicar en Comunidad si falla el sellado asociado. Se probaron 401, 503, 500, fallo de red, respuestas mal formadas y duplicados.
+- El borrador de la cuenta activa espera el catálogo de parlays. React en modo estricto cubre recarga, cambio de cuenta, cierre de sesión, cuota ausente y edición antes de que llegue la respuesta. El PIN compartido mantiene el boleto en memoria y avisa de su pérdida al recargar. Se eligió esta política para evitar compartir selecciones en un acceso sin identidad individual. En navegador beta se cargaron dos selecciones y al recargar se observó el estado vacío anunciado.
+- Next dev aislado, `127.0.0.1:9990`, modo sin proveedor externo. En `/app/laliga/g/malaga-vs-barcelona-9fh21b` se midieron las dos migas, jornada y ambos equipos a 320, 375, 768 y 1440 px en oscuro y claro, y a 1024 y 1280 en claro. Las cinco áreas miden al menos 44 × 44 px, reciben el puntero a dos píxeles de ambos bordes verticales y el documento no desborda. Se ajustaron también navegación, búsqueda, perfil, campana y cierre de PIN. El contenedor principal de la ficha llegó a 1,991 descendientes en desarrollo. T12 queda abierto hasta medir en build y aislar el contenido por debajo del primer pliegue.
+- En Parlays a 1440 px el ancho de filtros cambiaba de 497 a 458 px y el grupo de resultados de 285 a 324 px al pasar de 52 a 219 partidos. Tras reservar espacio los anchos se mantuvieron en 436 y 346 px en tres recargas. En una hubo una diferencia transitoria de 5 px en el eje vertical. A 375 px la lista de propuestas crecía 151 px. Tras el ajuste midió 626 px en ambas muestras. A 320 px se mantuvo una diferencia de 20 px bajo el primer pliegue. Cero desborde horizontal en las muestras. La pestaña compartida estaba en segundo plano. Estas mediciones de geometría no acreditan el presupuesto CLS ni descartan React 418. Se mantiene la validación PR16 y PR17 en build.
+
+### Validaciones locales y orden de integración
+
+**242 pruebas focalizadas aprobadas en la reanudación**, sin sumar las del día anterior. Usar `pnpm --filter @pitchlab/<paquete> exec vitest run tests/<archivo> --no-file-parallelism` y para web añadir `--hookTimeout=60000 --testTimeout=60000`. Repeticiones del mismo archivo contadas una vez.
+
+| Área | Casos | Archivos |
+|---|---:|---|
+| web | 91 | settlement-parlays, transfers-coupons-routes, reviewed-finals, perf-streaming-layout, standings-brackets, shell-extend-security, emails, prekickoff-freeze-settlement-v6, live |
+| ingest | 51 | season-identities, bzzoiro-season, standings, expansion-budget, us-standings-mlb, health-monitor |
+| ui | 55 | journal-receipt, parlay-draft, parlay-draft-hook, daily-parlay, phase2c-client-session, shell-header-nav, record-view, phase1-overlays-badges, progressive-shell-cache, phase2a-mobile-ux |
+| scripts | 45 | `node --test scripts/tests/*.mjs` |
+
+Pasaron typecheck de contracts, ingest, ui y web, lint global y estricto, control de secretos, cero demo e integridad de datos. Se comprobaron 57 ligas y 1,647 partidos del índice. El preflight local devolvió 13 controles correctos y cinco avisos de entorno. Pendientes la batería de cierre autorizada por separado, PostgreSQL independiente, dos cuentas de prueba en navegador, correo sumidero, soporte y CFDI, acuses del host y ensayo de restauración.
+
+**Integración pendiente.** La referencia local de `origin/main` avanzó hasta `9da90c49`, cinco cortes automáticos por delante de la base. Coinciden ocho archivos de datos modificados. El corte remoto todavía contiene `laliga-sr-401882806` con dos Alavés y lleva cuatro finales NHL adicionales. Integrar primero las correcciones del productor. Sobre el corte más reciente, conservar nuevos eventos y horas de actualización, añadir los alias solo por identidad exacta y trasladar los ajustes de ronda y prórroga verificados. Reconstruir `shell-index.json` desde las ligas resultantes. Repetir la conciliación, integridad, recuentos por club y pruebas de liquidación antes de publicar. No sustituir el corte completo por los archivos de esta muestra.
+
+## Avance local del 11 de diciembre
+
+Los cambios parten de `main` en `b968d77c`. Siguen en el árbol de trabajo. No se han desplegado, ni se han modificado registros reales. La decisión de venta sigue pendiente.
+
+| Trabajo | Entregado en local | Comprobación pendiente |
+|---|---|---|
+| T01 y T02 | Verificación del SHA y de los acuses, fallo ante 401, HTML, respuesta parcial o timeout. Comprobación de IDs y fecha de corte entre índice y archivos. Escudo de Tigres corregido en origen y proyecciones. | Comparar dos ejecuciones con registros del host. Confirmar un solo orquestador por tarea. `PITCHLAB_REVISION` admite un SHA de 40 caracteres y puede tomar el SHA que expone el host. |
+| T03 y T16 | Contrato de temporada, compatibilidad con juegos antiguos y JSONL, separación de errores y cuarentena de conflictos, alias por edición, equipos y hora exacta. Se recuperaron cuatro semifinales verificadas contra el corte de Liga MX del 10 de diciembre. | Resolver las cinco filas señaladas abajo con fuente oficial. Revisar cambios de horario e IDs sin coincidencia exacta. Conservar las dos observaciones y decidir qué autoridad aprueba una corrección. |
+| T04 | Cursor y cuotas por lotes de 40, actualización condicional de una captura anterior, parciales observables. Lectura de estadísticas disponibles en caché de partido, con identidad, fase final y tantos verificados. | La caché depende de que se haya consultado el detalle final. Falta cobertura automática de finales sin lectura, estadísticas individuales y mercados sin fuente. Estos siguen pendientes. Verificar doble ejecución con conexiones independientes en PostgreSQL. |
+| T05 | Verificación del equipo solicitado, exclusión de semillas ambiguas y vencimiento de 24 h para las propuestas NBA leídas del archivo. Verificación del destino de los enlaces. | Contrastar dos cortes reales tras el cambio. La coincidencia conservadora de nombres puede descartar homónimos. Falta identidad estable entre traspasos. |
+| T06 y T07 | El calendario mide eventos con reloj deportivo, distingue cuotas ausentes de una lista vacía, excluye citas vencidas del conjunto de juegos y conserva finales. Selecciones entra en el corte diario. Sin marcador válido se muestra una raya o se omite el evento no clasificable. | Comprobar el siguiente corte de selecciones, reprogramación y recuperación del proveedor. Conservar trazabilidad para estados desconocidos. |
+| T08 | Reserva de cupón en la misma transacción de aprobación, un solo reclamo por ventana, reintento con clave estable y estado visible. Liquidación y notificación interna se confirman juntas. | Verificar correo con sumidero. No hay evidencia de recepción real. El cron nuevo `/api/cron/transfer-coupons` depende de que los crons de GitHub estén habilitados. No habilitarlos en paralelo sin revisar el calendario del host. |
+| T09 | Textos de precios, metadatos y cuenta indican CFDI bajo solicitud. | Titular y operaciones deben acreditar el canal de soporte, emisión y seguimiento. No se dio de alta un proveedor fiscal. |
+| T10 y T11 | Mínimo táctil en miga, liga y equipos. El borrador se conserva en la pestaña para la cuenta activa durante 30 minutos. Revalida todas las piernas y cuotas, caducidad y conflictos. Se descarta íntegro si faltan selecciones. | Medición táctil real en cuatro anchos. Verificar recarga cuando el shell aún no ha recibido el complemento, sesión vencida y cambio de cuenta en navegador. |
+| T12 y T13 | Lectores de finales separados. Inventario y comprobación automática de rutas. Generación de tokens al instalar. Pruebas de activos y comparador desacopladas de la ventana deportiva del día. | Repetir instalación limpia y medir DOM con build final. |
+| T14 | Las pruebas de navegador conservan el nodo, contenedor y geometría de cada salto, y la ruta y fase del error de hidratación. | Diagnóstico instrumentado. Siguen sin acreditar la causa y la corrección de CLS y React 418. Ejecutar PR16 y PR17 con el mismo build en tres repeticiones. |
+| T15 | El feed descarta la copia expirada y aplica espera por liga de 60 s ante rechazo y 15 s ante otros errores. | Confirmar acceso desde hosting y validar recuperación visible de la sección tras el siguiente intento. |
+| T17 y T18 | PGlite cubre aprobación, reintento, canje, migraciones y dos ejecuciones del barrido. Lectura de resultados reproducible sin DB. | Falta recorrido completo en entorno aislado con dos cuentas reales de prueba, restauración de una copia autorizada de PostgreSQL y evidencia de operación. |
+
+### Conciliación sin escribir
+
+Desde la raíz ejecutar `pnpm --filter @pitchlab/web exec tsx scripts/audit-final-scores.ts`. El comando devuelve código 1 mientras haya discrepancias. Encontró 47 archivos y 9,179 filas. Coinciden 9,174, faltan cero sin explicación y hay cuatro finales discutidos y una fila inválida. Se apartaron cinco claves en el mapa combinado, que incluye aliases e historia. La fila inválida contiene al mismo equipo a ambos lados y se rechaza al validar. Las cifras cuentan registros deportivos, no picks o clientes.
+
+- `coupe-de-france` · Reipertswiller frente a Sundhoffen, 28 de noviembre.
+- `fa-cup` · Rochdale frente a Newport County y Crewe Alexandra frente a Plymouth Argyle, 5 y 6 de diciembre.
+- `nhl` · Florida Panthers frente a Montreal Canadiens, 5 de diciembre.
+- `laliga` · `laliga-sr-401882806` del 21 de noviembre asigna Alavés a ambos lados. Revisar resolución de visitante en `season-form-cli.ts`. No asignar un rival por parecido de nombre.
+
+Para cada discrepancia comparar `season-results.json`, `latest.json`, cortes fechados e histórico. Guardar fuente, hora de captura y regla de resultado reglamentario. Revisar impactos en modo simulación antes de integrar una corrección. No recalificar picks ya sellados de forma automática.
+
+### Recuperación de correo
+
+La reserva en `scheduled_emails` usa usuario, tipo `transfer_coupon` y solicitud. El primer intento ocurre al aprobar. El reclamo atómico difiere 30 minutos la próxima ejecución elegible. El workflow optativo consulta cada dos horas hasta el límite de 20 horas desde la reserva. Si el cupón ha sido canjeado o desactivado, se cancela el correo. Si se agota la ventana, revisar el acuse del proveedor y conciliar con el cupón existente. Evitar generar un segundo cupón. Un identificador de proveedor solo acredita aceptación.
+
+### Verificación de la implementación local
+
+Se ejecutaron 315 pruebas distintas. Los reintentos y las repeticiones de un mismo archivo cuentan una sola vez. Los archivos de Vitest se ejecutaron con `pnpm --filter @pitchlab/<paquete> exec vitest run tests/<nombre>.test.ts --no-file-parallelism`, usando la extensión real y hasta 60 segundos para tests y preparación con PGlite. El listado siguiente reúne las corridas por paquete.
+
+| Paquete | Pruebas aprobadas | Archivos o comando |
+|---|---:|---|
+| web | 148 | settlement-parlays, prekickoff-freeze-settlement-v6, kickoff-batch, transfers-coupons-routes, payment-mode, data-health, standings-brackets, props-explorer-v5, live, social-blocks, shell-extend-security, shell-progressive-and-offline, bzzoiro-license-fd16, nba-nhl-snapshots, compare-and-search, league-news, emails, api-guards |
+| db | 14 | migration_0024, migrations-parity, transfers-coupons |
+| ingest | 72 | bzzoiro-season, health-monitor, bzzoiro-unlimited, us-standings-mlb, expansion-budget |
+| ui | 28 | parlay-draft, live, phase2c-client-session.test.tsx y daily-parlay.test.tsx |
+| sports-assets | 8 | sports-assets |
+| scripts | 45 | `node --test scripts/tests/*.mjs` |
+
+- `typecheck` aprobado en web, db, ingest, contracts, ui y sports-assets. Lint global y estricto, `check-no-demo-prod.mjs` y `git diff --check` sin incidencias. `check-data-integrity.mjs` verificó 57 ligas, 1,647 partidos, 616 WebP y 674 activos de marca. `check-prod-readiness.mjs` informó 13 controles correctos y cinco avisos de entorno. Esta compuerta no adjudica discrepancias históricas.
+- El lector sin conexión entregó 1,591 partidos, cero citas vencidas según `isOverdueEvent` y cero próximos en Amistosos. Es una muestra del 12 de diciembre UTC, distinta del reloj de R2. El archivo de entrada permanece completo. La regla local usa 4 h salvo NFL y MLB, que admiten 6 h.
+- Con `PITCHLAB_OFFLINE=1` y el mismo corte, medir `collectPreKickoffClosingOdds(buildServerRawPlatformDataset())` iniciando el reloj después de construir el dataset. Al sustituir la consulta de horarios por partido por un índice por ejecución, una muestra pasó de 14,913 ms a 116 ms. Las 743 filas serializadas con JSON.stringify produjeron el mismo SHA-256 `3a06cc8a7a54fe3d50521f9067070d6cac89734dc2b020f15341860948ea1683`. Es una medición local de esta etapa, no del cron completo. El archivo settlement-parlays pasó de 79.9 a 10.6 s en las dos últimas corridas, con distinta carga concurrente.
+- Se reprodujo una publicación incoherente en fixture y se probaron fallos HTTP, timeout, doble ejecución con 81 pendientes y reintento simultáneo del correo sin enviar mensajes reales. Los cuatro workflows pasaron lectura YAML y sus 28 bloques de shell pasaron validación sintáctica con expresiones de Actions sustituidas. No se ejecutaron workflows.
+- Pendientes de validación final por las reglas de la jornada, en secuencia, `pnpm test`, `pnpm build`, `pnpm build-storybook` y `pnpm e2e`. Los resultados anteriores de COBERTURA corresponden a la auditoría original.
+
+## Orden de integración recomendado
+
+| Etapa | Entregas | Condición para avanzar |
+|---|---|---|
+| Contención | PR02 primero para el corte. PR15, PR01, PR03 y PR04 en paralelo. PR05 después del control de publicación | Último conjunto íntegro recuperable, descartes localizados y fallos visibles |
+| Resultados y pase | PR06 → PR07 → PR08 y PR19. PR09 → PR10 en paralelo. PR11 según canal aprobado | Cero resultados ambiguos liquidados, activación única y recuperable |
+| Experiencia | PR16 antes de PR13. PR17, PR12, PR18 independientes. PR14 al final | Presupuesto de estabilidad y pruebas de regresión con datos reproducibles |
+| Salida | PR20 y PR21 | Acreditar la revisión, recuperación y permisos antes de vender |
+
+Los números de PR identifican alcances. Conservar la evidencia del corte original aunque avance el calendario. Ejecutar cada reproducción antes y después, con SHA de código y datos, reloj, rol, resultado y restricciones. Separar implementación local, verificación de prueba y verificación operativa.
+
+## Secuencia de entrega
+
+1. **Contener antes de ampliar ventas.** PR01–PR02 para conocer qué realmente se ejecuta y evitar otro corte inválido. PR03–PR05 en paralelo para retirar recomendaciones ambiguas, marcadores ficticios y eventos sin vigencia. Evitar suspender ligas sanas. Si no se puede acreditar la plantilla de NBA, ocultar solo las props afectadas y conservar la consulta de equipos.
+2. **Restaurar resultados y entrega.** PR06–PR08 sobre identidad y liquidación en orden. PR09–PR10 para entrega de cupones y avisos en paralelo con PR06. Operaciones puede comenzar T09 de inmediato. La venta asistida requiere haber verificado emisión y recuperación del pase, atención y trazabilidad de liquidaciones.
+3. **Fiabilidad y experiencia.** Corregir reproducibilidad y validar recorridos por rol antes de dar por resueltos los flujos. Después terminar accesibilidad, borradores y documentación. T10 y T12 pueden investigarse en paralelo sin rehacer Inicio, Partido ni Equipo.
+
+Cada PR debe incluir el fixture reducido que antes fallaba, pasar lint estricto de los archivos de producto, typecheck del paquete, pruebas focalizadas y comprobaciones de datos. Para UI, stories clara y oscura, teclado y 320, 375, 390 y 1440 px. Al cierre solicitado, ejecutar la batería completa secuencial en entorno limpio. Para los cambios de datos conservar el último artefacto bueno, comprobar lectura de la versión previa y revisar diferencias por liga. Para escrituras usar primero esquema aditivo, luego lector compatible, después escritor y finalmente conciliación. Conservar el historial y limitar las transiciones de sealed_picks a las autorizadas por los triggers. Cualquier operación real requiere autorización separada.
+
+## Fase 0 · Contención y señal operativa
+
+### T01 · PR01 · PL-01 y PL-02 · Hacer verificables los crons y la revisión
+
+**Operación y web, 1–3 días.** Pedir al operador acceso de lectura a registros del host y correlacionar los seis avisos por hora y destino. Revisar `.github/workflows/{odds-refresh,app-crons,prod-smoke}.yml`, `apps/web/vercel.json`, `scripts/prod-smoke.mjs` y `apps/web/app/api/health/route.ts`. Elegir un orquestador por tarea y documentar quién lo sustituye. Registrar revisión del despliegue, hora del corte, duración, código de respuesta y conteos procesados, sin URLs privadas ni tokens. Separar éxito de publicación y ejecución posterior. Esperar una revisión compatible con el corte antes de llamar. Tratar un challenge sin evidencia de aplicación como inconcluso y alertar. Limitar reintentos a fallos transitorios y operaciones idempotentes.
+
+**Aceptación y reversión.** Un servidor de prueba que responde 401, 503, timeout, HTML de challenge o revisión vieja debe impedir certificar éxito. HTTP 200 con contrato correcto y revisión esperada debe pasar. Repetir una invocación sin duplicar efectos. Comprobar dos ciclos programados y alertar si falta acuse durante una ventana programada más tolerancia acordada. Si aparecen duplicados, quitar el segundo disparador y mantener observabilidad. Sin migración. Correlacionar 503 sin DB con el registro de migraciones antes de autorizar cualquier cambio de esquema. El diagnóstico de la causa HTTP depende de logs conservados.
+
+### T02 · PR02 · PL-03 · Publicar un conjunto coherente
+
+**Ingesta, 1–2 días.** En `services/ingest/src/bzzoiro-expansion-cli.ts` rastrear la rama de Concacaf y la conservación de datos antiguos. Resolver logos mediante el registro propio o null, incluido el caso de conservación. Regenerar latest e índice juntos en entorno de prueba. En ambos workflows de datos ejecutar `check-data-integrity.mjs` y `check-prod-readiness.mjs` sobre el árbol candidato antes de publicar. Verificar la coherencia después de rebase. No excluir del validador la entrada infractora.
+
+**Aceptación y reversión.** Fixture Tigres con URL externa y un equipo sin activo. Deben producir un recurso permitido o null en ambas representaciones. Inyectar un índice antiguo y exigir fallo antes de commit o hook. Verificar las dos compuertas sobre el artefacto resultante y cero dominios inválidos. Ante discrepancia conservar el paquete completo anterior y marcar el refresco incompleto. Sin migración.
+
+### T05 · PR03 · PL-07 · Verificar identidad de jugador antes de recomendar
+
+**Datos NBA y catálogo, 2–5 días.** Guardar en pruebas respuestas anonimizadas de dos equipos de un mismo evento. Verificar el filtro documentado y la pertenencia en `services/ingest/src/providers/bzzoiro-nba-rich.ts:1705,1879`. Rechazar respuestas sin prueba de equipo, liga o vigencia. Introducir identidad compuesta interna por jugador, equipo y evento con vigencia para traspasos. No enviar identificadores internos a DOM. Validar antes de escribir desde `us-snapshot-cli.ts`, y antes de construir candidatos en `apps/web/src/server/{team-profile,picks-catalog}.ts`. Conservar lectura de archivos antiguos, omitiendo candidatos ambiguos. Resolver el enlace con la misma fuente de plantilla de la página.
+
+**Aceptación y reversión.** R2 con el mismo roster para dos equipos debe aislar el lote, conservar mercados de equipo y producir un aviso. Un traspaso con vigencias disjuntas y dos homónimos deben funcionar. Cero jugadores en ambos lados del mismo partido y cero enlaces 404 desde las props visibles. Comparar semillas válidas, descartes y enlaces rotos en dos cortes. Si cae cobertura sin verificación de identidad, mantener la familia cerrada hasta recuperar datos fiables. Sin migración de usuarios.
+
+### T07 · PR04 · PL-09 · Preservar el estado desconocido
+
+**UI y directo, 0.5–1.5 días.** Centralizar presentación de marcador y fase para HomeFilterBar, home-view-helpers, LeagueHubSidebar y MatchHeroAndRail. Usar la política de `isEffectiveLiveGame` con reloj y procedencia. Requerir ambos tantos finitos. Mostrar guion y aviso de demora si faltan, conservar 0–0 solo con dos valores explícitos. Sin cambiar el layout protegido.
+
+**Aceptación y reversión.** Simular ausencia de clave, respuesta parcial, proveedor lento, dato viejo, descanso, 0–0 real y final. Inicio, hub y ficha deben coincidir en cada transición y recuperarse en el siguiente sondeo sin saltos ni pérdida de foco. Comprobar que la redacción de visitante persiste. Si hay discrepancias, volver a estado neutral sin números. Independiente de PR03.
+
+### T06 · PR05 · PL-08 · Medir vigencia por evento
+
+**Ingesta y salud, 2–4 días.** Coordinar con PR02. En `national-cli.ts`, `health/health-monitor.ts`, `packages/contracts/src/league-capabilities.ts`, `apps/web/src/server/data-health.ts` y selector de destacados, distinguir último intento, último dato válido y estado pendiente de confirmación. Fijar tolerancias por deporte, época y aplazamiento. Incluir actualización programada de selecciones cuando haya ventana y restaurar solo ligas con evidencia. Si el proveedor falla, conservar los finales y sacar citas vencidas de recomendaciones y destacado. Incorporar contador de pendientes fuera de ventana, edad de última observación y fuente por liga. Diferenciar archivo de cuotas vacío de ausente. Pasar la misma decisión de salud calculada en servidor al listado de `HomeClubView.tsx`, Explorar y destacados. Comprobar que Amistosos con 45 juegos y 472.8 h no reaparezca como vigente al cambiar de pestaña.
+
+**Aceptación y reversión.** Reloj fijo en el corte de auditoría. Detectar los 37 candidatos de R2 sin convertirlos automáticamente en finales. En `adapters/bzzoiro-season.ts` tratar finished sin marcador y estado desconocido como pendientes de confirmación. Probar Saudi, UEFA Nations, amistoso, doble jornada, receso, aplazado y cambio de fecha. Al volver el proveedor, actualizar una sola cita y retirar el aviso. Monitorizar dos corridas incluidas las parciales. Campos nuevos opcionales para que el lector anterior tolere el reporte. Si hay falsos positivos volver al reporte previo y conservar la exclusión prudente de apuestas vencidas.
+
+## Fase 1 · Resultado auditable y acceso pagado
+
+### T03 · PR06 y PR07 · PL-04 y PL-05 · Contrato de resultado e identidad canónica
+
+**Datos y DB, 3–7 días.** PR06 debe compartir esquema en `packages/contracts`, lector en `apps/web/src/server/settlement.ts` y productor en `services/ingest/src/pipeline.ts`. Admitir matches con tantos directos y games históricos, validar marcador, fecha y estado. Registrar entradas descartadas. Decidir con producto qué evidencia oficial corrige un final, incluidos penales y tiempo extra. No sobrescribir automáticamente dos resultados incompatibles. Separar error de archivo, conflicto y ausencia. Mantener el lector antiguo como compatibilidad.
+
+PR07 debe conservar aliases de fuentes en `core-league-bzzoiro.ts`, `season-form-cli.ts` y adaptadores US. Basar la correspondencia en competencia, edición, ronda, participantes, identificador estable y horario con historial de reprogramación. Si hace falta persistencia, tabla aditiva de alias por fuente y edición con clave única, importación repetible y simulación de solo lectura. No reconciliar únicamente por nombre y fecha. Comparar resultados previstos con el sistema actual sin escribir liquidaciones.
+
+**Aceptación y reversión.** Ejecutar el escritor real en fixture temporal y leer su salida. R1 debe explicar el 100 % de filas válidas mediante resolución, cuarentena explícita o conflicto trazable y no perder las claves históricas. Probar ida y vuelta MX, 10 LaLiga, NBA/NHL, doble MLB, reprogramación y 6–1 frente a 5–1. Medir pendientes por edad y colisiones antes y después. Activar por liga tras revisar discrepancias. Ante una liquidación incompatible detener escritura, volver al lector anterior y conservar aliases para investigar. No relanzar históricos sin aprobación.
+
+### T04 · PR08 · PL-06 y PL-16 · Conectar estadística final y limitar el barrido
+
+**Backend, 2–5 días tras PR06.** En `api/cron/settle-picks/route.ts`, `settlement.ts` y adaptador de estadísticas de partido resolver mapas de finales verificados por ID canónico para los mercados admitidos. Mantener pendientes con causa y próxima revisión cuando falte evidencia. Procesar por cursor estable en lotes SQL de 40 o menos. Separar fallos en captura de cierre, registro de resultado, actualización y aviso. Evitar que dos ejecutores reclamen la misma transición.
+
+**Aceptación y reversión.** Invocar el handler de prueba con estadísticas ausentes, después completas y duplicadas. Validar simple, parlay parcial, córners, tiros, push, anulado y jugador sin minutos. Probar 81 pendientes y dos trabajadores. Una decisión auditable por selección y cero duplicados. Medir pendientes sin stats, edad y duración. Si falla la nueva fuente, detener solo esos mercados y mantener el registro original. Coordinar deduplicación con T08.
+
+### T08 · PR09 y PR10 · PL-10 y PL-12 · Separar confirmación y entrega
+
+**Backend, DB y consola, 3–6 días.** PR09 en `packages/db/src/{schema,market-alerts}.ts`, servicio de aprobación, `pick-results.ts` y `transfer-emails.ts`. Revisar primero las reservas de correo y claves de deduplicación existentes. Si no cubren el caso, crear una cola transaccional en PostgreSQL con unicidad por evento, destinatario y canal, estado, contador, próximo intento y referencia de proveedor. Guardar intención con el cambio de estado, sin copiar datos sensibles a logs. Reintentar con límite y reclamación atómica. Un emisor sin proveedor no debe marcar sent. No duplicar reservas de renovación. PR10 en AdminPaymentsCouponsSection y ruta de aprobación debe distinguir aprobado, entrega pendiente, aceptado y fallo. Permitir recuperar el mismo cupón con autorización y auditoría.
+
+**Aceptación y reversión.** Adaptador falso con excepción, aceptación sin ID, caída posterior al envío y segundo intento. La aprobación repetida devuelve 200 con alreadyApproved y el canje del último cupo admite un solo ganador. Añadir carrera de dos aprobaciones en conexiones independientes. Deben conservar un cupón y un aviso lógico. La cuenta debe poder canjear después de recuperar el envío. Verificar latencia y edad máxima de cola, fallos y duplicados. Desplegar esquema compatible antes del productor, habilitar consumidor en modo simulación y después entrega controlada. Si suben duplicados, pausar consumidor, mantener intenciones y conciliarlas con IDs existentes antes de reanudar.
+
+### T09 · Operación y PR11 · PL-11 y PL-17 · Validar atención y facturación
+
+**Responsable comercial y operaciones, 1–3 días si es manual, 4–8 adicionales si se automatiza.** Confirmar identidad y canal de soporte con el titular. Verificar recepción en entorno autorizado con buzón sumidero y revisar registros de correo con DNS y proveedor. No confundir envío de Resend con entrada. En `app/legal/{privacidad,terminos}`, `app/precio`, `src/server/json-ld.tsx` y cuenta indicar canal real, plazo y tratamiento de incidencias aprobados. Decidir si CFDI será manual con folio y seguimiento o integrado con `src/server/billing/cfdi.ts`. No activar un proveedor por defecto. Para automatizar, diseñar registro idempotente por pago, acceso solo al titular, retención mínima y adaptador simulado.
+
+**Aceptación y reversión.** Pedido ficticio aprobado, solicitud válida, dato fiscal inválido, repetición, rechazo y recuperación. La interfaz y mensajes deben reflejar el estado real y el operador poder ubicar la solicitud sin datos sensibles en logs. Probar etiquetas y canal en móvil. Si falla la integración, volver al canal manual comprobado, conservar folios y ajustar la oferta. No publicar una promesa sin responsable y procedimiento.
+
+## Fase 2 · Calidad de entrega y experiencia
+
+### T10 · PR12 · PL-13 · Objetivos táctiles
+
+**UI, 0.5–2 días.** Revisar la miga y enlaces de clubes en MatchHeroAndRail, primitivas compartidas y hoja de partido. Extender hitbox sin cambiar jerarquía ni solapar otros enlaces. Comprobar puntos a 20 px del centro con elementFromPoint y activación real. Medir 320, 375, 390 y 1440 px, ambos temas, zoom y teclado. Aceptar cuando cada control móvil dispone de 44 × 44 px utilizables, sin desborde global ni cambio de layout. Revertir la regla local si invade otro objetivo. No rediseñar Equipo.
+
+### T11 · PR13 · PL-14 · Política de borrador
+
+**Producto y UI, 0.5–2 días.** Decidir si se guarda solo durante la pestaña. En `platform-provider.tsx` y el constructor, si se conserva, persistir identificadores mínimos con caducidad por usuario y revalidar hora, acceso, conflicto y precio al hidratar. Al cambiar de cuenta, cerrar sesión o sellar, limpiar el borrador. Si se elige comportamiento efímero, avisarlo antes de abandonar. Nunca restaurar automáticamente una apuesta sellada.
+
+**Aceptación.** Reproducir dos piernas, recarga, vuelta atrás, segundo usuario, evento empezado y cambio de cuota. Se conserva solo lo autorizado o se anticipa la pérdida. Medir restauraciones rechazadas sin identificar usuarios. Reversión a borrador en memoria con texto explícito, sin despliegue de DB.
+
+### T12 · PR14 · PL-15 · Presupuesto, estructura y documentación
+
+**Web y documentación, 1–3 días.** Repetir R3 en next start sin herramientas beta y medir nodos, bytes, tiempo de interacción y estabilidad en Inicio, Picks y ficha. Si persiste exceso aplicar paginación y render diferido solo bajo el primer pliegue. Mantener RSC y separación de sesión. Extraer primero el lector de resultados y validadores específicos de mercado de módulos grandes al tocar T03 y T04, sin cambiar sus exportaciones. Evitar refactorizar todo el catálogo simultáneamente. Sincronizar ROUTE_MAP, FEATURE_MAP y PROJECT_STATE con los contratos y commit de referencia. Añadir detección de rutas sin ficha al CI.
+
+**Aceptación.** Listas con menos de 1,500 nodos en build representativo o excepción explícitamente aprobada, shell bajo su guardia de 480 KB, scroll y foco restaurados y cero rutas de producto sin inventario. Comparar tres muestras por viewport y volver al render anterior si se pierde contenido o surge CLS. Sin migración.
+
+### T13 · PR15 · PL-18, PL-22 y PL-24 · Recuperar una señal estable de pruebas
+
+**Tooling, 0.5–1.5 días.** Puede adelantarse a fase 0. Separar en `packages/sports-assets/tests/sports-assets.test.ts` una muestra fija y amplia de registro de la comprobación de todos los participantes realmente presentes. Probar una Final de dos clubes y una temporada completa, con un club desconocido que sí deba fallar. No limitarse a bajar el umbral a 98. En `apps/web/tests/compare-and-search.test.ts` sustituir la fecha NHL como supuesto de actividad universal por fixtures con Champions finalizada y con un próximo encuentro. Aceptar que la primera quede fuera y la segunda entre dentro de 30 días. Probar también día 31, estado en vivo y borde de medianoche. En `packages/tokens/package.json` y guía de inicio definir la precondición del generador y verificar instalación limpia con Node 22 de CI y versión local.
+
+**Aceptación.** /login carga a la primera sin archivos generados previos, las pruebas detectan una clave ausente y no fallan al reducirse la jornada. Repetir la ejecución raíz con y sin paralelismo. No cambiar datos de calendario para satisfacer un test. Revertir cambios de herramienta por separado del registro. Sin migración.
+
+### T14 · PR16 y PR17 · PL-19 y PL-20 · Aislar el salto y la hidratación
+
+**Web y QA, 2–4 días.** PR16, instrumentar solo en pruebas `ola8-cwv-integrity.spec.ts:116–160,460` para capturar nodo, contenedores y rectángulos de layout-shift. Comparar primer HTML, hidratación y ampliación del shell de `/app/parlays`. Reservar espacio estable para el bloque causal sin ocultar contenido. PR17, aislar el error de `adr055-picks-atomic-kit.spec.ts:293–362` por URL y fase, comparar SSR con primer render controlando reloj, tema, zona, viewport y estado de directo. Examinar carga de shell, bridge y ficha antes de cambiar un componente. No suprimir errores de hidratación ni relajar aserciones.
+
+**Aceptación y reversión.** Ejecutar los dos casos de COBERTURA cinco veces con un trabajador y cinco con concurrencia normal, con y sin caché, medir también móvil. CLS ≤ 0.02 en cada recorrido y cero #418, errores de página o 5xx. Revertir la modificación localizada ante pérdida de foco, navegación o rendimiento. Conservar diagnósticos sin datos de usuario.
+
+### T15 · PR18 · PL-21 · Hacer visible la degradación de noticias
+
+**Integraciones, 1–2 días.** En `espn-news.ts` contrastar con registros de salida autorizados del host. Distinguir respuesta denegada, timeout y ausencia editorial, respetar restricciones del proveedor y evitar insistir ante 403. Limitar antigüedad de caché y etiquetar última actualización o vacío recuperable. Medir respuestas por estado y edad sin guardar URLs sensibles.
+
+**Aceptación.** Servidor falso devuelve 200, 403, timeout y recuperación. Probar con y sin caché, reloj vencido y solicitudes simultáneas. Mostrar solo material todavía válido y recuperarse sin recargar toda la app. Si el origen sigue rechazando, retirar el módulo degradado sin bloquear la ficha. No se necesita migración.
+
+### T16 · PR19 · PL-23 y PL-05 · Mantener el cuadro entre rondas
+
+**Datos y web, 1–3 días.** Ejecutar tras definir la identidad en PR06–07, en paralelo con T04. En `season-form-cli.ts`, `standings-brackets.ts:326–411` y `standings-brackets-pure.ts` conservar fase y ronda precisas por edición y eliminatoria aunque la fuente secundaria solo diga Liguilla. Aceptar archivos antiguos, usar tablas de correspondencia verificables y dejar sin clasificar lo ambiguo. No asignar una ronda solo por fecha. No reconstruir o cambiar el layout de Equipo.
+
+**Aceptación.** Fixture secuencial del 10 al 11 de diciembre con cuatro partidos de semifinales y dos de final. Al reducir latest a la final, el cuadro sigue mostrando semifinales y final, sin duplicados y con global correcto. Probar otra edición para evitar cruces de temporada. Ejecutar standings-brackets.test.ts y comparar rondas por liga antes de publicar. Ante duplicados recuperar el índice anterior y mostrar cobertura parcial.
+
+## Fase 3 · Comprobar las condiciones de venta
+
+### T17 · PR20 · PL-10, PL-12 y PL-14 · Verificar sesiones de prueba
+
+**QA y web, 2–4 jornadas.** Preparar en paralelo con T08 y cerrar tras T11. En apps/web/e2e/fixtures.ts y beta1-transfers-coupons.spec.ts separar el simulador beta de sesiones reales de prueba con Better Auth, reloj controlado, dos socios, administrador, DB aislada y correo interceptado. Probar alta y enlace vencido, reenvío, reanudación de onboarding, vencimiento del pase con Atrás y recarga y sesión expirada al guardar. Comprobar redacción en SSR, JSON y memoria. Alternar dos cuentas en la misma pestaña tras paginar más de 40 avisos y bloquear, y verificar que no se compartan notificaciones ni borradores. Ensayar solicitud, aprobación, caída del emisor, recuperación del mismo cupón, canje y nueva sesión. Exigir un único pase y cero operaciones ajenas. Aislar las cuentas de prueba al terminar y detener la salida ante cualquier fuga.
+
+### T18 · PR21 · PL-01, PL-02, PL-04, PL-10 y PL-16 · Recuperación y salida
+
+**Operación y DB, 1–3 jornadas más observación.** Antes de cambiar el esquema cotejar en lectura los 29 SQL y journal hasta 0028 con objetos instalados. Probar instalación y actualización en PostgreSQL desechable, paridad PGlite, triggers y lectura anterior. Verificar restauración en copia aislada. Orden de despliegue propuesto de esquema aditivo a lector compatible, simulación, escritor limitado y consumidor. Revertir consumidores y escritores primero, conservando acuses y datos. Sin evidencia de paridad mantener desactivadas las nuevas escrituras.
+
+Para recomendar venta exigir dos ciclos con SHA y acuses correctos, dos cortes sin recomendaciones contradictorias, ninguna doble liquidación, pendientes con causa y próxima revisión, T17 completo, atención y facturación acreditadas y cero fallos de los casos auditados. Registrar motivo, riesgo y responsable de cada omisión. Una comprobación bloqueada permanece pendiente. Retirar temporalmente prestaciones opcionales no acreditadas y comprobar que no se anuncien.
+
+## Orden de trabajo y cierre
+
+Los números de PR son identificadores de alcance, no PRs ya creados. Orden recomendado de integración por dependencia y riesgo.
+
+- Operación puede comenzar PR01 y verificar T09 mientras datos prepara PR02, PR03 y PR05. UI puede trabajar PR04 de forma independiente. Adelantar PR15 para separar fallos de fixtures de regresiones.
+- Integrar PR06 y luego PR07 antes de activar PR08 o PR19. PR09 precede a PR10 y se coordina con PR08. PR11 depende del canal comercial elegido.
+- Ejecutar PR16 y PR17 sobre una línea base que ya compile. PR12 y PR13 tienen pruebas separadas. Cerrar con PR14 y revisión de las 57 rutas.
+- Decisiones del responsable de producto pendientes sobre calendario de crons, autoridad para corregir finales, política de borrador, emisión fiscal y canal de atención. Para vender, conservar evidencia de una activación de prueba, recuperación de correo, conciliación de resultados, ausencia de recomendaciones contradictorias y señal inequívoca del despliegue.

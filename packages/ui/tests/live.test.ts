@@ -1,3 +1,4 @@
+import { formatConfirmedScore } from "../src/platform/club/home/home-view-helpers";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
@@ -322,4 +323,10 @@ describe("LiveMatchPanelView enriquecido (Bzzoiro Fase 1)", () => {
     expect(html).toContain("Tiros a puerta");
     expect(html).toContain("Posesión");
   });
+});
+
+it("distingue empate sin goles, marcador parcial y ausencia de datos", () => {
+  expect(formatConfirmedScore({ home: 0, away: 0 })).toBe("0 - 0");
+  expect(formatConfirmedScore({ home: 2, away: NaN })).toBeNull();
+  expect(formatConfirmedScore(null)).toBeNull();
 });

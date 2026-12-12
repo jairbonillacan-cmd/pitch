@@ -11,13 +11,16 @@ import {
   funnelEvents,
   grantDays,
   sealedPicks,
+  notifications,
+  writeLiveCache,
   setEmailPreferences,
   SIGNUP_CONSENT_VERSION,
   upsertClosingOdds,
   users,
   type Db,
 } from "@pitchlab/db";
-import type { MatchPick, PlatformDataset, PlatformGame } from "@pitchlab/ui";
+import { buildPlatformDataset } from "@pitchlab/ui/picks-engine";
+import type { MatchPick, PlatformDataset, PlatformGame } from "@pitchlab/ui/types";
 import { sealPick } from "../src/server/member-data";
 import type { Mailer, OutgoingEmail } from "../src/server/mailer";
 import { gradeSelection, loadFinalMatchScores, runPickSettlement } from "../src/server/settlement";
@@ -78,6 +81,33 @@ afterAll(async () => {
 });
 
 describe("Liquidación automática, CLV de cierre y Parlays", () => {
+  it("reconcilia encuentros sin mezclar dobles jornadas ni aceptar finales incompatibles", () => {
+    const root = mkdtempSync(path.join(tmpdir(), "pl-finals-"));
+    try {
+      const dir = path.join(root, "mlb");
+      mkdirSync(dir);
+      const game = { id: "first", date: "2026-05-21", startTime: "2026-05-21T12:00Z", homeTeam: "a", awayTeam: "b", homeScore: 6, awayScore: 1 };
+      writeFileSync(path.join(dir, "season-results.json"), JSON.stringify({
+        schemaVersion: 1, league: "mlb", season: "2026", updatedAt: "2026-05-22T00:00:00Z",
+        matches: [game, { ...game, id: "alias", homeScore: 5 }, { ...game, id: "late", startTime: "2026-05-21T18:00Z" },
+          { ...game, id: "invalid", startTime: "2026-05-21T21:00Z", homeScore: -1 }],
+      }));
+      writeFileSync(path.join(root, "past.jsonl"), "bad\n" + JSON.stringify({ id: "past", homeScore: 0, awayScore: 0 }));
+      const scores = loadFinalMatchScores(root, root);
+      expect([...scores.keys()].sort()).toEqual(["late", "past"]);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it("no interpreta la falta de tarjetas rojas como cero puntos", () => {
+    const pick = { market: "booking_points", selection: "under_45.5" };
+    const stats = { yellowCardsHome: 2, yellowCardsAway: 2, redCardsHome: 0 };
+    expect(gradeSelection(pick, 2, 1, stats)).toBeNull();
+    expect(gradeSelection(pick, 2, 1, { ...stats, redCardsAway: 0 })).toBe("won");
+    expect(gradeSelection(pick, 2, 1, { ...stats, redCardsAway: 1 })).toBe("lost");
+  });
+
   it("califica selecciones simples incluyendo push (void) en líneas enteras y DNB", () => {
     expect(gradeSelection({ market: "totals", selection: "over_2", line: 2 }, 1, 1)).toBe("void");
     expect(gradeSelection({ market: "totals", selection: "over_2.5", line: 2.5 }, 2, 1)).toBe("won");
@@ -315,6 +345,44 @@ describe("Liquidación automática, CLV de cierre y Parlays", () => {
       });
       expect(thirdRun.checkedPending).toBe(0);
       expect(sent).toHaveLength(2);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it("recorre 81 pendientes y exige estadísticas del mismo final antes de cerrar córners", async () => {
+    mockPlatformState.dataset = buildPlatformDataset([]);
+    const root = mkdtempSync(path.join(tmpdir(), "pl-pages-"));
+    try {
+      const now = new Date("2026-11-10T23:00:00Z");
+      const [user] = await db.insert(users).values({ email: "page@example.com" }).returning();
+      await setEmailPreferences(db, user!.id, { pickResults: false });
+      await db.insert(sealedPicks).values(Array.from({ length: 81 }, (_, i) => ({
+        userId: user!.id, pickId: "leg-" + i, gameId: "match-" + i, leagueLabel: "Liga",
+        matchLabel: "Local vs Visitante", pickLabel: "Más de 8.5 córners", pickMarket: "corners_total", pickSelection: "over",
+        pickLine: "8.5", origin: "Spacetime", units: "1", userDecimal: "2", fairDecimal: "2",
+        sealHash: "a".repeat(64), sealedAt: new Date("2026-11-08T10:00Z"), kickoffAt: new Date("2026-11-10T18:00Z"),
+      })));
+      const dir = path.join(root, "liga-mx");
+      mkdirSync(dir);
+      writeFileSync(path.join(dir, "season-results.json"), JSON.stringify({
+        schemaVersion: 1, league: "liga-mx", season: "2026", updatedAt: now.toISOString(),
+        matches: [{ id: "primary", aliases: ["match-80"], date: "2026-11-10", startTime: "2026-11-10T18:00Z",
+          homeTeam: "a", awayTeam: "b", homeScore: 2, awayScore: 1 }, { id: "invalid" }],
+      }));
+      const options = { now, snapshotsRoot: root, historyRoot: root };
+      const finalEntry = { gameId: "primary", league: "liga-mx", clock: null, minute: null, score: { home: 2, away: 1 },
+        htScore: null, redCards: null, kickoffUtc: "2026-11-10T18:00Z" };
+      const raw = { stats: { home: { corner_kicks: 6 }, away: { corner_kicks: 4 } } };
+      const cache = (phase: string) => writeLiveCache(db, "live:stats-final:primary", { finalEntry: { ...finalEntry, phase }, raw }, now, 60000);
+      await cache("scheduled");
+      const first = await runPickSettlement(db, fakeMailer, options);
+      expect(first).toMatchObject({ checkedPending: 81, settledSingles: 0, skippedUnresolved: 81 });
+      expect(first).toMatchObject({ partial: true, sourceIssues: { rows: 1 } });
+      await cache("final");
+      const runs = await Promise.all([runPickSettlement(db, fakeMailer, options), runPickSettlement(db, fakeMailer, options)]);
+      expect(runs.reduce((n, r) => n + r.settledSingles, 0)).toBe(1);
+      expect(await db.select().from(notifications).where(eq(notifications.userId, user!.id))).toHaveLength(1);
     } finally {
       rmSync(root, { recursive: true, force: true });
     }

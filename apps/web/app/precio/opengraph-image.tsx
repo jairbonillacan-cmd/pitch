@@ -17,7 +17,7 @@ export default function PrecioOpenGraphImage() {
     badge: "7 DÍAS SIN TARJETA",
     title: "Acceso completo a probabilidades, momio justo y comparativa multi-casa.",
     subtitle:
-      "Precios en pesos mexicanos con IVA incluido, factura CFDI disponible y activación rápida vía SPEI.",
+      "Precios en pesos mexicanos con IVA incluido, CFDI bajo solicitud y activación vía SPEI.",
     stats: [
       { label: "Plan mensual", value: `$${MEMBERSHIP_SPEC.monthlyMxn} MXN`, tone: "accent" },
       {
@@ -25,7 +25,7 @@ export default function PrecioOpenGraphImage() {
         value: `$${MEMBERSHIP_SPEC.annualMxn.toLocaleString("en-US")} MXN`,
         tone: "success",
       },
-      { label: "Fiscal", value: "IVA + CFDI" },
+      { label: "Fiscal", value: "CFDI bajo solicitud" },
     ],
     footnote: "pitchlab.mx/precio",
   });

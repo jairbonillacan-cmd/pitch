@@ -573,7 +573,7 @@ export function buildPricingPageJsonLd(
         priceCurrency: "MXN",
         availability: "https://schema.org/InStock",
         url: pricingUrl,
-        description: "Acceso anual completo con IVA incluido y factura CFDI disponible.",
+        description: "Acceso anual completo con IVA incluido y CFDI bajo solicitud.",
       },
     ],
   };

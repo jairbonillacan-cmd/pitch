@@ -7,6 +7,7 @@ import {
 } from "@pitchlab/contracts";
 import {
   buildGuardedNbaPlayerPropSeeds,
+  unambiguousNbaSeeds,
   DEFAULT_NBA_PROP_MIN_MINUTES,
   parseBzzoiroNbaPlayerGames,
   type BzNbaPlayerGameRaw,
@@ -1216,7 +1217,7 @@ export function buildNbaPlayerProfileBridgeFromBzzoiro(params: {
 }
 
 let nbaInjuriesCache: { mtimeMs: number; entries: NbaRealInjuryBridgeItem[] } | null = null;
-let nbaSeedsCache: { mtimeMs: number; seeds: NbaPlayerPropSeed[] } | null = null;
+let nbaSeedsCache: { mtimeMs: number; expiresAt: number; seeds: NbaPlayerPropSeed[] } | null = null;
 
 export function loadNbaInjuriesBridge(options?: {
   pregame?: NormalizedNbaPregame | null;
@@ -1311,14 +1312,16 @@ export function loadNbaGuardedPropsBridge(options: {
         try {
           const mtimeMs = statSync(file).mtimeMs;
           if (nbaSeedsCache && nbaSeedsCache.mtimeMs === mtimeMs) {
-            seeds = nbaSeedsCache.seeds;
+            seeds = Date.now() < nbaSeedsCache.expiresAt ? nbaSeedsCache.seeds : [];
           } else {
             const raw = JSON.parse(readFileSync(file, "utf8")) as
               | NbaPlayerPropSeed[]
-              | { seeds?: NbaPlayerPropSeed[] };
+              | { seeds?: NbaPlayerPropSeed[]; updatedAt?: string };
             const parsed = Array.isArray(raw) ? raw : Array.isArray(raw.seeds) ? raw.seeds : [];
-            nbaSeedsCache = { mtimeMs, seeds: parsed };
-            seeds = parsed;
+            const observed = Array.isArray(raw) ? mtimeMs : Date.parse(raw.updatedAt ?? "");
+            const expiresAt = observed + 24 * 3_600_000;
+            nbaSeedsCache = { mtimeMs, expiresAt, seeds: parsed };
+            seeds = Date.now() < expiresAt ? parsed : [];
           }
         } catch (err) {
           void err;
@@ -1336,7 +1339,7 @@ export function loadNbaGuardedPropsBridge(options: {
   const targetTeam = options.teamSlug ? normalizeTeamSlug(options.teamSlug) : null;
   const out: NbaGuardedPlayerProp[] = [];
 
-  for (const seed of seeds) {
+  for (const seed of unambiguousNbaSeeds(seeds)) {
     if (!seed || typeof seed.player !== "string" || !Number.isFinite(seed.projectionMean)) continue;
     const slug = normalizeTeamSlug(seed.teamSlug);
     if (targetTeam && slug !== targetTeam) continue;

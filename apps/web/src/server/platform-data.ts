@@ -12,6 +12,8 @@ import {
   canonicalGameSlug,
   cleanTeamRouteSlug,
   getLeagueCapability,
+  isOverdueEvent,
+  isTier1League,
   isBlockedMarketQuoteBook,
   isPermittedMarketQuoteBook,
   isSafePublicLabel,
@@ -405,6 +407,13 @@ function getPlatformDataFilesStamp(leagues: readonly ProductLeague[] = PRODUCT_L
   return `${snapStamp}|q:${quotesMtime}`;
 }
 
+function eligibleCalendarGames(data: NonNullable<SnapshotEnvelope["data"]>, nowMs: number) {
+  const threshold = getLeagueCapability(data.league)?.minFreshnessHours;
+  const age = (nowMs - Date.parse(data.generatedAt)) / 3_600_000;
+  const stale = !isTier1League(data.league) && (threshold == null || !Number.isFinite(age) || age > threshold);
+  return data.games.filter((g) => g.status === "FT" || (!stale && !isOverdueEvent(data.league, g.status, g.kickoffUtc, nowMs)));
+}
+
 function buildInputsFromEnvelopes(
   envelopes: Readonly<Partial<Record<ProductLeague, SnapshotEnvelope>>>,
   leaguesToBuild: readonly ProductLeague[],
@@ -414,8 +423,9 @@ function buildInputsFromEnvelopes(
     const env = envelopes[leagueKey];
     if (env?.data) {
       const snapshotGeneratedAt = env.data.generatedAt;
-      const signals = buildSpacetimeSignals(env.data.games);
-      const games = env.data.games.map((g) => {
+      const eligible = eligibleCalendarGames(env.data, Date.now());
+      const signals = buildSpacetimeSignals(eligible);
+      const games = eligible.map((g) => {
         const applied = applyOutlook(
           g,
           signals[g.id] ?? null,
@@ -725,7 +735,7 @@ function buildStage1LeagueSummariesFromShellIndex(
     let upcomingCount = 0;
     let finishedCount = 0;
     let activeInWindow = false;
-    for (const g of data.games) {
+    for (const g of eligibleCalendarGames(data, nowMs)) {
       if (g.status === "FT") {
         finishedCount += 1;
         continue;
@@ -780,7 +790,7 @@ function buildSelectiveStage1ShellDataset(
   for (const lg of PRODUCT_LEAGUES) {
     const data = shellIndex.leagues[lg]?.data;
     if (!data) continue;
-    for (const g of data.games) {
+    for (const g of eligibleCalendarGames(data, nowMs)) {
       if (g.status !== "FT" && g.day) {
         upcomingDaysSet.add(g.day);
       }
@@ -811,7 +821,7 @@ function buildSelectiveStage1ShellDataset(
     const isCoreOrTier12 =
       CORE_SHELL_LEAGUES.has(lg) || (COMPETITION_BY_ID[lg]?.prestigeTier ?? 4) <= 2;
 
-    for (const g of data.games) {
+    for (const g of eligibleCalendarGames(data, nowMs)) {
       if (g.status === "FT") continue;
       hasUpcoming = true;
       if (g.status === "LIVE") hasLive = true;
@@ -1557,7 +1567,7 @@ function getOrBuildScreenerBundle(): DatasetMemoBundle {
     const data = shellIndex.leagues[lg]?.data;
     if (!data || data.games.length === 0) continue;
     let hasUpcoming = false;
-    for (const g of data.games) {
+    for (const g of eligibleCalendarGames(data, now)) {
       if (g.status === "FT") {
         if (g.hasForecast !== false) {
           finishedCandidates.push({ league: lg, kickoffUtc: g.kickoffUtc || "" });

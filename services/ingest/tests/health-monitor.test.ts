@@ -1,3 +1,4 @@
+import { isOverdueEvent, readMarketLinesOddsInput } from "@pitchlab/contracts";
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
@@ -585,4 +586,17 @@ describe("Salud de datos · 15 ligas Tier 1, resumen Tier 2 y alineaciones reale
     expect(bzEntries[0]?.status).toBe("Baja");
     expect(bzEntries[0]?.returnDate).toBe("2026-12-22");
   });
+});
+it("separa un resultado atrasado de aplazamientos y juegos reprogramados", () => {
+  const now = Date.parse("2026-12-11T20:00Z");
+  const start = "2026-12-11T15:00Z";
+  expect(isOverdueEvent("amistosos", "scheduled", start, now)).toBe(true);
+  expect(isOverdueEvent("mlb", "in_progress", start, now)).toBe(false);
+  expect(isOverdueEvent("uefa-nations", "postponed", start, now)).toBe(false);
+  expect(isOverdueEvent("saudi-pro-league", "scheduled", "2026-12-12T15:00Z", now)).toBe(false);
+});
+
+it("distingue cuotas vacías de un archivo ausente", () => {
+  expect(readMarketLinesOddsInput(null)).toBeNull();
+  expect(readMarketLinesOddsInput({ updatedAt: "2026-12-10T12:00Z", lines: [] })).toMatchObject({ linesCount: 0 });
 });

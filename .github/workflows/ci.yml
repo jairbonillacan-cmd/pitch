@@ -46,6 +46,7 @@ jobs:
       - name: Integridad de datos, cero-demo y pre-vuelo de produccion
         run: |
           node scripts/check-data-integrity.mjs
+          pnpm --filter @pitchlab/web exec tsx scripts/audit-final-scores.ts
           node scripts/check-no-demo-prod.mjs
           node scripts/check-prod-readiness.mjs
 
