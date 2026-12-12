@@ -1,17 +1,569 @@
 {
   "schemaVersion": 1,
   "league": "nfl",
-  "observedAt": "2026-12-12T04:06:22.053Z",
+  "observedAt": "2026-12-12T08:58:56.265Z",
   "source": "nflverse-cc-by-4.0",
   "coverageStatus": "ok",
   "entries": [
+    {
+      "teamId": "nfl.atlanta-falcons",
+      "player": "Samson Ebukam",
+      "position": "DE",
+      "status": "Duda",
+      "detail": "Isquiotibiales",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.atlanta-falcons",
+      "player": "LaCale London",
+      "position": "DT",
+      "status": "Baja",
+      "detail": "Cadera",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.atlanta-falcons",
+      "player": "Kyle Pitts",
+      "position": "TE",
+      "status": "Duda",
+      "detail": "Pie",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.atlanta-falcons",
+      "player": "Sydney Brown",
+      "position": "S",
+      "status": "Duda",
+      "detail": "Gemelo",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.atlanta-falcons",
+      "player": "Gervon Dexter Sr.",
+      "position": "DT",
+      "status": "Duda",
+      "detail": "Rodilla",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.atlanta-falcons",
+      "player": "Billy Bowman Jr.",
+      "position": "CB",
+      "status": "Baja",
+      "detail": "Isquiotibiales",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.atlanta-falcons",
+      "player": "Beaux Collins",
+      "position": "WR",
+      "status": "Baja",
+      "detail": "Protocolo de conmoción",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.atlanta-falcons",
+      "player": "Cameron Williams",
+      "position": "T",
+      "status": "Duda",
+      "detail": "Enfermedad",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.baltimore-ravens",
+      "player": "Trey Hendrickson",
+      "position": "LB",
+      "status": "Baja",
+      "detail": "Elbow",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.baltimore-ravens",
+      "player": "Rashod Bateman",
+      "position": "WR",
+      "status": "Duda",
+      "detail": "Enfermedad",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.baltimore-ravens",
+      "player": "Bilhal Kone",
+      "position": "CB",
+      "status": "Duda",
+      "detail": "Cuádriceps",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.baltimore-ravens",
+      "player": "Tyler Loop",
+      "position": "K",
+      "status": "Duda",
+      "detail": "Ingle",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.baltimore-ravens",
+      "player": "Olaivavega Ioane",
+      "position": "G",
+      "status": "Duda",
+      "detail": "Hand",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.buffalo-bills",
+      "player": "Greg Rousseau",
+      "position": "LB",
+      "status": "Baja",
+      "detail": "Rodilla",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.carolina-panthers",
+      "player": "Darren Waller",
+      "position": "TE",
+      "status": "Duda",
+      "detail": "Rodilla",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.carolina-panthers",
+      "player": "Feleipe Franks",
+      "position": "TE",
+      "status": "Duda",
+      "detail": "Muñeca",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.carolina-panthers",
+      "player": "Patrick Jones II",
+      "position": "LB",
+      "status": "Baja",
+      "detail": "Tobillo",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.carolina-panthers",
+      "player": "Ikem Ekwonu",
+      "position": "T",
+      "status": "Duda",
+      "detail": "Rodilla",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.chicago-bears",
+      "player": "D'Andre Swift",
+      "position": "RB",
+      "status": "Duda",
+      "detail": "Rodilla",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.chicago-bears",
+      "player": "Josh Blackwell",
+      "position": "CB",
+      "status": "Baja",
+      "detail": "Tobillo",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.chicago-bears",
+      "player": "Colston Loveland",
+      "position": "TE",
+      "status": "Baja",
+      "detail": "Rodilla",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.chicago-bears",
+      "player": "Hayden Large",
+      "position": "TE",
+      "status": "Duda",
+      "detail": "Abdomen",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.cleveland-browns",
+      "player": "Mike Hall Jr.",
+      "position": "DT",
+      "status": "Duda",
+      "detail": "Tobillo",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.cleveland-browns",
+      "player": "Quinshon Judkins",
+      "position": "RB",
+      "status": "Baja",
+      "detail": "Protocolo de conmoción",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.denver-broncos",
+      "player": "Eyioma Uwazurike",
+      "position": "DE",
+      "status": "Duda",
+      "detail": "Hombro",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.detroit-lions",
+      "player": "Joe Bachie",
+      "position": "LB",
+      "status": "Baja",
+      "detail": "Rodilla",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.detroit-lions",
+      "player": "Penei Sewell",
+      "position": "T",
+      "status": "Baja",
+      "detail": "Rodilla",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.detroit-lions",
+      "player": "Isiah Pacheco",
+      "position": "RB",
+      "status": "Duda",
+      "detail": "Espalda",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.detroit-lions",
+      "player": "Tyler Lacy",
+      "position": "DE",
+      "status": "Baja",
+      "detail": "Hombro",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.detroit-lions",
+      "player": "Jahmyr Gibbs",
+      "position": "RB",
+      "status": "Duda",
+      "detail": "Tobillo",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.detroit-lions",
+      "player": "Ennis Rakestraw Jr.",
+      "position": "CB",
+      "status": "Duda",
+      "detail": "Hombro",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.detroit-lions",
+      "player": "Seth McLaughlin",
+      "position": "C",
+      "status": "Duda",
+      "detail": "Espalda",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.detroit-lions",
+      "player": "Derrick Moore",
+      "position": "DE",
+      "status": "Duda",
+      "detail": "Tobillo",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.green-bay-packers",
+      "player": "Josh Jacobs",
+      "position": "RB",
+      "status": "Duda",
+      "detail": "Finger",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.green-bay-packers",
+      "player": "Aaron Banks",
+      "position": "G",
+      "status": "Duda",
+      "detail": "Elbow",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.green-bay-packers",
+      "player": "Sean Rhyan",
+      "position": "C",
+      "status": "Duda",
+      "detail": "Tobillo",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.green-bay-packers",
+      "player": "Jonathan Ford",
+      "position": "DT",
+      "status": "Duda",
+      "detail": "Gemelo",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.green-bay-packers",
+      "player": "Skyy Moore",
+      "position": "WR",
+      "status": "Baja",
+      "detail": "Costillas",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.green-bay-packers",
+      "player": "Jacob Monk",
+      "position": "C",
+      "status": "Duda",
+      "detail": "Cuádriceps",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.green-bay-packers",
+      "player": "Collin Oliver",
+      "position": "LB",
+      "status": "Baja",
+      "detail": "Gemelo",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.houston-texans",
+      "player": "Trent Brown",
+      "position": "T",
+      "status": "Baja",
+      "detail": "Finger",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.houston-texans",
+      "player": "Jake Hansen",
+      "position": "LB",
+      "status": "Baja",
+      "detail": "Espalda",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.houston-texans",
+      "player": "Kayshon Boutte",
+      "position": "WR",
+      "status": "Baja",
+      "detail": "Cadera",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.houston-texans",
+      "player": "Tank Dell",
+      "position": "WR",
+      "status": "Duda",
+      "detail": "Hombro",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.houston-texans",
+      "player": "Aireontae Ersery",
+      "position": "T",
+      "status": "Baja",
+      "detail": "Ingle",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.indianapolis-colts",
+      "player": "Arden Key",
+      "position": "DE",
+      "status": "Baja",
+      "detail": "Tobillo",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.indianapolis-colts",
+      "player": "Andrew Ogletree",
+      "position": "TE",
+      "status": "Duda",
+      "detail": "Rodilla",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.indianapolis-colts",
+      "player": "Micheal Clemons",
+      "position": "DE",
+      "status": "Duda",
+      "detail": "Toe",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.indianapolis-colts",
+      "player": "Will Mallory",
+      "position": "TE",
+      "status": "Baja",
+      "detail": "Isquiotibiales",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.indianapolis-colts",
+      "player": "Seth McGowan",
+      "position": "RB",
+      "status": "Duda",
+      "detail": "Isquiotibiales",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.kansas-city-chiefs",
+      "player": "L'Jarius Sneed",
+      "position": "CB",
+      "status": "Baja",
+      "detail": "Rodilla",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.kansas-city-chiefs",
+      "player": "Omarr Norman-Lott",
+      "position": "DT",
+      "status": "Baja",
+      "detail": "Rodilla",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.los-angeles-rams",
+      "player": "Myles Garrett",
+      "position": "LB",
+      "status": "Duda",
+      "detail": "Isquiotibiales",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.los-angeles-rams",
+      "player": "Josh Wallace",
+      "position": "CB",
+      "status": "Duda",
+      "detail": "Isquiotibiales",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.los-angeles-rams",
+      "player": "Omar Speights",
+      "position": "LB",
+      "status": "Baja",
+      "detail": "Rodilla",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.los-angeles-chargers",
+      "player": "Daiyan Henley",
+      "position": "LB",
+      "status": "Baja",
+      "detail": "Rodilla",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.los-angeles-chargers",
+      "player": "Kimani Vidal",
+      "position": "RB",
+      "status": "Baja",
+      "detail": "Rodilla",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.los-angeles-chargers",
+      "player": "Theo Wease Jr.",
+      "position": "WR",
+      "status": "Duda",
+      "detail": "Ingle",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.los-angeles-chargers",
+      "player": "Tre Harris",
+      "position": "WR",
+      "status": "Duda",
+      "detail": "Espalda",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.los-angeles-chargers",
+      "player": "Travis Burke",
+      "position": "T",
+      "status": "Duda",
+      "detail": "Hombro",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.las-vegas-raiders",
+      "player": "Darrell Luter Jr.",
+      "position": "CB",
+      "status": "Baja",
+      "detail": "Isquiotibiales",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.las-vegas-raiders",
+      "player": "Brock Bowers",
+      "position": "TE",
+      "status": "Duda",
+      "detail": "Tobillo",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.las-vegas-raiders",
+      "player": "JJ Pegues",
+      "position": "DT",
+      "status": "Baja",
+      "detail": "Elbow",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.miami-dolphins",
+      "player": "Austin Jackson",
+      "position": "T",
+      "status": "Duda",
+      "detail": "Elbow",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.miami-dolphins",
+      "player": "Malik Willis",
+      "position": "QB",
+      "status": "Duda",
+      "detail": "Ingle",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.miami-dolphins",
+      "player": "Jared Wayne",
+      "position": "WR",
+      "status": "Baja",
+      "detail": "Cuádriceps",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.miami-dolphins",
+      "player": "Dante Trader Jr.",
+      "position": "S",
+      "status": "Duda",
+      "detail": "Ingle",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.miami-dolphins",
+      "player": "Ollie Gordon II",
+      "position": "RB",
+      "status": "Duda",
+      "detail": "Tobillo",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.miami-dolphins",
+      "player": "Trey Moore",
+      "position": "LB",
+      "status": "Duda",
+      "detail": "Tobillo",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
     {
       "teamId": "nfl.minnesota-vikings",
       "player": "Andrew Van Ginkel",
       "position": "LB",
       "status": "Baja",
       "detail": "Hombro",
-      "reportedAt": "2026-12-12T04:06:22.053Z"
+      "reportedAt": "2026-12-12T08:58:56.265Z"
     },
     {
       "teamId": "nfl.minnesota-vikings",
@@ -19,7 +571,7 @@
       "position": "LB",
       "status": "Duda",
       "detail": "Espalda",
-      "reportedAt": "2026-12-12T04:06:22.053Z"
+      "reportedAt": "2026-12-12T08:58:56.265Z"
     },
     {
       "teamId": "nfl.minnesota-vikings",
@@ -27,7 +579,7 @@
       "position": "CB",
       "status": "Baja",
       "detail": "Muslo",
-      "reportedAt": "2026-12-12T04:06:22.053Z"
+      "reportedAt": "2026-12-12T08:58:56.265Z"
     },
     {
       "teamId": "nfl.minnesota-vikings",
@@ -35,7 +587,7 @@
       "position": "WR",
       "status": "Baja",
       "detail": "Ingle",
-      "reportedAt": "2026-12-12T04:06:22.053Z"
+      "reportedAt": "2026-12-12T08:58:56.265Z"
     },
     {
       "teamId": "nfl.new-england-patriots",
@@ -43,7 +595,351 @@
       "position": "QB",
       "status": "Baja",
       "detail": "Fibula",
-      "reportedAt": "2026-12-12T04:06:22.053Z"
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.new-orleans-saints",
+      "player": "Carl Granderson",
+      "position": "LB",
+      "status": "Duda",
+      "detail": "Cadera",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.new-orleans-saints",
+      "player": "Martin Emerson",
+      "position": "CB",
+      "status": "Baja",
+      "detail": "Shin",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.new-orleans-saints",
+      "player": "Charlie Smyth",
+      "position": "K",
+      "status": "Duda",
+      "detail": "Cadera",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.new-orleans-saints",
+      "player": "Tyler Shough",
+      "position": "QB",
+      "status": "Baja",
+      "detail": "Hombro",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.new-orleans-saints",
+      "player": "Barion Brown",
+      "position": "WR",
+      "status": "Baja",
+      "detail": "Rodilla",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.new-orleans-saints",
+      "player": "CJ Donaldson",
+      "position": "RB",
+      "status": "Baja",
+      "detail": "Rodilla",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.new-york-giants",
+      "player": "Tyrone Tracy Jr.",
+      "position": "RB",
+      "status": "Duda",
+      "detail": "Isquiotibiales",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.new-york-giants",
+      "player": "Korie Black",
+      "position": "CB",
+      "status": "Duda",
+      "detail": "Ingle",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.new-york-jets",
+      "player": "Jamien Sherwood",
+      "position": "LB",
+      "status": "Duda",
+      "detail": "Toe",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.new-york-jets",
+      "player": "Marcelino McCrary-Ball",
+      "position": "LB",
+      "status": "Duda",
+      "detail": "Tobillo",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.new-york-jets",
+      "player": "Blake Freeland",
+      "position": "T",
+      "status": "Baja",
+      "detail": "Espalda",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.new-york-jets",
+      "player": "Malachi Moore",
+      "position": "S",
+      "status": "Duda",
+      "detail": "Rodilla",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.new-york-jets",
+      "player": "Anez Cooper",
+      "position": "G",
+      "status": "Duda",
+      "detail": "Hombro",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.philadelphia-eagles",
+      "player": "Jonathan Jones",
+      "position": "CB",
+      "status": "Baja",
+      "detail": "Tobillo",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.philadelphia-eagles",
+      "player": "Kenny Moore II",
+      "position": "CB",
+      "status": "Duda",
+      "detail": "Pie",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.philadelphia-eagles",
+      "player": "Dallas Goedert",
+      "position": "TE",
+      "status": "Baja",
+      "detail": "Hombro",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.philadelphia-eagles",
+      "player": "Riq Woolen",
+      "position": "CB",
+      "status": "Baja",
+      "detail": "Cuádriceps",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.philadelphia-eagles",
+      "player": "Tank Bigsby",
+      "position": "RB",
+      "status": "Duda",
+      "detail": "Abdomen",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.philadelphia-eagles",
+      "player": "Kelee Ringo",
+      "position": "CB",
+      "status": "Baja",
+      "detail": "Isquiotibiales",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.philadelphia-eagles",
+      "player": "Jeremiah Trotter Jr.",
+      "position": "LB",
+      "status": "Baja",
+      "detail": "Protocolo de conmoción",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.seattle-seahawks",
+      "player": "Jarran Reed",
+      "position": "DT",
+      "status": "Duda",
+      "detail": "Toe",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.seattle-seahawks",
+      "player": "Michael Dickson",
+      "position": "P",
+      "status": "Duda",
+      "detail": "Not injury related - personal matter",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.seattle-seahawks",
+      "player": "Quenton Nelson",
+      "position": "G",
+      "status": "Duda",
+      "detail": "Rodilla",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.seattle-seahawks",
+      "player": "Abraham Lucas",
+      "position": "T",
+      "status": "Baja",
+      "detail": "Tobillo",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.seattle-seahawks",
+      "player": "Nehemiah Pritchett",
+      "position": "CB",
+      "status": "Baja",
+      "detail": "Isquiotibiales",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.san-francisco-49ers",
+      "player": "Mike Evans",
+      "position": "WR",
+      "status": "Duda",
+      "detail": "Tendón de Aquiles",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.san-francisco-49ers",
+      "player": "Deebo Samuel Sr.",
+      "position": "WR",
+      "status": "Duda",
+      "detail": "Hombro",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.san-francisco-49ers",
+      "player": "Dominick Puni",
+      "position": "G",
+      "status": "Duda",
+      "detail": "Rodilla",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.san-francisco-49ers",
+      "player": "Upton Stout",
+      "position": "CB",
+      "status": "Duda",
+      "detail": "Hombro",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.tampa-bay-buccaneers",
+      "player": "Chris Godwin Jr.",
+      "position": "WR",
+      "status": "Duda",
+      "detail": "Hombro",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.tampa-bay-buccaneers",
+      "player": "Justin Skule",
+      "position": "T",
+      "status": "Baja",
+      "detail": "Gemelo",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.tampa-bay-buccaneers",
+      "player": "Antoine Winfield Jr.",
+      "position": "S",
+      "status": "Baja",
+      "detail": "Tobillo",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.tampa-bay-buccaneers",
+      "player": "Cody Mauch",
+      "position": "G",
+      "status": "Duda",
+      "detail": "Rodilla",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.tennessee-titans",
+      "player": "John Franklin-Myers",
+      "position": "DE",
+      "status": "Duda",
+      "detail": "Espalda",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.tennessee-titans",
+      "player": "Dan Moore Jr.",
+      "position": "T",
+      "status": "Baja",
+      "detail": "Biceps",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.tennessee-titans",
+      "player": "Truman Jones",
+      "position": "DE",
+      "status": "Baja",
+      "detail": "Isquiotibiales",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.tennessee-titans",
+      "player": "Chandler Zavala",
+      "position": "G",
+      "status": "Duda",
+      "detail": "Isquiotibiales",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.tennessee-titans",
+      "player": "Micah Robinson",
+      "position": "CB",
+      "status": "Duda",
+      "detail": "Enfermedad",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.tennessee-titans",
+      "player": "Jackson Slater",
+      "position": "G",
+      "status": "Duda",
+      "detail": "Pie",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.washington-commanders",
+      "player": "Charles Omenihu",
+      "position": "DE",
+      "status": "Baja",
+      "detail": "Gemelo",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.washington-commanders",
+      "player": "Luke McCaffrey",
+      "position": "WR",
+      "status": "Baja",
+      "detail": "Cuello",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.washington-commanders",
+      "player": "Jordan Magee",
+      "position": "LB",
+      "status": "Duda",
+      "detail": "Tobillo",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
+    },
+    {
+      "teamId": "nfl.washington-commanders",
+      "player": "Antonio Williams",
+      "position": "WR",
+      "status": "Baja",
+      "detail": "Rodilla",
+      "reportedAt": "2026-12-12T08:58:56.265Z"
     }
   ]
 }
