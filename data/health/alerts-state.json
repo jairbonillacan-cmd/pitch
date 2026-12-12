@@ -1,5 +1,30 @@
 {
   "schemaVersion": 1,
-  "updatedAtUtc": "2026-12-12T13:40:21Z",
-  "openIncidents": {}
+  "updatedAtUtc": "2026-12-12T16:01:29.659Z",
+  "openIncidents": {
+    "source::odds-refresh::bzzoiro_odds": {
+      "incidentKey": "source::odds-refresh::bzzoiro_odds",
+      "kind": "source_failure",
+      "severity": "critical",
+      "targetLabel": "Bzzoiro Sports Data (API v2)",
+      "workflowId": "odds-refresh",
+      "message": "This operation was aborted",
+      "failingSinceUtc": "2026-12-12T15:59:51Z",
+      "lastSeenAtUtc": "2026-12-12T16:01:29.659Z",
+      "emailedAtUtc": null,
+      "occurrences": 2
+    },
+    "workflow::odds-refresh": {
+      "incidentKey": "workflow::odds-refresh",
+      "kind": "workflow_failure",
+      "severity": "critical",
+      "targetLabel": "Workflow Momios automáticos",
+      "workflowId": "odds-refresh",
+      "message": "El paso principal de 'odds-refresh' terminó con estado 'failure' en GitHub Actions.",
+      "failingSinceUtc": "2026-12-12T15:59:51Z",
+      "lastSeenAtUtc": "2026-12-12T16:01:29.659Z",
+      "emailedAtUtc": null,
+      "occurrences": 2
+    }
+  }
 }
