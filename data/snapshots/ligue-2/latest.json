@@ -5,7 +5,7 @@
   "season": "ligue-2-2026-27",
   "seasonLabel": "2026/27",
   "periodLabel": "Regular season · Matchday 13",
-  "updatedAt": "2026-12-11T04:09:52.373Z",
+  "updatedAt": "2026-12-12T03:58:59.689Z",
   "source": "pitchlab-football-v2",
   "provenance": "derived",
   "isDemo": false,
@@ -15,11 +15,11 @@
       "name": "USL Dunkerque",
       "shortName": "USL Dunkerque",
       "code": "USL",
-      "forPerGame": 1.6428571428571428,
-      "againstPerGame": 1.5,
-      "gamesPlayed": 14,
-      "adjustedFor": 1.457972511434361,
-      "adjustedAgainst": 1.3788862549548504
+      "forPerGame": 1.8,
+      "againstPerGame": 1.5333333333333334,
+      "gamesPlayed": 15,
+      "adjustedFor": 1.569541345582157,
+      "adjustedAgainst": 1.4233690320521892
     },
     "ligue-2.grenoble-foot": {
       "teamId": "ligue-2.grenoble-foot",
@@ -29,30 +29,30 @@
       "forPerGame": 1,
       "againstPerGame": 1.7857142857142858,
       "gamesPlayed": 14,
-      "adjustedFor": 1.0875203447278048,
-      "adjustedAgainst": 1.508254003352088
+      "adjustedFor": 1.1026012519589612,
+      "adjustedAgainst": 1.5254217136786314
     },
     "ligue-2.boulogne-cote-d-opale": {
       "teamId": "ligue-2.boulogne-cote-d-opale",
       "name": "US Boulogne Côte-d'Opale",
       "shortName": "US Boulogne Côte-d'Opa",
       "code": "BOU",
-      "forPerGame": 1.0714285714285714,
-      "againstPerGame": 0.9285714285714286,
-      "gamesPlayed": 14,
-      "adjustedFor": 1.1542680376126526,
-      "adjustedAgainst": 1.0873505141476605
+      "forPerGame": 1.2,
+      "againstPerGame": 1,
+      "gamesPlayed": 15,
+      "adjustedFor": 1.236755938330167,
+      "adjustedAgainst": 1.1447924044876079
     },
     "ligue-2.nancy": {
       "teamId": "ligue-2.nancy",
       "name": "Nancy",
       "shortName": "Nancy",
       "code": "NAN",
-      "forPerGame": 1.2857142857142858,
-      "againstPerGame": 0.6428571428571429,
-      "gamesPlayed": 14,
-      "adjustedFor": 1.2576219483879323,
-      "adjustedAgainst": 0.8884597520939388
+      "forPerGame": 1.2666666666666666,
+      "againstPerGame": 0.6666666666666666,
+      "gamesPlayed": 15,
+      "adjustedFor": 1.2525538621173418,
+      "adjustedAgainst": 0.9128576846132384
     },
     "ligue-2.sochaux": {
       "teamId": "ligue-2.sochaux",
@@ -62,8 +62,8 @@
       "forPerGame": 0.7142857142857143,
       "againstPerGame": 1.2857142857142858,
       "gamesPlayed": 14,
-      "adjustedFor": 0.9486343049387882,
-      "adjustedAgainst": 1.2450412108609448
+      "adjustedFor": 0.9625779789541988,
+      "adjustedAgainst": 1.2626389445491764
     },
     "ligue-2.saint-etienne": {
       "teamId": "ligue-2.saint-etienne",
@@ -73,30 +73,30 @@
       "forPerGame": 1.8571428571428572,
       "againstPerGame": 0.7857142857142857,
       "gamesPlayed": 14,
-      "adjustedFor": 1.5161178324789215,
-      "adjustedAgainst": 0.9777322514421004
+      "adjustedFor": 1.5351360333676067,
+      "adjustedAgainst": 0.9942384760392172
     },
     "ligue-2.rodez-af": {
       "teamId": "ligue-2.rodez-af",
       "name": "Rodez AF",
       "shortName": "Rodez AF",
       "code": "ROD",
-      "forPerGame": 1.4285714285714286,
-      "againstPerGame": 1.7857142857142858,
-      "gamesPlayed": 14,
-      "adjustedFor": 1.3145334931821664,
-      "adjustedAgainst": 1.4931493425552225
+      "forPerGame": 1.4666666666666666,
+      "againstPerGame": 1.8666666666666667,
+      "gamesPlayed": 15,
+      "adjustedFor": 1.3713403981219083,
+      "adjustedAgainst": 1.5798144644896848
     },
     "ligue-2.stade-lavallois": {
       "teamId": "ligue-2.stade-lavallois",
       "name": "Stade Lavallois",
       "shortName": "Stade Lavallois",
       "code": "STA",
-      "forPerGame": 1.2857142857142858,
-      "againstPerGame": 1.8571428571428572,
-      "gamesPlayed": 14,
-      "adjustedFor": 1.2774498764222841,
-      "adjustedAgainst": 1.579749628351692
+      "forPerGame": 1.3333333333333333,
+      "againstPerGame": 2,
+      "gamesPlayed": 15,
+      "adjustedFor": 1.3184356691193047,
+      "adjustedAgainst": 1.6919722700622912
     },
     "ligue-2.pau": {
       "teamId": "ligue-2.pau",
@@ -106,30 +106,30 @@
       "forPerGame": 1.4285714285714286,
       "againstPerGame": 1.3571428571428572,
       "gamesPlayed": 14,
-      "adjustedFor": 1.3394776195361175,
-      "adjustedAgainst": 1.3316741816542876
+      "adjustedFor": 1.3537880133027558,
+      "adjustedAgainst": 1.3482187814900806
     },
     "ligue-2.annecy": {
       "teamId": "ligue-2.annecy",
       "name": "Annecy FC",
       "shortName": "Annecy",
       "code": "ANN",
-      "forPerGame": 1.5,
-      "againstPerGame": 1.6428571428571428,
-      "gamesPlayed": 14,
-      "adjustedFor": 1.3826954312707072,
-      "adjustedAgainst": 1.4926674959575499
+      "forPerGame": 1.5333333333333334,
+      "againstPerGame": 1.6666666666666667,
+      "gamesPlayed": 15,
+      "adjustedFor": 1.4255415739433908,
+      "adjustedAgainst": 1.5337479233700593
     },
     "ligue-2.nantes": {
       "teamId": "ligue-2.nantes",
       "name": "Nantes",
       "shortName": "Nantes",
       "code": "NAN",
-      "forPerGame": 1.1428571428571428,
-      "againstPerGame": 1.3571428571428572,
-      "gamesPlayed": 14,
-      "adjustedFor": 1.183608785202233,
-      "adjustedAgainst": 1.2854976763825219
+      "forPerGame": 1.2,
+      "againstPerGame": 1.4,
+      "gamesPlayed": 15,
+      "adjustedFor": 1.220406824767765,
+      "adjustedAgainst": 1.3276329555778779
     },
     "ligue-2.red-star": {
       "teamId": "ligue-2.red-star",
@@ -139,8 +139,8 @@
       "forPerGame": 1.2857142857142858,
       "againstPerGame": 1.5,
       "gamesPlayed": 14,
-      "adjustedFor": 1.2922576088774806,
-      "adjustedAgainst": 1.3867808232236527
+      "adjustedFor": 1.310255855047685,
+      "adjustedAgainst": 1.4065522793992398
     },
     "ligue-2.montpellier": {
       "teamId": "ligue-2.montpellier",
@@ -150,19 +150,19 @@
       "forPerGame": 1.3571428571428572,
       "againstPerGame": 0.7857142857142857,
       "gamesPlayed": 14,
-      "adjustedFor": 1.2919845451311962,
-      "adjustedAgainst": 0.9724319471200552
+      "adjustedFor": 1.3049626735030024,
+      "adjustedAgainst": 0.9842197317705204
     },
     "ligue-2.dijon": {
       "teamId": "ligue-2.dijon",
       "name": "Dijon",
       "shortName": "Dijon",
       "code": "DIJ",
-      "forPerGame": 1.5,
-      "againstPerGame": 1.4285714285714286,
-      "gamesPlayed": 14,
-      "adjustedFor": 1.3735522002893226,
-      "adjustedAgainst": 1.3369891509045368
+      "forPerGame": 1.4666666666666666,
+      "againstPerGame": 1.3333333333333333,
+      "gamesPlayed": 15,
+      "adjustedFor": 1.3667056319753914,
+      "adjustedAgainst": 1.294590821395771
     },
     "ligue-2.metz": {
       "teamId": "ligue-2.metz",
@@ -172,30 +172,30 @@
       "forPerGame": 1.7857142857142858,
       "againstPerGame": 1.4285714285714286,
       "gamesPlayed": 14,
-      "adjustedFor": 1.5254144173386976,
-      "adjustedAgainst": 1.3595468225215033
+      "adjustedFor": 1.5438731737101319,
+      "adjustedAgainst": 1.3752251613166222
     },
     "ligue-2.guingamp": {
       "teamId": "ligue-2.guingamp",
       "name": "Guingamp",
       "shortName": "Guingamp",
       "code": "GUI",
-      "forPerGame": 1.3571428571428572,
-      "againstPerGame": 1.5714285714285714,
-      "gamesPlayed": 14,
-      "adjustedFor": 1.2969312369722166,
-      "adjustedAgainst": 1.4202889097122928
+      "forPerGame": 1.2666666666666666,
+      "againstPerGame": 1.5333333333333334,
+      "gamesPlayed": 15,
+      "adjustedFor": 1.2529326058536823,
+      "adjustedAgainst": 1.4126723217605923
     },
     "ligue-2.clermont-foot": {
       "teamId": "ligue-2.clermont-foot",
       "name": "Clermont Foot",
       "shortName": "Clermont Foot",
       "code": "CLE",
-      "forPerGame": 0.9285714285714286,
-      "againstPerGame": 1.5714285714285714,
-      "gamesPlayed": 14,
-      "adjustedFor": 1.0400651090877708,
-      "adjustedAgainst": 1.43304089458132
+      "forPerGame": 0.9333333333333333,
+      "againstPerGame": 1.5333333333333334,
+      "gamesPlayed": 15,
+      "adjustedFor": 1.0648780875253716,
+      "adjustedAgainst": 1.4281379293527094
     },
     "ligue-2.stade-reims": {
       "teamId": "ligue-2.stade-reims",
@@ -205,181 +205,11 @@
       "forPerGame": 1.7857142857142858,
       "againstPerGame": 1.1428571428571428,
       "gamesPlayed": 14,
-      "adjustedFor": 1.52536934678074,
-      "adjustedAgainst": 1.19258885481066
+      "adjustedFor": 1.5460280050419057,
+      "adjustedAgainst": 1.2078556087717267
     }
   },
   "games": [
-    {
-      "id": "ligue-2-2026-11-20-metz-boulogne-cote--c7x6s4",
-      "league": "ligue-2",
-      "season": "ligue-2-2026-27",
-      "week": 13,
-      "round": "Regular season · Matchday 13",
-      "phase": "Regular season",
-      "startTime": "2026-11-20T19:00:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "ligue-2.metz",
-        "league": "ligue-2",
-        "name": "Metz",
-        "shortName": "Metz",
-        "code": "MET",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/111/?bg=transparent"
-      },
-      "away": {
-        "id": "ligue-2.boulogne-cote-d-opale",
-        "league": "ligue-2",
-        "name": "US Boulogne Côte-d'Opale",
-        "shortName": "US Boulogne Côte-d'Opa",
-        "code": "BOU",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/1688/?bg=transparent"
-      },
-      "referee": "Gael Angoula",
-      "neutralSite": false,
-      "result": {
-        "home": 2,
-        "away": 1,
-        "observedAt": "2026-12-11T04:09:52.373Z",
-        "source": "pitchlab-feed"
-      }
-    },
-    {
-      "id": "ligue-2-2026-11-20-guingamp-rodez-af-eztk56",
-      "league": "ligue-2",
-      "season": "ligue-2-2026-27",
-      "week": 13,
-      "round": "Regular season · Matchday 13",
-      "phase": "Regular season",
-      "startTime": "2026-11-20T19:00:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "ligue-2.guingamp",
-        "league": "ligue-2",
-        "name": "Guingamp",
-        "shortName": "Guingamp",
-        "code": "GUI",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/1299/?bg=transparent"
-      },
-      "away": {
-        "id": "ligue-2.rodez-af",
-        "league": "ligue-2",
-        "name": "Rodez AF",
-        "shortName": "Rodez AF",
-        "code": "ROD",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/1699/?bg=transparent"
-      },
-      "referee": "Remi Landry",
-      "neutralSite": false,
-      "result": {
-        "home": 1,
-        "away": 3,
-        "observedAt": "2026-12-11T04:09:52.373Z",
-        "source": "pitchlab-feed"
-      }
-    },
-    {
-      "id": "ligue-2-2026-11-20-annecy-clermont-foot-lt694d",
-      "league": "ligue-2",
-      "season": "ligue-2-2026-27",
-      "week": 13,
-      "round": "Regular season · Matchday 13",
-      "phase": "Regular season",
-      "startTime": "2026-11-20T19:00:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "ligue-2.annecy",
-        "league": "ligue-2",
-        "name": "Annecy FC",
-        "shortName": "Annecy",
-        "code": "ANN",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/1690/?bg=transparent"
-      },
-      "away": {
-        "id": "ligue-2.clermont-foot",
-        "league": "ligue-2",
-        "name": "Clermont Foot",
-        "shortName": "Clermont Foot",
-        "code": "CLE",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/1309/?bg=transparent"
-      },
-      "referee": "Faouzi Benchabane",
-      "neutralSite": false,
-      "result": {
-        "home": 4,
-        "away": 2,
-        "observedAt": "2026-12-11T04:09:52.373Z",
-        "source": "pitchlab-feed"
-      }
-    },
-    {
-      "id": "ligue-2-2026-11-21-stade-lavalloi-montpellier-dw2osp",
-      "league": "ligue-2",
-      "season": "ligue-2-2026-27",
-      "week": 13,
-      "round": "Regular season · Matchday 13",
-      "phase": "Regular season",
-      "startTime": "2026-11-21T13:00:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "ligue-2.stade-lavallois",
-        "league": "ligue-2",
-        "name": "Stade Lavallois",
-        "shortName": "Stade Lavallois",
-        "code": "STA",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/1613/?bg=transparent"
-      },
-      "away": {
-        "id": "ligue-2.montpellier",
-        "league": "ligue-2",
-        "name": "Montpellier",
-        "shortName": "Montpellier",
-        "code": "MON",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/1301/?bg=transparent"
-      },
-      "referee": "Thomas Vincent",
-      "neutralSite": false,
-      "result": {
-        "home": 1,
-        "away": 0,
-        "observedAt": "2026-12-11T04:09:52.373Z",
-        "source": "pitchlab-feed"
-      }
-    },
-    {
-      "id": "ligue-2-2026-11-21-stade-reims-saint-etienne-5wcyvz",
-      "league": "ligue-2",
-      "season": "ligue-2-2026-27",
-      "week": 13,
-      "round": "Regular season · Matchday 13",
-      "phase": "Regular season",
-      "startTime": "2026-11-21T19:00:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "ligue-2.stade-reims",
-        "league": "ligue-2",
-        "name": "Stade de Reims",
-        "shortName": "Stade de Reims",
-        "code": "STA",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/1616/?bg=transparent"
-      },
-      "away": {
-        "id": "ligue-2.saint-etienne",
-        "league": "ligue-2",
-        "name": "Saint-Étienne",
-        "shortName": "Saint-Étienne",
-        "code": "SAI",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/1300/?bg=transparent"
-      },
-      "referee": "Romain Lissorgue",
-      "neutralSite": false,
-      "result": {
-        "home": 0,
-        "away": 1,
-        "observedAt": "2026-12-11T04:09:52.373Z",
-        "source": "pitchlab-feed"
-      }
-    },
     {
       "id": "ligue-2-2026-11-23-nantes-grenoble-foot-ato2x7",
       "league": "ligue-2",
@@ -410,7 +240,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-12T03:58:59.689Z",
         "source": "pitchlab-feed"
       }
     },
@@ -444,7 +274,7 @@
       "result": {
         "home": 2,
         "away": 3,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-12T03:58:59.689Z",
         "source": "pitchlab-feed"
       }
     },
@@ -478,7 +308,7 @@
       "result": {
         "home": 4,
         "away": 3,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-12T03:58:59.689Z",
         "source": "pitchlab-feed"
       }
     },
@@ -512,7 +342,7 @@
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-12T03:58:59.689Z",
         "source": "pitchlab-feed"
       }
     },
@@ -546,7 +376,7 @@
       "result": {
         "home": 1,
         "away": 2,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-12T03:58:59.689Z",
         "source": "pitchlab-feed"
       }
     },
@@ -580,7 +410,7 @@
       "result": {
         "home": 0,
         "away": 0,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-12T03:58:59.689Z",
         "source": "pitchlab-feed"
       }
     },
@@ -614,7 +444,7 @@
       "result": {
         "home": 0,
         "away": 3,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-12T03:58:59.689Z",
         "source": "pitchlab-feed"
       }
     },
@@ -648,7 +478,7 @@
       "result": {
         "home": 3,
         "away": 3,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-12T03:58:59.689Z",
         "source": "pitchlab-feed"
       }
     },
@@ -682,7 +512,7 @@
       "result": {
         "home": 3,
         "away": 2,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-12T03:58:59.689Z",
         "source": "pitchlab-feed"
       }
     },
@@ -716,7 +546,7 @@
       "result": {
         "home": 0,
         "away": 0,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-12T03:58:59.689Z",
         "source": "pitchlab-feed"
       }
     },
@@ -750,7 +580,7 @@
       "result": {
         "home": 0,
         "away": 1,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-12T03:58:59.689Z",
         "source": "pitchlab-feed"
       }
     },
@@ -762,7 +592,7 @@
       "round": "Regular season · Matchday 15",
       "phase": "Regular season",
       "startTime": "2026-12-11T19:00:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "ligue-2.boulogne-cote-d-opale",
         "league": "ligue-2",
@@ -780,7 +610,13 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/1699/?bg=transparent"
       },
       "referee": "Soulaimane Chamel",
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 3,
+        "away": 2,
+        "observedAt": "2026-12-12T03:58:59.689Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "ligue-2-2026-12-11-stade-lavalloi-usl-dunkerque-aq375v",
@@ -790,7 +626,7 @@
       "round": "Regular season · Matchday 15",
       "phase": "Regular season",
       "startTime": "2026-12-11T19:00:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "ligue-2.stade-lavallois",
         "league": "ligue-2",
@@ -808,7 +644,13 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/1640/?bg=transparent"
       },
       "referee": "Ahmed Taleb",
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 2,
+        "away": 4,
+        "observedAt": "2026-12-12T03:58:59.689Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "ligue-2-2026-12-11-nantes-annecy-hpu62i",
@@ -818,7 +660,7 @@
       "round": "Regular season · Matchday 15",
       "phase": "Regular season",
       "startTime": "2026-12-11T19:00:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "ligue-2.nantes",
         "league": "ligue-2",
@@ -836,7 +678,13 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/1690/?bg=transparent"
       },
       "referee": "Gabriel Henry",
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 2,
+        "away": 2,
+        "observedAt": "2026-12-12T03:58:59.689Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "ligue-2-2026-12-11-nancy-clermont-foot-k3iae7",
@@ -846,7 +694,7 @@
       "round": "Regular season · Matchday 15",
       "phase": "Regular season",
       "startTime": "2026-12-11T19:00:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "ligue-2.nancy",
         "league": "ligue-2",
@@ -864,7 +712,13 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/1309/?bg=transparent"
       },
       "referee": "Antoine Valnet",
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 1,
+        "away": 1,
+        "observedAt": "2026-12-12T03:58:59.689Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "ligue-2-2026-12-11-guingamp-dijon-0z4k64",
@@ -874,7 +728,7 @@
       "round": "Regular season · Matchday 15",
       "phase": "Regular season",
       "startTime": "2026-12-11T19:00:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "ligue-2.guingamp",
         "league": "ligue-2",
@@ -892,7 +746,13 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/1305/?bg=transparent"
       },
       "referee": "Karim Abed",
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 0,
+        "away": 1,
+        "observedAt": "2026-12-12T03:58:59.689Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "ligue-2-2026-12-12-red-star-grenoble-foot-2lpxiz",
@@ -1382,2446 +1242,90 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/1640/?bg=transparent"
       },
       "neutralSite": false
+    },
+    {
+      "id": "ligue-2-2027-01-16-red-star-annecy-4w0bpd",
+      "league": "ligue-2",
+      "season": "ligue-2-2026-27",
+      "week": 17,
+      "round": "Regular season · Matchday 17",
+      "phase": "Regular season",
+      "startTime": "2027-01-16T13:00:00.000Z",
+      "status": "scheduled",
+      "home": {
+        "id": "ligue-2.red-star",
+        "league": "ligue-2",
+        "name": "Red Star FC",
+        "shortName": "Red Star",
+        "code": "RED",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/1686/?bg=transparent"
+      },
+      "away": {
+        "id": "ligue-2.annecy",
+        "league": "ligue-2",
+        "name": "Annecy FC",
+        "shortName": "Annecy",
+        "code": "ANN",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/1690/?bg=transparent"
+      },
+      "neutralSite": false
+    },
+    {
+      "id": "ligue-2-2027-01-16-nantes-metz-rk4wki",
+      "league": "ligue-2",
+      "season": "ligue-2-2026-27",
+      "week": 17,
+      "round": "Regular season · Matchday 17",
+      "phase": "Regular season",
+      "startTime": "2027-01-16T13:00:00.000Z",
+      "status": "scheduled",
+      "home": {
+        "id": "ligue-2.nantes",
+        "league": "ligue-2",
+        "name": "Nantes",
+        "shortName": "Nantes",
+        "code": "NAN",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/113/?bg=transparent"
+      },
+      "away": {
+        "id": "ligue-2.metz",
+        "league": "ligue-2",
+        "name": "Metz",
+        "shortName": "Metz",
+        "code": "MET",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/111/?bg=transparent"
+      },
+      "neutralSite": false
+    },
+    {
+      "id": "ligue-2-2027-01-16-saint-etienne-boulogne-cote--b5tmgn",
+      "league": "ligue-2",
+      "season": "ligue-2-2026-27",
+      "week": 17,
+      "round": "Regular season · Matchday 17",
+      "phase": "Regular season",
+      "startTime": "2027-01-16T19:00:00.000Z",
+      "status": "scheduled",
+      "home": {
+        "id": "ligue-2.saint-etienne",
+        "league": "ligue-2",
+        "name": "Saint-Étienne",
+        "shortName": "Saint-Étienne",
+        "code": "SAI",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/1300/?bg=transparent"
+      },
+      "away": {
+        "id": "ligue-2.boulogne-cote-d-opale",
+        "league": "ligue-2",
+        "name": "US Boulogne Côte-d'Opale",
+        "shortName": "US Boulogne Côte-d'Opa",
+        "code": "BOU",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/1688/?bg=transparent"
+      },
+      "neutralSite": false
     }
   ],
   "analyses": {
-    "ligue-2-2026-11-20-metz-boulogne-cote--c7x6s4": {
-      "game": "ligue-2-2026-11-20-metz-boulogne-cote--c7x6s4",
-      "model": {
-        "id": "pitchlab-statistical-ligue-2",
-        "version": "2.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 1.037305488052055,
-        "away": 1.0942009880581647,
-        "total": 2.1315064761102196,
-        "margin": -0.05689550000610977
-      },
-      "x12": [
-        0.34251148039137136,
-        0.28595732732654333,
-        0.3715311922820854
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Metz gana",
-          "p": 0.34251148039137136,
-          "fairOdds": 2.919610165642764
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.28595732732654333,
-          "fairOdds": 3.4970252706903704
-        },
-        {
-          "market": "h2h",
-          "selection": "US Boulogne Côte-d'Opa gana",
-          "p": 0.3715311922820854,
-          "fairOdds": 2.6915640483847962
-        },
-        {
-          "market": "double_chance",
-          "selection": "Metz o empate",
-          "p": 0.6284688077179147,
-          "fairOdds": 1.591168865852202
-        },
-        {
-          "market": "double_chance",
-          "selection": "US Boulogne Côte-d'Opa o empate",
-          "p": 0.6574885196086288,
-          "fairOdds": 1.5209391041462623
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.7140426726734568,
-          "fairOdds": 1.4004765237011487
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.6230332377428028,
-          "fairOdds": 1.6050508053517596
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.3588688775283566,
-          "fairOdds": 2.7865330838586955
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.6411311224716434,
-          "fairOdds": 1.559743342586257
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.16735191928045035,
-          "fairOdds": 5.975431917958396
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.8326480807195497,
-          "fairOdds": 1.200987575850568
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.4240558353916495,
-          "fairOdds": 2.3581800238084685
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.5759441646083505,
-          "fairOdds": 1.7362794198635783
-        },
-        {
-          "market": "team_totals",
-          "selection": "Metz más de 1.5",
-          "line": 1.5,
-          "p": 0.27796190471750104,
-          "fairOdds": 3.5976152955791645
-        },
-        {
-          "market": "team_totals",
-          "selection": "Metz menos de 1.5",
-          "line": 1.5,
-          "p": 0.722038095282499,
-          "fairOdds": 1.3849684753942904
-        },
-        {
-          "market": "team_totals",
-          "selection": "US Boulogne Côte-d'Opa más de 1.5",
-          "line": 1.5,
-          "p": 0.2988468011674318,
-          "fairOdds": 3.346196098112961
-        },
-        {
-          "market": "team_totals",
-          "selection": "US Boulogne Côte-d'Opa menos de 1.5",
-          "line": 1.5,
-          "p": 0.7011531988325682,
-          "fairOdds": 1.4262218323542084
-        },
-        {
-          "market": "correct_score",
-          "selection": "0–1",
-          "p": 0.13522333692545538,
-          "fairOdds": 7.39517322036854
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–1",
-          "p": 0.12929255792910163,
-          "fairOdds": 7.734397215254695
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–0",
-          "p": 0.1284722074860555,
-          "fairOdds": 7.783784676608293
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Metz gana",
-              "p": 0.34251148039137136,
-              "fairOdds": 2.919610165642764
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.28595732732654333,
-              "fairOdds": 3.4970252706903704
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "US Boulogne Côte-d'Opa gana",
-              "p": 0.3715311922820854,
-              "fairOdds": 2.6915640483847962
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Metz o empate",
-              "p": 0.6284688077179147,
-              "fairOdds": 1.591168865852202
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "US Boulogne Côte-d'Opa o empate",
-              "p": 0.6574885196086288,
-              "fairOdds": 1.5209391041462623
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.7140426726734568,
-              "fairOdds": 1.4004765237011487
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.6230332377428028,
-              "fairOdds": 1.6050508053517596
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.3588688775283566,
-              "fairOdds": 2.7865330838586955
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.6411311224716434,
-              "fairOdds": 1.559743342586257
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.16735191928045035,
-              "fairOdds": 5.975431917958396
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.8326480807195497,
-              "fairOdds": 1.200987575850568
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.4240558353916495,
-              "fairOdds": 2.3581800238084685
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.5759441646083505,
-              "fairOdds": 1.7362794198635783
-            }
-          ]
-        },
-        {
-          "group": "Goles por equipo (1.5)",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "Metz más de 1.5",
-              "line": 1.5,
-              "p": 0.27796190471750104,
-              "fairOdds": 3.5976152955791645
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "Metz menos de 1.5",
-              "line": 1.5,
-              "p": 0.722038095282499,
-              "fairOdds": 1.3849684753942904
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "US Boulogne Côte-d'Opa más de 1.5",
-              "line": 1.5,
-              "p": 0.2988468011674318,
-              "fairOdds": 3.346196098112961
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "US Boulogne Côte-d'Opa menos de 1.5",
-              "line": 1.5,
-              "p": 0.7011531988325682,
-              "fairOdds": 1.4262218323542084
-            }
-          ]
-        },
-        {
-          "group": "Marcador exacto (más probables)",
-          "rows": [
-            {
-              "market": "correct_score",
-              "selection": "0-1",
-              "label": "0–1",
-              "p": 0.13522333692545538,
-              "fairOdds": 7.39517322036854
-            },
-            {
-              "market": "correct_score",
-              "selection": "1-1",
-              "label": "1–1",
-              "p": 0.12929255792910163,
-              "fairOdds": 7.734397215254695
-            },
-            {
-              "market": "correct_score",
-              "selection": "1-0",
-              "label": "1–0",
-              "p": 0.1284722074860555,
-              "fairOdds": 7.783784676608293
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 0,
-        "away": 1,
-        "p": 0.13522333692545538
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "0.97 goles/partido",
-          "detail": "18 % más que la media · 12 partidos"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "0.82 concedidos/partido",
-          "detail": "35 % menos que la media · 12 partidos"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "1.09 goles/partido",
-          "detail": "27 % menos que la media · ajustado por rival"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "1.49 concedidos/partido",
-          "detail": "18 % más que la media · ajustado por rival"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "×1.07",
-          "detail": "estimada de 108 partidos"
-        },
-        {
-          "key": "uncertainty",
-          "label": "Intervalo 90%",
-          "value": "goles 1.4–3.3",
-          "detail": "local 16%–57% · 108 partidos"
-        },
-        {
-          "key": "home_position",
-          "label": "Posición local",
-          "value": "7.º · 17 pts",
-          "detail": "de 18 equipos"
-        },
-        {
-          "key": "away_position",
-          "label": "Posición visitante",
-          "value": "12.º · 13 pts",
-          "detail": "de 18 equipos"
-        },
-        {
-          "key": "home_form",
-          "label": "Forma local",
-          "value": "P-G-E-P-G · 7 pts",
-          "detail": "10 goles a favor · 12 en contra"
-        },
-        {
-          "key": "away_form",
-          "label": "Forma visitante",
-          "value": "E-G-E-P-G · 8 pts",
-          "detail": "7 goles a favor · 3 en contra"
-        }
-      ],
-      "steps": [
-        "Sincronizando Ligue 2 · corte 19 nov 2026, 10:05",
-        "Fuerza ajustada por rival · MET 1.18 / 1.18 · BOU 0.73 / 0.65",
-        "Ponderando 96.7 partidos por antigüedad y calidad del rival",
-        "Proyección de goles 1.04 – 1.09 · total 2.13",
-        "Simulando 121 marcadores con incertidumbre del ajuste",
-        "20 mercados listos · marcador proyectado 0–1"
-      ],
-      "inputsAsOf": "2026-11-19T16:05:39.021Z",
-      "publishedAt": "2026-11-19T16:05:39.021Z",
-      "source": "pitchlab-football-v2",
-      "picks": [
-        {
-          "profile": "conservadora",
-          "market": "totals",
-          "selection": "under_3.5",
-          "label": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.8326480807195497,
-          "fairOdds": 1.200987575850568
-        },
-        {
-          "profile": "intermedia",
-          "market": "double_chance",
-          "selection": "x2",
-          "label": "US Boulogne Côte-d'Opa o empate",
-          "p": 0.6574885196086288,
-          "fairOdds": 1.5209391041462623
-        },
-        {
-          "profile": "arriesgada",
-          "market": "btts",
-          "selection": "yes",
-          "label": "Ambos anotan: Sí",
-          "p": 0.4240558353916495,
-          "fairOdds": 2.3581800238084685
-        }
-      ],
-      "confidence": {
-        "score": 33,
-        "level": "baja",
-        "reasons": [
-          "Partido parejo",
-          "Muestra suficiente",
-          "Rango de incertidumbre amplio"
-        ]
-      },
-      "projectedScore": {
-        "home": 0,
-        "away": 1,
-        "p": 0.13522333692545538
-      },
-      "insights": {
-        "why": [
-          "US Boulogne Côte-d'Opa gana en 37% de los escenarios; el empate, en 29%.",
-          "US Boulogne Côte-d'Opa concede 35 % menos que la media.",
-          "US Boulogne Côte-d'Opa anota 27 % menos que la media."
-        ],
-        "restDays": {
-          "home": 14,
-          "away": 14
-        }
-      },
-      "picksAt": "2026-11-19T16:05:39.021Z",
-      "matchContext": {
-        "referee": "Gael Angoula",
-        "refereeStats": {
-          "country": "France",
-          "matches": 43,
-          "avgYellow": 3.65,
-          "avgRed": 0.14,
-          "avgFouls": 23.6,
-          "avgGoals": 3.07
-        },
-        "weather": {
-          "description": "cloudy",
-          "temperatureC": 7,
-          "windSpeedKmh": 8
-        },
-        "travelDistanceKm": 372,
-        "halfTimeScore": {
-          "home": 1,
-          "away": 1
-        },
-        "stageName": "Regular season",
-        "venueCity": "Metz",
-        "venueCountry": "France",
-        "venueCapacity": 28786
-      }
-    },
-    "ligue-2-2026-11-20-guingamp-rodez-af-eztk56": {
-      "game": "ligue-2-2026-11-20-guingamp-rodez-af-eztk56",
-      "model": {
-        "id": "pitchlab-statistical-ligue-2",
-        "version": "2.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 1.896835187742904,
-        "away": 1.4792798890514687,
-        "total": 3.3761150767943726,
-        "margin": 0.41755529869143526
-      },
-      "x12": [
-        0.47911544406652834,
-        0.21479453061597506,
-        0.30609002531749635
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Guingamp gana",
-          "p": 0.47911544406652834,
-          "fairOdds": 2.087179639863881
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.21479453061597506,
-          "fairOdds": 4.655612026676187
-        },
-        {
-          "market": "h2h",
-          "selection": "Rodez AF gana",
-          "p": 0.30609002531749635,
-          "fairOdds": 3.2670126998184124
-        },
-        {
-          "market": "double_chance",
-          "selection": "Guingamp o empate",
-          "p": 0.6939099746825034,
-          "fairOdds": 1.4411091301253411
-        },
-        {
-          "market": "double_chance",
-          "selection": "Rodez AF o empate",
-          "p": 0.5208845559334714,
-          "fairOdds": 1.9198111915756673
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.7852054693840247,
-          "fairOdds": 1.2735520051643
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.8465873091981905,
-          "fairOdds": 1.1812130764718265
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.6556281953349642,
-          "fairOdds": 1.5252547207630298
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.3443718046650358,
-          "fairOdds": 2.903838195965787
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.43641093435341016,
-          "fairOdds": 2.2914182970268784
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.5635890656465898,
-          "fairOdds": 1.7743424437319915
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.6524985881394472,
-          "fairOdds": 1.5325703659396845
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.34750141186055283,
-          "fairOdds": 2.8776861499523494
-        },
-        {
-          "market": "team_totals",
-          "selection": "Guingamp más de 1.5",
-          "line": 1.5,
-          "p": 0.5653487388668867,
-          "fairOdds": 1.7688197235643845
-        },
-        {
-          "market": "team_totals",
-          "selection": "Guingamp menos de 1.5",
-          "line": 1.5,
-          "p": 0.43465126113311325,
-          "fairOdds": 2.3006950385765634
-        },
-        {
-          "market": "team_totals",
-          "selection": "Rodez AF más de 1.5",
-          "line": 1.5,
-          "p": 0.43521562390189394,
-          "fairOdds": 2.2977116286280648
-        },
-        {
-          "market": "team_totals",
-          "selection": "Rodez AF menos de 1.5",
-          "line": 1.5,
-          "p": 0.5647843760981061,
-          "fairOdds": 1.7705872228772395
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–1",
-          "p": 0.092071550537511,
-          "fairOdds": 10.861118273364895
-        },
-        {
-          "market": "correct_score",
-          "selection": "2–1",
-          "p": 0.09096070669249999,
-          "fairOdds": 10.993758034230986
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–2",
-          "p": 0.0709372880541281,
-          "fairOdds": 14.096958418215232
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Guingamp gana",
-              "p": 0.47911544406652834,
-              "fairOdds": 2.087179639863881
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.21479453061597506,
-              "fairOdds": 4.655612026676187
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Rodez AF gana",
-              "p": 0.30609002531749635,
-              "fairOdds": 3.2670126998184124
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Guingamp o empate",
-              "p": 0.6939099746825034,
-              "fairOdds": 1.4411091301253411
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Rodez AF o empate",
-              "p": 0.5208845559334714,
-              "fairOdds": 1.9198111915756673
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.7852054693840247,
-              "fairOdds": 1.2735520051643
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.8465873091981905,
-              "fairOdds": 1.1812130764718265
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.6556281953349642,
-              "fairOdds": 1.5252547207630298
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.3443718046650358,
-              "fairOdds": 2.903838195965787
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.43641093435341016,
-              "fairOdds": 2.2914182970268784
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.5635890656465898,
-              "fairOdds": 1.7743424437319915
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.6524985881394472,
-              "fairOdds": 1.5325703659396845
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.34750141186055283,
-              "fairOdds": 2.8776861499523494
-            }
-          ]
-        },
-        {
-          "group": "Goles por equipo (1.5)",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "Guingamp más de 1.5",
-              "line": 1.5,
-              "p": 0.5653487388668867,
-              "fairOdds": 1.7688197235643845
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "Guingamp menos de 1.5",
-              "line": 1.5,
-              "p": 0.43465126113311325,
-              "fairOdds": 2.3006950385765634
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "Rodez AF más de 1.5",
-              "line": 1.5,
-              "p": 0.43521562390189394,
-              "fairOdds": 2.2977116286280648
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "Rodez AF menos de 1.5",
-              "line": 1.5,
-              "p": 0.5647843760981061,
-              "fairOdds": 1.7705872228772395
-            }
-          ]
-        },
-        {
-          "group": "Marcador exacto (más probables)",
-          "rows": [
-            {
-              "market": "correct_score",
-              "selection": "1-1",
-              "label": "1–1",
-              "p": 0.092071550537511,
-              "fairOdds": 10.861118273364895
-            },
-            {
-              "market": "correct_score",
-              "selection": "2-1",
-              "label": "2–1",
-              "p": 0.09096070669249999,
-              "fairOdds": 10.993758034230986
-            },
-            {
-              "market": "correct_score",
-              "selection": "1-2",
-              "label": "1–2",
-              "p": 0.0709372880541281,
-              "fairOdds": 14.096958418215232
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 1,
-        "away": 1,
-        "p": 0.092071550537511
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "1.77 goles/partido",
-          "detail": "7 % más que la media · 12 partidos"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.66 concedidos/partido",
-          "detail": "32 % más que la media · 12 partidos"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "1.48 goles/partido",
-          "detail": "5 % más que la media · ajustado por rival"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "1.42 concedidos/partido",
-          "detail": "12 % más que la media · ajustado por rival"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "×1.07",
-          "detail": "estimada de 108 partidos"
-        },
-        {
-          "key": "uncertainty",
-          "label": "Intervalo 90%",
-          "value": "goles 2.3–4.7",
-          "detail": "local 26%–76% · 108 partidos"
-        },
-        {
-          "key": "home_position",
-          "label": "Posición local",
-          "value": "11.º · 14 pts",
-          "detail": "de 18 equipos"
-        },
-        {
-          "key": "away_position",
-          "label": "Posición visitante",
-          "value": "13.º · 13 pts",
-          "detail": "de 18 equipos"
-        },
-        {
-          "key": "home_form",
-          "label": "Forma local",
-          "value": "P-P-G-G-P · 6 pts",
-          "detail": "6 goles a favor · 6 en contra"
-        },
-        {
-          "key": "away_form",
-          "label": "Forma visitante",
-          "value": "P-P-G-G-P · 6 pts",
-          "detail": "3 goles a favor · 7 en contra"
-        }
-      ],
-      "steps": [
-        "Sincronizando Ligue 2 · corte 19 nov 2026, 10:05",
-        "Fuerza ajustada por rival · GUI 1.07 / 1.12 · ROD 1.05 / 1.32",
-        "Ponderando 96.7 partidos por antigüedad y calidad del rival",
-        "Proyección de goles 1.90 – 1.48 · total 3.38",
-        "Simulando 121 marcadores con incertidumbre del ajuste",
-        "20 mercados listos · marcador proyectado 2–1"
-      ],
-      "inputsAsOf": "2026-11-19T16:05:39.021Z",
-      "publishedAt": "2026-11-19T16:05:39.021Z",
-      "source": "pitchlab-football-v2",
-      "picks": [
-        {
-          "profile": "conservadora",
-          "market": "totals",
-          "selection": "over_1.5",
-          "label": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.8465873091981905,
-          "fairOdds": 1.1812130764718265
-        },
-        {
-          "profile": "intermedia",
-          "market": "double_chance",
-          "selection": "1x",
-          "label": "Guingamp o empate",
-          "p": 0.6939099746825034,
-          "fairOdds": 1.4411091301253411
-        },
-        {
-          "profile": "arriesgada",
-          "market": "h2h",
-          "selection": "home",
-          "label": "Guingamp gana",
-          "p": 0.47911544406652834,
-          "fairOdds": 2.087179639863881
-        }
-      ],
-      "confidence": {
-        "score": 43,
-        "level": "baja",
-        "reasons": [
-          "Muestra suficiente",
-          "Rango de incertidumbre amplio"
-        ]
-      },
-      "projectedScore": {
-        "home": 2,
-        "away": 1,
-        "p": 0.09096070669249999
-      },
-      "insights": {
-        "why": [
-          "Guingamp gana en 48% de los escenarios; el empate, en 21%.",
-          "Rodez AF concede 32 % más que la media.",
-          "Guingamp concede 12 % más que la media."
-        ],
-        "restDays": {
-          "home": 14,
-          "away": 13
-        }
-      },
-      "picksAt": "2026-11-19T16:05:39.021Z",
-      "matchContext": {
-        "referee": "Remi Landry",
-        "refereeStats": {
-          "country": "France",
-          "matches": 43,
-          "avgYellow": 4.37,
-          "avgRed": 0.16,
-          "avgFouls": 29.7,
-          "avgGoals": 2.4
-        },
-        "weather": {
-          "description": "cloudy",
-          "temperatureC": 7,
-          "windSpeedKmh": 10
-        },
-        "travelDistanceKm": 643,
-        "halfTimeScore": {
-          "home": 1,
-          "away": 1
-        },
-        "stageName": "Regular season",
-        "venueCity": "Guingamp",
-        "venueCountry": "France",
-        "venueCapacity": 19002
-      }
-    },
-    "ligue-2-2026-11-20-annecy-clermont-foot-lt694d": {
-      "game": "ligue-2-2026-11-20-annecy-clermont-foot-lt694d",
-      "model": {
-        "id": "pitchlab-statistical-ligue-2",
-        "version": "2.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 1.2400941086453998,
-        "away": 1.0659789511312152,
-        "total": 2.3060730597766153,
-        "margin": 0.1741151575141846
-      },
-      "x12": [
-        0.40723504306398456,
-        0.2713303872714832,
-        0.3214345696645328
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Annecy gana",
-          "p": 0.40723504306398456,
-          "fairOdds": 2.4555843536355013
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.2713303872714832,
-          "fairOdds": 3.6855437021119086
-        },
-        {
-          "market": "h2h",
-          "selection": "Clermont Foot gana",
-          "p": 0.3214345696645328,
-          "fairOdds": 3.1110530551945805
-        },
-        {
-          "market": "double_chance",
-          "selection": "Annecy o empate",
-          "p": 0.6785654303354678,
-          "fairOdds": 1.4736972372813364
-        },
-        {
-          "market": "double_chance",
-          "selection": "Clermont Foot o empate",
-          "p": 0.592764956936016,
-          "fairOdds": 1.6870093083251234
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.7286696127285174,
-          "fairOdds": 1.3723640762999307
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.6652745515348921,
-          "fairOdds": 1.5031388134310024
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.4055709522541764,
-          "fairOdds": 2.465659817208229
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.5944290477458236,
-          "fairOdds": 1.6822865635388624
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.2018887052712417,
-          "fairOdds": 4.953224097685302
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.7981112947287583,
-          "fairOdds": 1.2529580856763272
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.46063500967520765,
-          "fairOdds": 2.1709161895989992
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.5393649903247923,
-          "fairOdds": 1.8540320894721487
-        },
-        {
-          "market": "team_totals",
-          "selection": "Annecy más de 1.5",
-          "line": 1.5,
-          "p": 0.35181306528213696,
-          "fairOdds": 2.8424185986329094
-        },
-        {
-          "market": "team_totals",
-          "selection": "Annecy menos de 1.5",
-          "line": 1.5,
-          "p": 0.648186934717863,
-          "fairOdds": 1.5427648205147346
-        },
-        {
-          "market": "team_totals",
-          "selection": "Clermont Foot más de 1.5",
-          "line": 1.5,
-          "p": 0.288496362908091,
-          "fairOdds": 3.466248204725477
-        },
-        {
-          "market": "team_totals",
-          "selection": "Clermont Foot menos de 1.5",
-          "line": 1.5,
-          "p": 0.711503637091909,
-          "fairOdds": 1.4054741927774914
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–0",
-          "p": 0.1288468830122938,
-          "fairOdds": 7.761150107950892
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–1",
-          "p": 0.12646191310210722,
-          "fairOdds": 7.907519153158669
-        },
-        {
-          "market": "correct_score",
-          "selection": "0–1",
-          "p": 0.11149599043278155,
-          "fairOdds": 8.968932390469034
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Annecy gana",
-              "p": 0.40723504306398456,
-              "fairOdds": 2.4555843536355013
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.2713303872714832,
-              "fairOdds": 3.6855437021119086
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Clermont Foot gana",
-              "p": 0.3214345696645328,
-              "fairOdds": 3.1110530551945805
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Annecy o empate",
-              "p": 0.6785654303354678,
-              "fairOdds": 1.4736972372813364
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Clermont Foot o empate",
-              "p": 0.592764956936016,
-              "fairOdds": 1.6870093083251234
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.7286696127285174,
-              "fairOdds": 1.3723640762999307
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.6652745515348921,
-              "fairOdds": 1.5031388134310024
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.4055709522541764,
-              "fairOdds": 2.465659817208229
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.5944290477458236,
-              "fairOdds": 1.6822865635388624
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.2018887052712417,
-              "fairOdds": 4.953224097685302
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.7981112947287583,
-              "fairOdds": 1.2529580856763272
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.46063500967520765,
-              "fairOdds": 2.1709161895989992
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.5393649903247923,
-              "fairOdds": 1.8540320894721487
-            }
-          ]
-        },
-        {
-          "group": "Goles por equipo (1.5)",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "Annecy más de 1.5",
-              "line": 1.5,
-              "p": 0.35181306528213696,
-              "fairOdds": 2.8424185986329094
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "Annecy menos de 1.5",
-              "line": 1.5,
-              "p": 0.648186934717863,
-              "fairOdds": 1.5427648205147346
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "Clermont Foot más de 1.5",
-              "line": 1.5,
-              "p": 0.288496362908091,
-              "fairOdds": 3.466248204725477
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "Clermont Foot menos de 1.5",
-              "line": 1.5,
-              "p": 0.711503637091909,
-              "fairOdds": 1.4054741927774914
-            }
-          ]
-        },
-        {
-          "group": "Marcador exacto (más probables)",
-          "rows": [
-            {
-              "market": "correct_score",
-              "selection": "1-0",
-              "label": "1–0",
-              "p": 0.1288468830122938,
-              "fairOdds": 7.761150107950892
-            },
-            {
-              "market": "correct_score",
-              "selection": "1-1",
-              "label": "1–1",
-              "p": 0.12646191310210722,
-              "fairOdds": 7.907519153158669
-            },
-            {
-              "market": "correct_score",
-              "selection": "0-1",
-              "label": "0–1",
-              "p": 0.11149599043278155,
-              "fairOdds": 8.968932390469034
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 1,
-        "away": 0,
-        "p": 0.1288468830122938
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "1.16 goles/partido",
-          "detail": "6 % menos que la media · 12 partidos"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.23 concedidos/partido",
-          "detail": "en la media de la liga · 12 partidos"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "1.07 goles/partido",
-          "detail": "24 % menos que la media · ajustado por rival"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "1.41 concedidos/partido",
-          "detail": "12 % más que la media · ajustado por rival"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "×1.07",
-          "detail": "estimada de 108 partidos"
-        },
-        {
-          "key": "uncertainty",
-          "label": "Intervalo 90%",
-          "value": "goles 1.5–3.7",
-          "detail": "local 18%–68% · 108 partidos"
-        },
-        {
-          "key": "home_position",
-          "label": "Posición local",
-          "value": "9.º · 16 pts",
-          "detail": "de 18 equipos"
-        },
-        {
-          "key": "away_position",
-          "label": "Posición visitante",
-          "value": "15.º · 11 pts",
-          "detail": "de 18 equipos"
-        },
-        {
-          "key": "home_form",
-          "label": "Forma local",
-          "value": "G-P-G-P-P · 6 pts",
-          "detail": "5 goles a favor · 9 en contra"
-        },
-        {
-          "key": "away_form",
-          "label": "Forma visitante",
-          "value": "P-E-P-E-G · 5 pts",
-          "detail": "7 goles a favor · 9 en contra"
-        }
-      ],
-      "steps": [
-        "Sincronizando Ligue 2 · corte 19 nov 2026, 10:05",
-        "Fuerza ajustada por rival · ANN 0.94 / 1.12 · CLE 0.76 / 0.98",
-        "Ponderando 96.7 partidos por antigüedad y calidad del rival",
-        "Proyección de goles 1.24 – 1.07 · total 2.31",
-        "Simulando 121 marcadores con incertidumbre del ajuste",
-        "20 mercados listos · marcador proyectado 1–0"
-      ],
-      "inputsAsOf": "2026-11-19T16:05:39.021Z",
-      "publishedAt": "2026-11-19T16:05:39.021Z",
-      "source": "pitchlab-football-v2",
-      "picks": [
-        {
-          "profile": "conservadora",
-          "market": "totals",
-          "selection": "under_3.5",
-          "label": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.7981112947287583,
-          "fairOdds": 1.2529580856763272
-        },
-        {
-          "profile": "intermedia",
-          "market": "double_chance",
-          "selection": "1x",
-          "label": "Annecy o empate",
-          "p": 0.6785654303354678,
-          "fairOdds": 1.4736972372813364
-        },
-        {
-          "profile": "arriesgada",
-          "market": "btts",
-          "selection": "yes",
-          "label": "Ambos anotan: Sí",
-          "p": 0.46063500967520765,
-          "fairOdds": 2.1709161895989992
-        }
-      ],
-      "confidence": {
-        "score": 33,
-        "level": "baja",
-        "reasons": [
-          "Partido parejo",
-          "Muestra suficiente",
-          "Rango de incertidumbre amplio"
-        ]
-      },
-      "projectedScore": {
-        "home": 1,
-        "away": 0,
-        "p": 0.1288468830122938
-      },
-      "insights": {
-        "why": [
-          "Annecy gana en 41% de los escenarios; el empate, en 27%.",
-          "Clermont Foot anota 24 % menos que la media.",
-          "Annecy concede 12 % más que la media."
-        ],
-        "restDays": {
-          "home": 14,
-          "away": 13
-        }
-      },
-      "picksAt": "2026-11-19T16:05:39.021Z",
-      "matchContext": {
-        "referee": "Faouzi Benchabane",
-        "refereeStats": {
-          "country": "France",
-          "matches": 44,
-          "avgYellow": 3.73,
-          "avgRed": 0.14,
-          "avgFouls": 28.2,
-          "avgGoals": 2.23
-        },
-        "weather": {
-          "description": "cloudy",
-          "temperatureC": 7,
-          "windSpeedKmh": 20
-        },
-        "halfTimeScore": {
-          "home": 2,
-          "away": 0
-        },
-        "stageName": "Regular season",
-        "venueCity": "Annecy",
-        "venueCountry": "France",
-        "venueCapacity": 15660
-      }
-    },
-    "ligue-2-2026-11-21-stade-lavalloi-montpellier-dw2osp": {
-      "game": "ligue-2-2026-11-21-stade-lavalloi-montpellier-dw2osp",
-      "model": {
-        "id": "pitchlab-statistical-ligue-2",
-        "version": "2.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 0.8457853113651451,
-        "away": 1.9693871959646234,
-        "total": 2.8151725073297684,
-        "margin": -1.1236018845994784
-      },
-      "x12": [
-        0.15751819228276032,
-        0.2017685948477765,
-        0.6407132128694629
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Stade Lavallois gana",
-          "p": 0.15751819228276032,
-          "fairOdds": 6.348473058939781
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.2017685948477765,
-          "fairOdds": 4.9561726925562715
-        },
-        {
-          "market": "h2h",
-          "selection": "Montpellier gana",
-          "p": 0.6407132128694629,
-          "fairOdds": 1.5607606959148774
-        },
-        {
-          "market": "double_chance",
-          "selection": "Stade Lavallois o empate",
-          "p": 0.35928678713053686,
-          "fairOdds": 2.7832918877606203
-        },
-        {
-          "market": "double_chance",
-          "selection": "Montpellier o empate",
-          "p": 0.8424818077172395,
-          "fairOdds": 1.186969250659034
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.7982314051522232,
-          "fairOdds": 1.2527695522193836
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.7675003180103503,
-          "fairOdds": 1.3029310562272811
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.534151847715492,
-          "fairOdds": 1.872126819886309
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.46584815228450804,
-          "fairOdds": 2.1466222310768526
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.311435019455214,
-          "fairOdds": 3.210942692794396
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.688564980544786,
-          "fairOdds": 1.452295757488
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.48714069331582976,
-          "fairOdds": 2.052795042009899
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.5128593066841702,
-          "fairOdds": 1.9498524974917175
-        },
-        {
-          "market": "team_totals",
-          "selection": "Stade Lavallois más de 1.5",
-          "line": 1.5,
-          "p": 0.2077517422932409,
-          "fairOdds": 4.813437369822407
-        },
-        {
-          "market": "team_totals",
-          "selection": "Stade Lavallois menos de 1.5",
-          "line": 1.5,
-          "p": 0.7922482577067591,
-          "fairOdds": 1.2622306079846723
-        },
-        {
-          "market": "team_totals",
-          "selection": "Montpellier más de 1.5",
-          "line": 1.5,
-          "p": 0.5856417691709201,
-          "fairOdds": 1.7075284801076902
-        },
-        {
-          "market": "team_totals",
-          "selection": "Montpellier menos de 1.5",
-          "line": 1.5,
-          "p": 0.41435823082907985,
-          "fairOdds": 2.413370667210165
-        },
-        {
-          "market": "correct_score",
-          "selection": "0–1",
-          "p": 0.12194670766319042,
-          "fairOdds": 8.20030338795157
-        },
-        {
-          "market": "correct_score",
-          "selection": "0–2",
-          "p": 0.11615060336178042,
-          "fairOdds": 8.609511884197856
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–2",
-          "p": 0.09823847422959292,
-          "fairOdds": 10.179311189859304
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Stade Lavallois gana",
-              "p": 0.15751819228276032,
-              "fairOdds": 6.348473058939781
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.2017685948477765,
-              "fairOdds": 4.9561726925562715
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Montpellier gana",
-              "p": 0.6407132128694629,
-              "fairOdds": 1.5607606959148774
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Stade Lavallois o empate",
-              "p": 0.35928678713053686,
-              "fairOdds": 2.7832918877606203
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Montpellier o empate",
-              "p": 0.8424818077172395,
-              "fairOdds": 1.186969250659034
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.7982314051522232,
-              "fairOdds": 1.2527695522193836
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.7675003180103503,
-              "fairOdds": 1.3029310562272811
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.534151847715492,
-              "fairOdds": 1.872126819886309
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.46584815228450804,
-              "fairOdds": 2.1466222310768526
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.311435019455214,
-              "fairOdds": 3.210942692794396
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.688564980544786,
-              "fairOdds": 1.452295757488
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.48714069331582976,
-              "fairOdds": 2.052795042009899
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.5128593066841702,
-              "fairOdds": 1.9498524974917175
-            }
-          ]
-        },
-        {
-          "group": "Goles por equipo (1.5)",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "Stade Lavallois más de 1.5",
-              "line": 1.5,
-              "p": 0.2077517422932409,
-              "fairOdds": 4.813437369822407
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "Stade Lavallois menos de 1.5",
-              "line": 1.5,
-              "p": 0.7922482577067591,
-              "fairOdds": 1.2622306079846723
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "Montpellier más de 1.5",
-              "line": 1.5,
-              "p": 0.5856417691709201,
-              "fairOdds": 1.7075284801076902
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "Montpellier menos de 1.5",
-              "line": 1.5,
-              "p": 0.41435823082907985,
-              "fairOdds": 2.413370667210165
-            }
-          ]
-        },
-        {
-          "group": "Marcador exacto (más probables)",
-          "rows": [
-            {
-              "market": "correct_score",
-              "selection": "0-1",
-              "label": "0–1",
-              "p": 0.12194670766319042,
-              "fairOdds": 8.20030338795157
-            },
-            {
-              "market": "correct_score",
-              "selection": "0-2",
-              "label": "0–2",
-              "p": 0.11615060336178042,
-              "fairOdds": 8.609511884197856
-            },
-            {
-              "market": "correct_score",
-              "selection": "1-2",
-              "label": "1–2",
-              "p": 0.09823847422959292,
-              "fairOdds": 10.179311189859304
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 0,
-        "away": 1,
-        "p": 0.12194670766319042
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "0.79 goles/partido",
-          "detail": "6 % menos que la media · 12 partidos"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "0.85 concedidos/partido",
-          "detail": "33 % menos que la media · 12 partidos"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "1.97 goles/partido",
-          "detail": "13 % más que la media · ajustado por rival"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "1.74 concedidos/partido",
-          "detail": "38 % más que la media · ajustado por rival"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "×1.07",
-          "detail": "estimada de 108 partidos"
-        },
-        {
-          "key": "uncertainty",
-          "label": "Intervalo 90%",
-          "value": "goles 1.9–4.1",
-          "detail": "local 6%–36% · 108 partidos"
-        },
-        {
-          "key": "home_position",
-          "label": "Posición local",
-          "value": "18.º · 9 pts",
-          "detail": "de 18 equipos"
-        },
-        {
-          "key": "away_position",
-          "label": "Posición visitante",
-          "value": "3.º · 24 pts",
-          "detail": "de 18 equipos"
-        },
-        {
-          "key": "home_form",
-          "label": "Forma local",
-          "value": "P-E-P-G-P · 4 pts",
-          "detail": "6 goles a favor · 9 en contra"
-        },
-        {
-          "key": "away_form",
-          "label": "Forma visitante",
-          "value": "G-G-G-G-P · 12 pts",
-          "detail": "12 goles a favor · 4 en contra"
-        }
-      ],
-      "steps": [
-        "Sincronizando Ligue 2 · corte 19 nov 2026, 10:05",
-        "Fuerza ajustada por rival · STA 0.94 / 1.38 · MON 1.13 / 0.67",
-        "Ponderando 96.7 partidos por antigüedad y calidad del rival",
-        "Proyección de goles 0.85 – 1.97 · total 2.82",
-        "Simulando 121 marcadores con incertidumbre del ajuste",
-        "20 mercados listos · marcador proyectado 1–2"
-      ],
-      "inputsAsOf": "2026-11-19T16:05:39.021Z",
-      "publishedAt": "2026-11-19T16:05:39.021Z",
-      "source": "pitchlab-football-v2",
-      "picks": [
-        {
-          "profile": "conservadora",
-          "market": "double_chance",
-          "selection": "x2",
-          "label": "Montpellier o empate",
-          "p": 0.8424818077172395,
-          "fairOdds": 1.186969250659034
-        },
-        {
-          "profile": "intermedia",
-          "market": "totals",
-          "selection": "under_3.5",
-          "label": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.688564980544786,
-          "fairOdds": 1.452295757488
-        },
-        {
-          "profile": "arriesgada",
-          "market": "btts",
-          "selection": "no",
-          "label": "Ambos anotan: No",
-          "p": 0.5128593066841702,
-          "fairOdds": 1.9498524974917175
-        }
-      ],
-      "confidence": {
-        "score": 77,
-        "level": "alta",
-        "reasons": [
-          "Favorito claro",
-          "Muestra suficiente"
-        ]
-      },
-      "projectedScore": {
-        "home": 1,
-        "away": 2,
-        "p": 0.09823847422959292
-      },
-      "insights": {
-        "why": [
-          "Se esperan 2.8 goles: 0.8 de Stade Lavallois y 2.0 de Montpellier.",
-          "Montpellier concede 33 % menos que la media.",
-          "Stade Lavallois concede 38 % más que la media."
-        ],
-        "restDays": {
-          "home": 14,
-          "away": 15
-        }
-      },
-      "picksAt": "2026-11-19T16:05:39.021Z",
-      "matchContext": {
-        "referee": "Thomas Vincent",
-        "refereeStats": {
-          "country": "France",
-          "matches": 7,
-          "avgYellow": 4.57,
-          "avgRed": 0.14,
-          "avgFouls": 31.6,
-          "avgGoals": 2.29
-        },
-        "weather": {
-          "description": "cloudy",
-          "temperatureC": 11,
-          "windSpeedKmh": 48
-        },
-        "travelDistanceKm": 837,
-        "halfTimeScore": {
-          "home": 1,
-          "away": 0
-        },
-        "stageName": "Regular season",
-        "venueCity": "Laval",
-        "venueCountry": "France",
-        "venueCapacity": 11000
-      }
-    },
-    "ligue-2-2026-11-21-stade-reims-saint-etienne-5wcyvz": {
-      "game": "ligue-2-2026-11-21-stade-reims-saint-etienne-5wcyvz",
-      "model": {
-        "id": "pitchlab-statistical-ligue-2",
-        "version": "2.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 1.5321430365835629,
-        "away": 1.7124073117402345,
-        "total": 3.2445503483237976,
-        "margin": -0.18026427515667165
-      },
-      "x12": [
-        0.35012371592407066,
-        0.22330815197070178,
-        0.42656813210522704
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Stade de Reims gana",
-          "p": 0.35012371592407066,
-          "fairOdds": 2.8561332880885577
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.22330815197070178,
-          "fairOdds": 4.4781168585874145
-        },
-        {
-          "market": "h2h",
-          "selection": "Saint-Étienne gana",
-          "p": 0.42656813210522704,
-          "fairOdds": 2.3442913915409815
-        },
-        {
-          "market": "double_chance",
-          "selection": "Stade de Reims o empate",
-          "p": 0.5734318678947724,
-          "fairOdds": 1.743886337659045
-        },
-        {
-          "market": "double_chance",
-          "selection": "Saint-Étienne o empate",
-          "p": 0.6498762840759288,
-          "fairOdds": 1.5387544129601816
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.7766918480292977,
-          "fairOdds": 1.2875119039002438
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.8304296908123109,
-          "fairOdds": 1.204195865181336
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.6293152279005851,
-          "fairOdds": 1.5890287659747733
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.37068477209941486,
-          "fairOdds": 2.6977099553790342
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.4073815895886852,
-          "fairOdds": 2.4547010114267924
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.5926184104113148,
-          "fairOdds": 1.6874264829301144
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.6383912085683435,
-          "fairOdds": 1.5664376115745713
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.3616087914316565,
-          "fairOdds": 2.765419491160238
-        },
-        {
-          "market": "team_totals",
-          "selection": "Stade de Reims más de 1.5",
-          "line": 1.5,
-          "p": 0.45287411487100193,
-          "fairOdds": 2.2081191376655367
-        },
-        {
-          "market": "team_totals",
-          "selection": "Stade de Reims menos de 1.5",
-          "line": 1.5,
-          "p": 0.5471258851289981,
-          "fairOdds": 1.8277329352900675
-        },
-        {
-          "market": "team_totals",
-          "selection": "Saint-Étienne más de 1.5",
-          "line": 1.5,
-          "p": 0.5105969083233657,
-          "fairOdds": 1.9584920779949002
-        },
-        {
-          "market": "team_totals",
-          "selection": "Saint-Étienne menos de 1.5",
-          "line": 1.5,
-          "p": 0.4894030916766343,
-          "fairOdds": 2.043305440867004
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–1",
-          "p": 0.09819479053075779,
-          "fairOdds": 10.183839637468015
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–2",
-          "p": 0.08757785274982834,
-          "fairOdds": 11.418411945501372
-        },
-        {
-          "market": "correct_score",
-          "selection": "2–1",
-          "p": 0.07835857528150111,
-          "fairOdds": 12.761845100010131
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Stade de Reims gana",
-              "p": 0.35012371592407066,
-              "fairOdds": 2.8561332880885577
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.22330815197070178,
-              "fairOdds": 4.4781168585874145
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Saint-Étienne gana",
-              "p": 0.42656813210522704,
-              "fairOdds": 2.3442913915409815
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Stade de Reims o empate",
-              "p": 0.5734318678947724,
-              "fairOdds": 1.743886337659045
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Saint-Étienne o empate",
-              "p": 0.6498762840759288,
-              "fairOdds": 1.5387544129601816
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.7766918480292977,
-              "fairOdds": 1.2875119039002438
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.8304296908123109,
-              "fairOdds": 1.204195865181336
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.6293152279005851,
-              "fairOdds": 1.5890287659747733
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.37068477209941486,
-              "fairOdds": 2.6977099553790342
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.4073815895886852,
-              "fairOdds": 2.4547010114267924
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.5926184104113148,
-              "fairOdds": 1.6874264829301144
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.6383912085683435,
-              "fairOdds": 1.5664376115745713
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.3616087914316565,
-              "fairOdds": 2.765419491160238
-            }
-          ]
-        },
-        {
-          "group": "Goles por equipo (1.5)",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "Stade de Reims más de 1.5",
-              "line": 1.5,
-              "p": 0.45287411487100193,
-              "fairOdds": 2.2081191376655367
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "Stade de Reims menos de 1.5",
-              "line": 1.5,
-              "p": 0.5471258851289981,
-              "fairOdds": 1.8277329352900675
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "Saint-Étienne más de 1.5",
-              "line": 1.5,
-              "p": 0.5105969083233657,
-              "fairOdds": 1.9584920779949002
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "Saint-Étienne menos de 1.5",
-              "line": 1.5,
-              "p": 0.4894030916766343,
-              "fairOdds": 2.043305440867004
-            }
-          ]
-        },
-        {
-          "group": "Marcador exacto (más probables)",
-          "rows": [
-            {
-              "market": "correct_score",
-              "selection": "1-1",
-              "label": "1–1",
-              "p": 0.09819479053075779,
-              "fairOdds": 10.183839637468015
-            },
-            {
-              "market": "correct_score",
-              "selection": "1-2",
-              "label": "1–2",
-              "p": 0.08757785274982834,
-              "fairOdds": 11.418411945501372
-            },
-            {
-              "market": "correct_score",
-              "selection": "2-1",
-              "label": "2–1",
-              "p": 0.07835857528150111,
-              "fairOdds": 12.761845100010131
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 1,
-        "away": 1,
-        "p": 0.09819479053075779
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "1.43 goles/partido",
-          "detail": "42 % más que la media · 12 partidos"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.01 concedidos/partido",
-          "detail": "20 % menos que la media · 12 partidos"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "1.71 goles/partido",
-          "detail": "33 % más que la media · ajustado por rival"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "1.29 concedidos/partido",
-          "detail": "en la media de la liga · ajustado por rival"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "×1.07",
-          "detail": "estimada de 108 partidos"
-        },
-        {
-          "key": "uncertainty",
-          "label": "Intervalo 90%",
-          "value": "goles 2.4–4.7",
-          "detail": "local 13%–64% · 108 partidos"
-        },
-        {
-          "key": "home_position",
-          "label": "Posición local",
-          "value": "4.º · 21 pts",
-          "detail": "de 18 equipos"
-        },
-        {
-          "key": "away_position",
-          "label": "Posición visitante",
-          "value": "1.º · 28 pts",
-          "detail": "de 18 equipos"
-        },
-        {
-          "key": "home_form",
-          "label": "Forma local",
-          "value": "E-G-E-G-P · 8 pts",
-          "detail": "9 goles a favor · 6 en contra"
-        },
-        {
-          "key": "away_form",
-          "label": "Forma visitante",
-          "value": "G-G-G-P-G · 12 pts",
-          "detail": "6 goles a favor · 3 en contra"
-        }
-      ],
-      "steps": [
-        "Sincronizando Ligue 2 · corte 19 nov 2026, 10:05",
-        "Fuerza ajustada por rival · STA 1.42 / 1.02 · SAI 1.33 / 0.80",
-        "Ponderando 96.7 partidos por antigüedad y calidad del rival",
-        "Proyección de goles 1.53 – 1.71 · total 3.24",
-        "Simulando 121 marcadores con incertidumbre del ajuste",
-        "20 mercados listos · marcador proyectado 1–2"
-      ],
-      "inputsAsOf": "2026-11-19T16:05:39.021Z",
-      "publishedAt": "2026-11-19T16:05:39.021Z",
-      "source": "pitchlab-football-v2",
-      "picks": [
-        {
-          "profile": "conservadora",
-          "market": "totals",
-          "selection": "over_1.5",
-          "label": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.8304296908123109,
-          "fairOdds": 1.204195865181336
-        },
-        {
-          "profile": "intermedia",
-          "market": "double_chance",
-          "selection": "x2",
-          "label": "Saint-Étienne o empate",
-          "p": 0.6498762840759288,
-          "fairOdds": 1.5387544129601816
-        },
-        {
-          "profile": "arriesgada",
-          "market": "team_totals",
-          "selection": "away_over",
-          "label": "Saint-Étienne más de 1.5",
-          "line": 1.5,
-          "p": 0.5105969083233657,
-          "fairOdds": 1.9584920779949002
-        }
-      ],
-      "confidence": {
-        "score": 36,
-        "level": "baja",
-        "reasons": [
-          "Muestra suficiente",
-          "Rango de incertidumbre amplio"
-        ]
-      },
-      "projectedScore": {
-        "home": 1,
-        "away": 2,
-        "p": 0.08757785274982834
-      },
-      "insights": {
-        "why": [
-          "Saint-Étienne gana en 43% de los escenarios; el empate, en 22%.",
-          "Stade de Reims anota 42 % más que la media.",
-          "Saint-Étienne anota 33 % más que la media."
-        ],
-        "restDays": {
-          "home": 15,
-          "away": 14
-        }
-      },
-      "picksAt": "2026-11-19T16:05:39.021Z",
-      "matchContext": {
-        "referee": "Romain Lissorgue",
-        "refereeStats": {
-          "country": "France",
-          "matches": 50,
-          "avgYellow": 3.94,
-          "avgRed": 0.24,
-          "avgFouls": 27.4,
-          "avgGoals": 2.88
-        },
-        "weather": {
-          "description": "cloudy",
-          "temperatureC": 13,
-          "windSpeedKmh": 72
-        },
-        "travelDistanceKm": 423,
-        "halfTimeScore": {
-          "home": 0,
-          "away": 0
-        },
-        "stageName": "Regular season",
-        "venueCity": "Reims",
-        "venueCountry": "France",
-        "venueCapacity": 21029
-      }
-    },
     "ligue-2-2026-11-23-nantes-grenoble-foot-ato2x7": {
       "game": "ligue-2-2026-11-23-nantes-grenoble-foot-ato2x7",
       "model": {
@@ -4289,11 +1793,11 @@
         "referee": "Ahmed Taleb",
         "refereeStats": {
           "country": "France",
-          "matches": 35,
-          "avgYellow": 3.2,
-          "avgRed": 0.26,
-          "avgFouls": 25.5,
-          "avgGoals": 2.8
+          "matches": 37,
+          "avgYellow": 3.22,
+          "avgRed": 0.27,
+          "avgFouls": 25.8,
+          "avgGoals": 2.89
         },
         "weather": {
           "description": "cloudy",
@@ -4776,11 +2280,11 @@
         "referee": "Karim Abed",
         "refereeStats": {
           "country": "France",
-          "matches": 37,
-          "avgYellow": 3.19,
-          "avgRed": 0.14,
-          "avgFouls": 24.1,
-          "avgGoals": 2.14
+          "matches": 39,
+          "avgYellow": 3.13,
+          "avgRed": 0.13,
+          "avgFouls": 24.2,
+          "avgGoals": 2.21
         },
         "weather": {
           "description": "cloudy",
@@ -6239,10 +3743,10 @@
         "referee": "Antoine Valnet",
         "refereeStats": {
           "country": "France",
-          "matches": 47,
-          "avgYellow": 4.13,
-          "avgRed": 0.26,
-          "avgFouls": 28.5,
+          "matches": 49,
+          "avgYellow": 4.18,
+          "avgRed": 0.24,
+          "avgFouls": 28.4,
           "avgGoals": 2.45
         },
         "weather": {
@@ -7700,11 +5204,11 @@
         "referee": "Romain Lissorgue",
         "refereeStats": {
           "country": "France",
-          "matches": 50,
-          "avgYellow": 3.94,
-          "avgRed": 0.24,
-          "avgFouls": 27.4,
-          "avgGoals": 2.88
+          "matches": 51,
+          "avgYellow": 3.88,
+          "avgRed": 0.25,
+          "avgFouls": 27.3,
+          "avgGoals": 2.9
         },
         "weather": {
           "description": "cloudy",
@@ -8185,11 +5689,11 @@
         "referee": "Remi Landry",
         "refereeStats": {
           "country": "France",
-          "matches": 43,
-          "avgYellow": 4.37,
+          "matches": 44,
+          "avgYellow": 4.39,
           "avgRed": 0.16,
           "avgFouls": 29.7,
-          "avgGoals": 2.4
+          "avgGoals": 2.41
         },
         "weather": {
           "description": "clear",
@@ -9160,11 +6664,11 @@
         "referee": "Abdelatif Kherradji",
         "refereeStats": {
           "country": "France",
-          "matches": 44,
-          "avgYellow": 3.75,
-          "avgRed": 0.23,
-          "avgFouls": 27.6,
-          "avgGoals": 2.55
+          "matches": 45,
+          "avgYellow": 3.87,
+          "avgRed": 0.24,
+          "avgFouls": 27.8,
+          "avgGoals": 2.6
         },
         "weather": {
           "description": "cloudy",
@@ -9644,18 +7148,22 @@
         "referee": "Soulaimane Chamel",
         "refereeStats": {
           "country": "France",
-          "matches": 6,
-          "avgYellow": 4,
-          "avgRed": 0.17,
-          "avgFouls": 31,
-          "avgGoals": 3.17
+          "matches": 7,
+          "avgYellow": 3.71,
+          "avgRed": 0.14,
+          "avgFouls": 30.9,
+          "avgGoals": 3.43
         },
         "weather": {
-          "description": "rain",
+          "description": "cloudy",
           "temperatureC": 6,
           "windSpeedKmh": 42
         },
         "travelDistanceKm": 714,
+        "halfTimeScore": {
+          "home": 2,
+          "away": 1
+        },
         "stageName": "Regular season",
         "venueCity": "Boulogne-sur-Mer",
         "venueCountry": "France",
@@ -10123,11 +7631,11 @@
         "referee": "Ahmed Taleb",
         "refereeStats": {
           "country": "France",
-          "matches": 35,
-          "avgYellow": 3.2,
-          "avgRed": 0.26,
-          "avgFouls": 25.5,
-          "avgGoals": 2.8
+          "matches": 37,
+          "avgYellow": 3.22,
+          "avgRed": 0.27,
+          "avgFouls": 25.8,
+          "avgGoals": 2.89
         },
         "weather": {
           "description": "clear",
@@ -10135,6 +7643,10 @@
           "windSpeedKmh": 31
         },
         "travelDistanceKm": 400,
+        "halfTimeScore": {
+          "home": 2,
+          "away": 0
+        },
         "stageName": "Regular season",
         "venueCity": "Laval",
         "venueCountry": "France",
@@ -10603,16 +8115,20 @@
         "referee": "Gabriel Henry",
         "refereeStats": {
           "country": "France",
-          "matches": 6,
-          "avgYellow": 5.33,
-          "avgRed": 0.33,
-          "avgFouls": 34.3,
-          "avgGoals": 1.17
+          "matches": 7,
+          "avgYellow": 5.43,
+          "avgRed": 0.29,
+          "avgFouls": 33.4,
+          "avgGoals": 1.57
         },
         "weather": {
-          "description": "unknown",
+          "description": "cloudy",
           "temperatureC": 1,
           "windSpeedKmh": 33
+        },
+        "halfTimeScore": {
+          "home": 2,
+          "away": 2
         },
         "stageName": "Regular season",
         "venueCity": "Nantes",
@@ -11082,18 +8598,22 @@
         "referee": "Antoine Valnet",
         "refereeStats": {
           "country": "France",
-          "matches": 47,
-          "avgYellow": 4.13,
-          "avgRed": 0.26,
-          "avgFouls": 28.5,
+          "matches": 49,
+          "avgYellow": 4.18,
+          "avgRed": 0.24,
+          "avgFouls": 28.4,
           "avgGoals": 2.45
         },
         "weather": {
-          "description": "rain",
+          "description": "cloudy",
           "temperatureC": 1,
           "windSpeedKmh": 13
         },
         "travelDistanceKm": 397,
+        "halfTimeScore": {
+          "home": 0,
+          "away": 0
+        },
         "stageName": "Regular season",
         "venueCity": "Nancy",
         "venueCountry": "France",
@@ -11563,18 +9083,22 @@
         "referee": "Karim Abed",
         "refereeStats": {
           "country": "France",
-          "matches": 37,
-          "avgYellow": 3.19,
-          "avgRed": 0.14,
-          "avgFouls": 24.1,
-          "avgGoals": 2.14
+          "matches": 39,
+          "avgYellow": 3.13,
+          "avgRed": 0.13,
+          "avgFouls": 24.2,
+          "avgGoals": 2.21
         },
         "weather": {
-          "description": "unknown",
+          "description": "cloudy",
           "temperatureC": 3,
           "windSpeedKmh": 14
         },
         "travelDistanceKm": 630,
+        "halfTimeScore": {
+          "home": 0,
+          "away": 0
+        },
         "stageName": "Regular season",
         "venueCity": "Guingamp",
         "venueCountry": "France",
@@ -12043,10 +9567,10 @@
         "referee": "Gael Angoula",
         "refereeStats": {
           "country": "France",
-          "matches": 43,
-          "avgYellow": 3.65,
+          "matches": 44,
+          "avgYellow": 3.66,
           "avgRed": 0.14,
-          "avgFouls": 23.6,
+          "avgFouls": 23.8,
           "avgGoals": 3.07
         },
         "weather": {
@@ -13001,11 +10525,11 @@
         "referee": "Mickael Leleu",
         "refereeStats": {
           "country": "France",
-          "matches": 45,
-          "avgYellow": 3.73,
-          "avgRed": 0.18,
-          "avgFouls": 29.8,
-          "avgGoals": 2.47
+          "matches": 46,
+          "avgYellow": 3.72,
+          "avgRed": 0.17,
+          "avgFouls": 29.6,
+          "avgGoals": 2.46
         },
         "weather": {
           "description": "cloudy",
@@ -19975,6 +17499,1390 @@
       "matchContext": {
         "stageName": "Regular season"
       }
+    },
+    "ligue-2-2027-01-16-red-star-annecy-4w0bpd": {
+      "game": "ligue-2-2027-01-16-red-star-annecy-4w0bpd",
+      "model": {
+        "id": "pitchlab-statistical-ligue-2",
+        "version": "2.0.0",
+        "status": "candidate",
+        "label": "Modelo PitchLab · en validación"
+      },
+      "projection": {
+        "home": 1.6280835084701846,
+        "away": 1.532981449902657,
+        "total": 3.1610649583728416,
+        "margin": 0.09510205856752751
+      },
+      "x12": [
+        0.4079016631846113,
+        0.22503951464910546,
+        0.36705882216628355
+      ],
+      "probabilities": [
+        {
+          "market": "h2h",
+          "selection": "Red Star gana",
+          "p": 0.4079016631846113,
+          "fairOdds": 2.451571273803344
+        },
+        {
+          "market": "h2h",
+          "selection": "Empate",
+          "p": 0.22503951464910546,
+          "fairOdds": 4.443664045220047
+        },
+        {
+          "market": "h2h",
+          "selection": "Annecy gana",
+          "p": 0.36705882216628355,
+          "fairOdds": 2.7243589844762917
+        },
+        {
+          "market": "double_chance",
+          "selection": "Red Star o empate",
+          "p": 0.6329411778337167,
+          "fairOdds": 1.5799256471550271
+        },
+        {
+          "market": "double_chance",
+          "selection": "Annecy o empate",
+          "p": 0.592098336815389,
+          "fairOdds": 1.688908645443115
+        },
+        {
+          "market": "double_chance",
+          "selection": "Sin empate",
+          "p": 0.7749604853508949,
+          "fairOdds": 1.2903883732177768
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.8183625765907558,
+          "fairOdds": 1.2219522600433828
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 2.5 goles",
+          "line": 2.5,
+          "p": 0.6119104823266466,
+          "fairOdds": 1.6342259674940258
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 2.5 goles",
+          "line": 2.5,
+          "p": 0.3880895176733534,
+          "fairOdds": 2.576725096815623
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 3.5 goles",
+          "line": 3.5,
+          "p": 0.38880164984709786,
+          "fairOdds": 2.5720055467698377
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 3.5 goles",
+          "line": 3.5,
+          "p": 0.6111983501529021,
+          "fairOdds": 1.636130070949688
+        },
+        {
+          "market": "btts",
+          "selection": "Sí",
+          "p": 0.6248950799183689,
+          "fairOdds": 1.6002686405062299
+        },
+        {
+          "market": "btts",
+          "selection": "No",
+          "p": 0.3751049200816311,
+          "fairOdds": 2.6659207769985476
+        },
+        {
+          "market": "team_totals",
+          "selection": "Red Star más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.48409230852656737,
+          "fairOdds": 2.0657217278326563
+        },
+        {
+          "market": "team_totals",
+          "selection": "Red Star menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.5159076914734326,
+          "fairOdds": 1.9383312490341043
+        },
+        {
+          "market": "team_totals",
+          "selection": "Annecy más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.45315163226135113,
+          "fairOdds": 2.20676684978431
+        },
+        {
+          "market": "team_totals",
+          "selection": "Annecy menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.5468483677386489,
+          "fairOdds": 1.8286604824939745
+        },
+        {
+          "market": "correct_score",
+          "selection": "1–1",
+          "p": 0.10048585557681673,
+          "fairOdds": 9.951649356615636
+        },
+        {
+          "market": "correct_score",
+          "selection": "2–1",
+          "p": 0.08610492857849057,
+          "fairOdds": 11.61373705906313
+        },
+        {
+          "market": "correct_score",
+          "selection": "1–2",
+          "p": 0.08107523819834607,
+          "fairOdds": 12.334222164769415
+        }
+      ],
+      "marketGroups": [
+        {
+          "group": "Resultado",
+          "rows": [
+            {
+              "market": "h2h",
+              "selection": "home",
+              "label": "Red Star gana",
+              "p": 0.4079016631846113,
+              "fairOdds": 2.451571273803344
+            },
+            {
+              "market": "h2h",
+              "selection": "draw",
+              "label": "Empate",
+              "p": 0.22503951464910546,
+              "fairOdds": 4.443664045220047
+            },
+            {
+              "market": "h2h",
+              "selection": "away",
+              "label": "Annecy gana",
+              "p": 0.36705882216628355,
+              "fairOdds": 2.7243589844762917
+            }
+          ]
+        },
+        {
+          "group": "Doble oportunidad",
+          "rows": [
+            {
+              "market": "double_chance",
+              "selection": "1x",
+              "label": "Red Star o empate",
+              "p": 0.6329411778337167,
+              "fairOdds": 1.5799256471550271
+            },
+            {
+              "market": "double_chance",
+              "selection": "x2",
+              "label": "Annecy o empate",
+              "p": 0.592098336815389,
+              "fairOdds": 1.688908645443115
+            },
+            {
+              "market": "double_chance",
+              "selection": "12",
+              "label": "Sin empate",
+              "p": 0.7749604853508949,
+              "fairOdds": 1.2903883732177768
+            }
+          ]
+        },
+        {
+          "group": "Goles totales",
+          "rows": [
+            {
+              "market": "totals",
+              "selection": "over_1.5",
+              "label": "Más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.8183625765907558,
+              "fairOdds": 1.2219522600433828
+            },
+            {
+              "market": "totals",
+              "selection": "over_2.5",
+              "label": "Más de 2.5 goles",
+              "line": 2.5,
+              "p": 0.6119104823266466,
+              "fairOdds": 1.6342259674940258
+            },
+            {
+              "market": "totals",
+              "selection": "under_2.5",
+              "label": "Menos de 2.5 goles",
+              "line": 2.5,
+              "p": 0.3880895176733534,
+              "fairOdds": 2.576725096815623
+            },
+            {
+              "market": "totals",
+              "selection": "over_3.5",
+              "label": "Más de 3.5 goles",
+              "line": 3.5,
+              "p": 0.38880164984709786,
+              "fairOdds": 2.5720055467698377
+            },
+            {
+              "market": "totals",
+              "selection": "under_3.5",
+              "label": "Menos de 3.5 goles",
+              "line": 3.5,
+              "p": 0.6111983501529021,
+              "fairOdds": 1.636130070949688
+            }
+          ]
+        },
+        {
+          "group": "Ambos anotan",
+          "rows": [
+            {
+              "market": "btts",
+              "selection": "yes",
+              "label": "Sí",
+              "p": 0.6248950799183689,
+              "fairOdds": 1.6002686405062299
+            },
+            {
+              "market": "btts",
+              "selection": "no",
+              "label": "No",
+              "p": 0.3751049200816311,
+              "fairOdds": 2.6659207769985476
+            }
+          ]
+        },
+        {
+          "group": "Goles por equipo (1.5)",
+          "rows": [
+            {
+              "market": "team_totals",
+              "selection": "home_over",
+              "label": "Red Star más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.48409230852656737,
+              "fairOdds": 2.0657217278326563
+            },
+            {
+              "market": "team_totals",
+              "selection": "home_under",
+              "label": "Red Star menos de 1.5 goles",
+              "line": 1.5,
+              "p": 0.5159076914734326,
+              "fairOdds": 1.9383312490341043
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_over",
+              "label": "Annecy más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.45315163226135113,
+              "fairOdds": 2.20676684978431
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_under",
+              "label": "Annecy menos de 1.5 goles",
+              "line": 1.5,
+              "p": 0.5468483677386489,
+              "fairOdds": 1.8286604824939745
+            }
+          ]
+        },
+        {
+          "group": "Marcador exacto (más probables)",
+          "rows": [
+            {
+              "market": "correct_score",
+              "selection": "1-1",
+              "label": "1–1",
+              "p": 0.10048585557681673,
+              "fairOdds": 9.951649356615636
+            },
+            {
+              "market": "correct_score",
+              "selection": "2-1",
+              "label": "2–1",
+              "p": 0.08610492857849057,
+              "fairOdds": 11.61373705906313
+            },
+            {
+              "market": "correct_score",
+              "selection": "1-2",
+              "label": "1–2",
+              "p": 0.08107523819834607,
+              "fairOdds": 12.334222164769415
+            }
+          ]
+        }
+      ],
+      "mostLikelyScore": {
+        "home": 1,
+        "away": 1,
+        "p": 0.10048585557681673
+      },
+      "factors": [
+        {
+          "key": "home_attack",
+          "label": "Ataque local",
+          "value": "1.54 goles/partido",
+          "detail": "en la media de la liga · 14 partidos"
+        },
+        {
+          "key": "away_defense",
+          "label": "Defensa visitante",
+          "value": "1.53 concedidos/partido",
+          "detail": "17 % más que la media · 15 partidos"
+        },
+        {
+          "key": "away_attack",
+          "label": "Ataque visitante",
+          "value": "1.53 goles/partido",
+          "detail": "9 % más que la media · ajustado por rival"
+        },
+        {
+          "key": "home_defense",
+          "label": "Defensa local",
+          "value": "1.41 concedidos/partido",
+          "detail": "8 % más que la media · ajustado por rival"
+        },
+        {
+          "key": "home_advantage",
+          "label": "Localía",
+          "value": "×1.06",
+          "detail": "estimada de 131 partidos"
+        },
+        {
+          "key": "uncertainty",
+          "label": "Intervalo 90%",
+          "value": "goles 2.4–4.4",
+          "detail": "local 23%–62% · 131 partidos"
+        },
+        {
+          "key": "home_position",
+          "label": "Posición local",
+          "value": "10.º · 20 pts",
+          "detail": "de 18 equipos"
+        },
+        {
+          "key": "away_position",
+          "label": "Posición visitante",
+          "value": "8.º · 21 pts",
+          "detail": "de 18 equipos"
+        },
+        {
+          "key": "home_form",
+          "label": "Forma local",
+          "value": "P-P-P-G-P · 3 pts",
+          "detail": "6 goles a favor · 11 en contra"
+        },
+        {
+          "key": "away_form",
+          "label": "Forma visitante",
+          "value": "P-P-G-E-E · 5 pts",
+          "detail": "9 goles a favor · 13 en contra"
+        }
+      ],
+      "steps": [
+        "Sincronizando Ligue 2 · corte 12 dic 2026, 03:58",
+        "Fuerza ajustada por rival · RED 1.00 / 1.08 · ANN 1.09 / 1.17",
+        "Ponderando 115.1 partidos por antigüedad y calidad del rival",
+        "Proyección de goles 1.63 – 1.53 · total 3.16",
+        "Simulando 121 marcadores con incertidumbre del ajuste",
+        "20 mercados listos · marcador proyectado 2–1"
+      ],
+      "inputsAsOf": "2026-12-12T03:58:59.689Z",
+      "publishedAt": "2026-12-12T03:58:59.689Z",
+      "source": "pitchlab-football-v2",
+      "picks": [
+        {
+          "profile": "conservadora",
+          "market": "totals",
+          "selection": "over_1.5",
+          "label": "Más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.8183625765907558,
+          "fairOdds": 1.2219522600433828
+        },
+        {
+          "profile": "intermedia",
+          "market": "double_chance",
+          "selection": "1x",
+          "label": "Red Star o empate",
+          "p": 0.6329411778337167,
+          "fairOdds": 1.5799256471550271
+        },
+        {
+          "profile": "arriesgada",
+          "market": "team_totals",
+          "selection": "home_under",
+          "label": "Red Star menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.5159076914734326,
+          "fairOdds": 1.9383312490341043
+        }
+      ],
+      "confidence": {
+        "score": 39,
+        "level": "baja",
+        "reasons": [
+          "Partido parejo",
+          "Muestra suficiente"
+        ]
+      },
+      "projectedScore": {
+        "home": 2,
+        "away": 1,
+        "p": 0.08610492857849057
+      },
+      "insights": {
+        "why": [
+          "Red Star gana en 41% de los escenarios; el empate, en 23%.",
+          "Annecy concede 17 % más que la media.",
+          "Annecy anota 9 % más que la media."
+        ]
+      },
+      "picksAt": "2026-12-12T03:58:59.689Z",
+      "matchContext": {
+        "stageName": "Regular season"
+      }
+    },
+    "ligue-2-2027-01-16-nantes-metz-rk4wki": {
+      "game": "ligue-2-2027-01-16-nantes-metz-rk4wki",
+      "model": {
+        "id": "pitchlab-statistical-ligue-2",
+        "version": "2.0.0",
+        "status": "candidate",
+        "label": "Modelo PitchLab · en validación"
+      },
+      "projection": {
+        "home": 1.3597060116130417,
+        "away": 1.5670785952187918,
+        "total": 2.9267846068318333,
+        "margin": -0.20737258360575006
+      },
+      "x12": [
+        0.3371751882654004,
+        0.23358678224575113,
+        0.4292380294888488
+      ],
+      "probabilities": [
+        {
+          "market": "h2h",
+          "selection": "Nantes gana",
+          "p": 0.3371751882654004,
+          "fairOdds": 2.965817280756943
+        },
+        {
+          "market": "h2h",
+          "selection": "Empate",
+          "p": 0.23358678224575113,
+          "fairOdds": 4.281064152627967
+        },
+        {
+          "market": "h2h",
+          "selection": "Metz gana",
+          "p": 0.4292380294888488,
+          "fairOdds": 2.3297096978821608
+        },
+        {
+          "market": "double_chance",
+          "selection": "Nantes o empate",
+          "p": 0.5707619705111515,
+          "fairOdds": 1.7520438495655906
+        },
+        {
+          "market": "double_chance",
+          "selection": "Metz o empate",
+          "p": 0.6628248117346,
+          "fairOdds": 1.5086942768225875
+        },
+        {
+          "market": "double_chance",
+          "selection": "Sin empate",
+          "p": 0.7664132177542492,
+          "fairOdds": 1.304779167209836
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.7839386692200645,
+          "fairOdds": 1.2756099925455822
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 2.5 goles",
+          "line": 2.5,
+          "p": 0.5602077034031756,
+          "fairOdds": 1.7850522117513805
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 2.5 goles",
+          "line": 2.5,
+          "p": 0.4397922965968244,
+          "fairOdds": 2.2738006275647455
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 3.5 goles",
+          "line": 3.5,
+          "p": 0.33636904761268926,
+          "fairOdds": 2.972925146048057
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 3.5 goles",
+          "line": 3.5,
+          "p": 0.6636309523873107,
+          "fairOdds": 1.506861601922956
+        },
+        {
+          "market": "btts",
+          "selection": "Sí",
+          "p": 0.5824715774485083,
+          "fairOdds": 1.7168219681730343
+        },
+        {
+          "market": "btts",
+          "selection": "No",
+          "p": 0.4175284225514917,
+          "fairOdds": 2.3950465309380826
+        },
+        {
+          "market": "team_totals",
+          "selection": "Nantes más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.39417781429963994,
+          "fairOdds": 2.5369261377045325
+        },
+        {
+          "market": "team_totals",
+          "selection": "Nantes menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.6058221857003601,
+          "fairOdds": 1.6506493548828212
+        },
+        {
+          "market": "team_totals",
+          "selection": "Metz más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.4643687045183875,
+          "fairOdds": 2.1534612265422446
+        },
+        {
+          "market": "team_totals",
+          "selection": "Metz menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.5356312954816125,
+          "fairOdds": 1.866955886326341
+        },
+        {
+          "market": "correct_score",
+          "selection": "1–1",
+          "p": 0.10843599137825037,
+          "fairOdds": 9.222030317514815
+        },
+        {
+          "market": "correct_score",
+          "selection": "0–1",
+          "p": 0.08965408997220752,
+          "fairOdds": 11.15398082017225
+        },
+        {
+          "market": "correct_score",
+          "selection": "1–2",
+          "p": 0.08943564265272928,
+          "fairOdds": 11.18122451339576
+        }
+      ],
+      "marketGroups": [
+        {
+          "group": "Resultado",
+          "rows": [
+            {
+              "market": "h2h",
+              "selection": "home",
+              "label": "Nantes gana",
+              "p": 0.3371751882654004,
+              "fairOdds": 2.965817280756943
+            },
+            {
+              "market": "h2h",
+              "selection": "draw",
+              "label": "Empate",
+              "p": 0.23358678224575113,
+              "fairOdds": 4.281064152627967
+            },
+            {
+              "market": "h2h",
+              "selection": "away",
+              "label": "Metz gana",
+              "p": 0.4292380294888488,
+              "fairOdds": 2.3297096978821608
+            }
+          ]
+        },
+        {
+          "group": "Doble oportunidad",
+          "rows": [
+            {
+              "market": "double_chance",
+              "selection": "1x",
+              "label": "Nantes o empate",
+              "p": 0.5707619705111515,
+              "fairOdds": 1.7520438495655906
+            },
+            {
+              "market": "double_chance",
+              "selection": "x2",
+              "label": "Metz o empate",
+              "p": 0.6628248117346,
+              "fairOdds": 1.5086942768225875
+            },
+            {
+              "market": "double_chance",
+              "selection": "12",
+              "label": "Sin empate",
+              "p": 0.7664132177542492,
+              "fairOdds": 1.304779167209836
+            }
+          ]
+        },
+        {
+          "group": "Goles totales",
+          "rows": [
+            {
+              "market": "totals",
+              "selection": "over_1.5",
+              "label": "Más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.7839386692200645,
+              "fairOdds": 1.2756099925455822
+            },
+            {
+              "market": "totals",
+              "selection": "over_2.5",
+              "label": "Más de 2.5 goles",
+              "line": 2.5,
+              "p": 0.5602077034031756,
+              "fairOdds": 1.7850522117513805
+            },
+            {
+              "market": "totals",
+              "selection": "under_2.5",
+              "label": "Menos de 2.5 goles",
+              "line": 2.5,
+              "p": 0.4397922965968244,
+              "fairOdds": 2.2738006275647455
+            },
+            {
+              "market": "totals",
+              "selection": "over_3.5",
+              "label": "Más de 3.5 goles",
+              "line": 3.5,
+              "p": 0.33636904761268926,
+              "fairOdds": 2.972925146048057
+            },
+            {
+              "market": "totals",
+              "selection": "under_3.5",
+              "label": "Menos de 3.5 goles",
+              "line": 3.5,
+              "p": 0.6636309523873107,
+              "fairOdds": 1.506861601922956
+            }
+          ]
+        },
+        {
+          "group": "Ambos anotan",
+          "rows": [
+            {
+              "market": "btts",
+              "selection": "yes",
+              "label": "Sí",
+              "p": 0.5824715774485083,
+              "fairOdds": 1.7168219681730343
+            },
+            {
+              "market": "btts",
+              "selection": "no",
+              "label": "No",
+              "p": 0.4175284225514917,
+              "fairOdds": 2.3950465309380826
+            }
+          ]
+        },
+        {
+          "group": "Goles por equipo (1.5)",
+          "rows": [
+            {
+              "market": "team_totals",
+              "selection": "home_over",
+              "label": "Nantes más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.39417781429963994,
+              "fairOdds": 2.5369261377045325
+            },
+            {
+              "market": "team_totals",
+              "selection": "home_under",
+              "label": "Nantes menos de 1.5 goles",
+              "line": 1.5,
+              "p": 0.6058221857003601,
+              "fairOdds": 1.6506493548828212
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_over",
+              "label": "Metz más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.4643687045183875,
+              "fairOdds": 2.1534612265422446
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_under",
+              "label": "Metz menos de 1.5 goles",
+              "line": 1.5,
+              "p": 0.5356312954816125,
+              "fairOdds": 1.866955886326341
+            }
+          ]
+        },
+        {
+          "group": "Marcador exacto (más probables)",
+          "rows": [
+            {
+              "market": "correct_score",
+              "selection": "1-1",
+              "label": "1–1",
+              "p": 0.10843599137825037,
+              "fairOdds": 9.222030317514815
+            },
+            {
+              "market": "correct_score",
+              "selection": "0-1",
+              "label": "0–1",
+              "p": 0.08965408997220752,
+              "fairOdds": 11.15398082017225
+            },
+            {
+              "market": "correct_score",
+              "selection": "1-2",
+              "label": "1–2",
+              "p": 0.08943564265272928,
+              "fairOdds": 11.18122451339576
+            }
+          ]
+        }
+      ],
+      "mostLikelyScore": {
+        "home": 1,
+        "away": 1,
+        "p": 0.10843599137825037
+      },
+      "factors": [
+        {
+          "key": "home_attack",
+          "label": "Ataque local",
+          "value": "1.28 goles/partido",
+          "detail": "7 % menos que la media · 15 partidos"
+        },
+        {
+          "key": "away_defense",
+          "label": "Defensa visitante",
+          "value": "1.38 concedidos/partido",
+          "detail": "5 % más que la media · 14 partidos"
+        },
+        {
+          "key": "away_attack",
+          "label": "Ataque visitante",
+          "value": "1.57 goles/partido",
+          "detail": "18 % más que la media · ajustado por rival"
+        },
+        {
+          "key": "home_defense",
+          "label": "Defensa local",
+          "value": "1.33 concedidos/partido",
+          "detail": "en la media de la liga · ajustado por rival"
+        },
+        {
+          "key": "home_advantage",
+          "label": "Localía",
+          "value": "×1.06",
+          "detail": "estimada de 131 partidos"
+        },
+        {
+          "key": "uncertainty",
+          "label": "Intervalo 90%",
+          "value": "goles 2.2–3.9",
+          "detail": "local 18%–54% · 131 partidos"
+        },
+        {
+          "key": "home_position",
+          "label": "Posición local",
+          "value": "12.º · 17 pts",
+          "detail": "de 18 equipos"
+        },
+        {
+          "key": "away_position",
+          "label": "Posición visitante",
+          "value": "6.º · 23 pts",
+          "detail": "de 18 equipos"
+        },
+        {
+          "key": "home_form",
+          "label": "Forma local",
+          "value": "E-G-G-E-E · 9 pts",
+          "detail": "7 goles a favor · 4 en contra"
+        },
+        {
+          "key": "away_form",
+          "label": "Forma visitante",
+          "value": "E-P-G-G-G · 10 pts",
+          "detail": "10 goles a favor · 7 en contra"
+        }
+      ],
+      "steps": [
+        "Sincronizando Ligue 2 · corte 12 dic 2026, 03:58",
+        "Fuerza ajustada por rival · NAN 0.93 / 1.02 · MET 1.18 / 1.05",
+        "Ponderando 115.1 partidos por antigüedad y calidad del rival",
+        "Proyección de goles 1.36 – 1.57 · total 2.93",
+        "Simulando 121 marcadores con incertidumbre del ajuste",
+        "20 mercados listos · marcador proyectado 1–2"
+      ],
+      "inputsAsOf": "2026-12-12T03:58:59.689Z",
+      "publishedAt": "2026-12-12T03:58:59.689Z",
+      "source": "pitchlab-football-v2",
+      "picks": [
+        {
+          "profile": "conservadora",
+          "market": "totals",
+          "selection": "over_1.5",
+          "label": "Más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.7839386692200645,
+          "fairOdds": 1.2756099925455822
+        },
+        {
+          "profile": "intermedia",
+          "market": "totals",
+          "selection": "under_3.5",
+          "label": "Menos de 3.5 goles",
+          "line": 3.5,
+          "p": 0.6636309523873107,
+          "fairOdds": 1.506861601922956
+        },
+        {
+          "profile": "arriesgada",
+          "market": "team_totals",
+          "selection": "away_over",
+          "label": "Metz más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.4643687045183875,
+          "fairOdds": 2.1534612265422446
+        }
+      ],
+      "confidence": {
+        "score": 43,
+        "level": "baja",
+        "reasons": [
+          "Muestra suficiente"
+        ]
+      },
+      "projectedScore": {
+        "home": 1,
+        "away": 2,
+        "p": 0.08943564265272928
+      },
+      "insights": {
+        "why": [
+          "Se esperan 2.9 goles: 1.4 de Nantes y 1.6 de Metz.",
+          "Metz anota 18 % más que la media."
+        ]
+      },
+      "picksAt": "2026-12-12T03:58:59.689Z",
+      "matchContext": {
+        "stageName": "Regular season"
+      }
+    },
+    "ligue-2-2027-01-16-saint-etienne-boulogne-cote--b5tmgn": {
+      "game": "ligue-2-2027-01-16-saint-etienne-boulogne-cote--b5tmgn",
+      "model": {
+        "id": "pitchlab-statistical-ligue-2",
+        "version": "2.0.0",
+        "status": "candidate",
+        "label": "Modelo PitchLab · en validación"
+      },
+      "projection": {
+        "home": 1.4237711397576909,
+        "away": 0.9401035735906291,
+        "total": 2.36387471334832,
+        "margin": 0.48366756616706175
+      },
+      "x12": [
+        0.48869526236777777,
+        0.2563026759060162,
+        0.25500206172620654
+      ],
+      "probabilities": [
+        {
+          "market": "h2h",
+          "selection": "Saint-Étienne gana",
+          "p": 0.48869526236777777,
+          "fairOdds": 2.0462649773908166
+        },
+        {
+          "market": "h2h",
+          "selection": "Empate",
+          "p": 0.2563026759060162,
+          "fairOdds": 3.901636986289955
+        },
+        {
+          "market": "h2h",
+          "selection": "US Boulogne Côte-d'Opa gana",
+          "p": 0.25500206172620654,
+          "fairOdds": 3.92153692103749
+        },
+        {
+          "market": "double_chance",
+          "selection": "Saint-Étienne o empate",
+          "p": 0.7449979382737939,
+          "fairOdds": 1.342285593859577
+        },
+        {
+          "market": "double_chance",
+          "selection": "US Boulogne Côte-d'Opa o empate",
+          "p": 0.5113047376322227,
+          "fairOdds": 1.9557808218849162
+        },
+        {
+          "market": "double_chance",
+          "selection": "Sin empate",
+          "p": 0.7436973240939844,
+          "fairOdds": 1.3446330484222981
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.6773157861032878,
+          "fairOdds": 1.4764162013012705
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 2.5 goles",
+          "line": 2.5,
+          "p": 0.42082493719644054,
+          "fairOdds": 2.3762850335392582
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 2.5 goles",
+          "line": 2.5,
+          "p": 0.5791750628035595,
+          "fairOdds": 1.7265936747334942
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 3.5 goles",
+          "line": 3.5,
+          "p": 0.21376097614501544,
+          "fairOdds": 4.678122349710828
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 3.5 goles",
+          "line": 3.5,
+          "p": 0.7862390238549846,
+          "fairOdds": 1.2718778509580082
+        },
+        {
+          "market": "btts",
+          "selection": "Sí",
+          "p": 0.4563688520874958,
+          "fairOdds": 2.191210016691232
+        },
+        {
+          "market": "btts",
+          "selection": "No",
+          "p": 0.5436311479125042,
+          "fairOdds": 1.8394825311976917
+        },
+        {
+          "market": "team_totals",
+          "selection": "Saint-Étienne más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.41634554456333095,
+          "fairOdds": 2.4018510899373595
+        },
+        {
+          "market": "team_totals",
+          "selection": "Saint-Étienne menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.583654455436669,
+          "fairOdds": 1.7133425277321601
+        },
+        {
+          "market": "team_totals",
+          "selection": "US Boulogne Côte-d'Opa más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.24222002665797304,
+          "fairOdds": 4.128477788552351
+        },
+        {
+          "market": "team_totals",
+          "selection": "US Boulogne Côte-d'Opa menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.757779973342027,
+          "fairOdds": 1.3196442703410507
+        },
+        {
+          "market": "correct_score",
+          "selection": "1–0",
+          "p": 0.14020755575564292,
+          "fairOdds": 7.132283239733698
+        },
+        {
+          "market": "correct_score",
+          "selection": "1–1",
+          "p": 0.11959744378504185,
+          "fairOdds": 8.361382721501535
+        },
+        {
+          "market": "correct_score",
+          "selection": "2–0",
+          "p": 0.09533069918174336,
+          "fairOdds": 10.489800332771592
+        }
+      ],
+      "marketGroups": [
+        {
+          "group": "Resultado",
+          "rows": [
+            {
+              "market": "h2h",
+              "selection": "home",
+              "label": "Saint-Étienne gana",
+              "p": 0.48869526236777777,
+              "fairOdds": 2.0462649773908166
+            },
+            {
+              "market": "h2h",
+              "selection": "draw",
+              "label": "Empate",
+              "p": 0.2563026759060162,
+              "fairOdds": 3.901636986289955
+            },
+            {
+              "market": "h2h",
+              "selection": "away",
+              "label": "US Boulogne Côte-d'Opa gana",
+              "p": 0.25500206172620654,
+              "fairOdds": 3.92153692103749
+            }
+          ]
+        },
+        {
+          "group": "Doble oportunidad",
+          "rows": [
+            {
+              "market": "double_chance",
+              "selection": "1x",
+              "label": "Saint-Étienne o empate",
+              "p": 0.7449979382737939,
+              "fairOdds": 1.342285593859577
+            },
+            {
+              "market": "double_chance",
+              "selection": "x2",
+              "label": "US Boulogne Côte-d'Opa o empate",
+              "p": 0.5113047376322227,
+              "fairOdds": 1.9557808218849162
+            },
+            {
+              "market": "double_chance",
+              "selection": "12",
+              "label": "Sin empate",
+              "p": 0.7436973240939844,
+              "fairOdds": 1.3446330484222981
+            }
+          ]
+        },
+        {
+          "group": "Goles totales",
+          "rows": [
+            {
+              "market": "totals",
+              "selection": "over_1.5",
+              "label": "Más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.6773157861032878,
+              "fairOdds": 1.4764162013012705
+            },
+            {
+              "market": "totals",
+              "selection": "over_2.5",
+              "label": "Más de 2.5 goles",
+              "line": 2.5,
+              "p": 0.42082493719644054,
+              "fairOdds": 2.3762850335392582
+            },
+            {
+              "market": "totals",
+              "selection": "under_2.5",
+              "label": "Menos de 2.5 goles",
+              "line": 2.5,
+              "p": 0.5791750628035595,
+              "fairOdds": 1.7265936747334942
+            },
+            {
+              "market": "totals",
+              "selection": "over_3.5",
+              "label": "Más de 3.5 goles",
+              "line": 3.5,
+              "p": 0.21376097614501544,
+              "fairOdds": 4.678122349710828
+            },
+            {
+              "market": "totals",
+              "selection": "under_3.5",
+              "label": "Menos de 3.5 goles",
+              "line": 3.5,
+              "p": 0.7862390238549846,
+              "fairOdds": 1.2718778509580082
+            }
+          ]
+        },
+        {
+          "group": "Ambos anotan",
+          "rows": [
+            {
+              "market": "btts",
+              "selection": "yes",
+              "label": "Sí",
+              "p": 0.4563688520874958,
+              "fairOdds": 2.191210016691232
+            },
+            {
+              "market": "btts",
+              "selection": "no",
+              "label": "No",
+              "p": 0.5436311479125042,
+              "fairOdds": 1.8394825311976917
+            }
+          ]
+        },
+        {
+          "group": "Goles por equipo (1.5)",
+          "rows": [
+            {
+              "market": "team_totals",
+              "selection": "home_over",
+              "label": "Saint-Étienne más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.41634554456333095,
+              "fairOdds": 2.4018510899373595
+            },
+            {
+              "market": "team_totals",
+              "selection": "home_under",
+              "label": "Saint-Étienne menos de 1.5 goles",
+              "line": 1.5,
+              "p": 0.583654455436669,
+              "fairOdds": 1.7133425277321601
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_over",
+              "label": "US Boulogne Côte-d'Opa más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.24222002665797304,
+              "fairOdds": 4.128477788552351
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_under",
+              "label": "US Boulogne Côte-d'Opa menos de 1.5 goles",
+              "line": 1.5,
+              "p": 0.757779973342027,
+              "fairOdds": 1.3196442703410507
+            }
+          ]
+        },
+        {
+          "group": "Marcador exacto (más probables)",
+          "rows": [
+            {
+              "market": "correct_score",
+              "selection": "1-0",
+              "label": "1–0",
+              "p": 0.14020755575564292,
+              "fairOdds": 7.132283239733698
+            },
+            {
+              "market": "correct_score",
+              "selection": "1-1",
+              "label": "1–1",
+              "p": 0.11959744378504185,
+              "fairOdds": 8.361382721501535
+            },
+            {
+              "market": "correct_score",
+              "selection": "2-0",
+              "label": "2–0",
+              "p": 0.09533069918174336,
+              "fairOdds": 10.489800332771592
+            }
+          ]
+        }
+      ],
+      "mostLikelyScore": {
+        "home": 1,
+        "away": 0,
+        "p": 0.14020755575564292
+      },
+      "factors": [
+        {
+          "key": "home_attack",
+          "label": "Ataque local",
+          "value": "1.34 goles/partido",
+          "detail": "17 % más que la media · 14 partidos"
+        },
+        {
+          "key": "away_defense",
+          "label": "Defensa visitante",
+          "value": "1.14 concedidos/partido",
+          "detail": "12 % menos que la media · 15 partidos"
+        },
+        {
+          "key": "away_attack",
+          "label": "Ataque visitante",
+          "value": "0.94 goles/partido",
+          "detail": "5 % menos que la media · ajustado por rival"
+        },
+        {
+          "key": "home_defense",
+          "label": "Defensa local",
+          "value": "0.99 concedidos/partido",
+          "detail": "24 % menos que la media · ajustado por rival"
+        },
+        {
+          "key": "home_advantage",
+          "label": "Localía",
+          "value": "×1.06",
+          "detail": "estimada de 131 partidos"
+        },
+        {
+          "key": "uncertainty",
+          "label": "Intervalo 90%",
+          "value": "goles 1.7–3.3",
+          "detail": "local 30%–68% · 131 partidos"
+        },
+        {
+          "key": "home_position",
+          "label": "Posición local",
+          "value": "1.º · 32 pts",
+          "detail": "de 18 equipos"
+        },
+        {
+          "key": "away_position",
+          "label": "Posición visitante",
+          "value": "11.º · 19 pts",
+          "detail": "de 18 equipos"
+        },
+        {
+          "key": "home_form",
+          "label": "Forma local",
+          "value": "G-P-G-G-E · 10 pts",
+          "detail": "4 goles a favor · 3 en contra"
+        },
+        {
+          "key": "away_form",
+          "label": "Forma visitante",
+          "value": "P-G-P-G-G · 9 pts",
+          "detail": "11 goles a favor · 8 en contra"
+        }
+      ],
+      "steps": [
+        "Sincronizando Ligue 2 · corte 12 dic 2026, 03:58",
+        "Fuerza ajustada por rival · SAI 1.17 / 0.76 · BOU 0.95 / 0.88",
+        "Ponderando 115.1 partidos por antigüedad y calidad del rival",
+        "Proyección de goles 1.42 – 0.94 · total 2.36",
+        "Simulando 121 marcadores con incertidumbre del ajuste",
+        "20 mercados listos · marcador proyectado 1–0"
+      ],
+      "inputsAsOf": "2026-12-12T03:58:59.689Z",
+      "publishedAt": "2026-12-12T03:58:59.689Z",
+      "source": "pitchlab-football-v2",
+      "picks": [
+        {
+          "profile": "conservadora",
+          "market": "totals",
+          "selection": "under_3.5",
+          "label": "Menos de 3.5 goles",
+          "line": 3.5,
+          "p": 0.7862390238549846,
+          "fairOdds": 1.2718778509580082
+        },
+        {
+          "profile": "intermedia",
+          "market": "totals",
+          "selection": "over_1.5",
+          "label": "Más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.6773157861032878,
+          "fairOdds": 1.4764162013012705
+        },
+        {
+          "profile": "arriesgada",
+          "market": "double_chance",
+          "selection": "x2",
+          "label": "US Boulogne Côte-d'Opa o empate",
+          "p": 0.5113047376322227,
+          "fairOdds": 1.9557808218849162
+        }
+      ],
+      "confidence": {
+        "score": 51,
+        "level": "media",
+        "reasons": [
+          "Muestra suficiente"
+        ]
+      },
+      "projectedScore": {
+        "home": 1,
+        "away": 0,
+        "p": 0.14020755575564292
+      },
+      "insights": {
+        "why": [
+          "Se esperan 2.4 goles: 1.4 de Saint-Étienne y 0.9 de US Boulogne Côte-d'Opa.",
+          "Saint-Étienne concede 24 % menos que la media.",
+          "Saint-Étienne anota 17 % más que la media."
+        ]
+      },
+      "picksAt": "2026-12-12T03:58:59.689Z",
+      "matchContext": {
+        "stageName": "Regular season"
+      }
     }
   },
   "standings": [
@@ -20003,18 +18911,18 @@
       "name": "Nancy",
       "shortName": "Nancy",
       "code": "NAN",
-      "played": 14,
+      "played": 15,
       "won": 9,
-      "drawn": 2,
+      "drawn": 3,
       "lost": 3,
-      "goalsFor": 18,
-      "goalsAgainst": 9,
-      "points": 29,
+      "goalsFor": 19,
+      "goalsAgainst": 10,
+      "points": 30,
       "form": [
         "W",
         "W",
         "W",
-        "W",
+        "D",
         "D"
       ]
     },
@@ -20059,6 +18967,26 @@
       ]
     },
     {
+      "teamId": "ligue-2.usl-dunkerque",
+      "name": "USL Dunkerque",
+      "shortName": "USL Dunkerque",
+      "code": "USL",
+      "played": 15,
+      "won": 7,
+      "drawn": 3,
+      "lost": 5,
+      "goalsFor": 27,
+      "goalsAgainst": 23,
+      "points": 24,
+      "form": [
+        "L",
+        "W",
+        "W",
+        "W",
+        "W"
+      ]
+    },
+    {
       "teamId": "ligue-2.metz",
       "name": "Metz",
       "shortName": "Metz",
@@ -20079,23 +19007,43 @@
       ]
     },
     {
-      "teamId": "ligue-2.usl-dunkerque",
-      "name": "USL Dunkerque",
-      "shortName": "USL Dunkerque",
-      "code": "USL",
-      "played": 14,
+      "teamId": "ligue-2.dijon",
+      "name": "Dijon",
+      "shortName": "Dijon",
+      "code": "DIJ",
+      "played": 15,
+      "won": 6,
+      "drawn": 4,
+      "lost": 5,
+      "goalsFor": 22,
+      "goalsAgainst": 20,
+      "points": 22,
+      "form": [
+        "W",
+        "W",
+        "L",
+        "D",
+        "W"
+      ]
+    },
+    {
+      "teamId": "ligue-2.annecy",
+      "name": "Annecy FC",
+      "shortName": "Annecy",
+      "code": "ANN",
+      "played": 15,
       "won": 6,
       "drawn": 3,
-      "lost": 5,
+      "lost": 6,
       "goalsFor": 23,
-      "goalsAgainst": 21,
+      "goalsAgainst": 25,
       "points": 21,
       "form": [
-        "D",
+        "L",
         "L",
         "W",
-        "W",
-        "W"
+        "D",
+        "D"
       ]
     },
     {
@@ -20119,26 +19067,6 @@
       ]
     },
     {
-      "teamId": "ligue-2.annecy",
-      "name": "Annecy FC",
-      "shortName": "Annecy",
-      "code": "ANN",
-      "played": 14,
-      "won": 6,
-      "drawn": 2,
-      "lost": 6,
-      "goalsFor": 21,
-      "goalsAgainst": 23,
-      "points": 20,
-      "form": [
-        "W",
-        "L",
-        "L",
-        "W",
-        "D"
-      ]
-    },
-    {
       "teamId": "ligue-2.red-star",
       "name": "Red Star FC",
       "shortName": "Red Star",
@@ -20159,62 +19087,22 @@
       ]
     },
     {
-      "teamId": "ligue-2.dijon",
-      "name": "Dijon",
-      "shortName": "Dijon",
-      "code": "DIJ",
-      "played": 14,
-      "won": 5,
-      "drawn": 4,
-      "lost": 5,
-      "goalsFor": 21,
-      "goalsAgainst": 20,
-      "points": 19,
-      "form": [
-        "L",
-        "W",
-        "W",
-        "L",
-        "D"
-      ]
-    },
-    {
-      "teamId": "ligue-2.guingamp",
-      "name": "Guingamp",
-      "shortName": "Guingamp",
-      "code": "GUI",
-      "played": 14,
-      "won": 5,
-      "drawn": 2,
-      "lost": 7,
-      "goalsFor": 19,
-      "goalsAgainst": 22,
-      "points": 17,
-      "form": [
-        "W",
-        "W",
-        "L",
-        "L",
-        "W"
-      ]
-    },
-    {
       "teamId": "ligue-2.boulogne-cote-d-opale",
       "name": "US Boulogne Côte-d'Opale",
       "shortName": "US Boulogne Côte-d'Opa",
       "code": "BOU",
-      "played": 14,
-      "won": 3,
+      "played": 15,
+      "won": 4,
       "drawn": 7,
       "lost": 4,
-      "goalsFor": 15,
-      "goalsAgainst": 13,
-      "points": 16,
+      "goalsFor": 18,
+      "goalsAgainst": 15,
+      "points": 19,
       "form": [
-        "D",
         "L",
         "W",
         "L",
+        "W",
         "W"
       ]
     },
@@ -20223,19 +19111,39 @@
       "name": "Nantes",
       "shortName": "Nantes",
       "code": "NAN",
-      "played": 14,
+      "played": 15,
       "won": 4,
-      "drawn": 4,
+      "drawn": 5,
       "lost": 6,
-      "goalsFor": 16,
-      "goalsAgainst": 19,
-      "points": 16,
+      "goalsFor": 18,
+      "goalsAgainst": 21,
+      "points": 17,
       "form": [
-        "L",
         "D",
         "W",
         "W",
+        "D",
         "D"
+      ]
+    },
+    {
+      "teamId": "ligue-2.guingamp",
+      "name": "Guingamp",
+      "shortName": "Guingamp",
+      "code": "GUI",
+      "played": 15,
+      "won": 5,
+      "drawn": 2,
+      "lost": 8,
+      "goalsFor": 19,
+      "goalsAgainst": 23,
+      "points": 17,
+      "form": [
+        "W",
+        "L",
+        "L",
+        "W",
+        "L"
       ]
     },
     {
@@ -20243,18 +19151,18 @@
       "name": "Rodez AF",
       "shortName": "Rodez AF",
       "code": "ROD",
-      "played": 14,
+      "played": 15,
       "won": 5,
       "drawn": 1,
-      "lost": 8,
-      "goalsFor": 20,
-      "goalsAgainst": 25,
+      "lost": 9,
+      "goalsFor": 22,
+      "goalsAgainst": 28,
       "points": 16,
       "form": [
         "W",
-        "W",
         "L",
         "W",
+        "L",
         "L"
       ]
     },
@@ -20263,19 +19171,19 @@
       "name": "Stade Lavallois",
       "shortName": "Stade Lavallois",
       "code": "STA",
-      "played": 14,
+      "played": 15,
       "won": 3,
       "drawn": 4,
-      "lost": 7,
-      "goalsFor": 18,
-      "goalsAgainst": 26,
+      "lost": 8,
+      "goalsFor": 20,
+      "goalsAgainst": 30,
       "points": 13,
       "form": [
-        "L",
         "W",
         "L",
         "W",
-        "D"
+        "D",
+        "L"
       ]
     },
     {
@@ -20303,19 +19211,19 @@
       "name": "Clermont Foot",
       "shortName": "Clermont Foot",
       "code": "CLE",
-      "played": 14,
+      "played": 15,
       "won": 1,
-      "drawn": 8,
+      "drawn": 9,
       "lost": 5,
-      "goalsFor": 13,
-      "goalsAgainst": 22,
-      "points": 11,
+      "goalsFor": 14,
+      "goalsAgainst": 23,
+      "points": 12,
       "form": [
-        "L",
         "D",
         "W",
         "L",
-        "L"
+        "L",
+        "D"
       ]
     },
     {

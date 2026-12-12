@@ -5,7 +5,7 @@
   "season": "nhl-2026-27",
   "seasonLabel": "Temporada 2026-27",
   "periodLabel": "10 dic – 14 dic",
-  "updatedAt": "2026-12-11T21:19:55.512Z",
+  "updatedAt": "2026-12-12T03:58:05.329Z",
   "source": "bzzoiro",
   "provenance": "derived",
   "isDemo": false,
@@ -388,7 +388,7 @@
       "result": {
         "home": 1,
         "away": 5,
-        "observedAt": "2026-12-11T21:18:48.095Z",
+        "observedAt": "2026-12-12T03:56:54.874Z",
         "source": "bzzoiro"
       }
     },
@@ -416,7 +416,7 @@
       "result": {
         "home": 2,
         "away": 0,
-        "observedAt": "2026-12-11T21:18:48.095Z",
+        "observedAt": "2026-12-12T03:56:54.874Z",
         "source": "bzzoiro"
       }
     },
@@ -444,7 +444,7 @@
       "result": {
         "home": 3,
         "away": 4,
-        "observedAt": "2026-12-11T21:18:48.095Z",
+        "observedAt": "2026-12-12T03:56:54.874Z",
         "source": "bzzoiro"
       }
     },
@@ -472,7 +472,7 @@
       "result": {
         "home": 1,
         "away": 3,
-        "observedAt": "2026-12-11T21:18:48.095Z",
+        "observedAt": "2026-12-12T03:56:54.874Z",
         "source": "bzzoiro"
       }
     },
@@ -500,7 +500,7 @@
       "result": {
         "home": 5,
         "away": 2,
-        "observedAt": "2026-12-11T21:18:48.095Z",
+        "observedAt": "2026-12-12T03:56:54.874Z",
         "source": "bzzoiro"
       }
     },
@@ -528,7 +528,7 @@
       "result": {
         "home": 7,
         "away": 4,
-        "observedAt": "2026-12-11T21:18:48.095Z",
+        "observedAt": "2026-12-12T03:56:54.874Z",
         "source": "bzzoiro"
       }
     },
@@ -556,7 +556,7 @@
       "result": {
         "home": 2,
         "away": 3,
-        "observedAt": "2026-12-11T21:18:48.095Z",
+        "observedAt": "2026-12-12T03:56:54.874Z",
         "source": "bzzoiro"
       }
     },
@@ -584,7 +584,7 @@
       "result": {
         "home": 5,
         "away": 2,
-        "observedAt": "2026-12-11T21:18:48.095Z",
+        "observedAt": "2026-12-12T03:56:54.874Z",
         "source": "bzzoiro"
       }
     },
@@ -612,7 +612,7 @@
       "result": {
         "home": 1,
         "away": 5,
-        "observedAt": "2026-12-11T21:18:48.095Z",
+        "observedAt": "2026-12-12T03:56:54.874Z",
         "source": "bzzoiro"
       }
     },
@@ -640,7 +640,7 @@
       "result": {
         "home": 3,
         "away": 1,
-        "observedAt": "2026-12-11T21:18:48.095Z",
+        "observedAt": "2026-12-12T03:56:54.874Z",
         "source": "bzzoiro"
       }
     },
@@ -668,7 +668,7 @@
       "result": {
         "home": 3,
         "away": 6,
-        "observedAt": "2026-12-11T21:18:48.095Z",
+        "observedAt": "2026-12-12T03:56:54.874Z",
         "source": "bzzoiro"
       }
     },
@@ -677,7 +677,7 @@
       "league": "nhl",
       "season": "nhl-2026-27",
       "startTime": "2026-12-12T00:00:00.000Z",
-      "status": "scheduled",
+      "status": "in_progress",
       "home": {
         "id": "nhl.carolina-hurricanes",
         "league": "nhl",
@@ -692,6 +692,7 @@
         "shortName": "Islanders",
         "code": "NYI"
       },
+      "referee": "Tom Chmielewski",
       "neutralSite": false
     },
     {
@@ -699,7 +700,7 @@
       "league": "nhl",
       "season": "nhl-2026-27",
       "startTime": "2026-12-12T00:00:00.000Z",
-      "status": "scheduled",
+      "status": "in_progress",
       "home": {
         "id": "nhl.detroit-red-wings",
         "league": "nhl",
@@ -714,6 +715,7 @@
         "shortName": "Rangers",
         "code": "NYR"
       },
+      "referee": "Frederick L'Ecuyer",
       "neutralSite": false
     },
     {
@@ -721,7 +723,7 @@
       "league": "nhl",
       "season": "nhl-2026-27",
       "startTime": "2026-12-12T00:00:00.000Z",
-      "status": "scheduled",
+      "status": "in_progress",
       "home": {
         "id": "nhl.philadelphia-flyers",
         "league": "nhl",
@@ -736,6 +738,7 @@
         "shortName": "Flames",
         "code": "CGY"
       },
+      "referee": "Jon McIsaac",
       "neutralSite": false
     },
     {
@@ -743,7 +746,7 @@
       "league": "nhl",
       "season": "nhl-2026-27",
       "startTime": "2026-12-12T03:00:00.000Z",
-      "status": "scheduled",
+      "status": "in_progress",
       "home": {
         "id": "nhl.san-jose-sharks",
         "league": "nhl",
@@ -1153,6 +1156,94 @@
         "name": "Buffalo Sabres",
         "shortName": "Sabres",
         "code": "BUF"
+      },
+      "neutralSite": false
+    },
+    {
+      "id": "nhl-2026-12-15-fla-phi",
+      "league": "nhl",
+      "season": "nhl-2026-27",
+      "startTime": "2026-12-15T00:00:00.000Z",
+      "status": "scheduled",
+      "home": {
+        "id": "nhl.philadelphia-flyers",
+        "league": "nhl",
+        "name": "Philadelphia Flyers",
+        "shortName": "Flyers",
+        "code": "PHI"
+      },
+      "away": {
+        "id": "nhl.florida-panthers",
+        "league": "nhl",
+        "name": "Florida Panthers",
+        "shortName": "Panthers",
+        "code": "FLA"
+      },
+      "neutralSite": false
+    },
+    {
+      "id": "nhl-2026-12-15-edm-mtl",
+      "league": "nhl",
+      "season": "nhl-2026-27",
+      "startTime": "2026-12-15T00:30:00.000Z",
+      "status": "scheduled",
+      "home": {
+        "id": "nhl.montreal-canadiens",
+        "league": "nhl",
+        "name": "Montréal Canadiens",
+        "shortName": "Canadiens",
+        "code": "MTL"
+      },
+      "away": {
+        "id": "nhl.edmonton-oilers",
+        "league": "nhl",
+        "name": "Edmonton Oilers",
+        "shortName": "Oilers",
+        "code": "EDM"
+      },
+      "neutralSite": false
+    },
+    {
+      "id": "nhl-2026-12-15-uta-col",
+      "league": "nhl",
+      "season": "nhl-2026-27",
+      "startTime": "2026-12-15T02:00:00.000Z",
+      "status": "scheduled",
+      "home": {
+        "id": "nhl.colorado-avalanche",
+        "league": "nhl",
+        "name": "Colorado Avalanche",
+        "shortName": "Avalanche",
+        "code": "COL"
+      },
+      "away": {
+        "id": "nhl.utah-mammoth",
+        "league": "nhl",
+        "name": "Utah Mammoth",
+        "shortName": "Mammoth",
+        "code": "UTA"
+      },
+      "neutralSite": false
+    },
+    {
+      "id": "nhl-2026-12-15-van-sjs",
+      "league": "nhl",
+      "season": "nhl-2026-27",
+      "startTime": "2026-12-15T03:00:00.000Z",
+      "status": "scheduled",
+      "home": {
+        "id": "nhl.san-jose-sharks",
+        "league": "nhl",
+        "name": "San Jose Sharks",
+        "shortName": "Sharks",
+        "code": "SJS"
+      },
+      "away": {
+        "id": "nhl.vancouver-canucks",
+        "league": "nhl",
+        "name": "Vancouver Canucks",
+        "shortName": "Canucks",
+        "code": "VAN"
       },
       "neutralSite": false
     }
@@ -4352,6 +4443,9 @@
           "Hurricanes gana en 76 % de los escenarios.",
           "Se esperan 5.80 goles: 3.75 de Hurricanes y 2.05 de Islanders."
         ]
+      },
+      "matchContext": {
+        "referee": "Tom Chmielewski"
       }
     },
     "nhl-2026-12-12-nyr-det": {
@@ -4622,6 +4716,9 @@
           "Rangers gana en 52 % de los escenarios.",
           "Se esperan 5.55 goles: 2.72 de Red Wings y 2.83 de Rangers."
         ]
+      },
+      "matchContext": {
+        "referee": "Frederick L'Ecuyer"
       }
     },
     "nhl-2026-12-12-cgy-phi": {
@@ -4882,6 +4979,9 @@
           "Flyers gana en 60 % de los escenarios.",
           "Se esperan 5.62 goles: 3.11 de Flyers y 2.51 de Flames."
         ]
+      },
+      "matchContext": {
+        "referee": "Jon McIsaac"
       }
     },
     "nhl-2026-12-12-lak-sjs": {
@@ -9884,9 +9984,1084 @@
           "Se esperan 6.10 goles: 3.38 de Senators y 2.73 de Sabres."
         ]
       }
+    },
+    "nhl-2026-12-15-fla-phi": {
+      "game": "nhl-2026-12-15-fla-phi",
+      "model": {
+        "id": "pitchlab-ratings-nhl",
+        "version": "1.0.0",
+        "status": "candidate",
+        "label": "Modelo PitchLab · en validación"
+      },
+      "projection": {
+        "home": 2.6384576170122305,
+        "away": 3.083213214069016,
+        "total": 5.721670831081246,
+        "margin": -0.4447555970567856
+      },
+      "x12": [
+        0.4278466921201998,
+        0,
+        0.5721533078798002
+      ],
+      "probabilities": [
+        {
+          "market": "h2h",
+          "selection": "Flyers gana",
+          "p": 0.4278466921201998,
+          "fairOdds": 2.337285804512095
+        },
+        {
+          "market": "h2h",
+          "selection": "Panthers gana",
+          "p": 0.5721533078798002,
+          "fairOdds": 1.7477833060262289
+        },
+        {
+          "market": "spreads",
+          "selection": "PHI cubre",
+          "line": 1.5,
+          "p": 0.6770014137530516,
+          "fairOdds": 1.4771017898712513
+        },
+        {
+          "market": "spreads",
+          "selection": "FLA cubre",
+          "line": -1.5,
+          "p": 0.32299858624694844,
+          "fairOdds": 3.0959887831690085
+        },
+        {
+          "market": "totals",
+          "selection": "Más",
+          "line": 5.5,
+          "p": 0.5086203730170639,
+          "fairOdds": 1.9661029188983168
+        },
+        {
+          "market": "totals",
+          "selection": "Menos",
+          "line": 5.5,
+          "p": 0.49137962698293614,
+          "fairOdds": 2.035086407916392
+        },
+        {
+          "market": "team_totals",
+          "selection": "PHI más de 2.5",
+          "line": 2.5,
+          "p": 0.5182517746825203,
+          "fairOdds": 1.9295640629742126
+        },
+        {
+          "market": "team_totals",
+          "selection": "PHI menos de 2.5",
+          "line": 2.5,
+          "p": 0.48174822531747974,
+          "fairOdds": 2.0757730852894873
+        },
+        {
+          "market": "team_totals",
+          "selection": "FLA más de 2.5",
+          "line": 2.5,
+          "p": 0.6222533765618598,
+          "fairOdds": 1.607062392373515
+        },
+        {
+          "market": "team_totals",
+          "selection": "FLA menos de 2.5",
+          "line": 2.5,
+          "p": 0.37774662343814025,
+          "fairOdds": 2.6472771375116206
+        }
+      ],
+      "marketGroups": [
+        {
+          "group": "Ganador (incluye tiempo extra)",
+          "rows": [
+            {
+              "market": "h2h",
+              "selection": "home",
+              "label": "Flyers gana",
+              "p": 0.4278466921201998,
+              "fairOdds": 2.337285804512095
+            },
+            {
+              "market": "h2h",
+              "selection": "away",
+              "label": "Panthers gana",
+              "p": 0.5721533078798002,
+              "fairOdds": 1.7477833060262289
+            }
+          ]
+        },
+        {
+          "group": "Puck line PHI +1.5",
+          "rows": [
+            {
+              "market": "spreads",
+              "selection": "home",
+              "label": "PHI cubre",
+              "line": 1.5,
+              "p": 0.6770014137530516,
+              "fairOdds": 1.4771017898712513
+            },
+            {
+              "market": "spreads",
+              "selection": "away",
+              "label": "FLA cubre",
+              "line": -1.5,
+              "p": 0.32299858624694844,
+              "fairOdds": 3.0959887831690085
+            }
+          ]
+        },
+        {
+          "group": "Total 5.5",
+          "rows": [
+            {
+              "market": "totals",
+              "selection": "over",
+              "label": "Más",
+              "line": 5.5,
+              "p": 0.5086203730170639,
+              "fairOdds": 1.9661029188983168
+            },
+            {
+              "market": "totals",
+              "selection": "under",
+              "label": "Menos",
+              "line": 5.5,
+              "p": 0.49137962698293614,
+              "fairOdds": 2.035086407916392
+            }
+          ]
+        },
+        {
+          "group": "Goles por equipo",
+          "rows": [
+            {
+              "market": "team_totals",
+              "selection": "home_over",
+              "label": "PHI más de 2.5",
+              "line": 2.5,
+              "p": 0.5182517746825203,
+              "fairOdds": 1.9295640629742126
+            },
+            {
+              "market": "team_totals",
+              "selection": "home_under",
+              "label": "PHI menos de 2.5",
+              "line": 2.5,
+              "p": 0.48174822531747974,
+              "fairOdds": 2.0757730852894873
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_over",
+              "label": "FLA más de 2.5",
+              "line": 2.5,
+              "p": 0.6222533765618598,
+              "fairOdds": 1.607062392373515
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_under",
+              "label": "FLA menos de 2.5",
+              "line": 2.5,
+              "p": 0.37774662343814025,
+              "fairOdds": 2.6472771375116206
+            }
+          ]
+        }
+      ],
+      "factors": [
+        {
+          "key": "home_projection",
+          "label": "Local",
+          "value": "2.64 goles proyectados",
+          "detail": "33 partidos esta temporada"
+        },
+        {
+          "key": "away_projection",
+          "label": "Visitante",
+          "value": "3.08 goles proyectados",
+          "detail": "32 partidos esta temporada"
+        },
+        {
+          "key": "rest",
+          "label": "Descanso",
+          "value": "PHI: 5 días de descanso",
+          "detail": "FLA: 3 días de descanso"
+        },
+        {
+          "key": "overtime",
+          "label": "Tiempo extra",
+          "value": "17 % de llegar empatados al final",
+          "detail": "se define en tiempo extra o penales"
+        }
+      ],
+      "steps": [
+        "Sincronizando NHL · corte 12 dic 2026, 03:56",
+        "Ataque y defensa actualizados partido a partido (1903 partidos)",
+        "Goles de tiempo regular separados del tiempo extra",
+        "Proyección 2.64 – 3.08 · margen -0.44",
+        "Simulando marcadores y tiempo extra",
+        "10 mercados listos"
+      ],
+      "inputsAsOf": "2026-12-12T03:56:54.874Z",
+      "publishedAt": "2026-12-12T03:56:54.874Z",
+      "source": "bzzoiro",
+      "picks": [
+        {
+          "profile": "intermedia",
+          "market": "spreads",
+          "selection": "home",
+          "label": "PHI cubre",
+          "line": 1.5,
+          "p": 0.6770014137530516,
+          "fairOdds": 1.4771017898712513
+        },
+        {
+          "profile": "arriesgada",
+          "market": "team_totals",
+          "selection": "home_over",
+          "label": "PHI más de 2.5 goles",
+          "line": 2.5,
+          "p": 0.5182517746825203,
+          "fairOdds": 1.9295640629742126
+        }
+      ],
+      "confidence": {
+        "score": 43,
+        "level": "baja",
+        "reasons": [
+          "Muestra suficiente"
+        ]
+      },
+      "insights": {
+        "why": [
+          "Panthers gana en 57 % de los escenarios.",
+          "Se esperan 5.72 goles: 2.64 de Flyers y 3.08 de Panthers."
+        ]
+      }
+    },
+    "nhl-2026-12-15-edm-mtl": {
+      "game": "nhl-2026-12-15-edm-mtl",
+      "model": {
+        "id": "pitchlab-ratings-nhl",
+        "version": "1.0.0",
+        "status": "candidate",
+        "label": "Modelo PitchLab · en validación"
+      },
+      "projection": {
+        "home": 2.5929096018417574,
+        "away": 2.998737299647276,
+        "total": 5.5916469014890335,
+        "margin": -0.40582769780551864
+      },
+      "x12": [
+        0.43339036953422644,
+        0,
+        0.5666096304657735
+      ],
+      "probabilities": [
+        {
+          "market": "h2h",
+          "selection": "Canadiens gana",
+          "p": 0.43339036953422644,
+          "fairOdds": 2.3073886045846397
+        },
+        {
+          "market": "h2h",
+          "selection": "Oilers gana",
+          "p": 0.5666096304657735,
+          "fairOdds": 1.7648835216195744
+        },
+        {
+          "market": "spreads",
+          "selection": "MTL cubre",
+          "line": 1.5,
+          "p": 0.6848957539928271,
+          "fairOdds": 1.4600762147672375
+        },
+        {
+          "market": "spreads",
+          "selection": "EDM cubre",
+          "line": -1.5,
+          "p": 0.3151042460071729,
+          "fairOdds": 3.173552919935063
+        },
+        {
+          "market": "totals",
+          "selection": "Más",
+          "line": 5.5,
+          "p": 0.4867012193260114,
+          "fairOdds": 2.0546486433397675
+        },
+        {
+          "market": "totals",
+          "selection": "Menos",
+          "line": 5.5,
+          "p": 0.5132987806739886,
+          "fairOdds": 1.9481830809863736
+        },
+        {
+          "market": "team_totals",
+          "selection": "MTL más de 2.5",
+          "line": 2.5,
+          "p": 0.5079576806895638,
+          "fairOdds": 1.968667938326039
+        },
+        {
+          "market": "team_totals",
+          "selection": "MTL menos de 2.5",
+          "line": 2.5,
+          "p": 0.4920423193104362,
+          "fairOdds": 2.0323455132912795
+        },
+        {
+          "market": "team_totals",
+          "selection": "EDM más de 2.5",
+          "line": 2.5,
+          "p": 0.6046888032622256,
+          "fairOdds": 1.6537432057698382
+        },
+        {
+          "market": "team_totals",
+          "selection": "EDM menos de 2.5",
+          "line": 2.5,
+          "p": 0.3953111967377744,
+          "fairOdds": 2.529652608507671
+        }
+      ],
+      "marketGroups": [
+        {
+          "group": "Ganador (incluye tiempo extra)",
+          "rows": [
+            {
+              "market": "h2h",
+              "selection": "home",
+              "label": "Canadiens gana",
+              "p": 0.43339036953422644,
+              "fairOdds": 2.3073886045846397
+            },
+            {
+              "market": "h2h",
+              "selection": "away",
+              "label": "Oilers gana",
+              "p": 0.5666096304657735,
+              "fairOdds": 1.7648835216195744
+            }
+          ]
+        },
+        {
+          "group": "Puck line MTL +1.5",
+          "rows": [
+            {
+              "market": "spreads",
+              "selection": "home",
+              "label": "MTL cubre",
+              "line": 1.5,
+              "p": 0.6848957539928271,
+              "fairOdds": 1.4600762147672375
+            },
+            {
+              "market": "spreads",
+              "selection": "away",
+              "label": "EDM cubre",
+              "line": -1.5,
+              "p": 0.3151042460071729,
+              "fairOdds": 3.173552919935063
+            }
+          ]
+        },
+        {
+          "group": "Total 5.5",
+          "rows": [
+            {
+              "market": "totals",
+              "selection": "over",
+              "label": "Más",
+              "line": 5.5,
+              "p": 0.4867012193260114,
+              "fairOdds": 2.0546486433397675
+            },
+            {
+              "market": "totals",
+              "selection": "under",
+              "label": "Menos",
+              "line": 5.5,
+              "p": 0.5132987806739886,
+              "fairOdds": 1.9481830809863736
+            }
+          ]
+        },
+        {
+          "group": "Goles por equipo",
+          "rows": [
+            {
+              "market": "team_totals",
+              "selection": "home_over",
+              "label": "MTL más de 2.5",
+              "line": 2.5,
+              "p": 0.5079576806895638,
+              "fairOdds": 1.968667938326039
+            },
+            {
+              "market": "team_totals",
+              "selection": "home_under",
+              "label": "MTL menos de 2.5",
+              "line": 2.5,
+              "p": 0.4920423193104362,
+              "fairOdds": 2.0323455132912795
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_over",
+              "label": "EDM más de 2.5",
+              "line": 2.5,
+              "p": 0.6046888032622256,
+              "fairOdds": 1.6537432057698382
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_under",
+              "label": "EDM menos de 2.5",
+              "line": 2.5,
+              "p": 0.3953111967377744,
+              "fairOdds": 2.529652608507671
+            }
+          ]
+        }
+      ],
+      "factors": [
+        {
+          "key": "home_projection",
+          "label": "Local",
+          "value": "2.59 goles proyectados",
+          "detail": "33 partidos esta temporada"
+        },
+        {
+          "key": "away_projection",
+          "label": "Visitante",
+          "value": "3.00 goles proyectados",
+          "detail": "34 partidos esta temporada"
+        },
+        {
+          "key": "rest",
+          "label": "Descanso",
+          "value": "MTL: 3 días de descanso",
+          "detail": "EDM: 3 días de descanso"
+        },
+        {
+          "key": "overtime",
+          "label": "Tiempo extra",
+          "value": "17 % de llegar empatados al final",
+          "detail": "se define en tiempo extra o penales"
+        }
+      ],
+      "steps": [
+        "Sincronizando NHL · corte 12 dic 2026, 03:56",
+        "Ataque y defensa actualizados partido a partido (1903 partidos)",
+        "Goles de tiempo regular separados del tiempo extra",
+        "Proyección 2.59 – 3.00 · margen -0.41",
+        "Simulando marcadores y tiempo extra",
+        "10 mercados listos"
+      ],
+      "inputsAsOf": "2026-12-12T03:56:54.874Z",
+      "publishedAt": "2026-12-12T03:56:54.874Z",
+      "source": "bzzoiro",
+      "picks": [
+        {
+          "profile": "intermedia",
+          "market": "spreads",
+          "selection": "home",
+          "label": "MTL cubre",
+          "line": 1.5,
+          "p": 0.6848957539928271,
+          "fairOdds": 1.4600762147672375
+        },
+        {
+          "profile": "arriesgada",
+          "market": "totals",
+          "selection": "under",
+          "label": "Menos de 5.5 goles",
+          "line": 5.5,
+          "p": 0.5132987806739886,
+          "fairOdds": 1.9481830809863736
+        }
+      ],
+      "confidence": {
+        "score": 42,
+        "level": "baja",
+        "reasons": [
+          "Partido parejo",
+          "Muestra suficiente"
+        ]
+      },
+      "insights": {
+        "why": [
+          "Oilers gana en 57 % de los escenarios.",
+          "Se esperan 5.59 goles: 2.59 de Canadiens y 3.00 de Oilers."
+        ]
+      }
+    },
+    "nhl-2026-12-15-uta-col": {
+      "game": "nhl-2026-12-15-uta-col",
+      "model": {
+        "id": "pitchlab-ratings-nhl",
+        "version": "1.0.0",
+        "status": "candidate",
+        "label": "Modelo PitchLab · en validación"
+      },
+      "projection": {
+        "home": 4.068082967481465,
+        "away": 2.674519553524554,
+        "total": 6.7426025210060185,
+        "margin": 1.3935634139569113
+      },
+      "x12": [
+        0.7013141452418649,
+        0,
+        0.29868585475813514
+      ],
+      "probabilities": [
+        {
+          "market": "h2h",
+          "selection": "Avalanche gana",
+          "p": 0.7013141452418649,
+          "fairOdds": 1.4258945249922574
+        },
+        {
+          "market": "h2h",
+          "selection": "Mammoth gana",
+          "p": 0.29868585475813514,
+          "fairOdds": 3.347999190687364
+        },
+        {
+          "market": "spreads",
+          "selection": "COL cubre",
+          "line": -1.5,
+          "p": 0.4770999586643505,
+          "fairOdds": 2.095996828001237
+        },
+        {
+          "market": "spreads",
+          "selection": "UTA cubre",
+          "line": 1.5,
+          "p": 0.5229000413356495,
+          "fairOdds": 1.9124113997881673
+        },
+        {
+          "market": "totals",
+          "selection": "Más",
+          "line": 6.5,
+          "p": 0.553152649004845,
+          "fairOdds": 1.8078192372377868
+        },
+        {
+          "market": "totals",
+          "selection": "Menos",
+          "line": 6.5,
+          "p": 0.44684735099515505,
+          "fairOdds": 2.2379007009282743
+        },
+        {
+          "market": "team_totals",
+          "selection": "COL más de 3.5",
+          "line": 3.5,
+          "p": 0.600494090840188,
+          "fairOdds": 1.6652953213924868
+        },
+        {
+          "market": "team_totals",
+          "selection": "COL menos de 3.5",
+          "line": 3.5,
+          "p": 0.399505909159812,
+          "fairOdds": 2.5030918869337073
+        },
+        {
+          "market": "team_totals",
+          "selection": "UTA más de 2.5",
+          "line": 2.5,
+          "p": 0.5174025268608059,
+          "fairOdds": 1.9327311872000672
+        },
+        {
+          "market": "team_totals",
+          "selection": "UTA menos de 2.5",
+          "line": 2.5,
+          "p": 0.4825974731391941,
+          "fairOdds": 2.0721202568575676
+        }
+      ],
+      "marketGroups": [
+        {
+          "group": "Ganador (incluye tiempo extra)",
+          "rows": [
+            {
+              "market": "h2h",
+              "selection": "home",
+              "label": "Avalanche gana",
+              "p": 0.7013141452418649,
+              "fairOdds": 1.4258945249922574
+            },
+            {
+              "market": "h2h",
+              "selection": "away",
+              "label": "Mammoth gana",
+              "p": 0.29868585475813514,
+              "fairOdds": 3.347999190687364
+            }
+          ]
+        },
+        {
+          "group": "Puck line COL -1.5",
+          "rows": [
+            {
+              "market": "spreads",
+              "selection": "home",
+              "label": "COL cubre",
+              "line": -1.5,
+              "p": 0.4770999586643505,
+              "fairOdds": 2.095996828001237
+            },
+            {
+              "market": "spreads",
+              "selection": "away",
+              "label": "UTA cubre",
+              "line": 1.5,
+              "p": 0.5229000413356495,
+              "fairOdds": 1.9124113997881673
+            }
+          ]
+        },
+        {
+          "group": "Total 6.5",
+          "rows": [
+            {
+              "market": "totals",
+              "selection": "over",
+              "label": "Más",
+              "line": 6.5,
+              "p": 0.553152649004845,
+              "fairOdds": 1.8078192372377868
+            },
+            {
+              "market": "totals",
+              "selection": "under",
+              "label": "Menos",
+              "line": 6.5,
+              "p": 0.44684735099515505,
+              "fairOdds": 2.2379007009282743
+            }
+          ]
+        },
+        {
+          "group": "Goles por equipo",
+          "rows": [
+            {
+              "market": "team_totals",
+              "selection": "home_over",
+              "label": "COL más de 3.5",
+              "line": 3.5,
+              "p": 0.600494090840188,
+              "fairOdds": 1.6652953213924868
+            },
+            {
+              "market": "team_totals",
+              "selection": "home_under",
+              "label": "COL menos de 3.5",
+              "line": 3.5,
+              "p": 0.399505909159812,
+              "fairOdds": 2.5030918869337073
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_over",
+              "label": "UTA más de 2.5",
+              "line": 2.5,
+              "p": 0.5174025268608059,
+              "fairOdds": 1.9327311872000672
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_under",
+              "label": "UTA menos de 2.5",
+              "line": 2.5,
+              "p": 0.4825974731391941,
+              "fairOdds": 2.0721202568575676
+            }
+          ]
+        }
+      ],
+      "factors": [
+        {
+          "key": "home_projection",
+          "label": "Local",
+          "value": "4.07 goles proyectados",
+          "detail": "31 partidos esta temporada"
+        },
+        {
+          "key": "away_projection",
+          "label": "Visitante",
+          "value": "2.67 goles proyectados",
+          "detail": "33 partidos esta temporada"
+        },
+        {
+          "key": "rest",
+          "label": "Descanso",
+          "value": "COL: 5 días de descanso",
+          "detail": "UTA: 3 días de descanso"
+        },
+        {
+          "key": "overtime",
+          "label": "Tiempo extra",
+          "value": "14 % de llegar empatados al final",
+          "detail": "se define en tiempo extra o penales"
+        }
+      ],
+      "steps": [
+        "Sincronizando NHL · corte 12 dic 2026, 03:56",
+        "Ataque y defensa actualizados partido a partido (1903 partidos)",
+        "Goles de tiempo regular separados del tiempo extra",
+        "Proyección 4.07 – 2.67 · margen +1.39",
+        "Simulando marcadores y tiempo extra",
+        "10 mercados listos"
+      ],
+      "inputsAsOf": "2026-12-12T03:56:54.874Z",
+      "publishedAt": "2026-12-12T03:56:54.874Z",
+      "source": "bzzoiro",
+      "picks": [
+        {
+          "profile": "conservadora",
+          "market": "h2h",
+          "selection": "home",
+          "label": "Avalanche gana",
+          "p": 0.7013141452418649,
+          "fairOdds": 1.4258945249922574
+        },
+        {
+          "profile": "intermedia",
+          "market": "team_totals",
+          "selection": "home_over",
+          "label": "COL más de 3.5 goles",
+          "line": 3.5,
+          "p": 0.600494090840188,
+          "fairOdds": 1.6652953213924868
+        },
+        {
+          "profile": "arriesgada",
+          "market": "team_totals",
+          "selection": "away_over",
+          "label": "UTA más de 2.5 goles",
+          "line": 2.5,
+          "p": 0.5174025268608059,
+          "fairOdds": 1.9327311872000672
+        }
+      ],
+      "confidence": {
+        "score": 70,
+        "level": "alta",
+        "reasons": [
+          "Muestra suficiente"
+        ]
+      },
+      "insights": {
+        "why": [
+          "Avalanche gana en 70 % de los escenarios.",
+          "Se esperan 6.74 goles: 4.07 de Avalanche y 2.67 de Mammoth."
+        ]
+      }
+    },
+    "nhl-2026-12-15-van-sjs": {
+      "game": "nhl-2026-12-15-van-sjs",
+      "model": {
+        "id": "pitchlab-ratings-nhl",
+        "version": "1.0.0",
+        "status": "candidate",
+        "label": "Modelo PitchLab · en validación"
+      },
+      "projection": {
+        "home": 3.834175577936584,
+        "away": 3.1325276722992754,
+        "total": 6.9667032502358595,
+        "margin": 0.7016479056373086
+      },
+      "x12": [
+        0.6028596322026651,
+        0,
+        0.39714036779733486
+      ],
+      "probabilities": [
+        {
+          "market": "h2h",
+          "selection": "Sharks gana",
+          "p": 0.6028596322026651,
+          "fairOdds": 1.658760923079731
+        },
+        {
+          "market": "h2h",
+          "selection": "Canucks gana",
+          "p": 0.39714036779733486,
+          "fairOdds": 2.518001394686503
+        },
+        {
+          "market": "spreads",
+          "selection": "SJS cubre",
+          "line": -1.5,
+          "p": 0.3756862854475793,
+          "fairOdds": 2.661795329602292
+        },
+        {
+          "market": "spreads",
+          "selection": "VAN cubre",
+          "line": 1.5,
+          "p": 0.6243137145524207,
+          "fairOdds": 1.601758822032148
+        },
+        {
+          "market": "totals",
+          "selection": "Más",
+          "line": 6.5,
+          "p": 0.590480359607573,
+          "fairOdds": 1.693536429669887
+        },
+        {
+          "market": "totals",
+          "selection": "Menos",
+          "line": 6.5,
+          "p": 0.40951964039242705,
+          "fairOdds": 2.4418853245762233
+        },
+        {
+          "market": "team_totals",
+          "selection": "SJS más de 3.5",
+          "line": 3.5,
+          "p": 0.5559713439452234,
+          "fairOdds": 1.7986538530995297
+        },
+        {
+          "market": "team_totals",
+          "selection": "SJS menos de 3.5",
+          "line": 3.5,
+          "p": 0.4440286560547766,
+          "fairOdds": 2.2521068997777416
+        },
+        {
+          "market": "team_totals",
+          "selection": "VAN más de 2.5",
+          "line": 2.5,
+          "p": 0.6227006269131304,
+          "fairOdds": 1.605908131098613
+        },
+        {
+          "market": "team_totals",
+          "selection": "VAN menos de 2.5",
+          "line": 2.5,
+          "p": 0.37729937308686956,
+          "fairOdds": 2.650415217545987
+        }
+      ],
+      "marketGroups": [
+        {
+          "group": "Ganador (incluye tiempo extra)",
+          "rows": [
+            {
+              "market": "h2h",
+              "selection": "home",
+              "label": "Sharks gana",
+              "p": 0.6028596322026651,
+              "fairOdds": 1.658760923079731
+            },
+            {
+              "market": "h2h",
+              "selection": "away",
+              "label": "Canucks gana",
+              "p": 0.39714036779733486,
+              "fairOdds": 2.518001394686503
+            }
+          ]
+        },
+        {
+          "group": "Puck line SJS -1.5",
+          "rows": [
+            {
+              "market": "spreads",
+              "selection": "home",
+              "label": "SJS cubre",
+              "line": -1.5,
+              "p": 0.3756862854475793,
+              "fairOdds": 2.661795329602292
+            },
+            {
+              "market": "spreads",
+              "selection": "away",
+              "label": "VAN cubre",
+              "line": 1.5,
+              "p": 0.6243137145524207,
+              "fairOdds": 1.601758822032148
+            }
+          ]
+        },
+        {
+          "group": "Total 6.5",
+          "rows": [
+            {
+              "market": "totals",
+              "selection": "over",
+              "label": "Más",
+              "line": 6.5,
+              "p": 0.590480359607573,
+              "fairOdds": 1.693536429669887
+            },
+            {
+              "market": "totals",
+              "selection": "under",
+              "label": "Menos",
+              "line": 6.5,
+              "p": 0.40951964039242705,
+              "fairOdds": 2.4418853245762233
+            }
+          ]
+        },
+        {
+          "group": "Goles por equipo",
+          "rows": [
+            {
+              "market": "team_totals",
+              "selection": "home_over",
+              "label": "SJS más de 3.5",
+              "line": 3.5,
+              "p": 0.5559713439452234,
+              "fairOdds": 1.7986538530995297
+            },
+            {
+              "market": "team_totals",
+              "selection": "home_under",
+              "label": "SJS menos de 3.5",
+              "line": 3.5,
+              "p": 0.4440286560547766,
+              "fairOdds": 2.2521068997777416
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_over",
+              "label": "VAN más de 2.5",
+              "line": 2.5,
+              "p": 0.6227006269131304,
+              "fairOdds": 1.605908131098613
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_under",
+              "label": "VAN menos de 2.5",
+              "line": 2.5,
+              "p": 0.37729937308686956,
+              "fairOdds": 2.650415217545987
+            }
+          ]
+        }
+      ],
+      "factors": [
+        {
+          "key": "home_projection",
+          "label": "Local",
+          "value": "3.83 goles proyectados",
+          "detail": "35 partidos esta temporada"
+        },
+        {
+          "key": "away_projection",
+          "label": "Visitante",
+          "value": "3.13 goles proyectados",
+          "detail": "34 partidos esta temporada"
+        },
+        {
+          "key": "rest",
+          "label": "Descanso",
+          "value": "SJS: 4 días de descanso",
+          "detail": "VAN: 3 días de descanso"
+        },
+        {
+          "key": "overtime",
+          "label": "Tiempo extra",
+          "value": "15 % de llegar empatados al final",
+          "detail": "se define en tiempo extra o penales"
+        }
+      ],
+      "steps": [
+        "Sincronizando NHL · corte 12 dic 2026, 03:56",
+        "Ataque y defensa actualizados partido a partido (1903 partidos)",
+        "Goles de tiempo regular separados del tiempo extra",
+        "Proyección 3.83 – 3.13 · margen +0.70",
+        "Simulando marcadores y tiempo extra",
+        "10 mercados listos"
+      ],
+      "inputsAsOf": "2026-12-12T03:56:54.874Z",
+      "publishedAt": "2026-12-12T03:56:54.874Z",
+      "source": "bzzoiro",
+      "picks": [
+        {
+          "profile": "intermedia",
+          "market": "spreads",
+          "selection": "away",
+          "label": "VAN cubre",
+          "line": 1.5,
+          "p": 0.6243137145524207,
+          "fairOdds": 1.601758822032148
+        },
+        {
+          "profile": "arriesgada",
+          "market": "team_totals",
+          "selection": "home_under",
+          "label": "SJS menos de 3.5 goles",
+          "line": 3.5,
+          "p": 0.4440286560547766,
+          "fairOdds": 2.2521068997777416
+        }
+      ],
+      "confidence": {
+        "score": 50,
+        "level": "media",
+        "reasons": [
+          "Muestra suficiente"
+        ]
+      },
+      "insights": {
+        "why": [
+          "Sharks gana en 60 % de los escenarios.",
+          "Se esperan 6.97 goles: 3.83 de Sharks y 3.13 de Canucks."
+        ]
+      }
     }
   },
   "standings": [
+    {
+      "teamId": "nhl.carolina-hurricanes",
+      "name": "Carolina Hurricanes",
+      "shortName": "Hurricanes",
+      "code": "CAR",
+      "logoUrl": "/brand/official/nhl/carolina-hurricanes.png",
+      "played": 31,
+      "won": 24,
+      "drawn": 0,
+      "lost": 4,
+      "goalsFor": 126,
+      "goalsAgainst": 66,
+      "points": 51,
+      "conference": "Este",
+      "division": "Metropolitana",
+      "otLosses": 3,
+      "winPct": 0.774,
+      "seed": 1,
+      "form": [
+        "W",
+        "L",
+        "W",
+        "W",
+        "W"
+      ]
+    },
     {
       "teamId": "nhl.edmonton-oilers",
       "name": "Edmonton Oilers",
@@ -9909,32 +11084,6 @@
         "W",
         "W",
         "W",
-        "W",
-        "W"
-      ]
-    },
-    {
-      "teamId": "nhl.carolina-hurricanes",
-      "name": "Carolina Hurricanes",
-      "shortName": "Hurricanes",
-      "code": "CAR",
-      "logoUrl": "/brand/official/nhl/carolina-hurricanes.png",
-      "played": 30,
-      "won": 23,
-      "drawn": 0,
-      "lost": 4,
-      "goalsFor": 123,
-      "goalsAgainst": 64,
-      "points": 49,
-      "conference": "Este",
-      "division": "Metropolitana",
-      "otLosses": 3,
-      "winPct": 0.767,
-      "seed": 1,
-      "form": [
-        "W",
-        "W",
-        "L",
         "W",
         "W"
       ]
@@ -10309,24 +11458,50 @@
       "shortName": "Islanders",
       "code": "NYI",
       "logoUrl": "/brand/official/nhl/new-york-islanders.png",
-      "played": 31,
+      "played": 32,
       "won": 14,
       "drawn": 0,
       "lost": 11,
-      "goalsFor": 90,
-      "goalsAgainst": 89,
-      "points": 34,
+      "goalsFor": 92,
+      "goalsAgainst": 92,
+      "points": 35,
       "conference": "Este",
       "division": "Metropolitana",
-      "otLosses": 6,
-      "winPct": 0.452,
+      "otLosses": 7,
+      "winPct": 0.438,
       "seed": 8,
       "form": [
-        "L",
         "W",
         "L",
         "L",
+        "L",
         "L"
+      ]
+    },
+    {
+      "teamId": "nhl.new-york-rangers",
+      "name": "New York Rangers",
+      "shortName": "Rangers",
+      "code": "NYR",
+      "logoUrl": "/brand/official/nhl/new-york-rangers.png",
+      "played": 32,
+      "won": 16,
+      "drawn": 0,
+      "lost": 14,
+      "goalsFor": 92,
+      "goalsAgainst": 101,
+      "points": 34,
+      "conference": "Este",
+      "division": "Metropolitana",
+      "otLosses": 2,
+      "winPct": 0.5,
+      "seed": 9,
+      "form": [
+        "W",
+        "L",
+        "L",
+        "L",
+        "W"
       ]
     },
     {
@@ -10346,39 +11521,13 @@
       "division": "Metropolitana",
       "otLosses": 0,
       "winPct": 0.552,
-      "seed": 9,
+      "seed": 10,
       "form": [
         "W",
         "L",
         "W",
         "W",
         "W"
-      ]
-    },
-    {
-      "teamId": "nhl.new-york-rangers",
-      "name": "New York Rangers",
-      "shortName": "Rangers",
-      "code": "NYR",
-      "logoUrl": "/brand/official/nhl/new-york-rangers.png",
-      "played": 31,
-      "won": 15,
-      "drawn": 0,
-      "lost": 14,
-      "goalsFor": 87,
-      "goalsAgainst": 97,
-      "points": 32,
-      "conference": "Este",
-      "division": "Metropolitana",
-      "otLosses": 2,
-      "winPct": 0.484,
-      "seed": 10,
-      "form": [
-        "L",
-        "W",
-        "L",
-        "L",
-        "L"
       ]
     },
     {
@@ -10491,24 +11640,24 @@
       "shortName": "Flames",
       "code": "CGY",
       "logoUrl": "/brand/official/nhl/calgary-flames.png",
-      "played": 33,
+      "played": 34,
       "won": 14,
       "drawn": 0,
-      "lost": 17,
+      "lost": 18,
       "goalsFor": 85,
-      "goalsAgainst": 117,
+      "goalsAgainst": 121,
       "points": 30,
       "conference": "Oeste",
       "division": "Pacífico",
       "otLosses": 2,
-      "winPct": 0.424,
+      "winPct": 0.412,
       "seed": 13,
       "form": [
-        "W",
         "L",
         "L",
         "W",
-        "W"
+        "W",
+        "L"
       ]
     },
     {
@@ -10564,6 +11713,32 @@
       ]
     },
     {
+      "teamId": "nhl.philadelphia-flyers",
+      "name": "Philadelphia Flyers",
+      "shortName": "Flyers",
+      "code": "PHI",
+      "logoUrl": "/brand/official/nhl/philadelphia-flyers.png",
+      "played": 34,
+      "won": 11,
+      "drawn": 0,
+      "lost": 17,
+      "goalsFor": 88,
+      "goalsAgainst": 111,
+      "points": 28,
+      "conference": "Este",
+      "division": "Metropolitana",
+      "otLosses": 6,
+      "winPct": 0.324,
+      "seed": 13,
+      "form": [
+        "L",
+        "L",
+        "L",
+        "L",
+        "W"
+      ]
+    },
+    {
       "teamId": "nhl.toronto-maple-leafs",
       "name": "Toronto Maple Leafs",
       "shortName": "Maple Leafs",
@@ -10580,7 +11755,7 @@
       "division": "Atlántico",
       "otLosses": 5,
       "winPct": 0.344,
-      "seed": 13,
+      "seed": 14,
       "form": [
         "L",
         "W",
@@ -10606,7 +11781,7 @@
       "division": "Metropolitana",
       "otLosses": 2,
       "winPct": 0.375,
-      "seed": 14,
+      "seed": 15,
       "form": [
         "W",
         "L",
@@ -10642,48 +11817,22 @@
       ]
     },
     {
-      "teamId": "nhl.philadelphia-flyers",
-      "name": "Philadelphia Flyers",
-      "shortName": "Flyers",
-      "code": "PHI",
-      "logoUrl": "/brand/official/nhl/philadelphia-flyers.png",
-      "played": 33,
-      "won": 10,
-      "drawn": 0,
-      "lost": 17,
-      "goalsFor": 84,
-      "goalsAgainst": 111,
-      "points": 26,
-      "conference": "Este",
-      "division": "Metropolitana",
-      "otLosses": 6,
-      "winPct": 0.303,
-      "seed": 15,
-      "form": [
-        "L",
-        "L",
-        "L",
-        "L",
-        "L"
-      ]
-    },
-    {
       "teamId": "nhl.detroit-red-wings",
       "name": "Detroit Red Wings",
       "shortName": "Red Wings",
       "code": "DET",
       "logoUrl": "/brand/official/nhl/detroit-red-wings.png",
-      "played": 30,
+      "played": 31,
       "won": 10,
       "drawn": 0,
       "lost": 17,
-      "goalsFor": 74,
-      "goalsAgainst": 95,
-      "points": 23,
+      "goalsFor": 78,
+      "goalsAgainst": 100,
+      "points": 24,
       "conference": "Este",
       "division": "Atlántico",
-      "otLosses": 3,
-      "winPct": 0.333,
+      "otLosses": 4,
+      "winPct": 0.323,
       "seed": 16,
       "form": [
         "L",

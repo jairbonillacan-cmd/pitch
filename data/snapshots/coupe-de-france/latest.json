@@ -5,7 +5,7 @@
   "season": "coupe-de-france-2026-27",
   "seasonLabel": "2026/27",
   "periodLabel": "Round 8",
-  "updatedAt": "2026-12-11T04:09:52.373Z",
+  "updatedAt": "2026-12-12T03:58:59.689Z",
   "source": "pitchlab-football-v2",
   "provenance": "derived",
   "isDemo": false,
@@ -2012,6 +2012,28 @@
       "adjustedFor": 1.5285714285714285,
       "adjustedAgainst": 2.1
     },
+    "coupe-de-france.ogc-nice": {
+      "teamId": "coupe-de-france.ogc-nice",
+      "name": "OGC Nice",
+      "shortName": "OGC Nice",
+      "code": "OGC",
+      "forPerGame": 1.45,
+      "againstPerGame": 1.45,
+      "gamesPlayed": 0,
+      "adjustedFor": 1.45,
+      "adjustedAgainst": 1.45
+    },
+    "coupe-de-france.toulouse": {
+      "teamId": "coupe-de-france.toulouse",
+      "name": "Toulouse",
+      "shortName": "Toulouse",
+      "code": "TOU",
+      "forPerGame": 1.45,
+      "againstPerGame": 1.45,
+      "gamesPlayed": 0,
+      "adjustedFor": 1.45,
+      "adjustedAgainst": 1.45
+    },
     "coupe-de-france.strasbourg": {
       "teamId": "coupe-de-france.strasbourg",
       "name": "RC Strasbourg",
@@ -2039,28 +2061,6 @@
       "name": "Lorient",
       "shortName": "Lorient",
       "code": "LOR",
-      "forPerGame": 1.45,
-      "againstPerGame": 1.45,
-      "gamesPlayed": 0,
-      "adjustedFor": 1.45,
-      "adjustedAgainst": 1.45
-    },
-    "coupe-de-france.ogc-nice": {
-      "teamId": "coupe-de-france.ogc-nice",
-      "name": "OGC Nice",
-      "shortName": "OGC Nice",
-      "code": "OGC",
-      "forPerGame": 1.45,
-      "againstPerGame": 1.45,
-      "gamesPlayed": 0,
-      "adjustedFor": 1.45,
-      "adjustedAgainst": 1.45
-    },
-    "coupe-de-france.toulouse": {
-      "teamId": "coupe-de-france.toulouse",
-      "name": "Toulouse",
-      "shortName": "Toulouse",
-      "code": "TOU",
       "forPerGame": 1.45,
       "againstPerGame": 1.45,
       "gamesPlayed": 0,
@@ -2241,7 +2241,7 @@
       "result": {
         "home": 0,
         "away": 4,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-12T03:58:59.689Z",
         "source": "pitchlab-feed"
       }
     },
@@ -2274,7 +2274,7 @@
       "result": {
         "home": 0,
         "away": 2,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-12T03:58:59.689Z",
         "source": "pitchlab-feed"
       }
     },
@@ -2307,7 +2307,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-12T03:58:59.689Z",
         "source": "pitchlab-feed"
       }
     },
@@ -2340,7 +2340,7 @@
       "result": {
         "home": 1,
         "away": 4,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-12T03:58:59.689Z",
         "source": "pitchlab-feed"
       }
     },
@@ -2373,7 +2373,7 @@
       "result": {
         "home": 2,
         "away": 6,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-12T03:58:59.689Z",
         "source": "pitchlab-feed"
       }
     },
@@ -2406,7 +2406,7 @@
       "result": {
         "home": 1,
         "away": 4,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-12T03:58:59.689Z",
         "source": "pitchlab-feed"
       }
     },
@@ -2439,7 +2439,7 @@
       "result": {
         "home": 0,
         "away": 3,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-12T03:58:59.689Z",
         "source": "pitchlab-feed"
       }
     },
@@ -2472,7 +2472,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-12T03:58:59.689Z",
         "source": "pitchlab-feed"
       }
     },
@@ -2505,7 +2505,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-12T03:58:59.689Z",
         "source": "pitchlab-feed"
       }
     },
@@ -2538,7 +2538,7 @@
       "result": {
         "home": 1,
         "away": 4,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-12T03:58:59.689Z",
         "source": "pitchlab-feed"
       }
     },
@@ -2571,7 +2571,7 @@
       "result": {
         "home": 0,
         "away": 4,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-12T03:58:59.689Z",
         "source": "pitchlab-feed"
       }
     },
@@ -2604,7 +2604,7 @@
       "result": {
         "home": 0,
         "away": 0,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-12T03:58:59.689Z",
         "source": "pitchlab-feed"
       }
     },
@@ -2637,7 +2637,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-12T03:58:59.689Z",
         "source": "pitchlab-feed"
       }
     },
@@ -2670,7 +2670,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-12T03:58:59.689Z",
         "source": "pitchlab-feed"
       }
     },
@@ -2703,7 +2703,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-12T03:58:59.689Z",
         "source": "pitchlab-feed"
       }
     },
@@ -2736,9 +2736,36 @@
       "result": {
         "home": 3,
         "away": 1,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-12T03:58:59.689Z",
         "source": "pitchlab-feed"
       }
+    },
+    {
+      "id": "coupe-de-france-2026-12-18-ogc-nice-toulouse-dwknh5",
+      "league": "coupe-de-france",
+      "season": "coupe-de-france-2026-27",
+      "week": 32,
+      "round": "Round of 64",
+      "phase": "Round of 64",
+      "startTime": "2026-12-18T17:00:00.000Z",
+      "status": "scheduled",
+      "home": {
+        "id": "coupe-de-france.ogc-nice",
+        "league": "coupe-de-france",
+        "name": "OGC Nice",
+        "shortName": "OGC Nice",
+        "code": "OGC",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/103/?bg=transparent"
+      },
+      "away": {
+        "id": "coupe-de-france.toulouse",
+        "league": "coupe-de-france",
+        "name": "Toulouse",
+        "shortName": "Toulouse",
+        "code": "TOU",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/104/?bg=transparent"
+      },
+      "neutralSite": false
     },
     {
       "id": "coupe-de-france-2026-12-18-oberlauterbach-strasbourg-wp19pu",
@@ -2872,33 +2899,6 @@
         "shortName": "Nantes",
         "code": "NAN",
         "logoUrl": "https://sports.bzzoiro.com/img/team/113/?bg=transparent"
-      },
-      "neutralSite": false
-    },
-    {
-      "id": "coupe-de-france-2026-12-18-ogc-nice-toulouse-dwknh5",
-      "league": "coupe-de-france",
-      "season": "coupe-de-france-2026-27",
-      "week": 32,
-      "round": "Round of 64",
-      "phase": "Round of 64",
-      "startTime": "2026-12-18T19:45:00.000Z",
-      "status": "scheduled",
-      "home": {
-        "id": "coupe-de-france.ogc-nice",
-        "league": "coupe-de-france",
-        "name": "OGC Nice",
-        "shortName": "OGC Nice",
-        "code": "OGC",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/103/?bg=transparent"
-      },
-      "away": {
-        "id": "coupe-de-france.toulouse",
-        "league": "coupe-de-france",
-        "name": "Toulouse",
-        "shortName": "Toulouse",
-        "code": "TOU",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/104/?bg=transparent"
       },
       "neutralSite": false
     },
@@ -8149,6 +8149,290 @@
         "venueCapacity": 37473
       }
     },
+    "coupe-de-france-2026-12-18-ogc-nice-toulouse-dwknh5": {
+      "game": "coupe-de-france-2026-12-18-ogc-nice-toulouse-dwknh5",
+      "model": {
+        "id": "pitchlab-statistical-coupe-de-france",
+        "version": "1.0.0",
+        "status": "reference",
+        "label": "Modelo PitchLab · en validación"
+      },
+      "projection": {
+        "home": 1.508532352013678,
+        "away": 1.3937387535596828,
+        "total": 2.9022711055733605
+      },
+      "x12": [
+        0.39277644375895043,
+        0.26566151069082483,
+        0.3415620443318817
+      ],
+      "probabilities": [
+        {
+          "market": "h2h",
+          "selection": "OGC Nice gana",
+          "p": 0.39277644375895043,
+          "fairOdds": 2.545977529685326
+        },
+        {
+          "market": "h2h",
+          "selection": "Empate",
+          "p": 0.26566151069082483,
+          "fairOdds": 3.7641884870699
+        },
+        {
+          "market": "h2h",
+          "selection": "Toulouse gana",
+          "p": 0.3415620443318817,
+          "fairOdds": 2.927725772212387
+        },
+        {
+          "market": "double_chance",
+          "selection": "OGC Nice o empate",
+          "p": 0.6584379544497753,
+          "fairOdds": 1.5187459854674563
+        },
+        {
+          "market": "double_chance",
+          "selection": "Toulouse o empate",
+          "p": 0.6072235550227065,
+          "fairOdds": 1.6468399351909297
+        },
+        {
+          "market": "double_chance",
+          "selection": "Sin empate",
+          "p": 0.7343384880908321,
+          "fairOdds": 1.3617698326011036
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 1.5",
+          "line": 1.5,
+          "p": 0.7857715665326039,
+          "fairOdds": 1.2726344940333332
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 2.5",
+          "line": 2.5,
+          "p": 0.5545620878889644,
+          "fairOdds": 1.803224601607137
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 2.5",
+          "line": 2.5,
+          "p": 0.44543791211103556,
+          "fairOdds": 2.244981787160333
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 3.5",
+          "line": 3.5,
+          "p": 0.3308845581549258,
+          "fairOdds": 3.0222020803152225
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 3.5",
+          "line": 3.5,
+          "p": 0.6691154418450742,
+          "fairOdds": 1.4945104199695607
+        },
+        {
+          "market": "btts",
+          "selection": "Sí",
+          "p": 0.5855181521265517,
+          "fairOdds": 1.707888980671369
+        },
+        {
+          "market": "btts",
+          "selection": "No",
+          "p": 0.41448184787344833,
+          "fairOdds": 2.41265089202489
+        }
+      ],
+      "marketGroups": [
+        {
+          "group": "Resultado",
+          "rows": [
+            {
+              "market": "h2h",
+              "selection": "home",
+              "label": "OGC Nice gana",
+              "p": 0.39277644375895043,
+              "fairOdds": 2.545977529685326
+            },
+            {
+              "market": "h2h",
+              "selection": "draw",
+              "label": "Empate",
+              "p": 0.26566151069082483,
+              "fairOdds": 3.7641884870699
+            },
+            {
+              "market": "h2h",
+              "selection": "away",
+              "label": "Toulouse gana",
+              "p": 0.3415620443318817,
+              "fairOdds": 2.927725772212387
+            }
+          ]
+        },
+        {
+          "group": "Doble oportunidad",
+          "rows": [
+            {
+              "market": "double_chance",
+              "selection": "1x",
+              "label": "OGC Nice o empate",
+              "p": 0.6584379544497753,
+              "fairOdds": 1.5187459854674563
+            },
+            {
+              "market": "double_chance",
+              "selection": "x2",
+              "label": "Toulouse o empate",
+              "p": 0.6072235550227065,
+              "fairOdds": 1.6468399351909297
+            },
+            {
+              "market": "double_chance",
+              "selection": "12",
+              "label": "Sin empate",
+              "p": 0.7343384880908321,
+              "fairOdds": 1.3617698326011036
+            }
+          ]
+        },
+        {
+          "group": "Goles totales",
+          "rows": [
+            {
+              "market": "totals",
+              "selection": "over_1.5",
+              "label": "Más de 1.5",
+              "line": 1.5,
+              "p": 0.7857715665326039,
+              "fairOdds": 1.2726344940333332
+            },
+            {
+              "market": "totals",
+              "selection": "over_2.5",
+              "label": "Más de 2.5",
+              "line": 2.5,
+              "p": 0.5545620878889644,
+              "fairOdds": 1.803224601607137
+            },
+            {
+              "market": "totals",
+              "selection": "under_2.5",
+              "label": "Menos de 2.5",
+              "line": 2.5,
+              "p": 0.44543791211103556,
+              "fairOdds": 2.244981787160333
+            },
+            {
+              "market": "totals",
+              "selection": "over_3.5",
+              "label": "Más de 3.5",
+              "line": 3.5,
+              "p": 0.3308845581549258,
+              "fairOdds": 3.0222020803152225
+            },
+            {
+              "market": "totals",
+              "selection": "under_3.5",
+              "label": "Menos de 3.5",
+              "line": 3.5,
+              "p": 0.6691154418450742,
+              "fairOdds": 1.4945104199695607
+            }
+          ]
+        },
+        {
+          "group": "Ambos anotan",
+          "rows": [
+            {
+              "market": "btts",
+              "selection": "yes",
+              "label": "Sí",
+              "p": 0.5855181521265517,
+              "fairOdds": 1.707888980671369
+            },
+            {
+              "market": "btts",
+              "selection": "no",
+              "label": "No",
+              "p": 0.41448184787344833,
+              "fairOdds": 2.41265089202489
+            }
+          ]
+        }
+      ],
+      "mostLikelyScore": {
+        "home": 1,
+        "away": 1,
+        "p": 0.12465779304253187
+      },
+      "factors": [
+        {
+          "key": "home_attack",
+          "label": "Ataque local",
+          "value": "1.45 goles/partido",
+          "detail": "0 partidos · ajustado a 1.45"
+        },
+        {
+          "key": "away_defense",
+          "label": "Defensa visitante",
+          "value": "1.45 recibidos/partido",
+          "detail": "ajustado a 1.45"
+        },
+        {
+          "key": "away_attack",
+          "label": "Ataque visitante",
+          "value": "1.45 goles/partido",
+          "detail": "ajustado a 1.45"
+        },
+        {
+          "key": "home_defense",
+          "label": "Defensa local",
+          "value": "1.45 recibidos/partido",
+          "detail": "ajustado a 1.45"
+        },
+        {
+          "key": "home_advantage",
+          "label": "Localía",
+          "value": "Incluida",
+          "detail": "Ajuste del modelo PitchLab"
+        },
+        {
+          "key": "sample_size",
+          "label": "Muestra",
+          "value": "0 y 0 partidos",
+          "detail": "Temporada actual"
+        }
+      ],
+      "steps": [
+        "Sincronizando Coupe de France · corte 8 dic 2026, 00:20",
+        "Fuerza de ataque y defensa · OGC 1.45 / 1.45 · TOU 1.45 / 1.45",
+        "Ajuste por localía y tamaño de muestra (0 partidos)",
+        "Proyección de goles 1.51 – 1.39",
+        "Evaluando 196 marcadores posibles",
+        "13 mercados listos · marcador más probable 1–1"
+      ],
+      "inputsAsOf": "2026-12-08T00:20:18.371Z",
+      "publishedAt": "2026-12-08T00:20:18.371Z",
+      "source": "pitchlab-football-v2",
+      "matchContext": {
+        "weather": {
+          "description": "unknown",
+          "temperatureC": 6,
+          "windSpeedKmh": 18
+        },
+        "stageName": "Round of 64"
+      }
+    },
     "coupe-de-france-2026-12-18-oberlauterbach-strasbourg-wp19pu": {
       "game": "coupe-de-france-2026-12-18-oberlauterbach-strasbourg-wp19pu",
       "model": {
@@ -9546,290 +9830,6 @@
       "publishedAt": "2026-12-08T00:20:18.371Z",
       "source": "pitchlab-football-v2",
       "matchContext": {
-        "stageName": "Round of 64"
-      }
-    },
-    "coupe-de-france-2026-12-18-ogc-nice-toulouse-dwknh5": {
-      "game": "coupe-de-france-2026-12-18-ogc-nice-toulouse-dwknh5",
-      "model": {
-        "id": "pitchlab-statistical-coupe-de-france",
-        "version": "1.0.0",
-        "status": "reference",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 1.508532352013678,
-        "away": 1.3937387535596828,
-        "total": 2.9022711055733605
-      },
-      "x12": [
-        0.39277644375895043,
-        0.26566151069082483,
-        0.3415620443318817
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "OGC Nice gana",
-          "p": 0.39277644375895043,
-          "fairOdds": 2.545977529685326
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.26566151069082483,
-          "fairOdds": 3.7641884870699
-        },
-        {
-          "market": "h2h",
-          "selection": "Toulouse gana",
-          "p": 0.3415620443318817,
-          "fairOdds": 2.927725772212387
-        },
-        {
-          "market": "double_chance",
-          "selection": "OGC Nice o empate",
-          "p": 0.6584379544497753,
-          "fairOdds": 1.5187459854674563
-        },
-        {
-          "market": "double_chance",
-          "selection": "Toulouse o empate",
-          "p": 0.6072235550227065,
-          "fairOdds": 1.6468399351909297
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.7343384880908321,
-          "fairOdds": 1.3617698326011036
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.7857715665326039,
-          "fairOdds": 1.2726344940333332
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.5545620878889644,
-          "fairOdds": 1.803224601607137
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.44543791211103556,
-          "fairOdds": 2.244981787160333
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.3308845581549258,
-          "fairOdds": 3.0222020803152225
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.6691154418450742,
-          "fairOdds": 1.4945104199695607
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.5855181521265517,
-          "fairOdds": 1.707888980671369
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.41448184787344833,
-          "fairOdds": 2.41265089202489
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "OGC Nice gana",
-              "p": 0.39277644375895043,
-              "fairOdds": 2.545977529685326
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.26566151069082483,
-              "fairOdds": 3.7641884870699
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Toulouse gana",
-              "p": 0.3415620443318817,
-              "fairOdds": 2.927725772212387
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "OGC Nice o empate",
-              "p": 0.6584379544497753,
-              "fairOdds": 1.5187459854674563
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Toulouse o empate",
-              "p": 0.6072235550227065,
-              "fairOdds": 1.6468399351909297
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.7343384880908321,
-              "fairOdds": 1.3617698326011036
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.7857715665326039,
-              "fairOdds": 1.2726344940333332
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.5545620878889644,
-              "fairOdds": 1.803224601607137
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.44543791211103556,
-              "fairOdds": 2.244981787160333
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.3308845581549258,
-              "fairOdds": 3.0222020803152225
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.6691154418450742,
-              "fairOdds": 1.4945104199695607
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.5855181521265517,
-              "fairOdds": 1.707888980671369
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.41448184787344833,
-              "fairOdds": 2.41265089202489
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 1,
-        "away": 1,
-        "p": 0.12465779304253187
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "1.45 goles/partido",
-          "detail": "0 partidos · ajustado a 1.45"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.45 recibidos/partido",
-          "detail": "ajustado a 1.45"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "1.45 goles/partido",
-          "detail": "ajustado a 1.45"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "1.45 recibidos/partido",
-          "detail": "ajustado a 1.45"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "Incluida",
-          "detail": "Ajuste del modelo PitchLab"
-        },
-        {
-          "key": "sample_size",
-          "label": "Muestra",
-          "value": "0 y 0 partidos",
-          "detail": "Temporada actual"
-        }
-      ],
-      "steps": [
-        "Sincronizando Coupe de France · corte 8 dic 2026, 00:20",
-        "Fuerza de ataque y defensa · OGC 1.45 / 1.45 · TOU 1.45 / 1.45",
-        "Ajuste por localía y tamaño de muestra (0 partidos)",
-        "Proyección de goles 1.51 – 1.39",
-        "Evaluando 196 marcadores posibles",
-        "13 mercados listos · marcador más probable 1–1"
-      ],
-      "inputsAsOf": "2026-12-08T00:20:18.371Z",
-      "publishedAt": "2026-12-08T00:20:18.371Z",
-      "source": "pitchlab-football-v2",
-      "matchContext": {
-        "weather": {
-          "description": "unknown",
-          "temperatureC": 6,
-          "windSpeedKmh": 18
-        },
         "stageName": "Round of 64"
       }
     },

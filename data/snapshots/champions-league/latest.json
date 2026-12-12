@@ -5,232 +5,11 @@
   "season": "champions-league-2026-27",
   "seasonLabel": "2026/27",
   "periodLabel": "League phase · Matchday 6",
-  "updatedAt": "2026-12-11T04:09:52.373Z",
+  "updatedAt": "2026-12-12T03:58:59.689Z",
   "source": "pitchlab-football-v2",
   "provenance": "derived",
   "isDemo": false,
   "teamRates": {
-    "champions-league.kuopion-palloseura": {
-      "teamId": "champions-league.kuopion-palloseura",
-      "name": "Kuopion Palloseura",
-      "shortName": "Kuopion Palloseura",
-      "code": "KUO",
-      "forPerGame": 0,
-      "againstPerGame": 1.6666666666666667,
-      "gamesPlayed": 3,
-      "adjustedFor": 1.092681192531102,
-      "adjustedAgainst": 1.4272761182296105
-    },
-    "champions-league.vardar-skopje": {
-      "teamId": "champions-league.vardar-skopje",
-      "name": "FK Vardar Skopje",
-      "shortName": "FK Vardar Skopje",
-      "code": "VAR",
-      "forPerGame": 2,
-      "againstPerGame": 0,
-      "gamesPlayed": 1,
-      "adjustedFor": 1.4522065306428826,
-      "adjustedAgainst": 1.3072134742961572
-    },
-    "champions-league.inter-d-escaldes": {
-      "teamId": "champions-league.inter-d-escaldes",
-      "name": "Inter Club d'Escaldes",
-      "shortName": "Inter d'Escaldes",
-      "code": "INT",
-      "forPerGame": 1,
-      "againstPerGame": 1,
-      "gamesPlayed": 1,
-      "adjustedFor": 1.3561775639051412,
-      "adjustedAgainst": 1.3945974769517957
-    },
-    "champions-league.lincoln-red-imps": {
-      "teamId": "champions-league.lincoln-red-imps",
-      "name": "Lincoln Red Imps",
-      "shortName": "Lincoln Red Imps",
-      "code": "LIN",
-      "forPerGame": 0.3333333333333333,
-      "againstPerGame": 1.3333333333333333,
-      "gamesPlayed": 3,
-      "adjustedFor": 1.1948349575934825,
-      "adjustedAgainst": 1.3678885358865185
-    },
-    "champions-league.iberia": {
-      "teamId": "champions-league.iberia",
-      "name": "FC Iberia 1999",
-      "shortName": "Iberia 1999",
-      "code": "IBE",
-      "forPerGame": 1,
-      "againstPerGame": 1.6666666666666667,
-      "gamesPlayed": 3,
-      "adjustedFor": 1.24594895627835,
-      "adjustedAgainst": 1.4801376001158941
-    },
-    "champions-league.flora-tallinn": {
-      "teamId": "champions-league.flora-tallinn",
-      "name": "Flora Tallinn",
-      "shortName": "Flora Tallinn",
-      "code": "FLO",
-      "forPerGame": 2,
-      "againstPerGame": 2,
-      "gamesPlayed": 1,
-      "adjustedFor": 1.448394734404457,
-      "adjustedAgainst": 1.432888270690559
-    },
-    "champions-league.eto-gyor": {
-      "teamId": "champions-league.eto-gyor",
-      "name": "ETO FC Győr",
-      "shortName": "ETO Győr",
-      "code": "ETO",
-      "forPerGame": 2,
-      "againstPerGame": 2,
-      "gamesPlayed": 1,
-      "adjustedFor": 1.4225050428424062,
-      "adjustedAgainst": 1.450940274007575
-    },
-    "champions-league.vikingur-reykjavik": {
-      "teamId": "champions-league.vikingur-reykjavik",
-      "name": "Víkingur Reykjavík",
-      "shortName": "Víkingur Reykjavík",
-      "code": "VIK",
-      "forPerGame": 1.3333333333333333,
-      "againstPerGame": 1.6666666666666667,
-      "gamesPlayed": 3,
-      "adjustedFor": 1.3945725012162435,
-      "adjustedAgainst": 1.3968175287120894
-    },
-    "champions-league.riga": {
-      "teamId": "champions-league.riga",
-      "name": "Riga FC",
-      "shortName": "Riga",
-      "code": "RIG",
-      "forPerGame": 3,
-      "againstPerGame": 2,
-      "gamesPlayed": 1,
-      "adjustedFor": 1.4931836479464173,
-      "adjustedAgainst": 1.4527543785260963
-    },
-    "champions-league.ararat-armenia": {
-      "teamId": "champions-league.ararat-armenia",
-      "name": "FC Ararat-Armenia",
-      "shortName": "Ararat-Armenia",
-      "code": "ARA",
-      "forPerGame": 1.4,
-      "againstPerGame": 1.6,
-      "gamesPlayed": 5,
-      "adjustedFor": 1.3695310684774173,
-      "adjustedAgainst": 1.37789518234071
-    },
-    "champions-league.levski-sofia": {
-      "teamId": "champions-league.levski-sofia",
-      "name": "Levski Sofia",
-      "shortName": "Levski Sofia",
-      "code": "LEV",
-      "forPerGame": 1.2857142857142858,
-      "againstPerGame": 0.8571428571428571,
-      "gamesPlayed": 7,
-      "adjustedFor": 1.2976216417928015,
-      "adjustedAgainst": 1.1987390474181565
-    },
-    "champions-league.borac-banja-luka": {
-      "teamId": "champions-league.borac-banja-luka",
-      "name": "FK Borac Banja Luka",
-      "shortName": "FK Borac Banja Luka",
-      "code": "BOR",
-      "forPerGame": 0,
-      "againstPerGame": 4,
-      "gamesPlayed": 1,
-      "adjustedFor": 1.3267123618908214,
-      "adjustedAgainst": 1.5663378695700914
-    },
-    "champions-league.the-new-saints": {
-      "teamId": "champions-league.the-new-saints",
-      "name": "The New Saints",
-      "shortName": "The New Saints",
-      "code": "THE",
-      "forPerGame": 1,
-      "againstPerGame": 2,
-      "gamesPlayed": 1,
-      "adjustedFor": 1.3386631236457478,
-      "adjustedAgainst": 1.4509073736538471
-    },
-    "champions-league.sabah": {
-      "teamId": "champions-league.sabah",
-      "name": "Sabah FK",
-      "shortName": "Sabah FK",
-      "code": "SAB",
-      "logoUrl": "https://sports.bzzoiro.com/img/team/412/?bg=transparent",
-      "forPerGame": 1.6153846153846154,
-      "againstPerGame": 1.9230769230769231,
-      "gamesPlayed": 13,
-      "adjustedFor": 1.3950272225537026,
-      "adjustedAgainst": 1.5704401347777626
-    },
-    "champions-league.drita": {
-      "teamId": "champions-league.drita",
-      "name": "FC Drita",
-      "shortName": "Drita",
-      "code": "DRI",
-      "forPerGame": 2,
-      "againstPerGame": 3,
-      "gamesPlayed": 1,
-      "adjustedFor": 1.4179529308091239,
-      "adjustedAgainst": 1.5309172349013946
-    },
-    "champions-league.kauno-zalgiris": {
-      "teamId": "champions-league.kauno-zalgiris",
-      "name": "FK Kauno Žalgiris",
-      "shortName": "FK Kauno Žalgiris",
-      "code": "KAU",
-      "forPerGame": 1,
-      "againstPerGame": 1.8,
-      "gamesPlayed": 5,
-      "adjustedFor": 1.2669415253496144,
-      "adjustedAgainst": 1.4466110472334475
-    },
-    "champions-league.larne": {
-      "teamId": "champions-league.larne",
-      "name": "Larne FC",
-      "shortName": "Larne",
-      "code": "LAR",
-      "forPerGame": 0.6666666666666666,
-      "againstPerGame": 3.3333333333333335,
-      "gamesPlayed": 3,
-      "adjustedFor": 1.243612671809149,
-      "adjustedAgainst": 1.7179751563049037
-    },
-    "champions-league.sp-tre-fiori": {
-      "teamId": "champions-league.sp-tre-fiori",
-      "name": "SP Tre Fiori",
-      "shortName": "SP Tre Fiori",
-      "code": "SPT",
-      "forPerGame": 1,
-      "againstPerGame": 2,
-      "gamesPlayed": 1,
-      "adjustedFor": 1.362197298875919,
-      "adjustedAgainst": 1.4331062586492902
-    },
-    "champions-league.shamrock-rovers": {
-      "teamId": "champions-league.shamrock-rovers",
-      "name": "Shamrock Rovers",
-      "shortName": "Shamrock Rovers",
-      "code": "SHA",
-      "forPerGame": 2.3333333333333335,
-      "againstPerGame": 1.3333333333333333,
-      "gamesPlayed": 3,
-      "adjustedFor": 1.5090094992496166,
-      "adjustedAgainst": 1.37375219472506
-    },
-    "champions-league.floriana": {
-      "teamId": "champions-league.floriana",
-      "name": "Floriana FC",
-      "shortName": "Floriana",
-      "code": "FLO",
-      "forPerGame": 1,
-      "againstPerGame": 5,
-      "gamesPlayed": 1,
-      "adjustedFor": 1.3856041217950168,
-      "adjustedAgainst": 1.6133354568594926
-    },
     "champions-league.universitatea-craiova": {
       "teamId": "champions-league.universitatea-craiova",
       "name": "Universitatea Craiova",
@@ -239,8 +18,8 @@
       "forPerGame": 1,
       "againstPerGame": 1,
       "gamesPlayed": 3,
-      "adjustedFor": 1.3158691401721923,
-      "adjustedAgainst": 1.3275223679311372
+      "adjustedFor": 1.2909095816944502,
+      "adjustedAgainst": 1.323974133611993
     },
     "champions-league.ml-vitebsk": {
       "teamId": "champions-league.ml-vitebsk",
@@ -250,8 +29,8 @@
       "forPerGame": 0,
       "againstPerGame": 1,
       "gamesPlayed": 1,
-      "adjustedFor": 1.317997123683257,
-      "adjustedAgainst": 1.3572609018296238
+      "adjustedFor": 1.2969180141703127,
+      "adjustedAgainst": 1.337507629100836
     },
     "champions-league.atert-bissen": {
       "teamId": "champions-league.atert-bissen",
@@ -261,8 +40,8 @@
       "forPerGame": 1,
       "againstPerGame": 2,
       "gamesPlayed": 1,
-      "adjustedFor": 1.367289941853459,
-      "adjustedAgainst": 1.4623948884069986
+      "adjustedFor": 1.3466293451401343,
+      "adjustedAgainst": 1.4411487126279634
     },
     "champions-league.klaksvikar-itrottarfelag": {
       "teamId": "champions-league.klaksvikar-itrottarfelag",
@@ -272,8 +51,8 @@
       "forPerGame": 0.6666666666666666,
       "againstPerGame": 0.6666666666666666,
       "gamesPlayed": 3,
-      "adjustedFor": 1.2388057180566168,
-      "adjustedAgainst": 1.2411913403196877
+      "adjustedFor": 1.2220611503182794,
+      "adjustedAgainst": 1.2354879145902888
     },
     "champions-league.kf-egnatia": {
       "teamId": "champions-league.kf-egnatia",
@@ -283,8 +62,8 @@
       "forPerGame": 3.3333333333333335,
       "againstPerGame": 1.6666666666666667,
       "gamesPlayed": 3,
-      "adjustedFor": 1.6903057698393162,
-      "adjustedAgainst": 1.4404004361039722
+      "adjustedFor": 1.6722008831004662,
+      "adjustedAgainst": 1.421015540831123
     },
     "champions-league.petrocub-hincesti": {
       "teamId": "champions-league.petrocub-hincesti",
@@ -294,8 +73,8 @@
       "forPerGame": 1,
       "againstPerGame": 6,
       "gamesPlayed": 1,
-      "adjustedFor": 1.3809549070414118,
-      "adjustedAgainst": 1.6626681790811864
+      "adjustedFor": 1.3608515138057415,
+      "adjustedAgainst": 1.6417944368131276
     },
     "champions-league.sutjeska-niksic": {
       "teamId": "champions-league.sutjeska-niksic",
@@ -305,8 +84,8 @@
       "forPerGame": 0,
       "againstPerGame": 2,
       "gamesPlayed": 1,
-      "adjustedFor": 1.3052305497056278,
-      "adjustedAgainst": 1.4672871578521298
+      "adjustedFor": 1.2845039200274333,
+      "adjustedAgainst": 1.4464063189332366
     },
     "champions-league.kairat-almaty": {
       "teamId": "champions-league.kairat-almaty",
@@ -316,8 +95,64 @@
       "forPerGame": 0.6,
       "againstPerGame": 0.6,
       "gamesPlayed": 5,
-      "adjustedFor": 1.1725805115634351,
-      "adjustedAgainst": 1.151741236047887
+      "adjustedFor": 1.1508858473225,
+      "adjustedAgainst": 1.1477729650517605
+    },
+    "champions-league.sabah": {
+      "teamId": "champions-league.sabah",
+      "name": "Sabah FK",
+      "shortName": "Sabah FK",
+      "code": "SAB",
+      "logoUrl": "https://sports.bzzoiro.com/img/team/412/?bg=transparent",
+      "forPerGame": 1.5833333333333333,
+      "againstPerGame": 2,
+      "gamesPlayed": 12,
+      "adjustedFor": 1.365644157280554,
+      "adjustedAgainst": 1.58380366365154
+    },
+    "champions-league.vardar-skopje": {
+      "teamId": "champions-league.vardar-skopje",
+      "name": "FK Vardar Skopje",
+      "shortName": "FK Vardar Skopje",
+      "code": "VAR",
+      "forPerGame": 1.3806068951409183,
+      "againstPerGame": 1.3806068951409183,
+      "gamesPlayed": 0,
+      "adjustedFor": 1.3806068951409183,
+      "adjustedAgainst": 1.3806068951409183
+    },
+    "champions-league.kuopion-palloseura": {
+      "teamId": "champions-league.kuopion-palloseura",
+      "name": "Kuopion Palloseura",
+      "shortName": "Kuopion Palloseura",
+      "code": "KUO",
+      "forPerGame": 0,
+      "againstPerGame": 1.5,
+      "gamesPlayed": 2,
+      "adjustedFor": 1.154937513636956,
+      "adjustedAgainst": 1.3757656886609675
+    },
+    "champions-league.ararat-armenia": {
+      "teamId": "champions-league.ararat-armenia",
+      "name": "FC Ararat-Armenia",
+      "shortName": "Ararat-Armenia",
+      "code": "ARA",
+      "forPerGame": 1.25,
+      "againstPerGame": 1.25,
+      "gamesPlayed": 4,
+      "adjustedFor": 1.3161028617701724,
+      "adjustedAgainst": 1.3221814412062913
+    },
+    "champions-league.shamrock-rovers": {
+      "teamId": "champions-league.shamrock-rovers",
+      "name": "Shamrock Rovers",
+      "shortName": "Shamrock Rovers",
+      "code": "SHA",
+      "forPerGame": 1,
+      "againstPerGame": 1.5,
+      "gamesPlayed": 2,
+      "adjustedFor": 1.3208582675260523,
+      "adjustedAgainst": 1.382383183048733
     },
     "champions-league.mjallby-aif": {
       "teamId": "champions-league.mjallby-aif",
@@ -327,8 +162,30 @@
       "forPerGame": 1,
       "againstPerGame": 1,
       "gamesPlayed": 4,
-      "adjustedFor": 1.2336933834068462,
-      "adjustedAgainst": 1.3401432801420041
+      "adjustedFor": 1.211500243828204,
+      "adjustedAgainst": 1.3205439642972792
+    },
+    "champions-league.lincoln-red-imps": {
+      "teamId": "champions-league.lincoln-red-imps",
+      "name": "Lincoln Red Imps",
+      "shortName": "Lincoln Red Imps",
+      "code": "LIN",
+      "forPerGame": 0,
+      "againstPerGame": 1.5,
+      "gamesPlayed": 2,
+      "adjustedFor": 1.188395395940115,
+      "adjustedAgainst": 1.3975783030897997
+    },
+    "champions-league.iberia": {
+      "teamId": "champions-league.iberia",
+      "name": "FC Iberia 1999",
+      "shortName": "Iberia 1999",
+      "code": "IBE",
+      "forPerGame": 0.5,
+      "againstPerGame": 1.5,
+      "gamesPlayed": 2,
+      "adjustedFor": 1.2063686177921427,
+      "adjustedAgainst": 1.4274359315278484
     },
     "champions-league.slovan-bratislava": {
       "teamId": "champions-league.slovan-bratislava",
@@ -339,8 +196,8 @@
       "forPerGame": 0.8333333333333334,
       "againstPerGame": 2.1666666666666665,
       "gamesPlayed": 12,
-      "adjustedFor": 1.035626451304479,
-      "adjustedAgainst": 1.6988554429198426
+      "adjustedFor": 1.0267756978235067,
+      "adjustedAgainst": 1.6876120570506494
     },
     "champions-league.agf": {
       "teamId": "champions-league.agf",
@@ -350,8 +207,8 @@
       "forPerGame": 1.5,
       "againstPerGame": 2.25,
       "gamesPlayed": 4,
-      "adjustedFor": 1.3516245465668724,
-      "adjustedAgainst": 1.5470320662882744
+      "adjustedFor": 1.3315452407217259,
+      "adjustedAgainst": 1.5315061183949896
     },
     "champions-league.lech-poznan": {
       "teamId": "champions-league.lech-poznan",
@@ -361,8 +218,8 @@
       "forPerGame": 2,
       "againstPerGame": 2,
       "gamesPlayed": 2,
-      "adjustedFor": 1.4360636692027886,
-      "adjustedAgainst": 1.4663122052111541
+      "adjustedFor": 1.417132756417938,
+      "adjustedAgainst": 1.4471957074710413
     },
     "champions-league.thun": {
       "teamId": "champions-league.thun",
@@ -372,8 +229,8 @@
       "forPerGame": 1.5,
       "againstPerGame": 1.5,
       "gamesPlayed": 2,
-      "adjustedFor": 1.4014111657989918,
-      "adjustedAgainst": 1.370198419718434
+      "adjustedFor": 1.3808475883726024,
+      "adjustedAgainst": 1.350384740091731
     },
     "champions-league.gnk-dinamo-zagreb": {
       "teamId": "champions-league.gnk-dinamo-zagreb",
@@ -383,8 +240,8 @@
       "forPerGame": 2.1666666666666665,
       "againstPerGame": 1.5,
       "gamesPlayed": 6,
-      "adjustedFor": 1.5492241094072292,
-      "adjustedAgainst": 1.3650336634665095
+      "adjustedFor": 1.5347496917670493,
+      "adjustedAgainst": 1.360693189257657
     },
     "champions-league.fenerbahce": {
       "teamId": "champions-league.fenerbahce",
@@ -395,8 +252,8 @@
       "forPerGame": 1.4166666666666667,
       "againstPerGame": 1.3333333333333333,
       "gamesPlayed": 12,
-      "adjustedFor": 1.346772784858334,
-      "adjustedAgainst": 1.2755593626893473
+      "adjustedFor": 1.3356970888825552,
+      "adjustedAgainst": 1.2633225602528673
     },
     "champions-league.gornik-zabrze": {
       "teamId": "champions-league.gornik-zabrze",
@@ -406,8 +263,8 @@
       "forPerGame": 0.5,
       "againstPerGame": 1,
       "gamesPlayed": 2,
-      "adjustedFor": 1.281808862715123,
-      "adjustedAgainst": 1.3344327262999698
+      "adjustedFor": 1.2626314722261613,
+      "adjustedAgainst": 1.3142016475465375
     },
     "champions-league.sturm-graz": {
       "teamId": "champions-league.sturm-graz",
@@ -417,8 +274,8 @@
       "forPerGame": 1.5,
       "againstPerGame": 0.75,
       "gamesPlayed": 4,
-      "adjustedFor": 1.3693353158840094,
-      "adjustedAgainst": 1.2365381341051738
+      "adjustedFor": 1.3525977346318119,
+      "adjustedAgainst": 1.2189656149981534
     },
     "champions-league.heart-of-midlothian": {
       "teamId": "champions-league.heart-of-midlothian",
@@ -428,8 +285,30 @@
       "forPerGame": 0,
       "againstPerGame": 3,
       "gamesPlayed": 2,
-      "adjustedFor": 1.2202108715706632,
-      "adjustedAgainst": 1.5927798231735215
+      "adjustedFor": 1.2018292013341045,
+      "adjustedAgainst": 1.5729000625404028
+    },
+    "champions-league.kauno-zalgiris": {
+      "teamId": "champions-league.kauno-zalgiris",
+      "name": "FK Kauno Žalgiris",
+      "shortName": "FK Kauno Žalgiris",
+      "code": "KAU",
+      "forPerGame": 0.5,
+      "againstPerGame": 1.75,
+      "gamesPlayed": 4,
+      "adjustedFor": 1.1559153687076817,
+      "adjustedAgainst": 1.4246461763074667
+    },
+    "champions-league.vikingur-reykjavik": {
+      "teamId": "champions-league.vikingur-reykjavik",
+      "name": "Víkingur Reykjavík",
+      "shortName": "Víkingur Reykjavík",
+      "code": "VIK",
+      "forPerGame": 1,
+      "againstPerGame": 1.5,
+      "gamesPlayed": 2,
+      "adjustedFor": 1.337657133699237,
+      "adjustedAgainst": 1.368831860777508
     },
     "champions-league.hapoel-be-er-sheva": {
       "teamId": "champions-league.hapoel-be-er-sheva",
@@ -439,8 +318,19 @@
       "forPerGame": 1.6666666666666667,
       "againstPerGame": 1,
       "gamesPlayed": 6,
-      "adjustedFor": 1.427192008219522,
-      "adjustedAgainst": 1.2067854582952624
+      "adjustedFor": 1.4095314835460486,
+      "adjustedAgainst": 1.1973278753225784
+    },
+    "champions-league.larne": {
+      "teamId": "champions-league.larne",
+      "name": "Larne FC",
+      "shortName": "Larne",
+      "code": "LAR",
+      "forPerGame": 0,
+      "againstPerGame": 4.5,
+      "gamesPlayed": 2,
+      "adjustedFor": 1.2030806898909696,
+      "adjustedAgainst": 1.7407575762414507
     },
     "champions-league.crvena-zvezda": {
       "teamId": "champions-league.crvena-zvezda",
@@ -450,8 +340,8 @@
       "forPerGame": 2.25,
       "againstPerGame": 0.75,
       "gamesPlayed": 4,
-      "adjustedFor": 1.5319236028417373,
-      "adjustedAgainst": 1.2250445451760164
+      "adjustedFor": 1.5084950494899594,
+      "adjustedAgainst": 1.210834246025891
     },
     "champions-league.omonia-nicosia": {
       "teamId": "champions-league.omonia-nicosia",
@@ -461,8 +351,19 @@
       "forPerGame": 0.5,
       "againstPerGame": 0.5,
       "gamesPlayed": 2,
-      "adjustedFor": 1.298693064925329,
-      "adjustedAgainst": 1.293045622343742
+      "adjustedFor": 1.2782852151981188,
+      "adjustedAgainst": 1.2744164659920512
+    },
+    "champions-league.levski-sofia": {
+      "teamId": "champions-league.levski-sofia",
+      "name": "Levski Sofia",
+      "shortName": "Levski Sofia",
+      "code": "LEV",
+      "forPerGame": 0.8333333333333334,
+      "againstPerGame": 1,
+      "gamesPlayed": 6,
+      "adjustedFor": 1.174116984056815,
+      "adjustedAgainst": 1.2416473269442092
     },
     "champions-league.nk-celje": {
       "teamId": "champions-league.nk-celje",
@@ -472,8 +373,8 @@
       "forPerGame": 1.5,
       "againstPerGame": 1.3333333333333333,
       "gamesPlayed": 6,
-      "adjustedFor": 1.3334395701929667,
-      "adjustedAgainst": 1.3289333907442755
+      "adjustedFor": 1.3224603892886704,
+      "adjustedAgainst": 1.3167285971339435
     },
     "champions-league.sparta-praha": {
       "teamId": "champions-league.sparta-praha",
@@ -483,8 +384,8 @@
       "forPerGame": 1,
       "againstPerGame": 2,
       "gamesPlayed": 2,
-      "adjustedFor": 1.3367548817635735,
-      "adjustedAgainst": 1.460780326873729
+      "adjustedFor": 1.3183504106844781,
+      "adjustedAgainst": 1.4411938960866324
     },
     "champions-league.olympiacos": {
       "teamId": "champions-league.olympiacos",
@@ -494,8 +395,8 @@
       "forPerGame": 0.5,
       "againstPerGame": 0.5,
       "gamesPlayed": 2,
-      "adjustedFor": 1.251230194378592,
-      "adjustedAgainst": 1.2944577920233422
+      "adjustedFor": 1.2329381744379753,
+      "adjustedAgainst": 1.2750977002757538
     },
     "champions-league.nec-nijmegen": {
       "teamId": "champions-league.nec-nijmegen",
@@ -505,8 +406,8 @@
       "forPerGame": 0.5,
       "againstPerGame": 1.75,
       "gamesPlayed": 4,
-      "adjustedFor": 1.1458621323321756,
-      "adjustedAgainst": 1.4757310081512591
+      "adjustedFor": 1.1296672035565285,
+      "adjustedAgainst": 1.4579007229499168
     },
     "champions-league.royale-union-saint-gilloise": {
       "teamId": "champions-league.royale-union-saint-gilloise",
@@ -516,8 +417,8 @@
       "forPerGame": 2.5,
       "againstPerGame": 2.5,
       "gamesPlayed": 2,
-      "adjustedFor": 1.5089170345431944,
-      "adjustedAgainst": 1.5398380427144354
+      "adjustedFor": 1.4896252491892223,
+      "adjustedAgainst": 1.5193613270326238
     },
     "champions-league.bod-glimt": {
       "teamId": "champions-league.bod-glimt",
@@ -527,8 +428,8 @@
       "forPerGame": 1.6,
       "againstPerGame": 1.9,
       "gamesPlayed": 10,
-      "adjustedFor": 1.3110742964615631,
-      "adjustedAgainst": 1.5207104748142317
+      "adjustedFor": 1.2988951106511142,
+      "adjustedAgainst": 1.5070333338814663
     },
     "champions-league.olympique-lyonnais": {
       "teamId": "champions-league.olympique-lyonnais",
@@ -538,8 +439,8 @@
       "forPerGame": 1.5,
       "againstPerGame": 1.25,
       "gamesPlayed": 4,
-      "adjustedFor": 1.3901826910469615,
-      "adjustedAgainst": 1.3363644508589105
+      "adjustedFor": 1.3735099118487661,
+      "adjustedAgainst": 1.318648582708183
     },
     "champions-league.viking": {
       "teamId": "champions-league.viking",
@@ -550,8 +451,8 @@
       "forPerGame": 2.125,
       "againstPerGame": 2.125,
       "gamesPlayed": 8,
-      "adjustedFor": 1.6012754739353225,
-      "adjustedAgainst": 1.5928982584170428
+      "adjustedFor": 1.5838711283459481,
+      "adjustedAgainst": 1.5782613511666534
     },
     "champions-league.aek-athens": {
       "teamId": "champions-league.aek-athens",
@@ -562,8 +463,8 @@
       "forPerGame": 1.5,
       "againstPerGame": 1.875,
       "gamesPlayed": 8,
-      "adjustedFor": 1.387477583468296,
-      "adjustedAgainst": 1.4419950734558844
+      "adjustedFor": 1.3679432953477826,
+      "adjustedAgainst": 1.4379518427248827
     },
     "champions-league.celtic": {
       "teamId": "champions-league.celtic",
@@ -573,8 +474,8 @@
       "forPerGame": 2,
       "againstPerGame": 2,
       "gamesPlayed": 2,
-      "adjustedFor": 1.437578744727333,
-      "adjustedAgainst": 1.4383435002326668
+      "adjustedFor": 1.4187033239314302,
+      "adjustedAgainst": 1.4185216421363829
     },
     "champions-league.lask": {
       "teamId": "champions-league.lask",
@@ -585,8 +486,8 @@
       "forPerGame": 2,
       "againstPerGame": 2,
       "gamesPlayed": 8,
-      "adjustedFor": 1.5399367591474153,
-      "adjustedAgainst": 1.5552705340134323
+      "adjustedFor": 1.525240806081706,
+      "adjustedAgainst": 1.540062737576744
     },
     "champions-league.brugge-kv": {
       "teamId": "champions-league.brugge-kv",
@@ -596,8 +497,8 @@
       "forPerGame": 2,
       "againstPerGame": 2,
       "gamesPlayed": 6,
-      "adjustedFor": 1.485386311181668,
-      "adjustedAgainst": 1.5017069472623765
+      "adjustedFor": 1.4705997938179944,
+      "adjustedAgainst": 1.4854996526041162
     },
     "champions-league.aston-villa": {
       "teamId": "champions-league.aston-villa",
@@ -608,8 +509,8 @@
       "forPerGame": 2.1666666666666665,
       "againstPerGame": 1.3333333333333333,
       "gamesPlayed": 6,
-      "adjustedFor": 1.5770461987878799,
-      "adjustedAgainst": 1.208017936997266
+      "adjustedFor": 1.5616574745945682,
+      "adjustedAgainst": 1.1927675765834909
     },
     "champions-league.lille": {
       "teamId": "champions-league.lille",
@@ -620,8 +521,8 @@
       "forPerGame": 1.1666666666666667,
       "againstPerGame": 1.8333333333333333,
       "gamesPlayed": 6,
-      "adjustedFor": 1.2562398595099054,
-      "adjustedAgainst": 1.4404177631762694
+      "adjustedFor": 1.2417425504534731,
+      "adjustedAgainst": 1.4242776773509906
     },
     "champions-league.real-betis": {
       "teamId": "champions-league.real-betis",
@@ -632,8 +533,8 @@
       "forPerGame": 1.6666666666666667,
       "againstPerGame": 1,
       "gamesPlayed": 6,
-      "adjustedFor": 1.41090964331471,
-      "adjustedAgainst": 1.1986018798319962
+      "adjustedFor": 1.3958878892403308,
+      "adjustedAgainst": 1.183024904472009
     },
     "champions-league.borussia-dortmund": {
       "teamId": "champions-league.borussia-dortmund",
@@ -644,8 +545,8 @@
       "forPerGame": 1.6666666666666667,
       "againstPerGame": 1.1666666666666667,
       "gamesPlayed": 6,
-      "adjustedFor": 1.4198286323129827,
-      "adjustedAgainst": 1.236077692656235
+      "adjustedFor": 1.4033132036071854,
+      "adjustedAgainst": 1.221512339716575
     },
     "champions-league.villarreal": {
       "teamId": "champions-league.villarreal",
@@ -656,8 +557,8 @@
       "forPerGame": 2.1666666666666665,
       "againstPerGame": 2.6666666666666665,
       "gamesPlayed": 6,
-      "adjustedFor": 1.5694234203220065,
-      "adjustedAgainst": 1.6631820136325355
+      "adjustedFor": 1.551802805622638,
+      "adjustedAgainst": 1.6476529878388422
     },
     "champions-league.porto": {
       "teamId": "champions-league.porto",
@@ -668,8 +569,8 @@
       "forPerGame": 1.5,
       "againstPerGame": 1.3333333333333333,
       "gamesPlayed": 6,
-      "adjustedFor": 1.3601300703534895,
-      "adjustedAgainst": 1.2690633065446817
+      "adjustedFor": 1.345550672998435,
+      "adjustedAgainst": 1.253648686455641
     },
     "champions-league.manchester-city": {
       "teamId": "champions-league.manchester-city",
@@ -680,8 +581,8 @@
       "forPerGame": 2.5,
       "againstPerGame": 1.8333333333333333,
       "gamesPlayed": 6,
-      "adjustedFor": 1.7078665671818232,
-      "adjustedAgainst": 1.408105784383653
+      "adjustedFor": 1.6916222528898277,
+      "adjustedAgainst": 1.3925290600752376
     },
     "champions-league.real-madrid": {
       "teamId": "champions-league.real-madrid",
@@ -692,8 +593,8 @@
       "forPerGame": 3.6666666666666665,
       "againstPerGame": 1.6666666666666667,
       "gamesPlayed": 6,
-      "adjustedFor": 2.137608848336647,
-      "adjustedAgainst": 1.4202563792841545
+      "adjustedFor": 2.1207353214594185,
+      "adjustedAgainst": 1.40475467482315
     },
     "champions-league.inter": {
       "teamId": "champions-league.inter",
@@ -703,8 +604,8 @@
       "forPerGame": 1.8333333333333333,
       "againstPerGame": 1.3333333333333333,
       "gamesPlayed": 6,
-      "adjustedFor": 1.501632567318619,
-      "adjustedAgainst": 1.2775579374879806
+      "adjustedFor": 1.4868488134318953,
+      "adjustedAgainst": 1.2622746728512348
     },
     "champions-league.stuttgart": {
       "teamId": "champions-league.stuttgart",
@@ -715,8 +616,8 @@
       "forPerGame": 1.1666666666666667,
       "againstPerGame": 1.1666666666666667,
       "gamesPlayed": 6,
-      "adjustedFor": 1.223240640223924,
-      "adjustedAgainst": 1.2678884791812386
+      "adjustedFor": 1.2085437124788743,
+      "adjustedAgainst": 1.2521807942643848
     },
     "champions-league.barcelona": {
       "teamId": "champions-league.barcelona",
@@ -727,8 +628,8 @@
       "forPerGame": 3.3333333333333335,
       "againstPerGame": 1.3333333333333333,
       "gamesPlayed": 6,
-      "adjustedFor": 1.969698802658578,
-      "adjustedAgainst": 1.2299331881033053
+      "adjustedFor": 1.9515275777572223,
+      "adjustedAgainst": 1.2155922061969464
     },
     "champions-league.feyenoord": {
       "teamId": "champions-league.feyenoord",
@@ -739,8 +640,8 @@
       "forPerGame": 1,
       "againstPerGame": 2.5,
       "gamesPlayed": 6,
-      "adjustedFor": 1.2351127436960345,
-      "adjustedAgainst": 1.5937337006051946
+      "adjustedFor": 1.2206142686539836,
+      "adjustedAgainst": 1.5775485854260936
     },
     "champions-league.sporting-cp": {
       "teamId": "champions-league.sporting-cp",
@@ -751,8 +652,8 @@
       "forPerGame": 1.6666666666666667,
       "againstPerGame": 1,
       "gamesPlayed": 6,
-      "adjustedFor": 1.3801215042642627,
-      "adjustedAgainst": 1.1739261709014772
+      "adjustedFor": 1.3654139465567792,
+      "adjustedAgainst": 1.1588691688057415
     },
     "champions-league.galatasaray": {
       "teamId": "champions-league.galatasaray",
@@ -763,8 +664,8 @@
       "forPerGame": 2,
       "againstPerGame": 2,
       "gamesPlayed": 6,
-      "adjustedFor": 1.5948036769945615,
-      "adjustedAgainst": 1.5051796762598164
+      "adjustedFor": 1.579042100410698,
+      "adjustedAgainst": 1.4894964289295836
     },
     "champions-league.napoli": {
       "teamId": "champions-league.napoli",
@@ -775,8 +676,8 @@
       "forPerGame": 1.6666666666666667,
       "againstPerGame": 2.3333333333333335,
       "gamesPlayed": 6,
-      "adjustedFor": 1.4201091662417797,
-      "adjustedAgainst": 1.6045611081079068
+      "adjustedFor": 1.40519184918507,
+      "adjustedAgainst": 1.5881932362019024
     },
     "champions-league.arsenal": {
       "teamId": "champions-league.arsenal",
@@ -787,8 +688,8 @@
       "forPerGame": 1.8333333333333333,
       "againstPerGame": 1.3333333333333333,
       "gamesPlayed": 6,
-      "adjustedFor": 1.4598230379040276,
-      "adjustedAgainst": 1.2743190309932846
+      "adjustedFor": 1.4449480934895291,
+      "adjustedAgainst": 1.2589467637767116
     },
     "champions-league.paris-saint-germain": {
       "teamId": "champions-league.paris-saint-germain",
@@ -799,8 +700,8 @@
       "forPerGame": 3.8333333333333335,
       "againstPerGame": 1.3333333333333333,
       "gamesPlayed": 6,
-      "adjustedFor": 2.124323573447638,
-      "adjustedAgainst": 1.2457604018592885
+      "adjustedFor": 2.1076856577426666,
+      "adjustedAgainst": 1.230449663615591
     },
     "champions-league.liverpool": {
       "teamId": "champions-league.liverpool",
@@ -811,8 +712,8 @@
       "forPerGame": 3,
       "againstPerGame": 2,
       "gamesPlayed": 6,
-      "adjustedFor": 1.8692527188683923,
-      "adjustedAgainst": 1.5197515664840622
+      "adjustedFor": 1.8533905800092727,
+      "adjustedAgainst": 1.50337942548075
     },
     "champions-league.atletico-madrid": {
       "teamId": "champions-league.atletico-madrid",
@@ -823,8 +724,8 @@
       "forPerGame": 1.1666666666666667,
       "againstPerGame": 1,
       "gamesPlayed": 6,
-      "adjustedFor": 1.229872596787254,
-      "adjustedAgainst": 1.1610822994214742
+      "adjustedFor": 1.215454740101132,
+      "adjustedAgainst": 1.146030547385305
     },
     "champions-league.psv-eindhoven": {
       "teamId": "champions-league.psv-eindhoven",
@@ -834,8 +735,8 @@
       "forPerGame": 0.8333333333333334,
       "againstPerGame": 1.6666666666666667,
       "gamesPlayed": 6,
-      "adjustedFor": 1.1691162336567955,
-      "adjustedAgainst": 1.39688460984525
+      "adjustedFor": 1.1548693681250608,
+      "adjustedAgainst": 1.3811152265290583
     },
     "champions-league.shakhtar-donetsk": {
       "teamId": "champions-league.shakhtar-donetsk",
@@ -846,8 +747,8 @@
       "forPerGame": 1.1666666666666667,
       "againstPerGame": 0.8333333333333334,
       "gamesPlayed": 6,
-      "adjustedFor": 1.2699809345845159,
-      "adjustedAgainst": 1.1716634432425912
+      "adjustedFor": 1.2542522105152274,
+      "adjustedAgainst": 1.1560221240612993
     },
     "champions-league.roma": {
       "teamId": "champions-league.roma",
@@ -858,8 +759,8 @@
       "forPerGame": 2,
       "againstPerGame": 1.6666666666666667,
       "gamesPlayed": 6,
-      "adjustedFor": 1.538841839346702,
-      "adjustedAgainst": 1.3426750290936105
+      "adjustedFor": 1.5233380039879354,
+      "adjustedAgainst": 1.3266125841329262
     },
     "champions-league.slavia-praha": {
       "teamId": "champions-league.slavia-praha",
@@ -870,8 +771,8 @@
       "forPerGame": 1.6666666666666667,
       "againstPerGame": 2.1666666666666665,
       "gamesPlayed": 6,
-      "adjustedFor": 1.3805177350008413,
-      "adjustedAgainst": 1.5484878715982524
+      "adjustedFor": 1.3641449804848456,
+      "adjustedAgainst": 1.5331917072997137
     },
     "champions-league.lens": {
       "teamId": "champions-league.lens",
@@ -882,8 +783,8 @@
       "forPerGame": 1.5,
       "againstPerGame": 3.1666666666666665,
       "gamesPlayed": 6,
-      "adjustedFor": 1.378430294030929,
-      "adjustedAgainst": 1.897167964068421
+      "adjustedFor": 1.3635761833336146,
+      "adjustedAgainst": 1.8798223487643975
     },
     "champions-league.como": {
       "teamId": "champions-league.como",
@@ -894,8 +795,8 @@
       "forPerGame": 3.3333333333333335,
       "againstPerGame": 1,
       "gamesPlayed": 6,
-      "adjustedFor": 1.9209985016262128,
-      "adjustedAgainst": 1.1939096300877294
+      "adjustedFor": 1.9039806009174252,
+      "adjustedAgainst": 1.1789506779834218
     },
     "champions-league.rb-leipzig": {
       "teamId": "champions-league.rb-leipzig",
@@ -906,8 +807,8 @@
       "forPerGame": 1.5,
       "againstPerGame": 2.1666666666666665,
       "gamesPlayed": 6,
-      "adjustedFor": 1.3432990321505067,
-      "adjustedAgainst": 1.4716576229127543
+      "adjustedFor": 1.3287439221256725,
+      "adjustedAgainst": 1.4558180049886356
     },
     "champions-league.bayern-munchen": {
       "teamId": "champions-league.bayern-munchen",
@@ -917,8 +818,8 @@
       "forPerGame": 2.6666666666666665,
       "againstPerGame": 2,
       "gamesPlayed": 6,
-      "adjustedFor": 1.7380365750646332,
-      "adjustedAgainst": 1.5683377160495302
+      "adjustedFor": 1.7224128025291843,
+      "adjustedAgainst": 1.5522109014311265
     },
     "champions-league.manchester-united": {
       "teamId": "champions-league.manchester-united",
@@ -929,8 +830,8 @@
       "forPerGame": 1.8333333333333333,
       "againstPerGame": 1.8333333333333333,
       "gamesPlayed": 6,
-      "adjustedFor": 1.4994550534976478,
-      "adjustedAgainst": 1.4531539377582432
+      "adjustedFor": 1.482588655706995,
+      "adjustedAgainst": 1.4379810703515923
     }
   },
   "games": [
@@ -964,7 +865,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-12T03:58:59.689Z",
         "source": "pitchlab-feed"
       }
     },
@@ -998,7 +899,7 @@
       "result": {
         "home": 3,
         "away": 3,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-12T03:58:59.689Z",
         "source": "pitchlab-feed"
       }
     },
@@ -1032,7 +933,7 @@
       "result": {
         "home": 0,
         "away": 0,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-12T03:58:59.689Z",
         "source": "pitchlab-feed"
       }
     },
@@ -1066,7 +967,7 @@
       "result": {
         "home": 3,
         "away": 5,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-12T03:58:59.689Z",
         "source": "pitchlab-feed"
       }
     },
@@ -1100,7 +1001,7 @@
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-12T03:58:59.689Z",
         "source": "pitchlab-feed"
       }
     },
@@ -1134,7 +1035,7 @@
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-12T03:58:59.689Z",
         "source": "pitchlab-feed"
       }
     },
@@ -1168,7 +1069,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-12T03:58:59.689Z",
         "source": "pitchlab-feed"
       }
     },
@@ -1202,7 +1103,7 @@
       "result": {
         "home": 0,
         "away": 3,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-12T03:58:59.689Z",
         "source": "pitchlab-feed"
       }
     },
@@ -1236,7 +1137,7 @@
       "result": {
         "home": 0,
         "away": 0,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-12T03:58:59.689Z",
         "source": "pitchlab-feed"
       }
     },
@@ -1270,7 +1171,7 @@
       "result": {
         "home": 0,
         "away": 1,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-12T03:58:59.689Z",
         "source": "pitchlab-feed"
       }
     },
@@ -1304,7 +1205,7 @@
       "result": {
         "home": 2,
         "away": 2,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-12T03:58:59.689Z",
         "source": "pitchlab-feed"
       }
     },
@@ -1338,7 +1239,7 @@
       "result": {
         "home": 4,
         "away": 0,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-12T03:58:59.689Z",
         "source": "pitchlab-feed"
       }
     },
@@ -1372,7 +1273,7 @@
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-12T03:58:59.689Z",
         "source": "pitchlab-feed"
       }
     },
@@ -1406,7 +1307,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-12T03:58:59.689Z",
         "source": "pitchlab-feed"
       }
     },
@@ -1440,7 +1341,7 @@
       "result": {
         "home": 1,
         "away": 2,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-12T03:58:59.689Z",
         "source": "pitchlab-feed"
       }
     },
@@ -1474,7 +1375,7 @@
       "result": {
         "home": 2,
         "away": 4,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-12T03:58:59.689Z",
         "source": "pitchlab-feed"
       }
     }
@@ -1942,8 +1843,8 @@
         "referee": "Felix Zwayer",
         "refereeStats": {
           "country": "Germany",
-          "matches": 98,
-          "avgYellow": 4.78,
+          "matches": 99,
+          "avgYellow": 4.82,
           "avgRed": 0.2,
           "avgFouls": 21.7,
           "avgGoals": 3.26
@@ -2908,11 +2809,11 @@
         "referee": "Istvan Kovacs",
         "refereeStats": {
           "country": "Romania",
-          "matches": 95,
-          "avgYellow": 4.6,
-          "avgRed": 0.34,
-          "avgFouls": 24.4,
-          "avgGoals": 2.75
+          "matches": 96,
+          "avgYellow": 4.61,
+          "avgRed": 0.33,
+          "avgFouls": 24.3,
+          "avgGoals": 2.73
         },
         "weather": {
           "description": "cloudy",
@@ -3868,11 +3769,11 @@
         "referee": "Davide Massa",
         "refereeStats": {
           "country": "Italy",
-          "matches": 85,
-          "avgYellow": 3.95,
+          "matches": 86,
+          "avgYellow": 4,
           "avgRed": 0.29,
-          "avgFouls": 24.2,
-          "avgGoals": 2.55
+          "avgFouls": 24.3,
+          "avgGoals": 2.53
         },
         "weather": {
           "description": "cloudy",
@@ -4352,11 +4253,11 @@
         "referee": "Alejandro Hernandez",
         "refereeStats": {
           "country": "Spain",
-          "matches": 84,
-          "avgYellow": 4.57,
+          "matches": 85,
+          "avgYellow": 4.54,
           "avgRed": 0.24,
-          "avgFouls": 23.9,
-          "avgGoals": 3.42
+          "avgFouls": 23.8,
+          "avgGoals": 3.41
         },
         "weather": {
           "description": "rain",
@@ -4836,11 +4737,11 @@
         "referee": "Clement Turpin",
         "refereeStats": {
           "country": "France",
-          "matches": 91,
+          "matches": 93,
           "avgYellow": 3.43,
-          "avgRed": 0.18,
-          "avgFouls": 23,
-          "avgGoals": 3.07
+          "avgRed": 0.17,
+          "avgFouls": 22.9,
+          "avgGoals": 3.05
         },
         "weather": {
           "description": "cloudy",
@@ -5320,11 +5221,11 @@
         "referee": "Tobias Stieler",
         "refereeStats": {
           "country": "Germany",
-          "matches": 82,
-          "avgYellow": 3.77,
+          "matches": 83,
+          "avgYellow": 3.75,
           "avgRed": 0.18,
-          "avgFouls": 21.7,
-          "avgGoals": 3.29
+          "avgFouls": 21.8,
+          "avgGoals": 3.31
         },
         "weather": {
           "description": "cloudy",
@@ -5802,10 +5703,10 @@
         "referee": "François Letexier",
         "refereeStats": {
           "country": "France",
-          "matches": 85,
-          "avgYellow": 3.99,
-          "avgRed": 0.31,
-          "avgFouls": 21.7,
+          "matches": 88,
+          "avgYellow": 3.94,
+          "avgRed": 0.3,
+          "avgFouls": 21.6,
           "avgGoals": 2.94
         },
         "weather": {
@@ -6769,11 +6670,11 @@
         "referee": "Joao Pedro Pinheiro",
         "refereeStats": {
           "country": "Portugal",
-          "matches": 102,
-          "avgYellow": 4.45,
-          "avgRed": 0.26,
+          "matches": 103,
+          "avgYellow": 4.46,
+          "avgRed": 0.27,
           "avgFouls": 25.9,
-          "avgGoals": 3.06
+          "avgGoals": 3.07
         },
         "weather": {
           "description": "cloudy",
@@ -7251,11 +7152,11 @@
         "referee": "Danny Makkelie",
         "refereeStats": {
           "country": "Netherlands",
-          "matches": 104,
-          "avgYellow": 3.25,
+          "matches": 105,
+          "avgYellow": 3.22,
           "avgRed": 0.15,
-          "avgFouls": 21.6,
-          "avgGoals": 3.83
+          "avgFouls": 21.5,
+          "avgGoals": 3.87
         },
         "weather": {
           "description": "cloudy",
@@ -7734,11 +7635,11 @@
         "referee": "Halil Umut Meler",
         "refereeStats": {
           "country": "Türkiye",
-          "matches": 83,
+          "matches": 84,
           "avgYellow": 4.75,
           "avgRed": 0.2,
           "avgFouls": 25.9,
-          "avgGoals": 2.92
+          "avgGoals": 2.89
         },
         "weather": {
           "description": "cloudy",
@@ -8215,11 +8116,11 @@
         "referee": "Michael Oliver",
         "refereeStats": {
           "country": "England",
-          "matches": 121,
+          "matches": 123,
           "avgYellow": 3.89,
           "avgRed": 0.15,
-          "avgFouls": 23.1,
-          "avgGoals": 2.94
+          "avgFouls": 23.2,
+          "avgGoals": 2.98
         },
         "weather": {
           "description": "cloudy",
@@ -8703,11 +8604,11 @@
         "referee": "Serdar Gozubuyuk",
         "refereeStats": {
           "country": "Netherlands",
-          "matches": 101,
-          "avgYellow": 4.04,
+          "matches": 102,
+          "avgYellow": 4.06,
           "avgRed": 0.14,
-          "avgFouls": 22.9,
-          "avgGoals": 3.21
+          "avgFouls": 23,
+          "avgGoals": 3.22
         },
         "weather": {
           "description": "cloudy",
@@ -9258,27 +9159,6 @@
       ]
     },
     {
-      "teamId": "champions-league.sabah",
-      "name": "Sabah FK",
-      "shortName": "Sabah FK",
-      "code": "SAB",
-      "logoUrl": "https://sports.bzzoiro.com/img/team/412/?bg=transparent",
-      "played": 13,
-      "won": 6,
-      "drawn": 0,
-      "lost": 7,
-      "goalsFor": 21,
-      "goalsAgainst": 25,
-      "points": 18,
-      "form": [
-        "W",
-        "L",
-        "L",
-        "L",
-        "L"
-      ]
-    },
-    {
       "teamId": "champions-league.barcelona",
       "name": "FC Barcelona",
       "shortName": "Barcelona",
@@ -9320,6 +9200,27 @@
       ]
     },
     {
+      "teamId": "champions-league.sabah",
+      "name": "Sabah FK",
+      "shortName": "Sabah FK",
+      "code": "SAB",
+      "logoUrl": "https://sports.bzzoiro.com/img/team/412/?bg=transparent",
+      "played": 12,
+      "won": 5,
+      "drawn": 0,
+      "lost": 7,
+      "goalsFor": 19,
+      "goalsAgainst": 24,
+      "points": 15,
+      "form": [
+        "W",
+        "L",
+        "L",
+        "L",
+        "L"
+      ]
+    },
+    {
       "teamId": "champions-league.paris-saint-germain",
       "name": "Paris Saint-Germain",
       "shortName": "Paris Saint-Germain",
@@ -9338,26 +9239,6 @@
         "W",
         "D",
         "D"
-      ]
-    },
-    {
-      "teamId": "champions-league.levski-sofia",
-      "name": "Levski Sofia",
-      "shortName": "Levski Sofia",
-      "code": "LEV",
-      "played": 7,
-      "won": 4,
-      "drawn": 2,
-      "lost": 1,
-      "goalsFor": 9,
-      "goalsAgainst": 6,
-      "points": 14,
-      "form": [
-        "D",
-        "W",
-        "W",
-        "D",
-        "L"
       ]
     },
     {
@@ -9546,6 +9427,26 @@
         "W",
         "L",
         "W"
+      ]
+    },
+    {
+      "teamId": "champions-league.levski-sofia",
+      "name": "Levski Sofia",
+      "shortName": "Levski Sofia",
+      "code": "LEV",
+      "played": 6,
+      "won": 3,
+      "drawn": 2,
+      "lost": 1,
+      "goalsFor": 5,
+      "goalsAgainst": 6,
+      "points": 11,
+      "form": [
+        "D",
+        "W",
+        "W",
+        "D",
+        "L"
       ]
     },
     {
@@ -9943,26 +9844,6 @@
       ]
     },
     {
-      "teamId": "champions-league.kauno-zalgiris",
-      "name": "FK Kauno Žalgiris",
-      "shortName": "FK Kauno Žalgiris",
-      "code": "KAU",
-      "played": 5,
-      "won": 2,
-      "drawn": 1,
-      "lost": 2,
-      "goalsFor": 5,
-      "goalsAgainst": 9,
-      "points": 7,
-      "form": [
-        "W",
-        "D",
-        "W",
-        "L",
-        "L"
-      ]
-    },
-    {
       "teamId": "champions-league.crvena-zvezda",
       "name": "FK Crvena zvezda",
       "shortName": "FK Crvena zvezda",
@@ -9979,24 +9860,6 @@
         "W",
         "L",
         "L"
-      ]
-    },
-    {
-      "teamId": "champions-league.shamrock-rovers",
-      "name": "Shamrock Rovers",
-      "shortName": "Shamrock Rovers",
-      "code": "SHA",
-      "played": 3,
-      "won": 2,
-      "drawn": 0,
-      "lost": 1,
-      "goalsFor": 7,
-      "goalsAgainst": 4,
-      "points": 6,
-      "form": [
-        "W",
-        "L",
-        "W"
       ]
     },
     {
@@ -10040,6 +9903,25 @@
       ]
     },
     {
+      "teamId": "champions-league.ararat-armenia",
+      "name": "FC Ararat-Armenia",
+      "shortName": "Ararat-Armenia",
+      "code": "ARA",
+      "played": 4,
+      "won": 2,
+      "drawn": 0,
+      "lost": 2,
+      "goalsFor": 5,
+      "goalsAgainst": 5,
+      "points": 6,
+      "form": [
+        "W",
+        "L",
+        "W",
+        "L"
+      ]
+    },
+    {
       "teamId": "champions-league.kairat-almaty",
       "name": "FC Kairat Almaty",
       "shortName": "Kairat Almaty",
@@ -10056,26 +9938,6 @@
         "L",
         "W",
         "L",
-        "L"
-      ]
-    },
-    {
-      "teamId": "champions-league.ararat-armenia",
-      "name": "FC Ararat-Armenia",
-      "shortName": "Ararat-Armenia",
-      "code": "ARA",
-      "played": 5,
-      "won": 2,
-      "drawn": 0,
-      "lost": 3,
-      "goalsFor": 7,
-      "goalsAgainst": 8,
-      "points": 6,
-      "form": [
-        "L",
-        "W",
-        "L",
-        "W",
         "L"
       ]
     },
@@ -10232,24 +10094,6 @@
       ]
     },
     {
-      "teamId": "champions-league.vikingur-reykjavik",
-      "name": "Víkingur Reykjavík",
-      "shortName": "Víkingur Reykjavík",
-      "code": "VIK",
-      "played": 3,
-      "won": 1,
-      "drawn": 1,
-      "lost": 1,
-      "goalsFor": 4,
-      "goalsAgainst": 5,
-      "points": 4,
-      "form": [
-        "D",
-        "W",
-        "L"
-      ]
-    },
-    {
       "teamId": "champions-league.slavia-praha",
       "name": "SK Slavia Praha",
       "shortName": "SK Slavia Praha",
@@ -10271,35 +10115,22 @@
       ]
     },
     {
-      "teamId": "champions-league.vardar-skopje",
-      "name": "FK Vardar Skopje",
-      "shortName": "FK Vardar Skopje",
-      "code": "VAR",
-      "played": 1,
+      "teamId": "champions-league.kauno-zalgiris",
+      "name": "FK Kauno Žalgiris",
+      "shortName": "FK Kauno Žalgiris",
+      "code": "KAU",
+      "played": 4,
       "won": 1,
-      "drawn": 0,
-      "lost": 0,
+      "drawn": 1,
+      "lost": 2,
       "goalsFor": 2,
-      "goalsAgainst": 0,
-      "points": 3,
+      "goalsAgainst": 7,
+      "points": 4,
       "form": [
-        "W"
-      ]
-    },
-    {
-      "teamId": "champions-league.riga",
-      "name": "Riga FC",
-      "shortName": "Riga",
-      "code": "RIG",
-      "played": 1,
-      "won": 1,
-      "drawn": 0,
-      "lost": 0,
-      "goalsFor": 3,
-      "goalsAgainst": 2,
-      "points": 3,
-      "form": [
-        "W"
+        "D",
+        "W",
+        "L",
+        "L"
       ]
     },
     {
@@ -10354,6 +10185,40 @@
       ]
     },
     {
+      "teamId": "champions-league.shamrock-rovers",
+      "name": "Shamrock Rovers",
+      "shortName": "Shamrock Rovers",
+      "code": "SHA",
+      "played": 2,
+      "won": 1,
+      "drawn": 0,
+      "lost": 1,
+      "goalsFor": 2,
+      "goalsAgainst": 3,
+      "points": 3,
+      "form": [
+        "L",
+        "W"
+      ]
+    },
+    {
+      "teamId": "champions-league.vikingur-reykjavik",
+      "name": "Víkingur Reykjavík",
+      "shortName": "Víkingur Reykjavík",
+      "code": "VIK",
+      "played": 2,
+      "won": 1,
+      "drawn": 0,
+      "lost": 1,
+      "goalsFor": 2,
+      "goalsAgainst": 3,
+      "points": 3,
+      "form": [
+        "W",
+        "L"
+      ]
+    },
+    {
       "teamId": "champions-league.sparta-praha",
       "name": "AC Sparta Praha",
       "shortName": "Sparta Praha",
@@ -10367,24 +10232,6 @@
       "points": 3,
       "form": [
         "W",
-        "L"
-      ]
-    },
-    {
-      "teamId": "champions-league.larne",
-      "name": "Larne FC",
-      "shortName": "Larne",
-      "code": "LAR",
-      "played": 3,
-      "won": 1,
-      "drawn": 0,
-      "lost": 2,
-      "goalsFor": 2,
-      "goalsAgainst": 10,
-      "points": 3,
-      "form": [
-        "W",
-        "L",
         "L"
       ]
     },
@@ -10461,42 +10308,6 @@
       ]
     },
     {
-      "teamId": "champions-league.iberia",
-      "name": "FC Iberia 1999",
-      "shortName": "Iberia 1999",
-      "code": "IBE",
-      "played": 3,
-      "won": 0,
-      "drawn": 2,
-      "lost": 1,
-      "goalsFor": 3,
-      "goalsAgainst": 5,
-      "points": 2,
-      "form": [
-        "D",
-        "L",
-        "D"
-      ]
-    },
-    {
-      "teamId": "champions-league.lincoln-red-imps",
-      "name": "Lincoln Red Imps",
-      "shortName": "Lincoln Red Imps",
-      "code": "LIN",
-      "played": 3,
-      "won": 0,
-      "drawn": 2,
-      "lost": 1,
-      "goalsFor": 1,
-      "goalsAgainst": 4,
-      "points": 2,
-      "form": [
-        "D",
-        "L",
-        "D"
-      ]
-    },
-    {
       "teamId": "champions-league.nec-nijmegen",
       "name": "NEC Nijmegen",
       "shortName": "NEC Nijmegen",
@@ -10513,54 +10324,6 @@
         "D",
         "L",
         "L"
-      ]
-    },
-    {
-      "teamId": "champions-league.eto-gyor",
-      "name": "ETO FC Győr",
-      "shortName": "ETO Győr",
-      "code": "ETO",
-      "played": 1,
-      "won": 0,
-      "drawn": 1,
-      "lost": 0,
-      "goalsFor": 2,
-      "goalsAgainst": 2,
-      "points": 1,
-      "form": [
-        "D"
-      ]
-    },
-    {
-      "teamId": "champions-league.flora-tallinn",
-      "name": "Flora Tallinn",
-      "shortName": "Flora Tallinn",
-      "code": "FLO",
-      "played": 1,
-      "won": 0,
-      "drawn": 1,
-      "lost": 0,
-      "goalsFor": 2,
-      "goalsAgainst": 2,
-      "points": 1,
-      "form": [
-        "D"
-      ]
-    },
-    {
-      "teamId": "champions-league.inter-d-escaldes",
-      "name": "Inter Club d'Escaldes",
-      "shortName": "Inter d'Escaldes",
-      "code": "INT",
-      "played": 1,
-      "won": 0,
-      "drawn": 1,
-      "lost": 0,
-      "goalsFor": 1,
-      "goalsAgainst": 1,
-      "points": 1,
-      "form": [
-        "D"
       ]
     },
     {
@@ -10581,19 +10344,37 @@
       ]
     },
     {
-      "teamId": "champions-league.drita",
-      "name": "FC Drita",
-      "shortName": "Drita",
-      "code": "DRI",
-      "played": 1,
+      "teamId": "champions-league.iberia",
+      "name": "FC Iberia 1999",
+      "shortName": "Iberia 1999",
+      "code": "IBE",
+      "played": 2,
       "won": 0,
-      "drawn": 0,
+      "drawn": 1,
       "lost": 1,
-      "goalsFor": 2,
+      "goalsFor": 1,
       "goalsAgainst": 3,
-      "points": 0,
+      "points": 1,
       "form": [
-        "L"
+        "L",
+        "D"
+      ]
+    },
+    {
+      "teamId": "champions-league.lincoln-red-imps",
+      "name": "Lincoln Red Imps",
+      "shortName": "Lincoln Red Imps",
+      "code": "LIN",
+      "played": 2,
+      "won": 0,
+      "drawn": 1,
+      "lost": 1,
+      "goalsFor": 0,
+      "goalsAgainst": 3,
+      "points": 1,
+      "form": [
+        "L",
+        "D"
       ]
     },
     {
@@ -10601,38 +10382,6 @@
       "name": "Atert Bissen",
       "shortName": "Atert Bissen",
       "code": "ATE",
-      "played": 1,
-      "won": 0,
-      "drawn": 0,
-      "lost": 1,
-      "goalsFor": 1,
-      "goalsAgainst": 2,
-      "points": 0,
-      "form": [
-        "L"
-      ]
-    },
-    {
-      "teamId": "champions-league.sp-tre-fiori",
-      "name": "SP Tre Fiori",
-      "shortName": "SP Tre Fiori",
-      "code": "SPT",
-      "played": 1,
-      "won": 0,
-      "drawn": 0,
-      "lost": 1,
-      "goalsFor": 1,
-      "goalsAgainst": 2,
-      "points": 0,
-      "form": [
-        "L"
-      ]
-    },
-    {
-      "teamId": "champions-league.the-new-saints",
-      "name": "The New Saints",
-      "shortName": "The New Saints",
-      "code": "THE",
       "played": 1,
       "won": 0,
       "drawn": 0,
@@ -10677,34 +10426,19 @@
       ]
     },
     {
-      "teamId": "champions-league.floriana",
-      "name": "Floriana FC",
-      "shortName": "Floriana",
-      "code": "FLO",
-      "played": 1,
+      "teamId": "champions-league.kuopion-palloseura",
+      "name": "Kuopion Palloseura",
+      "shortName": "Kuopion Palloseura",
+      "code": "KUO",
+      "played": 2,
       "won": 0,
       "drawn": 0,
-      "lost": 1,
-      "goalsFor": 1,
-      "goalsAgainst": 5,
-      "points": 0,
-      "form": [
-        "L"
-      ]
-    },
-    {
-      "teamId": "champions-league.borac-banja-luka",
-      "name": "FK Borac Banja Luka",
-      "shortName": "FK Borac Banja Luka",
-      "code": "BOR",
-      "played": 1,
-      "won": 0,
-      "drawn": 0,
-      "lost": 1,
+      "lost": 2,
       "goalsFor": 0,
-      "goalsAgainst": 4,
+      "goalsAgainst": 3,
       "points": 0,
       "form": [
+        "L",
         "L"
       ]
     },
@@ -10725,24 +10459,6 @@
       ]
     },
     {
-      "teamId": "champions-league.kuopion-palloseura",
-      "name": "Kuopion Palloseura",
-      "shortName": "Kuopion Palloseura",
-      "code": "KUO",
-      "played": 3,
-      "won": 0,
-      "drawn": 0,
-      "lost": 3,
-      "goalsFor": 0,
-      "goalsAgainst": 5,
-      "points": 0,
-      "form": [
-        "L",
-        "L",
-        "L"
-      ]
-    },
-    {
       "teamId": "champions-league.heart-of-midlothian",
       "name": "Heart of Midlothian",
       "shortName": "Heart of Midlothian",
@@ -10753,6 +10469,23 @@
       "lost": 2,
       "goalsFor": 0,
       "goalsAgainst": 6,
+      "points": 0,
+      "form": [
+        "L",
+        "L"
+      ]
+    },
+    {
+      "teamId": "champions-league.larne",
+      "name": "Larne FC",
+      "shortName": "Larne",
+      "code": "LAR",
+      "played": 2,
+      "won": 0,
+      "drawn": 0,
+      "lost": 2,
+      "goalsFor": 0,
+      "goalsAgainst": 9,
       "points": 0,
       "form": [
         "L",

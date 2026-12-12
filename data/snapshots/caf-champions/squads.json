@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "caf-champions",
   "seasonLabel": "2026/27",
-  "observedAt": "2026-12-11T04:09:52.373Z",
+  "observedAt": "2026-12-12T03:58:59.689Z",
   "teams": [
     {
       "teamId": "caf-champions.africain",
@@ -10,7 +10,7 @@
       "teamName": "Club Africain",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-11T04:09:52.373Z",
+      "updatedAt": "2026-12-12T03:58:59.689Z",
       "players": [
         {
           "id": "caf-champions.africain.abdelmouhib-chamakh",
@@ -1204,7 +1204,7 @@
       "teamName": "Espérance Sportive De Tunis",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-11T04:09:52.373Z",
+      "updatedAt": "2026-12-12T03:58:59.689Z",
       "players": [
         {
           "id": "caf-champions.esperance-sportive-tunis.abdramane-konate",
@@ -1444,7 +1444,7 @@
           "nationality": "Tunisia",
           "nationalityCode": null,
           "photoKey": "pl-p:42565",
-          "availability": "injured",
+          "availability": "available",
           "injuryDetail": "Cruciate Ligament Injury",
           "expectedReturn": null,
           "stats": {
@@ -2147,7 +2147,7 @@
           "nationality": "Tunisia",
           "nationalityCode": null,
           "photoKey": "pl-p:42327",
-          "availability": "injured",
+          "availability": "available",
           "injuryDetail": "Cruciate Ligament Injury",
           "expectedReturn": null,
           "stats": {
@@ -2369,7 +2369,7 @@
           "nationality": "Côte d'Ivoire",
           "nationalityCode": null,
           "photoKey": "pl-p:230496",
-          "availability": "injured",
+          "availability": "available",
           "injuryDetail": "Cruciate Ligament Injury",
           "expectedReturn": null,
           "stats": {
@@ -2398,7 +2398,7 @@
       "teamName": "Maghreb Fes",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-11T04:09:52.373Z",
+      "updatedAt": "2026-12-12T03:58:59.689Z",
       "players": [
         {
           "id": "caf-champions.maghreb-fes.abdellah-khafifi",
@@ -3555,7 +3555,7 @@
       "teamName": "MC Alger",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-11T04:09:52.373Z",
+      "updatedAt": "2026-12-12T03:58:59.689Z",
       "players": [
         {
           "id": "caf-champions.mc-alger.abdelatif-ramdane",
@@ -3636,7 +3636,7 @@
           "slug": "abdelouahab-satta",
           "name": "Abdelouahab Satta",
           "shortName": "A. Satta",
-          "jersey": null,
+          "jersey": "4",
           "positionGroup": "DEF",
           "positionLabel": "Defensa",
           "age": 20,
@@ -4712,7 +4712,7 @@
       "teamName": "Pyramids FC",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-11T04:09:52.373Z",
+      "updatedAt": "2026-12-12T03:58:59.689Z",
       "players": [
         {
           "id": "caf-champions.pyramids.abdel-rahman-magdi",
@@ -5906,7 +5906,7 @@
       "teamName": "Wiliete SC",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-11T04:09:52.373Z",
+      "updatedAt": "2026-12-12T03:58:59.689Z",
       "players": [
         {
           "id": "caf-champions.wiliete.antonio-mule-chitongo",
@@ -7100,7 +7100,7 @@
       "teamName": "Young Africans SC",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-11T04:09:52.373Z",
+      "updatedAt": "2026-12-12T03:58:59.689Z",
       "players": [
         {
           "id": "caf-champions.young-africans.abdul-nasir-asaa-mohammed",
@@ -7811,13 +7811,13 @@
           "name": "Farouk Komara",
           "shortName": "F. Komara",
           "jersey": "33",
-          "positionGroup": "MID",
-          "positionLabel": "Mediocampista",
+          "positionGroup": "DEF",
+          "positionLabel": "Defensa",
           "age": null,
           "birthDate": null,
           "heightCm": null,
           "weightKg": null,
-          "preferredFoot": null,
+          "preferredFoot": "R",
           "nationality": "",
           "nationalityCode": null,
           "photoKey": "pl-p:218140",
@@ -7847,7 +7847,7 @@
           "slug": "fred-duval-ngoma",
           "name": "Fred Duval Ngoma",
           "shortName": "F. D. Ngoma",
-          "jersey": "8",
+          "jersey": "6",
           "positionGroup": "MID",
           "positionLabel": "Mediocampista",
           "age": 29,
@@ -8294,7 +8294,7 @@
       "teamName": "Zamalek SC",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-11T04:09:52.373Z",
+      "updatedAt": "2026-12-12T03:58:59.689Z",
       "players": [
         {
           "id": "caf-champions.zamalek.abdallah-el-said",

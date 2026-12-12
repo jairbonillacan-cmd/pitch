@@ -1,28 +1,10 @@
 {
   "schemaVersion": 1,
   "league": "bundesliga-2",
-  "observedAt": "2026-12-11T04:09:52.373Z",
+  "observedAt": "2026-12-12T03:58:59.689Z",
   "source": "pitchlab-availability",
   "coverageStatus": "ok",
   "entries": [
-    {
-      "teamId": "bundesliga-2.kaiserslautern",
-      "player": "Alex Murphy",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "yellow_or_red_card_suspension",
-      "injuryType": "yellow_or_red_card_suspension",
-      "reportedAt": "2026-12-11T04:09:52.373Z"
-    },
-    {
-      "teamId": "bundesliga-2.kaiserslautern",
-      "player": "Leon Robinson",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Foot Injury",
-      "injuryType": "Foot Injury",
-      "reportedAt": "2026-12-11T04:09:52.373Z"
-    },
     {
       "teamId": "bundesliga-2.karlsruher",
       "player": "Moritz Broschinski",
@@ -30,7 +12,7 @@
       "status": "Baja",
       "detail": "Ankle Injury",
       "injuryType": "Ankle Injury",
-      "reportedAt": "2026-12-11T04:09:52.373Z"
+      "reportedAt": "2026-12-12T03:58:59.689Z"
     }
   ]
 }

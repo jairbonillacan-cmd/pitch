@@ -5,7 +5,7 @@
   "season": "concacaf-champions-2026",
   "seasonLabel": "2026",
   "periodLabel": "Toluca win 6-5 on penalties",
-  "updatedAt": "2026-12-11T04:09:52.373Z",
+  "updatedAt": "2026-12-12T03:58:59.689Z",
   "source": "pitchlab-concacaf-v1",
   "provenance": "derived",
   "isDemo": false,
@@ -18,8 +18,8 @@
       "forPerGame": 1,
       "againstPerGame": 1,
       "gamesPlayed": 1,
-      "adjustedFor": 0.92857201792233,
-      "adjustedAgainst": 0.9367522770077393
+      "adjustedFor": 0.9285747605759126,
+      "adjustedAgainst": 0.9367418516036002
     },
     "concacaf-champions.tigres-uanl": {
       "teamId": "concacaf-champions.tigres-uanl",
@@ -29,8 +29,8 @@
       "forPerGame": 1,
       "againstPerGame": 1,
       "gamesPlayed": 1,
-      "adjustedFor": 0.9367522770077393,
-      "adjustedAgainst": 0.92857201792233
+      "adjustedFor": 0.9367418516036002,
+      "adjustedAgainst": 0.9285747605759126
     }
   },
   "games": [
@@ -47,7 +47,7 @@
         "name": "Toluca",
         "shortName": "Toluca",
         "code": "TOL",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/310/?bg=transparent"
+        "logoUrl": "https://a.espncdn.com/i/teamlogos/soccer/500/223.png"
       },
       "away": {
         "id": "concacaf-champions.tigres-uanl",
@@ -62,7 +62,7 @@
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-12T03:58:59.689Z",
         "source": "pitchlab-concacaf"
       }
     }

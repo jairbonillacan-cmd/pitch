@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "league": "nhl",
-  "observedAt": "2026-12-11T21:19:55.512Z",
+  "observedAt": "2026-12-12T03:58:05.329Z",
   "source": "espn-public-nhl",
   "coverageStatus": "ok",
   "entries": [
@@ -139,11 +139,11 @@
       "teamId": "nhl.carolina-hurricanes",
       "player": "Nikolaj Ehlers",
       "position": "LW",
-      "status": "Duda",
+      "status": "Baja",
       "detail": "Lower Body",
       "injuryType": "Lower Body",
-      "returnDate": "2026-12-11",
-      "reportedAt": "2026-12-09T04:08:00.000Z"
+      "returnDate": "2026-12-13",
+      "reportedAt": "2026-12-11T21:54:00.000Z"
     },
     {
       "teamId": "nhl.chicago-blackhawks",
@@ -387,13 +387,13 @@
     },
     {
       "teamId": "nhl.los-angeles-kings",
-      "player": "Erik Gustafsson",
-      "position": "D",
+      "player": "Quinton Byfield",
+      "position": "RW",
       "status": "Baja",
-      "detail": "Hand",
-      "injuryType": "Hand",
-      "returnDate": "2026-12-20",
-      "reportedAt": "2026-11-23T22:00:00.000Z"
+      "detail": "Parte médico reservado",
+      "injuryType": "Undisclosed",
+      "returnDate": "2026-12-12",
+      "reportedAt": "2026-12-12T02:48:00.000Z"
     },
     {
       "teamId": "nhl.minnesota-wild",
@@ -497,13 +497,13 @@
     },
     {
       "teamId": "nhl.new-jersey-devils",
-      "player": "Evan Rodrigues",
-      "position": "C",
+      "player": "Brett Pesce",
+      "position": "D",
       "status": "Baja",
-      "detail": "Parte médico reservado",
-      "injuryType": "Undisclosed",
-      "returnDate": "2026-12-15",
-      "reportedAt": "2026-12-11T17:44:00.000Z"
+      "detail": "Cuello",
+      "injuryType": "Neck",
+      "returnDate": "2027-01-30",
+      "reportedAt": "2026-12-11T22:30:00.000Z"
     },
     {
       "teamId": "nhl.new-jersey-devils",
@@ -513,17 +513,17 @@
       "detail": "Lower Body",
       "injuryType": "Lower Body",
       "returnDate": "2026-12-26",
-      "reportedAt": "2026-12-09T16:34:00.000Z"
+      "reportedAt": "2026-12-11T22:28:00.000Z"
     },
     {
       "teamId": "nhl.new-jersey-devils",
-      "player": "Brett Pesce",
-      "position": "D",
+      "player": "Evan Rodrigues",
+      "position": "C",
       "status": "Baja",
-      "detail": "Cuello",
-      "injuryType": "Neck",
-      "returnDate": "2027-01-12",
-      "reportedAt": "2026-12-08T22:28:00.000Z"
+      "detail": "Parte médico reservado",
+      "injuryType": "Undisclosed",
+      "returnDate": "2026-12-15",
+      "reportedAt": "2026-12-11T17:44:00.000Z"
     },
     {
       "teamId": "nhl.new-jersey-devils",
@@ -756,16 +756,6 @@
       "reportedAt": "2026-12-02T19:01:00.000Z"
     },
     {
-      "teamId": "nhl.seattle-kraken",
-      "player": "Philipp Grubauer",
-      "position": "G",
-      "status": "Baja",
-      "detail": "Upper Body",
-      "injuryType": "Upper Body",
-      "returnDate": "2026-12-20",
-      "reportedAt": "2026-11-28T17:09:00.000Z"
-    },
-    {
       "teamId": "nhl.st-louis-blues",
       "player": "Robert Thomas",
       "position": "C",
@@ -773,7 +763,7 @@
       "detail": "Lower Body",
       "injuryType": "Lower Body",
       "returnDate": "2026-12-12",
-      "reportedAt": "2026-12-11T03:00:00.000Z"
+      "reportedAt": "2026-12-11T22:08:00.000Z"
     },
     {
       "teamId": "nhl.st-louis-blues",

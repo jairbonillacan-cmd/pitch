@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "bundesliga-2",
   "season": "2026/27",
-  "updatedAt": "2026-12-11T04:09:52.373Z",
+  "updatedAt": "2026-12-12T03:58:59.689Z",
   "matches": [
     {
       "id": "bundesliga-2-2026-08-07-bochum-hertha-bsc-1qv1vj",
@@ -1388,6 +1388,28 @@
       "awayTeam": "bundesliga-2.eintracht-braunschweig",
       "homeScore": 1,
       "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "bundesliga-2-2026-12-11-arminia-bielef-kaiserslautern-tro47e",
+      "date": "2026-12-11",
+      "startTime": "2026-12-11T17:30:00.000Z",
+      "round": "Regular season · Matchday 15",
+      "homeTeam": "bundesliga-2.arminia-bielefeld",
+      "awayTeam": "bundesliga-2.kaiserslautern",
+      "homeScore": 2,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "bundesliga-2-2026-12-11-magdeburg-nurnberg-01urjn",
+      "date": "2026-12-11",
+      "startTime": "2026-12-11T17:30:00.000Z",
+      "round": "Regular season · Matchday 15",
+      "homeTeam": "bundesliga-2.magdeburg",
+      "awayTeam": "bundesliga-2.nurnberg",
+      "homeScore": 1,
+      "awayScore": 1,
       "neutralSite": false
     }
   ]

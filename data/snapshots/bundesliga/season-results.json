@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "bundesliga",
   "season": "bundesliga-2026-27",
-  "updatedAt": "2026-12-11T21:20:55.132Z",
+  "updatedAt": "2026-12-12T04:06:22.053Z",
   "matches": [
     {
       "id": "bundesliga:2026-27:bayern-munchen:stuttgart",
@@ -995,10 +995,10 @@
       "neutralSite": false
     },
     {
-      "id": "bundesliga-2026-27-md12-bayern-munchen-paderborn",
+      "id": "bundesliga-sr-401884718",
       "date": "2026-12-04",
-      "startTime": "2026-12-04T19:30:00.000Z",
-      "round": "Jornada 12",
+      "startTime": "2026-12-04T19:30Z",
+      "round": null,
       "homeTeam": "bundesliga.bayern-munchen",
       "awayTeam": "bundesliga.paderborn",
       "homeScore": 1,
@@ -1006,10 +1006,10 @@
       "neutralSite": false
     },
     {
-      "id": "bundesliga-2026-27-md12-union-berlin-hamburger",
+      "id": "bundesliga-sr-401884712",
       "date": "2026-12-05",
-      "startTime": "2026-12-05T14:30:00.000Z",
-      "round": "Jornada 12",
+      "startTime": "2026-12-05T14:30Z",
+      "round": null,
       "homeTeam": "bundesliga.union-berlin",
       "awayTeam": "bundesliga.hamburger",
       "homeScore": 1,
@@ -1017,10 +1017,10 @@
       "neutralSite": false
     },
     {
-      "id": "bundesliga-2026-27-md12-bayer-leverkusen-borussia-monchengladbach",
+      "id": "bundesliga-sr-401884716",
       "date": "2026-12-05",
-      "startTime": "2026-12-05T14:30:00.000Z",
-      "round": "Jornada 12",
+      "startTime": "2026-12-05T14:30Z",
+      "round": null,
       "homeTeam": "bundesliga.bayer-leverkusen",
       "awayTeam": "bundesliga.borussia-monchengladbach",
       "homeScore": 3,
@@ -1028,10 +1028,10 @@
       "neutralSite": false
     },
     {
-      "id": "bundesliga-2026-27-md12-rb-leipzig-mainz",
+      "id": "bundesliga-sr-401884717",
       "date": "2026-12-05",
-      "startTime": "2026-12-05T14:30:00.000Z",
-      "round": "Jornada 12",
+      "startTime": "2026-12-05T14:30Z",
+      "round": null,
       "homeTeam": "bundesliga.rb-leipzig",
       "awayTeam": "bundesliga.mainz",
       "homeScore": 1,
@@ -1039,10 +1039,10 @@
       "neutralSite": false
     },
     {
-      "id": "bundesliga-2026-27-md12-freiburg-hoffenheim",
+      "id": "bundesliga-sr-401884715",
       "date": "2026-12-05",
-      "startTime": "2026-12-05T14:30:00.000Z",
-      "round": "Jornada 12",
+      "startTime": "2026-12-05T14:30Z",
+      "round": null,
       "homeTeam": "bundesliga.freiburg",
       "awayTeam": "bundesliga.hoffenheim",
       "homeScore": 1,
@@ -1050,21 +1050,10 @@
       "neutralSite": false
     },
     {
-      "id": "bundesliga-2026-27-md12-augsburg-koln",
+      "id": "bundesliga-sr-401884714",
       "date": "2026-12-05",
-      "startTime": "2026-12-05T14:30:00.000Z",
-      "round": "Jornada 12",
-      "homeTeam": "bundesliga.augsburg",
-      "awayTeam": "bundesliga.koln",
-      "homeScore": 2,
-      "awayScore": 0,
-      "neutralSite": false
-    },
-    {
-      "id": "bundesliga-2026-27-md12-eintracht-frankfurt-werder-bremen",
-      "date": "2026-12-05",
-      "startTime": "2026-12-05T17:30:00.000Z",
-      "round": "Jornada 12",
+      "startTime": "2026-12-05T17:30Z",
+      "round": null,
       "homeTeam": "bundesliga.eintracht-frankfurt",
       "awayTeam": "bundesliga.werder-bremen",
       "homeScore": 2,
@@ -1072,10 +1061,10 @@
       "neutralSite": false
     },
     {
-      "id": "bundesliga-2026-27-md12-schalke-borussia-dortmund",
+      "id": "bundesliga-sr-401884711",
       "date": "2026-12-06",
-      "startTime": "2026-12-06T14:30:00.000Z",
-      "round": "Jornada 12",
+      "startTime": "2026-12-06T14:30Z",
+      "round": null,
       "homeTeam": "bundesliga.schalke",
       "awayTeam": "bundesliga.borussia-dortmund",
       "homeScore": 0,
@@ -1083,14 +1072,25 @@
       "neutralSite": false
     },
     {
-      "id": "bundesliga-2026-27-md12-elversberg-stuttgart",
+      "id": "bundesliga-sr-401884710",
       "date": "2026-12-06",
-      "startTime": "2026-12-06T16:30:00.000Z",
-      "round": "Jornada 12",
+      "startTime": "2026-12-06T16:30Z",
+      "round": null,
       "homeTeam": "bundesliga.elversberg",
       "awayTeam": "bundesliga.stuttgart",
       "homeScore": 5,
       "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "bundesliga-2026-27-md13-hamburger-schalke",
+      "date": "2026-12-11",
+      "startTime": "2026-12-11T19:30:00.000Z",
+      "round": "Jornada 13",
+      "homeTeam": "bundesliga.hamburger",
+      "awayTeam": "bundesliga.schalke",
+      "homeScore": 1,
+      "awayScore": 3,
       "neutralSite": false
     }
   ]

@@ -5,33 +5,11 @@
   "season": "ligapro-ecuador-2026",
   "seasonLabel": "2026",
   "periodLabel": "Regular season · Matchday 7",
-  "updatedAt": "2026-12-11T04:09:52.373Z",
+  "updatedAt": "2026-12-12T03:58:59.689Z",
   "source": "pitchlab-football-v2",
   "provenance": "derived",
   "isDemo": false,
   "teamRates": {
-    "ligapro-ecuador.macara": {
-      "teamId": "ligapro-ecuador.macara",
-      "name": "Macará",
-      "shortName": "Macará",
-      "code": "MAC",
-      "forPerGame": 1.7142857142857142,
-      "againstPerGame": 1.0952380952380953,
-      "gamesPlayed": 21,
-      "adjustedFor": 1.4523614577737616,
-      "adjustedAgainst": 0.980386070670778
-    },
-    "ligapro-ecuador.mushuc-runa": {
-      "teamId": "ligapro-ecuador.mushuc-runa",
-      "name": "Mushuc Runa SC",
-      "shortName": "Mushuc Runa",
-      "code": "MUS",
-      "forPerGame": 1.3333333333333333,
-      "againstPerGame": 1.4761904761904763,
-      "gamesPlayed": 21,
-      "adjustedFor": 1.13045099032634,
-      "adjustedAgainst": 1.355248538270432
-    },
     "ligapro-ecuador.manta": {
       "teamId": "ligapro-ecuador.manta",
       "name": "Manta FC",
@@ -40,8 +18,8 @@
       "forPerGame": 1.1904761904761905,
       "againstPerGame": 1.8095238095238095,
       "gamesPlayed": 21,
-      "adjustedFor": 1.0729132068546368,
-      "adjustedAgainst": 1.5833136668158723
+      "adjustedFor": 1.0733171013428529,
+      "adjustedAgainst": 1.5842528845399508
     },
     "ligapro-ecuador.delfin": {
       "teamId": "ligapro-ecuador.delfin",
@@ -51,8 +29,8 @@
       "forPerGame": 1.0952380952380953,
       "againstPerGame": 1.4761904761904763,
       "gamesPlayed": 21,
-      "adjustedFor": 0.9856845448466514,
-      "adjustedAgainst": 1.2965092072516426
+      "adjustedFor": 0.9858529106419177,
+      "adjustedAgainst": 1.2973600449622378
     },
     "ligapro-ecuador.libertad": {
       "teamId": "ligapro-ecuador.libertad",
@@ -62,8 +40,8 @@
       "forPerGame": 1.4444444444444444,
       "againstPerGame": 0.8333333333333334,
       "gamesPlayed": 18,
-      "adjustedFor": 1.2156603978007587,
-      "adjustedAgainst": 0.9003470375081517
+      "adjustedFor": 1.2157056926042606,
+      "adjustedAgainst": 0.9005686833963161
     },
     "ligapro-ecuador.tecnico-universitario": {
       "teamId": "ligapro-ecuador.tecnico-universitario",
@@ -73,8 +51,19 @@
       "forPerGame": 1.0476190476190477,
       "againstPerGame": 1.4761904761904763,
       "gamesPlayed": 21,
-      "adjustedFor": 0.9606109631129789,
-      "adjustedAgainst": 1.2718571360286137
+      "adjustedFor": 0.9610606202593777,
+      "adjustedAgainst": 1.2728527226822615
+    },
+    "ligapro-ecuador.mushuc-runa": {
+      "teamId": "ligapro-ecuador.mushuc-runa",
+      "name": "Mushuc Runa SC",
+      "shortName": "Mushuc Runa",
+      "code": "MUS",
+      "forPerGame": 1.3333333333333333,
+      "againstPerGame": 1.4285714285714286,
+      "gamesPlayed": 21,
+      "adjustedFor": 1.1211502743130917,
+      "adjustedAgainst": 1.3577115865509342
     },
     "ligapro-ecuador.orense": {
       "teamId": "ligapro-ecuador.orense",
@@ -84,8 +73,8 @@
       "forPerGame": 1.2380952380952381,
       "againstPerGame": 1.5714285714285714,
       "gamesPlayed": 21,
-      "adjustedFor": 1.0955808369778368,
-      "adjustedAgainst": 1.339493959538328
+      "adjustedFor": 1.096051206477401,
+      "adjustedAgainst": 1.3404472650105277
     },
     "ligapro-ecuador.ldu": {
       "teamId": "ligapro-ecuador.ldu",
@@ -95,8 +84,8 @@
       "forPerGame": 1.0952380952380953,
       "againstPerGame": 0.9523809523809523,
       "gamesPlayed": 21,
-      "adjustedFor": 1.051097810674704,
-      "adjustedAgainst": 0.8955082309794489
+      "adjustedFor": 1.0513470374479372,
+      "adjustedAgainst": 0.8955379675249915
     },
     "ligapro-ecuador.leones-norte": {
       "teamId": "ligapro-ecuador.leones-norte",
@@ -106,8 +95,8 @@
       "forPerGame": 1.1666666666666667,
       "againstPerGame": 1.2222222222222223,
       "gamesPlayed": 18,
-      "adjustedFor": 1.0666095502905846,
-      "adjustedAgainst": 1.130098913023733
+      "adjustedFor": 1.0666735502067832,
+      "adjustedAgainst": 1.130371321840136
     },
     "ligapro-ecuador.universidad-catolica-ecuador": {
       "teamId": "ligapro-ecuador.universidad-catolica-ecuador",
@@ -117,19 +106,19 @@
       "forPerGame": 1.380952380952381,
       "againstPerGame": 0.9047619047619048,
       "gamesPlayed": 21,
-      "adjustedFor": 1.2100658624209073,
-      "adjustedAgainst": 0.8571376804108852
+      "adjustedFor": 1.2102089121659836,
+      "adjustedAgainst": 0.85691590669019
     },
     "ligapro-ecuador.deportivo-cuenca": {
       "teamId": "ligapro-ecuador.deportivo-cuenca",
       "name": "Deportivo Cuenca",
       "shortName": "Cuenca",
       "code": "DEP",
-      "forPerGame": 0.9047619047619048,
-      "againstPerGame": 1.1428571428571428,
-      "gamesPlayed": 21,
-      "adjustedFor": 0.8558362501516361,
-      "adjustedAgainst": 1.0484606121169087
+      "forPerGame": 0.9090909090909091,
+      "againstPerGame": 1.1363636363636365,
+      "gamesPlayed": 22,
+      "adjustedFor": 0.8544811897505007,
+      "adjustedAgainst": 1.0392107805499287
     },
     "ligapro-ecuador.barcelona-guayaquil": {
       "teamId": "ligapro-ecuador.barcelona-guayaquil",
@@ -139,8 +128,8 @@
       "forPerGame": 1.1428571428571428,
       "againstPerGame": 1.1428571428571428,
       "gamesPlayed": 21,
-      "adjustedFor": 1.1044930934174324,
-      "adjustedAgainst": 1.0179789523264902
+      "adjustedFor": 1.1043986172799587,
+      "adjustedAgainst": 1.0177866788436853
     },
     "ligapro-ecuador.guayaquil-city": {
       "teamId": "ligapro-ecuador.guayaquil-city",
@@ -150,8 +139,8 @@
       "forPerGame": 1.2777777777777777,
       "againstPerGame": 1.2777777777777777,
       "gamesPlayed": 18,
-      "adjustedFor": 1.1497218291919016,
-      "adjustedAgainst": 1.1681973068585283
+      "adjustedFor": 1.149684105391349,
+      "adjustedAgainst": 1.1682325336513664
     },
     "ligapro-ecuador.aucas": {
       "teamId": "ligapro-ecuador.aucas",
@@ -161,8 +150,8 @@
       "forPerGame": 1.0952380952380953,
       "againstPerGame": 1.2857142857142858,
       "gamesPlayed": 21,
-      "adjustedFor": 1.0897412401908182,
-      "adjustedAgainst": 1.0921980437315169
+      "adjustedFor": 1.0896555197599445,
+      "adjustedAgainst": 1.091830851288098
     },
     "ligapro-ecuador.independiente-valle": {
       "teamId": "ligapro-ecuador.independiente-valle",
@@ -172,8 +161,8 @@
       "forPerGame": 2.0952380952380953,
       "againstPerGame": 1.0952380952380953,
       "gamesPlayed": 21,
-      "adjustedFor": 1.7233067792855772,
-      "adjustedAgainst": 1.0190606979644456
+      "adjustedFor": 1.7233630997567433,
+      "adjustedAgainst": 1.0186736435384658
     },
     "ligapro-ecuador.emelec": {
       "teamId": "ligapro-ecuador.emelec",
@@ -183,45 +172,22 @@
       "forPerGame": 1,
       "againstPerGame": 1.4444444444444444,
       "gamesPlayed": 18,
-      "adjustedFor": 0.9817531558984306,
-      "adjustedAgainst": 1.1990373616996413
+      "adjustedFor": 0.9817976251079387,
+      "adjustedAgainst": 1.1990614257008103
+    },
+    "ligapro-ecuador.macara": {
+      "teamId": "ligapro-ecuador.macara",
+      "name": "Macará",
+      "shortName": "Macará",
+      "code": "MAC",
+      "forPerGame": 1.7,
+      "againstPerGame": 1.1,
+      "gamesPlayed": 20,
+      "adjustedFor": 1.4564794600502273,
+      "adjustedAgainst": 0.9800519673159729
     }
   },
   "games": [
-    {
-      "id": "ligapro-ecuador-2026-11-22-manta-delfin-bbwlkz",
-      "league": "ligapro-ecuador",
-      "season": "ligapro-ecuador-2026",
-      "week": 7,
-      "round": "Regular season · Matchday 7",
-      "phase": "Regular season",
-      "startTime": "2026-11-22T16:30:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "ligapro-ecuador.manta",
-        "league": "ligapro-ecuador",
-        "name": "Manta FC",
-        "shortName": "Manta",
-        "code": "MAN",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/9437/?bg=transparent"
-      },
-      "away": {
-        "id": "ligapro-ecuador.delfin",
-        "league": "ligapro-ecuador",
-        "name": "Delfín",
-        "shortName": "Delfín",
-        "code": "DEL",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/5269/?bg=transparent"
-      },
-      "referee": "Bryan Loayza",
-      "neutralSite": false,
-      "result": {
-        "home": 2,
-        "away": 2,
-        "observedAt": "2026-12-11T04:09:52.373Z",
-        "source": "pitchlab-feed"
-      }
-    },
     {
       "id": "ligapro-ecuador-2026-11-22-orense-mushuc-runa-fe1gx6",
       "league": "ligapro-ecuador",
@@ -252,7 +218,7 @@
       "result": {
         "home": 2,
         "away": 3,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-12T03:58:59.689Z",
         "source": "pitchlab-feed"
       }
     },
@@ -286,7 +252,7 @@
       "result": {
         "home": 0,
         "away": 1,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-12T03:58:59.689Z",
         "source": "pitchlab-feed"
       }
     },
@@ -320,7 +286,7 @@
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-12T03:58:59.689Z",
         "source": "pitchlab-feed"
       }
     },
@@ -354,7 +320,7 @@
       "result": {
         "home": 0,
         "away": 3,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-12T03:58:59.689Z",
         "source": "pitchlab-feed"
       }
     },
@@ -388,7 +354,7 @@
       "result": {
         "home": 3,
         "away": 0,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-12T03:58:59.689Z",
         "source": "pitchlab-feed"
       }
     },
@@ -422,7 +388,7 @@
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-12T03:58:59.689Z",
         "source": "pitchlab-feed"
       }
     },
@@ -456,7 +422,7 @@
       "result": {
         "home": 0,
         "away": 2,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-12T03:58:59.689Z",
         "source": "pitchlab-feed"
       }
     },
@@ -490,7 +456,7 @@
       "result": {
         "home": 1,
         "away": 3,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-12T03:58:59.689Z",
         "source": "pitchlab-feed"
       }
     },
@@ -524,7 +490,7 @@
       "result": {
         "home": 1,
         "away": 3,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-12T03:58:59.689Z",
         "source": "pitchlab-feed"
       }
     },
@@ -558,7 +524,7 @@
       "result": {
         "home": 3,
         "away": 4,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-12T03:58:59.689Z",
         "source": "pitchlab-feed"
       }
     },
@@ -592,7 +558,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-12T03:58:59.689Z",
         "source": "pitchlab-feed"
       }
     },
@@ -626,7 +592,7 @@
       "result": {
         "home": 0,
         "away": 0,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-12T03:58:59.689Z",
         "source": "pitchlab-feed"
       }
     },
@@ -660,7 +626,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-12T03:58:59.689Z",
         "source": "pitchlab-feed"
       }
     },
@@ -694,7 +660,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-12T03:58:59.689Z",
         "source": "pitchlab-feed"
       }
     },
@@ -728,7 +694,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-12T03:58:59.689Z",
         "source": "pitchlab-feed"
       }
     },
@@ -740,7 +706,7 @@
       "round": "Regular season · Matchday 10",
       "phase": "Regular season",
       "startTime": "2026-12-11T20:30:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "ligapro-ecuador.mushuc-runa",
         "league": "ligapro-ecuador",
@@ -757,7 +723,14 @@
         "code": "DEP",
         "logoUrl": "https://sports.bzzoiro.com/img/team/740/?bg=transparent"
       },
-      "neutralSite": false
+      "referee": "Parra Leon Patricio Javier",
+      "neutralSite": false,
+      "result": {
+        "home": 1,
+        "away": 1,
+        "observedAt": "2026-12-12T03:58:59.689Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "ligapro-ecuador-2026-12-12-orense-manta-3pw23w",
@@ -840,6 +813,7 @@
         "code": "BAR",
         "logoUrl": "https://sports.bzzoiro.com/img/team/776/?bg=transparent"
       },
+      "referee": "Jennifer Mishel Canchingre Preciado",
       "neutralSite": false
     },
     {
@@ -867,6 +841,7 @@
         "code": "LDU",
         "logoUrl": "https://sports.bzzoiro.com/img/team/778/?bg=transparent"
       },
+      "referee": "Gorky Stalin Araujo Zambrano",
       "neutralSite": false
     },
     {
@@ -894,510 +869,11 @@
         "code": "AUC",
         "logoUrl": "https://sports.bzzoiro.com/img/team/2687/?bg=transparent"
       },
+      "referee": "Bryan Loayza",
       "neutralSite": false
     }
   ],
   "analyses": {
-    "ligapro-ecuador-2026-11-22-manta-delfin-bbwlkz": {
-      "game": "ligapro-ecuador-2026-11-22-manta-delfin-bbwlkz",
-      "model": {
-        "id": "pitchlab-statistical-ligapro-ecuador",
-        "version": "2.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 1.4481868241971125,
-        "away": 1.4591643984475862,
-        "total": 2.9073512226446985,
-        "margin": -0.010977574250473632
-      },
-      "x12": [
-        0.3680845626370058,
-        0.2589345970952048,
-        0.37298084026778916
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Manta gana",
-          "p": 0.3680845626370058,
-          "fairOdds": 2.716767019067221
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.2589345970952048,
-          "fairOdds": 3.861979091315948
-        },
-        {
-          "market": "h2h",
-          "selection": "Delfín gana",
-          "p": 0.37298084026778916,
-          "fairOdds": 2.6811028665226604
-        },
-        {
-          "market": "double_chance",
-          "selection": "Manta o empate",
-          "p": 0.6270191597322106,
-          "fairOdds": 1.5948475967258853
-        },
-        {
-          "market": "double_chance",
-          "selection": "Delfín o empate",
-          "p": 0.6319154373629939,
-          "fairOdds": 1.5824902208008025
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.741065402904795,
-          "fairOdds": 1.3494085624295034
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.7923504812789388,
-          "fairOdds": 1.2620677637323985
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.5557353685870821,
-          "fairOdds": 1.7994175942813022
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.44426463141291794,
-          "fairOdds": 2.2509106719111265
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.332020416916198,
-          "fairOdds": 3.011862973030361
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.667979583083802,
-          "fairOdds": 1.4970517442814477
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.592964685341862,
-          "fairOdds": 1.6864410726643357
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.407035314658138,
-          "fairOdds": 2.4567892858138927
-        },
-        {
-          "market": "team_totals",
-          "selection": "Manta más de 1.5",
-          "line": 1.5,
-          "p": 0.4246856848756233,
-          "fairOdds": 2.354682617317011
-        },
-        {
-          "market": "team_totals",
-          "selection": "Manta menos de 1.5",
-          "line": 1.5,
-          "p": 0.5753143151243767,
-          "fairOdds": 1.7381802846046182
-        },
-        {
-          "market": "team_totals",
-          "selection": "Delfín más de 1.5",
-          "line": 1.5,
-          "p": 0.42841516209629327,
-          "fairOdds": 2.3341844278033133
-        },
-        {
-          "market": "team_totals",
-          "selection": "Delfín menos de 1.5",
-          "line": 1.5,
-          "p": 0.5715848379037067,
-          "fairOdds": 1.7495215647558293
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–1",
-          "p": 0.12119142083298771,
-          "fairOdds": 8.251409160208516
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–2",
-          "p": 0.08420866984608322,
-          "fairOdds": 11.875261797007388
-        },
-        {
-          "market": "correct_score",
-          "selection": "2–1",
-          "p": 0.08357515183621918,
-          "fairOdds": 11.96527889006631
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Manta gana",
-              "p": 0.3680845626370058,
-              "fairOdds": 2.716767019067221
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.2589345970952048,
-              "fairOdds": 3.861979091315948
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Delfín gana",
-              "p": 0.37298084026778916,
-              "fairOdds": 2.6811028665226604
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Manta o empate",
-              "p": 0.6270191597322106,
-              "fairOdds": 1.5948475967258853
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Delfín o empate",
-              "p": 0.6319154373629939,
-              "fairOdds": 1.5824902208008025
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.741065402904795,
-              "fairOdds": 1.3494085624295034
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.7923504812789388,
-              "fairOdds": 1.2620677637323985
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.5557353685870821,
-              "fairOdds": 1.7994175942813022
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.44426463141291794,
-              "fairOdds": 2.2509106719111265
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.332020416916198,
-              "fairOdds": 3.011862973030361
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.667979583083802,
-              "fairOdds": 1.4970517442814477
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.592964685341862,
-              "fairOdds": 1.6864410726643357
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.407035314658138,
-              "fairOdds": 2.4567892858138927
-            }
-          ]
-        },
-        {
-          "group": "Goles por equipo (1.5)",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "Manta más de 1.5",
-              "line": 1.5,
-              "p": 0.4246856848756233,
-              "fairOdds": 2.354682617317011
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "Manta menos de 1.5",
-              "line": 1.5,
-              "p": 0.5753143151243767,
-              "fairOdds": 1.7381802846046182
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "Delfín más de 1.5",
-              "line": 1.5,
-              "p": 0.42841516209629327,
-              "fairOdds": 2.3341844278033133
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "Delfín menos de 1.5",
-              "line": 1.5,
-              "p": 0.5715848379037067,
-              "fairOdds": 1.7495215647558293
-            }
-          ]
-        },
-        {
-          "group": "Marcador exacto (más probables)",
-          "rows": [
-            {
-              "market": "correct_score",
-              "selection": "1-1",
-              "label": "1–1",
-              "p": 0.12119142083298771,
-              "fairOdds": 8.251409160208516
-            },
-            {
-              "market": "correct_score",
-              "selection": "1-2",
-              "label": "1–2",
-              "p": 0.08420866984608322,
-              "fairOdds": 11.875261797007388
-            },
-            {
-              "market": "correct_score",
-              "selection": "2-1",
-              "label": "2–1",
-              "p": 0.08357515183621918,
-              "fairOdds": 11.96527889006631
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 1,
-        "away": 1,
-        "p": 0.12119142083298771
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "1.14 goles/partido",
-          "detail": "16 % menos que la media · 20 partidos"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.35 concedidos/partido",
-          "detail": "17 % más que la media · 20 partidos"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "1.46 goles/partido",
-          "detail": "7 % menos que la media · ajustado por rival"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "1.57 concedidos/partido",
-          "detail": "35 % más que la media · ajustado por rival"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "×1.27",
-          "detail": "estimada de 160 partidos"
-        },
-        {
-          "key": "uncertainty",
-          "label": "Intervalo 90%",
-          "value": "goles 2.2–4.0",
-          "detail": "local 19%–60% · 160 partidos"
-        },
-        {
-          "key": "home_position",
-          "label": "Posición local",
-          "value": "13.º · 21 pts",
-          "detail": "de 16 equipos"
-        },
-        {
-          "key": "away_position",
-          "label": "Posición visitante",
-          "value": "12.º · 22 pts",
-          "detail": "de 16 equipos"
-        },
-        {
-          "key": "home_form",
-          "label": "Forma local",
-          "value": "G-P-P-G-G · 9 pts",
-          "detail": "8 goles a favor · 9 en contra"
-        },
-        {
-          "key": "away_form",
-          "label": "Forma visitante",
-          "value": "G-G-P-G-P · 9 pts",
-          "detail": "11 goles a favor · 11 en contra"
-        }
-      ],
-      "steps": [
-        "Sincronizando LigaPro Serie A · corte 19 nov 2026, 10:05",
-        "Fuerza ajustada por rival · MAN 0.84 / 1.35 · DEL 0.93 / 1.17",
-        "Ponderando 137.3 partidos por antigüedad y calidad del rival",
-        "Proyección de goles 1.45 – 1.46 · total 2.91",
-        "Simulando 121 marcadores con incertidumbre del ajuste",
-        "20 mercados listos · marcador proyectado 1–2"
-      ],
-      "inputsAsOf": "2026-11-19T16:05:39.021Z",
-      "publishedAt": "2026-11-19T16:05:39.021Z",
-      "source": "pitchlab-football-v2",
-      "picks": [
-        {
-          "profile": "conservadora",
-          "market": "totals",
-          "selection": "over_1.5",
-          "label": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.7923504812789388,
-          "fairOdds": 1.2620677637323985
-        },
-        {
-          "profile": "intermedia",
-          "market": "totals",
-          "selection": "under_3.5",
-          "label": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.667979583083802,
-          "fairOdds": 1.4970517442814477
-        },
-        {
-          "profile": "arriesgada",
-          "market": "totals",
-          "selection": "under_2.5",
-          "label": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.44426463141291794,
-          "fairOdds": 2.2509106719111265
-        }
-      ],
-      "confidence": {
-        "score": 33,
-        "level": "baja",
-        "reasons": [
-          "Partido parejo",
-          "Muestra suficiente",
-          "Rango de incertidumbre amplio"
-        ]
-      },
-      "projectedScore": {
-        "home": 1,
-        "away": 2,
-        "p": 0.08420866984608322
-      },
-      "insights": {
-        "why": [
-          "Se esperan 2.9 goles: 1.4 de Manta y 1.5 de Delfín.",
-          "Manta concede 35 % más que la media.",
-          "Manta anota 16 % menos que la media."
-        ],
-        "headToHead": [
-          {
-            "date": "2026-10-18",
-            "homeTeamId": "ligapro-ecuador.delfin",
-            "awayTeamId": "ligapro-ecuador.manta",
-            "homeGoals": 4,
-            "awayGoals": 2
-          },
-          {
-            "date": "2026-07-15",
-            "homeTeamId": "ligapro-ecuador.manta",
-            "awayTeamId": "ligapro-ecuador.delfin",
-            "homeGoals": 0,
-            "awayGoals": 1
-          }
-        ],
-        "restDays": {
-          "home": 13,
-          "away": 13
-        }
-      },
-      "picksAt": "2026-11-19T16:05:39.021Z",
-      "matchContext": {
-        "referee": "Bryan Loayza",
-        "refereeStats": {
-          "country": "Ecuador",
-          "matches": 41,
-          "avgYellow": 4.51,
-          "avgRed": 0.32,
-          "avgFouls": 24.5,
-          "avgGoals": 2.15
-        },
-        "halfTimeScore": {
-          "home": 0,
-          "away": 0
-        },
-        "stageName": "Regular season",
-        "venueCity": "Manta",
-        "venueCountry": "Ecuador",
-        "venueCapacity": 15000
-      }
-    },
     "ligapro-ecuador-2026-11-22-orense-mushuc-runa-fe1gx6": {
       "game": "ligapro-ecuador-2026-11-22-orense-mushuc-runa-fe1gx6",
       "model": {
@@ -4377,11 +3853,11 @@
         "referee": "Augusto Bergelio Aragon Bautista",
         "refereeStats": {
           "country": "Ecuador",
-          "matches": 48,
+          "matches": 49,
           "avgYellow": 4.35,
-          "avgRed": 0.21,
-          "avgFouls": 23.9,
-          "avgGoals": 2.48
+          "avgRed": 0.24,
+          "avgFouls": 23.8,
+          "avgGoals": 2.47
         },
         "weather": {
           "temperatureC": 17,
@@ -5879,11 +5355,11 @@
         "referee": "Bryan Loayza",
         "refereeStats": {
           "country": "Ecuador",
-          "matches": 41,
-          "avgYellow": 4.51,
-          "avgRed": 0.32,
+          "matches": 42,
+          "avgYellow": 4.52,
+          "avgRed": 0.31,
           "avgFouls": 24.5,
-          "avgGoals": 2.15
+          "avgGoals": 2.17
         },
         "weather": {
           "description": "cloudy",
@@ -6887,11 +6363,11 @@
         "referee": "Bryan Loayza",
         "refereeStats": {
           "country": "Ecuador",
-          "matches": 41,
-          "avgYellow": 4.51,
-          "avgRed": 0.32,
+          "matches": 42,
+          "avgYellow": 4.52,
+          "avgRed": 0.31,
           "avgFouls": 24.5,
-          "avgGoals": 2.15
+          "avgGoals": 2.17
         },
         "halfTimeScore": {
           "home": 0,
@@ -8885,11 +8361,11 @@
         "referee": "Augusto Bergelio Aragon Bautista",
         "refereeStats": {
           "country": "Ecuador",
-          "matches": 48,
+          "matches": 49,
           "avgYellow": 4.35,
-          "avgRed": 0.21,
-          "avgFouls": 23.9,
-          "avgGoals": 2.48
+          "avgRed": 0.24,
+          "avgFouls": 23.8,
+          "avgGoals": 2.47
         },
         "weather": {
           "description": "clear",
@@ -9385,11 +8861,25 @@
       },
       "picksAt": "2026-12-08T00:20:18.371Z",
       "matchContext": {
+        "referee": "Parra Leon Patricio Javier",
+        "refereeStats": {
+          "country": "Ecuador",
+          "matches": 12,
+          "avgYellow": 4.5,
+          "avgRed": 0.5,
+          "avgFouls": 24.4,
+          "avgGoals": 1.83
+        },
         "weather": {
+          "description": "cloudy",
           "temperatureC": 16,
           "windSpeedKmh": 43
         },
         "travelDistanceKm": 181,
+        "halfTimeScore": {
+          "home": 1,
+          "away": 1
+        },
         "stageName": "Regular season"
       }
     },
@@ -10853,10 +10343,20 @@
       },
       "picksAt": "2026-11-19T16:05:39.021Z",
       "matchContext": {
+        "referee": "Jennifer Mishel Canchingre Preciado",
+        "refereeStats": {
+          "country": "Ecuador",
+          "matches": 5,
+          "avgYellow": 3,
+          "avgRed": 0.4,
+          "avgFouls": 22,
+          "avgGoals": 4
+        },
         "weather": {
           "temperatureC": 18,
           "windSpeedKmh": 14
         },
+        "travelDistanceKm": 261,
         "stageName": "Regular season",
         "venueCity": "Sangolqui",
         "venueCountry": "Ecuador",
@@ -11337,6 +10837,15 @@
       },
       "picksAt": "2026-11-19T16:05:39.021Z",
       "matchContext": {
+        "referee": "Gorky Stalin Araujo Zambrano",
+        "refereeStats": {
+          "country": "Ecuador",
+          "matches": 22,
+          "avgYellow": 4.59,
+          "avgRed": 0.27,
+          "avgFouls": 21.8,
+          "avgGoals": 2.09
+        },
         "weather": {
           "temperatureC": 18,
           "windSpeedKmh": 29
@@ -11820,10 +11329,20 @@
       },
       "picksAt": "2026-11-19T16:05:39.021Z",
       "matchContext": {
+        "referee": "Bryan Loayza",
+        "refereeStats": {
+          "country": "Ecuador",
+          "matches": 42,
+          "avgYellow": 4.52,
+          "avgRed": 0.31,
+          "avgFouls": 24.5,
+          "avgGoals": 2.17
+        },
         "weather": {
           "temperatureC": 20,
           "windSpeedKmh": 53
         },
+        "travelDistanceKm": 108,
         "stageName": "Regular season",
         "venueCity": "Ambato",
         "venueCountry": "Ecuador",
@@ -11832,26 +11351,6 @@
     }
   },
   "standings": [
-    {
-      "teamId": "ligapro-ecuador.macara",
-      "name": "Macará",
-      "shortName": "Macará",
-      "code": "MAC",
-      "played": 21,
-      "won": 14,
-      "drawn": 2,
-      "lost": 5,
-      "goalsFor": 36,
-      "goalsAgainst": 23,
-      "points": 44,
-      "form": [
-        "W",
-        "D",
-        "W",
-        "L",
-        "L"
-      ]
-    },
     {
       "teamId": "ligapro-ecuador.independiente-valle",
       "name": "Independiente del Valle",
@@ -11869,6 +11368,26 @@
         "L",
         "D",
         "D",
+        "L"
+      ]
+    },
+    {
+      "teamId": "ligapro-ecuador.macara",
+      "name": "Macará",
+      "shortName": "Macará",
+      "code": "MAC",
+      "played": 20,
+      "won": 13,
+      "drawn": 2,
+      "lost": 5,
+      "goalsFor": 34,
+      "goalsAgainst": 22,
+      "points": 41,
+      "form": [
+        "W",
+        "D",
+        "W",
+        "L",
         "L"
       ]
     },
@@ -11933,6 +11452,26 @@
       ]
     },
     {
+      "teamId": "ligapro-ecuador.mushuc-runa",
+      "name": "Mushuc Runa SC",
+      "shortName": "Mushuc Runa",
+      "code": "MUS",
+      "played": 21,
+      "won": 7,
+      "drawn": 8,
+      "lost": 6,
+      "goalsFor": 28,
+      "goalsAgainst": 30,
+      "points": 29,
+      "form": [
+        "W",
+        "W",
+        "L",
+        "W",
+        "D"
+      ]
+    },
+    {
       "teamId": "ligapro-ecuador.aucas",
       "name": "Aucas",
       "shortName": "Aucas",
@@ -11953,23 +11492,23 @@
       ]
     },
     {
-      "teamId": "ligapro-ecuador.mushuc-runa",
-      "name": "Mushuc Runa SC",
-      "shortName": "Mushuc Runa",
-      "code": "MUS",
-      "played": 21,
+      "teamId": "ligapro-ecuador.deportivo-cuenca",
+      "name": "Deportivo Cuenca",
+      "shortName": "Cuenca",
+      "code": "DEP",
+      "played": 22,
       "won": 7,
-      "drawn": 7,
-      "lost": 7,
-      "goalsFor": 28,
-      "goalsAgainst": 31,
-      "points": 28,
+      "drawn": 6,
+      "lost": 9,
+      "goalsFor": 20,
+      "goalsAgainst": 25,
+      "points": 27,
       "form": [
+        "W",
         "L",
         "W",
         "W",
-        "L",
-        "W"
+        "D"
       ]
     },
     {
@@ -12010,26 +11549,6 @@
         "W",
         "D",
         "D"
-      ]
-    },
-    {
-      "teamId": "ligapro-ecuador.deportivo-cuenca",
-      "name": "Deportivo Cuenca",
-      "shortName": "Cuenca",
-      "code": "DEP",
-      "played": 21,
-      "won": 7,
-      "drawn": 5,
-      "lost": 9,
-      "goalsFor": 19,
-      "goalsAgainst": 24,
-      "points": 26,
-      "form": [
-        "L",
-        "W",
-        "L",
-        "W",
-        "W"
       ]
     },
     {

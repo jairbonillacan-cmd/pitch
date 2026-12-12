@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "coupe-de-france",
   "seasonLabel": "2026/27",
-  "observedAt": "2026-12-11T04:09:52.373Z",
+  "observedAt": "2026-12-12T03:58:59.689Z",
   "teams": [
     {
       "teamId": "coupe-de-france.furiani-agliani",
@@ -10,7 +10,7 @@
       "teamName": "AS Furiani Agliani",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-11T04:09:52.373Z",
+      "updatedAt": "2026-12-12T03:58:59.689Z",
       "players": [
         {
           "id": "coupe-de-france.furiani-agliani.adrien-pianelli-balisoni",
@@ -1019,7 +1019,7 @@
       "teamName": "FC Bressuire",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-11T04:09:52.373Z",
+      "updatedAt": "2026-12-12T03:58:59.689Z",
       "players": []
     },
     {
@@ -1028,7 +1028,7 @@
       "teamName": "La Baule Le Pouliguen",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-11T04:09:52.373Z",
+      "updatedAt": "2026-12-12T03:58:59.689Z",
       "players": []
     },
     {
@@ -1037,7 +1037,7 @@
       "teamName": "Nancy",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-11T04:09:52.373Z",
+      "updatedAt": "2026-12-12T03:58:59.689Z",
       "players": [
         {
           "id": "coupe-de-france.nancy.adrian-dabasse",
@@ -1787,7 +1787,7 @@
           "jersey": "4",
           "positionGroup": "DEF",
           "positionLabel": "Defensa",
-          "age": 21,
+          "age": 22,
           "birthDate": "2004-12-11",
           "heightCm": 182,
           "weightKg": null,
@@ -2231,7 +2231,7 @@
       "teamName": "Puissalicon Magalas",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-11T04:09:52.373Z",
+      "updatedAt": "2026-12-12T03:58:59.689Z",
       "players": []
     },
     {
@@ -2240,7 +2240,7 @@
       "teamName": "Riviera FC",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-11T04:09:52.373Z",
+      "updatedAt": "2026-12-12T03:58:59.689Z",
       "players": [
         {
           "id": "coupe-de-france.riviera.akram-el-mardi",
@@ -2776,43 +2776,6 @@
           "nationality": "France",
           "nationalityCode": null,
           "photoKey": "pl-p:230139",
-          "availability": "available",
-          "injuryDetail": null,
-          "expectedReturn": null,
-          "stats": {
-            "appearances": 0,
-            "subIns": 0,
-            "goals": 0,
-            "assists": 0,
-            "shots": 0,
-            "shotsOnTarget": 0,
-            "foulsCommitted": 0,
-            "foulsSuffered": 0,
-            "yellowCards": 0,
-            "redCards": 0,
-            "offsides": 0,
-            "saves": 0,
-            "shotsFaced": 0,
-            "goalsConceded": 0
-          },
-          "candidatePicks": []
-        },
-        {
-          "id": "coupe-de-france.riviera.iheb-lahouel",
-          "slug": "iheb-lahouel",
-          "name": "Iheb Lahouel",
-          "shortName": "I. Lahouel",
-          "jersey": "5",
-          "positionGroup": "DEF",
-          "positionLabel": "Defensa",
-          "age": 31,
-          "birthDate": "1995-08-08",
-          "heightCm": null,
-          "weightKg": null,
-          "preferredFoot": null,
-          "nationality": "France",
-          "nationalityCode": null,
-          "photoKey": "pl-p:103084",
           "availability": "available",
           "injuryDetail": null,
           "expectedReturn": null,
@@ -3425,6 +3388,43 @@
             "goalsConceded": 0
           },
           "candidatePicks": []
+        },
+        {
+          "id": "coupe-de-france.riviera.younes-trabelsi",
+          "slug": "younes-trabelsi",
+          "name": "Younes Trabelsi",
+          "shortName": "Y. Trabelsi",
+          "jersey": "21",
+          "positionGroup": "DEF",
+          "positionLabel": "Defensa",
+          "age": 20,
+          "birthDate": "2006-11-20",
+          "heightCm": 176,
+          "weightKg": null,
+          "preferredFoot": "L",
+          "nationality": "France",
+          "nationalityCode": null,
+          "photoKey": "pl-p:230150",
+          "availability": "available",
+          "injuryDetail": null,
+          "expectedReturn": null,
+          "stats": {
+            "appearances": 0,
+            "subIns": 0,
+            "goals": 0,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsSuffered": 0,
+            "yellowCards": 0,
+            "redCards": 0,
+            "offsides": 0,
+            "saves": 0,
+            "shotsFaced": 0,
+            "goalsConceded": 0
+          },
+          "candidatePicks": []
         }
       ]
     },
@@ -3434,7 +3434,7 @@
       "teamName": "SC Massay",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-11T04:09:52.373Z",
+      "updatedAt": "2026-12-12T03:58:59.689Z",
       "players": []
     },
     {
@@ -3443,7 +3443,7 @@
       "teamName": "US Orléans",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-11T04:09:52.373Z",
+      "updatedAt": "2026-12-12T03:58:59.689Z",
       "players": [
         {
           "id": "coupe-de-france.orleans.abou-ba",

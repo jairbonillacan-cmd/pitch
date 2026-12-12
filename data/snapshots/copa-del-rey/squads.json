@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "copa-del-rey",
   "seasonLabel": "2026/27",
-  "observedAt": "2026-12-11T04:09:52.373Z",
+  "observedAt": "2026-12-12T03:58:59.689Z",
   "teams": [
     {
       "teamId": "copa-del-rey.castellon",
@@ -10,7 +10,7 @@
       "teamName": "CD Castellón",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-11T04:09:52.373Z",
+      "updatedAt": "2026-12-12T03:58:59.689Z",
       "players": [
         {
           "id": "copa-del-rey.castellon.adam-jakobsen",
@@ -1204,7 +1204,7 @@
       "teamName": "CD Eldense",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-11T04:09:52.373Z",
+      "updatedAt": "2026-12-12T03:58:59.689Z",
       "players": [
         {
           "id": "copa-del-rey.eldense.aingeru-olabarrieta",
@@ -2324,7 +2324,7 @@
       "teamName": "CD Tenerife",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-11T04:09:52.373Z",
+      "updatedAt": "2026-12-12T03:58:59.689Z",
       "players": [
         {
           "id": "copa-del-rey.tenerife.alassan-manjam",
@@ -2638,8 +2638,8 @@
           "nationality": "Spain",
           "nationalityCode": null,
           "photoKey": "pl-p:27046",
-          "availability": "available",
-          "injuryDetail": null,
+          "availability": "suspended",
+          "injuryDetail": "yellow_card_accumulation_suspension",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -2675,7 +2675,7 @@
           "nationality": "Spain",
           "nationalityCode": null,
           "photoKey": "pl-p:27019",
-          "availability": "available",
+          "availability": "suspended",
           "injuryDetail": "red_card_suspension",
           "expectedReturn": null,
           "stats": {
@@ -2934,6 +2934,43 @@
           "nationality": "Spain",
           "nationalityCode": null,
           "photoKey": "pl-p:28139",
+          "availability": "available",
+          "injuryDetail": null,
+          "expectedReturn": null,
+          "stats": {
+            "appearances": 0,
+            "subIns": 0,
+            "goals": 0,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsSuffered": 0,
+            "yellowCards": 0,
+            "redCards": 0,
+            "offsides": 0,
+            "saves": 0,
+            "shotsFaced": 0,
+            "goalsConceded": 0
+          },
+          "candidatePicks": []
+        },
+        {
+          "id": "copa-del-rey.tenerife.joel-perez",
+          "slug": "joel-perez",
+          "name": "Joel Pérez",
+          "shortName": "J. Pérez",
+          "jersey": "31",
+          "positionGroup": "MID",
+          "positionLabel": "Mediocampista",
+          "age": 21,
+          "birthDate": "2005-01-01",
+          "heightCm": 178,
+          "weightKg": null,
+          "preferredFoot": "R",
+          "nationality": "Spain",
+          "nationalityCode": null,
+          "photoKey": "pl-p:186289",
           "availability": "available",
           "injuryDetail": null,
           "expectedReturn": null,
@@ -3370,7 +3407,7 @@
       "teamName": "CE Sabadell",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-11T04:09:52.373Z",
+      "updatedAt": "2026-12-12T03:58:59.689Z",
       "players": [
         {
           "id": "copa-del-rey.ce-sabadell.alain-ribeiro",
@@ -4564,7 +4601,7 @@
       "teamName": "Club Portugalete",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-11T04:09:52.373Z",
+      "updatedAt": "2026-12-12T03:58:59.689Z",
       "players": [
         {
           "id": "copa-del-rey.portugalete.aimar-barrera",
@@ -5684,7 +5721,7 @@
       "teamName": "Cultural Leonesa",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-11T04:09:52.373Z",
+      "updatedAt": "2026-12-12T03:58:59.689Z",
       "players": [
         {
           "id": "copa-del-rey.cultural-leonesa.alejandro-dominguez-gil",
@@ -6878,7 +6915,7 @@
       "teamName": "Deportivo de A Coruña",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-11T04:09:52.373Z",
+      "updatedAt": "2026-12-12T03:58:59.689Z",
       "players": [
         {
           "id": "copa-del-rey.deportivo-a-coruna.adama-traore",
@@ -8035,7 +8072,7 @@
       "teamName": "Sporting Gijón",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-11T04:09:52.373Z",
+      "updatedAt": "2026-12-12T03:58:59.689Z",
       "players": [
         {
           "id": "copa-del-rey.sporting-gijon.aimar-dunabeitia",
@@ -8793,8 +8830,8 @@
           "nationality": "Spain",
           "nationalityCode": null,
           "photoKey": "pl-p:28269",
-          "availability": "available",
-          "injuryDetail": null,
+          "availability": "doubtful",
+          "injuryDetail": "Muscle Injury",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,

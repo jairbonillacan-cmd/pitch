@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "laliga",
   "season": "laliga-2026-27",
-  "updatedAt": "2026-12-11T21:20:55.132Z",
+  "updatedAt": "2026-12-12T04:06:22.053Z",
   "matches": [
     {
       "id": "la-liga:2026-27:alaves:getafe",
@@ -390,25 +390,25 @@
       "neutralSite": false
     },
     {
-      "id": "laliga-sr-401882891",
+      "id": "la-liga:2026-27:elche:real-sociedad",
       "date": "2026-09-07",
-      "startTime": "2026-09-07T17:00Z",
-      "round": null,
-      "homeTeam": "laliga.getafe",
-      "awayTeam": "laliga.celta-vigo",
-      "homeScore": 1,
-      "awayScore": 1,
-      "neutralSite": false
-    },
-    {
-      "id": "laliga-sr-401882893",
-      "date": "2026-09-07",
-      "startTime": "2026-09-07T19:30Z",
-      "round": null,
+      "startTime": "2026-09-07T12:00:00Z",
+      "round": "Jornada 4",
       "homeTeam": "laliga.elche",
       "awayTeam": "laliga.real-sociedad",
       "homeScore": 2,
       "awayScore": 3,
+      "neutralSite": false
+    },
+    {
+      "id": "la-liga:2026-27:getafe:celta",
+      "date": "2026-09-07",
+      "startTime": "2026-09-07T12:00:00Z",
+      "round": "Jornada 4",
+      "homeTeam": "laliga.getafe",
+      "awayTeam": "laliga.celta-vigo",
+      "homeScore": 1,
+      "awayScore": 1,
       "neutralSite": false
     },
     {
@@ -1578,24 +1578,13 @@
       "neutralSite": false
     },
     {
-      "id": "laliga-2026-27-md15-alaves-espanyol",
+      "id": "laliga-sr-401882786",
       "date": "2026-12-04",
-      "startTime": "2026-12-04T20:00:00.000Z",
-      "round": "Jornada 15",
+      "startTime": "2026-12-04T20:00Z",
+      "round": null,
       "homeTeam": "laliga.alaves",
       "awayTeam": "laliga.espanyol",
       "homeScore": 2,
-      "awayScore": 2,
-      "neutralSite": false
-    },
-    {
-      "id": "laliga-2026-27-md15-racing-santander-deportivo-la-coruna",
-      "date": "2026-12-05",
-      "startTime": "2026-12-05T13:00:00.000Z",
-      "round": "Jornada 15",
-      "homeTeam": "laliga.racing-santander",
-      "awayTeam": "laliga.deportivo-la-coruna",
-      "homeScore": 1,
       "awayScore": 2,
       "neutralSite": false
     },
@@ -1611,10 +1600,10 @@
       "neutralSite": false
     },
     {
-      "id": "laliga-2026-27-md15-rayo-vallecano-levante",
+      "id": "laliga-sr-401882779",
       "date": "2026-12-05",
-      "startTime": "2026-12-05T15:15:00.000Z",
-      "round": "Jornada 15",
+      "startTime": "2026-12-05T15:15Z",
+      "round": null,
       "homeTeam": "laliga.rayo-vallecano",
       "awayTeam": "laliga.levante",
       "homeScore": 2,
@@ -1622,10 +1611,10 @@
       "neutralSite": false
     },
     {
-      "id": "laliga-2026-27-md15-villarreal-real-sociedad",
+      "id": "laliga-sr-401882777",
       "date": "2026-12-05",
-      "startTime": "2026-12-05T17:30:00.000Z",
-      "round": "Jornada 15",
+      "startTime": "2026-12-05T17:30Z",
+      "round": null,
       "homeTeam": "laliga.villarreal",
       "awayTeam": "laliga.real-sociedad",
       "homeScore": 3,
@@ -1633,10 +1622,10 @@
       "neutralSite": false
     },
     {
-      "id": "laliga-2026-27-md15-barcelona-celta-vigo",
+      "id": "laliga-sr-401882783",
       "date": "2026-12-05",
-      "startTime": "2026-12-05T20:00:00.000Z",
-      "round": "Jornada 15",
+      "startTime": "2026-12-05T20:00Z",
+      "round": null,
       "homeTeam": "laliga.barcelona",
       "awayTeam": "laliga.celta-vigo",
       "homeScore": 4,
@@ -1644,10 +1633,10 @@
       "neutralSite": false
     },
     {
-      "id": "laliga-2026-27-md15-osasuna-elche",
+      "id": "laliga-sr-401882781",
       "date": "2026-12-06",
-      "startTime": "2026-12-06T13:00:00.000Z",
-      "round": "Jornada 15",
+      "startTime": "2026-12-06T13:00Z",
+      "round": null,
       "homeTeam": "laliga.osasuna",
       "awayTeam": "laliga.elche",
       "homeScore": 2,
@@ -1655,10 +1644,10 @@
       "neutralSite": false
     },
     {
-      "id": "laliga-2026-27-md15-athletic-club-real-madrid",
+      "id": "laliga-sr-401882785",
       "date": "2026-12-06",
-      "startTime": "2026-12-06T15:15:00.000Z",
-      "round": "Jornada 15",
+      "startTime": "2026-12-06T15:15Z",
+      "round": null,
       "homeTeam": "laliga.athletic-club",
       "awayTeam": "laliga.real-madrid",
       "homeScore": 1,
@@ -1666,10 +1655,10 @@
       "neutralSite": false
     },
     {
-      "id": "laliga-2026-27-md15-getafe-valencia",
+      "id": "laliga-sr-401882782",
       "date": "2026-12-06",
-      "startTime": "2026-12-06T17:30:00.000Z",
-      "round": "Jornada 15",
+      "startTime": "2026-12-06T17:30Z",
+      "round": null,
       "homeTeam": "laliga.getafe",
       "awayTeam": "laliga.valencia",
       "homeScore": 0,
@@ -1677,10 +1666,10 @@
       "neutralSite": false
     },
     {
-      "id": "laliga-2026-27-md15-atletico-madrid-real-betis",
+      "id": "laliga-sr-401882784",
       "date": "2026-12-06",
-      "startTime": "2026-12-06T20:00:00.000Z",
-      "round": "Jornada 15",
+      "startTime": "2026-12-06T20:00Z",
+      "round": null,
       "homeTeam": "laliga.atletico-madrid",
       "awayTeam": "laliga.real-betis",
       "homeScore": 5,
@@ -1688,10 +1677,10 @@
       "neutralSite": false
     },
     {
-      "id": "laliga-2026-27-md15-sevilla-malaga",
+      "id": "laliga-sr-401882778",
       "date": "2026-12-07",
-      "startTime": "2026-12-07T20:00:00.000Z",
-      "round": "Jornada 15",
+      "startTime": "2026-12-07T20:00Z",
+      "round": null,
       "homeTeam": "laliga.sevilla",
       "awayTeam": "laliga.malaga",
       "homeScore": 6,
@@ -1707,6 +1696,17 @@
       "awayTeam": "laliga.athletic-club",
       "homeScore": 0,
       "awayScore": 5,
+      "neutralSite": false
+    },
+    {
+      "id": "laliga-2026-27-md16-elche-sevilla",
+      "date": "2026-12-11",
+      "startTime": "2026-12-11T20:00:00.000Z",
+      "round": "Jornada 16",
+      "homeTeam": "laliga.elche",
+      "awayTeam": "laliga.sevilla",
+      "homeScore": 0,
+      "awayScore": 0,
       "neutralSite": false
     }
   ]

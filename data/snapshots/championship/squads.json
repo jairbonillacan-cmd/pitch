@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "championship",
   "seasonLabel": "2026/27",
-  "observedAt": "2026-12-11T04:09:52.373Z",
+  "observedAt": "2026-12-12T03:58:59.689Z",
   "teams": [
     {
       "teamId": "championship.birmingham-city",
@@ -10,7 +10,7 @@
       "teamName": "Birmingham City",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-11T04:09:52.373Z",
+      "updatedAt": "2026-12-12T03:58:59.689Z",
       "players": [
         {
           "id": "championship.birmingham-city.alex-cochrane",
@@ -325,7 +325,7 @@
           "nationalityCode": null,
           "photoKey": "pl-p:7023",
           "availability": "injured",
-          "injuryDetail": "Muscle Injury",
+          "injuryDetail": "Knee Injury",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -3185,7 +3185,7 @@
       "teamName": "Burnley",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-11T04:09:52.373Z",
+      "updatedAt": "2026-12-12T03:58:59.689Z",
       "players": [
         {
           "id": "championship.burnley.aaron-ramsey",
@@ -3684,7 +3684,7 @@
           "nationality": "Sweden",
           "nationalityCode": null,
           "photoKey": "pl-p:404",
-          "availability": "doubtful",
+          "availability": "injured",
           "injuryDetail": "Muscle Injury",
           "expectedReturn": null,
           "stats": {
@@ -3758,8 +3758,8 @@
           "nationality": "Denmark",
           "nationalityCode": null,
           "photoKey": "pl-p:413",
-          "availability": "available",
-          "injuryDetail": null,
+          "availability": "injured",
+          "injuryDetail": "Muscle Injury",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -4276,8 +4276,8 @@
           "nationality": "Belgium",
           "nationalityCode": null,
           "photoKey": "pl-p:5141",
-          "availability": "available",
-          "injuryDetail": null,
+          "availability": "injured",
+          "injuryDetail": "Muscle Injury",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -4379,7 +4379,7 @@
       "teamName": "Cardiff City",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-11T04:09:52.373Z",
+      "updatedAt": "2026-12-12T03:58:59.689Z",
       "players": [
         {
           "id": "championship.cardiff-city.alex-robertson",
@@ -5499,7 +5499,7 @@
       "teamName": "Charlton Athletic",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-11T04:09:52.373Z",
+      "updatedAt": "2026-12-12T03:58:59.689Z",
       "players": [
         {
           "id": "championship.charlton-athletic.alan-mwamba",
@@ -6693,7 +6693,7 @@
       "teamName": "Lincoln City",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-11T04:09:52.373Z",
+      "updatedAt": "2026-12-12T03:58:59.689Z",
       "players": [
         {
           "id": "championship.lincoln-city.adam-reach",
@@ -6859,6 +6859,43 @@
           "nationality": "England",
           "nationalityCode": null,
           "photoKey": "pl-p:43878",
+          "availability": "available",
+          "injuryDetail": null,
+          "expectedReturn": null,
+          "stats": {
+            "appearances": 0,
+            "subIns": 0,
+            "goals": 0,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsSuffered": 0,
+            "yellowCards": 0,
+            "redCards": 0,
+            "offsides": 0,
+            "saves": 0,
+            "shotsFaced": 0,
+            "goalsConceded": 0
+          },
+          "candidatePicks": []
+        },
+        {
+          "id": "championship.lincoln-city.charlie-ward",
+          "slug": "charlie-ward",
+          "name": "Charlie Ward",
+          "shortName": "C. Ward",
+          "jersey": null,
+          "positionGroup": "MID",
+          "positionLabel": "Mediocampista",
+          "age": 33,
+          "birthDate": "1993-01-03",
+          "heightCm": 188,
+          "weightKg": null,
+          "preferredFoot": "R",
+          "nationality": "England",
+          "nationalityCode": null,
+          "photoKey": "pl-p:148643",
           "availability": "available",
           "injuryDetail": null,
           "expectedReturn": null,
@@ -10127,7 +10164,7 @@
       "teamName": "Preston North End",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-11T04:09:52.373Z",
+      "updatedAt": "2026-12-12T03:58:59.689Z",
       "players": [
         {
           "id": "championship.preston-north-end.alfie-devine",
@@ -14496,7 +14533,7 @@
       "teamName": "West Bromwich Albion",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-08T22:14:22.285Z",
+      "updatedAt": "2026-12-12T03:58:59.689Z",
       "players": [
         {
           "id": "championship.west-bromwich-albion.alfie-maughan",
@@ -14626,7 +14663,7 @@
           "nationalityCode": null,
           "photoKey": "pl-p:5461",
           "availability": "injured",
-          "injuryDetail": "Muscle Injury",
+          "injuryDetail": "Hamstring Injury",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -15402,8 +15439,8 @@
           "nationality": "England",
           "nationalityCode": null,
           "photoKey": "pl-p:6843",
-          "availability": "available",
-          "injuryDetail": null,
+          "availability": "injured",
+          "injuryDetail": "Hamstring Injury",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -16514,7 +16551,7 @@
       "teamName": "Wrexham",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-11T04:09:52.373Z",
+      "updatedAt": "2026-12-12T03:58:59.689Z",
       "players": [
         {
           "id": "championship.wrexham.aaron-james",
@@ -17013,7 +17050,7 @@
           "nationality": "Burkina Faso",
           "nationalityCode": null,
           "photoKey": "pl-p:6933",
-          "availability": "doubtful",
+          "availability": "available",
           "injuryDetail": "Hamstring Injury",
           "expectedReturn": null,
           "stats": {

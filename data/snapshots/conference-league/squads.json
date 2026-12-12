@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "conference-league",
   "seasonLabel": "2026/27",
-  "observedAt": "2026-12-11T04:09:52.373Z",
+  "observedAt": "2026-12-12T03:58:59.689Z",
   "teams": [
     {
       "teamId": "conference-league.monaco",
@@ -1130,7 +1130,7 @@
       "teamName": "Atalanta",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-11T04:09:52.373Z",
+      "updatedAt": "2026-12-12T03:58:59.689Z",
       "players": [
         {
           "id": "conference-league.atalanta.charles-de-ketelaere",
@@ -3222,7 +3222,7 @@
       "teamName": "FK Jablonec",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-11T04:09:52.373Z",
+      "updatedAt": "2026-12-12T03:58:59.689Z",
       "players": [
         {
           "id": "conference-league.jablonec.antonin-rusek",
@@ -4313,43 +4313,6 @@
           "nationality": "Georgia",
           "nationalityCode": null,
           "photoKey": "pl-p:67091",
-          "availability": "available",
-          "injuryDetail": null,
-          "expectedReturn": null,
-          "stats": {
-            "appearances": 0,
-            "subIns": 0,
-            "goals": 0,
-            "assists": 0,
-            "shots": 0,
-            "shotsOnTarget": 0,
-            "foulsCommitted": 0,
-            "foulsSuffered": 0,
-            "yellowCards": 0,
-            "redCards": 0,
-            "offsides": 0,
-            "saves": 0,
-            "shotsFaced": 0,
-            "goalsConceded": 0
-          },
-          "candidatePicks": []
-        },
-        {
-          "id": "conference-league.jablonec.vojtech-reiner",
-          "slug": "vojtech-reiner",
-          "name": "Vojtěch Reiner",
-          "shortName": "V. Reiner",
-          "jersey": "40",
-          "positionGroup": "GK",
-          "positionLabel": "Portero",
-          "age": 23,
-          "birthDate": "2003-04-12",
-          "heightCm": null,
-          "weightKg": null,
-          "preferredFoot": null,
-          "nationality": "Czechia",
-          "nationalityCode": null,
-          "photoKey": "pl-p:219290",
           "availability": "available",
           "injuryDetail": null,
           "expectedReturn": null,
@@ -9868,7 +9831,7 @@
       "teamName": "Panathinaikos FC",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-11T04:09:52.373Z",
+      "updatedAt": "2026-12-12T03:58:59.689Z",
       "players": [
         {
           "id": "conference-league.panathinaikos.adriano-jagusic",
@@ -11062,7 +11025,7 @@
       "teamName": "Riga FC",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-11T04:09:52.373Z",
+      "updatedAt": "2026-12-12T03:58:59.689Z",
       "players": [
         {
           "id": "conference-league.riga.abdulrahman-taiwo",
@@ -12219,7 +12182,7 @@
       "teamName": "SC Freiburg",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-11T04:09:52.373Z",
+      "updatedAt": "2026-12-12T03:58:59.689Z",
       "players": [
         {
           "id": "conference-league.freiburg.anthony-jung",
@@ -13265,7 +13228,7 @@
       "teamName": "SK Brann",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-11T04:09:52.373Z",
+      "updatedAt": "2026-12-12T03:58:59.689Z",
       "players": [
         {
           "id": "conference-league.brann.andreas-wilhelmsen",
@@ -14459,7 +14422,7 @@
       "teamName": "Sporting Braga",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-11T04:09:52.373Z",
+      "updatedAt": "2026-12-12T03:58:59.689Z",
       "players": [
         {
           "id": "conference-league.sporting-braga.adrian-bajrami",
@@ -15542,7 +15505,7 @@
       "teamName": "Trabzonspor",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-11T04:09:52.373Z",
+      "updatedAt": "2026-12-12T03:58:59.689Z",
       "players": [
         {
           "id": "conference-league.trabzonspor.ahmet-cemil-guren",
@@ -16411,7 +16374,7 @@
           "nationality": "Egypt",
           "nationalityCode": null,
           "photoKey": "pl-p:333",
-          "availability": "injured",
+          "availability": "doubtful",
           "injuryDetail": "Groin Injury",
           "expectedReturn": null,
           "stats": {

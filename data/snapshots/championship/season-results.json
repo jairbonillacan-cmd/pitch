@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "championship",
   "season": "2026/27",
-  "updatedAt": "2026-12-11T04:09:52.373Z",
+  "updatedAt": "2026-12-12T03:58:59.689Z",
   "matches": [
     {
       "id": "championship-2026-08-14-wolverhampton-blackburn-rove-i5q670",
@@ -2642,6 +2642,17 @@
       "awayTeam": "championship.burnley",
       "homeScore": 1,
       "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "championship-2026-12-11-bolton-wandere-wrexham-0fc8uw",
+      "date": "2026-12-11",
+      "startTime": "2026-12-11T20:00:00.000Z",
+      "round": "Regular season · Matchday 21",
+      "homeTeam": "championship.bolton-wanderers",
+      "awayTeam": "championship.wrexham",
+      "homeScore": 1,
+      "awayScore": 0,
       "neutralSite": false
     }
   ]

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "carabao-cup",
   "seasonLabel": "2026/27",
-  "observedAt": "2026-12-11T04:09:52.373Z",
+  "observedAt": "2026-12-12T03:58:59.689Z",
   "teams": [
     {
       "teamId": "carabao-cup.arsenal",
@@ -10,7 +10,7 @@
       "teamName": "Arsenal",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-11T04:09:52.373Z",
+      "updatedAt": "2026-12-12T03:58:59.689Z",
       "players": [
         {
           "id": "carabao-cup.arsenal.ben-white",
@@ -982,7 +982,7 @@
       "teamName": "Brentford",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-11T04:09:52.373Z",
+      "updatedAt": "2026-12-12T03:58:59.689Z",
       "players": [
         {
           "id": "carabao-cup.brentford.aaron-hickey",
@@ -1074,7 +1074,7 @@
           "nationality": "England",
           "nationalityCode": null,
           "photoKey": "pl-p:1644",
-          "availability": "available",
+          "availability": "injured",
           "injuryDetail": "Foot Injury",
           "expectedReturn": null,
           "stats": {
@@ -1851,7 +1851,7 @@
           "nationality": "Ireland",
           "nationalityCode": null,
           "photoKey": "pl-p:476",
-          "availability": "available",
+          "availability": "injured",
           "injuryDetail": "Knee Injury",
           "expectedReturn": null,
           "stats": {
@@ -1888,7 +1888,7 @@
           "nationality": "Jamaica",
           "nationalityCode": null,
           "photoKey": "pl-p:467",
-          "availability": "available",
+          "availability": "injured",
           "injuryDetail": "Muscle Injury",
           "expectedReturn": null,
           "stats": {
@@ -2028,7 +2028,7 @@
       "teamName": "Everton",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-11T04:09:52.373Z",
+      "updatedAt": "2026-12-12T03:58:59.689Z",
       "players": [
         {
           "id": "carabao-cup.everton.ainsley-maitland-niles",
@@ -2852,7 +2852,7 @@
       "teamName": "Ipswich Town",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-11T04:09:52.373Z",
+      "updatedAt": "2026-12-12T03:58:59.689Z",
       "players": [
         {
           "id": "carabao-cup.ipswich-town.abdoul-ouattara",
@@ -3240,7 +3240,7 @@
           "nationality": "England",
           "nationalityCode": null,
           "photoKey": "pl-p:6144",
-          "availability": "doubtful",
+          "availability": "injured",
           "injuryDetail": "Knee Injury",
           "expectedReturn": null,
           "stats": {
@@ -3898,7 +3898,7 @@
       "teamName": "Liverpool FC",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-11T04:09:52.373Z",
+      "updatedAt": "2026-12-12T03:58:59.689Z",
       "players": [
         {
           "id": "carabao-cup.liverpool.alexander-isak",
@@ -4952,8 +4952,8 @@
           "nationality": "Netherlands",
           "nationalityCode": null,
           "photoKey": "pl-p:325",
-          "availability": "available",
-          "injuryDetail": null,
+          "availability": "doubtful",
+          "injuryDetail": "Physical Discomfort",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -5055,7 +5055,7 @@
       "teamName": "Reading",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-11T04:09:52.373Z",
+      "updatedAt": "2026-12-12T03:58:59.689Z",
       "players": [
         {
           "id": "carabao-cup.reading.andy-rinomhota",
@@ -6064,7 +6064,7 @@
       "teamName": "Tottenham Hotspur",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-11T04:09:52.373Z",
+      "updatedAt": "2026-12-12T03:58:59.689Z",
       "players": [
         {
           "id": "carabao-cup.tottenham-hotspur.andy-robertson",
@@ -6230,43 +6230,6 @@
           "nationality": "England",
           "nationalityCode": null,
           "photoKey": "pl-p:3472",
-          "availability": "available",
-          "injuryDetail": null,
-          "expectedReturn": null,
-          "stats": {
-            "appearances": 0,
-            "subIns": 0,
-            "goals": 0,
-            "assists": 0,
-            "shots": 0,
-            "shotsOnTarget": 0,
-            "foulsCommitted": 0,
-            "foulsSuffered": 0,
-            "yellowCards": 0,
-            "redCards": 0,
-            "offsides": 0,
-            "saves": 0,
-            "shotsFaced": 0,
-            "goalsConceded": 0
-          },
-          "candidatePicks": []
-        },
-        {
-          "id": "carabao-cup.tottenham-hotspur.callum-olusesi",
-          "slug": "callum-olusesi",
-          "name": "Callum Olusesi",
-          "shortName": "C. Olusesi",
-          "jersey": "52",
-          "positionGroup": "MID",
-          "positionLabel": "Mediocampista",
-          "age": 19,
-          "birthDate": "2007-03-11",
-          "heightCm": 175,
-          "weightKg": null,
-          "preferredFoot": "R",
-          "nationality": "England",
-          "nationalityCode": null,
-          "photoKey": "pl-p:4423",
           "availability": "available",
           "injuryDetail": null,
           "expectedReturn": null,
@@ -7184,7 +7147,7 @@
       "teamName": "Wolverhampton",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-11T04:09:52.373Z",
+      "updatedAt": "2026-12-12T03:58:59.689Z",
       "players": [
         {
           "id": "carabao-cup.wolverhampton.adam-armstrong",
@@ -7535,8 +7498,8 @@
           "nationality": "Haiti",
           "nationalityCode": null,
           "photoKey": "pl-p:532",
-          "availability": "available",
-          "injuryDetail": null,
+          "availability": "injured",
+          "injuryDetail": "Illness",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -7646,8 +7609,8 @@
           "nationality": "Wales",
           "nationalityCode": null,
           "photoKey": "pl-p:4978",
-          "availability": "doubtful",
-          "injuryDetail": "Muscle Injury",
+          "availability": "injured",
+          "injuryDetail": "Hamstring Injury",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -8112,6 +8075,43 @@
           "candidatePicks": []
         },
         {
+          "id": "carabao-cup.wolverhampton.tom-edozie",
+          "slug": "tom-edozie",
+          "name": "Tom Edozie",
+          "shortName": "T. Edozie",
+          "jersey": "74",
+          "positionGroup": "MID",
+          "positionLabel": "Mediocampista",
+          "age": 20,
+          "birthDate": "2006-05-18",
+          "heightCm": 178,
+          "weightKg": null,
+          "preferredFoot": "R",
+          "nationality": "England",
+          "nationalityCode": null,
+          "photoKey": "pl-p:8980",
+          "availability": "available",
+          "injuryDetail": null,
+          "expectedReturn": null,
+          "stats": {
+            "appearances": 0,
+            "subIns": 0,
+            "goals": 0,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsSuffered": 0,
+            "yellowCards": 0,
+            "redCards": 0,
+            "offsides": 0,
+            "saves": 0,
+            "shotsFaced": 0,
+            "goalsConceded": 0
+          },
+          "candidatePicks": []
+        },
+        {
           "id": "carabao-cup.wolverhampton.tommy-doyle",
           "slug": "tommy-doyle",
           "name": "Tommy Doyle",
@@ -8201,8 +8201,8 @@
           "nationality": "Colombia",
           "nationalityCode": null,
           "photoKey": "pl-p:523",
-          "availability": "available",
-          "injuryDetail": null,
+          "availability": "injured",
+          "injuryDetail": "Hamstring Injury",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,

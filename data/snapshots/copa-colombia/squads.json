@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "copa-colombia",
   "seasonLabel": "2026",
-  "observedAt": "2026-12-10T01:18:54.991Z",
+  "observedAt": "2026-12-12T03:58:59.689Z",
   "teams": [
     {
       "teamId": "copa-colombia.alianza-valledupar",
@@ -10,7 +10,7 @@
       "teamName": "Alianza Valledupar FC",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-10T01:18:54.991Z",
+      "updatedAt": "2026-12-12T03:58:59.689Z",
       "players": [
         {
           "id": "copa-colombia.alianza-valledupar.antonio-simancas",
@@ -1204,7 +1204,7 @@
       "teamName": "América de Cali",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-10T01:18:54.991Z",
+      "updatedAt": "2026-12-12T03:58:59.689Z",
       "players": [
         {
           "id": "copa-colombia.america-cali.adrian-ramos",
@@ -1777,7 +1777,7 @@
           "nationality": "Venezuela",
           "nationalityCode": null,
           "photoKey": "pl-p:19031",
-          "availability": "injured",
+          "availability": "available",
           "injuryDetail": "Knock Injury",
           "expectedReturn": null,
           "stats": {
@@ -2398,7 +2398,7 @@
       "teamName": "Atlético Nacional",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-10T01:18:54.991Z",
+      "updatedAt": "2026-12-12T03:58:59.689Z",
       "players": [
         {
           "id": "copa-colombia.atletico-nacional.alfredo-morelos",
@@ -2416,7 +2416,7 @@
           "nationality": "Colombia",
           "nationalityCode": null,
           "photoKey": "pl-p:19425",
-          "availability": "suspended",
+          "availability": "available",
           "injuryDetail": "yellow_card_accumulation_suspension",
           "expectedReturn": null,
           "stats": {
@@ -2675,7 +2675,7 @@
           "nationality": "Colombia",
           "nationalityCode": null,
           "photoKey": "pl-p:23277",
-          "availability": "suspended",
+          "availability": "available",
           "injuryDetail": "red_card_suspension",
           "expectedReturn": null,
           "stats": {
@@ -2749,7 +2749,7 @@
           "nationality": "Argentina",
           "nationalityCode": null,
           "photoKey": "pl-p:22791",
-          "availability": "suspended",
+          "availability": "available",
           "injuryDetail": "yellow_card_accumulation_suspension",
           "expectedReturn": null,
           "stats": {
@@ -2934,7 +2934,7 @@
           "nationality": "Colombia",
           "nationalityCode": null,
           "photoKey": "pl-p:74661",
-          "availability": "injured",
+          "availability": "available",
           "injuryDetail": "Physical Discomfort",
           "expectedReturn": null,
           "stats": {
@@ -3045,7 +3045,7 @@
           "nationality": "Colombia",
           "nationalityCode": null,
           "photoKey": "pl-p:19421",
-          "availability": "suspended",
+          "availability": "available",
           "injuryDetail": "red_card_suspension",
           "expectedReturn": null,
           "stats": {
@@ -3474,6 +3474,43 @@
           "candidatePicks": []
         },
         {
+          "id": "copa-colombia.atletico-nacional.simon-rojas",
+          "slug": "simon-rojas",
+          "name": "Simon Rojas",
+          "shortName": "S. Rojas",
+          "jersey": "28",
+          "positionGroup": "MID",
+          "positionLabel": "Mediocampista",
+          "age": 17,
+          "birthDate": "2009-04-14",
+          "heightCm": 178,
+          "weightKg": null,
+          "preferredFoot": "R",
+          "nationality": "Colombia",
+          "nationalityCode": null,
+          "photoKey": "pl-p:212348",
+          "availability": "available",
+          "injuryDetail": null,
+          "expectedReturn": null,
+          "stats": {
+            "appearances": 0,
+            "subIns": 0,
+            "goals": 0,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsSuffered": 0,
+            "yellowCards": 0,
+            "redCards": 0,
+            "offsides": 0,
+            "saves": 0,
+            "shotsFaced": 0,
+            "goalsConceded": 0
+          },
+          "candidatePicks": []
+        },
+        {
           "id": "copa-colombia.atletico-nacional.william-tesillo",
           "slug": "william-tesillo",
           "name": "William Tesillo",
@@ -3546,43 +3583,6 @@
             "goalsConceded": 0
           },
           "candidatePicks": []
-        },
-        {
-          "id": "copa-colombia.atletico-nacional.yeicar-perlaza",
-          "slug": "yeicar-perlaza",
-          "name": "Yeicar Perlaza",
-          "shortName": "Y. Perlaza",
-          "jersey": "27",
-          "positionGroup": "DEF",
-          "positionLabel": "Defensa",
-          "age": 23,
-          "birthDate": "2003-01-24",
-          "heightCm": 180,
-          "weightKg": null,
-          "preferredFoot": "R",
-          "nationality": "Colombia",
-          "nationalityCode": null,
-          "photoKey": "pl-p:36293",
-          "availability": "available",
-          "injuryDetail": null,
-          "expectedReturn": null,
-          "stats": {
-            "appearances": 0,
-            "subIns": 0,
-            "goals": 0,
-            "assists": 0,
-            "shots": 0,
-            "shotsOnTarget": 0,
-            "foulsCommitted": 0,
-            "foulsSuffered": 0,
-            "yellowCards": 0,
-            "redCards": 0,
-            "offsides": 0,
-            "saves": 0,
-            "shotsFaced": 0,
-            "goalsConceded": 0
-          },
-          "candidatePicks": []
         }
       ]
     },
@@ -3592,7 +3592,7 @@
       "teamName": "Deportivo Cali",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-10T01:18:54.991Z",
+      "updatedAt": "2026-12-12T03:58:59.689Z",
       "players": [
         {
           "id": "copa-colombia.deportivo-cali.alejandro-rodriguez",
@@ -4564,7 +4564,7 @@
           "jersey": "45",
           "positionGroup": "FWD",
           "positionLabel": "Delantero",
-          "age": 17,
+          "age": 18,
           "birthDate": "2008-12-11",
           "heightCm": null,
           "weightKg": null,
@@ -4786,7 +4786,7 @@
       "teamName": "Deportivo Pereira",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-10T01:18:54.991Z",
+      "updatedAt": "2026-12-12T03:58:59.689Z",
       "players": [
         {
           "id": "copa-colombia.deportivo-pereira.anderson-plata",
@@ -5566,43 +5566,6 @@
           "candidatePicks": []
         },
         {
-          "id": "copa-colombia.deportivo-pereira.manuel-alejandro-diaz-hernandez",
-          "slug": "manuel-alejandro-diaz-hernandez",
-          "name": "Manuel Alejandro Diaz Hernandez",
-          "shortName": "M. A. D. Hernandez",
-          "jersey": "29",
-          "positionGroup": "FWD",
-          "positionLabel": "Delantero",
-          "age": null,
-          "birthDate": null,
-          "heightCm": null,
-          "weightKg": null,
-          "preferredFoot": null,
-          "nationality": "Peru",
-          "nationalityCode": null,
-          "photoKey": "pl-p:74686",
-          "availability": "available",
-          "injuryDetail": null,
-          "expectedReturn": null,
-          "stats": {
-            "appearances": 0,
-            "subIns": 0,
-            "goals": 0,
-            "assists": 0,
-            "shots": 0,
-            "shotsOnTarget": 0,
-            "foulsCommitted": 0,
-            "foulsSuffered": 0,
-            "yellowCards": 0,
-            "redCards": 0,
-            "offsides": 0,
-            "saves": 0,
-            "shotsFaced": 0,
-            "goalsConceded": 0
-          },
-          "candidatePicks": []
-        },
-        {
           "id": "copa-colombia.deportivo-pereira.manuel-diaz",
           "slug": "manuel-diaz",
           "name": "Manuel Diaz",
@@ -5899,43 +5862,6 @@
           "candidatePicks": []
         },
         {
-          "id": "copa-colombia.deportivo-pereira.samuel-atehortua",
-          "slug": "samuel-atehortua",
-          "name": "Samuel Atehortua",
-          "shortName": "S. Atehortua",
-          "jersey": "33",
-          "positionGroup": "GK",
-          "positionLabel": "Portero",
-          "age": 19,
-          "birthDate": "2007-03-05",
-          "heightCm": null,
-          "weightKg": null,
-          "preferredFoot": null,
-          "nationality": "Colombia",
-          "nationalityCode": null,
-          "photoKey": "pl-p:74143",
-          "availability": "available",
-          "injuryDetail": null,
-          "expectedReturn": null,
-          "stats": {
-            "appearances": 0,
-            "subIns": 0,
-            "goals": 0,
-            "assists": 0,
-            "shots": 0,
-            "shotsOnTarget": 0,
-            "foulsCommitted": 0,
-            "foulsSuffered": 0,
-            "yellowCards": 0,
-            "redCards": 0,
-            "offsides": 0,
-            "saves": 0,
-            "shotsFaced": 0,
-            "goalsConceded": 0
-          },
-          "candidatePicks": []
-        },
-        {
           "id": "copa-colombia.deportivo-pereira.santiago-aguilar",
           "slug": "santiago-aguilar",
           "name": "Santiago Aguilar",
@@ -5971,6 +5897,80 @@
             "goalsConceded": 0
           },
           "candidatePicks": []
+        },
+        {
+          "id": "copa-colombia.deportivo-pereira.santiago-alzate",
+          "slug": "santiago-alzate",
+          "name": "Santiago Álzate",
+          "shortName": "S. Álzate",
+          "jersey": "34",
+          "positionGroup": "DEF",
+          "positionLabel": "Defensa",
+          "age": null,
+          "birthDate": null,
+          "heightCm": null,
+          "weightKg": null,
+          "preferredFoot": null,
+          "nationality": "",
+          "nationalityCode": null,
+          "photoKey": "pl-p:74138",
+          "availability": "available",
+          "injuryDetail": null,
+          "expectedReturn": null,
+          "stats": {
+            "appearances": 0,
+            "subIns": 0,
+            "goals": 0,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsSuffered": 0,
+            "yellowCards": 0,
+            "redCards": 0,
+            "offsides": 0,
+            "saves": 0,
+            "shotsFaced": 0,
+            "goalsConceded": 0
+          },
+          "candidatePicks": []
+        },
+        {
+          "id": "copa-colombia.deportivo-pereira.sebastian-acosta",
+          "slug": "sebastian-acosta",
+          "name": "Sebastián Acosta",
+          "shortName": "S. Acosta",
+          "jersey": "10",
+          "positionGroup": "MID",
+          "positionLabel": "Mediocampista",
+          "age": 32,
+          "birthDate": "1994-11-01",
+          "heightCm": 180,
+          "weightKg": null,
+          "preferredFoot": "L",
+          "nationality": "Colombia",
+          "nationalityCode": null,
+          "photoKey": "pl-p:74113",
+          "availability": "available",
+          "injuryDetail": null,
+          "expectedReturn": null,
+          "stats": {
+            "appearances": 0,
+            "subIns": 0,
+            "goals": 0,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsSuffered": 0,
+            "yellowCards": 0,
+            "redCards": 0,
+            "offsides": 0,
+            "saves": 0,
+            "shotsFaced": 0,
+            "goalsConceded": 0
+          },
+          "candidatePicks": []
         }
       ]
     },
@@ -5980,7 +5980,7 @@
       "teamName": "Internacional de Bogotá",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-10T01:18:54.991Z",
+      "updatedAt": "2026-12-12T03:58:59.689Z",
       "players": [
         {
           "id": "copa-colombia.internacional-bogota.agustin-irazoque",
@@ -7137,7 +7137,7 @@
       "teamName": "Once Caldas",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-10T01:18:54.991Z",
+      "updatedAt": "2026-12-12T03:58:59.689Z",
       "players": [
         {
           "id": "copa-colombia.once-caldas.andres-colorado",
@@ -8294,7 +8294,7 @@
       "teamName": "Real Cundinamarca",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-10T01:18:54.991Z",
+      "updatedAt": "2026-12-12T03:58:59.689Z",
       "players": [
         {
           "id": "copa-colombia.real-cundinamarca.agustin-cano",

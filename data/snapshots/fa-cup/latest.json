@@ -5,7 +5,7 @@
   "season": "fa-cup-2026-27",
   "seasonLabel": "2026/27",
   "periodLabel": "Round 2",
-  "updatedAt": "2026-12-11T04:09:52.373Z",
+  "updatedAt": "2026-12-12T03:58:59.689Z",
   "source": "pitchlab-football-v2",
   "provenance": "derived",
   "isDemo": false,
@@ -3794,6 +3794,39 @@
       "adjustedFor": 1.3857142857142857,
       "adjustedAgainst": 1.3857142857142857
     },
+    "fa-cup.arsenal": {
+      "teamId": "fa-cup.arsenal",
+      "name": "Arsenal",
+      "shortName": "Arsenal",
+      "code": "ARS",
+      "forPerGame": 1.45,
+      "againstPerGame": 1.45,
+      "gamesPlayed": 0,
+      "adjustedFor": 1.45,
+      "adjustedAgainst": 1.45
+    },
+    "fa-cup.sunderland": {
+      "teamId": "fa-cup.sunderland",
+      "name": "Sunderland",
+      "shortName": "Sunderland",
+      "code": "SUN",
+      "forPerGame": 1.45,
+      "againstPerGame": 1.45,
+      "gamesPlayed": 0,
+      "adjustedFor": 1.45,
+      "adjustedAgainst": 1.45
+    },
+    "fa-cup.middlesbrough": {
+      "teamId": "fa-cup.middlesbrough",
+      "name": "Middlesbrough",
+      "shortName": "Middlesbrough",
+      "code": "MID",
+      "forPerGame": 1.45,
+      "againstPerGame": 1.45,
+      "gamesPlayed": 0,
+      "adjustedFor": 1.45,
+      "adjustedAgainst": 1.45
+    },
     "fa-cup.bolton-wanderers": {
       "teamId": "fa-cup.bolton-wanderers",
       "name": "Bolton Wanderers",
@@ -3860,44 +3893,11 @@
       "adjustedFor": 1.45,
       "adjustedAgainst": 1.45
     },
-    "fa-cup.chelsea": {
-      "teamId": "fa-cup.chelsea",
-      "name": "Chelsea",
-      "shortName": "Chelsea",
-      "code": "CHE",
-      "forPerGame": 1.45,
-      "againstPerGame": 1.45,
-      "gamesPlayed": 0,
-      "adjustedFor": 1.45,
-      "adjustedAgainst": 1.45
-    },
-    "fa-cup.manchester-united": {
-      "teamId": "fa-cup.manchester-united",
-      "name": "Manchester United",
-      "shortName": "Manchester United",
-      "code": "MAN",
-      "forPerGame": 1.45,
-      "againstPerGame": 1.45,
-      "gamesPlayed": 0,
-      "adjustedFor": 1.45,
-      "adjustedAgainst": 1.45
-    },
     "fa-cup.charlton-athletic": {
       "teamId": "fa-cup.charlton-athletic",
       "name": "Charlton Athletic",
       "shortName": "Charlton Athletic",
       "code": "CHA",
-      "forPerGame": 1.45,
-      "againstPerGame": 1.45,
-      "gamesPlayed": 0,
-      "adjustedFor": 1.45,
-      "adjustedAgainst": 1.45
-    },
-    "fa-cup.arsenal": {
-      "teamId": "fa-cup.arsenal",
-      "name": "Arsenal",
-      "shortName": "Arsenal",
-      "code": "ARS",
       "forPerGame": 1.45,
       "againstPerGame": 1.45,
       "gamesPlayed": 0,
@@ -3926,44 +3926,11 @@
       "adjustedFor": 1.45,
       "adjustedAgainst": 1.45
     },
-    "fa-cup.manchester-city": {
-      "teamId": "fa-cup.manchester-city",
-      "name": "Manchester City",
-      "shortName": "Manchester City",
-      "code": "MAN",
-      "forPerGame": 1.45,
-      "againstPerGame": 1.45,
-      "gamesPlayed": 0,
-      "adjustedFor": 1.45,
-      "adjustedAgainst": 1.45
-    },
-    "fa-cup.tottenham-hotspur": {
-      "teamId": "fa-cup.tottenham-hotspur",
-      "name": "Tottenham Hotspur",
-      "shortName": "Tottenham Hotspur",
-      "code": "TOT",
-      "forPerGame": 1.45,
-      "againstPerGame": 1.45,
-      "gamesPlayed": 0,
-      "adjustedFor": 1.45,
-      "adjustedAgainst": 1.45
-    },
     "fa-cup.queens-park-rangers": {
       "teamId": "fa-cup.queens-park-rangers",
       "name": "Queens Park Rangers",
       "shortName": "Queens Park Rangers",
       "code": "QUE",
-      "forPerGame": 1.45,
-      "againstPerGame": 1.45,
-      "gamesPlayed": 0,
-      "adjustedFor": 1.45,
-      "adjustedAgainst": 1.45
-    },
-    "fa-cup.coventry-city": {
-      "teamId": "fa-cup.coventry-city",
-      "name": "Coventry City",
-      "shortName": "Coventry City",
-      "code": "COV",
       "forPerGame": 1.45,
       "againstPerGame": 1.45,
       "gamesPlayed": 0,
@@ -4124,28 +4091,6 @@
       "adjustedFor": 1.45,
       "adjustedAgainst": 1.45
     },
-    "fa-cup.nottingham-forest": {
-      "teamId": "fa-cup.nottingham-forest",
-      "name": "Nottingham Forest",
-      "shortName": "Nottingham Forest",
-      "code": "NOT",
-      "forPerGame": 1.45,
-      "againstPerGame": 1.45,
-      "gamesPlayed": 0,
-      "adjustedFor": 1.45,
-      "adjustedAgainst": 1.45
-    },
-    "fa-cup.liverpool": {
-      "teamId": "fa-cup.liverpool",
-      "name": "Liverpool FC",
-      "shortName": "Liverpool",
-      "code": "LIV",
-      "forPerGame": 1.45,
-      "againstPerGame": 1.45,
-      "gamesPlayed": 0,
-      "adjustedFor": 1.45,
-      "adjustedAgainst": 1.45
-    },
     "fa-cup.sheffield-united": {
       "teamId": "fa-cup.sheffield-united",
       "name": "Sheffield United",
@@ -4256,22 +4201,77 @@
       "adjustedFor": 1.45,
       "adjustedAgainst": 1.45
     },
-    "fa-cup.sunderland": {
-      "teamId": "fa-cup.sunderland",
-      "name": "Sunderland",
-      "shortName": "Sunderland",
-      "code": "SUN",
+    "fa-cup.nottingham-forest": {
+      "teamId": "fa-cup.nottingham-forest",
+      "name": "Nottingham Forest",
+      "shortName": "Nottingham Forest",
+      "code": "NOT",
       "forPerGame": 1.45,
       "againstPerGame": 1.45,
       "gamesPlayed": 0,
       "adjustedFor": 1.45,
       "adjustedAgainst": 1.45
     },
-    "fa-cup.middlesbrough": {
-      "teamId": "fa-cup.middlesbrough",
-      "name": "Middlesbrough",
-      "shortName": "Middlesbrough",
-      "code": "MID",
+    "fa-cup.liverpool": {
+      "teamId": "fa-cup.liverpool",
+      "name": "Liverpool FC",
+      "shortName": "Liverpool",
+      "code": "LIV",
+      "forPerGame": 1.45,
+      "againstPerGame": 1.45,
+      "gamesPlayed": 0,
+      "adjustedFor": 1.45,
+      "adjustedAgainst": 1.45
+    },
+    "fa-cup.manchester-city": {
+      "teamId": "fa-cup.manchester-city",
+      "name": "Manchester City",
+      "shortName": "Manchester City",
+      "code": "MAN",
+      "forPerGame": 1.45,
+      "againstPerGame": 1.45,
+      "gamesPlayed": 0,
+      "adjustedFor": 1.45,
+      "adjustedAgainst": 1.45
+    },
+    "fa-cup.coventry-city": {
+      "teamId": "fa-cup.coventry-city",
+      "name": "Coventry City",
+      "shortName": "Coventry City",
+      "code": "COV",
+      "forPerGame": 1.45,
+      "againstPerGame": 1.45,
+      "gamesPlayed": 0,
+      "adjustedFor": 1.45,
+      "adjustedAgainst": 1.45
+    },
+    "fa-cup.tottenham-hotspur": {
+      "teamId": "fa-cup.tottenham-hotspur",
+      "name": "Tottenham Hotspur",
+      "shortName": "Tottenham Hotspur",
+      "code": "TOT",
+      "forPerGame": 1.45,
+      "againstPerGame": 1.45,
+      "gamesPlayed": 0,
+      "adjustedFor": 1.45,
+      "adjustedAgainst": 1.45
+    },
+    "fa-cup.chelsea": {
+      "teamId": "fa-cup.chelsea",
+      "name": "Chelsea",
+      "shortName": "Chelsea",
+      "code": "CHE",
+      "forPerGame": 1.45,
+      "againstPerGame": 1.45,
+      "gamesPlayed": 0,
+      "adjustedFor": 1.45,
+      "adjustedAgainst": 1.45
+    },
+    "fa-cup.manchester-united": {
+      "teamId": "fa-cup.manchester-united",
+      "name": "Manchester United",
+      "shortName": "Manchester United",
+      "code": "MAN",
       "forPerGame": 1.45,
       "againstPerGame": 1.45,
       "gamesPlayed": 0,
@@ -4309,7 +4309,7 @@
       "result": {
         "home": 3,
         "away": 2,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-12T03:58:59.689Z",
         "source": "pitchlab-feed"
       }
     },
@@ -4342,7 +4342,7 @@
       "result": {
         "home": 3,
         "away": 0,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-12T03:58:59.689Z",
         "source": "pitchlab-feed"
       }
     },
@@ -4375,7 +4375,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-12T03:58:59.689Z",
         "source": "pitchlab-feed"
       }
     },
@@ -4408,7 +4408,7 @@
       "result": {
         "home": 3,
         "away": 2,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-12T03:58:59.689Z",
         "source": "pitchlab-feed"
       }
     },
@@ -4441,7 +4441,7 @@
       "result": {
         "home": 2,
         "away": 2,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-12T03:58:59.689Z",
         "source": "pitchlab-feed"
       }
     },
@@ -4474,7 +4474,7 @@
       "result": {
         "home": 6,
         "away": 2,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-12T03:58:59.689Z",
         "source": "pitchlab-feed"
       }
     },
@@ -4507,7 +4507,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-12T03:58:59.689Z",
         "source": "pitchlab-feed"
       }
     },
@@ -4540,7 +4540,7 @@
       "result": {
         "home": 3,
         "away": 1,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-12T03:58:59.689Z",
         "source": "pitchlab-feed"
       }
     },
@@ -4573,7 +4573,7 @@
       "result": {
         "home": 3,
         "away": 1,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-12T03:58:59.689Z",
         "source": "pitchlab-feed"
       }
     },
@@ -4606,7 +4606,7 @@
       "result": {
         "home": 0,
         "away": 5,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-12T03:58:59.689Z",
         "source": "pitchlab-feed"
       }
     },
@@ -4639,7 +4639,7 @@
       "result": {
         "home": 2,
         "away": 2,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-12T03:58:59.689Z",
         "source": "pitchlab-feed"
       }
     },
@@ -4672,7 +4672,7 @@
       "result": {
         "home": 0,
         "away": 3,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-12T03:58:59.689Z",
         "source": "pitchlab-feed"
       }
     },
@@ -4705,7 +4705,7 @@
       "result": {
         "home": 2,
         "away": 4,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-12T03:58:59.689Z",
         "source": "pitchlab-feed"
       }
     },
@@ -4738,7 +4738,7 @@
       "result": {
         "home": 2,
         "away": 2,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-12T03:58:59.689Z",
         "source": "pitchlab-feed"
       }
     },
@@ -4771,7 +4771,7 @@
       "result": {
         "home": 0,
         "away": 0,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-12T03:58:59.689Z",
         "source": "pitchlab-feed"
       }
     },
@@ -4804,9 +4804,63 @@
       "result": {
         "home": 2,
         "away": 4,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-12T03:58:59.689Z",
         "source": "pitchlab-feed"
       }
+    },
+    {
+      "id": "fa-cup-2027-01-08-bradford-city-arsenal-p02ibj",
+      "league": "fa-cup",
+      "season": "fa-cup-2026-27",
+      "week": 3,
+      "round": "Round 3",
+      "phase": "Round 3",
+      "startTime": "2027-01-08T19:45:00.000Z",
+      "status": "scheduled",
+      "home": {
+        "id": "fa-cup.bradford-city",
+        "league": "fa-cup",
+        "name": "Bradford City",
+        "shortName": "Bradford City",
+        "code": "BRA",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/1416/?bg=transparent"
+      },
+      "away": {
+        "id": "fa-cup.arsenal",
+        "league": "fa-cup",
+        "name": "Arsenal",
+        "shortName": "Arsenal",
+        "code": "ARS",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/18/?bg=transparent"
+      },
+      "neutralSite": false
+    },
+    {
+      "id": "fa-cup-2027-01-09-sunderland-middlesbrough-pq7n0l",
+      "league": "fa-cup",
+      "season": "fa-cup-2026-27",
+      "week": 3,
+      "round": "Round 3",
+      "phase": "Round 3",
+      "startTime": "2027-01-09T12:15:00.000Z",
+      "status": "scheduled",
+      "home": {
+        "id": "fa-cup.sunderland",
+        "league": "fa-cup",
+        "name": "Sunderland",
+        "shortName": "Sunderland",
+        "code": "SUN",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/7/?bg=transparent"
+      },
+      "away": {
+        "id": "fa-cup.middlesbrough",
+        "league": "fa-cup",
+        "name": "Middlesbrough",
+        "shortName": "Middlesbrough",
+        "code": "MID",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/207/?bg=transparent"
+      },
+      "neutralSite": false
     },
     {
       "id": "fa-cup-2027-01-09-crewe-alexandr-notts-county-7gobbx",
@@ -4917,33 +4971,6 @@
       "neutralSite": false
     },
     {
-      "id": "fa-cup-2027-01-09-chelsea-manchester-uni-7gt9k6",
-      "league": "fa-cup",
-      "season": "fa-cup-2026-27",
-      "week": 3,
-      "round": "Round 3",
-      "phase": "Round 3",
-      "startTime": "2027-01-09T15:00:00.000Z",
-      "status": "scheduled",
-      "home": {
-        "id": "fa-cup.chelsea",
-        "league": "fa-cup",
-        "name": "Chelsea",
-        "shortName": "Chelsea",
-        "code": "CHE",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/13/?bg=transparent"
-      },
-      "away": {
-        "id": "fa-cup.manchester-united",
-        "league": "fa-cup",
-        "name": "Manchester United",
-        "shortName": "Manchester United",
-        "code": "MAN",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/17/?bg=transparent"
-      },
-      "neutralSite": false
-    },
-    {
       "id": "fa-cup-2027-01-09-charlton-athle-rotherham-unit-djrpud",
       "league": "fa-cup",
       "season": "fa-cup-2026-27",
@@ -4994,33 +5021,6 @@
         "shortName": "Guiseley AFC",
         "code": "GUI",
         "logoUrl": "https://sports.bzzoiro.com/img/team/4095/?bg=transparent"
-      },
-      "neutralSite": false
-    },
-    {
-      "id": "fa-cup-2027-01-09-bradford-city-arsenal-otdps0",
-      "league": "fa-cup",
-      "season": "fa-cup-2026-27",
-      "week": 3,
-      "round": "Round 3",
-      "phase": "Round 3",
-      "startTime": "2027-01-09T15:00:00.000Z",
-      "status": "scheduled",
-      "home": {
-        "id": "fa-cup.bradford-city",
-        "league": "fa-cup",
-        "name": "Bradford City",
-        "shortName": "Bradford City",
-        "code": "BRA",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/1416/?bg=transparent"
-      },
-      "away": {
-        "id": "fa-cup.arsenal",
-        "league": "fa-cup",
-        "name": "Arsenal",
-        "shortName": "Arsenal",
-        "code": "ARS",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/18/?bg=transparent"
       },
       "neutralSite": false
     },
@@ -5079,60 +5079,6 @@
       "neutralSite": false
     },
     {
-      "id": "fa-cup-2027-01-09-exeter-city-manchester-cit-paqm11",
-      "league": "fa-cup",
-      "season": "fa-cup-2026-27",
-      "week": 3,
-      "round": "Round 3",
-      "phase": "Round 3",
-      "startTime": "2027-01-09T15:00:00.000Z",
-      "status": "scheduled",
-      "home": {
-        "id": "fa-cup.exeter-city",
-        "league": "fa-cup",
-        "name": "Exeter City",
-        "shortName": "Exeter City",
-        "code": "EXE",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/1443/?bg=transparent"
-      },
-      "away": {
-        "id": "fa-cup.manchester-city",
-        "league": "fa-cup",
-        "name": "Manchester City",
-        "shortName": "Manchester City",
-        "code": "MAN",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/12/?bg=transparent"
-      },
-      "neutralSite": false
-    },
-    {
-      "id": "fa-cup-2027-01-09-mansfield-town-tottenham-hots-aqnbai",
-      "league": "fa-cup",
-      "season": "fa-cup-2026-27",
-      "week": 3,
-      "round": "Round 3",
-      "phase": "Round 3",
-      "startTime": "2027-01-09T15:00:00.000Z",
-      "status": "scheduled",
-      "home": {
-        "id": "fa-cup.mansfield-town",
-        "league": "fa-cup",
-        "name": "Mansfield Town",
-        "shortName": "Mansfield Town",
-        "code": "MAN",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/1427/?bg=transparent"
-      },
-      "away": {
-        "id": "fa-cup.tottenham-hotspur",
-        "league": "fa-cup",
-        "name": "Tottenham Hotspur",
-        "shortName": "Tottenham Hotspur",
-        "code": "TOT",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/9/?bg=transparent"
-      },
-      "neutralSite": false
-    },
-    {
       "id": "fa-cup-2027-01-09-blackpool-queens-park-ra-oqr7wv",
       "league": "fa-cup",
       "season": "fa-cup-2026-27",
@@ -5156,33 +5102,6 @@
         "shortName": "Queens Park Rangers",
         "code": "QUE",
         "logoUrl": "https://sports.bzzoiro.com/img/team/213/?bg=transparent"
-      },
-      "neutralSite": false
-    },
-    {
-      "id": "fa-cup-2027-01-09-coventry-city-barrow-k9kaz5",
-      "league": "fa-cup",
-      "season": "fa-cup-2026-27",
-      "week": 3,
-      "round": "Round 3",
-      "phase": "Round 3",
-      "startTime": "2027-01-09T15:00:00.000Z",
-      "status": "scheduled",
-      "home": {
-        "id": "fa-cup.coventry-city",
-        "league": "fa-cup",
-        "name": "Coventry City",
-        "shortName": "Coventry City",
-        "code": "COV",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/203/?bg=transparent"
-      },
-      "away": {
-        "id": "fa-cup.barrow",
-        "league": "fa-cup",
-        "name": "Barrow AFC",
-        "shortName": "Barrow AFC",
-        "code": "BAR",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/1428/?bg=transparent"
       },
       "neutralSite": false
     },
@@ -5511,33 +5430,6 @@
       "neutralSite": false
     },
     {
-      "id": "fa-cup-2027-01-09-nottingham-for-liverpool-frr808",
-      "league": "fa-cup",
-      "season": "fa-cup-2026-27",
-      "week": 3,
-      "round": "Round 3",
-      "phase": "Round 3",
-      "startTime": "2027-01-09T15:00:00.000Z",
-      "status": "scheduled",
-      "home": {
-        "id": "fa-cup.nottingham-forest",
-        "league": "fa-cup",
-        "name": "Nottingham Forest",
-        "shortName": "Nottingham Forest",
-        "code": "NOT",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/15/?bg=transparent"
-      },
-      "away": {
-        "id": "fa-cup.liverpool",
-        "league": "fa-cup",
-        "name": "Liverpool FC",
-        "shortName": "Liverpool",
-        "code": "LIV",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/1/?bg=transparent"
-      },
-      "neutralSite": false
-    },
-    {
       "id": "fa-cup-2027-01-09-sheffield-unit-lincoln-city-pvmc5o",
       "league": "fa-cup",
       "season": "fa-cup-2026-27",
@@ -5669,6 +5561,114 @@
         "shortName": "Watford",
         "code": "WAT",
         "logoUrl": "https://sports.bzzoiro.com/img/team/202/?bg=transparent"
+      },
+      "neutralSite": false
+    },
+    {
+      "id": "fa-cup-2027-01-09-nottingham-for-liverpool-frr808",
+      "league": "fa-cup",
+      "season": "fa-cup-2026-27",
+      "week": 3,
+      "round": "Round 3",
+      "phase": "Round 3",
+      "startTime": "2027-01-09T17:15:00.000Z",
+      "status": "scheduled",
+      "home": {
+        "id": "fa-cup.nottingham-forest",
+        "league": "fa-cup",
+        "name": "Nottingham Forest",
+        "shortName": "Nottingham Forest",
+        "code": "NOT",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/15/?bg=transparent"
+      },
+      "away": {
+        "id": "fa-cup.liverpool",
+        "league": "fa-cup",
+        "name": "Liverpool FC",
+        "shortName": "Liverpool",
+        "code": "LIV",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/1/?bg=transparent"
+      },
+      "neutralSite": false
+    },
+    {
+      "id": "fa-cup-2027-01-09-exeter-city-manchester-cit-paqm11",
+      "league": "fa-cup",
+      "season": "fa-cup-2026-27",
+      "week": 3,
+      "round": "Round 3",
+      "phase": "Round 3",
+      "startTime": "2027-01-09T20:00:00.000Z",
+      "status": "scheduled",
+      "home": {
+        "id": "fa-cup.exeter-city",
+        "league": "fa-cup",
+        "name": "Exeter City",
+        "shortName": "Exeter City",
+        "code": "EXE",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/1443/?bg=transparent"
+      },
+      "away": {
+        "id": "fa-cup.manchester-city",
+        "league": "fa-cup",
+        "name": "Manchester City",
+        "shortName": "Manchester City",
+        "code": "MAN",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/12/?bg=transparent"
+      },
+      "neutralSite": false
+    },
+    {
+      "id": "fa-cup-2027-01-10-coventry-city-barrow-vty05h",
+      "league": "fa-cup",
+      "season": "fa-cup-2026-27",
+      "week": 3,
+      "round": "Round 3",
+      "phase": "Round 3",
+      "startTime": "2027-01-10T12:00:00.000Z",
+      "status": "scheduled",
+      "home": {
+        "id": "fa-cup.coventry-city",
+        "league": "fa-cup",
+        "name": "Coventry City",
+        "shortName": "Coventry City",
+        "code": "COV",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/203/?bg=transparent"
+      },
+      "away": {
+        "id": "fa-cup.barrow",
+        "league": "fa-cup",
+        "name": "Barrow AFC",
+        "shortName": "Barrow AFC",
+        "code": "BAR",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/1428/?bg=transparent"
+      },
+      "neutralSite": false
+    },
+    {
+      "id": "fa-cup-2027-01-10-mansfield-town-tottenham-hots-sek8au",
+      "league": "fa-cup",
+      "season": "fa-cup-2026-27",
+      "week": 3,
+      "round": "Round 3",
+      "phase": "Round 3",
+      "startTime": "2027-01-10T13:30:00.000Z",
+      "status": "scheduled",
+      "home": {
+        "id": "fa-cup.mansfield-town",
+        "league": "fa-cup",
+        "name": "Mansfield Town",
+        "shortName": "Mansfield Town",
+        "code": "MAN",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/1427/?bg=transparent"
+      },
+      "away": {
+        "id": "fa-cup.tottenham-hotspur",
+        "league": "fa-cup",
+        "name": "Tottenham Hotspur",
+        "shortName": "Tottenham Hotspur",
+        "code": "TOT",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/9/?bg=transparent"
       },
       "neutralSite": false
     }
@@ -13304,6 +13304,564 @@
         "stageName": "Round 2"
       }
     },
+    "fa-cup-2027-01-08-bradford-city-arsenal-p02ibj": {
+      "game": "fa-cup-2027-01-08-bradford-city-arsenal-p02ibj",
+      "model": {
+        "id": "pitchlab-statistical-fa-cup",
+        "version": "1.0.0",
+        "status": "reference",
+        "label": "Modelo PitchLab · en validación"
+      },
+      "projection": {
+        "home": 2.117231038056571,
+        "away": 1.136434194828628,
+        "total": 3.253665232885199
+      },
+      "x12": [
+        0.5908316068124739,
+        0.219798908048914,
+        0.1893694267401947
+      ],
+      "probabilities": [
+        {
+          "market": "h2h",
+          "selection": "Bradford City gana",
+          "p": 0.5908316068124739,
+          "fairOdds": 1.6925296285264464
+        },
+        {
+          "market": "h2h",
+          "selection": "Empate",
+          "p": 0.219798908048914,
+          "fairOdds": 4.549613139012775
+        },
+        {
+          "market": "h2h",
+          "selection": "Arsenal gana",
+          "p": 0.1893694267401947,
+          "fairOdds": 5.280683462024467
+        },
+        {
+          "market": "double_chance",
+          "selection": "Bradford City o empate",
+          "p": 0.8106305148613879,
+          "fairOdds": 1.233607644502493
+        },
+        {
+          "market": "double_chance",
+          "selection": "Arsenal o empate",
+          "p": 0.4091683347891087,
+          "fairOdds": 2.443981889545325
+        },
+        {
+          "market": "double_chance",
+          "selection": "Sin empate",
+          "p": 0.7802010335526686,
+          "fairOdds": 1.2817209372903164
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 1.5",
+          "line": 1.5,
+          "p": 0.8356709097418579,
+          "fairOdds": 1.196643305806713
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 2.5",
+          "line": 2.5,
+          "p": 0.6311833552800378,
+          "fairOdds": 1.584325682283445
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 2.5",
+          "line": 2.5,
+          "p": 0.36881664471996223,
+          "fairOdds": 2.7113743761735245
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 3.5",
+          "line": 3.5,
+          "p": 0.40940533977665694,
+          "fairOdds": 2.4425670670185453
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 3.5",
+          "line": 3.5,
+          "p": 0.5905946602233431,
+          "fairOdds": 1.6932086714462227
+        },
+        {
+          "market": "btts",
+          "selection": "Sí",
+          "p": 0.5973064295579764,
+          "fairOdds": 1.674182547708432
+        },
+        {
+          "market": "btts",
+          "selection": "No",
+          "p": 0.4026935704420236,
+          "fairOdds": 2.483277790858028
+        }
+      ],
+      "marketGroups": [
+        {
+          "group": "Resultado",
+          "rows": [
+            {
+              "market": "h2h",
+              "selection": "home",
+              "label": "Bradford City gana",
+              "p": 0.5908316068124739,
+              "fairOdds": 1.6925296285264464
+            },
+            {
+              "market": "h2h",
+              "selection": "draw",
+              "label": "Empate",
+              "p": 0.219798908048914,
+              "fairOdds": 4.549613139012775
+            },
+            {
+              "market": "h2h",
+              "selection": "away",
+              "label": "Arsenal gana",
+              "p": 0.1893694267401947,
+              "fairOdds": 5.280683462024467
+            }
+          ]
+        },
+        {
+          "group": "Doble oportunidad",
+          "rows": [
+            {
+              "market": "double_chance",
+              "selection": "1x",
+              "label": "Bradford City o empate",
+              "p": 0.8106305148613879,
+              "fairOdds": 1.233607644502493
+            },
+            {
+              "market": "double_chance",
+              "selection": "x2",
+              "label": "Arsenal o empate",
+              "p": 0.4091683347891087,
+              "fairOdds": 2.443981889545325
+            },
+            {
+              "market": "double_chance",
+              "selection": "12",
+              "label": "Sin empate",
+              "p": 0.7802010335526686,
+              "fairOdds": 1.2817209372903164
+            }
+          ]
+        },
+        {
+          "group": "Goles totales",
+          "rows": [
+            {
+              "market": "totals",
+              "selection": "over_1.5",
+              "label": "Más de 1.5",
+              "line": 1.5,
+              "p": 0.8356709097418579,
+              "fairOdds": 1.196643305806713
+            },
+            {
+              "market": "totals",
+              "selection": "over_2.5",
+              "label": "Más de 2.5",
+              "line": 2.5,
+              "p": 0.6311833552800378,
+              "fairOdds": 1.584325682283445
+            },
+            {
+              "market": "totals",
+              "selection": "under_2.5",
+              "label": "Menos de 2.5",
+              "line": 2.5,
+              "p": 0.36881664471996223,
+              "fairOdds": 2.7113743761735245
+            },
+            {
+              "market": "totals",
+              "selection": "over_3.5",
+              "label": "Más de 3.5",
+              "line": 3.5,
+              "p": 0.40940533977665694,
+              "fairOdds": 2.4425670670185453
+            },
+            {
+              "market": "totals",
+              "selection": "under_3.5",
+              "label": "Menos de 3.5",
+              "line": 3.5,
+              "p": 0.5905946602233431,
+              "fairOdds": 1.6932086714462227
+            }
+          ]
+        },
+        {
+          "group": "Ambos anotan",
+          "rows": [
+            {
+              "market": "btts",
+              "selection": "yes",
+              "label": "Sí",
+              "p": 0.5973064295579764,
+              "fairOdds": 1.674182547708432
+            },
+            {
+              "market": "btts",
+              "selection": "no",
+              "label": "No",
+              "p": 0.4026935704420236,
+              "fairOdds": 2.483277790858028
+            }
+          ]
+        }
+      ],
+      "mostLikelyScore": {
+        "home": 1,
+        "away": 1,
+        "p": 0.10038930414011978
+      },
+      "factors": [
+        {
+          "key": "home_attack",
+          "label": "Ataque local",
+          "value": "4.50 goles/partido",
+          "detail": "2 partidos · ajustado a 2.21"
+        },
+        {
+          "key": "away_defense",
+          "label": "Defensa visitante",
+          "value": "1.45 recibidos/partido",
+          "detail": "ajustado a 1.45"
+        },
+        {
+          "key": "away_attack",
+          "label": "Ataque visitante",
+          "value": "1.45 goles/partido",
+          "detail": "ajustado a 1.45"
+        },
+        {
+          "key": "home_defense",
+          "label": "Defensa local",
+          "value": "0.00 recibidos/partido",
+          "detail": "ajustado a 1.09"
+        },
+        {
+          "key": "home_advantage",
+          "label": "Localía",
+          "value": "Incluida",
+          "detail": "Ajuste del modelo PitchLab"
+        },
+        {
+          "key": "sample_size",
+          "label": "Muestra",
+          "value": "2 y 0 partidos",
+          "detail": "Temporada actual"
+        }
+      ],
+      "steps": [
+        "Sincronizando FA Cup · corte 12 dic 2026, 03:58",
+        "Fuerza de ataque y defensa · BRA 4.50 / 0.00 · ARS 1.45 / 1.45",
+        "Ajuste por localía y tamaño de muestra (2 partidos)",
+        "Proyección de goles 2.12 – 1.14",
+        "Evaluando 196 marcadores posibles",
+        "13 mercados listos · marcador más probable 1–1"
+      ],
+      "inputsAsOf": "2026-12-12T03:58:59.689Z",
+      "publishedAt": "2026-12-12T03:58:59.689Z",
+      "source": "pitchlab-football-v2",
+      "matchContext": {
+        "stageName": "Round 3"
+      }
+    },
+    "fa-cup-2027-01-09-sunderland-middlesbrough-pq7n0l": {
+      "game": "fa-cup-2027-01-09-sunderland-middlesbrough-pq7n0l",
+      "model": {
+        "id": "pitchlab-statistical-fa-cup",
+        "version": "1.0.0",
+        "status": "reference",
+        "label": "Modelo PitchLab · en validación"
+      },
+      "projection": {
+        "home": 1.508532352013678,
+        "away": 1.3937387535596828,
+        "total": 2.9022711055733605
+      },
+      "x12": [
+        0.39277644375895043,
+        0.26566151069082483,
+        0.3415620443318817
+      ],
+      "probabilities": [
+        {
+          "market": "h2h",
+          "selection": "Sunderland gana",
+          "p": 0.39277644375895043,
+          "fairOdds": 2.545977529685326
+        },
+        {
+          "market": "h2h",
+          "selection": "Empate",
+          "p": 0.26566151069082483,
+          "fairOdds": 3.7641884870699
+        },
+        {
+          "market": "h2h",
+          "selection": "Middlesbrough gana",
+          "p": 0.3415620443318817,
+          "fairOdds": 2.927725772212387
+        },
+        {
+          "market": "double_chance",
+          "selection": "Sunderland o empate",
+          "p": 0.6584379544497753,
+          "fairOdds": 1.5187459854674563
+        },
+        {
+          "market": "double_chance",
+          "selection": "Middlesbrough o empate",
+          "p": 0.6072235550227065,
+          "fairOdds": 1.6468399351909297
+        },
+        {
+          "market": "double_chance",
+          "selection": "Sin empate",
+          "p": 0.7343384880908321,
+          "fairOdds": 1.3617698326011036
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 1.5",
+          "line": 1.5,
+          "p": 0.7857715665326039,
+          "fairOdds": 1.2726344940333332
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 2.5",
+          "line": 2.5,
+          "p": 0.5545620878889644,
+          "fairOdds": 1.803224601607137
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 2.5",
+          "line": 2.5,
+          "p": 0.44543791211103556,
+          "fairOdds": 2.244981787160333
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 3.5",
+          "line": 3.5,
+          "p": 0.3308845581549258,
+          "fairOdds": 3.0222020803152225
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 3.5",
+          "line": 3.5,
+          "p": 0.6691154418450742,
+          "fairOdds": 1.4945104199695607
+        },
+        {
+          "market": "btts",
+          "selection": "Sí",
+          "p": 0.5855181521265517,
+          "fairOdds": 1.707888980671369
+        },
+        {
+          "market": "btts",
+          "selection": "No",
+          "p": 0.41448184787344833,
+          "fairOdds": 2.41265089202489
+        }
+      ],
+      "marketGroups": [
+        {
+          "group": "Resultado",
+          "rows": [
+            {
+              "market": "h2h",
+              "selection": "home",
+              "label": "Sunderland gana",
+              "p": 0.39277644375895043,
+              "fairOdds": 2.545977529685326
+            },
+            {
+              "market": "h2h",
+              "selection": "draw",
+              "label": "Empate",
+              "p": 0.26566151069082483,
+              "fairOdds": 3.7641884870699
+            },
+            {
+              "market": "h2h",
+              "selection": "away",
+              "label": "Middlesbrough gana",
+              "p": 0.3415620443318817,
+              "fairOdds": 2.927725772212387
+            }
+          ]
+        },
+        {
+          "group": "Doble oportunidad",
+          "rows": [
+            {
+              "market": "double_chance",
+              "selection": "1x",
+              "label": "Sunderland o empate",
+              "p": 0.6584379544497753,
+              "fairOdds": 1.5187459854674563
+            },
+            {
+              "market": "double_chance",
+              "selection": "x2",
+              "label": "Middlesbrough o empate",
+              "p": 0.6072235550227065,
+              "fairOdds": 1.6468399351909297
+            },
+            {
+              "market": "double_chance",
+              "selection": "12",
+              "label": "Sin empate",
+              "p": 0.7343384880908321,
+              "fairOdds": 1.3617698326011036
+            }
+          ]
+        },
+        {
+          "group": "Goles totales",
+          "rows": [
+            {
+              "market": "totals",
+              "selection": "over_1.5",
+              "label": "Más de 1.5",
+              "line": 1.5,
+              "p": 0.7857715665326039,
+              "fairOdds": 1.2726344940333332
+            },
+            {
+              "market": "totals",
+              "selection": "over_2.5",
+              "label": "Más de 2.5",
+              "line": 2.5,
+              "p": 0.5545620878889644,
+              "fairOdds": 1.803224601607137
+            },
+            {
+              "market": "totals",
+              "selection": "under_2.5",
+              "label": "Menos de 2.5",
+              "line": 2.5,
+              "p": 0.44543791211103556,
+              "fairOdds": 2.244981787160333
+            },
+            {
+              "market": "totals",
+              "selection": "over_3.5",
+              "label": "Más de 3.5",
+              "line": 3.5,
+              "p": 0.3308845581549258,
+              "fairOdds": 3.0222020803152225
+            },
+            {
+              "market": "totals",
+              "selection": "under_3.5",
+              "label": "Menos de 3.5",
+              "line": 3.5,
+              "p": 0.6691154418450742,
+              "fairOdds": 1.4945104199695607
+            }
+          ]
+        },
+        {
+          "group": "Ambos anotan",
+          "rows": [
+            {
+              "market": "btts",
+              "selection": "yes",
+              "label": "Sí",
+              "p": 0.5855181521265517,
+              "fairOdds": 1.707888980671369
+            },
+            {
+              "market": "btts",
+              "selection": "no",
+              "label": "No",
+              "p": 0.41448184787344833,
+              "fairOdds": 2.41265089202489
+            }
+          ]
+        }
+      ],
+      "mostLikelyScore": {
+        "home": 1,
+        "away": 1,
+        "p": 0.12465779304253187
+      },
+      "factors": [
+        {
+          "key": "home_attack",
+          "label": "Ataque local",
+          "value": "1.45 goles/partido",
+          "detail": "0 partidos · ajustado a 1.45"
+        },
+        {
+          "key": "away_defense",
+          "label": "Defensa visitante",
+          "value": "1.45 recibidos/partido",
+          "detail": "ajustado a 1.45"
+        },
+        {
+          "key": "away_attack",
+          "label": "Ataque visitante",
+          "value": "1.45 goles/partido",
+          "detail": "ajustado a 1.45"
+        },
+        {
+          "key": "home_defense",
+          "label": "Defensa local",
+          "value": "1.45 recibidos/partido",
+          "detail": "ajustado a 1.45"
+        },
+        {
+          "key": "home_advantage",
+          "label": "Localía",
+          "value": "Incluida",
+          "detail": "Ajuste del modelo PitchLab"
+        },
+        {
+          "key": "sample_size",
+          "label": "Muestra",
+          "value": "0 y 0 partidos",
+          "detail": "Temporada actual"
+        }
+      ],
+      "steps": [
+        "Sincronizando FA Cup · corte 12 dic 2026, 03:58",
+        "Fuerza de ataque y defensa · SUN 1.45 / 1.45 · MID 1.45 / 1.45",
+        "Ajuste por localía y tamaño de muestra (0 partidos)",
+        "Proyección de goles 1.51 – 1.39",
+        "Evaluando 196 marcadores posibles",
+        "13 mercados listos · marcador más probable 1–1"
+      ],
+      "inputsAsOf": "2026-12-12T03:58:59.689Z",
+      "publishedAt": "2026-12-12T03:58:59.689Z",
+      "source": "pitchlab-football-v2",
+      "matchContext": {
+        "stageName": "Round 3"
+      }
+    },
     "fa-cup-2027-01-09-crewe-alexandr-notts-county-7gobbx": {
       "game": "fa-cup-2027-01-09-crewe-alexandr-notts-county-7gobbx",
       "model": {
@@ -14420,285 +14978,6 @@
         "stageName": "Round 3"
       }
     },
-    "fa-cup-2027-01-09-chelsea-manchester-uni-7gt9k6": {
-      "game": "fa-cup-2027-01-09-chelsea-manchester-uni-7gt9k6",
-      "model": {
-        "id": "pitchlab-statistical-fa-cup",
-        "version": "1.0.0",
-        "status": "reference",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 1.508532352013678,
-        "away": 1.3937387535596828,
-        "total": 2.9022711055733605
-      },
-      "x12": [
-        0.39277644375895043,
-        0.26566151069082483,
-        0.3415620443318817
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Chelsea gana",
-          "p": 0.39277644375895043,
-          "fairOdds": 2.545977529685326
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.26566151069082483,
-          "fairOdds": 3.7641884870699
-        },
-        {
-          "market": "h2h",
-          "selection": "Manchester United gana",
-          "p": 0.3415620443318817,
-          "fairOdds": 2.927725772212387
-        },
-        {
-          "market": "double_chance",
-          "selection": "Chelsea o empate",
-          "p": 0.6584379544497753,
-          "fairOdds": 1.5187459854674563
-        },
-        {
-          "market": "double_chance",
-          "selection": "Manchester United o empate",
-          "p": 0.6072235550227065,
-          "fairOdds": 1.6468399351909297
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.7343384880908321,
-          "fairOdds": 1.3617698326011036
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.7857715665326039,
-          "fairOdds": 1.2726344940333332
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.5545620878889644,
-          "fairOdds": 1.803224601607137
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.44543791211103556,
-          "fairOdds": 2.244981787160333
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.3308845581549258,
-          "fairOdds": 3.0222020803152225
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.6691154418450742,
-          "fairOdds": 1.4945104199695607
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.5855181521265517,
-          "fairOdds": 1.707888980671369
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.41448184787344833,
-          "fairOdds": 2.41265089202489
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Chelsea gana",
-              "p": 0.39277644375895043,
-              "fairOdds": 2.545977529685326
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.26566151069082483,
-              "fairOdds": 3.7641884870699
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Manchester United gana",
-              "p": 0.3415620443318817,
-              "fairOdds": 2.927725772212387
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Chelsea o empate",
-              "p": 0.6584379544497753,
-              "fairOdds": 1.5187459854674563
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Manchester United o empate",
-              "p": 0.6072235550227065,
-              "fairOdds": 1.6468399351909297
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.7343384880908321,
-              "fairOdds": 1.3617698326011036
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.7857715665326039,
-              "fairOdds": 1.2726344940333332
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.5545620878889644,
-              "fairOdds": 1.803224601607137
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.44543791211103556,
-              "fairOdds": 2.244981787160333
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.3308845581549258,
-              "fairOdds": 3.0222020803152225
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.6691154418450742,
-              "fairOdds": 1.4945104199695607
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.5855181521265517,
-              "fairOdds": 1.707888980671369
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.41448184787344833,
-              "fairOdds": 2.41265089202489
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 1,
-        "away": 1,
-        "p": 0.12465779304253187
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "1.45 goles/partido",
-          "detail": "0 partidos · ajustado a 1.45"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.45 recibidos/partido",
-          "detail": "ajustado a 1.45"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "1.45 goles/partido",
-          "detail": "ajustado a 1.45"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "1.45 recibidos/partido",
-          "detail": "ajustado a 1.45"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "Incluida",
-          "detail": "Ajuste del modelo PitchLab"
-        },
-        {
-          "key": "sample_size",
-          "label": "Muestra",
-          "value": "0 y 0 partidos",
-          "detail": "Temporada actual"
-        }
-      ],
-      "steps": [
-        "Sincronizando FA Cup · corte 8 dic 2026, 00:20",
-        "Fuerza de ataque y defensa · CHE 1.45 / 1.45 · MAN 1.45 / 1.45",
-        "Ajuste por localía y tamaño de muestra (0 partidos)",
-        "Proyección de goles 1.51 – 1.39",
-        "Evaluando 196 marcadores posibles",
-        "13 mercados listos · marcador más probable 1–1"
-      ],
-      "inputsAsOf": "2026-12-08T00:20:18.371Z",
-      "publishedAt": "2026-12-08T00:20:18.371Z",
-      "source": "pitchlab-football-v2",
-      "matchContext": {
-        "stageName": "Round 3"
-      }
-    },
     "fa-cup-2027-01-09-charlton-athle-rotherham-unit-djrpud": {
       "game": "fa-cup-2027-01-09-charlton-athle-rotherham-unit-djrpud",
       "model": {
@@ -15247,285 +15526,6 @@
         "Fuerza de ataque y defensa · CRE 2.00 / 1.50 · GUI 2.14 / 1.14",
         "Ajuste por localía y tamaño de muestra (2 partidos)",
         "Proyección de goles 1.50 – 1.72",
-        "Evaluando 196 marcadores posibles",
-        "13 mercados listos · marcador más probable 1–1"
-      ],
-      "inputsAsOf": "2026-12-08T00:20:18.371Z",
-      "publishedAt": "2026-12-08T00:20:18.371Z",
-      "source": "pitchlab-football-v2",
-      "matchContext": {
-        "stageName": "Round 3"
-      }
-    },
-    "fa-cup-2027-01-09-bradford-city-arsenal-otdps0": {
-      "game": "fa-cup-2027-01-09-bradford-city-arsenal-otdps0",
-      "model": {
-        "id": "pitchlab-statistical-fa-cup",
-        "version": "1.0.0",
-        "status": "reference",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 2.117231038056571,
-        "away": 1.136434194828628,
-        "total": 3.253665232885199
-      },
-      "x12": [
-        0.5908316068124739,
-        0.219798908048914,
-        0.1893694267401947
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Bradford City gana",
-          "p": 0.5908316068124739,
-          "fairOdds": 1.6925296285264464
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.219798908048914,
-          "fairOdds": 4.549613139012775
-        },
-        {
-          "market": "h2h",
-          "selection": "Arsenal gana",
-          "p": 0.1893694267401947,
-          "fairOdds": 5.280683462024467
-        },
-        {
-          "market": "double_chance",
-          "selection": "Bradford City o empate",
-          "p": 0.8106305148613879,
-          "fairOdds": 1.233607644502493
-        },
-        {
-          "market": "double_chance",
-          "selection": "Arsenal o empate",
-          "p": 0.4091683347891087,
-          "fairOdds": 2.443981889545325
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.7802010335526686,
-          "fairOdds": 1.2817209372903164
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.8356709097418579,
-          "fairOdds": 1.196643305806713
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.6311833552800378,
-          "fairOdds": 1.584325682283445
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.36881664471996223,
-          "fairOdds": 2.7113743761735245
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.40940533977665694,
-          "fairOdds": 2.4425670670185453
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.5905946602233431,
-          "fairOdds": 1.6932086714462227
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.5973064295579764,
-          "fairOdds": 1.674182547708432
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.4026935704420236,
-          "fairOdds": 2.483277790858028
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Bradford City gana",
-              "p": 0.5908316068124739,
-              "fairOdds": 1.6925296285264464
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.219798908048914,
-              "fairOdds": 4.549613139012775
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Arsenal gana",
-              "p": 0.1893694267401947,
-              "fairOdds": 5.280683462024467
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Bradford City o empate",
-              "p": 0.8106305148613879,
-              "fairOdds": 1.233607644502493
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Arsenal o empate",
-              "p": 0.4091683347891087,
-              "fairOdds": 2.443981889545325
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.7802010335526686,
-              "fairOdds": 1.2817209372903164
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.8356709097418579,
-              "fairOdds": 1.196643305806713
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.6311833552800378,
-              "fairOdds": 1.584325682283445
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.36881664471996223,
-              "fairOdds": 2.7113743761735245
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.40940533977665694,
-              "fairOdds": 2.4425670670185453
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.5905946602233431,
-              "fairOdds": 1.6932086714462227
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.5973064295579764,
-              "fairOdds": 1.674182547708432
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.4026935704420236,
-              "fairOdds": 2.483277790858028
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 1,
-        "away": 1,
-        "p": 0.10038930414011978
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "4.50 goles/partido",
-          "detail": "2 partidos · ajustado a 2.21"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.45 recibidos/partido",
-          "detail": "ajustado a 1.45"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "1.45 goles/partido",
-          "detail": "ajustado a 1.45"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "0.00 recibidos/partido",
-          "detail": "ajustado a 1.09"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "Incluida",
-          "detail": "Ajuste del modelo PitchLab"
-        },
-        {
-          "key": "sample_size",
-          "label": "Muestra",
-          "value": "2 y 0 partidos",
-          "detail": "Temporada actual"
-        }
-      ],
-      "steps": [
-        "Sincronizando FA Cup · corte 8 dic 2026, 00:20",
-        "Fuerza de ataque y defensa · BRA 4.50 / 0.00 · ARS 1.45 / 1.45",
-        "Ajuste por localía y tamaño de muestra (2 partidos)",
-        "Proyección de goles 2.12 – 1.14",
         "Evaluando 196 marcadores posibles",
         "13 mercados listos · marcador más probable 1–1"
       ],
@@ -16094,564 +16094,6 @@
         "stageName": "Round 3"
       }
     },
-    "fa-cup-2027-01-09-exeter-city-manchester-cit-paqm11": {
-      "game": "fa-cup-2027-01-09-exeter-city-manchester-cit-paqm11",
-      "model": {
-        "id": "pitchlab-statistical-fa-cup",
-        "version": "1.0.0",
-        "status": "reference",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 1.7401980139172686,
-        "away": 1.3162115642483958,
-        "total": 3.056409578165664
-      },
-      "x12": [
-        0.46584052141934956,
-        0.25197479483075996,
-        0.2821846782793581
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Exeter City gana",
-          "p": 0.46584052141934956,
-          "fairOdds": 2.146657394580323
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.25197479483075996,
-          "fairOdds": 3.9686509147538134
-        },
-        {
-          "market": "h2h",
-          "selection": "Manchester City gana",
-          "p": 0.2821846782793581,
-          "fairOdds": 3.543778514473478
-        },
-        {
-          "market": "double_chance",
-          "selection": "Exeter City o empate",
-          "p": 0.7178153162501095,
-          "fairOdds": 1.393115997056224
-        },
-        {
-          "market": "double_chance",
-          "selection": "Manchester City o empate",
-          "p": 0.534159473110118,
-          "fairOdds": 1.8721000943361497
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.7480251996987077,
-          "fairOdds": 1.336853357885247
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.8091201938447251,
-          "fairOdds": 1.2359103228511261
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.5893284908144929,
-          "fairOdds": 1.6968465220779172
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.4106715091855071,
-          "fairOdds": 2.435036221488361
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.3654040020335112,
-          "fairOdds": 2.7366969010599123
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.6345959979664888,
-          "fairOdds": 1.5758057145087876
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.603421449515491,
-          "fairOdds": 1.6572165288505012
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.39657855048450896,
-          "fairOdds": 2.5215685487232666
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Exeter City gana",
-              "p": 0.46584052141934956,
-              "fairOdds": 2.146657394580323
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.25197479483075996,
-              "fairOdds": 3.9686509147538134
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Manchester City gana",
-              "p": 0.2821846782793581,
-              "fairOdds": 3.543778514473478
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Exeter City o empate",
-              "p": 0.7178153162501095,
-              "fairOdds": 1.393115997056224
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Manchester City o empate",
-              "p": 0.534159473110118,
-              "fairOdds": 1.8721000943361497
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.7480251996987077,
-              "fairOdds": 1.336853357885247
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.8091201938447251,
-              "fairOdds": 1.2359103228511261
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.5893284908144929,
-              "fairOdds": 1.6968465220779172
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.4106715091855071,
-              "fairOdds": 2.435036221488361
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.3654040020335112,
-              "fairOdds": 2.7366969010599123
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.6345959979664888,
-              "fairOdds": 1.5758057145087876
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.603421449515491,
-              "fairOdds": 1.6572165288505012
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.39657855048450896,
-              "fairOdds": 2.5215685487232666
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 1,
-        "away": 1,
-        "p": 0.11640357325519754
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "2.50 goles/partido",
-          "detail": "2 partidos · ajustado a 1.71"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.45 recibidos/partido",
-          "detail": "ajustado a 1.45"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "1.45 goles/partido",
-          "detail": "ajustado a 1.45"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "1.00 recibidos/partido",
-          "detail": "ajustado a 1.34"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "Incluida",
-          "detail": "Ajuste del modelo PitchLab"
-        },
-        {
-          "key": "sample_size",
-          "label": "Muestra",
-          "value": "2 y 0 partidos",
-          "detail": "Temporada actual"
-        }
-      ],
-      "steps": [
-        "Sincronizando FA Cup · corte 8 dic 2026, 00:20",
-        "Fuerza de ataque y defensa · EXE 2.50 / 1.00 · MAN 1.45 / 1.45",
-        "Ajuste por localía y tamaño de muestra (2 partidos)",
-        "Proyección de goles 1.74 – 1.32",
-        "Evaluando 196 marcadores posibles",
-        "13 mercados listos · marcador más probable 1–1"
-      ],
-      "inputsAsOf": "2026-12-08T00:20:18.371Z",
-      "publishedAt": "2026-12-08T00:20:18.371Z",
-      "source": "pitchlab-football-v2",
-      "matchContext": {
-        "stageName": "Round 3"
-      }
-    },
-    "fa-cup-2027-01-09-mansfield-town-tottenham-hots-aqnbai": {
-      "game": "fa-cup-2027-01-09-mansfield-town-tottenham-hots-aqnbai",
-      "model": {
-        "id": "pitchlab-statistical-fa-cup",
-        "version": "1.0.0",
-        "status": "reference",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 1.607353014262376,
-        "away": 1.0740678834588542,
-        "total": 2.68142089772123
-      },
-      "x12": [
-        0.48805417738424506,
-        0.2675110984380786,
-        0.24443472218955203
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Mansfield Town gana",
-          "p": 0.48805417738424506,
-          "fairOdds": 2.048952854700596
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.2675110984380786,
-          "fairOdds": 3.7381626625538766
-        },
-        {
-          "market": "h2h",
-          "selection": "Tottenham Hotspur gana",
-          "p": 0.24443472218955203,
-          "fairOdds": 4.091071804539001
-        },
-        {
-          "market": "double_chance",
-          "selection": "Mansfield Town o empate",
-          "p": 0.7555652758223237,
-          "fairOdds": 1.3235123846998453
-        },
-        {
-          "market": "double_chance",
-          "selection": "Tottenham Hotspur o empate",
-          "p": 0.5119458206276306,
-          "fairOdds": 1.9533316997764123
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.732488899573797,
-          "fairOdds": 1.3652084019045967
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.7479485653521009,
-          "fairOdds": 1.336990331052035
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.5018133895408978,
-          "fairOdds": 1.9927726538243355
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.4981866104591022,
-          "fairOdds": 2.0072799609737673
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.28181605484608163,
-          "fairOdds": 3.548413877790483
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.7181839451539184,
-          "fairOdds": 1.3924009395471573
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.5264323545911553,
-          "fairOdds": 1.8995792931014523
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.47356764540884466,
-          "fairOdds": 2.1116307452479592
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Mansfield Town gana",
-              "p": 0.48805417738424506,
-              "fairOdds": 2.048952854700596
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.2675110984380786,
-              "fairOdds": 3.7381626625538766
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Tottenham Hotspur gana",
-              "p": 0.24443472218955203,
-              "fairOdds": 4.091071804539001
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Mansfield Town o empate",
-              "p": 0.7555652758223237,
-              "fairOdds": 1.3235123846998453
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Tottenham Hotspur o empate",
-              "p": 0.5119458206276306,
-              "fairOdds": 1.9533316997764123
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.732488899573797,
-              "fairOdds": 1.3652084019045967
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.7479485653521009,
-              "fairOdds": 1.336990331052035
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.5018133895408978,
-              "fairOdds": 1.9927726538243355
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.4981866104591022,
-              "fairOdds": 2.0072799609737673
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.28181605484608163,
-              "fairOdds": 3.548413877790483
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.7181839451539184,
-              "fairOdds": 1.3924009395471573
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.5264323545911553,
-              "fairOdds": 1.8995792931014523
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.47356764540884466,
-              "fairOdds": 2.1116307452479592
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 1,
-        "away": 1,
-        "p": 0.1276557717582104
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "2.00 goles/partido",
-          "detail": "2 partidos · ajustado a 1.59"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.45 recibidos/partido",
-          "detail": "ajustado a 1.45"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "1.45 goles/partido",
-          "detail": "ajustado a 1.45"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "0.00 recibidos/partido",
-          "detail": "ajustado a 1.09"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "Incluida",
-          "detail": "Ajuste del modelo PitchLab"
-        },
-        {
-          "key": "sample_size",
-          "label": "Muestra",
-          "value": "2 y 0 partidos",
-          "detail": "Temporada actual"
-        }
-      ],
-      "steps": [
-        "Sincronizando FA Cup · corte 8 dic 2026, 00:20",
-        "Fuerza de ataque y defensa · MAN 2.00 / 0.00 · TOT 1.45 / 1.45",
-        "Ajuste por localía y tamaño de muestra (2 partidos)",
-        "Proyección de goles 1.61 – 1.07",
-        "Evaluando 196 marcadores posibles",
-        "13 mercados listos · marcador más probable 1–1"
-      ],
-      "inputsAsOf": "2026-12-08T00:20:18.371Z",
-      "publishedAt": "2026-12-08T00:20:18.371Z",
-      "source": "pitchlab-football-v2",
-      "matchContext": {
-        "stageName": "Round 3"
-      }
-    },
     "fa-cup-2027-01-09-blackpool-queens-park-ra-oqr7wv": {
       "game": "fa-cup-2027-01-09-blackpool-queens-park-ra-oqr7wv",
       "model": {
@@ -16921,285 +16363,6 @@
         "Fuerza de ataque y defensa · BLA 2.00 / 0.50 · QUE 1.45 / 1.45",
         "Ajuste por localía y tamaño de muestra (2 partidos)",
         "Proyección de goles 1.62 – 1.19",
-        "Evaluando 196 marcadores posibles",
-        "13 mercados listos · marcador más probable 1–1"
-      ],
-      "inputsAsOf": "2026-12-08T00:20:18.371Z",
-      "publishedAt": "2026-12-08T00:20:18.371Z",
-      "source": "pitchlab-football-v2",
-      "matchContext": {
-        "stageName": "Round 3"
-      }
-    },
-    "fa-cup-2027-01-09-coventry-city-barrow-k9kaz5": {
-      "game": "fa-cup-2027-01-09-coventry-city-barrow-k9kaz5",
-      "model": {
-        "id": "pitchlab-statistical-fa-cup",
-        "version": "1.0.0",
-        "status": "reference",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 1.1308611116467198,
-        "away": 1.2962688210804316,
-        "total": 2.4271299327271514
-      },
-      "x12": [
-        0.3129575086803648,
-        0.294328988486742,
-        0.39271350268067273
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Coventry City gana",
-          "p": 0.3129575086803648,
-          "fairOdds": 3.1953219598937226
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.294328988486742,
-          "fairOdds": 3.397558647353707
-        },
-        {
-          "market": "h2h",
-          "selection": "Barrow AFC gana",
-          "p": 0.39271350268067273,
-          "fairOdds": 2.546385579242816
-        },
-        {
-          "market": "double_chance",
-          "selection": "Coventry City o empate",
-          "p": 0.6072864971671068,
-          "fairOdds": 1.6466692486410255
-        },
-        {
-          "market": "double_chance",
-          "selection": "Barrow AFC o empate",
-          "p": 0.6870424911674147,
-          "fairOdds": 1.4555140516866891
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.7056710113610376,
-          "fairOdds": 1.4170909445058342
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.6974191535207066,
-          "fairOdds": 1.4338579532148017
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.4373631284035471,
-          "fairOdds": 2.2864295937569707
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.5626368715964529,
-          "fairOdds": 1.7773453011754312
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.22696654082091317,
-          "fairOdds": 4.4059357664927585
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.7730334591790868,
-          "fairOdds": 1.293605067317445
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.4919841013694639,
-          "fairOdds": 2.0325860067763304
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.5080158986305361,
-          "fairOdds": 1.9684423316193662
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Coventry City gana",
-              "p": 0.3129575086803648,
-              "fairOdds": 3.1953219598937226
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.294328988486742,
-              "fairOdds": 3.397558647353707
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Barrow AFC gana",
-              "p": 0.39271350268067273,
-              "fairOdds": 2.546385579242816
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Coventry City o empate",
-              "p": 0.6072864971671068,
-              "fairOdds": 1.6466692486410255
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Barrow AFC o empate",
-              "p": 0.6870424911674147,
-              "fairOdds": 1.4555140516866891
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.7056710113610376,
-              "fairOdds": 1.4170909445058342
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.6974191535207066,
-              "fairOdds": 1.4338579532148017
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.4373631284035471,
-              "fairOdds": 2.2864295937569707
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.5626368715964529,
-              "fairOdds": 1.7773453011754312
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.22696654082091317,
-              "fairOdds": 4.4059357664927585
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.7730334591790868,
-              "fairOdds": 1.293605067317445
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.4919841013694639,
-              "fairOdds": 2.0325860067763304
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.5080158986305361,
-              "fairOdds": 1.9684423316193662
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 1,
-        "away": 1,
-        "p": 0.1397780455616166
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "1.45 goles/partido",
-          "detail": "0 partidos · ajustado a 1.45"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "0.50 recibidos/partido",
-          "detail": "ajustado a 1.07"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "1.25 goles/partido",
-          "detail": "ajustado a 1.37"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "1.45 recibidos/partido",
-          "detail": "ajustado a 1.45"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "Incluida",
-          "detail": "Ajuste del modelo PitchLab"
-        },
-        {
-          "key": "sample_size",
-          "label": "Muestra",
-          "value": "0 y 4 partidos",
-          "detail": "Temporada actual"
-        }
-      ],
-      "steps": [
-        "Sincronizando FA Cup · corte 8 dic 2026, 00:20",
-        "Fuerza de ataque y defensa · COV 1.45 / 1.45 · BAR 1.25 / 0.50",
-        "Ajuste por localía y tamaño de muestra (0 partidos)",
-        "Proyección de goles 1.13 – 1.30",
         "Evaluando 196 marcadores posibles",
         "13 mercados listos · marcador más probable 1–1"
       ],
@@ -20558,285 +19721,6 @@
         "stageName": "Round 3"
       }
     },
-    "fa-cup-2027-01-09-nottingham-for-liverpool-frr808": {
-      "game": "fa-cup-2027-01-09-nottingham-for-liverpool-frr808",
-      "model": {
-        "id": "pitchlab-statistical-fa-cup",
-        "version": "1.0.0",
-        "status": "reference",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 1.508532352013678,
-        "away": 1.3937387535596828,
-        "total": 2.9022711055733605
-      },
-      "x12": [
-        0.39277644375895043,
-        0.26566151069082483,
-        0.3415620443318817
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Nottingham Forest gana",
-          "p": 0.39277644375895043,
-          "fairOdds": 2.545977529685326
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.26566151069082483,
-          "fairOdds": 3.7641884870699
-        },
-        {
-          "market": "h2h",
-          "selection": "Liverpool gana",
-          "p": 0.3415620443318817,
-          "fairOdds": 2.927725772212387
-        },
-        {
-          "market": "double_chance",
-          "selection": "Nottingham Forest o empate",
-          "p": 0.6584379544497753,
-          "fairOdds": 1.5187459854674563
-        },
-        {
-          "market": "double_chance",
-          "selection": "Liverpool o empate",
-          "p": 0.6072235550227065,
-          "fairOdds": 1.6468399351909297
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.7343384880908321,
-          "fairOdds": 1.3617698326011036
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.7857715665326039,
-          "fairOdds": 1.2726344940333332
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.5545620878889644,
-          "fairOdds": 1.803224601607137
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.44543791211103556,
-          "fairOdds": 2.244981787160333
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.3308845581549258,
-          "fairOdds": 3.0222020803152225
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.6691154418450742,
-          "fairOdds": 1.4945104199695607
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.5855181521265517,
-          "fairOdds": 1.707888980671369
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.41448184787344833,
-          "fairOdds": 2.41265089202489
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Nottingham Forest gana",
-              "p": 0.39277644375895043,
-              "fairOdds": 2.545977529685326
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.26566151069082483,
-              "fairOdds": 3.7641884870699
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Liverpool gana",
-              "p": 0.3415620443318817,
-              "fairOdds": 2.927725772212387
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Nottingham Forest o empate",
-              "p": 0.6584379544497753,
-              "fairOdds": 1.5187459854674563
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Liverpool o empate",
-              "p": 0.6072235550227065,
-              "fairOdds": 1.6468399351909297
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.7343384880908321,
-              "fairOdds": 1.3617698326011036
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.7857715665326039,
-              "fairOdds": 1.2726344940333332
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.5545620878889644,
-              "fairOdds": 1.803224601607137
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.44543791211103556,
-              "fairOdds": 2.244981787160333
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.3308845581549258,
-              "fairOdds": 3.0222020803152225
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.6691154418450742,
-              "fairOdds": 1.4945104199695607
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.5855181521265517,
-              "fairOdds": 1.707888980671369
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.41448184787344833,
-              "fairOdds": 2.41265089202489
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 1,
-        "away": 1,
-        "p": 0.12465779304253187
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "1.45 goles/partido",
-          "detail": "0 partidos · ajustado a 1.45"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.45 recibidos/partido",
-          "detail": "ajustado a 1.45"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "1.45 goles/partido",
-          "detail": "ajustado a 1.45"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "1.45 recibidos/partido",
-          "detail": "ajustado a 1.45"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "Incluida",
-          "detail": "Ajuste del modelo PitchLab"
-        },
-        {
-          "key": "sample_size",
-          "label": "Muestra",
-          "value": "0 y 0 partidos",
-          "detail": "Temporada actual"
-        }
-      ],
-      "steps": [
-        "Sincronizando FA Cup · corte 8 dic 2026, 00:20",
-        "Fuerza de ataque y defensa · NOT 1.45 / 1.45 · LIV 1.45 / 1.45",
-        "Ajuste por localía y tamaño de muestra (0 partidos)",
-        "Proyección de goles 1.51 – 1.39",
-        "Evaluando 196 marcadores posibles",
-        "13 mercados listos · marcador más probable 1–1"
-      ],
-      "inputsAsOf": "2026-12-08T00:20:18.371Z",
-      "publishedAt": "2026-12-08T00:20:18.371Z",
-      "source": "pitchlab-football-v2",
-      "matchContext": {
-        "stageName": "Round 3"
-      }
-    },
     "fa-cup-2027-01-09-sheffield-unit-lincoln-city-pvmc5o": {
       "game": "fa-cup-2027-01-09-sheffield-unit-lincoln-city-pvmc5o",
       "model": {
@@ -22227,6 +21111,1122 @@
       ],
       "inputsAsOf": "2026-12-08T00:20:18.371Z",
       "publishedAt": "2026-12-08T00:20:18.371Z",
+      "source": "pitchlab-football-v2",
+      "matchContext": {
+        "stageName": "Round 3"
+      }
+    },
+    "fa-cup-2027-01-09-nottingham-for-liverpool-frr808": {
+      "game": "fa-cup-2027-01-09-nottingham-for-liverpool-frr808",
+      "model": {
+        "id": "pitchlab-statistical-fa-cup",
+        "version": "1.0.0",
+        "status": "reference",
+        "label": "Modelo PitchLab · en validación"
+      },
+      "projection": {
+        "home": 1.508532352013678,
+        "away": 1.3937387535596828,
+        "total": 2.9022711055733605
+      },
+      "x12": [
+        0.39277644375895043,
+        0.26566151069082483,
+        0.3415620443318817
+      ],
+      "probabilities": [
+        {
+          "market": "h2h",
+          "selection": "Nottingham Forest gana",
+          "p": 0.39277644375895043,
+          "fairOdds": 2.545977529685326
+        },
+        {
+          "market": "h2h",
+          "selection": "Empate",
+          "p": 0.26566151069082483,
+          "fairOdds": 3.7641884870699
+        },
+        {
+          "market": "h2h",
+          "selection": "Liverpool gana",
+          "p": 0.3415620443318817,
+          "fairOdds": 2.927725772212387
+        },
+        {
+          "market": "double_chance",
+          "selection": "Nottingham Forest o empate",
+          "p": 0.6584379544497753,
+          "fairOdds": 1.5187459854674563
+        },
+        {
+          "market": "double_chance",
+          "selection": "Liverpool o empate",
+          "p": 0.6072235550227065,
+          "fairOdds": 1.6468399351909297
+        },
+        {
+          "market": "double_chance",
+          "selection": "Sin empate",
+          "p": 0.7343384880908321,
+          "fairOdds": 1.3617698326011036
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 1.5",
+          "line": 1.5,
+          "p": 0.7857715665326039,
+          "fairOdds": 1.2726344940333332
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 2.5",
+          "line": 2.5,
+          "p": 0.5545620878889644,
+          "fairOdds": 1.803224601607137
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 2.5",
+          "line": 2.5,
+          "p": 0.44543791211103556,
+          "fairOdds": 2.244981787160333
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 3.5",
+          "line": 3.5,
+          "p": 0.3308845581549258,
+          "fairOdds": 3.0222020803152225
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 3.5",
+          "line": 3.5,
+          "p": 0.6691154418450742,
+          "fairOdds": 1.4945104199695607
+        },
+        {
+          "market": "btts",
+          "selection": "Sí",
+          "p": 0.5855181521265517,
+          "fairOdds": 1.707888980671369
+        },
+        {
+          "market": "btts",
+          "selection": "No",
+          "p": 0.41448184787344833,
+          "fairOdds": 2.41265089202489
+        }
+      ],
+      "marketGroups": [
+        {
+          "group": "Resultado",
+          "rows": [
+            {
+              "market": "h2h",
+              "selection": "home",
+              "label": "Nottingham Forest gana",
+              "p": 0.39277644375895043,
+              "fairOdds": 2.545977529685326
+            },
+            {
+              "market": "h2h",
+              "selection": "draw",
+              "label": "Empate",
+              "p": 0.26566151069082483,
+              "fairOdds": 3.7641884870699
+            },
+            {
+              "market": "h2h",
+              "selection": "away",
+              "label": "Liverpool gana",
+              "p": 0.3415620443318817,
+              "fairOdds": 2.927725772212387
+            }
+          ]
+        },
+        {
+          "group": "Doble oportunidad",
+          "rows": [
+            {
+              "market": "double_chance",
+              "selection": "1x",
+              "label": "Nottingham Forest o empate",
+              "p": 0.6584379544497753,
+              "fairOdds": 1.5187459854674563
+            },
+            {
+              "market": "double_chance",
+              "selection": "x2",
+              "label": "Liverpool o empate",
+              "p": 0.6072235550227065,
+              "fairOdds": 1.6468399351909297
+            },
+            {
+              "market": "double_chance",
+              "selection": "12",
+              "label": "Sin empate",
+              "p": 0.7343384880908321,
+              "fairOdds": 1.3617698326011036
+            }
+          ]
+        },
+        {
+          "group": "Goles totales",
+          "rows": [
+            {
+              "market": "totals",
+              "selection": "over_1.5",
+              "label": "Más de 1.5",
+              "line": 1.5,
+              "p": 0.7857715665326039,
+              "fairOdds": 1.2726344940333332
+            },
+            {
+              "market": "totals",
+              "selection": "over_2.5",
+              "label": "Más de 2.5",
+              "line": 2.5,
+              "p": 0.5545620878889644,
+              "fairOdds": 1.803224601607137
+            },
+            {
+              "market": "totals",
+              "selection": "under_2.5",
+              "label": "Menos de 2.5",
+              "line": 2.5,
+              "p": 0.44543791211103556,
+              "fairOdds": 2.244981787160333
+            },
+            {
+              "market": "totals",
+              "selection": "over_3.5",
+              "label": "Más de 3.5",
+              "line": 3.5,
+              "p": 0.3308845581549258,
+              "fairOdds": 3.0222020803152225
+            },
+            {
+              "market": "totals",
+              "selection": "under_3.5",
+              "label": "Menos de 3.5",
+              "line": 3.5,
+              "p": 0.6691154418450742,
+              "fairOdds": 1.4945104199695607
+            }
+          ]
+        },
+        {
+          "group": "Ambos anotan",
+          "rows": [
+            {
+              "market": "btts",
+              "selection": "yes",
+              "label": "Sí",
+              "p": 0.5855181521265517,
+              "fairOdds": 1.707888980671369
+            },
+            {
+              "market": "btts",
+              "selection": "no",
+              "label": "No",
+              "p": 0.41448184787344833,
+              "fairOdds": 2.41265089202489
+            }
+          ]
+        }
+      ],
+      "mostLikelyScore": {
+        "home": 1,
+        "away": 1,
+        "p": 0.12465779304253187
+      },
+      "factors": [
+        {
+          "key": "home_attack",
+          "label": "Ataque local",
+          "value": "1.45 goles/partido",
+          "detail": "0 partidos · ajustado a 1.45"
+        },
+        {
+          "key": "away_defense",
+          "label": "Defensa visitante",
+          "value": "1.45 recibidos/partido",
+          "detail": "ajustado a 1.45"
+        },
+        {
+          "key": "away_attack",
+          "label": "Ataque visitante",
+          "value": "1.45 goles/partido",
+          "detail": "ajustado a 1.45"
+        },
+        {
+          "key": "home_defense",
+          "label": "Defensa local",
+          "value": "1.45 recibidos/partido",
+          "detail": "ajustado a 1.45"
+        },
+        {
+          "key": "home_advantage",
+          "label": "Localía",
+          "value": "Incluida",
+          "detail": "Ajuste del modelo PitchLab"
+        },
+        {
+          "key": "sample_size",
+          "label": "Muestra",
+          "value": "0 y 0 partidos",
+          "detail": "Temporada actual"
+        }
+      ],
+      "steps": [
+        "Sincronizando FA Cup · corte 8 dic 2026, 00:20",
+        "Fuerza de ataque y defensa · NOT 1.45 / 1.45 · LIV 1.45 / 1.45",
+        "Ajuste por localía y tamaño de muestra (0 partidos)",
+        "Proyección de goles 1.51 – 1.39",
+        "Evaluando 196 marcadores posibles",
+        "13 mercados listos · marcador más probable 1–1"
+      ],
+      "inputsAsOf": "2026-12-08T00:20:18.371Z",
+      "publishedAt": "2026-12-08T00:20:18.371Z",
+      "source": "pitchlab-football-v2",
+      "matchContext": {
+        "stageName": "Round 3"
+      }
+    },
+    "fa-cup-2027-01-09-exeter-city-manchester-cit-paqm11": {
+      "game": "fa-cup-2027-01-09-exeter-city-manchester-cit-paqm11",
+      "model": {
+        "id": "pitchlab-statistical-fa-cup",
+        "version": "1.0.0",
+        "status": "reference",
+        "label": "Modelo PitchLab · en validación"
+      },
+      "projection": {
+        "home": 1.7401980139172686,
+        "away": 1.3162115642483958,
+        "total": 3.056409578165664
+      },
+      "x12": [
+        0.46584052141934956,
+        0.25197479483075996,
+        0.2821846782793581
+      ],
+      "probabilities": [
+        {
+          "market": "h2h",
+          "selection": "Exeter City gana",
+          "p": 0.46584052141934956,
+          "fairOdds": 2.146657394580323
+        },
+        {
+          "market": "h2h",
+          "selection": "Empate",
+          "p": 0.25197479483075996,
+          "fairOdds": 3.9686509147538134
+        },
+        {
+          "market": "h2h",
+          "selection": "Manchester City gana",
+          "p": 0.2821846782793581,
+          "fairOdds": 3.543778514473478
+        },
+        {
+          "market": "double_chance",
+          "selection": "Exeter City o empate",
+          "p": 0.7178153162501095,
+          "fairOdds": 1.393115997056224
+        },
+        {
+          "market": "double_chance",
+          "selection": "Manchester City o empate",
+          "p": 0.534159473110118,
+          "fairOdds": 1.8721000943361497
+        },
+        {
+          "market": "double_chance",
+          "selection": "Sin empate",
+          "p": 0.7480251996987077,
+          "fairOdds": 1.336853357885247
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 1.5",
+          "line": 1.5,
+          "p": 0.8091201938447251,
+          "fairOdds": 1.2359103228511261
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 2.5",
+          "line": 2.5,
+          "p": 0.5893284908144929,
+          "fairOdds": 1.6968465220779172
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 2.5",
+          "line": 2.5,
+          "p": 0.4106715091855071,
+          "fairOdds": 2.435036221488361
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 3.5",
+          "line": 3.5,
+          "p": 0.3654040020335112,
+          "fairOdds": 2.7366969010599123
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 3.5",
+          "line": 3.5,
+          "p": 0.6345959979664888,
+          "fairOdds": 1.5758057145087876
+        },
+        {
+          "market": "btts",
+          "selection": "Sí",
+          "p": 0.603421449515491,
+          "fairOdds": 1.6572165288505012
+        },
+        {
+          "market": "btts",
+          "selection": "No",
+          "p": 0.39657855048450896,
+          "fairOdds": 2.5215685487232666
+        }
+      ],
+      "marketGroups": [
+        {
+          "group": "Resultado",
+          "rows": [
+            {
+              "market": "h2h",
+              "selection": "home",
+              "label": "Exeter City gana",
+              "p": 0.46584052141934956,
+              "fairOdds": 2.146657394580323
+            },
+            {
+              "market": "h2h",
+              "selection": "draw",
+              "label": "Empate",
+              "p": 0.25197479483075996,
+              "fairOdds": 3.9686509147538134
+            },
+            {
+              "market": "h2h",
+              "selection": "away",
+              "label": "Manchester City gana",
+              "p": 0.2821846782793581,
+              "fairOdds": 3.543778514473478
+            }
+          ]
+        },
+        {
+          "group": "Doble oportunidad",
+          "rows": [
+            {
+              "market": "double_chance",
+              "selection": "1x",
+              "label": "Exeter City o empate",
+              "p": 0.7178153162501095,
+              "fairOdds": 1.393115997056224
+            },
+            {
+              "market": "double_chance",
+              "selection": "x2",
+              "label": "Manchester City o empate",
+              "p": 0.534159473110118,
+              "fairOdds": 1.8721000943361497
+            },
+            {
+              "market": "double_chance",
+              "selection": "12",
+              "label": "Sin empate",
+              "p": 0.7480251996987077,
+              "fairOdds": 1.336853357885247
+            }
+          ]
+        },
+        {
+          "group": "Goles totales",
+          "rows": [
+            {
+              "market": "totals",
+              "selection": "over_1.5",
+              "label": "Más de 1.5",
+              "line": 1.5,
+              "p": 0.8091201938447251,
+              "fairOdds": 1.2359103228511261
+            },
+            {
+              "market": "totals",
+              "selection": "over_2.5",
+              "label": "Más de 2.5",
+              "line": 2.5,
+              "p": 0.5893284908144929,
+              "fairOdds": 1.6968465220779172
+            },
+            {
+              "market": "totals",
+              "selection": "under_2.5",
+              "label": "Menos de 2.5",
+              "line": 2.5,
+              "p": 0.4106715091855071,
+              "fairOdds": 2.435036221488361
+            },
+            {
+              "market": "totals",
+              "selection": "over_3.5",
+              "label": "Más de 3.5",
+              "line": 3.5,
+              "p": 0.3654040020335112,
+              "fairOdds": 2.7366969010599123
+            },
+            {
+              "market": "totals",
+              "selection": "under_3.5",
+              "label": "Menos de 3.5",
+              "line": 3.5,
+              "p": 0.6345959979664888,
+              "fairOdds": 1.5758057145087876
+            }
+          ]
+        },
+        {
+          "group": "Ambos anotan",
+          "rows": [
+            {
+              "market": "btts",
+              "selection": "yes",
+              "label": "Sí",
+              "p": 0.603421449515491,
+              "fairOdds": 1.6572165288505012
+            },
+            {
+              "market": "btts",
+              "selection": "no",
+              "label": "No",
+              "p": 0.39657855048450896,
+              "fairOdds": 2.5215685487232666
+            }
+          ]
+        }
+      ],
+      "mostLikelyScore": {
+        "home": 1,
+        "away": 1,
+        "p": 0.11640357325519754
+      },
+      "factors": [
+        {
+          "key": "home_attack",
+          "label": "Ataque local",
+          "value": "2.50 goles/partido",
+          "detail": "2 partidos · ajustado a 1.71"
+        },
+        {
+          "key": "away_defense",
+          "label": "Defensa visitante",
+          "value": "1.45 recibidos/partido",
+          "detail": "ajustado a 1.45"
+        },
+        {
+          "key": "away_attack",
+          "label": "Ataque visitante",
+          "value": "1.45 goles/partido",
+          "detail": "ajustado a 1.45"
+        },
+        {
+          "key": "home_defense",
+          "label": "Defensa local",
+          "value": "1.00 recibidos/partido",
+          "detail": "ajustado a 1.34"
+        },
+        {
+          "key": "home_advantage",
+          "label": "Localía",
+          "value": "Incluida",
+          "detail": "Ajuste del modelo PitchLab"
+        },
+        {
+          "key": "sample_size",
+          "label": "Muestra",
+          "value": "2 y 0 partidos",
+          "detail": "Temporada actual"
+        }
+      ],
+      "steps": [
+        "Sincronizando FA Cup · corte 8 dic 2026, 00:20",
+        "Fuerza de ataque y defensa · EXE 2.50 / 1.00 · MAN 1.45 / 1.45",
+        "Ajuste por localía y tamaño de muestra (2 partidos)",
+        "Proyección de goles 1.74 – 1.32",
+        "Evaluando 196 marcadores posibles",
+        "13 mercados listos · marcador más probable 1–1"
+      ],
+      "inputsAsOf": "2026-12-08T00:20:18.371Z",
+      "publishedAt": "2026-12-08T00:20:18.371Z",
+      "source": "pitchlab-football-v2",
+      "matchContext": {
+        "stageName": "Round 3"
+      }
+    },
+    "fa-cup-2027-01-10-coventry-city-barrow-vty05h": {
+      "game": "fa-cup-2027-01-10-coventry-city-barrow-vty05h",
+      "model": {
+        "id": "pitchlab-statistical-fa-cup",
+        "version": "1.0.0",
+        "status": "reference",
+        "label": "Modelo PitchLab · en validación"
+      },
+      "projection": {
+        "home": 1.1308611116467198,
+        "away": 1.2962688210804316,
+        "total": 2.4271299327271514
+      },
+      "x12": [
+        0.3129575086803648,
+        0.294328988486742,
+        0.39271350268067273
+      ],
+      "probabilities": [
+        {
+          "market": "h2h",
+          "selection": "Coventry City gana",
+          "p": 0.3129575086803648,
+          "fairOdds": 3.1953219598937226
+        },
+        {
+          "market": "h2h",
+          "selection": "Empate",
+          "p": 0.294328988486742,
+          "fairOdds": 3.397558647353707
+        },
+        {
+          "market": "h2h",
+          "selection": "Barrow AFC gana",
+          "p": 0.39271350268067273,
+          "fairOdds": 2.546385579242816
+        },
+        {
+          "market": "double_chance",
+          "selection": "Coventry City o empate",
+          "p": 0.6072864971671068,
+          "fairOdds": 1.6466692486410255
+        },
+        {
+          "market": "double_chance",
+          "selection": "Barrow AFC o empate",
+          "p": 0.6870424911674147,
+          "fairOdds": 1.4555140516866891
+        },
+        {
+          "market": "double_chance",
+          "selection": "Sin empate",
+          "p": 0.7056710113610376,
+          "fairOdds": 1.4170909445058342
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 1.5",
+          "line": 1.5,
+          "p": 0.6974191535207066,
+          "fairOdds": 1.4338579532148017
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 2.5",
+          "line": 2.5,
+          "p": 0.4373631284035471,
+          "fairOdds": 2.2864295937569707
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 2.5",
+          "line": 2.5,
+          "p": 0.5626368715964529,
+          "fairOdds": 1.7773453011754312
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 3.5",
+          "line": 3.5,
+          "p": 0.22696654082091317,
+          "fairOdds": 4.4059357664927585
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 3.5",
+          "line": 3.5,
+          "p": 0.7730334591790868,
+          "fairOdds": 1.293605067317445
+        },
+        {
+          "market": "btts",
+          "selection": "Sí",
+          "p": 0.4919841013694639,
+          "fairOdds": 2.0325860067763304
+        },
+        {
+          "market": "btts",
+          "selection": "No",
+          "p": 0.5080158986305361,
+          "fairOdds": 1.9684423316193662
+        }
+      ],
+      "marketGroups": [
+        {
+          "group": "Resultado",
+          "rows": [
+            {
+              "market": "h2h",
+              "selection": "home",
+              "label": "Coventry City gana",
+              "p": 0.3129575086803648,
+              "fairOdds": 3.1953219598937226
+            },
+            {
+              "market": "h2h",
+              "selection": "draw",
+              "label": "Empate",
+              "p": 0.294328988486742,
+              "fairOdds": 3.397558647353707
+            },
+            {
+              "market": "h2h",
+              "selection": "away",
+              "label": "Barrow AFC gana",
+              "p": 0.39271350268067273,
+              "fairOdds": 2.546385579242816
+            }
+          ]
+        },
+        {
+          "group": "Doble oportunidad",
+          "rows": [
+            {
+              "market": "double_chance",
+              "selection": "1x",
+              "label": "Coventry City o empate",
+              "p": 0.6072864971671068,
+              "fairOdds": 1.6466692486410255
+            },
+            {
+              "market": "double_chance",
+              "selection": "x2",
+              "label": "Barrow AFC o empate",
+              "p": 0.6870424911674147,
+              "fairOdds": 1.4555140516866891
+            },
+            {
+              "market": "double_chance",
+              "selection": "12",
+              "label": "Sin empate",
+              "p": 0.7056710113610376,
+              "fairOdds": 1.4170909445058342
+            }
+          ]
+        },
+        {
+          "group": "Goles totales",
+          "rows": [
+            {
+              "market": "totals",
+              "selection": "over_1.5",
+              "label": "Más de 1.5",
+              "line": 1.5,
+              "p": 0.6974191535207066,
+              "fairOdds": 1.4338579532148017
+            },
+            {
+              "market": "totals",
+              "selection": "over_2.5",
+              "label": "Más de 2.5",
+              "line": 2.5,
+              "p": 0.4373631284035471,
+              "fairOdds": 2.2864295937569707
+            },
+            {
+              "market": "totals",
+              "selection": "under_2.5",
+              "label": "Menos de 2.5",
+              "line": 2.5,
+              "p": 0.5626368715964529,
+              "fairOdds": 1.7773453011754312
+            },
+            {
+              "market": "totals",
+              "selection": "over_3.5",
+              "label": "Más de 3.5",
+              "line": 3.5,
+              "p": 0.22696654082091317,
+              "fairOdds": 4.4059357664927585
+            },
+            {
+              "market": "totals",
+              "selection": "under_3.5",
+              "label": "Menos de 3.5",
+              "line": 3.5,
+              "p": 0.7730334591790868,
+              "fairOdds": 1.293605067317445
+            }
+          ]
+        },
+        {
+          "group": "Ambos anotan",
+          "rows": [
+            {
+              "market": "btts",
+              "selection": "yes",
+              "label": "Sí",
+              "p": 0.4919841013694639,
+              "fairOdds": 2.0325860067763304
+            },
+            {
+              "market": "btts",
+              "selection": "no",
+              "label": "No",
+              "p": 0.5080158986305361,
+              "fairOdds": 1.9684423316193662
+            }
+          ]
+        }
+      ],
+      "mostLikelyScore": {
+        "home": 1,
+        "away": 1,
+        "p": 0.1397780455616166
+      },
+      "factors": [
+        {
+          "key": "home_attack",
+          "label": "Ataque local",
+          "value": "1.45 goles/partido",
+          "detail": "0 partidos · ajustado a 1.45"
+        },
+        {
+          "key": "away_defense",
+          "label": "Defensa visitante",
+          "value": "0.50 recibidos/partido",
+          "detail": "ajustado a 1.07"
+        },
+        {
+          "key": "away_attack",
+          "label": "Ataque visitante",
+          "value": "1.25 goles/partido",
+          "detail": "ajustado a 1.37"
+        },
+        {
+          "key": "home_defense",
+          "label": "Defensa local",
+          "value": "1.45 recibidos/partido",
+          "detail": "ajustado a 1.45"
+        },
+        {
+          "key": "home_advantage",
+          "label": "Localía",
+          "value": "Incluida",
+          "detail": "Ajuste del modelo PitchLab"
+        },
+        {
+          "key": "sample_size",
+          "label": "Muestra",
+          "value": "0 y 4 partidos",
+          "detail": "Temporada actual"
+        }
+      ],
+      "steps": [
+        "Sincronizando FA Cup · corte 12 dic 2026, 03:58",
+        "Fuerza de ataque y defensa · COV 1.45 / 1.45 · BAR 1.25 / 0.50",
+        "Ajuste por localía y tamaño de muestra (0 partidos)",
+        "Proyección de goles 1.13 – 1.30",
+        "Evaluando 196 marcadores posibles",
+        "13 mercados listos · marcador más probable 1–1"
+      ],
+      "inputsAsOf": "2026-12-12T03:58:59.689Z",
+      "publishedAt": "2026-12-12T03:58:59.689Z",
+      "source": "pitchlab-football-v2",
+      "matchContext": {
+        "stageName": "Round 3"
+      }
+    },
+    "fa-cup-2027-01-10-mansfield-town-tottenham-hots-sek8au": {
+      "game": "fa-cup-2027-01-10-mansfield-town-tottenham-hots-sek8au",
+      "model": {
+        "id": "pitchlab-statistical-fa-cup",
+        "version": "1.0.0",
+        "status": "reference",
+        "label": "Modelo PitchLab · en validación"
+      },
+      "projection": {
+        "home": 1.607353014262376,
+        "away": 1.0740678834588542,
+        "total": 2.68142089772123
+      },
+      "x12": [
+        0.48805417738424506,
+        0.2675110984380786,
+        0.24443472218955203
+      ],
+      "probabilities": [
+        {
+          "market": "h2h",
+          "selection": "Mansfield Town gana",
+          "p": 0.48805417738424506,
+          "fairOdds": 2.048952854700596
+        },
+        {
+          "market": "h2h",
+          "selection": "Empate",
+          "p": 0.2675110984380786,
+          "fairOdds": 3.7381626625538766
+        },
+        {
+          "market": "h2h",
+          "selection": "Tottenham Hotspur gana",
+          "p": 0.24443472218955203,
+          "fairOdds": 4.091071804539001
+        },
+        {
+          "market": "double_chance",
+          "selection": "Mansfield Town o empate",
+          "p": 0.7555652758223237,
+          "fairOdds": 1.3235123846998453
+        },
+        {
+          "market": "double_chance",
+          "selection": "Tottenham Hotspur o empate",
+          "p": 0.5119458206276306,
+          "fairOdds": 1.9533316997764123
+        },
+        {
+          "market": "double_chance",
+          "selection": "Sin empate",
+          "p": 0.732488899573797,
+          "fairOdds": 1.3652084019045967
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 1.5",
+          "line": 1.5,
+          "p": 0.7479485653521009,
+          "fairOdds": 1.336990331052035
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 2.5",
+          "line": 2.5,
+          "p": 0.5018133895408978,
+          "fairOdds": 1.9927726538243355
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 2.5",
+          "line": 2.5,
+          "p": 0.4981866104591022,
+          "fairOdds": 2.0072799609737673
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 3.5",
+          "line": 3.5,
+          "p": 0.28181605484608163,
+          "fairOdds": 3.548413877790483
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 3.5",
+          "line": 3.5,
+          "p": 0.7181839451539184,
+          "fairOdds": 1.3924009395471573
+        },
+        {
+          "market": "btts",
+          "selection": "Sí",
+          "p": 0.5264323545911553,
+          "fairOdds": 1.8995792931014523
+        },
+        {
+          "market": "btts",
+          "selection": "No",
+          "p": 0.47356764540884466,
+          "fairOdds": 2.1116307452479592
+        }
+      ],
+      "marketGroups": [
+        {
+          "group": "Resultado",
+          "rows": [
+            {
+              "market": "h2h",
+              "selection": "home",
+              "label": "Mansfield Town gana",
+              "p": 0.48805417738424506,
+              "fairOdds": 2.048952854700596
+            },
+            {
+              "market": "h2h",
+              "selection": "draw",
+              "label": "Empate",
+              "p": 0.2675110984380786,
+              "fairOdds": 3.7381626625538766
+            },
+            {
+              "market": "h2h",
+              "selection": "away",
+              "label": "Tottenham Hotspur gana",
+              "p": 0.24443472218955203,
+              "fairOdds": 4.091071804539001
+            }
+          ]
+        },
+        {
+          "group": "Doble oportunidad",
+          "rows": [
+            {
+              "market": "double_chance",
+              "selection": "1x",
+              "label": "Mansfield Town o empate",
+              "p": 0.7555652758223237,
+              "fairOdds": 1.3235123846998453
+            },
+            {
+              "market": "double_chance",
+              "selection": "x2",
+              "label": "Tottenham Hotspur o empate",
+              "p": 0.5119458206276306,
+              "fairOdds": 1.9533316997764123
+            },
+            {
+              "market": "double_chance",
+              "selection": "12",
+              "label": "Sin empate",
+              "p": 0.732488899573797,
+              "fairOdds": 1.3652084019045967
+            }
+          ]
+        },
+        {
+          "group": "Goles totales",
+          "rows": [
+            {
+              "market": "totals",
+              "selection": "over_1.5",
+              "label": "Más de 1.5",
+              "line": 1.5,
+              "p": 0.7479485653521009,
+              "fairOdds": 1.336990331052035
+            },
+            {
+              "market": "totals",
+              "selection": "over_2.5",
+              "label": "Más de 2.5",
+              "line": 2.5,
+              "p": 0.5018133895408978,
+              "fairOdds": 1.9927726538243355
+            },
+            {
+              "market": "totals",
+              "selection": "under_2.5",
+              "label": "Menos de 2.5",
+              "line": 2.5,
+              "p": 0.4981866104591022,
+              "fairOdds": 2.0072799609737673
+            },
+            {
+              "market": "totals",
+              "selection": "over_3.5",
+              "label": "Más de 3.5",
+              "line": 3.5,
+              "p": 0.28181605484608163,
+              "fairOdds": 3.548413877790483
+            },
+            {
+              "market": "totals",
+              "selection": "under_3.5",
+              "label": "Menos de 3.5",
+              "line": 3.5,
+              "p": 0.7181839451539184,
+              "fairOdds": 1.3924009395471573
+            }
+          ]
+        },
+        {
+          "group": "Ambos anotan",
+          "rows": [
+            {
+              "market": "btts",
+              "selection": "yes",
+              "label": "Sí",
+              "p": 0.5264323545911553,
+              "fairOdds": 1.8995792931014523
+            },
+            {
+              "market": "btts",
+              "selection": "no",
+              "label": "No",
+              "p": 0.47356764540884466,
+              "fairOdds": 2.1116307452479592
+            }
+          ]
+        }
+      ],
+      "mostLikelyScore": {
+        "home": 1,
+        "away": 1,
+        "p": 0.1276557717582104
+      },
+      "factors": [
+        {
+          "key": "home_attack",
+          "label": "Ataque local",
+          "value": "2.00 goles/partido",
+          "detail": "2 partidos · ajustado a 1.59"
+        },
+        {
+          "key": "away_defense",
+          "label": "Defensa visitante",
+          "value": "1.45 recibidos/partido",
+          "detail": "ajustado a 1.45"
+        },
+        {
+          "key": "away_attack",
+          "label": "Ataque visitante",
+          "value": "1.45 goles/partido",
+          "detail": "ajustado a 1.45"
+        },
+        {
+          "key": "home_defense",
+          "label": "Defensa local",
+          "value": "0.00 recibidos/partido",
+          "detail": "ajustado a 1.09"
+        },
+        {
+          "key": "home_advantage",
+          "label": "Localía",
+          "value": "Incluida",
+          "detail": "Ajuste del modelo PitchLab"
+        },
+        {
+          "key": "sample_size",
+          "label": "Muestra",
+          "value": "2 y 0 partidos",
+          "detail": "Temporada actual"
+        }
+      ],
+      "steps": [
+        "Sincronizando FA Cup · corte 12 dic 2026, 03:58",
+        "Fuerza de ataque y defensa · MAN 2.00 / 0.00 · TOT 1.45 / 1.45",
+        "Ajuste por localía y tamaño de muestra (2 partidos)",
+        "Proyección de goles 1.61 – 1.07",
+        "Evaluando 196 marcadores posibles",
+        "13 mercados listos · marcador más probable 1–1"
+      ],
+      "inputsAsOf": "2026-12-12T03:58:59.689Z",
+      "publishedAt": "2026-12-12T03:58:59.689Z",
       "source": "pitchlab-football-v2",
       "matchContext": {
         "stageName": "Round 3"
