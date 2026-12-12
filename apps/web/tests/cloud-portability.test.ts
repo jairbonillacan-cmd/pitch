@@ -160,15 +160,27 @@ describe("ADR-050 · Portabilidad e independencia de proveedor (sin lock-in Verc
     vi.stubEnv("CONTAINER_APP_NAME", "");
     vi.stubEnv("WEBSITE_SITE_NAME", "");
     vi.stubEnv("PITCHLAB_RUNTIME_LABEL", "");
+    vi.stubEnv("PITCHLAB_REVISION", "");
+    vi.stubEnv("VERCEL_GIT_COMMIT_SHA", "");
 
     const neutralRes = await healthGet(new Request("http://localhost:3000/api/health"));
     const neutral = await neutralRes.json();
-    expect(neutral).toEqual({ ok: true, service: "pitchlab-web", runtime: "node" });
+    expect(neutral).toEqual({ ok: true, service: "pitchlab-web", runtime: "node", revision: null });
 
     vi.stubEnv("PITCHLAB_RUNTIME_LABEL", "docker-vps");
+    vi.stubEnv("PITCHLAB_REVISION", "9DA90C49A1B2C3D4E5F60718293A4B5C6D7E8F90");
     const customRes = await healthGet(new Request("http://localhost:3000/api/health"));
     const custom = await customRes.json();
-    expect(custom).toEqual({ ok: true, service: "pitchlab-web", runtime: "docker-vps" });
+    expect(custom).toEqual({
+      ok: true,
+      service: "pitchlab-web",
+      runtime: "docker-vps",
+      revision: "9da90c49a1b2c3d4e5f60718293a4b5c6d7e8f90",
+    });
+
+    vi.stubEnv("PITCHLAB_REVISION", "no-es-un-sha");
+    const invalidRes = await healthGet(new Request("http://localhost:3000/api/health"));
+    expect((await invalidRes.json()).revision).toBeNull();
   });
 
   it("next.config.mjs agrega orígenes de media dinámicos a CSP img-src y quita Cloudflare cuando PITCHLAB_CAPTCHA_PROVIDER=none", async () => {

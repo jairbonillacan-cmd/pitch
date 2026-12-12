@@ -1337,7 +1337,7 @@ function ClubWorkspaceShellImpl({
                   homeNav?.resetFilters();
                   navigateTo("/app");
                 }}
-                className="pl-header-logo inline-flex items-center gap-2 no-underline shrink-0 min-h-11 [@media(min-width:769px)_and_(pointer:fine)]:min-h-9"
+                className="pl-header-logo inline-flex items-center gap-2 no-underline shrink-0 min-h-11"
                 aria-label="PitchLab Inicio"
               >
                 <BrandLogo variant="horizontal" width={120} height={24} alt="" />
@@ -1664,7 +1664,7 @@ function ClubWorkspaceShellImpl({
 
               <button
                 type="button"
-                className="pl-btn-glass pl-header-search text-[13px] min-h-11 [@media(min-width:768px)_and_(pointer:fine)]:min-h-10 px-2.5 sm:px-3 inline-flex items-center justify-between gap-2 min-w-0"
+                className="pl-btn-glass pl-header-search text-[13px] min-h-11 px-2.5 sm:px-3 inline-flex items-center justify-between gap-2"
                 aria-keyshortcuts={isApplePlatform ? "Meta+K" : "Control+K"}
                 onClick={() => {
                   requestFullShell();
@@ -1738,8 +1738,8 @@ function ClubWorkspaceShellImpl({
                       profileInitials
                     )}
                   </span>
-                  <span className="hidden sm:inline font-bold truncate max-w-[92px]" aria-hidden="true">{profileHandle}</span>
-                  <span className="hidden lg:inline-flex" aria-hidden="true">
+                  <span className="hidden sm:inline lg:hidden xl:inline font-bold truncate max-w-[92px]" aria-hidden="true">{profileHandle}</span>
+                  <span className="hidden xl:inline-flex" aria-hidden="true">
                     <UltraTag />
                   </span>
                 </>

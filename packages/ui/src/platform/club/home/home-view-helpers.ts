@@ -123,12 +123,18 @@ export function teamCode(team: PlatformGame["home"]): string {
   return team.shortName.slice(0, 3).toUpperCase();
 }
 
+export function formatConfirmedScore(score?: { home: number; away: number } | null): string | null {
+  if (!score || !Number.isSafeInteger(score.home) || !Number.isSafeInteger(score.away)) return null;
+  if (score.home < 0 || score.away < 0) return null;
+  return `${score.home} - ${score.away}`;
+}
+
 export function isEffectiveLiveGame(
   game: Pick<PlatformGame, "dayId" | "status">,
   today: string,
   entry?: LiveScoreboardEntry,
 ): boolean {
-  if (game.dayId < today) return false;
+  if (game.dayId < today || game.status === "FT" || entry?.phase === "final") return false;
   return (entry ? isLivePhaseActive(entry.phase) : false) || String(game.status) === "LIVE";
 }
 

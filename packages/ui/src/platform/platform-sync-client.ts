@@ -25,6 +25,9 @@ export interface ServerJournalRow {
 }
 
 export const SEAL_ERRORS: Readonly<Record<string, string>> = {
+  sin_sesion: "Tu sesión venció. Vuelve a entrar para guardar la selección.",
+  pase_requerido: "Necesitas un pase activo para guardar la selección.",
+  no_confirmado: "No pudimos confirmar el registro. Revisa Mi récord antes de volver a intentarlo.",
   partido_iniciado: "El partido ya empezó: no se puede sellar.",
   unidades_invalidas: "Las unidades deben estar entre 0.25u y 5u.",
   momio_invalido: "Momio inválido.",
@@ -114,20 +117,18 @@ export async function sealOnServer(
       : {}),
     note: entry.note,
   });
-  if (!res) return { ok: false };
-  if (res.status === 401 || res.status === 503) return { ok: false, reason: "sin_sesion" };
-  const raw: unknown = await res.json().catch(() => ({}));
-  if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
-    return { ok: false };
+  if (!res || res.status >= 500) return { ok: false, reason: "no_confirmado" };
+  if (res.status === 401) return { ok: false, reason: "sin_sesion" };
+  const raw: unknown = await res.json().catch(() => null);
+  if (raw && typeof raw === "object" && !Array.isArray(raw)) {
+    const id = Reflect.get(raw, "id");
+    if (res.ok && Reflect.get(raw, "ok") === true && typeof id === "string" && id.trim()) {
+      return { ok: true, id };
+    }
+    const reason = Reflect.get(raw, "reason");
+    if (typeof reason === "string" && Object.hasOwn(SEAL_ERRORS, reason)) return { ok: false, reason };
   }
-  const okVal: unknown = Reflect.get(raw, "ok");
-  const idVal: unknown = Reflect.get(raw, "id");
-  const reasonVal: unknown = Reflect.get(raw, "reason");
-  return {
-    ok: Boolean(okVal),
-    id: typeof idVal === "string" ? idVal : undefined,
-    reason: typeof reasonVal === "string" ? reasonVal : undefined,
-  };
+  return { ok: false, reason: "no_confirmado" };
 }
 
 export function buildSocialFeedQueryParams(

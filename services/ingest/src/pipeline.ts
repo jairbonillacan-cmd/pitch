@@ -2,6 +2,9 @@ import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "
 import { join } from "node:path";
 import {
   GameAnalysisSchema,
+  extraTimeExplainsScore,
+  fixtureIdentity,
+  SeasonFinalSchema,
   LeagueSnapshotSchema,
   asLeagueId,
   asSeasonId,
@@ -543,6 +546,8 @@ function writeFileAtomic(path: string, contents: string): void {
   void lastError;
 }
 export interface SeasonResultEntry {
+  aliases?: string[];
+  extraTimeScore?: { home: number; away: number };
   id: string;
   date: string;
   startTime: string;
@@ -567,16 +572,27 @@ export function writeSeasonResultsFile(
     season: string;
     updatedAt: string;
     games: readonly GameDTO[];
+    extraTimeById?: ReadonlyMap<string, { home: number; away: number }>;
   },
 ): string {
   const dir = join(snapshotsRoot, params.league);
   mkdirSync(dir, { recursive: true });
+  const outPath = join(dir, "season-results.json");
+  const previous = new Map<string, SeasonResultEntry>();
+  const identity = (row: SeasonResultEntry) => fixtureIdentity(params.league, params.season, row.homeTeam, row.awayTeam, row.startTime);
+  if (existsSync(outPath)) {
+    const prior: SeasonResultsFile = JSON.parse(readFileSync(outPath, "utf8"));
+    if (prior.league === params.league && prior.season === params.season) {
+      for (const row of prior.matches ?? []) {
+        if (SeasonFinalSchema.safeParse(row).success) previous.set(identity(row), row);
+      }
+    }
+  }
   const deduped = new Map<string, SeasonResultEntry>();
   for (const g of params.games) {
     if (g.status !== "final" || !g.result) continue;
     const date = g.startTime.slice(0, 10);
-    const key = `${date}|${g.home.id}|${g.away.id}`;
-    deduped.set(key, {
+    const row: SeasonResultEntry = {
       id: String(g.id),
       date,
       startTime: g.startTime,
@@ -586,7 +602,37 @@ export function writeSeasonResultsFile(
       homeScore: g.result.home,
       awayScore: g.result.away,
       neutralSite: Boolean(g.neutralSite),
-    });
+    };
+    const extra = params.extraTimeById?.get(row.id);
+    if (extra) row.extraTimeScore = extra;
+    SeasonFinalSchema.parse(row);
+    const key = identity(row);
+    const prior = deduped.get(key) ?? previous.get(key);
+    if (prior) {
+      if (prior.homeScore === row.homeScore && prior.awayScore === row.awayScore) {
+        if (!extra && prior.extraTimeScore) row.extraTimeScore = prior.extraTimeScore;
+      } else if (!extraTimeExplainsScore(row, prior.homeScore, prior.awayScore)) {
+        throw new Error("Marcadores finales incompatibles para " + row.id);
+      }
+      const aliases = [...new Set([prior.id, ...prior.aliases ?? []])].filter((id) => id !== row.id);
+      if (aliases.length) row.aliases = aliases;
+      if (params.league === "liga-mx" && (!row.round || row.round === "Liguilla") &&
+        prior.round && /^(Cuartos de final|Semifinales|Final)$/i.test(prior.round)) row.round = prior.round;
+    }
+    deduped.set(key, row);
+  }
+  const published = loadPreviousSnapshot(snapshotsRoot, params.league);
+  if (published && !published.isDemo && published.league === params.league) {
+    for (const game of published.games) {
+      if (game.status !== "final" || !game.result || game.league !== params.league) continue;
+      const row = deduped.get(fixtureIdentity(game.league, game.season, game.home.id, game.away.id, game.startTime));
+      if (!row) continue;
+      if ((game.result.home !== row.homeScore || game.result.away !== row.awayScore) &&
+          !extraTimeExplainsScore(row, game.result.home, game.result.away)) {
+        throw new Error("Marcadores publicados incompatibles para " + row.id);
+      }
+      if (game.id !== row.id && !row.aliases?.includes(game.id)) row.aliases = [...row.aliases ?? [], game.id];
+    }
   }
   const matches = [...deduped.values()].sort((a, b) => a.startTime.localeCompare(b.startTime));
   const payload: SeasonResultsFile = {
@@ -596,7 +642,6 @@ export function writeSeasonResultsFile(
     updatedAt: params.updatedAt,
     matches,
   };
-  const outPath = join(dir, "season-results.json");
   writeFileAtomic(outPath, JSON.stringify(payload, null, 2) + "\n");
   return outPath;
 }

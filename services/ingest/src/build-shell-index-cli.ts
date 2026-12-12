@@ -161,6 +161,10 @@ function main(): void {
     leagueCount: Object.keys(leagues).length,
     leagues,
   });
+  if (existsSync(outPath)) {
+    const previous = readFileSync(outPath, "utf8");
+    if (previous.replace(/"builtAt":"[^"]+"/, '"builtAt":"' + builtAt + '"') === json) return;
+  }
   writeFileSync(outPath, json);
   const sizeKb = Math.round(Buffer.byteLength(json, "utf8") / 1024);
   console.log(

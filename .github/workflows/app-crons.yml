@@ -2,6 +2,7 @@ name: App Crons (Portable ADR-050)
 
 on:
   schedule:
+    - cron: "13 */2 * * *"
     - cron: "0 12 * * *"
     - cron: "0 15 * * *"
     - cron: "0 16 * * *"
@@ -15,6 +16,7 @@ on:
         default: "settle-picks"
         type: choice
         options:
+          - transfer-coupons
           - settle-picks
           - tipster-payouts
           - push-alerts
@@ -45,21 +47,26 @@ jobs:
         run: |
           set -euo pipefail
           if [ -z "$CRON_SECRET" ]; then
-            echo "::notice title=CRON_SECRET faltante::Configura secrets.CRON_SECRET y vars.PITCHLAB_BASE_URL para habilitar crons portables."
-            exit 0
+            echo "::error title=CRON_SECRET faltante::Configura secrets.CRON_SECRET y vars.PITCHLAB_BASE_URL para habilitar crons portables."
+            exit 1
           fi
           BASE="${BASE_URL%/}"
           invoke() {
             local path="$1"
             echo "Ejecutando GET ${BASE}/api/cron/${path} ..."
-            curl -fsS --max-time 60 --retry 2 --retry-delay 3 \
+            curl -fsS --proto '=https' --max-time 100 \
               -H "Authorization: Bearer ${CRON_SECRET}" \
-              "${BASE}/api/cron/${path}"
-            echo ""
+              "${BASE}/api/cron/${path}" | jq -e --arg name "$path" '
+                if $name == "tipster-payouts" then
+                  ((.failed | type) == "array" and (.failed | length) == 0)
+                else
+                  (.ok == true and (.partial != true) and (.ranAtUtc | type) == "string")
+                end' >/dev/null
+            echo "Acuse válido de $path"
           }
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             if [ "${{ inputs.job }}" = "all" ]; then
-              for j in settle-picks tipster-payouts push-alerts weekly-digest monthly-record; do
+              for j in transfer-coupons settle-picks tipster-payouts push-alerts weekly-digest monthly-record; do
                 invoke "$j"
               done
             else
@@ -68,6 +75,7 @@ jobs:
             exit 0
           fi
           case "${{ github.event.schedule }}" in
+            "13 */2 * * *") invoke "transfer-coupons" ;;
             "0 12 * * *") invoke "settle-picks" ;;
             "0 15 * * *") invoke "tipster-payouts" ;;
             "0 16 * * *") invoke "push-alerts" ;;

@@ -1,5 +1,6 @@
 "use client";
 
+import { formatConfirmedScore } from "../home/home-view-helpers";
 import React from "react";
 import {
   canonicalGameHref,
@@ -136,8 +137,7 @@ export const LeagueHubSidebar = React.memo(function LeagueHubSidebar(
                         {featuredMatch.isLive ? (
                           <>
                             <strong className="is-live">
-                              {featuredMatch.liveEntry?.score?.home ?? featuredMatch.game.score?.home ?? 0} -{" "}
-                              {featuredMatch.liveEntry?.score?.away ?? featuredMatch.game.score?.away ?? 0}
+                              {formatConfirmedScore(featuredMatch.liveEntry?.score ?? featuredMatch.game.score) ?? "—"}
                             </strong>
                             <span className="is-live">En curso</span>
                           </>
@@ -409,7 +409,7 @@ export const LeagueHubSidebar = React.memo(function LeagueHubSidebar(
                             {group.games.map((game) => {
                               const href = canonicalGameHref(leagueSummary.league, game);
                               const isLive = String(game.status) === "LIVE";
-                              const isFt = game.status === "FT" && game.score !== undefined;
+                              const isFt = game.status === "FT";
                               return (
                                 <li key={game.id}>
                                   <a
@@ -439,7 +439,7 @@ export const LeagueHubSidebar = React.memo(function LeagueHubSidebar(
                                         </span>
                                         {isFt || isLive ? (
                                           <strong className="pl-lh-match-score num">
-                                            {game.score?.home ?? 0}
+                                            {game.score?.home ?? "—"}
                                           </strong>
                                         ) : null}
                                       </span>
@@ -456,7 +456,7 @@ export const LeagueHubSidebar = React.memo(function LeagueHubSidebar(
                                         </span>
                                         {isFt || isLive ? (
                                           <strong className="pl-lh-match-score num">
-                                            {game.score?.away ?? 0}
+                                            {game.score?.away ?? "—"}
                                           </strong>
                                         ) : null}
                                       </span>

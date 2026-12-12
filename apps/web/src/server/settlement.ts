@@ -1,10 +1,9 @@
-import { existsSync, readdirSync, readFileSync } from "node:fs";
-import path from "node:path";
-import { asMarketKey, LeagueSnapshotSchema, parseStrictFiniteNumber, selectionHolds } from "@pitchlab/contracts";
+import { asMarketKey, parseStrictFiniteNumber, selectionHolds } from "@pitchlab/contracts";
 import {
   and,
   eq,
   lte,
+  sql,
   recordMatchResults,
   sealedPicks,
   type ClosingOddsRow,
@@ -19,6 +18,7 @@ import type {
   SettledScoreRecordV6,
 } from "@pitchlab/spacetime/v6";
 import type { PlatformDataset } from "@pitchlab/ui/types";
+import { readFinalStats } from "./final-stats";
 import type { Mailer } from "./mailer";
 import {
   classifyPropMarketV6,
@@ -31,14 +31,9 @@ import {
 } from "./closing-odds";
 import { buildServerRawPlatformDataset } from "./platform-data";
 import { settleAndNotify, type PickResult } from "./pick-results";
-import { resolveSnapshotsRoot } from "./snapshots";
 
-export interface FinalMatchScore {
-  gameId: string;
-  home: number;
-  away: number;
-  observedAt: string | null;
-}
+export { loadFinalMatchScores, type FinalMatchScore } from "./final-scores";
+import { readFinalScores, type FinalMatchScore } from "./final-scores";
 
 export interface MatchFinalStatsV6 {
   readonly htScore?: { readonly home: number; readonly away: number } | null;
@@ -68,119 +63,6 @@ export interface GradeSelectionInput {
   finalStats?: MatchFinalStatsV6 | null;
   playerKey?: string | null;
   playerStatKey?: string | null;
-}
-
-function resolveHistoryRoot(): string {
-  return path.resolve(resolveSnapshotsRoot(), "..", "history");
-}
-
-export function loadFinalMatchScores(
-  snapshotsRoot: string = resolveSnapshotsRoot(),
-  historyRoot: string = resolveHistoryRoot(),
-): Map<string, FinalMatchScore> {
-  const scores = new Map<string, FinalMatchScore>();
-
-  if (existsSync(snapshotsRoot)) {
-    const leagues = readdirSync(snapshotsRoot, { withFileTypes: true }).filter((d) => d.isDirectory());
-    for (const leagueDir of leagues) {
-      const dirPath = path.join(snapshotsRoot, leagueDir.name);
-      const files = readdirSync(dirPath)
-        .filter(
-          (f) =>
-            f.endsWith(".json") &&
-            f !== "injuries.json" &&
-            f !== "market-pulse.json" &&
-            f !== "squads.json" &&
-            f !== "market-lines.json",
-        )
-        .sort((a, b) =>
-          a === "latest.json"
-            ? -1
-            : b === "latest.json"
-              ? 1
-              : a === "season-results.json"
-                ? -1
-                : b === "season-results.json"
-                  ? 1
-                  : b.localeCompare(a),
-        );
-
-      for (const file of files) {
-        try {
-          const rawObj = JSON.parse(readFileSync(path.join(dirPath, file), "utf8")) as {
-            games?: Array<{
-              id?: string;
-              status?: string;
-              result?: { home?: number; away?: number; observedAt?: string };
-            }>;
-          };
-          if (file === "season-results.json") {
-            for (const game of rawObj.games ?? []) {
-              if (!game?.id || game.status !== "final" || !game.result) continue;
-              const { home, away, observedAt } = game.result;
-              if (
-                typeof home !== "number" ||
-                typeof away !== "number" ||
-                !Number.isInteger(home) ||
-                !Number.isInteger(away) ||
-                home < 0 ||
-                away < 0
-              ) {
-                continue;
-              }
-              if (!scores.has(game.id)) {
-                scores.set(game.id, { gameId: game.id, home, away, observedAt: observedAt ?? null });
-              }
-            }
-            continue;
-          }
-          const parsed = LeagueSnapshotSchema.safeParse(rawObj);
-          if (!parsed.success) continue;
-          for (const game of parsed.data.games) {
-            if (game.status !== "final" || !game.result) continue;
-            const { home, away, observedAt } = game.result;
-            if (!Number.isInteger(home) || !Number.isInteger(away) || home < 0 || away < 0) continue;
-            if (!scores.has(game.id)) {
-              scores.set(game.id, { gameId: game.id, home, away, observedAt: observedAt ?? null });
-            }
-          }
-        } catch (err) {
-          void err;
-        }
-      }
-    }
-  }
-
-  if (existsSync(historyRoot)) {
-    const files = readdirSync(historyRoot).filter((f) => f.endsWith(".jsonl"));
-    for (const file of files) {
-      try {
-        const lines = readFileSync(path.join(historyRoot, file), "utf8").split(/\r?\n/);
-        for (const rawLine of lines) {
-          const trimmed = rawLine.trim();
-          if (!trimmed) continue;
-          const obj = JSON.parse(trimmed) as Record<string, unknown>;
-          const gameId = typeof obj.id === "string" ? obj.id : null;
-          const home = typeof obj.homeScore === "number" ? obj.homeScore : null;
-          const away = typeof obj.awayScore === "number" ? obj.awayScore : null;
-          if (!gameId || home === null || away === null || !Number.isInteger(home) || !Number.isInteger(away)) {
-            continue;
-          }
-          if (home < 0 || away < 0 || scores.has(gameId)) continue;
-          scores.set(gameId, {
-            gameId,
-            home,
-            away,
-            observedAt: typeof obj.availableAt === "string" ? obj.availableAt : null,
-          });
-        }
-      } catch (err) {
-        void err;
-      }
-    }
-  }
-
-  return scores;
 }
 
 function normalizeLookupToken(raw: string): string {
@@ -492,9 +374,11 @@ function gradeMatchMicroCountMarket(
   } else if (
     market === "booking_points" &&
     finalStats.yellowCardsHome !== undefined &&
-    finalStats.yellowCardsAway !== undefined
+    finalStats.yellowCardsAway !== undefined &&
+    finalStats.redCardsHome !== undefined &&
+    finalStats.redCardsAway !== undefined
   ) {
-    const reds = (finalStats.redCardsHome ?? 0) + (finalStats.redCardsAway ?? 0);
+    const reds = finalStats.redCardsHome + finalStats.redCardsAway;
     observed = 10 * (finalStats.yellowCardsHome + finalStats.yellowCardsAway) + 25 * reds;
   }
 
@@ -761,6 +645,9 @@ export function evaluateSettledProspectiveQuotesV6(params: {
 }
 
 export interface SettlementRunReport {
+  partial: boolean;
+  failures: string[];
+  sourceIssues: { files: number; rows: number; conflicts: number };
   checkedPending: number;
   settledSingles: number;
   settledParlays: number;
@@ -768,6 +655,9 @@ export interface SettlementRunReport {
   emailed: number;
   closingOddsCaptured: number;
   skippedUnresolved: number;
+  pendingWithoutScore: number;
+  pendingWithoutGrade: number;
+  oldestPendingHours: number;
   prospectiveEvaluation?: ProspectiveQuotesEvaluationReportV6 | null;
 }
 
@@ -786,16 +676,17 @@ export async function runPickSettlement(
   const now = options.now ?? new Date();
   const dataset = buildServerRawPlatformDataset();
 
-  const closingOddsCaptured = await syncPreKickoffClosingOdds(db, dataset, now).catch(() => 0);
-  const scores = loadFinalMatchScores(options.snapshotsRoot, options.historyRoot);
+  const failures = new Set<string>();
+  const closingOddsCaptured = await syncPreKickoffClosingOdds(db, dataset, now).catch(() => {
+    failures.add("closing_odds");
+    return 0;
+  });
+  const { scores, issues: sourceIssues } = readFinalScores(options.snapshotsRoot, options.historyRoot);
 
-  const resultInputs = Array.from(scores.values()).map((s) => ({
-    gameId: s.gameId,
-    home: s.home,
-    away: s.away,
-  }));
-  if (resultInputs.length > 0) {
-    await recordMatchResults(db, resultInputs, now).catch(() => undefined);
+  const resultInputs = Array.from(scores.values()).filter((s) => /^[a-zA-Z0-9._-]{1,128}$/.test(s.gameId));
+  for (let i = 0; i < resultInputs.length; i += 500) {
+    await recordMatchResults(db, resultInputs.slice(i, i + 500), now).catch(() => failures.add("record_results"));
+    if (failures.has("record_results")) break;
   }
 
   const prospectiveEvaluation =
@@ -807,34 +698,6 @@ export async function runPickSettlement(
         })
       : null;
 
-  const pending = await db
-    .select()
-    .from(sealedPicks)
-    .where(and(eq(sealedPicks.status, "pending"), lte(sealedPicks.kickoffAt, now)));
-
-  if (pending.length === 0) {
-    return {
-      checkedPending: 0,
-      settledSingles: 0,
-      settledParlays: 0,
-      updatedPartialParlays: 0,
-      emailed: 0,
-      closingOddsCaptured,
-      skippedUnresolved: 0,
-      ...(prospectiveEvaluation ? { prospectiveEvaluation } : {}),
-    };
-  }
-
-  const allGameIds = new Set<string>();
-  for (const row of pending) {
-    allGameIds.add(row.gameId);
-    if (Array.isArray(row.parlayLegs)) {
-      for (const leg of row.parlayLegs) {
-        if (leg?.gameId) allGameIds.add(leg.gameId);
-      }
-    }
-  }
-  const closingRows: ClosingOddsRow[] = await listClosingOddsForGames(db, Array.from(allGameIds));
   const gamesById = new Map(dataset.games.map((g) => [g.id, g]));
 
   let settledSingles = 0;
@@ -842,201 +705,246 @@ export async function runPickSettlement(
   let updatedPartialParlays = 0;
   let emailed = 0;
   let skippedUnresolved = 0;
+  let pendingWithoutScore = 0;
+  let pendingWithoutGrade = 0;
+  let oldestPendingHours = 0;
+  function unresolved(kickoff: Date, missingScore: boolean) {
+    oldestPendingHours = Math.max(oldestPendingHours, Math.floor((now.getTime() - kickoff.getTime()) / 3_600_000));
+    if (missingScore) pendingWithoutScore++;
+    else pendingWithoutGrade++;
+    skippedUnresolved++;
+  }
 
-  for (const row of pending) {
-    if (row.pickKind === "parlay" && Array.isArray(row.parlayLegs) && row.parlayLegs.length >= 2) {
-      const legs = row.parlayLegs as SealedParlayLegSpec[];
-      const prevResults = new Map(
-        ((row.parlayLegResults as SealedParlayLegResult[] | null) ?? []).map((r) => [r.pickId, r]),
-      );
-      const nextResults: SealedParlayLegResult[] = [];
-      let anyLost = false;
-      let allGraded = true;
+  let checkedPending = 0;
+  let cursor: string | undefined;
+  while (true) {
+    const pending = await db.select().from(sealedPicks)
+      .where(and(eq(sealedPicks.status, "pending"), lte(sealedPicks.kickoffAt, now),
+        cursor ? sql`${sealedPicks.id} > ${cursor}` : undefined))
+      .orderBy(sealedPicks.id).limit(40);
+    if (!pending.length) break;
+    cursor = pending.at(-1)?.id;
+    checkedPending += pending.length;
+    const allGameIds = new Set<string>();
+    for (const row of pending) {
+      allGameIds.add(row.gameId);
+      if (Array.isArray(row.parlayLegs)) {
+        for (const leg of row.parlayLegs) {
+          if (leg?.gameId) allGameIds.add(leg.gameId);
+        }
+      }
+    }
+    const closingRows: ClosingOddsRow[] = await listClosingOddsForGames(db, Array.from(allGameIds));
+    const statsByGame = await readFinalStats(db, allGameIds, scores).catch(() => {
+      failures.add("final_stats");
+      return new Map<string, MatchFinalStatsV6>();
+    });
+    for (const row of pending) {
+      if (row.pickKind === "parlay" && Array.isArray(row.parlayLegs) && row.parlayLegs.length >= 2) {
+        const legs = row.parlayLegs as SealedParlayLegSpec[];
+        const prevResults = new Map(
+          ((row.parlayLegResults as SealedParlayLegResult[] | null) ?? []).map((r) => [r.pickId, r]),
+        );
+        const nextResults: SealedParlayLegResult[] = [];
+        let anyLost = false;
+        let allGraded = true;
 
-      for (const leg of legs) {
-        const cached = prevResults.get(leg.pickId);
-        if (cached) {
-          nextResults.push(cached);
-          if (cached.status === "lost") anyLost = true;
-          continue;
-        }
-        const score = scores.get(leg.gameId);
-        if (!score) {
-          allGraded = false;
-          continue;
-        }
-        const legOutcome = gradeSelection(
-          {
+        for (const leg of legs) {
+          const cached = prevResults.get(leg.pickId);
+          if (cached) {
+            nextResults.push(cached);
+            if (cached.status === "lost") anyLost = true;
+            continue;
+          }
+          const score = scores.get(leg.gameId);
+          if (!score) {
+            allGraded = false;
+            continue;
+          }
+          const legOutcome = gradeSelection(
+            {
+              market: leg.market,
+              selection: leg.selection,
+              line: leg.line,
+              pickLabel: leg.pickLabel,
+            },
+            score.home,
+            score.away,
+            options.finalStatsByGame?.get(leg.gameId) ?? statsByGame.get(leg.gameId) ?? null,
+          );
+          if (!legOutcome) {
+            allGraded = false;
+            continue;
+          }
+          const closing = findClosingQuoteForPick(closingRows, {
+            gameId: leg.gameId,
             market: leg.market,
             selection: leg.selection,
             line: leg.line,
-            pickLabel: leg.pickLabel,
-          },
-          score.home,
-          score.away,
-          options.finalStatsByGame?.get(leg.gameId) ?? null,
-        );
-        if (!legOutcome) {
-          allGraded = false;
+          });
+          const legClosingRef = closing ? (closing.fairDecimal ?? closing.decimalOdds) : null;
+          const legClv = legClosingRef
+            ? computeCredibleClvPctV6(leg.fairDecimal, legClosingRef, false)
+            : null;
+          nextResults.push({
+            pickId: leg.pickId,
+            gameId: leg.gameId,
+            status: legOutcome,
+            homeScore: score.home,
+            awayScore: score.away,
+            closingDecimal: legClosingRef,
+            clvPct: legClv,
+            settledAt: now.toISOString(),
+          });
+          if (legOutcome === "lost") anyLost = true;
+        }
+
+        const finalStatus: PickResult | null = anyLost
+          ? "lost"
+          : allGraded
+            ? nextResults.every((r) => r.status === "void")
+              ? "void"
+              : "won"
+            : null;
+
+        if (!finalStatus) {
+          if (nextResults.length > prevResults.size) {
+            const updated = await db
+              .update(sealedPicks)
+              .set({ parlayLegResults: nextResults })
+              .where(and(eq(sealedPicks.id, row.id), eq(sealedPicks.status, "pending"),
+                sql`coalesce(jsonb_array_length(${sealedPicks.parlayLegResults}), 0) = ${prevResults.size}`))
+              .returning({ id: sealedPicks.id });
+            updatedPartialParlays += updated.length;
+          } else {
+            unresolved(row.kickoffAt, legs.some((leg) => !prevResults.has(leg.pickId) && !scores.has(leg.gameId)));
+          }
           continue;
         }
-        const closing = findClosingQuoteForPick(closingRows, {
-          gameId: leg.gameId,
-          market: leg.market,
-          selection: leg.selection,
-          line: leg.line,
-        });
-        const legClosingRef = closing ? (closing.fairDecimal ?? closing.decimalOdds) : null;
-        const legClv = legClosingRef
-          ? computeCredibleClvPctV6(leg.fairDecimal, legClosingRef, false)
-          : null;
-        nextResults.push({
-          pickId: leg.pickId,
-          gameId: leg.gameId,
-          status: legOutcome,
-          homeScore: score.home,
-          awayScore: score.away,
-          closingDecimal: legClosingRef,
-          clvPct: legClv,
-          settledAt: now.toISOString(),
-        });
-        if (legOutcome === "lost") anyLost = true;
-      }
 
-      const finalStatus: PickResult | null = anyLost
-        ? "lost"
-        : allGraded
-          ? nextResults.every((r) => r.status === "void")
-            ? "void"
-            : "won"
+        const activeLegs = legs.filter((l) => nextResults.find((r) => r.pickId === l.pickId)?.status !== "void");
+        const allLegsHaveClosing =
+          activeLegs.length > 0 &&
+          activeLegs.every((l) => nextResults.find((r) => r.pickId === l.pickId)?.closingDecimal != null);
+        const closingDecimal = allLegsHaveClosing
+          ? parseStrictFiniteNumber(
+              activeLegs
+                .reduce((acc, l) => acc * (nextResults.find((r) => r.pickId === l.pickId)!.closingDecimal ?? 1), 1)
+                .toFixed(3),
+            )
           : null;
 
-      if (!finalStatus) {
-        if (nextResults.length > prevResults.size) {
-          await db
-            .update(sealedPicks)
-            .set({ parlayLegResults: nextResults })
-            .where(and(eq(sealedPicks.id, row.id), eq(sealedPicks.status, "pending")));
-          updatedPartialParlays += 1;
-        } else {
-          skippedUnresolved += 1;
+        const userDec = parseStrictFiniteNumber(row.userDecimal) ?? 0;
+        const refFair = closingDecimal ?? (parseStrictFiniteNumber(row.fairDecimal) ?? 0);
+        const clvPct = computeCredibleClvPctV6(userDec, refFair, true);
+
+        const res = await settleAndNotify(db, mailer, {
+          userId: row.userId,
+          pickId: row.pickId,
+          result: finalStatus,
+          clvPct,
+          closingDecimal,
+          parlayLegResults: nextResults,
+          isParlay: true,
+          now,
+        });
+        if (res.settled) {
+          settledParlays += 1;
+          if (res.notice === "error") failures.add("email");
+          if (res.notice === "enviado") emailed += 1;
+          if (options.onSettled) {
+            await options.onSettled({ userId: row.userId, status: finalStatus, pickLabel: row.pickLabel }).catch(() => failures.add("settled_hook"));
+          }
         }
         continue;
       }
 
-      const activeLegs = legs.filter((l) => nextResults.find((r) => r.pickId === l.pickId)?.status !== "void");
-      const allLegsHaveClosing =
-        activeLegs.length > 0 &&
-        activeLegs.every((l) => nextResults.find((r) => r.pickId === l.pickId)?.closingDecimal != null);
-      const closingDecimal = allLegsHaveClosing
-        ? parseStrictFiniteNumber(
-            activeLegs
-              .reduce((acc, l) => acc * (nextResults.find((r) => r.pickId === l.pickId)!.closingDecimal ?? 1), 1)
-              .toFixed(3),
-          )
-        : null;
+      const score = scores.get(row.gameId);
+      if (!score) {
+        unresolved(row.kickoffAt, true);
+        continue;
+      }
 
-      const userDec = parseStrictFiniteNumber(row.userDecimal) ?? 0;
-      const refFair = closingDecimal ?? (parseStrictFiniteNumber(row.fairDecimal) ?? 0);
-      const clvPct = computeCredibleClvPctV6(userDec, refFair, true);
+      let market = row.pickMarket;
+      let selection = row.pickSelection;
+      let line = row.pickLine !== null && row.pickLine !== undefined ? parseStrictFiniteNumber(row.pickLine) : null;
+
+      if (!market || !selection) {
+        const catGame = gamesById.get(row.gameId);
+        const catPick = catGame?.picks.find((p) => p.id === row.pickId || p.label === row.pickLabel);
+        if (catPick) {
+          market = catPick.market ?? market;
+          selection = catPick.selectionKey;
+          line = catPick.line ?? line;
+        } else {
+          const catRow = catGame?.markets.find((m) => m.label === row.pickLabel);
+          if (catRow) {
+            market = catRow.market;
+            selection = catRow.selection;
+            line = catRow.line ?? line;
+          }
+        }
+      }
+
+      const result = gradeSelection(
+        { market, selection, line, pickLabel: row.pickLabel },
+        score.home,
+        score.away,
+        options.finalStatsByGame?.get(row.gameId) ?? statsByGame.get(row.gameId) ?? null,
+      );
+      if (!result) {
+        unresolved(row.kickoffAt, false);
+        continue;
+      }
+
+      const closing = findClosingQuoteForPick(closingRows, {
+        gameId: row.gameId,
+        market,
+        selection,
+        line,
+      });
+      const closingRef = closing ? (closing.fairDecimal ?? closing.decimalOdds) : null;
+      const clvPct = computeCredibleClvPctV6(
+        parseStrictFiniteNumber(row.userDecimal) ?? 0,
+        closingRef ?? (parseStrictFiniteNumber(row.fairDecimal) ?? 0),
+        false,
+      );
 
       const res = await settleAndNotify(db, mailer, {
         userId: row.userId,
         pickId: row.pickId,
-        result: finalStatus,
+        result,
         clvPct,
-        closingDecimal,
-        parlayLegResults: nextResults,
-        isParlay: true,
+        closingDecimal: closingRef,
+        isParlay: false,
         now,
       });
       if (res.settled) {
-        settledParlays += 1;
+        settledSingles += 1;
+        if (res.notice === "error") failures.add("email");
         if (res.notice === "enviado") emailed += 1;
         if (options.onSettled) {
-          await options.onSettled({ userId: row.userId, status: finalStatus, pickLabel: row.pickLabel }).catch(() => undefined);
-        }
-      }
-      continue;
-    }
-
-    const score = scores.get(row.gameId);
-    if (!score) {
-      skippedUnresolved += 1;
-      continue;
-    }
-
-    let market = row.pickMarket;
-    let selection = row.pickSelection;
-    let line = row.pickLine !== null && row.pickLine !== undefined ? parseStrictFiniteNumber(row.pickLine) : null;
-
-    if (!market || !selection) {
-      const catGame = gamesById.get(row.gameId);
-      const catPick = catGame?.picks.find((p) => p.id === row.pickId || p.label === row.pickLabel);
-      if (catPick) {
-        market = catPick.market ?? market;
-        selection = catPick.selectionKey;
-        line = catPick.line ?? line;
-      } else {
-        const catRow = catGame?.markets.find((m) => m.label === row.pickLabel);
-        if (catRow) {
-          market = catRow.market;
-          selection = catRow.selection;
-          line = catRow.line ?? line;
+          await options.onSettled({ userId: row.userId, status: result, pickLabel: row.pickLabel }).catch(() => failures.add("settled_hook"));
         }
       }
     }
 
-    const result = gradeSelection(
-      { market, selection, line, pickLabel: row.pickLabel },
-      score.home,
-      score.away,
-      options.finalStatsByGame?.get(row.gameId) ?? null,
-    );
-    if (!result) {
-      skippedUnresolved += 1;
-      continue;
-    }
-
-    const closing = findClosingQuoteForPick(closingRows, {
-      gameId: row.gameId,
-      market,
-      selection,
-      line,
-    });
-    const closingRef = closing ? (closing.fairDecimal ?? closing.decimalOdds) : null;
-    const clvPct = computeCredibleClvPctV6(
-      parseStrictFiniteNumber(row.userDecimal) ?? 0,
-      closingRef ?? (parseStrictFiniteNumber(row.fairDecimal) ?? 0),
-      false,
-    );
-
-    const res = await settleAndNotify(db, mailer, {
-      userId: row.userId,
-      pickId: row.pickId,
-      result,
-      clvPct,
-      closingDecimal: closingRef,
-      isParlay: false,
-      now,
-    });
-    if (res.settled) {
-      settledSingles += 1;
-      if (res.notice === "enviado") emailed += 1;
-      if (options.onSettled) {
-        await options.onSettled({ userId: row.userId, status: result, pickLabel: row.pickLabel }).catch(() => undefined);
-      }
-    }
+    if (pending.length < 40) break;
   }
-
   return {
-    checkedPending: pending.length,
+    partial: failures.size > 0 || Object.values(sourceIssues).some((count) => count > 0),
+    failures: [...failures],
+    sourceIssues,
+    checkedPending,
     settledSingles,
     settledParlays,
     updatedPartialParlays,
     emailed,
     closingOddsCaptured,
     skippedUnresolved,
+    pendingWithoutScore,
+    pendingWithoutGrade,
+    oldestPendingHours,
     ...(prospectiveEvaluation ? { prospectiveEvaluation } : {}),
   };
 }

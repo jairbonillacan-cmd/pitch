@@ -42,6 +42,7 @@ const ACCESS_BETA: ViewerAccess = {
 };
 
 afterEach(() => {
+  vi.useRealTimers();
   clearEspnNewsCacheForTest();
   mocks.getViewerAccess.mockReset();
   resetRateLimitsForTests();
@@ -336,4 +337,15 @@ describe("Noticias reales de liga y resumen editorial dentro de PitchLab", () =>
     });
     expect(items).toEqual([]);
   });
+});
+
+it("limita los reintentos por liga tras un fallo y se recupera", async () => {
+  vi.useFakeTimers();
+  const fetcher = vi.fn().mockRejectedValueOnce(new Error("403")).mockResolvedValue({ articles: [] });
+  await fetchEspnLeagueNews("nfl", null, fetcher);
+  await fetchEspnLeagueNews("nfl", null, fetcher);
+  expect(fetcher).toHaveBeenCalledTimes(1);
+  vi.advanceTimersByTime(61_000);
+  await fetchEspnLeagueNews("nfl", null, fetcher);
+  expect(fetcher).toHaveBeenCalledTimes(2);
 });

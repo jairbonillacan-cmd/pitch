@@ -29,3 +29,4 @@ export * from "./competitions";
 export * from "./branded.js";
 export * from "./league-capabilities.js";
 export * from "./avatar-presets";
+export * from "./season-result";

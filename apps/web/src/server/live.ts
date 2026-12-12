@@ -575,7 +575,8 @@ export async function getLiveMatchDetail(gameId: string, deps: LiveDeps = defaul
     cached(deps, `live:incidents:${gameId}`, finished ? TTL.finished : TTL.incidentsLive, async () =>
       parseIncidents(await providerGet<BzList<BzLiveIncident>>(deps, `/events/${eventId}/incidents/`)),
     ),
-    cached(deps, `live:stats-raw:${gameId}`, finished ? TTL.finished : TTL.statsLive, async () => ({
+    cached(deps, finished ? `live:stats-final:${gameId}` : `live:stats-raw:${gameId}`, finished ? TTL.finished : TTL.statsLive, async () => ({
+      finalEntry: finished ? entry : null,
       raw: await providerGet<BzLiveStats>(deps, `/events/${eventId}/stats/`),
     })),
     wantRich

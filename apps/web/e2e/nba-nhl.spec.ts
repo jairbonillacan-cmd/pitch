@@ -44,9 +44,9 @@ const NHL_WITH_OT =
   ) ?? NHL_SNAP.games.find((g) => g.status === "scheduled" && Boolean(NHL_SNAP.analyses[g.id]))!;
 
 const EMPTY_GAME = (() => {
-  const nbaMissing = NBA_SNAP.games.find((g) => !NBA_SNAP.analyses[g.id]);
+  const nbaMissing = NBA_SNAP.games.find((g) => g.status === "scheduled" && !NBA_SNAP.analyses[g.id]);
   if (nbaMissing) return { league: "nba" as const, game: nbaMissing };
-  const nhlMissing = NHL_SNAP.games.find((g) => !NHL_SNAP.analyses[g.id]);
+  const nhlMissing = NHL_SNAP.games.find((g) => g.status === "scheduled" && !NHL_SNAP.analyses[g.id]);
   if (nhlMissing) return { league: "nhl" as const, game: nhlMissing };
   return null;
 })();

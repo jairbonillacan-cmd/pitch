@@ -503,6 +503,14 @@ describe("Parlay oficial del día y generador personal (Punto 4)", () => {
     );
     expect(parlaysHtml).toContain("Generador automático");
     expect(parlaysHtml).toContain("Armar a mano");
+    expect(parlaysHtml).toContain("El boleto se borra al recargar");
+    const account = renderToStaticMarkup(
+      <PlatformProvider dataset={dataset} initialRole="member" accountsEnabled viewerVia="account"
+        viewerIdentity={{ handle: "demo", displayName: "Demo", initials: "D", referralCode: null }}>
+        <ParlayBuilderClubView />
+      </PlatformProvider>,
+    );
+    expect(account).toContain("El borrador dura 30 minutos");
     expect(parlaysHtml).toContain("Cuota meta");
     expect(parlaysHtml).toContain("~5.0×");
     expect(parlaysHtml).toContain("Todas las ligas");

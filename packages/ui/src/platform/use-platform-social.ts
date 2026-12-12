@@ -249,8 +249,11 @@ export function usePlatformSocial(params: UsePlatformSocialParams) {
               setJournal((prev) =>
                 prev.map((j) => (j.id === sealedEntryToSync!.id ? { ...j, id: sealRes.id! } : j)),
               );
-            } else if (sealRes.reason && sealRes.reason !== "sin_sesion") {
+            } else {
               setJournal((prev) => prev.filter((j) => j.id !== sealedEntryToSync!.id));
+              setSocialPosts((prev) => prev.filter((p) => p.id !== tempId));
+              pushToast("No se publicó el pick. Revisa el registro en Mi récord antes de volver a intentarlo.", "warning");
+              return;
             }
           }
           const res = await postJson("/api/social/posts", {

@@ -423,7 +423,7 @@ export function PlansAndReferralsSection({
             Menos de $10 pesos al día por todos los picks, parlays sin límite y la comunidad.
             {paymentMode === "transfer"
               ? " Precios con IVA incluido · activación por transferencia SPEI o cupón en Beta 1.0."
-              : " Incluye IVA y factura CFDI."}
+              : " Incluye IVA y CFDI bajo solicitud."}
           </p>
         </div>
 

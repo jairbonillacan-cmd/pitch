@@ -21,6 +21,7 @@ export type ScheduledEmailKind =
   | "payment_receipt"
   | "renewal_reminder"
   | "access_expired"
+  | "transfer_coupon"
   | "transfer_rejected"
   | "referral_signed_up"
   | "tipster_activated"
@@ -112,7 +113,7 @@ export async function listActiveEmailReservations(
 export async function listDuePendingEmails(
   db: Db,
   maxSendAt: Date,
-  limit = 50,
+  limit = 40,
 ): Promise<
   Array<{
     id: string;
@@ -140,7 +141,7 @@ export async function listDuePendingEmails(
     .innerJoin(users, eq(users.id, scheduledEmails.userId))
     .where(and(eq(scheduledEmails.status, "pending"), lte(scheduledEmails.sendAt, maxSendAt)))
     .orderBy(asc(scheduledEmails.sendAt))
-    .limit(limit);
+    .limit(Math.max(1, Math.min(40, limit)));
 }
 export interface EmailPreferences {
   pickResults: boolean;

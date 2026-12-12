@@ -44,6 +44,7 @@ function buildSyntheticFixture() {
       path.join(dir, "latest.json"),
       JSON.stringify({
         league: id,
+        updatedAt: "2026-11-22T18:00:00.000Z",
         games: [
           {
             id: `${id}.g1`,
@@ -56,7 +57,9 @@ function buildSyntheticFixture() {
       }),
       "utf8",
     );
-    shellLeagues[id] = { state: "ok", generatedAt: "2026-11-22T18:00:00.000Z" };
+    shellLeagues[id] = {
+      state: "ok", data: { generatedAt: "2026-11-22T18:00:00.000Z", games: [{ id: id + ".g1" }] },
+    };
   }
 
   writeFileSync(
@@ -221,5 +224,20 @@ test("runDataIntegrityAudit fails on missing WebP icon across theme variants (Ch
     assert.ok(report.errors.some((e) => e.includes("icons-dark/64/interfaz/search.webp")));
   } finally {
     rmSync(fixture, { recursive: true, force: true });
+  }
+});
+
+test("rechaza el índice si cambian la revisión temporal o los partidos de un corte", () => {
+  const root = buildSyntheticFixture();
+  try {
+    const file = path.join(root, "data/snapshots/shell-index.json");
+    const raw = JSON.parse(readFileSync(file, "utf8"));
+    raw.leagues["liga-1"].data.generatedAt = "2026-11-22T12:00Z";
+    raw.leagues["liga-2"].data.games[0].id = "otro";
+    writeFileSync(file, JSON.stringify(raw));
+    const report = runDataIntegrityAudit(root);
+    assert.equal(report.errors.filter((e) => e.includes("Índice desactualizado")).length, 2);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
   }
 });

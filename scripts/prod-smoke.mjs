@@ -23,7 +23,7 @@ export function parseExtraHeader(raw) {
   return name && value ? { [name]: value } : {};
 }
 
-export async function runSmoke(baseUrl, { fetchImpl = fetch, sessionCookie = "", extraHeaders = {} } = {}) {
+export async function runSmoke(baseUrl, { fetchImpl = fetch, sessionCookie = "", extraHeaders = {}, expectedRevision = "" } = {}) {
   const base = baseUrl.replace(/\/+$/, "");
   const results = [];
   const rawFetch = fetchImpl;
@@ -38,6 +38,9 @@ export async function runSmoke(baseUrl, { fetchImpl = fetch, sessionCookie = "",
   const healthBody = await health.json().catch(() => null);
   check(results, "GET /api/health", health.status === 200 && healthBody?.ok === true, `status=${health.status}`);
 
+  if (expectedRevision) {
+    check(results, "Revisión desplegada", healthBody?.revision === expectedRevision, "revisión esperada del despliegue");
+  }
   const home = await fetchImpl(`${base}/`, { redirect: "manual" });
   check(results, "GET / responde 200", home.status === 200, `status=${home.status}`);
   check(results, "HSTS", Boolean(home.headers.get("strict-transport-security")), "strict-transport-security");
@@ -86,6 +89,7 @@ export async function runSmoke(baseUrl, { fetchImpl = fetch, sessionCookie = "",
 async function main() {
   const baseUrl = process.argv[2] ?? process.env.PITCHLAB_SMOKE_URL ?? "https://pitchlab.mx";
   const { blockedByEdge, edge, results } = await runSmoke(baseUrl, {
+    expectedRevision: process.env.EXPECTED_REVISION ?? "",
     sessionCookie: process.env.PITCHLAB_SMOKE_SESSION_COOKIE ?? "",
     extraHeaders: parseExtraHeader(process.env.PITCHLAB_SMOKE_BYPASS_HEADER ?? ""),
   });

@@ -90,14 +90,14 @@ export function keepCurrentSeason(events: readonly BzSeasonEvent[], refMs: numbe
     .sort((a, b) => a.event_date.localeCompare(b.event_date));
 }
 
-export function mapBzzoiroStatus(ev: BzSeasonEvent): GameDTO["status"] {
+export function mapBzzoiroStatus(ev: BzSeasonEvent): GameDTO["status"] | null {
   const s = ev.status.toLowerCase().replace(/[^a-z]/g, "");
-  const hasScore = typeof ev.home_score === "number" && typeof ev.away_score === "number";
-  if (s === "finished" || s === "ended" || s === "aet" || s === "ap" || s === "awarded") return hasScore ? "final" : "scheduled";
+  const hasScore = [ev.home_score, ev.away_score].every((v) => typeof v === "number" && Number.isSafeInteger(v) && v >= 0);
+  if (s === "finished" || s === "ended" || s === "aet" || s === "ap" || s === "awarded") return hasScore ? "final" : null;
   if (s === "postponed" || s === "suspended" || s === "interrupted" || s === "delayed") return "postponed";
   if (s === "canceled" || s === "cancelled" || s === "abandoned") return "canceled";
   if (s === "notstarted" || s === "scheduled" || s === "tbd") return "scheduled";
-  return "in_progress";
+  return ["live", "inprogress", "firsthalf", "secondhalf", "halftime", "break", "extratime", "penalties"].includes(s) ? "in_progress" : null;
 }
 
 const STAGE_LABELS_ES: Readonly<Record<string, string>> = {
@@ -242,6 +242,7 @@ export function normalizeBzzoiroSeason(
     const startMs = Date.parse(ev.event_date);
     const startTime = new Date(startMs).toISOString();
     const status = mapBzzoiroStatus(ev);
+    if (!status) continue;
     const homeSlug = String(home.id).split(".")[1]!;
     const awaySlug = String(away.id).split(".")[1]!;
 

@@ -571,6 +571,7 @@ async function ingestBzzoiroCompetition(
   const bzTeamIdByTeamId = new Map<string, number>();
   const coachIdByTeamId = new Map<string, number>();
   const allGames: GameDTO[] = [];
+  const extraTimeById = new Map<string, { home: number; away: number }>();
   const contextByGameId = new Map<string, MatchPreGameContext>();
   const h2hByGameId = new Map<
     string,
@@ -717,6 +718,10 @@ async function ingestBzzoiroCompetition(
           }
         : {}),
     };
+    const extra = ev.extra_time_score;
+    if (dto.result && dto.result.home === dto.result.away && typeof extra?.home === "number" && typeof extra.away === "number") {
+      extraTimeById.set(dto.id, { home: extra.home, away: extra.away });
+    }
     allGames.push(dto);
   }
 
@@ -831,6 +836,7 @@ async function ingestBzzoiroCompetition(
     season: meta.season,
     updatedAt,
     games: allGames,
+    extraTimeById,
   });
 
   let squadsCount = 0;
@@ -1021,7 +1027,7 @@ async function ingestConcacafEspnCompetition(
     if (!snap) continue;
     for (const g of snap.games) {
       for (const side of [g.home, g.away]) {
-        if (side.logoUrl) {
+        if (side.logoUrl?.startsWith("https://sports.bzzoiro.com/img/team/")) {
           crossClubLogo.set(slugifyTeamName(side.name), side.logoUrl);
           crossClubLogo.set(slugifyTeamName(side.shortName), side.logoUrl);
         }
@@ -1087,8 +1093,8 @@ async function ingestConcacafEspnCompetition(
     const homeTeamId = asTeamId(`${league}.${homeSlug}`);
     const awayTeamId = asTeamId(`${league}.${awaySlug}`);
 
-    const homeLogo = crossClubLogo.get(homeSlug) ?? homeComp.team.logo ?? undefined;
-    const awayLogo = crossClubLogo.get(awaySlug) ?? awayComp.team.logo ?? undefined;
+    const homeLogo = crossClubLogo.get(homeSlug) ?? getBzzoiroTeamEmblemUrl("liga-mx", homeSlug) ?? getBzzoiroTeamEmblemUrl("mls", homeSlug) ?? undefined;
+    const awayLogo = crossClubLogo.get(awaySlug) ?? getBzzoiroTeamEmblemUrl("liga-mx", awaySlug) ?? getBzzoiroTeamEmblemUrl("mls", awaySlug) ?? undefined;
 
     const homeTeam: Team = {
       id: homeTeamId,

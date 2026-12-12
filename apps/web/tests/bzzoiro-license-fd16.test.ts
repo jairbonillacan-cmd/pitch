@@ -915,6 +915,8 @@ describe("Licencia Bzzoiro v4.0 y FD-16 · player-live-stats.ts (puente NBA y pe
       },
     ];
 
+    const duplicate = [seeds[0]!, { ...seeds[0]!, teamSlug: "other-team" }];
+    expect(loadNbaGuardedPropsBridge({ seeds: duplicate, injuries: [], minMinutes: 0 })).toEqual([]);
     const guarded = loadNbaGuardedPropsBridge({
       seeds,
       minMinutes: 18,

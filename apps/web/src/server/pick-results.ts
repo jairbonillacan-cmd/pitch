@@ -2,6 +2,7 @@ import { parseStrictFiniteNumber } from "@pitchlab/contracts";
 import {
   and,
   createPlatformNotification,
+  withDbTransaction,
   eq,
   getEmailPreferences,
   sealedPicks,
@@ -124,7 +125,7 @@ export async function notifyPickGraded(db: Db, mailer: Mailer, pick: SettledPick
     journalUrl: `${siteUrl()}/app/lab`,
     settingsUrl: `${siteUrl()}/app/account?tab=prefs`,
   });
-  await mailer.send({
+  const receipt = await mailer.send({
     to: user.email,
     subject,
     html,
@@ -132,7 +133,7 @@ export async function notifyPickGraded(db: Db, mailer: Mailer, pick: SettledPick
     idempotencyKey: `pick-graded:${pick.id}`,
     tags: [{ name: "tipo", value: "pick_graded" }],
   });
-  return "enviado";
+  return receipt.id ? "enviado" : "sin_correo";
 }
 
 export async function settleAndNotify(
@@ -149,17 +150,17 @@ export async function settleAndNotify(
     now: Date;
   },
 ): Promise<{ settled: boolean; notice: PickNotice | "error" }> {
-  const pick = await settleSealedPick(db, input);
-  if (!pick) return { settled: false, notice: "sin_aviso" };
+  const committed = await withDbTransaction(db, async (tx) => {
+    const pick = await settleSealedPick(tx, input);
+    if (!pick) return null;
 
-  const pushTitle =
-    pick.status === "won"
-      ? "Pick ganado en tu récord"
-      : pick.status === "lost"
-        ? "Pick calificado como perdido"
-        : "Pick calificado como nulo (push)";
-  try {
-    await createPlatformNotification(db, {
+    const pushTitle =
+      pick.status === "won"
+        ? "Pick ganado en tu récord"
+        : pick.status === "lost"
+          ? "Pick calificado como perdido"
+          : "Pick calificado como nulo (push)";
+    const inbox = await createPlatformNotification(tx, {
       userId: pick.userId,
       kind: "pick_settled",
       dedupeKey: `pick:${pick.id}:${pick.status}`,
@@ -171,16 +172,18 @@ export async function settleAndNotify(
       },
       now: input.now,
     });
-  } catch (error) {
-    logSecurityEvent("warn", "pick_settled_inbox_failed", { pickId: pick.id, userId: pick.userId, error });
-  }
+    if (!inbox.ok) throw new Error("No se pudo registrar la notificación de liquidación");
+    return { pick, pushTitle };
+  });
+  if (!committed) return { settled: false, notice: "sin_aviso" };
+  const { pick, pushTitle } = committed;
 
   await sendPushToUsers(db, [pick.userId], "picks", {
     title: pushTitle,
     body: `${pick.pickLabel} · ${pick.matchLabel}`,
     url: "/app/lab",
     tag: `pick-${pick.id}`,
-  }).catch(() => undefined);
+  }).catch(() => logSecurityEvent("warn", "pick_push_failed", { pickId: pick.id }));
 
   try {
     return { settled: true, notice: await notifyPickGraded(db, mailer, pick) };

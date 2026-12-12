@@ -768,14 +768,14 @@ export function SpeiTransferPricingIsland({
                 >
                   <div style={{ display: "flex", flexDirection: "column", gap: 4, maxWidth: 680 }}>
                     <strong style={{ fontSize: 14, color: "var(--pl-success)" }}>
-                      Pago confirmado · Te enviamos tu cupón por correo
+                      Pago confirmado · Cupón generado
                     </strong>
                     <p style={{ margin: 0, fontSize: 13, color: "var(--pl-text-secondary)", lineHeight: 1.5 }}>
                       Revisa tu bandeja (remitente <strong className="num">noreply@pitchlab.mx</strong>). Tu cupón es de un solo uso
                       {latestApproved.couponExpiresAtIso
                         ? ` y tiene vigencia hasta el ${formatIsoDateEsMx(latestApproved.couponExpiresAtIso)}`
                         : ""}
-                      . Canjéalo para activar tus días pagados.
+                      . Canjéalo para activar tus días pagados. Si no llega, solicita ayuda con tu referencia sin repetir el pago.
                     </p>
                   </div>
                   <a className="pl-lp-btn pl-lp-btn-primary" href="/canjear" data-spei-go-redeem="">

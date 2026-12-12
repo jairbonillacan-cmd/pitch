@@ -241,7 +241,7 @@ export function readMarketLinesOddsInput(raw: unknown): MarketLinesOddsInput | n
   if (typeof raw !== "object" || raw === null) return null;
   const updatedAt = "updatedAt" in raw && typeof raw.updatedAt === "string" ? raw.updatedAt : null;
   const lines = "lines" in raw && Array.isArray(raw.lines) ? raw.lines.length : 0;
-  if (updatedAt === null || lines === 0) return null;
+  if (updatedAt === null || !Number.isFinite(Date.parse(updatedAt)) || !("lines" in raw) || !Array.isArray(raw.lines)) return null;
   return { updatedAtUtc: updatedAt, linesCount: lines };
 }
 

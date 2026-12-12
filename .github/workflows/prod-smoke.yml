@@ -38,6 +38,8 @@ jobs:
 
       - name: Ejecutar sondas
         env:
+          PITCHLAB_SMOKE_STRICT: "1"
+          EXPECTED_REVISION: ${{ github.event.sha || github.sha }}
           PITCHLAB_SMOKE_URL: ${{ github.event.inputs.url || vars.PITCHLAB_SMOKE_URL || 'https://pitchlab.mx' }}
           PITCHLAB_SMOKE_SESSION_COOKIE: ${{ secrets.PITCHLAB_SMOKE_SESSION_COOKIE }}
           PITCHLAB_SMOKE_BYPASS_HEADER: ${{ secrets.PITCHLAB_SMOKE_BYPASS_HEADER }}

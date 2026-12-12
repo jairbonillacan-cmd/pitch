@@ -78,7 +78,7 @@ export function BetaPinModalBase({
             </div>
             <button
               type="button"
-              className="pl-btn-glass min-h-11 min-w-11 sm:min-h-9 sm:min-w-9 px-2.5 inline-flex items-center justify-center"
+              className="pl-btn-glass min-h-11 min-w-11 px-2.5 inline-flex items-center justify-center"
               aria-label="Cerrar acceso con PIN"
               onClick={onClose}
             >

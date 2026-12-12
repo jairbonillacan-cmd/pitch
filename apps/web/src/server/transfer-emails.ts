@@ -1,5 +1,9 @@
 import {
   accessUntil,
+  accessCoupons,
+  scheduledEmails,
+  transferPaymentRequests,
+  lte,
   and,
   claimEmail,
   eq,
@@ -106,6 +110,7 @@ async function reserveOrScheduleEmail(
       idempotencyKey: `${input.kind}:${input.userId}:${input.cycleKey}`,
       tags: [{ name: "tipo", value: input.kind }],
     });
+    if (!id?.trim()) throw new Error("Sin acuse de correo");
     await markEmail(db, rowId, { status: shouldSchedule ? "scheduled" : "sent", providerId: id });
   } catch (error) {
     logSecurityEvent("error", "transfer_email_dispatch_failed", {
@@ -118,24 +123,53 @@ async function reserveOrScheduleEmail(
   }
 }
 
+type CouponDelivery = "accepted" | "pending" | "failed" | "already_approved";
+
 export async function sendTransferApprovedEmails(
-  _db: Db,
+  db: Db,
   mailer: Mailer,
   approved: Extract<ApproveTransferResult, { ok: true }>,
   now: Date,
-): Promise<void> {
-  if (approved.alreadyApproved) return;
-  const { request, coupon, user } = approved;
-  const baseUrl = siteUrl();
-  const planName =
-    request.planInterval === "annual"
-      ? `${MEMBERSHIP_SPEC.name} anual`
-      : `${MEMBERSHIP_SPEC.name} mensual`;
-  const amountLabel = formatMxnAmountLabel(request.amountCentavosMxn);
-  const expiresAt =
-    coupon.expiresAt ?? new Date(now.getTime() + TRANSFER_COUPON_VALIDITY_DAYS * DAY_MS);
+): Promise<CouponDelivery> {
+  if (approved.alreadyApproved) return "already_approved";
+  return deliverCoupon(db, mailer, approved.request.id, approved.user.id, now);
+}
 
+async function deliverCoupon(db: Db, mailer: Mailer, requestId: string, userId: string, now: Date): Promise<CouponDelivery> {
   try {
+    const [reservation] = await db.update(scheduledEmails)
+      .set({ sendAt: new Date(now.getTime() + 30 * 60_000) })
+      .where(and(eq(scheduledEmails.userId, userId), eq(scheduledEmails.cycleKey, requestId),
+        eq(scheduledEmails.kind, "transfer_coupon"), eq(scheduledEmails.status, "pending"), lte(scheduledEmails.sendAt, now)))
+      .returning();
+    if (!reservation) return "pending";
+    const [context] = await db.select({
+      request: transferPaymentRequests, coupon: accessCoupons, user: { email: users.email, displayName: users.displayName },
+    }).from(transferPaymentRequests)
+      .innerJoin(users, eq(users.id, transferPaymentRequests.userId))
+      .innerJoin(accessCoupons, eq(accessCoupons.id, transferPaymentRequests.issuedCouponId))
+      .where(and(eq(transferPaymentRequests.id, requestId), eq(transferPaymentRequests.userId, userId),
+        eq(transferPaymentRequests.status, "approved"), eq(accessCoupons.restrictedToUserId, userId)))
+      .limit(1);
+    if (!context || !context.coupon.active || context.coupon.redeemedCount > 0 ||
+        (context.coupon.expiresAt && context.coupon.expiresAt <= now)) {
+      await markEmail(db, reservation.id, { status: "canceled" });
+      return "failed";
+    }
+    if (now.getTime() - reservation.createdAt.getTime() >= 20 * 3_600_000) {
+      await markEmail(db, reservation.id, { status: "failed" });
+      return "failed";
+    }
+    const { request, coupon, user } = context;
+    const baseUrl = siteUrl();
+    const planName =
+      request.planInterval === "annual"
+        ? `${MEMBERSHIP_SPEC.name} anual`
+        : `${MEMBERSHIP_SPEC.name} mensual`;
+    const amountLabel = formatMxnAmountLabel(request.amountCentavosMxn);
+    const expiresAt =
+      coupon.expiresAt ?? new Date(now.getTime() + TRANSFER_COUPON_VALIDITY_DAYS * DAY_MS);
+
     const rendered = await renderEmail("transfer-coupon", {
       name: firstName(user.displayName),
       planName,
@@ -147,7 +181,7 @@ export async function sendTransferApprovedEmails(
       redeemUrl: `${baseUrl}/canjear?codigo=${encodeURIComponent(coupon.code)}`,
     });
 
-    await mailer.send({
+    const { id } = await mailer.send({
       from: noreplySender(),
       to: user.email,
       subject: rendered.subject,
@@ -156,12 +190,12 @@ export async function sendTransferApprovedEmails(
       idempotencyKey: `transfer-coupon:${request.id}`,
       tags: [{ name: "tipo", value: "transfer_coupon" }],
     });
-  } catch (error) {
-    logSecurityEvent("error", "transfer_coupon_email_failed", {
-      requestId: request.id,
-      userId: user.id,
-      error,
-    });
+    if (!id?.trim()) return "pending";
+    await markEmail(db, reservation.id, { status: "sent", providerId: id });
+    return "accepted";
+  } catch {
+    logSecurityEvent("error", "transfer_coupon_email_failed", { requestId });
+    return "pending";
   }
 }
 
@@ -418,19 +452,36 @@ export async function sendTipsterManualPayoutEmail(
   }
 }
 
+export async function retryDueCoupons(db: Db, mailer: Mailer, now: Date) {
+  const rows = await db.select({ userId: scheduledEmails.userId, requestId: scheduledEmails.cycleKey })
+    .from(scheduledEmails).where(and(eq(scheduledEmails.status, "pending"),
+      eq(scheduledEmails.kind, "transfer_coupon"), lte(scheduledEmails.sendAt, now)))
+    .orderBy(scheduledEmails.sendAt, scheduledEmails.id).limit(40);
+  const counts = { checked: rows.length, accepted: 0, pending: 0, failed: 0 };
+  for (const row of rows) {
+    const status = await deliverCoupon(db, mailer, row.requestId, row.userId, now);
+    if (status !== "already_approved") counts[status]++;
+  }
+  return counts;
+}
+
 export async function dispatchDueScheduledEmails(
   db: Db,
   mailer: Mailer,
   now: Date = new Date(),
 ): Promise<number> {
   const maxSendAt = new Date(now.getTime() + RESEND_WINDOW_MS);
-  const rows = await listDuePendingEmails(db, maxSendAt, 50);
+  const rows = await listDuePendingEmails(db, maxSendAt, 40);
   const mode = paymentMode();
   const baseUrl = siteUrl();
   let dispatched = 0;
 
   for (const row of rows) {
     try {
+      if (row.kind === "transfer_coupon") {
+        if (row.sendAt <= now && await deliverCoupon(db, mailer, row.cycleKey, row.userId, now) === "accepted") dispatched++;
+        continue;
+      }
       let rendered: { subject: string; html: string; text: string } | null = null;
       const endsAt = await accessUntil(db, row.userId, now);
       const name = firstName(row.displayName);
@@ -467,6 +518,7 @@ export async function dispatchDueScheduledEmails(
         idempotencyKey: `${row.kind}:${row.userId}:${row.cycleKey}`,
         tags: [{ name: "tipo", value: row.kind }],
       });
+      if (!id?.trim()) throw new Error("Sin acuse de correo");
       await markEmail(db, row.id, { status: shouldSchedule ? "scheduled" : "sent", providerId: id });
       dispatched += 1;
     } catch (error) {

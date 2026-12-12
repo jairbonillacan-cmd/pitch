@@ -1079,6 +1079,15 @@
   font-weight: 600;
   color: var(--pl-text-muted);
 }
+.pl-match-crumb .pl-match-crumb-link,
+.pl-match-hero-name .pl-team-link,
+.pl-match-hero .pl-match-hero-league {
+  display: inline-flex;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  align-items: center;
+  justify-content: center;
+}
 .pl-match-crumb-link {
   display: inline-flex;
   align-items: center;

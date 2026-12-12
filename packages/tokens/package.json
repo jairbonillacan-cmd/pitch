@@ -9,6 +9,7 @@
     "./theme.css": "./dist/theme.css"
   },
   "scripts": {
+    "postinstall": "node scripts/generate.mjs",
     "build": "node scripts/generate.mjs && tsc --noEmit",
     "test": "node scripts/generate.mjs && vitest run",
     "typecheck": "node scripts/generate.mjs && tsc --noEmit",

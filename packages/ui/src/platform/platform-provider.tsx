@@ -78,6 +78,7 @@ import {
   checkParlayCompatibility,
   computeParlaySummary,
 } from "./parlay-engine";
+import { useParlayDraft } from "./hooks/useParlayDraft";
 import { reparentDeletedComment } from "./club/comment-tree";
 import { INITIAL_SOCIAL_POSTS } from "./spacetime-catalog";
 import { attachExamplePostPicks } from "./community-examples";
@@ -306,6 +307,8 @@ export function PlatformProvider({
   onNavigate,
   onPrefetchRoute,
   onRequestFullShell,
+  onRequestDraftCatalog,
+  draftCatalog,
   onSubmitPinOverride,
   onLogoutOverride,
   children,
@@ -324,6 +327,8 @@ export function PlatformProvider({
   onNavigate?: (href: string) => void;
   onPrefetchRoute?: (href: string) => void;
   onRequestFullShell?: () => void;
+  onRequestDraftCatalog?: () => void;
+  draftCatalog?: readonly PlatformGame[] | null;
   onSubmitPinOverride?: (code: string, nextPath: string) => Promise<PinUnlockResult>;
   onLogoutOverride?: () => Promise<void>;
   children: React.ReactNode;
@@ -377,9 +382,6 @@ export function PlatformProvider({
   const hasAccountSessionAuth = Boolean(accountsEnabled && effectiveViewerVia === "account");
   const upgradeHref = hasAccountSession ? "/app/account?tab=plan" : "/signup";
   const [oddsFormat, setOddsFormatState] = useState<OddsFormat>("american");
-  const [parlayLegs, setParlayLegs] = useState<ParlayLeg[]>([]);
-  const [allowSgp, setAllowSgp] = useState<boolean>(false);
-  const [parlayStakeUnits, setParlayStakeUnits] = useState<number>(1.0);
   const [journal, setJournal] = useState<JournalEntry[]>([]);
   const [socialPosts, setSocialPosts] = useState<SocialPost[]>(() =>
     attachExamplePostPicks(INITIAL_SOCIAL_POSTS, incomingRawDataset.games),
@@ -827,6 +829,16 @@ export function PlatformProvider({
     [],
   );
 
+  const onDraftDiscarded = useCallback(() => {
+    pushToast("El borrador del parlay venció o sus selecciones cambiaron. Arma un boleto nuevo.");
+  }, [pushToast]);
+  const { parlayLegs, setParlayLegs, allowSgp, setAllowSgp, parlayStakeUnits, setParlayStakeUnits } = useParlayDraft(
+    hasAccountSessionAuth && viewerRole !== "visitor" && !rawDataset.isServerRedactedForVisitor ? inboxScopeKey : null,
+    draftCatalog === undefined ? rawDataset.games : draftCatalog,
+    onRequestDraftCatalog,
+    onDraftDiscarded,
+  );
+
   const setViewerRole = useCallback(
     (role: ViewerRole) => {
       if (!allowRoleSimulation) return;
@@ -1127,6 +1139,33 @@ export function PlatformProvider({
     [parlayLegs.length, pushToast],
   );
 
+  const saveJournalEntry = useCallback(
+    async (entry: JournalEntry, message: string, onSaved: () => void) => {
+      let confirmed = entry;
+      if (hasAccountSessionAuth && entry.status === "pending") {
+        if (inFlightSealIdsRef.current.has(entry.pickId)) return;
+        inFlightSealIdsRef.current.add(entry.pickId);
+        try {
+          const res = await sealOnServer(entry);
+          if (!res.ok || !res.id) {
+            if (res.reason === "pase_requerido") notifyPlanUpdatedIfExpired(403, "pase_requerido");
+            const reason = res.reason ?? "no_confirmado";
+            pushToast(SEAL_ERRORS[reason] ?? "No se pudo guardar.", res.reason === "ya_sellado" ? "default" : "warning");
+            return;
+          }
+          confirmed = { ...entry, id: res.id };
+        } finally {
+          inFlightSealIdsRef.current.delete(entry.pickId);
+        }
+      }
+      setJournal((prev) => [confirmed, ...prev.filter((item) => item.id !== confirmed.id)]);
+      onSaved();
+      triggerHaptic(10);
+      pushToast(message, "success");
+    },
+    [hasAccountSessionAuth, pushToast],
+  );
+
   const sealPickToJournal = useCallback(
     (pick: MatchPick, units: number, userDecimal: number, note?: string) => {
       const pFair = 1 / Math.max(1.04, pick.fairDecimal);
@@ -1161,45 +1200,14 @@ export function PlatformProvider({
         sealedAtIso: new Date().toISOString(),
         note: sanitizeJournalDisplayNote(note) ?? undefined,
       };
-      const hadInParlay = parlayLegs.some((leg) => leg.pick.id === pick.id);
-      const previousLegs = parlayLegs;
-      if (hasAccountSessionAuth && entry.status === "pending") {
-        if (inFlightSealIdsRef.current.has(pick.id)) {
-          return;
+      void saveJournalEntry(entry, `Pick registrado en tu bitácora (${entry.units}u).`, () => {
+        if (parlayLegs.some((leg) => leg.pick.id === pick.id)) {
+          setParlayLegs((prev) => prev === parlayLegs ? prev.filter((leg) => leg.pick.id !== pick.id) : prev);
         }
-        inFlightSealIdsRef.current.add(pick.id);
-      }
-      setJournal((prev) => [entry, ...prev]);
-      if (hadInParlay) {
-        setParlayLegs((prev) => prev.filter((leg) => leg.pick.id !== pick.id));
-      }
-      setComposerPick(null);
-      triggerHaptic(10);
-      pushToast(`Pick registrado en tu bitácora (${entry.units}u).`, "success");
-      if (hasAccountSessionAuth && entry.status === "pending") {
-        void sealOnServer(entry)
-          .then((res) => {
-            if (res.ok && res.id) {
-              setJournal((prev) => prev.map((j) => (j.id === entry.id ? { ...j, id: res.id! } : j)));
-            } else if (res.reason === "ya_sellado") {
-              pushToast(SEAL_ERRORS.ya_sellado, "default");
-            } else if (res.reason && res.reason !== "sin_sesion") {
-              if (res.reason === "pase_requerido") {
-                notifyPlanUpdatedIfExpired(403, "pase_requerido");
-              }
-              setJournal((prev) => prev.filter((j) => j.id !== entry.id));
-              if (hadInParlay) {
-                setParlayLegs(previousLegs);
-              }
-              pushToast(SEAL_ERRORS[res.reason] ?? "No se pudo sellar el pick.", "warning");
-            }
-          })
-          .finally(() => {
-            inFlightSealIdsRef.current.delete(pick.id);
-          });
-      }
+        setComposerPick((prev) => prev?.id === pick.id ? null : prev);
+      });
     },
-    [dataset.games, pushToast, hasAccountSessionAuth, parlayLegs],
+    [dataset.games, saveJournalEntry, parlayLegs, setParlayLegs],
   );
 
   const sealParlayToJournal = useCallback(
@@ -1311,43 +1319,11 @@ export function PlatformProvider({
         sealedAtIso: new Date().toISOString(),
         note: cleanNote,
       };
-      const previousLegs = parlayLegs;
-      const sealedLegsCount = previousLegs.length;
-      if (hasAccountSessionAuth) {
-        if (inFlightSealIdsRef.current.has(canonicalPickId)) {
-          return;
-        }
-        inFlightSealIdsRef.current.add(canonicalPickId);
-      }
-      setJournal((prev) => [entry, ...prev]);
-      setParlayLegs([]);
-      triggerHaptic(10);
-      pushToast(
-        `Boleto combinado de ${sealedLegsCount} selecciones sellado en Mi récord.`,
-        "success",
-      );
-      if (hasAccountSessionAuth) {
-        void sealOnServer(entry)
-          .then((res) => {
-            if (res.ok && res.id) {
-              setJournal((prev) => prev.map((j) => (j.id === entry.id ? { ...j, id: res.id! } : j)));
-            } else if (res.reason === "ya_sellado") {
-              pushToast(SEAL_ERRORS.ya_sellado, "default");
-            } else if (res.reason && res.reason !== "sin_sesion") {
-              if (res.reason === "pase_requerido") {
-                notifyPlanUpdatedIfExpired(403, "pase_requerido");
-              }
-              setJournal((prev) => prev.filter((j) => j.id !== entry.id));
-              setParlayLegs(previousLegs);
-              pushToast(SEAL_ERRORS[res.reason] ?? "No se pudo sellar el parlay.", "warning");
-            }
-          })
-          .finally(() => {
-            inFlightSealIdsRef.current.delete(canonicalPickId);
-          });
-      }
+      void saveJournalEntry(entry, `Boleto combinado de ${parlayLegs.length} selecciones sellado en Mi récord.`, () => {
+        setParlayLegs((prev) => prev === parlayLegs ? [] : prev);
+      });
     },
-    [parlayLegs, parlaySummary, dataset.games, hasAccountSessionAuth, pushToast],
+    [parlayLegs, parlaySummary, dataset.games, saveJournalEntry, pushToast, setParlayLegs],
   );
 
   const exportJournalCsv = useCallback((): string => {

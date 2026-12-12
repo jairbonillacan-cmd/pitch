@@ -1,3 +1,4 @@
+import { playerExistsInSnapshots } from "./team-profile";
 import fs from "node:fs";
 import path from "node:path";
 import { safeStatMtimeMs } from "./perf-cache";
@@ -756,6 +757,7 @@ export function loadPlayerPropStreakCards(maxCards = 36): ExplorerStreakCard[] {
     for (const item of grouped.values()) {
       if (item.series.length === 0) continue;
       const playerSlug = slugifyPlayerName(item.player);
+      if (!playerExistsInSnapshots("nba", item.teamSlug, playerSlug)) continue;
       const id = `nba:${item.teamSlug}:${playerSlug}`;
       if (seenCardIds.has(id)) continue;
       seenCardIds.add(id);
@@ -1118,6 +1120,7 @@ export function loadStructuredPlayerProps(options: {
     const pSlug =
       nbaPlayerSlugByKey.get(`${bp.teamSlug.toLowerCase()}|${normKey(bp.player)}`) ??
       slugifyPlayerName(bp.player);
+    if (!playerExistsInSnapshots("nba", bp.teamSlug, pSlug)) continue;
     const id = `nba-prop:${matchInfo.gameId}:${bp.teamSlug}:${pSlug}:${code.toLowerCase()}`;
     if (seenIds.has(id)) continue;
     seenIds.add(id);

@@ -40,6 +40,7 @@ import {
   formatLiveChipPhase,
   formatMonthHeading,
   isEffectiveLiveGame,
+  formatConfirmedScore,
   leagueLabelOf,
   leagueLogoOf,
   parseIsoYearMonth,
@@ -102,7 +103,7 @@ function MatchChipButton({
   const homeCode = teamCode(game.home);
   const awayCode = teamCode(game.away);
   const time = formatGameKickoffTime(game, userTimezone);
-  const scoreText = score ? `${score.home} - ${score.away}` : null;
+  const scoreText = formatConfirmedScore(score);
   const livePhaseLabel = formatLiveChipPhase(entry);
   const matchHref = canonicalGameHref(game.league, game);
 
@@ -137,7 +138,7 @@ function MatchChipButton({
               logoUrl={game.home.logoUrl}
               size={20}
             />
-            <span className="pl-home-chip-score is-live num">{scoreText ?? "0 - 0"}</span>
+            <span className="pl-home-chip-score is-live num">{scoreText ?? "—"}</span>
             <TeamBadge
               league={game.league}
               slug={game.away.slug}

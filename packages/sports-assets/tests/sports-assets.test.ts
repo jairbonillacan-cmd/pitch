@@ -100,7 +100,13 @@ describe("@pitchlab/sports-assets", () => {
       expect(existsSync(resolve(snapshotsRoot, league, "latest.json"))).toBe(true);
     }
 
-    let verifiedClubs = 0;
+    const registry = Object.keys(BZZOIRO_TEAM_IDS).filter((key) => leagues.includes(key.split(".")[0]!));
+    expect(registry.length).toBeGreaterThanOrEqual(100);
+    for (const key of registry) {
+      const [league, slug] = key.split(".");
+      expect(getBzzoiroTeamId(league!, slug!), key).toBeGreaterThan(0);
+    }
+    expect(getBzzoiroTeamId("liga-mx", "club-inexistente")).toBeNull();
     for (const league of leagues) {
       const snapshotPath = resolve(snapshotsRoot, league, "latest.json");
       const snapshot = JSON.parse(readFileSync(snapshotPath, "utf8")) as {
@@ -114,6 +120,7 @@ describe("@pitchlab/sports-assets", () => {
         slugs.add(game.home.slug ?? game.home.id.split(".")[1]);
         slugs.add(game.away.slug ?? game.away.id.split(".")[1]);
       }
+      expect(slugs.size, league).toBeGreaterThanOrEqual(2);
       for (const slug of slugs) {
         const id = getBzzoiroTeamId(league, slug);
         const url = getBzzoiroTeamEmblemUrl(league, slug);
@@ -125,10 +132,8 @@ describe("@pitchlab/sports-assets", () => {
         expect(resolved.src).toBe(url);
         expect(resolved.isExternal).toBe(true);
         expect(resolved.fallbackSrc).toBe(getEmblemPath(league, slug));
-        verifiedClubs += 1;
       }
     }
-    expect(verifiedClubs).toBeGreaterThanOrEqual(100);
 
     expect(getBzzoiroTeamId("liga-mx", "monarcas-morelia")).toBe(4215);
     expect(getBzzoiroTeamId("serie-a", "chievo-verona")).toBe(1273);

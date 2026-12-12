@@ -8,6 +8,7 @@ import {
   DataHealthReportSchema,
   evaluateFreshnessStatus,
   getLeagueCapability,
+  isOverdueEvent,
   isLeagueHealthyForUi,
   isTier1League,
   LeagueInjuriesFileSchema,
@@ -286,11 +287,8 @@ export function loadServerDataHealthReport(nowMs: number = Date.now()): DataHeal
     let calendarioCell: LeagueDataTypeCell;
     if (snapParsed?.success) {
       const snap = snapParsed.data;
-      const hasOverdueUnfinished = snap.games.some((g) => {
-        if (g.status === "final") return false;
-        const ko = Date.parse(g.startTime);
-        return Number.isFinite(ko) && nowMs - ko > 4 * 3_600_000;
-      });
+      const overdue = snap.games.filter((g) => isOverdueEvent(leagueKey, g.status, g.startTime, nowMs)).length;
+      const hasOverdueUnfinished = overdue > 0;
       const { warningHours, staleHours } = resolveTierCalendarioThresholds(
         leagueKey,
         hasOverdueUnfinished,
@@ -299,7 +297,7 @@ export function loadServerDataHealthReport(nowMs: number = Date.now()): DataHeal
       const prevErr = prevRow?.cells.calendario.lastError ?? null;
       calendarioCell = {
         dataType: "calendario",
-        status: evaluateFreshnessStatus({
+        status: hasOverdueUnfinished && !prevErr ? "stale" : evaluateFreshnessStatus({
           ageHours,
           warningHours,
           staleHours,
@@ -311,7 +309,7 @@ export function loadServerDataHealthReport(nowMs: number = Date.now()): DataHeal
         sourceLabel: snap.source || capability.providers.schedule,
         recordsCount: snap.games.length,
         ...(hasOverdueUnfinished
-          ? { note: "Partidos iniciados hace >4 h pendientes de marcador final" }
+          ? { note: `Partidos pendientes de resultado: ${overdue}` }
           : {}),
         lastError: prevErr,
       };
@@ -408,7 +406,7 @@ export function loadServerDataHealthReport(nowMs: number = Date.now()): DataHeal
       readJsonIfExists<unknown>(path.join(snapshotsRoot, leagueKey, "market-lines.json")),
     );
     const oddsEntry =
-      marketLines?.updatedAtUtc &&
+      marketLines?.updatedAtUtc && marketLines.linesCount > 0 &&
       (!ledgerOdds || Date.parse(marketLines.updatedAtUtc) > Date.parse(ledgerOdds.updatedAtUtc))
         ? {
             updatedAtUtc: marketLines.updatedAtUtc,
@@ -439,6 +437,18 @@ export function loadServerDataHealthReport(nowMs: number = Date.now()): DataHeal
         sourceLabel: oddsEntry.sourceLabel,
         recordsCount: offSeasonExpired ? 0 : oddsEntry.count,
         ...(offSeasonExpired ? { note: "Fuera de temporada · sin partidos próximos" } : {}),
+        lastError: prevOddsErr,
+      };
+    } else if (marketLines?.linesCount === 0) {
+      momiosCell = {
+        dataType: "momios",
+        status: prevOddsErr ? "error" : "pending_source",
+        updatedAtUtc: marketLines.updatedAtUtc,
+        ageHours: computeDataAgeHours(marketLines.updatedAtUtc, nowMs),
+        maxHours: momiosThresholds.staleHours,
+        sourceLabel: "Bzzoiro multi-casa",
+        recordsCount: 0,
+        note: "Archivo publicado sin cuotas",
         lastError: prevOddsErr,
       };
     } else if (!capability.hasOddsIngest) {

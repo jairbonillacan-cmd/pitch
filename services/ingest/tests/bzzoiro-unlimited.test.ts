@@ -2443,12 +2443,12 @@ describe("Bzzoiro Unlimited · 4. NBA /basketball/api/v2/ (odds, box-score, play
       },
       "/basketball/api/v2/players/?team_id=101&limit=30": {
         results: [
-          { id: 5001, name: "Jayson Tatum", position: "SF", status: "available" },
-          { id: 5002, name: "Kristaps Porzingis", position: "C", status: "available" },
+          { id: 5001, team_id: 101, name: "Jayson Tatum", position: "SF", status: "available" },
+          { id: 5002, team_id: 101, name: "Kristaps Porzingis", position: "C", status: "available" },
         ],
       },
       "/basketball/api/v2/players/?team_id=102&limit=30": {
-        results: [],
+        results: [{ id: 5001, team_id: 101, name: "Jayson Tatum" }],
       },
       "/basketball/api/v2/players/5001/games/?limit=15": {
         results: [
@@ -2481,6 +2481,7 @@ describe("Bzzoiro Unlimited · 4. NBA /basketball/api/v2/ (odds, box-score, play
     expect(bundle.standings).toHaveLength(2);
     expect(bundle.pregameByGameId.get("nba-2026-11-22-mia-bos")?.officials).toEqual(["Marc Davis"]);
     expect(bundle.marketLines).toHaveLength(1);
+    expect(new Set(bundle.propSeeds.map((seed) => seed.teamSlug)).size).toBe(1);
     expect(bundle.propSeeds.length).toBeGreaterThanOrEqual(4);
     expect(bundle.propSeeds.every((s) => s.player === "Jayson Tatum")).toBe(true);
     expect(calls).not.toContain("/basketball/api/v2/players/5002/games/?limit=15");

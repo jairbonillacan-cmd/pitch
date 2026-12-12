@@ -522,6 +522,7 @@ export function ParlayBuilderClubView(): React.JSX.Element {
     dataset,
     viewerRole,
     hasAccountSession,
+    hasAccountSessionAuth,
     upgradeHref,
     oddsFormat,
     riskPreference,
@@ -1387,8 +1388,10 @@ export function ParlayBuilderClubView(): React.JSX.Element {
             <div className="pl-pb-header-copy">
               <h1 className="pl-pb-title">Armar parlay</h1>
               <p className="pl-pb-subtitle">
-                Genera una combinada calibrada en segundos o elige entre 2 y {MAX_PARLAY_LEGS}{" "}
-                selecciones partido por partido.
+                Elige de 2 a {MAX_PARLAY_LEGS} selecciones o genera una combinada.{" "}
+                {hasAccountSessionAuth && viewerRole !== "visitor" && !dataset.isServerRedactedForVisitor
+                  ? "El borrador dura 30 minutos en esta pestaña si las cuotas siguen vigentes."
+                  : "El boleto se borra al recargar la página."}
               </p>
             </div>
 

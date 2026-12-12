@@ -1649,6 +1649,8 @@ export async function fetchBzzoiroNbaPlayerGames(
 }
 
 export interface BzNbaPlayerListItemRaw {
+  team_id?: number | null;
+  team?: { id?: number | null } | null;
   id?: number | null;
   player_id?: number | null;
   name?: string | null;
@@ -1672,6 +1674,7 @@ export function parseBzzoiroNbaTeamPlayers(
     | { players?: readonly BzNbaPlayerListItemRaw[] }
     | null
     | undefined,
+  expectedTeamId?: number,
 ): NormalizedNbaRosterPlayer[] {
   if (!raw) return [];
   const list: readonly BzNbaPlayerListItemRaw[] = Array.isArray(raw)
@@ -1685,6 +1688,7 @@ export function parseBzzoiroNbaTeamPlayers(
   const out: NormalizedNbaRosterPlayer[] = [];
   for (const item of list) {
     if (!item || typeof item !== "object") continue;
+    if (expectedTeamId !== undefined && num(item.team_id ?? item.team?.id) !== expectedTeamId) continue;
     const pid = num(item.id ?? item.player_id);
     if (pid === null || !Number.isInteger(pid) || pid <= 0 || seen.has(pid)) continue;
     const name = sanitizeClientText(item.name ?? item.player_name);
@@ -1709,7 +1713,7 @@ export async function fetchBzzoiroNbaTeamPlayers(
   const raw = await client.get<
     BzList<BzNbaPlayerListItemRaw> | { players?: readonly BzNbaPlayerListItemRaw[] }
   >(`/basketball/api/v2/players/?team_id=${providerTeamId}&limit=30`, { cache: false });
-  return parseBzzoiroNbaTeamPlayers(raw);
+  return parseBzzoiroNbaTeamPlayers(raw, providerTeamId);
 }
 
 export interface NbaPlayerPropsSnapshotFile {
@@ -1718,6 +1722,17 @@ export interface NbaPlayerPropsSnapshotFile {
   readonly updatedAt: string;
   readonly minMinutesGuard: number;
   readonly seeds: readonly NbaPlayerPropSeed[];
+}
+
+export function unambiguousNbaSeeds(seeds: readonly NbaPlayerPropSeed[]): NbaPlayerPropSeed[] {
+  const owner = new Map<string, string | null>();
+  const key = (name: string) => name.trim().normalize("NFKD").replace(/\p{Mark}/gu, "").toLowerCase().replace(/[^a-z0-9]+/g, "");
+  const valid = seeds.filter((s) => typeof s?.player === "string" && typeof s.teamSlug === "string" && s.teamSlug && key(s.player));
+  for (const seed of valid) {
+    const name = key(seed.player);
+    owner.set(name, owner.has(name) && owner.get(name) !== seed.teamSlug ? null : seed.teamSlug);
+  }
+  return valid.filter((seed) => owner.get(key(seed.player)) === seed.teamSlug);
 }
 
 export function buildNbaPlayerPropsSnapshotFile(
@@ -1730,7 +1745,7 @@ export function buildNbaPlayerPropsSnapshotFile(
     league: "nba",
     updatedAt: updatedAtIso,
     minMinutesGuard,
-    seeds: [...seeds],
+    seeds: unambiguousNbaSeeds(seeds),
   };
 }
 
@@ -1943,6 +1958,6 @@ export async function collectBzzoiroNbaRichBundle(
     standingsOk,
     pregameByGameId,
     marketLines,
-    propSeeds,
+    propSeeds: unambiguousNbaSeeds(propSeeds),
   };
 }

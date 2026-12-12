@@ -7,7 +7,7 @@
     {
       "id": "la-liga:2026-27:alaves:getafe",
       "date": "2026-08-15",
-      "startTime": "2026-08-15T12:00:00Z",
+      "startTime": "2026-08-15T17:30:00Z",
       "round": "Jornada 1",
       "homeTeam": "laliga.alaves",
       "awayTeam": "laliga.getafe",
@@ -18,7 +18,7 @@
     {
       "id": "la-liga:2026-27:sevilla:rayo-vallecano",
       "date": "2026-08-15",
-      "startTime": "2026-08-15T12:00:00Z",
+      "startTime": "2026-08-15T19:30:00Z",
       "round": "Jornada 1",
       "homeTeam": "laliga.sevilla",
       "awayTeam": "laliga.rayo-vallecano",
@@ -27,20 +27,9 @@
       "neutralSite": false
     },
     {
-      "id": "la-liga:2026-27:espanyol-barcelona:levante",
-      "date": "2026-08-16",
-      "startTime": "2026-08-16T12:00:00Z",
-      "round": "Jornada 1",
-      "homeTeam": "laliga.barcelona",
-      "awayTeam": "laliga.levante",
-      "homeScore": 3,
-      "awayScore": 0,
-      "neutralSite": false
-    },
-    {
       "id": "la-liga:2026-27:real-racing-santander:villarreal",
       "date": "2026-08-16",
-      "startTime": "2026-08-16T12:00:00Z",
+      "startTime": "2026-08-16T15:00:00Z",
       "round": "Jornada 1",
       "homeTeam": "laliga.racing-santander",
       "awayTeam": "laliga.villarreal",
@@ -49,9 +38,20 @@
       "neutralSite": false
     },
     {
+      "id": "la-liga:2026-27:espanyol-barcelona:levante",
+      "date": "2026-08-16",
+      "startTime": "2026-08-16T17:00:00Z",
+      "round": "Jornada 1",
+      "homeTeam": "laliga.espanyol",
+      "awayTeam": "laliga.levante",
+      "homeScore": 3,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
       "id": "la-liga:2026-27:deportivo-la-coruna:elche",
       "date": "2026-08-17",
-      "startTime": "2026-08-17T12:00:00Z",
+      "startTime": "2026-08-17T19:00:00Z",
       "round": "Jornada 1",
       "homeTeam": "laliga.deportivo-la-coruna",
       "awayTeam": "laliga.elche",
@@ -62,7 +62,7 @@
     {
       "id": "la-liga:2026-27:atletico-madrid:malaga",
       "date": "2026-08-19",
-      "startTime": "2026-08-19T12:00:00Z",
+      "startTime": "2026-08-19T19:00:00Z",
       "round": "Jornada 1",
       "homeTeam": "laliga.atletico-madrid",
       "awayTeam": "laliga.malaga",
@@ -73,7 +73,7 @@
     {
       "id": "la-liga:2026-27:rayo-vallecano:alaves",
       "date": "2026-08-20",
-      "startTime": "2026-08-20T12:00:00Z",
+      "startTime": "2026-08-20T19:00:00Z",
       "round": "Jornada 2",
       "homeTeam": "laliga.rayo-vallecano",
       "awayTeam": "laliga.alaves",
@@ -84,7 +84,7 @@
     {
       "id": "la-liga:2026-27:real-betis:real-sociedad",
       "date": "2026-08-21",
-      "startTime": "2026-08-21T12:00:00Z",
+      "startTime": "2026-08-21T19:00:00Z",
       "round": "Jornada 2",
       "homeTeam": "laliga.real-betis",
       "awayTeam": "laliga.real-sociedad",
@@ -95,7 +95,7 @@
     {
       "id": "la-liga:2026-27:athletic:sevilla",
       "date": "2026-08-22",
-      "startTime": "2026-08-22T12:00:00Z",
+      "startTime": "2026-08-22T15:00:00Z",
       "round": "Jornada 2",
       "homeTeam": "laliga.athletic-club",
       "awayTeam": "laliga.sevilla",
@@ -104,11 +104,22 @@
       "neutralSite": false
     },
     {
+      "id": "laliga-2026-27-md2-valencia-celta-vigo",
+      "date": "2026-08-22",
+      "startTime": "2026-08-22T17:30:00Z",
+      "round": "Jornada 2",
+      "homeTeam": "laliga.valencia",
+      "awayTeam": "laliga.celta-vigo",
+      "homeScore": 0,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
       "id": "la-liga:2026-27:espanyol-barcelona:real-madrid",
       "date": "2026-08-22",
-      "startTime": "2026-08-22T12:00:00Z",
+      "startTime": "2026-08-22T19:30:00Z",
       "round": "Jornada 2",
-      "homeTeam": "laliga.barcelona",
+      "homeTeam": "laliga.espanyol",
       "awayTeam": "laliga.real-madrid",
       "homeScore": 1,
       "awayScore": 2,
@@ -117,7 +128,7 @@
     {
       "id": "la-liga:2026-27:atletico-madrid:villarreal",
       "date": "2026-08-23",
-      "startTime": "2026-08-23T12:00:00Z",
+      "startTime": "2026-08-23T15:00:00Z",
       "round": "Jornada 2",
       "homeTeam": "laliga.atletico-madrid",
       "awayTeam": "laliga.villarreal",
@@ -126,20 +137,9 @@
       "neutralSite": false
     },
     {
-      "id": "la-liga:2026-27:elche:barcelona",
-      "date": "2026-08-23",
-      "startTime": "2026-08-23T12:00:00Z",
-      "round": "Jornada 2",
-      "homeTeam": "laliga.elche",
-      "awayTeam": "laliga.barcelona",
-      "homeScore": 0,
-      "awayScore": 5,
-      "neutralSite": false
-    },
-    {
       "id": "la-liga:2026-27:getafe:real-racing-santander",
       "date": "2026-08-23",
-      "startTime": "2026-08-23T12:00:00Z",
+      "startTime": "2026-08-23T17:30:00Z",
       "round": "Jornada 2",
       "homeTeam": "laliga.getafe",
       "awayTeam": "laliga.racing-santander",
@@ -148,9 +148,31 @@
       "neutralSite": false
     },
     {
+      "id": "la-liga:2026-27:elche:barcelona",
+      "date": "2026-08-23",
+      "startTime": "2026-08-23T19:30:00Z",
+      "round": "Jornada 2",
+      "homeTeam": "laliga.elche",
+      "awayTeam": "laliga.barcelona",
+      "homeScore": 0,
+      "awayScore": 5,
+      "neutralSite": false
+    },
+    {
+      "id": "laliga-2026-27-md2-osasuna-levante",
+      "date": "2026-08-24",
+      "startTime": "2026-08-24T17:30:00Z",
+      "round": "Jornada 2",
+      "homeTeam": "laliga.osasuna",
+      "awayTeam": "laliga.levante",
+      "homeScore": 0,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
       "id": "la-liga:2026-27:malaga:deportivo-la-coruna",
       "date": "2026-08-24",
-      "startTime": "2026-08-24T12:00:00Z",
+      "startTime": "2026-08-24T19:30:00Z",
       "round": "Jornada 2",
       "homeTeam": "laliga.malaga",
       "awayTeam": "laliga.deportivo-la-coruna",
@@ -161,7 +183,7 @@
     {
       "id": "la-liga:2026-27:valencia:real-betis",
       "date": "2026-08-25",
-      "startTime": "2026-08-25T12:00:00Z",
+      "startTime": "2026-08-25T19:00:00Z",
       "round": "Jornada 1",
       "homeTeam": "laliga.valencia",
       "awayTeam": "laliga.real-betis",
@@ -172,7 +194,7 @@
     {
       "id": "la-liga:2026-27:real-madrid:real-sociedad",
       "date": "2026-08-26",
-      "startTime": "2026-08-26T12:00:00Z",
+      "startTime": "2026-08-26T19:00:00Z",
       "round": "Jornada 1",
       "homeTeam": "laliga.real-madrid",
       "awayTeam": "laliga.real-sociedad",
@@ -181,20 +203,9 @@
       "neutralSite": false
     },
     {
-      "id": "la-liga:2026-27:barcelona:athletic",
-      "date": "2026-08-27",
-      "startTime": "2026-08-27T12:00:00Z",
-      "round": "Jornada 1",
-      "homeTeam": "laliga.barcelona",
-      "awayTeam": "laliga.athletic-club",
-      "homeScore": 2,
-      "awayScore": 0,
-      "neutralSite": false
-    },
-    {
       "id": "la-liga:2026-27:celta:osasuna",
       "date": "2026-08-27",
-      "startTime": "2026-08-27T12:00:00Z",
+      "startTime": "2026-08-27T18:30:00Z",
       "round": "Jornada 1",
       "homeTeam": "laliga.celta-vigo",
       "awayTeam": "laliga.osasuna",
@@ -203,20 +214,20 @@
       "neutralSite": false
     },
     {
-      "id": "la-liga:2026-27:alaves:villarreal",
-      "date": "2026-08-28",
-      "startTime": "2026-08-28T12:00:00Z",
-      "round": "Jornada 3",
-      "homeTeam": "laliga.alaves",
-      "awayTeam": "laliga.villarreal",
-      "homeScore": 1,
+      "id": "la-liga:2026-27:barcelona:athletic",
+      "date": "2026-08-27",
+      "startTime": "2026-08-27T19:00:00Z",
+      "round": "Jornada 1",
+      "homeTeam": "laliga.barcelona",
+      "awayTeam": "laliga.athletic-club",
+      "homeScore": 2,
       "awayScore": 0,
       "neutralSite": false
     },
     {
       "id": "la-liga:2026-27:real-racing-santander:elche",
       "date": "2026-08-28",
-      "startTime": "2026-08-28T12:00:00Z",
+      "startTime": "2026-08-28T17:00:00Z",
       "round": "Jornada 3",
       "homeTeam": "laliga.racing-santander",
       "awayTeam": "laliga.elche",
@@ -225,9 +236,20 @@
       "neutralSite": false
     },
     {
+      "id": "la-liga:2026-27:alaves:villarreal",
+      "date": "2026-08-28",
+      "startTime": "2026-08-28T19:30:00Z",
+      "round": "Jornada 3",
+      "homeTeam": "laliga.alaves",
+      "awayTeam": "laliga.villarreal",
+      "homeScore": 1,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
       "id": "la-liga:2026-27:levante:real-betis",
       "date": "2026-08-29",
-      "startTime": "2026-08-29T12:00:00Z",
+      "startTime": "2026-08-29T15:00:00Z",
       "round": "Jornada 3",
       "homeTeam": "laliga.levante",
       "awayTeam": "laliga.real-betis",
@@ -238,10 +260,10 @@
     {
       "id": "la-liga:2026-27:real-sociedad:espanyol-barcelona",
       "date": "2026-08-29",
-      "startTime": "2026-08-29T12:00:00Z",
+      "startTime": "2026-08-29T17:00:00Z",
       "round": "Jornada 3",
       "homeTeam": "laliga.real-sociedad",
-      "awayTeam": "laliga.barcelona",
+      "awayTeam": "laliga.espanyol",
       "homeScore": 2,
       "awayScore": 1,
       "neutralSite": false
@@ -249,7 +271,7 @@
     {
       "id": "la-liga:2026-27:sevilla:atletico-madrid",
       "date": "2026-08-29",
-      "startTime": "2026-08-29T12:00:00Z",
+      "startTime": "2026-08-29T19:30:00Z",
       "round": "Jornada 3",
       "homeTeam": "laliga.sevilla",
       "awayTeam": "laliga.atletico-madrid",
@@ -258,31 +280,9 @@
       "neutralSite": false
     },
     {
-      "id": "la-liga:2026-27:celta:athletic",
-      "date": "2026-08-30",
-      "startTime": "2026-08-30T12:00:00Z",
-      "round": "Jornada 3",
-      "homeTeam": "laliga.celta-vigo",
-      "awayTeam": "laliga.athletic-club",
-      "homeScore": 0,
-      "awayScore": 2,
-      "neutralSite": false
-    },
-    {
-      "id": "la-liga:2026-27:deportivo-la-coruna:valencia",
-      "date": "2026-08-30",
-      "startTime": "2026-08-30T12:00:00Z",
-      "round": "Jornada 3",
-      "homeTeam": "laliga.deportivo-la-coruna",
-      "awayTeam": "laliga.valencia",
-      "homeScore": 3,
-      "awayScore": 1,
-      "neutralSite": false
-    },
-    {
       "id": "la-liga:2026-27:real-madrid:malaga",
       "date": "2026-08-30",
-      "startTime": "2026-08-30T12:00:00Z",
+      "startTime": "2026-08-30T15:00:00Z",
       "round": "Jornada 3",
       "homeTeam": "laliga.real-madrid",
       "awayTeam": "laliga.malaga",
@@ -291,20 +291,31 @@
       "neutralSite": false
     },
     {
-      "id": "la-liga:2026-27:barcelona:rayo-vallecano",
-      "date": "2026-08-31",
-      "startTime": "2026-08-31T12:00:00Z",
+      "id": "la-liga:2026-27:deportivo-la-coruna:valencia",
+      "date": "2026-08-30",
+      "startTime": "2026-08-30T17:30:00Z",
       "round": "Jornada 3",
-      "homeTeam": "laliga.barcelona",
-      "awayTeam": "laliga.rayo-vallecano",
-      "homeScore": 5,
+      "homeTeam": "laliga.deportivo-la-coruna",
+      "awayTeam": "laliga.valencia",
+      "homeScore": 3,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "la-liga:2026-27:celta:athletic",
+      "date": "2026-08-30",
+      "startTime": "2026-08-30T19:30:00Z",
+      "round": "Jornada 3",
+      "homeTeam": "laliga.celta-vigo",
+      "awayTeam": "laliga.athletic-club",
+      "homeScore": 0,
       "awayScore": 2,
       "neutralSite": false
     },
     {
       "id": "la-liga:2026-27:osasuna:getafe",
       "date": "2026-08-31",
-      "startTime": "2026-08-31T12:00:00Z",
+      "startTime": "2026-08-31T17:30:00Z",
       "round": "Jornada 3",
       "homeTeam": "laliga.osasuna",
       "awayTeam": "laliga.getafe",
@@ -313,9 +324,31 @@
       "neutralSite": false
     },
     {
+      "id": "la-liga:2026-27:barcelona:rayo-vallecano",
+      "date": "2026-08-31",
+      "startTime": "2026-08-31T19:30:00Z",
+      "round": "Jornada 3",
+      "homeTeam": "laliga.barcelona",
+      "awayTeam": "laliga.rayo-vallecano",
+      "homeScore": 5,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "laliga-2026-27-md6-real-sociedad-celta-vigo",
+      "date": "2026-09-03",
+      "startTime": "2026-09-03T19:00:00Z",
+      "round": "Jornada 6",
+      "homeTeam": "laliga.real-sociedad",
+      "awayTeam": "laliga.celta-vigo",
+      "homeScore": 0,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
       "id": "la-liga:2026-27:real-betis:real-madrid",
       "date": "2026-09-04",
-      "startTime": "2026-09-04T12:00:00Z",
+      "startTime": "2026-09-04T19:00:00Z",
       "round": "Jornada 4",
       "homeTeam": "laliga.real-betis",
       "awayTeam": "laliga.real-madrid",
@@ -326,7 +359,7 @@
     {
       "id": "la-liga:2026-27:athletic:atletico-madrid",
       "date": "2026-09-05",
-      "startTime": "2026-09-05T12:00:00Z",
+      "startTime": "2026-09-05T14:15:00Z",
       "round": "Jornada 4",
       "homeTeam": "laliga.athletic-club",
       "awayTeam": "laliga.atletico-madrid",
@@ -337,7 +370,7 @@
     {
       "id": "la-liga:2026-27:rayo-vallecano:real-racing-santander",
       "date": "2026-09-05",
-      "startTime": "2026-09-05T12:00:00Z",
+      "startTime": "2026-09-05T16:30:00Z",
       "round": "Jornada 4",
       "homeTeam": "laliga.rayo-vallecano",
       "awayTeam": "laliga.racing-santander",
@@ -348,7 +381,7 @@
     {
       "id": "la-liga:2026-27:villarreal:deportivo-la-coruna",
       "date": "2026-09-05",
-      "startTime": "2026-09-05T12:00:00Z",
+      "startTime": "2026-09-05T19:00:00Z",
       "round": "Jornada 4",
       "homeTeam": "laliga.villarreal",
       "awayTeam": "laliga.deportivo-la-coruna",
@@ -357,31 +390,9 @@
       "neutralSite": false
     },
     {
-      "id": "la-liga:2026-27:alaves:osasuna",
-      "date": "2026-09-06",
-      "startTime": "2026-09-06T12:00:00Z",
-      "round": "Jornada 4",
-      "homeTeam": "laliga.alaves",
-      "awayTeam": "laliga.osasuna",
-      "homeScore": 5,
-      "awayScore": 2,
-      "neutralSite": false
-    },
-    {
-      "id": "la-liga:2026-27:espanyol-barcelona:sevilla",
-      "date": "2026-09-06",
-      "startTime": "2026-09-06T12:00:00Z",
-      "round": "Jornada 4",
-      "homeTeam": "laliga.barcelona",
-      "awayTeam": "laliga.sevilla",
-      "homeScore": 1,
-      "awayScore": 1,
-      "neutralSite": false
-    },
-    {
       "id": "la-liga:2026-27:valencia:barcelona",
       "date": "2026-09-06",
-      "startTime": "2026-09-06T12:00:00Z",
+      "startTime": "2026-09-06T14:15:00Z",
       "round": "Jornada 4",
       "homeTeam": "laliga.valencia",
       "awayTeam": "laliga.barcelona",
@@ -390,26 +401,65 @@
       "neutralSite": false
     },
     {
-      "id": "la-liga:2026-27:elche:real-sociedad",
-      "date": "2026-09-07",
-      "startTime": "2026-09-07T12:00:00Z",
+      "id": "la-liga:2026-27:alaves:osasuna",
+      "date": "2026-09-06",
+      "startTime": "2026-09-06T16:30:00Z",
       "round": "Jornada 4",
-      "homeTeam": "laliga.elche",
-      "awayTeam": "laliga.real-sociedad",
-      "homeScore": 2,
-      "awayScore": 3,
+      "homeTeam": "laliga.alaves",
+      "awayTeam": "laliga.osasuna",
+      "homeScore": 5,
+      "awayScore": 2,
       "neutralSite": false
     },
     {
-      "id": "la-liga:2026-27:getafe:celta",
+      "id": "laliga-2026-27-md4-malaga-levante",
+      "date": "2026-09-06",
+      "startTime": "2026-09-06T16:30:00Z",
+      "round": "Jornada 4",
+      "homeTeam": "laliga.malaga",
+      "awayTeam": "laliga.levante",
+      "homeScore": 0,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "la-liga:2026-27:espanyol-barcelona:sevilla",
+      "date": "2026-09-06",
+      "startTime": "2026-09-06T19:00:00Z",
+      "round": "Jornada 4",
+      "homeTeam": "laliga.espanyol",
+      "awayTeam": "laliga.sevilla",
+      "homeScore": 1,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "laliga-sr-401882891",
       "date": "2026-09-07",
-      "startTime": "2026-09-07T12:00:00Z",
+      "startTime": "2026-09-07T17:00Z",
       "round": "Jornada 4",
       "homeTeam": "laliga.getafe",
       "awayTeam": "laliga.celta-vigo",
       "homeScore": 1,
       "awayScore": 1,
-      "neutralSite": false
+      "neutralSite": false,
+      "aliases": [
+        "la-liga:2026-27:getafe:celta"
+      ]
+    },
+    {
+      "id": "laliga-sr-401882893",
+      "date": "2026-09-07",
+      "startTime": "2026-09-07T19:30Z",
+      "round": "Jornada 4",
+      "homeTeam": "laliga.elche",
+      "awayTeam": "laliga.real-sociedad",
+      "homeScore": 2,
+      "awayScore": 3,
+      "neutralSite": false,
+      "aliases": [
+        "la-liga:2026-27:elche:real-sociedad"
+      ]
     },
     {
       "id": "laliga-sr-401882878",
@@ -420,17 +470,6 @@
       "awayTeam": "laliga.valencia",
       "homeScore": 1,
       "awayScore": 0,
-      "neutralSite": false
-    },
-    {
-      "id": "la-liga:2026-27:osasuna:espanyol-barcelona",
-      "date": "2026-09-12",
-      "startTime": "2026-09-12T12:00:00Z",
-      "round": "Jornada 5",
-      "homeTeam": "laliga.osasuna",
-      "awayTeam": "laliga.barcelona",
-      "homeScore": 0,
-      "awayScore": 2,
       "neutralSite": false
     },
     {
@@ -448,12 +487,15 @@
       "id": "laliga-sr-401882882",
       "date": "2026-09-12",
       "startTime": "2026-09-12T14:15Z",
-      "round": null,
+      "round": "Jornada 5",
       "homeTeam": "laliga.osasuna",
       "awayTeam": "laliga.espanyol",
       "homeScore": 0,
       "awayScore": 2,
-      "neutralSite": false
+      "neutralSite": false,
+      "aliases": [
+        "la-liga:2026-27:osasuna:espanyol-barcelona"
+      ]
     },
     {
       "id": "laliga-sr-401882886",
@@ -474,17 +516,6 @@
       "homeTeam": "laliga.real-madrid",
       "awayTeam": "laliga.rayo-vallecano",
       "homeScore": 4,
-      "awayScore": 1,
-      "neutralSite": false
-    },
-    {
-      "id": "la-liga:2026-27:getafe:deportivo-la-coruna",
-      "date": "2026-09-13",
-      "startTime": "2026-09-13T12:00:00Z",
-      "round": "Jornada 5",
-      "homeTeam": "laliga.getafe",
-      "awayTeam": "laliga.deportivo-la-coruna",
-      "homeScore": 1,
       "awayScore": 1,
       "neutralSite": false
     },
@@ -514,12 +545,15 @@
       "id": "laliga-sr-401882884",
       "date": "2026-09-13",
       "startTime": "2026-09-13T16:30Z",
-      "round": null,
+      "round": "Jornada 5",
       "homeTeam": "laliga.getafe",
-      "awayTeam": "laliga.alaves",
+      "awayTeam": "laliga.deportivo-la-coruna",
       "homeScore": 1,
       "awayScore": 1,
-      "neutralSite": false
+      "neutralSite": false,
+      "aliases": [
+        "la-liga:2026-27:getafe:deportivo-la-coruna"
+      ]
     },
     {
       "id": "laliga-sr-401882879",
@@ -544,26 +578,18 @@
       "neutralSite": false
     },
     {
-      "id": "la-liga:2026-27:rayo-vallecano:espanyol-barcelona",
-      "date": "2026-09-15",
-      "startTime": "2026-09-15T12:00:00Z",
-      "round": "Jornada 6",
-      "homeTeam": "laliga.rayo-vallecano",
-      "awayTeam": "laliga.barcelona",
-      "homeScore": 2,
-      "awayScore": 1,
-      "neutralSite": false
-    },
-    {
       "id": "laliga-sr-401882868",
       "date": "2026-09-15",
       "startTime": "2026-09-15T17:00Z",
-      "round": null,
+      "round": "Jornada 6",
       "homeTeam": "laliga.rayo-vallecano",
       "awayTeam": "laliga.espanyol",
       "homeScore": 2,
       "awayScore": 1,
-      "neutralSite": false
+      "neutralSite": false,
+      "aliases": [
+        "la-liga:2026-27:rayo-vallecano:espanyol-barcelona"
+      ]
     },
     {
       "id": "laliga-sr-401882876",
@@ -588,17 +614,6 @@
       "neutralSite": false
     },
     {
-      "id": "la-liga:2026-27:deportivo-la-coruna:sevilla",
-      "date": "2026-09-16",
-      "startTime": "2026-09-16T12:00:00Z",
-      "round": "Jornada 6",
-      "homeTeam": "laliga.deportivo-la-coruna",
-      "awayTeam": "laliga.sevilla",
-      "homeScore": 0,
-      "awayScore": 1,
-      "neutralSite": false
-    },
-    {
       "id": "laliga-sr-401882875",
       "date": "2026-09-16",
       "startTime": "2026-09-16T17:00Z",
@@ -613,12 +628,15 @@
       "id": "laliga-sr-401882873",
       "date": "2026-09-16",
       "startTime": "2026-09-16T17:00Z",
-      "round": null,
-      "homeTeam": "laliga.alaves",
+      "round": "Jornada 6",
+      "homeTeam": "laliga.deportivo-la-coruna",
       "awayTeam": "laliga.sevilla",
       "homeScore": 0,
       "awayScore": 1,
-      "neutralSite": false
+      "neutralSite": false,
+      "aliases": [
+        "la-liga:2026-27:deportivo-la-coruna:sevilla"
+      ]
     },
     {
       "id": "laliga-sr-401882871",
@@ -654,26 +672,18 @@
       "neutralSite": false
     },
     {
-      "id": "la-liga:2026-27:espanyol-barcelona:elche",
-      "date": "2026-09-18",
-      "startTime": "2026-09-18T12:00:00Z",
-      "round": "Jornada 7",
-      "homeTeam": "laliga.barcelona",
-      "awayTeam": "laliga.elche",
-      "homeScore": 1,
-      "awayScore": 3,
-      "neutralSite": false
-    },
-    {
       "id": "laliga-sr-401882862",
       "date": "2026-09-18",
       "startTime": "2026-09-18T19:00Z",
-      "round": null,
+      "round": "Jornada 7",
       "homeTeam": "laliga.espanyol",
       "awayTeam": "laliga.elche",
       "homeScore": 1,
       "awayScore": 3,
-      "neutralSite": false
+      "neutralSite": false,
+      "aliases": [
+        "la-liga:2026-27:espanyol-barcelona:elche"
+      ]
     },
     {
       "id": "laliga-sr-401882860",
@@ -720,17 +730,6 @@
       "neutralSite": false
     },
     {
-      "id": "la-liga:2026-27:deportivo-la-coruna:real-betis",
-      "date": "2026-09-20",
-      "startTime": "2026-09-20T12:00:00Z",
-      "round": "Jornada 7",
-      "homeTeam": "laliga.deportivo-la-coruna",
-      "awayTeam": "laliga.real-betis",
-      "homeScore": 1,
-      "awayScore": 1,
-      "neutralSite": false
-    },
-    {
       "id": "laliga-sr-401882861",
       "date": "2026-09-20",
       "startTime": "2026-09-20T12:00Z",
@@ -753,6 +752,20 @@
       "neutralSite": false
     },
     {
+      "id": "laliga-sr-401882863",
+      "date": "2026-09-20",
+      "startTime": "2026-09-20T16:30Z",
+      "round": "Jornada 7",
+      "homeTeam": "laliga.deportivo-la-coruna",
+      "awayTeam": "laliga.real-betis",
+      "homeScore": 1,
+      "awayScore": 1,
+      "neutralSite": false,
+      "aliases": [
+        "la-liga:2026-27:deportivo-la-coruna:real-betis"
+      ]
+    },
+    {
       "id": "laliga-sr-401882857",
       "date": "2026-09-20",
       "startTime": "2026-09-20T16:30Z",
@@ -760,17 +773,6 @@
       "homeTeam": "laliga.villarreal",
       "awayTeam": "laliga.levante",
       "homeScore": 3,
-      "awayScore": 1,
-      "neutralSite": false
-    },
-    {
-      "id": "laliga-sr-401882863",
-      "date": "2026-09-20",
-      "startTime": "2026-09-20T16:30Z",
-      "round": null,
-      "homeTeam": "laliga.alaves",
-      "awayTeam": "laliga.real-betis",
-      "homeScore": 1,
       "awayScore": 1,
       "neutralSite": false
     },
@@ -794,7 +796,10 @@
       "awayTeam": "laliga.espanyol",
       "homeScore": 1,
       "awayScore": 1,
-      "neutralSite": false
+      "neutralSite": false,
+      "aliases": [
+        "laliga-2026-27-md8-malaga-espanyol"
+      ]
     },
     {
       "id": "laliga-sr-401882856",
@@ -805,7 +810,10 @@
       "awayTeam": "laliga.atletico-madrid",
       "homeScore": 1,
       "awayScore": 2,
-      "neutralSite": false
+      "neutralSite": false,
+      "aliases": [
+        "laliga-2026-27-md8-alaves-atletico-madrid"
+      ]
     },
     {
       "id": "laliga-sr-401882853",
@@ -816,7 +824,10 @@
       "awayTeam": "laliga.getafe",
       "homeScore": 3,
       "awayScore": 0,
-      "neutralSite": false
+      "neutralSite": false,
+      "aliases": [
+        "laliga-2026-27-md8-barcelona-getafe"
+      ]
     },
     {
       "id": "laliga-sr-401882848",
@@ -827,7 +838,10 @@
       "awayTeam": "laliga.villarreal",
       "homeScore": 1,
       "awayScore": 0,
-      "neutralSite": false
+      "neutralSite": false,
+      "aliases": [
+        "laliga-2026-27-md8-real-madrid-villarreal"
+      ]
     },
     {
       "id": "laliga-sr-401882854",
@@ -838,7 +852,10 @@
       "awayTeam": "laliga.celta-vigo",
       "homeScore": 0,
       "awayScore": 0,
-      "neutralSite": false
+      "neutralSite": false,
+      "aliases": [
+        "laliga-2026-27-md8-elche-celta-vigo"
+      ]
     },
     {
       "id": "laliga-sr-401882847",
@@ -846,10 +863,13 @@
       "startTime": "2026-10-11T14:15Z",
       "round": null,
       "homeTeam": "laliga.real-sociedad",
-      "awayTeam": "laliga.alaves",
+      "awayTeam": "laliga.deportivo-la-coruna",
       "homeScore": 3,
       "awayScore": 2,
-      "neutralSite": false
+      "neutralSite": false,
+      "aliases": [
+        "laliga-2026-27-md8-real-sociedad-deportivo-la-coruna"
+      ]
     },
     {
       "id": "laliga-sr-401882855",
@@ -860,7 +880,10 @@
       "awayTeam": "laliga.osasuna",
       "homeScore": 5,
       "awayScore": 2,
-      "neutralSite": false
+      "neutralSite": false,
+      "aliases": [
+        "laliga-2026-27-md8-real-betis-osasuna"
+      ]
     },
     {
       "id": "laliga-sr-401882850",
@@ -871,7 +894,10 @@
       "awayTeam": "laliga.valencia",
       "homeScore": 2,
       "awayScore": 2,
-      "neutralSite": false
+      "neutralSite": false,
+      "aliases": [
+        "laliga-2026-27-md8-racing-santander-valencia"
+      ]
     },
     {
       "id": "laliga-sr-401882852",
@@ -882,14 +908,17 @@
       "awayTeam": "laliga.sevilla",
       "homeScore": 3,
       "awayScore": 3,
-      "neutralSite": false
+      "neutralSite": false,
+      "aliases": [
+        "laliga-2026-27-md8-levante-sevilla"
+      ]
     },
     {
       "id": "laliga-sr-401882844",
       "date": "2026-10-16",
       "startTime": "2026-10-16T19:00Z",
       "round": null,
-      "homeTeam": "laliga.alaves",
+      "homeTeam": "laliga.deportivo-la-coruna",
       "awayTeam": "laliga.levante",
       "homeScore": 1,
       "awayScore": 1,
@@ -1055,7 +1084,7 @@
       "startTime": "2026-10-24T19:00Z",
       "round": null,
       "homeTeam": "laliga.atletico-madrid",
-      "awayTeam": "laliga.alaves",
+      "awayTeam": "laliga.deportivo-la-coruna",
       "homeScore": 1,
       "awayScore": 0,
       "neutralSite": false
@@ -1219,7 +1248,7 @@
       "date": "2026-11-02",
       "startTime": "2026-11-02T20:00Z",
       "round": null,
-      "homeTeam": "laliga.alaves",
+      "homeTeam": "laliga.deportivo-la-coruna",
       "awayTeam": "laliga.osasuna",
       "homeScore": 2,
       "awayScore": 1,
@@ -1234,7 +1263,10 @@
       "awayTeam": "laliga.alaves",
       "homeScore": 0,
       "awayScore": 0,
-      "neutralSite": false
+      "neutralSite": false,
+      "aliases": [
+        "laliga-2026-27-md12-sevilla-alaves"
+      ]
     },
     {
       "id": "laliga-sr-401882812",
@@ -1245,7 +1277,10 @@
       "awayTeam": "laliga.racing-santander",
       "homeScore": 1,
       "awayScore": 2,
-      "neutralSite": false
+      "neutralSite": false,
+      "aliases": [
+        "laliga-2026-27-md12-malaga-racing-santander"
+      ]
     },
     {
       "id": "laliga-sr-401882813",
@@ -1253,10 +1288,13 @@
       "startTime": "2026-11-07T15:15Z",
       "round": null,
       "homeTeam": "laliga.espanyol",
-      "awayTeam": "laliga.alaves",
+      "awayTeam": "laliga.deportivo-la-coruna",
       "homeScore": 0,
       "awayScore": 0,
-      "neutralSite": false
+      "neutralSite": false,
+      "aliases": [
+        "laliga-2026-27-md12-espanyol-deportivo-la-coruna"
+      ]
     },
     {
       "id": "laliga-sr-401882811",
@@ -1267,7 +1305,10 @@
       "awayTeam": "laliga.athletic-club",
       "homeScore": 1,
       "awayScore": 1,
-      "neutralSite": false
+      "neutralSite": false,
+      "aliases": [
+        "laliga-2026-27-md12-osasuna-athletic-club"
+      ]
     },
     {
       "id": "laliga-sr-401882808",
@@ -1278,7 +1319,10 @@
       "awayTeam": "laliga.real-madrid",
       "homeScore": 0,
       "awayScore": 3,
-      "neutralSite": false
+      "neutralSite": false,
+      "aliases": [
+        "laliga-2026-27-md12-valencia-real-madrid"
+      ]
     },
     {
       "id": "laliga-sr-401882814",
@@ -1289,7 +1333,10 @@
       "awayTeam": "laliga.real-betis",
       "homeScore": 0,
       "awayScore": 2,
-      "neutralSite": false
+      "neutralSite": false,
+      "aliases": [
+        "laliga-2026-27-md12-elche-real-betis"
+      ]
     },
     {
       "id": "laliga-sr-401882810",
@@ -1300,7 +1347,10 @@
       "awayTeam": "laliga.rayo-vallecano",
       "homeScore": 1,
       "awayScore": 0,
-      "neutralSite": false
+      "neutralSite": false,
+      "aliases": [
+        "laliga-2026-27-md12-real-sociedad-rayo-vallecano"
+      ]
     },
     {
       "id": "laliga-sr-401882815",
@@ -1311,7 +1361,10 @@
       "awayTeam": "laliga.levante",
       "homeScore": 0,
       "awayScore": 0,
-      "neutralSite": false
+      "neutralSite": false,
+      "aliases": [
+        "laliga-2026-27-md12-celta-vigo-levante"
+      ]
     },
     {
       "id": "laliga-sr-401882807",
@@ -1322,7 +1375,10 @@
       "awayTeam": "laliga.getafe",
       "homeScore": 2,
       "awayScore": 0,
-      "neutralSite": false
+      "neutralSite": false,
+      "aliases": [
+        "laliga-2026-27-md12-villarreal-getafe"
+      ]
     },
     {
       "id": "laliga-sr-401882816",
@@ -1333,7 +1389,10 @@
       "awayTeam": "laliga.barcelona",
       "homeScore": 1,
       "awayScore": 2,
-      "neutralSite": false
+      "neutralSite": false,
+      "aliases": [
+        "laliga-2026-27-md12-atletico-madrid-barcelona"
+      ]
     },
     {
       "id": "laliga-sr-401882805",
@@ -1344,7 +1403,10 @@
       "awayTeam": "laliga.espanyol",
       "homeScore": 0,
       "awayScore": 1,
-      "neutralSite": false
+      "neutralSite": false,
+      "aliases": [
+        "laliga-2026-27-md13-athletic-club-espanyol"
+      ]
     },
     {
       "id": "laliga-sr-401882806",
@@ -1352,10 +1414,13 @@
       "startTime": "2026-11-21T13:00Z",
       "round": null,
       "homeTeam": "laliga.alaves",
-      "awayTeam": "laliga.alaves",
+      "awayTeam": "laliga.deportivo-la-coruna",
       "homeScore": 3,
       "awayScore": 1,
-      "neutralSite": false
+      "neutralSite": false,
+      "aliases": [
+        "laliga-2026-27-md13-alaves-deportivo-la-coruna"
+      ]
     },
     {
       "id": "laliga-sr-401882799",
@@ -1366,7 +1431,10 @@
       "awayTeam": "laliga.valencia",
       "homeScore": 0,
       "awayScore": 1,
-      "neutralSite": false
+      "neutralSite": false,
+      "aliases": [
+        "laliga-2026-27-md13-rayo-vallecano-valencia"
+      ]
     },
     {
       "id": "laliga-sr-401882797",
@@ -1377,7 +1445,10 @@
       "awayTeam": "laliga.real-betis",
       "homeScore": 1,
       "awayScore": 1,
-      "neutralSite": false
+      "neutralSite": false,
+      "aliases": [
+        "laliga-2026-27-md13-sevilla-real-betis"
+      ]
     },
     {
       "id": "laliga-sr-401882798",
@@ -1388,7 +1459,10 @@
       "awayTeam": "laliga.celta-vigo",
       "homeScore": 2,
       "awayScore": 1,
-      "neutralSite": false
+      "neutralSite": false,
+      "aliases": [
+        "laliga-2026-27-md13-real-madrid-celta-vigo"
+      ]
     },
     {
       "id": "laliga-sr-401882804",
@@ -1399,7 +1473,10 @@
       "awayTeam": "laliga.villarreal",
       "homeScore": 3,
       "awayScore": 2,
-      "neutralSite": false
+      "neutralSite": false,
+      "aliases": [
+        "laliga-2026-27-md13-barcelona-villarreal"
+      ]
     },
     {
       "id": "laliga-sr-401882800",
@@ -1410,7 +1487,10 @@
       "awayTeam": "laliga.real-sociedad",
       "homeScore": 3,
       "awayScore": 2,
-      "neutralSite": false
+      "neutralSite": false,
+      "aliases": [
+        "laliga-2026-27-md13-racing-santander-real-sociedad"
+      ]
     },
     {
       "id": "laliga-sr-401882801",
@@ -1421,7 +1501,10 @@
       "awayTeam": "laliga.malaga",
       "homeScore": 1,
       "awayScore": 0,
-      "neutralSite": false
+      "neutralSite": false,
+      "aliases": [
+        "laliga-2026-27-md13-osasuna-malaga"
+      ]
     },
     {
       "id": "laliga-sr-401882803",
@@ -1432,7 +1515,10 @@
       "awayTeam": "laliga.atletico-madrid",
       "homeScore": 0,
       "awayScore": 3,
-      "neutralSite": false
+      "neutralSite": false,
+      "aliases": [
+        "laliga-2026-27-md13-getafe-atletico-madrid"
+      ]
     },
     {
       "id": "laliga-sr-401882802",
@@ -1443,7 +1529,10 @@
       "awayTeam": "laliga.elche",
       "homeScore": 1,
       "awayScore": 1,
-      "neutralSite": false
+      "neutralSite": false,
+      "aliases": [
+        "laliga-2026-27-md13-levante-elche"
+      ]
     },
     {
       "id": "laliga-sr-401882791",
@@ -1516,7 +1605,7 @@
       "date": "2026-11-29",
       "startTime": "2026-11-29T15:15Z",
       "round": null,
-      "homeTeam": "laliga.alaves",
+      "homeTeam": "laliga.deportivo-la-coruna",
       "awayTeam": "laliga.barcelona",
       "homeScore": 1,
       "awayScore": 5,
@@ -1578,114 +1667,144 @@
       "neutralSite": false
     },
     {
-      "id": "laliga-sr-401882786",
+      "id": "laliga-2026-27-md15-alaves-espanyol",
       "date": "2026-12-04",
-      "startTime": "2026-12-04T20:00Z",
-      "round": null,
+      "startTime": "2026-12-04T20:00:00.000Z",
+      "round": "Jornada 15",
       "homeTeam": "laliga.alaves",
       "awayTeam": "laliga.espanyol",
       "homeScore": 2,
       "awayScore": 2,
-      "neutralSite": false
+      "neutralSite": false,
+      "aliases": [
+        "laliga-sr-401882786"
+      ]
     },
     {
-      "id": "laliga-sr-401882780",
+      "id": "laliga-2026-27-md15-racing-santander-deportivo-la-coruna",
       "date": "2026-12-05",
-      "startTime": "2026-12-05T13:00Z",
-      "round": null,
+      "startTime": "2026-12-05T13:00:00.000Z",
+      "round": "Jornada 15",
       "homeTeam": "laliga.racing-santander",
-      "awayTeam": "laliga.alaves",
+      "awayTeam": "laliga.deportivo-la-coruna",
       "homeScore": 1,
       "awayScore": 2,
-      "neutralSite": false
+      "neutralSite": false,
+      "aliases": [
+        "laliga-sr-401882780"
+      ]
     },
     {
-      "id": "laliga-sr-401882779",
+      "id": "laliga-2026-27-md15-rayo-vallecano-levante",
       "date": "2026-12-05",
-      "startTime": "2026-12-05T15:15Z",
-      "round": null,
+      "startTime": "2026-12-05T15:15:00.000Z",
+      "round": "Jornada 15",
       "homeTeam": "laliga.rayo-vallecano",
       "awayTeam": "laliga.levante",
       "homeScore": 2,
       "awayScore": 1,
-      "neutralSite": false
+      "neutralSite": false,
+      "aliases": [
+        "laliga-sr-401882779"
+      ]
     },
     {
-      "id": "laliga-sr-401882777",
+      "id": "laliga-2026-27-md15-villarreal-real-sociedad",
       "date": "2026-12-05",
-      "startTime": "2026-12-05T17:30Z",
-      "round": null,
+      "startTime": "2026-12-05T17:30:00.000Z",
+      "round": "Jornada 15",
       "homeTeam": "laliga.villarreal",
       "awayTeam": "laliga.real-sociedad",
       "homeScore": 3,
       "awayScore": 1,
-      "neutralSite": false
+      "neutralSite": false,
+      "aliases": [
+        "laliga-sr-401882777"
+      ]
     },
     {
-      "id": "laliga-sr-401882783",
+      "id": "laliga-2026-27-md15-barcelona-celta-vigo",
       "date": "2026-12-05",
-      "startTime": "2026-12-05T20:00Z",
-      "round": null,
+      "startTime": "2026-12-05T20:00:00.000Z",
+      "round": "Jornada 15",
       "homeTeam": "laliga.barcelona",
       "awayTeam": "laliga.celta-vigo",
       "homeScore": 4,
       "awayScore": 1,
-      "neutralSite": false
+      "neutralSite": false,
+      "aliases": [
+        "laliga-sr-401882783"
+      ]
     },
     {
-      "id": "laliga-sr-401882781",
+      "id": "laliga-2026-27-md15-osasuna-elche",
       "date": "2026-12-06",
-      "startTime": "2026-12-06T13:00Z",
-      "round": null,
+      "startTime": "2026-12-06T13:00:00.000Z",
+      "round": "Jornada 15",
       "homeTeam": "laliga.osasuna",
       "awayTeam": "laliga.elche",
       "homeScore": 2,
       "awayScore": 0,
-      "neutralSite": false
+      "neutralSite": false,
+      "aliases": [
+        "laliga-sr-401882781"
+      ]
     },
     {
-      "id": "laliga-sr-401882785",
+      "id": "laliga-2026-27-md15-athletic-club-real-madrid",
       "date": "2026-12-06",
-      "startTime": "2026-12-06T15:15Z",
-      "round": null,
+      "startTime": "2026-12-06T15:15:00.000Z",
+      "round": "Jornada 15",
       "homeTeam": "laliga.athletic-club",
       "awayTeam": "laliga.real-madrid",
       "homeScore": 1,
       "awayScore": 1,
-      "neutralSite": false
+      "neutralSite": false,
+      "aliases": [
+        "laliga-sr-401882785"
+      ]
     },
     {
-      "id": "laliga-sr-401882782",
+      "id": "laliga-2026-27-md15-getafe-valencia",
       "date": "2026-12-06",
-      "startTime": "2026-12-06T17:30Z",
-      "round": null,
+      "startTime": "2026-12-06T17:30:00.000Z",
+      "round": "Jornada 15",
       "homeTeam": "laliga.getafe",
       "awayTeam": "laliga.valencia",
       "homeScore": 0,
       "awayScore": 3,
-      "neutralSite": false
+      "neutralSite": false,
+      "aliases": [
+        "laliga-sr-401882782"
+      ]
     },
     {
-      "id": "laliga-sr-401882784",
+      "id": "laliga-2026-27-md15-atletico-madrid-real-betis",
       "date": "2026-12-06",
-      "startTime": "2026-12-06T20:00Z",
-      "round": null,
+      "startTime": "2026-12-06T20:00:00.000Z",
+      "round": "Jornada 15",
       "homeTeam": "laliga.atletico-madrid",
       "awayTeam": "laliga.real-betis",
       "homeScore": 5,
       "awayScore": 6,
-      "neutralSite": false
+      "neutralSite": false,
+      "aliases": [
+        "laliga-sr-401882784"
+      ]
     },
     {
-      "id": "laliga-sr-401882778",
+      "id": "laliga-2026-27-md15-sevilla-malaga",
       "date": "2026-12-07",
-      "startTime": "2026-12-07T20:00Z",
-      "round": null,
+      "startTime": "2026-12-07T20:00:00.000Z",
+      "round": "Jornada 15",
       "homeTeam": "laliga.sevilla",
       "awayTeam": "laliga.malaga",
       "homeScore": 6,
       "awayScore": 1,
-      "neutralSite": false
+      "neutralSite": false,
+      "aliases": [
+        "laliga-sr-401882778"
+      ]
     },
     {
       "id": "laliga-sr-401882849",

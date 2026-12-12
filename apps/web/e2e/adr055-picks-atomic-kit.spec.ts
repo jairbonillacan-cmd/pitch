@@ -297,19 +297,47 @@ test.describe("ADR-055 / Ola 6 · Screener de Picks, Pick del día, Bet Lab, Fic
     const pageErrors: string[] = [];
     const serverErrors: string[] = [];
 
-    page.on("pageerror", (err) => pageErrors.push(err.message));
+    let phase = "sesión";
+    page.on("pageerror", (err) => {
+      const url = new URL(page.url());
+      pageErrors.push([phase, url.pathname, err.message, err.stack?.split("\n").slice(1, 4).join(" ")].join(" · "));
+    });
     page.on("response", (res) => {
-      if (res.status() >= 500 && res.url().startsWith("http://127.0.0.1:3100")) {
+      if (res.status() >= 500 && new URL(res.url()).origin === new URL(page.url()).origin) {
         serverErrors.push(`${res.status()} ${res.url()}`);
       }
     });
 
     await unlockBeta(page);
+    phase = "inicio y navegación";
     await navigateToFirstAvailableMatchFromHome(page);
+    phase = "montaje de ficha";
 
     await expect(page.locator("[data-match-studio]")).toBeVisible();
     await assertNoHorizontalOverflow(page, "Ficha partido · Resumen");
+    {
+      const links = page.locator(".pl-match-crumb-link:visible, .pl-match-hero-league:visible, .pl-match-hero-name .pl-team-link:visible");
+      const count = await links.count();
+      expect(count).toBeGreaterThanOrEqual(3);
+      for (let i = 0; i < count; i++) {
+        const link = links.nth(i);
+        await link.evaluate((node) => node.scrollIntoView({ block: "center", behavior: "instant" }));
+        const target = await link.evaluate((node) => {
+          const rect = node.getBoundingClientRect();
+          const x = rect.left + rect.width / 2;
+          const y = rect.top + rect.height / 2;
+          const reachable = [[-20, 0], [20, 0], [0, -20], [0, 20]].every(([dx, dy]) =>
+            node.contains(document.elementFromPoint(x + dx!, y + dy!)));
+          return { width: rect.width, height: rect.height, reachable };
+        });
+        expect(target.width).toBeGreaterThanOrEqual(44);
+        expect(target.height).toBeGreaterThanOrEqual(44);
+        expect(target.reachable).toBe(true);
+      }
+      await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+    }
 
+    phase = "interacciones";
     const evidenceBoard = page.locator("[data-evidence-board]");
     await expect(evidenceBoard).toBeVisible();
     await expect(

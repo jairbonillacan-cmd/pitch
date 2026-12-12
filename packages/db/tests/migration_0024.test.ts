@@ -226,6 +226,20 @@ describe("migración 0024: parlays, cuotas de cierre, Cortex cache, push y embud
     expect(await db.select().from(sealedPicks).where(eq(sealedPicks.userId, u.id))).toHaveLength(0);
   });
 
+  it("consolida 81 líneas, conserva la más reciente y no vuelve a grabar el lote", async () => {
+    const kickoffAt = new Date("2026-11-20T20:00Z");
+    const batch = Array.from({ length: 81 }, (_, i) => ({
+      gameId: "batch", market: "totals", selection: "over", lineKey: String(i), book: "pinnacle",
+      source: "snapshot", kickoffAt, decimalOdds: 1.85, capturedAt: new Date("2026-11-20T19:00Z"),
+    }));
+    const newer = { ...batch[0]!, decimalOdds: 1.95, capturedAt: new Date("2026-11-20T19:30Z") };
+    expect(await upsertClosingOdds(db, [...batch, newer])).toBe(81);
+    expect(await upsertClosingOdds(db, batch)).toBe(0);
+    const stored = await listClosingOddsForGames(db, ["batch"]);
+    expect(stored).toHaveLength(81);
+    expect(stored[0]).toMatchObject({ decimalOdds: 1.95, lineKey: "0" });
+  });
+
   it("cuotas de cierre: conserva la captura pre-kickoff más reciente y rechaza post-kickoff", async () => {
     const ko = new Date("2026-11-20T20:00:00Z");
     const count = await upsertClosingOdds(db, [

@@ -9,7 +9,6 @@ import React, {
   useTransition,
 } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { invalidateClientJsonCache } from "@pitchlab/ui/hooks";
 import {
   isDetailRoutePath,
   runWithViewTransition,
@@ -424,18 +423,7 @@ export function mergeShellExtension(
   };
 }
 
-export function PlatformClientBridge({
-  dataset,
-  deferredShellExtend = false,
-  initialRole,
-  allowRoleSimulation = false,
-  accountsEnabled = false,
-  viewerVia,
-  paymentMode = "transfer",
-  serverMonth1NoCardMode,
-  viewerIdentity = null,
-  children,
-}: {
+type BridgeProps = {
   dataset: PlatformDataset;
   deferredShellExtend?: boolean;
   initialRole: ViewerRole;
@@ -446,7 +434,27 @@ export function PlatformClientBridge({
   serverMonth1NoCardMode?: boolean;
   viewerIdentity?: ViewerIdentity | null;
   children: React.ReactNode;
-}): React.JSX.Element {
+};
+
+export function PlatformClientBridge(props: BridgeProps): React.JSX.Element {
+  const { initialRole, viewerVia, viewerIdentity, dataset, accountsEnabled } = props;
+  const viewerScope = JSON.stringify([initialRole, viewerVia, viewerIdentity?.handle, viewerIdentity?.referralCode,
+    dataset.isServerRedactedForVisitor, accountsEnabled, props.deferredShellExtend]);
+  return <ScopedBridge key={viewerScope} {...props} />;
+}
+
+function ScopedBridge({
+  dataset,
+  deferredShellExtend = false,
+  initialRole,
+  allowRoleSimulation = false,
+  accountsEnabled = false,
+  viewerVia,
+  paymentMode = "transfer",
+  serverMonth1NoCardMode,
+  viewerIdentity = null,
+  children,
+}: BridgeProps): React.JSX.Element {
   const router = useRouter();
   const pathname = usePathname();
   const [isPending, startTransition] = useTransition();
@@ -458,34 +466,22 @@ export function PlatformClientBridge({
   const parlaysStartedRef = useRef<boolean>(false);
   const parlaysDoneRef = useRef<boolean>(!deferredShellExtend);
   const extendedPayloadRef = useRef<{
-    scope: string;
     games: PlatformGame[];
     teams: ShellTeamEntry[];
   } | null>(null);
   const parlaysPayloadRef = useRef<{
-    scope: string;
     games: PlatformGame[];
     teams: ShellTeamEntry[];
   } | null>(null);
-  const viewerScope = `${initialRole}:${viewerVia ?? "none"}:${viewerIdentity?.handle ?? "anon"}:${viewerIdentity?.referralCode ?? ""}:${dataset.isServerRedactedForVisitor ? "1" : "0"}:${accountsEnabled ? "1" : "0"}`;
-  const prevViewerScopeRef = useRef<string>(viewerScope);
+  const [draftCatalog, setDraftCatalog] = useState<PlatformGame[] | null>(null);
+  const previousDataset = useRef(dataset);
 
   useEffect(() => {
-    if (prevViewerScopeRef.current !== viewerScope) {
-      prevViewerScopeRef.current = viewerScope;
-      invalidateClientJsonCache();
-      extendedPayloadRef.current = null;
-      parlaysPayloadRef.current = null;
-      baseStartedRef.current = false;
-      baseDoneRef.current = !deferredShellExtend;
-      parlaysStartedRef.current = false;
-      parlaysDoneRef.current = !deferredShellExtend;
-      setActiveDataset(dataset);
-      return;
-    }
+    if (previousDataset.current === dataset) return;
+    previousDataset.current = dataset;
     const cachedParlays = parlaysPayloadRef.current;
     const cachedExtended = extendedPayloadRef.current;
-    if (cachedParlays && cachedParlays.scope === viewerScope) {
+    if (cachedParlays) {
       baseDoneRef.current = true;
       parlaysDoneRef.current = true;
       startBackgroundTransition(() => {
@@ -495,7 +491,7 @@ export function PlatformClientBridge({
       });
       return;
     }
-    if (cachedExtended && cachedExtended.scope === viewerScope) {
+    if (cachedExtended) {
       baseDoneRef.current = true;
       parlaysStartedRef.current = false;
       parlaysDoneRef.current = !deferredShellExtend;
@@ -511,7 +507,7 @@ export function PlatformClientBridge({
     baseDoneRef.current = !deferredShellExtend;
     parlaysStartedRef.current = false;
     parlaysDoneRef.current = !deferredShellExtend;
-  }, [dataset, deferredShellExtend, viewerScope]);
+  }, [dataset, deferredShellExtend]);
 
   const triggerShellExtend = useCallback(
     (background: boolean, scope: ShellExtendScope) => {
@@ -523,7 +519,6 @@ export function PlatformClientBridge({
         if (baseStartedRef.current || baseDoneRef.current || parlaysDoneRef.current) return;
         baseStartedRef.current = true;
       }
-      const requestScope = prevViewerScopeRef.current;
       const endpoint =
         scope === "parlays" ? "/api/shell/extend?scope=parlays" : "/api/shell/extend";
       const fetchInit: RequestInit & { priority?: "high" | "low" | "auto" } = {
@@ -532,25 +527,17 @@ export function PlatformClientBridge({
       };
       void fetch(endpoint, fetchInit)
         .then((res) => (res.ok ? res.json() : null))
-        .then(async (payload: { games?: WireExtendedGame[]; teams?: ShellTeamEntry[] } | null) => {
-          if (!payload) {
+        .then(async (payload: { games?: WireExtendedGame[]; teams?: ShellTeamEntry[]; isRedactedForVisitor?: boolean } | null) => {
+          if (!payload || !Array.isArray(payload.games) || payload.isRedactedForVisitor !== Boolean(dataset.isServerRedactedForVisitor)) {
             if (scope === "parlays") parlaysStartedRef.current = false;
             else baseStartedRef.current = false;
             return;
           }
-          if (prevViewerScopeRef.current !== requestScope) {
-            return;
-          }
-          const extraGames = Array.isArray(payload.games)
-            ? await hydrateExtendedGamesChunked(payload.games)
-            : [];
-          if (prevViewerScopeRef.current !== requestScope) {
-            return;
-          }
+          const extraGames = await hydrateExtendedGamesChunked(payload.games);
+          if (scope === "base" && parlaysDoneRef.current) return;
           const extraTeams = Array.isArray(payload.teams) ? payload.teams : [];
           if (scope === "parlays") {
             parlaysPayloadRef.current = {
-              scope: requestScope,
               games: extraGames,
               teams: extraTeams,
             };
@@ -558,13 +545,13 @@ export function PlatformClientBridge({
             baseDoneRef.current = true;
           } else {
             extendedPayloadRef.current = {
-              scope: requestScope,
               games: extraGames,
               teams: extraTeams,
             };
             baseDoneRef.current = true;
           }
           startBackgroundTransition(() => {
+            if (scope === "parlays") setDraftCatalog(extraGames);
             setActiveDataset((prev) => mergeShellExtension(prev, extraGames, extraTeams));
           });
         })
@@ -574,8 +561,12 @@ export function PlatformClientBridge({
           else baseStartedRef.current = false;
         });
     },
-    [deferredShellExtend],
+    [dataset.isServerRedactedForVisitor, deferredShellExtend],
   );
+
+  const requestDraftCatalog = useCallback(() => {
+    triggerShellExtend(false, "parlays");
+  }, [triggerShellExtend]);
 
   const requestFullShell = useCallback(() => {
     const currentPath =
@@ -730,6 +721,8 @@ export function PlatformClientBridge({
       onNavigate={handleNavigate}
       onPrefetchRoute={handlePrefetchRoute}
       onRequestFullShell={requestFullShell}
+      draftCatalog={deferredShellExtend ? draftCatalog : undefined}
+      onRequestDraftCatalog={requestDraftCatalog}
     >
       {navPending || isPending ? (
         <div

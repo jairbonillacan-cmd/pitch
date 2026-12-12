@@ -112,6 +112,9 @@ jobs:
             pnpm --filter @pitchlab/ingest snapshot:expansion --odds-only --tier1-cups-only
           fi
 
+      - name: Actualizar el índice derivado
+        run: pnpm --filter @pitchlab/ingest snapshot:shell-index
+
       - name: Respaldo de Salud de datos ante caída abrupta
         if: failure()
         env:
@@ -125,9 +128,11 @@ jobs:
         run: pnpm --filter @pitchlab/ingest health:check --workflow=odds-refresh --workflow-outcome=${{ steps.refresh.outcome }}
 
       - name: Un solo commit si hubo cambios reales
-        if: always() && github.ref == 'refs/heads/main'
+        if: success() && github.ref == 'refs/heads/main'
         id: commit
         run: |
+          node scripts/check-data-integrity.mjs
+          node scripts/check-prod-readiness.mjs
           git config user.name "pitchlab-bot"
           git config user.email "bot@pitchlab.app"
 
@@ -152,7 +157,7 @@ jobs:
               fi
               PUSHED="false"
               for attempt in 1 2 3; do
-                if git pull --rebase --autostash origin main && git push; then
+                if git pull --rebase --autostash origin main && node scripts/check-prod-readiness.mjs && git push; then
                   PUSHED="true"
                   break
                 fi
@@ -189,10 +194,5 @@ jobs:
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
           PITCHLAB_SITE_URL: ${{ secrets.PITCHLAB_SITE_URL }}
         run: |
-          if [ -n "$CRON_SECRET" ] && [ -n "$PITCHLAB_SITE_URL" ]; then
-            printf 'url = "%s/api/cron/settle-picks"\nheader = "Authorization: Bearer %s"\n' "${PITCHLAB_SITE_URL%/}" "$CRON_SECRET" | curl -fs --config - >/dev/null || echo "Aviso: cron settle-picks no respondió 200."
-            printf 'url = "%s/api/cron/push-alerts"\nheader = "Authorization: Bearer %s"\n' "${PITCHLAB_SITE_URL%/}" "$CRON_SECRET" | curl -fs --config - >/dev/null || echo "Aviso: cron push-alerts no respondió 200."
-            echo "Liquidación, cierre y alertas push sincronizados."
-          else
-            echo "Sin CRON_SECRET/PITCHLAB_SITE_URL; se omite."
-          fi
+          export EXPECTED_REVISION="$(git rev-parse HEAD)"
+          node scripts/sync-crons.mjs

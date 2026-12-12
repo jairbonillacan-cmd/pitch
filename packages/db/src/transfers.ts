@@ -7,6 +7,7 @@ import {
   accessCoupons,
   couponRedemptions,
   referralGrants,
+  scheduledEmails,
   tipsterProfiles,
   transferPaymentRequests,
   users,
@@ -587,6 +588,10 @@ export async function approveTransferRequest(
         couponExpiresAt: expiresAt.toISOString(),
       },
       ipSubnetHash: input.ipSubnetHash ?? null,
+    });
+    await t.insert(scheduledEmails).values({
+      kind: "transfer_coupon", userId: row.userId, cycleKey: row.id,
+      sendAt: input.paidAt, createdAt: input.paidAt, status: "pending",
     });
     return {
       ok: true,

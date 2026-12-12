@@ -9,8 +9,37 @@
     text-wrap: pretty;
   }
 
+@media (min-width: 640px) {
+    .pl-header-bar .pl-bell-btn,
+    .pl-header-bar .pl-profile-chip,
+    .pl-profile-menu-settings button {
+      min-inline-size: 44px;
+      min-block-size: 44px;
+    }
+  }
+
 @media (min-width: 1024px) {
-    /* En 1024–1279 px el destino activo muestra siempre su etiqueta para orientar al usuario */
+    .pl-header-bar .pl-header-nav-bar {
+      height: 52px;
+    }
+
+    .pl-header-bar .pl-header-nav-icon,
+    .pl-header-bar .pl-header-nav-toggle,
+    .pl-header-bar .pl-header-logo,
+    .pl-header-bar .pl-header-search,
+    .pl-header-bar .pl-header-overlay-link {
+      min-inline-size: 44px;
+      min-block-size: 44px;
+    }
+
+    .pl-header-nav-icon .pl-header-nav-glyph {
+      justify-self: center;
+    }
+
+    .pl-header-nav-bar .pl-header-nav-icon {
+      justify-content: center;
+    }
+
     .pl-header-nav-icon[aria-current="page"],
     .pl-header-nav-icon[data-active="true"] {
       grid-template-columns: 32px 1fr;
@@ -24,7 +53,6 @@
   }
 
 @media (min-width: 1280px) {
-    /* En escritorio amplio (>= 1280 px) los 4 destinos primarios + Ligas muestran etiqueta inline */
     .pl-header-nav-icon[data-nav-group="primary"] {
       grid-template-columns: 28px 1fr;
     }
@@ -379,7 +407,6 @@ select.pl-ev-sort-select,
       margin-top: 2px;
     }
 
-    /* En móvil la prob y momio justo van compactos bajo el título del pick */
     .pl-odds-cell-prob,
     .pl-odds-cell-fair {
       display: none;

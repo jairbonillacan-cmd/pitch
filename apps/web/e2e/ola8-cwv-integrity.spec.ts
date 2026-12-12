@@ -13,6 +13,7 @@ interface ClsReport {
   readonly cls: number;
   readonly totalShift: number;
   readonly shiftCount: number;
+  readonly sources?: readonly string[];
 }
 
 interface RouteIntegrityReport {
@@ -110,15 +111,16 @@ async function installClsObserver(page: Page): Promise<void> {
     interface RawLayoutShiftEntry extends PerformanceEntry {
       readonly value?: number;
       readonly hadRecentInput?: boolean;
+      readonly sources?: readonly { node: Node | null; previousRect: DOMRectReadOnly; currentRect: DOMRectReadOnly }[];
     }
 
     interface ClsStore {
-      entries: Array<{ value: number; startTime: number; hadRecentInput: boolean }>;
+      entries: Array<{ value: number; startTime: number; hadRecentInput: boolean; sources: string[] }>;
       flush: () => void;
       reset: () => void;
     }
 
-    const entries: Array<{ value: number; startTime: number; hadRecentInput: boolean }> = [];
+    const entries: Array<{ value: number; startTime: number; hadRecentInput: boolean; sources: string[] }> = [];
 
     const recordEntries = (list: readonly PerformanceEntry[]): void => {
       for (const raw of list) {
@@ -128,6 +130,12 @@ async function installClsObserver(page: Page): Promise<void> {
             value: shift.value,
             startTime: shift.startTime,
             hadRecentInput: Boolean(shift.hadRecentInput),
+            sources: (shift.sources ?? []).slice(0, 5).map(({ node, previousRect, currentRect }) => {
+              const rect = (box: DOMRectReadOnly) => [box.x, box.y, box.width, box.height].map(Math.round).join(",");
+              const element = node instanceof Element ? node : node?.parentElement;
+              const tag = (el?: Element | null) => el ? [el.tagName, ...Array.from(el.classList).filter((c) => c.startsWith("pl-")).slice(0, 2)].join(".") : "?";
+              return tag(element?.parentElement) + " > " + tag(element) + " " + rect(previousRect) + " → " + rect(currentRect);
+            }),
           });
         }
       }
@@ -195,6 +203,7 @@ async function readClsReport(page: Page): Promise<ClsReport> {
       return { cls: 0, totalShift: 0, shiftCount: 0 };
     }
 
+    const sources = new Set<string>();
     const validShifts: Array<{ value: number; startTime: number }> = [];
     for (const item of rawEntries) {
       if (!item || typeof item !== "object") continue;
@@ -209,6 +218,10 @@ async function readClsReport(page: Page): Promise<ClsReport> {
         typeof startTime === "number" &&
         Number.isFinite(startTime)
       ) {
+        const nodes: unknown = Reflect.get(item, "sources");
+        if (Array.isArray(nodes)) {
+          for (const node of nodes) if (typeof node === "string" && sources.size < 12) sources.add(node);
+        }
         validShifts.push({ value, startTime });
       }
     }
@@ -241,6 +254,7 @@ async function readClsReport(page: Page): Promise<ClsReport> {
       cls: Math.round(maxSessionWindow * 10_000) / 10_000,
       totalShift: Math.round(totalShift * 10_000) / 10_000,
       shiftCount: validShifts.length,
+      sources: [...sources],
     };
   });
 }
@@ -458,7 +472,7 @@ async function auditRouteIntegrity(
 
   expect(
     report.clsReport.cls,
-    `CLS excedió ${MAX_CLS_BUDGET} (medido ${report.clsReport.cls}, total ${report.clsReport.totalShift}, eventos ${report.clsReport.shiftCount}) en ${label}`,
+    `CLS excedió ${MAX_CLS_BUDGET} (medido ${report.clsReport.cls}, total ${report.clsReport.totalShift}, eventos ${report.clsReport.shiftCount}, nodos ${report.clsReport.sources?.join(" | ")}) en ${label}`,
   ).toBeLessThanOrEqual(MAX_CLS_BUDGET);
 
   expect(

@@ -1,3 +1,4 @@
+import { isLeagueActiveInWindow } from "@pitchlab/contracts";
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
@@ -22,29 +23,29 @@ describe("Búsqueda de jugadores, comparador H2H y paridad US/MLB en disco", () 
     expect(henry.length).toBeGreaterThan(0);
   });
 
-  it("buildCompareLeagueCatalog incluye ligas activas en ventana de 30 días (y nuevas competencias) y compara equipos H2H", () => {
-    const nhlSnap = JSON.parse(
-      fs.readFileSync(path.join(resolveSnapshotsRoot(), "nhl", "latest.json"), "utf8"),
-    ) as { updatedAt?: string };
-    const refDay = (nhlSnap.updatedAt ?? "2026-11-19").slice(0, 10);
-    const catalog = buildCompareLeagueCatalog({ todayIso: refDay });
-    const leagues = catalog.map((c) => c.league);
-    const ligaMxSnap = JSON.parse(
-      fs.readFileSync(path.join(resolveSnapshotsRoot(), "liga-mx", "latest.json"), "utf8"),
-    ) as { games?: ReadonlyArray<{ startTime?: string }> };
-    const ligaMxDay = (ligaMxSnap.games ?? [])
-      .map((g) => g.startTime ?? "")
-      .filter((iso) => iso.length >= 10)
-      .sort()[0]!
-      .slice(0, 10);
-    const ligaMxLeagues = buildCompareLeagueCatalog({ todayIso: ligaMxDay }).map((c) => c.league);
-    expect(ligaMxLeagues).toContain("liga-mx");
-    expect(leagues).toContain("champions-league");
-    expect(leagues).toContain("mls");
-    expect(leagues).toContain("nba");
-    expect(leagues).toContain("nhl");
-    expect(buildCompareLeagueCatalog().length).toBeGreaterThan(0);
+  it("filtra finales y respeta la ventana de 30 días de Champions", () => {
+    const league = "champions-league";
+    const active = (status: string, kickoffUtc: string) =>
+      isLeagueActiveInWindow([{ league, status, kickoffUtc }], league, "2026-12-11", 30);
+    expect(active("final", "2026-12-09T20:00:00Z")).toBe(false);
+    expect(active("FT", "2026-12-11T20:00:00Z")).toBe(false);
+    expect(active("LIVE", "2026-12-10T23:59:00Z")).toBe(true);
+    expect(active("scheduled", "2027-01-10T23:59:00Z")).toBe(true);
+    expect(active("scheduled", "2027-01-11T00:00:00Z")).toBe(false);
+  });
 
+  it("selecciona las ligas según su propio calendario", () => {
+    for (const league of ["liga-mx", "champions-league", "mls", "nba", "nhl"]) {
+      const snap: { updatedAt: string; games: { status: string; startTime: string }[] } =
+        JSON.parse(fs.readFileSync(path.join(resolveSnapshotsRoot(), league, "latest.json"), "utf8"));
+      const next = snap.games.find((game) => game.status === "scheduled" || game.status === "in_progress");
+      const todayIso = (next?.startTime ?? snap.updatedAt).slice(0, 10);
+      const visible = buildCompareLeagueCatalog({ todayIso }).some((row) => row.league === league);
+      expect(visible, league).toBe(Boolean(next));
+    }
+  });
+
+  it("compara equipos H2H de Liga MX", () => {
     const cmp = loadTeamComparison("liga-mx", "america", "chivas", { fullAccess: true });
     expect(cmp).not.toBeNull();
     expect(cmp?.teamA.slug).toBe("america");
