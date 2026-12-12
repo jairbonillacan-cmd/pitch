@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "mlb",
   "season": "mlb-2026",
-  "updatedAt": "2026-12-12T08:57:59.240Z",
+  "updatedAt": "2026-12-12T20:01:35.073Z",
   "matches": [
     {
       "id": "mlb-2026-03-26-new-york-yankees-san-francisco-giants",
@@ -178,6 +178,17 @@
       "awayTeam": "mlb.kansas-city-royals",
       "homeScore": 6,
       "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-03-28-los-angeles-angels-houston-astros",
+      "date": "2026-03-28",
+      "startTime": "2026-03-28T00:15:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.houston-astros",
+      "awayTeam": "mlb.los-angeles-angels",
+      "homeScore": 2,
+      "awayScore": 6,
       "neutralSite": false
     },
     {
@@ -365,6 +376,17 @@
       "awayTeam": "mlb.arizona-diamondbacks",
       "homeScore": 3,
       "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-03-29-cleveland-guardians-seattle-mariners",
+      "date": "2026-03-29",
+      "startTime": "2026-03-29T01:40:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.seattle-mariners",
+      "awayTeam": "mlb.cleveland-guardians",
+      "homeScore": 5,
+      "awayScore": 6,
       "neutralSite": false
     },
     {
@@ -764,6 +786,50 @@
       "neutralSite": false
     },
     {
+      "id": "mlb-2026-04-01-boston-red-sox-houston-astros",
+      "date": "2026-04-01",
+      "startTime": "2026-04-01T00:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.houston-astros",
+      "awayTeam": "mlb.boston-red-sox",
+      "homeScore": 9,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-04-01-detroit-tigers-arizona-diamondbacks",
+      "date": "2026-04-01",
+      "startTime": "2026-04-01T01:40:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.arizona-diamondbacks",
+      "awayTeam": "mlb.detroit-tigers",
+      "homeScore": 7,
+      "awayScore": 5,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-04-01-san-francisco-giants-san-diego-padres",
+      "date": "2026-04-01",
+      "startTime": "2026-04-01T01:40:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.san-diego-padres",
+      "awayTeam": "mlb.san-francisco-giants",
+      "homeScore": 3,
+      "awayScore": 9,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-04-01-new-york-yankees-seattle-mariners",
+      "date": "2026-04-01",
+      "startTime": "2026-04-01T01:40:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.seattle-mariners",
+      "awayTeam": "mlb.new-york-yankees",
+      "homeScore": 0,
+      "awayScore": 5,
+      "neutralSite": false
+    },
+    {
       "id": "mlb-2026-04-01-cleveland-guardians-los-angeles-dodgers",
       "date": "2026-04-01",
       "startTime": "2026-04-01T02:10:00.000Z",
@@ -1094,6 +1160,28 @@
       "neutralSite": false
     },
     {
+      "id": "mlb-2026-04-04-houston-astros-athletics",
+      "date": "2026-04-04",
+      "startTime": "2026-04-04T01:40:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.athletics",
+      "awayTeam": "mlb.houston-astros",
+      "homeScore": 11,
+      "awayScore": 4,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-04-04-atlanta-braves-arizona-diamondbacks",
+      "date": "2026-04-04",
+      "startTime": "2026-04-04T01:45:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.arizona-diamondbacks",
+      "awayTeam": "mlb.atlanta-braves",
+      "homeScore": 0,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
       "id": "mlb-2026-04-04-new-york-mets-san-francisco-giants",
       "date": "2026-04-04",
       "startTime": "2026-04-04T02:15:00.000Z",
@@ -1127,14 +1215,14 @@
       "neutralSite": false
     },
     {
-      "id": "mlb-2026-04-04-houston-astros-athletics-g1",
+      "id": "mlb-2026-04-04-milwaukee-brewers-kansas-city-royals",
       "date": "2026-04-04",
-      "startTime": "2026-04-04T20:05:00.000Z",
+      "startTime": "2026-04-04T18:10:00.000Z",
       "round": "Temporada regular",
-      "homeTeam": "mlb.athletics",
-      "awayTeam": "mlb.houston-astros",
-      "homeScore": 0,
-      "awayScore": 11,
+      "homeTeam": "mlb.kansas-city-royals",
+      "awayTeam": "mlb.milwaukee-brewers",
+      "homeScore": 2,
+      "awayScore": 5,
       "neutralSite": false
     },
     {
@@ -1146,6 +1234,17 @@
       "awayTeam": "mlb.los-angeles-dodgers",
       "homeScore": 5,
       "awayScore": 10,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-04-04-houston-astros-athletics-g1",
+      "date": "2026-04-04",
+      "startTime": "2026-04-04T20:05:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.athletics",
+      "awayTeam": "mlb.houston-astros",
+      "homeScore": 0,
+      "awayScore": 11,
       "neutralSite": false
     },
     {
@@ -1222,6 +1321,50 @@
       "homeTeam": "mlb.arizona-diamondbacks",
       "awayTeam": "mlb.atlanta-braves",
       "homeScore": 2,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-04-05-philadelphia-phillies-colorado-rockies",
+      "date": "2026-04-05",
+      "startTime": "2026-04-05T00:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.colorado-rockies",
+      "awayTeam": "mlb.philadelphia-phillies",
+      "homeScore": 1,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-04-05-new-york-mets-san-francisco-giants",
+      "date": "2026-04-05",
+      "startTime": "2026-04-05T01:05:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.san-francisco-giants",
+      "awayTeam": "mlb.new-york-mets",
+      "homeScore": 0,
+      "awayScore": 9,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-04-05-seattle-mariners-los-angeles-angels",
+      "date": "2026-04-05",
+      "startTime": "2026-04-05T01:38:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.los-angeles-angels",
+      "awayTeam": "mlb.seattle-mariners",
+      "homeScore": 1,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-04-05-chicago-cubs-cleveland-guardians",
+      "date": "2026-04-05",
+      "startTime": "2026-04-05T17:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.cleveland-guardians",
+      "awayTeam": "mlb.chicago-cubs",
+      "homeScore": 0,
       "awayScore": 1,
       "neutralSite": false
     },
@@ -1336,17 +1479,6 @@
       "neutralSite": false
     },
     {
-      "id": "mlb-2026-04-05-new-york-mets-san-francisco-giants-g1",
-      "date": "2026-04-05",
-      "startTime": "2026-04-05T20:05:00.000Z",
-      "round": "Temporada regular",
-      "homeTeam": "mlb.san-francisco-giants",
-      "awayTeam": "mlb.new-york-mets",
-      "homeScore": 2,
-      "awayScore": 5,
-      "neutralSite": false
-    },
-    {
       "id": "mlb-2026-04-05-houston-astros-athletics",
       "date": "2026-04-05",
       "startTime": "2026-04-05T20:05:00.000Z",
@@ -1355,6 +1487,17 @@
       "awayTeam": "mlb.houston-astros",
       "homeScore": 12,
       "awayScore": 10,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-04-05-new-york-mets-san-francisco-giants-g1",
+      "date": "2026-04-05",
+      "startTime": "2026-04-05T20:05:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.san-francisco-giants",
+      "awayTeam": "mlb.new-york-mets",
+      "homeScore": 2,
+      "awayScore": 5,
       "neutralSite": false
     },
     {
@@ -1652,6 +1795,50 @@
       "awayTeam": "mlb.detroit-tigers",
       "homeScore": 4,
       "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-04-08-seattle-mariners-texas-rangers",
+      "date": "2026-04-08",
+      "startTime": "2026-04-08T00:05:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.texas-rangers",
+      "awayTeam": "mlb.seattle-mariners",
+      "homeScore": 3,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-04-08-houston-astros-colorado-rockies",
+      "date": "2026-04-08",
+      "startTime": "2026-04-08T00:40:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.colorado-rockies",
+      "awayTeam": "mlb.houston-astros",
+      "homeScore": 5,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-04-08-atlanta-braves-los-angeles-angels",
+      "date": "2026-04-08",
+      "startTime": "2026-04-08T01:38:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.los-angeles-angels",
+      "awayTeam": "mlb.atlanta-braves",
+      "homeScore": 2,
+      "awayScore": 7,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-04-08-philadelphia-phillies-san-francisco-giants",
+      "date": "2026-04-08",
+      "startTime": "2026-04-08T01:45:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.san-francisco-giants",
+      "awayTeam": "mlb.philadelphia-phillies",
+      "homeScore": 6,
+      "awayScore": 0,
       "neutralSite": false
     },
     {
@@ -2007,6 +2194,17 @@
       "neutralSite": false
     },
     {
+      "id": "mlb-2026-04-11-boston-red-sox-st-louis-cardinals",
+      "date": "2026-04-11",
+      "startTime": "2026-04-11T00:15:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.st-louis-cardinals",
+      "awayTeam": "mlb.boston-red-sox",
+      "homeScore": 3,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
       "id": "mlb-2026-04-11-colorado-rockies-san-diego-padres",
       "date": "2026-04-11",
       "startTime": "2026-04-11T01:40:00.000Z",
@@ -2139,17 +2337,6 @@
       "neutralSite": false
     },
     {
-      "id": "mlb-2026-04-11-boston-red-sox-st-louis-cardinals-g1",
-      "date": "2026-04-11",
-      "startTime": "2026-04-11T23:15:00.000Z",
-      "round": "Temporada regular",
-      "homeTeam": "mlb.st-louis-cardinals",
-      "awayTeam": "mlb.boston-red-sox",
-      "homeScore": 1,
-      "awayScore": 7,
-      "neutralSite": false
-    },
-    {
       "id": "mlb-2026-04-11-san-francisco-giants-baltimore-orioles",
       "date": "2026-04-11",
       "startTime": "2026-04-11T23:15:00.000Z",
@@ -2161,6 +2348,17 @@
       "neutralSite": false
     },
     {
+      "id": "mlb-2026-04-11-boston-red-sox-st-louis-cardinals-g1",
+      "date": "2026-04-11",
+      "startTime": "2026-04-11T23:15:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.st-louis-cardinals",
+      "awayTeam": "mlb.boston-red-sox",
+      "homeScore": 1,
+      "awayScore": 7,
+      "neutralSite": false
+    },
+    {
       "id": "mlb-2026-04-11-cleveland-guardians-atlanta-braves",
       "date": "2026-04-11",
       "startTime": "2026-04-11T23:15:00.000Z",
@@ -2169,6 +2367,39 @@
       "awayTeam": "mlb.cleveland-guardians",
       "homeScore": 0,
       "awayScore": 6,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-04-12-colorado-rockies-san-diego-padres",
+      "date": "2026-04-12",
+      "startTime": "2026-04-12T00:40:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.san-diego-padres",
+      "awayTeam": "mlb.colorado-rockies",
+      "homeScore": 9,
+      "awayScore": 5,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-04-12-texas-rangers-los-angeles-dodgers",
+      "date": "2026-04-12",
+      "startTime": "2026-04-12T01:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.los-angeles-dodgers",
+      "awayTeam": "mlb.texas-rangers",
+      "homeScore": 6,
+      "awayScore": 3,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-04-12-houston-astros-seattle-mariners",
+      "date": "2026-04-12",
+      "startTime": "2026-04-12T01:40:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.seattle-mariners",
+      "awayTeam": "mlb.houston-astros",
+      "homeScore": 8,
+      "awayScore": 7,
       "neutralSite": false
     },
     {
@@ -2304,17 +2535,6 @@
       "neutralSite": false
     },
     {
-      "id": "mlb-2026-04-12-texas-rangers-los-angeles-dodgers-g1",
-      "date": "2026-04-12",
-      "startTime": "2026-04-12T20:10:00.000Z",
-      "round": "Temporada regular",
-      "homeTeam": "mlb.los-angeles-dodgers",
-      "awayTeam": "mlb.texas-rangers",
-      "homeScore": 2,
-      "awayScore": 5,
-      "neutralSite": false
-    },
-    {
       "id": "mlb-2026-04-12-houston-astros-seattle-mariners-g1",
       "date": "2026-04-12",
       "startTime": "2026-04-12T20:10:00.000Z",
@@ -2323,6 +2543,17 @@
       "awayTeam": "mlb.houston-astros",
       "homeScore": 6,
       "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-04-12-texas-rangers-los-angeles-dodgers-g1",
+      "date": "2026-04-12",
+      "startTime": "2026-04-12T20:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.los-angeles-dodgers",
+      "awayTeam": "mlb.texas-rangers",
+      "homeScore": 2,
+      "awayScore": 5,
       "neutralSite": false
     },
     {
@@ -2755,6 +2986,17 @@
       "neutralSite": false
     },
     {
+      "id": "mlb-2026-04-16-texas-rangers-athletics",
+      "date": "2026-04-16",
+      "startTime": "2026-04-16T01:40:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.athletics",
+      "awayTeam": "mlb.texas-rangers",
+      "homeScore": 6,
+      "awayScore": 5,
+      "neutralSite": false
+    },
+    {
       "id": "mlb-2026-04-16-new-york-mets-los-angeles-dodgers",
       "date": "2026-04-16",
       "startTime": "2026-04-16T02:10:00.000Z",
@@ -2964,6 +3206,28 @@
       "neutralSite": false
     },
     {
+      "id": "mlb-2026-04-18-st-louis-cardinals-houston-astros",
+      "date": "2026-04-18",
+      "startTime": "2026-04-18T00:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.houston-astros",
+      "awayTeam": "mlb.st-louis-cardinals",
+      "homeScore": 4,
+      "awayScore": 9,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-04-18-cincinnati-reds-minnesota-twins",
+      "date": "2026-04-18",
+      "startTime": "2026-04-18T00:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.minnesota-twins",
+      "awayTeam": "mlb.cincinnati-reds",
+      "homeScore": 1,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
       "id": "mlb-2026-04-18-los-angeles-dodgers-colorado-rockies",
       "date": "2026-04-18",
       "startTime": "2026-04-18T00:40:00.000Z",
@@ -2986,6 +3250,17 @@
       "neutralSite": false
     },
     {
+      "id": "mlb-2026-04-18-texas-rangers-seattle-mariners",
+      "date": "2026-04-18",
+      "startTime": "2026-04-18T01:40:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.seattle-mariners",
+      "awayTeam": "mlb.texas-rangers",
+      "homeScore": 0,
+      "awayScore": 5,
+      "neutralSite": false
+    },
+    {
       "id": "mlb-2026-04-18-toronto-blue-jays-arizona-diamondbacks",
       "date": "2026-04-18",
       "startTime": "2026-04-18T01:40:00.000Z",
@@ -2994,6 +3269,17 @@
       "awayTeam": "mlb.toronto-blue-jays",
       "homeScore": 6,
       "awayScore": 3,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-04-18-chicago-white-sox-athletics",
+      "date": "2026-04-18",
+      "startTime": "2026-04-18T01:40:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.athletics",
+      "awayTeam": "mlb.chicago-white-sox",
+      "homeScore": 2,
+      "awayScore": 9,
       "neutralSite": false
     },
     {
@@ -3041,17 +3327,6 @@
       "neutralSite": false
     },
     {
-      "id": "mlb-2026-04-18-chicago-white-sox-athletics-g1",
-      "date": "2026-04-18",
-      "startTime": "2026-04-18T20:05:00.000Z",
-      "round": "Temporada regular",
-      "homeTeam": "mlb.athletics",
-      "awayTeam": "mlb.chicago-white-sox",
-      "homeScore": 7,
-      "awayScore": 6,
-      "neutralSite": false
-    },
-    {
       "id": "mlb-2026-04-18-san-francisco-giants-washington-nationals",
       "date": "2026-04-18",
       "startTime": "2026-04-18T20:05:00.000Z",
@@ -3060,6 +3335,17 @@
       "awayTeam": "mlb.san-francisco-giants",
       "homeScore": 6,
       "awayScore": 7,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-04-18-chicago-white-sox-athletics-g1",
+      "date": "2026-04-18",
+      "startTime": "2026-04-18T20:05:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.athletics",
+      "awayTeam": "mlb.chicago-white-sox",
+      "homeScore": 7,
+      "awayScore": 6,
       "neutralSite": false
     },
     {
@@ -3126,6 +3412,39 @@
       "awayTeam": "mlb.atlanta-braves",
       "homeScore": 1,
       "awayScore": 3,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-04-19-los-angeles-dodgers-colorado-rockies",
+      "date": "2026-04-19",
+      "startTime": "2026-04-19T00:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.colorado-rockies",
+      "awayTeam": "mlb.los-angeles-dodgers",
+      "homeScore": 4,
+      "awayScore": 3,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-04-19-toronto-blue-jays-arizona-diamondbacks",
+      "date": "2026-04-19",
+      "startTime": "2026-04-19T00:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.arizona-diamondbacks",
+      "awayTeam": "mlb.toronto-blue-jays",
+      "homeScore": 6,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-04-19-san-diego-padres-los-angeles-angels",
+      "date": "2026-04-19",
+      "startTime": "2026-04-19T01:38:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.los-angeles-angels",
+      "awayTeam": "mlb.san-diego-padres",
+      "homeScore": 1,
+      "awayScore": 4,
       "neutralSite": false
     },
     {
@@ -3250,17 +3569,6 @@
       "neutralSite": false
     },
     {
-      "id": "mlb-2026-04-19-toronto-blue-jays-arizona-diamondbacks-g1",
-      "date": "2026-04-19",
-      "startTime": "2026-04-19T20:10:00.000Z",
-      "round": "Temporada regular",
-      "homeTeam": "mlb.arizona-diamondbacks",
-      "awayTeam": "mlb.toronto-blue-jays",
-      "homeScore": 4,
-      "awayScore": 10,
-      "neutralSite": false
-    },
-    {
       "id": "mlb-2026-04-19-texas-rangers-seattle-mariners",
       "date": "2026-04-19",
       "startTime": "2026-04-19T20:10:00.000Z",
@@ -3269,6 +3577,17 @@
       "awayTeam": "mlb.texas-rangers",
       "homeScore": 5,
       "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-04-19-toronto-blue-jays-arizona-diamondbacks-g1",
+      "date": "2026-04-19",
+      "startTime": "2026-04-19T20:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.arizona-diamondbacks",
+      "awayTeam": "mlb.toronto-blue-jays",
+      "homeScore": 4,
+      "awayScore": 10,
       "neutralSite": false
     },
     {
@@ -3525,6 +3844,28 @@
       "neutralSite": false
     },
     {
+      "id": "mlb-2026-04-22-toronto-blue-jays-los-angeles-angels",
+      "date": "2026-04-22",
+      "startTime": "2026-04-22T01:38:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.los-angeles-angels",
+      "awayTeam": "mlb.toronto-blue-jays",
+      "homeScore": 2,
+      "awayScore": 4,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-04-22-athletics-seattle-mariners",
+      "date": "2026-04-22",
+      "startTime": "2026-04-22T01:40:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.seattle-mariners",
+      "awayTeam": "mlb.athletics",
+      "homeScore": 2,
+      "awayScore": 5,
+      "neutralSite": false
+    },
+    {
       "id": "mlb-2026-04-22-chicago-white-sox-arizona-diamondbacks",
       "date": "2026-04-22",
       "startTime": "2026-04-22T01:40:00.000Z",
@@ -3676,6 +4017,39 @@
       "awayTeam": "mlb.pittsburgh-pirates",
       "homeScore": 4,
       "awayScore": 8,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-04-23-san-diego-padres-colorado-rockies",
+      "date": "2026-04-23",
+      "startTime": "2026-04-23T00:40:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.colorado-rockies",
+      "awayTeam": "mlb.san-diego-padres",
+      "homeScore": 8,
+      "awayScore": 3,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-04-23-chicago-white-sox-arizona-diamondbacks",
+      "date": "2026-04-23",
+      "startTime": "2026-04-23T01:40:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.arizona-diamondbacks",
+      "awayTeam": "mlb.chicago-white-sox",
+      "homeScore": 11,
+      "awayScore": 7,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-04-23-los-angeles-dodgers-san-francisco-giants",
+      "date": "2026-04-23",
+      "startTime": "2026-04-23T01:45:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.san-francisco-giants",
+      "awayTeam": "mlb.los-angeles-dodgers",
+      "homeScore": 3,
+      "awayScore": 0,
       "neutralSite": false
     },
     {
@@ -3877,6 +4251,61 @@
       "neutralSite": false
     },
     {
+      "id": "mlb-2026-04-25-athletics-texas-rangers",
+      "date": "2026-04-25",
+      "startTime": "2026-04-25T00:05:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.texas-rangers",
+      "awayTeam": "mlb.athletics",
+      "homeScore": 1,
+      "awayScore": 8,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-04-25-new-york-yankees-houston-astros",
+      "date": "2026-04-25",
+      "startTime": "2026-04-25T00:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.houston-astros",
+      "awayTeam": "mlb.new-york-yankees",
+      "homeScore": 4,
+      "awayScore": 12,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-04-25-seattle-mariners-st-louis-cardinals",
+      "date": "2026-04-25",
+      "startTime": "2026-04-25T00:15:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.st-louis-cardinals",
+      "awayTeam": "mlb.seattle-mariners",
+      "homeScore": 2,
+      "awayScore": 3,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-04-25-chicago-cubs-los-angeles-dodgers",
+      "date": "2026-04-25",
+      "startTime": "2026-04-25T02:15:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.los-angeles-dodgers",
+      "awayTeam": "mlb.chicago-cubs",
+      "homeScore": 4,
+      "awayScore": 6,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-04-25-miami-marlins-san-francisco-giants",
+      "date": "2026-04-25",
+      "startTime": "2026-04-25T02:15:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.san-francisco-giants",
+      "awayTeam": "mlb.miami-marlins",
+      "homeScore": 4,
+      "awayScore": 9,
+      "neutralSite": false
+    },
+    {
       "id": "mlb-2026-04-25-boston-red-sox-baltimore-orioles",
       "date": "2026-04-25",
       "startTime": "2026-04-25T16:05:00.000Z",
@@ -3965,17 +4394,6 @@
       "neutralSite": false
     },
     {
-      "id": "mlb-2026-04-25-new-york-yankees-houston-astros-g1",
-      "date": "2026-04-25",
-      "startTime": "2026-04-25T23:10:00.000Z",
-      "round": "Temporada regular",
-      "homeTeam": "mlb.houston-astros",
-      "awayTeam": "mlb.new-york-yankees",
-      "homeScore": 3,
-      "awayScore": 8,
-      "neutralSite": false
-    },
-    {
       "id": "mlb-2026-04-25-los-angeles-angels-kansas-city-royals",
       "date": "2026-04-25",
       "startTime": "2026-04-25T23:10:00.000Z",
@@ -3984,6 +4402,17 @@
       "awayTeam": "mlb.los-angeles-angels",
       "homeScore": 12,
       "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-04-25-new-york-yankees-houston-astros-g1",
+      "date": "2026-04-25",
+      "startTime": "2026-04-25T23:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.houston-astros",
+      "awayTeam": "mlb.new-york-yankees",
+      "homeScore": 3,
+      "awayScore": 8,
       "neutralSite": false
     },
     {
@@ -3998,17 +4427,6 @@
       "neutralSite": false
     },
     {
-      "id": "mlb-2026-04-25-chicago-cubs-los-angeles-dodgers-g1",
-      "date": "2026-04-25",
-      "startTime": "2026-04-25T23:15:00.000Z",
-      "round": "Temporada regular",
-      "homeTeam": "mlb.los-angeles-dodgers",
-      "awayTeam": "mlb.chicago-cubs",
-      "homeScore": 12,
-      "awayScore": 4,
-      "neutralSite": false
-    },
-    {
       "id": "mlb-2026-04-25-detroit-tigers-cincinnati-reds",
       "date": "2026-04-25",
       "startTime": "2026-04-25T23:15:00.000Z",
@@ -4017,6 +4435,17 @@
       "awayTeam": "mlb.detroit-tigers",
       "homeScore": 9,
       "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-04-25-chicago-cubs-los-angeles-dodgers-g1",
+      "date": "2026-04-25",
+      "startTime": "2026-04-25T23:15:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.los-angeles-dodgers",
+      "awayTeam": "mlb.chicago-cubs",
+      "homeScore": 12,
+      "awayScore": 4,
       "neutralSite": false
     },
     {
@@ -4072,6 +4501,17 @@
       "awayTeam": "mlb.detroit-tigers",
       "homeScore": 3,
       "awayScore": 8,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-04-26-colorado-rockies-new-york-mets",
+      "date": "2026-04-26",
+      "startTime": "2026-04-26T17:40:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.new-york-mets",
+      "awayTeam": "mlb.colorado-rockies",
+      "homeScore": 1,
+      "awayScore": 3,
       "neutralSite": false
     },
     {
@@ -4405,6 +4845,17 @@
       "neutralSite": false
     },
     {
+      "id": "mlb-2026-04-29-new-york-yankees-texas-rangers",
+      "date": "2026-04-29",
+      "startTime": "2026-04-29T00:05:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.texas-rangers",
+      "awayTeam": "mlb.new-york-yankees",
+      "homeScore": 2,
+      "awayScore": 3,
+      "neutralSite": false
+    },
+    {
       "id": "mlb-2026-04-29-kansas-city-royals-athletics",
       "date": "2026-04-29",
       "startTime": "2026-04-29T01:40:00.000Z",
@@ -4413,6 +4864,28 @@
       "awayTeam": "mlb.kansas-city-royals",
       "homeScore": 1,
       "awayScore": 4,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-04-29-chicago-cubs-san-diego-padres",
+      "date": "2026-04-29",
+      "startTime": "2026-04-29T01:40:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.san-diego-padres",
+      "awayTeam": "mlb.chicago-cubs",
+      "homeScore": 3,
+      "awayScore": 8,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-04-29-miami-marlins-los-angeles-dodgers",
+      "date": "2026-04-29",
+      "startTime": "2026-04-29T02:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.los-angeles-dodgers",
+      "awayTeam": "mlb.miami-marlins",
+      "homeScore": 1,
+      "awayScore": 2,
       "neutralSite": false
     },
     {
@@ -4548,6 +5021,17 @@
       "neutralSite": false
     },
     {
+      "id": "mlb-2026-04-30-kansas-city-royals-athletics",
+      "date": "2026-04-30",
+      "startTime": "2026-04-30T01:40:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.athletics",
+      "awayTeam": "mlb.kansas-city-royals",
+      "homeScore": 5,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
       "id": "mlb-2026-04-30-detroit-tigers-atlanta-braves",
       "date": "2026-04-30",
       "startTime": "2026-04-30T16:15:00.000Z",
@@ -4559,6 +5043,17 @@
       "neutralSite": false
     },
     {
+      "id": "mlb-2026-04-30-houston-astros-baltimore-orioles",
+      "date": "2026-04-30",
+      "startTime": "2026-04-30T16:35:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.baltimore-orioles",
+      "awayTeam": "mlb.houston-astros",
+      "homeScore": 10,
+      "awayScore": 3,
+      "neutralSite": false
+    },
+    {
       "id": "mlb-2026-04-30-st-louis-cardinals-pittsburgh-pirates",
       "date": "2026-04-30",
       "startTime": "2026-04-30T16:35:00.000Z",
@@ -4567,6 +5062,17 @@
       "awayTeam": "mlb.st-louis-cardinals",
       "homeScore": 5,
       "awayScore": 10,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-04-30-san-francisco-giants-philadelphia-phillies",
+      "date": "2026-04-30",
+      "startTime": "2026-04-30T16:35:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.philadelphia-phillies",
+      "awayTeam": "mlb.san-francisco-giants",
+      "homeScore": 3,
+      "awayScore": 2,
       "neutralSite": false
     },
     {
@@ -4735,6 +5241,28 @@
       "neutralSite": false
     },
     {
+      "id": "mlb-2026-05-02-toronto-blue-jays-minnesota-twins",
+      "date": "2026-05-02",
+      "startTime": "2026-05-02T00:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.minnesota-twins",
+      "awayTeam": "mlb.toronto-blue-jays",
+      "homeScore": 3,
+      "awayScore": 7,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-05-02-los-angeles-dodgers-st-louis-cardinals",
+      "date": "2026-05-02",
+      "startTime": "2026-05-02T00:15:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.st-louis-cardinals",
+      "awayTeam": "mlb.los-angeles-dodgers",
+      "homeScore": 7,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
       "id": "mlb-2026-05-02-atlanta-braves-colorado-rockies",
       "date": "2026-05-02",
       "startTime": "2026-05-02T00:40:00.000Z",
@@ -4754,6 +5282,17 @@
       "awayTeam": "mlb.new-york-mets",
       "homeScore": 3,
       "awayScore": 4,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-05-02-cleveland-guardians-athletics",
+      "date": "2026-05-02",
+      "startTime": "2026-05-02T01:40:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.athletics",
+      "awayTeam": "mlb.cleveland-guardians",
+      "homeScore": 5,
+      "awayScore": 8,
       "neutralSite": false
     },
     {
@@ -4900,6 +5439,50 @@
       "neutralSite": false
     },
     {
+      "id": "mlb-2026-05-03-atlanta-braves-colorado-rockies",
+      "date": "2026-05-03",
+      "startTime": "2026-05-03T00:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.colorado-rockies",
+      "awayTeam": "mlb.atlanta-braves",
+      "homeScore": 1,
+      "awayScore": 9,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-05-03-chicago-white-sox-san-diego-padres",
+      "date": "2026-05-03",
+      "startTime": "2026-05-03T00:40:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.san-diego-padres",
+      "awayTeam": "mlb.chicago-white-sox",
+      "homeScore": 0,
+      "awayScore": 4,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-05-03-new-york-mets-los-angeles-angels",
+      "date": "2026-05-03",
+      "startTime": "2026-05-03T01:38:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.los-angeles-angels",
+      "awayTeam": "mlb.new-york-mets",
+      "homeScore": 4,
+      "awayScore": 3,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-05-03-kansas-city-royals-seattle-mariners",
+      "date": "2026-05-03",
+      "startTime": "2026-05-03T01:40:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.seattle-mariners",
+      "awayTeam": "mlb.kansas-city-royals",
+      "homeScore": 2,
+      "awayScore": 3,
+      "neutralSite": false
+    },
+    {
       "id": "mlb-2026-05-03-toronto-blue-jays-minnesota-twins",
       "date": "2026-05-03",
       "startTime": "2026-05-03T16:45:00.000Z",
@@ -5032,17 +5615,6 @@
       "neutralSite": false
     },
     {
-      "id": "mlb-2026-05-03-chicago-white-sox-san-diego-padres-g1",
-      "date": "2026-05-03",
-      "startTime": "2026-05-03T20:10:00.000Z",
-      "round": "Temporada regular",
-      "homeTeam": "mlb.san-diego-padres",
-      "awayTeam": "mlb.chicago-white-sox",
-      "homeScore": 4,
-      "awayScore": 3,
-      "neutralSite": false
-    },
-    {
       "id": "mlb-2026-05-03-kansas-city-royals-seattle-mariners-g1",
       "date": "2026-05-03",
       "startTime": "2026-05-03T20:10:00.000Z",
@@ -5051,6 +5623,17 @@
       "awayTeam": "mlb.kansas-city-royals",
       "homeScore": 1,
       "awayScore": 4,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-05-03-chicago-white-sox-san-diego-padres-g1",
+      "date": "2026-05-03",
+      "startTime": "2026-05-03T20:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.san-diego-padres",
+      "awayTeam": "mlb.chicago-white-sox",
+      "homeScore": 4,
+      "awayScore": 3,
       "neutralSite": false
     },
     {
@@ -5285,6 +5868,28 @@
       "neutralSite": false
     },
     {
+      "id": "mlb-2026-05-06-los-angeles-dodgers-houston-astros",
+      "date": "2026-05-06",
+      "startTime": "2026-05-06T00:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.houston-astros",
+      "awayTeam": "mlb.los-angeles-dodgers",
+      "homeScore": 2,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-05-06-chicago-white-sox-los-angeles-angels",
+      "date": "2026-05-06",
+      "startTime": "2026-05-06T01:38:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.los-angeles-angels",
+      "awayTeam": "mlb.chicago-white-sox",
+      "homeScore": 4,
+      "awayScore": 3,
+      "neutralSite": false
+    },
+    {
       "id": "mlb-2026-05-06-pittsburgh-pirates-arizona-diamondbacks",
       "date": "2026-05-06",
       "startTime": "2026-05-06T01:40:00.000Z",
@@ -5293,6 +5898,28 @@
       "awayTeam": "mlb.pittsburgh-pirates",
       "homeScore": 9,
       "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-05-06-atlanta-braves-seattle-mariners",
+      "date": "2026-05-06",
+      "startTime": "2026-05-06T01:40:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.seattle-mariners",
+      "awayTeam": "mlb.atlanta-braves",
+      "homeScore": 2,
+      "awayScore": 3,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-05-06-san-diego-padres-san-francisco-giants",
+      "date": "2026-05-06",
+      "startTime": "2026-05-06T01:45:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.san-francisco-giants",
+      "awayTeam": "mlb.san-diego-padres",
+      "homeScore": 5,
+      "awayScore": 10,
       "neutralSite": false
     },
     {
@@ -5436,6 +6063,28 @@
       "awayTeam": "mlb.cleveland-guardians",
       "homeScore": 1,
       "awayScore": 3,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-05-07-new-york-mets-colorado-rockies",
+      "date": "2026-05-07",
+      "startTime": "2026-05-07T01:20:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.colorado-rockies",
+      "awayTeam": "mlb.new-york-mets",
+      "homeScore": 5,
+      "awayScore": 10,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-05-07-pittsburgh-pirates-arizona-diamondbacks",
+      "date": "2026-05-07",
+      "startTime": "2026-05-07T01:40:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.arizona-diamondbacks",
+      "awayTeam": "mlb.pittsburgh-pirates",
+      "homeScore": 0,
+      "awayScore": 1,
       "neutralSite": false
     },
     {
@@ -5659,6 +6308,39 @@
       "neutralSite": false
     },
     {
+      "id": "mlb-2026-05-09-chicago-cubs-texas-rangers",
+      "date": "2026-05-09",
+      "startTime": "2026-05-09T00:05:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.texas-rangers",
+      "awayTeam": "mlb.chicago-cubs",
+      "homeScore": 1,
+      "awayScore": 7,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-05-09-new-york-mets-arizona-diamondbacks",
+      "date": "2026-05-09",
+      "startTime": "2026-05-09T01:40:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.arizona-diamondbacks",
+      "awayTeam": "mlb.new-york-mets",
+      "homeScore": 1,
+      "awayScore": 3,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-05-09-st-louis-cardinals-san-diego-padres",
+      "date": "2026-05-09",
+      "startTime": "2026-05-09T01:45:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.san-diego-padres",
+      "awayTeam": "mlb.st-louis-cardinals",
+      "homeScore": 0,
+      "awayScore": 6,
+      "neutralSite": false
+    },
+    {
       "id": "mlb-2026-05-09-atlanta-braves-los-angeles-dodgers",
       "date": "2026-05-09",
       "startTime": "2026-05-09T02:10:00.000Z",
@@ -5813,6 +6495,28 @@
       "neutralSite": false
     },
     {
+      "id": "mlb-2026-05-10-pittsburgh-pirates-san-francisco-giants",
+      "date": "2026-05-10",
+      "startTime": "2026-05-10T01:05:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.san-francisco-giants",
+      "awayTeam": "mlb.pittsburgh-pirates",
+      "homeScore": 3,
+      "awayScore": 13,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-05-10-atlanta-braves-los-angeles-dodgers",
+      "date": "2026-05-10",
+      "startTime": "2026-05-10T01:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.los-angeles-dodgers",
+      "awayTeam": "mlb.atlanta-braves",
+      "homeScore": 2,
+      "awayScore": 7,
+      "neutralSite": false
+    },
+    {
       "id": "mlb-2026-05-10-washington-nationals-miami-marlins",
       "date": "2026-05-10",
       "startTime": "2026-05-10T16:15:00.000Z",
@@ -5934,17 +6638,6 @@
       "neutralSite": false
     },
     {
-      "id": "mlb-2026-05-10-atlanta-braves-los-angeles-dodgers-g1",
-      "date": "2026-05-10",
-      "startTime": "2026-05-10T20:10:00.000Z",
-      "round": "Temporada regular",
-      "homeTeam": "mlb.los-angeles-dodgers",
-      "awayTeam": "mlb.atlanta-braves",
-      "homeScore": 2,
-      "awayScore": 7,
-      "neutralSite": false
-    },
-    {
       "id": "mlb-2026-05-10-new-york-mets-arizona-diamondbacks",
       "date": "2026-05-10",
       "startTime": "2026-05-10T20:10:00.000Z",
@@ -5964,6 +6657,17 @@
       "awayTeam": "mlb.st-louis-cardinals",
       "homeScore": 3,
       "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-05-10-atlanta-braves-los-angeles-dodgers-g1",
+      "date": "2026-05-10",
+      "startTime": "2026-05-10T20:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.los-angeles-dodgers",
+      "awayTeam": "mlb.atlanta-braves",
+      "homeScore": 2,
+      "awayScore": 7,
       "neutralSite": false
     },
     {
@@ -6341,6 +7045,28 @@
       "neutralSite": false
     },
     {
+      "id": "mlb-2026-05-14-seattle-mariners-houston-astros",
+      "date": "2026-05-14",
+      "startTime": "2026-05-14T00:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.houston-astros",
+      "awayTeam": "mlb.seattle-mariners",
+      "homeScore": 4,
+      "awayScore": 3,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-05-14-st-louis-cardinals-athletics",
+      "date": "2026-05-14",
+      "startTime": "2026-05-14T01:40:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.athletics",
+      "awayTeam": "mlb.st-louis-cardinals",
+      "homeScore": 6,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
       "id": "mlb-2026-05-14-san-francisco-giants-los-angeles-dodgers",
       "date": "2026-05-14",
       "startTime": "2026-05-14T02:10:00.000Z",
@@ -6572,6 +7298,39 @@
       "neutralSite": false
     },
     {
+      "id": "mlb-2026-05-16-texas-rangers-houston-astros",
+      "date": "2026-05-16",
+      "startTime": "2026-05-16T00:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.houston-astros",
+      "awayTeam": "mlb.texas-rangers",
+      "homeScore": 2,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-05-16-kansas-city-royals-st-louis-cardinals",
+      "date": "2026-05-16",
+      "startTime": "2026-05-16T00:15:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.st-louis-cardinals",
+      "awayTeam": "mlb.kansas-city-royals",
+      "homeScore": 5,
+      "awayScore": 4,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-05-16-arizona-diamondbacks-colorado-rockies",
+      "date": "2026-05-16",
+      "startTime": "2026-05-16T00:40:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.colorado-rockies",
+      "awayTeam": "mlb.arizona-diamondbacks",
+      "homeScore": 1,
+      "awayScore": 9,
+      "neutralSite": false
+    },
+    {
       "id": "mlb-2026-05-16-los-angeles-dodgers-los-angeles-angels",
       "date": "2026-05-16",
       "startTime": "2026-05-16T01:38:00.000Z",
@@ -6580,6 +7339,17 @@
       "awayTeam": "mlb.los-angeles-dodgers",
       "homeScore": 0,
       "awayScore": 6,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-05-16-san-diego-padres-seattle-mariners",
+      "date": "2026-05-16",
+      "startTime": "2026-05-16T01:40:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.seattle-mariners",
+      "awayTeam": "mlb.san-diego-padres",
+      "homeScore": 0,
+      "awayScore": 2,
       "neutralSite": false
     },
     {
@@ -6734,6 +7504,28 @@
       "awayTeam": "mlb.new-york-yankees",
       "homeScore": 6,
       "awayScore": 3,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-05-17-los-angeles-dodgers-los-angeles-angels",
+      "date": "2026-05-17",
+      "startTime": "2026-05-17T01:38:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.los-angeles-angels",
+      "awayTeam": "mlb.los-angeles-dodgers",
+      "homeScore": 2,
+      "awayScore": 15,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-05-17-san-francisco-giants-athletics",
+      "date": "2026-05-17",
+      "startTime": "2026-05-17T01:40:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.athletics",
+      "awayTeam": "mlb.san-francisco-giants",
+      "homeScore": 4,
+      "awayScore": 6,
       "neutralSite": false
     },
     {
@@ -7166,6 +7958,17 @@
       "neutralSite": false
     },
     {
+      "id": "mlb-2026-05-20-texas-rangers-colorado-rockies",
+      "date": "2026-05-20",
+      "startTime": "2026-05-20T00:40:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.colorado-rockies",
+      "awayTeam": "mlb.texas-rangers",
+      "homeScore": 0,
+      "awayScore": 10,
+      "neutralSite": false
+    },
+    {
       "id": "mlb-2026-05-20-athletics-los-angeles-angels",
       "date": "2026-05-20",
       "startTime": "2026-05-20T01:38:00.000Z",
@@ -7185,6 +7988,28 @@
       "awayTeam": "mlb.los-angeles-dodgers",
       "homeScore": 4,
       "awayScore": 5,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-05-20-san-francisco-giants-arizona-diamondbacks",
+      "date": "2026-05-20",
+      "startTime": "2026-05-20T01:40:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.arizona-diamondbacks",
+      "awayTeam": "mlb.san-francisco-giants",
+      "homeScore": 5,
+      "awayScore": 3,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-05-20-chicago-white-sox-seattle-mariners",
+      "date": "2026-05-20",
+      "startTime": "2026-05-20T01:40:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.seattle-mariners",
+      "awayTeam": "mlb.chicago-white-sox",
+      "homeScore": 1,
+      "awayScore": 2,
       "neutralSite": false
     },
     {
@@ -7573,6 +8398,28 @@
       "neutralSite": false
     },
     {
+      "id": "mlb-2026-05-23-chicago-white-sox-san-francisco-giants",
+      "date": "2026-05-23",
+      "startTime": "2026-05-23T02:15:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.san-francisco-giants",
+      "awayTeam": "mlb.chicago-white-sox",
+      "homeScore": 4,
+      "awayScore": 9,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-05-23-st-louis-cardinals-cincinnati-reds",
+      "date": "2026-05-23",
+      "startTime": "2026-05-23T17:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.cincinnati-reds",
+      "awayTeam": "mlb.st-louis-cardinals",
+      "homeScore": 1,
+      "awayScore": 8,
+      "neutralSite": false
+    },
+    {
       "id": "mlb-2026-05-23-houston-astros-chicago-cubs",
       "date": "2026-05-23",
       "startTime": "2026-05-23T18:20:00.000Z",
@@ -7595,17 +8442,6 @@
       "neutralSite": false
     },
     {
-      "id": "mlb-2026-05-23-chicago-white-sox-san-francisco-giants-g1",
-      "date": "2026-05-23",
-      "startTime": "2026-05-23T20:05:00.000Z",
-      "round": "Temporada regular",
-      "homeTeam": "mlb.san-francisco-giants",
-      "awayTeam": "mlb.chicago-white-sox",
-      "homeScore": 10,
-      "awayScore": 3,
-      "neutralSite": false
-    },
-    {
       "id": "mlb-2026-05-23-cleveland-guardians-philadelphia-phillies",
       "date": "2026-05-23",
       "startTime": "2026-05-23T20:05:00.000Z",
@@ -7614,6 +8450,17 @@
       "awayTeam": "mlb.cleveland-guardians",
       "homeScore": 3,
       "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-05-23-chicago-white-sox-san-francisco-giants-g1",
+      "date": "2026-05-23",
+      "startTime": "2026-05-23T20:05:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.san-francisco-giants",
+      "awayTeam": "mlb.chicago-white-sox",
+      "homeScore": 10,
+      "awayScore": 3,
       "neutralSite": false
     },
     {
@@ -7683,6 +8530,39 @@
       "neutralSite": false
     },
     {
+      "id": "mlb-2026-05-24-athletics-san-diego-padres",
+      "date": "2026-05-24",
+      "startTime": "2026-05-24T01:40:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.san-diego-padres",
+      "awayTeam": "mlb.athletics",
+      "homeScore": 2,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-05-24-texas-rangers-los-angeles-angels",
+      "date": "2026-05-24",
+      "startTime": "2026-05-24T02:05:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.los-angeles-angels",
+      "awayTeam": "mlb.texas-rangers",
+      "homeScore": 5,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-05-24-colorado-rockies-arizona-diamondbacks",
+      "date": "2026-05-24",
+      "startTime": "2026-05-24T02:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.arizona-diamondbacks",
+      "awayTeam": "mlb.colorado-rockies",
+      "homeScore": 5,
+      "awayScore": 4,
+      "neutralSite": false
+    },
+    {
       "id": "mlb-2026-05-24-pittsburgh-pirates-toronto-blue-jays",
       "date": "2026-05-24",
       "startTime": "2026-05-24T16:15:00.000Z",
@@ -7691,6 +8571,17 @@
       "awayTeam": "mlb.pittsburgh-pirates",
       "homeScore": 1,
       "awayScore": 4,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-05-24-detroit-tigers-baltimore-orioles",
+      "date": "2026-05-24",
+      "startTime": "2026-05-24T16:35:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.baltimore-orioles",
+      "awayTeam": "mlb.detroit-tigers",
+      "homeScore": 5,
+      "awayScore": 3,
       "neutralSite": false
     },
     {
@@ -7782,17 +8673,6 @@
       "neutralSite": false
     },
     {
-      "id": "mlb-2026-05-24-athletics-san-diego-padres-g1",
-      "date": "2026-05-24",
-      "startTime": "2026-05-24T20:10:00.000Z",
-      "round": "Temporada regular",
-      "homeTeam": "mlb.san-diego-padres",
-      "awayTeam": "mlb.athletics",
-      "homeScore": 2,
-      "awayScore": 5,
-      "neutralSite": false
-    },
-    {
       "id": "mlb-2026-05-24-colorado-rockies-arizona-diamondbacks-g1",
       "date": "2026-05-24",
       "startTime": "2026-05-24T20:10:00.000Z",
@@ -7801,6 +8681,17 @@
       "awayTeam": "mlb.colorado-rockies",
       "homeScore": 9,
       "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-05-24-athletics-san-diego-padres-g1",
+      "date": "2026-05-24",
+      "startTime": "2026-05-24T20:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.san-diego-padres",
+      "awayTeam": "mlb.athletics",
+      "homeScore": 2,
+      "awayScore": 5,
       "neutralSite": false
     },
     {
@@ -8097,6 +8988,39 @@
       "homeTeam": "mlb.texas-rangers",
       "awayTeam": "mlb.houston-astros",
       "homeScore": 10,
+      "awayScore": 7,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-05-27-seattle-mariners-athletics",
+      "date": "2026-05-27",
+      "startTime": "2026-05-27T01:40:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.athletics",
+      "awayTeam": "mlb.seattle-mariners",
+      "homeScore": 1,
+      "awayScore": 4,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-05-27-philadelphia-phillies-san-diego-padres",
+      "date": "2026-05-27",
+      "startTime": "2026-05-27T01:40:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.san-diego-padres",
+      "awayTeam": "mlb.philadelphia-phillies",
+      "homeScore": 3,
+      "awayScore": 4,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-05-27-arizona-diamondbacks-san-francisco-giants",
+      "date": "2026-05-27",
+      "startTime": "2026-05-27T01:45:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.san-francisco-giants",
+      "awayTeam": "mlb.arizona-diamondbacks",
+      "homeScore": 5,
       "awayScore": 7,
       "neutralSite": false
     },
@@ -8442,6 +9366,28 @@
       "neutralSite": false
     },
     {
+      "id": "mlb-2026-05-30-kansas-city-royals-texas-rangers",
+      "date": "2026-05-30",
+      "startTime": "2026-05-30T00:05:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.texas-rangers",
+      "awayTeam": "mlb.kansas-city-royals",
+      "homeScore": 9,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-05-30-milwaukee-brewers-houston-astros",
+      "date": "2026-05-30",
+      "startTime": "2026-05-30T00:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.houston-astros",
+      "awayTeam": "mlb.milwaukee-brewers",
+      "homeScore": 4,
+      "awayScore": 5,
+      "neutralSite": false
+    },
+    {
       "id": "mlb-2026-05-30-san-francisco-giants-colorado-rockies",
       "date": "2026-05-30",
       "startTime": "2026-05-30T00:40:00.000Z",
@@ -8497,17 +9443,6 @@
       "neutralSite": false
     },
     {
-      "id": "mlb-2026-05-30-kansas-city-royals-texas-rangers-g1",
-      "date": "2026-05-30",
-      "startTime": "2026-05-30T20:05:00.000Z",
-      "round": "Temporada regular",
-      "homeTeam": "mlb.texas-rangers",
-      "awayTeam": "mlb.kansas-city-royals",
-      "homeScore": 7,
-      "awayScore": 6,
-      "neutralSite": false
-    },
-    {
       "id": "mlb-2026-05-30-san-diego-padres-washington-nationals",
       "date": "2026-05-30",
       "startTime": "2026-05-30T20:05:00.000Z",
@@ -8516,6 +9451,17 @@
       "awayTeam": "mlb.san-diego-padres",
       "homeScore": 9,
       "awayScore": 4,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-05-30-kansas-city-royals-texas-rangers-g1",
+      "date": "2026-05-30",
+      "startTime": "2026-05-30T20:05:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.texas-rangers",
+      "awayTeam": "mlb.kansas-city-royals",
+      "homeScore": 7,
+      "awayScore": 6,
       "neutralSite": false
     },
     {
@@ -8538,17 +9484,6 @@
       "awayTeam": "mlb.minnesota-twins",
       "homeScore": 10,
       "awayScore": 9,
-      "neutralSite": false
-    },
-    {
-      "id": "mlb-2026-05-30-milwaukee-brewers-houston-astros-g1",
-      "date": "2026-05-30",
-      "startTime": "2026-05-30T20:10:00.000Z",
-      "round": "Temporada regular",
-      "homeTeam": "mlb.houston-astros",
-      "awayTeam": "mlb.milwaukee-brewers",
-      "homeScore": 9,
-      "awayScore": 2,
       "neutralSite": false
     },
     {
@@ -8585,6 +9520,17 @@
       "neutralSite": false
     },
     {
+      "id": "mlb-2026-05-30-milwaukee-brewers-houston-astros-g1",
+      "date": "2026-05-30",
+      "startTime": "2026-05-30T20:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.houston-astros",
+      "awayTeam": "mlb.milwaukee-brewers",
+      "homeScore": 9,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
       "id": "mlb-2026-05-30-chicago-cubs-st-louis-cardinals",
       "date": "2026-05-30",
       "startTime": "2026-05-30T23:15:00.000Z",
@@ -8604,6 +9550,50 @@
       "awayTeam": "mlb.atlanta-braves",
       "homeScore": 2,
       "awayScore": 5,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-05-31-san-francisco-giants-colorado-rockies",
+      "date": "2026-05-31",
+      "startTime": "2026-05-31T01:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.colorado-rockies",
+      "awayTeam": "mlb.san-francisco-giants",
+      "homeScore": 8,
+      "awayScore": 3,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-05-31-new-york-yankees-athletics",
+      "date": "2026-05-31",
+      "startTime": "2026-05-31T02:05:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.athletics",
+      "awayTeam": "mlb.new-york-yankees",
+      "homeScore": 6,
+      "awayScore": 4,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-05-31-arizona-diamondbacks-seattle-mariners",
+      "date": "2026-05-31",
+      "startTime": "2026-05-31T02:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.seattle-mariners",
+      "awayTeam": "mlb.arizona-diamondbacks",
+      "homeScore": 5,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-05-31-philadelphia-phillies-los-angeles-dodgers",
+      "date": "2026-05-31",
+      "startTime": "2026-05-31T02:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.los-angeles-dodgers",
+      "awayTeam": "mlb.philadelphia-phillies",
+      "homeScore": 3,
+      "awayScore": 4,
       "neutralSite": false
     },
     {
@@ -9025,6 +10015,17 @@
       "neutralSite": false
     },
     {
+      "id": "mlb-2026-06-03-new-york-mets-seattle-mariners",
+      "date": "2026-06-03",
+      "startTime": "2026-06-03T01:40:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.seattle-mariners",
+      "awayTeam": "mlb.new-york-mets",
+      "homeScore": 8,
+      "awayScore": 3,
+      "neutralSite": false
+    },
+    {
       "id": "mlb-2026-06-03-miami-marlins-washington-nationals",
       "date": "2026-06-03",
       "startTime": "2026-06-03T17:05:00.000Z",
@@ -9366,6 +10367,50 @@
       "neutralSite": false
     },
     {
+      "id": "mlb-2026-06-06-athletics-houston-astros",
+      "date": "2026-06-06",
+      "startTime": "2026-06-06T00:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.houston-astros",
+      "awayTeam": "mlb.athletics",
+      "homeScore": 5,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-06-06-cincinnati-reds-st-louis-cardinals",
+      "date": "2026-06-06",
+      "startTime": "2026-06-06T00:15:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.st-louis-cardinals",
+      "awayTeam": "mlb.cincinnati-reds",
+      "homeScore": 10,
+      "awayScore": 3,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-06-06-cleveland-guardians-texas-rangers",
+      "date": "2026-06-06",
+      "startTime": "2026-06-06T00:15:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.texas-rangers",
+      "awayTeam": "mlb.cleveland-guardians",
+      "homeScore": 3,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-06-06-kansas-city-royals-minnesota-twins",
+      "date": "2026-06-06",
+      "startTime": "2026-06-06T00:15:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.minnesota-twins",
+      "awayTeam": "mlb.kansas-city-royals",
+      "homeScore": 5,
+      "awayScore": 3,
+      "neutralSite": false
+    },
+    {
       "id": "mlb-2026-06-06-milwaukee-brewers-colorado-rockies",
       "date": "2026-06-06",
       "startTime": "2026-06-06T00:40:00.000Z",
@@ -9374,6 +10419,17 @@
       "awayTeam": "mlb.milwaukee-brewers",
       "homeScore": 7,
       "awayScore": 9,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-06-06-washington-nationals-arizona-diamondbacks",
+      "date": "2026-06-06",
+      "startTime": "2026-06-06T01:40:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.arizona-diamondbacks",
+      "awayTeam": "mlb.washington-nationals",
+      "homeScore": 1,
+      "awayScore": 14,
       "neutralSite": false
     },
     {
@@ -9465,17 +10521,6 @@
       "neutralSite": false
     },
     {
-      "id": "mlb-2026-06-06-athletics-houston-astros-g1",
-      "date": "2026-06-06",
-      "startTime": "2026-06-06T20:10:00.000Z",
-      "round": "Temporada regular",
-      "homeTeam": "mlb.houston-astros",
-      "awayTeam": "mlb.athletics",
-      "homeScore": 13,
-      "awayScore": 2,
-      "neutralSite": false
-    },
-    {
       "id": "mlb-2026-06-06-washington-nationals-arizona-diamondbacks-g1",
       "date": "2026-06-06",
       "startTime": "2026-06-06T20:10:00.000Z",
@@ -9484,6 +10529,17 @@
       "awayTeam": "mlb.washington-nationals",
       "homeScore": 1,
       "awayScore": 6,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-06-06-athletics-houston-astros-g1",
+      "date": "2026-06-06",
+      "startTime": "2026-06-06T20:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.houston-astros",
+      "awayTeam": "mlb.athletics",
+      "homeScore": 13,
+      "awayScore": 2,
       "neutralSite": false
     },
     {
@@ -9517,6 +10573,39 @@
       "awayTeam": "mlb.cleveland-guardians",
       "homeScore": 0,
       "awayScore": 6,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-06-07-milwaukee-brewers-colorado-rockies",
+      "date": "2026-06-07",
+      "startTime": "2026-06-07T01:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.colorado-rockies",
+      "awayTeam": "mlb.milwaukee-brewers",
+      "homeScore": 1,
+      "awayScore": 7,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-06-07-los-angeles-angels-los-angeles-dodgers",
+      "date": "2026-06-07",
+      "startTime": "2026-06-07T02:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.los-angeles-dodgers",
+      "awayTeam": "mlb.los-angeles-angels",
+      "homeScore": 9,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-06-07-new-york-mets-san-diego-padres",
+      "date": "2026-06-07",
+      "startTime": "2026-06-07T02:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.san-diego-padres",
+      "awayTeam": "mlb.new-york-mets",
+      "homeScore": 3,
+      "awayScore": 2,
       "neutralSite": false
     },
     {
@@ -9905,6 +10994,28 @@
       "neutralSite": false
     },
     {
+      "id": "mlb-2026-06-10-cincinnati-reds-san-diego-padres",
+      "date": "2026-06-10",
+      "startTime": "2026-06-10T01:40:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.san-diego-padres",
+      "awayTeam": "mlb.cincinnati-reds",
+      "homeScore": 3,
+      "awayScore": 5,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-06-10-washington-nationals-san-francisco-giants",
+      "date": "2026-06-10",
+      "startTime": "2026-06-10T01:45:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.san-francisco-giants",
+      "awayTeam": "mlb.washington-nationals",
+      "homeScore": 3,
+      "awayScore": 6,
+      "neutralSite": false
+    },
+    {
       "id": "mlb-2026-06-10-milwaukee-brewers-athletics",
       "date": "2026-06-10",
       "startTime": "2026-06-10T02:05:00.000Z",
@@ -10045,6 +11156,17 @@
       "awayTeam": "mlb.atlanta-braves",
       "homeScore": 2,
       "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-06-11-chicago-cubs-colorado-rockies",
+      "date": "2026-06-11",
+      "startTime": "2026-06-11T00:40:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.colorado-rockies",
+      "awayTeam": "mlb.chicago-cubs",
+      "homeScore": 3,
+      "awayScore": 2,
       "neutralSite": false
     },
     {
@@ -10257,6 +11379,28 @@
       "neutralSite": false
     },
     {
+      "id": "mlb-2026-06-13-houston-astros-kansas-city-royals",
+      "date": "2026-06-13",
+      "startTime": "2026-06-13T00:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.kansas-city-royals",
+      "awayTeam": "mlb.houston-astros",
+      "homeScore": 8,
+      "awayScore": 10,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-06-13-st-louis-cardinals-minnesota-twins",
+      "date": "2026-06-13",
+      "startTime": "2026-06-13T00:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.minnesota-twins",
+      "awayTeam": "mlb.st-louis-cardinals",
+      "homeScore": 9,
+      "awayScore": 8,
+      "neutralSite": false
+    },
+    {
       "id": "mlb-2026-06-13-tampa-bay-rays-los-angeles-angels",
       "date": "2026-06-13",
       "startTime": "2026-06-13T01:38:00.000Z",
@@ -10419,6 +11563,39 @@
       "awayTeam": "mlb.philadelphia-phillies",
       "homeScore": 8,
       "awayScore": 9,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-06-14-colorado-rockies-athletics",
+      "date": "2026-06-14",
+      "startTime": "2026-06-14T02:05:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.athletics",
+      "awayTeam": "mlb.colorado-rockies",
+      "homeScore": 7,
+      "awayScore": 5,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-06-14-chicago-cubs-san-francisco-giants",
+      "date": "2026-06-14",
+      "startTime": "2026-06-14T02:05:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.san-francisco-giants",
+      "awayTeam": "mlb.chicago-cubs",
+      "homeScore": 1,
+      "awayScore": 6,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-06-14-tampa-bay-rays-los-angeles-angels",
+      "date": "2026-06-14",
+      "startTime": "2026-06-14T02:07:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.los-angeles-angels",
+      "awayTeam": "mlb.tampa-bay-rays",
+      "homeScore": 8,
+      "awayScore": 0,
       "neutralSite": false
     },
     {
@@ -10796,6 +11973,28 @@
       "neutralSite": false
     },
     {
+      "id": "mlb-2026-06-17-detroit-tigers-houston-astros",
+      "date": "2026-06-17",
+      "startTime": "2026-06-17T00:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.houston-astros",
+      "awayTeam": "mlb.detroit-tigers",
+      "homeScore": 4,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-06-17-los-angeles-angels-arizona-diamondbacks",
+      "date": "2026-06-17",
+      "startTime": "2026-06-17T01:40:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.arizona-diamondbacks",
+      "awayTeam": "mlb.los-angeles-angels",
+      "homeScore": 0,
+      "awayScore": 7,
+      "neutralSite": false
+    },
+    {
       "id": "mlb-2026-06-17-pittsburgh-pirates-athletics",
       "date": "2026-06-17",
       "startTime": "2026-06-17T01:40:00.000Z",
@@ -10815,6 +12014,17 @@
       "awayTeam": "mlb.baltimore-orioles",
       "homeScore": 3,
       "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-06-17-tampa-bay-rays-los-angeles-dodgers",
+      "date": "2026-06-17",
+      "startTime": "2026-06-17T02:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.los-angeles-dodgers",
+      "awayTeam": "mlb.tampa-bay-rays",
+      "homeScore": 1,
+      "awayScore": 0,
       "neutralSite": false
     },
     {
@@ -10848,6 +12058,17 @@
       "awayTeam": "mlb.miami-marlins",
       "homeScore": 4,
       "awayScore": 12,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-06-17-san-francisco-giants-atlanta-braves",
+      "date": "2026-06-17",
+      "startTime": "2026-06-17T18:00:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.atlanta-braves",
+      "awayTeam": "mlb.san-francisco-giants",
+      "homeScore": 2,
+      "awayScore": 7,
       "neutralSite": false
     },
     {
@@ -10958,6 +12179,17 @@
       "awayTeam": "mlb.pittsburgh-pirates",
       "homeScore": 4,
       "awayScore": 12,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-06-18-baltimore-orioles-seattle-mariners",
+      "date": "2026-06-18",
+      "startTime": "2026-06-18T01:40:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.seattle-mariners",
+      "awayTeam": "mlb.baltimore-orioles",
+      "homeScore": 3,
+      "awayScore": 5,
       "neutralSite": false
     },
     {
@@ -11112,6 +12344,28 @@
       "awayTeam": "mlb.milwaukee-brewers",
       "homeScore": 3,
       "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-06-20-san-diego-padres-texas-rangers",
+      "date": "2026-06-20",
+      "startTime": "2026-06-20T00:05:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.texas-rangers",
+      "awayTeam": "mlb.san-diego-padres",
+      "homeScore": 9,
+      "awayScore": 7,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-06-20-cleveland-guardians-houston-astros",
+      "date": "2026-06-20",
+      "startTime": "2026-06-20T00:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.houston-astros",
+      "awayTeam": "mlb.cleveland-guardians",
+      "homeScore": 9,
+      "awayScore": 3,
       "neutralSite": false
     },
     {
@@ -11277,6 +12531,61 @@
       "awayTeam": "mlb.new-york-mets",
       "homeScore": 15,
       "awayScore": 3,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-06-21-pittsburgh-pirates-colorado-rockies",
+      "date": "2026-06-21",
+      "startTime": "2026-06-21T01:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.colorado-rockies",
+      "awayTeam": "mlb.pittsburgh-pirates",
+      "homeScore": 2,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-06-21-los-angeles-angels-athletics",
+      "date": "2026-06-21",
+      "startTime": "2026-06-21T02:05:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.athletics",
+      "awayTeam": "mlb.los-angeles-angels",
+      "homeScore": 0,
+      "awayScore": 7,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-06-21-baltimore-orioles-los-angeles-dodgers",
+      "date": "2026-06-21",
+      "startTime": "2026-06-21T02:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.los-angeles-dodgers",
+      "awayTeam": "mlb.baltimore-orioles",
+      "homeScore": 2,
+      "awayScore": 3,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-06-21-boston-red-sox-seattle-mariners",
+      "date": "2026-06-21",
+      "startTime": "2026-06-21T02:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.seattle-mariners",
+      "awayTeam": "mlb.boston-red-sox",
+      "homeScore": 1,
+      "awayScore": 5,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-06-21-minnesota-twins-arizona-diamondbacks",
+      "date": "2026-06-21",
+      "startTime": "2026-06-21T02:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.arizona-diamondbacks",
+      "awayTeam": "mlb.minnesota-twins",
+      "homeScore": 8,
+      "awayScore": 16,
       "neutralSite": false
     },
     {
@@ -11687,6 +12996,28 @@
       "neutralSite": false
     },
     {
+      "id": "mlb-2026-06-24-boston-red-sox-colorado-rockies",
+      "date": "2026-06-24",
+      "startTime": "2026-06-24T00:40:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.colorado-rockies",
+      "awayTeam": "mlb.boston-red-sox",
+      "homeScore": 2,
+      "awayScore": 5,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-06-24-baltimore-orioles-los-angeles-angels",
+      "date": "2026-06-24",
+      "startTime": "2026-06-24T01:38:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.los-angeles-angels",
+      "awayTeam": "mlb.baltimore-orioles",
+      "homeScore": 5,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
       "id": "mlb-2026-06-24-atlanta-braves-san-diego-padres",
       "date": "2026-06-24",
       "startTime": "2026-06-24T01:40:00.000Z",
@@ -11717,6 +13048,17 @@
       "awayTeam": "mlb.texas-rangers",
       "homeScore": 4,
       "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-06-24-chicago-cubs-new-york-mets",
+      "date": "2026-06-24",
+      "startTime": "2026-06-24T17:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.new-york-mets",
+      "awayTeam": "mlb.chicago-cubs",
+      "homeScore": 3,
+      "awayScore": 10,
       "neutralSite": false
     },
     {
@@ -11860,6 +13202,17 @@
       "awayTeam": "mlb.atlanta-braves",
       "homeScore": 5,
       "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-06-25-athletics-san-francisco-giants",
+      "date": "2026-06-25",
+      "startTime": "2026-06-25T01:45:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.san-francisco-giants",
+      "awayTeam": "mlb.athletics",
+      "homeScore": 2,
+      "awayScore": 1,
       "neutralSite": false
     },
     {
@@ -12061,6 +13414,28 @@
       "neutralSite": false
     },
     {
+      "id": "mlb-2026-06-27-colorado-rockies-minnesota-twins",
+      "date": "2026-06-27",
+      "startTime": "2026-06-27T00:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.minnesota-twins",
+      "awayTeam": "mlb.colorado-rockies",
+      "homeScore": 9,
+      "awayScore": 8,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-06-27-miami-marlins-st-louis-cardinals",
+      "date": "2026-06-27",
+      "startTime": "2026-06-27T00:15:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.st-louis-cardinals",
+      "awayTeam": "mlb.miami-marlins",
+      "homeScore": 0,
+      "awayScore": 4,
+      "neutralSite": false
+    },
+    {
       "id": "mlb-2026-06-27-athletics-los-angeles-angels",
       "date": "2026-06-27",
       "startTime": "2026-06-27T01:38:00.000Z",
@@ -12182,17 +13557,6 @@
       "neutralSite": false
     },
     {
-      "id": "mlb-2026-06-27-colorado-rockies-minnesota-twins-g1",
-      "date": "2026-06-27",
-      "startTime": "2026-06-27T23:10:00.000Z",
-      "round": "Temporada regular",
-      "homeTeam": "mlb.minnesota-twins",
-      "awayTeam": "mlb.colorado-rockies",
-      "homeScore": 5,
-      "awayScore": 8,
-      "neutralSite": false
-    },
-    {
       "id": "mlb-2026-06-27-seattle-mariners-cleveland-guardians",
       "date": "2026-06-27",
       "startTime": "2026-06-27T23:10:00.000Z",
@@ -12201,6 +13565,17 @@
       "awayTeam": "mlb.seattle-mariners",
       "homeScore": 4,
       "awayScore": 3,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-06-27-colorado-rockies-minnesota-twins-g1",
+      "date": "2026-06-27",
+      "startTime": "2026-06-27T23:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.minnesota-twins",
+      "awayTeam": "mlb.colorado-rockies",
+      "homeScore": 5,
+      "awayScore": 8,
       "neutralSite": false
     },
     {
@@ -12223,6 +13598,39 @@
       "awayTeam": "mlb.miami-marlins",
       "homeScore": 1,
       "awayScore": 5,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-06-28-los-angeles-dodgers-san-diego-padres",
+      "date": "2026-06-28",
+      "startTime": "2026-06-28T00:40:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.san-diego-padres",
+      "awayTeam": "mlb.los-angeles-dodgers",
+      "homeScore": 3,
+      "awayScore": 15,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-06-28-atlanta-braves-san-francisco-giants",
+      "date": "2026-06-28",
+      "startTime": "2026-06-28T01:05:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.san-francisco-giants",
+      "awayTeam": "mlb.atlanta-braves",
+      "homeScore": 5,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-06-28-athletics-los-angeles-angels",
+      "date": "2026-06-28",
+      "startTime": "2026-06-28T01:38:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.los-angeles-angels",
+      "awayTeam": "mlb.athletics",
+      "homeScore": 5,
+      "awayScore": 2,
       "neutralSite": false
     },
     {
@@ -12633,6 +14041,17 @@
       "neutralSite": false
     },
     {
+      "id": "mlb-2026-07-01-san-diego-padres-chicago-cubs",
+      "date": "2026-07-01",
+      "startTime": "2026-07-01T00:05:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.chicago-cubs",
+      "awayTeam": "mlb.san-diego-padres",
+      "homeScore": 9,
+      "awayScore": 7,
+      "neutralSite": false
+    },
+    {
       "id": "mlb-2026-07-01-minnesota-twins-houston-astros",
       "date": "2026-07-01",
       "startTime": "2026-07-01T00:10:00.000Z",
@@ -12795,6 +14214,28 @@
       "awayTeam": "mlb.minnesota-twins",
       "homeScore": 3,
       "awayScore": 8,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-07-02-cincinnati-reds-milwaukee-brewers",
+      "date": "2026-07-02",
+      "startTime": "2026-07-02T00:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.milwaukee-brewers",
+      "awayTeam": "mlb.cincinnati-reds",
+      "homeScore": 4,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-07-02-miami-marlins-colorado-rockies",
+      "date": "2026-07-02",
+      "startTime": "2026-07-02T00:40:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.colorado-rockies",
+      "awayTeam": "mlb.miami-marlins",
+      "homeScore": 6,
+      "awayScore": 3,
       "neutralSite": false
     },
     {
@@ -12996,6 +14437,17 @@
       "neutralSite": false
     },
     {
+      "id": "mlb-2026-07-04-tampa-bay-rays-houston-astros",
+      "date": "2026-07-04",
+      "startTime": "2026-07-04T00:15:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.houston-astros",
+      "awayTeam": "mlb.tampa-bay-rays",
+      "homeScore": 1,
+      "awayScore": 3,
+      "neutralSite": false
+    },
+    {
       "id": "mlb-2026-07-04-boston-red-sox-los-angeles-angels",
       "date": "2026-07-04",
       "startTime": "2026-07-04T01:38:00.000Z",
@@ -13037,6 +14489,17 @@
       "awayTeam": "mlb.san-diego-padres",
       "homeScore": 4,
       "awayScore": 3,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-07-04-toronto-blue-jays-seattle-mariners",
+      "date": "2026-07-04",
+      "startTime": "2026-07-04T02:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.seattle-mariners",
+      "awayTeam": "mlb.toronto-blue-jays",
+      "homeScore": 0,
+      "awayScore": 2,
       "neutralSite": false
     },
     {
@@ -13084,17 +14547,6 @@
       "neutralSite": false
     },
     {
-      "id": "mlb-2026-07-04-tampa-bay-rays-houston-astros-g1",
-      "date": "2026-07-04",
-      "startTime": "2026-07-04T23:10:00.000Z",
-      "round": "Temporada regular",
-      "homeTeam": "mlb.houston-astros",
-      "awayTeam": "mlb.tampa-bay-rays",
-      "homeScore": 10,
-      "awayScore": 8,
-      "neutralSite": false
-    },
-    {
       "id": "mlb-2026-07-04-baltimore-orioles-cincinnati-reds",
       "date": "2026-07-04",
       "startTime": "2026-07-04T23:10:00.000Z",
@@ -13102,6 +14554,17 @@
       "homeTeam": "mlb.cincinnati-reds",
       "awayTeam": "mlb.baltimore-orioles",
       "homeScore": 5,
+      "awayScore": 8,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-07-04-tampa-bay-rays-houston-astros-g1",
+      "date": "2026-07-04",
+      "startTime": "2026-07-04T23:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.houston-astros",
+      "awayTeam": "mlb.tampa-bay-rays",
+      "homeScore": 10,
       "awayScore": 8,
       "neutralSite": false
     },
@@ -13117,6 +14580,50 @@
       "neutralSite": false
     },
     {
+      "id": "mlb-2026-07-05-st-louis-cardinals-chicago-cubs",
+      "date": "2026-07-05",
+      "startTime": "2026-07-05T00:08:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.chicago-cubs",
+      "awayTeam": "mlb.st-louis-cardinals",
+      "homeScore": 0,
+      "awayScore": 3,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-07-05-new-york-mets-atlanta-braves",
+      "date": "2026-07-05",
+      "startTime": "2026-07-05T00:08:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.atlanta-braves",
+      "awayTeam": "mlb.new-york-mets",
+      "homeScore": 14,
+      "awayScore": 3,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-07-05-san-francisco-giants-colorado-rockies",
+      "date": "2026-07-05",
+      "startTime": "2026-07-05T00:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.colorado-rockies",
+      "awayTeam": "mlb.san-francisco-giants",
+      "homeScore": 4,
+      "awayScore": 6,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-07-05-philadelphia-phillies-kansas-city-royals",
+      "date": "2026-07-05",
+      "startTime": "2026-07-05T00:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.kansas-city-royals",
+      "awayTeam": "mlb.philadelphia-phillies",
+      "homeScore": 1,
+      "awayScore": 6,
+      "neutralSite": false
+    },
+    {
       "id": "mlb-2026-07-05-boston-red-sox-los-angeles-angels",
       "date": "2026-07-05",
       "startTime": "2026-07-05T01:38:00.000Z",
@@ -13125,6 +14632,39 @@
       "awayTeam": "mlb.boston-red-sox",
       "homeScore": 1,
       "awayScore": 8,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-07-05-miami-marlins-athletics",
+      "date": "2026-07-05",
+      "startTime": "2026-07-05T01:40:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.athletics",
+      "awayTeam": "mlb.miami-marlins",
+      "homeScore": 2,
+      "awayScore": 7,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-07-05-milwaukee-brewers-arizona-diamondbacks",
+      "date": "2026-07-05",
+      "startTime": "2026-07-05T01:40:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.arizona-diamondbacks",
+      "awayTeam": "mlb.milwaukee-brewers",
+      "homeScore": 4,
+      "awayScore": 3,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-07-05-san-diego-padres-los-angeles-dodgers",
+      "date": "2026-07-05",
+      "startTime": "2026-07-05T02:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.los-angeles-dodgers",
+      "awayTeam": "mlb.san-diego-padres",
+      "homeScore": 3,
+      "awayScore": 0,
       "neutralSite": false
     },
     {
@@ -13381,6 +14921,17 @@
       "neutralSite": false
     },
     {
+      "id": "mlb-2026-07-07-milwaukee-brewers-st-louis-cardinals",
+      "date": "2026-07-07",
+      "startTime": "2026-07-07T18:15:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.st-louis-cardinals",
+      "awayTeam": "mlb.milwaukee-brewers",
+      "homeScore": 3,
+      "awayScore": 4,
+      "neutralSite": false
+    },
+    {
       "id": "mlb-2026-07-07-chicago-cubs-baltimore-orioles",
       "date": "2026-07-07",
       "startTime": "2026-07-07T22:35:00.000Z",
@@ -13521,6 +15072,17 @@
       "awayTeam": "mlb.arizona-diamondbacks",
       "homeScore": 4,
       "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-07-08-toronto-blue-jays-san-francisco-giants",
+      "date": "2026-07-08",
+      "startTime": "2026-07-08T01:45:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.san-francisco-giants",
+      "awayTeam": "mlb.toronto-blue-jays",
+      "homeScore": 3,
+      "awayScore": 9,
       "neutralSite": false
     },
     {
@@ -13931,6 +15493,39 @@
       "neutralSite": false
     },
     {
+      "id": "mlb-2026-07-11-houston-astros-texas-rangers",
+      "date": "2026-07-11",
+      "startTime": "2026-07-11T00:05:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.texas-rangers",
+      "awayTeam": "mlb.houston-astros",
+      "homeScore": 7,
+      "awayScore": 3,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-07-11-los-angeles-angels-minnesota-twins",
+      "date": "2026-07-11",
+      "startTime": "2026-07-11T00:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.minnesota-twins",
+      "awayTeam": "mlb.los-angeles-angels",
+      "homeScore": 3,
+      "awayScore": 4,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-07-11-atlanta-braves-st-louis-cardinals",
+      "date": "2026-07-11",
+      "startTime": "2026-07-11T00:15:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.st-louis-cardinals",
+      "awayTeam": "mlb.atlanta-braves",
+      "homeScore": 2,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
       "id": "mlb-2026-07-11-toronto-blue-jays-san-diego-padres",
       "date": "2026-07-11",
       "startTime": "2026-07-11T01:40:00.000Z",
@@ -13950,6 +15545,28 @@
       "awayTeam": "mlb.arizona-diamondbacks",
       "homeScore": 3,
       "awayScore": 9,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-07-11-colorado-rockies-san-francisco-giants",
+      "date": "2026-07-11",
+      "startTime": "2026-07-11T02:15:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.san-francisco-giants",
+      "awayTeam": "mlb.colorado-rockies",
+      "homeScore": 3,
+      "awayScore": 4,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-07-11-milwaukee-brewers-pittsburgh-pirates",
+      "date": "2026-07-11",
+      "startTime": "2026-07-11T16:05:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.pittsburgh-pirates",
+      "awayTeam": "mlb.milwaukee-brewers",
+      "homeScore": 7,
+      "awayScore": 6,
       "neutralSite": false
     },
     {
@@ -13975,17 +15592,6 @@
       "neutralSite": false
     },
     {
-      "id": "mlb-2026-07-11-colorado-rockies-san-francisco-giants-g1",
-      "date": "2026-07-11",
-      "startTime": "2026-07-11T20:05:00.000Z",
-      "round": "Temporada regular",
-      "homeTeam": "mlb.san-francisco-giants",
-      "awayTeam": "mlb.colorado-rockies",
-      "homeScore": 4,
-      "awayScore": 2,
-      "neutralSite": false
-    },
-    {
       "id": "mlb-2026-07-11-milwaukee-brewers-pittsburgh-pirates-g2",
       "date": "2026-07-11",
       "startTime": "2026-07-11T20:05:00.000Z",
@@ -13993,6 +15599,17 @@
       "homeTeam": "mlb.pittsburgh-pirates",
       "awayTeam": "mlb.milwaukee-brewers",
       "homeScore": 3,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-07-11-colorado-rockies-san-francisco-giants-g1",
+      "date": "2026-07-11",
+      "startTime": "2026-07-11T20:05:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.san-francisco-giants",
+      "awayTeam": "mlb.colorado-rockies",
+      "homeScore": 4,
       "awayScore": 2,
       "neutralSite": false
     },
@@ -14052,17 +15669,6 @@
       "neutralSite": false
     },
     {
-      "id": "mlb-2026-07-11-houston-astros-texas-rangers-g1",
-      "date": "2026-07-11",
-      "startTime": "2026-07-11T23:05:00.000Z",
-      "round": "Temporada regular",
-      "homeTeam": "mlb.texas-rangers",
-      "awayTeam": "mlb.houston-astros",
-      "homeScore": 3,
-      "awayScore": 9,
-      "neutralSite": false
-    },
-    {
       "id": "mlb-2026-07-11-kansas-city-royals-baltimore-orioles",
       "date": "2026-07-11",
       "startTime": "2026-07-11T23:05:00.000Z",
@@ -14071,6 +15677,17 @@
       "awayTeam": "mlb.kansas-city-royals",
       "homeScore": 6,
       "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-07-11-houston-astros-texas-rangers-g1",
+      "date": "2026-07-11",
+      "startTime": "2026-07-11T23:05:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.texas-rangers",
+      "awayTeam": "mlb.houston-astros",
+      "homeScore": 3,
+      "awayScore": 9,
       "neutralSite": false
     },
     {
@@ -14093,6 +15710,28 @@
       "awayTeam": "mlb.atlanta-braves",
       "homeScore": 4,
       "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-07-12-toronto-blue-jays-san-diego-padres",
+      "date": "2026-07-12",
+      "startTime": "2026-07-12T00:40:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.san-diego-padres",
+      "awayTeam": "mlb.toronto-blue-jays",
+      "homeScore": 8,
+      "awayScore": 7,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-07-12-arizona-diamondbacks-los-angeles-dodgers",
+      "date": "2026-07-12",
+      "startTime": "2026-07-12T01:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.los-angeles-dodgers",
+      "awayTeam": "mlb.arizona-diamondbacks",
+      "homeScore": 2,
+      "awayScore": 9,
       "neutralSite": false
     },
     {
@@ -14239,17 +15878,6 @@
       "neutralSite": false
     },
     {
-      "id": "mlb-2026-07-12-toronto-blue-jays-san-diego-padres-g1",
-      "date": "2026-07-12",
-      "startTime": "2026-07-12T20:10:00.000Z",
-      "round": "Temporada regular",
-      "homeTeam": "mlb.san-diego-padres",
-      "awayTeam": "mlb.toronto-blue-jays",
-      "homeScore": 5,
-      "awayScore": 4,
-      "neutralSite": false
-    },
-    {
       "id": "mlb-2026-07-12-arizona-diamondbacks-los-angeles-dodgers-g1",
       "date": "2026-07-12",
       "startTime": "2026-07-12T20:10:00.000Z",
@@ -14261,6 +15889,17 @@
       "neutralSite": false
     },
     {
+      "id": "mlb-2026-07-12-toronto-blue-jays-san-diego-padres-g1",
+      "date": "2026-07-12",
+      "startTime": "2026-07-12T20:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.san-diego-padres",
+      "awayTeam": "mlb.toronto-blue-jays",
+      "homeScore": 5,
+      "awayScore": 4,
+      "neutralSite": false
+    },
+    {
       "id": "mlb-2026-07-16-new-york-mets-philadelphia-phillies",
       "date": "2026-07-16",
       "startTime": "2026-07-16T22:10:00.000Z",
@@ -14269,6 +15908,17 @@
       "awayTeam": "mlb.new-york-mets",
       "homeScore": 1,
       "awayScore": 4,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-07-17-tampa-bay-rays-boston-red-sox",
+      "date": "2026-07-17",
+      "startTime": "2026-07-17T17:35:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.boston-red-sox",
+      "awayTeam": "mlb.tampa-bay-rays",
+      "homeScore": 10,
+      "awayScore": 0,
       "neutralSite": false
     },
     {
@@ -14327,6 +15977,50 @@
       "neutralSite": false
     },
     {
+      "id": "mlb-2026-07-18-minnesota-twins-chicago-cubs",
+      "date": "2026-07-18",
+      "startTime": "2026-07-18T00:05:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.chicago-cubs",
+      "awayTeam": "mlb.minnesota-twins",
+      "homeScore": 2,
+      "awayScore": 5,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-07-18-baltimore-orioles-houston-astros",
+      "date": "2026-07-18",
+      "startTime": "2026-07-18T00:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.houston-astros",
+      "awayTeam": "mlb.baltimore-orioles",
+      "homeScore": 2,
+      "awayScore": 3,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-07-18-san-diego-padres-kansas-city-royals",
+      "date": "2026-07-18",
+      "startTime": "2026-07-18T00:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.kansas-city-royals",
+      "awayTeam": "mlb.san-diego-padres",
+      "homeScore": 7,
+      "awayScore": 6,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-07-18-cincinnati-reds-colorado-rockies",
+      "date": "2026-07-18",
+      "startTime": "2026-07-18T00:40:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.colorado-rockies",
+      "awayTeam": "mlb.cincinnati-reds",
+      "homeScore": 2,
+      "awayScore": 7,
+      "neutralSite": false
+    },
+    {
       "id": "mlb-2026-07-18-detroit-tigers-los-angeles-angels",
       "date": "2026-07-18",
       "startTime": "2026-07-18T01:38:00.000Z",
@@ -14349,6 +16043,17 @@
       "neutralSite": false
     },
     {
+      "id": "mlb-2026-07-18-st-louis-cardinals-arizona-diamondbacks",
+      "date": "2026-07-18",
+      "startTime": "2026-07-18T01:40:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.arizona-diamondbacks",
+      "awayTeam": "mlb.st-louis-cardinals",
+      "homeScore": 4,
+      "awayScore": 5,
+      "neutralSite": false
+    },
+    {
       "id": "mlb-2026-07-18-san-francisco-giants-seattle-mariners",
       "date": "2026-07-18",
       "startTime": "2026-07-18T02:10:00.000Z",
@@ -14356,6 +16061,17 @@
       "homeTeam": "mlb.seattle-mariners",
       "awayTeam": "mlb.san-francisco-giants",
       "homeScore": 0,
+      "awayScore": 7,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-07-18-pittsburgh-pirates-cleveland-guardians",
+      "date": "2026-07-18",
+      "startTime": "2026-07-18T17:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.cleveland-guardians",
+      "awayTeam": "mlb.pittsburgh-pirates",
+      "homeScore": 1,
       "awayScore": 7,
       "neutralSite": false
     },
@@ -14481,6 +16197,39 @@
       "neutralSite": false
     },
     {
+      "id": "mlb-2026-07-19-san-francisco-giants-seattle-mariners",
+      "date": "2026-07-19",
+      "startTime": "2026-07-19T00:08:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.seattle-mariners",
+      "awayTeam": "mlb.san-francisco-giants",
+      "homeScore": 4,
+      "awayScore": 3,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-07-19-washington-nationals-athletics",
+      "date": "2026-07-19",
+      "startTime": "2026-07-19T02:05:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.athletics",
+      "awayTeam": "mlb.washington-nationals",
+      "homeScore": 15,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-07-19-detroit-tigers-los-angeles-angels",
+      "date": "2026-07-19",
+      "startTime": "2026-07-19T02:07:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.los-angeles-angels",
+      "awayTeam": "mlb.detroit-tigers",
+      "homeScore": 0,
+      "awayScore": 7,
+      "neutralSite": false
+    },
+    {
       "id": "mlb-2026-07-19-chicago-white-sox-toronto-blue-jays",
       "date": "2026-07-19",
       "startTime": "2026-07-19T16:15:00.000Z",
@@ -14489,6 +16238,17 @@
       "awayTeam": "mlb.chicago-white-sox",
       "homeScore": 0,
       "awayScore": 3,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-07-19-los-angeles-dodgers-new-york-yankees",
+      "date": "2026-07-19",
+      "startTime": "2026-07-19T16:35:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.new-york-yankees",
+      "awayTeam": "mlb.los-angeles-dodgers",
+      "homeScore": 2,
+      "awayScore": 8,
       "neutralSite": false
     },
     {
@@ -14910,6 +16670,72 @@
       "neutralSite": false
     },
     {
+      "id": "mlb-2026-07-22-washington-nationals-colorado-rockies",
+      "date": "2026-07-22",
+      "startTime": "2026-07-22T00:40:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.colorado-rockies",
+      "awayTeam": "mlb.washington-nationals",
+      "homeScore": 8,
+      "awayScore": 7,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-07-22-st-louis-cardinals-los-angeles-angels",
+      "date": "2026-07-22",
+      "startTime": "2026-07-22T01:38:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.los-angeles-angels",
+      "awayTeam": "mlb.st-louis-cardinals",
+      "homeScore": 5,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-07-22-athletics-arizona-diamondbacks",
+      "date": "2026-07-22",
+      "startTime": "2026-07-22T01:40:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.arizona-diamondbacks",
+      "awayTeam": "mlb.athletics",
+      "homeScore": 6,
+      "awayScore": 5,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-07-22-cincinnati-reds-seattle-mariners",
+      "date": "2026-07-22",
+      "startTime": "2026-07-22T01:40:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.seattle-mariners",
+      "awayTeam": "mlb.cincinnati-reds",
+      "homeScore": 2,
+      "awayScore": 4,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-07-22-pittsburgh-pirates-new-york-yankees",
+      "date": "2026-07-22",
+      "startTime": "2026-07-22T17:05:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.new-york-yankees",
+      "awayTeam": "mlb.pittsburgh-pirates",
+      "homeScore": 3,
+      "awayScore": 5,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-07-22-baltimore-orioles-boston-red-sox",
+      "date": "2026-07-22",
+      "startTime": "2026-07-22T17:35:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.boston-red-sox",
+      "awayTeam": "mlb.baltimore-orioles",
+      "homeScore": 6,
+      "awayScore": 3,
+      "neutralSite": false
+    },
+    {
       "id": "mlb-2026-07-22-san-francisco-giants-kansas-city-royals",
       "date": "2026-07-22",
       "startTime": "2026-07-22T18:10:00.000Z",
@@ -15251,6 +17077,50 @@
       "neutralSite": false
     },
     {
+      "id": "mlb-2026-07-25-seattle-mariners-texas-rangers",
+      "date": "2026-07-25",
+      "startTime": "2026-07-25T00:05:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.texas-rangers",
+      "awayTeam": "mlb.seattle-mariners",
+      "homeScore": 5,
+      "awayScore": 4,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-07-25-athletics-minnesota-twins",
+      "date": "2026-07-25",
+      "startTime": "2026-07-25T00:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.minnesota-twins",
+      "awayTeam": "mlb.athletics",
+      "homeScore": 0,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-07-25-cincinnati-reds-st-louis-cardinals",
+      "date": "2026-07-25",
+      "startTime": "2026-07-25T00:15:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.st-louis-cardinals",
+      "awayTeam": "mlb.cincinnati-reds",
+      "homeScore": 2,
+      "awayScore": 4,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-07-25-los-angeles-angels-san-francisco-giants",
+      "date": "2026-07-25",
+      "startTime": "2026-07-25T02:15:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.san-francisco-giants",
+      "awayTeam": "mlb.los-angeles-angels",
+      "homeScore": 7,
+      "awayScore": 6,
+      "neutralSite": false
+    },
+    {
       "id": "mlb-2026-07-25-kansas-city-royals-detroit-tigers",
       "date": "2026-07-25",
       "startTime": "2026-07-25T17:10:00.000Z",
@@ -15258,6 +17128,17 @@
       "homeTeam": "mlb.detroit-tigers",
       "awayTeam": "mlb.kansas-city-royals",
       "homeScore": 2,
+      "awayScore": 3,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-07-25-arizona-diamondbacks-washington-nationals",
+      "date": "2026-07-25",
+      "startTime": "2026-07-25T20:05:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.washington-nationals",
+      "awayTeam": "mlb.arizona-diamondbacks",
+      "homeScore": 5,
       "awayScore": 3,
       "neutralSite": false
     },
@@ -15270,17 +17151,6 @@
       "awayTeam": "mlb.los-angeles-angels",
       "homeScore": 9,
       "awayScore": 2,
-      "neutralSite": false
-    },
-    {
-      "id": "mlb-2026-07-25-arizona-diamondbacks-washington-nationals",
-      "date": "2026-07-25",
-      "startTime": "2026-07-25T20:05:00.000Z",
-      "round": "Temporada regular",
-      "homeTeam": "mlb.washington-nationals",
-      "awayTeam": "mlb.arizona-diamondbacks",
-      "homeScore": 5,
-      "awayScore": 3,
       "neutralSite": false
     },
     {
@@ -15383,14 +17253,14 @@
       "neutralSite": false
     },
     {
-      "id": "mlb-2026-07-25-seattle-mariners-texas-rangers-g1",
+      "id": "mlb-2026-07-25-los-angeles-dodgers-new-york-mets",
       "date": "2026-07-25",
       "startTime": "2026-07-25T23:15:00.000Z",
       "round": "Temporada regular",
-      "homeTeam": "mlb.texas-rangers",
-      "awayTeam": "mlb.seattle-mariners",
-      "homeScore": 7,
-      "awayScore": 1,
+      "homeTeam": "mlb.new-york-mets",
+      "awayTeam": "mlb.los-angeles-dodgers",
+      "homeScore": 3,
+      "awayScore": 4,
       "neutralSite": false
     },
     {
@@ -15405,14 +17275,14 @@
       "neutralSite": false
     },
     {
-      "id": "mlb-2026-07-25-los-angeles-dodgers-new-york-mets",
+      "id": "mlb-2026-07-25-seattle-mariners-texas-rangers-g1",
       "date": "2026-07-25",
       "startTime": "2026-07-25T23:15:00.000Z",
       "round": "Temporada regular",
-      "homeTeam": "mlb.new-york-mets",
-      "awayTeam": "mlb.los-angeles-dodgers",
-      "homeScore": 3,
-      "awayScore": 4,
+      "homeTeam": "mlb.texas-rangers",
+      "awayTeam": "mlb.seattle-mariners",
+      "homeScore": 7,
+      "awayScore": 1,
       "neutralSite": false
     },
     {
@@ -15702,6 +17572,17 @@
       "neutralSite": false
     },
     {
+      "id": "mlb-2026-07-28-cleveland-guardians-cincinnati-reds",
+      "date": "2026-07-28",
+      "startTime": "2026-07-28T17:40:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.cincinnati-reds",
+      "awayTeam": "mlb.cleveland-guardians",
+      "homeScore": 5,
+      "awayScore": 6,
+      "neutralSite": false
+    },
+    {
       "id": "mlb-2026-07-28-baltimore-orioles-detroit-tigers",
       "date": "2026-07-28",
       "startTime": "2026-07-28T22:40:00.000Z",
@@ -15823,6 +17704,28 @@
       "neutralSite": false
     },
     {
+      "id": "mlb-2026-07-29-colorado-rockies-san-diego-padres",
+      "date": "2026-07-29",
+      "startTime": "2026-07-29T01:40:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.san-diego-padres",
+      "awayTeam": "mlb.colorado-rockies",
+      "homeScore": 8,
+      "awayScore": 7,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-07-29-milwaukee-brewers-san-francisco-giants",
+      "date": "2026-07-29",
+      "startTime": "2026-07-29T01:45:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.san-francisco-giants",
+      "awayTeam": "mlb.milwaukee-brewers",
+      "homeScore": 2,
+      "awayScore": 8,
+      "neutralSite": false
+    },
+    {
       "id": "mlb-2026-07-29-seattle-mariners-los-angeles-dodgers",
       "date": "2026-07-29",
       "startTime": "2026-07-29T02:10:00.000Z",
@@ -15875,6 +17778,17 @@
       "awayTeam": "mlb.baltimore-orioles",
       "homeScore": 9,
       "awayScore": 10,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-07-29-atlanta-braves-new-york-mets",
+      "date": "2026-07-29",
+      "startTime": "2026-07-29T17:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.new-york-mets",
+      "awayTeam": "mlb.atlanta-braves",
+      "homeScore": 3,
+      "awayScore": 2,
       "neutralSite": false
     },
     {
@@ -16197,6 +18111,17 @@
       "neutralSite": false
     },
     {
+      "id": "mlb-2026-08-01-texas-rangers-houston-astros",
+      "date": "2026-08-01",
+      "startTime": "2026-08-01T00:15:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.houston-astros",
+      "awayTeam": "mlb.texas-rangers",
+      "homeScore": 11,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
       "id": "mlb-2026-08-01-kansas-city-royals-colorado-rockies",
       "date": "2026-08-01",
       "startTime": "2026-08-01T00:40:00.000Z",
@@ -16249,6 +18174,17 @@
       "awayTeam": "mlb.boston-red-sox",
       "homeScore": 4,
       "awayScore": 9,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-08-01-minnesota-twins-seattle-mariners",
+      "date": "2026-08-01",
+      "startTime": "2026-08-01T02:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.seattle-mariners",
+      "awayTeam": "mlb.minnesota-twins",
+      "homeScore": 3,
+      "awayScore": 5,
       "neutralSite": false
     },
     {
@@ -16359,6 +18295,61 @@
       "awayTeam": "mlb.new-york-yankees",
       "homeScore": 5,
       "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-08-02-kansas-city-royals-colorado-rockies",
+      "date": "2026-08-02",
+      "startTime": "2026-08-02T00:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.colorado-rockies",
+      "awayTeam": "mlb.kansas-city-royals",
+      "homeScore": 12,
+      "awayScore": 6,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-08-02-san-francisco-giants-san-diego-padres",
+      "date": "2026-08-02",
+      "startTime": "2026-08-02T00:40:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.san-diego-padres",
+      "awayTeam": "mlb.san-francisco-giants",
+      "homeScore": 6,
+      "awayScore": 5,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-08-02-boston-red-sox-los-angeles-dodgers",
+      "date": "2026-08-02",
+      "startTime": "2026-08-02T01:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.los-angeles-dodgers",
+      "awayTeam": "mlb.boston-red-sox",
+      "homeScore": 2,
+      "awayScore": 3,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-08-02-milwaukee-brewers-los-angeles-angels",
+      "date": "2026-08-02",
+      "startTime": "2026-08-02T01:38:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.los-angeles-angels",
+      "awayTeam": "mlb.milwaukee-brewers",
+      "homeScore": 1,
+      "awayScore": 3,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-08-02-detroit-tigers-athletics",
+      "date": "2026-08-02",
+      "startTime": "2026-08-02T01:40:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.athletics",
+      "awayTeam": "mlb.detroit-tigers",
+      "homeScore": 6,
+      "awayScore": 8,
       "neutralSite": false
     },
     {
@@ -16714,6 +18705,50 @@
       "neutralSite": false
     },
     {
+      "id": "mlb-2026-08-05-los-angeles-dodgers-chicago-cubs",
+      "date": "2026-08-05",
+      "startTime": "2026-08-05T00:05:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.chicago-cubs",
+      "awayTeam": "mlb.los-angeles-dodgers",
+      "homeScore": 5,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-08-05-san-francisco-giants-texas-rangers",
+      "date": "2026-08-05",
+      "startTime": "2026-08-05T00:05:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.texas-rangers",
+      "awayTeam": "mlb.san-francisco-giants",
+      "homeScore": 5,
+      "awayScore": 4,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-08-05-toronto-blue-jays-houston-astros",
+      "date": "2026-08-05",
+      "startTime": "2026-08-05T00:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.houston-astros",
+      "awayTeam": "mlb.toronto-blue-jays",
+      "homeScore": 7,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-08-05-tampa-bay-rays-colorado-rockies",
+      "date": "2026-08-05",
+      "startTime": "2026-08-05T00:40:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.colorado-rockies",
+      "awayTeam": "mlb.tampa-bay-rays",
+      "homeScore": 7,
+      "awayScore": 9,
+      "neutralSite": false
+    },
+    {
       "id": "mlb-2026-08-05-san-diego-padres-arizona-diamondbacks",
       "date": "2026-08-05",
       "startTime": "2026-08-05T01:40:00.000Z",
@@ -16887,6 +18922,17 @@
       "awayTeam": "mlb.san-diego-padres",
       "homeScore": 10,
       "awayScore": 4,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-08-06-detroit-tigers-seattle-mariners",
+      "date": "2026-08-06",
+      "startTime": "2026-08-06T01:40:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.seattle-mariners",
+      "awayTeam": "mlb.detroit-tigers",
+      "homeScore": 4,
+      "awayScore": 2,
       "neutralSite": false
     },
     {
@@ -17099,6 +19145,39 @@
       "neutralSite": false
     },
     {
+      "id": "mlb-2026-08-08-chicago-cubs-kansas-city-royals",
+      "date": "2026-08-08",
+      "startTime": "2026-08-08T00:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.kansas-city-royals",
+      "awayTeam": "mlb.chicago-cubs",
+      "homeScore": 4,
+      "awayScore": 6,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-08-08-colorado-rockies-st-louis-cardinals",
+      "date": "2026-08-08",
+      "startTime": "2026-08-08T00:15:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.st-louis-cardinals",
+      "awayTeam": "mlb.colorado-rockies",
+      "homeScore": 3,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-08-08-baltimore-orioles-texas-rangers",
+      "date": "2026-08-08",
+      "startTime": "2026-08-08T00:15:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.texas-rangers",
+      "awayTeam": "mlb.baltimore-orioles",
+      "homeScore": 2,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
       "id": "mlb-2026-08-08-los-angeles-dodgers-arizona-diamondbacks",
       "date": "2026-08-08",
       "startTime": "2026-08-08T01:40:00.000Z",
@@ -17110,6 +19189,17 @@
       "neutralSite": false
     },
     {
+      "id": "mlb-2026-08-08-houston-astros-san-diego-padres",
+      "date": "2026-08-08",
+      "startTime": "2026-08-08T01:40:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.san-diego-padres",
+      "awayTeam": "mlb.houston-astros",
+      "homeScore": 3,
+      "awayScore": 6,
+      "neutralSite": false
+    },
+    {
       "id": "mlb-2026-08-08-tampa-bay-rays-seattle-mariners",
       "date": "2026-08-08",
       "startTime": "2026-08-08T01:45:00.000Z",
@@ -17117,6 +19207,17 @@
       "homeTeam": "mlb.seattle-mariners",
       "awayTeam": "mlb.tampa-bay-rays",
       "homeScore": 1,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-08-08-detroit-tigers-san-francisco-giants",
+      "date": "2026-08-08",
+      "startTime": "2026-08-08T02:15:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.san-francisco-giants",
+      "awayTeam": "mlb.detroit-tigers",
+      "homeScore": 5,
       "awayScore": 2,
       "neutralSite": false
     },
@@ -17209,28 +19310,6 @@
       "neutralSite": false
     },
     {
-      "id": "mlb-2026-08-08-colorado-rockies-st-louis-cardinals-g1",
-      "date": "2026-08-08",
-      "startTime": "2026-08-08T23:15:00.000Z",
-      "round": "Temporada regular",
-      "homeTeam": "mlb.st-louis-cardinals",
-      "awayTeam": "mlb.colorado-rockies",
-      "homeScore": 6,
-      "awayScore": 8,
-      "neutralSite": false
-    },
-    {
-      "id": "mlb-2026-08-08-baltimore-orioles-texas-rangers-g1",
-      "date": "2026-08-08",
-      "startTime": "2026-08-08T23:15:00.000Z",
-      "round": "Temporada regular",
-      "homeTeam": "mlb.texas-rangers",
-      "awayTeam": "mlb.baltimore-orioles",
-      "homeScore": 5,
-      "awayScore": 1,
-      "neutralSite": false
-    },
-    {
       "id": "mlb-2026-08-08-houston-astros-san-diego-padres-g1",
       "date": "2026-08-08",
       "startTime": "2026-08-08T23:15:00.000Z",
@@ -17253,6 +19332,28 @@
       "neutralSite": false
     },
     {
+      "id": "mlb-2026-08-08-colorado-rockies-st-louis-cardinals-g1",
+      "date": "2026-08-08",
+      "startTime": "2026-08-08T23:15:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.st-louis-cardinals",
+      "awayTeam": "mlb.colorado-rockies",
+      "homeScore": 6,
+      "awayScore": 8,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-08-08-baltimore-orioles-texas-rangers-g1",
+      "date": "2026-08-08",
+      "startTime": "2026-08-08T23:15:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.texas-rangers",
+      "awayTeam": "mlb.baltimore-orioles",
+      "homeScore": 5,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
       "id": "mlb-2026-08-08-cleveland-guardians-chicago-white-sox",
       "date": "2026-08-08",
       "startTime": "2026-08-08T23:15:00.000Z",
@@ -17260,6 +19361,28 @@
       "homeTeam": "mlb.chicago-white-sox",
       "awayTeam": "mlb.cleveland-guardians",
       "homeScore": 6,
+      "awayScore": 3,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-08-09-los-angeles-dodgers-arizona-diamondbacks",
+      "date": "2026-08-09",
+      "startTime": "2026-08-09T00:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.arizona-diamondbacks",
+      "awayTeam": "mlb.los-angeles-dodgers",
+      "homeScore": 1,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-08-09-tampa-bay-rays-seattle-mariners",
+      "date": "2026-08-09",
+      "startTime": "2026-08-09T01:50:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.seattle-mariners",
+      "awayTeam": "mlb.tampa-bay-rays",
+      "homeScore": 2,
       "awayScore": 3,
       "neutralSite": false
     },
@@ -17649,6 +19772,50 @@
       "neutralSite": false
     },
     {
+      "id": "mlb-2026-08-12-colorado-rockies-arizona-diamondbacks",
+      "date": "2026-08-12",
+      "startTime": "2026-08-12T01:40:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.arizona-diamondbacks",
+      "awayTeam": "mlb.colorado-rockies",
+      "homeScore": 2,
+      "awayScore": 3,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-08-12-tampa-bay-rays-athletics",
+      "date": "2026-08-12",
+      "startTime": "2026-08-12T01:40:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.athletics",
+      "awayTeam": "mlb.tampa-bay-rays",
+      "homeScore": 4,
+      "awayScore": 12,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-08-12-milwaukee-brewers-san-diego-padres",
+      "date": "2026-08-12",
+      "startTime": "2026-08-12T01:40:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.san-diego-padres",
+      "awayTeam": "mlb.milwaukee-brewers",
+      "homeScore": 11,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-08-12-houston-astros-san-francisco-giants",
+      "date": "2026-08-12",
+      "startTime": "2026-08-12T01:45:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.san-francisco-giants",
+      "awayTeam": "mlb.houston-astros",
+      "homeScore": 4,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
       "id": "mlb-2026-08-12-kansas-city-royals-los-angeles-dodgers",
       "date": "2026-08-12",
       "startTime": "2026-08-12T02:10:00.000Z",
@@ -18023,6 +20190,17 @@
       "neutralSite": false
     },
     {
+      "id": "mlb-2026-08-15-seattle-mariners-houston-astros",
+      "date": "2026-08-15",
+      "startTime": "2026-08-15T00:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.houston-astros",
+      "awayTeam": "mlb.seattle-mariners",
+      "homeScore": 10,
+      "awayScore": 7,
+      "neutralSite": false
+    },
+    {
       "id": "mlb-2026-08-15-kansas-city-royals-los-angeles-angels",
       "date": "2026-08-15",
       "startTime": "2026-08-15T01:38:00.000Z",
@@ -18042,6 +20220,28 @@
       "awayTeam": "mlb.texas-rangers",
       "homeScore": 8,
       "awayScore": 3,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-08-15-milwaukee-brewers-los-angeles-dodgers",
+      "date": "2026-08-15",
+      "startTime": "2026-08-15T02:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.los-angeles-dodgers",
+      "awayTeam": "mlb.milwaukee-brewers",
+      "homeScore": 3,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-08-15-colorado-rockies-san-francisco-giants",
+      "date": "2026-08-15",
+      "startTime": "2026-08-15T02:15:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.san-francisco-giants",
+      "awayTeam": "mlb.colorado-rockies",
+      "homeScore": 2,
+      "awayScore": 5,
       "neutralSite": false
     },
     {
@@ -18122,17 +20322,6 @@
       "neutralSite": false
     },
     {
-      "id": "mlb-2026-08-15-seattle-mariners-houston-astros-g1",
-      "date": "2026-08-15",
-      "startTime": "2026-08-15T23:10:00.000Z",
-      "round": "Temporada regular",
-      "homeTeam": "mlb.houston-astros",
-      "awayTeam": "mlb.seattle-mariners",
-      "homeScore": 5,
-      "awayScore": 10,
-      "neutralSite": false
-    },
-    {
       "id": "mlb-2026-08-15-san-diego-padres-cleveland-guardians",
       "date": "2026-08-15",
       "startTime": "2026-08-15T23:10:00.000Z",
@@ -18144,6 +20333,17 @@
       "neutralSite": false
     },
     {
+      "id": "mlb-2026-08-15-seattle-mariners-houston-astros-g1",
+      "date": "2026-08-15",
+      "startTime": "2026-08-15T23:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.houston-astros",
+      "awayTeam": "mlb.seattle-mariners",
+      "homeScore": 5,
+      "awayScore": 10,
+      "neutralSite": false
+    },
+    {
       "id": "mlb-2026-08-15-philadelphia-phillies-minnesota-twins",
       "date": "2026-08-15",
       "startTime": "2026-08-15T23:10:00.000Z",
@@ -18152,17 +20352,6 @@
       "awayTeam": "mlb.philadelphia-phillies",
       "homeScore": 1,
       "awayScore": 9,
-      "neutralSite": false
-    },
-    {
-      "id": "mlb-2026-08-15-milwaukee-brewers-los-angeles-dodgers-g1",
-      "date": "2026-08-15",
-      "startTime": "2026-08-15T23:15:00.000Z",
-      "round": "Temporada regular",
-      "homeTeam": "mlb.los-angeles-dodgers",
-      "awayTeam": "mlb.milwaukee-brewers",
-      "homeScore": 1,
-      "awayScore": 4,
       "neutralSite": false
     },
     {
@@ -18185,6 +20374,39 @@
       "awayTeam": "mlb.arizona-diamondbacks",
       "homeScore": 3,
       "awayScore": 10,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-08-15-milwaukee-brewers-los-angeles-dodgers-g1",
+      "date": "2026-08-15",
+      "startTime": "2026-08-15T23:15:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.los-angeles-dodgers",
+      "awayTeam": "mlb.milwaukee-brewers",
+      "homeScore": 1,
+      "awayScore": 4,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-08-16-kansas-city-royals-los-angeles-angels",
+      "date": "2026-08-16",
+      "startTime": "2026-08-16T01:38:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.los-angeles-angels",
+      "awayTeam": "mlb.kansas-city-royals",
+      "homeScore": 1,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-08-16-texas-rangers-athletics",
+      "date": "2026-08-16",
+      "startTime": "2026-08-16T01:40:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.athletics",
+      "awayTeam": "mlb.texas-rangers",
+      "homeScore": 3,
+      "awayScore": 5,
       "neutralSite": false
     },
     {
@@ -18298,17 +20520,6 @@
       "neutralSite": false
     },
     {
-      "id": "mlb-2026-08-16-texas-rangers-athletics-g1",
-      "date": "2026-08-16",
-      "startTime": "2026-08-16T20:05:00.000Z",
-      "round": "Temporada regular",
-      "homeTeam": "mlb.athletics",
-      "awayTeam": "mlb.texas-rangers",
-      "homeScore": 5,
-      "awayScore": 2,
-      "neutralSite": false
-    },
-    {
       "id": "mlb-2026-08-16-colorado-rockies-san-francisco-giants",
       "date": "2026-08-16",
       "startTime": "2026-08-16T20:05:00.000Z",
@@ -18317,6 +20528,17 @@
       "awayTeam": "mlb.colorado-rockies",
       "homeScore": 7,
       "awayScore": 13,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-08-16-texas-rangers-athletics-g1",
+      "date": "2026-08-16",
+      "startTime": "2026-08-16T20:05:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.athletics",
+      "awayTeam": "mlb.texas-rangers",
+      "homeScore": 5,
+      "awayScore": 2,
       "neutralSite": false
     },
     {
@@ -18350,6 +20572,17 @@
       "awayTeam": "mlb.seattle-mariners",
       "homeScore": 2,
       "awayScore": 3,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-08-17-st-louis-cardinals-cincinnati-reds",
+      "date": "2026-08-17",
+      "startTime": "2026-08-17T17:40:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.cincinnati-reds",
+      "awayTeam": "mlb.st-louis-cardinals",
+      "homeScore": 1,
+      "awayScore": 2,
       "neutralSite": false
     },
     {
@@ -18592,6 +20825,17 @@
       "awayTeam": "mlb.washington-nationals",
       "homeScore": 5,
       "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-08-19-chicago-white-sox-chicago-cubs",
+      "date": "2026-08-19",
+      "startTime": "2026-08-19T00:05:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.chicago-cubs",
+      "awayTeam": "mlb.chicago-white-sox",
+      "homeScore": 4,
+      "awayScore": 3,
       "neutralSite": false
     },
     {
@@ -18958,6 +21202,39 @@
       "neutralSite": false
     },
     {
+      "id": "mlb-2026-08-22-detroit-tigers-kansas-city-royals",
+      "date": "2026-08-22",
+      "startTime": "2026-08-22T00:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.kansas-city-royals",
+      "awayTeam": "mlb.detroit-tigers",
+      "homeScore": 5,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-08-22-athletics-houston-astros",
+      "date": "2026-08-22",
+      "startTime": "2026-08-22T00:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.houston-astros",
+      "awayTeam": "mlb.athletics",
+      "homeScore": 4,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-08-22-los-angeles-angels-texas-rangers",
+      "date": "2026-08-22",
+      "startTime": "2026-08-22T00:15:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.texas-rangers",
+      "awayTeam": "mlb.los-angeles-angels",
+      "homeScore": 2,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
       "id": "mlb-2026-08-22-cleveland-guardians-colorado-rockies",
       "date": "2026-08-22",
       "startTime": "2026-08-22T00:40:00.000Z",
@@ -18988,6 +21265,28 @@
       "awayTeam": "mlb.minnesota-twins",
       "homeScore": 6,
       "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-08-22-pittsburgh-pirates-los-angeles-dodgers",
+      "date": "2026-08-22",
+      "startTime": "2026-08-22T02:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.los-angeles-dodgers",
+      "awayTeam": "mlb.pittsburgh-pirates",
+      "homeScore": 5,
+      "awayScore": 4,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-08-22-chicago-cubs-seattle-mariners",
+      "date": "2026-08-22",
+      "startTime": "2026-08-22T02:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.seattle-mariners",
+      "awayTeam": "mlb.chicago-cubs",
+      "homeScore": 6,
+      "awayScore": 5,
       "neutralSite": false
     },
     {
@@ -19035,17 +21334,6 @@
       "neutralSite": false
     },
     {
-      "id": "mlb-2026-08-22-los-angeles-angels-texas-rangers-g1",
-      "date": "2026-08-22",
-      "startTime": "2026-08-22T23:05:00.000Z",
-      "round": "Temporada regular",
-      "homeTeam": "mlb.texas-rangers",
-      "awayTeam": "mlb.los-angeles-angels",
-      "homeScore": 0,
-      "awayScore": 3,
-      "neutralSite": false
-    },
-    {
       "id": "mlb-2026-08-22-tampa-bay-rays-baltimore-orioles",
       "date": "2026-08-22",
       "startTime": "2026-08-22T23:05:00.000Z",
@@ -19054,6 +21342,17 @@
       "awayTeam": "mlb.tampa-bay-rays",
       "homeScore": 3,
       "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-08-22-los-angeles-angels-texas-rangers-g1",
+      "date": "2026-08-22",
+      "startTime": "2026-08-22T23:05:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.texas-rangers",
+      "awayTeam": "mlb.los-angeles-angels",
+      "homeScore": 0,
+      "awayScore": 3,
       "neutralSite": false
     },
     {
@@ -19120,6 +21419,39 @@
       "awayTeam": "mlb.san-francisco-giants",
       "homeScore": 3,
       "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-08-23-cincinnati-reds-arizona-diamondbacks",
+      "date": "2026-08-23",
+      "startTime": "2026-08-23T00:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.arizona-diamondbacks",
+      "awayTeam": "mlb.cincinnati-reds",
+      "homeScore": 5,
+      "awayScore": 11,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-08-23-cleveland-guardians-colorado-rockies",
+      "date": "2026-08-23",
+      "startTime": "2026-08-23T00:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.colorado-rockies",
+      "awayTeam": "mlb.cleveland-guardians",
+      "homeScore": 3,
+      "awayScore": 4,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-08-23-minnesota-twins-san-diego-padres",
+      "date": "2026-08-23",
+      "startTime": "2026-08-23T00:40:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.san-diego-padres",
+      "awayTeam": "mlb.minnesota-twins",
+      "homeScore": 7,
+      "awayScore": 5,
       "neutralSite": false
     },
     {
@@ -19233,17 +21565,6 @@
       "neutralSite": false
     },
     {
-      "id": "mlb-2026-08-23-minnesota-twins-san-diego-padres-g1",
-      "date": "2026-08-23",
-      "startTime": "2026-08-23T20:10:00.000Z",
-      "round": "Temporada regular",
-      "homeTeam": "mlb.san-diego-padres",
-      "awayTeam": "mlb.minnesota-twins",
-      "homeScore": 8,
-      "awayScore": 1,
-      "neutralSite": false
-    },
-    {
       "id": "mlb-2026-08-23-pittsburgh-pirates-los-angeles-dodgers",
       "date": "2026-08-23",
       "startTime": "2026-08-23T20:10:00.000Z",
@@ -19263,6 +21584,17 @@
       "awayTeam": "mlb.chicago-cubs",
       "homeScore": 2,
       "awayScore": 19,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-08-23-minnesota-twins-san-diego-padres-g1",
+      "date": "2026-08-23",
+      "startTime": "2026-08-23T20:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.san-diego-padres",
+      "awayTeam": "mlb.minnesota-twins",
+      "homeScore": 8,
+      "awayScore": 1,
       "neutralSite": false
     },
     {
@@ -19497,6 +21829,39 @@
       "neutralSite": false
     },
     {
+      "id": "mlb-2026-08-26-cleveland-guardians-los-angeles-angels",
+      "date": "2026-08-26",
+      "startTime": "2026-08-26T01:38:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.los-angeles-angels",
+      "awayTeam": "mlb.cleveland-guardians",
+      "homeScore": 6,
+      "awayScore": 8,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-08-26-chicago-cubs-arizona-diamondbacks",
+      "date": "2026-08-26",
+      "startTime": "2026-08-26T01:40:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.arizona-diamondbacks",
+      "awayTeam": "mlb.chicago-cubs",
+      "homeScore": 5,
+      "awayScore": 4,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-08-26-pittsburgh-pirates-san-diego-padres",
+      "date": "2026-08-26",
+      "startTime": "2026-08-26T01:40:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.san-diego-padres",
+      "awayTeam": "mlb.pittsburgh-pirates",
+      "homeScore": 0,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
       "id": "mlb-2026-08-26-minnesota-twins-athletics",
       "date": "2026-08-26",
       "startTime": "2026-08-26T01:40:00.000Z",
@@ -19505,6 +21870,28 @@
       "awayTeam": "mlb.minnesota-twins",
       "homeScore": 4,
       "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-08-26-philadelphia-phillies-seattle-mariners",
+      "date": "2026-08-26",
+      "startTime": "2026-08-26T01:40:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.seattle-mariners",
+      "awayTeam": "mlb.philadelphia-phillies",
+      "homeScore": 4,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-08-26-cincinnati-reds-san-francisco-giants",
+      "date": "2026-08-26",
+      "startTime": "2026-08-26T01:45:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.san-francisco-giants",
+      "awayTeam": "mlb.cincinnati-reds",
+      "homeScore": 3,
+      "awayScore": 1,
       "neutralSite": false
     },
     {
@@ -19860,6 +22247,28 @@
       "neutralSite": false
     },
     {
+      "id": "mlb-2026-08-29-chicago-white-sox-minnesota-twins",
+      "date": "2026-08-29",
+      "startTime": "2026-08-29T00:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.minnesota-twins",
+      "awayTeam": "mlb.chicago-white-sox",
+      "homeScore": 4,
+      "awayScore": 7,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-08-29-pittsburgh-pirates-st-louis-cardinals",
+      "date": "2026-08-29",
+      "startTime": "2026-08-29T00:15:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.st-louis-cardinals",
+      "awayTeam": "mlb.pittsburgh-pirates",
+      "homeScore": 4,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
       "id": "mlb-2026-08-29-philadelphia-phillies-los-angeles-angels",
       "date": "2026-08-29",
       "startTime": "2026-08-29T01:38:00.000Z",
@@ -19879,6 +22288,28 @@
       "awayTeam": "mlb.baltimore-orioles",
       "homeScore": 3,
       "awayScore": 4,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-08-29-arizona-diamondbacks-san-francisco-giants",
+      "date": "2026-08-29",
+      "startTime": "2026-08-29T02:15:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.san-francisco-giants",
+      "awayTeam": "mlb.arizona-diamondbacks",
+      "homeScore": 6,
+      "awayScore": 10,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-08-29-boston-red-sox-new-york-yankees",
+      "date": "2026-08-29",
+      "startTime": "2026-08-29T17:05:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.new-york-yankees",
+      "awayTeam": "mlb.boston-red-sox",
+      "homeScore": 0,
+      "awayScore": 6,
       "neutralSite": false
     },
     {
@@ -20033,6 +22464,28 @@
       "awayTeam": "mlb.arizona-diamondbacks",
       "homeScore": 7,
       "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-08-30-baltimore-orioles-athletics",
+      "date": "2026-08-30",
+      "startTime": "2026-08-30T02:05:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.athletics",
+      "awayTeam": "mlb.baltimore-orioles",
+      "homeScore": 3,
+      "awayScore": 5,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-08-30-philadelphia-phillies-los-angeles-angels",
+      "date": "2026-08-30",
+      "startTime": "2026-08-30T02:07:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.los-angeles-angels",
+      "awayTeam": "mlb.philadelphia-phillies",
+      "homeScore": 2,
+      "awayScore": 4,
       "neutralSite": false
     },
     {
@@ -20421,6 +22874,17 @@
       "neutralSite": false
     },
     {
+      "id": "mlb-2026-09-02-athletics-texas-rangers",
+      "date": "2026-09-02",
+      "startTime": "2026-09-02T00:05:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.texas-rangers",
+      "awayTeam": "mlb.athletics",
+      "homeScore": 8,
+      "awayScore": 5,
+      "neutralSite": false
+    },
+    {
       "id": "mlb-2026-09-02-chicago-white-sox-houston-astros",
       "date": "2026-09-02",
       "startTime": "2026-09-02T00:10:00.000Z",
@@ -20432,6 +22896,17 @@
       "neutralSite": false
     },
     {
+      "id": "mlb-2026-09-02-baltimore-orioles-colorado-rockies",
+      "date": "2026-09-02",
+      "startTime": "2026-09-02T00:40:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.colorado-rockies",
+      "awayTeam": "mlb.baltimore-orioles",
+      "homeScore": 4,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
       "id": "mlb-2026-09-02-new-york-yankees-los-angeles-angels",
       "date": "2026-09-02",
       "startTime": "2026-09-02T01:38:00.000Z",
@@ -20439,6 +22914,17 @@
       "homeTeam": "mlb.los-angeles-angels",
       "awayTeam": "mlb.new-york-yankees",
       "homeScore": 3,
+      "awayScore": 7,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-09-02-philadelphia-phillies-arizona-diamondbacks",
+      "date": "2026-09-02",
+      "startTime": "2026-09-02T01:40:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.arizona-diamondbacks",
+      "awayTeam": "mlb.philadelphia-phillies",
+      "homeScore": 1,
       "awayScore": 7,
       "neutralSite": false
     },
@@ -20586,6 +23072,17 @@
       "neutralSite": false
     },
     {
+      "id": "mlb-2026-09-03-chicago-white-sox-houston-astros",
+      "date": "2026-09-03",
+      "startTime": "2026-09-03T00:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.houston-astros",
+      "awayTeam": "mlb.chicago-white-sox",
+      "homeScore": 2,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
       "id": "mlb-2026-09-03-new-york-yankees-los-angeles-angels",
       "date": "2026-09-03",
       "startTime": "2026-09-03T01:38:00.000Z",
@@ -20707,6 +23204,17 @@
       "neutralSite": false
     },
     {
+      "id": "mlb-2026-09-04-detroit-tigers-cleveland-guardians",
+      "date": "2026-09-04",
+      "startTime": "2026-09-04T18:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.cleveland-guardians",
+      "awayTeam": "mlb.detroit-tigers",
+      "homeScore": 7,
+      "awayScore": 6,
+      "neutralSite": false
+    },
+    {
       "id": "mlb-2026-09-04-milwaukee-brewers-cincinnati-reds",
       "date": "2026-09-04",
       "startTime": "2026-09-04T22:10:00.000Z",
@@ -20795,6 +23303,39 @@
       "neutralSite": false
     },
     {
+      "id": "mlb-2026-09-05-tampa-bay-rays-texas-rangers",
+      "date": "2026-09-05",
+      "startTime": "2026-09-05T00:05:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.texas-rangers",
+      "awayTeam": "mlb.tampa-bay-rays",
+      "homeScore": 6,
+      "awayScore": 7,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-09-05-arizona-diamondbacks-houston-astros",
+      "date": "2026-09-05",
+      "startTime": "2026-09-05T00:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.houston-astros",
+      "awayTeam": "mlb.arizona-diamondbacks",
+      "homeScore": 3,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-09-05-toronto-blue-jays-kansas-city-royals",
+      "date": "2026-09-05",
+      "startTime": "2026-09-05T00:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.kansas-city-royals",
+      "awayTeam": "mlb.toronto-blue-jays",
+      "homeScore": 2,
+      "awayScore": 9,
+      "neutralSite": false
+    },
+    {
       "id": "mlb-2026-09-05-st-louis-cardinals-colorado-rockies",
       "date": "2026-09-05",
       "startTime": "2026-09-05T00:40:00.000Z",
@@ -20803,6 +23344,17 @@
       "awayTeam": "mlb.st-louis-cardinals",
       "homeScore": 6,
       "awayScore": 7,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-09-05-new-york-yankees-san-diego-padres",
+      "date": "2026-09-05",
+      "startTime": "2026-09-05T01:40:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.san-diego-padres",
+      "awayTeam": "mlb.new-york-yankees",
+      "homeScore": 3,
+      "awayScore": 2,
       "neutralSite": false
     },
     {
@@ -20894,17 +23446,6 @@
       "neutralSite": false
     },
     {
-      "id": "mlb-2026-09-05-tampa-bay-rays-texas-rangers-g1",
-      "date": "2026-09-05",
-      "startTime": "2026-09-05T23:05:00.000Z",
-      "round": "Temporada regular",
-      "homeTeam": "mlb.texas-rangers",
-      "awayTeam": "mlb.tampa-bay-rays",
-      "homeScore": 3,
-      "awayScore": 6,
-      "neutralSite": false
-    },
-    {
       "id": "mlb-2026-09-05-boston-red-sox-baltimore-orioles",
       "date": "2026-09-05",
       "startTime": "2026-09-05T23:05:00.000Z",
@@ -20913,6 +23454,17 @@
       "awayTeam": "mlb.boston-red-sox",
       "homeScore": 0,
       "awayScore": 5,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-09-05-tampa-bay-rays-texas-rangers-g1",
+      "date": "2026-09-05",
+      "startTime": "2026-09-05T23:05:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.texas-rangers",
+      "awayTeam": "mlb.tampa-bay-rays",
+      "homeScore": 3,
+      "awayScore": 6,
       "neutralSite": false
     },
     {
@@ -20960,6 +23512,17 @@
       "neutralSite": false
     },
     {
+      "id": "mlb-2026-09-06-st-louis-cardinals-colorado-rockies",
+      "date": "2026-09-06",
+      "startTime": "2026-09-06T00:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.colorado-rockies",
+      "awayTeam": "mlb.st-louis-cardinals",
+      "homeScore": 10,
+      "awayScore": 7,
+      "neutralSite": false
+    },
+    {
       "id": "mlb-2026-09-06-washington-nationals-los-angeles-dodgers",
       "date": "2026-09-06",
       "startTime": "2026-09-06T01:10:00.000Z",
@@ -20968,6 +23531,17 @@
       "awayTeam": "mlb.washington-nationals",
       "homeScore": 6,
       "awayScore": 5,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-09-06-athletics-seattle-mariners",
+      "date": "2026-09-06",
+      "startTime": "2026-09-06T01:40:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.seattle-mariners",
+      "awayTeam": "mlb.athletics",
+      "homeScore": 2,
+      "awayScore": 6,
       "neutralSite": false
     },
     {
@@ -21367,6 +23941,50 @@
       "neutralSite": false
     },
     {
+      "id": "mlb-2026-09-09-washington-nationals-san-diego-padres",
+      "date": "2026-09-09",
+      "startTime": "2026-09-09T01:40:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.san-diego-padres",
+      "awayTeam": "mlb.washington-nationals",
+      "homeScore": 5,
+      "awayScore": 4,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-09-09-texas-rangers-seattle-mariners",
+      "date": "2026-09-09",
+      "startTime": "2026-09-09T01:40:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.seattle-mariners",
+      "awayTeam": "mlb.texas-rangers",
+      "homeScore": 5,
+      "awayScore": 10,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-09-09-toronto-blue-jays-athletics",
+      "date": "2026-09-09",
+      "startTime": "2026-09-09T01:40:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.athletics",
+      "awayTeam": "mlb.toronto-blue-jays",
+      "homeScore": 2,
+      "awayScore": 4,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-09-09-st-louis-cardinals-san-francisco-giants",
+      "date": "2026-09-09",
+      "startTime": "2026-09-09T01:45:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.san-francisco-giants",
+      "awayTeam": "mlb.st-louis-cardinals",
+      "homeScore": 2,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
       "id": "mlb-2026-09-09-cincinnati-reds-los-angeles-dodgers",
       "date": "2026-09-09",
       "startTime": "2026-09-09T02:10:00.000Z",
@@ -21708,6 +24326,28 @@
       "neutralSite": false
     },
     {
+      "id": "mlb-2026-09-12-cleveland-guardians-minnesota-twins",
+      "date": "2026-09-12",
+      "startTime": "2026-09-12T00:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.minnesota-twins",
+      "awayTeam": "mlb.cleveland-guardians",
+      "homeScore": 2,
+      "awayScore": 5,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-09-12-chicago-white-sox-st-louis-cardinals",
+      "date": "2026-09-12",
+      "startTime": "2026-09-12T00:15:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.st-louis-cardinals",
+      "awayTeam": "mlb.chicago-white-sox",
+      "homeScore": 7,
+      "awayScore": 3,
+      "neutralSite": false
+    },
+    {
       "id": "mlb-2026-09-12-seattle-mariners-athletics",
       "date": "2026-09-12",
       "startTime": "2026-09-12T01:40:00.000Z",
@@ -21727,6 +24367,17 @@
       "awayTeam": "mlb.texas-rangers",
       "homeScore": 9,
       "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-09-12-san-diego-padres-san-francisco-giants",
+      "date": "2026-09-12",
+      "startTime": "2026-09-12T02:15:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.san-francisco-giants",
+      "awayTeam": "mlb.san-diego-padres",
+      "homeScore": 5,
+      "awayScore": 7,
       "neutralSite": false
     },
     {
@@ -21774,17 +24425,6 @@
       "neutralSite": false
     },
     {
-      "id": "mlb-2026-09-12-san-diego-padres-san-francisco-giants-g1",
-      "date": "2026-09-12",
-      "startTime": "2026-09-12T20:05:00.000Z",
-      "round": "Temporada regular",
-      "homeTeam": "mlb.san-francisco-giants",
-      "awayTeam": "mlb.san-diego-padres",
-      "homeScore": 6,
-      "awayScore": 7,
-      "neutralSite": false
-    },
-    {
       "id": "mlb-2026-09-12-los-angeles-angels-washington-nationals",
       "date": "2026-09-12",
       "startTime": "2026-09-12T20:05:00.000Z",
@@ -21796,14 +24436,14 @@
       "neutralSite": false
     },
     {
-      "id": "mlb-2026-09-12-cleveland-guardians-minnesota-twins-g1",
+      "id": "mlb-2026-09-12-san-diego-padres-san-francisco-giants-g1",
       "date": "2026-09-12",
-      "startTime": "2026-09-12T20:10:00.000Z",
+      "startTime": "2026-09-12T20:05:00.000Z",
       "round": "Temporada regular",
-      "homeTeam": "mlb.minnesota-twins",
-      "awayTeam": "mlb.cleveland-guardians",
-      "homeScore": 4,
-      "awayScore": 3,
+      "homeTeam": "mlb.san-francisco-giants",
+      "awayTeam": "mlb.san-diego-padres",
+      "homeScore": 6,
+      "awayScore": 7,
       "neutralSite": false
     },
     {
@@ -21815,6 +24455,17 @@
       "awayTeam": "mlb.kansas-city-royals",
       "homeScore": 5,
       "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-09-12-cleveland-guardians-minnesota-twins-g1",
+      "date": "2026-09-12",
+      "startTime": "2026-09-12T20:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.minnesota-twins",
+      "awayTeam": "mlb.cleveland-guardians",
+      "homeScore": 4,
+      "awayScore": 3,
       "neutralSite": false
     },
     {
@@ -21851,6 +24502,17 @@
       "neutralSite": false
     },
     {
+      "id": "mlb-2026-09-12-philadelphia-phillies-atlanta-braves",
+      "date": "2026-09-12",
+      "startTime": "2026-09-12T23:15:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.atlanta-braves",
+      "awayTeam": "mlb.philadelphia-phillies",
+      "homeScore": 12,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
       "id": "mlb-2026-09-12-chicago-white-sox-st-louis-cardinals-g1",
       "date": "2026-09-12",
       "startTime": "2026-09-12T23:15:00.000Z",
@@ -21862,14 +24524,25 @@
       "neutralSite": false
     },
     {
-      "id": "mlb-2026-09-12-philadelphia-phillies-atlanta-braves",
-      "date": "2026-09-12",
-      "startTime": "2026-09-12T23:15:00.000Z",
+      "id": "mlb-2026-09-13-texas-rangers-arizona-diamondbacks",
+      "date": "2026-09-13",
+      "startTime": "2026-09-13T00:10:00.000Z",
       "round": "Temporada regular",
-      "homeTeam": "mlb.atlanta-braves",
-      "awayTeam": "mlb.philadelphia-phillies",
-      "homeScore": 12,
-      "awayScore": 2,
+      "homeTeam": "mlb.arizona-diamondbacks",
+      "awayTeam": "mlb.texas-rangers",
+      "homeScore": 2,
+      "awayScore": 6,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-09-13-seattle-mariners-athletics",
+      "date": "2026-09-13",
+      "startTime": "2026-09-13T01:40:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.athletics",
+      "awayTeam": "mlb.seattle-mariners",
+      "homeScore": 1,
+      "awayScore": 19,
       "neutralSite": false
     },
     {
@@ -22434,6 +25107,28 @@
       "neutralSite": false
     },
     {
+      "id": "mlb-2026-09-17-kansas-city-royals-houston-astros",
+      "date": "2026-09-17",
+      "startTime": "2026-09-17T00:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.houston-astros",
+      "awayTeam": "mlb.kansas-city-royals",
+      "homeScore": 2,
+      "awayScore": 5,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-09-17-san-diego-padres-colorado-rockies",
+      "date": "2026-09-17",
+      "startTime": "2026-09-17T00:40:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.colorado-rockies",
+      "awayTeam": "mlb.san-diego-padres",
+      "homeScore": 3,
+      "awayScore": 9,
+      "neutralSite": false
+    },
+    {
       "id": "mlb-2026-09-17-seattle-mariners-los-angeles-angels",
       "date": "2026-09-17",
       "startTime": "2026-09-17T01:38:00.000Z",
@@ -22632,6 +25327,17 @@
       "neutralSite": false
     },
     {
+      "id": "mlb-2026-09-19-toronto-blue-jays-texas-rangers",
+      "date": "2026-09-19",
+      "startTime": "2026-09-19T00:05:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.texas-rangers",
+      "awayTeam": "mlb.toronto-blue-jays",
+      "homeScore": 7,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
       "id": "mlb-2026-09-19-seattle-mariners-colorado-rockies",
       "date": "2026-09-19",
       "startTime": "2026-09-19T00:10:00.000Z",
@@ -22640,6 +25346,28 @@
       "awayTeam": "mlb.seattle-mariners",
       "homeScore": 4,
       "awayScore": 5,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-09-19-atlanta-braves-houston-astros",
+      "date": "2026-09-19",
+      "startTime": "2026-09-19T00:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.houston-astros",
+      "awayTeam": "mlb.atlanta-braves",
+      "homeScore": 2,
+      "awayScore": 6,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-09-19-washington-nationals-st-louis-cardinals",
+      "date": "2026-09-19",
+      "startTime": "2026-09-19T00:15:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.st-louis-cardinals",
+      "awayTeam": "mlb.washington-nationals",
+      "homeScore": 1,
+      "awayScore": 9,
       "neutralSite": false
     },
     {
@@ -22797,6 +25525,61 @@
       "neutralSite": false
     },
     {
+      "id": "mlb-2026-09-20-seattle-mariners-colorado-rockies",
+      "date": "2026-09-20",
+      "startTime": "2026-09-20T00:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.colorado-rockies",
+      "awayTeam": "mlb.seattle-mariners",
+      "homeScore": 5,
+      "awayScore": 3,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-09-20-new-york-yankees-arizona-diamondbacks",
+      "date": "2026-09-20",
+      "startTime": "2026-09-20T00:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.arizona-diamondbacks",
+      "awayTeam": "mlb.new-york-yankees",
+      "homeScore": 5,
+      "awayScore": 3,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-09-20-miami-marlins-san-diego-padres",
+      "date": "2026-09-20",
+      "startTime": "2026-09-20T00:40:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.san-diego-padres",
+      "awayTeam": "mlb.miami-marlins",
+      "homeScore": 7,
+      "awayScore": 6,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-09-20-san-francisco-giants-los-angeles-dodgers",
+      "date": "2026-09-20",
+      "startTime": "2026-09-20T01:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.los-angeles-dodgers",
+      "awayTeam": "mlb.san-francisco-giants",
+      "homeScore": 10,
+      "awayScore": 4,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-09-20-minnesota-twins-los-angeles-angels",
+      "date": "2026-09-20",
+      "startTime": "2026-09-20T01:38:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.los-angeles-angels",
+      "awayTeam": "mlb.minnesota-twins",
+      "homeScore": 6,
+      "awayScore": 5,
+      "neutralSite": false
+    },
+    {
       "id": "mlb-2026-09-20-philadelphia-phillies-new-york-mets",
       "date": "2026-09-20",
       "startTime": "2026-09-20T17:10:00.000Z",
@@ -22918,14 +25701,14 @@
       "neutralSite": false
     },
     {
-      "id": "mlb-2026-09-20-new-york-yankees-arizona-diamondbacks-g1",
+      "id": "mlb-2026-09-20-san-francisco-giants-los-angeles-dodgers-g1",
       "date": "2026-09-20",
       "startTime": "2026-09-20T20:10:00.000Z",
       "round": "Temporada regular",
-      "homeTeam": "mlb.arizona-diamondbacks",
-      "awayTeam": "mlb.new-york-yankees",
-      "homeScore": 8,
-      "awayScore": 4,
+      "homeTeam": "mlb.los-angeles-dodgers",
+      "awayTeam": "mlb.san-francisco-giants",
+      "homeScore": 3,
+      "awayScore": 1,
       "neutralSite": false
     },
     {
@@ -22940,14 +25723,14 @@
       "neutralSite": false
     },
     {
-      "id": "mlb-2026-09-20-san-francisco-giants-los-angeles-dodgers-g1",
+      "id": "mlb-2026-09-20-new-york-yankees-arizona-diamondbacks-g1",
       "date": "2026-09-20",
       "startTime": "2026-09-20T20:10:00.000Z",
       "round": "Temporada regular",
-      "homeTeam": "mlb.los-angeles-dodgers",
-      "awayTeam": "mlb.san-francisco-giants",
-      "homeScore": 3,
-      "awayScore": 1,
+      "homeTeam": "mlb.arizona-diamondbacks",
+      "awayTeam": "mlb.new-york-yankees",
+      "homeScore": 8,
+      "awayScore": 4,
       "neutralSite": false
     },
     {
@@ -22992,6 +25775,17 @@
       "awayTeam": "mlb.minnesota-twins",
       "homeScore": 5,
       "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-09-22-tampa-bay-rays-new-york-yankees",
+      "date": "2026-09-22",
+      "startTime": "2026-09-22T17:05:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.new-york-yankees",
+      "awayTeam": "mlb.tampa-bay-rays",
+      "homeScore": 2,
+      "awayScore": 0,
       "neutralSite": false
     },
     {
@@ -23127,6 +25921,17 @@
       "neutralSite": false
     },
     {
+      "id": "mlb-2026-09-23-minnesota-twins-san-francisco-giants",
+      "date": "2026-09-23",
+      "startTime": "2026-09-23T01:45:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.san-francisco-giants",
+      "awayTeam": "mlb.minnesota-twins",
+      "homeScore": 2,
+      "awayScore": 3,
+      "neutralSite": false
+    },
+    {
       "id": "mlb-2026-09-23-san-diego-padres-los-angeles-dodgers",
       "date": "2026-09-23",
       "startTime": "2026-09-23T02:10:00.000Z",
@@ -23146,6 +25951,17 @@
       "awayTeam": "mlb.washington-nationals",
       "homeScore": 2,
       "awayScore": 4,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-09-23-toronto-blue-jays-baltimore-orioles",
+      "date": "2026-09-23",
+      "startTime": "2026-09-23T17:35:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.baltimore-orioles",
+      "awayTeam": "mlb.toronto-blue-jays",
+      "homeScore": 4,
+      "awayScore": 2,
       "neutralSite": false
     },
     {
@@ -23245,6 +26061,28 @@
       "awayTeam": "mlb.miami-marlins",
       "homeScore": 2,
       "awayScore": 3,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-09-24-new-york-mets-texas-rangers",
+      "date": "2026-09-24",
+      "startTime": "2026-09-24T00:05:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.texas-rangers",
+      "awayTeam": "mlb.new-york-mets",
+      "homeScore": 2,
+      "awayScore": 7,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-09-24-arizona-diamondbacks-colorado-rockies",
+      "date": "2026-09-24",
+      "startTime": "2026-09-24T00:40:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.colorado-rockies",
+      "awayTeam": "mlb.arizona-diamondbacks",
+      "homeScore": 3,
+      "awayScore": 5,
       "neutralSite": false
     },
     {
@@ -23413,6 +26251,28 @@
       "neutralSite": false
     },
     {
+      "id": "mlb-2026-09-25-chicago-cubs-boston-red-sox",
+      "date": "2026-09-25",
+      "startTime": "2026-09-25T17:05:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.boston-red-sox",
+      "awayTeam": "mlb.chicago-cubs",
+      "homeScore": 4,
+      "awayScore": 3,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-09-25-baltimore-orioles-new-york-yankees",
+      "date": "2026-09-25",
+      "startTime": "2026-09-25T20:05:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.new-york-yankees",
+      "awayTeam": "mlb.baltimore-orioles",
+      "homeScore": 2,
+      "awayScore": 10,
+      "neutralSite": false
+    },
+    {
       "id": "mlb-2026-09-25-baltimore-orioles-new-york-yankees-g2",
       "date": "2026-09-25",
       "startTime": "2026-09-25T20:10:00.000Z",
@@ -23523,6 +26383,17 @@
       "neutralSite": false
     },
     {
+      "id": "mlb-2026-09-26-texas-rangers-minnesota-twins",
+      "date": "2026-09-26",
+      "startTime": "2026-09-26T00:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.minnesota-twins",
+      "awayTeam": "mlb.texas-rangers",
+      "homeScore": 10,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
       "id": "mlb-2026-09-26-houston-astros-athletics",
       "date": "2026-09-26",
       "startTime": "2026-09-26T01:40:00.000Z",
@@ -23553,6 +26424,17 @@
       "awayTeam": "mlb.los-angeles-angels",
       "homeScore": 5,
       "awayScore": 7,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-09-26-los-angeles-dodgers-san-francisco-giants",
+      "date": "2026-09-26",
+      "startTime": "2026-09-26T02:15:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.san-francisco-giants",
+      "awayTeam": "mlb.los-angeles-dodgers",
+      "homeScore": 0,
+      "awayScore": 2,
       "neutralSite": false
     },
     {
@@ -23666,6 +26548,39 @@
       "neutralSite": false
     },
     {
+      "id": "mlb-2026-09-27-arizona-diamondbacks-san-diego-padres",
+      "date": "2026-09-27",
+      "startTime": "2026-09-27T00:40:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.san-diego-padres",
+      "awayTeam": "mlb.arizona-diamondbacks",
+      "homeScore": 10,
+      "awayScore": 7,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-09-27-houston-astros-athletics",
+      "date": "2026-09-27",
+      "startTime": "2026-09-27T01:40:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.athletics",
+      "awayTeam": "mlb.houston-astros",
+      "homeScore": 2,
+      "awayScore": 13,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-09-27-los-angeles-angels-seattle-mariners",
+      "date": "2026-09-27",
+      "startTime": "2026-09-27T01:40:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.seattle-mariners",
+      "awayTeam": "mlb.los-angeles-angels",
+      "homeScore": 8,
+      "awayScore": 4,
+      "neutralSite": false
+    },
+    {
       "id": "mlb-2026-09-27-new-york-mets-washington-nationals",
       "date": "2026-09-27",
       "startTime": "2026-09-27T17:05:00.000Z",
@@ -23688,17 +26603,6 @@
       "neutralSite": false
     },
     {
-      "id": "mlb-2026-09-27-houston-astros-athletics-g1",
-      "date": "2026-09-27",
-      "startTime": "2026-09-27T19:05:00.000Z",
-      "round": "Temporada regular",
-      "homeTeam": "mlb.athletics",
-      "awayTeam": "mlb.houston-astros",
-      "homeScore": 0,
-      "awayScore": 9,
-      "neutralSite": false
-    },
-    {
       "id": "mlb-2026-09-27-chicago-cubs-boston-red-sox",
       "date": "2026-09-27",
       "startTime": "2026-09-27T19:05:00.000Z",
@@ -23707,6 +26611,17 @@
       "awayTeam": "mlb.chicago-cubs",
       "homeScore": 2,
       "awayScore": 6,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-09-27-houston-astros-athletics-g1",
+      "date": "2026-09-27",
+      "startTime": "2026-09-27T19:05:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.athletics",
+      "awayTeam": "mlb.houston-astros",
+      "homeScore": 0,
+      "awayScore": 9,
       "neutralSite": false
     },
     {
@@ -23732,28 +26647,6 @@
       "neutralSite": false
     },
     {
-      "id": "mlb-2026-09-27-arizona-diamondbacks-san-diego-padres-g1",
-      "date": "2026-09-27",
-      "startTime": "2026-09-27T19:10:00.000Z",
-      "round": "Temporada regular",
-      "homeTeam": "mlb.san-diego-padres",
-      "awayTeam": "mlb.arizona-diamondbacks",
-      "homeScore": 9,
-      "awayScore": 4,
-      "neutralSite": false
-    },
-    {
-      "id": "mlb-2026-09-27-los-angeles-angels-seattle-mariners-g1",
-      "date": "2026-09-27",
-      "startTime": "2026-09-27T19:10:00.000Z",
-      "round": "Temporada regular",
-      "homeTeam": "mlb.seattle-mariners",
-      "awayTeam": "mlb.los-angeles-angels",
-      "homeScore": 7,
-      "awayScore": 3,
-      "neutralSite": false
-    },
-    {
       "id": "mlb-2026-09-27-cleveland-guardians-kansas-city-royals",
       "date": "2026-09-27",
       "startTime": "2026-09-27T19:10:00.000Z",
@@ -23773,6 +26666,28 @@
       "awayTeam": "mlb.pittsburgh-pirates",
       "homeScore": 2,
       "awayScore": 4,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-09-27-arizona-diamondbacks-san-diego-padres-g1",
+      "date": "2026-09-27",
+      "startTime": "2026-09-27T19:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.san-diego-padres",
+      "awayTeam": "mlb.arizona-diamondbacks",
+      "homeScore": 9,
+      "awayScore": 4,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-09-27-los-angeles-angels-seattle-mariners-g1",
+      "date": "2026-09-27",
+      "startTime": "2026-09-27T19:10:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "mlb.seattle-mariners",
+      "awayTeam": "mlb.los-angeles-angels",
+      "homeScore": 7,
+      "awayScore": 3,
       "neutralSite": false
     },
     {
@@ -23952,6 +26867,17 @@
       "neutralSite": false
     },
     {
+      "id": "mlb-2026-10-04-san-diego-padres-milwaukee-brewers",
+      "date": "2026-10-04",
+      "startTime": "2026-10-04T00:30:00.000Z",
+      "round": "Serie Divisional",
+      "homeTeam": "mlb.milwaukee-brewers",
+      "awayTeam": "mlb.san-diego-padres",
+      "homeScore": 3,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
       "id": "mlb-2026-10-04-san-diego-padres-milwaukee-brewers-g1",
       "date": "2026-10-04",
       "startTime": "2026-10-04T20:00:00.000Z",
@@ -24084,6 +27010,17 @@
       "neutralSite": false
     },
     {
+      "id": "mlb-2026-10-12-los-angeles-dodgers-milwaukee-brewers",
+      "date": "2026-10-12",
+      "startTime": "2026-10-12T00:00:00.000Z",
+      "round": "Serie de Campeonato",
+      "homeTeam": "mlb.milwaukee-brewers",
+      "awayTeam": "mlb.los-angeles-dodgers",
+      "homeScore": 2,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
       "id": "mlb-2026-10-12-los-angeles-dodgers-milwaukee-brewers-g1",
       "date": "2026-10-12",
       "startTime": "2026-10-12T21:00:00.000Z",
@@ -24147,6 +27084,17 @@
       "awayTeam": "mlb.milwaukee-brewers",
       "homeScore": 4,
       "awayScore": 6,
+      "neutralSite": false
+    },
+    {
+      "id": "mlb-2026-10-18-tampa-bay-rays-cleveland-guardians",
+      "date": "2026-10-18",
+      "startTime": "2026-10-18T00:08:00.000Z",
+      "round": "Serie de Campeonato",
+      "homeTeam": "mlb.cleveland-guardians",
+      "awayTeam": "mlb.tampa-bay-rays",
+      "homeScore": 3,
+      "awayScore": 7,
       "neutralSite": false
     },
     {

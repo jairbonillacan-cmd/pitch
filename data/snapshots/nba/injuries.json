@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "league": "nba",
-  "observedAt": "2026-12-12T08:57:59.240Z",
+  "observedAt": "2026-12-12T20:01:35.073Z",
   "source": "espn-public-nba",
   "coverageStatus": "ok",
   "entries": [
@@ -147,6 +147,16 @@
     },
     {
       "teamId": "nba.dallas-mavericks",
+      "player": "Kyrie Irving",
+      "position": "G",
+      "status": "Duda",
+      "detail": "Thumb",
+      "injuryType": "Thumb",
+      "returnDate": "2026-12-14",
+      "reportedAt": "2026-12-12T18:25:00.000Z"
+    },
+    {
+      "teamId": "nba.dallas-mavericks",
       "player": "Dereck Lively II",
       "position": "C",
       "status": "Baja",
@@ -243,7 +253,17 @@
       "detail": "Espalda",
       "injuryType": "Back",
       "returnDate": "2026-12-12",
-      "reportedAt": "2026-12-11T18:39:00.000Z"
+      "reportedAt": "2026-12-12T17:50:00.000Z"
+    },
+    {
+      "teamId": "nba.golden-state-warriors",
+      "player": "Draymond Green",
+      "position": "F",
+      "status": "Baja",
+      "detail": "Hombro",
+      "injuryType": "Shoulder",
+      "returnDate": "2026-12-14",
+      "reportedAt": "2026-12-12T17:43:00.000Z"
     },
     {
       "teamId": "nba.golden-state-warriors",
@@ -254,16 +274,6 @@
       "injuryType": "Quadriceps",
       "returnDate": "2026-12-12",
       "reportedAt": "2026-12-11T18:36:00.000Z"
-    },
-    {
-      "teamId": "nba.golden-state-warriors",
-      "player": "Draymond Green",
-      "position": "F",
-      "status": "Duda",
-      "detail": "Cuello",
-      "injuryType": "Neck",
-      "returnDate": "2026-12-12",
-      "reportedAt": "2026-12-11T18:33:00.000Z"
     },
     {
       "teamId": "nba.golden-state-warriors",
@@ -399,11 +409,11 @@
       "teamId": "nba.miami-heat",
       "player": "Pelle Larsson",
       "position": "G",
-      "status": "Duda",
+      "status": "Baja",
       "detail": "Tobillo",
       "injuryType": "Ankle",
-      "returnDate": "2026-12-12",
-      "reportedAt": "2026-12-11T21:52:00.000Z"
+      "returnDate": "2026-12-14",
+      "reportedAt": "2026-12-12T17:58:00.000Z"
     },
     {
       "teamId": "nba.milwaukee-bucks",
@@ -434,6 +444,16 @@
       "injuryType": "Knee",
       "returnDate": "2027-01-12",
       "reportedAt": "2026-11-30T19:18:00.000Z"
+    },
+    {
+      "teamId": "nba.minnesota-timberwolves",
+      "player": "Terrence Shannon Jr.",
+      "position": "G",
+      "status": "Duda",
+      "detail": "Muñeca",
+      "injuryType": "Wrist",
+      "returnDate": "2026-12-12",
+      "reportedAt": "2026-12-12T18:10:00.000Z"
     },
     {
       "teamId": "nba.minnesota-timberwolves",
@@ -504,16 +524,6 @@
       "injuryType": "Foot",
       "returnDate": "2026-12-13",
       "reportedAt": "2026-12-10T23:34:00.000Z"
-    },
-    {
-      "teamId": "nba.new-orleans-pelicans",
-      "player": "Julian Reese",
-      "position": "F",
-      "status": "Duda",
-      "detail": "Rodilla",
-      "injuryType": "Knee",
-      "returnDate": "2026-12-11",
-      "reportedAt": "2026-11-25T16:11:00.000Z"
     },
     {
       "teamId": "nba.new-york-knicks",
@@ -602,7 +612,7 @@
       "status": "Duda",
       "detail": "Thumb",
       "injuryType": "Thumb",
-      "returnDate": "2026-12-12",
+      "returnDate": "2026-12-13",
       "reportedAt": "2026-12-11T22:36:00.000Z"
     },
     {
@@ -683,7 +693,7 @@
       "detail": "Espalda",
       "injuryType": "Back",
       "returnDate": "2026-12-12",
-      "reportedAt": "2026-12-12T08:01:00.000Z"
+      "reportedAt": "2026-12-12T19:01:00.000Z"
     },
     {
       "teamId": "nba.phoenix-suns",
@@ -813,7 +823,7 @@
       "detail": "Rodilla",
       "injuryType": "Knee",
       "returnDate": "2026-12-22",
-      "reportedAt": "2026-12-11T04:28:00.000Z"
+      "reportedAt": "2026-12-12T17:10:00.000Z"
     },
     {
       "teamId": "nba.toronto-raptors",
@@ -867,6 +877,16 @@
     },
     {
       "teamId": "nba.washington-wizards",
+      "player": "Deandre Ayton",
+      "position": "C",
+      "status": "Duda",
+      "detail": "Tendón de Aquiles",
+      "injuryType": "Achilles",
+      "returnDate": "2026-12-12",
+      "reportedAt": "2026-12-12T17:33:00.000Z"
+    },
+    {
+      "teamId": "nba.washington-wizards",
       "player": "Tristan Vukcevic",
       "position": "F",
       "status": "Baja",
@@ -874,16 +894,6 @@
       "injuryType": "Hip",
       "returnDate": "2026-12-14",
       "reportedAt": "2026-12-02T20:48:00.000Z"
-    },
-    {
-      "teamId": "nba.washington-wizards",
-      "player": "Felix Okpara",
-      "position": "F",
-      "status": "Baja",
-      "detail": "Suspensión",
-      "injuryType": "Suspension",
-      "returnDate": "2026-12-12",
-      "reportedAt": "2026-11-29T22:24:00.000Z"
     },
     {
       "teamId": "nba.washington-wizards",
