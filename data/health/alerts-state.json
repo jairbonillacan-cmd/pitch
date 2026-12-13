@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAtUtc": "2026-12-13T06:35:29.146Z",
+  "updatedAtUtc": "2026-12-13T13:42:58Z",
   "openIncidents": {
     "stale::calendario::mls": {
       "incidentKey": "stale::calendario::mls",
@@ -9,11 +9,11 @@
       "targetLabel": "MLS · Calendario y resultados",
       "league": "mls",
       "dataType": "calendario",
-      "message": "Partidos ya jugados siguen sin marcador final tras 4 h (umbral jornada: 12 h).",
+      "message": "Partidos ya jugados siguen sin marcador final tras 11.1 h (umbral jornada: 12 h).",
       "failingSinceUtc": "2026-12-13T06:35:29.146Z",
-      "lastSeenAtUtc": "2026-12-13T06:35:29.146Z",
+      "lastSeenAtUtc": "2026-12-13T13:42:58Z",
       "emailedAtUtc": null,
-      "occurrences": 1
+      "occurrences": 2
     },
     "stale::calendario::nhl": {
       "incidentKey": "stale::calendario::nhl",
@@ -22,11 +22,11 @@
       "targetLabel": "NHL · Calendario y resultados",
       "league": "nhl",
       "dataType": "calendario",
-      "message": "Partidos ya jugados siguen sin marcador final tras 0 h (umbral jornada: 12 h).",
+      "message": "Partidos ya jugados siguen sin marcador final tras 7.1 h (umbral jornada: 12 h).",
       "failingSinceUtc": "2026-12-13T04:18:34.071Z",
-      "lastSeenAtUtc": "2026-12-13T06:35:29.146Z",
+      "lastSeenAtUtc": "2026-12-13T13:42:58Z",
       "emailedAtUtc": null,
-      "occurrences": 2
+      "occurrences": 3
     }
   }
 }
