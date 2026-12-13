@@ -1916,17 +1916,26 @@ export function selectBracketBuilderOrProjected(
     return null;
   }
 
+  let lastGroupDay = "";
+  if (league === "copa-asiatica") {
+    for (const match of allMatches) {
+      const group = [match.round, match.stageName].some((label) =>
+        /^(?:group stage|fase de grupos|(?:group|grupo) [a-z0-9])\b/.test(normalizeKnockoutLabel(label)),
+      );
+      if (group && match.dayKey > lastGroupDay) lastGroupDay = match.dayKey;
+    }
+  }
   const regularSplits = league === "liga-mx" ? getRegularSplits() : null;
   const active = buildActiveFootballBracket(
     league,
     leagueLabel,
     snapshot,
     registry,
-    allMatches,
+    lastGroupDay ? allMatches.filter((match) => match.dayKey >= lastGroupDay) : allMatches,
     capability,
     regularSplits,
   );
-  if (active) return active;
+  if (active || lastGroupDay) return active;
   if (league === "liga-mx") {
     const splits = regularSplits ?? getRegularSplits();
     return splits ? buildProjectedLigaMxBracket(splits) : null;

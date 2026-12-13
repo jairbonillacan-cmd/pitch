@@ -1,5 +1,6 @@
-import { afterEach, describe, expect, it } from "vitest";
-import { containsForbiddenFd16Term } from "@pitchlab/contracts";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { containsForbiddenFd16Term, LeagueSnapshotSchema } from "@pitchlab/contracts";
+import * as snapshots from "../src/server/snapshots";
 import {
   buildLeagueAttackDefenseTable,
   buildLeagueKnockoutBracket,
@@ -9,8 +10,30 @@ import {
 } from "../src/server/standings-brackets";
 
 afterEach(() => {
+  vi.restoreAllMocks();
   resetStandingsBracketsCacheForTests();
 });
+
+function asianCupSnapshot(extra: Array<[string, string]> = []) {
+  const league = "copa-asiatica";
+  const season = "copa-asiatica-2026-27";
+  const rounds = [
+    ["2024-01-10", "Clasificación y Fase Final"], ["2024-01-26", "Octavos de final"],
+    ["2024-02-01", "Cuartos de final"], ["2024-02-07", "Semifinales"], ["2024-02-10", "Final"], ...extra,
+  ];
+  return LeagueSnapshotSchema.parse({
+    schemaVersion: 1, league, season, seasonLabel: "2026/27", periodLabel: "Copa Asiática",
+    updatedAt: "2026-12-13T00:00:00Z", source: "fixture", provenance: "derived", isDemo: false, teamRates: {}, analyses: {},
+    games: rounds.map(([date, round]) => ({
+      league, season, id: league + "-" + date + "-jor-qat", round, startTime: date + "T15:00:00Z", neutralSite: true,
+      home: { id: league + ".jordania", league, name: "Jordania", shortName: "Jordania", code: "JOR" },
+      away: { id: league + ".catar", league, name: "Catar", shortName: "Catar", code: "QAT" },
+      ...(date?.startsWith("2024")
+        ? { status: "final", result: { home: 1, away: 3, observedAt: date + "T18:00:00Z", source: "fixture" } }
+        : { status: "scheduled" }),
+    })),
+  });
+}
 
 describe("Standings Splits (Total | Local | Visitante) y Zonas por capacidad de liga", () => {
   it("cumple el invariante matemático exacto total = home + away en liga-mx, premier-league, nba y champions-league", () => {
@@ -359,6 +382,7 @@ describe("Brackets eliminatorios · Liga MX, Libertadores real, UEFA proyectado,
   });
 
   it("excluye Clasificación y Fase Final en copa-asiatica dejando exactamente 1 llave en final", () => {
+    vi.spyOn(snapshots, "loadRawLeagueSnapshot").mockReturnValue(asianCupSnapshot());
     const asianCup = buildLeagueKnockoutBracket("copa-asiatica");
     expect(asianCup).not.toBeNull();
     expect(asianCup!.mode).toBe("active_knockout");
@@ -378,5 +402,19 @@ describe("Brackets eliminatorios · Liga MX, Libertadores real, UEFA proyectado,
     expect(asianCup!.finalsTie!.winnerTeamSlug).toBe("catar");
     expect(asianCup!.championSlug).toBe("catar");
     expect(containsForbiddenFd16Term(JSON.stringify(asianCup))).toBe(false);
+  });
+
+  it("no atribuye el campeonato de la edición anterior a grupos nuevos del mismo archivo", () => {
+    vi.spyOn(snapshots, "loadRawLeagueSnapshot").mockReturnValue(asianCupSnapshot([["2027-12-23", "Group A"]]));
+    expect(buildLeagueKnockoutBracket("copa-asiatica")).toBeNull();
+  });
+
+  it("conserva la eliminatoria posterior a los grupos aunque cambie el año", () => {
+    vi.spyOn(snapshots, "loadRawLeagueSnapshot").mockReturnValue(asianCupSnapshot([
+      ["2027-12-23", "Grupo A"], ["2028-01-15", "Semifinales"],
+    ]));
+    const bracket = buildLeagueKnockoutBracket("copa-asiatica");
+    expect(bracket?.rounds.map((round) => round.key)).toEqual(["semifinals"]);
+    expect(bracket?.championSlug).toBeNull();
   });
 });
