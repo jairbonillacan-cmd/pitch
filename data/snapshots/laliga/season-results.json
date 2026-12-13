@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "laliga",
   "season": "laliga-2026-27",
-  "updatedAt": "2026-12-12T20:02:14.177Z",
+  "updatedAt": "2026-12-13T02:41:51.895Z",
   "matches": [
     {
       "id": "laliga-2026-27-md1-alaves-getafe",
@@ -1964,6 +1964,17 @@
       "awayTeam": "laliga.barcelona",
       "homeScore": 0,
       "awayScore": 6,
+      "neutralSite": false
+    },
+    {
+      "id": "laliga-2026-27-md16-real-betis-racing-santander",
+      "date": "2026-12-12",
+      "startTime": "2026-12-12T20:00:00.000Z",
+      "round": "Jornada 16",
+      "homeTeam": "laliga.real-betis",
+      "awayTeam": "laliga.racing-santander",
+      "homeScore": 1,
+      "awayScore": 1,
       "neutralSite": false
     }
   ]

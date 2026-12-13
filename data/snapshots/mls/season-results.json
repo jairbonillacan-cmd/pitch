@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "mls",
   "season": "2026",
-  "updatedAt": "2026-12-12T03:58:59.689Z",
+  "updatedAt": "2026-12-13T02:34:48.772Z",
   "matches": [
     {
       "id": "mls-2026-07-16-montreal-toronto-uyevum",
@@ -3489,6 +3489,17 @@
       "awayTeam": "mls.san-jose-earthquakes",
       "homeScore": 4,
       "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "mls-2026-12-12-new-england-re-charlotte-qstkn1",
+      "date": "2026-12-12",
+      "startTime": "2026-12-12T23:30:00.000Z",
+      "round": "Eastern conference finals",
+      "homeTeam": "mls.new-england-revolution",
+      "awayTeam": "mls.charlotte",
+      "homeScore": 2,
+      "awayScore": 0,
       "neutralSite": false
     }
   ]

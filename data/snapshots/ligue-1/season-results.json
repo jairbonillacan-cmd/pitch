@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "ligue-1",
   "season": "ligue-1-2026-27",
-  "updatedAt": "2026-12-12T20:02:14.177Z",
+  "updatedAt": "2026-12-13T02:41:51.895Z",
   "matches": [
     {
       "id": "ligue-1-2026-27-md1-olympique-marseille-strasbourg-alsace",
@@ -1310,6 +1310,50 @@
       "homeTeam": "ligue-1.paris-saint-germain",
       "awayTeam": "ligue-1.paris",
       "homeScore": 2,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "ligue-1-2026-27-md14-stade-brestois-es-troyes",
+      "date": "2026-12-12",
+      "startTime": "2026-12-12T19:45:00.000Z",
+      "round": "Jornada 14",
+      "homeTeam": "ligue-1.stade-brestois",
+      "awayTeam": "ligue-1.es-troyes",
+      "homeScore": 0,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "ligue-1-2026-27-md14-ogc-nice-racing-lens",
+      "date": "2026-12-12",
+      "startTime": "2026-12-12T19:45:00.000Z",
+      "round": "Jornada 14",
+      "homeTeam": "ligue-1.ogc-nice",
+      "awayTeam": "ligue-1.racing-lens",
+      "homeScore": 1,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "ligue-1-2026-27-md14-le-havre-le-mans",
+      "date": "2026-12-12",
+      "startTime": "2026-12-12T19:45:00.000Z",
+      "round": "Jornada 14",
+      "homeTeam": "ligue-1.le-havre",
+      "awayTeam": "ligue-1.le-mans",
+      "homeScore": 2,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "ligue-1-2026-27-md14-angers-sco-strasbourg-alsace",
+      "date": "2026-12-12",
+      "startTime": "2026-12-12T19:45:00.000Z",
+      "round": "Jornada 14",
+      "homeTeam": "ligue-1.angers-sco",
+      "awayTeam": "ligue-1.strasbourg-alsace",
+      "homeScore": 1,
       "awayScore": 0,
       "neutralSite": false
     }

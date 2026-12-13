@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "caf-champions",
   "season": "2026/27",
-  "updatedAt": "2026-12-12T03:58:59.689Z",
+  "updatedAt": "2026-12-13T02:34:48.772Z",
   "matches": [
     {
       "id": "caf-champions-2026-09-04-swehly-kvz-u51eqt",
@@ -343,7 +343,11 @@
       "awayTeam": "caf-champions.enugu-rangers-international",
       "homeScore": 1,
       "awayScore": 1,
-      "neutralSite": false
+      "neutralSite": false,
+      "extraTimeScore": {
+        "home": 0,
+        "away": 0
+      }
     },
     {
       "id": "caf-champions-2026-09-11-apr-les-aigles-con-ygk605",
@@ -585,7 +589,11 @@
       "awayTeam": "caf-champions.colombe",
       "homeScore": 0,
       "awayScore": 0,
-      "neutralSite": false
+      "neutralSite": false,
+      "extraTimeScore": {
+        "home": 0,
+        "away": 0
+      }
     },
     {
       "id": "caf-champions-2026-09-13-sidama-bunna-aiglons-n-djam-so16p9",

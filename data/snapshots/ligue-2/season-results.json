@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "ligue-2",
   "season": "2026/27",
-  "updatedAt": "2026-12-12T03:58:59.689Z",
+  "updatedAt": "2026-12-13T02:34:48.772Z",
   "matches": [
     {
       "id": "ligue-2-2026-08-08-usl-dunkerque-grenoble-foot-mzlpsj",
@@ -1443,6 +1443,39 @@
       "awayTeam": "ligue-2.dijon",
       "homeScore": 0,
       "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "ligue-2-2026-12-12-red-star-grenoble-foot-2lpxiz",
+      "date": "2026-12-12",
+      "startTime": "2026-12-12T13:00:00.000Z",
+      "round": "Regular season · Matchday 15",
+      "homeTeam": "ligue-2.red-star",
+      "awayTeam": "ligue-2.grenoble-foot",
+      "homeScore": 1,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "ligue-2-2026-12-12-pau-saint-etienne-jcskx3",
+      "date": "2026-12-12",
+      "startTime": "2026-12-12T13:00:00.000Z",
+      "round": "Regular season · Matchday 15",
+      "homeTeam": "ligue-2.pau",
+      "awayTeam": "ligue-2.saint-etienne",
+      "homeScore": 3,
+      "awayScore": 3,
+      "neutralSite": false
+    },
+    {
+      "id": "ligue-2-2026-12-12-metz-stade-reims-9ofatv",
+      "date": "2026-12-12",
+      "startTime": "2026-12-12T19:00:00.000Z",
+      "round": "Regular season · Matchday 15",
+      "homeTeam": "ligue-2.metz",
+      "awayTeam": "ligue-2.stade-reims",
+      "homeScore": 1,
+      "awayScore": 2,
       "neutralSite": false
     }
   ]

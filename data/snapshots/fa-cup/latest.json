@@ -5,7 +5,7 @@
   "season": "fa-cup-2026-27",
   "seasonLabel": "2026/27",
   "periodLabel": "Round 2",
-  "updatedAt": "2026-12-12T03:58:59.689Z",
+  "updatedAt": "2026-12-13T02:34:48.772Z",
   "source": "pitchlab-football-v2",
   "provenance": "derived",
   "isDemo": false,
@@ -3937,28 +3937,6 @@
       "adjustedFor": 1.45,
       "adjustedAgainst": 1.45
     },
-    "fa-cup.blackburn-rovers": {
-      "teamId": "fa-cup.blackburn-rovers",
-      "name": "Blackburn Rovers",
-      "shortName": "Blackburn Rovers",
-      "code": "BLA",
-      "forPerGame": 1.45,
-      "againstPerGame": 1.45,
-      "gamesPlayed": 0,
-      "adjustedFor": 1.45,
-      "adjustedAgainst": 1.45
-    },
-    "fa-cup.newcastle-united": {
-      "teamId": "fa-cup.newcastle-united",
-      "name": "Newcastle United",
-      "shortName": "Newcastle United",
-      "code": "NEW",
-      "forPerGame": 1.45,
-      "againstPerGame": 1.45,
-      "gamesPlayed": 0,
-      "adjustedFor": 1.45,
-      "adjustedAgainst": 1.45
-    },
     "fa-cup.norwich-city": {
       "teamId": "fa-cup.norwich-city",
       "name": "Norwich City",
@@ -4277,6 +4255,28 @@
       "gamesPlayed": 0,
       "adjustedFor": 1.45,
       "adjustedAgainst": 1.45
+    },
+    "fa-cup.blackburn-rovers": {
+      "teamId": "fa-cup.blackburn-rovers",
+      "name": "Blackburn Rovers",
+      "shortName": "Blackburn Rovers",
+      "code": "BLA",
+      "forPerGame": 1.45,
+      "againstPerGame": 1.45,
+      "gamesPlayed": 0,
+      "adjustedFor": 1.45,
+      "adjustedAgainst": 1.45
+    },
+    "fa-cup.newcastle-united": {
+      "teamId": "fa-cup.newcastle-united",
+      "name": "Newcastle United",
+      "shortName": "Newcastle United",
+      "code": "NEW",
+      "forPerGame": 1.45,
+      "againstPerGame": 1.45,
+      "gamesPlayed": 0,
+      "adjustedFor": 1.45,
+      "adjustedAgainst": 1.45
     }
   },
   "games": [
@@ -4309,7 +4309,7 @@
       "result": {
         "home": 3,
         "away": 2,
-        "observedAt": "2026-12-12T03:58:59.689Z",
+        "observedAt": "2026-12-13T02:34:48.772Z",
         "source": "pitchlab-feed"
       }
     },
@@ -4342,7 +4342,7 @@
       "result": {
         "home": 3,
         "away": 0,
-        "observedAt": "2026-12-12T03:58:59.689Z",
+        "observedAt": "2026-12-13T02:34:48.772Z",
         "source": "pitchlab-feed"
       }
     },
@@ -4375,7 +4375,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-12T03:58:59.689Z",
+        "observedAt": "2026-12-13T02:34:48.772Z",
         "source": "pitchlab-feed"
       }
     },
@@ -4408,7 +4408,7 @@
       "result": {
         "home": 3,
         "away": 2,
-        "observedAt": "2026-12-12T03:58:59.689Z",
+        "observedAt": "2026-12-13T02:34:48.772Z",
         "source": "pitchlab-feed"
       }
     },
@@ -4441,7 +4441,7 @@
       "result": {
         "home": 2,
         "away": 2,
-        "observedAt": "2026-12-12T03:58:59.689Z",
+        "observedAt": "2026-12-13T02:34:48.772Z",
         "source": "pitchlab-feed"
       }
     },
@@ -4474,7 +4474,7 @@
       "result": {
         "home": 6,
         "away": 2,
-        "observedAt": "2026-12-12T03:58:59.689Z",
+        "observedAt": "2026-12-13T02:34:48.772Z",
         "source": "pitchlab-feed"
       }
     },
@@ -4507,7 +4507,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-12T03:58:59.689Z",
+        "observedAt": "2026-12-13T02:34:48.772Z",
         "source": "pitchlab-feed"
       }
     },
@@ -4540,7 +4540,7 @@
       "result": {
         "home": 3,
         "away": 1,
-        "observedAt": "2026-12-12T03:58:59.689Z",
+        "observedAt": "2026-12-13T02:34:48.772Z",
         "source": "pitchlab-feed"
       }
     },
@@ -4573,7 +4573,7 @@
       "result": {
         "home": 3,
         "away": 1,
-        "observedAt": "2026-12-12T03:58:59.689Z",
+        "observedAt": "2026-12-13T02:34:48.772Z",
         "source": "pitchlab-feed"
       }
     },
@@ -4606,7 +4606,7 @@
       "result": {
         "home": 0,
         "away": 5,
-        "observedAt": "2026-12-12T03:58:59.689Z",
+        "observedAt": "2026-12-13T02:34:48.772Z",
         "source": "pitchlab-feed"
       }
     },
@@ -4639,7 +4639,7 @@
       "result": {
         "home": 2,
         "away": 2,
-        "observedAt": "2026-12-12T03:58:59.689Z",
+        "observedAt": "2026-12-13T02:34:48.772Z",
         "source": "pitchlab-feed"
       }
     },
@@ -4672,7 +4672,7 @@
       "result": {
         "home": 0,
         "away": 3,
-        "observedAt": "2026-12-12T03:58:59.689Z",
+        "observedAt": "2026-12-13T02:34:48.772Z",
         "source": "pitchlab-feed"
       }
     },
@@ -4705,7 +4705,7 @@
       "result": {
         "home": 2,
         "away": 4,
-        "observedAt": "2026-12-12T03:58:59.689Z",
+        "observedAt": "2026-12-13T02:34:48.772Z",
         "source": "pitchlab-feed"
       }
     },
@@ -4738,7 +4738,7 @@
       "result": {
         "home": 2,
         "away": 2,
-        "observedAt": "2026-12-12T03:58:59.689Z",
+        "observedAt": "2026-12-13T02:34:48.772Z",
         "source": "pitchlab-feed"
       }
     },
@@ -4771,7 +4771,7 @@
       "result": {
         "home": 0,
         "away": 0,
-        "observedAt": "2026-12-12T03:58:59.689Z",
+        "observedAt": "2026-12-13T02:34:48.772Z",
         "source": "pitchlab-feed"
       }
     },
@@ -4804,7 +4804,7 @@
       "result": {
         "home": 2,
         "away": 4,
-        "observedAt": "2026-12-12T03:58:59.689Z",
+        "observedAt": "2026-12-13T02:34:48.772Z",
         "source": "pitchlab-feed"
       }
     },
@@ -5129,33 +5129,6 @@
         "shortName": "York City",
         "code": "YOR",
         "logoUrl": "https://sports.bzzoiro.com/img/team/1892/?bg=transparent"
-      },
-      "neutralSite": false
-    },
-    {
-      "id": "fa-cup-2027-01-09-blackburn-rove-newcastle-unit-xjt18v",
-      "league": "fa-cup",
-      "season": "fa-cup-2026-27",
-      "week": 3,
-      "round": "Round 3",
-      "phase": "Round 3",
-      "startTime": "2027-01-09T15:00:00.000Z",
-      "status": "scheduled",
-      "home": {
-        "id": "fa-cup.blackburn-rovers",
-        "league": "fa-cup",
-        "name": "Blackburn Rovers",
-        "shortName": "Blackburn Rovers",
-        "code": "BLA",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/218/?bg=transparent"
-      },
-      "away": {
-        "id": "fa-cup.newcastle-united",
-        "league": "fa-cup",
-        "name": "Newcastle United",
-        "shortName": "Newcastle United",
-        "code": "NEW",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/4/?bg=transparent"
       },
       "neutralSite": false
     },
@@ -5669,6 +5642,33 @@
         "shortName": "Tottenham Hotspur",
         "code": "TOT",
         "logoUrl": "https://sports.bzzoiro.com/img/team/9/?bg=transparent"
+      },
+      "neutralSite": false
+    },
+    {
+      "id": "fa-cup-2027-01-10-chelsea-manchester-uni-d57s62",
+      "league": "fa-cup",
+      "season": "fa-cup-2026-27",
+      "week": 3,
+      "round": "Round 3",
+      "phase": "Round 3",
+      "startTime": "2027-01-10T16:30:00.000Z",
+      "status": "scheduled",
+      "home": {
+        "id": "fa-cup.chelsea",
+        "league": "fa-cup",
+        "name": "Chelsea",
+        "shortName": "Chelsea",
+        "code": "CHE",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/13/?bg=transparent"
+      },
+      "away": {
+        "id": "fa-cup.manchester-united",
+        "league": "fa-cup",
+        "name": "Manchester United",
+        "shortName": "Manchester United",
+        "code": "MAN",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/17/?bg=transparent"
       },
       "neutralSite": false
     }
@@ -16652,285 +16652,6 @@
         "stageName": "Round 3"
       }
     },
-    "fa-cup-2027-01-09-blackburn-rove-newcastle-unit-xjt18v": {
-      "game": "fa-cup-2027-01-09-blackburn-rove-newcastle-unit-xjt18v",
-      "model": {
-        "id": "pitchlab-statistical-fa-cup",
-        "version": "1.0.0",
-        "status": "reference",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 1.508532352013678,
-        "away": 1.3937387535596828,
-        "total": 2.9022711055733605
-      },
-      "x12": [
-        0.39277644375895043,
-        0.26566151069082483,
-        0.3415620443318817
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Blackburn Rovers gana",
-          "p": 0.39277644375895043,
-          "fairOdds": 2.545977529685326
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.26566151069082483,
-          "fairOdds": 3.7641884870699
-        },
-        {
-          "market": "h2h",
-          "selection": "Newcastle United gana",
-          "p": 0.3415620443318817,
-          "fairOdds": 2.927725772212387
-        },
-        {
-          "market": "double_chance",
-          "selection": "Blackburn Rovers o empate",
-          "p": 0.6584379544497753,
-          "fairOdds": 1.5187459854674563
-        },
-        {
-          "market": "double_chance",
-          "selection": "Newcastle United o empate",
-          "p": 0.6072235550227065,
-          "fairOdds": 1.6468399351909297
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.7343384880908321,
-          "fairOdds": 1.3617698326011036
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.7857715665326039,
-          "fairOdds": 1.2726344940333332
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.5545620878889644,
-          "fairOdds": 1.803224601607137
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.44543791211103556,
-          "fairOdds": 2.244981787160333
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.3308845581549258,
-          "fairOdds": 3.0222020803152225
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.6691154418450742,
-          "fairOdds": 1.4945104199695607
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.5855181521265517,
-          "fairOdds": 1.707888980671369
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.41448184787344833,
-          "fairOdds": 2.41265089202489
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Blackburn Rovers gana",
-              "p": 0.39277644375895043,
-              "fairOdds": 2.545977529685326
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.26566151069082483,
-              "fairOdds": 3.7641884870699
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Newcastle United gana",
-              "p": 0.3415620443318817,
-              "fairOdds": 2.927725772212387
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Blackburn Rovers o empate",
-              "p": 0.6584379544497753,
-              "fairOdds": 1.5187459854674563
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Newcastle United o empate",
-              "p": 0.6072235550227065,
-              "fairOdds": 1.6468399351909297
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.7343384880908321,
-              "fairOdds": 1.3617698326011036
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.7857715665326039,
-              "fairOdds": 1.2726344940333332
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.5545620878889644,
-              "fairOdds": 1.803224601607137
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.44543791211103556,
-              "fairOdds": 2.244981787160333
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.3308845581549258,
-              "fairOdds": 3.0222020803152225
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.6691154418450742,
-              "fairOdds": 1.4945104199695607
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.5855181521265517,
-              "fairOdds": 1.707888980671369
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.41448184787344833,
-              "fairOdds": 2.41265089202489
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 1,
-        "away": 1,
-        "p": 0.12465779304253187
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "1.45 goles/partido",
-          "detail": "0 partidos · ajustado a 1.45"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.45 recibidos/partido",
-          "detail": "ajustado a 1.45"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "1.45 goles/partido",
-          "detail": "ajustado a 1.45"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "1.45 recibidos/partido",
-          "detail": "ajustado a 1.45"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "Incluida",
-          "detail": "Ajuste del modelo PitchLab"
-        },
-        {
-          "key": "sample_size",
-          "label": "Muestra",
-          "value": "0 y 0 partidos",
-          "detail": "Temporada actual"
-        }
-      ],
-      "steps": [
-        "Sincronizando FA Cup · corte 8 dic 2026, 00:20",
-        "Fuerza de ataque y defensa · BLA 1.45 / 1.45 · NEW 1.45 / 1.45",
-        "Ajuste por localía y tamaño de muestra (0 partidos)",
-        "Proyección de goles 1.51 – 1.39",
-        "Evaluando 196 marcadores posibles",
-        "13 mercados listos · marcador más probable 1–1"
-      ],
-      "inputsAsOf": "2026-12-08T00:20:18.371Z",
-      "publishedAt": "2026-12-08T00:20:18.371Z",
-      "source": "pitchlab-football-v2",
-      "matchContext": {
-        "stageName": "Round 3"
-      }
-    },
     "fa-cup-2027-01-09-leicester-city-wigan-athletic-5ozdu5": {
       "game": "fa-cup-2027-01-09-leicester-city-wigan-athletic-5ozdu5",
       "model": {
@@ -22227,6 +21948,285 @@
       ],
       "inputsAsOf": "2026-12-12T03:58:59.689Z",
       "publishedAt": "2026-12-12T03:58:59.689Z",
+      "source": "pitchlab-football-v2",
+      "matchContext": {
+        "stageName": "Round 3"
+      }
+    },
+    "fa-cup-2027-01-10-chelsea-manchester-uni-d57s62": {
+      "game": "fa-cup-2027-01-10-chelsea-manchester-uni-d57s62",
+      "model": {
+        "id": "pitchlab-statistical-fa-cup",
+        "version": "1.0.0",
+        "status": "reference",
+        "label": "Modelo PitchLab · en validación"
+      },
+      "projection": {
+        "home": 1.508532352013678,
+        "away": 1.3937387535596828,
+        "total": 2.9022711055733605
+      },
+      "x12": [
+        0.39277644375895043,
+        0.26566151069082483,
+        0.3415620443318817
+      ],
+      "probabilities": [
+        {
+          "market": "h2h",
+          "selection": "Chelsea gana",
+          "p": 0.39277644375895043,
+          "fairOdds": 2.545977529685326
+        },
+        {
+          "market": "h2h",
+          "selection": "Empate",
+          "p": 0.26566151069082483,
+          "fairOdds": 3.7641884870699
+        },
+        {
+          "market": "h2h",
+          "selection": "Manchester United gana",
+          "p": 0.3415620443318817,
+          "fairOdds": 2.927725772212387
+        },
+        {
+          "market": "double_chance",
+          "selection": "Chelsea o empate",
+          "p": 0.6584379544497753,
+          "fairOdds": 1.5187459854674563
+        },
+        {
+          "market": "double_chance",
+          "selection": "Manchester United o empate",
+          "p": 0.6072235550227065,
+          "fairOdds": 1.6468399351909297
+        },
+        {
+          "market": "double_chance",
+          "selection": "Sin empate",
+          "p": 0.7343384880908321,
+          "fairOdds": 1.3617698326011036
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 1.5",
+          "line": 1.5,
+          "p": 0.7857715665326039,
+          "fairOdds": 1.2726344940333332
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 2.5",
+          "line": 2.5,
+          "p": 0.5545620878889644,
+          "fairOdds": 1.803224601607137
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 2.5",
+          "line": 2.5,
+          "p": 0.44543791211103556,
+          "fairOdds": 2.244981787160333
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 3.5",
+          "line": 3.5,
+          "p": 0.3308845581549258,
+          "fairOdds": 3.0222020803152225
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 3.5",
+          "line": 3.5,
+          "p": 0.6691154418450742,
+          "fairOdds": 1.4945104199695607
+        },
+        {
+          "market": "btts",
+          "selection": "Sí",
+          "p": 0.5855181521265517,
+          "fairOdds": 1.707888980671369
+        },
+        {
+          "market": "btts",
+          "selection": "No",
+          "p": 0.41448184787344833,
+          "fairOdds": 2.41265089202489
+        }
+      ],
+      "marketGroups": [
+        {
+          "group": "Resultado",
+          "rows": [
+            {
+              "market": "h2h",
+              "selection": "home",
+              "label": "Chelsea gana",
+              "p": 0.39277644375895043,
+              "fairOdds": 2.545977529685326
+            },
+            {
+              "market": "h2h",
+              "selection": "draw",
+              "label": "Empate",
+              "p": 0.26566151069082483,
+              "fairOdds": 3.7641884870699
+            },
+            {
+              "market": "h2h",
+              "selection": "away",
+              "label": "Manchester United gana",
+              "p": 0.3415620443318817,
+              "fairOdds": 2.927725772212387
+            }
+          ]
+        },
+        {
+          "group": "Doble oportunidad",
+          "rows": [
+            {
+              "market": "double_chance",
+              "selection": "1x",
+              "label": "Chelsea o empate",
+              "p": 0.6584379544497753,
+              "fairOdds": 1.5187459854674563
+            },
+            {
+              "market": "double_chance",
+              "selection": "x2",
+              "label": "Manchester United o empate",
+              "p": 0.6072235550227065,
+              "fairOdds": 1.6468399351909297
+            },
+            {
+              "market": "double_chance",
+              "selection": "12",
+              "label": "Sin empate",
+              "p": 0.7343384880908321,
+              "fairOdds": 1.3617698326011036
+            }
+          ]
+        },
+        {
+          "group": "Goles totales",
+          "rows": [
+            {
+              "market": "totals",
+              "selection": "over_1.5",
+              "label": "Más de 1.5",
+              "line": 1.5,
+              "p": 0.7857715665326039,
+              "fairOdds": 1.2726344940333332
+            },
+            {
+              "market": "totals",
+              "selection": "over_2.5",
+              "label": "Más de 2.5",
+              "line": 2.5,
+              "p": 0.5545620878889644,
+              "fairOdds": 1.803224601607137
+            },
+            {
+              "market": "totals",
+              "selection": "under_2.5",
+              "label": "Menos de 2.5",
+              "line": 2.5,
+              "p": 0.44543791211103556,
+              "fairOdds": 2.244981787160333
+            },
+            {
+              "market": "totals",
+              "selection": "over_3.5",
+              "label": "Más de 3.5",
+              "line": 3.5,
+              "p": 0.3308845581549258,
+              "fairOdds": 3.0222020803152225
+            },
+            {
+              "market": "totals",
+              "selection": "under_3.5",
+              "label": "Menos de 3.5",
+              "line": 3.5,
+              "p": 0.6691154418450742,
+              "fairOdds": 1.4945104199695607
+            }
+          ]
+        },
+        {
+          "group": "Ambos anotan",
+          "rows": [
+            {
+              "market": "btts",
+              "selection": "yes",
+              "label": "Sí",
+              "p": 0.5855181521265517,
+              "fairOdds": 1.707888980671369
+            },
+            {
+              "market": "btts",
+              "selection": "no",
+              "label": "No",
+              "p": 0.41448184787344833,
+              "fairOdds": 2.41265089202489
+            }
+          ]
+        }
+      ],
+      "mostLikelyScore": {
+        "home": 1,
+        "away": 1,
+        "p": 0.12465779304253187
+      },
+      "factors": [
+        {
+          "key": "home_attack",
+          "label": "Ataque local",
+          "value": "1.45 goles/partido",
+          "detail": "0 partidos · ajustado a 1.45"
+        },
+        {
+          "key": "away_defense",
+          "label": "Defensa visitante",
+          "value": "1.45 recibidos/partido",
+          "detail": "ajustado a 1.45"
+        },
+        {
+          "key": "away_attack",
+          "label": "Ataque visitante",
+          "value": "1.45 goles/partido",
+          "detail": "ajustado a 1.45"
+        },
+        {
+          "key": "home_defense",
+          "label": "Defensa local",
+          "value": "1.45 recibidos/partido",
+          "detail": "ajustado a 1.45"
+        },
+        {
+          "key": "home_advantage",
+          "label": "Localía",
+          "value": "Incluida",
+          "detail": "Ajuste del modelo PitchLab"
+        },
+        {
+          "key": "sample_size",
+          "label": "Muestra",
+          "value": "0 y 0 partidos",
+          "detail": "Temporada actual"
+        }
+      ],
+      "steps": [
+        "Sincronizando FA Cup · corte 13 dic 2026, 02:34",
+        "Fuerza de ataque y defensa · CHE 1.45 / 1.45 · MAN 1.45 / 1.45",
+        "Ajuste por localía y tamaño de muestra (0 partidos)",
+        "Proyección de goles 1.51 – 1.39",
+        "Evaluando 196 marcadores posibles",
+        "13 mercados listos · marcador más probable 1–1"
+      ],
+      "inputsAsOf": "2026-12-13T02:34:48.772Z",
+      "publishedAt": "2026-12-13T02:34:48.772Z",
       "source": "pitchlab-football-v2",
       "matchContext": {
         "stageName": "Round 3"

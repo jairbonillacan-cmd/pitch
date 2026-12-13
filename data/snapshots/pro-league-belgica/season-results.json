@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "pro-league-belgica",
   "season": "2026/27",
-  "updatedAt": "2026-12-11T04:09:52.373Z",
+  "updatedAt": "2026-12-13T02:34:48.772Z",
   "matches": [
     {
       "id": "pro-league-belgica-2026-08-07-brugge-kv-kv-kortrijk-n6m4ea",
@@ -1289,6 +1289,61 @@
       "awayTeam": "pro-league-belgica.kaa-gent",
       "homeScore": 3,
       "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "pro-league-belgica-2026-12-11-krc-genk-oud-heverlee-l-qloz7w",
+      "date": "2026-12-11",
+      "startTime": "2026-12-11T19:45:00.000Z",
+      "round": "Regular season · Matchday 14",
+      "homeTeam": "pro-league-belgica.krc-genk",
+      "awayTeam": "pro-league-belgica.oud-heverlee-leuven",
+      "homeScore": 0,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "pro-league-belgica-2026-12-12-kv-kortrijk-lommel-30tkfs",
+      "date": "2026-12-12",
+      "startTime": "2026-12-12T15:00:00.000Z",
+      "round": "Regular season · Matchday 14",
+      "homeTeam": "pro-league-belgica.kv-kortrijk",
+      "awayTeam": "pro-league-belgica.lommel",
+      "homeScore": 1,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "pro-league-belgica-2026-12-12-raal-la-louvie-royal-antwerp-pupije",
+      "date": "2026-12-12",
+      "startTime": "2026-12-12T17:15:00.000Z",
+      "round": "Regular season · Matchday 14",
+      "homeTeam": "pro-league-belgica.raal-la-louviere",
+      "awayTeam": "pro-league-belgica.royal-antwerp",
+      "homeScore": 2,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "pro-league-belgica-2026-12-12-zulte-waregem-standard-liege-ngje5q",
+      "date": "2026-12-12",
+      "startTime": "2026-12-12T19:45:00.000Z",
+      "round": "Regular season · Matchday 14",
+      "homeTeam": "pro-league-belgica.zulte-waregem",
+      "awayTeam": "pro-league-belgica.standard-liege",
+      "homeScore": 4,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "pro-league-belgica-2026-12-12-beveren-cercle-brugge-yjay5q",
+      "date": "2026-12-12",
+      "startTime": "2026-12-12T19:45:00.000Z",
+      "round": "Regular season · Matchday 14",
+      "homeTeam": "pro-league-belgica.beveren",
+      "awayTeam": "pro-league-belgica.cercle-brugge",
+      "homeScore": 3,
+      "awayScore": 0,
       "neutralSite": false
     }
   ]

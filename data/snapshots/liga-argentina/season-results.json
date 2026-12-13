@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "liga-argentina",
   "season": "2026",
-  "updatedAt": "2026-12-12T03:58:59.689Z",
+  "updatedAt": "2026-12-13T02:34:48.772Z",
   "matches": [
     {
       "id": "liga-argentina-2026-07-23-sarmiento-argentinos-jun-q7ein3",
@@ -2653,7 +2653,11 @@
       "awayTeam": "liga-argentina.atletico-belgrano",
       "homeScore": 1,
       "awayScore": 1,
-      "neutralSite": false
+      "neutralSite": false,
+      "extraTimeScore": {
+        "home": 1,
+        "away": 1
+      }
     },
     {
       "id": "liga-argentina-2026-11-21-defensa-y-just-barracas-centr-qv46h6",
@@ -2719,7 +2723,11 @@
       "awayTeam": "liga-argentina.newell-s-old-boys",
       "homeScore": 2,
       "awayScore": 2,
-      "neutralSite": false
+      "neutralSite": false,
+      "extraTimeScore": {
+        "home": 2,
+        "away": 0
+      }
     },
     {
       "id": "liga-argentina-2026-11-26-boca-juniors-independiente--27r1io",
@@ -2741,7 +2749,11 @@
       "awayTeam": "liga-argentina.independiente",
       "homeScore": 0,
       "awayScore": 0,
-      "neutralSite": false
+      "neutralSite": false,
+      "extraTimeScore": {
+        "home": 1,
+        "away": 1
+      }
     },
     {
       "id": "liga-argentina-2026-11-29-instituto-cord-river-plate-jl0r2y",
@@ -2763,7 +2775,11 @@
       "awayTeam": "liga-argentina.barracas-central",
       "homeScore": 2,
       "awayScore": 2,
-      "neutralSite": false
+      "neutralSite": false,
+      "extraTimeScore": {
+        "home": 0,
+        "away": 0
+      }
     },
     {
       "id": "liga-argentina-2026-11-29-boca-juniors-gimnasia-y-esg-tmdnlb",
@@ -2774,7 +2790,11 @@
       "awayTeam": "liga-argentina.gimnasia-y-esgrima",
       "homeScore": 0,
       "awayScore": 0,
-      "neutralSite": false
+      "neutralSite": false,
+      "extraTimeScore": {
+        "home": 1,
+        "away": 0
+      }
     },
     {
       "id": "liga-argentina-2026-12-06-river-plate-independiente-mkzp9y",
@@ -2797,6 +2817,21 @@
       "homeScore": 2,
       "awayScore": 0,
       "neutralSite": false
+    },
+    {
+      "id": "liga-argentina-2026-12-12-rosario-centra-river-plate-cvzzz9",
+      "date": "2026-12-12",
+      "startTime": "2026-12-12T22:00:00.000Z",
+      "round": "Final",
+      "homeTeam": "liga-argentina.rosario-central",
+      "awayTeam": "liga-argentina.river-plate",
+      "homeScore": 0,
+      "awayScore": 0,
+      "neutralSite": false,
+      "extraTimeScore": {
+        "home": 0,
+        "away": 0
+      }
     }
   ]
 }

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "bundesliga-2",
   "season": "2026/27",
-  "updatedAt": "2026-12-12T03:58:59.689Z",
+  "updatedAt": "2026-12-13T02:34:48.772Z",
   "matches": [
     {
       "id": "bundesliga-2-2026-08-07-bochum-hertha-bsc-1qv1vj",
@@ -1410,6 +1410,50 @@
       "awayTeam": "bundesliga-2.nurnberg",
       "homeScore": 1,
       "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "bundesliga-2-2026-12-12-holstein-kiel-hannover-jdur5h",
+      "date": "2026-12-12",
+      "startTime": "2026-12-12T12:00:00.000Z",
+      "round": "Regular season · Matchday 15",
+      "homeTeam": "bundesliga-2.holstein-kiel",
+      "awayTeam": "bundesliga-2.hannover",
+      "homeScore": 4,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "bundesliga-2-2026-12-12-hertha-bsc-darmstadt-57ll47",
+      "date": "2026-12-12",
+      "startTime": "2026-12-12T12:00:00.000Z",
+      "round": "Regular season · Matchday 15",
+      "homeTeam": "bundesliga-2.hertha-bsc",
+      "awayTeam": "bundesliga-2.darmstadt",
+      "homeScore": 1,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "bundesliga-2-2026-12-12-eintracht-brau-karlsruher-xv6est",
+      "date": "2026-12-12",
+      "startTime": "2026-12-12T12:00:00.000Z",
+      "round": "Regular season · Matchday 15",
+      "homeTeam": "bundesliga-2.eintracht-braunschweig",
+      "awayTeam": "bundesliga-2.karlsruher",
+      "homeScore": 4,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "bundesliga-2-2026-12-12-sg-dynamo-dres-energie-cottbu-15j8sb",
+      "date": "2026-12-12",
+      "startTime": "2026-12-12T19:30:00.000Z",
+      "round": "Regular season · Matchday 15",
+      "homeTeam": "bundesliga-2.sg-dynamo-dresden",
+      "awayTeam": "bundesliga-2.energie-cottbus",
+      "homeScore": 3,
+      "awayScore": 0,
       "neutralSite": false
     }
   ]

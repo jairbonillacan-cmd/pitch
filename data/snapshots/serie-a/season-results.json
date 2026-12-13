@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "serie-a",
   "season": "serie-a-2026-27",
-  "updatedAt": "2026-12-12T20:02:14.177Z",
+  "updatedAt": "2026-12-13T02:41:51.895Z",
   "matches": [
     {
       "id": "serie-a-2026-27-md1-udinese-como",
@@ -1574,6 +1574,17 @@
       "homeTeam": "serie-a.lecce",
       "awayTeam": "serie-a.sassuolo",
       "homeScore": 0,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "serie-a-2026-27-md15-como-bologna",
+      "date": "2026-12-12",
+      "startTime": "2026-12-12T19:45:00.000Z",
+      "round": "Jornada 15",
+      "homeTeam": "serie-a.como",
+      "awayTeam": "serie-a.bologna",
+      "homeScore": 2,
       "awayScore": 1,
       "neutralSite": false
     }

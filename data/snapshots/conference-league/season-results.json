@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "conference-league",
   "season": "2026/27",
-  "updatedAt": "2026-12-12T03:58:59.689Z",
+  "updatedAt": "2026-12-13T02:34:48.772Z",
   "matches": [
     {
       "id": "conference-league-2026-07-15-malisheva-kf-vllaznia-yr10df",
@@ -46,7 +46,11 @@
       "awayTeam": "conference-league.alashkert",
       "homeScore": 1,
       "awayScore": 1,
-      "neutralSite": false
+      "neutralSite": false,
+      "extraTimeScore": {
+        "home": 1,
+        "away": 1
+      }
     },
     {
       "id": "conference-league-2026-07-16-inter-turku-sarajevo-eerjc4",
@@ -167,7 +171,11 @@
       "awayTeam": "conference-league.af-elbasani",
       "homeScore": 0,
       "awayScore": 0,
-      "neutralSite": false
+      "neutralSite": false,
+      "extraTimeScore": {
+        "home": 0,
+        "away": 0
+      }
     },
     {
       "id": "conference-league-2026-07-16-milsami-orhei-velez-mostar-f2mcik",
@@ -849,7 +857,11 @@
       "awayTeam": "conference-league.spartak-trnava",
       "homeScore": 0,
       "awayScore": 0,
-      "neutralSite": false
+      "neutralSite": false,
+      "extraTimeScore": {
+        "home": 0,
+        "away": 0
+      }
     },
     {
       "id": "conference-league-2026-07-28-drita-floriana-11u69s",
@@ -860,7 +872,11 @@
       "awayTeam": "conference-league.floriana",
       "homeScore": 1,
       "awayScore": 1,
-      "neutralSite": false
+      "neutralSite": false,
+      "extraTimeScore": {
+        "home": 1,
+        "away": 0
+      }
     },
     {
       "id": "conference-league-2026-07-29-dukagjini-lugano-4b2075",
@@ -904,7 +920,11 @@
       "awayTeam": "conference-league.panevezys",
       "homeScore": 1,
       "awayScore": 1,
-      "neutralSite": false
+      "neutralSite": false,
+      "extraTimeScore": {
+        "home": 0,
+        "away": 0
+      }
     },
     {
       "id": "conference-league-2026-07-30-atletic-escald-vaduz-ywdc76",
@@ -1278,7 +1298,11 @@
       "awayTeam": "conference-league.lnz-cherkasy",
       "homeScore": 0,
       "awayScore": 0,
-      "neutralSite": false
+      "neutralSite": false,
+      "extraTimeScore": {
+        "home": 0,
+        "away": 0
+      }
     },
     {
       "id": "conference-league-2026-07-30-panathinaikos-paksi-9qujt4",
@@ -1707,7 +1731,11 @@
       "awayTeam": "conference-league.panathinaikos",
       "homeScore": 1,
       "awayScore": 1,
-      "neutralSite": false
+      "neutralSite": false,
+      "extraTimeScore": {
+        "home": 0,
+        "away": 1
+      }
     },
     {
       "id": "conference-league-2026-08-12-gks-katowice-hapoel-tel-avi-qhi931",
@@ -2290,7 +2318,11 @@
       "awayTeam": "conference-league.heart-of-midlothian",
       "homeScore": 1,
       "awayScore": 1,
-      "neutralSite": false
+      "neutralSite": false,
+      "extraTimeScore": {
+        "home": 1,
+        "away": 1
+      }
     },
     {
       "id": "conference-league-2026-08-27-kuopion-pallos-shamrock-rover-iv0ff2",
@@ -2367,7 +2399,11 @@
       "awayTeam": "conference-league.drita",
       "homeScore": 0,
       "awayScore": 0,
-      "neutralSite": false
+      "neutralSite": false,
+      "extraTimeScore": {
+        "home": 0,
+        "away": 0
+      }
     },
     {
       "id": "conference-league-2026-08-27-pafos-dinamo-city-84yteq",
@@ -2378,7 +2414,11 @@
       "awayTeam": "conference-league.dinamo-city",
       "homeScore": 2,
       "awayScore": 2,
-      "neutralSite": false
+      "neutralSite": false,
+      "extraTimeScore": {
+        "home": 2,
+        "away": 0
+      }
     },
     {
       "id": "conference-league-2026-08-27-rakow-czestoch-hnk-hajduk-spl-67u7cz",
@@ -2389,7 +2429,11 @@
       "awayTeam": "conference-league.hnk-hajduk-split",
       "homeScore": 2,
       "awayScore": 2,
-      "neutralSite": false
+      "neutralSite": false,
+      "extraTimeScore": {
+        "home": 0,
+        "away": 1
+      }
     },
     {
       "id": "conference-league-2026-08-27-hradec-kralove-panathinaikos-5w77t2",
@@ -2400,7 +2444,11 @@
       "awayTeam": "conference-league.panathinaikos",
       "homeScore": 1,
       "awayScore": 1,
-      "neutralSite": false
+      "neutralSite": false,
+      "extraTimeScore": {
+        "home": 0,
+        "away": 1
+      }
     },
     {
       "id": "conference-league-2026-08-27-k-benhavn-inter-turku-nq8a8d",

@@ -1,8 +1,27 @@
 {
   "schemaVersion": 1,
   "league": "saudi-pro-league",
-  "observedAt": "2026-12-10T01:18:54.991Z",
+  "observedAt": "2026-12-13T02:34:48.772Z",
   "source": "pitchlab-availability",
-  "coverageStatus": "partial",
-  "entries": []
+  "coverageStatus": "ok",
+  "entries": [
+    {
+      "teamId": "saudi-pro-league.al-ittihad",
+      "player": "Hamed Al-Ghamdi",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Cruciate Ligament Injury",
+      "injuryType": "Cruciate Ligament Injury",
+      "reportedAt": "2026-12-13T02:34:48.772Z"
+    },
+    {
+      "teamId": "saudi-pro-league.al-nassr",
+      "player": "Sultan Al-Ghannam",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Cruciate Ligament Injury",
+      "injuryType": "Cruciate Ligament Injury",
+      "reportedAt": "2026-12-13T02:34:48.772Z"
+    }
+  ]
 }

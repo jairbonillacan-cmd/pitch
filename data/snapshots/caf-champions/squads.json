@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "caf-champions",
   "seasonLabel": "2026/27",
-  "observedAt": "2026-12-12T03:58:59.689Z",
+  "observedAt": "2026-12-13T02:34:48.772Z",
   "teams": [
     {
       "teamId": "caf-champions.africain",
@@ -10,7 +10,7 @@
       "teamName": "Club Africain",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-12T03:58:59.689Z",
+      "updatedAt": "2026-12-13T02:34:48.772Z",
       "players": [
         {
           "id": "caf-champions.africain.abdelmouhib-chamakh",
@@ -424,7 +424,7 @@
           "slug": "hamza-labidi",
           "name": "Hamza Labidi",
           "shortName": "H. Labidi",
-          "jersey": null,
+          "jersey": "26",
           "positionGroup": "MID",
           "positionLabel": "Mediocampista",
           "age": 20,
@@ -1160,21 +1160,21 @@
           "candidatePicks": []
         },
         {
-          "id": "caf-champions.africain.sadok-kadida",
-          "slug": "sadok-kadida",
-          "name": "Sadok Kadida",
-          "shortName": "S. Kadida",
-          "jersey": "40",
-          "positionGroup": "FWD",
-          "positionLabel": "Delantero",
-          "age": 23,
-          "birthDate": "2003-12-02",
-          "heightCm": 185,
+          "id": "caf-champions.africain.rayan-zouabi",
+          "slug": "rayan-zouabi",
+          "name": "Rayan Zouabi",
+          "shortName": "R. Zouabi",
+          "jersey": null,
+          "positionGroup": "DEF",
+          "positionLabel": "Defensa",
+          "age": null,
+          "birthDate": null,
+          "heightCm": null,
           "weightKg": null,
-          "preferredFoot": "R",
+          "preferredFoot": null,
           "nationality": "Tunisia",
           "nationalityCode": null,
-          "photoKey": "pl-p:42374",
+          "photoKey": "pl-p:243748",
           "availability": "available",
           "injuryDetail": null,
           "expectedReturn": null,
@@ -1204,7 +1204,7 @@
       "teamName": "Espérance Sportive De Tunis",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-12T03:58:59.689Z",
+      "updatedAt": "2026-12-13T02:34:48.772Z",
       "players": [
         {
           "id": "caf-champions.esperance-sportive-tunis.abdramane-konate",
@@ -2398,7 +2398,7 @@
       "teamName": "Maghreb Fes",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-12T03:58:59.689Z",
+      "updatedAt": "2026-12-13T02:34:48.772Z",
       "players": [
         {
           "id": "caf-champions.maghreb-fes.abdellah-khafifi",
@@ -2490,8 +2490,8 @@
           "nationality": "Morocco",
           "nationalityCode": null,
           "photoKey": "pl-p:49671",
-          "availability": "available",
-          "injuryDetail": null,
+          "availability": "injured",
+          "injuryDetail": "Muscle Injury",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -3082,8 +3082,8 @@
           "nationality": "Morocco",
           "nationalityCode": null,
           "photoKey": "pl-p:49658",
-          "availability": "available",
-          "injuryDetail": null,
+          "availability": "injured",
+          "injuryDetail": "Muscle Injury",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -3378,7 +3378,7 @@
           "nationality": "Senegal",
           "nationalityCode": null,
           "photoKey": "pl-p:148997",
-          "availability": "available",
+          "availability": "injured",
           "injuryDetail": "Muscle Injury",
           "expectedReturn": null,
           "stats": {
@@ -3555,7 +3555,7 @@
       "teamName": "MC Alger",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-12T03:58:59.689Z",
+      "updatedAt": "2026-12-13T02:34:48.772Z",
       "players": [
         {
           "id": "caf-champions.mc-alger.abdelatif-ramdane",
@@ -4712,7 +4712,7 @@
       "teamName": "Pyramids FC",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-12T03:58:59.689Z",
+      "updatedAt": "2026-12-13T02:34:48.772Z",
       "players": [
         {
           "id": "caf-champions.pyramids.abdel-rahman-magdi",
@@ -5906,7 +5906,7 @@
       "teamName": "Wiliete SC",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-12T03:58:59.689Z",
+      "updatedAt": "2026-12-13T02:34:48.772Z",
       "players": [
         {
           "id": "caf-champions.wiliete.antonio-mule-chitongo",
@@ -7100,7 +7100,7 @@
       "teamName": "Young Africans SC",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-12T03:58:59.689Z",
+      "updatedAt": "2026-12-13T02:34:48.772Z",
       "players": [
         {
           "id": "caf-champions.young-africans.abdul-nasir-asaa-mohammed",
@@ -8294,7 +8294,7 @@
       "teamName": "Zamalek SC",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-12T03:58:59.689Z",
+      "updatedAt": "2026-12-13T02:34:48.772Z",
       "players": [
         {
           "id": "caf-champions.zamalek.abdallah-el-said",
@@ -8756,7 +8756,7 @@
           "nationality": "Egypt",
           "nationalityCode": null,
           "photoKey": "pl-p:154821",
-          "availability": "available",
+          "availability": "injured",
           "injuryDetail": "Hamstring Injury",
           "expectedReturn": null,
           "stats": {

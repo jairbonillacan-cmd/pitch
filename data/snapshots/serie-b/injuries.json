@@ -1,10 +1,19 @@
 {
   "schemaVersion": 1,
   "league": "serie-b",
-  "observedAt": "2026-12-12T03:58:59.689Z",
+  "observedAt": "2026-12-13T02:34:48.772Z",
   "source": "pitchlab-availability",
   "coverageStatus": "ok",
   "entries": [
+    {
+      "teamId": "serie-b.empoli",
+      "player": "Luca Magnino",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Hernia",
+      "injuryType": "Hernia",
+      "reportedAt": "2026-12-13T02:34:48.772Z"
+    },
     {
       "teamId": "serie-b.padova",
       "player": "Gabriele Artistico",
@@ -12,7 +21,7 @@
       "status": "Baja",
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
-      "reportedAt": "2026-12-12T03:58:59.689Z"
+      "reportedAt": "2026-12-13T02:34:48.772Z"
     },
     {
       "teamId": "serie-b.padova",
@@ -21,79 +30,43 @@
       "status": "Baja",
       "detail": "Achilles Tendon Injury",
       "injuryType": "Achilles Tendon Injury",
-      "reportedAt": "2026-12-12T03:58:59.689Z"
+      "reportedAt": "2026-12-13T02:34:48.772Z"
     },
     {
-      "teamId": "serie-b.juve-stabia",
-      "player": "Nicola Patanè",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Unknown",
-      "injuryType": "Unknown",
-      "reportedAt": "2026-12-12T03:58:59.689Z"
-    },
-    {
-      "teamId": "serie-b.juve-stabia",
-      "player": "Terrence Douglas",
+      "teamId": "serie-b.carrarese",
+      "player": "Fabio Ruggeri",
       "position": "Defensa",
-      "status": "Baja",
-      "detail": "Unknown",
-      "injuryType": "Unknown",
-      "reportedAt": "2026-12-12T03:58:59.689Z"
-    },
-    {
-      "teamId": "serie-b.avellino",
-      "player": "Antony Iannarilli",
-      "position": "Portero",
-      "status": "Baja",
-      "detail": "Calf Injury",
-      "injuryType": "Calf Injury",
-      "reportedAt": "2026-12-12T03:58:59.689Z"
-    },
-    {
-      "teamId": "serie-b.sudtirol",
-      "player": "Bjarki Bjarkason",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Broken Foot",
-      "injuryType": "Broken Foot",
-      "reportedAt": "2026-12-12T03:58:59.689Z"
-    },
-    {
-      "teamId": "serie-b.sudtirol",
-      "player": "Fabian Tait",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Strain Injury",
-      "injuryType": "Strain Injury",
-      "reportedAt": "2026-12-12T03:58:59.689Z"
-    },
-    {
-      "teamId": "serie-b.cremonese",
-      "player": "Salvatore Elia",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Unknown",
-      "injuryType": "Unknown",
-      "reportedAt": "2026-12-12T03:58:59.689Z"
-    },
-    {
-      "teamId": "serie-b.catanzaro",
-      "player": "Jacopo Petriccione",
-      "position": "Mediocampista",
       "status": "Baja",
       "detail": "yellow_card_accumulation_suspension",
       "injuryType": "yellow_card_accumulation_suspension",
-      "reportedAt": "2026-12-12T03:58:59.689Z"
+      "reportedAt": "2026-12-13T02:34:48.772Z"
     },
     {
-      "teamId": "serie-b.catanzaro",
-      "player": "Simone Pafundi",
+      "teamId": "serie-b.pisa",
+      "player": "Andrea Petagna",
       "position": "Delantero",
       "status": "Baja",
       "detail": "Unknown",
       "injuryType": "Unknown",
-      "reportedAt": "2026-12-12T03:58:59.689Z"
+      "reportedAt": "2026-12-13T02:34:48.772Z"
+    },
+    {
+      "teamId": "serie-b.pisa",
+      "player": "Felipe Loyola",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Unknown",
+      "injuryType": "Unknown",
+      "reportedAt": "2026-12-13T02:34:48.772Z"
+    },
+    {
+      "teamId": "serie-b.pisa",
+      "player": "Samuele Angori",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Unknown",
+      "injuryType": "Unknown",
+      "reportedAt": "2026-12-13T02:34:48.772Z"
     }
   ]
 }

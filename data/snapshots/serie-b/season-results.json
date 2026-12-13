@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "serie-b",
   "season": "2026/27",
-  "updatedAt": "2026-12-12T03:58:59.689Z",
+  "updatedAt": "2026-12-13T02:34:48.772Z",
   "matches": [
     {
       "id": "serie-b-2026-08-21-l-r-vicenza-catanzaro-j05jn1",
@@ -1760,6 +1760,61 @@
       "round": "Regular season · Matchday 16",
       "homeTeam": "serie-b.arezzo",
       "awayTeam": "serie-b.cesena",
+      "homeScore": 2,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "serie-b-2026-12-12-pisa-ascoli-dlcqqw",
+      "date": "2026-12-12",
+      "startTime": "2026-12-12T14:00:00.000Z",
+      "round": "Regular season · Matchday 17",
+      "homeTeam": "serie-b.pisa",
+      "awayTeam": "serie-b.ascoli",
+      "homeScore": 1,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "serie-b-2026-12-12-mantova-benevento-s1mdsb",
+      "date": "2026-12-12",
+      "startTime": "2026-12-12T14:00:00.000Z",
+      "round": "Regular season · Matchday 17",
+      "homeTeam": "serie-b.mantova",
+      "awayTeam": "serie-b.benevento",
+      "homeScore": 1,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "serie-b-2026-12-12-juve-stabia-padova-klnot2",
+      "date": "2026-12-12",
+      "startTime": "2026-12-12T14:00:00.000Z",
+      "round": "Regular season · Matchday 17",
+      "homeTeam": "serie-b.juve-stabia",
+      "awayTeam": "serie-b.padova",
+      "homeScore": 2,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "serie-b-2026-12-12-cesena-palermo-52e5z1",
+      "date": "2026-12-12",
+      "startTime": "2026-12-12T16:15:00.000Z",
+      "round": "Regular season · Matchday 17",
+      "homeTeam": "serie-b.cesena",
+      "awayTeam": "serie-b.palermo",
+      "homeScore": 0,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "serie-b-2026-12-12-sampdoria-l-r-vicenza-qcslsq",
+      "date": "2026-12-12",
+      "startTime": "2026-12-12T18:30:00.000Z",
+      "round": "Regular season · Matchday 17",
+      "homeTeam": "serie-b.sampdoria",
+      "awayTeam": "serie-b.l-r-vicenza",
       "homeScore": 2,
       "awayScore": 1,
       "neutralSite": false

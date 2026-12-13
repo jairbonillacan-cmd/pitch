@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "fa-cup",
   "season": "2026/27",
-  "updatedAt": "2026-12-12T03:58:59.689Z",
+  "updatedAt": "2026-12-13T02:34:48.772Z",
   "matches": [
     {
       "id": "fa-cup-2026-09-04-ossett-united-pontefract-col-5epds8",
@@ -1564,7 +1564,11 @@
       "awayTeam": "fa-cup.emley",
       "homeScore": 0,
       "awayScore": 0,
-      "neutralSite": false
+      "neutralSite": false,
+      "extraTimeScore": {
+        "home": 0,
+        "away": 2
+      }
     },
     {
       "id": "fa-cup-2026-09-09-exmouth-town-banbury-united-l32bwq",
@@ -2477,7 +2481,11 @@
       "awayTeam": "fa-cup.weston-super-mare",
       "homeScore": 0,
       "awayScore": 0,
-      "neutralSite": false
+      "neutralSite": false,
+      "extraTimeScore": {
+        "home": 1,
+        "away": 1
+      }
     },
     {
       "id": "fa-cup-2026-09-22-dorking-wander-southall-tnl7cn",
@@ -2543,7 +2551,11 @@
       "awayTeam": "fa-cup.yate-town",
       "homeScore": 1,
       "awayScore": 1,
-      "neutralSite": false
+      "neutralSite": false,
+      "extraTimeScore": {
+        "home": 1,
+        "away": 0
+      }
     },
     {
       "id": "fa-cup-2026-09-22-gainsborough-t-leamington-cjhsvl",
@@ -2609,7 +2621,11 @@
       "awayTeam": "fa-cup.telford-united",
       "homeScore": 2,
       "awayScore": 2,
-      "neutralSite": false
+      "neutralSite": false,
+      "extraTimeScore": {
+        "home": 3,
+        "away": 0
+      }
     },
     {
       "id": "fa-cup-2026-09-23-exmouth-town-thame-united-u5n29g",
@@ -3115,7 +3131,11 @@
       "awayTeam": "fa-cup.macclesfield",
       "homeScore": 1,
       "awayScore": 1,
-      "neutralSite": false
+      "neutralSite": false,
+      "extraTimeScore": {
+        "home": 0,
+        "away": 1
+      }
     },
     {
       "id": "fa-cup-2026-10-17-bury-harrogate-town-vux88v",
@@ -3478,7 +3498,11 @@
       "awayTeam": "fa-cup.bedford-town",
       "homeScore": 1,
       "awayScore": 1,
-      "neutralSite": false
+      "neutralSite": false,
+      "extraTimeScore": {
+        "home": 1,
+        "away": 1
+      }
     },
     {
       "id": "fa-cup-2026-10-20-alvechurch-spalding-unite-bbn6ne",
@@ -3786,7 +3810,11 @@
       "awayTeam": "fa-cup.blackpool",
       "homeScore": 1,
       "awayScore": 1,
-      "neutralSite": false
+      "neutralSite": false,
+      "extraTimeScore": {
+        "home": 0,
+        "away": 1
+      }
     },
     {
       "id": "fa-cup-2026-11-07-barnet-tranmere-rover-dhfz4g",
@@ -3874,7 +3902,11 @@
       "awayTeam": "fa-cup.rochdale",
       "homeScore": 1,
       "awayScore": 1,
-      "neutralSite": false
+      "neutralSite": false,
+      "extraTimeScore": {
+        "home": 0,
+        "away": 1
+      }
     },
     {
       "id": "fa-cup-2026-11-07-bromley-rotherham-unit-42k1wx",
@@ -3962,7 +3994,11 @@
       "awayTeam": "fa-cup.notts-county",
       "homeScore": 2,
       "awayScore": 2,
-      "neutralSite": false
+      "neutralSite": false,
+      "extraTimeScore": {
+        "home": 0,
+        "away": 0
+      }
     },
     {
       "id": "fa-cup-2026-11-07-peterborough-u-reading-zar2m1",
@@ -3984,7 +4020,11 @@
       "awayTeam": "fa-cup.grimsby-town",
       "homeScore": 2,
       "awayScore": 2,
-      "neutralSite": false
+      "neutralSite": false,
+      "extraTimeScore": {
+        "home": 1,
+        "away": 1
+      }
     },
     {
       "id": "fa-cup-2026-11-08-cray-wanderers-stockport-coun-k85jcr",
@@ -3995,7 +4035,11 @@
       "awayTeam": "fa-cup.stockport-county",
       "homeScore": 2,
       "awayScore": 2,
-      "neutralSite": false
+      "neutralSite": false,
+      "extraTimeScore": {
+        "home": 0,
+        "away": 1
+      }
     },
     {
       "id": "fa-cup-2026-11-08-wimborne-town-crawley-town-y8xdef",
@@ -4017,7 +4061,11 @@
       "awayTeam": "fa-cup.sheffield-wednesday",
       "homeScore": 1,
       "awayScore": 1,
-      "neutralSite": false
+      "neutralSite": false,
+      "extraTimeScore": {
+        "home": 1,
+        "away": 0
+      }
     },
     {
       "id": "fa-cup-2026-11-09-plymouth-parkw-berkhamsted-to-225f65",
@@ -4028,7 +4076,11 @@
       "awayTeam": "fa-cup.berkhamsted-town",
       "homeScore": 1,
       "awayScore": 1,
-      "neutralSite": false
+      "neutralSite": false,
+      "extraTimeScore": {
+        "home": 1,
+        "away": 0
+      }
     },
     {
       "id": "fa-cup-2026-12-04-wimborne-town-bradford-city-oc9yid",
@@ -4197,7 +4249,11 @@
       "awayTeam": "fa-cup.kidderminster-harriers",
       "homeScore": 2,
       "awayScore": 2,
-      "neutralSite": false
+      "neutralSite": false,
+      "extraTimeScore": {
+        "home": 1,
+        "away": 1
+      }
     },
     {
       "id": "fa-cup-2026-12-06-salisbury-blackpool-57j3k8",
@@ -4245,7 +4301,11 @@
       "awayTeam": "fa-cup.barnet",
       "homeScore": 0,
       "awayScore": 0,
-      "neutralSite": false
+      "neutralSite": false,
+      "extraTimeScore": {
+        "home": 0,
+        "away": 1
+      }
     },
     {
       "id": "fa-cup-2026-12-07-guiseley-notts-county-wn3w2a",

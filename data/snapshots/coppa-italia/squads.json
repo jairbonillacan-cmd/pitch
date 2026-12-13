@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "coppa-italia",
   "seasonLabel": "2026/27",
-  "observedAt": "2026-12-12T03:58:59.689Z",
+  "observedAt": "2026-12-13T02:34:48.772Z",
   "teams": [
     {
       "teamId": "coppa-italia.cesena",
@@ -10,7 +10,7 @@
       "teamName": "Cesena",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-12T03:58:59.689Z",
+      "updatedAt": "2026-12-13T02:34:48.772Z",
       "players": [
         {
           "id": "coppa-italia.cesena.alessandro-debenedetti",
@@ -361,6 +361,43 @@
           "nationality": "Italy",
           "nationalityCode": null,
           "photoKey": "pl-p:79123",
+          "availability": "available",
+          "injuryDetail": null,
+          "expectedReturn": null,
+          "stats": {
+            "appearances": 0,
+            "subIns": 0,
+            "goals": 0,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsSuffered": 0,
+            "yellowCards": 0,
+            "redCards": 0,
+            "offsides": 0,
+            "saves": 0,
+            "shotsFaced": 0,
+            "goalsConceded": 0
+          },
+          "candidatePicks": []
+        },
+        {
+          "id": "coppa-italia.cesena.gabriele-ricci",
+          "slug": "gabriele-ricci",
+          "name": "Gabriele Ricci",
+          "shortName": "G. Ricci",
+          "jersey": "81",
+          "positionGroup": "FWD",
+          "positionLabel": "Delantero",
+          "age": null,
+          "birthDate": null,
+          "heightCm": null,
+          "weightKg": null,
+          "preferredFoot": null,
+          "nationality": "Italy",
+          "nationalityCode": null,
+          "photoKey": "pl-p:243763",
           "availability": "available",
           "injuryDetail": null,
           "expectedReturn": null,
@@ -1167,7 +1204,7 @@
       "teamName": "Cremonese",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-12T03:58:59.689Z",
+      "updatedAt": "2026-12-13T02:34:48.772Z",
       "players": [
         {
           "id": "coppa-italia.cremonese.adin-licina",
@@ -2324,7 +2361,7 @@
       "teamName": "Empoli",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-12T03:58:59.689Z",
+      "updatedAt": "2026-12-13T02:34:48.772Z",
       "players": [
         {
           "id": "coppa-italia.empoli.andrea-orlandi",
@@ -3407,7 +3444,7 @@
       "teamName": "Lazio",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-12T03:58:59.689Z",
+      "updatedAt": "2026-12-13T02:34:48.772Z",
       "players": [
         {
           "id": "coppa-italia.lazio.adam-marusic",
@@ -4601,7 +4638,7 @@
       "teamName": "Mantova",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-12T03:58:59.689Z",
+      "updatedAt": "2026-12-13T02:34:48.772Z",
       "players": [
         {
           "id": "coppa-italia.mantova.alessio-castellini",
@@ -5758,7 +5795,7 @@
       "teamName": "Pisa",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-12T03:58:59.689Z",
+      "updatedAt": "2026-12-13T02:34:48.772Z",
       "players": [
         {
           "id": "coppa-italia.pisa.alessandro-confente",
@@ -6024,7 +6061,7 @@
           "slug": "elia-giani",
           "name": "Elia Giani",
           "shortName": "E. Giani",
-          "jersey": "21",
+          "jersey": "73",
           "positionGroup": "FWD",
           "positionLabel": "Delantero",
           "age": 25,
@@ -6257,7 +6294,7 @@
           "nationality": "Italy",
           "nationalityCode": null,
           "photoKey": "pl-p:39404",
-          "availability": "injured",
+          "availability": "available",
           "injuryDetail": "fa_charge_of_improper_conduct",
           "expectedReturn": null,
           "stats": {
@@ -6915,7 +6952,7 @@
       "teamName": "Sampdoria",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-12T03:58:59.689Z",
+      "updatedAt": "2026-12-13T02:34:48.772Z",
       "players": [
         {
           "id": "coppa-italia.sampdoria.alessandro-di-pardo",
@@ -8109,7 +8146,7 @@
       "teamName": "Sassuolo",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-12T03:58:59.689Z",
+      "updatedAt": "2026-12-13T02:34:48.772Z",
       "players": [
         {
           "id": "coppa-italia.sassuolo.alessandro-russo",
@@ -8941,7 +8978,7 @@
           "nationality": "Scotland",
           "nationalityCode": null,
           "photoKey": "pl-p:5897",
-          "availability": "suspended",
+          "availability": "available",
           "injuryDetail": "red_card_suspension",
           "expectedReturn": null,
           "stats": {

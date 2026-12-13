@@ -5,7 +5,7 @@
   "season": "liga-portugal-2026-27",
   "seasonLabel": "2026/27",
   "periodLabel": "Regular season · Matchday 12",
-  "updatedAt": "2026-12-11T04:09:52.373Z",
+  "updatedAt": "2026-12-13T02:34:48.772Z",
   "source": "pitchlab-football-v2",
   "provenance": "derived",
   "isDemo": false,
@@ -15,11 +15,11 @@
       "name": "Estoril Praia",
       "shortName": "Estoril Praia",
       "code": "EST",
-      "forPerGame": 0.5,
-      "againstPerGame": 1.9166666666666667,
-      "gamesPlayed": 12,
-      "adjustedFor": 0.884451596331977,
-      "adjustedAgainst": 1.603310252329547
+      "forPerGame": 0.6153846153846154,
+      "againstPerGame": 1.7692307692307692,
+      "gamesPlayed": 13,
+      "adjustedFor": 0.9522148060523118,
+      "adjustedAgainst": 1.5386720619267418
     },
     "liga-portugal.famalicao": {
       "teamId": "liga-portugal.famalicao",
@@ -29,8 +29,8 @@
       "forPerGame": 1.3846153846153846,
       "againstPerGame": 1.4615384615384615,
       "gamesPlayed": 13,
-      "adjustedFor": 1.3290133358237266,
-      "adjustedAgainst": 1.363145072831551
+      "adjustedFor": 1.3394445905699344,
+      "adjustedAgainst": 1.371263968552384
     },
     "liga-portugal.cs-maritimo": {
       "teamId": "liga-portugal.cs-maritimo",
@@ -38,10 +38,10 @@
       "shortName": "CS Marítimo",
       "code": "CSM",
       "forPerGame": 1,
-      "againstPerGame": 2.1666666666666665,
-      "gamesPlayed": 12,
-      "adjustedFor": 1.164664465785001,
-      "adjustedAgainst": 1.6956968389600298
+      "againstPerGame": 2.1538461538461537,
+      "gamesPlayed": 13,
+      "adjustedFor": 1.1470122814768002,
+      "adjustedAgainst": 1.7333833737830218
     },
     "liga-portugal.casa-pia": {
       "teamId": "liga-portugal.casa-pia",
@@ -51,8 +51,8 @@
       "forPerGame": 0.6923076923076923,
       "againstPerGame": 1.7692307692307692,
       "gamesPlayed": 13,
-      "adjustedFor": 0.9771663492179534,
-      "adjustedAgainst": 1.4711942420254442
+      "adjustedFor": 0.9853558240693076,
+      "adjustedAgainst": 1.4784248157102287
     },
     "liga-portugal.vitoria": {
       "teamId": "liga-portugal.vitoria",
@@ -62,19 +62,19 @@
       "forPerGame": 0.9230769230769231,
       "againstPerGame": 1,
       "gamesPlayed": 13,
-      "adjustedFor": 1.0706736101240781,
-      "adjustedAgainst": 1.0931253038907942
+      "adjustedFor": 1.0814046958528396,
+      "adjustedAgainst": 1.0985850828569461
     },
     "liga-portugal.arouca": {
       "teamId": "liga-portugal.arouca",
       "name": "FC Arouca",
       "shortName": "Arouca",
       "code": "ARO",
-      "forPerGame": 1.1538461538461537,
-      "againstPerGame": 0.8461538461538461,
-      "gamesPlayed": 13,
-      "adjustedFor": 1.1582009456032756,
-      "adjustedAgainst": 1.039780602425867
+      "forPerGame": 1.1428571428571428,
+      "againstPerGame": 0.8571428571428571,
+      "gamesPlayed": 14,
+      "adjustedFor": 1.1645755327680907,
+      "adjustedAgainst": 1.0421496121095455
     },
     "liga-portugal.estrela-amadora": {
       "teamId": "liga-portugal.estrela-amadora",
@@ -84,19 +84,19 @@
       "forPerGame": 1.4615384615384615,
       "againstPerGame": 1.7692307692307692,
       "gamesPlayed": 13,
-      "adjustedFor": 1.3560758831007063,
-      "adjustedAgainst": 1.5193550113737875
+      "adjustedFor": 1.3664790630212416,
+      "adjustedAgainst": 1.525658937793526
     },
     "liga-portugal.sporting-cp": {
       "teamId": "liga-portugal.sporting-cp",
       "name": "Sporting CP",
       "shortName": "Sporting CP",
       "code": "SPO",
-      "forPerGame": 2.076923076923077,
-      "againstPerGame": 1.1538461538461537,
-      "gamesPlayed": 13,
-      "adjustedFor": 1.6337330970577337,
-      "adjustedAgainst": 1.220470752400054
+      "forPerGame": 2.2142857142857144,
+      "againstPerGame": 1.0714285714285714,
+      "gamesPlayed": 14,
+      "adjustedFor": 1.7646552286309867,
+      "adjustedAgainst": 1.1799736924764097
     },
     "liga-portugal.porto": {
       "teamId": "liga-portugal.porto",
@@ -106,8 +106,8 @@
       "forPerGame": 2.3846153846153846,
       "againstPerGame": 0.5384615384615384,
       "gamesPlayed": 13,
-      "adjustedFor": 1.858797265240579,
-      "adjustedAgainst": 0.8864256919672279
+      "adjustedFor": 1.8713582835780294,
+      "adjustedAgainst": 0.8928009090385217
     },
     "liga-portugal.alverca": {
       "teamId": "liga-portugal.alverca",
@@ -117,8 +117,8 @@
       "forPerGame": 1.5384615384615385,
       "againstPerGame": 1.3846153846153846,
       "gamesPlayed": 13,
-      "adjustedFor": 1.4233178356598841,
-      "adjustedAgainst": 1.274573527624575
+      "adjustedFor": 1.4383117590484629,
+      "adjustedAgainst": 1.28226650191535
     },
     "liga-portugal.moreirense": {
       "teamId": "liga-portugal.moreirense",
@@ -128,8 +128,8 @@
       "forPerGame": 1.1538461538461537,
       "againstPerGame": 1.8461538461538463,
       "gamesPlayed": 13,
-      "adjustedFor": 1.2352527141585121,
-      "adjustedAgainst": 1.5349436794165878
+      "adjustedFor": 1.243436294425238,
+      "adjustedAgainst": 1.544561793582948
     },
     "liga-portugal.sporting-braga": {
       "teamId": "liga-portugal.sporting-braga",
@@ -139,30 +139,30 @@
       "forPerGame": 1.3076923076923077,
       "againstPerGame": 1.0769230769230769,
       "gamesPlayed": 13,
-      "adjustedFor": 1.2713940505933976,
-      "adjustedAgainst": 1.198965359114327
+      "adjustedFor": 1.2821706618808508,
+      "adjustedAgainst": 1.2049716486207342
     },
     "liga-portugal.gil-vicente": {
       "teamId": "liga-portugal.gil-vicente",
       "name": "Gil Vicente",
       "shortName": "Gil Vicente",
       "code": "GIL",
-      "forPerGame": 1.0769230769230769,
-      "againstPerGame": 0.7692307692307693,
-      "gamesPlayed": 13,
-      "adjustedFor": 1.1509782300661784,
-      "adjustedAgainst": 0.9902528280308006
+      "forPerGame": 1,
+      "againstPerGame": 1,
+      "gamesPlayed": 14,
+      "adjustedFor": 1.1153861350735081,
+      "adjustedAgainst": 1.1155688875203502
     },
     "liga-portugal.rio-ave": {
       "teamId": "liga-portugal.rio-ave",
       "name": "Rio Ave",
       "shortName": "Rio Ave",
       "code": "RIO",
-      "forPerGame": 0.8461538461538461,
-      "againstPerGame": 2,
-      "gamesPlayed": 13,
-      "adjustedFor": 1.0515873751148985,
-      "adjustedAgainst": 1.6487203363822815
+      "forPerGame": 0.9285714285714286,
+      "againstPerGame": 1.9285714285714286,
+      "gamesPlayed": 14,
+      "adjustedFor": 1.0880269226572972,
+      "adjustedAgainst": 1.6341690393509711
     },
     "liga-portugal.benfica": {
       "teamId": "liga-portugal.benfica",
@@ -172,30 +172,30 @@
       "forPerGame": 2.923076923076923,
       "againstPerGame": 0.7692307692307693,
       "gamesPlayed": 13,
-      "adjustedFor": 2.1159655832503486,
-      "adjustedAgainst": 1.0000015678402576
+      "adjustedFor": 2.125392871382245,
+      "adjustedAgainst": 1.0116501808449199
     },
     "liga-portugal.academico-viseu": {
       "teamId": "liga-portugal.academico-viseu",
       "name": "Académico Viseu FC",
       "shortName": "Académico Viseu",
       "code": "ACA",
-      "forPerGame": 1.3076923076923077,
-      "againstPerGame": 1.3846153846153846,
-      "gamesPlayed": 13,
-      "adjustedFor": 1.2769899609859343,
-      "adjustedAgainst": 1.2993703204654268
+      "forPerGame": 1.2857142857142858,
+      "againstPerGame": 1.3571428571428572,
+      "gamesPlayed": 14,
+      "adjustedFor": 1.2846710122174192,
+      "adjustedAgainst": 1.2987086711664917
     },
     "liga-portugal.santa-clara": {
       "teamId": "liga-portugal.santa-clara",
       "name": "Santa Clara",
       "shortName": "Santa Clara",
       "code": "SAN",
-      "forPerGame": 1.5384615384615385,
-      "againstPerGame": 0.7692307692307693,
-      "gamesPlayed": 13,
-      "adjustedFor": 1.4049652684241294,
-      "adjustedAgainst": 0.9892337069948641
+      "forPerGame": 1.4285714285714286,
+      "againstPerGame": 0.8571428571428571,
+      "gamesPlayed": 14,
+      "adjustedFor": 1.3378616516293484,
+      "adjustedAgainst": 1.0552567653313776
     },
     "liga-portugal.nacional": {
       "teamId": "liga-portugal.nacional",
@@ -205,147 +205,11 @@
       "forPerGame": 1,
       "againstPerGame": 1.8461538461538463,
       "gamesPlayed": 13,
-      "adjustedFor": 1.1062244171740896,
-      "adjustedAgainst": 1.5479539770234227
+      "adjustedFor": 1.1199558984339002,
+      "adjustedAgainst": 1.5540460822709081
     }
   },
   "games": [
-    {
-      "id": "liga-portugal-2026-11-28-arouca-rio-ave-wvckwd",
-      "league": "liga-portugal",
-      "season": "liga-portugal-2026-27",
-      "week": 12,
-      "round": "Regular season · Matchday 12",
-      "phase": "Regular season",
-      "startTime": "2026-11-28T15:30:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "liga-portugal.arouca",
-        "league": "liga-portugal",
-        "name": "FC Arouca",
-        "shortName": "Arouca",
-        "code": "ARO",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/25/?bg=transparent"
-      },
-      "away": {
-        "id": "liga-portugal.rio-ave",
-        "league": "liga-portugal",
-        "name": "Rio Ave",
-        "shortName": "Rio Ave",
-        "code": "RIO",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/38/?bg=transparent"
-      },
-      "referee": "Diogo Rosa",
-      "neutralSite": false,
-      "result": {
-        "home": 0,
-        "away": 0,
-        "observedAt": "2026-12-11T04:09:52.373Z",
-        "source": "pitchlab-feed"
-      }
-    },
-    {
-      "id": "liga-portugal-2026-11-28-academico-vise-alverca-kck4ep",
-      "league": "liga-portugal",
-      "season": "liga-portugal-2026-27",
-      "week": 12,
-      "round": "Regular season · Matchday 12",
-      "phase": "Regular season",
-      "startTime": "2026-11-28T18:00:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "liga-portugal.academico-viseu",
-        "league": "liga-portugal",
-        "name": "Académico Viseu FC",
-        "shortName": "Académico Viseu",
-        "code": "ACA",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/3402/?bg=transparent"
-      },
-      "away": {
-        "id": "liga-portugal.alverca",
-        "league": "liga-portugal",
-        "name": "FC Alverca",
-        "shortName": "Alverca",
-        "code": "ALV",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/30/?bg=transparent"
-      },
-      "referee": "Vitor Ferreira",
-      "neutralSite": false,
-      "result": {
-        "home": 1,
-        "away": 2,
-        "observedAt": "2026-12-11T04:09:52.373Z",
-        "source": "pitchlab-feed"
-      }
-    },
-    {
-      "id": "liga-portugal-2026-11-28-vitoria-estrela-amador-bjcm73",
-      "league": "liga-portugal",
-      "season": "liga-portugal-2026-27",
-      "week": 12,
-      "round": "Regular season · Matchday 12",
-      "phase": "Regular season",
-      "startTime": "2026-11-28T20:30:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "liga-portugal.vitoria",
-        "league": "liga-portugal",
-        "name": "Vitória SC",
-        "shortName": "Vitória",
-        "code": "VIT",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/36/?bg=transparent"
-      },
-      "away": {
-        "id": "liga-portugal.estrela-amadora",
-        "league": "liga-portugal",
-        "name": "CF Estrela Amadora",
-        "shortName": "Estrela Amadora",
-        "code": "EST",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/34/?bg=transparent"
-      },
-      "referee": "Claudio Filipe Ruivo Pereira",
-      "neutralSite": false,
-      "result": {
-        "home": 1,
-        "away": 1,
-        "observedAt": "2026-12-11T04:09:52.373Z",
-        "source": "pitchlab-feed"
-      }
-    },
-    {
-      "id": "liga-portugal-2026-11-29-gil-vicente-estoril-praia-k2cg33",
-      "league": "liga-portugal",
-      "season": "liga-portugal-2026-27",
-      "week": 12,
-      "round": "Regular season · Matchday 12",
-      "phase": "Regular season",
-      "startTime": "2026-11-29T18:00:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "liga-portugal.gil-vicente",
-        "league": "liga-portugal",
-        "name": "Gil Vicente",
-        "shortName": "Gil Vicente",
-        "code": "GIL",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/24/?bg=transparent"
-      },
-      "away": {
-        "id": "liga-portugal.estoril-praia",
-        "league": "liga-portugal",
-        "name": "Estoril Praia",
-        "shortName": "Estoril Praia",
-        "code": "EST",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/33/?bg=transparent"
-      },
-      "referee": "Anzhony Rodrigues",
-      "neutralSite": false,
-      "result": {
-        "home": 4,
-        "away": 1,
-        "observedAt": "2026-12-11T04:09:52.373Z",
-        "source": "pitchlab-feed"
-      }
-    },
     {
       "id": "liga-portugal-2026-11-29-porto-sporting-cp-vh182d",
       "league": "liga-portugal",
@@ -376,7 +240,7 @@
       "result": {
         "home": 2,
         "away": 0,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-13T02:34:48.772Z",
         "source": "pitchlab-feed"
       }
     },
@@ -410,7 +274,7 @@
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-13T02:34:48.772Z",
         "source": "pitchlab-feed"
       }
     },
@@ -444,7 +308,7 @@
       "result": {
         "home": 4,
         "away": 0,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-13T02:34:48.772Z",
         "source": "pitchlab-feed"
       }
     },
@@ -478,7 +342,7 @@
       "result": {
         "home": 3,
         "away": 2,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-13T02:34:48.772Z",
         "source": "pitchlab-feed"
       }
     },
@@ -512,7 +376,7 @@
       "result": {
         "home": 0,
         "away": 4,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-13T02:34:48.772Z",
         "source": "pitchlab-feed"
       }
     },
@@ -546,7 +410,7 @@
       "result": {
         "home": 2,
         "away": 2,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-13T02:34:48.772Z",
         "source": "pitchlab-feed"
       }
     },
@@ -580,7 +444,7 @@
       "result": {
         "home": 3,
         "away": 2,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-13T02:34:48.772Z",
         "source": "pitchlab-feed"
       }
     },
@@ -614,7 +478,7 @@
       "result": {
         "home": 2,
         "away": 2,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-13T02:34:48.772Z",
         "source": "pitchlab-feed"
       }
     },
@@ -648,7 +512,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-13T02:34:48.772Z",
         "source": "pitchlab-feed"
       }
     },
@@ -682,7 +546,7 @@
       "result": {
         "home": 0,
         "away": 0,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-13T02:34:48.772Z",
         "source": "pitchlab-feed"
       }
     },
@@ -716,7 +580,7 @@
       "result": {
         "home": 3,
         "away": 1,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-13T02:34:48.772Z",
         "source": "pitchlab-feed"
       }
     },
@@ -750,7 +614,7 @@
       "result": {
         "home": 4,
         "away": 2,
-        "observedAt": "2026-12-11T04:09:52.373Z",
+        "observedAt": "2026-12-13T02:34:48.772Z",
         "source": "pitchlab-feed"
       }
     },
@@ -762,7 +626,7 @@
       "round": "Regular season · Matchday 14",
       "phase": "Regular season",
       "startTime": "2026-12-11T20:15:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "liga-portugal.academico-viseu",
         "league": "liga-portugal",
@@ -780,7 +644,13 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/25/?bg=transparent"
       },
       "referee": "Carlos Macedo",
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 1,
+        "away": 1,
+        "observedAt": "2026-12-13T02:34:48.772Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "liga-portugal-2026-12-12-estoril-praia-santa-clara-0gnnjq",
@@ -790,7 +660,7 @@
       "round": "Regular season · Matchday 14",
       "phase": "Regular season",
       "startTime": "2026-12-12T15:30:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "liga-portugal.estoril-praia",
         "league": "liga-portugal",
@@ -808,7 +678,13 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/28/?bg=transparent"
       },
       "referee": "Vasilica Iancu",
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 2,
+        "away": 0,
+        "observedAt": "2026-12-13T02:34:48.772Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "liga-portugal-2026-12-12-cs-maritimo-rio-ave-8gravm",
@@ -818,7 +694,7 @@
       "round": "Regular season · Matchday 14",
       "phase": "Regular season",
       "startTime": "2026-12-12T18:00:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "liga-portugal.cs-maritimo",
         "league": "liga-portugal",
@@ -836,7 +712,13 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/38/?bg=transparent"
       },
       "referee": "Jose Bessa",
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 1,
+        "away": 2,
+        "observedAt": "2026-12-13T02:34:48.772Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "liga-portugal-2026-12-12-gil-vicente-sporting-cp-5bobk9",
@@ -846,7 +728,7 @@
       "round": "Regular season · Matchday 14",
       "phase": "Regular season",
       "startTime": "2026-12-12T20:30:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "liga-portugal.gil-vicente",
         "league": "liga-portugal",
@@ -864,7 +746,13 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/22/?bg=transparent"
       },
       "referee": "Miguel Nogueira",
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 0,
+        "away": 4,
+        "observedAt": "2026-12-13T02:34:48.772Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "liga-portugal-2026-12-13-moreirense-famalicao-beb3ni",
@@ -891,6 +779,7 @@
         "code": "FAM",
         "logoUrl": "https://sports.bzzoiro.com/img/team/27/?bg=transparent"
       },
+      "referee": "Claudio Filipe Ruivo Pereira",
       "neutralSite": false
     },
     {
@@ -918,6 +807,7 @@
         "code": "NAC",
         "logoUrl": "https://sports.bzzoiro.com/img/team/23/?bg=transparent"
       },
+      "referee": "Gustavo Correia",
       "neutralSite": false
     },
     {
@@ -945,6 +835,7 @@
         "code": "ALV",
         "logoUrl": "https://sports.bzzoiro.com/img/team/30/?bg=transparent"
       },
+      "referee": "Antonio Nobre",
       "neutralSite": false
     },
     {
@@ -972,6 +863,7 @@
         "code": "EST",
         "logoUrl": "https://sports.bzzoiro.com/img/team/34/?bg=transparent"
       },
+      "referee": "Joao Antonio Ferreira Goncalves",
       "neutralSite": false
     },
     {
@@ -999,6 +891,7 @@
         "code": "SPO",
         "logoUrl": "https://sports.bzzoiro.com/img/team/31/?bg=transparent"
       },
+      "referee": "David Rafael Oliveira da Silva",
       "neutralSite": false
     },
     {
@@ -1621,1948 +1514,117 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/29/?bg=transparent"
       },
       "neutralSite": false
+    },
+    {
+      "id": "liga-portugal-2027-01-10-academico-vise-casa-pia-enjqfh",
+      "league": "liga-portugal",
+      "season": "liga-portugal-2026-27",
+      "week": 17,
+      "round": "Regular season · Matchday 17",
+      "phase": "Regular season",
+      "startTime": "2027-01-10T18:00:00.000Z",
+      "status": "scheduled",
+      "home": {
+        "id": "liga-portugal.academico-viseu",
+        "league": "liga-portugal",
+        "name": "Académico Viseu FC",
+        "shortName": "Académico Viseu",
+        "code": "ACA",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/3402/?bg=transparent"
+      },
+      "away": {
+        "id": "liga-portugal.casa-pia",
+        "league": "liga-portugal",
+        "name": "Casa Pia",
+        "shortName": "Casa Pia",
+        "code": "CAS",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/21/?bg=transparent"
+      },
+      "neutralSite": false
+    },
+    {
+      "id": "liga-portugal-2027-01-10-arouca-benfica-o0g2wk",
+      "league": "liga-portugal",
+      "season": "liga-portugal-2026-27",
+      "week": 17,
+      "round": "Regular season · Matchday 17",
+      "phase": "Regular season",
+      "startTime": "2027-01-10T18:00:00.000Z",
+      "status": "scheduled",
+      "home": {
+        "id": "liga-portugal.arouca",
+        "league": "liga-portugal",
+        "name": "FC Arouca",
+        "shortName": "Arouca",
+        "code": "ARO",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/25/?bg=transparent"
+      },
+      "away": {
+        "id": "liga-portugal.benfica",
+        "league": "liga-portugal",
+        "name": "Benfica",
+        "shortName": "Benfica",
+        "code": "BEN",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/37/?bg=transparent"
+      },
+      "neutralSite": false
+    },
+    {
+      "id": "liga-portugal-2027-01-10-sporting-braga-porto-xf9m5k",
+      "league": "liga-portugal",
+      "season": "liga-portugal-2026-27",
+      "week": 17,
+      "round": "Regular season · Matchday 17",
+      "phase": "Regular season",
+      "startTime": "2027-01-10T20:30:00.000Z",
+      "status": "scheduled",
+      "home": {
+        "id": "liga-portugal.sporting-braga",
+        "league": "liga-portugal",
+        "name": "Sporting Braga",
+        "shortName": "Sporting Braga",
+        "code": "SPO",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/31/?bg=transparent"
+      },
+      "away": {
+        "id": "liga-portugal.porto",
+        "league": "liga-portugal",
+        "name": "FC Porto",
+        "shortName": "Porto",
+        "code": "POR",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/35/?bg=transparent"
+      },
+      "neutralSite": false
+    },
+    {
+      "id": "liga-portugal-2027-01-11-famalicao-vitoria-phy7jv",
+      "league": "liga-portugal",
+      "season": "liga-portugal-2026-27",
+      "week": 17,
+      "round": "Regular season · Matchday 17",
+      "phase": "Regular season",
+      "startTime": "2027-01-11T18:45:00.000Z",
+      "status": "scheduled",
+      "home": {
+        "id": "liga-portugal.famalicao",
+        "league": "liga-portugal",
+        "name": "Famalicão",
+        "shortName": "Famalicão",
+        "code": "FAM",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/27/?bg=transparent"
+      },
+      "away": {
+        "id": "liga-portugal.vitoria",
+        "league": "liga-portugal",
+        "name": "Vitória SC",
+        "shortName": "Vitória",
+        "code": "VIT",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/36/?bg=transparent"
+      },
+      "neutralSite": false
     }
   ],
   "analyses": {
-    "liga-portugal-2026-11-28-arouca-rio-ave-wvckwd": {
-      "game": "liga-portugal-2026-11-28-arouca-rio-ave-wvckwd",
-      "model": {
-        "id": "pitchlab-statistical-liga-portugal",
-        "version": "2.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 1.631202554318073,
-        "away": 0.6404974129783714,
-        "total": 2.2716999672964446,
-        "margin": 0.9907051413397017
-      },
-      "x12": [
-        0.6193398195174062,
-        0.23175170528251066,
-        0.1489084752000824
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Arouca gana",
-          "p": 0.6193398195174062,
-          "fairOdds": 1.6146224875048512
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.23175170528251066,
-          "fairOdds": 4.314962855530996
-        },
-        {
-          "market": "h2h",
-          "selection": "Rio Ave gana",
-          "p": 0.1489084752000824,
-          "fairOdds": 6.715534482885139
-        },
-        {
-          "market": "double_chance",
-          "selection": "Arouca o empate",
-          "p": 0.8510915247999169,
-          "fairOdds": 1.1749617648173503
-        },
-        {
-          "market": "double_chance",
-          "selection": "Rio Ave o empate",
-          "p": 0.3806601804825931,
-          "fairOdds": 2.6270149894118706
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.7682482947174887,
-          "fairOdds": 1.3016625053072646
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.6571794697345954,
-          "fairOdds": 1.5216543517463412
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.39644221020052206,
-          "fairOdds": 2.5224357403672935
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.6035577897994779,
-          "fairOdds": 1.656842173029087
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.19492346986450837,
-          "fairOdds": 5.130218545232658
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.8050765301354916,
-          "fairOdds": 1.242117938566292
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.3750245108544384,
-          "fairOdds": 2.6664923786491888
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.6249754891455617,
-          "fairOdds": 1.6000627502482616
-        },
-        {
-          "market": "team_totals",
-          "selection": "Arouca más de 1.5",
-          "line": 1.5,
-          "p": 0.4850885503186082,
-          "fairOdds": 2.061479289385816
-        },
-        {
-          "market": "team_totals",
-          "selection": "Arouca menos de 1.5",
-          "line": 1.5,
-          "p": 0.5149114496813918,
-          "fairOdds": 1.9420814989038662
-        },
-        {
-          "market": "team_totals",
-          "selection": "Rio Ave más de 1.5",
-          "line": 1.5,
-          "p": 0.13540830848910013,
-          "fairOdds": 7.385071205438597
-        },
-        {
-          "market": "team_totals",
-          "selection": "Rio Ave menos de 1.5",
-          "line": 1.5,
-          "p": 0.8645916915108999,
-          "fairOdds": 1.1566153246886632
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–0",
-          "p": 0.17362482903451115,
-          "fairOdds": 5.759544908183791
-        },
-        {
-          "market": "correct_score",
-          "selection": "2–0",
-          "p": 0.13721436017140334,
-          "fairOdds": 7.28786694592924
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–1",
-          "p": 0.10236763099295983,
-          "fairOdds": 9.768712925170393
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Arouca gana",
-              "p": 0.6193398195174062,
-              "fairOdds": 1.6146224875048512
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.23175170528251066,
-              "fairOdds": 4.314962855530996
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Rio Ave gana",
-              "p": 0.1489084752000824,
-              "fairOdds": 6.715534482885139
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Arouca o empate",
-              "p": 0.8510915247999169,
-              "fairOdds": 1.1749617648173503
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Rio Ave o empate",
-              "p": 0.3806601804825931,
-              "fairOdds": 2.6270149894118706
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.7682482947174887,
-              "fairOdds": 1.3016625053072646
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.6571794697345954,
-              "fairOdds": 1.5216543517463412
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.39644221020052206,
-              "fairOdds": 2.5224357403672935
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.6035577897994779,
-              "fairOdds": 1.656842173029087
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.19492346986450837,
-              "fairOdds": 5.130218545232658
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.8050765301354916,
-              "fairOdds": 1.242117938566292
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.3750245108544384,
-              "fairOdds": 2.6664923786491888
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.6249754891455617,
-              "fairOdds": 1.6000627502482616
-            }
-          ]
-        },
-        {
-          "group": "Goles por equipo (1.5)",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "Arouca más de 1.5",
-              "line": 1.5,
-              "p": 0.4850885503186082,
-              "fairOdds": 2.061479289385816
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "Arouca menos de 1.5",
-              "line": 1.5,
-              "p": 0.5149114496813918,
-              "fairOdds": 1.9420814989038662
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "Rio Ave más de 1.5",
-              "line": 1.5,
-              "p": 0.13540830848910013,
-              "fairOdds": 7.385071205438597
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "Rio Ave menos de 1.5",
-              "line": 1.5,
-              "p": 0.8645916915108999,
-              "fairOdds": 1.1566153246886632
-            }
-          ]
-        },
-        {
-          "group": "Marcador exacto (más probables)",
-          "rows": [
-            {
-              "market": "correct_score",
-              "selection": "1-0",
-              "label": "1–0",
-              "p": 0.17362482903451115,
-              "fairOdds": 5.759544908183791
-            },
-            {
-              "market": "correct_score",
-              "selection": "2-0",
-              "label": "2–0",
-              "p": 0.13721436017140334,
-              "fairOdds": 7.28786694592924
-            },
-            {
-              "market": "correct_score",
-              "selection": "1-1",
-              "label": "1–1",
-              "p": 0.10236763099295983,
-              "fairOdds": 9.768712925170393
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 1,
-        "away": 0,
-        "p": 0.17362482903451115
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "1.67 goles/partido",
-          "detail": "7 % menos que la media · 11 partidos"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.80 concedidos/partido",
-          "detail": "52 % más que la media · 11 partidos"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "0.64 goles/partido",
-          "detail": "21 % menos que la media · ajustado por rival"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "0.81 concedidos/partido",
-          "detail": "31 % menos que la media · ajustado por rival"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "×0.98",
-          "detail": "estimada de 98 partidos"
-        },
-        {
-          "key": "uncertainty",
-          "label": "Intervalo 90%",
-          "value": "goles 1.5–3.8",
-          "detail": "local 36%–85% · 98 partidos"
-        },
-        {
-          "key": "home_position",
-          "label": "Posición local",
-          "value": "5.º · 20 pts",
-          "detail": "de 18 equipos"
-        },
-        {
-          "key": "away_position",
-          "label": "Posición visitante",
-          "value": "17.º · 7 pts",
-          "detail": "de 18 equipos"
-        },
-        {
-          "key": "home_form",
-          "label": "Forma local",
-          "value": "E-G-G-G-P · 10 pts",
-          "detail": "5 goles a favor · 3 en contra"
-        },
-        {
-          "key": "away_form",
-          "label": "Forma visitante",
-          "value": "P-G-P-P-P · 3 pts",
-          "detail": "4 goles a favor · 10 en contra"
-        }
-      ],
-      "steps": [
-        "Sincronizando Liga Portugal Betclic · corte 19 nov 2026, 10:05",
-        "Fuerza ajustada por rival · ARO 0.93 / 0.69 · RIO 0.79 / 1.52",
-        "Ponderando 87.6 partidos por antigüedad y calidad del rival",
-        "Proyección de goles 1.63 – 0.64 · total 2.27",
-        "Simulando 121 marcadores con incertidumbre del ajuste",
-        "20 mercados listos · marcador proyectado 1–0"
-      ],
-      "inputsAsOf": "2026-11-19T16:05:39.021Z",
-      "publishedAt": "2026-11-19T16:05:39.021Z",
-      "source": "pitchlab-football-v2",
-      "picks": [
-        {
-          "profile": "conservadora",
-          "market": "team_totals",
-          "selection": "away_under",
-          "label": "Rio Ave menos de 1.5",
-          "line": 1.5,
-          "p": 0.8645916915108999,
-          "fairOdds": 1.1566153246886632
-        },
-        {
-          "profile": "intermedia",
-          "market": "totals",
-          "selection": "over_1.5",
-          "label": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.6571794697345954,
-          "fairOdds": 1.5216543517463412
-        },
-        {
-          "profile": "arriesgada",
-          "market": "team_totals",
-          "selection": "home_under",
-          "label": "Arouca menos de 1.5",
-          "line": 1.5,
-          "p": 0.5149114496813918,
-          "fairOdds": 1.9420814989038662
-        }
-      ],
-      "confidence": {
-        "score": 64,
-        "level": "alta",
-        "reasons": [
-          "Favorito claro",
-          "Muestra suficiente",
-          "Rango de incertidumbre amplio"
-        ]
-      },
-      "projectedScore": {
-        "home": 1,
-        "away": 0,
-        "p": 0.17362482903451115
-      },
-      "insights": {
-        "why": [
-          "Se esperan 2.3 goles: 1.6 de Arouca y 0.6 de Rio Ave.",
-          "Rio Ave concede 52 % más que la media.",
-          "Arouca concede 31 % menos que la media."
-        ],
-        "restDays": {
-          "home": 22,
-          "away": 20
-        }
-      },
-      "picksAt": "2026-11-19T16:05:39.021Z",
-      "matchContext": {
-        "referee": "Diogo Rosa",
-        "refereeStats": {
-          "country": "Portugal",
-          "matches": 38,
-          "avgYellow": 6.32,
-          "avgRed": 0.32,
-          "avgFouls": 29.9,
-          "avgGoals": 3
-        },
-        "weather": {
-          "description": "cloudy",
-          "temperatureC": 11,
-          "windSpeedKmh": 14
-        },
-        "travelDistanceKm": 63,
-        "halfTimeScore": {
-          "home": 0,
-          "away": 0
-        },
-        "stageName": "Regular season",
-        "venueCity": "Arouca",
-        "venueCountry": "Portugal",
-        "venueCapacity": 5600
-      }
-    },
-    "liga-portugal-2026-11-28-academico-vise-alverca-kck4ep": {
-      "game": "liga-portugal-2026-11-28-academico-vise-alverca-kck4ep",
-      "model": {
-        "id": "pitchlab-statistical-liga-portugal",
-        "version": "2.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 1.2166892647915346,
-        "away": 1.1305594612489995,
-        "total": 2.347248726040534,
-        "margin": 0.08612980354253508
-      },
-      "x12": [
-        0.3876830697905334,
-        0.2668015934866017,
-        0.34551533672286533
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Académico Viseu gana",
-          "p": 0.3876830697905334,
-          "fairOdds": 2.5794265417375684
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.2668015934866017,
-          "fairOdds": 3.7481035511514595
-        },
-        {
-          "market": "h2h",
-          "selection": "Alverca gana",
-          "p": 0.34551533672286533,
-          "fairOdds": 2.894227531214022
-        },
-        {
-          "market": "double_chance",
-          "selection": "Académico Viseu o empate",
-          "p": 0.6544846632771351,
-          "fairOdds": 1.5279196841569989
-        },
-        {
-          "market": "double_chance",
-          "selection": "Alverca o empate",
-          "p": 0.6123169302094671,
-          "fairOdds": 1.6331411899029327
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.7331984065133987,
-          "fairOdds": 1.3638873067868917
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.6733189021195878,
-          "fairOdds": 1.485180345972807
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.4164504823052676,
-          "fairOdds": 2.4012458683310576
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.5835495176947324,
-          "fairOdds": 1.7136506323412335
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.21032629220290644,
-          "fairOdds": 4.754517324135956
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.7896737077970936,
-          "fairOdds": 1.266345821224872
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.4699928155778483,
-          "fairOdds": 2.127692098379242
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.5300071844221517,
-          "fairOdds": 1.8867668767363317
-        },
-        {
-          "market": "team_totals",
-          "selection": "Académico Viseu más de 1.5",
-          "line": 1.5,
-          "p": 0.34339616474179646,
-          "fairOdds": 2.9120884350933607
-        },
-        {
-          "market": "team_totals",
-          "selection": "Académico Viseu menos de 1.5",
-          "line": 1.5,
-          "p": 0.6566038352582035,
-          "fairOdds": 1.5229883626962961
-        },
-        {
-          "market": "team_totals",
-          "selection": "Alverca más de 1.5",
-          "line": 1.5,
-          "p": 0.31214335235608637,
-          "fairOdds": 3.2036562446449977
-        },
-        {
-          "market": "team_totals",
-          "selection": "Alverca menos de 1.5",
-          "line": 1.5,
-          "p": 0.6878566476439136,
-          "fairOdds": 1.4537912854738815
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–1",
-          "p": 0.12496821507043215,
-          "fairOdds": 8.00203475288816
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–0",
-          "p": 0.12293160528144884,
-          "fairOdds": 8.13460458529379
-        },
-        {
-          "market": "correct_score",
-          "selection": "0–1",
-          "p": 0.11469484677335623,
-          "fairOdds": 8.718787531719354
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Académico Viseu gana",
-              "p": 0.3876830697905334,
-              "fairOdds": 2.5794265417375684
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.2668015934866017,
-              "fairOdds": 3.7481035511514595
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Alverca gana",
-              "p": 0.34551533672286533,
-              "fairOdds": 2.894227531214022
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Académico Viseu o empate",
-              "p": 0.6544846632771351,
-              "fairOdds": 1.5279196841569989
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Alverca o empate",
-              "p": 0.6123169302094671,
-              "fairOdds": 1.6331411899029327
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.7331984065133987,
-              "fairOdds": 1.3638873067868917
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.6733189021195878,
-              "fairOdds": 1.485180345972807
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.4164504823052676,
-              "fairOdds": 2.4012458683310576
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.5835495176947324,
-              "fairOdds": 1.7136506323412335
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.21032629220290644,
-              "fairOdds": 4.754517324135956
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.7896737077970936,
-              "fairOdds": 1.266345821224872
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.4699928155778483,
-              "fairOdds": 2.127692098379242
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.5300071844221517,
-              "fairOdds": 1.8867668767363317
-            }
-          ]
-        },
-        {
-          "group": "Goles por equipo (1.5)",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "Académico Viseu más de 1.5",
-              "line": 1.5,
-              "p": 0.34339616474179646,
-              "fairOdds": 2.9120884350933607
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "Académico Viseu menos de 1.5",
-              "line": 1.5,
-              "p": 0.6566038352582035,
-              "fairOdds": 1.5229883626962961
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "Alverca más de 1.5",
-              "line": 1.5,
-              "p": 0.31214335235608637,
-              "fairOdds": 3.2036562446449977
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "Alverca menos de 1.5",
-              "line": 1.5,
-              "p": 0.6878566476439136,
-              "fairOdds": 1.4537912854738815
-            }
-          ]
-        },
-        {
-          "group": "Marcador exacto (más probables)",
-          "rows": [
-            {
-              "market": "correct_score",
-              "selection": "1-1",
-              "label": "1–1",
-              "p": 0.12496821507043215,
-              "fairOdds": 8.00203475288816
-            },
-            {
-              "market": "correct_score",
-              "selection": "1-0",
-              "label": "1–0",
-              "p": 0.12293160528144884,
-              "fairOdds": 8.13460458529379
-            },
-            {
-              "market": "correct_score",
-              "selection": "0-1",
-              "label": "0–1",
-              "p": 0.11469484677335623,
-              "fairOdds": 8.718787531719354
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 1,
-        "away": 1,
-        "p": 0.12496821507043215
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "1.25 goles/partido",
-          "detail": "5 % más que la media · 11 partidos"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.18 concedidos/partido",
-          "detail": "en la media de la liga · 11 partidos"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "1.13 goles/partido",
-          "detail": "3 % más que la media · ajustado por rival"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "1.09 concedidos/partido",
-          "detail": "8 % menos que la media · ajustado por rival"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "×0.98",
-          "detail": "estimada de 98 partidos"
-        },
-        {
-          "key": "uncertainty",
-          "label": "Intervalo 90%",
-          "value": "goles 1.6–3.5",
-          "detail": "local 17%–61% · 98 partidos"
-        },
-        {
-          "key": "home_position",
-          "label": "Posición local",
-          "value": "6.º · 20 pts",
-          "detail": "de 18 equipos"
-        },
-        {
-          "key": "away_position",
-          "label": "Posición visitante",
-          "value": "11.º · 12 pts",
-          "detail": "de 18 equipos"
-        },
-        {
-          "key": "home_form",
-          "label": "Forma local",
-          "value": "G-G-G-G-P · 12 pts",
-          "detail": "8 goles a favor · 4 en contra"
-        },
-        {
-          "key": "away_form",
-          "label": "Forma visitante",
-          "value": "G-G-P-P-E · 7 pts",
-          "detail": "6 goles a favor · 4 en contra"
-        }
-      ],
-      "steps": [
-        "Sincronizando Liga Portugal Betclic · corte 19 nov 2026, 10:05",
-        "Fuerza ajustada por rival · ACA 1.05 / 0.92 · ALV 1.03 / 1.00",
-        "Ponderando 87.6 partidos por antigüedad y calidad del rival",
-        "Proyección de goles 1.22 – 1.13 · total 2.35",
-        "Simulando 121 marcadores con incertidumbre del ajuste",
-        "20 mercados listos · marcador proyectado 1–0"
-      ],
-      "inputsAsOf": "2026-11-19T16:05:39.021Z",
-      "publishedAt": "2026-11-19T16:05:39.021Z",
-      "source": "pitchlab-football-v2",
-      "picks": [
-        {
-          "profile": "conservadora",
-          "market": "totals",
-          "selection": "under_3.5",
-          "label": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.7896737077970936,
-          "fairOdds": 1.266345821224872
-        },
-        {
-          "profile": "intermedia",
-          "market": "team_totals",
-          "selection": "away_under",
-          "label": "Alverca menos de 1.5",
-          "line": 1.5,
-          "p": 0.6878566476439136,
-          "fairOdds": 1.4537912854738815
-        },
-        {
-          "profile": "arriesgada",
-          "market": "btts",
-          "selection": "yes",
-          "label": "Ambos anotan: Sí",
-          "p": 0.4699928155778483,
-          "fairOdds": 2.127692098379242
-        }
-      ],
-      "confidence": {
-        "score": 34,
-        "level": "baja",
-        "reasons": [
-          "Partido parejo",
-          "Muestra suficiente",
-          "Rango de incertidumbre amplio"
-        ]
-      },
-      "projectedScore": {
-        "home": 1,
-        "away": 0,
-        "p": 0.12293160528144884
-      },
-      "insights": {
-        "why": [
-          "Se esperan 2.3 goles: 1.2 de Académico Viseu y 1.1 de Alverca."
-        ],
-        "restDays": {
-          "home": 20,
-          "away": 21
-        }
-      },
-      "picksAt": "2026-11-19T16:05:39.021Z",
-      "matchContext": {
-        "referee": "Vitor Ferreira",
-        "refereeStats": {
-          "country": "Portugal",
-          "matches": 33,
-          "avgYellow": 5.24,
-          "avgRed": 0.42,
-          "avgFouls": 27.9,
-          "avgGoals": 2.48
-        },
-        "weather": {
-          "description": "cloudy",
-          "temperatureC": 8,
-          "windSpeedKmh": 19
-        },
-        "halfTimeScore": {
-          "home": 0,
-          "away": 1
-        },
-        "stageName": "Regular season",
-        "venueCity": "Viseu",
-        "venueCountry": "Portugal",
-        "venueCapacity": 6912
-      }
-    },
-    "liga-portugal-2026-11-28-vitoria-estrela-amador-bjcm73": {
-      "game": "liga-portugal-2026-11-28-vitoria-estrela-amador-bjcm73",
-      "model": {
-        "id": "pitchlab-statistical-liga-portugal",
-        "version": "2.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 1.5256566821405617,
-        "away": 1.1902534233957975,
-        "total": 2.7159101055363593,
-        "margin": 0.3354032587447642
-      },
-      "x12": [
-        0.4561706249823791,
-        0.24112238921223753,
-        0.302706985805383
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Vitória gana",
-          "p": 0.4561706249823791,
-          "fairOdds": 2.1921621981657147
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.24112238921223753,
-          "fairOdds": 4.147271446948849
-        },
-        {
-          "market": "h2h",
-          "selection": "Estrela Amadora gana",
-          "p": 0.302706985805383,
-          "fairOdds": 3.303524685231156
-        },
-        {
-          "market": "double_chance",
-          "selection": "Vitória o empate",
-          "p": 0.6972930141946166,
-          "fairOdds": 1.4341173361029784
-        },
-        {
-          "market": "double_chance",
-          "selection": "Estrela Amadora o empate",
-          "p": 0.5438293750176205,
-          "fairOdds": 1.8388120354248962
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.7588776107877622,
-          "fairOdds": 1.3177355423122021
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.7482062924694787,
-          "fairOdds": 1.3365297914021388
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.5102644953716592,
-          "fairOdds": 1.9597679420584304
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.4897355046283408,
-          "fairOdds": 2.0419185265297393
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.28941802754777135,
-          "fairOdds": 3.4552097824484687
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.7105819724522286,
-          "fairOdds": 1.407297171569081
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.5385165674352549,
-          "fairOdds": 1.8569530827298617
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.4614834325647451,
-          "fairOdds": 2.166925027930883
-        },
-        {
-          "market": "team_totals",
-          "selection": "Vitória más de 1.5",
-          "line": 1.5,
-          "p": 0.4507243844433243,
-          "fairOdds": 2.2186507642249462
-        },
-        {
-          "market": "team_totals",
-          "selection": "Vitória menos de 1.5",
-          "line": 1.5,
-          "p": 0.5492756155566757,
-          "fairOdds": 1.82057963557426
-        },
-        {
-          "market": "team_totals",
-          "selection": "Estrela Amadora más de 1.5",
-          "line": 1.5,
-          "p": 0.3338471367733672,
-          "fairOdds": 2.995382885907007
-        },
-        {
-          "market": "team_totals",
-          "selection": "Estrela Amadora menos de 1.5",
-          "line": 1.5,
-          "p": 0.6661528632266328,
-          "fairOdds": 1.501156949406954
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–1",
-          "p": 0.11410781647312947,
-          "fairOdds": 8.763641535770546
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–0",
-          "p": 0.10691989051848806,
-          "fairOdds": 9.352796707429146
-        },
-        {
-          "market": "correct_score",
-          "selection": "2–1",
-          "p": 0.09162597509826256,
-          "fairOdds": 10.913935692663228
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Vitória gana",
-              "p": 0.4561706249823791,
-              "fairOdds": 2.1921621981657147
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.24112238921223753,
-              "fairOdds": 4.147271446948849
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Estrela Amadora gana",
-              "p": 0.302706985805383,
-              "fairOdds": 3.303524685231156
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Vitória o empate",
-              "p": 0.6972930141946166,
-              "fairOdds": 1.4341173361029784
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Estrela Amadora o empate",
-              "p": 0.5438293750176205,
-              "fairOdds": 1.8388120354248962
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.7588776107877622,
-              "fairOdds": 1.3177355423122021
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.7482062924694787,
-              "fairOdds": 1.3365297914021388
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.5102644953716592,
-              "fairOdds": 1.9597679420584304
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.4897355046283408,
-              "fairOdds": 2.0419185265297393
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.28941802754777135,
-              "fairOdds": 3.4552097824484687
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.7105819724522286,
-              "fairOdds": 1.407297171569081
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.5385165674352549,
-              "fairOdds": 1.8569530827298617
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.4614834325647451,
-              "fairOdds": 2.166925027930883
-            }
-          ]
-        },
-        {
-          "group": "Goles por equipo (1.5)",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "Vitória más de 1.5",
-              "line": 1.5,
-              "p": 0.4507243844433243,
-              "fairOdds": 2.2186507642249462
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "Vitória menos de 1.5",
-              "line": 1.5,
-              "p": 0.5492756155566757,
-              "fairOdds": 1.82057963557426
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "Estrela Amadora más de 1.5",
-              "line": 1.5,
-              "p": 0.3338471367733672,
-              "fairOdds": 2.995382885907007
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "Estrela Amadora menos de 1.5",
-              "line": 1.5,
-              "p": 0.6661528632266328,
-              "fairOdds": 1.501156949406954
-            }
-          ]
-        },
-        {
-          "group": "Marcador exacto (más probables)",
-          "rows": [
-            {
-              "market": "correct_score",
-              "selection": "1-1",
-              "label": "1–1",
-              "p": 0.11410781647312947,
-              "fairOdds": 8.763641535770546
-            },
-            {
-              "market": "correct_score",
-              "selection": "1-0",
-              "label": "1–0",
-              "p": 0.10691989051848806,
-              "fairOdds": 9.352796707429146
-            },
-            {
-              "market": "correct_score",
-              "selection": "2-1",
-              "label": "2–1",
-              "p": 0.09162597509826256,
-              "fairOdds": 10.913935692663228
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 1,
-        "away": 1,
-        "p": 0.11410781647312947
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "1.56 goles/partido",
-          "detail": "8 % menos que la media · 11 partidos"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.69 concedidos/partido",
-          "detail": "43 % más que la media · 11 partidos"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "1.19 goles/partido",
-          "detail": "15 % más que la media · ajustado por rival"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "1.03 concedidos/partido",
-          "detail": "13 % menos que la media · ajustado por rival"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "×0.98",
-          "detail": "estimada de 98 partidos"
-        },
-        {
-          "key": "uncertainty",
-          "label": "Intervalo 90%",
-          "value": "goles 2.0–4.1",
-          "detail": "local 24%–71% · 98 partidos"
-        },
-        {
-          "key": "home_position",
-          "label": "Posición local",
-          "value": "14.º · 9 pts",
-          "detail": "de 18 equipos"
-        },
-        {
-          "key": "away_position",
-          "label": "Posición visitante",
-          "value": "12.º · 10 pts",
-          "detail": "de 18 equipos"
-        },
-        {
-          "key": "home_form",
-          "label": "Forma local",
-          "value": "E-P-G-E-P · 5 pts",
-          "detail": "7 goles a favor · 5 en contra"
-        },
-        {
-          "key": "away_form",
-          "label": "Forma visitante",
-          "value": "P-P-P-P-P · 0 pts",
-          "detail": "3 goles a favor · 10 en contra"
-        }
-      ],
-      "steps": [
-        "Sincronizando Liga Portugal Betclic · corte 19 nov 2026, 10:05",
-        "Fuerza ajustada por rival · VIT 0.92 / 0.87 · EST 1.15 / 1.43",
-        "Ponderando 87.6 partidos por antigüedad y calidad del rival",
-        "Proyección de goles 1.53 – 1.19 · total 2.72",
-        "Simulando 121 marcadores con incertidumbre del ajuste",
-        "20 mercados listos · marcador proyectado 2–1"
-      ],
-      "inputsAsOf": "2026-11-19T16:05:39.021Z",
-      "publishedAt": "2026-11-19T16:05:39.021Z",
-      "source": "pitchlab-football-v2",
-      "picks": [
-        {
-          "profile": "conservadora",
-          "market": "double_chance",
-          "selection": "12",
-          "label": "Sin empate",
-          "p": 0.7588776107877622,
-          "fairOdds": 1.3177355423122021
-        },
-        {
-          "profile": "intermedia",
-          "market": "double_chance",
-          "selection": "1x",
-          "label": "Vitória o empate",
-          "p": 0.6972930141946166,
-          "fairOdds": 1.4341173361029784
-        },
-        {
-          "profile": "arriesgada",
-          "market": "totals",
-          "selection": "over_2.5",
-          "label": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.5102644953716592,
-          "fairOdds": 1.9597679420584304
-        }
-      ],
-      "confidence": {
-        "score": 42,
-        "level": "baja",
-        "reasons": [
-          "Muestra suficiente",
-          "Rango de incertidumbre amplio"
-        ]
-      },
-      "projectedScore": {
-        "home": 2,
-        "away": 1,
-        "p": 0.09162597509826256
-      },
-      "insights": {
-        "why": [
-          "Vitória gana en 46% de los escenarios; el empate, en 24%.",
-          "Estrela Amadora concede 43 % más que la media.",
-          "Estrela Amadora anota 15 % más que la media."
-        ],
-        "restDays": {
-          "home": 20,
-          "away": 20
-        }
-      },
-      "picksAt": "2026-11-19T16:05:39.021Z",
-      "matchContext": {
-        "referee": "Claudio Filipe Ruivo Pereira",
-        "refereeStats": {
-          "country": "Portugal",
-          "matches": 69,
-          "avgYellow": 4.99,
-          "avgRed": 0.46,
-          "avgFouls": 28.3,
-          "avgGoals": 2.2
-        },
-        "halfTimeScore": {
-          "home": 1,
-          "away": 1
-        },
-        "stageName": "Regular season",
-        "venueCity": "Guimaraes",
-        "venueCountry": "Portugal",
-        "venueCapacity": 30029
-      }
-    },
-    "liga-portugal-2026-11-29-gil-vicente-estoril-praia-k2cg33": {
-      "game": "liga-portugal-2026-11-29-gil-vicente-estoril-praia-k2cg33",
-      "model": {
-        "id": "pitchlab-statistical-liga-portugal",
-        "version": "2.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 1.2974818457558575,
-        "away": 0.48708035916074277,
-        "total": 1.7845622049166003,
-        "margin": 0.8104014865951147
-      },
-      "x12": [
-        0.5741600491957989,
-        0.28133840099733776,
-        0.1445015498068639
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Gil Vicente gana",
-          "p": 0.5741600491957989,
-          "fairOdds": 1.7416746452503211
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.28133840099733776,
-          "fairOdds": 3.554438343486081
-        },
-        {
-          "market": "h2h",
-          "selection": "Estoril Praia gana",
-          "p": 0.1445015498068639,
-          "fairOdds": 6.920341002131588
-        },
-        {
-          "market": "double_chance",
-          "selection": "Gil Vicente o empate",
-          "p": 0.8554984501931366,
-          "fairOdds": 1.1689091894605312
-        },
-        {
-          "market": "double_chance",
-          "selection": "Estoril Praia o empate",
-          "p": 0.4258399508042017,
-          "fairOdds": 2.3483001022132686
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.7186615990026628,
-          "fairOdds": 1.3914754891422754
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.5272494578141395,
-          "fairOdds": 1.8966354259438796
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.26524846283396386,
-          "fairOdds": 3.7700501232535495
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.7347515371660361,
-          "fairOdds": 1.3610042979386434
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.10624068714536428,
-          "fairOdds": 9.412589723104348
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.8937593128546357,
-          "fairOdds": 1.1188694602868363
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.27492940743189537,
-          "fairOdds": 3.637297331489418
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.7250705925681047,
-          "fairOdds": 1.379176055752215
-        },
-        {
-          "market": "team_totals",
-          "selection": "Gil Vicente más de 1.5",
-          "line": 1.5,
-          "p": 0.37228437266720116,
-          "fairOdds": 2.686118659334479
-        },
-        {
-          "market": "team_totals",
-          "selection": "Gil Vicente menos de 1.5",
-          "line": 1.5,
-          "p": 0.6277156273327988,
-          "fairOdds": 1.5930780698404143
-        },
-        {
-          "market": "team_totals",
-          "selection": "Estoril Praia más de 1.5",
-          "line": 1.5,
-          "p": 0.08631157013649404,
-          "fairOdds": 11.585932203742665
-        },
-        {
-          "market": "team_totals",
-          "selection": "Estoril Praia menos de 1.5",
-          "line": 1.5,
-          "p": 0.913688429863506,
-          "fairOdds": 1.0944649919112885
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–0",
-          "p": 0.22311352894983189,
-          "fairOdds": 4.482023141791884
-        },
-        {
-          "market": "correct_score",
-          "selection": "0–0",
-          "p": 0.16256603598112784,
-          "fairOdds": 6.1513463988018335
-        },
-        {
-          "market": "correct_score",
-          "selection": "2–0",
-          "p": 0.1413016146175695,
-          "fairOdds": 7.077059966416404
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Gil Vicente gana",
-              "p": 0.5741600491957989,
-              "fairOdds": 1.7416746452503211
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.28133840099733776,
-              "fairOdds": 3.554438343486081
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Estoril Praia gana",
-              "p": 0.1445015498068639,
-              "fairOdds": 6.920341002131588
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Gil Vicente o empate",
-              "p": 0.8554984501931366,
-              "fairOdds": 1.1689091894605312
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Estoril Praia o empate",
-              "p": 0.4258399508042017,
-              "fairOdds": 2.3483001022132686
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.7186615990026628,
-              "fairOdds": 1.3914754891422754
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.5272494578141395,
-              "fairOdds": 1.8966354259438796
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.26524846283396386,
-              "fairOdds": 3.7700501232535495
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.7347515371660361,
-              "fairOdds": 1.3610042979386434
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.10624068714536428,
-              "fairOdds": 9.412589723104348
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.8937593128546357,
-              "fairOdds": 1.1188694602868363
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.27492940743189537,
-              "fairOdds": 3.637297331489418
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.7250705925681047,
-              "fairOdds": 1.379176055752215
-            }
-          ]
-        },
-        {
-          "group": "Goles por equipo (1.5)",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "Gil Vicente más de 1.5",
-              "line": 1.5,
-              "p": 0.37228437266720116,
-              "fairOdds": 2.686118659334479
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "Gil Vicente menos de 1.5",
-              "line": 1.5,
-              "p": 0.6277156273327988,
-              "fairOdds": 1.5930780698404143
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "Estoril Praia más de 1.5",
-              "line": 1.5,
-              "p": 0.08631157013649404,
-              "fairOdds": 11.585932203742665
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "Estoril Praia menos de 1.5",
-              "line": 1.5,
-              "p": 0.913688429863506,
-              "fairOdds": 1.0944649919112885
-            }
-          ]
-        },
-        {
-          "group": "Marcador exacto (más probables)",
-          "rows": [
-            {
-              "market": "correct_score",
-              "selection": "1-0",
-              "label": "1–0",
-              "p": 0.22311352894983189,
-              "fairOdds": 4.482023141791884
-            },
-            {
-              "market": "correct_score",
-              "selection": "0-0",
-              "label": "0–0",
-              "p": 0.16256603598112784,
-              "fairOdds": 6.1513463988018335
-            },
-            {
-              "market": "correct_score",
-              "selection": "2-0",
-              "label": "2–0",
-              "p": 0.1413016146175695,
-              "fairOdds": 7.077059966416404
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 1,
-        "away": 0,
-        "p": 0.22311352894983189
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "1.33 goles/partido",
-          "detail": "17 % menos que la media · 11 partidos"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.60 concedidos/partido",
-          "detail": "36 % más que la media · 10 partidos"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "0.49 goles/partido",
-          "detail": "40 % menos que la media · ajustado por rival"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "0.81 concedidos/partido",
-          "detail": "31 % menos que la media · ajustado por rival"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "×0.98",
-          "detail": "estimada de 98 partidos"
-        },
-        {
-          "key": "uncertainty",
-          "label": "Intervalo 90%",
-          "value": "goles 1.1–3.1",
-          "detail": "local 32%–80% · 98 partidos"
-        },
-        {
-          "key": "home_position",
-          "label": "Posición local",
-          "value": "7.º · 18 pts",
-          "detail": "de 18 equipos"
-        },
-        {
-          "key": "away_position",
-          "label": "Posición visitante",
-          "value": "18.º · 2 pts",
-          "detail": "de 18 equipos"
-        },
-        {
-          "key": "home_form",
-          "label": "Forma local",
-          "value": "G-G-P-E-G · 10 pts",
-          "detail": "5 goles a favor · 3 en contra"
-        },
-        {
-          "key": "away_form",
-          "label": "Forma visitante",
-          "value": "P-P-P-P-P · 0 pts",
-          "detail": "3 goles a favor · 12 en contra"
-        }
-      ],
-      "steps": [
-        "Sincronizando Liga Portugal Betclic · corte 19 nov 2026, 10:05",
-        "Fuerza ajustada por rival · GIL 0.83 / 0.69 · EST 0.60 / 1.36",
-        "Ponderando 87.6 partidos por antigüedad y calidad del rival",
-        "Proyección de goles 1.30 – 0.49 · total 1.78",
-        "Simulando 121 marcadores con incertidumbre del ajuste",
-        "20 mercados listos · marcador proyectado 1–0"
-      ],
-      "inputsAsOf": "2026-11-19T16:05:39.021Z",
-      "publishedAt": "2026-11-19T16:05:39.021Z",
-      "source": "pitchlab-football-v2",
-      "picks": [
-        {
-          "profile": "conservadora",
-          "market": "team_totals",
-          "selection": "away_under",
-          "label": "Estoril Praia menos de 1.5",
-          "line": 1.5,
-          "p": 0.913688429863506,
-          "fairOdds": 1.0944649919112885
-        },
-        {
-          "profile": "intermedia",
-          "market": "team_totals",
-          "selection": "home_under",
-          "label": "Gil Vicente menos de 1.5",
-          "line": 1.5,
-          "p": 0.6277156273327988,
-          "fairOdds": 1.5930780698404143
-        },
-        {
-          "profile": "arriesgada",
-          "market": "double_chance",
-          "selection": "x2",
-          "label": "Estoril Praia o empate",
-          "p": 0.4258399508042017,
-          "fairOdds": 2.3483001022132686
-        }
-      ],
-      "confidence": {
-        "score": 58,
-        "level": "media",
-        "reasons": [
-          "Muestra suficiente",
-          "Rango de incertidumbre amplio"
-        ]
-      },
-      "projectedScore": {
-        "home": 1,
-        "away": 0,
-        "p": 0.22311352894983189
-      },
-      "insights": {
-        "why": [
-          "Se esperan 1.8 goles: 1.3 de Gil Vicente y 0.5 de Estoril Praia.",
-          "Estoril Praia anota 40 % menos que la media.",
-          "Gil Vicente concede 31 % menos que la media."
-        ],
-        "restDays": {
-          "home": 21,
-          "away": 29
-        }
-      },
-      "picksAt": "2026-11-19T16:05:39.021Z",
-      "matchContext": {
-        "referee": "Anzhony Rodrigues",
-        "refereeStats": {
-          "country": "Portugal",
-          "matches": 48,
-          "avgYellow": 4.67,
-          "avgRed": 0.27,
-          "avgFouls": 27.4,
-          "avgGoals": 2.92
-        },
-        "halfTimeScore": {
-          "home": 1,
-          "away": 0
-        },
-        "stageName": "Regular season",
-        "venueCity": "Barcelos",
-        "venueCountry": "Portugal",
-        "venueCapacity": 12504
-      }
-    },
     "liga-portugal-2026-11-29-porto-sporting-cp-vh182d": {
       "game": "liga-portugal-2026-11-29-porto-sporting-cp-vh182d",
       "model": {
@@ -4028,10 +2090,10 @@
         "referee": "Joao Pedro Pinheiro",
         "refereeStats": {
           "country": "Portugal",
-          "matches": 102,
-          "avgYellow": 4.45,
-          "avgRed": 0.26,
-          "avgFouls": 25.9,
+          "matches": 104,
+          "avgYellow": 4.44,
+          "avgRed": 0.27,
+          "avgFouls": 25.8,
           "avgGoals": 3.06
         },
         "weather": {
@@ -4515,10 +2577,10 @@
         "referee": "Antonio Nobre",
         "refereeStats": {
           "country": "Portugal",
-          "matches": 84,
-          "avgYellow": 4.86,
-          "avgRed": 0.38,
-          "avgFouls": 28.1,
+          "matches": 86,
+          "avgYellow": 4.83,
+          "avgRed": 0.41,
+          "avgFouls": 27.9,
           "avgGoals": 2.65
         },
         "weather": {
@@ -5005,11 +3067,11 @@
         "referee": "Miguel Nogueira",
         "refereeStats": {
           "country": "Portugal",
-          "matches": 66,
-          "avgYellow": 4.48,
-          "avgRed": 0.29,
+          "matches": 68,
+          "avgYellow": 4.5,
+          "avgRed": 0.28,
           "avgFouls": 26,
-          "avgGoals": 2.45
+          "avgGoals": 2.49
         },
         "weather": {
           "description": "cloudy",
@@ -5493,11 +3555,11 @@
         "referee": "Luís Godinho",
         "refereeStats": {
           "country": "Portugal",
-          "matches": 97,
+          "matches": 100,
           "avgYellow": 4.75,
-          "avgRed": 0.11,
+          "avgRed": 0.13,
           "avgFouls": 27.3,
-          "avgGoals": 2.78
+          "avgGoals": 2.75
         },
         "weather": {
           "description": "rain",
@@ -5979,11 +4041,11 @@
         "referee": "Fabio Jose Costa Verissimo",
         "refereeStats": {
           "country": "Portugal",
-          "matches": 71,
-          "avgYellow": 6,
-          "avgRed": 0.25,
+          "matches": 74,
+          "avgYellow": 6.03,
+          "avgRed": 0.24,
           "avgFouls": 26.2,
-          "avgGoals": 2.49
+          "avgGoals": 2.47
         },
         "weather": {
           "temperatureC": 17,
@@ -6465,10 +4527,10 @@
         "referee": "Antonio Nobre",
         "refereeStats": {
           "country": "Portugal",
-          "matches": 84,
-          "avgYellow": 4.86,
-          "avgRed": 0.38,
-          "avgFouls": 28.1,
+          "matches": 86,
+          "avgYellow": 4.83,
+          "avgRed": 0.41,
+          "avgFouls": 27.9,
           "avgGoals": 2.65
         },
         "weather": {
@@ -6953,10 +5015,10 @@
         "referee": "Joao Pedro Pinheiro",
         "refereeStats": {
           "country": "Portugal",
-          "matches": 102,
-          "avgYellow": 4.45,
-          "avgRed": 0.26,
-          "avgFouls": 25.9,
+          "matches": 104,
+          "avgYellow": 4.44,
+          "avgRed": 0.27,
+          "avgFouls": 25.8,
           "avgGoals": 3.06
         },
         "weather": {
@@ -7442,11 +5504,11 @@
         "referee": "Vitor Ferreira",
         "refereeStats": {
           "country": "Portugal",
-          "matches": 33,
-          "avgYellow": 5.24,
-          "avgRed": 0.42,
+          "matches": 34,
+          "avgYellow": 5.32,
+          "avgRed": 0.44,
           "avgFouls": 27.9,
-          "avgGoals": 2.48
+          "avgGoals": 2.53
         },
         "weather": {
           "description": "clear",
@@ -7930,11 +5992,11 @@
         "referee": "Bruno Jose Ribeiro Pires Costa",
         "refereeStats": {
           "country": "Portugal",
-          "matches": 55,
-          "avgYellow": 4.29,
-          "avgRed": 0.16,
-          "avgFouls": 27.1,
-          "avgGoals": 2.49
+          "matches": 56,
+          "avgYellow": 4.27,
+          "avgRed": 0.18,
+          "avgFouls": 27.3,
+          "avgGoals": 2.48
         },
         "weather": {
           "description": "unknown",
@@ -8416,11 +6478,11 @@
         "referee": "Miguel Nogueira",
         "refereeStats": {
           "country": "Portugal",
-          "matches": 66,
-          "avgYellow": 4.48,
-          "avgRed": 0.29,
+          "matches": 68,
+          "avgYellow": 4.5,
+          "avgRed": 0.28,
           "avgFouls": 26,
-          "avgGoals": 2.45
+          "avgGoals": 2.49
         },
         "weather": {
           "description": "unknown",
@@ -8902,11 +6964,11 @@
         "referee": "Sergio Guelho",
         "refereeStats": {
           "country": "Portugal",
-          "matches": 48,
-          "avgYellow": 4.33,
-          "avgRed": 0.17,
-          "avgFouls": 27.9,
-          "avgGoals": 2.58
+          "matches": 49,
+          "avgYellow": 4.37,
+          "avgRed": 0.16,
+          "avgFouls": 27.8,
+          "avgGoals": 2.59
         },
         "weather": {
           "description": "cloudy",
@@ -9388,11 +7450,11 @@
         "referee": "Anzhony Rodrigues",
         "refereeStats": {
           "country": "Portugal",
-          "matches": 48,
-          "avgYellow": 4.67,
+          "matches": 49,
+          "avgYellow": 4.73,
           "avgRed": 0.27,
           "avgFouls": 27.4,
-          "avgGoals": 2.92
+          "avgGoals": 2.9
         },
         "weather": {
           "description": "clear",
@@ -9876,19 +7938,23 @@
         "referee": "Carlos Macedo",
         "refereeStats": {
           "country": "Portugal",
-          "matches": 54,
-          "avgYellow": 3.87,
-          "avgRed": 0.28,
-          "avgFouls": 28,
-          "avgGoals": 2.94
+          "matches": 55,
+          "avgYellow": 3.89,
+          "avgRed": 0.27,
+          "avgFouls": 27.9,
+          "avgGoals": 2.93
         },
         "weather": {
-          "description": "unknown",
+          "description": "cloudy",
           "temperatureC": 7,
           "windSpeedKmh": 29
         },
         "travelDistanceKm": 42,
         "isLocalDerby": true,
+        "halfTimeScore": {
+          "home": 0,
+          "away": 1
+        },
         "stageName": "Regular season",
         "venueCity": "Viseu",
         "venueCountry": "Portugal",
@@ -10357,18 +8423,22 @@
         "referee": "Vasilica Iancu",
         "refereeStats": {
           "country": "Portugal",
-          "matches": 44,
-          "avgYellow": 4.14,
-          "avgRed": 0.3,
-          "avgFouls": 28.1,
-          "avgGoals": 2.48
+          "matches": 46,
+          "avgYellow": 4.07,
+          "avgRed": 0.28,
+          "avgFouls": 28.2,
+          "avgGoals": 2.5
         },
         "weather": {
-          "description": "unknown",
+          "description": "cloudy",
           "temperatureC": 17,
           "windSpeedKmh": 37
         },
         "travelDistanceKm": 1421,
+        "halfTimeScore": {
+          "home": 1,
+          "away": 0
+        },
         "stageName": "Regular season",
         "venueCity": "Estoril",
         "venueCountry": "Portugal",
@@ -10837,11 +8907,15 @@
         "referee": "Jose Bessa",
         "refereeStats": {
           "country": "Portugal",
-          "matches": 38,
-          "avgYellow": 5.74,
-          "avgRed": 0.45,
+          "matches": 40,
+          "avgYellow": 5.62,
+          "avgRed": 0.42,
           "avgFouls": 27.5,
-          "avgGoals": 2.42
+          "avgGoals": 2.4
+        },
+        "halfTimeScore": {
+          "home": 0,
+          "away": 1
         },
         "stageName": "Regular season",
         "venueCity": "Funchal",
@@ -11311,11 +9385,15 @@
         "referee": "Miguel Nogueira",
         "refereeStats": {
           "country": "Portugal",
-          "matches": 66,
-          "avgYellow": 4.48,
-          "avgRed": 0.29,
+          "matches": 68,
+          "avgYellow": 4.5,
+          "avgRed": 0.28,
           "avgFouls": 26,
-          "avgGoals": 2.45
+          "avgGoals": 2.49
+        },
+        "halfTimeScore": {
+          "home": 0,
+          "away": 0
         },
         "stageName": "Regular season",
         "venueCity": "Barcelos",
@@ -11781,10 +9859,21 @@
       },
       "picksAt": "2026-11-19T16:05:39.021Z",
       "matchContext": {
+        "referee": "Claudio Filipe Ruivo Pereira",
+        "refereeStats": {
+          "country": "Portugal",
+          "matches": 71,
+          "avgYellow": 4.96,
+          "avgRed": 0.45,
+          "avgFouls": 28.1,
+          "avgGoals": 2.21
+        },
         "weather": {
           "temperatureC": 15,
           "windSpeedKmh": 30
         },
+        "travelDistanceKm": 14,
+        "isLocalDerby": true,
         "stageName": "Regular season",
         "venueCity": "Moreira de Cónegos",
         "venueCountry": "Portugal",
@@ -12250,10 +10339,20 @@
       },
       "picksAt": "2026-11-19T16:05:39.021Z",
       "matchContext": {
+        "referee": "Gustavo Correia",
+        "refereeStats": {
+          "country": "Portugal",
+          "matches": 69,
+          "avgYellow": 5.72,
+          "avgRed": 0.39,
+          "avgFouls": 26.7,
+          "avgGoals": 2.35
+        },
         "weather": {
           "temperatureC": 17,
           "windSpeedKmh": 63
         },
+        "travelDistanceKm": 969,
         "stageName": "Regular season",
         "venueCity": "Rio Maior",
         "venueCountry": "Portugal",
@@ -12718,6 +10817,15 @@
       },
       "picksAt": "2026-11-19T16:05:39.021Z",
       "matchContext": {
+        "referee": "Antonio Nobre",
+        "refereeStats": {
+          "country": "Portugal",
+          "matches": 86,
+          "avgYellow": 4.83,
+          "avgRed": 0.41,
+          "avgFouls": 27.9,
+          "avgGoals": 2.65
+        },
         "stageName": "Regular season",
         "venueCity": "Guimaraes",
         "venueCountry": "Portugal",
@@ -13183,6 +11291,15 @@
       },
       "picksAt": "2026-11-19T16:05:39.021Z",
       "matchContext": {
+        "referee": "Joao Antonio Ferreira Goncalves",
+        "refereeStats": {
+          "country": "Portugal",
+          "matches": 69,
+          "avgYellow": 5.04,
+          "avgRed": 0.45,
+          "avgFouls": 26.3,
+          "avgGoals": 2.68
+        },
         "weather": {
           "description": "clear",
           "temperatureC": 13,
@@ -13653,11 +11770,21 @@
       },
       "picksAt": "2026-11-19T16:05:39.021Z",
       "matchContext": {
+        "referee": "David Rafael Oliveira da Silva",
+        "refereeStats": {
+          "country": "Portugal",
+          "matches": 61,
+          "avgYellow": 5.79,
+          "avgRed": 0.3,
+          "avgFouls": 28.7,
+          "avgGoals": 2.48
+        },
         "weather": {
           "description": "clear",
           "temperatureC": 14,
           "windSpeedKmh": 73
         },
+        "travelDistanceKm": 320,
         "stageName": "Regular season",
         "venueCity": "Lisbon",
         "venueCountry": "Portugal",
@@ -18355,6 +16482,11 @@
       },
       "picksAt": "2026-11-30T23:57:08.487Z",
       "matchContext": {
+        "weather": {
+          "description": "rain",
+          "temperatureC": 18,
+          "windSpeedKmh": 105
+        },
         "stageName": "Regular season",
         "venueCity": "Ponta Delgada",
         "venueCountry": "Portugal",
@@ -24404,6 +22536,1854 @@
       "matchContext": {
         "stageName": "Regular season"
       }
+    },
+    "liga-portugal-2027-01-10-academico-vise-casa-pia-enjqfh": {
+      "game": "liga-portugal-2027-01-10-academico-vise-casa-pia-enjqfh",
+      "model": {
+        "id": "pitchlab-statistical-liga-portugal",
+        "version": "2.0.0",
+        "status": "candidate",
+        "label": "Modelo PitchLab · en validación"
+      },
+      "projection": {
+        "home": 1.5112218587302435,
+        "away": 0.9946620412025245,
+        "total": 2.505883899932768,
+        "margin": 0.516559817527719
+      },
+      "x12": [
+        0.4982806873920399,
+        0.2465624999500219,
+        0.25515681265793827
+      ],
+      "probabilities": [
+        {
+          "market": "h2h",
+          "selection": "Académico Viseu gana",
+          "p": 0.4982806873920399,
+          "fairOdds": 2.006900980316772
+        },
+        {
+          "market": "h2h",
+          "selection": "Empate",
+          "p": 0.2465624999500219,
+          "fairOdds": 4.055766794231481
+        },
+        {
+          "market": "h2h",
+          "selection": "Casa Pia gana",
+          "p": 0.25515681265793827,
+          "fairOdds": 3.9191585346403985
+        },
+        {
+          "market": "double_chance",
+          "selection": "Académico Viseu o empate",
+          "p": 0.7448431873420618,
+          "fairOdds": 1.342564471279456
+        },
+        {
+          "market": "double_chance",
+          "selection": "Casa Pia o empate",
+          "p": 0.5017193126079602,
+          "fairOdds": 1.9931463168159778
+        },
+        {
+          "market": "double_chance",
+          "selection": "Sin empate",
+          "p": 0.7534375000499782,
+          "fairOdds": 1.327250103603373
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.7077745178495906,
+          "fairOdds": 1.412879348974401
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 2.5 goles",
+          "line": 2.5,
+          "p": 0.45769497920501045,
+          "fairOdds": 2.1848611967230704
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 2.5 goles",
+          "line": 2.5,
+          "p": 0.5423050207949895,
+          "fairOdds": 1.8439807150117375
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 3.5 goles",
+          "line": 3.5,
+          "p": 0.24368190836217074,
+          "fairOdds": 4.103710475353616
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 3.5 goles",
+          "line": 3.5,
+          "p": 0.7563180916378293,
+          "fairOdds": 1.3221950010933499
+        },
+        {
+          "market": "btts",
+          "selection": "Sí",
+          "p": 0.48498157822094395,
+          "fairOdds": 2.0619339886440557
+        },
+        {
+          "market": "btts",
+          "selection": "No",
+          "p": 0.5150184217790561,
+          "fairOdds": 1.9416781181256502
+        },
+        {
+          "market": "team_totals",
+          "selection": "Académico Viseu más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.44592312310010196,
+          "fairOdds": 2.2425390122133617
+        },
+        {
+          "market": "team_totals",
+          "selection": "Académico Viseu menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.554076876899898,
+          "fairOdds": 1.80480370448786
+        },
+        {
+          "market": "team_totals",
+          "selection": "Casa Pia más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.26227739468559896,
+          "fairOdds": 3.8127571047391817
+        },
+        {
+          "market": "team_totals",
+          "selection": "Casa Pia menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.737722605314401,
+          "fairOdds": 1.3555230554089124
+        },
+        {
+          "market": "correct_score",
+          "selection": "1–0",
+          "p": 0.12945410623631978,
+          "fairOdds": 7.724745309928523
+        },
+        {
+          "market": "correct_score",
+          "selection": "1–1",
+          "p": 0.11652955502064993,
+          "fairOdds": 8.581513932862718
+        },
+        {
+          "market": "correct_score",
+          "selection": "2–0",
+          "p": 0.09318267408295379,
+          "fairOdds": 10.731608744236857
+        }
+      ],
+      "marketGroups": [
+        {
+          "group": "Resultado",
+          "rows": [
+            {
+              "market": "h2h",
+              "selection": "home",
+              "label": "Académico Viseu gana",
+              "p": 0.4982806873920399,
+              "fairOdds": 2.006900980316772
+            },
+            {
+              "market": "h2h",
+              "selection": "draw",
+              "label": "Empate",
+              "p": 0.2465624999500219,
+              "fairOdds": 4.055766794231481
+            },
+            {
+              "market": "h2h",
+              "selection": "away",
+              "label": "Casa Pia gana",
+              "p": 0.25515681265793827,
+              "fairOdds": 3.9191585346403985
+            }
+          ]
+        },
+        {
+          "group": "Doble oportunidad",
+          "rows": [
+            {
+              "market": "double_chance",
+              "selection": "1x",
+              "label": "Académico Viseu o empate",
+              "p": 0.7448431873420618,
+              "fairOdds": 1.342564471279456
+            },
+            {
+              "market": "double_chance",
+              "selection": "x2",
+              "label": "Casa Pia o empate",
+              "p": 0.5017193126079602,
+              "fairOdds": 1.9931463168159778
+            },
+            {
+              "market": "double_chance",
+              "selection": "12",
+              "label": "Sin empate",
+              "p": 0.7534375000499782,
+              "fairOdds": 1.327250103603373
+            }
+          ]
+        },
+        {
+          "group": "Goles totales",
+          "rows": [
+            {
+              "market": "totals",
+              "selection": "over_1.5",
+              "label": "Más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.7077745178495906,
+              "fairOdds": 1.412879348974401
+            },
+            {
+              "market": "totals",
+              "selection": "over_2.5",
+              "label": "Más de 2.5 goles",
+              "line": 2.5,
+              "p": 0.45769497920501045,
+              "fairOdds": 2.1848611967230704
+            },
+            {
+              "market": "totals",
+              "selection": "under_2.5",
+              "label": "Menos de 2.5 goles",
+              "line": 2.5,
+              "p": 0.5423050207949895,
+              "fairOdds": 1.8439807150117375
+            },
+            {
+              "market": "totals",
+              "selection": "over_3.5",
+              "label": "Más de 3.5 goles",
+              "line": 3.5,
+              "p": 0.24368190836217074,
+              "fairOdds": 4.103710475353616
+            },
+            {
+              "market": "totals",
+              "selection": "under_3.5",
+              "label": "Menos de 3.5 goles",
+              "line": 3.5,
+              "p": 0.7563180916378293,
+              "fairOdds": 1.3221950010933499
+            }
+          ]
+        },
+        {
+          "group": "Ambos anotan",
+          "rows": [
+            {
+              "market": "btts",
+              "selection": "yes",
+              "label": "Sí",
+              "p": 0.48498157822094395,
+              "fairOdds": 2.0619339886440557
+            },
+            {
+              "market": "btts",
+              "selection": "no",
+              "label": "No",
+              "p": 0.5150184217790561,
+              "fairOdds": 1.9416781181256502
+            }
+          ]
+        },
+        {
+          "group": "Goles por equipo (1.5)",
+          "rows": [
+            {
+              "market": "team_totals",
+              "selection": "home_over",
+              "label": "Académico Viseu más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.44592312310010196,
+              "fairOdds": 2.2425390122133617
+            },
+            {
+              "market": "team_totals",
+              "selection": "home_under",
+              "label": "Académico Viseu menos de 1.5 goles",
+              "line": 1.5,
+              "p": 0.554076876899898,
+              "fairOdds": 1.80480370448786
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_over",
+              "label": "Casa Pia más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.26227739468559896,
+              "fairOdds": 3.8127571047391817
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_under",
+              "label": "Casa Pia menos de 1.5 goles",
+              "line": 1.5,
+              "p": 0.737722605314401,
+              "fairOdds": 1.3555230554089124
+            }
+          ]
+        },
+        {
+          "group": "Marcador exacto (más probables)",
+          "rows": [
+            {
+              "market": "correct_score",
+              "selection": "1-0",
+              "label": "1–0",
+              "p": 0.12945410623631978,
+              "fairOdds": 7.724745309928523
+            },
+            {
+              "market": "correct_score",
+              "selection": "1-1",
+              "label": "1–1",
+              "p": 0.11652955502064993,
+              "fairOdds": 8.581513932862718
+            },
+            {
+              "market": "correct_score",
+              "selection": "2-0",
+              "label": "2–0",
+              "p": 0.09318267408295379,
+              "fairOdds": 10.731608744236857
+            }
+          ]
+        }
+      ],
+      "mostLikelyScore": {
+        "home": 1,
+        "away": 0,
+        "p": 0.12945410623631978
+      },
+      "factors": [
+        {
+          "key": "home_attack",
+          "label": "Ataque local",
+          "value": "1.48 goles/partido",
+          "detail": "en la media de la liga · 14 partidos"
+        },
+        {
+          "key": "away_defense",
+          "label": "Defensa visitante",
+          "value": "1.48 concedidos/partido",
+          "detail": "15 % más que la media · 13 partidos"
+        },
+        {
+          "key": "away_attack",
+          "label": "Ataque visitante",
+          "value": "0.99 goles/partido",
+          "detail": "23 % menos que la media · ajustado por rival"
+        },
+        {
+          "key": "home_defense",
+          "label": "Defensa local",
+          "value": "1.30 concedidos/partido",
+          "detail": "en la media de la liga · ajustado por rival"
+        },
+        {
+          "key": "home_advantage",
+          "label": "Localía",
+          "value": "×1.02",
+          "detail": "estimada de 120 partidos"
+        },
+        {
+          "key": "uncertainty",
+          "label": "Intervalo 90%",
+          "value": "goles 1.9–3.4",
+          "detail": "local 30%–69% · 120 partidos"
+        },
+        {
+          "key": "home_position",
+          "label": "Posición local",
+          "value": "8.º · 21 pts",
+          "detail": "de 18 equipos"
+        },
+        {
+          "key": "away_position",
+          "label": "Posición visitante",
+          "value": "16.º · 10 pts",
+          "detail": "de 18 equipos"
+        },
+        {
+          "key": "home_form",
+          "label": "Forma local",
+          "value": "G-P-P-P-E · 4 pts",
+          "detail": "5 goles a favor · 8 en contra"
+        },
+        {
+          "key": "away_form",
+          "label": "Forma visitante",
+          "value": "G-P-E-E-E · 6 pts",
+          "detail": "6 goles a favor · 6 en contra"
+        }
+      ],
+      "steps": [
+        "Sincronizando Liga Portugal Betclic · corte 13 dic 2026, 02:34",
+        "Fuerza ajustada por rival · ACA 1.00 / 1.01 · CAS 0.77 / 1.15",
+        "Ponderando 105.3 partidos por antigüedad y calidad del rival",
+        "Proyección de goles 1.51 – 0.99 · total 2.51",
+        "Simulando 121 marcadores con incertidumbre del ajuste",
+        "20 mercados listos · marcador proyectado 1–0"
+      ],
+      "inputsAsOf": "2026-12-13T02:34:48.772Z",
+      "publishedAt": "2026-12-13T02:34:48.772Z",
+      "source": "pitchlab-football-v2",
+      "picks": [
+        {
+          "profile": "conservadora",
+          "market": "totals",
+          "selection": "under_3.5",
+          "label": "Menos de 3.5 goles",
+          "line": 3.5,
+          "p": 0.7563180916378293,
+          "fairOdds": 1.3221950010933499
+        },
+        {
+          "profile": "intermedia",
+          "market": "team_totals",
+          "selection": "home_under",
+          "label": "Académico Viseu menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.554076876899898,
+          "fairOdds": 1.80480370448786
+        },
+        {
+          "profile": "arriesgada",
+          "market": "btts",
+          "selection": "no",
+          "label": "Ambos anotan: No",
+          "p": 0.5150184217790561,
+          "fairOdds": 1.9416781181256502
+        }
+      ],
+      "confidence": {
+        "score": 52,
+        "level": "media",
+        "reasons": [
+          "Muestra suficiente"
+        ]
+      },
+      "projectedScore": {
+        "home": 1,
+        "away": 0,
+        "p": 0.12945410623631978
+      },
+      "insights": {
+        "why": [
+          "Se esperan 2.5 goles: 1.5 de Académico Viseu y 1.0 de Casa Pia.",
+          "Casa Pia anota 23 % menos que la media.",
+          "Casa Pia concede 15 % más que la media."
+        ],
+        "restDays": {
+          "home": 30
+        }
+      },
+      "picksAt": "2026-12-13T02:34:48.772Z",
+      "matchContext": {
+        "stageName": "Regular season"
+      }
+    },
+    "liga-portugal-2027-01-10-arouca-benfica-o0g2wk": {
+      "game": "liga-portugal-2027-01-10-arouca-benfica-o0g2wk",
+      "model": {
+        "id": "pitchlab-statistical-liga-portugal",
+        "version": "2.0.0",
+        "status": "candidate",
+        "label": "Modelo PitchLab · en validación"
+      },
+      "projection": {
+        "home": 0.937421874414574,
+        "away": 1.7216307350860252,
+        "total": 2.6590526095005993,
+        "margin": -0.7842088606714511
+      },
+      "x12": [
+        0.2095136510472953,
+        0.22635811867487357,
+        0.5641282302778315
+      ],
+      "probabilities": [
+        {
+          "market": "h2h",
+          "selection": "Arouca gana",
+          "p": 0.2095136510472953,
+          "fairOdds": 4.772958683127819
+        },
+        {
+          "market": "h2h",
+          "selection": "Empate",
+          "p": 0.22635811867487357,
+          "fairOdds": 4.4177783675448214
+        },
+        {
+          "market": "h2h",
+          "selection": "Benfica gana",
+          "p": 0.5641282302778315,
+          "fairOdds": 1.7726466188502974
+        },
+        {
+          "market": "double_chance",
+          "selection": "Arouca o empate",
+          "p": 0.4358717697221689,
+          "fairOdds": 2.294252735471753
+        },
+        {
+          "market": "double_chance",
+          "selection": "Benfica o empate",
+          "p": 0.7904863489527051,
+          "fairOdds": 1.2650439837764107
+        },
+        {
+          "market": "double_chance",
+          "selection": "Sin empate",
+          "p": 0.7736418813251269,
+          "fairOdds": 1.2925877258443625
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.7381628412852035,
+          "fairOdds": 1.3547146294426256
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 2.5 goles",
+          "line": 2.5,
+          "p": 0.49629118019876284,
+          "fairOdds": 2.014946144316938
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 2.5 goles",
+          "line": 2.5,
+          "p": 0.5037088198012372,
+          "fairOdds": 1.9852739533022246
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 3.5 goles",
+          "line": 3.5,
+          "p": 0.2769003058691363,
+          "fairOdds": 3.6114080728845503
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 3.5 goles",
+          "line": 3.5,
+          "p": 0.7230996941308637,
+          "fairOdds": 1.3829351721714653
+        },
+        {
+          "market": "btts",
+          "selection": "Sí",
+          "p": 0.4939538839727158,
+          "fairOdds": 2.0244804878490164
+        },
+        {
+          "market": "btts",
+          "selection": "No",
+          "p": 0.5060461160272842,
+          "fairOdds": 1.9761044859913193
+        },
+        {
+          "market": "team_totals",
+          "selection": "Arouca más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.24123541215605981,
+          "fairOdds": 4.145328378874495
+        },
+        {
+          "market": "team_totals",
+          "selection": "Arouca menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.7587645878439402,
+          "fairOdds": 1.3179318276325203
+        },
+        {
+          "market": "team_totals",
+          "selection": "Benfica más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.5134411624923059,
+          "fairOdds": 1.9476428324248067
+        },
+        {
+          "market": "team_totals",
+          "selection": "Benfica menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.48655883750769413,
+          "fairOdds": 2.055249895618609
+        },
+        {
+          "market": "correct_score",
+          "selection": "0–1",
+          "p": 0.12618921388377846,
+          "fairOdds": 7.924607573203603
+        },
+        {
+          "market": "correct_score",
+          "selection": "1–1",
+          "p": 0.10734645708855566,
+          "fairOdds": 9.3156311546924
+        },
+        {
+          "market": "correct_score",
+          "selection": "0–2",
+          "p": 0.10376216821811148,
+          "fairOdds": 9.637423900953642
+        }
+      ],
+      "marketGroups": [
+        {
+          "group": "Resultado",
+          "rows": [
+            {
+              "market": "h2h",
+              "selection": "home",
+              "label": "Arouca gana",
+              "p": 0.2095136510472953,
+              "fairOdds": 4.772958683127819
+            },
+            {
+              "market": "h2h",
+              "selection": "draw",
+              "label": "Empate",
+              "p": 0.22635811867487357,
+              "fairOdds": 4.4177783675448214
+            },
+            {
+              "market": "h2h",
+              "selection": "away",
+              "label": "Benfica gana",
+              "p": 0.5641282302778315,
+              "fairOdds": 1.7726466188502974
+            }
+          ]
+        },
+        {
+          "group": "Doble oportunidad",
+          "rows": [
+            {
+              "market": "double_chance",
+              "selection": "1x",
+              "label": "Arouca o empate",
+              "p": 0.4358717697221689,
+              "fairOdds": 2.294252735471753
+            },
+            {
+              "market": "double_chance",
+              "selection": "x2",
+              "label": "Benfica o empate",
+              "p": 0.7904863489527051,
+              "fairOdds": 1.2650439837764107
+            },
+            {
+              "market": "double_chance",
+              "selection": "12",
+              "label": "Sin empate",
+              "p": 0.7736418813251269,
+              "fairOdds": 1.2925877258443625
+            }
+          ]
+        },
+        {
+          "group": "Goles totales",
+          "rows": [
+            {
+              "market": "totals",
+              "selection": "over_1.5",
+              "label": "Más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.7381628412852035,
+              "fairOdds": 1.3547146294426256
+            },
+            {
+              "market": "totals",
+              "selection": "over_2.5",
+              "label": "Más de 2.5 goles",
+              "line": 2.5,
+              "p": 0.49629118019876284,
+              "fairOdds": 2.014946144316938
+            },
+            {
+              "market": "totals",
+              "selection": "under_2.5",
+              "label": "Menos de 2.5 goles",
+              "line": 2.5,
+              "p": 0.5037088198012372,
+              "fairOdds": 1.9852739533022246
+            },
+            {
+              "market": "totals",
+              "selection": "over_3.5",
+              "label": "Más de 3.5 goles",
+              "line": 3.5,
+              "p": 0.2769003058691363,
+              "fairOdds": 3.6114080728845503
+            },
+            {
+              "market": "totals",
+              "selection": "under_3.5",
+              "label": "Menos de 3.5 goles",
+              "line": 3.5,
+              "p": 0.7230996941308637,
+              "fairOdds": 1.3829351721714653
+            }
+          ]
+        },
+        {
+          "group": "Ambos anotan",
+          "rows": [
+            {
+              "market": "btts",
+              "selection": "yes",
+              "label": "Sí",
+              "p": 0.4939538839727158,
+              "fairOdds": 2.0244804878490164
+            },
+            {
+              "market": "btts",
+              "selection": "no",
+              "label": "No",
+              "p": 0.5060461160272842,
+              "fairOdds": 1.9761044859913193
+            }
+          ]
+        },
+        {
+          "group": "Goles por equipo (1.5)",
+          "rows": [
+            {
+              "market": "team_totals",
+              "selection": "home_over",
+              "label": "Arouca más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.24123541215605981,
+              "fairOdds": 4.145328378874495
+            },
+            {
+              "market": "team_totals",
+              "selection": "home_under",
+              "label": "Arouca menos de 1.5 goles",
+              "line": 1.5,
+              "p": 0.7587645878439402,
+              "fairOdds": 1.3179318276325203
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_over",
+              "label": "Benfica más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.5134411624923059,
+              "fairOdds": 1.9476428324248067
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_under",
+              "label": "Benfica menos de 1.5 goles",
+              "line": 1.5,
+              "p": 0.48655883750769413,
+              "fairOdds": 2.055249895618609
+            }
+          ]
+        },
+        {
+          "group": "Marcador exacto (más probables)",
+          "rows": [
+            {
+              "market": "correct_score",
+              "selection": "0-1",
+              "label": "0–1",
+              "p": 0.12618921388377846,
+              "fairOdds": 7.924607573203603
+            },
+            {
+              "market": "correct_score",
+              "selection": "1-1",
+              "label": "1–1",
+              "p": 0.10734645708855566,
+              "fairOdds": 9.3156311546924
+            },
+            {
+              "market": "correct_score",
+              "selection": "0-2",
+              "label": "0–2",
+              "p": 0.10376216821811148,
+              "fairOdds": 9.637423900953642
+            }
+          ]
+        }
+      ],
+      "mostLikelyScore": {
+        "home": 0,
+        "away": 1,
+        "p": 0.12618921388377846
+      },
+      "factors": [
+        {
+          "key": "home_attack",
+          "label": "Ataque local",
+          "value": "0.92 goles/partido",
+          "detail": "9 % menos que la media · 14 partidos"
+        },
+        {
+          "key": "away_defense",
+          "label": "Defensa visitante",
+          "value": "1.01 concedidos/partido",
+          "detail": "21 % menos que la media · 13 partidos"
+        },
+        {
+          "key": "away_attack",
+          "label": "Ataque visitante",
+          "value": "1.72 goles/partido",
+          "detail": "65 % más que la media · ajustado por rival"
+        },
+        {
+          "key": "home_defense",
+          "label": "Defensa local",
+          "value": "1.04 concedidos/partido",
+          "detail": "19 % menos que la media · ajustado por rival"
+        },
+        {
+          "key": "home_advantage",
+          "label": "Localía",
+          "value": "×1.02",
+          "detail": "estimada de 120 partidos"
+        },
+        {
+          "key": "uncertainty",
+          "label": "Intervalo 90%",
+          "value": "goles 2.0–3.7",
+          "detail": "local 10%–40% · 120 partidos"
+        },
+        {
+          "key": "home_position",
+          "label": "Posición local",
+          "value": "5.º · 22 pts",
+          "detail": "de 18 equipos"
+        },
+        {
+          "key": "away_position",
+          "label": "Posición visitante",
+          "value": "2.º · 34 pts",
+          "detail": "de 18 equipos"
+        },
+        {
+          "key": "home_form",
+          "label": "Forma local",
+          "value": "G-P-E-P-E · 5 pts",
+          "detail": "4 goles a favor · 5 en contra"
+        },
+        {
+          "key": "away_form",
+          "label": "Forma visitante",
+          "value": "G-G-G-G-G · 15 pts",
+          "detail": "14 goles a favor · 3 en contra"
+        }
+      ],
+      "steps": [
+        "Sincronizando Liga Portugal Betclic · corte 13 dic 2026, 02:34",
+        "Fuerza ajustada por rival · ARO 0.91 / 0.81 · BEN 1.65 / 0.79",
+        "Ponderando 105.3 partidos por antigüedad y calidad del rival",
+        "Proyección de goles 0.94 – 1.72 · total 2.66",
+        "Simulando 121 marcadores con incertidumbre del ajuste",
+        "20 mercados listos · marcador proyectado 0–1"
+      ],
+      "inputsAsOf": "2026-12-13T02:34:48.772Z",
+      "publishedAt": "2026-12-13T02:34:48.772Z",
+      "source": "pitchlab-football-v2",
+      "picks": [
+        {
+          "profile": "conservadora",
+          "market": "double_chance",
+          "selection": "x2",
+          "label": "Benfica o empate",
+          "p": 0.7904863489527051,
+          "fairOdds": 1.2650439837764107
+        },
+        {
+          "profile": "intermedia",
+          "market": "h2h",
+          "selection": "away",
+          "label": "Benfica gana",
+          "p": 0.5641282302778315,
+          "fairOdds": 1.7726466188502974
+        },
+        {
+          "profile": "arriesgada",
+          "market": "team_totals",
+          "selection": "away_over",
+          "label": "Benfica más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.5134411624923059,
+          "fairOdds": 1.9476428324248067
+        }
+      ],
+      "confidence": {
+        "score": 66,
+        "level": "alta",
+        "reasons": [
+          "Muestra suficiente"
+        ]
+      },
+      "projectedScore": {
+        "home": 0,
+        "away": 1,
+        "p": 0.12618921388377846
+      },
+      "insights": {
+        "why": [
+          "Benfica gana en 56% de los escenarios; el empate, en 23%.",
+          "Benfica anota 65 % más que la media.",
+          "Benfica concede 21 % menos que la media."
+        ],
+        "restDays": {
+          "home": 30
+        }
+      },
+      "picksAt": "2026-12-13T02:34:48.772Z",
+      "matchContext": {
+        "stageName": "Regular season"
+      }
+    },
+    "liga-portugal-2027-01-10-sporting-braga-porto-xf9m5k": {
+      "game": "liga-portugal-2027-01-10-sporting-braga-porto-xf9m5k",
+      "model": {
+        "id": "pitchlab-statistical-liga-portugal",
+        "version": "2.0.0",
+        "status": "candidate",
+        "label": "Modelo PitchLab · en validación"
+      },
+      "projection": {
+        "home": 0.910830400471663,
+        "away": 1.7526874985952454,
+        "total": 2.6635178990669086,
+        "margin": -0.8418570981235824
+      },
+      "x12": [
+        0.1990473782004944,
+        0.22297391683317266,
+        0.5779787049663336
+      ],
+      "probabilities": [
+        {
+          "market": "h2h",
+          "selection": "Sporting Braga gana",
+          "p": 0.1990473782004944,
+          "fairOdds": 5.023929523918322
+        },
+        {
+          "market": "h2h",
+          "selection": "Empate",
+          "p": 0.22297391683317266,
+          "fairOdds": 4.484829500251333
+        },
+        {
+          "market": "h2h",
+          "selection": "Porto gana",
+          "p": 0.5779787049663336,
+          "fairOdds": 1.7301675501318832
+        },
+        {
+          "market": "double_chance",
+          "selection": "Sporting Braga o empate",
+          "p": 0.42202129503366703,
+          "fairOdds": 2.3695486738891325
+        },
+        {
+          "market": "double_chance",
+          "selection": "Porto o empate",
+          "p": 0.8009526217995063,
+          "fairOdds": 1.2485132987682748
+        },
+        {
+          "market": "double_chance",
+          "selection": "Sin empate",
+          "p": 0.7770260831668281,
+          "fairOdds": 1.2869580850161748
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.7390790389558746,
+          "fairOdds": 1.3530352604949243
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 2.5 goles",
+          "line": 2.5,
+          "p": 0.49739563386652064,
+          "fairOdds": 2.0104720104325575
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 2.5 goles",
+          "line": 2.5,
+          "p": 0.5026043661334794,
+          "fairOdds": 1.9896365160791791
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 3.5 goles",
+          "line": 3.5,
+          "p": 0.27787995726891934,
+          "fairOdds": 3.5986762407345787
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 3.5 goles",
+          "line": 3.5,
+          "p": 0.7221200427310807,
+          "fairOdds": 1.3848113067433616
+        },
+        {
+          "market": "btts",
+          "selection": "Sí",
+          "p": 0.48864099284167545,
+          "fairOdds": 2.0464922400073995
+        },
+        {
+          "market": "btts",
+          "selection": "No",
+          "p": 0.5113590071583245,
+          "fairOdds": 1.95557325871134
+        },
+        {
+          "market": "team_totals",
+          "selection": "Sporting Braga más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.2314829147845846,
+          "fairOdds": 4.319973251289793
+        },
+        {
+          "market": "team_totals",
+          "selection": "Sporting Braga menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.7685170852154154,
+          "fairOdds": 1.3012072460558244
+        },
+        {
+          "market": "team_totals",
+          "selection": "Porto más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.522937304398677,
+          "fairOdds": 1.912275126651932
+        },
+        {
+          "market": "team_totals",
+          "selection": "Porto menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.477062695601323,
+          "fairOdds": 2.0961605449772813
+        },
+        {
+          "market": "correct_score",
+          "selection": "0–1",
+          "p": 0.12773082141671147,
+          "fairOdds": 7.828963979943266
+        },
+        {
+          "market": "correct_score",
+          "selection": "0–2",
+          "p": 0.1070604129988651,
+          "fairOdds": 9.34052066481941
+        },
+        {
+          "market": "correct_score",
+          "selection": "1–1",
+          "p": 0.10570987124441207,
+          "fairOdds": 9.459854488781822
+        }
+      ],
+      "marketGroups": [
+        {
+          "group": "Resultado",
+          "rows": [
+            {
+              "market": "h2h",
+              "selection": "home",
+              "label": "Sporting Braga gana",
+              "p": 0.1990473782004944,
+              "fairOdds": 5.023929523918322
+            },
+            {
+              "market": "h2h",
+              "selection": "draw",
+              "label": "Empate",
+              "p": 0.22297391683317266,
+              "fairOdds": 4.484829500251333
+            },
+            {
+              "market": "h2h",
+              "selection": "away",
+              "label": "Porto gana",
+              "p": 0.5779787049663336,
+              "fairOdds": 1.7301675501318832
+            }
+          ]
+        },
+        {
+          "group": "Doble oportunidad",
+          "rows": [
+            {
+              "market": "double_chance",
+              "selection": "1x",
+              "label": "Sporting Braga o empate",
+              "p": 0.42202129503366703,
+              "fairOdds": 2.3695486738891325
+            },
+            {
+              "market": "double_chance",
+              "selection": "x2",
+              "label": "Porto o empate",
+              "p": 0.8009526217995063,
+              "fairOdds": 1.2485132987682748
+            },
+            {
+              "market": "double_chance",
+              "selection": "12",
+              "label": "Sin empate",
+              "p": 0.7770260831668281,
+              "fairOdds": 1.2869580850161748
+            }
+          ]
+        },
+        {
+          "group": "Goles totales",
+          "rows": [
+            {
+              "market": "totals",
+              "selection": "over_1.5",
+              "label": "Más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.7390790389558746,
+              "fairOdds": 1.3530352604949243
+            },
+            {
+              "market": "totals",
+              "selection": "over_2.5",
+              "label": "Más de 2.5 goles",
+              "line": 2.5,
+              "p": 0.49739563386652064,
+              "fairOdds": 2.0104720104325575
+            },
+            {
+              "market": "totals",
+              "selection": "under_2.5",
+              "label": "Menos de 2.5 goles",
+              "line": 2.5,
+              "p": 0.5026043661334794,
+              "fairOdds": 1.9896365160791791
+            },
+            {
+              "market": "totals",
+              "selection": "over_3.5",
+              "label": "Más de 3.5 goles",
+              "line": 3.5,
+              "p": 0.27787995726891934,
+              "fairOdds": 3.5986762407345787
+            },
+            {
+              "market": "totals",
+              "selection": "under_3.5",
+              "label": "Menos de 3.5 goles",
+              "line": 3.5,
+              "p": 0.7221200427310807,
+              "fairOdds": 1.3848113067433616
+            }
+          ]
+        },
+        {
+          "group": "Ambos anotan",
+          "rows": [
+            {
+              "market": "btts",
+              "selection": "yes",
+              "label": "Sí",
+              "p": 0.48864099284167545,
+              "fairOdds": 2.0464922400073995
+            },
+            {
+              "market": "btts",
+              "selection": "no",
+              "label": "No",
+              "p": 0.5113590071583245,
+              "fairOdds": 1.95557325871134
+            }
+          ]
+        },
+        {
+          "group": "Goles por equipo (1.5)",
+          "rows": [
+            {
+              "market": "team_totals",
+              "selection": "home_over",
+              "label": "Sporting Braga más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.2314829147845846,
+              "fairOdds": 4.319973251289793
+            },
+            {
+              "market": "team_totals",
+              "selection": "home_under",
+              "label": "Sporting Braga menos de 1.5 goles",
+              "line": 1.5,
+              "p": 0.7685170852154154,
+              "fairOdds": 1.3012072460558244
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_over",
+              "label": "Porto más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.522937304398677,
+              "fairOdds": 1.912275126651932
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_under",
+              "label": "Porto menos de 1.5 goles",
+              "line": 1.5,
+              "p": 0.477062695601323,
+              "fairOdds": 2.0961605449772813
+            }
+          ]
+        },
+        {
+          "group": "Marcador exacto (más probables)",
+          "rows": [
+            {
+              "market": "correct_score",
+              "selection": "0-1",
+              "label": "0–1",
+              "p": 0.12773082141671147,
+              "fairOdds": 7.828963979943266
+            },
+            {
+              "market": "correct_score",
+              "selection": "0-2",
+              "label": "0–2",
+              "p": 0.1070604129988651,
+              "fairOdds": 9.34052066481941
+            },
+            {
+              "market": "correct_score",
+              "selection": "1-1",
+              "label": "1–1",
+              "p": 0.10570987124441207,
+              "fairOdds": 9.459854488781822
+            }
+          ]
+        }
+      ],
+      "mostLikelyScore": {
+        "home": 0,
+        "away": 1,
+        "p": 0.12773082141671147
+      },
+      "factors": [
+        {
+          "key": "home_attack",
+          "label": "Ataque local",
+          "value": "0.89 goles/partido",
+          "detail": "en la media de la liga · 13 partidos"
+        },
+        {
+          "key": "away_defense",
+          "label": "Defensa visitante",
+          "value": "0.89 concedidos/partido",
+          "detail": "31 % menos que la media · 13 partidos"
+        },
+        {
+          "key": "away_attack",
+          "label": "Ataque visitante",
+          "value": "1.75 goles/partido",
+          "detail": "45 % más que la media · ajustado por rival"
+        },
+        {
+          "key": "home_defense",
+          "label": "Defensa local",
+          "value": "1.20 concedidos/partido",
+          "detail": "6 % menos que la media · ajustado por rival"
+        },
+        {
+          "key": "home_advantage",
+          "label": "Localía",
+          "value": "×1.02",
+          "detail": "estimada de 120 partidos"
+        },
+        {
+          "key": "uncertainty",
+          "label": "Intervalo 90%",
+          "value": "goles 1.9–3.8",
+          "detail": "local 8%–36% · 120 partidos"
+        },
+        {
+          "key": "home_position",
+          "label": "Posición local",
+          "value": "6.º · 21 pts",
+          "detail": "de 18 equipos"
+        },
+        {
+          "key": "away_position",
+          "label": "Posición visitante",
+          "value": "1.º · 37 pts",
+          "detail": "de 18 equipos"
+        },
+        {
+          "key": "home_form",
+          "label": "Forma local",
+          "value": "P-G-G-E-G · 10 pts",
+          "detail": "8 goles a favor · 4 en contra"
+        },
+        {
+          "key": "away_form",
+          "label": "Forma visitante",
+          "value": "G-G-G-G-E · 13 pts",
+          "detail": "11 goles a favor · 3 en contra"
+        }
+      ],
+      "steps": [
+        "Sincronizando Liga Portugal Betclic · corte 13 dic 2026, 02:34",
+        "Fuerza ajustada por rival · SPO 1.00 / 0.94 · POR 1.45 / 0.69",
+        "Ponderando 105.3 partidos por antigüedad y calidad del rival",
+        "Proyección de goles 0.91 – 1.75 · total 2.66",
+        "Simulando 121 marcadores con incertidumbre del ajuste",
+        "20 mercados listos · marcador proyectado 0–1"
+      ],
+      "inputsAsOf": "2026-12-13T02:34:48.772Z",
+      "publishedAt": "2026-12-13T02:34:48.772Z",
+      "source": "pitchlab-football-v2",
+      "picks": [
+        {
+          "profile": "conservadora",
+          "market": "double_chance",
+          "selection": "x2",
+          "label": "Porto o empate",
+          "p": 0.8009526217995063,
+          "fairOdds": 1.2485132987682748
+        },
+        {
+          "profile": "intermedia",
+          "market": "h2h",
+          "selection": "away",
+          "label": "Porto gana",
+          "p": 0.5779787049663336,
+          "fairOdds": 1.7301675501318832
+        },
+        {
+          "profile": "arriesgada",
+          "market": "btts",
+          "selection": "no",
+          "label": "Ambos anotan: No",
+          "p": 0.5113590071583245,
+          "fairOdds": 1.95557325871134
+        }
+      ],
+      "confidence": {
+        "score": 69,
+        "level": "alta",
+        "reasons": [
+          "Muestra suficiente"
+        ]
+      },
+      "projectedScore": {
+        "home": 0,
+        "away": 1,
+        "p": 0.12773082141671147
+      },
+      "insights": {
+        "why": [
+          "Porto gana en 58% de los escenarios; el empate, en 22%.",
+          "Porto anota 45 % más que la media.",
+          "Porto concede 31 % menos que la media."
+        ]
+      },
+      "picksAt": "2026-12-13T02:34:48.772Z",
+      "matchContext": {
+        "stageName": "Regular season"
+      }
+    },
+    "liga-portugal-2027-01-11-famalicao-vitoria-phy7jv": {
+      "game": "liga-portugal-2027-01-11-famalicao-vitoria-phy7jv",
+      "model": {
+        "id": "pitchlab-statistical-liga-portugal",
+        "version": "2.0.0",
+        "status": "candidate",
+        "label": "Modelo PitchLab · en validación"
+      },
+      "projection": {
+        "home": 1.1708344939442856,
+        "away": 1.1526037602673338,
+        "total": 2.323438254211619,
+        "margin": 0.018230733676951827
+      },
+      "x12": [
+        0.3701052444347009,
+        0.2687568065184421,
+        0.3611379490468571
+      ],
+      "probabilities": [
+        {
+          "market": "h2h",
+          "selection": "Famalicão gana",
+          "p": 0.3701052444347009,
+          "fairOdds": 2.7019341526148892
+        },
+        {
+          "market": "h2h",
+          "selection": "Empate",
+          "p": 0.2687568065184421,
+          "fairOdds": 3.720835996506678
+        },
+        {
+          "market": "h2h",
+          "selection": "Vitória gana",
+          "p": 0.3611379490468571,
+          "fairOdds": 2.769024974083384
+        },
+        {
+          "market": "double_chance",
+          "selection": "Famalicão o empate",
+          "p": 0.638862050953143,
+          "fairOdds": 1.5652831444723652
+        },
+        {
+          "market": "double_chance",
+          "selection": "Vitória o empate",
+          "p": 0.6298947555652992,
+          "fairOdds": 1.5875667977304395
+        },
+        {
+          "market": "double_chance",
+          "selection": "Sin empate",
+          "p": 0.731243193481558,
+          "fairOdds": 1.3675340966099812
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.6679065124191934,
+          "fairOdds": 1.4972155255350723
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 2.5 goles",
+          "line": 2.5,
+          "p": 0.41016688101366405,
+          "fairOdds": 2.4380320457094307
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 2.5 goles",
+          "line": 2.5,
+          "p": 0.589833118986336,
+          "fairOdds": 1.6953947952576158
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 3.5 goles",
+          "line": 3.5,
+          "p": 0.20543485575450093,
+          "fairOdds": 4.867723134554253
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 3.5 goles",
+          "line": 3.5,
+          "p": 0.7945651442454991,
+          "fairOdds": 1.2585500474597047
+        },
+        {
+          "market": "btts",
+          "selection": "Sí",
+          "p": 0.46540652011549466,
+          "fairOdds": 2.1486591974513836
+        },
+        {
+          "market": "btts",
+          "selection": "No",
+          "p": 0.5345934798845053,
+          "fairOdds": 1.870580240178092
+        },
+        {
+          "market": "team_totals",
+          "selection": "Famalicão más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.326806715455932,
+          "fairOdds": 3.0599126416508544
+        },
+        {
+          "market": "team_totals",
+          "selection": "Famalicão menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.673193284544068,
+          "fairOdds": 1.4854574799825395
+        },
+        {
+          "market": "team_totals",
+          "selection": "Vitória más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.3201788688643019,
+          "fairOdds": 3.1232542095831426
+        },
+        {
+          "market": "team_totals",
+          "selection": "Vitória menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.6798211311356981,
+          "fairOdds": 1.470975164201525
+        },
+        {
+          "market": "correct_score",
+          "selection": "1–1",
+          "p": 0.1255575325908977,
+          "fairOdds": 7.964476358883904
+        },
+        {
+          "market": "correct_score",
+          "selection": "1–0",
+          "p": 0.12127547199815486,
+          "fairOdds": 8.245690439491462
+        },
+        {
+          "market": "correct_score",
+          "selection": "0–1",
+          "p": 0.11949002166710389,
+          "fairOdds": 8.368899645745936
+        }
+      ],
+      "marketGroups": [
+        {
+          "group": "Resultado",
+          "rows": [
+            {
+              "market": "h2h",
+              "selection": "home",
+              "label": "Famalicão gana",
+              "p": 0.3701052444347009,
+              "fairOdds": 2.7019341526148892
+            },
+            {
+              "market": "h2h",
+              "selection": "draw",
+              "label": "Empate",
+              "p": 0.2687568065184421,
+              "fairOdds": 3.720835996506678
+            },
+            {
+              "market": "h2h",
+              "selection": "away",
+              "label": "Vitória gana",
+              "p": 0.3611379490468571,
+              "fairOdds": 2.769024974083384
+            }
+          ]
+        },
+        {
+          "group": "Doble oportunidad",
+          "rows": [
+            {
+              "market": "double_chance",
+              "selection": "1x",
+              "label": "Famalicão o empate",
+              "p": 0.638862050953143,
+              "fairOdds": 1.5652831444723652
+            },
+            {
+              "market": "double_chance",
+              "selection": "x2",
+              "label": "Vitória o empate",
+              "p": 0.6298947555652992,
+              "fairOdds": 1.5875667977304395
+            },
+            {
+              "market": "double_chance",
+              "selection": "12",
+              "label": "Sin empate",
+              "p": 0.731243193481558,
+              "fairOdds": 1.3675340966099812
+            }
+          ]
+        },
+        {
+          "group": "Goles totales",
+          "rows": [
+            {
+              "market": "totals",
+              "selection": "over_1.5",
+              "label": "Más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.6679065124191934,
+              "fairOdds": 1.4972155255350723
+            },
+            {
+              "market": "totals",
+              "selection": "over_2.5",
+              "label": "Más de 2.5 goles",
+              "line": 2.5,
+              "p": 0.41016688101366405,
+              "fairOdds": 2.4380320457094307
+            },
+            {
+              "market": "totals",
+              "selection": "under_2.5",
+              "label": "Menos de 2.5 goles",
+              "line": 2.5,
+              "p": 0.589833118986336,
+              "fairOdds": 1.6953947952576158
+            },
+            {
+              "market": "totals",
+              "selection": "over_3.5",
+              "label": "Más de 3.5 goles",
+              "line": 3.5,
+              "p": 0.20543485575450093,
+              "fairOdds": 4.867723134554253
+            },
+            {
+              "market": "totals",
+              "selection": "under_3.5",
+              "label": "Menos de 3.5 goles",
+              "line": 3.5,
+              "p": 0.7945651442454991,
+              "fairOdds": 1.2585500474597047
+            }
+          ]
+        },
+        {
+          "group": "Ambos anotan",
+          "rows": [
+            {
+              "market": "btts",
+              "selection": "yes",
+              "label": "Sí",
+              "p": 0.46540652011549466,
+              "fairOdds": 2.1486591974513836
+            },
+            {
+              "market": "btts",
+              "selection": "no",
+              "label": "No",
+              "p": 0.5345934798845053,
+              "fairOdds": 1.870580240178092
+            }
+          ]
+        },
+        {
+          "group": "Goles por equipo (1.5)",
+          "rows": [
+            {
+              "market": "team_totals",
+              "selection": "home_over",
+              "label": "Famalicão más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.326806715455932,
+              "fairOdds": 3.0599126416508544
+            },
+            {
+              "market": "team_totals",
+              "selection": "home_under",
+              "label": "Famalicão menos de 1.5 goles",
+              "line": 1.5,
+              "p": 0.673193284544068,
+              "fairOdds": 1.4854574799825395
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_over",
+              "label": "Vitória más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.3201788688643019,
+              "fairOdds": 3.1232542095831426
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_under",
+              "label": "Vitória menos de 1.5 goles",
+              "line": 1.5,
+              "p": 0.6798211311356981,
+              "fairOdds": 1.470975164201525
+            }
+          ]
+        },
+        {
+          "group": "Marcador exacto (más probables)",
+          "rows": [
+            {
+              "market": "correct_score",
+              "selection": "1-1",
+              "label": "1–1",
+              "p": 0.1255575325908977,
+              "fairOdds": 7.964476358883904
+            },
+            {
+              "market": "correct_score",
+              "selection": "1-0",
+              "label": "1–0",
+              "p": 0.12127547199815486,
+              "fairOdds": 8.245690439491462
+            },
+            {
+              "market": "correct_score",
+              "selection": "0-1",
+              "label": "0–1",
+              "p": 0.11949002166710389,
+              "fairOdds": 8.368899645745936
+            }
+          ]
+        }
+      ],
+      "mostLikelyScore": {
+        "home": 1,
+        "away": 1,
+        "p": 0.1255575325908977
+      },
+      "factors": [
+        {
+          "key": "home_attack",
+          "label": "Ataque local",
+          "value": "1.14 goles/partido",
+          "detail": "4 % más que la media · 13 partidos"
+        },
+        {
+          "key": "away_defense",
+          "label": "Defensa visitante",
+          "value": "1.10 concedidos/partido",
+          "detail": "15 % menos que la media · 13 partidos"
+        },
+        {
+          "key": "away_attack",
+          "label": "Ataque visitante",
+          "value": "1.15 goles/partido",
+          "detail": "16 % menos que la media · ajustado por rival"
+        },
+        {
+          "key": "home_defense",
+          "label": "Defensa local",
+          "value": "1.37 concedidos/partido",
+          "detail": "7 % más que la media · ajustado por rival"
+        },
+        {
+          "key": "home_advantage",
+          "label": "Localía",
+          "value": "×1.02",
+          "detail": "estimada de 120 partidos"
+        },
+        {
+          "key": "uncertainty",
+          "label": "Intervalo 90%",
+          "value": "goles 1.7–3.3",
+          "detail": "local 20%–59% · 120 partidos"
+        },
+        {
+          "key": "home_position",
+          "label": "Posición local",
+          "value": "10.º · 16 pts",
+          "detail": "de 18 equipos"
+        },
+        {
+          "key": "away_position",
+          "label": "Posición visitante",
+          "value": "15.º · 11 pts",
+          "detail": "de 18 equipos"
+        },
+        {
+          "key": "home_form",
+          "label": "Forma local",
+          "value": "G-P-G-P-G · 9 pts",
+          "detail": "8 goles a favor · 8 en contra"
+        },
+        {
+          "key": "away_form",
+          "label": "Forma visitante",
+          "value": "G-E-P-E-E · 6 pts",
+          "detail": "7 goles a favor · 3 en contra"
+        }
+      ],
+      "steps": [
+        "Sincronizando Liga Portugal Betclic · corte 13 dic 2026, 02:34",
+        "Fuerza ajustada por rival · FAM 1.04 / 1.07 · VIT 0.84 / 0.85",
+        "Ponderando 105.3 partidos por antigüedad y calidad del rival",
+        "Proyección de goles 1.17 – 1.15 · total 2.32",
+        "Simulando 121 marcadores con incertidumbre del ajuste",
+        "20 mercados listos · marcador proyectado 1–0"
+      ],
+      "inputsAsOf": "2026-12-13T02:34:48.772Z",
+      "publishedAt": "2026-12-13T02:34:48.772Z",
+      "source": "pitchlab-football-v2",
+      "picks": [
+        {
+          "profile": "conservadora",
+          "market": "totals",
+          "selection": "under_3.5",
+          "label": "Menos de 3.5 goles",
+          "line": 3.5,
+          "p": 0.7945651442454991,
+          "fairOdds": 1.2585500474597047
+        },
+        {
+          "profile": "intermedia",
+          "market": "team_totals",
+          "selection": "away_under",
+          "label": "Vitória menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.6798211311356981,
+          "fairOdds": 1.470975164201525
+        },
+        {
+          "profile": "arriesgada",
+          "market": "btts",
+          "selection": "yes",
+          "label": "Ambos anotan: Sí",
+          "p": 0.46540652011549466,
+          "fairOdds": 2.1486591974513836
+        }
+      ],
+      "confidence": {
+        "score": 34,
+        "level": "baja",
+        "reasons": [
+          "Partido parejo",
+          "Muestra suficiente"
+        ]
+      },
+      "projectedScore": {
+        "home": 1,
+        "away": 0,
+        "p": 0.12127547199815486
+      },
+      "insights": {
+        "why": [
+          "Se esperan 2.3 goles: 1.2 de Famalicão y 1.2 de Vitória.",
+          "Vitória anota 16 % menos que la media.",
+          "Vitória concede 15 % menos que la media."
+        ]
+      },
+      "picksAt": "2026-12-13T02:34:48.772Z",
+      "matchContext": {
+        "stageName": "Regular season"
+      }
     }
   },
   "standings": [
@@ -24452,18 +24432,18 @@
       "name": "Sporting CP",
       "shortName": "Sporting CP",
       "code": "SPO",
-      "played": 13,
-      "won": 8,
+      "played": 14,
+      "won": 9,
       "drawn": 3,
       "lost": 2,
-      "goalsFor": 27,
+      "goalsFor": 31,
       "goalsAgainst": 15,
-      "points": 27,
+      "points": 30,
       "form": [
-        "L",
         "W",
         "W",
         "L",
+        "W",
         "W"
       ]
     },
@@ -24472,19 +24452,19 @@
       "name": "Santa Clara",
       "shortName": "Santa Clara",
       "code": "SAN",
-      "played": 13,
+      "played": 14,
       "won": 7,
       "drawn": 4,
-      "lost": 2,
+      "lost": 3,
       "goalsFor": 20,
-      "goalsAgainst": 10,
+      "goalsAgainst": 12,
       "points": 25,
       "form": [
-        "L",
         "W",
         "L",
         "W",
-        "D"
+        "D",
+        "L"
       ]
     },
     {
@@ -24492,39 +24472,19 @@
       "name": "FC Arouca",
       "shortName": "Arouca",
       "code": "ARO",
-      "played": 13,
+      "played": 14,
       "won": 6,
-      "drawn": 3,
+      "drawn": 4,
       "lost": 4,
-      "goalsFor": 15,
-      "goalsAgainst": 11,
-      "points": 21,
+      "goalsFor": 16,
+      "goalsAgainst": 12,
+      "points": 22,
       "form": [
-        "W",
         "W",
         "L",
         "D",
-        "L"
-      ]
-    },
-    {
-      "teamId": "liga-portugal.gil-vicente",
-      "name": "Gil Vicente",
-      "shortName": "Gil Vicente",
-      "code": "GIL",
-      "played": 13,
-      "won": 6,
-      "drawn": 3,
-      "lost": 4,
-      "goalsFor": 14,
-      "goalsAgainst": 10,
-      "points": 21,
-      "form": [
         "L",
-        "D",
-        "W",
-        "W",
-        "L"
+        "D"
       ]
     },
     {
@@ -24548,23 +24508,43 @@
       ]
     },
     {
+      "teamId": "liga-portugal.gil-vicente",
+      "name": "Gil Vicente",
+      "shortName": "Gil Vicente",
+      "code": "GIL",
+      "played": 14,
+      "won": 6,
+      "drawn": 3,
+      "lost": 5,
+      "goalsFor": 14,
+      "goalsAgainst": 14,
+      "points": 21,
+      "form": [
+        "D",
+        "W",
+        "W",
+        "L",
+        "L"
+      ]
+    },
+    {
       "teamId": "liga-portugal.academico-viseu",
       "name": "Académico Viseu FC",
       "shortName": "Académico Viseu",
       "code": "ACA",
-      "played": 13,
+      "played": 14,
       "won": 6,
-      "drawn": 2,
+      "drawn": 3,
       "lost": 5,
-      "goalsFor": 17,
-      "goalsAgainst": 18,
-      "points": 20,
+      "goalsFor": 18,
+      "goalsAgainst": 19,
+      "points": 21,
       "form": [
         "W",
-        "W",
         "L",
         "L",
-        "L"
+        "L",
+        "D"
       ]
     },
     {
@@ -24668,6 +24648,26 @@
       ]
     },
     {
+      "teamId": "liga-portugal.rio-ave",
+      "name": "Rio Ave",
+      "shortName": "Rio Ave",
+      "code": "RIO",
+      "played": 14,
+      "won": 3,
+      "drawn": 3,
+      "lost": 8,
+      "goalsFor": 13,
+      "goalsAgainst": 27,
+      "points": 12,
+      "form": [
+        "L",
+        "L",
+        "D",
+        "D",
+        "W"
+      ]
+    },
+    {
       "teamId": "liga-portugal.vitoria",
       "name": "Vitória SC",
       "shortName": "Vitória",
@@ -24708,36 +24708,16 @@
       ]
     },
     {
-      "teamId": "liga-portugal.rio-ave",
-      "name": "Rio Ave",
-      "shortName": "Rio Ave",
-      "code": "RIO",
-      "played": 13,
-      "won": 2,
-      "drawn": 3,
-      "lost": 8,
-      "goalsFor": 11,
-      "goalsAgainst": 26,
-      "points": 9,
-      "form": [
-        "L",
-        "L",
-        "L",
-        "D",
-        "D"
-      ]
-    },
-    {
       "teamId": "liga-portugal.cs-maritimo",
       "name": "CS Marítimo",
       "shortName": "CS Marítimo",
       "code": "CSM",
-      "played": 12,
+      "played": 13,
       "won": 2,
       "drawn": 2,
-      "lost": 8,
-      "goalsFor": 12,
-      "goalsAgainst": 26,
+      "lost": 9,
+      "goalsFor": 13,
+      "goalsAgainst": 28,
       "points": 8,
       "form": [
         "L",
@@ -24752,19 +24732,19 @@
       "name": "Estoril Praia",
       "shortName": "Estoril Praia",
       "code": "EST",
-      "played": 12,
-      "won": 0,
+      "played": 13,
+      "won": 1,
       "drawn": 3,
       "lost": 9,
-      "goalsFor": 6,
+      "goalsFor": 8,
       "goalsAgainst": 23,
-      "points": 3,
+      "points": 6,
       "form": [
         "L",
         "L",
         "L",
-        "L",
-        "D"
+        "D",
+        "W"
       ]
     }
   ]

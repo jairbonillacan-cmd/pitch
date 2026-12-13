@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "dfb-pokal",
   "season": "2026/27",
-  "updatedAt": "2026-12-12T03:58:59.689Z",
+  "updatedAt": "2026-12-13T02:34:48.772Z",
   "matches": [
     {
       "id": "dfb-pokal-2026-08-21-waldhof-mannhe-kaiserslautern-6f8hd9",
@@ -13,7 +13,11 @@
       "awayTeam": "dfb-pokal.kaiserslautern",
       "homeScore": 0,
       "awayScore": 0,
-      "neutralSite": false
+      "neutralSite": false,
+      "extraTimeScore": {
+        "home": 0,
+        "away": 1
+      }
     },
     {
       "id": "dfb-pokal-2026-08-21-preu-en-munste-karlsruher-quetwq",
@@ -79,7 +83,11 @@
       "awayTeam": "dfb-pokal.nurnberg",
       "homeScore": 1,
       "awayScore": 1,
-      "neutralSite": false
+      "neutralSite": false,
+      "extraTimeScore": {
+        "home": 0,
+        "away": 0
+      }
     },
     {
       "id": "dfb-pokal-2026-08-22-hemelingen-hannover-cniywl",
@@ -112,7 +120,11 @@
       "awayTeam": "dfb-pokal.hertha-bsc",
       "homeScore": 1,
       "awayScore": 1,
-      "neutralSite": false
+      "neutralSite": false,
+      "extraTimeScore": {
+        "home": 0,
+        "away": 0
+      }
     },
     {
       "id": "dfb-pokal-2026-08-22-lsk-hansa-lune-werder-bremen-wr9oyp",
@@ -145,7 +157,11 @@
       "awayTeam": "dfb-pokal.arminia-bielefeld",
       "homeScore": 2,
       "awayScore": 2,
-      "neutralSite": false
+      "neutralSite": false,
+      "extraTimeScore": {
+        "home": 0,
+        "away": 0
+      }
     },
     {
       "id": "dfb-pokal-2026-08-22-tsv-munchen-holstein-kiel-1hun7k",
@@ -321,7 +337,11 @@
       "awayTeam": "dfb-pokal.wolfsburg",
       "homeScore": 2,
       "awayScore": 2,
-      "neutralSite": false
+      "neutralSite": false,
+      "extraTimeScore": {
+        "home": 1,
+        "away": 1
+      }
     },
     {
       "id": "dfb-pokal-2026-08-24-hallescher-schalke-71w9n5",
@@ -332,7 +352,11 @@
       "awayTeam": "dfb-pokal.schalke",
       "homeScore": 2,
       "awayScore": 2,
-      "neutralSite": false
+      "neutralSite": false,
+      "extraTimeScore": {
+        "home": 0,
+        "away": 3
+      }
     },
     {
       "id": "dfb-pokal-2026-09-01-hamburg-eimsbu-borussia-dortm-r5gtdb",
@@ -508,7 +532,11 @@
       "awayTeam": "dfb-pokal.hoffenheim",
       "homeScore": 1,
       "awayScore": 1,
-      "neutralSite": false
+      "neutralSite": false,
+      "extraTimeScore": {
+        "home": 0,
+        "away": 0
+      }
     },
     {
       "id": "dfb-pokal-2026-10-28-bayer-leverkus-nurnberg-002v7c",
@@ -596,7 +624,11 @@
       "awayTeam": "dfb-pokal.rb-leipzig",
       "homeScore": 3,
       "awayScore": 3,
-      "neutralSite": false
+      "neutralSite": false,
+      "extraTimeScore": {
+        "home": 1,
+        "away": 2
+      }
     },
     {
       "id": "dfb-pokal-2026-12-02-bochum-augsburg-01xfr4",

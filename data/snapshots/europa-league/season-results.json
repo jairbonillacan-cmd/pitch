@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "europa-league",
   "season": "2026/27",
-  "updatedAt": "2026-12-12T03:58:59.689Z",
+  "updatedAt": "2026-12-13T02:34:48.772Z",
   "matches": [
     {
       "id": "europa-league-2026-07-16-derry-city-cska-sofia-jqpifw",
@@ -24,7 +24,11 @@
       "awayTeam": "europa-league.dynamo-kyiv",
       "homeScore": 0,
       "awayScore": 0,
-      "neutralSite": false
+      "neutralSite": false,
+      "extraTimeScore": {
+        "home": 0,
+        "away": 0
+      }
     },
     {
       "id": "europa-league-2026-07-16-nk-aluminij-ki-sheriff-tirasp-013bc3",
@@ -233,7 +237,11 @@
       "awayTeam": "europa-league.qarabag",
       "homeScore": 0,
       "awayScore": 0,
-      "neutralSite": false
+      "neutralSite": false,
+      "extraTimeScore": {
+        "home": 0,
+        "away": 0
+      }
     },
     {
       "id": "europa-league-2026-07-30-ferencvaros-tc-twente-rgk05e",
@@ -420,7 +428,11 @@
       "awayTeam": "europa-league.larne",
       "homeScore": 1,
       "awayScore": 1,
-      "neutralSite": false
+      "neutralSite": false,
+      "extraTimeScore": {
+        "home": 1,
+        "away": 0
+      }
     },
     {
       "id": "europa-league-2026-08-13-besiktas-jk-hradec-kralove-brhytn",
@@ -717,7 +729,11 @@
       "awayTeam": "europa-league.kf-egnatia",
       "homeScore": 1,
       "awayScore": 1,
-      "neutralSite": false
+      "neutralSite": false,
+      "extraTimeScore": {
+        "home": 1,
+        "away": 0
+      }
     },
     {
       "id": "europa-league-2026-08-27-omonia-nicosia-sint-truidense-8fu15u",

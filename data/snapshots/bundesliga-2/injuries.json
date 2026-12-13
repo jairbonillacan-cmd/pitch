@@ -1,10 +1,46 @@
 {
   "schemaVersion": 1,
   "league": "bundesliga-2",
-  "observedAt": "2026-12-12T03:58:59.689Z",
+  "observedAt": "2026-12-13T02:34:48.772Z",
   "source": "pitchlab-availability",
   "coverageStatus": "ok",
   "entries": [
+    {
+      "teamId": "bundesliga-2.magdeburg",
+      "player": "Lubambo Musonda",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Achilles Tendon Injury",
+      "injuryType": "Achilles Tendon Injury",
+      "reportedAt": "2026-12-13T02:34:48.772Z"
+    },
+    {
+      "teamId": "bundesliga-2.sg-dynamo-dresden",
+      "player": "Brooklyn Kevin Ezeh",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Physical Discomfort",
+      "injuryType": "Physical Discomfort",
+      "reportedAt": "2026-12-13T02:34:48.772Z"
+    },
+    {
+      "teamId": "bundesliga-2.sg-dynamo-dresden",
+      "player": "Kenneth Schmidt",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Cruciate Ligament Injury",
+      "injuryType": "Cruciate Ligament Injury",
+      "reportedAt": "2026-12-13T02:34:48.772Z"
+    },
+    {
+      "teamId": "bundesliga-2.sg-dynamo-dresden",
+      "player": "Luca Herrmann",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Physical Discomfort",
+      "injuryType": "Physical Discomfort",
+      "reportedAt": "2026-12-13T02:34:48.772Z"
+    },
     {
       "teamId": "bundesliga-2.karlsruher",
       "player": "Moritz Broschinski",
@@ -12,7 +48,25 @@
       "status": "Baja",
       "detail": "Ankle Injury",
       "injuryType": "Ankle Injury",
-      "reportedAt": "2026-12-12T03:58:59.689Z"
+      "reportedAt": "2026-12-13T02:34:48.772Z"
+    },
+    {
+      "teamId": "bundesliga-2.nurnberg",
+      "player": "Finn Ole Becker",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Unknown",
+      "injuryType": "Unknown",
+      "reportedAt": "2026-12-13T02:34:48.772Z"
+    },
+    {
+      "teamId": "bundesliga-2.nurnberg",
+      "player": "Mohamed Ali Zoma",
+      "position": "Delantero",
+      "status": "Baja",
+      "detail": "Dislocated Shoulder",
+      "injuryType": "Dislocated Shoulder",
+      "reportedAt": "2026-12-13T02:34:48.772Z"
     }
   ]
 }

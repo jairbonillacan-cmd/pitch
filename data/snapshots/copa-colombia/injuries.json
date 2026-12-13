@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "league": "copa-colombia",
-  "observedAt": "2026-12-12T03:58:59.689Z",
+  "observedAt": "2026-12-13T02:34:48.772Z",
   "source": "pitchlab-availability",
   "coverageStatus": "ok",
   "entries": [
@@ -12,7 +12,16 @@
       "status": "Baja",
       "detail": "Cruciate Ligament Injury",
       "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-12-12T03:58:59.689Z"
+      "reportedAt": "2026-12-13T02:34:48.772Z"
+    },
+    {
+      "teamId": "copa-colombia.america-cali",
+      "player": "Jhon Murillo",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Knock Injury",
+      "injuryType": "Knock Injury",
+      "reportedAt": "2026-12-13T02:34:48.772Z"
     },
     {
       "teamId": "copa-colombia.america-cali",
@@ -21,7 +30,7 @@
       "status": "Baja",
       "detail": "Ligament Injury",
       "injuryType": "Ligament Injury",
-      "reportedAt": "2026-12-12T03:58:59.689Z"
+      "reportedAt": "2026-12-13T02:34:48.772Z"
     }
   ]
 }

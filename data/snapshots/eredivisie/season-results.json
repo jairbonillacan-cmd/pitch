@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "eredivisie",
   "season": "2026/27",
-  "updatedAt": "2026-12-12T03:58:59.689Z",
+  "updatedAt": "2026-12-13T02:34:48.772Z",
   "matches": [
     {
       "id": "eredivisie-2026-08-07-cambuur-excelsior-dhnxi3",
@@ -1476,6 +1476,39 @@
       "awayTeam": "eredivisie.utrecht",
       "homeScore": 4,
       "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "eredivisie-2026-12-12-utrecht-fortuna-sittar-4tsc7t",
+      "date": "2026-12-12",
+      "startTime": "2026-12-12T15:30:00.000Z",
+      "round": "Regular season · Matchday 16",
+      "homeTeam": "eredivisie.utrecht",
+      "awayTeam": "eredivisie.fortuna-sittard",
+      "homeScore": 1,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "eredivisie-2026-12-12-heerenveen-go-ahead-eagle-srvh20",
+      "date": "2026-12-12",
+      "startTime": "2026-12-12T17:45:00.000Z",
+      "round": "Regular season · Matchday 16",
+      "homeTeam": "eredivisie.heerenveen",
+      "awayTeam": "eredivisie.go-ahead-eagles",
+      "homeScore": 3,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "eredivisie-2026-12-12-pec-zwolle-excelsior-goxkpj",
+      "date": "2026-12-12",
+      "startTime": "2026-12-12T20:00:00.000Z",
+      "round": "Regular season · Matchday 16",
+      "homeTeam": "eredivisie.pec-zwolle",
+      "awayTeam": "eredivisie.excelsior",
+      "homeScore": 0,
+      "awayScore": 2,
       "neutralSite": false
     }
   ]

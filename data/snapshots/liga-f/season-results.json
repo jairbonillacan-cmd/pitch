@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "liga-f",
   "season": "2026/27",
-  "updatedAt": "2026-12-12T03:58:59.689Z",
+  "updatedAt": "2026-12-13T02:34:48.772Z",
   "matches": [
     {
       "id": "liga-f-2026-08-29-real-sociedad-logrono-united-3z20hf",
@@ -1135,6 +1135,39 @@
       "awayTeam": "liga-f.granada",
       "homeScore": 1,
       "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "liga-f-2026-12-12-madrid-cff-badalona-women-v1gjf6",
+      "date": "2026-12-12",
+      "startTime": "2026-12-12T14:30:00.000Z",
+      "round": "Regular season · Matchday 14",
+      "homeTeam": "liga-f.madrid-cff",
+      "awayTeam": "liga-f.badalona-women",
+      "homeScore": 1,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "liga-f-2026-12-12-valencia-barcelona-qpdlo6",
+      "date": "2026-12-12",
+      "startTime": "2026-12-12T15:30:00.000Z",
+      "round": "Regular season · Matchday 14",
+      "homeTeam": "liga-f.valencia",
+      "awayTeam": "liga-f.barcelona",
+      "homeScore": 1,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "liga-f-2026-12-12-deportivo-alav-real-madrid-ronmc3",
+      "date": "2026-12-12",
+      "startTime": "2026-12-12T19:30:00.000Z",
+      "round": "Regular season · Matchday 14",
+      "homeTeam": "liga-f.deportivo-alaves",
+      "awayTeam": "liga-f.real-madrid",
+      "homeScore": 2,
+      "awayScore": 3,
       "neutralSite": false
     }
   ]

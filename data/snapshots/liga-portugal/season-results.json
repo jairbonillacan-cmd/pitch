@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "liga-portugal",
   "season": "2026/27",
-  "updatedAt": "2026-12-11T04:09:52.373Z",
+  "updatedAt": "2026-12-13T02:34:48.772Z",
   "matches": [
     {
       "id": "liga-portugal-2026-08-07-estoril-praia-famalicao-wyu5am",
@@ -1278,6 +1278,50 @@
       "awayTeam": "liga-portugal.moreirense",
       "homeScore": 4,
       "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "liga-portugal-2026-12-11-academico-vise-arouca-39a9aq",
+      "date": "2026-12-11",
+      "startTime": "2026-12-11T20:15:00.000Z",
+      "round": "Regular season · Matchday 14",
+      "homeTeam": "liga-portugal.academico-viseu",
+      "awayTeam": "liga-portugal.arouca",
+      "homeScore": 1,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "liga-portugal-2026-12-12-estoril-praia-santa-clara-0gnnjq",
+      "date": "2026-12-12",
+      "startTime": "2026-12-12T15:30:00.000Z",
+      "round": "Regular season · Matchday 14",
+      "homeTeam": "liga-portugal.estoril-praia",
+      "awayTeam": "liga-portugal.santa-clara",
+      "homeScore": 2,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "liga-portugal-2026-12-12-cs-maritimo-rio-ave-8gravm",
+      "date": "2026-12-12",
+      "startTime": "2026-12-12T18:00:00.000Z",
+      "round": "Regular season · Matchday 14",
+      "homeTeam": "liga-portugal.cs-maritimo",
+      "awayTeam": "liga-portugal.rio-ave",
+      "homeScore": 1,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "liga-portugal-2026-12-12-gil-vicente-sporting-cp-5bobk9",
+      "date": "2026-12-12",
+      "startTime": "2026-12-12T20:30:00.000Z",
+      "round": "Regular season · Matchday 14",
+      "homeTeam": "liga-portugal.gil-vicente",
+      "awayTeam": "liga-portugal.sporting-cp",
+      "homeScore": 0,
+      "awayScore": 4,
       "neutralSite": false
     }
   ]

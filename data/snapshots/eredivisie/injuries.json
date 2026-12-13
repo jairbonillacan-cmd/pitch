@@ -1,108 +1,153 @@
 {
   "schemaVersion": 1,
   "league": "eredivisie",
-  "observedAt": "2026-12-11T04:09:52.373Z",
+  "observedAt": "2026-12-13T02:34:48.772Z",
   "source": "pitchlab-availability",
   "coverageStatus": "ok",
   "entries": [
     {
-      "teamId": "eredivisie.psv-eindhoven",
-      "player": "Adamo Nagalo",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "Unknown",
-      "injuryType": "Unknown",
-      "reportedAt": "2026-12-11T04:09:52.373Z"
-    },
-    {
-      "teamId": "eredivisie.psv-eindhoven",
-      "player": "Alassane Pléa",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Unknown",
-      "injuryType": "Unknown",
-      "reportedAt": "2026-12-11T04:09:52.373Z"
-    },
-    {
-      "teamId": "eredivisie.psv-eindhoven",
-      "player": "Jerdy Schouten",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "ACL Knee Injury",
-      "injuryType": "ACL Knee Injury",
-      "reportedAt": "2026-12-11T04:09:52.373Z"
-    },
-    {
-      "teamId": "eredivisie.psv-eindhoven",
-      "player": "Mauro Júnior",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "Groin Injury",
-      "injuryType": "Groin Injury",
-      "reportedAt": "2026-12-11T04:09:52.373Z"
-    },
-    {
-      "teamId": "eredivisie.psv-eindhoven",
-      "player": "Sven Mijnans",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Calf Injury",
-      "injuryType": "Calf Injury",
-      "reportedAt": "2026-12-11T04:09:52.373Z"
-    },
-    {
-      "teamId": "eredivisie.go-ahead-eagles",
-      "player": "Dean James",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "Unknown",
-      "injuryType": "Unknown",
-      "reportedAt": "2026-12-11T04:09:52.373Z"
-    },
-    {
-      "teamId": "eredivisie.go-ahead-eagles",
-      "player": "Nick Marsman",
-      "position": "Portero",
-      "status": "Baja",
-      "detail": "Knee Injury",
-      "injuryType": "Knee Injury",
-      "reportedAt": "2026-12-11T04:09:52.373Z"
-    },
-    {
-      "teamId": "eredivisie.go-ahead-eagles",
-      "player": "Richonell Margaret",
+      "teamId": "eredivisie.utrecht",
+      "player": "Noah Ohio",
       "position": "Delantero",
-      "status": "Baja",
-      "detail": "Unknown",
-      "injuryType": "Unknown",
-      "reportedAt": "2026-12-11T04:09:52.373Z"
-    },
-    {
-      "teamId": "eredivisie.cambuur",
-      "player": "Jamal Amofa",
-      "position": "Defensa",
       "status": "Baja",
       "detail": "Cruciate Ligament Injury",
       "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-12-11T04:09:52.373Z"
+      "reportedAt": "2026-12-13T02:34:48.772Z"
     },
     {
-      "teamId": "eredivisie.cambuur",
-      "player": "Jorn Berkhout",
+      "teamId": "eredivisie.heerenveen",
+      "player": "Maas Willemsen",
       "position": "Defensa",
+      "status": "Baja",
+      "detail": "Illness",
+      "injuryType": "Illness",
+      "reportedAt": "2026-12-13T02:34:48.772Z"
+    },
+    {
+      "teamId": "eredivisie.feyenoord",
+      "player": "Anis Hadj Moussa",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Overload",
+      "injuryType": "Overload",
+      "reportedAt": "2026-12-13T02:34:48.772Z"
+    },
+    {
+      "teamId": "eredivisie.feyenoord",
+      "player": "Jakub Moder",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Knee Injury",
+      "injuryType": "Knee Injury",
+      "reportedAt": "2026-12-13T02:34:48.772Z"
+    },
+    {
+      "teamId": "eredivisie.feyenoord",
+      "player": "Jivayno Zinhagel",
+      "position": "Delantero",
+      "status": "Baja",
+      "detail": "Knee Injury",
+      "injuryType": "Knee Injury",
+      "reportedAt": "2026-12-13T02:34:48.772Z"
+    },
+    {
+      "teamId": "eredivisie.feyenoord",
+      "player": "Tijme Wessels",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Knee Injury",
+      "injuryType": "Knee Injury",
+      "reportedAt": "2026-12-13T02:34:48.772Z"
+    },
+    {
+      "teamId": "eredivisie.ajax",
+      "player": "Jorthy Mokio",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Broken Leg",
+      "injuryType": "Broken Leg",
+      "reportedAt": "2026-12-13T02:34:48.772Z"
+    },
+    {
+      "teamId": "eredivisie.ajax",
+      "player": "Kasper Dolberg",
+      "position": "Delantero",
+      "status": "Baja",
+      "detail": "Knee Injury",
+      "injuryType": "Knee Injury",
+      "reportedAt": "2026-12-13T02:34:48.772Z"
+    },
+    {
+      "teamId": "eredivisie.ajax",
+      "player": "Marc-André ter Stegen",
+      "position": "Portero",
       "status": "Baja",
       "detail": "Unknown",
       "injuryType": "Unknown",
-      "reportedAt": "2026-12-11T04:09:52.373Z"
+      "reportedAt": "2026-12-13T02:34:48.772Z"
     },
     {
-      "teamId": "eredivisie.cambuur",
-      "player": "Skye Vink",
+      "teamId": "eredivisie.ajax",
+      "player": "Marcos Leonardo",
       "position": "Delantero",
       "status": "Baja",
       "detail": "Unknown",
       "injuryType": "Unknown",
-      "reportedAt": "2026-12-11T04:09:52.373Z"
+      "reportedAt": "2026-12-13T02:34:48.772Z"
+    },
+    {
+      "teamId": "eredivisie.ajax",
+      "player": "Owen Wijndal",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Knee Injury",
+      "injuryType": "Knee Injury",
+      "reportedAt": "2026-12-13T02:34:48.772Z"
+    },
+    {
+      "teamId": "eredivisie.ajax",
+      "player": "Rayane Bounida",
+      "position": "Delantero",
+      "status": "Baja",
+      "detail": "Unknown",
+      "injuryType": "Unknown",
+      "reportedAt": "2026-12-13T02:34:48.772Z"
+    },
+    {
+      "teamId": "eredivisie.pec-zwolle",
+      "player": "Tom de Graaff",
+      "position": "Portero",
+      "status": "Baja",
+      "detail": "Unknown",
+      "injuryType": "Unknown",
+      "reportedAt": "2026-12-13T02:34:48.772Z"
+    },
+    {
+      "teamId": "eredivisie.az-alkmaar",
+      "player": "Ayoub Oufkir",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Unknown",
+      "injuryType": "Unknown",
+      "reportedAt": "2026-12-13T02:34:48.772Z"
+    },
+    {
+      "teamId": "eredivisie.az-alkmaar",
+      "player": "Kees Smit",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Groin Injury",
+      "injuryType": "Groin Injury",
+      "reportedAt": "2026-12-13T02:34:48.772Z"
+    },
+    {
+      "teamId": "eredivisie.az-alkmaar",
+      "player": "Stije Resink",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Knee Injury",
+      "injuryType": "Knee Injury",
+      "reportedAt": "2026-12-13T02:34:48.772Z"
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "league": "primera-a-colombia",
-  "observedAt": "2026-12-12T03:58:59.689Z",
+  "observedAt": "2026-12-13T02:34:48.772Z",
   "source": "pitchlab-availability",
   "coverageStatus": "ok",
   "entries": [
@@ -12,7 +12,7 @@
       "status": "Baja",
       "detail": "Cruciate Ligament Injury",
       "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-12-12T03:58:59.689Z"
+      "reportedAt": "2026-12-13T02:34:48.772Z"
     },
     {
       "teamId": "primera-a-colombia.atletico-bucaramanga",
@@ -21,16 +21,25 @@
       "status": "Baja",
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
-      "reportedAt": "2026-12-12T03:58:59.689Z"
+      "reportedAt": "2026-12-13T02:34:48.772Z"
     },
     {
       "teamId": "primera-a-colombia.atletico-bucaramanga",
       "player": "Fabián Sambueza",
       "position": "Mediocampista",
-      "status": "Baja",
+      "status": "Duda",
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
-      "reportedAt": "2026-12-12T03:58:59.689Z"
+      "reportedAt": "2026-12-13T02:34:48.772Z"
+    },
+    {
+      "teamId": "primera-a-colombia.atletico-bucaramanga",
+      "player": "Felix Charrupí",
+      "position": "Mediocampista",
+      "status": "Duda",
+      "detail": "Physical Discomfort",
+      "injuryType": "Physical Discomfort",
+      "reportedAt": "2026-12-13T02:34:48.772Z"
     },
     {
       "teamId": "primera-a-colombia.atletico-bucaramanga",
@@ -39,7 +48,16 @@
       "status": "Baja",
       "detail": "red_card_suspension",
       "injuryType": "red_card_suspension",
-      "reportedAt": "2026-12-12T03:58:59.689Z"
+      "reportedAt": "2026-12-13T02:34:48.772Z"
+    },
+    {
+      "teamId": "primera-a-colombia.atletico-bucaramanga",
+      "player": "Leonardo Flores",
+      "position": "Mediocampista",
+      "status": "Duda",
+      "detail": "Physical Discomfort",
+      "injuryType": "Physical Discomfort",
+      "reportedAt": "2026-12-13T02:34:48.772Z"
     },
     {
       "teamId": "primera-a-colombia.millonarios",
@@ -48,7 +66,16 @@
       "status": "Baja",
       "detail": "Ankle Injury",
       "injuryType": "Ankle Injury",
-      "reportedAt": "2026-12-12T03:58:59.689Z"
+      "reportedAt": "2026-12-13T02:34:48.772Z"
+    },
+    {
+      "teamId": "primera-a-colombia.america-cali",
+      "player": "Jhon Murillo",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Knock Injury",
+      "injuryType": "Knock Injury",
+      "reportedAt": "2026-12-13T02:34:48.772Z"
     },
     {
       "teamId": "primera-a-colombia.america-cali",
@@ -57,7 +84,7 @@
       "status": "Baja",
       "detail": "Ligament Injury",
       "injuryType": "Ligament Injury",
-      "reportedAt": "2026-12-12T03:58:59.689Z"
+      "reportedAt": "2026-12-13T02:34:48.772Z"
     },
     {
       "teamId": "primera-a-colombia.independiente-santa-fe",
@@ -66,7 +93,7 @@
       "status": "Baja",
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
-      "reportedAt": "2026-12-12T03:58:59.689Z"
+      "reportedAt": "2026-12-13T02:34:48.772Z"
     },
     {
       "teamId": "primera-a-colombia.independiente-santa-fe",
@@ -75,7 +102,7 @@
       "status": "Baja",
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
-      "reportedAt": "2026-12-12T03:58:59.689Z"
+      "reportedAt": "2026-12-13T02:34:48.772Z"
     },
     {
       "teamId": "primera-a-colombia.independiente-medellin",
@@ -84,7 +111,7 @@
       "status": "Baja",
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
-      "reportedAt": "2026-12-12T03:58:59.689Z"
+      "reportedAt": "2026-12-13T02:34:48.772Z"
     },
     {
       "teamId": "primera-a-colombia.independiente-medellin",
@@ -93,7 +120,7 @@
       "status": "Baja",
       "detail": "Knock Injury",
       "injuryType": "Knock Injury",
-      "reportedAt": "2026-12-12T03:58:59.689Z"
+      "reportedAt": "2026-12-13T02:34:48.772Z"
     }
   ]
 }

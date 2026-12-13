@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "copa-del-rey",
   "season": "2026/27",
-  "updatedAt": "2026-12-12T03:58:59.689Z",
+  "updatedAt": "2026-12-13T02:34:48.772Z",
   "matches": [
     {
       "id": "copa-del-rey-2026-09-26-ub-lebrijana-junio-ly4zr6",
@@ -189,7 +189,11 @@
       "awayTeam": "copa-del-rey.maracena",
       "homeScore": 0,
       "awayScore": 0,
-      "neutralSite": false
+      "neutralSite": false,
+      "extraTimeScore": {
+        "home": 0,
+        "away": 0
+      }
     },
     {
       "id": "copa-del-rey-2026-10-04-atletico-melil-pinatar-mqsx18",
@@ -222,7 +226,10 @@
       "awayTeam": "copa-del-rey.sant-rafel",
       "homeScore": 5,
       "awayScore": 0,
-      "neutralSite": false
+      "neutralSite": false,
+      "aliases": [
+        "copa-del-rey-2026-10-11-ae-prat-sant-rafel-ra1vqy"
+      ]
     },
     {
       "id": "copa-del-rey-2026-10-27-cuarte-girona-fd0jm9",
@@ -266,7 +273,11 @@
       "awayTeam": "copa-del-rey.espanyol",
       "homeScore": 2,
       "awayScore": 2,
-      "neutralSite": false
+      "neutralSite": false,
+      "extraTimeScore": {
+        "home": 2,
+        "away": 1
+      }
     },
     {
       "id": "copa-del-rey-2026-10-27-castellonense-almeria-7ng8tp",
@@ -277,7 +288,11 @@
       "awayTeam": "copa-del-rey.almeria",
       "homeScore": 0,
       "awayScore": 0,
-      "neutralSite": false
+      "neutralSite": false,
+      "extraTimeScore": {
+        "home": 1,
+        "away": 2
+      }
     },
     {
       "id": "copa-del-rey-2026-10-27-ciudad-lucena-rayo-majadahon-pofydk",
@@ -299,7 +314,11 @@
       "awayTeam": "copa-del-rey.sd-ponferradina",
       "homeScore": 1,
       "awayScore": 1,
-      "neutralSite": false
+      "neutralSite": false,
+      "extraTimeScore": {
+        "home": 0,
+        "away": 0
+      }
     },
     {
       "id": "copa-del-rey-2026-10-27-gimnastica-seg-cultural-leone-bquq7s",
@@ -321,7 +340,11 @@
       "awayTeam": "copa-del-rey.mirandes",
       "homeScore": 3,
       "awayScore": 3,
-      "neutralSite": false
+      "neutralSite": false,
+      "extraTimeScore": {
+        "home": 0,
+        "away": 0
+      }
     },
     {
       "id": "copa-del-rey-2026-10-27-rsd-alcala-las-palmas-0b7gjz",
@@ -332,7 +355,11 @@
       "awayTeam": "copa-del-rey.las-palmas",
       "homeScore": 1,
       "awayScore": 1,
-      "neutralSite": false
+      "neutralSite": false,
+      "extraTimeScore": {
+        "home": 0,
+        "away": 2
+      }
     },
     {
       "id": "copa-del-rey-2026-10-27-don-benito-extremadura-847f7s",
@@ -343,7 +370,11 @@
       "awayTeam": "copa-del-rey.extremadura",
       "homeScore": 2,
       "awayScore": 2,
-      "neutralSite": false
+      "neutralSite": false,
+      "extraTimeScore": {
+        "home": 0,
+        "away": 2
+      }
     },
     {
       "id": "copa-del-rey-2026-10-27-ce-manresa-ue-sant-andreu-1x8sjl",
@@ -354,7 +385,11 @@
       "awayTeam": "copa-del-rey.ue-sant-andreu",
       "homeScore": 0,
       "awayScore": 0,
-      "neutralSite": false
+      "neutralSite": false,
+      "extraTimeScore": {
+        "home": 2,
+        "away": 2
+      }
     },
     {
       "id": "copa-del-rey-2026-10-27-arosa-pontevedra-0evj6j",
@@ -409,7 +444,11 @@
       "awayTeam": "copa-del-rey.rayo-vallecano",
       "homeScore": 1,
       "awayScore": 1,
-      "neutralSite": false
+      "neutralSite": false,
+      "extraTimeScore": {
+        "home": 1,
+        "away": 2
+      }
     },
     {
       "id": "copa-del-rey-2026-10-27-manacor-villarreal-wfegqg",
@@ -442,7 +481,11 @@
       "awayTeam": "copa-del-rey.real-oviedo",
       "homeScore": 3,
       "awayScore": 3,
-      "neutralSite": false
+      "neutralSite": false,
+      "extraTimeScore": {
+        "home": 0,
+        "away": 0
+      }
     },
     {
       "id": "copa-del-rey-2026-10-29-s-s-reyes-coria-we2z7y",
@@ -453,7 +496,11 @@
       "awayTeam": "copa-del-rey.coria",
       "homeScore": 1,
       "awayScore": 1,
-      "neutralSite": false
+      "neutralSite": false,
+      "extraTimeScore": {
+        "home": 0,
+        "away": 1
+      }
     },
     {
       "id": "copa-del-rey-2026-10-29-coruxo-zamora-ffu01t",
@@ -541,7 +588,11 @@
       "awayTeam": "copa-del-rey.unionistas-salamanca",
       "homeScore": 0,
       "awayScore": 0,
-      "neutralSite": false
+      "neutralSite": false,
+      "extraTimeScore": {
+        "home": 1,
+        "away": 0
+      }
     },
     {
       "id": "copa-del-rey-2026-10-29-varea-andorra-6b7t8y",
@@ -607,7 +658,11 @@
       "awayTeam": "copa-del-rey.union-deportiva-ourense",
       "homeScore": 1,
       "awayScore": 1,
-      "neutralSite": false
+      "neutralSite": false,
+      "extraTimeScore": {
+        "home": 2,
+        "away": 0
+      }
     },
     {
       "id": "copa-del-rey-2026-10-29-sporting-horta-sevilla-1o5rvr",
@@ -750,7 +805,11 @@
       "awayTeam": "copa-del-rey.levante",
       "homeScore": 1,
       "awayScore": 1,
-      "neutralSite": false
+      "neutralSite": false,
+      "extraTimeScore": {
+        "home": 0,
+        "away": 1
+      }
     },
     {
       "id": "copa-del-rey-2026-11-12-cda-navalcarne-real-betis-2ffcui",
@@ -761,7 +820,11 @@
       "awayTeam": "copa-del-rey.real-betis",
       "homeScore": 2,
       "awayScore": 2,
-      "neutralSite": false
+      "neutralSite": false,
+      "extraTimeScore": {
+        "home": 0,
+        "away": 1
+      }
     },
     {
       "id": "copa-del-rey-2026-11-13-salamanca-uds-celta-vigo-4q2vhy",
@@ -794,7 +857,11 @@
       "awayTeam": "copa-del-rey.real-union",
       "homeScore": 0,
       "awayScore": 0,
-      "neutralSite": false
+      "neutralSite": false,
+      "extraTimeScore": {
+        "home": 0,
+        "away": 0
+      }
     },
     {
       "id": "copa-del-rey-2026-11-18-badajoz-tenerife-npnahf",
@@ -816,7 +883,11 @@
       "awayTeam": "copa-del-rey.mallorca",
       "homeScore": 1,
       "awayScore": 1,
-      "neutralSite": false
+      "neutralSite": false,
+      "extraTimeScore": {
+        "home": 0,
+        "away": 2
+      }
     },
     {
       "id": "copa-del-rey-2026-11-18-reus-reddis-barakaldo-z1qvs2",
@@ -827,7 +898,11 @@
       "awayTeam": "copa-del-rey.barakaldo",
       "homeScore": 1,
       "awayScore": 1,
-      "neutralSite": false
+      "neutralSite": false,
+      "extraTimeScore": {
+        "home": 0,
+        "away": 0
+      }
     },
     {
       "id": "copa-del-rey-2026-11-18-deportiva-mine-cartagena-yykw3p",
@@ -838,7 +913,11 @@
       "awayTeam": "copa-del-rey.cartagena",
       "homeScore": 1,
       "awayScore": 1,
-      "neutralSite": false
+      "neutralSite": false,
+      "extraTimeScore": {
+        "home": 0,
+        "away": 1
+      }
     },
     {
       "id": "copa-del-rey-2026-12-01-reus-reddis-real-racing-z0uk6i",
@@ -882,7 +961,11 @@
       "awayTeam": "copa-del-rey.andorra",
       "homeScore": 0,
       "awayScore": 0,
-      "neutralSite": false
+      "neutralSite": false,
+      "extraTimeScore": {
+        "home": 1,
+        "away": 2
+      }
     },
     {
       "id": "copa-del-rey-2026-12-01-albacete-balom-las-palmas-02yn2e",
@@ -904,7 +987,11 @@
       "awayTeam": "copa-del-rey.elche",
       "homeScore": 3,
       "awayScore": 3,
-      "neutralSite": false
+      "neutralSite": false,
+      "extraTimeScore": {
+        "home": 1,
+        "away": 0
+      }
     },
     {
       "id": "copa-del-rey-2026-12-01-gimnastica-tor-deportivo-alav-prqo3c",
@@ -926,7 +1013,11 @@
       "awayTeam": "copa-del-rey.rayo-vallecano",
       "homeScore": 4,
       "awayScore": 4,
-      "neutralSite": false
+      "neutralSite": false,
+      "extraTimeScore": {
+        "home": 0,
+        "away": 0
+      }
     },
     {
       "id": "copa-del-rey-2026-12-01-numancia-athletic-cn4cig",
@@ -959,7 +1050,11 @@
       "awayTeam": "copa-del-rey.cadiz",
       "homeScore": 1,
       "awayScore": 1,
-      "neutralSite": false
+      "neutralSite": false,
+      "extraTimeScore": {
+        "home": 0,
+        "away": 1
+      }
     },
     {
       "id": "copa-del-rey-2026-12-02-ue-sant-andreu-eibar-hxvpao",
@@ -1025,7 +1120,11 @@
       "awayTeam": "copa-del-rey.real-valladolid",
       "homeScore": 0,
       "awayScore": 0,
-      "neutralSite": false
+      "neutralSite": false,
+      "extraTimeScore": {
+        "home": 1,
+        "away": 0
+      }
     },
     {
       "id": "copa-del-rey-2026-12-02-mirandes-leganes-deltkt",
@@ -1036,7 +1135,11 @@
       "awayTeam": "copa-del-rey.leganes",
       "homeScore": 4,
       "awayScore": 4,
-      "neutralSite": false
+      "neutralSite": false,
+      "extraTimeScore": {
+        "home": 1,
+        "away": 0
+      }
     },
     {
       "id": "copa-del-rey-2026-12-02-almeria-granada-d9ykww",
@@ -1080,7 +1183,11 @@
       "awayTeam": "copa-del-rey.mallorca",
       "homeScore": 0,
       "awayScore": 0,
-      "neutralSite": false
+      "neutralSite": false,
+      "extraTimeScore": {
+        "home": 1,
+        "away": 1
+      }
     },
     {
       "id": "copa-del-rey-2026-12-03-real-avila-getafe-0gdre9",

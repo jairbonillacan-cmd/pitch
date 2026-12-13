@@ -5,7 +5,7 @@
   "season": "liga-argentina-2026",
   "seasonLabel": "2026",
   "periodLabel": "Clausura, Group A · Matchday 16",
-  "updatedAt": "2026-12-12T03:58:59.689Z",
+  "updatedAt": "2026-12-13T02:34:48.772Z",
   "source": "pitchlab-football-v2",
   "provenance": "derived",
   "isDemo": false,
@@ -18,8 +18,8 @@
       "forPerGame": 1.4375,
       "againstPerGame": 1.5,
       "gamesPlayed": 16,
-      "adjustedFor": 1.183168874194854,
-      "adjustedAgainst": 1.2127999304483075
+      "adjustedFor": 1.182723993025686,
+      "adjustedAgainst": 1.2133609231341151
     },
     "liga-argentina.argentinos-juniors": {
       "teamId": "liga-argentina.argentinos-juniors",
@@ -29,8 +29,8 @@
       "forPerGame": 1.2352941176470589,
       "againstPerGame": 0.9411764705882353,
       "gamesPlayed": 17,
-      "adjustedFor": 1.07105049168709,
-      "adjustedAgainst": 0.9132074014805319
+      "adjustedFor": 1.0693425161347867,
+      "adjustedAgainst": 0.9134163311040706
     },
     "liga-argentina.atletico-belgrano": {
       "teamId": "liga-argentina.atletico-belgrano",
@@ -40,19 +40,19 @@
       "forPerGame": 1.0588235294117647,
       "againstPerGame": 0.9411764705882353,
       "gamesPlayed": 17,
-      "adjustedFor": 0.9897988126507298,
-      "adjustedAgainst": 0.9130081068832026
+      "adjustedFor": 0.988731915609642,
+      "adjustedAgainst": 0.9127023907077251
     },
     "liga-argentina.rosario-central": {
       "teamId": "liga-argentina.rosario-central",
       "name": "Rosario Central",
       "shortName": "Rosario Central",
       "code": "ROS",
-      "forPerGame": 1.736842105263158,
-      "againstPerGame": 0.7894736842105263,
-      "gamesPlayed": 19,
-      "adjustedFor": 1.4154162623659248,
-      "adjustedAgainst": 0.8324925294018067
+      "forPerGame": 1.65,
+      "againstPerGame": 0.75,
+      "gamesPlayed": 20,
+      "adjustedFor": 1.365857180636057,
+      "adjustedAgainst": 0.7929415866553796
     },
     "liga-argentina.defensa-y-justicia": {
       "teamId": "liga-argentina.defensa-y-justicia",
@@ -62,8 +62,8 @@
       "forPerGame": 1.2352941176470589,
       "againstPerGame": 0.9411764705882353,
       "gamesPlayed": 17,
-      "adjustedFor": 1.0826948493879138,
-      "adjustedAgainst": 0.9244180624316746
+      "adjustedFor": 1.0787520066462188,
+      "adjustedAgainst": 0.922060764113802
     },
     "liga-argentina.aldosivi": {
       "teamId": "liga-argentina.aldosivi",
@@ -73,8 +73,8 @@
       "forPerGame": 1,
       "againstPerGame": 1.625,
       "gamesPlayed": 16,
-      "adjustedFor": 0.9554361683053948,
-      "adjustedAgainst": 1.2867065879597122
+      "adjustedFor": 0.9544554370362782,
+      "adjustedAgainst": 1.2874591697918503
     },
     "liga-argentina.gimnasia-y-esgrima-mendoza": {
       "teamId": "liga-argentina.gimnasia-y-esgrima-mendoza",
@@ -84,8 +84,8 @@
       "forPerGame": 1.1176470588235294,
       "againstPerGame": 1.1764705882352942,
       "gamesPlayed": 17,
-      "adjustedFor": 1.0157045817751278,
-      "adjustedAgainst": 1.0431843002842898
+      "adjustedFor": 1.0135618408148137,
+      "adjustedAgainst": 1.0429609296994349
     },
     "liga-argentina.central-cordoba": {
       "teamId": "liga-argentina.central-cordoba",
@@ -95,8 +95,8 @@
       "forPerGame": 0.75,
       "againstPerGame": 1.625,
       "gamesPlayed": 16,
-      "adjustedFor": 0.8347313929360343,
-      "adjustedAgainst": 1.3337712819412655
+      "adjustedFor": 0.8315369949849668,
+      "adjustedAgainst": 1.331006818546725
     },
     "liga-argentina.velez-sarsfield": {
       "teamId": "liga-argentina.velez-sarsfield",
@@ -106,8 +106,8 @@
       "forPerGame": 1.4444444444444444,
       "againstPerGame": 1,
       "gamesPlayed": 18,
-      "adjustedFor": 1.216341663957362,
-      "adjustedAgainst": 0.9743940833143663
+      "adjustedFor": 1.2139707851225547,
+      "adjustedAgainst": 0.9735378034657249
     },
     "liga-argentina.instituto-cordoba": {
       "teamId": "liga-argentina.instituto-cordoba",
@@ -117,8 +117,8 @@
       "forPerGame": 1.5555555555555556,
       "againstPerGame": 0.9444444444444444,
       "gamesPlayed": 18,
-      "adjustedFor": 1.2927084743851784,
-      "adjustedAgainst": 0.9587315951689295
+      "adjustedFor": 1.2908553081763376,
+      "adjustedAgainst": 0.9579047055190648
     },
     "liga-argentina.racing": {
       "teamId": "liga-argentina.racing",
@@ -128,8 +128,8 @@
       "forPerGame": 1,
       "againstPerGame": 1.5,
       "gamesPlayed": 16,
-      "adjustedFor": 0.9569200837189953,
-      "adjustedAgainst": 1.2273752441017032
+      "adjustedFor": 0.9553697393574945,
+      "adjustedAgainst": 1.228085614475537
     },
     "liga-argentina.gimnasia-y-esgrima": {
       "teamId": "liga-argentina.gimnasia-y-esgrima",
@@ -139,8 +139,8 @@
       "forPerGame": 1.5,
       "againstPerGame": 1.2222222222222223,
       "gamesPlayed": 18,
-      "adjustedFor": 1.2618785587958512,
-      "adjustedAgainst": 1.0673488953996078
+      "adjustedFor": 1.2601422697891411,
+      "adjustedAgainst": 1.0673080378897117
     },
     "liga-argentina.huracan": {
       "teamId": "liga-argentina.huracan",
@@ -150,8 +150,8 @@
       "forPerGame": 0.8823529411764706,
       "againstPerGame": 1.0588235294117647,
       "gamesPlayed": 17,
-      "adjustedFor": 0.8889156131371254,
-      "adjustedAgainst": 0.9852535455900298
+      "adjustedFor": 0.8875567097940568,
+      "adjustedAgainst": 0.9857898607091936
     },
     "liga-argentina.banfield": {
       "teamId": "liga-argentina.banfield",
@@ -161,8 +161,8 @@
       "forPerGame": 1.125,
       "againstPerGame": 1.5625,
       "gamesPlayed": 16,
-      "adjustedFor": 1.056442422512564,
-      "adjustedAgainst": 1.271198156025912
+      "adjustedFor": 1.0555944419534342,
+      "adjustedAgainst": 1.2714620963466943
     },
     "liga-argentina.atletico-platense": {
       "teamId": "liga-argentina.atletico-platense",
@@ -172,8 +172,8 @@
       "forPerGame": 1.125,
       "againstPerGame": 1.25,
       "gamesPlayed": 16,
-      "adjustedFor": 1.0496968896808943,
-      "adjustedAgainst": 1.0870764144968077
+      "adjustedFor": 1.0459154149673995,
+      "adjustedAgainst": 1.0845750474469071
     },
     "liga-argentina.atletico-union-santa-fe": {
       "teamId": "liga-argentina.atletico-union-santa-fe",
@@ -183,8 +183,8 @@
       "forPerGame": 1.5,
       "againstPerGame": 1.5,
       "gamesPlayed": 16,
-      "adjustedFor": 1.2292369039799467,
-      "adjustedAgainst": 1.2475945633275631
+      "adjustedFor": 1.2250032290093125,
+      "adjustedAgainst": 1.2448662033603153
     },
     "liga-argentina.estudiantes-rio-cuarto": {
       "teamId": "liga-argentina.estudiantes-rio-cuarto",
@@ -194,8 +194,8 @@
       "forPerGame": 0.625,
       "againstPerGame": 1.4375,
       "gamesPlayed": 16,
-      "adjustedFor": 0.7553606406153578,
-      "adjustedAgainst": 1.1812016910996064
+      "adjustedFor": 0.7541522295188157,
+      "adjustedAgainst": 1.1822480368668322
     },
     "liga-argentina.tigre": {
       "teamId": "liga-argentina.tigre",
@@ -205,8 +205,8 @@
       "forPerGame": 1,
       "againstPerGame": 1,
       "gamesPlayed": 16,
-      "adjustedFor": 0.9489406725820562,
-      "adjustedAgainst": 0.9510567091324247
+      "adjustedFor": 0.9478658476749201,
+      "adjustedAgainst": 0.9508517925695203
     },
     "liga-argentina.newell-s-old-boys": {
       "teamId": "liga-argentina.newell-s-old-boys",
@@ -216,8 +216,8 @@
       "forPerGame": 1.0588235294117647,
       "againstPerGame": 0.8823529411764706,
       "gamesPlayed": 17,
-      "adjustedFor": 0.9859687124767503,
-      "adjustedAgainst": 0.8701088294566454
+      "adjustedFor": 0.9836614731198028,
+      "adjustedAgainst": 0.8694978305924173
     },
     "liga-argentina.talleres": {
       "teamId": "liga-argentina.talleres",
@@ -227,19 +227,19 @@
       "forPerGame": 1.0625,
       "againstPerGame": 1.4375,
       "gamesPlayed": 16,
-      "adjustedFor": 1.0026534484739176,
-      "adjustedAgainst": 1.1965141706440312
+      "adjustedFor": 1.0007051372521334,
+      "adjustedAgainst": 1.1958451870531714
     },
     "liga-argentina.river-plate": {
       "teamId": "liga-argentina.river-plate",
       "name": "River Plate",
       "shortName": "River Plate",
       "code": "RIV",
-      "forPerGame": 1.631578947368421,
-      "againstPerGame": 0.8421052631578947,
-      "gamesPlayed": 19,
-      "adjustedFor": 1.372823300449363,
-      "adjustedAgainst": 0.8336095041307757
+      "forPerGame": 1.55,
+      "againstPerGame": 0.8,
+      "gamesPlayed": 20,
+      "adjustedFor": 1.3313988082395145,
+      "adjustedAgainst": 0.7868795711810659
     },
     "liga-argentina.barracas-central": {
       "teamId": "liga-argentina.barracas-central",
@@ -249,8 +249,8 @@
       "forPerGame": 1.1111111111111112,
       "againstPerGame": 0.8333333333333334,
       "gamesPlayed": 18,
-      "adjustedFor": 1.0441247700764074,
-      "adjustedAgainst": 0.8401939326730258
+      "adjustedFor": 1.04408670445455,
+      "adjustedAgainst": 0.8416400468117212
     },
     "liga-argentina.lanus": {
       "teamId": "liga-argentina.lanus",
@@ -260,8 +260,8 @@
       "forPerGame": 1.1764705882352942,
       "againstPerGame": 0.8823529411764706,
       "gamesPlayed": 17,
-      "adjustedFor": 1.0620246311551966,
-      "adjustedAgainst": 0.8800827029167873
+      "adjustedFor": 1.0601219051166302,
+      "adjustedAgainst": 0.879439288394697
     },
     "liga-argentina.san-lorenzo": {
       "teamId": "liga-argentina.san-lorenzo",
@@ -271,8 +271,8 @@
       "forPerGame": 0.5625,
       "againstPerGame": 1,
       "gamesPlayed": 16,
-      "adjustedFor": 0.7162694320185288,
-      "adjustedAgainst": 0.9749570326149897
+      "adjustedFor": 0.7133183863112034,
+      "adjustedAgainst": 0.9726637651969131
     },
     "liga-argentina.atletico-tucuman": {
       "teamId": "liga-argentina.atletico-tucuman",
@@ -282,8 +282,8 @@
       "forPerGame": 1,
       "againstPerGame": 1.0625,
       "gamesPlayed": 16,
-      "adjustedFor": 0.9644277028558503,
-      "adjustedAgainst": 1.0016428666269654
+      "adjustedFor": 0.9635914385337873,
+      "adjustedAgainst": 1.0016687796523047
     },
     "liga-argentina.independiente-rivadavia": {
       "teamId": "liga-argentina.independiente-rivadavia",
@@ -293,8 +293,8 @@
       "forPerGame": 1.2352941176470589,
       "againstPerGame": 1.5294117647058822,
       "gamesPlayed": 17,
-      "adjustedFor": 1.1073427906801818,
-      "adjustedAgainst": 1.2393961864632344
+      "adjustedFor": 1.1056883158170405,
+      "adjustedAgainst": 1.2400409728042971
     },
     "liga-argentina.estudiantes-la-plata": {
       "teamId": "liga-argentina.estudiantes-la-plata",
@@ -304,8 +304,8 @@
       "forPerGame": 1.3125,
       "againstPerGame": 1.375,
       "gamesPlayed": 16,
-      "adjustedFor": 1.1436784284570176,
-      "adjustedAgainst": 1.1768898330119324
+      "adjustedFor": 1.1397013582338948,
+      "adjustedAgainst": 1.1742624999095346
     },
     "liga-argentina.independiente": {
       "teamId": "liga-argentina.independiente",
@@ -315,8 +315,8 @@
       "forPerGame": 0.9473684210526315,
       "againstPerGame": 1.2105263157894737,
       "gamesPlayed": 19,
-      "adjustedFor": 0.9353581145027325,
-      "adjustedAgainst": 1.0707647518498231
+      "adjustedFor": 0.9334249276413422,
+      "adjustedAgainst": 1.0701338888119283
     },
     "liga-argentina.deportivo-riestra": {
       "teamId": "liga-argentina.deportivo-riestra",
@@ -326,8 +326,8 @@
       "forPerGame": 0.6875,
       "againstPerGame": 1.1875,
       "gamesPlayed": 16,
-      "adjustedFor": 0.7754129903688464,
-      "adjustedAgainst": 1.0790686222499093
+      "adjustedFor": 0.7723009053220423,
+      "adjustedAgainst": 1.0765949989757435
     },
     "liga-argentina.boca-juniors": {
       "teamId": "liga-argentina.boca-juniors",
@@ -337,45 +337,11 @@
       "forPerGame": 1.368421052631579,
       "againstPerGame": 0.8421052631578947,
       "gamesPlayed": 19,
-      "adjustedFor": 1.1551151438251646,
-      "adjustedAgainst": 0.824238990638405
+      "adjustedFor": 1.1547406255880248,
+      "adjustedAgainst": 0.82487417939202
     }
   },
   "games": [
-    {
-      "id": "liga-argentina-2026-11-08-instituto-cord-newell-s-old-b-obdgkq",
-      "league": "liga-argentina",
-      "season": "liga-argentina-2026",
-      "week": 16,
-      "round": "Clausura, Group A · Matchday 16",
-      "phase": "Group stage",
-      "startTime": "2026-11-08T01:00:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "liga-argentina.instituto-cordoba",
-        "league": "liga-argentina",
-        "name": "Instituto De Córdoba",
-        "shortName": "Instituto De Córdoba",
-        "code": "INS",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/4996/?bg=transparent"
-      },
-      "away": {
-        "id": "liga-argentina.newell-s-old-boys",
-        "league": "liga-argentina",
-        "name": "Newell's Old Boys",
-        "shortName": "Newell's Old Boys",
-        "code": "NEW",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/4997/?bg=transparent"
-      },
-      "referee": "Leandro Rey Hilfer",
-      "neutralSite": false,
-      "result": {
-        "home": 2,
-        "away": 2,
-        "observedAt": "2026-12-12T03:58:59.689Z",
-        "source": "pitchlab-feed"
-      }
-    },
     {
       "id": "liga-argentina-2026-11-08-central-cordob-lanus-ln0ht1",
       "league": "liga-argentina",
@@ -406,7 +372,7 @@
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-12-12T03:58:59.689Z",
+        "observedAt": "2026-12-13T02:34:48.772Z",
         "source": "pitchlab-feed"
       }
     },
@@ -440,7 +406,7 @@
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-12-12T03:58:59.689Z",
+        "observedAt": "2026-12-13T02:34:48.772Z",
         "source": "pitchlab-feed"
       }
     },
@@ -474,7 +440,7 @@
       "result": {
         "home": 0,
         "away": 1,
-        "observedAt": "2026-12-12T03:58:59.689Z",
+        "observedAt": "2026-12-13T02:34:48.772Z",
         "source": "pitchlab-feed"
       }
     },
@@ -508,7 +474,7 @@
       "result": {
         "home": 1,
         "away": 2,
-        "observedAt": "2026-12-12T03:58:59.689Z",
+        "observedAt": "2026-12-13T02:34:48.772Z",
         "source": "pitchlab-feed"
       }
     },
@@ -542,7 +508,7 @@
       "result": {
         "home": 3,
         "away": 1,
-        "observedAt": "2026-12-12T03:58:59.689Z",
+        "observedAt": "2026-12-13T02:34:48.772Z",
         "source": "pitchlab-feed"
       }
     },
@@ -576,7 +542,7 @@
       "result": {
         "home": 3,
         "away": 1,
-        "observedAt": "2026-12-12T03:58:59.689Z",
+        "observedAt": "2026-12-13T02:34:48.772Z",
         "source": "pitchlab-feed"
       }
     },
@@ -610,7 +576,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-12T03:58:59.689Z",
+        "observedAt": "2026-12-13T02:34:48.772Z",
         "source": "pitchlab-feed"
       }
     },
@@ -644,7 +610,7 @@
       "result": {
         "home": 2,
         "away": 2,
-        "observedAt": "2026-12-12T03:58:59.689Z",
+        "observedAt": "2026-12-13T02:34:48.772Z",
         "source": "pitchlab-feed"
       }
     },
@@ -678,7 +644,7 @@
       "result": {
         "home": 2,
         "away": 0,
-        "observedAt": "2026-12-12T03:58:59.689Z",
+        "observedAt": "2026-12-13T02:34:48.772Z",
         "source": "pitchlab-feed"
       }
     },
@@ -712,7 +678,7 @@
       "result": {
         "home": 0,
         "away": 0,
-        "observedAt": "2026-12-12T03:58:59.689Z",
+        "observedAt": "2026-12-13T02:34:48.772Z",
         "source": "pitchlab-feed"
       }
     },
@@ -746,7 +712,7 @@
       "result": {
         "home": 0,
         "away": 1,
-        "observedAt": "2026-12-12T03:58:59.689Z",
+        "observedAt": "2026-12-13T02:34:48.772Z",
         "source": "pitchlab-feed"
       }
     },
@@ -780,7 +746,7 @@
       "result": {
         "home": 2,
         "away": 2,
-        "observedAt": "2026-12-12T03:58:59.689Z",
+        "observedAt": "2026-12-13T02:34:48.772Z",
         "source": "pitchlab-feed"
       }
     },
@@ -814,7 +780,7 @@
       "result": {
         "home": 0,
         "away": 0,
-        "observedAt": "2026-12-12T03:58:59.689Z",
+        "observedAt": "2026-12-13T02:34:48.772Z",
         "source": "pitchlab-feed"
       }
     },
@@ -848,7 +814,7 @@
       "result": {
         "home": 6,
         "away": 1,
-        "observedAt": "2026-12-12T03:58:59.689Z",
+        "observedAt": "2026-12-13T02:34:48.772Z",
         "source": "pitchlab-feed"
       }
     },
@@ -882,7 +848,7 @@
       "result": {
         "home": 2,
         "away": 0,
-        "observedAt": "2026-12-12T03:58:59.689Z",
+        "observedAt": "2026-12-13T02:34:48.772Z",
         "source": "pitchlab-feed"
       }
     },
@@ -894,7 +860,7 @@
       "round": "Final",
       "phase": "Final",
       "startTime": "2026-12-12T22:00:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "liga-argentina.rosario-central",
         "league": "liga-argentina",
@@ -912,462 +878,16 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/755/?bg=transparent"
       },
       "referee": "Yael Falcon Perez",
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 0,
+        "away": 0,
+        "observedAt": "2026-12-13T02:34:48.772Z",
+        "source": "pitchlab-feed"
+      }
     }
   ],
   "analyses": {
-    "liga-argentina-2026-11-08-instituto-cord-newell-s-old-b-obdgkq": {
-      "game": "liga-argentina-2026-11-08-instituto-cord-newell-s-old-b-obdgkq",
-      "model": {
-        "id": "pitchlab-statistical-liga-argentina",
-        "version": "2.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 1.3433090675823216,
-        "away": 0.897946877952689,
-        "total": 2.2412559455350105,
-        "margin": 0.4453621896296326
-      },
-      "x12": [
-        0.4727090133310469,
-        0.27499705883676645,
-        0.2522939278321864
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Instituto De Córdoba gana",
-          "p": 0.4727090133310469,
-          "fairOdds": 2.115466326637782
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.27499705883676645,
-          "fairOdds": 3.6364025281942483
-        },
-        {
-          "market": "h2h",
-          "selection": "Newell's Old Boys gana",
-          "p": 0.2522939278321864,
-          "fairOdds": 3.9636308673475136
-        },
-        {
-          "market": "double_chance",
-          "selection": "Instituto De Córdoba o empate",
-          "p": 0.7477060721678134,
-          "fairOdds": 1.337423938661772
-        },
-        {
-          "market": "double_chance",
-          "selection": "Newell's Old Boys o empate",
-          "p": 0.5272909866689528,
-          "fairOdds": 1.896486049035817
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.7250029411632333,
-          "fairOdds": 1.3793047492959778
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.6534500083836801,
-          "fairOdds": 1.5303389504478198
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.3883266515793322,
-          "fairOdds": 2.575151604797096
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.6116733484206678,
-          "fairOdds": 1.6348595252384075
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.18881966568877262,
-          "fairOdds": 5.296058524159652
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.8111803343112274,
-          "fairOdds": 1.232771503082726
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.43601519337582173,
-          "fairOdds": 2.2934980596835617
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.5639848066241783,
-          "fairOdds": 1.7730974101690093
-        },
-        {
-          "market": "team_totals",
-          "selection": "Instituto De Córdoba más de 1.5",
-          "line": 1.5,
-          "p": 0.38844159459856176,
-          "fairOdds": 2.5743895965452888
-        },
-        {
-          "market": "team_totals",
-          "selection": "Instituto De Córdoba menos de 1.5",
-          "line": 1.5,
-          "p": 0.6115584054014382,
-          "fairOdds": 1.635166798735407
-        },
-        {
-          "market": "team_totals",
-          "selection": "Newell's Old Boys más de 1.5",
-          "line": 1.5,
-          "p": 0.2267664668013074,
-          "fairOdds": 4.40982308409911
-        },
-        {
-          "market": "team_totals",
-          "selection": "Newell's Old Boys menos de 1.5",
-          "line": 1.5,
-          "p": 0.7732335331986926,
-          "fairOdds": 1.2932703472691176
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–0",
-          "p": 0.14475097453070868,
-          "fairOdds": 6.908416356035321
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–1",
-          "p": 0.1263274749495927,
-          "fairOdds": 7.915934363439314
-        },
-        {
-          "market": "correct_score",
-          "selection": "0–0",
-          "p": 0.10440113402356467,
-          "fairOdds": 9.578440017464631
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Instituto De Córdoba gana",
-              "p": 0.4727090133310469,
-              "fairOdds": 2.115466326637782
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.27499705883676645,
-              "fairOdds": 3.6364025281942483
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Newell's Old Boys gana",
-              "p": 0.2522939278321864,
-              "fairOdds": 3.9636308673475136
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Instituto De Córdoba o empate",
-              "p": 0.7477060721678134,
-              "fairOdds": 1.337423938661772
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Newell's Old Boys o empate",
-              "p": 0.5272909866689528,
-              "fairOdds": 1.896486049035817
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.7250029411632333,
-              "fairOdds": 1.3793047492959778
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.6534500083836801,
-              "fairOdds": 1.5303389504478198
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.3883266515793322,
-              "fairOdds": 2.575151604797096
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.6116733484206678,
-              "fairOdds": 1.6348595252384075
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.18881966568877262,
-              "fairOdds": 5.296058524159652
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.8111803343112274,
-              "fairOdds": 1.232771503082726
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.43601519337582173,
-              "fairOdds": 2.2934980596835617
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.5639848066241783,
-              "fairOdds": 1.7730974101690093
-            }
-          ]
-        },
-        {
-          "group": "Goles por equipo (1.5)",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "Instituto De Córdoba más de 1.5",
-              "line": 1.5,
-              "p": 0.38844159459856176,
-              "fairOdds": 2.5743895965452888
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "Instituto De Córdoba menos de 1.5",
-              "line": 1.5,
-              "p": 0.6115584054014382,
-              "fairOdds": 1.635166798735407
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "Newell's Old Boys más de 1.5",
-              "line": 1.5,
-              "p": 0.2267664668013074,
-              "fairOdds": 4.40982308409911
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "Newell's Old Boys menos de 1.5",
-              "line": 1.5,
-              "p": 0.7732335331986926,
-              "fairOdds": 1.2932703472691176
-            }
-          ]
-        },
-        {
-          "group": "Marcador exacto (más probables)",
-          "rows": [
-            {
-              "market": "correct_score",
-              "selection": "1-0",
-              "label": "1–0",
-              "p": 0.14475097453070868,
-              "fairOdds": 6.908416356035321
-            },
-            {
-              "market": "correct_score",
-              "selection": "1-1",
-              "label": "1–1",
-              "p": 0.1263274749495927,
-              "fairOdds": 7.915934363439314
-            },
-            {
-              "market": "correct_score",
-              "selection": "0-0",
-              "label": "0–0",
-              "p": 0.10440113402356467,
-              "fairOdds": 9.578440017464631
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 1,
-        "away": 0,
-        "p": 0.14475097453070868
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "1.13 goles/partido",
-          "detail": "39 % más que la media · 16 partidos"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "0.81 concedidos/partido",
-          "detail": "25 % menos que la media · 16 partidos"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "0.90 goles/partido",
-          "detail": "9 % menos que la media · ajustado por rival"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "0.99 concedidos/partido",
-          "detail": "9 % menos que la media · ajustado por rival"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "×1.19",
-          "detail": "estimada de 240 partidos"
-        },
-        {
-          "key": "uncertainty",
-          "label": "Intervalo 90%",
-          "value": "goles 1.6–3.5",
-          "detail": "local 26%–70% · 240 partidos"
-        },
-        {
-          "key": "home_position",
-          "label": "Posición local",
-          "value": "2.º · 34 pts",
-          "detail": "de 30 equipos"
-        },
-        {
-          "key": "away_position",
-          "label": "Posición visitante",
-          "value": "11.º · 23 pts",
-          "detail": "de 30 equipos"
-        },
-        {
-          "key": "home_form",
-          "label": "Forma local",
-          "value": "G-E-G-G-E · 11 pts",
-          "detail": "11 goles a favor · 6 en contra"
-        },
-        {
-          "key": "away_form",
-          "label": "Forma visitante",
-          "value": "E-P-G-E-E · 6 pts",
-          "detail": "3 goles a favor · 3 en contra"
-        }
-      ],
-      "steps": [
-        "Sincronizando Liga Profesional Argentina · corte 7 nov 2026, 18:00",
-        "Fuerza ajustada por rival · INS 1.39 / 0.91 · NEW 0.91 / 0.75",
-        "Ponderando 211.6 partidos por antigüedad y calidad del rival",
-        "Proyección de goles 1.34 – 0.90 · total 2.24",
-        "Simulando 121 marcadores con incertidumbre del ajuste",
-        "20 mercados listos · marcador proyectado 1–0"
-      ],
-      "inputsAsOf": "2026-11-08T00:00:00.000Z",
-      "publishedAt": "2026-11-08T00:00:00.000Z",
-      "source": "pitchlab-football-v2",
-      "projectedScore": {
-        "home": 1,
-        "away": 0,
-        "p": 0.14475097453070868
-      },
-      "insights": {
-        "why": [
-          "Se esperan 2.2 goles: 1.3 de Instituto De Córdoba y 0.9 de Newell's Old Boys.",
-          "Instituto De Córdoba anota 39 % más que la media.",
-          "Newell's Old Boys concede 25 % menos que la media."
-        ],
-        "restDays": {
-          "home": 7,
-          "away": 7
-        }
-      },
-      "matchContext": {
-        "referee": "Leandro Rey Hilfer",
-        "refereeStats": {
-          "country": "Argentina",
-          "matches": 105,
-          "avgYellow": 4.97,
-          "avgRed": 0.2,
-          "avgFouls": 24.5,
-          "avgGoals": 2.04
-        },
-        "weather": {
-          "description": "cloudy",
-          "temperatureC": 32,
-          "windSpeedKmh": 93
-        },
-        "travelDistanceKm": 375,
-        "halfTimeScore": {
-          "home": 1,
-          "away": 0
-        },
-        "groupName": "Clausura, Group A",
-        "stageName": "Group stage",
-        "venueCity": "Cordoba",
-        "venueCountry": "Argentina",
-        "venueCapacity": 32500
-      }
-    },
     "liga-argentina-2026-11-08-central-cordob-lanus-ln0ht1": {
       "game": "liga-argentina-2026-11-08-central-cordob-lanus-ln0ht1",
       "model": {
@@ -2285,11 +1805,11 @@
         "referee": "Yael Falcon Perez",
         "refereeStats": {
           "country": "Argentina",
-          "matches": 105,
-          "avgYellow": 5.5,
+          "matches": 106,
+          "avgYellow": 5.47,
           "avgRed": 0.32,
-          "avgFouls": 25.8,
-          "avgGoals": 2.46
+          "avgFouls": 25.9,
+          "avgGoals": 2.43
         },
         "weather": {
           "description": "rain",
@@ -9171,13 +8691,28 @@
         "referee": "Yael Falcon Perez",
         "refereeStats": {
           "country": "Argentina",
-          "matches": 105,
-          "avgYellow": 5.5,
+          "matches": 106,
+          "avgYellow": 5.47,
           "avgRed": 0.32,
-          "avgFouls": 25.8,
-          "avgGoals": 2.46
+          "avgFouls": 25.9,
+          "avgGoals": 2.43
+        },
+        "weather": {
+          "description": "cloudy"
         },
         "travelDistanceKm": 275,
+        "halfTimeScore": {
+          "home": 0,
+          "away": 0
+        },
+        "extraTimeScore": {
+          "home": 0,
+          "away": 0
+        },
+        "penaltyShootout": {
+          "home": 2,
+          "away": 4
+        },
         "groupName": "Clausura, Group B",
         "stageName": "Final"
       }
@@ -9189,19 +8724,19 @@
       "name": "Rosario Central",
       "shortName": "Rosario Central",
       "code": "ROS",
-      "played": 19,
+      "played": 20,
       "won": 12,
-      "drawn": 5,
+      "drawn": 6,
       "lost": 2,
       "goalsFor": 33,
       "goalsAgainst": 15,
-      "points": 41,
+      "points": 42,
       "form": [
         "W",
         "W",
-        "W",
         "D",
-        "W"
+        "W",
+        "D"
       ]
     },
     {
@@ -9249,19 +8784,19 @@
       "name": "River Plate",
       "shortName": "River Plate",
       "code": "RIV",
-      "played": 19,
+      "played": 20,
       "won": 11,
-      "drawn": 2,
+      "drawn": 3,
       "lost": 6,
       "goalsFor": 31,
       "goalsAgainst": 16,
-      "points": 35,
+      "points": 36,
       "form": [
-        "L",
         "W",
         "W",
         "W",
-        "W"
+        "W",
+        "D"
       ]
     },
     {
