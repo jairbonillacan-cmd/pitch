@@ -1,4 +1,36 @@
 import { extraTimeExplainsScore, fixtureIdentity } from "@pitchlab/contracts";
+import { z } from "zod";
+
+const africaId = "copa-africana-2026-01-18-senegal-marruecos-bz8995";
+const africaKey = fixtureIdentity("copa-africana", "copa-africana-2025", "copa-africana.senegal", "copa-africana.marruecos", "2026-01-18T19:00:00Z");
+const administrativeHistory = z.object({
+  id: z.literal(africaId), season: z.literal("2025–26"), date: z.literal("2026-01-18"),
+  homeTeam: z.literal("senegal"), awayTeam: z.literal("marruecos"), homeScore: z.literal(0), awayScore: z.literal(3),
+  stage: z.literal("Copa Africana de Naciones · Final"), availableAt: z.null().optional(),
+});
+
+export function reviewAfricaFinal() {
+  let verified = false;
+  let deferred = 0;
+  const previous = "2026-11-17T12:00:00.000Z";
+  return {
+    defer(id: string, key: string, result: { home: number; away: number; observedAt: string; source: string }) {
+      if (id !== africaId || key !== africaKey || result.source !== "bzzoiro" || result.home !== 0) return false;
+      if (result.away === 0 && result.observedAt === "2026-12-13T12:00:00.000Z") verified = true;
+      if (result.away !== 3 || result.observedAt !== previous) return false;
+      deferred++;
+      return true;
+    },
+    resolve(register: (id: string, home: number, away: number, observedAt: string, key: string) => void) {
+      if (verified) return deferred;
+      if (deferred) register(africaId, 0, 3, previous, africaKey);
+      return 0;
+    },
+    supersedesHistory(name: string, id: string, raw: unknown) {
+      return verified && id === africaId && name === "international.jsonl" && administrativeHistory.safeParse(raw).success;
+    },
+  };
+}
 
 export interface SeasonEvidence {
   key: string;

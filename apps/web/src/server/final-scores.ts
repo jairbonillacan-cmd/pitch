@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fixtureIdentity, LeagueSnapshotSchema, SeasonFinalSchema } from "@pitchlab/contracts";
 import { z } from "zod";
-import { supersededObservation, type SeasonEvidence } from "./reviewed-finals";
+import { reviewAfricaFinal, supersededObservation, type SeasonEvidence } from "./reviewed-finals";
 import { resolveSnapshotsRoot } from "./snapshots";
 
 export interface FinalMatchScore {
@@ -33,6 +33,7 @@ export function readFinalScores(
   const conflicts = new Set<string>();
   const fixtures = new Map<string, Set<string>>();
   const evidence = new Map<string, SeasonEvidence>();
+  const africaFinal = reviewAfricaFinal();
   const issues = { files: 0, rows: 0, conflicts: 0 };
   let superseded = 0;
   function register(gameId: string, home: number, away: number, observedAt: string | null, key?: string) {
@@ -103,6 +104,7 @@ export function readFinalScores(
             superseded++;
             continue;
           }
+          if (dir.name === "copa-africana" && snapshot.league === dir.name && africaFinal.defer(game.id, key, game.result)) continue;
           register(game.id, home, away, observedAt ?? null, key);
         }
       } catch {
@@ -110,13 +112,19 @@ export function readFinalScores(
       }
     }
   }
+  superseded += africaFinal.resolve(register);
   for (const name of existsSync(historyRoot) ? readdirSync(historyRoot) : []) {
     if (!name.endsWith(".jsonl")) continue;
     try {
       for (const line of readFileSync(path.join(historyRoot, name), "utf8").split(/\r?\n/)) {
         if (!line.trim()) continue;
         try {
-          const row = historical.parse(JSON.parse(line));
+          const raw: unknown = JSON.parse(line);
+          const row = historical.parse(raw);
+          if (africaFinal.supersedesHistory(name, row.id, raw)) {
+            superseded++;
+            continue;
+          }
           register(row.id, row.homeScore, row.awayScore, row.availableAt ?? null);
         } catch {
           issues.rows++;
