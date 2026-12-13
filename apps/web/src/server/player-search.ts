@@ -45,6 +45,7 @@ function normSearch(raw: string): string {
 
 let cachedIndex: { builtAtMs: number; items: PlayerSearchItem[] } | null = null;
 const INDEX_TTL_MS = 5 * 60 * 1000;
+const byName = new Intl.Collator("es-MX");
 
 export function getPlayerSearchIndex(): readonly PlayerSearchItem[] {
   const now = Date.now();
@@ -128,60 +129,58 @@ export function searchPlayersDirectory(
   const nq = normSearch(rawQuery);
   const leagueFilter = options.league?.trim().toLowerCase() || null;
   const teamFilter = options.teamSlug?.trim().toLowerCase() || null;
-  const limit = Math.max(1, Math.min(24, options.limit ?? 8));
+  const requested = options.limit ?? 8;
+  const limit = Number.isFinite(requested) ? Math.max(1, Math.min(24, Math.ceil(requested))) : 8;
 
   if (!nq && !leagueFilter && !teamFilter) return [];
 
   const tokens = nq ? nq.split(" ").filter(Boolean) : [];
   const index = getPlayerSearchIndex();
-  const scored: Array<{ score: number; item: PlayerSearchItem }> = [];
+  const ranked: Array<{ score: number; key: string; item: PlayerSearchItem }> = [];
 
   for (const item of index) {
     if (leagueFilter && item.league !== leagueFilter) continue;
     if (teamFilter && item.teamSlug !== teamFilter) continue;
 
-    if (tokens.length === 0) {
-      scored.push({ score: item.photoKey ? 5 : 1, item });
-      continue;
+    let score = item.photoKey ? 5 : 1;
+    if (tokens.length > 0) {
+      if (!tokens.every((tok) => item.searchHaystack.includes(tok))) continue;
+      score = 10;
+      if (item.searchName === nq) score += 100;
+      else if (item.searchName.startsWith(nq)) score += 60;
+      else if (tokens.every((tok) => item.searchName.includes(tok))) score += 40;
+      if (item.photoKey) score += 8;
+      if (!item.isNational) score += 12;
     }
 
-    if (!tokens.every((tok) => item.searchHaystack.includes(tok))) continue;
-
-    let score = 10;
-    if (item.searchName === nq) score += 100;
-    else if (item.searchName.startsWith(nq)) score += 60;
-    else if (tokens.every((tok) => item.searchName.includes(tok))) score += 40;
-    if (item.photoKey) score += 8;
-    if (!item.isNational) score += 12;
-
-    scored.push({ score, item });
+    let position = ranked.length;
+    while (position > 0) {
+      const previous = ranked[position - 1]!;
+      if (previous.score > score || (previous.score === score && byName.compare(previous.item.name, item.name) <= 0)) break;
+      position--;
+    }
+    if (position >= limit) continue;
+    const key = leagueFilter ? item.id : item.searchName;
+    const duplicate = ranked.findIndex((hit) => hit.key === key);
+    if (duplicate >= 0 && duplicate < position) continue;
+    if (duplicate >= 0) ranked.splice(duplicate, 1);
+    ranked.splice(position, 0, { score, key, item });
+    if (ranked.length > limit) ranked.pop();
   }
 
-  scored.sort((a, b) => b.score - a.score || a.item.name.localeCompare(b.item.name, "es-MX"));
-
-  const seenNames = new Set<string>();
-  const out: PlayerSearchPublicHit[] = [];
-  for (const { item } of scored) {
-    const dedupeKey = leagueFilter ? `${item.league}:${item.teamSlug}:${item.slug}` : item.searchName;
-    if (seenNames.has(dedupeKey)) continue;
-    seenNames.add(dedupeKey);
-    out.push({
-      id: item.id,
-      slug: item.slug,
-      name: item.name,
-      shortName: item.shortName,
-      jersey: item.jersey,
-      positionLabel: item.positionLabel,
-      teamSlug: item.teamSlug,
-      teamName: item.teamName,
-      league: item.league,
-      leagueLabel: item.leagueLabel,
-      photoKey: item.photoKey,
-      fallbackPhotoKey: item.fallbackPhotoKey,
-      href: item.href,
-    });
-    if (out.length >= limit) break;
-  }
-
-  return out;
+  return ranked.map(({ item }) => ({
+    id: item.id,
+    slug: item.slug,
+    name: item.name,
+    shortName: item.shortName,
+    jersey: item.jersey,
+    positionLabel: item.positionLabel,
+    teamSlug: item.teamSlug,
+    teamName: item.teamName,
+    league: item.league,
+    leagueLabel: item.leagueLabel,
+    photoKey: item.photoKey,
+    fallbackPhotoKey: item.fallbackPhotoKey,
+    href: item.href,
+  }));
 }

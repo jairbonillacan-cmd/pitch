@@ -23,6 +23,18 @@ describe("Búsqueda de jugadores, comparador H2H y paridad US/MLB en disco", () 
     expect(henry.length).toBeGreaterThan(0);
   });
 
+  it("conserva orden, unicidad y filtros al recortar resultados de búsquedas amplias", () => {
+    for (const league of [null, "liga-mx", "nba"]) {
+      const full = searchPlayersDirectory("an", { league, limit: 40 });
+      expect(full.length).toBeLessThanOrEqual(24);
+      expect(new Set(full.map((p) => p.id)).size).toBe(full.length);
+      if (league) expect(full.every((p) => p.league === league)).toBe(true);
+      for (const limit of [1, 6, 8]) {
+        expect(searchPlayersDirectory(" ÁN ", { league, limit })).toEqual(full.slice(0, limit));
+      }
+    }
+  });
+
   it("filtra finales y respeta la ventana de 30 días de Champions", () => {
     const league = "champions-league";
     const active = (status: string, kickoffUtc: string) =>
