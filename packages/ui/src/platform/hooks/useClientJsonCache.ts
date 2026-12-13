@@ -374,7 +374,7 @@ export function useClientJsonSwr<T>(
   const debounceMs = options?.debounceMs ?? 0;
 
   const [reloadNonce, setReloadNonce] = useState(0);
-  const forceReloadNonceRef = useRef(0);
+  const pendingReloadKey = useRef<string | null>(null);
 
   const cachedHit = enabled ? readClientJsonCache<T>(rawCacheKey, Date.now(), effectiveScope) : null;
   const [asyncState, setAsyncState] = useState<SwrAsyncState<T>>(() => ({
@@ -389,16 +389,17 @@ export function useClientJsonSwr<T>(
   const effectiveCachedData = cachedHit?.data ?? null;
 
   const reload = useCallback(() => {
-    forceReloadNonceRef.current += 1;
+    pendingReloadKey.current = scopedCacheKey;
     setReloadNonce((n) => n + 1);
-  }, []);
+  }, [scopedCacheKey]);
 
   useEffect(() => {
+    const forceNetwork = pendingReloadKey.current === scopedCacheKey;
+    pendingReloadKey.current = null;
     if (!enabled || !url || !rawCacheKey || !scopedCacheKey) {
       return;
     }
 
-    const forceNetwork = reloadNonce > 0 && forceReloadNonceRef.current === reloadNonce;
     const hit = forceNetwork ? null : readClientJsonCache<T>(rawCacheKey, Date.now(), effectiveScope);
 
     if (hit && !hit.isStale) {

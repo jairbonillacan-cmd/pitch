@@ -18,7 +18,7 @@ import { shortDateLabel } from "../club/home/home-model";
 import { TIPSTER_CREATORS } from "../spacetime-catalog";
 import { PersonAvatar } from "../club/team/PersonAvatar";
 import {
-  useAbortableJson,
+  useClientJsonSwr,
   useDebouncedValue,
   useSafeEffect,
 } from "../hooks";
@@ -190,6 +190,26 @@ function normSearch(raw: string): string {
   return raw.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 }
 
+function firstMatches<T>(index: readonly { item: T; search: string }[], query: string, limit: number): T[] {
+  const matches: T[] = [];
+  for (const entry of index) {
+    if (query && !entry.search.includes(query)) continue;
+    matches.push(entry.item);
+    if (matches.length >= limit) break;
+  }
+  return matches;
+}
+
+function safeHits<T extends CommandPlayerHit | CommandRefereeHit>(items?: readonly T[]): T[] {
+  if (!Array.isArray(items)) return [];
+  const hits: T[] = [];
+  for (const item of items) {
+    const href = sanitizeInternalHref(item.href);
+    if (href && isSafePublicLabel(item.name)) hits.push({ ...item, href });
+  }
+  return hits;
+}
+
 function refereeTierTone(tier: CommandRefereeHit["tier"]): string {
   if (tier === "estricto") return "pl-pill--danger";
   if (tier === "permisivo") return "pl-pill--success";
@@ -241,11 +261,11 @@ function CommandPaletteModalBody({
   readonly initialQuery: string;
   readonly onClose: () => void;
 }): React.JSX.Element {
-  const { dataset, viewerRole, allowRoleSimulation } = usePlatformCore();
+  const { dataset, rawDataset, viewerRole, viewerIdentity, allowRoleSimulation } = usePlatformCore();
   const { navigateTo } = usePlatformActions();
   const [query, setQuery] = useState<string>(initialQuery);
   const [activeScope, setActiveScope] = useState<CommandScope>("all");
-  const [activeIndex, setActiveIndex] = useState<number>(0);
+  const [activeHref, setActiveHref] = useState<string | null>(null);
   const cmdUid = useId().replace(/:/g, "");
   const listboxId = `${cmdUid}-listbox`;
   const inputRef = useRef<HTMLInputElement | null>(null);
@@ -254,7 +274,7 @@ function CommandPaletteModalBody({
   useSafeEffect(() => {
     setQuery(initialQuery);
     setActiveScope("all");
-    setActiveIndex(0);
+    setActiveHref(null);
     const frame =
       typeof window !== "undefined"
         ? window.requestAnimationFrame(() => inputRef.current?.focus())
@@ -266,29 +286,20 @@ function CommandPaletteModalBody({
     };
   }, [initialQuery]);
 
-  const debouncedQuery = useDebouncedValue(query, 150);
-  const debouncedTrimmed = debouncedQuery.trim();
-  const shouldFetchPlayers =
-    debouncedTrimmed.length >= 2 && (activeScope === "all" || activeScope === "players");
-  const shouldFetchReferees =
-    (activeScope === "all" || activeScope === "referees") &&
-    (debouncedTrimmed.length >= 2 || activeScope === "referees");
-
-  const playersUrl = shouldFetchPlayers
-    ? `/api/search/players?q=${encodeURIComponent(debouncedTrimmed)}&limit=6`
+  const q = query.trim().toLowerCase();
+  const nq = useMemo(() => normSearch(q), [q]);
+  const searchTerm = useMemo(() => q.length >= 2 ? new URLSearchParams({ q, limit: "6" }).toString() : "", [q]);
+  const playersUrl = searchTerm && (activeScope === "all" || activeScope === "players")
+    ? "/api/search/players?" + searchTerm
     : null;
-  const refereesUrl = !shouldFetchReferees
-    ? null
-    : debouncedTrimmed.length >= 2
-      ? `/api/search/referees?q=${encodeURIComponent(debouncedTrimmed)}&limit=6`
-      : "/api/search/referees?league=liga-mx&limit=6";
+  const refereesUrl = searchTerm && (activeScope === "all" || activeScope === "referees")
+    ? "/api/search/referees?" + searchTerm
+    : activeScope === "referees" && !q ? "/api/search/referees?league=liga-mx&limit=6" : null;
 
-  const playersRemote = useAbortableJson<PlayersSearchResponse>(playersUrl, {
-    enabled: shouldFetchPlayers,
-  });
-  const refereesRemote = useAbortableJson<RefereesSearchResponse>(refereesUrl, {
-    enabled: shouldFetchReferees,
-  });
+  const viewerScope = `${viewerRole}:${viewerIdentity?.handle ?? "anon"}:${rawDataset.isServerRedactedForVisitor ? "1" : "0"}`;
+  const policy = { viewerScope, debounceMs: 150, staleTimeMs: 25_000, ttlMs: 25_000 };
+  const playersRemote = useClientJsonSwr<PlayersSearchResponse>(playersUrl, policy);
+  const refereesRemote = useClientJsonSwr<RefereesSearchResponse>(refereesUrl, policy);
 
   const indexedTeams = useMemo(() => {
     const seen = new Map<
@@ -381,7 +392,7 @@ function CommandPaletteModalBody({
   const indexedGames = useMemo(
     () =>
       dataset.games.map((g) => ({
-        game: g,
+        item: g,
         search: `${normSearch(g.home.name)} ${normSearch(g.away.name)} ${normSearch(g.home.shortName)} ${normSearch(g.away.shortName)} ${normSearch(g.leagueLabel)} ${normSearch(g.league)}`,
       })),
     [dataset.games],
@@ -390,103 +401,54 @@ function CommandPaletteModalBody({
   const indexedLeagues = useMemo(
     () =>
       dataset.leagues.map((lg) => ({
-        league: lg,
+        item: lg,
         search: `${normSearch(lg.label)} ${normSearch(lg.league)} ${normSearch(lg.roundLabel)}`,
       })),
     [dataset.leagues],
   );
 
-  const q = query.trim().toLowerCase();
-  const nq = normSearch(q);
-
-  const matchingPlayers: readonly CommandPlayerHit[] =
-    shouldFetchPlayers && !playersRemote.error && Array.isArray(playersRemote.data?.items)
-      ? playersRemote.data.items.reduce<CommandPlayerHit[]>((acc, item) => {
-          const safeHref = sanitizeInternalHref(item.href);
-          if (safeHref) {
-            acc.push({ ...item, href: safeHref });
-          }
-          return acc;
-        }, [])
-      : [];
-
-  const matchingReferees: readonly CommandRefereeHit[] =
-    shouldFetchReferees && !refereesRemote.error && Array.isArray(refereesRemote.data?.items)
-      ? refereesRemote.data.items.reduce<CommandRefereeHit[]>((acc, item) => {
-          const safeHref = sanitizeInternalHref(item.href);
-          if (safeHref && isSafePublicLabel(item.name)) {
-            acc.push({ ...item, href: safeHref });
-          }
-          return acc;
-        }, [])
-      : [];
-
-  const showGroup = (group: Exclude<CommandScope, "all">): boolean =>
-    activeScope === "all" || activeScope === group;
-
-  const matchingTeams = showGroup("teams")
-    ? indexedTeams
-        .filter((entry) => (!nq ? activeScope === "teams" : entry.search.includes(nq)))
-        .slice(0, 8)
-        .map((entry) => entry.item)
-    : [];
-
-  const matchingGames = showGroup("games")
-    ? indexedGames
-        .filter((entry) => (!nq ? true : entry.search.includes(nq)))
-        .slice(0, 6)
-        .map((entry) => entry.game)
-    : [];
-
-  const matchingLeagues = showGroup("leagues")
-    ? indexedLeagues
-        .filter((entry) => (!nq ? true : entry.search.includes(nq)))
-        .map((entry) => entry.league)
-    : [];
-
-  const matchingTipsters =
-    activeScope === "all"
-      ? TIPSTER_CREATORS.filter((c) => {
-          if (!nq) return true;
-          return (
-            normSearch(c.handle).includes(nq) ||
-            normSearch(c.name).includes(nq) ||
-            normSearch(c.specialty).includes(nq) ||
-            normSearch(c.promoCode).includes(nq)
-          );
-        })
-      : [];
-
   const canSeeAdmin = viewerRole === "admin" || allowRoleSimulation;
-  const quickRoutes =
-    activeScope === "all"
-      ? CLUB_COMMAND_VIEWS.filter(
-          (r) =>
-            (r.href !== "/app/admin" || canSeeAdmin) &&
-            (!nq ||
-              normSearch(r.label).includes(nq) ||
-              normSearch(r.subtitle).includes(nq)),
-        )
-      : [];
+  const { matchingTeams, matchingGames, matchingLeagues, matchingTipsters, quickRoutes } = useMemo(() => {
+    const all = activeScope === "all";
+    return {
+      matchingTeams: activeScope === "teams" || (all && nq) ? firstMatches(indexedTeams, nq, 8) : [],
+      matchingGames: all || activeScope === "games"
+        ? firstMatches(indexedGames, nq, 6).map((game) => ({ game, href: canonicalGameHref(game.league, game) }))
+        : [],
+      matchingLeagues: all || activeScope === "leagues"
+        ? firstMatches(indexedLeagues, nq, all && !nq ? 6 : indexedLeagues.length)
+        : [],
+      matchingTipsters: all ? TIPSTER_CREATORS.filter((c) => !nq ||
+        [c.handle, c.name, c.specialty, c.promoCode].some((term) => normSearch(term).includes(nq))) : [],
+      quickRoutes: all ? CLUB_COMMAND_VIEWS.filter((r) => (r.href !== "/app/admin" || canSeeAdmin) &&
+        (!nq || normSearch(r.label).includes(nq) || normSearch(r.subtitle).includes(nq))) : [],
+    };
+  }, [activeScope, nq, canSeeAdmin, indexedTeams, indexedGames, indexedLeagues]);
 
-  const orderedTargets: string[] = [
+  const matchingPlayers = useMemo(() => safeHits(playersRemote.data?.items), [playersRemote.data]);
+  const matchingReferees = useMemo(() => safeHits(refereesRemote.data?.items), [refereesRemote.data]);
+  const orderedTargets = useMemo(() => [
     ...matchingTeams.map((t) => t.href),
     ...matchingPlayers.map((p) => p.href),
     ...matchingReferees.map((r) => r.href),
-    ...matchingGames.map((g) => canonicalGameHref(g.league, g)),
-    ...matchingLeagues.map((lg) => `/app/${lg.league}`),
-    ...matchingTipsters.map((c) => `/app/u/${c.handle}`),
+    ...matchingGames.map((g) => g.href),
+    ...matchingLeagues.map((lg) => "/app/" + lg.league),
+    ...matchingTipsters.map((c) => "/app/u/" + c.handle),
     ...quickRoutes.map((r) => r.href),
-  ];
+  ], [matchingTeams, matchingPlayers, matchingReferees, matchingGames, matchingLeagues, matchingTipsters, quickRoutes]);
 
-  const isRemoteLoading =
-    (shouldFetchPlayers && playersRemote.loading) ||
-    (shouldFetchReferees && refereesRemote.loading);
+  const isRemoteLoading = playersRemote.loading || refereesRemote.loading;
+  const failedGroup = playersRemote.error && refereesRemote.error ? "jugadores y árbitros"
+    : playersRemote.error ? "jugadores" : refereesRemote.error ? "árbitros" : null;
   const hasResults = orderedTargets.length > 0;
-  const clampedActive =
-    orderedTargets.length > 0
-      ? Math.min(Math.max(activeIndex, 0), orderedTargets.length - 1)
-      : -1;
+  const clampedActive = !hasResults ? -1 : activeHref ? Math.max(0, orderedTargets.indexOf(activeHref)) : 0;
+  const countLabel = orderedTargets.length === 1 ? "1 resultado" : orderedTargets.length + " resultados";
+  const errorLabel = failedGroup ? "No se pudo buscar en " + failedGroup + "." : "";
+  const needsMoreText = (activeScope === "players" || activeScope === "referees") && q.length < 2;
+  const announcement = useDebouncedValue(
+    isRemoteLoading ? "" : errorLabel || (q && !needsMoreText ? countLabel + " para " + query : ""),
+    200,
+  );
 
   const teamsOffset = 0;
   const playersOffset = teamsOffset + matchingTeams.length;
@@ -496,6 +458,24 @@ function CommandPaletteModalBody({
   const tipstersOffset = leaguesOffset + matchingLeagues.length;
   const routesOffset = tipstersOffset + matchingTipsters.length;
 
+  const resetSelection = () => {
+    setActiveHref(null);
+    if (resultsRef.current) resultsRef.current.scrollTop = 0;
+  };
+  const retry = (
+    <button
+      className="min-h-11 shrink-0 cursor-pointer appearance-none rounded-lg border-0 bg-transparent px-3 text-xs font-semibold text-[var(--pl-text)] underline underline-offset-4 hover:bg-[var(--pl-surface-hover)] focus-visible:outline-2 focus-visible:outline-[var(--pl-brand)]"
+      type="button"
+      onClick={() => {
+        inputRef.current?.focus();
+        if (playersRemote.error) playersRemote.reload();
+        if (refereesRemote.error) refereesRemote.reload();
+      }}
+    >
+      Reintentar
+    </button>
+  );
+
   const selectHref = (href: string) => {
     const safeHref = sanitizeInternalHref(href);
     if (!safeHref) return;
@@ -504,32 +484,22 @@ function CommandPaletteModalBody({
   };
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
-    if (orderedTargets.length === 0) return;
+    if (event.target !== inputRef.current || event.nativeEvent.isComposing || event.keyCode === 229 || !hasResults) return;
     if (event.key === "ArrowDown") {
       event.preventDefault();
       const next = (clampedActive + 1) % orderedTargets.length;
-      setActiveIndex(next);
+      setActiveHref(orderedTargets[next] ?? null);
       resultsRef.current
         ?.querySelector<HTMLElement>(`[data-cmd-idx="${next}"]`)
         ?.scrollIntoView({ block: "nearest" });
     } else if (event.key === "ArrowUp") {
       event.preventDefault();
       const next = (clampedActive - 1 + orderedTargets.length) % orderedTargets.length;
-      setActiveIndex(next);
+      setActiveHref(orderedTargets[next] ?? null);
       resultsRef.current
         ?.querySelector<HTMLElement>(`[data-cmd-idx="${next}"]`)
         ?.scrollIntoView({ block: "nearest" });
     } else if (event.key === "Enter" && clampedActive >= 0) {
-      if (event.nativeEvent.isComposing || event.keyCode === 229) {
-        return;
-      }
-      if (
-        event.target instanceof HTMLElement &&
-        event.target !== inputRef.current &&
-        event.target.closest("button, a, [role='tab']") !== null
-      ) {
-        return;
-      }
       const target = orderedTargets[clampedActive];
       if (target) {
         event.preventDefault();
@@ -558,23 +528,24 @@ function CommandPaletteModalBody({
               aria-activedescendant={
                 hasResults && clampedActive >= 0 ? `${cmdUid}-opt-${clampedActive}` : undefined
               }
-              aria-label="Buscar partido, equipo, jugador, liga o @socio"
+              aria-label="Buscar en PitchLab"
+              maxLength={80}
               value={query}
               onChange={(e) => {
                 setQuery(e.target.value);
-                setActiveIndex(0);
+                resetSelection();
               }}
-              placeholder="Buscar partido, equipo, jugador, liga o @socio..."
+              placeholder="Buscar en PitchLab"
               className="pl-cmd-input"
             />
             {query.length > 0 ? (
               <button
                 type="button"
-                className="pl-cmd-clear !min-w-11 !min-h-11 [@media(min-width:768px)_and_(pointer:fine)]:!min-w-7 [@media(min-width:768px)_and_(pointer:fine)]:!min-h-7 [@media(min-width:768px)_and_(pointer:fine)]:!w-7 [@media(min-width:768px)_and_(pointer:fine)]:!h-7"
+                className="pl-cmd-clear !min-w-11 !min-h-11 !bg-transparent"
                 aria-label="Limpiar búsqueda"
                 onClick={() => {
                   setQuery("");
-                  setActiveIndex(0);
+                  resetSelection();
                   inputRef.current?.focus();
                 }}
               >
@@ -584,12 +555,12 @@ function CommandPaletteModalBody({
           </div>
           <button
             type="button"
-            className="pl-cmd-close"
+            className="pl-cmd-close max-sm:!px-2"
             onClick={onClose}
           >
-            <MaestroIcon name="x" size={14} className="sm:hidden" />
+            <span className="sm:hidden">Cerrar</span>
             <span className="hidden sm:inline">Esc</span>
-            <span className="sr-only">Cerrar buscador</span>
+            <span className="sr-only"><span className="hidden sm:inline"> Cerrar</span> buscador</span>
           </button>
         </div>
 
@@ -600,11 +571,12 @@ function CommandPaletteModalBody({
         >
           <SofascoreTabs
             items={COMMAND_SCOPES}
+            className="w-full max-sm:!grid max-sm:grid-cols-3 [&>.pl-sf-tab]:!min-h-11 [&>.pl-sf-tab]:!flex-1 max-sm:[&>.pl-sf-tab]:!px-1"
             value={activeScope}
             onChange={(next) => {
               if (isCommandScope(next)) {
                 setActiveScope(next);
-                setActiveIndex(0);
+                resetSelection();
               }
             }}
             variant="segmented"
@@ -612,28 +584,38 @@ function CommandPaletteModalBody({
           />
         </div>
 
-        <p className="sr-only" aria-live="polite">
-          {q.length >= 2 && !isRemoteLoading
-            ? `${orderedTargets.length} resultados para ${query}`
-            : ""}
-        </p>
+        <p className="sr-only" role="status" aria-atomic="true">{announcement}</p>
+        {failedGroup && hasResults ? (
+          <div className="flex items-center justify-between gap-2 border-b border-[var(--pl-border)] px-3.5 text-xs">
+            <span>{errorLabel}</span>
+            {retry}
+          </div>
+        ) : null}
 
         <div
           ref={resultsRef}
           id={hasResults ? listboxId : undefined}
           role={hasResults ? "listbox" : undefined}
           aria-label={hasResults ? "Resultados de búsqueda" : undefined}
+          aria-busy={isRemoteLoading}
           className="pl-cmd-results"
         >
-          {!hasResults && !isRemoteLoading ? (
-            <div className="pl-cmd-empty">
-              {activeScope === "players" && q.length < 2 ? (
+          {!hasResults ? (
+            <div className="pl-cmd-empty flex min-h-36 flex-col items-center justify-center text-sm [overflow-wrap:anywhere]">
+              {isRemoteLoading ? (
+                <span className="font-semibold">Buscando…</span>
+              ) : failedGroup ? (
+                <>
+                  <span className="font-semibold">{errorLabel}</span>
+                  {retry}
+                </>
+              ) : needsMoreText ? (
                 <>
                   <p className="m-0 text-sm font-semibold" style={{ color: "var(--pl-text)" }}>
-                    Escribe al menos 2 caracteres para buscar jugadores.
+                    Escribe al menos 2 caracteres.
                   </p>
                   <p className="m-0 mt-1 text-xs" style={{ color: "var(--pl-text-muted)" }}>
-                    Busca por nombre, apellido o equipo en las ligas activas.
+                    Busca por nombre o apellido.
                   </p>
                 </>
               ) : (
@@ -644,7 +626,7 @@ function CommandPaletteModalBody({
                       : "Sin resultados disponibles en esta categoría"}
                   </p>
                   <p className="m-0 mt-1 text-xs" style={{ color: "var(--pl-text-muted)" }}>
-                    Prueba con MLB, Liga MX, un equipo, un jugador, un árbitro o un @socio.
+                    Prueba con otro nombre o cambia de categoría.
                   </p>
                 </>
               )}
@@ -670,7 +652,7 @@ function CommandPaletteModalBody({
                       href={teamItem.href}
                       data-cmd-idx={idx}
                       data-active={active ? "true" : undefined}
-                      onMouseEnter={() => setActiveIndex(idx)}
+                      onMouseEnter={() => setActiveHref(orderedTargets[idx] ?? null)}
                       onClick={(e) => {
                         e.preventDefault();
                         selectHref(teamItem.href);
@@ -719,7 +701,7 @@ function CommandPaletteModalBody({
                       href={playerItem.href}
                       data-cmd-idx={idx}
                       data-active={active ? "true" : undefined}
-                      onMouseEnter={() => setActiveIndex(idx)}
+                      onMouseEnter={() => setActiveHref(orderedTargets[idx] ?? null)}
                       onClick={(e) => {
                         e.preventDefault();
                         selectHref(playerItem.href);
@@ -776,7 +758,7 @@ function CommandPaletteModalBody({
                       href={refItem.href}
                       data-cmd-idx={idx}
                       data-active={active ? "true" : undefined}
-                      onMouseEnter={() => setActiveIndex(idx)}
+                      onMouseEnter={() => setActiveHref(orderedTargets[idx] ?? null)}
                       onClick={(e) => {
                         e.preventDefault();
                         selectHref(refItem.href);
@@ -826,16 +808,15 @@ function CommandPaletteModalBody({
           ) : null}
 
           {matchingGames.length > 0 ? (
-            <section className="pl-cmd-group" role="group" aria-label="Partidos y Match Studio">
+            <section className="pl-cmd-group" role="group" aria-label="Partidos">
               <div className="pl-cmd-group-head" role="none" aria-hidden="true">
-                <span>Partidos y Match Studio</span>
+                <span>Partidos</span>
                 <span className="pl-cmd-group-count num">{matchingGames.length}</span>
               </div>
               <div className="pl-cmd-list" role="none">
-                {matchingGames.map((g, i) => {
+                {matchingGames.map(({ game: g, href }, i) => {
                   const idx = gamesOffset + i;
                   const active = idx === clampedActive;
-                  const href = canonicalGameHref(g.league, g);
                   return (
                     <a
                       key={g.id}
@@ -845,7 +826,7 @@ function CommandPaletteModalBody({
                       href={href}
                       data-cmd-idx={idx}
                       data-active={active ? "true" : undefined}
-                      onMouseEnter={() => setActiveIndex(idx)}
+                      onMouseEnter={() => setActiveHref(orderedTargets[idx] ?? null)}
                       onClick={(e) => {
                         e.preventDefault();
                         selectHref(href);
@@ -908,7 +889,7 @@ function CommandPaletteModalBody({
                       href={href}
                       data-cmd-idx={idx}
                       data-active={active ? "true" : undefined}
-                      onMouseEnter={() => setActiveIndex(idx)}
+                      onMouseEnter={() => setActiveHref(orderedTargets[idx] ?? null)}
                       onClick={(e) => {
                         e.preventDefault();
                         selectHref(href);
@@ -954,7 +935,7 @@ function CommandPaletteModalBody({
                       href={href}
                       data-cmd-idx={idx}
                       data-active={active ? "true" : undefined}
-                      onMouseEnter={() => setActiveIndex(idx)}
+                      onMouseEnter={() => setActiveHref(orderedTargets[idx] ?? null)}
                       onClick={(e) => {
                         e.preventDefault();
                         selectHref(href);
@@ -1011,7 +992,7 @@ function CommandPaletteModalBody({
                       href={item.href}
                       data-cmd-idx={idx}
                       data-active={active ? "true" : undefined}
-                      onMouseEnter={() => setActiveIndex(idx)}
+                      onMouseEnter={() => setActiveHref(orderedTargets[idx] ?? null)}
                       onClick={(e) => {
                         e.preventDefault();
                         selectHref(item.href);
@@ -1050,7 +1031,7 @@ function CommandPaletteModalBody({
           ) : null}
         </div>
 
-        <div className="pl-cmd-foot">
+        {hasResults ? <div className="pl-cmd-foot">
           <div
             className="hidden sm:flex items-center gap-3 text-[11px]"
             style={{ color: "var(--pl-text-muted)" }}
@@ -1069,9 +1050,9 @@ function CommandPaletteModalBody({
             className="text-[11px] font-medium num"
             style={{ color: "var(--pl-text-muted)" }}
           >
-            {orderedTargets.length} resultados
+            {isRemoteLoading ? "Buscando…" : !q && activeScope === "all" ? "Sugerencias" : countLabel}
           </span>
-        </div>
+        </div> : null}
       </div>
   );
 }

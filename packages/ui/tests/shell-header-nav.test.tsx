@@ -1,6 +1,8 @@
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
+import { asLeagueId } from "@pitchlab/contracts";
+import { clearClientJsonCache, writeClientJsonCache } from "../src/platform/hooks/useClientJsonCache";
 import { PlatformProvider } from "../src/platform/platform-provider";
 import { CommandPaletteModal } from "../src/platform/components/PlatformOverlays";
 import { ClubLayoutShell } from "../src/platform/components/ShellChrome";
@@ -106,10 +108,11 @@ describe("ClubLayoutShell header navigation", () => {
     expect(openHtml).toContain("pl-cmd-searchbox");
     expect(openHtml).toContain("pl-cmd-results");
     expect(openHtml).toContain("pl-cmd-league-tile");
-    expect(openHtml).toContain("Buscar partido, equipo, jugador, liga o @socio...");
+    expect(openHtml).toContain('placeholder="Buscar en PitchLab"');
+    expect(openHtml).toMatch(/maxlength="80"/i);
     expect(openHtml).not.toContain("glass-ring--featured");
     expect(openHtml).not.toContain("@tipster");
-    expect(openHtml).toContain('<span class="sr-only">Cerrar buscador</span>');
+    expect(openHtml).toContain('>Cerrar</span>');
     expect(openHtml).not.toContain('aria-label="Cerrar buscador"');
     expect(openHtml).toContain("Ligas oficiales");
     expect(openHtml).toContain("1 juego");
@@ -129,7 +132,45 @@ describe("ClubLayoutShell header navigation", () => {
       </PlatformProvider>,
     );
     expect(emptyHtml).toContain("pl-cmd-empty");
-    expect(emptyHtml).toContain("Sin coincidencias para «ClubInexistenteXYZ»");
+    expect(emptyHtml).toContain("Buscando");
+    expect(emptyHtml).not.toContain("Sin coincidencias");
+  });
+
+  it("limita las sugerencias iniciales sin excluir ligas del índice de búsqueda", () => {
+    const leagues = (["liga-mx", "nba", "nfl", "mlb", "nhl", "laliga", "serie-a"] as const).map((league) => ({
+      ...STORY_DATASET.leagues[0]!, league: asLeagueId(league), label: league === "serie-a" ? "Calcio" : league,
+    }));
+    const render = (query: string) => renderToStaticMarkup(
+      <PlatformProvider dataset={{ ...STORY_DATASET, leagues }} initialRole="member" initialCmdkOpen>
+        <CommandPaletteModal initialQuery={query} />
+      </PlatformProvider>,
+    );
+    expect(render("").match(/pl-cmd-league-tile/g)).toHaveLength(6);
+    expect(render("calcio")).toContain('href="/app/serie-a"');
+  });
+
+  it("reutiliza solo los resultados de la consulta y sesión actuales y descarta destinos externos", () => {
+    const render = (query: string, role: "visitor" | "member") => renderToStaticMarkup(
+      <PlatformProvider dataset={STORY_DATASET} initialRole={role} initialCmdkOpen>
+        <CommandPaletteModal initialQuery={query} />
+      </PlatformProvider>,
+    );
+    const player = {
+      id: "p1", name: "Alonso", teamName: "Monterrey", leagueLabel: "Liga MX",
+      positionLabel: "Defensa", href: "/app/liga-mx/p/alonso",
+    };
+    try {
+      writeClientJsonCache("/api/search/players?q=alon&limit=6", {
+        items: [player, { ...player, id: "p2", name: "Destino externo", href: "https://example.org" }],
+      }, { viewerScope: "member:anon:0" });
+      const html = render(" AlOn ", "member");
+      expect(html).toContain(player.href);
+      expect(html).not.toContain("Destino externo");
+      expect(render("alberto", "member")).not.toContain(player.href);
+      expect(render("alon", "visitor")).not.toContain(player.href);
+    } finally {
+      clearClientJsonCache();
+    }
   });
 
   it("muestra Explorar e ícono con badge numérico en Parlay dentro del dock móvil y difiere emblemas img en el overlay SSR cerrado", () => {

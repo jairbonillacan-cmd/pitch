@@ -34,16 +34,9 @@ import {
 } from "./components/PlatformOverlays";
 import { useSafeEffect } from "./hooks";
 import { buildPlatformDataset } from "./match-picks-engine";
-import { PlatformProvider, usePlatform, usePlatformActions } from "./platform-provider";
+import { PlatformProvider, usePlatformActions } from "./platform-provider";
 import { STORY_DATASET } from "./story-fixtures";
 import type { MatchPick, OddsFormat, PlatformDataset, PlatformGame } from "./types";
-
-/*
- * Herramientas del club sin story propia hasta ahora: Compara tu momio, Buscador de picks,
- * Parlay rápido, Cómo calculamos, primitivas Maestro y las ventanas flotantes
- * (paleta de búsqueda, registrar pick, compartir boleto, dock del parlay y avisos).
- * Datos de ejemplo de `story-fixtures.ts`.
- */
 
 function Member({ children }: { children: React.ReactNode }): React.JSX.Element {
   return (
@@ -62,8 +55,6 @@ const meta = {
 
 export default meta;
 type Story = StoryObj<typeof meta>;
-
-/* ---------- Vistas del club ---------- */
 
 export const ComparaTuMomio = {
   render: () => (
@@ -102,8 +93,6 @@ export const ComoCalculamos = {
   ),
 };
 export const ComoCalculamosClaro = { ...ComoCalculamos, ...light };
-
-/* ---------- Primitivas Maestro ---------- */
 
 const ICONS = [
   "sparkles", "lock", "unlock", "shield", "layers", "bolt", "chart", "users", "gift",
@@ -200,11 +189,8 @@ function Primitives(): React.JSX.Element {
 export const PrimitivasMaestro = { render: () => <Primitives /> };
 export const PrimitivasMaestroClaro = { ...PrimitivasMaestro, ...light };
 
-/* ---------- Ventanas flotantes ---------- */
-
-/** Ejecuta una acción del proveedor una sola vez al montar (abre la ventana de la story). */
-function OnMount({ run }: { run: (p: ReturnType<typeof usePlatform>) => void }): null {
-  const platform = usePlatform();
+function OnMount({ run }: { run: (p: ReturnType<typeof usePlatformActions>) => void }): null {
+  const platform = usePlatformActions();
   const done = useRef(false);
   useSafeEffect(() => {
     if (done.current) return;
@@ -217,12 +203,12 @@ function OnMount({ run }: { run: (p: ReturnType<typeof usePlatform>) => void }):
 const firstOpenPick = () =>
   STORY_DATASET.games.find((g) => g.status !== "FT")?.picks[0] ?? null;
 
-const openPalette = (p: ReturnType<typeof usePlatform>) => p.setCmdkOpen(true);
-const openComposer = (p: ReturnType<typeof usePlatform>) => {
+const openPalette = (p: ReturnType<typeof usePlatformActions>) => p.setCmdkOpen(true);
+const openComposer = (p: ReturnType<typeof usePlatformActions>) => {
   const pick = firstOpenPick();
   if (pick) p.openComposer(pick);
 };
-const openShare = (p: ReturnType<typeof usePlatform>) =>
+const openShare = (p: ReturnType<typeof usePlatformActions>) =>
   p.openShareTicket({
     kind: "pick",
     title: "Arsenal vs Liverpool",
@@ -235,7 +221,7 @@ const openShare = (p: ReturnType<typeof usePlatform>) =>
     units: 1,
     gameStatus: "NS",
   });
-const openShareMultiParlay = (p: ReturnType<typeof usePlatform>) =>
+const openShareMultiParlay = (p: ReturnType<typeof usePlatformActions>) =>
   p.openShareTicket({
     kind: "parlay",
     title: "Parlay objetivo ~5.0× · NFL",
@@ -255,13 +241,13 @@ const openShareMultiParlay = (p: ReturnType<typeof usePlatform>) =>
       { label: "JAX -7.5", matchLabel: "JAX @ TEN · 12:00", p: 0.608, fairDecimal: 1.64 },
     ],
   });
-const fillParlay = (p: ReturnType<typeof usePlatform>) => {
+const fillParlay = (p: ReturnType<typeof usePlatformActions>) => {
   for (const game of STORY_DATASET.games.filter((g) => g.status !== "FT").slice(0, 3)) {
     const pick = game.picks[0];
     if (pick) p.addPickToParlay(pick);
   }
 };
-const showToasts = (p: ReturnType<typeof usePlatform>) => {
+const showToasts = (p: ReturnType<typeof usePlatformActions>) => {
   p.pushToast("Pick registrado en tu bitácora (1u).", "success");
   p.pushToast("Selección no compatible con tu parlay.", "warning");
 };
@@ -276,28 +262,45 @@ export const PaletaDeBusqueda = {
 };
 export const PaletaDeBusquedaClaro = { ...PaletaDeBusqueda, ...light };
 
-export const PaletaDeBusquedaFiltrada = {
-  render: () => (
-    <Member>
-      <OnMount run={openPalette} />
-      <CommandPaletteModal initialQuery="Monterrey" />
-    </Member>
-  ),
-};
-export const PaletaDeBusquedaFiltradaClaro = { ...PaletaDeBusquedaFiltrada, ...light };
+function searchStory(query: string, state: "empty" | "loading" | "failure" | "partial") {
+  return {
+    beforeEach: () => {
+      const original = window.fetch;
+      window.fetch = async (input, init) => {
+        const url = new URL(input instanceof Request ? input.url : String(input), window.location.href);
+        if (url.origin !== window.location.origin || !url.pathname.startsWith("/api/search/")) {
+          return original(input, init);
+        }
+        if (state === "loading") {
+          return new Promise<Response>((_, reject) => {
+            init?.signal?.addEventListener("abort", () => reject(new DOMException("Cancelado", "AbortError")), { once: true });
+          });
+        }
+        if (state === "failure" || (state === "partial" && url.pathname.endsWith("/players"))) {
+          return Response.json({}, { status: 503 });
+        }
+        return Response.json({ items: [] });
+      };
+      return () => { window.fetch = original; };
+    },
+    render: () => (
+      <PlatformProvider dataset={STORY_DATASET} initialRole="member" initialCmdkOpen>
+        <CommandPaletteModal initialQuery={query} />
+      </PlatformProvider>
+    ),
+  };
+}
 
-export const PaletaDeBusquedaSinResultados = {
-  render: () => (
-    <Member>
-      <OnMount run={openPalette} />
-      <CommandPaletteModal initialQuery="ClubInexistenteXYZ" />
-    </Member>
-  ),
-};
-export const PaletaDeBusquedaSinResultadosClaro = {
-  ...PaletaDeBusquedaSinResultados,
-  ...light,
-};
+export const PaletaDeBusquedaFiltrada = searchStory("Monterrey", "empty");
+export const PaletaDeBusquedaFiltradaClaro = { ...PaletaDeBusquedaFiltrada, ...light };
+export const PaletaDeBusquedaSinResultados = searchStory("ClubInexistenteXYZ", "empty");
+export const PaletaDeBusquedaSinResultadosClaro = { ...PaletaDeBusquedaSinResultados, ...light };
+export const PaletaDeBusquedaCargando = searchStory("Jugadora", "loading");
+export const PaletaDeBusquedaCargandoClaro = { ...PaletaDeBusquedaCargando, ...light };
+export const PaletaDeBusquedaError = searchStory("Apellido", "failure");
+export const PaletaDeBusquedaErrorClaro = { ...PaletaDeBusquedaError, ...light };
+export const PaletaDeBusquedaParcial = searchStory("Tigres", "partial");
+export const PaletaDeBusquedaParcialClaro = { ...PaletaDeBusquedaParcial, ...light };
 
 export const RegistrarPick = {
   render: () => (
