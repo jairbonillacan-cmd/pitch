@@ -1,5 +1,6 @@
 import type { Locator, Page } from "@playwright/test";
 import { expect, test } from "./fixtures";
+import { inspectAfterImageLoad } from "./image-readiness";
 
 type ThemeMode = "dark" | "light";
 
@@ -23,6 +24,7 @@ interface SmallInputSample {
 }
 
 interface BrokenImageSample {
+  readonly complete: boolean;
   readonly src: string;
   readonly alt: string;
   readonly className: string;
@@ -292,53 +294,7 @@ async function auditPageInvariants(
   options: { readonly allowOpenDialog?: boolean } = {},
 ): Promise<void> {
   await waitForLayoutStable(page);
-  await page
-    .waitForFunction(
-      () => {
-        for (const img of Array.from(document.querySelectorAll("img"))) {
-          if (
-            img.closest(
-              "nextjs-portal, [data-nextjs-toast], [hidden], dialog:not([open]), [popover]:not(:popover-open), [inert]",
-            )
-          ) {
-            continue;
-          }
-          if (!img.closest("summary") && img.closest("details:not([open])")) {
-            continue;
-          }
-          let hidden = false;
-          let cur: Element | null = img;
-          while (cur && cur !== document.documentElement) {
-            const st = window.getComputedStyle(cur);
-            if (
-              st.display === "none" ||
-              st.visibility === "hidden" ||
-              Number.parseFloat(st.opacity || "1") === 0
-            ) {
-              hidden = true;
-              break;
-            }
-            cur = cur.parentElement;
-          }
-          if (hidden) continue;
-          const rect = img.getBoundingClientRect();
-          if (rect.width <= 1 || rect.height <= 1) continue;
-          const inViewport =
-            rect.bottom > 0 &&
-            rect.top < window.innerHeight &&
-            rect.right > 0 &&
-            rect.left < window.innerWidth;
-          if (inViewport && !img.complete) {
-            return false;
-          }
-        }
-        return true;
-      },
-      null,
-      { timeout: 8_000 },
-    )
-    .catch(() => void 0);
-  const report: PageInvariantAudit = await page.evaluate(() => {
+  const inspect = (): Promise<PageInvariantAudit> => page.evaluate(() => {
     const root = document.documentElement;
     const scrollWidth = root.scrollWidth;
     const clientWidth = root.clientWidth;
@@ -484,6 +440,7 @@ async function auditPageInvariants(
         rect.left < window.innerWidth;
       if ((img.complete && img.naturalWidth === 0) || (inViewport && img.naturalWidth === 0)) {
         brokenImages.push({
+          complete: img.complete,
           src: (img.currentSrc || img.getAttribute("src") || "(empty)").slice(0, 140),
           alt: (img.getAttribute("alt") || "").slice(0, 60),
           className: (img.getAttribute("class") || "").trim().slice(0, 80),
@@ -526,6 +483,7 @@ async function auditPageInvariants(
       injectedScriptCount,
     };
   });
+  const report = await inspectAfterImageLoad(inspect, label, 8_000);
 
   expect(
     report.scrollWidth,

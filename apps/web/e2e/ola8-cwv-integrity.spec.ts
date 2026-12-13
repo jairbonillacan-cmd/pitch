@@ -1,5 +1,6 @@
 import type { Page } from "@playwright/test";
 import { expect, test } from "./fixtures";
+import { inspectAfterImageLoad } from "./image-readiness";
 
 interface BrokenImageSample {
   readonly src: string;
@@ -394,7 +395,7 @@ async function auditRouteIntegrity(
   await waitForLayoutAndImages(page);
   const clsReport = await readClsReport(page);
 
-  const domAudit = await page.evaluate(() => {
+  const inspect = () => page.evaluate(() => {
     const root = document.documentElement;
     const scrollWidth = root.scrollWidth;
     const clientWidth = root.clientWidth;
@@ -464,6 +465,7 @@ async function auditRouteIntegrity(
     };
   });
 
+  const domAudit = await inspectAfterImageLoad(inspect, label);
   const report: RouteIntegrityReport = {
     route,
     clsReport,

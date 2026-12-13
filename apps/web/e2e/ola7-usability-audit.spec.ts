@@ -1,6 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import type { Locator, Page } from "@playwright/test";
 import { expect, test } from "./fixtures";
+import { inspectAfterImageLoad } from "./image-readiness";
 
 type ThemeMode = "dark" | "light";
 
@@ -245,20 +246,6 @@ async function navigateClean(page: Page, routePath: string): Promise<void> {
   expect(status, `Ruta ${routePath} devolvió HTTP ${status}`).toBeLessThan(400);
   await expect(page.locator("#main")).toBeVisible();
   await waitForLayoutAndImages(page);
-}
-
-async function inspectAfterImageLoad<T extends { brokenImages: readonly BrokenImageInfo[] }>(
-  inspect: () => Promise<T>,
-  label: string,
-): Promise<T> {
-  let report = await inspect();
-  if (report.brokenImages.some((image) => !image.complete)) {
-    await expect.poll(async () => {
-      report = await inspect();
-      return report.brokenImages.filter((image) => !image.complete);
-    }, { message: `Imágenes pendientes de carga o respaldo en ${label}`, timeout: 5_000 }).toEqual([]);
-  }
-  return report;
 }
 
 async function auditPackIcons(page: Page, theme: ThemeMode, label: string): Promise<PackIconAudit> {
