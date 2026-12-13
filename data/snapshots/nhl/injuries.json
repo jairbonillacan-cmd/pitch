@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "league": "nhl",
-  "observedAt": "2026-12-13T04:18:02.151Z",
+  "observedAt": "2026-12-13T06:34:54.224Z",
   "source": "espn-public-nhl",
   "coverageStatus": "ok",
   "entries": [
@@ -142,7 +142,7 @@
       "status": "Baja",
       "detail": "Upper Body",
       "injuryType": "Upper Body",
-      "returnDate": "2026-12-18",
+      "returnDate": "2026-12-20",
       "reportedAt": "2026-12-13T03:26:00.000Z"
     },
     {
@@ -164,6 +164,16 @@
       "injuryType": "Shoulder",
       "returnDate": "2027-03-23",
       "reportedAt": "2026-11-24T02:56:00.000Z"
+    },
+    {
+      "teamId": "nhl.colorado-avalanche",
+      "player": "Brock Nelson",
+      "position": "C",
+      "status": "Duda",
+      "detail": "Upper Body",
+      "injuryType": "Upper Body",
+      "returnDate": "2026-12-14",
+      "reportedAt": "2026-12-13T06:12:00.000Z"
     },
     {
       "teamId": "nhl.colorado-avalanche",
@@ -209,11 +219,11 @@
       "teamId": "nhl.dallas-stars",
       "player": "Tyler Myers",
       "position": "D",
-      "status": "Duda",
+      "status": "Baja",
       "detail": "Lower Body",
       "injuryType": "Lower Body",
-      "returnDate": "2026-12-15",
-      "reportedAt": "2026-12-13T01:47:00.000Z"
+      "returnDate": "2026-12-19",
+      "reportedAt": "2026-12-13T04:15:00.000Z"
     },
     {
       "teamId": "nhl.dallas-stars",
@@ -370,8 +380,8 @@
       "player": "Quinton Byfield",
       "position": "RW",
       "status": "Baja",
-      "detail": "Parte médico reservado",
-      "injuryType": "Undisclosed",
+      "detail": "Lower Body",
+      "injuryType": "Lower Body",
       "returnDate": "2026-12-15",
       "reportedAt": "2026-12-13T01:11:00.000Z"
     },

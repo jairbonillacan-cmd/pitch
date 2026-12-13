@@ -1,50 +1,10 @@
 {
   "schemaVersion": 1,
   "league": "premier-league",
-  "observedAt": "2026-12-13T04:18:34.071Z",
+  "observedAt": "2026-12-13T06:35:29.146Z",
   "source": "espn-public-eng.1+bzzoiro",
   "coverageStatus": "ok",
   "entries": [
-    {
-      "teamId": "premier-league.arsenal",
-      "player": "Bukayo Saka",
-      "position": "F",
-      "status": "Baja",
-      "detail": "Muscle Injury",
-      "injuryType": "Muscle Injury",
-      "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-13T04:18:34.071Z"
-    },
-    {
-      "teamId": "premier-league.afc-bournemouth",
-      "player": "Alex Tóth",
-      "position": "M",
-      "status": "Baja",
-      "detail": "Hamstring Injury",
-      "injuryType": "Hamstring Injury",
-      "returnDate": "2027-02-10",
-      "reportedAt": "2026-12-13T04:18:34.071Z"
-    },
-    {
-      "teamId": "premier-league.afc-bournemouth",
-      "player": "Juanlu Sánchez",
-      "position": "M",
-      "status": "Baja",
-      "detail": "Ankle Injury",
-      "injuryType": "Ankle Injury",
-      "returnDate": "2027-03-10",
-      "reportedAt": "2026-12-13T04:18:34.071Z"
-    },
-    {
-      "teamId": "premier-league.afc-bournemouth",
-      "player": "Julián Araujo",
-      "position": "D",
-      "status": "Baja",
-      "detail": "Thigh Injury",
-      "injuryType": "Thigh Injury",
-      "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-13T04:18:34.071Z"
-    },
     {
       "teamId": "premier-league.brentford",
       "player": "Aaron Hickey",
@@ -53,7 +13,7 @@
       "detail": "Hamstring Injury",
       "injuryType": "Hamstring Injury",
       "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-13T04:18:34.071Z"
+      "reportedAt": "2026-12-13T06:35:29.146Z"
     },
     {
       "teamId": "premier-league.brentford",
@@ -63,7 +23,7 @@
       "detail": "Cruciate Ligament Injury",
       "injuryType": "Cruciate Ligament Injury",
       "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-13T04:18:34.071Z"
+      "reportedAt": "2026-12-13T06:35:29.146Z"
     },
     {
       "teamId": "premier-league.brentford",
@@ -73,7 +33,7 @@
       "detail": "Foot Injury",
       "injuryType": "Foot Injury",
       "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-13T04:18:34.071Z"
+      "reportedAt": "2026-12-13T06:35:29.146Z"
     },
     {
       "teamId": "premier-league.brentford",
@@ -83,7 +43,7 @@
       "detail": "Knee Injury",
       "injuryType": "Knee Injury",
       "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-13T04:18:34.071Z"
+      "reportedAt": "2026-12-13T06:35:29.146Z"
     },
     {
       "teamId": "premier-league.brentford",
@@ -93,7 +53,37 @@
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
       "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-13T04:18:34.071Z"
+      "reportedAt": "2026-12-13T06:35:29.146Z"
+    },
+    {
+      "teamId": "premier-league.afc-bournemouth",
+      "player": "Alex Tóth",
+      "position": "M",
+      "status": "Baja",
+      "detail": "Hamstring Injury",
+      "injuryType": "Hamstring Injury",
+      "returnDate": "2027-02-10",
+      "reportedAt": "2026-12-13T06:35:29.146Z"
+    },
+    {
+      "teamId": "premier-league.afc-bournemouth",
+      "player": "Juanlu Sánchez",
+      "position": "M",
+      "status": "Baja",
+      "detail": "Ankle Injury",
+      "injuryType": "Ankle Injury",
+      "returnDate": "2027-03-10",
+      "reportedAt": "2026-12-13T06:35:29.146Z"
+    },
+    {
+      "teamId": "premier-league.afc-bournemouth",
+      "player": "Julián Araujo",
+      "position": "D",
+      "status": "Baja",
+      "detail": "Thigh Injury",
+      "injuryType": "Thigh Injury",
+      "returnDate": "2026-12-31",
+      "reportedAt": "2026-12-13T06:35:29.146Z"
     },
     {
       "teamId": "premier-league.aston-villa",
@@ -103,7 +93,7 @@
       "detail": "Cruciate Ligament Injury",
       "injuryType": "Cruciate Ligament Injury",
       "returnDate": "2027-04-20",
-      "reportedAt": "2026-12-13T04:18:34.071Z"
+      "reportedAt": "2026-12-13T06:35:29.146Z"
     },
     {
       "teamId": "premier-league.aston-villa",
@@ -113,7 +103,7 @@
       "detail": "Hamstring Injury",
       "injuryType": "Hamstring Injury",
       "returnDate": "2026-12-20",
-      "reportedAt": "2026-12-13T04:18:34.071Z"
+      "reportedAt": "2026-12-13T06:35:29.146Z"
     },
     {
       "teamId": "premier-league.aston-villa",
@@ -123,37 +113,7 @@
       "detail": "Hamstring Injury",
       "injuryType": "Hamstring Injury",
       "returnDate": "2026-12-21",
-      "reportedAt": "2026-12-13T04:18:34.071Z"
-    },
-    {
-      "teamId": "premier-league.coventry-city",
-      "player": "Aurèle Amenda",
-      "position": "D",
-      "status": "Baja",
-      "detail": "Calf Injury",
-      "injuryType": "Calf Injury",
-      "returnDate": "2027-01-10",
-      "reportedAt": "2026-12-13T04:18:34.071Z"
-    },
-    {
-      "teamId": "premier-league.coventry-city",
-      "player": "Josh Eccles",
-      "position": "M",
-      "status": "Baja",
-      "detail": "Knock Injury",
-      "injuryType": "Knock Injury",
-      "returnDate": "2026-12-20",
-      "reportedAt": "2026-12-13T04:18:34.071Z"
-    },
-    {
-      "teamId": "premier-league.coventry-city",
-      "player": "Taiwo Awoniyi",
-      "position": "F",
-      "status": "Baja",
-      "detail": "Ankle Injury",
-      "injuryType": "Ankle Injury",
-      "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-13T04:18:34.071Z"
+      "reportedAt": "2026-12-13T06:35:29.146Z"
     },
     {
       "teamId": "premier-league.brighton-hove-albion",
@@ -163,7 +123,7 @@
       "detail": "yellow_card_accumulation_suspension",
       "injuryType": "yellow_card_accumulation_suspension",
       "returnDate": "2026-12-13",
-      "reportedAt": "2026-12-13T04:18:34.071Z"
+      "reportedAt": "2026-12-13T06:35:29.146Z"
     },
     {
       "teamId": "premier-league.brighton-hove-albion",
@@ -173,7 +133,7 @@
       "detail": "Hamstring Injury",
       "injuryType": "Hamstring Injury",
       "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-13T04:18:34.071Z"
+      "reportedAt": "2026-12-13T06:35:29.146Z"
     },
     {
       "teamId": "premier-league.brighton-hove-albion",
@@ -183,7 +143,7 @@
       "detail": "Knock Injury",
       "injuryType": "Knock Injury",
       "returnDate": "2026-12-20",
-      "reportedAt": "2026-12-13T04:18:34.071Z"
+      "reportedAt": "2026-12-13T06:35:29.146Z"
     },
     {
       "teamId": "premier-league.brighton-hove-albion",
@@ -193,7 +153,7 @@
       "detail": "Appendicitis",
       "injuryType": "Appendicitis",
       "returnDate": "2027-01-10",
-      "reportedAt": "2026-12-13T04:18:34.071Z"
+      "reportedAt": "2026-12-13T06:35:29.146Z"
     },
     {
       "teamId": "premier-league.brighton-hove-albion",
@@ -203,7 +163,7 @@
       "detail": "Ankle Injury",
       "injuryType": "Ankle Injury",
       "returnDate": "2026-12-15",
-      "reportedAt": "2026-12-13T04:18:34.071Z"
+      "reportedAt": "2026-12-13T06:35:29.146Z"
     },
     {
       "teamId": "premier-league.brighton-hove-albion",
@@ -213,7 +173,7 @@
       "detail": "Ankle Injury",
       "injuryType": "Ankle Injury",
       "returnDate": "2026-12-20",
-      "reportedAt": "2026-12-13T04:18:34.071Z"
+      "reportedAt": "2026-12-13T06:35:29.146Z"
     },
     {
       "teamId": "premier-league.brighton-hove-albion",
@@ -223,7 +183,7 @@
       "detail": "Cruciate Ligament Injury",
       "injuryType": "Cruciate Ligament Injury",
       "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-13T04:18:34.071Z"
+      "reportedAt": "2026-12-13T06:35:29.146Z"
     },
     {
       "teamId": "premier-league.chelsea",
@@ -233,7 +193,7 @@
       "detail": "Knock Injury",
       "injuryType": "Knock Injury",
       "returnDate": "2027-01-10",
-      "reportedAt": "2026-12-13T04:18:34.071Z"
+      "reportedAt": "2026-12-13T06:35:29.146Z"
     },
     {
       "teamId": "premier-league.chelsea",
@@ -243,7 +203,7 @@
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
       "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-13T04:18:34.071Z"
+      "reportedAt": "2026-12-13T06:35:29.146Z"
     },
     {
       "teamId": "premier-league.chelsea",
@@ -253,7 +213,7 @@
       "detail": "Back Injury",
       "injuryType": "Back Injury",
       "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-13T04:18:34.071Z"
+      "reportedAt": "2026-12-13T06:35:29.146Z"
     },
     {
       "teamId": "premier-league.chelsea",
@@ -263,7 +223,7 @@
       "detail": "Hamstring Injury",
       "injuryType": "Hamstring Injury",
       "returnDate": "2027-01-10",
-      "reportedAt": "2026-12-13T04:18:34.071Z"
+      "reportedAt": "2026-12-13T06:35:29.146Z"
     },
     {
       "teamId": "premier-league.chelsea",
@@ -273,7 +233,47 @@
       "detail": "Knee Injury",
       "injuryType": "Knee Injury",
       "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-13T04:18:34.071Z"
+      "reportedAt": "2026-12-13T06:35:29.146Z"
+    },
+    {
+      "teamId": "premier-league.coventry-city",
+      "player": "Aurèle Amenda",
+      "position": "D",
+      "status": "Baja",
+      "detail": "Calf Injury",
+      "injuryType": "Calf Injury",
+      "returnDate": "2027-01-10",
+      "reportedAt": "2026-12-13T06:35:29.146Z"
+    },
+    {
+      "teamId": "premier-league.coventry-city",
+      "player": "Josh Eccles",
+      "position": "M",
+      "status": "Baja",
+      "detail": "Knock Injury",
+      "injuryType": "Knock Injury",
+      "returnDate": "2026-12-20",
+      "reportedAt": "2026-12-13T06:35:29.146Z"
+    },
+    {
+      "teamId": "premier-league.coventry-city",
+      "player": "Taiwo Awoniyi",
+      "position": "F",
+      "status": "Baja",
+      "detail": "Ankle Injury",
+      "injuryType": "Ankle Injury",
+      "returnDate": "2026-12-31",
+      "reportedAt": "2026-12-13T06:35:29.146Z"
+    },
+    {
+      "teamId": "premier-league.arsenal",
+      "player": "Bukayo Saka",
+      "position": "F",
+      "status": "Baja",
+      "detail": "Muscle Injury",
+      "injuryType": "Muscle Injury",
+      "returnDate": "2026-12-31",
+      "reportedAt": "2026-12-13T06:35:29.146Z"
     },
     {
       "teamId": "premier-league.crystal-palace",
@@ -283,7 +283,7 @@
       "detail": "Illness",
       "injuryType": "Illness",
       "returnDate": "2026-12-25",
-      "reportedAt": "2026-12-13T04:18:34.071Z"
+      "reportedAt": "2026-12-13T06:35:29.146Z"
     },
     {
       "teamId": "premier-league.crystal-palace",
@@ -293,7 +293,7 @@
       "detail": "Knee Injury",
       "injuryType": "Knee Injury",
       "returnDate": "2027-06-30",
-      "reportedAt": "2026-12-13T04:18:34.071Z"
+      "reportedAt": "2026-12-13T06:35:29.146Z"
     },
     {
       "teamId": "premier-league.crystal-palace",
@@ -303,7 +303,7 @@
       "detail": "Groin Injury",
       "injuryType": "Groin Injury",
       "returnDate": "2026-12-20",
-      "reportedAt": "2026-12-13T04:18:34.071Z"
+      "reportedAt": "2026-12-13T06:35:29.146Z"
     },
     {
       "teamId": "premier-league.crystal-palace",
@@ -313,7 +313,7 @@
       "detail": "Ankle Injury",
       "injuryType": "Ankle Injury",
       "returnDate": "2026-12-26",
-      "reportedAt": "2026-12-13T04:18:34.071Z"
+      "reportedAt": "2026-12-13T06:35:29.146Z"
     },
     {
       "teamId": "premier-league.crystal-palace",
@@ -323,127 +323,7 @@
       "detail": "Physical Discomfort",
       "injuryType": "Physical Discomfort",
       "returnDate": "2026-12-17",
-      "reportedAt": "2026-12-13T04:18:34.071Z"
-    },
-    {
-      "teamId": "premier-league.fulham",
-      "player": "Benjamin Lecomte",
-      "position": "G",
-      "status": "Baja",
-      "detail": "Achilles Tendon Injury",
-      "injuryType": "Achilles Tendon Injury",
-      "returnDate": "2027-07-10",
-      "reportedAt": "2026-12-13T04:18:34.071Z"
-    },
-    {
-      "teamId": "premier-league.fulham",
-      "player": "Emile Smith Rowe",
-      "position": "M",
-      "status": "Baja",
-      "detail": "Hip Injury",
-      "injuryType": "Hip Injury",
-      "returnDate": "2026-12-20",
-      "reportedAt": "2026-12-13T04:18:34.071Z"
-    },
-    {
-      "teamId": "premier-league.fulham",
-      "player": "Hugo Larsson",
-      "position": "M",
-      "status": "Baja",
-      "detail": "Muscle Injury",
-      "injuryType": "Muscle Injury",
-      "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-13T04:18:34.071Z"
-    },
-    {
-      "teamId": "premier-league.fulham",
-      "player": "Josh King",
-      "position": "M",
-      "status": "Baja",
-      "detail": "Ankle Injury",
-      "injuryType": "Ankle Injury",
-      "returnDate": "2027-01-31",
-      "reportedAt": "2026-12-13T04:18:34.071Z"
-    },
-    {
-      "teamId": "premier-league.fulham",
-      "player": "Oscar Bobb",
-      "position": "M",
-      "status": "Baja",
-      "detail": "Groin Injury",
-      "injuryType": "Groin Injury",
-      "returnDate": "2027-01-10",
-      "reportedAt": "2026-12-13T04:18:34.071Z"
-    },
-    {
-      "teamId": "premier-league.fulham",
-      "player": "Ryan Sessegnon",
-      "position": "D",
-      "status": "Baja",
-      "detail": "Hamstring Injury",
-      "injuryType": "Hamstring Injury",
-      "returnDate": "2027-02-10",
-      "reportedAt": "2026-12-13T04:18:34.071Z"
-    },
-    {
-      "teamId": "premier-league.hull-city",
-      "player": "Eliot Matazo",
-      "position": "M",
-      "status": "Baja",
-      "detail": "Cruciate Ligament Injury",
-      "injuryType": "Cruciate Ligament Injury",
-      "returnDate": "2027-02-28",
-      "reportedAt": "2026-12-13T04:18:34.071Z"
-    },
-    {
-      "teamId": "premier-league.hull-city",
-      "player": "Elliot Stroud",
-      "position": "M",
-      "status": "Baja",
-      "detail": "Abdominal Injury",
-      "injuryType": "Abdominal Injury",
-      "returnDate": "2027-01-20",
-      "reportedAt": "2026-12-13T04:18:34.071Z"
-    },
-    {
-      "teamId": "premier-league.hull-city",
-      "player": "Hidemasa Morita",
-      "position": "M",
-      "status": "Baja",
-      "detail": "Muscle Injury",
-      "injuryType": "Muscle Injury",
-      "returnDate": "2026-12-20",
-      "reportedAt": "2026-12-13T04:18:34.071Z"
-    },
-    {
-      "teamId": "premier-league.hull-city",
-      "player": "Joe Gelhardt",
-      "position": "M",
-      "status": "Baja",
-      "detail": "Muscle Injury",
-      "injuryType": "Muscle Injury",
-      "returnDate": "2026-12-20",
-      "reportedAt": "2026-12-13T04:18:34.071Z"
-    },
-    {
-      "teamId": "premier-league.hull-city",
-      "player": "Matt Targett",
-      "position": "D",
-      "status": "Baja",
-      "detail": "Ankle Injury",
-      "injuryType": "Ankle Injury",
-      "returnDate": "2026-12-20",
-      "reportedAt": "2026-12-13T04:18:34.071Z"
-    },
-    {
-      "teamId": "premier-league.hull-city",
-      "player": "Tim Iroegbunam",
-      "position": "M",
-      "status": "Baja",
-      "detail": "Hamstring Injury",
-      "injuryType": "Hamstring Injury",
-      "returnDate": "2027-02-28",
-      "reportedAt": "2026-12-13T04:18:34.071Z"
+      "reportedAt": "2026-12-13T06:35:29.146Z"
     },
     {
       "teamId": "premier-league.everton",
@@ -453,17 +333,7 @@
       "detail": "Achilles Tendon Injury",
       "injuryType": "Achilles Tendon Injury",
       "returnDate": "2026-12-20",
-      "reportedAt": "2026-12-13T04:18:34.071Z"
-    },
-    {
-      "teamId": "premier-league.manchester-city",
-      "player": "Mateo Kovačić",
-      "position": "M",
-      "status": "Duda",
-      "detail": "Muscle Injury",
-      "injuryType": "Muscle Injury",
-      "returnDate": "2026-12-20",
-      "reportedAt": "2026-12-13T04:18:34.071Z"
+      "reportedAt": "2026-12-13T06:35:29.146Z"
     },
     {
       "teamId": "premier-league.ipswich-town",
@@ -473,7 +343,7 @@
       "detail": "Knee Injury",
       "injuryType": "Knee Injury",
       "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-13T04:18:34.071Z"
+      "reportedAt": "2026-12-13T06:35:29.146Z"
     },
     {
       "teamId": "premier-league.ipswich-town",
@@ -483,97 +353,127 @@
       "detail": "Hamstring Injury",
       "injuryType": "Hamstring Injury",
       "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-13T04:18:34.071Z"
+      "reportedAt": "2026-12-13T06:35:29.146Z"
     },
     {
-      "teamId": "premier-league.manchester-united",
-      "player": "Benjamin Šeško",
-      "position": "F",
+      "teamId": "premier-league.fulham",
+      "player": "Benjamin Lecomte",
+      "position": "G",
       "status": "Baja",
-      "detail": "Leg Injury",
-      "injuryType": "Leg Injury",
+      "detail": "Achilles Tendon Injury",
+      "injuryType": "Achilles Tendon Injury",
+      "returnDate": "2027-07-10",
+      "reportedAt": "2026-12-13T06:35:29.146Z"
+    },
+    {
+      "teamId": "premier-league.fulham",
+      "player": "Emile Smith Rowe",
+      "position": "M",
+      "status": "Baja",
+      "detail": "Hip Injury",
+      "injuryType": "Hip Injury",
+      "returnDate": "2026-12-20",
+      "reportedAt": "2026-12-13T06:35:29.146Z"
+    },
+    {
+      "teamId": "premier-league.fulham",
+      "player": "Hugo Larsson",
+      "position": "M",
+      "status": "Baja",
+      "detail": "Muscle Injury",
+      "injuryType": "Muscle Injury",
+      "returnDate": "2026-12-31",
+      "reportedAt": "2026-12-13T06:35:29.146Z"
+    },
+    {
+      "teamId": "premier-league.fulham",
+      "player": "Josh King",
+      "position": "M",
+      "status": "Baja",
+      "detail": "Ankle Injury",
+      "injuryType": "Ankle Injury",
+      "returnDate": "2027-01-31",
+      "reportedAt": "2026-12-13T06:35:29.146Z"
+    },
+    {
+      "teamId": "premier-league.fulham",
+      "player": "Oscar Bobb",
+      "position": "M",
+      "status": "Baja",
+      "detail": "Groin Injury",
+      "injuryType": "Groin Injury",
       "returnDate": "2027-01-10",
-      "reportedAt": "2026-12-13T04:18:34.071Z"
+      "reportedAt": "2026-12-13T06:35:29.146Z"
     },
     {
-      "teamId": "premier-league.manchester-united",
-      "player": "Carlos Baleba",
-      "position": "M",
-      "status": "Baja",
-      "detail": "Hamstring Injury",
-      "injuryType": "Hamstring Injury",
-      "returnDate": "2027-01-20",
-      "reportedAt": "2026-12-13T04:18:34.071Z"
-    },
-    {
-      "teamId": "premier-league.manchester-united",
-      "player": "Kobbie Mainoo",
-      "position": "M",
-      "status": "Duda",
-      "detail": "Illness",
-      "injuryType": "Illness",
-      "returnDate": "2026-12-21",
-      "reportedAt": "2026-12-13T04:18:34.071Z"
-    },
-    {
-      "teamId": "premier-league.manchester-united",
-      "player": "Leny Yoro",
+      "teamId": "premier-league.fulham",
+      "player": "Ryan Sessegnon",
       "position": "D",
       "status": "Baja",
       "detail": "Hamstring Injury",
       "injuryType": "Hamstring Injury",
-      "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-13T04:18:34.071Z"
+      "returnDate": "2027-02-10",
+      "reportedAt": "2026-12-13T06:35:29.146Z"
     },
     {
-      "teamId": "premier-league.manchester-united",
-      "player": "Lisandro Martínez",
-      "position": "D",
-      "status": "Baja",
-      "detail": "Knock Injury",
-      "injuryType": "Knock Injury",
-      "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-13T04:18:34.071Z"
-    },
-    {
-      "teamId": "premier-league.manchester-united",
-      "player": "Manuel Ugarte",
+      "teamId": "premier-league.hull-city",
+      "player": "Eliot Matazo",
       "position": "M",
       "status": "Baja",
       "detail": "Cruciate Ligament Injury",
       "injuryType": "Cruciate Ligament Injury",
-      "returnDate": "2027-04-10",
-      "reportedAt": "2026-12-13T04:18:34.071Z"
+      "returnDate": "2027-02-28",
+      "reportedAt": "2026-12-13T06:35:29.146Z"
     },
     {
-      "teamId": "premier-league.leeds-united",
-      "player": "Daniel James",
+      "teamId": "premier-league.hull-city",
+      "player": "Elliot Stroud",
       "position": "M",
-      "status": "Duda",
+      "status": "Baja",
+      "detail": "Abdominal Injury",
+      "injuryType": "Abdominal Injury",
+      "returnDate": "2027-01-20",
+      "reportedAt": "2026-12-13T06:35:29.146Z"
+    },
+    {
+      "teamId": "premier-league.hull-city",
+      "player": "Hidemasa Morita",
+      "position": "M",
+      "status": "Baja",
+      "detail": "Muscle Injury",
+      "injuryType": "Muscle Injury",
+      "returnDate": "2026-12-20",
+      "reportedAt": "2026-12-13T06:35:29.146Z"
+    },
+    {
+      "teamId": "premier-league.hull-city",
+      "player": "Joe Gelhardt",
+      "position": "M",
+      "status": "Baja",
+      "detail": "Muscle Injury",
+      "injuryType": "Muscle Injury",
+      "returnDate": "2026-12-20",
+      "reportedAt": "2026-12-13T06:35:29.146Z"
+    },
+    {
+      "teamId": "premier-league.hull-city",
+      "player": "Matt Targett",
+      "position": "D",
+      "status": "Baja",
+      "detail": "Ankle Injury",
+      "injuryType": "Ankle Injury",
+      "returnDate": "2026-12-20",
+      "reportedAt": "2026-12-13T06:35:29.146Z"
+    },
+    {
+      "teamId": "premier-league.hull-city",
+      "player": "Tim Iroegbunam",
+      "position": "M",
+      "status": "Baja",
       "detail": "Hamstring Injury",
       "injuryType": "Hamstring Injury",
-      "returnDate": "2026-12-18",
-      "reportedAt": "2026-12-13T04:18:34.071Z"
-    },
-    {
-      "teamId": "premier-league.leeds-united",
-      "player": "Mateo Joseph",
-      "position": "F",
-      "status": "Baja",
-      "detail": "Knee Injury",
-      "injuryType": "Knee Injury",
-      "returnDate": "2027-01-10",
-      "reportedAt": "2026-12-13T04:18:34.071Z"
-    },
-    {
-      "teamId": "premier-league.leeds-united",
-      "player": "Noah Okafor",
-      "position": "F",
-      "status": "Baja",
-      "detail": "Calf Injury",
-      "injuryType": "Calf Injury",
-      "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-13T04:18:34.071Z"
+      "returnDate": "2027-02-28",
+      "reportedAt": "2026-12-13T06:35:29.146Z"
     },
     {
       "teamId": "premier-league.liverpool",
@@ -583,7 +483,7 @@
       "detail": "Knee Injury",
       "injuryType": "Knee Injury",
       "returnDate": "2027-01-10",
-      "reportedAt": "2026-12-13T04:18:34.071Z"
+      "reportedAt": "2026-12-13T06:35:29.146Z"
     },
     {
       "teamId": "premier-league.liverpool",
@@ -593,7 +493,7 @@
       "detail": "Cruciate Ligament Injury",
       "injuryType": "Cruciate Ligament Injury",
       "returnDate": "2026-12-20",
-      "reportedAt": "2026-12-13T04:18:34.071Z"
+      "reportedAt": "2026-12-13T06:35:29.146Z"
     },
     {
       "teamId": "premier-league.liverpool",
@@ -603,7 +503,7 @@
       "detail": "Achilles Tendon Injury",
       "injuryType": "Achilles Tendon Injury",
       "returnDate": "2027-02-20",
-      "reportedAt": "2026-12-13T04:18:34.071Z"
+      "reportedAt": "2026-12-13T06:35:29.146Z"
     },
     {
       "teamId": "premier-league.liverpool",
@@ -613,7 +513,7 @@
       "detail": "Heel Injury",
       "injuryType": "Heel Injury",
       "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-13T04:18:34.071Z"
+      "reportedAt": "2026-12-13T06:35:29.146Z"
     },
     {
       "teamId": "premier-league.liverpool",
@@ -623,7 +523,37 @@
       "detail": "Physical Discomfort",
       "injuryType": "Physical Discomfort",
       "returnDate": "2026-12-23",
-      "reportedAt": "2026-12-13T04:18:34.071Z"
+      "reportedAt": "2026-12-13T06:35:29.146Z"
+    },
+    {
+      "teamId": "premier-league.leeds-united",
+      "player": "Daniel James",
+      "position": "M",
+      "status": "Duda",
+      "detail": "Hamstring Injury",
+      "injuryType": "Hamstring Injury",
+      "returnDate": "2026-12-18",
+      "reportedAt": "2026-12-13T06:35:29.146Z"
+    },
+    {
+      "teamId": "premier-league.leeds-united",
+      "player": "Mateo Joseph",
+      "position": "F",
+      "status": "Baja",
+      "detail": "Knee Injury",
+      "injuryType": "Knee Injury",
+      "returnDate": "2027-01-10",
+      "reportedAt": "2026-12-13T06:35:29.146Z"
+    },
+    {
+      "teamId": "premier-league.leeds-united",
+      "player": "Noah Okafor",
+      "position": "F",
+      "status": "Baja",
+      "detail": "Calf Injury",
+      "injuryType": "Calf Injury",
+      "returnDate": "2026-12-31",
+      "reportedAt": "2026-12-13T06:35:29.146Z"
     },
     {
       "teamId": "premier-league.newcastle-united",
@@ -633,7 +563,7 @@
       "detail": "Hamstring Injury",
       "injuryType": "Hamstring Injury",
       "returnDate": "2026-12-20",
-      "reportedAt": "2026-12-13T04:18:34.071Z"
+      "reportedAt": "2026-12-13T06:35:29.146Z"
     },
     {
       "teamId": "premier-league.newcastle-united",
@@ -643,7 +573,7 @@
       "detail": "Illness",
       "injuryType": "Illness",
       "returnDate": "2026-12-14",
-      "reportedAt": "2026-12-13T04:18:34.071Z"
+      "reportedAt": "2026-12-13T06:35:29.146Z"
     },
     {
       "teamId": "premier-league.newcastle-united",
@@ -653,117 +583,77 @@
       "detail": "Hamstring Injury",
       "injuryType": "Hamstring Injury",
       "returnDate": "2026-12-20",
-      "reportedAt": "2026-12-13T04:18:34.071Z"
+      "reportedAt": "2026-12-13T06:35:29.146Z"
     },
     {
-      "teamId": "premier-league.nottingham-forest",
-      "player": "Igor Jesus",
+      "teamId": "premier-league.manchester-united",
+      "player": "Benjamin Šeško",
       "position": "F",
-      "status": "Duda",
-      "detail": "Illness",
-      "injuryType": "Illness",
-      "returnDate": "2026-12-26",
-      "reportedAt": "2026-12-13T04:18:34.071Z"
-    },
-    {
-      "teamId": "premier-league.nottingham-forest",
-      "player": "James McAtee",
-      "position": "M",
       "status": "Baja",
-      "detail": "Physical Discomfort",
-      "injuryType": "Physical Discomfort",
-      "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-13T04:18:34.071Z"
-    },
-    {
-      "teamId": "premier-league.nottingham-forest",
-      "player": "Nicolás Domínguez",
-      "position": "M",
-      "status": "Baja",
-      "detail": "Knock Injury",
-      "injuryType": "Knock Injury",
+      "detail": "Leg Injury",
+      "injuryType": "Leg Injury",
       "returnDate": "2027-01-10",
-      "reportedAt": "2026-12-13T04:18:34.071Z"
+      "reportedAt": "2026-12-13T06:35:29.146Z"
     },
     {
-      "teamId": "premier-league.nottingham-forest",
-      "player": "Nicolò Savona",
-      "position": "D",
-      "status": "Baja",
-      "detail": "Knee Injury",
-      "injuryType": "Knee Injury",
-      "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-13T04:18:34.071Z"
-    },
-    {
-      "teamId": "premier-league.nottingham-forest",
-      "player": "Nikola Milenković",
-      "position": "D",
-      "status": "Duda",
-      "detail": "Illness",
-      "injuryType": "Illness",
-      "returnDate": "2026-12-17",
-      "reportedAt": "2026-12-13T04:18:34.071Z"
-    },
-    {
-      "teamId": "premier-league.tottenham-hotspur",
-      "player": "Mathys Tel",
-      "position": "F",
+      "teamId": "premier-league.manchester-united",
+      "player": "Carlos Baleba",
+      "position": "M",
       "status": "Baja",
       "detail": "Hamstring Injury",
       "injuryType": "Hamstring Injury",
-      "returnDate": "2026-12-20",
-      "reportedAt": "2026-12-13T04:18:34.071Z"
+      "returnDate": "2027-01-20",
+      "reportedAt": "2026-12-13T06:35:29.146Z"
     },
     {
-      "teamId": "premier-league.tottenham-hotspur",
-      "player": "Mykhailo Mudryk",
+      "teamId": "premier-league.manchester-united",
+      "player": "Kobbie Mainoo",
+      "position": "M",
+      "status": "Duda",
+      "detail": "Illness",
+      "injuryType": "Illness",
+      "returnDate": "2026-12-21",
+      "reportedAt": "2026-12-13T06:35:29.146Z"
+    },
+    {
+      "teamId": "premier-league.manchester-united",
+      "player": "Leny Yoro",
+      "position": "D",
+      "status": "Baja",
+      "detail": "Hamstring Injury",
+      "injuryType": "Hamstring Injury",
+      "returnDate": "2026-12-31",
+      "reportedAt": "2026-12-13T06:35:29.146Z"
+    },
+    {
+      "teamId": "premier-league.manchester-united",
+      "player": "Lisandro Martínez",
+      "position": "D",
+      "status": "Baja",
+      "detail": "Knock Injury",
+      "injuryType": "Knock Injury",
+      "returnDate": "2026-12-31",
+      "reportedAt": "2026-12-13T06:35:29.146Z"
+    },
+    {
+      "teamId": "premier-league.manchester-united",
+      "player": "Manuel Ugarte",
       "position": "M",
       "status": "Baja",
-      "detail": "Ankle Injury",
-      "injuryType": "Ankle Injury",
-      "returnDate": "2026-12-20",
-      "reportedAt": "2026-12-13T04:18:34.071Z"
+      "detail": "Cruciate Ligament Injury",
+      "injuryType": "Cruciate Ligament Injury",
+      "returnDate": "2027-04-10",
+      "reportedAt": "2026-12-13T06:35:29.146Z"
     },
     {
-      "teamId": "premier-league.tottenham-hotspur",
-      "player": "Richarlison",
-      "position": "F",
-      "status": "Baja",
-      "detail": "coach_decision",
-      "injuryType": "coach_decision",
-      "returnDate": "2027-01-02",
-      "reportedAt": "2026-12-13T04:18:34.071Z"
-    },
-    {
-      "teamId": "premier-league.tottenham-hotspur",
-      "player": "Sávio",
+      "teamId": "premier-league.manchester-city",
+      "player": "Mateo Kovačić",
       "position": "M",
-      "status": "Baja",
+      "status": "Duda",
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
-      "returnDate": "2027-01-31",
-      "reportedAt": "2026-12-13T04:18:34.071Z"
-    },
-    {
-      "teamId": "premier-league.tottenham-hotspur",
-      "player": "Wilson Odobert",
-      "position": "F",
-      "status": "Baja",
-      "detail": "Cruciate Ligament Injury",
-      "injuryType": "Cruciate Ligament Injury",
-      "returnDate": "2027-01-20",
-      "reportedAt": "2026-12-13T04:18:34.071Z"
-    },
-    {
-      "teamId": "premier-league.tottenham-hotspur",
-      "player": "Xavi Simons",
-      "position": "M",
-      "status": "Baja",
-      "detail": "Cruciate Ligament Injury",
-      "injuryType": "Cruciate Ligament Injury",
-      "returnDate": "2027-01-20",
-      "reportedAt": "2026-12-13T04:18:34.071Z"
+      "returnDate": "2026-12-20",
+      "reportedAt": "2026-12-13T06:35:29.146Z"
     },
     {
       "teamId": "premier-league.sunderland",
@@ -773,7 +663,7 @@
       "detail": "Hamstring Injury",
       "injuryType": "Hamstring Injury",
       "returnDate": "2026-12-20",
-      "reportedAt": "2026-12-13T04:18:34.071Z"
+      "reportedAt": "2026-12-13T06:35:29.146Z"
     },
     {
       "teamId": "premier-league.sunderland",
@@ -783,7 +673,7 @@
       "detail": "Physical Discomfort",
       "injuryType": "Physical Discomfort",
       "returnDate": "2026-12-20",
-      "reportedAt": "2026-12-13T04:18:34.071Z"
+      "reportedAt": "2026-12-13T06:35:29.146Z"
     },
     {
       "teamId": "premier-league.sunderland",
@@ -793,7 +683,7 @@
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
       "returnDate": "2026-12-20",
-      "reportedAt": "2026-12-13T04:18:34.071Z"
+      "reportedAt": "2026-12-13T06:35:29.146Z"
     },
     {
       "teamId": "premier-league.sunderland",
@@ -803,7 +693,7 @@
       "detail": "Calf Injury",
       "injuryType": "Calf Injury",
       "returnDate": "2026-12-26",
-      "reportedAt": "2026-12-13T04:18:34.071Z"
+      "reportedAt": "2026-12-13T06:35:29.146Z"
     },
     {
       "teamId": "premier-league.sunderland",
@@ -813,7 +703,7 @@
       "detail": "Knock Injury",
       "injuryType": "Knock Injury",
       "returnDate": "2026-12-17",
-      "reportedAt": "2026-12-13T04:18:34.071Z"
+      "reportedAt": "2026-12-13T06:35:29.146Z"
     },
     {
       "teamId": "premier-league.sunderland",
@@ -823,7 +713,7 @@
       "detail": "Illness",
       "injuryType": "Illness",
       "returnDate": "2026-12-14",
-      "reportedAt": "2026-12-13T04:18:34.071Z"
+      "reportedAt": "2026-12-13T06:35:29.146Z"
     },
     {
       "teamId": "premier-league.sunderland",
@@ -833,7 +723,7 @@
       "detail": "Knee Injury",
       "injuryType": "Knee Injury",
       "returnDate": "2027-01-10",
-      "reportedAt": "2026-12-13T04:18:34.071Z"
+      "reportedAt": "2026-12-13T06:35:29.146Z"
     },
     {
       "teamId": "premier-league.sunderland",
@@ -843,7 +733,117 @@
       "detail": "red_card_suspension",
       "injuryType": "red_card_suspension",
       "returnDate": "2026-12-13",
-      "reportedAt": "2026-12-13T04:18:34.071Z"
+      "reportedAt": "2026-12-13T06:35:29.146Z"
+    },
+    {
+      "teamId": "premier-league.nottingham-forest",
+      "player": "Igor Jesus",
+      "position": "F",
+      "status": "Duda",
+      "detail": "Illness",
+      "injuryType": "Illness",
+      "returnDate": "2026-12-26",
+      "reportedAt": "2026-12-13T06:35:29.146Z"
+    },
+    {
+      "teamId": "premier-league.nottingham-forest",
+      "player": "James McAtee",
+      "position": "M",
+      "status": "Baja",
+      "detail": "Physical Discomfort",
+      "injuryType": "Physical Discomfort",
+      "returnDate": "2026-12-31",
+      "reportedAt": "2026-12-13T06:35:29.146Z"
+    },
+    {
+      "teamId": "premier-league.nottingham-forest",
+      "player": "Nicolás Domínguez",
+      "position": "M",
+      "status": "Baja",
+      "detail": "Knock Injury",
+      "injuryType": "Knock Injury",
+      "returnDate": "2027-01-10",
+      "reportedAt": "2026-12-13T06:35:29.146Z"
+    },
+    {
+      "teamId": "premier-league.nottingham-forest",
+      "player": "Nicolò Savona",
+      "position": "D",
+      "status": "Baja",
+      "detail": "Knee Injury",
+      "injuryType": "Knee Injury",
+      "returnDate": "2026-12-31",
+      "reportedAt": "2026-12-13T06:35:29.146Z"
+    },
+    {
+      "teamId": "premier-league.nottingham-forest",
+      "player": "Nikola Milenković",
+      "position": "D",
+      "status": "Duda",
+      "detail": "Illness",
+      "injuryType": "Illness",
+      "returnDate": "2026-12-17",
+      "reportedAt": "2026-12-13T06:35:29.146Z"
+    },
+    {
+      "teamId": "premier-league.tottenham-hotspur",
+      "player": "Mathys Tel",
+      "position": "F",
+      "status": "Baja",
+      "detail": "Hamstring Injury",
+      "injuryType": "Hamstring Injury",
+      "returnDate": "2026-12-20",
+      "reportedAt": "2026-12-13T06:35:29.146Z"
+    },
+    {
+      "teamId": "premier-league.tottenham-hotspur",
+      "player": "Mykhailo Mudryk",
+      "position": "M",
+      "status": "Baja",
+      "detail": "Ankle Injury",
+      "injuryType": "Ankle Injury",
+      "returnDate": "2026-12-20",
+      "reportedAt": "2026-12-13T06:35:29.146Z"
+    },
+    {
+      "teamId": "premier-league.tottenham-hotspur",
+      "player": "Richarlison",
+      "position": "F",
+      "status": "Baja",
+      "detail": "coach_decision",
+      "injuryType": "coach_decision",
+      "returnDate": "2027-01-02",
+      "reportedAt": "2026-12-13T06:35:29.146Z"
+    },
+    {
+      "teamId": "premier-league.tottenham-hotspur",
+      "player": "Sávio",
+      "position": "M",
+      "status": "Baja",
+      "detail": "Muscle Injury",
+      "injuryType": "Muscle Injury",
+      "returnDate": "2027-01-31",
+      "reportedAt": "2026-12-13T06:35:29.146Z"
+    },
+    {
+      "teamId": "premier-league.tottenham-hotspur",
+      "player": "Wilson Odobert",
+      "position": "F",
+      "status": "Baja",
+      "detail": "Cruciate Ligament Injury",
+      "injuryType": "Cruciate Ligament Injury",
+      "returnDate": "2027-01-20",
+      "reportedAt": "2026-12-13T06:35:29.146Z"
+    },
+    {
+      "teamId": "premier-league.tottenham-hotspur",
+      "player": "Xavi Simons",
+      "position": "M",
+      "status": "Baja",
+      "detail": "Cruciate Ligament Injury",
+      "injuryType": "Cruciate Ligament Injury",
+      "returnDate": "2027-01-20",
+      "reportedAt": "2026-12-13T06:35:29.146Z"
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "league": "ligue-1",
-  "observedAt": "2026-12-13T04:19:00.059Z",
+  "observedAt": "2026-12-13T06:35:51.940Z",
   "entries": [
     {
       "gameId": "ligue-1-2026-27-md14-aj-auxerre-toulouse",
@@ -30,7 +30,7 @@
       "gameId": "ligue-1-2026-27-md14-lorient-lille-osc",
       "source": "polymarket",
       "unit": "usd",
-      "observedAt": "2026-12-13T04:19:00.059Z",
+      "observedAt": "2026-12-13T06:35:51.940Z",
       "outcomes": [
         {
           "side": "home",
@@ -39,12 +39,12 @@
         },
         {
           "side": "draw",
-          "volume": 6.451614,
+          "volume": 38.709679,
           "price": 0.305
         },
         {
           "side": "away",
-          "volume": 733.448065,
+          "volume": 1478.932168,
           "price": 0.385
         }
       ]
@@ -53,16 +53,16 @@
       "gameId": "ligue-1-2026-27-md14-olympique-lyonnais-olympique-marseille",
       "source": "polymarket",
       "unit": "usd",
-      "observedAt": "2026-12-13T04:19:00.059Z",
+      "observedAt": "2026-12-13T06:35:51.940Z",
       "outcomes": [
         {
           "side": "home",
-          "volume": 4078.679378,
+          "volume": 4811.339378,
           "price": 0.445
         },
         {
           "side": "draw",
-          "volume": 33.512724,
+          "volume": 69.22701,
           "price": 0.275
         },
         {
@@ -76,7 +76,7 @@
       "gameId": "ligue-1-2026-27-md14-stade-rennais-monaco",
       "source": "polymarket",
       "unit": "usd",
-      "observedAt": "2026-12-13T04:19:00.059Z",
+      "observedAt": "2026-12-13T06:35:51.940Z",
       "outcomes": [
         {
           "side": "home",
@@ -85,13 +85,13 @@
         },
         {
           "side": "draw",
-          "volume": 16.166166,
+          "volume": 53.203204,
           "price": 0.265
         },
         {
           "side": "away",
-          "volume": 202.376632,
-          "price": 0.335
+          "volume": 202.37663200000003,
+          "price": 0.325
         }
       ]
     }
