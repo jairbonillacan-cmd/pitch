@@ -57,6 +57,7 @@ import {
   type LinkCandidate,
 } from "@pitchlab/ingest/providers/bzzoiro-live";
 import { readProviderConfigs } from "@pitchlab/ingest/providers/config";
+import { hasBothTeamStats, matchesStatsEvent } from "./live-stats-policy";
 
 export const LIVE_LEAGUES: Readonly<Record<string, readonly number[]>> =
   LIVE_CAPABLE_BZZOIRO_LEAGUES;
@@ -208,13 +209,13 @@ export function parseRateLimitRemaining(header: string | null): number | null {
   return match ? parseStrictFiniteNumber(match[1]) : null;
 }
 
-function bzzoiroFetch(): LiveFetch | null {
+function bzzoiroFetch(timeoutMs = PROVIDER_TIMEOUT_MS): LiveFetch | null {
   const cfg = readProviderConfigs(process.env).bzzoiro;
   if (!cfg.enabled) return null;
   return async (pathWithQuery) => {
     const res = await fetch(`${cfg.baseUrl}${pathWithQuery}`, {
       headers: cfg.headers,
-      signal: AbortSignal.timeout(PROVIDER_TIMEOUT_MS),
+      signal: AbortSignal.timeout(timeoutMs),
       cache: "no-store",
     });
     const remaining = parseRateLimitRemaining(res.headers.get("ratelimit"));
@@ -270,7 +271,14 @@ function defaultDeps(): LiveDeps {
 
 class QuotaGuardError extends Error {}
 
-async function providerGet<T>(deps: LiveDeps, pathWithQuery: string): Promise<T | null> {
+export function settlementFeed(db: Db): LiveDeps | undefined {
+  if (process.env.PITCHLAB_OFFLINE === "1") return;
+  const fetch = bzzoiroFetch(2000);
+  if (!fetch) return;
+  return { store: dbLiveStore(db), fetch, budget: readBudget(), now: () => new Date(), candidates: () => [] };
+}
+
+export async function providerGet<T>(deps: LiveDeps, pathWithQuery: string): Promise<T | null> {
   if (!deps.fetch) throw new QuotaGuardError("Sin clave del feed en vivo");
   const now = deps.now();
   const q = await deps.store.quota(now);
@@ -291,18 +299,20 @@ async function providerGet<T>(deps: LiveDeps, pathWithQuery: string): Promise<T 
 async function cached<T>(
   deps: LiveDeps,
   key: string,
-  ttlMs: number,
+  ttlMs: number | ((value: T) => number),
   load: () => Promise<T>,
 ): Promise<{ value: T | null; fetchedAt: Date | null; notice: string | null }> {
   const now = deps.now();
   const hit = await deps.store.read<T>(key, now);
-  if (hit?.fresh) return { value: hit.payload, fetchedAt: hit.fetchedAt, notice: null };
+  if (hit?.fresh && (typeof ttlMs === "number" || now.getTime() - hit.fetchedAt.getTime() < ttlMs(hit.payload))) {
+    return { value: hit.payload, fetchedAt: hit.fetchedAt, notice: null };
+  }
   if (!(await deps.store.claim(key, now))) {
     return { value: hit?.payload ?? null, fetchedAt: hit?.fetchedAt ?? null, notice: null };
   }
   try {
     const value = await load();
-    await deps.store.write(key, value, now, ttlMs);
+    await deps.store.write(key, value, now, typeof ttlMs === "number" ? ttlMs : ttlMs(value));
     return { value, fetchedAt: now, notice: null };
   } catch (error) {
     await deps.store.release(key);
@@ -434,7 +444,7 @@ async function refreshScoreboard(deps: LiveDeps, candidates: LinkCandidate[], pr
     const eventId = known.get(c.gameId) ?? [...byEvent].find(([, g]) => g === c.gameId)?.[0];
     if (before && isLivePhaseActive(before.phase) && eventId) {
       const ev = await providerGet<BzLiveEvent>(deps, `/events/${eventId}/`);
-      if (ev) {
+      if (ev && String(ev.id) === eventId) {
         byGame.set(c.gameId, toScoreboardEntry(ev, c.gameId, c.league, c.kickoffUtc));
         continue;
       }
@@ -556,10 +566,12 @@ export async function getLiveMatchDetail(gameId: string, deps: LiveDeps = defaul
   }
 
   if (entry.phase === "scheduled" && now.getTime() > kickoff + LIVE_WINDOW_AFTER_MS) {
-    const ev = await cached(deps, `live:event:${gameId}`, TTL.finished, async () => {
-      const raw = await providerGet<BzLiveEvent>(deps, `/events/${eventId}/`);
-      return raw ? toScoreboardEntry(raw, gameId, c.league, c.kickoffUtc) : base;
-    });
+    const ev = await cached<LiveScoreboardEntry>(deps, `live:event:v2:${gameId}`,
+      (value) => value.phase === "final" && value.score ? TTL.finished : TTL.statsLive,
+      async () => {
+        const raw = await providerGet<BzLiveEvent>(deps, `/events/${eventId}/`);
+        return raw && String(raw.id) === eventId ? toScoreboardEntry(raw, gameId, c.league, c.kickoffUtc) : base;
+      });
     entry = ev.value ?? base;
     notice = notice ?? ev.notice;
   }
@@ -575,10 +587,12 @@ export async function getLiveMatchDetail(gameId: string, deps: LiveDeps = defaul
     cached(deps, `live:incidents:${gameId}`, finished ? TTL.finished : TTL.incidentsLive, async () =>
       parseIncidents(await providerGet<BzList<BzLiveIncident>>(deps, `/events/${eventId}/incidents/`)),
     ),
-    cached(deps, finished ? `live:stats-final:${gameId}` : `live:stats-raw:${gameId}`, finished ? TTL.finished : TTL.statsLive, async () => ({
-      finalEntry: finished ? entry : null,
-      raw: await providerGet<BzLiveStats>(deps, `/events/${eventId}/stats/`),
-    })),
+    cached(deps, finished ? `live:stats-final:${gameId}` : `live:stats-raw:${gameId}`,
+      ({ raw }) => finished && matchesStatsEvent(raw, eventId) && hasBothTeamStats(raw) ? TTL.finished : TTL.statsLive,
+      async () => {
+        const raw = await providerGet<BzLiveStats>(deps, `/events/${eventId}/stats/`);
+        return { finalEntry: finished ? entry : null, raw: matchesStatsEvent(raw, eventId) ? raw : null };
+      }),
     wantRich
       ? cached(deps, commentaryKey, finished ? TTL.finished : TTL.commentaryLive, async () => {
           const prev = await deps.store.read<NonNullable<LiveMatchDetail["commentary"]>>(commentaryKey, now);
@@ -607,7 +621,7 @@ export async function getLiveMatchDetail(gameId: string, deps: LiveDeps = defaul
       : Promise.resolve(null),
   ]);
 
-  const statsRaw = stRaw.value?.raw ?? null;
+  const statsRaw = matchesStatsEvent(stRaw.value?.raw, eventId) ? stRaw.value?.raw ?? null : null;
   const playerStatsRaw = pstatsRaw?.value?.raw ?? null;
   const parsedStats = parseLiveStats(statsRaw);
   const playerStats = playerStatsRaw ? parsePlayerStats(playerStatsRaw) : [];

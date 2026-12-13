@@ -1,12 +1,14 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
-import { SeasonFinalSchema } from "@pitchlab/contracts";
+import { LIVE_CAPABLE_BZZOIRO_LEAGUES, SeasonFinalSchema } from "@pitchlab/contracts";
+import { finalStatsIdentity } from "../src/server/final-stats-identity";
 import { readFinalScores } from "../src/server/final-scores";
 import { resolveSnapshotsRoot } from "../src/server/snapshots";
 
 const root = resolveSnapshotsRoot();
 const { scores, conflicts, issues, superseded } = readFinalScores(root);
 const totals = { files: 0, rows: 0, matched: 0, invalid: 0, disputed: 0, missing: 0 };
+const recovery = { footballFinals: 0, eligible: 0, withoutIdentity: 0 };
 for (const league of readdirSync(root)) {
   const file = path.join(root, league, "season-results.json");
   if (!existsSync(file)) continue;
@@ -25,6 +27,11 @@ for (const league of readdirSync(root)) {
     const result = scores.get(id);
     if (result?.home === homeScore && result.away === awayScore) {
       totals.matched++;
+      if (LIVE_CAPABLE_BZZOIRO_LEAGUES[league]) {
+        recovery.footballFinals++;
+        if (finalStatsIdentity(result)) recovery.eligible++;
+        else recovery.withoutIdentity++;
+      }
     } else if (conflicts.has(id) && !result) {
       totals.disputed++;
       process.stdout.write(league + " · resultado en disputa " + id + "\n");
@@ -34,5 +41,5 @@ for (const league of readdirSync(root)) {
     }
   }
 }
-process.stdout.write(JSON.stringify({ totals, issues, superseded, resolvedKeys: scores.size }) + "\n");
+process.stdout.write(JSON.stringify({ totals, issues, superseded, resolvedKeys: scores.size, recovery }) + "\n");
 if (!totals.rows || totals.missing || issues.files || issues.rows || issues.conflicts || totals.disputed || totals.invalid) process.exitCode = 1;

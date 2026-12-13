@@ -19,6 +19,8 @@ import type {
 } from "@pitchlab/spacetime/v6";
 import type { PlatformDataset } from "@pitchlab/ui/types";
 import { readFinalStats } from "./final-stats";
+import { createFinalStatsRecovery } from "./final-stats-recovery";
+import type { LiveDeps } from "./live";
 import type { Mailer } from "./mailer";
 import {
   classifyPropMarketV6,
@@ -645,6 +647,7 @@ export function evaluateSettledProspectiveQuotesV6(params: {
 }
 
 export interface SettlementRunReport {
+  finalStatsRecovery?: ReturnType<typeof createFinalStatsRecovery>["report"];
   partial: boolean;
   failures: string[];
   sourceIssues: { files: number; rows: number; conflicts: number };
@@ -669,6 +672,7 @@ export async function runPickSettlement(
     snapshotsRoot?: string;
     historyRoot?: string;
     finalStatsByGame?: ReadonlyMap<string, MatchFinalStatsV6>;
+    finalStatsFeed?: LiveDeps;
     prospectiveQuoteTicks?: readonly QuoteTickInputV6[];
     onSettled?: (pick: { userId: string; status: PickResult; pickLabel: string }) => Promise<void>;
   } = {},
@@ -677,6 +681,7 @@ export async function runPickSettlement(
   const dataset = buildServerRawPlatformDataset();
 
   const failures = new Set<string>();
+  const recovery = options.finalStatsFeed ? createFinalStatsRecovery(options.finalStatsFeed) : null;
   const closingOddsCaptured = await syncPreKickoffClosingOdds(db, dataset, now).catch(() => {
     failures.add("closing_odds");
     return 0;
@@ -735,10 +740,32 @@ export async function runPickSettlement(
       }
     }
     const closingRows: ClosingOddsRow[] = await listClosingOddsForGames(db, Array.from(allGameIds));
-    const statsByGame = await readFinalStats(db, allGameIds, scores).catch(() => {
+    const disputedStats = new Set<string>();
+    const statsByGame = await readFinalStats(db, allGameIds, scores, disputedStats).catch(() => {
       failures.add("final_stats");
       return new Map<string, MatchFinalStatsV6>();
     });
+    async function grade(input: GradeSelectionInput, score: FinalMatchScore) {
+      const explicit = options.finalStatsByGame?.get(score.gameId);
+      const result = gradeSelection(input, score.home, score.away, explicit ?? statsByGame.get(score.gameId));
+      if (result || explicit || !recovery || !input.market || !input.selection ||
+          failures.has("final_stats") || disputedStats.has(score.gameId)) return result;
+      const { market } = normalizeMarketForGrading(input.market, input.selection);
+      if (!await recovery.recover(score, market)) return null;
+      const ids = new Set(score.fixture?.ids ?? [score.gameId]);
+      try {
+        const refreshed = await readFinalStats(db, ids, scores, disputedStats);
+        for (const id of ids) {
+          const stats = refreshed.get(id);
+          if (stats) statsByGame.set(id, stats);
+          else statsByGame.delete(id);
+        }
+        return gradeSelection(input, score.home, score.away, refreshed.get(score.gameId));
+      } catch {
+        failures.add("final_stats");
+        return null;
+      }
+    }
     for (const row of pending) {
       if (row.pickKind === "parlay" && Array.isArray(row.parlayLegs) && row.parlayLegs.length >= 2) {
         const legs = row.parlayLegs as SealedParlayLegSpec[];
@@ -761,17 +788,7 @@ export async function runPickSettlement(
             allGraded = false;
             continue;
           }
-          const legOutcome = gradeSelection(
-            {
-              market: leg.market,
-              selection: leg.selection,
-              line: leg.line,
-              pickLabel: leg.pickLabel,
-            },
-            score.home,
-            score.away,
-            options.finalStatsByGame?.get(leg.gameId) ?? statsByGame.get(leg.gameId) ?? null,
-          );
+          const legOutcome = await grade(leg, score);
           if (!legOutcome) {
             allGraded = false;
             continue;
@@ -886,12 +903,7 @@ export async function runPickSettlement(
         }
       }
 
-      const result = gradeSelection(
-        { market, selection, line, pickLabel: row.pickLabel },
-        score.home,
-        score.away,
-        options.finalStatsByGame?.get(row.gameId) ?? statsByGame.get(row.gameId) ?? null,
-      );
+      const result = await grade({ market, selection, line, pickLabel: row.pickLabel }, score);
       if (!result) {
         unresolved(row.kickoffAt, false);
         continue;
@@ -929,9 +941,13 @@ export async function runPickSettlement(
       }
     }
 
+    if (disputedStats.size) failures.add("final_stats_conflict");
     if (pending.length < 40) break;
   }
+  if (recovery?.report.failed) failures.add("final_stats_provider");
+  if (recovery?.report.deferred) failures.add("final_stats_budget");
   return {
+    ...(recovery ? { finalStatsRecovery: recovery.report } : {}),
     partial: failures.size > 0 || Object.values(sourceIssues).some((count) => count > 0),
     failures: [...failures],
     sourceIssues,

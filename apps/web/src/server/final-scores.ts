@@ -10,7 +10,7 @@ export interface FinalMatchScore {
   home: number;
   away: number;
   observedAt: string | null;
-  fixture?: { league: string; kickoff: number; ids: readonly string[] };
+  fixture?: { league: string; kickoff: number; ids: readonly string[]; homeTeam?: string; awayTeam?: string };
 }
 
 const count = z.number().int().nonnegative();
@@ -65,7 +65,10 @@ export function readFinalScores(
               }
               const row = parsed.data;
               const key = fixtureIdentity(dir.name, season.data.season, row.homeTeam, row.awayTeam, row.startTime);
-              const fixture = { league: dir.name, kickoff: Date.parse(row.startTime), ids: [row.id, ...row.aliases ?? []] };
+              const fixture = {
+                league: dir.name, kickoff: Date.parse(row.startTime), ids: [row.id, ...row.aliases ?? []],
+                homeTeam: row.homeTeam, awayTeam: row.awayTeam,
+              };
               for (const alias of fixture.ids) {
                 if (evidence.has(alias) && evidence.get(alias)?.key !== key) conflicts.add(alias);
                 evidence.set(alias, { ...row, key, updatedAt: season.data.updatedAt });

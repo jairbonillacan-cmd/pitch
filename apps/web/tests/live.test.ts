@@ -74,7 +74,7 @@ function fakeProvider(overrides: Record<string, unknown> = {}) {
   const routes: Record<string, unknown> = {
     "/events/live/": fixture("live.json"),
     "/events/602407/incidents/": fixture("incidents.json"),
-    "/events/602407/stats/": fixture("stats.json"),
+    "/events/602407/stats/": { ...(fixture("stats.json") as object), event_id: 602407 },
     ...overrides,
   };
   const fetch: LiveFetch = async (path) => {
@@ -186,6 +186,55 @@ describe("ficha en vivo", () => {
     expect(p.calls.sort()).toEqual(["/events/602407/incidents/", "/events/602407/stats/", "/events/live/"]);
   });
 
+  it.each([null, { stats: { home: {}, away: {} } }, { event_id: 999, stats: { home: { corner_kicks: 8 } } }])(
+    "reintenta un final sin estadísticas verificables tras una espera corta (%j)",
+    async (initial) => {
+      const events = fixture("events-liga-mx.json") as { results: Record<string, unknown>[] };
+      const ev = { ...events.results[0], status: "finished", home_score: 1, away_score: 2 };
+      const p = fakeProvider({ "/events/?league_id=19": { results: [ev] }, "/events/602407/": ev });
+      const statsPath = "/events/602407/stats/";
+      let calls = 0;
+      const fetch: LiveFetch = async (path) => {
+        if (path === statsPath && ++calls === 1) return { status: initial ? 200 : 404, body: initial, remaining: 5000 };
+        return p.fetch(path);
+      };
+      let now = Date.parse("2026-11-15T12:00:00Z");
+      const d = deps("", fetch, { now: () => new Date(now) });
+      const first = await getLiveMatchDetail(QRO_MTY, d);
+      expect(first?.entry.phase).toBe("final");
+      expect(first?.stats?.home.corners ?? null).toBeNull();
+      await getLiveMatchDetail(QRO_MTY, d);
+      expect(calls).toBe(1);
+      now += 61_000;
+      const next = await getLiveMatchDetail(QRO_MTY, d);
+      expect(next?.stats?.home.possessionPct).toBe(61);
+      now += 86_400_000;
+      await getLiveMatchDetail(QRO_MTY, d);
+      expect(calls).toBe(2);
+      expect(JSON.stringify(next)).not.toContain("602407");
+    },
+  );
+
+  it("no fija el marcador de otro evento al consultar un partido de otro día", async () => {
+    const events = fixture("events-liga-mx.json") as { results: Record<string, unknown>[] };
+    const ev = { ...events.results[0], status: "finished", home_score: 1, away_score: 2 };
+    const p = fakeProvider({ "/events/?league_id=19": { results: [ev] }, "/events/602407/": ev });
+    let now = Date.parse("2026-11-15T12:00:00Z");
+    let attempts = 0;
+    const fetch: LiveFetch = async (path) => {
+      if (path === "/events/602407/" && ++attempts === 1) {
+        return { status: 200, body: { ...ev, id: 999, home_score: 9 }, remaining: 5000 };
+      }
+      return p.fetch(path);
+    };
+    const d = deps("", fetch, { now: () => new Date(now) });
+    const first = await getLiveMatchDetail(QRO_MTY, d);
+    expect(first?.entry.score).toBeNull();
+    expect(first?.stats).toBeNull();
+    now += 61_000;
+    expect((await getLiveMatchDetail(QRO_MTY, d))?.entry.score).toEqual({ home: 1, away: 2 });
+  });
+
   it("partido de otro día: enlaza por la lista de la liga una vez y guarda el final una semana", async () => {
     const finished = { ...(fixture("events-liga-mx.json") as { results: Record<string, unknown>[] }) };
     const ev = { ...finished.results[0]!, status: "finished", home_score: 1, away_score: 2, home_score_ht: 0, away_score_ht: 1 };
@@ -216,6 +265,7 @@ describe("ficha en vivo", () => {
     const p = fakeProvider({
       "/events/602407/stats/": {
         ...(fixture("stats.json") as Record<string, unknown>),
+        event_id: 602407,
         stats: {
           ...((fixture("stats.json") as { stats?: Record<string, Record<string, unknown>> }).stats ?? {}),
           home: {

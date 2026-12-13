@@ -1,5 +1,5 @@
 import { writeSeasonResultsFile } from "../src/pipeline.js";
-import { SeasonFinalSchema } from "@pitchlab/contracts";
+import { GameDTOSchema, LeagueSnapshotSchema, SeasonFinalSchema } from "@pitchlab/contracts";
 import { readFileSync, writeFileSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -222,6 +222,111 @@ describe("loadCoreSeasonFromBzzoiro", () => {
   });
 });
 
+it("conserva finales ausentes de un corte parcial sin mezclar ediciones ni aceptar IDs reasignados", () => {
+  const root = mkdtempSync(join(tmpdir(), "pl-partial-"));
+  try {
+    const { season } = normalizeBzzoiroSeason(ligaMxEvents(), LIGA_MX, { referenceDate: "2026-12-09" });
+    const first = season.allGames[0]!;
+    const second = season.allGames[1]!;
+    const third = season.allGames[2]!;
+    const options = { league: LIGA_MX.league, season: LIGA_MX.seasonId, updatedAt: "2026-12-09T00:00:00Z" };
+    const output = writeSeasonResultsFile(root, { ...options, games: [first, second] });
+    const read = () => readFileSync(output, "utf8");
+    writeSeasonResultsFile(root, { ...options, games: [second, third] });
+    expect(JSON.parse(read()).matches.map((row: { id: string }) => row.id)).toEqual([first.id, second.id, third.id]);
+    const saved = read();
+    expect(() => writeSeasonResultsFile(root, { ...options, games: [] })).toThrow(/sin finales/);
+    expect(() => writeSeasonResultsFile(root, { ...options, games: [{ ...third, id: first.id }] })).toThrow(/identidad/i);
+    expect(() => writeSeasonResultsFile(root, { ...options, games: [second], updatedAt: "2026-12-08T00:00:00Z" })).toThrow(/anterior/i);
+    expect(read()).toBe(saved);
+    writeSeasonResultsFile(root, { ...options, season: "otra", games: [] });
+    expect(JSON.parse(read()).matches).toEqual([]);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+it("actualiza la hora de una jornada de Liga MX aun al cruzar medianoche y exige el mismo ID y marcador", () => {
+  const root = mkdtempSync(join(tmpdir(), "pl-kickoff-"));
+  try {
+    const { season } = normalizeBzzoiroSeason(ligaMxEvents(), LIGA_MX, { referenceDate: "2026-12-09" });
+    const first = season.allGames[0]!;
+    const options = { league: LIGA_MX.league, season: LIGA_MX.seasonId, updatedAt: "2026-12-09T00:00:00Z" };
+    const output = writeSeasonResultsFile(root, { ...options, games: [first] });
+    const moved = { ...first, startTime: "2026-11-23T01:00:00.000Z" };
+    const saved = readFileSync(output, "utf8");
+    for (const suspect of [
+      { ...moved, id: season.allGames[1]!.id },
+      { ...moved, round: "Jornada 16" },
+      { ...moved, result: { ...first.result!, home: 4 } },
+      { ...moved, startTime: "2026-11-24T01:00:00.000Z" },
+    ]) {
+      expect(() => writeSeasonResultsFile(root, { ...options, games: [suspect] })).toThrow();
+      expect(readFileSync(output, "utf8")).toBe(saved);
+    }
+    writeSeasonResultsFile(root, { ...options, games: [moved] });
+    expect(JSON.parse(readFileSync(output, "utf8")).matches).toEqual([
+      expect.objectContaining({ id: first.id, startTime: moved.startTime, date: "2026-11-23" }),
+    ]);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+it("sustituye el mediodía histórico por el horario de la jornada europea una sola vez y conserva el alias", () => {
+  const root = mkdtempSync(join(tmpdir(), "pl-noon-"));
+  try {
+    const config: BzzoiroSeasonConfig = {
+      league: "serie-a", seasonId: "serie-a-2026-27", seasonLabel: "2026/27",
+      idStyle: { kind: "matchday", prefix: "serie-a-2026-27" }, defaultVenue: "Italia",
+    };
+    const { season } = normalizeBzzoiroSeason([
+      ev({ home_team: "Inter", away_team: "Torino", event_date: "2026-12-13T18:30:00Z", round_number: 15,
+        status: "finished", home_score: 2, away_score: 0 }),
+    ], config, { referenceDate: "2026-12-14" });
+    const game = season.allGames[0]!;
+    const options = { league: config.league, season: config.seasonId, updatedAt: "2026-12-14T00:00:00Z", games: [game] };
+    const output = writeSeasonResultsFile(root, options);
+    const file = JSON.parse(readFileSync(output, "utf8"));
+    const legacy = "serie-a:2026-27:inter:torino";
+    file.matches[0].id = legacy;
+    file.matches[0].startTime = "2026-12-13T12:00:00Z";
+    const saved = JSON.stringify(file);
+    writeFileSync(output, saved);
+    const conflict = { ...game, result: { ...game.result!, away: 3 } };
+    expect(() => writeSeasonResultsFile(root, { ...options, games: [conflict] })).toThrow(/incompatibles/);
+    expect(() => writeSeasonResultsFile(root, { ...options, games: [game, { ...game, startTime: "2026-12-13T19:00:00Z" }] })).toThrow();
+    expect(readFileSync(output, "utf8")).toBe(saved);
+    writeSeasonResultsFile(root, options);
+    writeSeasonResultsFile(root, options);
+    expect(JSON.parse(readFileSync(output, "utf8")).matches).toEqual([
+      expect.objectContaining({ id: game.id, startTime: game.startTime, aliases: [legacy] }),
+    ]);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+it("mantiene separados los dos juegos de una doble cartelera MLB con iguales equipos, fecha y resultado", () => {
+  const root = mkdtempSync(join(tmpdir(), "pl-doubleheader-"));
+  try {
+    const options = { league: "mlb", season: "mlb-2026", updatedAt: "2026-08-12T00:00:00Z" };
+    const game = (id: string, startTime: string) => GameDTOSchema.parse({
+      ...options, id, startTime, status: "final", neutralSite: false, round: "Jornada 10",
+      home: { id: "mlb.nyy", league: "mlb", name: "Yankees", shortName: "Yankees", code: "NYY" },
+      away: { id: "mlb.bos", league: "mlb", name: "Red Sox", shortName: "Red Sox", code: "BOS" },
+      result: { home: 3, away: 2, source: "fixture", observedAt: options.updatedAt },
+    });
+    const early = game("mlb-early", "2026-08-11T16:00:00Z");
+    const late = game("mlb-late", "2026-08-11T20:00:00Z");
+    const output = writeSeasonResultsFile(root, { ...options, games: [early] });
+    writeSeasonResultsFile(root, { ...options, games: [late] });
+    expect(JSON.parse(readFileSync(output, "utf8")).matches.map((row: { id: string }) => row.id)).toEqual([early.id, late.id]);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
 it("retiene la fase precisa al cambiar de proveedor y rechaza un marcador incompatible", () => {
   const root = mkdtempSync(join(tmpdir(), "pl-round-"));
   try {
@@ -282,7 +387,11 @@ it("recupera el ID publicado solo al coincidir edición, rivales, inicio y resul
     }
     publish({ result: { ...game.result!, home: 4 } });
     expect(() => writeSeasonResultsFile(root, options)).toThrow(/incompatibles/);
+    const candidate = LeagueSnapshotSchema.parse(JSON.parse(readFileSync(latest, "utf8")));
     publish({});
+    const saved = readFileSync(output, "utf8");
+    expect(() => writeSeasonResultsFile(root, { ...options, candidate })).toThrow(/incompatibles/);
+    expect(readFileSync(output, "utf8")).toBe(saved);
     writeSeasonResultsFile(root, options);
     expect(JSON.parse(readFileSync(output, "utf8")).matches[0].aliases).toEqual(["published"]);
   } finally {

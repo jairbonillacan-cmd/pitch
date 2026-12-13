@@ -30,6 +30,7 @@ import { resetAuthForTests, type PitchLabAuth } from "../src/server/auth";
 import { resetRateLimitsForTests } from "../src/server/request-security";
 import { setSessionDbForTests } from "../src/server/session-user";
 import { setMailerForTests } from "../src/server/mailer";
+import { dbLiveStore, type LiveDeps } from "../src/server/live";
 
 const mockPlatformState = vi.hoisted(() => ({ dataset: null as PlatformDataset | null }));
 
@@ -383,6 +384,80 @@ describe("Liquidación automática, CLV de cierre y Parlays", () => {
       const runs = await Promise.all([runPickSettlement(db, fakeMailer, options), runPickSettlement(db, fakeMailer, options)]);
       expect(runs.reduce((n, r) => n + r.settledSingles, 0)).toBe(1);
       expect(await db.select().from(notifications).where(eq(notifications.userId, user!.id))).toHaveLength(1);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it("recupera los córners de un final sin visitas, comparte alias y conserva el resultado para el siguiente barrido", async () => {
+    mockPlatformState.dataset = buildPlatformDataset([]);
+    const root = mkdtempSync(path.join(tmpdir(), "pl-recovery-"));
+    try {
+      const now = new Date("2026-11-15T12:00:00Z");
+      const startTime = "2026-11-14T23:00:00Z";
+      const dir = path.join(root, "liga-mx");
+      mkdirSync(dir);
+      writeFileSync(path.join(dir, "season-results.json"), JSON.stringify({
+        schemaVersion: 1, league: "liga-mx", season: "2026", updatedAt: now.toISOString(),
+        matches: [{ id: "qro-mty", aliases: ["old-qro-mty"], date: "2026-11-14", startTime,
+          homeTeam: "liga-mx.queretaro", awayTeam: "liga-mx.monterrey", homeScore: 1, awayScore: 2 }],
+      }));
+      const [user] = await db.insert(users).values({ email: "recovery@example.com" }).returning();
+      await setEmailPreferences(db, user!.id, { pickResults: false });
+      const pick = {
+        userId: user!.id, pickId: "corners", gameId: "old-qro-mty", leagueLabel: "Liga MX", matchLabel: "QRO vs MTY",
+        pickLabel: "Más de 8.5 córners", pickMarket: "corners_total", pickSelection: "over", pickLine: "8.5",
+        origin: "Spacetime", units: "1", userDecimal: "2", fairDecimal: "2", sealHash: "c".repeat(64),
+        sealedAt: new Date("2026-11-13T10:00Z"), kickoffAt: new Date(startTime),
+      };
+      const leg = { leagueLabel: "Liga MX", matchLabel: pick.matchLabel, pickLabel: pick.pickLabel, gameId: "qro-mty",
+        p: 0.5, fairDecimal: 2, kickoffAt: startTime };
+      await db.insert(sealedPicks).values([pick, { ...pick, pickId: "combined", pickKind: "parlay",
+        parlayLegs: [
+          { ...leg, pickId: "one", market: "corners_total", selection: "over", line: 8.5 },
+          { ...leg, pickId: "two", market: "h2h", selection: "away" },
+        ] }]);
+      const calls: string[] = [];
+      const event = { id: 602407, league_id: 19, home_team_id: 309, away_team_id: 317, event_date: startTime,
+        status: "finished", home_score: 1, away_score: 2 };
+      const finalStatsFeed: LiveDeps = {
+        store: dbLiveStore(db), budget: { dailyMax: 50, reserve: 5 }, candidates: () => [], now: () => now,
+        fetch: async (url) => {
+          calls.push(url);
+          const body = url === "/events/602407/stats/"
+            ? { event_id: 602407, stats: { home: { corner_kicks: 6 }, away: { corner_kicks: 4 } } }
+            : { results: url.includes("league=19") ? [event] : [] };
+          return { body, status: 200, remaining: 45 };
+        },
+      };
+      const options = { now, snapshotsRoot: root, historyRoot: root, finalStatsFeed };
+      const paused = await runPickSettlement(db, fakeMailer, {
+        ...options,
+        finalStatsFeed: { ...finalStatsFeed, fetch: async () => ({ body: null, status: 429, remaining: 45 }) },
+      });
+      expect(paused).toMatchObject({
+        partial: true, failures: ["final_stats_provider"], settledSingles: 0, settledParlays: 0,
+        finalStatsRecovery: { failed: 1, requests: 1, recovered: 0 },
+      });
+      expect(await db.select().from(notifications).where(eq(notifications.userId, user!.id))).toHaveLength(0);
+      const runs = await Promise.all([runPickSettlement(db, fakeMailer, options), runPickSettlement(db, fakeMailer, options)]);
+      expect(runs.reduce((sum, r) => sum + r.settledSingles, 0)).toBe(1);
+      expect(runs.reduce((sum, r) => sum + r.settledParlays, 0)).toBe(1);
+      expect(calls.filter((url) => url.endsWith("/stats/"))).toEqual(["/events/602407/stats/"]);
+      expect(await db.select().from(notifications).where(eq(notifications.userId, user!.id))).toHaveLength(2);
+      await db.insert(sealedPicks).values({ ...pick, pickId: "later", gameId: "qro-mty" });
+      expect((await runPickSettlement(db, fakeMailer, { ...options, finalStatsFeed: undefined })).settledSingles).toBe(1);
+      await writeLiveCache(db, "live:stats-final:old-qro-mty", {
+        finalEntry: { gameId: "old-qro-mty", league: "liga-mx", phase: "final", score: { home: 1, away: 2 },
+          clock: null, minute: null, htScore: null, redCards: null, kickoffUtc: startTime },
+        raw: { stats: { home: { corner_kicks: 2 }, away: { corner_kicks: 4 } } },
+      }, now, 60000);
+      await db.insert(sealedPicks).values({ ...pick, pickId: "conflicting" });
+      expect(await runPickSettlement(db, fakeMailer, options)).toMatchObject({
+        settledSingles: 0, pendingWithoutGrade: 1, finalStatsRecovery: { requests: 0 },
+        partial: true, failures: ["final_stats_conflict"],
+      });
+      expect(sent).toHaveLength(0);
     } finally {
       rmSync(root, { recursive: true, force: true });
     }

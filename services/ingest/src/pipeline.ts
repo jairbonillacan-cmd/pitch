@@ -565,6 +565,27 @@ export interface SeasonResultsFile {
   updatedAt: string;
   matches: SeasonResultEntry[];
 }
+const regularLeagues = new Set(["liga-mx", "premier-league", "laliga", "bundesliga", "serie-a", "ligue-1"]);
+
+function regularFixture(league: string, row: SeasonResultEntry): string | null {
+  if (!regularLeagues.has(league) || !/^Jornada [1-9]\d*$/.test(row.round ?? "")) return null;
+  return JSON.stringify([row.round, row.homeTeam, row.awayTeam]);
+}
+
+function canCorrectKickoff(league: string, season: string, prior: SeasonResultEntry, row: SeasonResultEntry): boolean {
+  if (prior.id === row.id) return Math.abs(Date.parse(prior.startTime) - Date.parse(row.startTime)) <= 3 * 3_600_000;
+  if (league === "liga-mx" || prior.date !== row.date || prior.startTime !== prior.date + "T12:00:00Z") return false;
+  const edition = season.slice(league.length + 1);
+  const week = row.round?.slice("Jornada ".length);
+  const prefix = league === "premier-league" ? "pl" : league;
+  const home = row.homeTeam.slice(league.length + 1);
+  const away = row.awayTeam.slice(league.length + 1);
+  return season.startsWith(league + "-") && /^\d{4}-\d{2}$/.test(edition) &&
+    prior.id.startsWith(league + ":" + edition + ":") && prior.id.split(":").length === 4 &&
+    row.homeTeam.startsWith(league + ".") && row.awayTeam.startsWith(league + ".") &&
+    row.id === `${prefix}-${edition}-md${week}-${home}-${away}`;
+}
+
 export function writeSeasonResultsFile(
   snapshotsRoot: string,
   params: {
@@ -573,18 +594,31 @@ export function writeSeasonResultsFile(
     updatedAt: string;
     games: readonly GameDTO[];
     extraTimeById?: ReadonlyMap<string, { home: number; away: number }>;
+    candidate?: LeagueSnapshot;
   },
 ): string {
   const dir = join(snapshotsRoot, params.league);
   mkdirSync(dir, { recursive: true });
   const outPath = join(dir, "season-results.json");
+  const incomingTime = Date.parse(params.updatedAt);
+  if (!Number.isFinite(incomingTime)) throw new Error("Fecha de corte inválida para " + params.league);
   const previous = new Map<string, SeasonResultEntry>();
+  const byRound = new Map<string, string>();
   const identity = (row: SeasonResultEntry) => fixtureIdentity(params.league, params.season, row.homeTeam, row.awayTeam, row.startTime);
   if (existsSync(outPath)) {
     const prior: SeasonResultsFile = JSON.parse(readFileSync(outPath, "utf8"));
+    if (prior.league === params.league && incomingTime < Date.parse(prior.updatedAt)) {
+      throw new Error("Corte anterior al publicado para " + params.league);
+    }
     if (prior.league === params.league && prior.season === params.season) {
       for (const row of prior.matches ?? []) {
-        if (SeasonFinalSchema.safeParse(row).success) previous.set(identity(row), row);
+        SeasonFinalSchema.parse(row);
+        const key = identity(row);
+        if (previous.has(key)) throw new Error("Identidad duplicada en la temporada anterior: " + row.id);
+        const round = regularFixture(params.league, row);
+        if (round && byRound.has(round)) throw new Error("Jornada anterior ambigua: " + row.id);
+        if (round) byRound.set(round, key);
+        previous.set(key, row);
       }
     }
   }
@@ -607,7 +641,21 @@ export function writeSeasonResultsFile(
     if (extra) row.extraTimeScore = extra;
     SeasonFinalSchema.parse(row);
     const key = identity(row);
-    const prior = deduped.get(key) ?? previous.get(key);
+    const round = regularFixture(params.league, row);
+    const oldKey = round && byRound.get(round);
+    let prior = deduped.get(key) ?? previous.get(key);
+    if (oldKey && oldKey !== key) {
+      const candidate = previous.get(oldKey);
+      if (prior || deduped.has(oldKey) || !candidate || !canCorrectKickoff(params.league, params.season, candidate, row)) {
+        throw new Error("Cambio de identidad de un final de jornada: " + row.id);
+      }
+      if (candidate.homeScore !== row.homeScore || candidate.awayScore !== row.awayScore) {
+        throw new Error("Marcadores finales incompatibles para " + row.id);
+      }
+      prior = candidate;
+      previous.delete(oldKey);
+    }
+    if (round) byRound.set(round, key);
     if (prior) {
       if (prior.homeScore === row.homeScore && prior.awayScore === row.awayScore) {
         if (!extra && prior.extraTimeScore) row.extraTimeScore = prior.extraTimeScore;
@@ -621,8 +669,12 @@ export function writeSeasonResultsFile(
     }
     deduped.set(key, row);
   }
-  const published = loadPreviousSnapshot(snapshotsRoot, params.league);
-  if (published && !published.isDemo && published.league === params.league) {
+  if (!deduped.size && previous.size) throw new Error("Corte sin finales para " + params.league);
+  for (const [key, row] of previous) {
+    if (!deduped.has(key)) deduped.set(key, row);
+  }
+  for (const published of [loadPreviousSnapshot(snapshotsRoot, params.league), params.candidate]) {
+    if (!published || published.isDemo || published.league !== params.league) continue;
     for (const game of published.games) {
       if (game.status !== "final" || !game.result || game.league !== params.league) continue;
       const row = deduped.get(fixtureIdentity(game.league, game.season, game.home.id, game.away.id, game.startTime));
@@ -634,7 +686,14 @@ export function writeSeasonResultsFile(
       if (game.id !== row.id && !row.aliases?.includes(game.id)) row.aliases = [...row.aliases ?? [], game.id];
     }
   }
-  const matches = [...deduped.values()].sort((a, b) => a.startTime.localeCompare(b.startTime));
+  const owners = new Map<string, string>();
+  for (const [key, row] of deduped) {
+    for (const id of [row.id, ...row.aliases ?? []]) {
+      if (owners.has(id) && owners.get(id) !== key) throw new Error("Cambio de identidad de un final: " + id);
+      owners.set(id, key);
+    }
+  }
+  const matches = [...deduped.values()].sort((a, b) => Date.parse(a.startTime) - Date.parse(b.startTime));
   const payload: SeasonResultsFile = {
     schemaVersion: 1,
     league: params.league,

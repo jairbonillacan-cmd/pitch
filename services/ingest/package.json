@@ -7,6 +7,7 @@
     ".": "./src/index.ts",
     "./providers/config": "./src/providers/config.ts",
     "./providers/bzzoiro-live": "./src/providers/bzzoiro-live.ts",
+    "./providers/bzzoiro-fixture": "./src/providers/bzzoiro-fixture.ts",
     "./providers/bzzoiro-enrichment": "./src/providers/bzzoiro-enrichment.ts",
     "./providers/bzzoiro-nba-rich": "./src/providers/bzzoiro-nba-rich.ts",
     "./odds/bzzoiro-odds": "./src/odds/bzzoiro-odds.ts"

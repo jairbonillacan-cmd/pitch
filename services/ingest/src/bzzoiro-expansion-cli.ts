@@ -12,7 +12,6 @@ import {
   asSeasonId,
   asTeamId,
   isTier1League,
-  opaqueShortCode,
   parseStrictFiniteNumber,
   slugifyPlayerName,
   type CompetitionMeta,
@@ -54,6 +53,7 @@ import {
   writeSnapshotFiles,
 } from "./pipeline.js";
 import { parseBzzoiroH2h, parseBzzoiroRefereeProfile } from "./providers/bzzoiro-enrichment.js";
+import { makeOpaqueGameId } from "./providers/bzzoiro-fixture.js";
 import { parseBroadcastsMx, type BzBroadcastRaw, type BzList } from "./providers/bzzoiro-live.js";
 import { slugifyTeamName, teamCodeFromSlug } from "./team-slug.js";
 
@@ -433,12 +433,6 @@ function cleanShortTeamName(name: string): string {
     .replace(/\s+/g, " ")
     .trim();
   return (stripped.length >= 3 ? stripped : name).slice(0, 22);
-}
-
-function makeOpaqueGameId(league: string, dateIso: string, homeSlug: string, awaySlug: string, salt: string): string {
-  const day = dateIso.slice(0, 10);
-  const code = opaqueShortCode(`${league}|${day}|${homeSlug}|${awaySlug}|${salt}`);
-  return `${league}-${day}-${homeSlug.slice(0, 14)}-${awaySlug.slice(0, 14)}-${code}`;
 }
 
 function buildFootballTeamRates(
@@ -830,14 +824,15 @@ async function ingestBzzoiroCompetition(
     }
   }
 
-  writeSnapshotFiles(SNAPSHOTS_ROOT, snapshot, todayIso);
   writeSeasonResultsFile(SNAPSHOTS_ROOT, {
+    candidate: LeagueSnapshotSchema.parse(snapshot),
     league,
     season: meta.season,
     updatedAt,
     games: allGames,
     extraTimeById,
   });
+  writeSnapshotFiles(SNAPSHOTS_ROOT, snapshot, todayIso);
 
   let squadsCount = 0;
   if (options.hydrateSquads && upcomingRaw.length > 0) {
@@ -1181,13 +1176,14 @@ async function ingestConcacafEspnCompetition(
   const concacafLogoUrl = getOfficialEspnLeagueLogoUrl(league);
   if (concacafLogoUrl) snapshot.logoUrl = concacafLogoUrl;
 
-  writeSnapshotFiles(SNAPSHOTS_ROOT, snapshot, todayIso);
   writeSeasonResultsFile(SNAPSHOTS_ROOT, {
+    candidate: LeagueSnapshotSchema.parse(snapshot),
     league,
     season: meta.season,
     updatedAt,
     games: allGames,
   });
+  writeSnapshotFiles(SNAPSHOTS_ROOT, snapshot, todayIso);
 
   return {
     league,

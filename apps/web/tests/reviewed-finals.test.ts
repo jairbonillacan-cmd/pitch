@@ -40,6 +40,11 @@ it("no toma estadísticas de otro horario, liga ni partido aunque coincida el ma
   };
   const raw = { stats: { home: { total_shots: 7 }, away: { total_shots: 4 } } };
   expect(verifiedStats({ finalEntry, raw }, score)).toMatchObject({ shotsHome: 7, shotsAway: 4 });
+  const linked = { finalEntry, raw: { ...raw, event_id: 602407 } };
+  expect(verifiedStats(linked, score, "602407")).toMatchObject({ shotsHome: 7, shotsAway: 4 });
+  expect(verifiedStats(linked, score, "602408")).toBeNull();
+  expect(verifiedStats(linked, score)).toBeNull();
+  expect(verifiedStats({ finalEntry }, score)).toBeNull();
   for (const change of [{ gameId: "other" }, { league: "laliga" }, { kickoffUtc: "2026-11-10T19:00Z" }]) {
     expect(verifiedStats({ finalEntry: { ...finalEntry, ...change }, raw }, score)).toBeNull();
   }

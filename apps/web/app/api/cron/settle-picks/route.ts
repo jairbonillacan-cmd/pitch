@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { withCronSecret } from "../../../../src/server/api-guards";
 import { getMailer } from "../../../../src/server/mailer";
+import { settlementFeed } from "../../../../src/server/live";
 import { runPickSettlement } from "../../../../src/server/settlement";
 import { serverDb } from "../../../../src/server/session-user";
 
@@ -14,7 +15,7 @@ const handleSettlePicks = withCronSecret({ bucket: "cron-settle-picks" }, async 
   }
 
   const now = new Date();
-  const summary = await runPickSettlement(db, getMailer(), { now });
+  const summary = await runPickSettlement(db, getMailer(), { now, finalStatsFeed: settlementFeed(db) });
 
   return NextResponse.json({
     ok: true,
