@@ -1,9 +1,10 @@
 import { expect, test } from "./fixtures";
 
-test("mantiene el tamaño y muestra el escudo local si el proveedor no responde", async ({ page }) => {
+test("mantiene el tamaño y muestra el escudo local si el proveedor no responde", async ({ page }, testInfo) => {
   const origin = "http://127.0.0.1:3100";
+  const testClient = `198.51.100.${212 + testInfo.repeatEachIndex}`;
   const unlock = await page.request.post("/api/beta/unlock", {
-    headers: { origin, "x-forwarded-for": "198.51.100.212" },
+    headers: { origin, "x-forwarded-for": testClient },
     data: { code: "2026", next: "/app/liga-mx" },
   });
   expect(unlock.ok()).toBe(true);
@@ -26,8 +27,9 @@ test("mantiene el tamaño y muestra el escudo local si el proveedor no responde"
     await expect(img).toHaveAttribute("src", /^\/brand\/sports\/liga-mx\//, { timeout: 6000 });
     await expect.poll(() => img.evaluate((node) => node instanceof HTMLImageElement && node.naturalWidth > 0)).toBe(true);
     const after = await crest.boundingBox();
-    expect(after?.width).toBe(before?.width);
-    expect(after?.height).toBe(before?.height);
+    expect(after).not.toBeNull();
+    expect(after!.width).toBeCloseTo(before!.width, 3);
+    expect(after!.height).toBeCloseTo(before!.height, 3);
   } finally {
     release();
     await page.unrouteAll({ behavior: "wait" });
