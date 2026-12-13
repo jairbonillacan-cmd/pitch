@@ -247,9 +247,23 @@ async function navigateClean(page: Page, routePath: string): Promise<void> {
   await waitForLayoutAndImages(page);
 }
 
+async function inspectAfterImageLoad<T extends { brokenImages: readonly BrokenImageInfo[] }>(
+  inspect: () => Promise<T>,
+  label: string,
+): Promise<T> {
+  let report = await inspect();
+  if (report.brokenImages.some((image) => !image.complete)) {
+    await expect.poll(async () => {
+      report = await inspect();
+      return report.brokenImages.filter((image) => !image.complete);
+    }, { message: `Imágenes pendientes de carga o respaldo en ${label}`, timeout: 5_000 }).toEqual([]);
+  }
+  return report;
+}
+
 async function auditPackIcons(page: Page, theme: ThemeMode, label: string): Promise<PackIconAudit> {
   await waitForLayoutAndImages(page);
-  const report: PackIconAudit = await page.evaluate(() => {
+  const inspect = (): Promise<PackIconAudit> => page.evaluate(() => {
     const isVisuallyRendered = (img: HTMLImageElement): boolean => {
       if (
         img.closest(
@@ -317,6 +331,7 @@ async function auditPackIcons(page: Page, theme: ThemeMode, label: string): Prom
       brokenImages,
     };
   });
+  const report = await inspectAfterImageLoad(inspect, label);
 
   expect(report.brokenImages, `Imágenes rotas (naturalWidth === 0) en ${label}`).toEqual([]);
   if (report.totalVisiblePackIcons > 0) {
@@ -349,7 +364,7 @@ async function auditTransversalInvariants(
   } = {},
 ): Promise<TransversalAuditReport> {
   await waitForLayoutAndImages(page);
-  const report: TransversalAuditReport = await page.evaluate(() => {
+  const inspect = (): Promise<TransversalAuditReport> => page.evaluate(() => {
     const root = document.documentElement;
     const scrollWidth = root.scrollWidth;
     const clientWidth = root.clientWidth;
@@ -488,6 +503,7 @@ async function auditTransversalInvariants(
       fd16Matches,
     };
   });
+  const report = await inspectAfterImageLoad(inspect, label);
 
   expect(
     report.scrollWidth,

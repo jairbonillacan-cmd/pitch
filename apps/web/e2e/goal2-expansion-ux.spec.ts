@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "@playwright/test";
+import type { Page } from "@playwright/test";
+import { expect, test } from "./fixtures";
 
 async function unlockBeta(page: Page, ipSuffix: number): Promise<void> {
   const res = await page.request.post("/api/beta/unlock", {
@@ -57,7 +58,6 @@ test.describe("ADR-042/043/044 · URLs cortas 308, expansión fútbol, insignias
 
     // 1) Perfil propio: botón Insignias junto a cabecera abre BadgePickerDialog y sin pestaña duplicada Estadísticas
     await page.goto("/app/u/jair");
-    await page.waitForLoadState("networkidle");
     const badgesBtn = page.locator("[data-open-badges-modal]").first();
     await expect(badgesBtn).toBeVisible();
     await badgesBtn.click();
@@ -76,7 +76,6 @@ test.describe("ADR-042/043/044 · URLs cortas 308, expansión fútbol, insignias
 
     // 3) Preferencias agrupadas + modal de Feedback e ideas (dark + WCAG AA)
     await page.goto("/app/account?tab=prefs");
-    await page.waitForLoadState("networkidle");
     await expect(page.locator("[data-prefs-feedback-row]")).toBeVisible();
     await expect(page.locator("[data-prefs-support-row]")).toBeVisible();
     await expect(page.locator("[data-prefs-telegram-row]")).toBeVisible();
@@ -95,9 +94,12 @@ test.describe("ADR-042/043/044 · URLs cortas 308, expansión fútbol, insignias
     expect(violations).toEqual([]);
 
     // 4) /app/momios y /app/historial sin desborde
-    for (const route of ["/app/momios", "/app/historial"] as const) {
+    for (const [route, content] of [
+      ["/app/momios", "[data-odds-spacetime-anchored]"],
+      ["/app/historial", "[data-hist-daily-parlays]"],
+    ] as const) {
       await page.goto(route);
-      await page.waitForLoadState("networkidle");
+      await expect(page.locator(content)).toBeVisible();
       await assertNoOverflow(page, route);
     }
   });

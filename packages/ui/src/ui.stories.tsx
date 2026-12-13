@@ -280,9 +280,15 @@ const BadgesRow = () => (
 
       <div style={{ display: "grid", gap: "10px" }}>
         <strong style={{ fontSize: "13px", opacity: 0.78 }}>
-          En /app · Imagen rota (onError / respuesta 1×1 → iniciales)
+          En /app · Escudo local o iniciales si la imagen falla o tarda más de tres segundos
         </strong>
         <div style={{ display: "flex", flexWrap: "wrap", gap: "16px", alignItems: "center" }}>
+          <LeagueBadge
+            league="liga-mx"
+            label="Liga MX"
+            editorialOnly
+            size={44}
+          />
           <LeagueBadge
             league="bundesliga"
             label="Bundesliga Rota"

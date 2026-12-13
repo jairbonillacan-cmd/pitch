@@ -91,6 +91,7 @@ vi.mock("../app/match-deep-panels.css", () => ({}));
 vi.mock("../app/picks-screener.css", () => ({}));
 
 import ClubAppLayout from "../app/app/layout";
+import CanonicalMatchPage from "../app/app/[league]/g/[gameSlug]/page";
 import ClubHomePage from "../app/app/page";
 import ClubPicksPage from "../app/app/picks/page";
 import { mergeShellExtension } from "../src/client/platform-client-bridge";
@@ -201,8 +202,28 @@ function DatasetProbe(): React.JSX.Element {
 describe("Streaming RSC inmediato en /app/**, club-shell-viewer y diferimiento de /api/shell/extend", () => {
   afterEach(() => {
     mocks.headersMap.clear();
+    vi.useRealTimers();
     vi.clearAllMocks();
     vi.restoreAllMocks();
+  });
+
+  it("un enlace de NHL vuelve a la liga al vencer la cita y conserva la ficha si ya hay resultado", async () => {
+    const kickoffUtc = "2026-12-12T20:30:00.000Z";
+    const limit = Date.parse(kickoffUtc) + 4 * 3_600_000;
+    vi.useFakeTimers({ toFake: ["Date"], now: limit });
+    const open = (status: "NS" | "LIVE" | "FT") => {
+      mocks.loadLeagueSnapshotEnvelope.mockReturnValueOnce({
+        state: "ready",
+        data: { games: [{ id: "nhl-test", status, kickoffUtc }] },
+      });
+      return CanonicalMatchPage({ params: Promise.resolve({ league: "nhl", gameSlug: "nhl-test" }) });
+    };
+    await expect(open("NS")).resolves.toMatchObject({ type: React.Suspense });
+    vi.setSystemTime(limit + 1);
+    await expect(open("NS")).rejects.toThrow("NEXT_REDIRECT:/app/nhl");
+    await expect(open("LIVE")).rejects.toThrow("NEXT_REDIRECT:/app/nhl");
+    await expect(open("FT")).resolves.toMatchObject({ type: React.Suspense });
+    expect(mocks.loadGameSummary).not.toHaveBeenCalled();
   });
 
   it("shouldDeferLayoutDataset distingue rutas con streaming/payload propio vs rutas secundarias SSR", () => {

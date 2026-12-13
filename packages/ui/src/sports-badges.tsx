@@ -182,6 +182,38 @@ function resolveBadgeEmblem(params: {
   };
 }
 
+function watchExternalEmblem(img: HTMLImageElement, fallback: () => void): () => void {
+  let timer: number | undefined;
+  let observer: IntersectionObserver | undefined;
+  let stopped = false;
+  const stop = () => {
+    stopped = true;
+    observer?.disconnect();
+    window.clearTimeout(timer);
+    img.removeEventListener("load", stop);
+    img.removeEventListener("error", stop);
+  };
+  const start = () => {
+    observer?.disconnect();
+    if (stopped || img.complete || timer !== undefined) return;
+    timer = window.setTimeout(() => {
+      stop();
+      if (img.isConnected && !img.complete) fallback();
+    }, 3000);
+  };
+  img.addEventListener("load", stop);
+  img.addEventListener("error", stop);
+  if (img.loading === "lazy" && typeof IntersectionObserver !== "undefined") {
+    observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) start();
+    });
+    observer.observe(img);
+  } else {
+    start();
+  }
+  return stop;
+}
+
 function EmblemGraphic({
   resolved,
   kind,
@@ -243,7 +275,11 @@ function EmblemGraphic({
 
   useSafeEffect(() => {
     const img = imgRef.current;
-    if (!img || !currentSrc || !img.complete) return;
+    if (!img || !currentSrc) return;
+    if (!img.complete) {
+      if (isCurrentExternal) return watchExternalEmblem(img, advanceFallback);
+      return;
+    }
     if (
       img.naturalWidth === 0 ||
       (isCurrentExternal && (img.naturalWidth <= 1 || img.naturalHeight <= 1))
@@ -272,7 +308,9 @@ function EmblemGraphic({
         data-emblem-kind={kind}
         data-emblem-league={league}
         style={{ width: size, height: size, fontSize: fallbackFontSize, fontWeight: 700 }}
-        aria-hidden="true"
+        aria-hidden={decorative ? "true" : undefined}
+        role={decorative ? undefined : "img"}
+        aria-label={decorative ? undefined : alt || initials}
         title={title}
       >
         {initials}

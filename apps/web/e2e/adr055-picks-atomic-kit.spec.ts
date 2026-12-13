@@ -323,12 +323,18 @@ test.describe("ADR-055 / Ola 6 · Screener de Picks, Pick del día, Bet Lab, Fic
         const link = links.nth(i);
         await link.evaluate((node) => node.scrollIntoView({ block: "center", behavior: "instant" }));
         const target = await link.evaluate((node) => {
+          if (!(node instanceof HTMLElement)) throw new Error("El enlace de la ficha debe ser un elemento HTML");
           const rect = node.getBoundingClientRect();
           const x = rect.left + rect.width / 2;
           const y = rect.top + rect.height / 2;
           const reachable = [[-20, 0], [20, 0], [0, -20], [0, 20]].every(([dx, dy]) =>
             node.contains(document.elementFromPoint(x + dx!, y + dy!)));
-          return { width: rect.width, height: rect.height, reachable };
+          const cssPixels = (value: number) => Math.round(value * 1000) / 1000;
+          return {
+            width: Math.min(node.offsetWidth, cssPixels(rect.width)),
+            height: Math.min(node.offsetHeight, cssPixels(rect.height)),
+            reachable,
+          };
         });
         expect(target.width).toBeGreaterThanOrEqual(44);
         expect(target.height).toBeGreaterThanOrEqual(44);

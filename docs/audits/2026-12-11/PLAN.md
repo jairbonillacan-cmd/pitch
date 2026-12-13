@@ -2,7 +2,110 @@
 
 Base `b968d77c`. [Hallazgos y evidencia](INFORME.md) · [Recetas y cobertura](COBERTURA.md). El informe y la cobertura describen el corte anterior a las correcciones. Esta bitácora distingue lo implementado en local de las tareas abiertas. Esfuerzo en jornadas netas de una persona familiarizada con el monorepo, con pruebas y revisión, sin esperas de terceros. Los intervalos altos cubren falta de fixtures o cambios de proveedor.
 
-## Avance local del 12 de diciembre
+## Seguimiento del 12 de diciembre sobre `e1ed3c09`
+
+### T03, T04 y T16 · Comprobación tras integrar el corte
+
+Se integraron por avance directo `b42ce391` y `e1ed3c09`. Los dos commits cambian 56 archivos en `data/`. Se conservaron los cambios de código locales. La conciliación con `pnpm --filter @pitchlab/web exec tsx scripts/audit-final-scores.ts` dio 9,479 coincidencias de 9,479 filas en 47 archivos, cuatro observaciones sustituidas y cero filas inválidas, ausencias o disputas. El recuento de finales de fútbol aptos para consultar estadísticas pasó de 5,778 de 5,914 a 5,943 de 5,943. El corte incorpora claves válidas para los 136 casos pendientes en el anterior. El entorno local carece de `BZZOIRO_API_KEY`. Se verificaron la elegibilidad y el comportamiento con respuestas simuladas. Queda por medir la disponibilidad de estadísticas de cada mercado en el proveedor.
+
+Las diez temporadas modificadas pasaron de 4,078 a 4,375 finales. Para comparar los registros anteriores se usaron ID o alias, después pareja de equipos e inicio exacto y, para los cambios de mediodía, pareja ordenada, jornada y fecha en la misma edición. Los rivales y resultados coincidieron. De los 136 identificadores históricos, 35 de LaLiga figuran también en el nuevo archivo. Los otros 101 siguen resolviendo marcador al consultar `readFinalScores()` con el histórico, aunque el nuevo archivo de temporada no los contiene. Esa lectura por ID antiguo no acredita un vínculo a estadísticas. El ensayo del escritor local que conserva los alias se detalla más abajo.
+
+### T06 y T13 · Calendario de NBA y NHL
+
+La primera ejecución de `pnpm test` a las 18:04 de Ciudad de México tuvo 2,440 aprobadas, 40 omitidas y un fallo en 527 s. La prueba de NHL elegía el primer evento sin terminar de la fuente, con inicio a las 18:00 UTC del 12 de diciembre. Al correr después de las 00:00 UTC del 13, el calendario ya lo había excluido según el límite de cuatro horas de `isOverdueEvent`. El acceso a `x12` fallaba porque faltaba el partido en el calendario.
+
+Se conservó la política de producto. `apps/web/tests/nba-nhl-snapshots.test.ts` fija la fecha de evaluación en el último corte de ambas ligas y compara todos los pronósticos vigentes. En una prueba aparte adelanta el reloj a cuatro horas y un milisegundo después del último inicio y comprueba la exclusión de citas vencidas y la permanencia de finales. El primer ensayo focalizado detectó una aserción incompatible con Vitest 2. Tras usar `assert` de Vitest pasaron los tres casos con `pnpm --filter @pitchlab/web exec vitest run tests/nba-nhl-snapshots.test.ts`, el control de tipos de web y el lint estricto de 24 archivos.
+
+### T06 y T14 · Enlaces vencidos y estabilidad en navegador
+
+La segunda ejecución de `pnpm test` pasó a las 18:21 con 2,442 aprobadas, 40 omitidas y cero fallos en 431 s. Pasaron `pnpm build` en 102 s y `pnpm build-storybook` en 37 s. En el primer `pnpm e2e` con `PW_WORKERS=2` pasaron 94 casos, tres se omitieron y uno falló en 737 s. Chromium devolvió 43.99999237060547 px de alto en un enlace con mínimo de 44 px en el encabezado de la ficha. La prueba `adr055-picks-atomic-kit.spec.ts` compara ahora el menor entre la dimensión de diseño y la dimensión visible a tres decimales. Conserva el mínimo de 44 px y comprueba la interacción en cuatro puntos. Las seis repeticiones con `pnpm --filter @pitchlab/web exec playwright test e2e/adr055-picks-atomic-kit.spec.ts:293 --workers=2 --repeat-each=3` pasaron en 16 s.
+
+En el segundo `pnpm e2e` sobre la misma compilación pasaron 92 casos, tres se omitieron y tres fallaron en 677 s. La visita directa a NHL falló en ambos tamaños. El partido de las 20:30 UTC seguía en la fuente como programado después de las 00:30 UTC. La página lo resolvía aunque el calendario lo había retirado. El resumen vacío llegaba al shell diferido sin partidos y la ficha leía `league` de un valor inexistente (digest `3693566393`). Con otros partidos presentes en el shell, el código de respaldo también podía seleccionar otro encuentro. Este segundo riesgo se identificó por lectura del código.
+
+La ruta `app/app/[league]/g/[gameSlug]/page.tsx` ahora devuelve al usuario a su liga al expirar una cita sin resultado. Si entre la resolución de la URL y la lectura del resumen falta el partido o su identidad no coincide, aplica el mismo desvío temporal. Los IDs desconocidos siguen con `notFound()`. Se conserva el diseño de la ficha. La prueba de `perf-streaming-layout.test.ts` reprodujo el fallo antes de la corrección. Verifica el umbral exacto de cuatro horas de NHL, un milisegundo después para NS y LIVE y el acceso a FT. Las dos suites focalizadas de web pasaron diez casos. En `nba-nhl.spec.ts` se comprueban por separado una previa futura y el regreso a la liga desde un enlace vencido cuando el corte dispone de esos encuentros.
+
+El tercer fallo fue en el control móvil de Champions. Dos logos de liga y dos de equipo seguían con `complete=false` y ancho natural cero al capturar el informe. La causa de la demora externa no quedó probada. En `ola7-usability-audit.spec.ts` se repite la medición del DOM hasta cinco segundos solo cuando quedan imágenes pendientes. Se mantienen las comprobaciones de ancho natural, recursos rotos, tema y geometría.
+
+### Cierre local de las 19:07 · 12 de diciembre
+
+Última ejecución sobre `e1ed3c09` más los cambios locales, en secuencia desde las 18:48 de Ciudad de México. La compilación incorpora la corrección de la ruta de partido. Los intentos previos quedan descritos arriba.
+
+| Comando | Resultado | Tiempo |
+|---|---|---:|
+| `pnpm test` | 2,443 aprobadas, 40 omitidas, cero fallos. Lint global limpio en 969 archivos | 344 s |
+| `pnpm build` | Correcto. JavaScript compartido de 104 kB, Inicio 290 kB, partido 304 kB, equipo 283 kB y notificaciones 152 kB según Next | 76 s |
+| `pnpm build-storybook` | Correcto | 23 s |
+| `pnpm e2e` con `PW_WORKERS=2` | 97 aprobadas, tres omitidas, cero fallos en Chromium | 661 s |
+
+Playwright comprobó el enlace vencido, el partido vigente de NHL, la ficha de NBA, los objetivos táctiles y los escudos en escritorio y móvil. Las omisiones de navegador fueron las dos variantes sin encuentro futuro carente de pronóstico y la repetición móvil del barrido de tamaños ejecutado en escritorio. Las otras 40 corresponden a Spacetime (39) e ingesta (1). También pasaron el control de tipos de web, los 45 controles de `node --test scripts/tests/*.mjs`, el lint estricto de 29 archivos y la integridad de 57 ligas y 1,593 partidos del índice. La prueba de navegador usó el servidor local de producción en loopback. No se publicó esta revisión ni se modificaron servicios externos.
+
+## Seguimiento del 12 de diciembre sobre `3299a374`
+
+El PR #16 ya está integrado en `main`. Al iniciar la revisión, `HEAD` y `origin/main` coincidían en `3299a37498d47af7b2878c3cc1b5a04f595e4bb9`. La entrada siguiente documenta el trabajo previo a la integración. Los cambios descritos en esta sección se probaron localmente sobre ese commit. No se ejecutaron despliegues ni migraciones de producción.
+
+### T03 y T16 · Continuidad de finales
+
+Con el escritor real, dos cortes de Liga MX con finales A+B y B+C dejaban solo B+C. Ahora se conservan A+B+C para la misma edición. Se rechazan un corte vacío sobre una edición con finales, un corte anterior al publicado, un ID o alias reasignado y un marcador incompatible. Cambiar de edición permite comenzar sin finales. La expansión valida el candidato y lo contrasta con la temporada y el corte publicado antes de reemplazar `latest.json`. Una interrupción del disco entre dos escrituras sigue requiriendo la verificación de integridad. Los cambios de identidad y las correcciones oficiales siguen requiriendo revisión.
+
+- Reproducir con `pnpm --filter @pitchlab/ingest exec vitest run tests/bzzoiro-season.test.ts tests/expansion-budget.test.ts`. Los 28 casos pasan. Las pruebas usan archivos temporales.
+- `pnpm --filter @pitchlab/web exec tsx scripts/audit-final-scores.ts` concilió 9,182 de 9,182 filas en 47 archivos, con cuatro observaciones sustituidas y cero ausencias, conflictos o filas inválidas. El recuento por liga de identificadores principales y alias da 9,260 claves, 78 de ellas alias, sin duplicados internos. `node scripts/check-data-integrity.mjs` verificó 57 ligas y 1,632 partidos del índice. Estas pruebas miden coherencia local. La actualidad del proveedor requiere un corte nuevo.
+
+### T03 y T16 · Cambio de horario, posterior a la batería de las 13:02
+
+Se reprodujo la transición de `3299a374` a `b42ce391` en un directorio temporal. Al conservar los finales ausentes, el escritor local duplicaba 101 partidos con hora histórica de mediodía UTC (18 de Bundesliga, 25 de Ligue 1, 28 de Premier y 30 de Serie A). En Liga MX rechazaba el corte por diez cambios de hora con ID estable. Son resultados de la simulación del escritor local. El corte de GitHub no contiene esos 101 duplicados.
+
+Los ajustes se acotan a jornadas numeradas de Liga MX y las cinco grandes ligas europeas, en la misma edición, con los mismos equipos en el mismo orden y marcador idéntico. Se acepta un desfase máximo de tres horas con el mismo ID. Para pasar del formato histórico al de jornada en Europa se exige mediodía UTC en el registro antiguo, misma fecha, formato de ID histórico de la liga y edición, e ID nuevo calculado por edición, jornada y ambos clubes. Se guarda el ID anterior como alias. Una identidad de jornada ambigua detiene la escritura. Las dobles carteleras de MLB siguen usando el inicio exacto.
+
+Para repetir, tomar con `git show` los pares de `data/snapshots/<liga>/season-results.json` y `latest.json` de ambos commits para las diez ligas con cambios de temporada. En una raíz temporal por prueba, copiar los dos archivos antiguos. Convertir las filas nuevas a partidos finales con los IDs de ambos clubes, hora, jornada, marcador y sede, separar las prórrogas en `extraTimeById` y pasar el nuevo `latest.json` validado a `writeSeasonResultsFile` como `candidate`. Ejecutar dos veces. Se obtuvieron 4,375 de 4,375 finales con la identidad, inicio y resultado nuevos, cero IDs o alias anteriores perdidos y archivos idénticos en la segunda pasada. El ensayo no modifica los datos del repositorio ni repara alias ausentes de cortes ya publicados. En las tres suites de ingesta indicadas en T04 pasaron 35 pruebas.
+
+### T04 · Identidad de estadísticas y marcador
+
+- El simulador devolvió ocho córners de un evento ajeno y otro ensayo mostró 9–2 en lugar de 1–2. En ambos casos la petición apuntaba al evento correcto. Ahora el marcador individual verifica el ID de respuesta. Si las estadísticas declaran un `event_id`, debe coincidir con el vínculo de Bzzoiro al leerlas y al liquidar. Los registros anteriores sin ese campo conservan las comprobaciones de fase, partido, marcador y, cuando existen, liga e inicio. Se mantiene la consulta por lotes de hasta 40.
+- Una respuesta 404, vacía o cruzada ya no recibe siete días de vigencia. La siguiente consulta tras un minuto puede recuperar los datos. La prueba verifica que varias visitas consecutivas no consuman otra llamada y que las estadísticas válidas de ambos equipos sigan en caché al día siguiente.
+- Reproducir con `pnpm --filter @pitchlab/web exec vitest run tests/live.test.ts tests/reviewed-finals.test.ts tests/settlement-parlays.test.ts --no-file-parallelism`. Se verificaron 36 casos entre las tres suites.
+
+### T04 · Captura sin visitas, posterior a la batería de las 13:02
+
+El cron `/api/cron/settle-picks` intenta completar estadísticas de fútbol cuando un pick o una selección de parlay con marcador final no puede calificarse con la evidencia local. Abarca córners totales y por equipo, tiros, tiros a puerta, faltas, tarjetas, puntos por tarjetas y resultados de primera y segunda mitad. Sin la configuración existente de Bzzoiro o con `PITCHLAB_OFFLINE=1`, sigue operando con el material local. No requiere nueva tarea programada ni migración.
+
+1. `final-stats-identity.ts` busca una clave admitida por PostgreSQL entre el ID principal y los alias de la misma edición. Las ligas con equipos registrados permiten contrastar sus dos IDs. Para expansión, `services/ingest/src/providers/bzzoiro-fixture.ts` reproduce la clave publicada a partir de la liga, fecha, nombres normalizados de ambos clubes y evento del proveedor. La comprobación posterior exige inicio exacto, liga y resultado final. No se aceptan coincidencias ambiguas, listados paginados incompletos, prórrogas o penales en esta recuperación.
+2. `final-stats-recovery.ts` usa la cuota existente, una reserva de caché por partido y hasta 12 llamadas en serie. Deja de iniciar solicitudes a los 12 segundos desde la primera y cada petición tiene dos segundos de espera máxima. El plazo no limita otras fases del cron. El vínculo se relee tras guardarlo. La evidencia recuperada se separa de la de directo y se vuelve a verificar antes de calificar. Un mismo final se intenta una vez por barrido y dispone de un minuto de espera entre intentos normales.
+3. La respuesta agrega `finalStatsRecovery` cuando se habilita el lector. Revisar llamadas, capturas, datos ausentes, aplazamientos y errores junto con `pendingWithoutGrade`. Una captura no garantiza que esté disponible cada mercado. Los fallos del proveedor, el presupuesto insuficiente y las discrepancias entre observaciones se señalan con `partial` y `failures`. Los resultados incompletos no se convierten en ceros.
+
+**Alcance comprobado.** `pnpm --filter @pitchlab/web exec tsx scripts/audit-final-scores.ts` concilió 9,182 de 9,182 filas. En las 41 ligas de fútbol con finales y lector habilitado, 5,778 de 5,914 tienen identidad local apta para intentar la consulta. Los otros 136 tienen claves históricas con dos puntos sin un alias utilizable. Esta medida no garantiza disponibilidad del evento ni del desglose estadístico en el proveedor. El registro de equipos por sí solo cubría 923 de esos 5,914 finales antes del control de formato de clave.
+
+**Reproducción.** Usar `pnpm --filter @pitchlab/web exec vitest run tests/final-stats-recovery.test.ts tests/settlement-parlays.test.ts tests/reviewed-finals.test.ts tests/live.test.ts tests/prekickoff-freeze-settlement-v6.test.ts --no-file-parallelism --hookTimeout=60000 --testTimeout=60000`. PGlite y un proveedor simulado reproducen el caso sin visitas que antes liquidaba cero simples. Tras un 429, dos trabajadores concurrentes resuelven un simple y un parlay con una consulta de estadísticas, generan dos avisos y una selección posterior usa la caché sin red. Dos recuentos incompatibles bloquean la decisión y se reportan. Verificar también `pnpm --filter @pitchlab/ingest exec vitest run tests/bzzoiro-season.test.ts tests/expansion-budget.test.ts tests/bzzoiro-fd16-guard.test.ts`.
+
+**Pendiente operativo.** Comprobar respuestas reales en un entorno autorizado, estadísticas individuales y pendientes por antigüedad en varias corridas. Si se acumulan aplazamientos, rotar la prioridad de los pendientes antes de aumentar el presupuesto. Revisar los 136 IDs con fuentes históricas verificadas. Ante una discrepancia, retirar la inyección de `finalStatsFeed` en la ruta para volver a la lectura local y conservar la evidencia. No reabrir selecciones selladas automáticamente.
+
+### T13 y T14 · Hidratación y estabilidad
+
+El registro anterior a esta revisión mostró 87 E2E aprobadas, ocho fallidas y una omitida. Tres fallos registraron React #418. Con caché caliente de las 00:01 UTC y una sesión nueva a las 23:59 UTC del mismo día, el ranking de ejemplo daba 24 frente a 25 resultados para el mismo analista e invertía los puestos tercero y cuarto. El cálculo ahora usa el mismo inicio de día UTC que la clave de caché y guarda una sola jornada por perfil. La ventana de clasificación conserva el reloj de la solicitud. El fallo de consistencia está reproducido. No hay evidencia suficiente para atribuirle todos los #418 observados en otras rutas.
+
+Pasaron ocho casos con `pnpm --filter @pitchlab/ui exec vitest run tests/community-ranking-hydration.test.ts tests/profile-stats.test.ts`. La prueba de preferencias usa la hidratación del Club y espera el contenido de Momios e Historial en vez de depender de que se detenga el tráfico de red. Conserva las aserciones de accesibilidad y desborde.
+
+### Verificación del seguimiento y recuperación de escudos
+
+La primera batería sobre esta revisión se ejecutó en secuencia el 12 de diciembre, desde las 12:25 de Ciudad de México. Pasaron `pnpm test` (2,418 aprobadas, 40 omitidas, 314 s), `pnpm build` (73 s) y `pnpm build-storybook` (26 s). Con `PW_WORKERS=2`, `pnpm e2e` terminó en 666 s con 91 aprobadas, tres omitidas y dos fallidas. Las pruebas de Comunidad, Preferencias, Inicio con navegación, fichas y parlays se completaron sin reproducir los errores de hidratación. El escenario de NBA/NHL sin pronóstico carecía de un partido programado que cumpliera la condición. El barrido de redimensionado se ejecutó en escritorio y se omitió su duplicado móvil.
+
+En `ola7-usability-audit.spec.ts`, el calendario de escritorio devolvió diez imágenes pendientes con `complete=false` y ancho natural cero. En el otro caso venció la espera de diez segundos del escudo en el encabezado de liga. Las trazas muestran solicitudes de imágenes aún abiertas. No prueban una caída general del proveedor. La regresión `emblem-recovery.spec.ts` retiene la respuesta de imagen de Liga MX y compara las dimensiones del escudo inicial y del respaldo. Antes del cambio, a los seis segundos seguía seleccionada la URL remota.
+
+El respaldo se activa tras tres segundos de espera. Los escudos con carga diferida comienzan ese plazo al entrar en pantalla. La carga, el error, el desmontaje y el cambio de origen cancelan la espera. El componente reutiliza el recurso alternativo disponible o las iniciales, manteniendo las medidas y la etiqueta accesible. Las stories de escudos en claro y oscuro muestran ambos estados. Para aislar la comprobación tras compilar, ejecutar `pnpm --filter @pitchlab/web exec playwright test e2e/emblem-recovery.spec.ts e2e/ola7-usability-audit.spec.ts --workers=2`.
+
+### Cierre local del 12 de diciembre
+
+Segunda ejecución completa sobre `3299a374` con los cambios locales, de 12:44 a 13:02 en Ciudad de México. Los cuatro comandos se ejecutaron en secuencia, sin reintentos dentro de Playwright.
+
+| Comando | Resultado | Duración |
+|---|---|---:|
+| `pnpm test` | 2,418 aprobadas, 40 omitidas. Lint global sin violaciones en 966 archivos | 321 s |
+| `pnpm build` | Correcto, incluido el control de datos de demostración | 70 s |
+| `pnpm build-storybook` | Correcto, con avisos de Vite sobre directivas de módulos y tiempos de complementos | 20 s |
+| `pnpm e2e` con `PW_WORKERS=2` | 95 aprobadas, 3 omitidas, 0 fallidas. El caso de demora pasó en escritorio y móvil, al igual que los dos recorridos que fallaron en el primer intento | 637 s |
+
+Las 40 omisiones corresponden a Spacetime (39) e ingesta (1, caché xG local ausente). Las tres de E2E son las dos variantes sin partido programado carente de pronóstico y el barrido de tamaño duplicado en móvil. También pasaron los controles de tipos de web, UI e ingesta, los 45 casos de `node --test scripts/tests/*.mjs`, la detección de secretos, el lint estricto en 14 archivos y `git diff --check`. Esta ejecución usó el servidor de pruebas de Next en loopback. No certifica disponibilidad de producción ni sustituye el ensayo de restauración de T18.
+
+## Avance anterior a la integración del 12 de diciembre
 
 **Alcance.** Cambios locales sobre `b968d77c`. La auditoría y la entrada del 11 quedan como evidencia del estado anterior. Ningún cambio en cuentas, históricos fechados, registros de producción o credenciales. No se publicaron los cambios.
 
@@ -36,7 +139,7 @@ Base `b968d77c`. [Hallazgos y evidencia](INFORME.md) · [Recetas y cobertura](CO
 
 Pasaron typecheck de contracts, ingest, ui y web, lint global y estricto, control de secretos, cero demo e integridad de datos. Se comprobaron 57 ligas y 1,647 partidos del índice. El preflight local devolvió 13 controles correctos y cinco avisos de entorno. Pendientes la batería de cierre autorizada por separado, PostgreSQL independiente, dos cuentas de prueba en navegador, correo sumidero, soporte y CFDI, acuses del host y ensayo de restauración.
 
-**Integración pendiente.** La referencia local de `origin/main` avanzó hasta `9da90c49`, cinco cortes automáticos por delante de la base. Coinciden ocho archivos de datos modificados. El corte remoto todavía contiene `laliga-sr-401882806` con dos Alavés y lleva cuatro finales NHL adicionales. Integrar primero las correcciones del productor. Sobre el corte más reciente, conservar nuevos eventos y horas de actualización, añadir los alias solo por identidad exacta y trasladar los ajustes de ronda y prórroga verificados. Reconstruir `shell-index.json` desde las ligas resultantes. Repetir la conciliación, integridad, recuentos por club y pruebas de liquidación antes de publicar. No sustituir el corte completo por los archivos de esta muestra.
+**Integración completada.** La conciliación sobre `9da90c49` preservó los partidos nuevos y los ajustes verificados de identidad, ronda y prórroga. El PR #16 incorporó también el corte `c010a029`. Los recuentos vigentes aparecen al principio de este documento.
 
 ## Avance local del 11 de diciembre
 

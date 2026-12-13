@@ -1,8 +1,14 @@
-import { describe, expect, it } from "vitest";
-import { buildServerRawPlatformDataset, loadGameSummary } from "../src/server/platform-data";
+import { isOverdueEvent } from "@pitchlab/contracts";
+import { afterEach, assert, describe, expect, it, vi } from "vitest";
+import { buildServerRawPlatformDataset, clearPlatformDataCachesForTests, loadGameSummary } from "../src/server/platform-data";
 import { loadLeagueSnapshotEnvelope } from "../src/server/snapshots";
 
 describe("Snapshots reales de NBA y NHL en servidor Next.js", () => {
+  afterEach(() => {
+    vi.useRealTimers();
+    clearPlatformDataCachesForTests();
+  });
+
   it("carga sobres reales para nba y nhl conservando factores de prórroga y estados vacíos", () => {
     const nba = loadLeagueSnapshotEnvelope("nba");
     const nhl = loadLeagueSnapshotEnvelope("nhl");
@@ -17,7 +23,6 @@ describe("Snapshots reales de NBA y NHL en servidor Next.js", () => {
     expect(nbaScheduled.length).toBeGreaterThan(0);
     expect(nhlScheduled.length).toBeGreaterThan(0);
 
-    // `matchContext` en snapshots.ts debe dejar pasar «Tiempo extra» en NHL.
     expect(
       nhlScheduled.some((g) =>
         g.factors.some(
@@ -26,7 +31,6 @@ describe("Snapshots reales de NBA y NHL en servidor Next.js", () => {
       ),
     ).toBe(true);
 
-    // Ningún partido de NBA/NHL sin análisis inventa proyección ni x12.
     for (const empty of [...nba.data!.games, ...nhl.data!.games].filter((g) => g.hasForecast === false)) {
       expect(empty.x12).toBeUndefined();
       expect(empty.projection).toBeUndefined();
@@ -36,6 +40,10 @@ describe("Snapshots reales de NBA y NHL en servidor Next.js", () => {
   });
 
   it("expone NBA y NHL en buildServerRawPlatformDataset y carga resumen individual de partido finalizado", async () => {
+    const nba = loadLeagueSnapshotEnvelope("nba").data!;
+    const nhl = loadLeagueSnapshotEnvelope("nhl").data!;
+    const now = Math.max(Date.parse(nba.generatedAt), Date.parse(nhl.generatedAt));
+    vi.useFakeTimers({ toFake: ["Date"], now });
     const dataset = buildServerRawPlatformDataset();
     const ids = dataset.leagues.map((l) => l.league);
     expect(ids).toContain("nba");
@@ -48,37 +56,43 @@ describe("Snapshots reales de NBA y NHL en servidor Next.js", () => {
     expect(nbaGames.every((g) => g.sport === "basketball")).toBe(true);
     expect(nhlGames.every((g) => g.sport === "ice-hockey")).toBe(true);
 
-    const nbaScheduledEnv = loadLeagueSnapshotEnvelope("nba").data!.games.find(
-      (g) => g.status !== "FT" && g.hasForecast !== false,
-    )!;
-    const nhlScheduledEnv = loadLeagueSnapshotEnvelope("nhl").data!.games.find(
-      (g) => g.status !== "FT" && g.hasForecast !== false,
-    )!;
-    const nbaScheduledDs = dataset.games.find((g) => g.id === nbaScheduledEnv.id)!;
-    const nhlScheduledDs = dataset.games.find((g) => g.id === nhlScheduledEnv.id)!;
+    for (const snapshot of [nba, nhl]) {
+      const forecasts = snapshot.games.filter((g) => g.status !== "FT" && g.hasForecast !== false &&
+        !isOverdueEvent(snapshot.league, g.status, g.kickoffUtc, now));
+      expect(forecasts.length, snapshot.league).toBeGreaterThan(0);
+      for (const source of forecasts) {
+        const game = dataset.games.find((g) => g.id === source.id);
+        assert(game, source.id);
+        expect(game.x12?.[1]).toBe(0);
+        expect((game.x12?.[0] ?? 0) + (game.x12?.[2] ?? 0)).toBeCloseTo(1, 3);
+        expect(game.projection?.home).toBeCloseTo(source.projection!.home, 2);
+        expect(game.projection?.away).toBeCloseTo(source.projection!.away, 2);
+        expect(game.picks.every((p) => p.engineName === "Motor " + snapshot.league.toUpperCase())).toBe(true);
+      }
+    }
 
-    expect(nbaScheduledDs.x12?.[1]).toBe(0);
-    expect((nbaScheduledDs.x12?.[0] ?? 0) + (nbaScheduledDs.x12?.[2] ?? 0)).toBeCloseTo(1, 3);
-    expect(nbaScheduledDs.projection?.home).toBeCloseTo(nbaScheduledEnv.projection!.home, 2);
-    expect(nbaScheduledDs.projection?.away).toBeCloseTo(nbaScheduledEnv.projection!.away, 2);
-    expect(nbaScheduledDs.picks.every((p) => p.engineName === "Motor NBA")).toBe(true);
-
-    expect(nhlScheduledDs.x12?.[1]).toBe(0);
-    expect((nhlScheduledDs.x12?.[0] ?? 0) + (nhlScheduledDs.x12?.[2] ?? 0)).toBeCloseTo(1, 3);
-    expect(nhlScheduledDs.projection?.home).toBeCloseTo(nhlScheduledEnv.projection!.home, 2);
-    expect(nhlScheduledDs.projection?.away).toBeCloseTo(nhlScheduledEnv.projection!.away, 2);
-    expect(nhlScheduledDs.picks.every((p) => p.engineName === "Motor NHL")).toBe(true);
-
-    const nhlEnv = loadLeagueSnapshotEnvelope("nhl");
-    const finalNhl = nhlEnv.data?.games.find((g) => g.status === "FT" && g.hasForecast === false);
-    if (finalNhl) {
-      const summary = await loadGameSummary(finalNhl.id);
+    for (const final of [...nba.games, ...nhl.games].filter((g) => g.status === "FT" && g.hasForecast === false)) {
+      const summary = await loadGameSummary(final.id);
       expect(summary).not.toBeNull();
       expect(summary!.hasForecast).toBe(false);
       expect(summary!.x12).toBeNull();
       expect(summary!.projection).toBeNull();
       expect(summary!.confidenceScore).toBeNull();
       expect(summary!.picks).toEqual([]);
+    }
+  });
+
+  it("retira encuentros vencidos sin borrar resultados al avanzar el reloj más de cuatro horas", () => {
+    const leagues = ["nba", "nhl"] as const;
+    const source = leagues.flatMap((league) => loadLeagueSnapshotEnvelope(league).data!.games);
+    const last = Math.max(...source.map((g) => Date.parse(g.kickoffUtc)));
+    vi.useFakeTimers({ toFake: ["Date"], now: last + 4 * 3_600_000 + 1 });
+    const ids = new Set(buildServerRawPlatformDataset().games.map((g) => g.id));
+    expect(source.some((g) => g.status === "NS" || g.status === "LIVE")).toBe(true);
+    for (const game of source) {
+      if (game.status === "NS" || game.status === "LIVE" || game.status === "FT") {
+        expect(ids.has(game.id), game.id).toBe(game.status === "FT");
+      }
     }
   });
 });

@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import AxeBuilder from "@axe-core/playwright";
+import { isOverdueEvent } from "@pitchlab/contracts";
 import type { Page } from "@playwright/test";
 import { expect, test } from "./fixtures";
 
@@ -9,6 +10,7 @@ interface RawSnapshot {
   games: Array<{
     id: string;
     status: string;
+    startTime: string;
     home: { name: string; shortName: string };
     away: { name: string; shortName: string };
   }>;
@@ -33,23 +35,25 @@ function readRealSnapshot(league: "nba" | "nhl"): RawSnapshot {
 const NBA_SNAP = readRealSnapshot("nba");
 const NHL_SNAP = readRealSnapshot("nhl");
 
-const NBA_SCHEDULED = NBA_SNAP.games.find(
-  (g) => g.status === "scheduled" && Boolean(NBA_SNAP.analyses[g.id]),
-)!;
-const NHL_WITH_OT =
-  NHL_SNAP.games.find(
-    (g) =>
-      g.status === "scheduled" &&
-      Boolean(NHL_SNAP.analyses[g.id]?.factors?.some((f) => /tiempo extra/i.test(f.label))),
-  ) ?? NHL_SNAP.games.find((g) => g.status === "scheduled" && Boolean(NHL_SNAP.analyses[g.id]))!;
+function upcoming(snapshot: RawSnapshot) {
+  const now = Date.now();
+  return snapshot.games.filter((game) => game.status === "scheduled" && Date.parse(game.startTime) > now);
+}
 
-const EMPTY_GAME = (() => {
-  const nbaMissing = NBA_SNAP.games.find((g) => g.status === "scheduled" && !NBA_SNAP.analyses[g.id]);
-  if (nbaMissing) return { league: "nba" as const, game: nbaMissing };
-  const nhlMissing = NHL_SNAP.games.find((g) => g.status === "scheduled" && !NHL_SNAP.analyses[g.id]);
-  if (nhlMissing) return { league: "nhl" as const, game: nhlMissing };
+function forecastGame(league: "nba" | "nhl", snapshot: RawSnapshot) {
+  const games = upcoming(snapshot).filter((game) => snapshot.analyses[game.id]);
+  const game = games.find((g) => snapshot.analyses[g.id]?.factors?.some((f) => /tiempo extra/i.test(f.label))) ?? games[0];
+  if (!game) throw new Error(`Falta un partido futuro con pronóstico en el corte de ${league}`);
+  return game;
+}
+
+function emptyForecast() {
+  for (const [league, snapshot] of [["nba", NBA_SNAP], ["nhl", NHL_SNAP]] as const) {
+    const game = upcoming(snapshot).find((g) => !snapshot.analyses[g.id]);
+    if (game) return { league, game };
+  }
   return null;
-})();
+}
 
 const SCREENSHOTS_DIR = path.resolve(E2E_DIR, "../test-results/screenshots");
 
@@ -104,7 +108,8 @@ test.describe("Fase 2 NBA y NHL en rutas reales", () => {
     page,
   }, testInfo) => {
     const vp = testInfo.project.name === "mobile" ? "375px" : "desktop";
-    const nbaAnalysis = NBA_SNAP.analyses[NBA_SCHEDULED.id]!;
+    const nbaGame = forecastGame("nba", NBA_SNAP);
+    const nbaAnalysis = NBA_SNAP.analyses[nbaGame.id]!;
 
     await page.goto("/app");
     const sportGroup = page.getByRole("group", { name: "Elegir deporte" });
@@ -126,12 +131,12 @@ test.describe("Fase 2 NBA y NHL en rutas reales", () => {
     await assertAxeClean(page);
     await saveShot(page, `nba-hub-dark-${vp}.png`);
 
-    await page.goto(`/app/nba/games/${NBA_SCHEDULED.id}`);
+    await page.goto(`/app/nba/games/${nbaGame.id}`);
     const main = page.locator("#main");
     const studio = page.locator("#main [data-match-studio]:visible");
     await expect(studio).toBeVisible();
-    await expect(studio).toContainText(NBA_SCHEDULED.home.name);
-    await expect(studio).toContainText(NBA_SCHEDULED.away.name);
+    await expect(studio).toContainText(nbaGame.home.name);
+    await expect(studio).toContainText(nbaGame.away.name);
     await expect(studio).toContainText("Puntos esperados");
     if (nbaAnalysis.projection) {
       await expect(studio).toContainText(nbaAnalysis.projection.home.toFixed(1));
@@ -139,7 +144,6 @@ test.describe("Fase 2 NBA y NHL en rutas reales", () => {
     }
     await expect(studio.getByLabel("Empate")).toHaveCount(0);
 
-    // Pestañas en móvil deben conservar área táctil >= 44 px.
     const tabs = main.locator('[role="tab"]:visible');
     expect(await tabs.count()).toBeGreaterThanOrEqual(3);
     if (vp === "375px") {
@@ -155,7 +159,6 @@ test.describe("Fase 2 NBA y NHL en rutas reales", () => {
     await assertAxeClean(page);
     await saveShot(page, `nba-ficha-dark-${vp}.png`);
 
-    // Mercados reales del snapshot (Ganador / Spread / Total / Puntos por equipo).
     await main.locator('[role="tab"][data-section-tab="numeros"]:visible').click();
     const expectedGroup = nbaAnalysis.marketGroups?.[0]?.group;
     if (expectedGroup) {
@@ -163,7 +166,6 @@ test.describe("Fase 2 NBA y NHL en rutas reales", () => {
     }
     await expect(main).not.toContainText("Ambos equipos anotan");
 
-    // Verificar contraste y accesibilidad también en tema claro.
     const nextTheme = await toggleTheme(page);
     expect(nextTheme).toBe("light");
     await assertNoHorizontalOverflow(page);
@@ -173,7 +175,8 @@ test.describe("Fase 2 NBA y NHL en rutas reales", () => {
 
   test("carga /app/nhl y su ficha con factor de tiempo extra o penales", async ({ page }, testInfo) => {
     const vp = testInfo.project.name === "mobile" ? "375px" : "desktop";
-    const nhlAnalysis = NHL_SNAP.analyses[NHL_WITH_OT.id]!;
+    const nhlGame = forecastGame("nhl", NHL_SNAP);
+    const nhlAnalysis = NHL_SNAP.analyses[nhlGame.id]!;
 
     await page.goto("/app/nhl");
     await expect(page.getByRole("heading", { name: /NHL/i }).first()).toBeVisible();
@@ -189,12 +192,12 @@ test.describe("Fase 2 NBA y NHL en rutas reales", () => {
     await assertAxeClean(page);
     await saveShot(page, `nhl-hub-dark-${vp}.png`);
 
-    await page.goto(`/app/nhl/games/${NHL_WITH_OT.id}`);
+    await page.goto(`/app/nhl/games/${nhlGame.id}`);
     const main = page.locator("#main");
     const studio = page.locator("#main [data-match-studio]:visible");
     await expect(studio).toBeVisible();
-    await expect(studio).toContainText(NHL_WITH_OT.home.name);
-    await expect(studio).toContainText(NHL_WITH_OT.away.name);
+    await expect(studio).toContainText(nhlGame.home.name);
+    await expect(studio).toContainText(nhlGame.away.name);
     if (nhlAnalysis.projection) {
       await expect(studio).toContainText(nhlAnalysis.projection.home.toFixed(2));
       await expect(studio).toContainText(nhlAnalysis.projection.away.toFixed(2));
@@ -204,7 +207,6 @@ test.describe("Fase 2 NBA y NHL en rutas reales", () => {
     await expect(otPill).toContainText("Tiempo extra");
     await expect(otPill).toContainText("se define en tiempo extra o penales");
 
-    // La píldora de prórroga no debe desbordarse fuera del contenedor a 375 px.
     const [studioBox, otBox] = await Promise.all([studio.boundingBox(), otPill.boundingBox()]);
     expect(studioBox).not.toBeNull();
     expect(otBox).not.toBeNull();
@@ -222,13 +224,27 @@ test.describe("Fase 2 NBA y NHL en rutas reales", () => {
     }
   });
 
+  test("un enlace vencido de NHL regresa a la liga sin mostrar otro partido", async ({ page }) => {
+    const now = Date.now();
+    const expired = NHL_SNAP.games.find((g) => isOverdueEvent("nhl", g.status, g.startTime, now));
+    test.skip(!expired, "El corte no contiene partidos de NHL vencidos sin resultado.");
+    const errors: string[] = [];
+    page.on("pageerror", (error) => errors.push(error.message));
+    await page.goto(`/app/nhl/games/${expired!.id}`);
+    await expect(page).toHaveURL(/\/app\/nhl\/?$/);
+    await expect(page.getByRole("heading", { name: /NHL/i }).first()).toBeVisible();
+    await expect(page.locator("[data-match-studio]")).toHaveCount(0);
+    expect(errors).toEqual([]);
+  });
+
   test("muestra estado vacío honesto cuando el snapshot omite pronóstico y confianza", async ({
     page,
   }, testInfo) => {
-    test.skip(!EMPTY_GAME, "El snapshot actual ya incluye análisis para todos los partidos.");
+    const empty = emptyForecast();
+    test.skip(!empty, "El corte no contiene un encuentro futuro sin pronóstico.");
     const vp = testInfo.project.name === "mobile" ? "375px" : "desktop";
 
-    await page.goto(`/app/${EMPTY_GAME!.league}/games/${EMPTY_GAME!.game.id}`);
+    await page.goto(`/app/${empty!.league}/games/${empty!.game.id}`);
     const main = page.locator("#main");
     const studio = page.locator("#main [data-match-studio]:visible");
     await expect(studio).toBeVisible();

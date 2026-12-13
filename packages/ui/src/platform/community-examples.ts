@@ -281,7 +281,7 @@ function mulberry32(seed: number): () => number {
   };
 }
 const exampleGameMeta = new Map<string, ExampleGameMeta>();
-const journalCache = new Map<string, JournalEntry[]>();
+const journalCache = new Map<string, { dayKey: string; entries: JournalEntry[] }>();
 export function getExampleGameMeta(gameId: string): ExampleGameMeta | undefined {
   return exampleGameMeta.get(gameId);
 }
@@ -291,9 +291,9 @@ export function generateExampleJournal(
   today: Date = new Date(),
 ): JournalEntry[] {
   const dayKey = today.toISOString().slice(0, 10);
-  const cacheKey = `${spec.handle}:${dayKey}`;
-  const cached = journalCache.get(cacheKey);
-  if (cached) return cached;
+  const cached = journalCache.get(spec.handle);
+  if (cached?.dayKey === dayKey) return cached.entries;
+  const dayStart = Date.parse(dayKey + "T00:00:00Z");
   const rand = mulberry32(hashString(spec.handle));
   const n = spec.settled;
   const lost = n - spec.won;
@@ -310,7 +310,7 @@ export function generateExampleJournal(
   const k = spec.won > 0 && wonRawProfit > 0 ? targetWonProfit / wonRawProfit : 1;
   const decimals = raw.map((d, i) => (wonSet.has(i) ? 1 + (d - 1) * k : d));
   const joined = new Date(`${spec.joinedAt}T12:00:00Z`).getTime();
-  const end = today.getTime() - 30 * 60 * 60 * 1000;
+  const end = dayStart - 30 * 60 * 60 * 1000;
   const span = Math.max(end - joined, 24 * 60 * 60 * 1000);
   const entries: JournalEntry[] = [];
   for (let i = 0; i < n; i += 1) {
@@ -324,7 +324,7 @@ export function generateExampleJournal(
     const pickLabel = tpl.picks[Math.floor(rand() * tpl.picks.length)]!(home, away);
     const sealedMs = end - span * Math.pow(rand(), 1.6);
     const leadHours = 6 + Math.floor(rand() * 60);
-    const kickoffMs = Math.min(sealedMs + leadHours * 60 * 60 * 1000, today.getTime() - 4 * 60 * 60 * 1000);
+    const kickoffMs = Math.min(sealedMs + leadHours * 60 * 60 * 1000, dayStart - 4 * 60 * 60 * 1000);
     const userDecimal = Math.round(decimals[i]! * 100) / 100;
     const clvPct = Math.round((spec.clvAvg + (rand() - 0.5) * 6) * 10) / 10;
     const p = Math.min(0.92, Math.max(0.3, 1 / userDecimal + clvPct / 100));
@@ -391,7 +391,7 @@ export function generateExampleJournal(
     };
   }
   entries.sort((a, b) => (b.sealedAtIso ?? "").localeCompare(a.sealedAtIso ?? ""));
-  journalCache.set(cacheKey, entries);
+  journalCache.set(spec.handle, { dayKey, entries });
   return entries;
 }
 export function getExampleAnalystSpec(handle: string): ExampleAnalystSpec | undefined {
