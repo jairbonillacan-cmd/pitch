@@ -2,13 +2,13 @@
 
 > **Propósito:** cómo se construye, prueba y publica PitchLab en pitchlab.mx.
 > **Consumidores:** el owner de F4, CI y los agentes (cada PR genera un preview).
-> **Fecha:** 2026-11-08 · **Nada de esto está configurado aún**: DNS, correo y cuentas de servicio se crean en F4 y requieren acciones del fundador (§6).
+> **Revisión del 2026-12-13** · Producción y las sondas se detallan en §2. Los entornos auxiliares y servicios previstos requieren confirmación independiente.
 
 ## 1. Entornos
 
 | Entorno | URL | DB | Datos | Uso |
 |---|---|---|---|---|
-| Local | `localhost:3000` | Branch Neon personal o Postgres local (Docker) | Seeds demo y fixtures de proveedores grabados | Desarrollo |
+| Local | `localhost:9990` (ejemplo, enlace exclusivo a `127.0.0.1`) | PGlite o Postgres de prueba | Seeds demo y fixtures de proveedores grabados | Desarrollo |
 | Preview (por PR) | `*.vercel.app` (protegido) | **Branch Neon por PR** (creado y borrado en CI) | Seeds demo | Revisión de cada agente y Storybook |
 | Staging | `staging.pitchlab.mx` | Neon branch `staging` | Ingestas reales (fuentes gratuitas) | QA, E2E y SLA de frescura (MVP §4) |
 | Producción | `pitchlab.mx` | Neon `main` | Ingestas reales | Usuarios |
@@ -19,13 +19,21 @@
 |---|---|---|
 | `ci.yml` | PR y push | install (pnpm, caché) → lint (ESLint, boundaries, solo tokens, sin `catch {}`) → typecheck → Vitest → build → Storybook build y test (interacción y axe) → snapshots visuales de Playwright → E2E sobre el preview → gitleaks → `pnpm audit` |
 | `db-migrate.yml` | Push a `main` que toca `packages/db/migrations/**`, o manual | Guardián de migraciones → estado → `drizzle-kit migrate` sobre Neon `main` (secreto `NEON_DATABASE_URL` en el entorno `production`) → confirma `0` pendientes. Las operaciones destructivas las frena antes `ci.yml` (`scripts/check-migrations.mjs`) salvo `PITCHLAB_ALLOW_DESTRUCTIVE_MIGRATION=1`. Sin secreto, avisa y no migra (usar `scripts/migrate-prod.ps1`). |
-| `prod-smoke.yml` | Estado `Vercel` = `success` en un commit de `main`, o manual | `scripts/prod-smoke.mjs`: salud, cabeceras de seguridad, redirección a login y APIs privadas `401` + `no-store`; con `PITCHLAB_SMOKE_SESSION_COOKIE`, también GET autenticados de solo lectura. `pitchlab.mx` pasa por Cloudflare con Bot Fight Mode (plan gratuito, sin excepciones por WAF), que desafía a los runners de GitHub: la sonda lo detecta (`cf-mitigated`) y termina con aviso, no en rojo. Para que sea concluyente: variable `PITCHLAB_SMOKE_URL` con el dominio `*.vercel.app` de producción y secreto `PITCHLAB_SMOKE_BYPASS_HEADER="x-vercel-protection-bypass: <secreto>"` (Vercel → Settings → Deployment Protection → Protection Bypass for Automation). |
+| `prod-smoke.yml` | Estado `Vercel` = `success` en un commit de `main`, o manual | Verifica salud, revisión, cabeceras, login, respuestas privadas y rechazo de escritura anónima. El modo estricto falla ante un desafío del borde. Con `PITCHLAB_SMOKE_SESSION_COOKIE` añade lecturas autenticadas. |
+| `odds-refresh.yml` | Horarios UTC del workflow o manual | Tras publicar, `sync-crons.mjs` exige el servicio y SHA esperados. Hasta 34 intentos de salud con pausas de 10 s para errores transitorios o revisión pendiente. Una denegación o redirección detiene la operación. Exige acuses separados de liquidación y alertas, sin repetir escrituras. |
 | `ingest-*.yml` | cron (`DATA_ARCHITECTURE.md` §2) | Jobs de ingesta con presupuesto y registro en `ingestion_run` |
 | `models-*.yml` | cron / manual | Predicción, evaluación y backtests (Python con uv) |
 | `backup.yml` | Diario | `pg_dump` a R2 |
 | `lint-prompts.yml` | PR que toca `prompts/` | Linter de prompts (F5) |
 
-**Producción:** se despliega con merge a `main`, siempre que la CI esté en verde. Vercel crea el deploy y el rollback es instantáneo (promover el deploy anterior).
+### Acceso de automatización
+
+Vercel publica desde `main`. Verificar por separado CI, estado de Vercel y coincidencia de `/api/health` con el SHA publicado. La protección de Cloudflare se mantiene en el dominio público.
+
+1. Verificar que el alias HTTPS estable de producción sirve `pitchlab-web` y la misma revisión que el sitio público. Usar el [acceso oficial de automatización](https://vercel.com/docs/deployment-protection/methods-to-bypass-deployment-protection/protection-bypass-automation) del proyecto, sin token personal.
+2. En los secretos de Actions, guardar primero `PITCHLAB_AUTOMATION_HEADER` con la cabecera completa `x-vercel-protection-bypass: <valor>` y después `PITCHLAB_AUTOMATION_ORIGIN` con el origen HTTPS sin ruta. La cabecera solo se usa con ese origen. La URL manual en Actions debe quedar vacía o coincidir exactamente. No se siguen redirecciones. La autenticación de cron sigue dependiendo de `CRON_SECRET`.
+3. Comprobar la sonda estricta sobre la revisión actual y, en la próxima ejecución programada de momios, los dos acuses y su hora. Verificar también el dominio público por separado. El éxito del despliegue por sí solo no acredita las liquidaciones.
+4. Para revertir, retirar primero el origen, después la cabecera y revocar su valor en el proveedor. Sin origen se usan `PITCHLAB_SMOKE_URL` (por defecto `https://pitchlab.mx`) y `PITCHLAB_SITE_URL` sin la cabecera. Si el borde bloquea al runner, la ejecución queda fallida.
 
 ## 3. Variables de entorno (nombres; los valores nunca van al repo)
 

@@ -1,4 +1,6 @@
 import { pathToFileURL } from "node:url";
+import { deploymentHeaders, deploymentOrigin } from "./deployment-access.mjs";
+export { parseExtraHeader } from "./deployment-access.mjs";
 
 const PRIVATE_API_PATHS = ["/api/me/notifications", "/api/social/blocks"];
 
@@ -15,19 +17,24 @@ export function describeEdge(headers) {
   return parts.length > 0 ? parts.join(" ") : "sin cabeceras de borde";
 }
 
-export function parseExtraHeader(raw) {
-  const separator = raw.indexOf(":");
-  if (separator <= 0) return {};
-  const name = raw.slice(0, separator).trim();
-  const value = raw.slice(separator + 1).trim();
-  return name && value ? { [name]: value } : {};
+export function smokeTarget(requested, env) {
+  const configured = deploymentOrigin(env.PITCHLAB_AUTOMATION_ORIGIN || env.PITCHLAB_SMOKE_URL || "https://pitchlab.mx");
+  const base = deploymentOrigin(requested || configured);
+  if (base !== configured && env.GITHUB_ACTIONS === "true") {
+    throw new Error("El origen manual no coincide con el despliegue configurado.");
+  }
+  return {
+    base,
+    sessionCookie: base === configured ? env.PITCHLAB_SMOKE_SESSION_COOKIE ?? "" : "",
+    extraHeaders: deploymentHeaders(base, env),
+  };
 }
 
 export async function runSmoke(baseUrl, { fetchImpl = fetch, sessionCookie = "", extraHeaders = {}, expectedRevision = "" } = {}) {
   const base = baseUrl.replace(/\/+$/, "");
   const results = [];
   const rawFetch = fetchImpl;
-  fetchImpl = (url, init = {}) => rawFetch(url, { ...init, headers: { ...extraHeaders, ...(init.headers ?? {}) } });
+  fetchImpl = (url, init = {}) => rawFetch(url, { ...init, signal: AbortSignal.timeout(20000), headers: { ...extraHeaders, ...(init.headers ?? {}) } });
 
   const health = await fetchImpl(`${base}/api/health`, { redirect: "manual" });
   const edge = describeEdge(health.headers);
@@ -41,6 +48,7 @@ export async function runSmoke(baseUrl, { fetchImpl = fetch, sessionCookie = "",
   if (expectedRevision) {
     check(results, "Revisión desplegada", healthBody?.revision === expectedRevision, "revisión esperada del despliegue");
   }
+  if (results.some((result) => !result.ok)) return { blockedByEdge: null, edge, results };
   const home = await fetchImpl(`${base}/`, { redirect: "manual" });
   check(results, "GET / responde 200", home.status === 200, `status=${home.status}`);
   check(results, "HSTS", Boolean(home.headers.get("strict-transport-security")), "strict-transport-security");
@@ -87,14 +95,14 @@ export async function runSmoke(baseUrl, { fetchImpl = fetch, sessionCookie = "",
 }
 
 async function main() {
-  const baseUrl = process.argv[2] ?? process.env.PITCHLAB_SMOKE_URL ?? "https://pitchlab.mx";
-  const { blockedByEdge, edge, results } = await runSmoke(baseUrl, {
+  const { base, sessionCookie, extraHeaders } = smokeTarget(process.argv[2], process.env);
+  const { blockedByEdge, edge, results } = await runSmoke(base, {
     expectedRevision: process.env.EXPECTED_REVISION ?? "",
-    sessionCookie: process.env.PITCHLAB_SMOKE_SESSION_COOKIE ?? "",
-    extraHeaders: parseExtraHeader(process.env.PITCHLAB_SMOKE_BYPASS_HEADER ?? ""),
+    sessionCookie,
+    extraHeaders,
   });
   if (blockedByEdge) {
-    const message = `Un firewall de borde bloqueo la sonda (${blockedByEdge}); resultado no concluyente. Configura una regla de bypass y el secreto PITCHLAB_SMOKE_BYPASS_HEADER.`;
+    const message = `La protección del despliegue bloqueó la sonda (${blockedByEdge}). Resultado no concluyente. Revisar PITCHLAB_AUTOMATION_ORIGIN y el acceso de automatización.`;
     process.stdout.write(process.env.GITHUB_ACTIONS === "true" ? `::warning::${message}\n` : `AVISO: ${message}\n`);
     process.exitCode = process.env.PITCHLAB_SMOKE_STRICT === "1" ? 1 : 0;
     return;
@@ -110,7 +118,8 @@ async function main() {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   main().catch((error) => {
-    process.stderr.write(`La prueba de humo no pudo completarse: ${error instanceof Error ? error.message : "error desconocido"}\n`);
+    const reason = error instanceof TypeError ? "Error de red" : error instanceof Error ? error.message : "error desconocido";
+    process.stderr.write(`La prueba de humo no pudo completarse: ${reason}\n`);
     process.exitCode = 1;
   });
 }

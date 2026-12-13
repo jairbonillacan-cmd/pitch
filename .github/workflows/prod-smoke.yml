@@ -5,9 +5,9 @@ on:
   workflow_dispatch:
     inputs:
       url:
-        description: URL base a probar
+        description: Origen de producción configurado (dejar vacío para usar el predeterminado)
         required: false
-        default: https://pitchlab.mx
+        default: ""
 
 permissions:
   contents: read
@@ -40,7 +40,9 @@ jobs:
         env:
           PITCHLAB_SMOKE_STRICT: "1"
           EXPECTED_REVISION: ${{ github.event.sha || github.sha }}
-          PITCHLAB_SMOKE_URL: ${{ github.event.inputs.url || vars.PITCHLAB_SMOKE_URL || 'https://pitchlab.mx' }}
+          PITCHLAB_SMOKE_URL: ${{ vars.PITCHLAB_SMOKE_URL || 'https://pitchlab.mx' }}
+          PITCHLAB_AUTOMATION_ORIGIN: ${{ secrets.PITCHLAB_AUTOMATION_ORIGIN }}
+          REQUESTED_URL: ${{ github.event.inputs.url }}
           PITCHLAB_SMOKE_SESSION_COOKIE: ${{ secrets.PITCHLAB_SMOKE_SESSION_COOKIE }}
-          PITCHLAB_SMOKE_BYPASS_HEADER: ${{ secrets.PITCHLAB_SMOKE_BYPASS_HEADER }}
-        run: node scripts/prod-smoke.mjs "$PITCHLAB_SMOKE_URL"
+          PITCHLAB_AUTOMATION_HEADER: ${{ secrets.PITCHLAB_AUTOMATION_HEADER }}
+        run: node scripts/prod-smoke.mjs "$REQUESTED_URL"

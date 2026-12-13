@@ -1,13 +1,22 @@
 import { pathToFileURL } from "node:url";
 import { setTimeout as sleep } from "node:timers/promises";
+import { deploymentHeaders, deploymentOrigin } from "./deployment-access.mjs";
 
-export async function dispatch({ base, revision, token, attempts = 24, fetchImpl = fetch }) {
-  if (!token || !/^[a-f0-9]{40}$/i.test(revision ?? "") || !URL.canParse(base) ||
-    new URL(base).protocol !== "https:" || !Number.isSafeInteger(attempts) || attempts < 1) {
+class Retryable extends Error {}
+
+export async function dispatch({ base, revision, token, attempts = 34, fetchImpl = fetch, wait = sleep, env = {} }) {
+  if (!token || !/^[a-f0-9]{40}$/i.test(revision ?? "") || !Number.isSafeInteger(attempts) || attempts < 1) {
     throw new Error("Falta configuración de origen, revisión o cron.");
   }
-  const get = async (path, headers = {}) => {
-    const response = await fetchImpl(new URL(path, base), { redirect: "manual", cache: "no-store", headers, signal: AbortSignal.timeout(headers.Authorization ? 90000 : 5000) });
+  const origin = deploymentOrigin(base);
+  const access = deploymentHeaders(origin, env);
+  const get = async (path, credentials = {}) => {
+    const headers = { ...access, ...credentials };
+    const response = await fetchImpl(new URL(path, origin), { redirect: "manual", cache: "no-store", headers, signal: AbortSignal.timeout(headers.Authorization ? 90000 : 5000) });
+    if (response.status === 403 && (response.headers.has("cf-mitigated") || response.headers.has("x-vercel-mitigated"))) {
+      throw new Error("HTTP 403 de la protección del despliegue. Revisar acceso de automatización.");
+    }
+    if ([408, 429, 500, 502, 503, 504].includes(response.status)) throw new Retryable("HTTP " + response.status);
     if (response.status !== 200) throw new Error("HTTP " + response.status);
     if (!response.headers.get("content-type")?.includes("application/json")) throw new Error("Respuesta no JSON");
     const body = await response.json().catch(() => null);
@@ -17,11 +26,16 @@ export async function dispatch({ base, revision, token, attempts = 24, fetchImpl
   for (let i = 0; i < attempts; i++) {
     try {
       const health = await get("/api/health");
-      if (health.service === "pitchlab-web" && health.revision === revision) break;
-      throw new Error("Revisión pendiente");
+      if (health.service !== "pitchlab-web") throw new Error("Servicio inesperado");
+      if (health.revision === revision) break;
+      throw new Retryable("Revisión pendiente");
     } catch (error) {
-      if (i + 1 === attempts) throw new Error("No se acreditó la revisión. " + error.message);
-      await sleep(10000);
+      const transient = error instanceof Retryable || error.name === "TimeoutError" || error instanceof TypeError;
+      if (!transient || i + 1 === attempts) {
+        const reason = error instanceof TypeError ? "Error de red" : error.message;
+        throw new Error("No se acreditó la revisión. " + reason);
+      }
+      await wait(10000);
     }
   }
   const reports = [];
@@ -35,7 +49,8 @@ export async function dispatch({ base, revision, token, attempts = 24, fetchImpl
       if (!Number.isFinite(Date.parse(body.ranAtUtc)) || (!disabled && (!Number.isSafeInteger(count) || count < 0))) throw new Error("Acuse inválido");
       reports.push(name + ": " + (disabled ? "desactivado" : count) + " · " + body.ranAtUtc + " · " + (Date.now() - start) + " ms");
     } catch (error) {
-      failures.push(name + ": " + (error.name === "TimeoutError" ? "tiempo agotado" : error.message));
+      const reason = error instanceof TypeError ? "Error de red" : error.message;
+      failures.push(name + ": " + (error.name === "TimeoutError" ? "tiempo agotado" : reason));
     }
   }
   if (failures.length) throw new Error([...failures, ...reports].join(" · "));
@@ -44,7 +59,8 @@ export async function dispatch({ base, revision, token, attempts = 24, fetchImpl
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   try {
-    const results = await dispatch({ base: process.env.PITCHLAB_SITE_URL, revision: process.env.EXPECTED_REVISION, token: process.env.CRON_SECRET });
+    const base = process.env.PITCHLAB_AUTOMATION_ORIGIN || process.env.PITCHLAB_SITE_URL;
+    const results = await dispatch({ base, revision: process.env.EXPECTED_REVISION, token: process.env.CRON_SECRET, env: process.env });
     for (const result of results) process.stdout.write(result + "\n");
   } catch (error) {
     process.stderr.write("::error::" + error.message + "\n");

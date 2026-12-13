@@ -3,7 +3,7 @@ import test from "node:test";
 
 import { auditMigrations } from "../check-migrations.mjs";
 import { computePending } from "../db-migration-status.mjs";
-import { parseExtraHeader, runSmoke } from "../prod-smoke.mjs";
+import { parseExtraHeader, runSmoke, smokeTarget } from "../prod-smoke.mjs";
 
 function journal(tags, start = 1000) {
   return tags.map((tag, idx) => ({ idx, tag, when: start + idx }));
@@ -126,6 +126,47 @@ function fakeFetch(overrides = {}) {
   };
   return { impl, calls };
 }
+
+test("la URL manual nunca redirige el secreto ni la sesión del entorno a otro destino", () => {
+  const env = {
+    GITHUB_ACTIONS: "true",
+    PITCHLAB_AUTOMATION_ORIGIN: "https://deployed.test/",
+    PITCHLAB_SMOKE_URL: "https://public.test",
+    PITCHLAB_SMOKE_SESSION_COOKIE: "session=fixture",
+    PITCHLAB_AUTOMATION_HEADER: "X-Test-Access: fixture",
+  };
+  const target = smokeTarget("", env);
+  assert.deepEqual(target, {
+    base: "https://deployed.test", sessionCookie: "session=fixture", extraHeaders: { "x-test-access": "fixture" },
+  });
+  assert.deepEqual(smokeTarget("https://deployed.test", env), target);
+  for (const url of ["https://public.test", "https://deployed.test:8443", "https://user@deployed.test", "http://deployed.test", "https://deployed.test/path"]) {
+    assert.throws(() => smokeTarget(url, env));
+  }
+  assert.deepEqual(smokeTarget("https://public.test", { ...env, GITHUB_ACTIONS: "" }), {
+    base: "https://public.test", sessionCookie: "", extraHeaders: {},
+  });
+  assert.deepEqual(smokeTarget("", { ...env, PITCHLAB_AUTOMATION_ORIGIN: "" }).extraHeaders, {});
+});
+
+test("rechaza configuraciones incompletas y cabeceras que alteren la identidad de la petición", () => {
+  for (const header of ["", "Authorization: fixture", "Cookie: fixture", "X-Forwarded-For: fixture", "X-Test: ok\r\nX-Other: fixture"]) {
+    assert.throws(() => smokeTarget("", {
+      PITCHLAB_AUTOMATION_ORIGIN: "https://deployed.test",
+      PITCHLAB_AUTOMATION_HEADER: header,
+    }), /automatización/);
+  }
+});
+
+test("una revisión anterior no habilita las sondas con sesión ni el PUT de prueba", async () => {
+  const { impl, calls } = fakeFetch({ "GET /api/health": () => fakeResponse(200, {}, { ok: true, revision: "b".repeat(40) }) });
+  const { results } = await runSmoke("https://ejemplo.test", {
+    fetchImpl: impl, sessionCookie: "session=fixture", expectedRevision: "a".repeat(40),
+  });
+  assert.equal(results.at(-1).ok, false);
+  assert.deepEqual(calls.map((c) => c.pathname), ["/api/health"]);
+  assert.equal(calls[0].init.headers.cookie, undefined);
+});
 
 test("runSmoke pasa contra un despliegue sano y omite la parte con sesion sin cookie", async () => {
   const { impl, calls } = fakeFetch();

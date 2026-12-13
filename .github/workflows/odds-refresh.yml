@@ -193,6 +193,8 @@ jobs:
         env:
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
           PITCHLAB_SITE_URL: ${{ secrets.PITCHLAB_SITE_URL }}
+          PITCHLAB_AUTOMATION_ORIGIN: ${{ secrets.PITCHLAB_AUTOMATION_ORIGIN }}
+          PITCHLAB_AUTOMATION_HEADER: ${{ secrets.PITCHLAB_AUTOMATION_HEADER }}
         run: |
           export EXPECTED_REVISION="$(git rev-parse HEAD)"
           node scripts/sync-crons.mjs
