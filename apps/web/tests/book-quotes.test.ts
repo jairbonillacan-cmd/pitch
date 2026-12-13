@@ -1,6 +1,7 @@
-import { existsSync, readFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import path from "node:path";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { asLeagueId, asMarketKey, type MatchAnalysis } from "@pitchlab/contracts";
 import { buildPlatformDataset } from "@pitchlab/ui/picks-engine";
 import {
@@ -40,7 +41,6 @@ describe("book-quotes · Integración de las 9 casas Bzzoiro desde quotes_latest
           price_decimal: 1.3,
           ts_captured: "2026-11-16T11:00:00Z",
         },
-        // Cuota vencida (> 72h antes de nowMs): debe descartarse
         {
           event_id: "ws:football:D1:20261120:bayern_munchen:koln",
           sport: "football",
@@ -285,82 +285,36 @@ describe("book-quotes · Integración de las 9 casas Bzzoiro desde quotes_latest
     });
   });
 
-  it("enriquece en vivo partidos de expansión desde data/snapshots/<league>/market-lines.json", () => {
-    const mlPath = path.resolve(
-      process.cwd(),
-      "..",
-      "..",
-      "data",
-      "snapshots",
-      "champions-league",
-      "market-lines.json",
-    );
-    const snapPath = path.resolve(
-      process.cwd(),
-      "..",
-      "..",
-      "data",
-      "snapshots",
-      "champions-league",
-      "latest.json",
-    );
-    if (!existsSync(mlPath) || !existsSync(snapPath)) return;
-    const ml = JSON.parse(readFileSync(mlPath, "utf8")) as {
-      updatedAt: string;
-      lines: Array<{ gameId: string; market: string; outcome: string; decimal: number }>;
-    };
-    const snap = JSON.parse(readFileSync(snapPath, "utf8")) as {
-      games: Array<{
-        id: string;
-        home: { name: string; shortName: string; code: string };
-        away: { name: string; shortName: string; code: string };
-      }>;
-    };
-    const firstHomeLine = ml.lines.find(
-      (l) => l.market === "1x2" && l.outcome.toUpperCase() === "HOME",
-    );
-    expect(firstHomeLine).toBeDefined();
-    const matchingGame = snap.games.find((g) => g.id === firstHomeLine!.gameId);
-    expect(matchingGame).toBeDefined();
-
-    const rows = enrichMarketRowsWithBookQuotes(
-      {
-        id: matchingGame!.id,
-        league: asLeagueId("champions-league"),
-        home: {
-          slug: "home",
-          name: matchingGame!.home.name,
-          shortName: matchingGame!.home.shortName,
-          code: matchingGame!.home.code,
-          record: "0G",
-        },
-        away: {
-          slug: "away",
-          name: matchingGame!.away.name,
-          shortName: matchingGame!.away.shortName,
-          code: matchingGame!.away.code,
-          record: "0G",
-        },
+  it("lee momios de Champions desde disco y descarta cuotas ausentes o vencidas", () => {
+    const root = mkdtempSync(path.join(tmpdir(), "pitchlab-quotes-"));
+    const cwd = vi.spyOn(process, "cwd").mockReturnValue(root);
+    try {
+      const league = asLeagueId("champions-league");
+      const folder = path.join(root, "data", "snapshots", league);
+      mkdirSync(folder, { recursive: true });
+      const game = {
+        id: "champions-league-2026-11-19-porto-ajax", league,
+        home: { slug: "porto", name: "Porto", shortName: "Porto", code: "POR", record: "0G" },
+        away: { slug: "ajax", name: "Ajax", shortName: "Ajax", code: "AJA", record: "0G" },
         status: "NS",
-      },
-      [
-        {
-          group: "Resultado 1X2",
-          market: "1x2",
-          selection: "home",
-          label: `Gana ${matchingGame!.home.shortName}`,
-          p: 0.55,
-          fairDecimal: 1.82,
-          fairAmerican: -122,
-          openDecimal: null,
-          currentDecimal: null,
-          edgePts: null,
-        },
-      ],
-      Date.parse(ml.updatedAt),
-    );
-    expect(rows[0]!.currentDecimal).toBeGreaterThan(1.01);
-    expect(rows[0]!.bookQuotes?.length ?? 0).toBeGreaterThan(0);
+      } as const;
+      const row = {
+        group: "Resultado 1X2", market: "1x2", selection: "home", label: "Gana Porto",
+        p: 0.55, fairDecimal: 1.82, fairAmerican: -122, openDecimal: null, currentDecimal: null, edgePts: null,
+      } as const;
+      const read = (hours: number) => enrichMarketRowsWithBookQuotes(game, [row], nowMs + hours * 3600000)[0];
+      const file = path.join(folder, "market-lines.json");
+      const updatedAt = new Date(nowMs).toISOString();
+      writeFileSync(file, JSON.stringify({ league, updatedAt, lines: [] }));
+      expect(read(0)).toEqual(row);
+      const line = { gameId: game.id, homeName: "Porto", awayName: "Ajax", market: "1x2", outcome: "HOME", book: "bet365", decimal: 1.94 };
+      writeFileSync(file, JSON.stringify({ league, updatedAt, lines: [line] }));
+      expect(read(1)).toMatchObject({ currentDecimal: 1.94, bookQuotes: [{ book: "bet365", decimal: 1.94 }] });
+      expect(read(80)).toEqual(row);
+    } finally {
+      cwd.mockRestore();
+      rmSync(root, { recursive: true, force: true });
+    }
   });
 
   it("ancla cuotas con SpacetimeAnchoredQuote y descarta filas sin probabilidad Spacetime válida (Licencia v4.0)", () => {
