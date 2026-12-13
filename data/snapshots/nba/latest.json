@@ -4,8 +4,8 @@
   "logoUrl": "https://sports.bzzoiro.com/img/basketball/league/1/?bg=transparent",
   "season": "nba-2026-27",
   "seasonLabel": "Temporada 2026-27",
-  "periodLabel": "11 dic – 15 dic",
-  "updatedAt": "2026-12-13T06:34:54.224Z",
+  "periodLabel": "12 dic – 15 dic",
+  "updatedAt": "2026-12-13T19:28:51.265Z",
   "source": "bzzoiro",
   "provenance": "derived",
   "isDemo": false,
@@ -373,36 +373,6 @@
   },
   "games": [
     {
-      "id": "nba-2026-12-12-sas-bos",
-      "league": "nba",
-      "season": "nba-2026-27",
-      "startTime": "2026-12-12T01:00:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "nba.boston-celtics",
-        "league": "nba",
-        "name": "Boston Celtics",
-        "shortName": "Celtics",
-        "code": "BOS",
-        "logoUrl": "https://sports.bzzoiro.com/img/basketball/team/3/?bg=transparent"
-      },
-      "away": {
-        "id": "nba.san-antonio-spurs",
-        "league": "nba",
-        "name": "San Antonio Spurs",
-        "shortName": "Spurs",
-        "code": "SAS",
-        "logoUrl": "https://sports.bzzoiro.com/img/basketball/team/7/?bg=transparent"
-      },
-      "neutralSite": false,
-      "result": {
-        "home": 94,
-        "away": 84,
-        "observedAt": "2026-12-13T06:33:48.400Z",
-        "source": "bzzoiro"
-      }
-    },
-    {
       "id": "nba-2026-12-12-mil-mem",
       "league": "nba",
       "season": "nba-2026-27",
@@ -428,7 +398,7 @@
       "result": {
         "home": 136,
         "away": 103,
-        "observedAt": "2026-12-13T06:33:48.400Z",
+        "observedAt": "2026-12-13T19:27:43.184Z",
         "source": "bzzoiro"
       }
     },
@@ -458,7 +428,7 @@
       "result": {
         "home": 90,
         "away": 96,
-        "observedAt": "2026-12-13T06:33:48.400Z",
+        "observedAt": "2026-12-13T19:27:43.184Z",
         "source": "bzzoiro"
       }
     },
@@ -488,7 +458,7 @@
       "result": {
         "home": 100,
         "away": 118,
-        "observedAt": "2026-12-13T06:33:48.400Z",
+        "observedAt": "2026-12-13T19:27:43.184Z",
         "source": "bzzoiro"
       }
     },
@@ -518,7 +488,7 @@
       "result": {
         "home": 106,
         "away": 116,
-        "observedAt": "2026-12-13T06:33:48.400Z",
+        "observedAt": "2026-12-13T19:27:43.184Z",
         "source": "bzzoiro"
       }
     },
@@ -548,7 +518,7 @@
       "result": {
         "home": 104,
         "away": 98,
-        "observedAt": "2026-12-13T06:33:48.400Z",
+        "observedAt": "2026-12-13T19:27:43.184Z",
         "source": "bzzoiro"
       }
     },
@@ -578,7 +548,7 @@
       "result": {
         "home": 119,
         "away": 131,
-        "observedAt": "2026-12-13T06:33:48.400Z",
+        "observedAt": "2026-12-13T19:27:43.184Z",
         "source": "bzzoiro"
       }
     },
@@ -608,7 +578,7 @@
       "result": {
         "home": 123,
         "away": 137,
-        "observedAt": "2026-12-13T06:33:48.400Z",
+        "observedAt": "2026-12-13T19:27:43.184Z",
         "source": "bzzoiro"
       }
     },
@@ -638,7 +608,7 @@
       "result": {
         "home": 114,
         "away": 121,
-        "observedAt": "2026-12-13T06:33:48.400Z",
+        "observedAt": "2026-12-13T19:27:43.184Z",
         "source": "bzzoiro"
       }
     },

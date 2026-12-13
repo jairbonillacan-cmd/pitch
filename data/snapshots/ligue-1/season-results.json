@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "ligue-1",
   "season": "ligue-1-2026-27",
-  "updatedAt": "2026-12-13T06:35:29.146Z",
+  "updatedAt": "2026-12-13T19:29:27.274Z",
   "matches": [
     {
       "id": "ligue-1-2026-27-md1-olympique-marseille-strasbourg-alsace",
@@ -1355,6 +1355,28 @@
       "awayTeam": "ligue-1.strasbourg-alsace",
       "homeScore": 1,
       "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "ligue-1-2026-27-md14-lorient-lille-osc",
+      "date": "2026-12-13",
+      "startTime": "2026-12-13T14:00:00.000Z",
+      "round": "Jornada 14",
+      "homeTeam": "ligue-1.lorient",
+      "awayTeam": "ligue-1.lille-osc",
+      "homeScore": 2,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "ligue-1-2026-27-md14-stade-rennais-monaco",
+      "date": "2026-12-13",
+      "startTime": "2026-12-13T16:15:00.000Z",
+      "round": "Jornada 14",
+      "homeTeam": "ligue-1.stade-rennais",
+      "awayTeam": "ligue-1.monaco",
+      "homeScore": 4,
+      "awayScore": 2,
       "neutralSite": false
     }
   ]

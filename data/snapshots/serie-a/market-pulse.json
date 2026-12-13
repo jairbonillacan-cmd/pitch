@@ -1,28 +1,28 @@
 {
   "schemaVersion": 1,
   "league": "serie-a",
-  "observedAt": "2026-12-13T06:35:51.940Z",
+  "observedAt": "2026-12-13T19:29:50.052Z",
   "entries": [
     {
       "gameId": "serie-a-2026-27-md15-atalanta-bc-genoa-cfc",
       "source": "polymarket",
       "unit": "usd",
-      "observedAt": "2026-12-13T06:35:51.940Z",
+      "observedAt": "2026-12-13T19:29:50.052Z",
       "outcomes": [
         {
           "side": "home",
-          "volume": 293.325883,
-          "price": 0.535
+          "volume": 333.214773,
+          "price": 0.525
         },
         {
           "side": "draw",
-          "volume": 67.846154,
+          "volume": 120.766154,
           "price": 0.245
         },
         {
           "side": "away",
-          "volume": 55.875147,
-          "price": 0.215
+          "volume": 113.314884,
+          "price": 0.225
         }
       ]
     },
@@ -76,21 +76,21 @@
       "gameId": "serie-a-2026-27-md15-juventus-monza",
       "source": "polymarket",
       "unit": "usd",
-      "observedAt": "2026-12-13T06:35:51.940Z",
+      "observedAt": "2026-12-13T19:29:50.052Z",
       "outcomes": [
         {
           "side": "home",
-          "volume": 998.251574,
+          "volume": 1643.094418,
           "price": 0.695
         },
         {
           "side": "draw",
-          "volume": 17.469136,
+          "volume": 22.732294,
           "price": 0.185
         },
         {
           "side": "away",
-          "volume": 186.243335,
+          "volume": 509.33333600000003,
           "price": 0.115
         }
       ]
@@ -145,21 +145,21 @@
       "gameId": "serie-a-2026-27-md15-napoli-milan",
       "source": "polymarket",
       "unit": "usd",
-      "observedAt": "2026-12-13T06:35:51.940Z",
+      "observedAt": "2026-12-13T19:29:50.052Z",
       "outcomes": [
         {
           "side": "home",
-          "volume": 2592.034127,
+          "volume": 116259.96245200002,
           "price": 0.425
         },
         {
           "side": "draw",
-          "volume": 640.3690829999999,
-          "price": 0.285
+          "volume": 10693.045265,
+          "price": 0.275
         },
         {
           "side": "away",
-          "volume": 7837.666801,
+          "volume": 48535.99769400001,
           "price": 0.305
         }
       ]

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "league": "serie-a",
-  "observedAt": "2026-12-13T06:35:29.146Z",
+  "observedAt": "2026-12-13T19:29:27.274Z",
   "source": "espn-public-ita.1+bzzoiro",
   "coverageStatus": "ok",
   "entries": [
@@ -13,7 +13,7 @@
       "detail": "Thigh Injury",
       "injuryType": "Thigh Injury",
       "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
+      "reportedAt": "2026-12-13T19:29:27.274Z"
     },
     {
       "teamId": "serie-a.roma",
@@ -23,7 +23,7 @@
       "detail": "Ankle Injury",
       "injuryType": "Ankle Injury",
       "returnDate": "2027-01-10",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
+      "reportedAt": "2026-12-13T19:29:27.274Z"
     },
     {
       "teamId": "serie-a.roma",
@@ -33,7 +33,7 @@
       "detail": "Thigh Injury",
       "injuryType": "Thigh Injury",
       "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
+      "reportedAt": "2026-12-13T19:29:27.274Z"
     },
     {
       "teamId": "serie-a.roma",
@@ -43,7 +43,7 @@
       "detail": "Virus",
       "injuryType": "Virus",
       "returnDate": "2026-12-16",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
+      "reportedAt": "2026-12-13T19:29:27.274Z"
     },
     {
       "teamId": "serie-a.roma",
@@ -53,127 +53,7 @@
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
       "returnDate": "2027-01-10",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
-    },
-    {
-      "teamId": "serie-a.monza",
-      "player": "Gustavo Varela",
-      "position": "F",
-      "status": "Duda",
-      "detail": "Muscle Injury",
-      "injuryType": "Muscle Injury",
-      "returnDate": "2026-12-23",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
-    },
-    {
-      "teamId": "serie-a.monza",
-      "player": "Lorenzo Lucchesi",
-      "position": "D",
-      "status": "Baja",
-      "detail": "Physical Discomfort",
-      "injuryType": "Physical Discomfort",
-      "returnDate": "2026-12-25",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
-    },
-    {
-      "teamId": "serie-a.monza",
-      "player": "Michael Folorunsho",
-      "position": "M",
-      "status": "Baja",
-      "detail": "Calf Injury",
-      "injuryType": "Calf Injury",
-      "returnDate": "2026-12-20",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
-    },
-    {
-      "teamId": "serie-a.monza",
-      "player": "Samuele Birindelli",
-      "position": "M",
-      "status": "Baja",
-      "detail": "Broken Foot",
-      "injuryType": "Broken Foot",
-      "returnDate": "2027-03-10",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
-    },
-    {
-      "teamId": "serie-a.milan",
-      "player": "Adrien Rabiot",
-      "position": "M",
-      "status": "Baja",
-      "detail": "Hamstring Injury",
-      "injuryType": "Hamstring Injury",
-      "returnDate": "2027-01-10",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
-    },
-    {
-      "teamId": "serie-a.milan",
-      "player": "Alexis Saelemaekers",
-      "position": "M",
-      "status": "Baja",
-      "detail": "Ankle Injury",
-      "injuryType": "Ankle Injury",
-      "returnDate": "2027-01-20",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
-    },
-    {
-      "teamId": "serie-a.milan",
-      "player": "Mario Gila",
-      "position": "D",
-      "status": "Duda",
-      "detail": "Knee Injury",
-      "injuryType": "Knee Injury",
-      "returnDate": "2026-12-20",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
-    },
-    {
-      "teamId": "serie-a.milan",
-      "player": "Matteo Gabbia",
-      "position": "D",
-      "status": "Baja",
-      "detail": "Tendon Injury",
-      "injuryType": "Tendon Injury",
-      "returnDate": "2027-01-10",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
-    },
-    {
-      "teamId": "serie-a.milan",
-      "player": "Pervis Estupiñán",
-      "position": "M",
-      "status": "Baja",
-      "detail": "Knee Injury",
-      "injuryType": "Knee Injury",
-      "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
-    },
-    {
-      "teamId": "serie-a.milan",
-      "player": "Pietro Terracciano",
-      "position": "G",
-      "status": "Baja",
-      "detail": "Shoulder Injury",
-      "injuryType": "Shoulder Injury",
-      "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
-    },
-    {
-      "teamId": "serie-a.milan",
-      "player": "Ruben Loftus-Cheek",
-      "position": "M",
-      "status": "Baja",
-      "detail": "Thigh Injury",
-      "injuryType": "Thigh Injury",
-      "returnDate": "2026-12-20",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
-    },
-    {
-      "teamId": "serie-a.milan",
-      "player": "Samuel Chukwueze",
-      "position": "M",
-      "status": "Baja",
-      "detail": "Thigh Injury",
-      "injuryType": "Thigh Injury",
-      "returnDate": "2027-01-20",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
+      "reportedAt": "2026-12-13T19:29:27.274Z"
     },
     {
       "teamId": "serie-a.fiorentina",
@@ -183,7 +63,7 @@
       "detail": "Cruciate Ligament Injury",
       "injuryType": "Cruciate Ligament Injury",
       "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
+      "reportedAt": "2026-12-13T19:29:27.274Z"
     },
     {
       "teamId": "serie-a.fiorentina",
@@ -193,7 +73,7 @@
       "detail": "national_team",
       "injuryType": "national_team",
       "returnDate": "2026-12-13",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
+      "reportedAt": "2026-12-13T19:29:27.274Z"
     },
     {
       "teamId": "serie-a.fiorentina",
@@ -203,7 +83,7 @@
       "detail": "Thigh Injury",
       "injuryType": "Thigh Injury",
       "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
+      "reportedAt": "2026-12-13T19:29:27.274Z"
     },
     {
       "teamId": "serie-a.fiorentina",
@@ -213,7 +93,7 @@
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
       "returnDate": "2026-12-26",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
+      "reportedAt": "2026-12-13T19:29:27.274Z"
     },
     {
       "teamId": "serie-a.fiorentina",
@@ -223,7 +103,7 @@
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
       "returnDate": "2026-12-22",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
+      "reportedAt": "2026-12-13T19:29:27.274Z"
     },
     {
       "teamId": "serie-a.fiorentina",
@@ -233,97 +113,127 @@
       "detail": "Thigh Injury",
       "injuryType": "Thigh Injury",
       "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
+      "reportedAt": "2026-12-13T19:29:27.274Z"
     },
     {
-      "teamId": "serie-a.atalanta-bc",
-      "player": "Franck Kessié",
-      "position": "M",
-      "status": "Baja",
-      "detail": "Back Injury",
-      "injuryType": "Back Injury",
-      "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
-    },
-    {
-      "teamId": "serie-a.atalanta-bc",
-      "player": "Giacomo Raspadori",
+      "teamId": "serie-a.monza",
+      "player": "Gustavo Varela",
       "position": "F",
-      "status": "Baja",
-      "detail": "Thigh Injury",
-      "injuryType": "Thigh Injury",
-      "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
-    },
-    {
-      "teamId": "serie-a.atalanta-bc",
-      "player": "Marco Carnesecchi",
-      "position": "G",
-      "status": "Baja",
-      "detail": "Meniscus Injury",
-      "injuryType": "Meniscus Injury",
-      "returnDate": "2027-01-31",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
-    },
-    {
-      "teamId": "serie-a.atalanta-bc",
-      "player": "Nicola Zalewski",
-      "position": "M",
-      "status": "Baja",
-      "detail": "red_card_suspension",
-      "injuryType": "red_card_suspension",
-      "returnDate": "2026-12-14",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
-    },
-    {
-      "teamId": "serie-a.atalanta-bc",
-      "player": "Sead Kolašinac",
-      "position": "D",
       "status": "Duda",
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
-      "returnDate": "2026-12-21",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
+      "returnDate": "2026-12-23",
+      "reportedAt": "2026-12-13T19:29:27.274Z"
     },
     {
-      "teamId": "serie-a.bologna",
-      "player": "Emil Holm",
+      "teamId": "serie-a.monza",
+      "player": "Lorenzo Lucchesi",
       "position": "D",
+      "status": "Baja",
+      "detail": "Physical Discomfort",
+      "injuryType": "Physical Discomfort",
+      "returnDate": "2026-12-25",
+      "reportedAt": "2026-12-13T19:29:27.274Z"
+    },
+    {
+      "teamId": "serie-a.monza",
+      "player": "Michael Folorunsho",
+      "position": "M",
+      "status": "Baja",
+      "detail": "Calf Injury",
+      "injuryType": "Calf Injury",
+      "returnDate": "2026-12-20",
+      "reportedAt": "2026-12-13T19:29:27.274Z"
+    },
+    {
+      "teamId": "serie-a.monza",
+      "player": "Samuele Birindelli",
+      "position": "M",
+      "status": "Baja",
+      "detail": "Broken Foot",
+      "injuryType": "Broken Foot",
+      "returnDate": "2027-03-10",
+      "reportedAt": "2026-12-13T19:29:27.274Z"
+    },
+    {
+      "teamId": "serie-a.milan",
+      "player": "Adrien Rabiot",
+      "position": "M",
       "status": "Baja",
       "detail": "Hamstring Injury",
       "injuryType": "Hamstring Injury",
-      "returnDate": "2027-02-28",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
+      "returnDate": "2027-01-10",
+      "reportedAt": "2026-12-13T19:29:27.274Z"
     },
     {
-      "teamId": "serie-a.bologna",
-      "player": "Martin Vitík",
+      "teamId": "serie-a.milan",
+      "player": "Alexis Saelemaekers",
+      "position": "M",
+      "status": "Baja",
+      "detail": "Ankle Injury",
+      "injuryType": "Ankle Injury",
+      "returnDate": "2027-01-20",
+      "reportedAt": "2026-12-13T19:29:27.274Z"
+    },
+    {
+      "teamId": "serie-a.milan",
+      "player": "Mario Gila",
+      "position": "D",
+      "status": "Duda",
+      "detail": "Knee Injury",
+      "injuryType": "Knee Injury",
+      "returnDate": "2026-12-20",
+      "reportedAt": "2026-12-13T19:29:27.274Z"
+    },
+    {
+      "teamId": "serie-a.milan",
+      "player": "Matteo Gabbia",
       "position": "D",
       "status": "Baja",
-      "detail": "Achilles Tendon Injury",
-      "injuryType": "Achilles Tendon Injury",
+      "detail": "Tendon Injury",
+      "injuryType": "Tendon Injury",
       "returnDate": "2027-01-10",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
+      "reportedAt": "2026-12-13T19:29:27.274Z"
     },
     {
-      "teamId": "serie-a.bologna",
-      "player": "Oussama El Azzouzi",
+      "teamId": "serie-a.milan",
+      "player": "Pervis Estupiñán",
+      "position": "M",
+      "status": "Baja",
+      "detail": "Knee Injury",
+      "injuryType": "Knee Injury",
+      "returnDate": "2026-12-31",
+      "reportedAt": "2026-12-13T19:29:27.274Z"
+    },
+    {
+      "teamId": "serie-a.milan",
+      "player": "Pietro Terracciano",
+      "position": "G",
+      "status": "Baja",
+      "detail": "Shoulder Injury",
+      "injuryType": "Shoulder Injury",
+      "returnDate": "2026-12-31",
+      "reportedAt": "2026-12-13T19:29:27.274Z"
+    },
+    {
+      "teamId": "serie-a.milan",
+      "player": "Ruben Loftus-Cheek",
       "position": "M",
       "status": "Baja",
       "detail": "Thigh Injury",
       "injuryType": "Thigh Injury",
-      "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
+      "returnDate": "2026-12-20",
+      "reportedAt": "2026-12-13T19:29:27.274Z"
     },
     {
-      "teamId": "serie-a.bologna",
-      "player": "Ukko Happonen",
-      "position": "G",
+      "teamId": "serie-a.milan",
+      "player": "Samuel Chukwueze",
+      "position": "M",
       "status": "Baja",
-      "detail": "Finger Injury",
-      "injuryType": "Finger Injury",
-      "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
+      "detail": "Thigh Injury",
+      "injuryType": "Thigh Injury",
+      "returnDate": "2027-01-20",
+      "reportedAt": "2026-12-13T19:29:27.274Z"
     },
     {
       "teamId": "serie-a.cagliari",
@@ -332,7 +242,7 @@
       "status": "Baja",
       "detail": "Cruciate Ligament Injury",
       "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
+      "reportedAt": "2026-12-13T19:29:27.274Z"
     },
     {
       "teamId": "serie-a.cagliari",
@@ -342,7 +252,7 @@
       "detail": "Knee Injury",
       "injuryType": "Knee Injury",
       "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
+      "reportedAt": "2026-12-13T19:29:27.274Z"
     },
     {
       "teamId": "serie-a.cagliari",
@@ -352,7 +262,7 @@
       "detail": "Knee Injury",
       "injuryType": "Knee Injury",
       "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
+      "reportedAt": "2026-12-13T19:29:27.274Z"
     },
     {
       "teamId": "serie-a.como",
@@ -362,7 +272,7 @@
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
       "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
+      "reportedAt": "2026-12-13T19:29:27.274Z"
     },
     {
       "teamId": "serie-a.como",
@@ -372,7 +282,7 @@
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
       "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
+      "reportedAt": "2026-12-13T19:29:27.274Z"
     },
     {
       "teamId": "serie-a.como",
@@ -382,97 +292,97 @@
       "detail": "Thigh Injury",
       "injuryType": "Thigh Injury",
       "returnDate": "2027-01-10",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
+      "reportedAt": "2026-12-13T19:29:27.274Z"
     },
     {
-      "teamId": "serie-a.internazionale-milano",
-      "player": "Alessandro Bastoni",
-      "position": "D",
-      "status": "Baja",
-      "detail": "Thigh Injury",
-      "injuryType": "Thigh Injury",
-      "returnDate": "2026-12-23",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
-    },
-    {
-      "teamId": "serie-a.internazionale-milano",
-      "player": "Carlos Augusto",
-      "position": "D",
-      "status": "Baja",
-      "detail": "Muscle Injury",
-      "injuryType": "Muscle Injury",
-      "returnDate": "2026-12-21",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
-    },
-    {
-      "teamId": "serie-a.internazionale-milano",
-      "player": "Hakan Çalhanoğlu",
+      "teamId": "serie-a.atalanta-bc",
+      "player": "Franck Kessié",
       "position": "M",
       "status": "Baja",
+      "detail": "Back Injury",
+      "injuryType": "Back Injury",
+      "returnDate": "2026-12-31",
+      "reportedAt": "2026-12-13T19:29:27.274Z"
+    },
+    {
+      "teamId": "serie-a.atalanta-bc",
+      "player": "Giacomo Raspadori",
+      "position": "F",
+      "status": "Baja",
       "detail": "Thigh Injury",
       "injuryType": "Thigh Injury",
       "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
+      "reportedAt": "2026-12-13T19:29:27.274Z"
     },
     {
-      "teamId": "serie-a.internazionale-milano",
-      "player": "Marcus Thuram",
-      "position": "F",
+      "teamId": "serie-a.atalanta-bc",
+      "player": "Marco Carnesecchi",
+      "position": "G",
       "status": "Baja",
-      "detail": "Muscle Injury",
-      "injuryType": "Muscle Injury",
-      "returnDate": "2027-01-10",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
+      "detail": "Meniscus Injury",
+      "injuryType": "Meniscus Injury",
+      "returnDate": "2027-01-31",
+      "reportedAt": "2026-12-13T19:29:27.274Z"
     },
     {
-      "teamId": "serie-a.internazionale-milano",
-      "player": "Piotr Zieliński",
+      "teamId": "serie-a.atalanta-bc",
+      "player": "Nicola Zalewski",
       "position": "M",
       "status": "Baja",
-      "detail": "Leg Injury",
-      "injuryType": "Leg Injury",
-      "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
+      "detail": "red_card_suspension",
+      "injuryType": "red_card_suspension",
+      "returnDate": "2026-12-14",
+      "reportedAt": "2026-12-13T19:29:27.274Z"
     },
     {
-      "teamId": "serie-a.internazionale-milano",
-      "player": "Yann Bisseck",
+      "teamId": "serie-a.atalanta-bc",
+      "player": "Sead Kolašinac",
       "position": "D",
-      "status": "Baja",
-      "detail": "club_decision",
-      "injuryType": "club_decision",
-      "returnDate": "2026-12-13",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
-    },
-    {
-      "teamId": "serie-a.frosinone",
-      "player": "Daniel Bîrligea",
-      "position": "F",
-      "status": "Baja",
-      "detail": "Thigh Injury",
-      "injuryType": "Thigh Injury",
-      "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
-    },
-    {
-      "teamId": "serie-a.frosinone",
-      "player": "Giorgi Kvernadze",
-      "position": "F",
       "status": "Duda",
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
-      "returnDate": "2026-12-15",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
+      "returnDate": "2026-12-21",
+      "reportedAt": "2026-12-13T19:29:27.274Z"
     },
     {
-      "teamId": "serie-a.frosinone",
-      "player": "Ilario Monterisi",
+      "teamId": "serie-a.bologna",
+      "player": "Emil Holm",
       "position": "D",
       "status": "Baja",
-      "detail": "yellow_card_accumulation_suspension",
-      "injuryType": "yellow_card_accumulation_suspension",
-      "returnDate": "2026-12-18",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
+      "detail": "Hamstring Injury",
+      "injuryType": "Hamstring Injury",
+      "returnDate": "2027-02-28",
+      "reportedAt": "2026-12-13T19:29:27.274Z"
+    },
+    {
+      "teamId": "serie-a.bologna",
+      "player": "Martin Vitík",
+      "position": "D",
+      "status": "Baja",
+      "detail": "Achilles Tendon Injury",
+      "injuryType": "Achilles Tendon Injury",
+      "returnDate": "2027-01-10",
+      "reportedAt": "2026-12-13T19:29:27.274Z"
+    },
+    {
+      "teamId": "serie-a.bologna",
+      "player": "Oussama El Azzouzi",
+      "position": "M",
+      "status": "Baja",
+      "detail": "Thigh Injury",
+      "injuryType": "Thigh Injury",
+      "returnDate": "2026-12-31",
+      "reportedAt": "2026-12-13T19:29:27.274Z"
+    },
+    {
+      "teamId": "serie-a.bologna",
+      "player": "Ukko Happonen",
+      "position": "G",
+      "status": "Baja",
+      "detail": "Finger Injury",
+      "injuryType": "Finger Injury",
+      "returnDate": "2026-12-31",
+      "reportedAt": "2026-12-13T19:29:27.274Z"
     },
     {
       "teamId": "serie-a.genoa-cfc",
@@ -481,7 +391,7 @@
       "status": "Baja",
       "detail": "Cruciate Ligament Injury",
       "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
+      "reportedAt": "2026-12-13T19:29:27.274Z"
     },
     {
       "teamId": "serie-a.genoa-cfc",
@@ -491,7 +401,7 @@
       "detail": "Sprained Ankle",
       "injuryType": "Sprained Ankle",
       "returnDate": "2026-12-22",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
+      "reportedAt": "2026-12-13T19:29:27.274Z"
     },
     {
       "teamId": "serie-a.genoa-cfc",
@@ -501,7 +411,7 @@
       "detail": "Illness",
       "injuryType": "Illness",
       "returnDate": "2026-12-13",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
+      "reportedAt": "2026-12-13T19:29:27.274Z"
     },
     {
       "teamId": "serie-a.juventus",
@@ -511,7 +421,7 @@
       "detail": "coach_decision",
       "injuryType": "coach_decision",
       "returnDate": "2027-05-31",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
+      "reportedAt": "2026-12-13T19:29:27.274Z"
     },
     {
       "teamId": "serie-a.juventus",
@@ -521,7 +431,7 @@
       "detail": "club_decision",
       "injuryType": "club_decision",
       "returnDate": "2027-01-28",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
+      "reportedAt": "2026-12-13T19:29:27.274Z"
     },
     {
       "teamId": "serie-a.juventus",
@@ -531,7 +441,7 @@
       "detail": "Knee Injury",
       "injuryType": "Knee Injury",
       "returnDate": "2026-12-19",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
+      "reportedAt": "2026-12-13T19:29:27.274Z"
     },
     {
       "teamId": "serie-a.juventus",
@@ -541,7 +451,7 @@
       "detail": "Hamstring Injury",
       "injuryType": "Hamstring Injury",
       "returnDate": "2027-03-10",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
+      "reportedAt": "2026-12-13T19:29:27.274Z"
     },
     {
       "teamId": "serie-a.juventus",
@@ -550,7 +460,7 @@
       "status": "Baja",
       "detail": "Cruciate Ligament Injury",
       "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
+      "reportedAt": "2026-12-13T19:29:27.274Z"
     },
     {
       "teamId": "serie-a.juventus",
@@ -560,7 +470,7 @@
       "detail": "Broken Foot",
       "injuryType": "Broken Foot",
       "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
+      "reportedAt": "2026-12-13T19:29:27.274Z"
     },
     {
       "teamId": "serie-a.juventus",
@@ -570,7 +480,7 @@
       "detail": "Knee Surgery",
       "injuryType": "Knee Surgery",
       "returnDate": "2027-01-20",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
+      "reportedAt": "2026-12-13T19:29:27.274Z"
     },
     {
       "teamId": "serie-a.juventus",
@@ -580,7 +490,7 @@
       "detail": "Meniscus Injury",
       "injuryType": "Meniscus Injury",
       "returnDate": "2027-03-31",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
+      "reportedAt": "2026-12-13T19:29:27.274Z"
     },
     {
       "teamId": "serie-a.juventus",
@@ -590,7 +500,7 @@
       "detail": "Knee Injury",
       "injuryType": "Knee Injury",
       "returnDate": "2026-12-21",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
+      "reportedAt": "2026-12-13T19:29:27.274Z"
     },
     {
       "teamId": "serie-a.juventus",
@@ -600,7 +510,7 @@
       "detail": "red_card_suspension",
       "injuryType": "red_card_suspension",
       "returnDate": "2026-12-14",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
+      "reportedAt": "2026-12-13T19:29:27.274Z"
     },
     {
       "teamId": "serie-a.juventus",
@@ -610,87 +520,97 @@
       "detail": "Physical Discomfort",
       "injuryType": "Physical Discomfort",
       "returnDate": "2026-12-23",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
+      "reportedAt": "2026-12-13T19:29:27.274Z"
     },
     {
-      "teamId": "serie-a.lazio",
-      "player": "Fisayo Dele-Bashiru",
+      "teamId": "serie-a.internazionale-milano",
+      "player": "Alessandro Bastoni",
+      "position": "D",
+      "status": "Baja",
+      "detail": "Thigh Injury",
+      "injuryType": "Thigh Injury",
+      "returnDate": "2026-12-23",
+      "reportedAt": "2026-12-13T19:29:27.274Z"
+    },
+    {
+      "teamId": "serie-a.internazionale-milano",
+      "player": "Carlos Augusto",
+      "position": "D",
+      "status": "Baja",
+      "detail": "Muscle Injury",
+      "injuryType": "Muscle Injury",
+      "returnDate": "2026-12-21",
+      "reportedAt": "2026-12-13T19:29:27.274Z"
+    },
+    {
+      "teamId": "serie-a.internazionale-milano",
+      "player": "Hakan Çalhanoğlu",
       "position": "M",
       "status": "Baja",
-      "detail": "red_card_suspension",
-      "injuryType": "red_card_suspension",
+      "detail": "Thigh Injury",
+      "injuryType": "Thigh Injury",
+      "returnDate": "2026-12-31",
+      "reportedAt": "2026-12-13T19:29:27.274Z"
+    },
+    {
+      "teamId": "serie-a.internazionale-milano",
+      "player": "Marcus Thuram",
+      "position": "F",
+      "status": "Baja",
+      "detail": "Muscle Injury",
+      "injuryType": "Muscle Injury",
+      "returnDate": "2027-01-10",
+      "reportedAt": "2026-12-13T19:29:27.274Z"
+    },
+    {
+      "teamId": "serie-a.internazionale-milano",
+      "player": "Piotr Zieliński",
+      "position": "M",
+      "status": "Baja",
+      "detail": "Leg Injury",
+      "injuryType": "Leg Injury",
+      "returnDate": "2026-12-31",
+      "reportedAt": "2026-12-13T19:29:27.274Z"
+    },
+    {
+      "teamId": "serie-a.internazionale-milano",
+      "player": "Yann Bisseck",
+      "position": "D",
+      "status": "Baja",
+      "detail": "club_decision",
+      "injuryType": "club_decision",
       "returnDate": "2026-12-13",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
+      "reportedAt": "2026-12-13T19:29:27.274Z"
     },
     {
-      "teamId": "serie-a.lazio",
-      "player": "Josip Šutalo",
-      "position": "D",
-      "status": "Baja",
-      "detail": "Hamstring Injury",
-      "injuryType": "Hamstring Injury",
-      "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
-    },
-    {
-      "teamId": "serie-a.lazio",
-      "player": "Nuno Tavares",
-      "position": "D",
-      "status": "Baja",
-      "detail": "Muscle Injury",
-      "injuryType": "Muscle Injury",
-      "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
-    },
-    {
-      "teamId": "serie-a.lecce",
-      "player": "Ivan Ilić",
-      "position": "M",
-      "status": "Baja",
-      "detail": "Thigh Injury",
-      "injuryType": "Thigh Injury",
-      "returnDate": "2026-12-20",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
-    },
-    {
-      "teamId": "serie-a.lecce",
-      "player": "Medon Berisha",
-      "position": "M",
-      "status": "Baja",
-      "detail": "Muscle Injury",
-      "injuryType": "Muscle Injury",
-      "returnDate": "2026-12-20",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
-    },
-    {
-      "teamId": "serie-a.lecce",
-      "player": "Mohamed Kaba",
-      "position": "M",
+      "teamId": "serie-a.frosinone",
+      "player": "Daniel Bîrligea",
+      "position": "F",
       "status": "Baja",
       "detail": "Thigh Injury",
       "injuryType": "Thigh Injury",
       "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
+      "reportedAt": "2026-12-13T19:29:27.274Z"
     },
     {
-      "teamId": "serie-a.lecce",
-      "player": "Omri Gandelman",
-      "position": "M",
-      "status": "Baja",
-      "detail": "Back Injury",
-      "injuryType": "Back Injury",
-      "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
+      "teamId": "serie-a.frosinone",
+      "player": "Giorgi Kvernadze",
+      "position": "F",
+      "status": "Duda",
+      "detail": "Muscle Injury",
+      "injuryType": "Muscle Injury",
+      "returnDate": "2026-12-15",
+      "reportedAt": "2026-12-13T19:29:27.274Z"
     },
     {
-      "teamId": "serie-a.lecce",
-      "player": "Santiago Pierotti",
-      "position": "M",
+      "teamId": "serie-a.frosinone",
+      "player": "Ilario Monterisi",
+      "position": "D",
       "status": "Baja",
-      "detail": "Ankle Injury",
-      "injuryType": "Ankle Injury",
-      "returnDate": "2026-12-20",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
+      "detail": "yellow_card_accumulation_suspension",
+      "injuryType": "yellow_card_accumulation_suspension",
+      "returnDate": "2026-12-18",
+      "reportedAt": "2026-12-13T19:29:27.274Z"
     },
     {
       "teamId": "serie-a.napoli",
@@ -700,7 +620,7 @@
       "detail": "Back Injury",
       "injuryType": "Back Injury",
       "returnDate": "2027-01-10",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
+      "reportedAt": "2026-12-13T19:29:27.274Z"
     },
     {
       "teamId": "serie-a.napoli",
@@ -710,7 +630,7 @@
       "detail": "Thigh Injury",
       "injuryType": "Thigh Injury",
       "returnDate": "2026-12-20",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
+      "reportedAt": "2026-12-13T19:29:27.274Z"
     },
     {
       "teamId": "serie-a.napoli",
@@ -720,7 +640,7 @@
       "detail": "Thigh Injury",
       "injuryType": "Thigh Injury",
       "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
+      "reportedAt": "2026-12-13T19:29:27.274Z"
     },
     {
       "teamId": "serie-a.napoli",
@@ -730,7 +650,7 @@
       "detail": "Thigh Injury",
       "injuryType": "Thigh Injury",
       "returnDate": "2026-12-21",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
+      "reportedAt": "2026-12-13T19:29:27.274Z"
     },
     {
       "teamId": "serie-a.napoli",
@@ -740,7 +660,87 @@
       "detail": "Ankle Injury",
       "injuryType": "Ankle Injury",
       "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
+      "reportedAt": "2026-12-13T19:29:27.274Z"
+    },
+    {
+      "teamId": "serie-a.lazio",
+      "player": "Fisayo Dele-Bashiru",
+      "position": "M",
+      "status": "Baja",
+      "detail": "red_card_suspension",
+      "injuryType": "red_card_suspension",
+      "returnDate": "2026-12-13",
+      "reportedAt": "2026-12-13T19:29:27.274Z"
+    },
+    {
+      "teamId": "serie-a.lazio",
+      "player": "Josip Šutalo",
+      "position": "D",
+      "status": "Baja",
+      "detail": "Hamstring Injury",
+      "injuryType": "Hamstring Injury",
+      "returnDate": "2026-12-31",
+      "reportedAt": "2026-12-13T19:29:27.274Z"
+    },
+    {
+      "teamId": "serie-a.lazio",
+      "player": "Nuno Tavares",
+      "position": "D",
+      "status": "Baja",
+      "detail": "Muscle Injury",
+      "injuryType": "Muscle Injury",
+      "returnDate": "2026-12-31",
+      "reportedAt": "2026-12-13T19:29:27.274Z"
+    },
+    {
+      "teamId": "serie-a.lecce",
+      "player": "Ivan Ilić",
+      "position": "M",
+      "status": "Baja",
+      "detail": "Thigh Injury",
+      "injuryType": "Thigh Injury",
+      "returnDate": "2026-12-20",
+      "reportedAt": "2026-12-13T19:29:27.274Z"
+    },
+    {
+      "teamId": "serie-a.lecce",
+      "player": "Medon Berisha",
+      "position": "M",
+      "status": "Baja",
+      "detail": "Muscle Injury",
+      "injuryType": "Muscle Injury",
+      "returnDate": "2026-12-20",
+      "reportedAt": "2026-12-13T19:29:27.274Z"
+    },
+    {
+      "teamId": "serie-a.lecce",
+      "player": "Mohamed Kaba",
+      "position": "M",
+      "status": "Baja",
+      "detail": "Thigh Injury",
+      "injuryType": "Thigh Injury",
+      "returnDate": "2026-12-31",
+      "reportedAt": "2026-12-13T19:29:27.274Z"
+    },
+    {
+      "teamId": "serie-a.lecce",
+      "player": "Omri Gandelman",
+      "position": "M",
+      "status": "Baja",
+      "detail": "Back Injury",
+      "injuryType": "Back Injury",
+      "returnDate": "2026-12-31",
+      "reportedAt": "2026-12-13T19:29:27.274Z"
+    },
+    {
+      "teamId": "serie-a.lecce",
+      "player": "Santiago Pierotti",
+      "position": "M",
+      "status": "Baja",
+      "detail": "Ankle Injury",
+      "injuryType": "Ankle Injury",
+      "returnDate": "2026-12-20",
+      "reportedAt": "2026-12-13T19:29:27.274Z"
     },
     {
       "teamId": "serie-a.parma",
@@ -750,7 +750,7 @@
       "detail": "Shoulder Injury",
       "injuryType": "Shoulder Injury",
       "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
+      "reportedAt": "2026-12-13T19:29:27.274Z"
     },
     {
       "teamId": "serie-a.parma",
@@ -760,7 +760,7 @@
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
       "returnDate": "2026-12-26",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
+      "reportedAt": "2026-12-13T19:29:27.274Z"
     },
     {
       "teamId": "serie-a.parma",
@@ -770,7 +770,7 @@
       "detail": "Foot Injury",
       "injuryType": "Foot Injury",
       "returnDate": "2026-12-20",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
+      "reportedAt": "2026-12-13T19:29:27.274Z"
     },
     {
       "teamId": "serie-a.parma",
@@ -780,7 +780,7 @@
       "detail": "red_card_suspension",
       "injuryType": "red_card_suspension",
       "returnDate": "2026-12-13",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
+      "reportedAt": "2026-12-13T19:29:27.274Z"
     },
     {
       "teamId": "serie-a.parma",
@@ -790,7 +790,7 @@
       "detail": "Thigh Injury",
       "injuryType": "Thigh Injury",
       "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
+      "reportedAt": "2026-12-13T19:29:27.274Z"
     },
     {
       "teamId": "serie-a.sassuolo",
@@ -800,7 +800,7 @@
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
       "returnDate": "2026-12-17",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
+      "reportedAt": "2026-12-13T19:29:27.274Z"
     },
     {
       "teamId": "serie-a.sassuolo",
@@ -809,7 +809,7 @@
       "status": "Baja",
       "detail": "Cruciate Ligament Injury",
       "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
+      "reportedAt": "2026-12-13T19:29:27.274Z"
     },
     {
       "teamId": "serie-a.sassuolo",
@@ -819,7 +819,7 @@
       "detail": "Head Injury",
       "injuryType": "Head Injury",
       "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
+      "reportedAt": "2026-12-13T19:29:27.274Z"
     },
     {
       "teamId": "serie-a.sassuolo",
@@ -829,37 +829,7 @@
       "detail": "Knee Injury",
       "injuryType": "Knee Injury",
       "returnDate": "2027-03-10",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
-    },
-    {
-      "teamId": "serie-a.torino",
-      "player": "Alessio Cacciamani",
-      "position": "M",
-      "status": "Baja",
-      "detail": "Thigh Injury",
-      "injuryType": "Thigh Injury",
-      "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
-    },
-    {
-      "teamId": "serie-a.torino",
-      "player": "Rafik Belghali",
-      "position": "M",
-      "status": "Baja",
-      "detail": "Shoulder Injury",
-      "injuryType": "Shoulder Injury",
-      "returnDate": "2027-01-20",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
-    },
-    {
-      "teamId": "serie-a.torino",
-      "player": "Ricardo Rodríguez",
-      "position": "D",
-      "status": "Duda",
-      "detail": "Thigh Injury",
-      "injuryType": "Thigh Injury",
-      "returnDate": "2026-12-13",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
+      "reportedAt": "2026-12-13T19:29:27.274Z"
     },
     {
       "teamId": "serie-a.udinese",
@@ -869,7 +839,7 @@
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
       "returnDate": "2026-12-18",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
+      "reportedAt": "2026-12-13T19:29:27.274Z"
     },
     {
       "teamId": "serie-a.udinese",
@@ -879,7 +849,7 @@
       "detail": "Ankle Injury",
       "injuryType": "Ankle Injury",
       "returnDate": "2026-12-24",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
+      "reportedAt": "2026-12-13T19:29:27.274Z"
     },
     {
       "teamId": "serie-a.udinese",
@@ -889,7 +859,7 @@
       "detail": "Ankle Injury",
       "injuryType": "Ankle Injury",
       "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
+      "reportedAt": "2026-12-13T19:29:27.274Z"
     },
     {
       "teamId": "serie-a.udinese",
@@ -899,7 +869,7 @@
       "detail": "Calf Injury",
       "injuryType": "Calf Injury",
       "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
+      "reportedAt": "2026-12-13T19:29:27.274Z"
     },
     {
       "teamId": "serie-a.udinese",
@@ -909,7 +879,7 @@
       "detail": "Thigh Injury",
       "injuryType": "Thigh Injury",
       "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
+      "reportedAt": "2026-12-13T19:29:27.274Z"
     },
     {
       "teamId": "serie-a.udinese",
@@ -919,7 +889,37 @@
       "detail": "Thigh Injury",
       "injuryType": "Thigh Injury",
       "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
+      "reportedAt": "2026-12-13T19:29:27.274Z"
+    },
+    {
+      "teamId": "serie-a.torino",
+      "player": "Alessio Cacciamani",
+      "position": "M",
+      "status": "Baja",
+      "detail": "Thigh Injury",
+      "injuryType": "Thigh Injury",
+      "returnDate": "2026-12-31",
+      "reportedAt": "2026-12-13T19:29:27.274Z"
+    },
+    {
+      "teamId": "serie-a.torino",
+      "player": "Rafik Belghali",
+      "position": "M",
+      "status": "Baja",
+      "detail": "Shoulder Injury",
+      "injuryType": "Shoulder Injury",
+      "returnDate": "2027-01-20",
+      "reportedAt": "2026-12-13T19:29:27.274Z"
+    },
+    {
+      "teamId": "serie-a.torino",
+      "player": "Ricardo Rodríguez",
+      "position": "D",
+      "status": "Duda",
+      "detail": "Thigh Injury",
+      "injuryType": "Thigh Injury",
+      "returnDate": "2026-12-13",
+      "reportedAt": "2026-12-13T19:29:27.274Z"
     },
     {
       "teamId": "serie-a.venezia",
@@ -929,7 +929,7 @@
       "detail": "Shoulder Injury",
       "injuryType": "Shoulder Injury",
       "returnDate": "2026-12-20",
-      "reportedAt": "2026-12-13T06:35:29.146Z"
+      "reportedAt": "2026-12-13T19:29:27.274Z"
     }
   ]
 }

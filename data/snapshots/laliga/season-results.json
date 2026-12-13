@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "laliga",
   "season": "laliga-2026-27",
-  "updatedAt": "2026-12-13T06:35:29.146Z",
+  "updatedAt": "2026-12-13T19:29:27.274Z",
   "matches": [
     {
       "id": "laliga-2026-27-md1-alaves-getafe",
@@ -1975,6 +1975,39 @@
       "awayTeam": "laliga.racing-santander",
       "homeScore": 1,
       "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "laliga-2026-27-md16-atletico-madrid-valencia",
+      "date": "2026-12-13",
+      "startTime": "2026-12-13T13:00:00.000Z",
+      "round": "Jornada 16",
+      "homeTeam": "laliga.atletico-madrid",
+      "awayTeam": "laliga.valencia",
+      "homeScore": 2,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "laliga-2026-27-md16-deportivo-la-coruna-athletic-club",
+      "date": "2026-12-13",
+      "startTime": "2026-12-13T15:15:00.000Z",
+      "round": "Jornada 16",
+      "homeTeam": "laliga.deportivo-la-coruna",
+      "awayTeam": "laliga.athletic-club",
+      "homeScore": 1,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "laliga-2026-27-md16-real-sociedad-getafe",
+      "date": "2026-12-13",
+      "startTime": "2026-12-13T17:30:00.000Z",
+      "round": "Jornada 16",
+      "homeTeam": "laliga.real-sociedad",
+      "awayTeam": "laliga.getafe",
+      "homeScore": 2,
+      "awayScore": 0,
       "neutralSite": false
     }
   ]

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "league": "nba",
-  "observedAt": "2026-12-13T06:34:54.224Z",
+  "observedAt": "2026-12-13T19:28:51.265Z",
   "source": "espn-public-nba",
   "coverageStatus": "ok",
   "entries": [
@@ -9,11 +9,11 @@
       "teamId": "nba.atlanta-hawks",
       "player": "Jalen Johnson",
       "position": "F",
-      "status": "Baja",
+      "status": "Duda",
       "detail": "Tobillo",
       "injuryType": "Ankle",
       "returnDate": "2026-12-14",
-      "reportedAt": "2026-12-13T04:08:00.000Z"
+      "reportedAt": "2026-12-13T15:52:00.000Z"
     },
     {
       "teamId": "nba.atlanta-hawks",
@@ -67,23 +67,33 @@
     },
     {
       "teamId": "nba.boston-celtics",
-      "player": "Paul George",
-      "position": "F",
-      "status": "Duda",
+      "player": "Neemias Queta",
+      "position": "C",
+      "status": "Baja",
       "detail": "Rest",
       "injuryType": "Rest",
-      "returnDate": "2026-12-13",
-      "reportedAt": "2026-12-12T21:20:00.000Z"
+      "returnDate": "2026-12-14",
+      "reportedAt": "2026-12-13T18:58:00.000Z"
     },
     {
       "teamId": "nba.boston-celtics",
-      "player": "Neemias Queta",
-      "position": "C",
-      "status": "Duda",
+      "player": "Paul George",
+      "position": "F",
+      "status": "Baja",
       "detail": "Rest",
       "injuryType": "Rest",
-      "returnDate": "2026-12-13",
-      "reportedAt": "2026-12-12T21:16:00.000Z"
+      "returnDate": "2026-12-14",
+      "reportedAt": "2026-12-13T18:54:00.000Z"
+    },
+    {
+      "teamId": "nba.boston-celtics",
+      "player": "Payton Pritchard",
+      "position": "G",
+      "status": "Baja",
+      "detail": "Personal",
+      "injuryType": "Personal",
+      "returnDate": "2026-12-14",
+      "reportedAt": "2026-12-13T15:25:00.000Z"
     },
     {
       "teamId": "nba.brooklyn-nets",
@@ -129,11 +139,11 @@
       "teamId": "nba.chicago-bulls",
       "player": "Leonard Miller",
       "position": "F",
-      "status": "Duda",
+      "status": "Baja",
       "detail": "Enfermedad",
       "injuryType": "Illness",
-      "returnDate": "2026-12-13",
-      "reportedAt": "2026-12-12T20:40:00.000Z"
+      "returnDate": "2026-12-14",
+      "reportedAt": "2026-12-13T18:07:00.000Z"
     },
     {
       "teamId": "nba.chicago-bulls",
@@ -174,6 +184,16 @@
       "injuryType": "Back",
       "returnDate": "2026-12-15",
       "reportedAt": "2026-11-30T18:16:00.000Z"
+    },
+    {
+      "teamId": "nba.dallas-mavericks",
+      "player": "Jett Howard",
+      "position": "G",
+      "status": "Duda",
+      "detail": "Rodilla",
+      "injuryType": "Knee",
+      "returnDate": "2026-12-14",
+      "reportedAt": "2026-12-13T16:32:00.000Z"
     },
     {
       "teamId": "nba.dallas-mavericks",
@@ -252,7 +272,7 @@
       "status": "Baja",
       "detail": "Tobillo",
       "injuryType": "Ankle",
-      "returnDate": "2026-12-13",
+      "returnDate": "2026-12-14",
       "reportedAt": "2026-12-12T21:40:00.000Z"
     },
     {
@@ -314,6 +334,16 @@
       "injuryType": "Illness",
       "returnDate": "2027-01-02",
       "reportedAt": "2026-11-06T21:26:00.000Z"
+    },
+    {
+      "teamId": "nba.indiana-pacers",
+      "player": "Johnny Furphy",
+      "position": "G",
+      "status": "Baja",
+      "detail": "Rodilla",
+      "injuryType": "Knee",
+      "returnDate": "2026-12-16",
+      "reportedAt": "2026-12-13T16:16:00.000Z"
     },
     {
       "teamId": "nba.indiana-pacers",
@@ -609,11 +639,11 @@
       "teamId": "nba.orlando-magic",
       "player": "Franz Wagner",
       "position": "F",
-      "status": "Baja",
+      "status": "Duda",
       "detail": "Tobillo",
       "injuryType": "Ankle",
       "returnDate": "2026-12-14",
-      "reportedAt": "2026-12-13T02:33:00.000Z"
+      "reportedAt": "2026-12-13T15:52:00.000Z"
     },
     {
       "teamId": "nba.orlando-magic",
@@ -703,7 +733,7 @@
       "detail": "Espalda",
       "injuryType": "Back",
       "returnDate": "2026-12-14",
-      "reportedAt": "2026-12-13T06:01:00.000Z"
+      "reportedAt": "2026-12-13T19:23:00.000Z"
     },
     {
       "teamId": "nba.phoenix-suns",
@@ -839,11 +869,11 @@
       "teamId": "nba.toronto-raptors",
       "player": "Collin Murray-Boyles",
       "position": "F",
-      "status": "Duda",
+      "status": "Baja",
       "detail": "Lower Leg",
       "injuryType": "Lower Leg",
-      "returnDate": "2026-12-13",
-      "reportedAt": "2026-12-12T22:18:00.000Z"
+      "returnDate": "2026-12-14",
+      "reportedAt": "2026-12-13T19:13:00.000Z"
     },
     {
       "teamId": "nba.toronto-raptors",
