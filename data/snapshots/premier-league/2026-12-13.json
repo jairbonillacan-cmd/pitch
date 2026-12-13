@@ -5,7 +5,7 @@
   "season": "premier-league-2026-27",
   "seasonLabel": "2026/27",
   "periodLabel": "Jornada 15",
-  "updatedAt": "2026-12-13T02:41:51.895Z",
+  "updatedAt": "2026-12-13T04:18:34.071Z",
   "source": "bzzoiro",
   "provenance": "derived",
   "isDemo": false,
@@ -281,7 +281,7 @@
       "result": {
         "home": 0,
         "away": 0,
-        "observedAt": "2026-12-13T02:41:51.895Z",
+        "observedAt": "2026-12-13T04:18:34.071Z",
         "source": "bzzoiro"
       }
     },
@@ -314,7 +314,7 @@
       "result": {
         "home": 0,
         "away": 3,
-        "observedAt": "2026-12-13T02:41:51.895Z",
+        "observedAt": "2026-12-13T04:18:34.071Z",
         "source": "bzzoiro"
       }
     },
@@ -374,7 +374,7 @@
       "result": {
         "home": 0,
         "away": 2,
-        "observedAt": "2026-12-13T02:41:51.895Z",
+        "observedAt": "2026-12-13T04:18:34.071Z",
         "source": "bzzoiro"
       }
     },
@@ -407,7 +407,7 @@
       "result": {
         "home": 3,
         "away": 3,
-        "observedAt": "2026-12-13T02:41:51.895Z",
+        "observedAt": "2026-12-13T04:18:34.071Z",
         "source": "bzzoiro"
       }
     },
@@ -4968,19 +4968,19 @@
     "pl-2026-27-md15-brighton-hove-albion-everton": {
       "game": "pl-2026-27-md15-brighton-hove-albion-everton",
       "cortex": {
-        "headline": "Brighton manda en casa y el Everton llega a aguantar",
+        "headline": "Brighton empuja en casa y Everton llega con poco margen",
         "headlineOrigin": "ia",
         "sections": [
           {
             "key": "lectura",
             "title": "La lectura",
-            "text": "El Brighton llega cuarto con 24 puntos y diferencia de +16 tras 14 jornadas; el Everton es decimotercero con 18 puntos y -3. La probabilidad de 60 % frente al 17 % refleja esa distancia, no solo el hecho de jugar en casa.",
+            "text": "Brighton llega mejor: quinto con 24 puntos y diferencia de 16, sostenido por un 60 % de probabilidad. Everton es decimotercero con 18 puntos y diferencia de -3, y su 17 % lo deja como visitante incómodo.",
             "origin": "ia"
           },
           {
             "key": "goles",
             "title": "Goles",
-            "text": "El total esperado es 2.57, con 1.74 del Brighton y 0.83 del Everton. El 73 % de más de 1.5 goles y el 48 % de más de 2.5 apuntan a un partido con anotaciones, pero el 46 % de ambos anotan dice que el peso cae del lado local.",
+            "text": "Se espera un partido de 2.57 goles, con Brighton aportando 1.74 y Everton 0.83. El 73 % de más de 1.5 goles y el 48 % de más de 2.5 dicen que el arco visitante es el más exigido.",
             "origin": "ia",
             "stats": [
               {
@@ -5001,8 +5001,8 @@
           {
             "key": "ritmo",
             "title": "Ritmo del partido",
-            "text": "El Brighton empuja con 5.7 tiros de esquina por 4.1 del Everton, 9.7 en total. En faltas el local también va arriba, 12.3 contra 9.7, con 22.0 en conjunto y 4.0 amarillas: partido cortado y con el local sosteniendo el balón.",
-            "origin": "ia",
+            "text": "Se proyectan 9.7 tiros de esquina, 5.7 de Brighton y 4.1 de Everton. En faltas, 22.0 en total: 12.3 de Brighton y 9.7 de Everton.",
+            "origin": "plantilla",
             "stats": [
               {
                 "label": "Tiros de esquina",
@@ -5024,7 +5024,7 @@
           {
             "key": "tabla",
             "title": "Tabla y descanso",
-            "text": "El Brighton es cuarto con 24 puntos, 14 jugados y +16. El Everton es decimotercero con 18 puntos y -3. El descanso es casi igual: 8 días para el local y 7 para el visitante.",
+            "text": "Brighton es quinto con 24 puntos en 14 partidos y llega con 8 días de descanso. Everton es decimotercero con 18 puntos y 7 días de descanso.",
             "origin": "ia",
             "stats": [
               {
@@ -5037,12 +5037,12 @@
           {
             "key": "cambia",
             "title": "Qué podría cambiarlo",
-            "text": "Las alineaciones pueden ajustar el peso ofensivo del Brighton o la contención del Everton. El árbitro importa con 22 faltas proyectadas. El primer gol define el guion: si cae del lado local, el Everton se estira.",
+            "text": "Las alineaciones confirmadas, el criterio del árbitro y quién anota primero pueden mover la lectura: un gol temprano del Everton obligaría a Brighton a estirarse y abrir el partido.",
             "origin": "ia"
           }
         ],
-        "fingerprint": "31ad17dae7a910a3",
-        "generatedAt": "2026-12-09T14:08:15.558Z",
+        "fingerprint": "a4b40a96a0ceeae8",
+        "generatedAt": "2026-12-13T04:18:53.665Z",
         "version": "2"
       },
       "counts": {
@@ -7931,19 +7931,19 @@
     "pl-2026-27-md15-hull-city-tottenham-hotspur-bz642951": {
       "game": "pl-2026-27-md15-hull-city-tottenham-hotspur-bz642951",
       "cortex": {
-        "headline": "Hull City llega mejor y su localía sostiene el favoritismo",
+        "headline": "Hull City en casa con la mayor probabilidad y más gol esperado",
         "headlineOrigin": "ia",
         "sections": [
           {
             "key": "lectura",
             "title": "La lectura",
-            "text": "Hull City es el favorito con 40 % y llega por delante en la tabla: noveno con 21 puntos y diferencia de más cinco. Tottenham es décimo con 20 puntos y diferencia de más tres, así que el margen entre ambos es mínimo y el orden de la tabla pesa poco.",
+            "text": "El Hull City llega con 40 % de probabilidad y una proyección de 1.40 a 0.87, sostenido por su localía y un diferencial de más cinco en la tabla. El Tottenham queda en 32 % pese a estar a un punto, con descanso casi igual: nueve días contra ocho.",
             "origin": "ia"
           },
           {
             "key": "goles",
             "title": "Goles",
-            "text": "El total esperado es de 2.27 goles, con 39 % de pasar de 2.5 y 44 % de que anoten ambos. Hull City aporta 1.40 y Tottenham 0.87: el peso ofensivo se inclina al local, aunque sin una cifra que asegure un partido abierto.",
+            "text": "Se ve un partido de anotaciones moderadas: 2.27 goles esperados en total, con 65 % de superar 1.5 y solo 39 % de pasar 2.5. El Hull aporta 1.40 y el Tottenham 0.87; ambos anotan aparece en 44 %.",
             "origin": "ia",
             "stats": [
               {
@@ -7964,7 +7964,7 @@
           {
             "key": "ritmo",
             "title": "Ritmo del partido",
-            "text": "Los tiros de esquina llegan parejos: 4.9 de Hull City y 5.2 de Tottenham, con 10.1 de total. Las faltas suman 24.0, con 12.3 del visitante, así que se espera un juego cortado y con pocas interrupciones limpias.",
+            "text": "Los tiros de esquina suman 10.1, con 5.2 del Tottenham y 4.9 del Hull: ninguno domina el empuje por banda. Las faltas llegan a 24.0 y las amarillas a 4.2, así que el juego se corta seguido y pierde continuidad.",
             "origin": "ia",
             "stats": [
               {
@@ -7987,7 +7987,7 @@
           {
             "key": "tabla",
             "title": "Tabla y descanso",
-            "text": "Hull City es noveno con 21 puntos en 14 partidos y diferencia de más cinco. Tottenham es décimo con 20 puntos y diferencia de más tres. El descanso es casi idéntico: 9 días para el local y 8 para el visitante.",
+            "text": "El Hull City es décimo con 21 puntos en 14 partidos y diferencia de más cinco. El Tottenham es once con 20 puntos y más tres. El descanso es parejo: nueve días para el local y ocho para el visitante.",
             "origin": "ia",
             "stats": [
               {
@@ -8000,12 +8000,12 @@
           {
             "key": "cambia",
             "title": "Qué podría cambiarlo",
-            "text": "Las alineaciones pueden ajustar el peso ofensivo de cada lado. El criterio del árbitro influye en un partido con muchas faltas previstas. El primer gol definiría si Tottenham se estira o si el juego se cierra.",
+            "text": "Las alineaciones pueden alterar el peso ofensivo de cada lado. El criterio del árbitro define cuánto se corta el juego con faltas. El primer gol cambia el guion: si el Hull anota temprano, el Tottenham tendrá que abrirse.",
             "origin": "ia"
           }
         ],
-        "fingerprint": "85f023e148bc1997",
-        "generatedAt": "2026-12-11T08:42:27.527Z",
+        "fingerprint": "3903a52fe7ec9dca",
+        "generatedAt": "2026-12-13T04:18:56.896Z",
         "version": "2"
       },
       "counts": {

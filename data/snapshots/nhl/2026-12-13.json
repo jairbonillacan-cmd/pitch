@@ -5,7 +5,7 @@
   "season": "nhl-2026-27",
   "seasonLabel": "Temporada 2026-27",
   "periodLabel": "11 dic – 15 dic",
-  "updatedAt": "2026-12-13T02:34:19.236Z",
+  "updatedAt": "2026-12-13T04:18:02.151Z",
   "source": "bzzoiro",
   "provenance": "derived",
   "isDemo": false,
@@ -388,7 +388,7 @@
       "result": {
         "home": 3,
         "away": 2,
-        "observedAt": "2026-12-13T02:33:20.570Z",
+        "observedAt": "2026-12-13T04:17:01.095Z",
         "source": "bzzoiro"
       }
     },
@@ -416,7 +416,7 @@
       "result": {
         "home": 4,
         "away": 5,
-        "observedAt": "2026-12-13T02:33:20.570Z",
+        "observedAt": "2026-12-13T04:17:01.095Z",
         "source": "bzzoiro"
       }
     },
@@ -444,7 +444,7 @@
       "result": {
         "home": 4,
         "away": 0,
-        "observedAt": "2026-12-13T02:33:20.570Z",
+        "observedAt": "2026-12-13T04:17:01.095Z",
         "source": "bzzoiro"
       }
     },
@@ -472,7 +472,7 @@
       "result": {
         "home": 5,
         "away": 2,
-        "observedAt": "2026-12-13T02:33:20.570Z",
+        "observedAt": "2026-12-13T04:17:01.095Z",
         "source": "bzzoiro"
       }
     },
@@ -500,7 +500,7 @@
       "result": {
         "home": 3,
         "away": 5,
-        "observedAt": "2026-12-13T02:33:20.570Z",
+        "observedAt": "2026-12-13T04:17:01.095Z",
         "source": "bzzoiro"
       }
     },
@@ -524,12 +524,11 @@
         "shortName": "Canadiens",
         "code": "MTL"
       },
-      "referee": "Carter Sandlak",
       "neutralSite": false,
       "result": {
         "home": 2,
         "away": 5,
-        "observedAt": "2026-12-13T02:33:20.570Z",
+        "observedAt": "2026-12-13T04:17:01.095Z",
         "source": "bzzoiro"
       }
     },
@@ -557,7 +556,7 @@
       "result": {
         "home": 1,
         "away": 2,
-        "observedAt": "2026-12-13T02:33:20.570Z",
+        "observedAt": "2026-12-13T04:17:01.095Z",
         "source": "bzzoiro"
       }
     },
@@ -581,12 +580,11 @@
         "shortName": "Jets",
         "code": "WPG"
       },
-      "referee": "Gord Dwyer",
       "neutralSite": false,
       "result": {
         "home": 3,
         "away": 1,
-        "observedAt": "2026-12-13T02:33:20.570Z",
+        "observedAt": "2026-12-13T04:17:01.095Z",
         "source": "bzzoiro"
       }
     },
@@ -610,7 +608,6 @@
         "shortName": "Golden Knights",
         "code": "VGK"
       },
-      "referee": "Kelly Sutherland",
       "neutralSite": false
     },
     {
@@ -633,7 +630,6 @@
         "shortName": "Panthers",
         "code": "FLA"
       },
-      "referee": "Chris Rooney",
       "neutralSite": false
     },
     {
@@ -656,7 +652,6 @@
         "shortName": "Oilers",
         "code": "EDM"
       },
-      "referee": "Eric Furlatt",
       "neutralSite": false
     },
     {
@@ -679,7 +674,6 @@
         "shortName": "Ducks",
         "code": "ANA"
       },
-      "referee": "TJ Luxmore",
       "neutralSite": false
     },
     {
@@ -702,7 +696,6 @@
         "shortName": "Mammoth",
         "code": "UTA"
       },
-      "referee": "Furman South",
       "neutralSite": false
     },
     {
@@ -725,7 +718,6 @@
         "shortName": "Blues",
         "code": "STL"
       },
-      "referee": "Kendrick Nicholson",
       "neutralSite": false
     },
     {
@@ -748,7 +740,6 @@
         "shortName": "Capitals",
         "code": "WSH"
       },
-      "referee": "Jordan Samuels-Thomas",
       "neutralSite": false
     },
     {
@@ -793,7 +784,6 @@
         "shortName": "Predators",
         "code": "NSH"
       },
-      "referee": "Francois St. Laurent",
       "neutralSite": false
     },
     {
@@ -11041,6 +11031,32 @@
   },
   "standings": [
     {
+      "teamId": "nhl.edmonton-oilers",
+      "name": "Edmonton Oilers",
+      "shortName": "Oilers",
+      "code": "EDM",
+      "logoUrl": "/brand/official/nhl/edmonton-oilers.png",
+      "played": 35,
+      "won": 24,
+      "drawn": 0,
+      "lost": 7,
+      "goalsFor": 129,
+      "goalsAgainst": 96,
+      "points": 52,
+      "conference": "Oeste",
+      "division": "Pacífico",
+      "otLosses": 4,
+      "winPct": 0.686,
+      "seed": 1,
+      "form": [
+        "W",
+        "W",
+        "W",
+        "W",
+        "W"
+      ]
+    },
+    {
       "teamId": "nhl.carolina-hurricanes",
       "name": "Carolina Hurricanes",
       "shortName": "Hurricanes",
@@ -11093,32 +11109,6 @@
       ]
     },
     {
-      "teamId": "nhl.edmonton-oilers",
-      "name": "Edmonton Oilers",
-      "shortName": "Oilers",
-      "code": "EDM",
-      "logoUrl": "/brand/official/nhl/edmonton-oilers.png",
-      "played": 34,
-      "won": 23,
-      "drawn": 0,
-      "lost": 7,
-      "goalsFor": 128,
-      "goalsAgainst": 96,
-      "points": 50,
-      "conference": "Oeste",
-      "division": "Pacífico",
-      "otLosses": 4,
-      "winPct": 0.676,
-      "seed": 1,
-      "form": [
-        "W",
-        "W",
-        "W",
-        "W",
-        "W"
-      ]
-    },
-    {
       "teamId": "nhl.minnesota-wild",
       "name": "Minnesota Wild",
       "shortName": "Wild",
@@ -11150,24 +11140,24 @@
       "shortName": "Senators",
       "code": "OTT",
       "logoUrl": "/brand/official/nhl/ottawa-senators.png",
-      "played": 34,
+      "played": 35,
       "won": 22,
       "drawn": 0,
       "lost": 9,
       "goalsFor": 113,
-      "goalsAgainst": 92,
-      "points": 47,
+      "goalsAgainst": 93,
+      "points": 48,
       "conference": "Este",
       "division": "Atlántico",
-      "otLosses": 3,
-      "winPct": 0.647,
+      "otLosses": 4,
+      "winPct": 0.629,
       "seed": 3,
       "form": [
-        "L",
         "W",
         "W",
         "W",
-        "W"
+        "W",
+        "L"
       ]
     },
     {
@@ -11176,23 +11166,23 @@
       "shortName": "Golden Knights",
       "code": "VGK",
       "logoUrl": "/brand/official/nhl/vegas-golden-knights.png",
-      "played": 33,
+      "played": 34,
       "won": 19,
       "drawn": 0,
       "lost": 8,
-      "goalsFor": 116,
-      "goalsAgainst": 99,
-      "points": 44,
+      "goalsFor": 119,
+      "goalsAgainst": 103,
+      "points": 45,
       "conference": "Oeste",
       "division": "Pacífico",
-      "otLosses": 6,
-      "winPct": 0.576,
+      "otLosses": 7,
+      "winPct": 0.559,
       "seed": 3,
       "form": [
+        "W",
+        "W",
+        "W",
         "L",
-        "W",
-        "W",
-        "W",
         "L"
       ]
     },
@@ -11228,22 +11218,22 @@
       "shortName": "Panthers",
       "code": "FLA",
       "logoUrl": "/brand/official/nhl/florida-panthers.png",
-      "played": 32,
-      "won": 19,
+      "played": 33,
+      "won": 20,
       "drawn": 0,
       "lost": 10,
-      "goalsFor": 104,
-      "goalsAgainst": 89,
-      "points": 41,
+      "goalsFor": 109,
+      "goalsAgainst": 93,
+      "points": 43,
       "conference": "Este",
       "division": "Atlántico",
       "otLosses": 3,
-      "winPct": 0.594,
+      "winPct": 0.606,
       "seed": 4,
       "form": [
         "W",
-        "W",
         "L",
+        "W",
         "W",
         "W"
       ]
@@ -11254,21 +11244,47 @@
       "shortName": "Stars",
       "code": "DAL",
       "logoUrl": "/brand/official/nhl/dallas-stars.png",
-      "played": 30,
-      "won": 19,
+      "played": 31,
+      "won": 20,
       "drawn": 0,
       "lost": 9,
-      "goalsFor": 91,
-      "goalsAgainst": 76,
-      "points": 40,
+      "goalsFor": 99,
+      "goalsAgainst": 80,
+      "points": 42,
       "conference": "Oeste",
       "division": "Central",
       "otLosses": 2,
-      "winPct": 0.633,
+      "winPct": 0.645,
       "seed": 5,
       "form": [
         "W",
+        "L",
         "W",
+        "W",
+        "W"
+      ]
+    },
+    {
+      "teamId": "nhl.utah-mammoth",
+      "name": "Utah Mammoth",
+      "shortName": "Mammoth",
+      "code": "UTA",
+      "logoUrl": "/brand/official/nhl/utah-mammoth.png",
+      "played": 34,
+      "won": 18,
+      "drawn": 0,
+      "lost": 13,
+      "goalsFor": 115,
+      "goalsAgainst": 117,
+      "points": 39,
+      "conference": "Oeste",
+      "division": "Central",
+      "otLosses": 3,
+      "winPct": 0.529,
+      "seed": 6,
+      "form": [
+        "W",
+        "L",
         "L",
         "W",
         "W"
@@ -11291,7 +11307,7 @@
       "division": "Central",
       "otLosses": 7,
       "winPct": 0.5,
-      "seed": 6,
+      "seed": 7,
       "form": [
         "W",
         "L",
@@ -11384,38 +11400,12 @@
       "shortName": "Blues",
       "code": "STL",
       "logoUrl": "/brand/official/nhl/st-louis-blues.png",
-      "played": 32,
-      "won": 17,
-      "drawn": 0,
-      "lost": 12,
-      "goalsFor": 106,
-      "goalsAgainst": 99,
-      "points": 37,
-      "conference": "Oeste",
-      "division": "Central",
-      "otLosses": 3,
-      "winPct": 0.531,
-      "seed": 7,
-      "form": [
-        "L",
-        "W",
-        "W",
-        "W",
-        "L"
-      ]
-    },
-    {
-      "teamId": "nhl.utah-mammoth",
-      "name": "Utah Mammoth",
-      "shortName": "Mammoth",
-      "code": "UTA",
-      "logoUrl": "/brand/official/nhl/utah-mammoth.png",
       "played": 33,
       "won": 17,
       "drawn": 0,
       "lost": 13,
-      "goalsFor": 108,
-      "goalsAgainst": 116,
+      "goalsFor": 110,
+      "goalsAgainst": 107,
       "points": 37,
       "conference": "Oeste",
       "division": "Central",
@@ -11424,10 +11414,10 @@
       "seed": 8,
       "form": [
         "W",
-        "L",
-        "L",
         "W",
-        "W"
+        "W",
+        "L",
+        "L"
       ]
     },
     {
@@ -11509,6 +11499,58 @@
       ]
     },
     {
+      "teamId": "nhl.anaheim-ducks",
+      "name": "Anaheim Ducks",
+      "shortName": "Ducks",
+      "code": "ANA",
+      "logoUrl": "/brand/official/nhl/anaheim-ducks.png",
+      "played": 34,
+      "won": 15,
+      "drawn": 0,
+      "lost": 16,
+      "goalsFor": 125,
+      "goalsAgainst": 129,
+      "points": 33,
+      "conference": "Oeste",
+      "division": "Pacífico",
+      "otLosses": 3,
+      "winPct": 0.441,
+      "seed": 10,
+      "form": [
+        "W",
+        "W",
+        "L",
+        "W",
+        "L"
+      ]
+    },
+    {
+      "teamId": "nhl.buffalo-sabres",
+      "name": "Buffalo Sabres",
+      "shortName": "Sabres",
+      "code": "BUF",
+      "logoUrl": "/brand/official/nhl/buffalo-sabres.png",
+      "played": 32,
+      "won": 14,
+      "drawn": 0,
+      "lost": 13,
+      "goalsFor": 100,
+      "goalsAgainst": 107,
+      "points": 33,
+      "conference": "Este",
+      "division": "Atlántico",
+      "otLosses": 5,
+      "winPct": 0.438,
+      "seed": 10,
+      "form": [
+        "W",
+        "W",
+        "L",
+        "L",
+        "W"
+      ]
+    },
+    {
       "teamId": "nhl.san-jose-sharks",
       "name": "San Jose Sharks",
       "shortName": "Sharks",
@@ -11525,7 +11567,7 @@
       "division": "Pacífico",
       "otLosses": 3,
       "winPct": 0.417,
-      "seed": 10,
+      "seed": 11,
       "form": [
         "W",
         "L",
@@ -11551,39 +11593,13 @@
       "division": "Metropolitana",
       "otLosses": 0,
       "winPct": 0.552,
-      "seed": 10,
+      "seed": 11,
       "form": [
         "W",
         "L",
         "W",
         "W",
         "W"
-      ]
-    },
-    {
-      "teamId": "nhl.anaheim-ducks",
-      "name": "Anaheim Ducks",
-      "shortName": "Ducks",
-      "code": "ANA",
-      "logoUrl": "/brand/official/nhl/anaheim-ducks.png",
-      "played": 33,
-      "won": 15,
-      "drawn": 0,
-      "lost": 16,
-      "goalsFor": 123,
-      "goalsAgainst": 126,
-      "points": 32,
-      "conference": "Oeste",
-      "division": "Pacífico",
-      "otLosses": 2,
-      "winPct": 0.455,
-      "seed": 11,
-      "form": [
-        "W",
-        "W",
-        "L",
-        "W",
-        "L"
       ]
     },
     {
@@ -11610,32 +11626,6 @@
         "W",
         "L",
         "L"
-      ]
-    },
-    {
-      "teamId": "nhl.buffalo-sabres",
-      "name": "Buffalo Sabres",
-      "shortName": "Sabres",
-      "code": "BUF",
-      "logoUrl": "/brand/official/nhl/buffalo-sabres.png",
-      "played": 31,
-      "won": 13,
-      "drawn": 0,
-      "lost": 13,
-      "goalsFor": 97,
-      "goalsAgainst": 105,
-      "points": 31,
-      "conference": "Este",
-      "division": "Atlántico",
-      "otLosses": 5,
-      "winPct": 0.419,
-      "seed": 11,
-      "form": [
-        "W",
-        "W",
-        "L",
-        "L",
-        "W"
       ]
     },
     {
@@ -11691,6 +11681,32 @@
       ]
     },
     {
+      "teamId": "nhl.toronto-maple-leafs",
+      "name": "Toronto Maple Leafs",
+      "shortName": "Maple Leafs",
+      "code": "TOR",
+      "logoUrl": "/brand/official/nhl/toronto-maple-leafs.png",
+      "played": 33,
+      "won": 12,
+      "drawn": 0,
+      "lost": 16,
+      "goalsFor": 98,
+      "goalsAgainst": 110,
+      "points": 29,
+      "conference": "Este",
+      "division": "Atlántico",
+      "otLosses": 5,
+      "winPct": 0.364,
+      "seed": 13,
+      "form": [
+        "W",
+        "L",
+        "L",
+        "L",
+        "W"
+      ]
+    },
+    {
       "teamId": "nhl.los-angeles-kings",
       "name": "Los Angeles Kings",
       "shortName": "Kings",
@@ -11733,7 +11749,7 @@
       "division": "Metropolitana",
       "otLosses": 2,
       "winPct": 0.394,
-      "seed": 13,
+      "seed": 14,
       "form": [
         "L",
         "W",
@@ -11759,7 +11775,7 @@
       "division": "Metropolitana",
       "otLosses": 6,
       "winPct": 0.324,
-      "seed": 14,
+      "seed": 15,
       "form": [
         "L",
         "L",
@@ -11769,48 +11785,22 @@
       ]
     },
     {
-      "teamId": "nhl.toronto-maple-leafs",
-      "name": "Toronto Maple Leafs",
-      "shortName": "Maple Leafs",
-      "code": "TOR",
-      "logoUrl": "/brand/official/nhl/toronto-maple-leafs.png",
-      "played": 32,
-      "won": 11,
-      "drawn": 0,
-      "lost": 16,
-      "goalsFor": 94,
-      "goalsAgainst": 107,
-      "points": 27,
-      "conference": "Este",
-      "division": "Atlántico",
-      "otLosses": 5,
-      "winPct": 0.344,
-      "seed": 15,
-      "form": [
-        "L",
-        "W",
-        "L",
-        "L",
-        "L"
-      ]
-    },
-    {
       "teamId": "nhl.chicago-blackhawks",
       "name": "Chicago Blackhawks",
       "shortName": "Blackhawks",
       "code": "CHI",
       "logoUrl": "/brand/official/nhl/chicago-blackhawks.png",
-      "played": 33,
+      "played": 34,
       "won": 12,
       "drawn": 0,
-      "lost": 19,
-      "goalsFor": 82,
-      "goalsAgainst": 125,
+      "lost": 20,
+      "goalsFor": 83,
+      "goalsAgainst": 132,
       "points": 26,
       "conference": "Oeste",
       "division": "Central",
       "otLosses": 2,
-      "winPct": 0.364,
+      "winPct": 0.353,
       "seed": 15,
       "form": [
         "L",
@@ -11826,17 +11816,17 @@
       "shortName": "Red Wings",
       "code": "DET",
       "logoUrl": "/brand/official/nhl/detroit-red-wings.png",
-      "played": 31,
+      "played": 32,
       "won": 10,
       "drawn": 0,
       "lost": 17,
-      "goalsFor": 78,
-      "goalsAgainst": 100,
-      "points": 24,
+      "goalsFor": 82,
+      "goalsAgainst": 105,
+      "points": 25,
       "conference": "Este",
       "division": "Atlántico",
-      "otLosses": 4,
-      "winPct": 0.323,
+      "otLosses": 5,
+      "winPct": 0.313,
       "seed": 16,
       "form": [
         "L",

@@ -1,10 +1,20 @@
 {
   "schemaVersion": 1,
   "league": "nba",
-  "observedAt": "2026-12-13T02:34:19.236Z",
+  "observedAt": "2026-12-13T04:18:02.151Z",
   "source": "espn-public-nba",
   "coverageStatus": "ok",
   "entries": [
+    {
+      "teamId": "nba.atlanta-hawks",
+      "player": "Jalen Johnson",
+      "position": "F",
+      "status": "Baja",
+      "detail": "Tobillo",
+      "injuryType": "Ankle",
+      "returnDate": "2026-12-14",
+      "reportedAt": "2026-12-13T04:05:00.000Z"
+    },
     {
       "teamId": "nba.atlanta-hawks",
       "player": "Mouhamed Gueye",
@@ -74,26 +84,6 @@
       "injuryType": "Rest",
       "returnDate": "2026-12-13",
       "reportedAt": "2026-12-12T21:16:00.000Z"
-    },
-    {
-      "teamId": "nba.brooklyn-nets",
-      "player": "Jordan Poole",
-      "position": "G",
-      "status": "Duda",
-      "detail": "Not Injury Related",
-      "injuryType": "Not Injury Related",
-      "returnDate": "2026-12-13",
-      "reportedAt": "2026-12-12T21:59:00.000Z"
-    },
-    {
-      "teamId": "nba.brooklyn-nets",
-      "player": "Trey Murphy III",
-      "position": "F",
-      "status": "Duda",
-      "detail": "Parte médico reservado",
-      "injuryType": "Undisclosed",
-      "returnDate": "2026-12-13",
-      "reportedAt": "2026-12-12T21:53:00.000Z"
     },
     {
       "teamId": "nba.brooklyn-nets",
@@ -617,6 +607,16 @@
     },
     {
       "teamId": "nba.orlando-magic",
+      "player": "Franz Wagner",
+      "position": "F",
+      "status": "Baja",
+      "detail": "Tobillo",
+      "injuryType": "Ankle",
+      "returnDate": "2026-12-14",
+      "reportedAt": "2026-12-13T02:33:00.000Z"
+    },
+    {
+      "teamId": "nba.orlando-magic",
       "player": "Alex Morales",
       "position": "G",
       "status": "Baja",
@@ -703,7 +703,7 @@
       "detail": "Espalda",
       "injuryType": "Back",
       "returnDate": "2026-12-14",
-      "reportedAt": "2026-12-13T02:01:00.000Z"
+      "reportedAt": "2026-12-13T04:05:00.000Z"
     },
     {
       "teamId": "nba.phoenix-suns",
