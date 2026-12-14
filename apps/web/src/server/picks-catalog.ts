@@ -71,7 +71,9 @@ import {
   type GoalkeeperSavesSgpEvalResultV6,
 } from "./props-explorer";
 import { buildInjuryLookupForGame, lookupPlayerInjuryStatus } from "./catalog-injury-lookup";
+import { getPureModelPreKickoffAnchorV6 } from "./outlook";
 import {
+  NBA_V61_PHYSICS,
   PLAYABLE_ODDS_MAX_V60,
   PLAYABLE_ODDS_MIN_V60,
   deriveAsianHandicapFromMatrixV6,
@@ -172,6 +174,10 @@ export interface ServerMatchPicksCatalogOptions {
   readonly enableVennAbersPlayable?: boolean;
   readonly nowIso?: string;
 }
+import {
+  extractNhlGoalieConfirmationV61,
+  extractUsMarketAnchorFromRowsV61,
+} from "./market-anchor-v61";
 import {
   DEFAULT_MAX_PICKS_PER_FAMILY,
   DEFAULT_MAX_TOTAL_PICKS,
@@ -842,6 +848,7 @@ function enrichFootballCatalogWithV6(params: {
   readonly game: PlatformGame;
   readonly baseCatalog: MatchPicksCatalog;
   readonly socEval: Soccer57V6MatchEvaluation;
+  readonly alreadyCalibratedByV61: boolean;
   readonly homeBand: EpistemicProbabilityBandV5;
   readonly drawBand: EpistemicProbabilityBandV5 | null;
   readonly awayBand: EpistemicProbabilityBandV5;
@@ -852,7 +859,12 @@ function enrichFootballCatalogWithV6(params: {
 }): MatchPicksCatalog {
   const { game, baseCatalog, socEval, options, allowedFamilies, nowIso, effectiveV5 } = params;
   const leagueSlug = String(game.league);
-  const applyVa = options.enableVennAbersPlayable !== false;
+  const applyVa =
+    options.enableVennAbersPlayable === true
+      ? true
+      : options.enableVennAbersPlayable === false
+        ? false
+        : !params.alreadyCalibratedByV61 && !socEval.usedLiveWalkforward;
   const epistemicArtifact = getUnifiedArtifactsBundleV6().epistemicArtifactV51;
   const injuryLookup = buildInjuryLookupForGame(game, options.injuryStatusByTeamPlayer, {
     homeSquad: options.homeSquad,
@@ -1535,7 +1547,7 @@ function enrichUsCatalogWithV6(params: {
 }): MatchPicksCatalog {
   const { game, baseCatalog, msEval, options, allowedFamilies, nowIso, effectiveV5, quoteIndex } =
     params;
-  const out = msEval.outlook;
+  const out = msEval.modelOutlook;
   const ep = msEval.earlyPayoutAnchored;
   const epUnit =
     msEval.sport === "mlb"
@@ -1554,7 +1566,9 @@ function enrichUsCatalogWithV6(params: {
     awaySquad: options.awaySquad,
   });
 
-  const rawX12 = game.x12;
+  const pureModelAnchor = getPureModelPreKickoffAnchorV6(game.id);
+  const rawX12 = pureModelAnchor?.x12 ?? game.x12;
+  const rawProj = pureModelAnchor?.projection ?? game.projection;
   const hasExplicitX12 = Boolean(rawX12 && rawX12[0] + rawX12[2] > 0);
   const pHomeAnchor = hasExplicitX12
     ? clampProb(rawX12![0] / (rawX12![0] + rawX12![2]))
@@ -1563,16 +1577,16 @@ function enrichUsCatalogWithV6(params: {
 
   const nflExpectedMargin =
     msEval.sport === "nfl"
-      ? game.projection && Number.isFinite(game.projection.home) && Number.isFinite(game.projection.away)
-        ? game.projection.home - game.projection.away
+      ? rawProj && Number.isFinite(rawProj.home) && Number.isFinite(rawProj.away)
+        ? rawProj.home - rawProj.away
         : out.sport === "nfl" && msEval.resolvedFromState
           ? out.expected_margin
           : solveNflMarginFromWinProbV6(pHomeAnchor).expected_margin
       : 0;
   const nflExpectedTotal =
     msEval.sport === "nfl"
-      ? game.projection && Number.isFinite(game.projection.total) && game.projection.total > 15
-        ? game.projection.total
+      ? rawProj && Number.isFinite(rawProj.total) && rawProj.total > 15
+        ? rawProj.total
         : out.sport === "nfl"
           ? out.expected_total
           : 44.5
@@ -1632,19 +1646,20 @@ function enrichUsCatalogWithV6(params: {
     out.sport === "nba"
       ? msEval.resolvedFromState
         ? out.expected_margin
-        : game.projection
-          ? game.projection.home - game.projection.away
+        : rawProj
+          ? rawProj.home - rawProj.away
           : out.expected_margin
       : 0;
   const nbaSigmaMargin =
-    out.sport === "nba" ? out.sigma_margin_effective : nbaArtifactCfg.sigma_margin_base;
+    out.sport === "nba" ? out.sigma_margin_effective : NBA_V61_PHYSICS.sigmaMarginBase;
   const nbaExpectedTotal =
     out.sport === "nba"
       ? msEval.resolvedFromState
         ? out.expected_total
-        : game.projection?.total ?? out.expected_total
+        : rawProj?.total ?? out.expected_total
       : 0;
-  const nbaSigmaTotal = nbaArtifactCfg.sigma_total_base;
+  const nbaSigmaTotal = NBA_V61_PHYSICS.sigmaTotalBase;
+  void nbaArtifactCfg;
 
   const nbaCandidatesBySlug = new Map<string, NbaPlayerPropCandidateInput>();
   for (const cand of options.nbaPlayers ?? []) {
@@ -2274,6 +2289,7 @@ export function buildServerMatchPicksCatalog(
   let effectiveV5: MatchIntelligenceV5View | null = options.v5 ?? null;
   let socBundle: {
     readonly socEval: Soccer57V6MatchEvaluation;
+    readonly alreadyCalibratedByV61: boolean;
     readonly homeBand: EpistemicProbabilityBandV5;
     readonly drawBand: EpistemicProbabilityBandV5 | null;
     readonly awayBand: EpistemicProbabilityBandV5;
@@ -2302,8 +2318,10 @@ export function buildServerMatchPicksCatalog(
   let catalog = canFastRedactLockedVisitor ? buildMatchPicksCatalog(game, ctx) : null;
 
   if (!canFastRedactLockedVisitor || (catalog !== null && catalog.picks.length === 0 && hasForecast)) {
+    const pureModelAnchor = getPureModelPreKickoffAnchorV6(game.id);
     if (hasForecast && game.sport === "football") {
-      const rawX12 = game.x12;
+      const rawX12 = pureModelAnchor?.x12 ?? game.x12;
+      const rawProj = pureModelAnchor?.projection ?? game.projection;
       const sumX12 = rawX12 ? rawX12[0] + rawX12[1] + rawX12[2] : 0;
       const pHome = rawX12 && sumX12 > 0 ? rawX12[0] / sumX12 : 0.42;
       const pDraw = rawX12 && sumX12 > 0 ? rawX12[1] / sumX12 : 0.27;
@@ -2313,13 +2331,17 @@ export function buildServerMatchPicksCatalog(
         league: String(game.league),
         homeTeam: game.home.name,
         awayTeam: game.away.name,
+        homeTeamId: game.home.slug,
+        awayTeamId: game.away.slug,
         pHome,
         pDraw,
         pAway,
-        projectedHomeGoals: game.projection?.home ?? null,
-        projectedAwayGoals: game.projection?.away ?? null,
-        totalGoalsTarget: game.projection?.total ?? null,
+        projectedHomeGoals: rawProj?.home ?? null,
+        projectedAwayGoals: rawProj?.away ?? null,
+        totalGoalsTarget: rawProj?.total ?? null,
         refereeName: game.referee ?? game.preGame?.matchContext?.referee ?? null,
+        roundLabel: game.round,
+        neutralSite: game.neutralSite,
         mode: "matrix_4param",
         asianHandicapLines: SOCCER_AH_LINES_V6,
       });
@@ -2329,6 +2351,7 @@ export function buildServerMatchPicksCatalog(
       }
       socBundle = {
         socEval,
+        alreadyCalibratedByV61: Boolean(pureModelAnchor?.calibratedByV61),
         homeBand: built.homeBand,
         drawBand: built.drawBand,
         awayBand: built.awayBand,
@@ -2336,17 +2359,19 @@ export function buildServerMatchPicksCatalog(
     } else if (hasForecast) {
       const msSport = resolveSportKeyForMultisport(game.sport);
       if (msSport) {
-        const rawX12 = game.x12;
+        const rawX12 = pureModelAnchor?.x12 ?? game.x12;
+        const rawProj = pureModelAnchor?.projection ?? game.projection;
         const twoWay = rawX12 ? rawX12[0] + rawX12[2] : 0;
         const livePHome = rawX12 && twoWay > 0 ? clampProb(rawX12[0] / twoWay) : null;
         const expMargin =
-          game.projection && Number.isFinite(game.projection.home) && Number.isFinite(game.projection.away)
-            ? game.projection.home - game.projection.away
+          rawProj && Number.isFinite(rawProj.home) && Number.isFinite(rawProj.away)
+            ? rawProj.home - rawProj.away
             : null;
         const expTotal =
-          game.projection && Number.isFinite(game.projection.total) && game.projection.total > 0
-            ? game.projection.total
+          rawProj && Number.isFinite(rawProj.total) && rawProj.total > 0
+            ? rawProj.total
             : null;
+        const usRowAnchor = extractUsMarketAnchorFromRowsV61(markets, nowIso);
         const msEval = evaluateUsMultisportV6Match({
           sport: msSport,
           homeTeam: game.home.name,
@@ -2355,12 +2380,19 @@ export function buildServerMatchPicksCatalog(
           awayCode: game.away.code,
           gameDate: game.dayId || game.kickoffUtc.slice(0, 10),
           neutralSite: game.neutralSite,
-          totalLine: game.goalLine?.line ?? null,
+          totalLine: game.goalLine?.line ?? usRowAnchor?.marketTotalLine ?? null,
+          spreadLineHome: usRowAnchor?.marketSpreadHome ?? null,
           livePHomeAnchor: livePHome,
           expectedMarginOverride: expMargin,
           expectedTotalOverride: expTotal,
+          nhlGoalies: msSport === "nhl" ? extractNhlGoalieConfirmationV61(game.preGame) : null,
+          marketAnchor: null,
         });
-        const built = buildUsV6IntelligenceView(game, msEval, livePHome ?? msEval.outlook.p_home);
+        const built = buildUsV6IntelligenceView(
+          game,
+          msEval,
+          livePHome ?? msEval.modelOutlook.p_home,
+        );
         if (!effectiveV5) {
           effectiveV5 = built.view;
         }
@@ -2395,6 +2427,7 @@ export function buildServerMatchPicksCatalog(
           game,
           baseCatalog: catalog,
           socEval: socBundle.socEval,
+          alreadyCalibratedByV61: socBundle.alreadyCalibratedByV61,
           homeBand: socBundle.homeBand,
           drawBand: socBundle.drawBand,
           awayBand: socBundle.awayBand,

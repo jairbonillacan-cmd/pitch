@@ -19,7 +19,7 @@ import type {
 } from "@pitchlab/ui/types";
 import { PROPS_V6_SHARP_EV_CAP_PCT, PROPS_V6_SOFT_EV_CAP_PCT } from "./props-quant-v6";
 import {
-  calibratePlayableOddsV6,
+  calibrateGlobalOddsV61,
   type VennAbersPlayableEvaluationV60,
 } from "./spacetime-v6";
 
@@ -165,8 +165,8 @@ export function applyVennAbersPlayableCalibrationV6(
   league: string,
 ): PlayableVennAbersCalibrationResultV6 {
   const safeRaw = round4(clampProb(pRaw));
-  const va = calibratePlayableOddsV6({ pRaw: safeRaw, league });
-  const chosenP = va.inPlayableZone ? round4(clampProb(va.pCalibrated)) : safeRaw;
+  const va = calibrateGlobalOddsV61({ pRaw: safeRaw, league });
+  const chosenP = round4(clampProb(va.pCalibrated));
   const fair = probabilityToFairOdds(chosenP);
   const fairOdds = Math.max(1.01, fair.decimal);
   return Object.freeze({
@@ -201,18 +201,8 @@ export function calibrateVennAbersBinaryPartitionV6(
   const low = clampProb(1 - high);
   const vaHigh = applyVennAbersPlayableCalibrationV6(high, league);
   const vaLow = applyVennAbersPlayableCalibrationV6(low, league);
-
-  let calibratedHigh: number;
-  if (vaHigh.inPlayableZone && vaLow.inPlayableZone) {
-    const calSum = vaHigh.pCalibrated + vaLow.pCalibrated;
-    calibratedHigh = calSum > 0 ? vaHigh.pCalibrated / calSum : high;
-  } else if (vaHigh.inPlayableZone) {
-    calibratedHigh = vaHigh.pCalibrated;
-  } else if (vaLow.inPlayableZone) {
-    calibratedHigh = 1 - vaLow.pCalibrated;
-  } else {
-    calibratedHigh = high;
-  }
+  const calSum = vaHigh.pCalibrated + vaLow.pCalibrated;
+  const calibratedHigh = calSum > 0 ? vaHigh.pCalibrated / calSum : high;
 
   const pHigh = round4(clampProb(calibratedHigh));
   const pLow = round4(clampProb(1 - pHigh));

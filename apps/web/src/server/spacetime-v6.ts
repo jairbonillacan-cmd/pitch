@@ -1,8 +1,14 @@
+import fs from "node:fs";
+import path from "node:path";
 import { parseStrictFiniteNumber } from "@pitchlab/contracts";
 import { probabilityToFairOdds, type FairOdds } from "@pitchlab/spacetime";
 import {
+  anchorProbabilitiesLogLinearV61,
   buildSoccerMicroMatchOutlookV5,
   buildUnifiedMatchIntelligenceV6,
+  calibrateGlobalBinaryPartitionV61,
+  calibrateGlobalMonotoneV61,
+  calibrateGlobalThreeWayPartitionV61,
   calibratePlayableVennAbersLogitV60,
   computeConditionalBookingPointsV6,
   DEFAULT_SOCCER_V60_MAX_GOALS,
@@ -11,21 +17,29 @@ import {
   evaluateGoalkeeperSavesLinkedSgpV6,
   evaluateNhlEarlyPayoutDpV60,
   evaluatePlayerLinkedSgpV5,
+  evaluateProspectiveClvGateV61,
+  evaluateSoccer57V61,
   evaluateSoccerEarlyPayoutAndInPlay,
   evaluateStudentTSameGameParlayV5,
   evalNflSpreadFromPmfV60,
   evalNflTotalFromPmfV60,
-  nbMarginalPmfV60,
+  isSoccerKnockoutRoundV61,
+  LIVE_CAUSAL_STATE_V61_SCHEMA_VERSION,
+  MARKET_ANCHOR_WEIGHTS_V61,
+  NBA_V61_PHYSICS,
+  NFL_V61_PHYSICS,
+  NHL_V61_PHYSICS,
+  normalizeSoccerTeamKeyV61,
   PLAYABLE_ODDS_MAX_V60,
   PLAYABLE_ODDS_MIN_V60,
   projectMlbWalkforwardOutlookV60,
-  projectMultiSportMatchupFromStateV60,
-  projectNbaWalkforwardOutlookV60,
-  projectNflWalkforwardOutlookV60,
-  projectNhlWalkforwardOutlookV60,
+  projectMultiSportMatchupV61,
+  projectNbaWalkforwardV61,
+  projectNflWalkforwardV61,
+  projectNhlWalkforwardV61,
   projectSoccer57MatchV60,
-  recalibrateSoccer57PrekickoffV60,
   resolveOfficialPriorV6,
+  SOCCER_V61_DISPERSION_R,
   solveDiagonalScoreMatrix4ParamV60,
   solveNflDiscreteKeyTotalPmfV60,
   solveNflKeyMarginPmfV60,
@@ -39,27 +53,35 @@ import {
   type CoupledShotPositionSpecV6,
   type EarlyPayoutOutlookV60,
   type EpistemicConformalArtifactV51,
+  type GlobalMonotoneCalibrationResultV61,
   type GoalkeeperLinkedMatchOutcomeV6,
   type GoalkeeperSavesLinkedSgpInputV6,
   type InPlayEarlyPayoutArtifactV5,
+  type LiveCausalStateV61,
   type LiveFeedbackModelArtifactV52,
   type LogitSpaceMonotoneSplineSpecV6,
+  type MarketAnchorSourceV61,
   type MicroFeatureVectorInputV4,
   type MultiSportLeagueV60,
   type MultiSportModelArtifactV60,
   type MultiSportWalkforwardOutlookV60,
   type NflKeyMarginSolutionV60,
+  type NhlGoalieConfirmationInputV61,
   type OfficialsFreezeModelArtifactV6,
   type PostWalkforwardTeamStateV60,
   type ProjectSoccer57MatchInputV60,
   type PropsV6ModelArtifact,
+  type ProspectiveClvGateResultV61,
+  type ProspectiveClvObservationV61,
   type ResolvedOfficialPriorV6,
   type SgpCopulaArtifactV5,
   type SgpLegInput,
   type Soccer57MatchOutlookV60,
   type Soccer57ModelArtifactV60,
   type Soccer57PrekickoffRecalibratedOutlookV60,
+  type Soccer57V61Outlook,
   type SoccerEarlyPayoutAndInPlayResult,
+  type SoccerMarketAnchorInputV61,
   type SoccerMicroMatchOutlookV5,
   type SoccerMicroMetricKey,
   type SoccerMicroModelArtifactV5,
@@ -68,6 +90,7 @@ import {
   type UnifiedArtifactsBundleV6,
   type UnifiedMatchCanonicalInputV6,
   type UnifiedMatchIntelligenceV6,
+  type UsMarketAnchorInputV61,
   type UsPropMetricSpecV6,
   type UsPropsSportV6,
   type UsSportPropsConfigV6,
@@ -75,7 +98,7 @@ import {
   type VennAbersPlayableEvaluationV60,
 } from "@pitchlab/spacetime/v6";
 import type { SgpCopulaAuditView } from "@pitchlab/ui/types";
-import { readSpacetimeDataJson, teamScore } from "./spacetime";
+import { readSpacetimeDataJson, resolveSpacetimeDataDir, teamScore } from "./spacetime";
 
 interface RawCandidateRegistryJson {
   readonly schema_version: string;
@@ -208,8 +231,20 @@ const FILE_SOCCER_57_V6 = "model_soccer_57_v6_0_candidate.json";
 const FILE_SOCCER_MICRO_V5 = "model_soccer_micro_v5_0_candidate.json";
 const FILE_LIVE_FEEDBACK_V52 = "model_v5_2_live_feedback_candidate.json";
 const FILE_SGP_COPULA_V5 = "sgp_copula_v5_0_candidate.json";
+const FILE_LIVE_CAUSAL_STATE_V61 = "live_causal_state_v6_1.json";
 
 export {
+  anchorProbabilitiesLogLinearV61,
+  calibrateGlobalBinaryPartitionV61,
+  calibrateGlobalMonotoneV61,
+  calibrateGlobalThreeWayPartitionV61,
+  evaluateProspectiveClvGateV61,
+  isSoccerKnockoutRoundV61,
+  MARKET_ANCHOR_WEIGHTS_V61,
+  NBA_V61_PHYSICS,
+  NFL_V61_PHYSICS,
+  NHL_V61_PHYSICS,
+  normalizeSoccerTeamKeyV61,
   PLAYABLE_ODDS_MAX_V60,
   PLAYABLE_ODDS_MIN_V60,
   type CoherentSoccerMarketsV60,
@@ -219,25 +254,35 @@ export {
   type ConditionalBookingPointsResultV6,
   type ConfederationGroupV60,
   type EarlyPayoutOutlookV60,
+  type GlobalMonotoneCalibrationResultV61,
   type GoalkeeperLinkedMatchOutcomeV6,
   type GoalkeeperSavesLinkedSgpInputV6,
+  type LiveCausalStateV61,
   type LiveFeedbackModelArtifactV52,
+  type MarketAnchorSourceV61,
   type MultiSportLeagueV60,
   type MultiSportModelArtifactV60,
   type MultiSportWalkforwardOutlookV60,
+  type NhlGoalieConfirmationInputV61,
   type OfficialsFreezeModelArtifactV6,
   type PropsV6ModelArtifact,
+  type ProspectiveClvGateResultV61,
+  type ProspectiveClvObservationV61,
   type ResolvedOfficialPriorV6,
   type SgpLegInput,
   type Soccer57MatchOutlookV60,
   type Soccer57ModelArtifactV60,
   type Soccer57PrekickoffRecalibratedOutlookV60,
+  type Soccer57V61Outlook,
+  type SoccerEarlyPayoutAndInPlayResult,
+  type SoccerMarketAnchorInputV61,
   type SoccerMicroMatchOutlookV5,
   type SpreadLineProjectionV60,
   type TotalLineProjectionV60,
   type UnifiedArtifactsBundleV6,
   type UnifiedMatchCanonicalInputV6,
   type UnifiedMatchIntelligenceV6,
+  type UsMarketAnchorInputV61,
   type VennAbersPlayableEvaluationV60,
 };
 
@@ -664,6 +709,7 @@ let multisportArtifactMemo: MultiSportModelArtifactV60 | null = null;
 let officialsArtifactMemo: OfficialsFreezeModelArtifactV6 | null = null;
 let propsArtifactMemo: PropsV6ModelArtifact | null = null;
 let liveFeedbackArtifactMemo: LiveFeedbackModelArtifactV52 | null = null;
+let liveCausalStateV61Memo: LiveCausalStateV61 | null | undefined;
 let epistemicArtifactMemo: EpistemicConformalArtifactV51 | null = null;
 let inplayArtifactMemo: InPlayEarlyPayoutArtifactV5 | null = null;
 let microArtifactMemo: SoccerMicroModelArtifactV5 | null = null;
@@ -899,6 +945,37 @@ export function getLiveFeedbackArtifactV52(): LiveFeedbackModelArtifactV52 {
   return liveFeedbackArtifactMemo;
 }
 
+export function getLiveCausalStateV61(): LiveCausalStateV61 | null {
+  if (liveCausalStateV61Memo !== undefined) return liveCausalStateV61Memo;
+  try {
+    const filePath = path.join(resolveSpacetimeDataDir(), FILE_LIVE_CAUSAL_STATE_V61);
+    if (!fs.existsSync(filePath)) {
+      liveCausalStateV61Memo = null;
+      return null;
+    }
+    const parsed = JSON.parse(fs.readFileSync(filePath, "utf8")) as LiveCausalStateV61;
+    if (
+      !parsed ||
+      parsed.schema_version !== LIVE_CAUSAL_STATE_V61_SCHEMA_VERSION ||
+      !parsed.soccer ||
+      !parsed.multisport
+    ) {
+      liveCausalStateV61Memo = null;
+      return null;
+    }
+    liveCausalStateV61Memo = parsed;
+    return parsed;
+  } catch (err) {
+    void err;
+    liveCausalStateV61Memo = null;
+    return null;
+  }
+}
+
+export function resetLiveCausalStateV61MemoForTests(): void {
+  liveCausalStateV61Memo = undefined;
+}
+
 export function getUnifiedArtifactsBundleV6(): UnifiedArtifactsBundleV6 {
   if (!unifiedArtifactsBundleMemo) {
     unifiedArtifactsBundleMemo = Object.freeze({
@@ -961,19 +1038,43 @@ export function calibratePlayableOddsV6(params: {
   );
 }
 
+export function calibrateGlobalOddsV61(params: {
+  readonly pRaw: number;
+  readonly league: string;
+}): GlobalMonotoneCalibrationResultV61 {
+  const compSpec = getSoccer57CompetitionSpecV6(params.league);
+  const isExpansionOrCup = compSpec
+    ? Boolean(compSpec.is_cup || compSpec.confederation_group !== "UEFA_TOP")
+    : true;
+  return calibrateGlobalMonotoneV61(
+    params.pRaw,
+    isExpansionOrCup,
+    getSoccer57ArtifactV6().venn_abers_playable_calibrator,
+  );
+}
+
 export function recalibrateSoccer57MatchServerV6(params: {
   readonly league: string;
   readonly rawProjHome: number;
   readonly rawProjAway: number;
   readonly rawX12: readonly number[];
+  readonly homeTeam?: string | null;
+  readonly awayTeam?: string | null;
+  readonly homeTeamId?: string | null;
+  readonly awayTeamId?: string | null;
+  readonly neutralSite?: boolean;
+  readonly roundLabel?: string | null;
+  readonly marketAnchor?: SoccerMarketAnchorInputV61 | null;
   readonly causalLeagueEnvGoals?: number | null;
-}): Soccer57PrekickoffRecalibratedOutlookV60 | null {
+}): Soccer57V61Outlook | null {
   const slug = normalizeLeagueSlugV6(params.league);
   const soccer57Artifact = getSoccer57ArtifactV6();
   if (!hasOwn(soccer57Artifact.competitions, slug)) {
     return null;
   }
   const compSpec = soccer57Artifact.competitions[slug]!;
+  const liveState = getLiveCausalStateV61();
+  const liveLeague = liveState?.soccer.leagues[slug];
   const liveFeedbackArtifact = getLiveFeedbackArtifactV52();
   const envFromFeedback = hasOwn(liveFeedbackArtifact.league_scoring_environments_2026, slug)
     ? liveFeedbackArtifact.league_scoring_environments_2026[slug]?.shrunk_env_goals
@@ -981,15 +1082,25 @@ export function recalibrateSoccer57MatchServerV6(params: {
   const causalEnv =
     typeof params.causalLeagueEnvGoals === "number" && Number.isFinite(params.causalLeagueEnvGoals)
       ? params.causalLeagueEnvGoals
-      : compSpec.causal_env_goals_final ?? envFromFeedback ?? 2.7;
+      : liveLeague && liveLeague.games_ingested > 0
+        ? liveLeague.shrunk_env_goals
+        : compSpec.causal_env_goals_final ?? envFromFeedback ?? 2.7;
 
-  return recalibrateSoccer57PrekickoffV60({
+  return evaluateSoccer57V61({
     league: slug,
+    homeTeam: params.homeTeam ?? null,
+    awayTeam: params.awayTeam ?? null,
+    homeTeamId: params.homeTeamId ?? null,
+    awayTeamId: params.awayTeamId ?? null,
     rawProjHome: params.rawProjHome,
     rawProjAway: params.rawProjAway,
     rawX12: params.rawX12,
+    neutralSite: params.neutralSite ?? false,
+    roundLabel: params.roundLabel ?? null,
     causalLeagueEnvGoals: causalEnv,
-    artifact: soccer57Artifact,
+    marketAnchor: params.marketAnchor ?? null,
+    soccer57Artifact,
+    liveState,
   });
 }
 
@@ -1061,6 +1172,8 @@ export interface EvaluateSoccer57V6MatchInput {
   readonly league: string;
   readonly homeTeam: string;
   readonly awayTeam: string;
+  readonly homeTeamId?: string | null;
+  readonly awayTeamId?: string | null;
   readonly pHome: number;
   readonly pDraw: number;
   readonly pAway: number;
@@ -1068,7 +1181,11 @@ export interface EvaluateSoccer57V6MatchInput {
   readonly projectedAwayGoals?: number | null;
   readonly totalGoalsTarget?: number | null;
   readonly refereeName?: string | null;
-  readonly mode?: "matrix_4param" | "prekickoff_recalibration";
+  readonly roundLabel?: string | null;
+  readonly neutralSite?: boolean;
+  readonly marketAnchor?: SoccerMarketAnchorInputV61 | null;
+  readonly useLiveTeamState?: boolean;
+  readonly mode?: "matrix_4param" | "prekickoff_recalibration" | "v61_live_walkforward";
   readonly causalLeagueEnvGoals?: number | null;
   readonly asianHandicapLines?: readonly number[];
 }
@@ -1080,12 +1197,15 @@ export interface Soccer57V6MatchEvaluation {
   readonly competitionStatus: CompetitionStatusV60;
   readonly isExpansionOrCup: boolean;
   readonly divCode: string;
+  readonly usedLiveWalkforward: boolean;
+  readonly marketAnchorSource: MarketAnchorSourceV61 | null;
   readonly muHome: number;
   readonly muAway: number;
   readonly rhoEff: number;
   readonly dispersionR: number;
   readonly totalGoalsTarget: number;
   readonly expectedTotalImplied: number;
+  readonly modelMarkets: CoherentSoccerMarketsV60;
   readonly markets: CoherentSoccerMarketsV60;
   readonly asianHandicap: readonly AsianHandicapLineV6[];
   readonly playableVennAbers: {
@@ -1099,65 +1219,6 @@ export interface Soccer57V6MatchEvaluation {
   readonly microMarkets: SoccerMicroMatchOutlookV5;
   readonly earlyPayout2Goals: SoccerEarlyPayoutAndInPlayResult["earlyPayout2Goals"];
   readonly inPlayPregameAnchor: SoccerEarlyPayoutAndInPlayResult;
-}
-
-function reconstructDiagonalScoreMatrixV6(params: {
-  readonly muHome: number;
-  readonly muAway: number;
-  readonly rhoEff: number;
-  readonly dispersionR: number;
-  readonly pHome: number;
-  readonly pDraw: number;
-  readonly pAway: number;
-}): readonly (readonly number[])[] {
-  const mg = DEFAULT_SOCCER_V60_MAX_GOALS;
-  const size = mg + 1;
-  const pmfH = nbMarginalPmfV60(params.muHome, params.dispersionR, mg);
-  const pmfA = nbMarginalPmfV60(params.muAway, params.dispersionR, mg);
-  const ph0 = Math.max(params.pHome, 1e-9);
-  const pd0 = clampValue(params.pDraw, 1e-6, 0.96);
-  const pa0 = Math.max(params.pAway, 1e-9);
-  const sp = ph0 + pd0 + pa0;
-  const pH = ph0 / sp;
-  const pD = pd0 / sp;
-  const pA = pa0 / sp;
-
-  const baseMat: number[][] = [];
-  let sumUpper = 0;
-  let sumDiag = 0;
-  let sumLower = 0;
-  for (let h = 0; h < size; h += 1) {
-    const row: number[] = [];
-    const phV = pmfH[h] ?? 0;
-    for (let a = 0; a < size; a += 1) {
-      let base = phV * (pmfA[a] ?? 0);
-      if (h === 0 && a === 0) {
-        base *= Math.max(1 - params.muHome * params.muAway * params.rhoEff, 1e-9);
-      } else if (h === 0 && a === 1) {
-        base *= Math.max(1 + params.muHome * params.rhoEff, 1e-9);
-      } else if (h === 1 && a === 0) {
-        base *= Math.max(1 + params.muAway * params.rhoEff, 1e-9);
-      } else if (h === 1 && a === 1) {
-        base *= Math.max(1 - params.rhoEff, 1e-9);
-      }
-      row.push(base);
-      if (h > a) sumUpper += base;
-      else if (h === a) sumDiag += base;
-      else sumLower += base;
-    }
-    baseMat.push(row);
-  }
-
-  const wUpper = pH / Math.max(sumUpper, 1e-15);
-  const wDiag = pD / Math.max(sumDiag, 1e-15);
-  const wLower = pA / Math.max(sumLower, 1e-15);
-  return Object.freeze(
-    baseMat.map((row, h) =>
-      Object.freeze(
-        row.map((base, a) => base * (h === a ? wDiag : h > a ? wUpper : wLower)),
-      ),
-    ),
-  );
 }
 
 export function evaluateSoccer57V6Match(
@@ -1191,11 +1252,11 @@ export function evaluateSoccer57V6Match(
         : clampValue(compSpec?.causal_env_goals_final ?? 2.65, 1.2, 4.95);
 
   const rhoPrior = compSpec?.rho_prior ?? -0.105;
-  const dispersionR = compSpec?.dispersion_r ?? 500;
+  const dispersionR = Math.min(compSpec?.dispersion_r ?? SOCCER_V61_DISPERSION_R, SOCCER_V61_DISPERSION_R);
 
-  let rec: Soccer57PrekickoffRecalibratedOutlookV60 | null = null;
+  let rec: Soccer57V61Outlook | null = null;
   if (
-    input.mode === "prekickoff_recalibration" &&
+    (input.mode === "prekickoff_recalibration" || input.mode === "v61_live_walkforward") &&
     isRegisteredLeague &&
     typeof input.projectedHomeGoals === "number" &&
     typeof input.projectedAwayGoals === "number" &&
@@ -1204,11 +1265,23 @@ export function evaluateSoccer57V6Match(
     input.projectedHomeGoals > 0 &&
     input.projectedAwayGoals > 0
   ) {
+    const passTeams = input.mode === "v61_live_walkforward" || Boolean(input.useLiveTeamState);
     rec = recalibrateSoccer57MatchServerV6({
       league: slug,
       rawProjHome: input.projectedHomeGoals,
       rawProjAway: input.projectedAwayGoals,
       rawX12: [normH, normD, normA],
+      ...(passTeams
+        ? {
+            homeTeam: input.homeTeam,
+            awayTeam: input.awayTeam,
+            homeTeamId: input.homeTeamId ?? null,
+            awayTeamId: input.awayTeamId ?? null,
+          }
+        : {}),
+      neutralSite: input.neutralSite ?? false,
+      roundLabel: input.roundLabel ?? null,
+      marketAnchor: input.marketAnchor ?? null,
       causalLeagueEnvGoals: input.causalLeagueEnvGoals,
     });
   }
@@ -1219,9 +1292,12 @@ export function evaluateSoccer57V6Match(
   let solvedDispersionR: number;
   let totalGoalsTarget: number;
   let expectedTotalImplied: number;
+  let modelMarkets: CoherentSoccerMarketsV60;
   let markets: CoherentSoccerMarketsV60;
   let playableVennAbers: Soccer57V6MatchEvaluation["playableVennAbers"];
   let scoreMatrix: readonly (readonly number[])[];
+  let usedLiveWalkforward = false;
+  let marketAnchorSource: MarketAnchorSourceV61 | null = null;
 
   if (rec) {
     muHome = rec.muHome;
@@ -1230,17 +1306,12 @@ export function evaluateSoccer57V6Match(
     solvedDispersionR = rec.dispersionR;
     totalGoalsTarget = rec.totalGoalsTarget;
     expectedTotalImplied = rec.expectedTotalImplied;
+    modelMarkets = rec.modelMarkets;
     markets = rec.markets;
     playableVennAbers = rec.playableVennAbers;
-    scoreMatrix = reconstructDiagonalScoreMatrixV6({
-      muHome: rec.muHome,
-      muAway: rec.muAway,
-      rhoEff: rec.rhoEff,
-      dispersionR: rec.dispersionR,
-      pHome: rec.pHomeTarget,
-      pDraw: rec.pDrawTarget,
-      pAway: rec.pAwayTarget,
-    });
+    scoreMatrix = rec.matrix;
+    usedLiveWalkforward = rec.usedLiveWalkforward;
+    marketAnchorSource = rec.marketAnchorSource;
   } else {
     totalGoalsTarget = defaultTotal;
     const solved = solveDiagonalScoreMatrix4ParamV60({
@@ -1258,14 +1329,15 @@ export function evaluateSoccer57V6Match(
     rhoEff = solved.rhoEff;
     solvedDispersionR = solved.dispersionR;
     expectedTotalImplied = solved.expectedTotalImplied;
-    markets = deriveCoherentSoccerMarketsV60(solved.matrix);
+    modelMarkets = deriveCoherentSoccerMarketsV60(solved.matrix);
+    markets = modelMarkets;
     const vaCfg = getSoccer57ArtifactV6().venn_abers_playable_calibrator;
     playableVennAbers = Object.freeze({
-      home: calibratePlayableVennAbersLogitV60(markets["1x2"].home, isExpansionOrCup, vaCfg),
-      away: calibratePlayableVennAbersLogitV60(markets["1x2"].away, isExpansionOrCup, vaCfg),
-      over25: calibratePlayableVennAbersLogitV60(markets.totals_2_5.over, isExpansionOrCup, vaCfg),
-      under25: calibratePlayableVennAbersLogitV60(markets.totals_2_5.under, isExpansionOrCup, vaCfg),
-      bttsYes: calibratePlayableVennAbersLogitV60(markets.btts.yes, isExpansionOrCup, vaCfg),
+      home: calibrateGlobalMonotoneV61(markets["1x2"].home, isExpansionOrCup, vaCfg),
+      away: calibrateGlobalMonotoneV61(markets["1x2"].away, isExpansionOrCup, vaCfg),
+      over25: calibrateGlobalMonotoneV61(markets.totals_2_5.over, isExpansionOrCup, vaCfg),
+      under25: calibrateGlobalMonotoneV61(markets.totals_2_5.under, isExpansionOrCup, vaCfg),
+      bttsYes: calibrateGlobalMonotoneV61(markets.btts.yes, isExpansionOrCup, vaCfg),
     });
     scoreMatrix = solved.matrix;
   }
@@ -1346,12 +1418,15 @@ export function evaluateSoccer57V6Match(
     competitionStatus: compStatus,
     isExpansionOrCup,
     divCode,
+    usedLiveWalkforward,
+    marketAnchorSource,
     muHome,
     muAway,
     rhoEff,
     dispersionR: solvedDispersionR,
     totalGoalsTarget,
     expectedTotalImplied,
+    modelMarkets,
     markets,
     asianHandicap,
     playableVennAbers,
@@ -1502,9 +1577,17 @@ export function tryProjectMultiSportFromStateV6(params: {
   readonly neutralSite?: boolean;
   readonly totalLine?: number | null;
   readonly spreadLineHome?: number | null;
+  readonly nhlGoalies?: NhlGoalieConfirmationInputV61 | null;
+  readonly marketAnchor?: UsMarketAnchorInputV61 | null;
 }): {
   readonly homeCode: string;
   readonly awayCode: string;
+  readonly usedLiveState: boolean;
+  readonly pHomeModel: number;
+  readonly pHomePublished: number;
+  readonly marketAnchorSource: MarketAnchorSourceV61 | null;
+  readonly nflEpaApplied: boolean;
+  readonly modelOutlook: MultiSportWalkforwardOutlookV60;
   readonly outlook: MultiSportWalkforwardOutlookV60;
 } | null {
   const homeCode = resolveMultiSportTeamCodeSafeV6(
@@ -1529,7 +1612,7 @@ export function tryProjectMultiSportFromStateV6(params: {
     return null;
   }
 
-  const outlook = projectMultiSportMatchupFromStateV60({
+  const projected = projectMultiSportMatchupV61({
     sport: params.sport,
     homeTeam: homeCode,
     awayTeam: awayCode,
@@ -1541,13 +1624,22 @@ export function tryProjectMultiSportFromStateV6(params: {
     ...(typeof params.spreadLineHome === "number" && Number.isFinite(params.spreadLineHome)
       ? { spreadLineHome: params.spreadLineHome }
       : {}),
+    nhlGoalies: params.nhlGoalies ?? null,
+    marketAnchor: params.marketAnchor ?? null,
     artifact: multisportArtifact,
+    liveState: getLiveCausalStateV61(),
   });
 
   return Object.freeze({
     homeCode,
     awayCode,
-    outlook,
+    usedLiveState: projected.usedLiveState,
+    pHomeModel: projected.pHomeModel,
+    pHomePublished: projected.pHomePublished,
+    marketAnchorSource: projected.marketAnchorSource,
+    nflEpaApplied: projected.nflEpaApplied,
+    modelOutlook: projected.modelOutlook,
+    outlook: projected.outlook,
   });
 }
 
@@ -1624,13 +1716,21 @@ export interface EvaluateUsMultisportV6MatchInput {
   readonly expectedTotalOverride?: number | null;
   readonly isIndoor?: boolean;
   readonly isTurf?: boolean;
+  readonly nhlGoalies?: NhlGoalieConfirmationInputV61 | null;
+  readonly marketAnchor?: UsMarketAnchorInputV61 | null;
 }
 
 export interface UsMultisportV6MatchEvaluation {
   readonly sport: MultiSportLeagueV60;
   readonly resolvedFromState: boolean;
+  readonly usedLiveState: boolean;
   readonly homeCode: string | null;
   readonly awayCode: string | null;
+  readonly pHomeModel: number;
+  readonly pHomePublished: number;
+  readonly marketAnchorSource: MarketAnchorSourceV61 | null;
+  readonly nflEpaApplied: boolean;
+  readonly modelOutlook: MultiSportWalkforwardOutlookV60;
   readonly outlook: MultiSportWalkforwardOutlookV60;
   readonly earlyPayoutAnchored: EarlyPayoutOutlookV60;
   readonly earlyPayoutValidatedOos: boolean;
@@ -1649,18 +1749,32 @@ export function evaluateUsMultisportV6Match(
     neutralSite: params.neutralSite ?? false,
     totalLine: params.totalLine ?? null,
     spreadLineHome: params.spreadLineHome ?? null,
+    nhlGoalies: params.nhlGoalies ?? null,
+    marketAnchor: params.marketAnchor ?? null,
   });
 
   let outlook: MultiSportWalkforwardOutlookV60;
+  let modelOutlook: MultiSportWalkforwardOutlookV60;
   let resolvedFromState = false;
+  let usedLiveState = false;
   let homeCode: string | null = null;
   let awayCode: string | null = null;
+  let pHomeModel = 0.5;
+  let pHomePublished = 0.5;
+  let marketAnchorSource: MarketAnchorSourceV61 | null = null;
+  let nflEpaApplied = false;
 
   if (fromState) {
     outlook = fromState.outlook;
+    modelOutlook = fromState.modelOutlook;
     resolvedFromState = true;
+    usedLiveState = fromState.usedLiveState;
     homeCode = fromState.homeCode;
     awayCode = fromState.awayCode;
+    pHomeModel = fromState.pHomeModel;
+    pHomePublished = fromState.pHomePublished;
+    marketAnchorSource = fromState.marketAnchorSource;
+    nflEpaApplied = fromState.nflEpaApplied;
   } else if (params.sport === "mlb") {
     outlook = projectMlbWalkforwardOutlookV60(
       {
@@ -1671,18 +1785,32 @@ export function evaluateUsMultisportV6Match(
       },
       getMultisportArtifactV6(),
     );
+    modelOutlook = outlook;
+    pHomeModel = outlook.p_home;
+    pHomePublished = outlook.p_home;
   } else if (params.sport === "nhl") {
-    outlook = projectNhlWalkforwardOutlookV60(
+    outlook = projectNhlWalkforwardV61(
       {
         neutral_site: params.neutralSite ?? false,
+        home_goalie_confirmed: Boolean(params.nhlGoalies?.homeConfirmed ?? false),
+        away_goalie_confirmed: Boolean(params.nhlGoalies?.awayConfirmed ?? false),
+        ...(typeof params.nhlGoalies?.homeSvPct === "number"
+          ? { home_goalie_sv_pct: params.nhlGoalies.homeSvPct }
+          : {}),
+        ...(typeof params.nhlGoalies?.awaySvPct === "number"
+          ? { away_goalie_sv_pct: params.nhlGoalies.awaySvPct }
+          : {}),
         ...(typeof params.totalLine === "number" && Number.isFinite(params.totalLine)
           ? { total_line: params.totalLine }
           : {}),
       },
       getMultisportArtifactV6(),
     );
+    modelOutlook = outlook;
+    pHomeModel = outlook.p_home;
+    pHomePublished = outlook.p_home;
   } else if (params.sport === "nba") {
-    outlook = projectNbaWalkforwardOutlookV60(
+    outlook = projectNbaWalkforwardV61(
       {
         neutral_site: params.neutralSite ?? false,
         structural_margin_override: params.expectedMarginOverride ?? null,
@@ -1692,19 +1820,44 @@ export function evaluateUsMultisportV6Match(
       },
       getMultisportArtifactV6(),
     );
+    modelOutlook = outlook;
+    pHomeModel = outlook.p_home;
+    pHomePublished = outlook.p_home;
   } else {
-    outlook = projectNflWalkforwardOutlookV60(
+    modelOutlook = projectNflWalkforwardV61(
       {
         neutral_site: params.neutralSite ?? false,
         is_indoor: params.isIndoor ?? false,
         is_turf: params.isTurf ?? false,
         expected_margin_override: params.expectedMarginOverride ?? null,
         expected_total_override: params.expectedTotalOverride ?? null,
+        market_spread_home_anchor: null,
+        market_total_line_anchor: null,
         spread_line_home: params.spreadLineHome ?? null,
         total_line: params.totalLine ?? null,
       },
       getMultisportArtifactV6(),
     );
+    outlook =
+      params.marketAnchor?.marketSpreadHome !== undefined ||
+      params.marketAnchor?.marketTotalLine !== undefined
+        ? projectNflWalkforwardV61(
+            {
+              neutral_site: params.neutralSite ?? false,
+              is_indoor: params.isIndoor ?? false,
+              is_turf: params.isTurf ?? false,
+              expected_margin_override: params.expectedMarginOverride ?? null,
+              expected_total_override: params.expectedTotalOverride ?? null,
+              market_spread_home_anchor: params.marketAnchor?.marketSpreadHome ?? null,
+              market_total_line_anchor: params.marketAnchor?.marketTotalLine ?? null,
+              spread_line_home: params.spreadLineHome ?? null,
+              total_line: params.totalLine ?? null,
+            },
+            getMultisportArtifactV6(),
+          )
+        : modelOutlook;
+    pHomeModel = modelOutlook.p_home;
+    pHomePublished = outlook.p_home;
   }
 
   const pHomeAnchor =
@@ -1727,8 +1880,14 @@ export function evaluateUsMultisportV6Match(
   return Object.freeze({
     sport: params.sport,
     resolvedFromState,
+    usedLiveState,
     homeCode,
     awayCode,
+    pHomeModel,
+    pHomePublished,
+    marketAnchorSource,
+    nflEpaApplied,
+    modelOutlook,
     outlook,
     earlyPayoutAnchored,
     earlyPayoutValidatedOos: isEarlyPayoutValidatedOosV6(earlyPayoutAnchored),

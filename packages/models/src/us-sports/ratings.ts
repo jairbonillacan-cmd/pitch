@@ -42,13 +42,13 @@ export interface NbaOptions {
 }
 export const NBA_DEFAULTS: NbaOptions = {
   leaguePoints: 114,
-  homeAdvantage: 2.4,
-  k: 0.06,
+  homeAdvantage: 2.15,
+  k: 0.045,
   seasonRegression: 0.35,
-  sigmaMargin: 11.8,
-  backToBack: 1.6,
-  wellRested: 0.4,
-  altitudeBonus: 1.2,
+  sigmaMargin: 14.3,
+  backToBack: 1.55,
+  wellRested: 0.35,
+  altitudeBonus: 1.0,
   altitudeTeams: ["Denver Nuggets", "Utah Jazz"],
 };
 export interface NbaTracker {
@@ -127,12 +127,12 @@ export interface NhlOptions {
   maxGoals: number;
 }
 export const NHL_DEFAULTS: NhlOptions = {
-  leagueGoals: 2.9,
-  homeAdvantage: 0.05,
-  k: 0.04,
+  leagueGoals: 2.95,
+  homeAdvantage: 0.036,
+  k: 0.035,
   seasonRegression: 0.3,
   backToBack: 0.06,
-  overtimeTilt: 0.5,
+  overtimeTilt: 0.25,
   maxGoals: 12,
 };
 export interface NhlPrediction extends UsPrediction {

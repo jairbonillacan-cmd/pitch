@@ -7,6 +7,7 @@
     ".": "./index.ts",
     "./v5": "./src/v5_index.ts",
     "./v6": "./src/v6_index.ts",
+    "./v6-1": "./src/v6_1_engine.ts",
     "./data/*": "./data/*"
   },
   "scripts": {

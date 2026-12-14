@@ -103,6 +103,7 @@ export function parseOddsRefreshCliFlags(argv: readonly string[]): OddsRefreshCl
 async function refreshNbaRichOddsAndProps(
   now: Date,
   nowIso: string,
+  fastPrekickoffOnly: boolean,
 ): Promise<{ marketLines: number; propSeeds: number } | null> {
   const bzzoiroCfg = readProviderConfigs().bzzoiro;
   if (!bzzoiroCfg.enabled || process.env.PITCHLAB_OFFLINE === "1") return null;
@@ -160,9 +161,9 @@ async function refreshNbaRichOddsAndProps(
     includeStandings: false,
     includePregame: false,
     includeOdds: true,
-    includePlayerProps: bzzoiroCfg.unlimitedQuota === true,
-    maxEvents: bzzoiroCfg.unlimitedQuota ? 18 : 12,
-    maxTeamsForProps: bzzoiroCfg.unlimitedQuota ? 16 : 0,
+    includePlayerProps: !fastPrekickoffOnly && bzzoiroCfg.unlimitedQuota === true,
+    maxEvents: fastPrekickoffOnly ? 10 : bzzoiroCfg.unlimitedQuota ? 18 : 12,
+    maxTeamsForProps: !fastPrekickoffOnly && bzzoiroCfg.unlimitedQuota ? 16 : 0,
     maxPlayersPerTeam: 8,
   });
   const writeLinesRes = writeUsMarketLinesSnapshotFile({
@@ -253,18 +254,28 @@ async function refreshUsTheOddsApiMarketLines(
   nowMs: number,
   nowIso: string,
   skipNba: boolean,
+  fastPrekickoffOnly: boolean,
 ): Promise<{ leaguesUpdated: number; totalLines: number; skipped: Record<string, string> } | null> {
   const apiKey = process.env.THE_ODDS_API_KEY?.trim() ?? "";
   if (!apiKey || process.env.PITCHLAB_OFFLINE === "1") return null;
 
-  const leagues: readonly UsOddsLeague[] = skipNba ? ["nhl", "mlb"] : ["nba", "nhl", "mlb"];
+  const leagues: readonly UsOddsLeague[] = skipNba
+    ? ["nhl", "mlb", "nfl"]
+    : ["nba", "nhl", "mlb", "nfl"];
   const targetsByLeague: Partial<Record<UsOddsLeague, UsSnapshotGameTarget[]>> = {};
   const activeIdsByLeague = new Map<UsOddsLeague, Set<string>>();
 
   for (const league of leagues) {
     const snap = loadPreviousSnapshot(SNAPSHOTS_ROOT, league);
     const upcoming = (snap?.games ?? []).filter((g) => g.status !== "final");
-    targetsByLeague[league] = upcoming.map((g) => ({
+    const hasImminentGame =
+      !fastPrekickoffOnly ||
+      upcoming.some((g) => {
+        const mins = (Date.parse(g.startTime) - nowMs) / 60_000;
+        return Number.isFinite(mins) && mins >= -15 && mins <= 150;
+      });
+    const scoped = hasImminentGame ? upcoming : [];
+    targetsByLeague[league] = scoped.map((g) => ({
       id: g.id,
       startTime: g.startTime,
       home: { id: g.home.id, name: g.home.name },
@@ -300,6 +311,79 @@ async function refreshUsTheOddsApiMarketLines(
     }
   }
   return { leaguesUpdated, totalLines, skipped: res.skipped };
+}
+
+function materializeNflMarketLinesFromLedger(
+  nowMs: number,
+  nowIso: string,
+): { wrote: boolean; totalLines: number } {
+  const nflSnap = loadPreviousSnapshot(SNAPSHOTS_ROOT, "nfl");
+  const upcoming = (nflSnap?.games ?? []).filter((g) => g.status !== "final");
+  if (upcoming.length === 0) return { wrote: false, totalLines: 0 };
+  const ledger = loadQuotesLatestLedger(QUOTES_LATEST_PATH);
+  const ticks = (ledger?.ticks ?? []).filter((t) => String(t.league).toUpperCase() === "NFL");
+  if (ticks.length === 0) return { wrote: false, totalLines: 0 };
+
+  const activeIds = new Set(upcoming.map((g) => g.id));
+  const incomingLines: Array<{
+    readonly gameId: string;
+    readonly homeName: string;
+    readonly awayName: string;
+    readonly market: "moneyline" | "spread" | "totals";
+    readonly outcome: "home" | "away" | "over" | "under";
+    readonly line: number | null;
+    readonly book: string;
+    readonly decimal: number;
+    readonly capturedAtUtc: string;
+  }> = [];
+
+  for (const tick of ticks) {
+    const startMs = Date.parse(tick.ts_event_start);
+    const match = upcoming.find((g) => {
+      const delta = Math.abs(Date.parse(g.startTime) - startMs);
+      if (!Number.isFinite(delta) || delta > 18 * 3_600_000) return false;
+      const evLow = tick.event_id.toLowerCase();
+      const homeTail = g.home.id.split(".")[1] ?? g.home.id;
+      const awayTail = g.away.id.split(".")[1] ?? g.away.id;
+      return evLow.includes(homeTail.toLowerCase()) && evLow.includes(awayTail.toLowerCase());
+    });
+    if (!match) continue;
+    const mRaw = String(tick.market).toLowerCase();
+    const market: "moneyline" | "spread" | "totals" | null =
+      mRaw === "moneyline" || mRaw === "h2h"
+        ? "moneyline"
+        : mRaw === "spread" || mRaw === "spreads"
+          ? "spread"
+          : mRaw === "totals" || mRaw === "total"
+            ? "totals"
+            : null;
+    const sRaw = String(tick.selection).toLowerCase();
+    const outcome: "home" | "away" | "over" | "under" | null =
+      sRaw === "home" || sRaw === "away" || sRaw === "over" || sRaw === "under" ? sRaw : null;
+    if (!market || !outcome) continue;
+    incomingLines.push({
+      gameId: match.id,
+      homeName: match.home.name,
+      awayName: match.away.name,
+      market,
+      outcome,
+      line: typeof tick.line === "number" && Number.isFinite(tick.line) ? tick.line : null,
+      book: tick.book,
+      decimal: tick.price_decimal,
+      capturedAtUtc: tick.ts_captured,
+    });
+  }
+
+  if (incomingLines.length === 0) return { wrote: false, totalLines: 0 };
+  const writeRes = writeUsMarketLinesSnapshotFile({
+    snapshotsRoot: SNAPSHOTS_ROOT,
+    league: "nfl",
+    incomingLines,
+    activeGameIds: activeIds,
+    updatedAtIso: nowIso,
+    nowMs,
+  });
+  return { wrote: writeRes.wrote, totalLines: writeRes.totalLines };
 }
 
 async function main(): Promise<void> {
@@ -417,6 +501,12 @@ async function main(): Promise<void> {
       console.log(
         `[odds:refresh] Resultado: validTicks=${regen.validTicksCount}, conCuotaVigente=${regen.nWithFreshQuotesLt72h}/${regen.nOutlooksTotal} (cobertura=${regen.nUpcomingFixturesCovered}/${regen.nUpcomingFixturesSeen}, status=${regen.captureStatus}), wroteSnapshot=${regen.wroteLiveSnapshot}, wroteQuotes=${regen.wroteQuotesLedger}`,
       );
+      if (!dryRun) {
+        const nflLedger = materializeNflMarketLinesFromLedger(nowMs, nowIso);
+        if (nflLedger.wrote) {
+          console.log(`[odds:refresh] NFL market-lines desde ledger: ${nflLedger.totalLines} líneas.`);
+        }
+      }
       if (
         regen.validTicksCount > 0 &&
         regen.nUpcomingFixturesCovered > 0 &&
@@ -463,9 +553,11 @@ async function main(): Promise<void> {
     }
   }
 
+  const isFastPrekickoff = windowMode === "prekickoff";
+
   if (bzApiKey && !dryRun && !isOffline && !skipNba && !tier1CupsOnly) {
     try {
-      const nbaRes = await refreshNbaRichOddsAndProps(new Date(nowMs), nowIso);
+      const nbaRes = await refreshNbaRichOddsAndProps(new Date(nowMs), nowIso, isFastPrekickoff);
       if (nbaRes) {
         console.log(
           `[odds:refresh] NBA rich: ${nbaRes.marketLines} líneas · ${nbaRes.propSeeds} props guardadas.`,
@@ -493,7 +585,12 @@ async function main(): Promise<void> {
 
   if (process.env.THE_ODDS_API_KEY?.trim() && !dryRun && !isOffline && !tier1CupsOnly) {
     try {
-      const usRes = await refreshUsTheOddsApiMarketLines(nowMs, nowIso, skipNba);
+      const usRes = await refreshUsTheOddsApiMarketLines(
+        nowMs,
+        nowIso,
+        skipNba,
+        isFastPrekickoff,
+      );
       if (usRes) {
         console.log(
           `[odds:refresh] Deportes US (The Odds API): ${usRes.leaguesUpdated} ligas actualizadas (${usRes.totalLines} líneas vigentes), omitidas=${JSON.stringify(usRes.skipped)}.`,

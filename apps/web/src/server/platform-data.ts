@@ -69,7 +69,11 @@ import { getViewerAccess, type ViewerAccess } from "./viewer-access";
 import { buildSpacetimeSignals } from "./spacetime";
 import { buildMatchDetailV5 } from "./spacetime-v5";
 import { resolveServerFrozenMainPick } from "./frozen-picks";
-import { applyOutlook, outlookDetailFor } from "./outlook";
+import {
+  applyOutlook,
+  clearPureModelPreKickoffCacheForTests,
+  outlookDetailFor,
+} from "./outlook";
 import { logSecurityEvent } from "./safe-logger";
 import { BoundedStampCache } from "./perf-cache";
 import {
@@ -658,6 +662,7 @@ export function clearPlatformDataCachesForTests(): void {
   invalidateSnapshotsStampCache();
   clearPropsExplorerCachesForTests();
   clearPlatformHistoryCandidateCaches();
+  clearPureModelPreKickoffCacheForTests();
 }
 
 function isDatasetMemoFresh(memo: DatasetMemoBundle | null, now: number, stamp: string, mxDay: string): memo is DatasetMemoBundle {

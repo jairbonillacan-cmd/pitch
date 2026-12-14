@@ -73,7 +73,10 @@ const APP_COMPAT_SGP_FRECHET =
   "corrección cuantitativa retrocompatible (9178814d): impone cota inferior exacta de Fréchet-Hoeffding en evaluatePlayerLinkedSgpV5";
 const CONSTRAINT_FIRST_NUMBER_CAST =
   "Constraint-First (ADR-056): reemplaza coerción laxa Number() por parseo estricto equivalente IEEE-754";
-const LOCAL_PRESERVED_TESTS = new Set(["v5_1_production_invariants.test.ts"]);
+const LOCAL_PRESERVED_TESTS = new Set([
+  "v5_1_production_invariants.test.ts",
+  "v6_1_engine.test.ts",
+]);
 const STRIP_COMMENTS_SRC_FILES = new Set([
   "src/v5_2_live_feedback.ts",
   "src/soccer_57_v6_0.ts",
@@ -729,6 +732,12 @@ function readLiveSnapshotGuard(outDir) {
   return { raw, generatedAt, ms };
 }
 
+function readLocalGeneratedDataFile(outDir, fileName) {
+  const filePath = safeChildPath(outDir, fileName);
+  if (!existsSync(filePath)) return null;
+  return readFileSync(filePath, "utf8");
+}
+
 for (const { from, to, ext } of SOURCES) {
   const names = git("ls-tree", "--name-only", `${commit}:${from}`)
     .split("\n")
@@ -740,6 +749,8 @@ for (const { from, to, ext } of SOURCES) {
   // Preserva `live_matchday_v3_snapshot.json` cuando la ingesta local/CI generó un corte más
   // reciente que el de `prediction-lab` (evita degradar cuotas reales y `oddsBySelection`).
   const existingLiveSnapshot = to === "data" ? readLiveSnapshotGuard(outDir) : null;
+  const existingLiveCausalStateV61 =
+    to === "data" ? readLocalGeneratedDataFile(outDir, "live_causal_state_v6_1.json") : null;
   // Preserva archivos `src/*.ts` endurecidos localmente (ADR-056/FD-16/9178814d) cuando su blob
   // aguas arriba en `prediction-lab` no cambió desde el último `SOURCE.json`.
   const preservedUnchangedSrc = new Map();
@@ -828,6 +839,9 @@ for (const { from, to, ext } of SOURCES) {
     }
     writeFileSync(targetFile, body);
     files.push(`${to}/${name}`);
+  }
+  if (to === "data" && existingLiveCausalStateV61 && !names.includes("live_causal_state_v6_1.json")) {
+    writeFileSync(safeChildPath(outDir, "live_causal_state_v6_1.json"), existingLiveCausalStateV61);
   }
   for (const [localTest, localBody] of preservedLocalTests) {
     writeFileSync(safeChildPath(outDir, localTest), localBody);

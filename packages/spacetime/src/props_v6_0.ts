@@ -432,6 +432,9 @@ export function projectCoupledPlayerShotsMultiLineV6(
   const posKey = input.positionGroup in shCfg.positions ? input.positionGroup : "MID";
   const posSpec = shCfg.positions[posKey]!;
   const metricSpec = posSpec.metrics[input.metric];
+  if (!metricSpec) {
+    throw new Error(`Invalid soccer shot prop metric: ${String(input.metric)}`);
+  }
 
   const mStDefault = posSpec.mean_starter_minutes;
   const mSt = clamp(

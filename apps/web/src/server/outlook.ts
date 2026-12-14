@@ -11,7 +11,7 @@ import {
   type MarketOutlook,
   type MatchOutlook,
 } from "@pitchlab/spacetime";
-import type { MatchOutlookSummary, PlatformMarketRow, SpacetimeSignal } from "@pitchlab/ui/types";
+import type { MatchOutlookSummary, PlatformMarketRow, PreGameIntel, SpacetimeSignal } from "@pitchlab/ui/types";
 import {
   bookLabelWithDate,
   formatBookLabel,
@@ -27,12 +27,25 @@ import {
   buildDerivedOutlookExtras,
 } from "./outlook-derived-rows";
 import {
-  calibratePlayableOddsV6,
+  extractNhlGoalieConfirmationV61,
+  extractSoccerMarketAnchorFromPulseV61,
+  extractSoccerMarketAnchorFromSignalV61,
+  extractUsMarketAnchorFromPulseOrSignalV61,
+} from "./market-anchor-v61";
+import {
+  calibrateGlobalOddsV61,
+  getLiveCausalStateV61,
   getLiveFeedbackArtifactV52,
   getSoccer57CompetitionSpecV6,
   isSoccer57LeagueV6,
   recalibrateSoccer57MatchServerV6,
+  tryProjectMultiSportFromStateV6,
+  type CoherentSoccerMarketsV60,
+  type MultiSportLeagueV60,
+  type MultiSportWalkforwardOutlookV60,
   type Soccer57PrekickoffRecalibratedOutlookV60,
+  type Soccer57V61Outlook,
+  type SoccerMarketAnchorInputV61,
   type VennAbersPlayableEvaluationV60,
 } from "./spacetime-v6";
 
@@ -602,15 +615,54 @@ function preserveNonCoreSoccerGroups(
 
 export interface SoccerV6OutlookEnrichment {
   readonly league: string;
-  readonly recalibrated: Soccer57PrekickoffRecalibratedOutlookV60;
+  readonly recalibrated: Soccer57V61Outlook;
   readonly playableVennAbers: Soccer57PrekickoffRecalibratedOutlookV60["playableVennAbers"];
+}
+
+export interface PureModelPreKickoffAnchorV61 {
+  readonly x12: readonly [number, number, number];
+  readonly projection: {
+    readonly home: number;
+    readonly away: number;
+    readonly total: number;
+    readonly margin: number;
+  };
+  readonly soccerModelMarkets?: CoherentSoccerMarketsV60;
+  readonly usModelOutlook?: MultiSportWalkforwardOutlookV60;
+  readonly calibratedByV61: boolean;
+}
+
+const PURE_MODEL_ANCHOR_MAX = 4_000;
+const pureModelPreKickoffByGameId = new Map<string, PureModelPreKickoffAnchorV61>();
+
+function setPureModelPreKickoffAnchorV6(
+  gameId: string,
+  entry: PureModelPreKickoffAnchorV61,
+): void {
+  if (!gameId) return;
+  if (pureModelPreKickoffByGameId.size >= PURE_MODEL_ANCHOR_MAX && !pureModelPreKickoffByGameId.has(gameId)) {
+    const oldest = pureModelPreKickoffByGameId.keys().next().value;
+    if (oldest !== undefined) pureModelPreKickoffByGameId.delete(oldest);
+  }
+  pureModelPreKickoffByGameId.set(gameId, Object.freeze(entry));
+}
+
+export function getPureModelPreKickoffAnchorV6(
+  gameId: string,
+): PureModelPreKickoffAnchorV61 | null {
+  return pureModelPreKickoffByGameId.get(gameId) ?? null;
+}
+
+export function clearPureModelPreKickoffCacheForTests(): void {
+  pureModelPreKickoffByGameId.clear();
+  v6OutlookMemo.clear();
 }
 
 export function calibrateOutlookPlayableProbV6(
   pRaw: number,
   league: string,
 ): VennAbersPlayableEvaluationV60 {
-  return calibratePlayableOddsV6({ pRaw, league });
+  return calibrateGlobalOddsV61({ pRaw, league });
 }
 
 const V6_OUTLOOK_MEMO_MAX = 4_000;
@@ -622,6 +674,10 @@ function normalizeV6LeagueSlug(league: string): string {
 }
 
 function resolveCausalEnvKeyV6(normLeague: string): number {
+  const liveLeague = getLiveCausalStateV61()?.soccer.leagues[normLeague];
+  if (liveLeague && liveLeague.games_ingested > 0 && Number.isFinite(liveLeague.shrunk_env_goals)) {
+    return liveLeague.shrunk_env_goals;
+  }
   const compSpec = getSoccer57CompetitionSpecV6(normLeague);
   if (
     compSpec &&
@@ -644,15 +700,34 @@ function getOrComputeV6SoccerOutlook(
   rawH: number,
   rawD: number,
   rawA: number,
+  extra?: {
+    readonly homeTeam?: string | null;
+    readonly awayTeam?: string | null;
+    readonly homeTeamId?: string | null;
+    readonly awayTeamId?: string | null;
+    readonly neutralSite?: boolean;
+    readonly roundLabel?: string | null;
+    readonly marketAnchor?: SoccerMarketAnchorInputV61 | null;
+  },
 ): SoccerV6OutlookEnrichment | null {
   const normLeague = normalizeV6LeagueSlug(league);
   const causalEnv = resolveCausalEnvKeyV6(normLeague);
-  const key = `${normLeague}|${projHome}|${projAway}|${rawH}|${rawD}|${rawA}|${causalEnv}`;
+  const anchorKey = extra?.marketAnchor
+    ? `${extra.marketAnchor.source}:${(extra.marketAnchor.x12 ?? []).join(",")}:${extra.marketAnchor.over25 ?? ""}:${extra.marketAnchor.bttsYes ?? ""}`
+    : "";
+  const key = `${normLeague}|${extra?.homeTeamId ?? ""}|${extra?.awayTeamId ?? ""}|${extra?.homeTeam ?? ""}|${extra?.awayTeam ?? ""}|${extra?.roundLabel ?? ""}|${extra?.neutralSite ? "1" : "0"}|${projHome}|${projAway}|${rawH}|${rawD}|${rawA}|${causalEnv}|${anchorKey}`;
   if (v6OutlookMemo.has(key)) {
     return v6OutlookMemo.get(key) ?? null;
   }
   const recalibrated = recalibrateSoccer57MatchServerV6({
     league: normLeague,
+    homeTeam: extra?.homeTeam ?? null,
+    awayTeam: extra?.awayTeam ?? null,
+    homeTeamId: extra?.homeTeamId ?? null,
+    awayTeamId: extra?.awayTeamId ?? null,
+    neutralSite: extra?.neutralSite ?? false,
+    roundLabel: extra?.roundLabel ?? null,
+    marketAnchor: extra?.marketAnchor ?? null,
     rawProjHome: projHome,
     rawProjAway: projAway,
     rawX12: [rawH, rawD, rawA],
@@ -676,7 +751,14 @@ function getOrComputeV6SoccerOutlook(
 }
 
 export function recalibrateSoccerOutlookV6(
-  match: Pick<MatchAnalysis, "sport" | "league" | "x12" | "projection">,
+  match: Pick<MatchAnalysis, "sport" | "league" | "x12" | "projection"> & {
+    readonly home?: { readonly id?: string; readonly slug?: string; readonly name?: string };
+    readonly away?: { readonly id?: string; readonly slug?: string; readonly name?: string };
+    readonly round?: string | null;
+    readonly neutralSite?: boolean;
+    readonly marketPulse?: MatchAnalysis["marketPulse"];
+  },
+  signalMarket?: SpacetimeSignal["market"] | null,
 ): SoccerV6OutlookEnrichment | null {
   if (match.sport !== "football") return null;
   const league = String(match.league);
@@ -694,6 +776,9 @@ export function recalibrateSoccerOutlookV6(
   ) {
     return null;
   }
+  const marketAnchor =
+    extractSoccerMarketAnchorFromSignalV61(signalMarket) ??
+    extractSoccerMarketAnchorFromPulseV61(match.marketPulse);
   return getOrComputeV6SoccerOutlook(
     league,
     match.projection.home,
@@ -701,35 +786,16 @@ export function recalibrateSoccerOutlookV6(
     rawH,
     rawD,
     rawA,
+    {
+      homeTeam: match.home?.name ?? null,
+      awayTeam: match.away?.name ?? null,
+      homeTeamId: match.home?.id ?? match.home?.slug ?? null,
+      awayTeamId: match.away?.id ?? match.away?.slug ?? null,
+      neutralSite: Boolean(match.neutralSite ?? false),
+      roundLabel: match.round ?? null,
+      marketAnchor,
+    },
   );
-}
-
-function resolveV6PlayableBinaryTotals25(rec: Soccer57PrekickoffRecalibratedOutlookV60): {
-  readonly over: number;
-  readonly under: number;
-} {
-  const vaOver = rec.playableVennAbers.over25;
-  const vaUnder = rec.playableVennAbers.under25;
-  const minOver = Math.min(0.995, rec.markets.totals_3_5.over + 0.002);
-  const maxOver = Math.max(minOver, rec.markets.totals_1_5.over - 0.002);
-  let pOver = rec.markets.totals_2_5.over;
-  if (vaOver.inPlayableZone) {
-    pOver = Math.max(minOver, Math.min(maxOver, vaOver.pCalibrated));
-  } else if (vaUnder.inPlayableZone) {
-    pOver = Math.max(minOver, Math.min(maxOver, 1 - vaUnder.pCalibrated));
-  }
-  const pOverClamped = Math.max(0.002, Math.min(0.998, pOver));
-  return { over: round4(pOverClamped), under: round4(1 - pOverClamped) };
-}
-
-function resolveV6PlayableBtts(rec: Soccer57PrekickoffRecalibratedOutlookV60): {
-  readonly yes: number;
-  readonly no: number;
-} {
-  const vaYes = rec.playableVennAbers.bttsYes;
-  const pYes = vaYes.inPlayableZone ? vaYes.pCalibrated : rec.markets.btts.yes;
-  const pYesClamped = Math.max(0.002, Math.min(0.998, pYes));
-  return { yes: round4(pYesClamped), no: round4(1 - pYesClamped) };
 }
 
 function footballGroupsFromV6(
@@ -737,8 +803,10 @@ function footballGroupsFromV6(
   match: MatchAnalysis,
 ): AnalysisMarketGroup[] {
   const m = rec.markets;
-  const tot25 = resolveV6PlayableBinaryTotals25(rec);
-  const btts = resolveV6PlayableBtts(rec);
+  const tot25Over = round4(Math.max(0.002, Math.min(0.998, m.totals_2_5.over)));
+  const tot25Under = round4(1 - tot25Over);
+  const bttsYes = round4(Math.max(0.002, Math.min(0.998, m.btts.yes)));
+  const bttsNo = round4(1 - bttsYes);
   const groups: AnalysisMarketGroup[] = [
     {
       group: "Resultado",
@@ -779,8 +847,8 @@ function footballGroupsFromV6(
       rows: [
         row("totals", "over_1.5", "Más de 1.5 goles", round4(m.totals_1_5.over), fairOddsOf(m.totals_1_5.over).decimal, 1.5),
         row("totals", "under_1.5", "Menos de 1.5 goles", round4(m.totals_1_5.under), fairOddsOf(m.totals_1_5.under).decimal, 1.5),
-        row("totals", "over_2.5", "Más de 2.5 goles", tot25.over, fairOddsOf(tot25.over).decimal, 2.5),
-        row("totals", "under_2.5", "Menos de 2.5 goles", tot25.under, fairOddsOf(tot25.under).decimal, 2.5),
+        row("totals", "over_2.5", "Más de 2.5 goles", tot25Over, fairOddsOf(tot25Over).decimal, 2.5),
+        row("totals", "under_2.5", "Menos de 2.5 goles", tot25Under, fairOddsOf(tot25Under).decimal, 2.5),
         row("totals", "over_3.5", "Más de 3.5 goles", round4(m.totals_3_5.over), fairOddsOf(m.totals_3_5.over).decimal, 3.5),
         row("totals", "under_3.5", "Menos de 3.5 goles", round4(m.totals_3_5.under), fairOddsOf(m.totals_3_5.under).decimal, 3.5),
       ],
@@ -788,8 +856,8 @@ function footballGroupsFromV6(
     {
       group: "Ambos anotan",
       rows: [
-        row("btts", "yes", "Sí", btts.yes, fairOddsOf(btts.yes).decimal),
-        row("btts", "no", "No", btts.no, fairOddsOf(btts.no).decimal),
+        row("btts", "yes", "Sí", bttsYes, fairOddsOf(bttsYes).decimal),
+        row("btts", "no", "No", bttsNo, fairOddsOf(bttsNo).decimal),
       ],
     },
     {
@@ -843,12 +911,18 @@ export function buildV6SoccerOutlookDetail(
     rawH,
     rawD,
     rawA,
+    {
+      homeTeam: game.home.name,
+      awayTeam: game.away.name,
+    },
   );
   if (!v6) return null;
   const rec = v6.recalibrated;
   const m = rec.markets;
-  const tot25 = resolveV6PlayableBinaryTotals25(rec);
-  const btts = resolveV6PlayableBtts(rec);
+  const tot25Over = round4(Math.max(0.002, Math.min(0.998, m.totals_2_5.over)));
+  const tot25 = { over: tot25Over, under: round4(1 - tot25Over) };
+  const bttsYes = round4(Math.max(0.002, Math.min(0.998, m.btts.yes)));
+  const btts = { yes: bttsYes, no: round4(1 - bttsYes) };
   const makeRow = (
     group: string,
     market: string,
@@ -1291,8 +1365,179 @@ export function applyOutlookWithMatchOutlook(
   };
 }
 
+function resolveUsSportFromMatch(
+  match: Pick<MatchAnalysis, "sport" | "league">,
+): MultiSportLeagueV60 | null {
+  if (match.sport === "basketball" || match.league === "nba") return "nba";
+  if (match.sport === "ice-hockey" || match.league === "nhl") return "nhl";
+  if (match.sport === "american-football" || match.league === "nfl") return "nfl";
+  if (match.sport === "baseball" || match.league === "mlb") return "mlb";
+  return null;
+}
+
+const CORE_US_V61_MARKETS = new Set([
+  "moneyline",
+  "h2h",
+  "spread",
+  "spreads",
+  "handicap",
+  "puck_line",
+  "run_line",
+  "totals",
+]);
+
+function formatSignedUsLine(line: number): string {
+  const clean = line === 0 ? 0 : line;
+  const text = Number.isInteger(clean) ? `${clean}.0` : String(clean);
+  return clean > 0 ? `+${text}` : text;
+}
+
+function usMarketGroupsFromV61(
+  out: MultiSportWalkforwardOutlookV60,
+  match: MatchAnalysis,
+): AnalysisMarketGroup[] {
+  const pHome = round4(out.p_home);
+  const pAway = round4(out.p_away);
+  const groups: AnalysisMarketGroup[] = [
+    {
+      group: out.sport === "nhl" ? "Ganador (incluye tiempo extra)" : "Ganador",
+      rows: [
+        row("moneyline", "home", `${match.home.name} gana`, pHome, fairOddsOf(pHome).decimal),
+        row("moneyline", "away", `${match.away.name} gana`, pAway, fairOddsOf(pAway).decimal),
+      ],
+    },
+  ];
+
+  if (out.sport === "nba") {
+    const hLine = out.spread_line_home;
+    const aLine = hLine === 0 ? 0 : -hLine;
+    const pHomeSp = round4(out.p_spread_home_cover_no_push);
+    const pAwaySp = round4(1 - pHomeSp);
+    groups.push({
+      group: "Hándicap (Spread)",
+      rows: [
+        row(
+          "spread",
+          `home_${formatSignedUsLine(hLine)}`,
+          `${match.home.name} ${formatSignedUsLine(hLine)} puntos`,
+          pHomeSp,
+          fairOddsOf(pHomeSp).decimal,
+          hLine,
+        ),
+        row(
+          "spread",
+          `away_${formatSignedUsLine(aLine)}`,
+          `${match.away.name} ${formatSignedUsLine(aLine)} puntos`,
+          pAwaySp,
+          fairOddsOf(pAwaySp).decimal,
+          aLine,
+        ),
+      ],
+    });
+    const totRows: AnalysisMarketRow[] = [];
+    for (const entry of Object.values(out.totals_by_line)) {
+      const pOv = round4(entry.p_over_no_push);
+      const pUn = round4(entry.p_under_no_push);
+      totRows.push(
+        row("totals", `over_${entry.line}`, `Más de ${entry.line} puntos`, pOv, fairOddsOf(pOv).decimal, entry.line),
+        row("totals", `under_${entry.line}`, `Menos de ${entry.line} puntos`, pUn, fairOddsOf(pUn).decimal, entry.line),
+      );
+    }
+    if (totRows.length > 0) groups.push({ group: "Totales", rows: totRows });
+  } else if (out.sport === "nhl") {
+    const pHm15 = round4(out.p_puckline_home_minus_1_5);
+    const pAp15 = round4(out.p_puckline_away_plus_1_5);
+    const pHp15 = round4(out.p_puckline_home_plus_1_5);
+    const pAm15 = round4(out.p_puckline_away_minus_1_5);
+    groups.push({
+      group: "Puck Line",
+      rows: [
+        row("puck_line", "home_-1.5", `${match.home.name} -1.5 goles`, pHm15, fairOddsOf(pHm15).decimal, -1.5),
+        row("puck_line", "away_+1.5", `${match.away.name} +1.5 goles`, pAp15, fairOddsOf(pAp15).decimal, 1.5),
+        row("puck_line", "home_+1.5", `${match.home.name} +1.5 goles`, pHp15, fairOddsOf(pHp15).decimal, 1.5),
+        row("puck_line", "away_-1.5", `${match.away.name} -1.5 goles`, pAm15, fairOddsOf(pAm15).decimal, -1.5),
+      ],
+    });
+    const totRows: AnalysisMarketRow[] = [];
+    for (const entry of Object.values(out.totals_by_line)) {
+      const pOv = round4(entry.p_over_no_push);
+      const pUn = round4(entry.p_under_no_push);
+      totRows.push(
+        row("totals", `over_${entry.line}`, `Más de ${entry.line} goles`, pOv, fairOddsOf(pOv).decimal, entry.line),
+        row("totals", `under_${entry.line}`, `Menos de ${entry.line} goles`, pUn, fairOddsOf(pUn).decimal, entry.line),
+      );
+    }
+    if (totRows.length > 0) groups.push({ group: "Goles totales", rows: totRows });
+  } else if (out.sport === "nfl") {
+    const hLine = out.spread_line_home;
+    const aLine = hLine === 0 ? 0 : -hLine;
+    const pHomeSp = round4(out.p_spread_home_cover_no_push);
+    const pAwaySp = round4(1 - pHomeSp);
+    groups.push({
+      group: "Hándicap (Spread)",
+      rows: [
+        row(
+          "spread",
+          `home_${formatSignedUsLine(hLine)}`,
+          `${match.home.name} ${formatSignedUsLine(hLine)} puntos`,
+          pHomeSp,
+          fairOddsOf(pHomeSp).decimal,
+          hLine,
+        ),
+        row(
+          "spread",
+          `away_${formatSignedUsLine(aLine)}`,
+          `${match.away.name} ${formatSignedUsLine(aLine)} puntos`,
+          pAwaySp,
+          fairOddsOf(pAwaySp).decimal,
+          aLine,
+        ),
+      ],
+    });
+    const totRows: AnalysisMarketRow[] = [];
+    for (const entry of Object.values(out.totals_by_line)) {
+      const pOv = round4(entry.p_over_no_push);
+      const pUn = round4(entry.p_under_no_push);
+      totRows.push(
+        row("totals", `over_${entry.line}`, `Más de ${entry.line} puntos`, pOv, fairOddsOf(pOv).decimal, entry.line),
+        row("totals", `under_${entry.line}`, `Menos de ${entry.line} puntos`, pUn, fairOddsOf(pUn).decimal, entry.line),
+      );
+    }
+    if (totRows.length > 0) groups.push({ group: "Puntos totales", rows: totRows });
+  } else if (out.sport === "mlb") {
+    const pHm15 = round4(out.full_game.p_runline_home_minus_1_5);
+    const pAp15 = round4(out.full_game.p_runline_away_plus_1_5);
+    groups.push({
+      group: "Run Line",
+      rows: [
+        row("run_line", "home_-1.5", `${match.home.name} -1.5 carreras`, pHm15, fairOddsOf(pHm15).decimal, -1.5),
+        row("run_line", "away_+1.5", `${match.away.name} +1.5 carreras`, pAp15, fairOddsOf(pAp15).decimal, 1.5),
+      ],
+    });
+    const totRows: AnalysisMarketRow[] = [];
+    for (const entry of Object.values(out.full_game.totals_by_line)) {
+      const pOv = round4(entry.p_over_no_push);
+      const pUn = round4(entry.p_under_no_push);
+      totRows.push(
+        row("totals", `over_${entry.line}`, `Más de ${entry.line} carreras`, pOv, fairOddsOf(pOv).decimal, entry.line),
+        row("totals", `under_${entry.line}`, `Menos de ${entry.line} carreras`, pUn, fairOddsOf(pUn).decimal, entry.line),
+      );
+    }
+    if (totRows.length > 0) groups.push({ group: "Carreras totales", rows: totRows });
+  }
+
+  const preservedExtra = (match.marketGroups ?? []).filter((g) =>
+    g.rows.some((r) => !CORE_US_V61_MARKETS.has(String(r.market).trim().toLowerCase())),
+  );
+  return [...groups, ...preservedExtra];
+}
+
 export function applyOutlook(
-  match: MatchAnalysis & { generatedAt?: string | null; inputsAsOf?: string | null },
+  match: MatchAnalysis & {
+    generatedAt?: string | null;
+    inputsAsOf?: string | null;
+    preGame?: PreGameIntel | null;
+  },
   signal: SpacetimeSignal | null,
   nowMs: number = Date.now(),
   snapshotGeneratedAt?: string | null,
@@ -1300,51 +1545,150 @@ export function applyOutlook(
   if (match.status === "FT") return { match, signal };
   const o = findOutlook(match);
   if (!o) {
-    const v6 = recalibrateSoccerOutlookV6(match);
-    if (!v6) return { match, signal };
-    const rec = v6.recalibrated;
-    const x12Probs = rec.markets["1x2"];
-    const pHome = round4(x12Probs.home);
-    const pDraw = round4(x12Probs.draw);
-    const pAway = round4(x12Probs.away);
-    const top = rec.markets.topScorelines[0];
-    const projection = {
-      home: round4(rec.muHome),
-      away: round4(rec.muAway),
-      total: round4(rec.expectedTotalImplied),
-      margin: round4(rec.muHome - rec.muAway),
-    };
-    const outcomeP: Record<string, number> = {
-      home: x12Probs.home,
-      draw: x12Probs.draw,
-      away: x12Probs.away,
-    };
-    const updatedMatch: MatchAnalysis = {
-      ...match,
-      x12: [pHome, pDraw, pAway],
-      projection,
-      picks: [],
-      mostLikelyScore: top
-        ? { home: top.homeGoals, away: top.awayGoals, p: round4(top.probability) }
-        : match.mostLikelyScore,
-      marketGroups: [
-        ...footballGroupsFromV6(rec, match),
-        ...preserveNonCoreSoccerGroups(match.marketGroups),
-      ],
-      outcomes: match.outcomes.map((oc) =>
-        outcomeP[oc.key] !== undefined
-          ? {
-              ...oc,
-              probability: round4(outcomeP[oc.key]!),
-              fairOdds: fairOddsOf(outcomeP[oc.key]!),
-            }
-          : oc,
-      ),
-    };
-    return {
-      match: updatedMatch,
-      signal: alignSignalToLocalMatch(updatedMatch, signal, nowMs),
-    };
+    const freshSigMarket =
+      signal?.market && isMarketFresh(signal.market.asOfUtc, nowMs) ? signal.market : null;
+    const v6 = recalibrateSoccerOutlookV6(match, freshSigMarket);
+    if (v6) {
+      const rec = v6.recalibrated;
+      const x12Probs = rec.markets["1x2"];
+      const modelX12Probs = rec.modelMarkets["1x2"];
+      const pHome = round4(x12Probs.home);
+      const pDraw = round4(x12Probs.draw);
+      const pAway = round4(x12Probs.away);
+      const top = rec.markets.topScorelines[0];
+      const projection = {
+        home: round4(rec.muHome),
+        away: round4(rec.muAway),
+        total: round4(rec.expectedTotalImplied),
+        margin: round4(rec.muHome - rec.muAway),
+      };
+      const modelHomeGoals = round4(rec.totalGoalsTarget * (modelX12Probs.home + 0.5 * modelX12Probs.draw));
+      const modelAwayGoals = round4(Math.max(0.1, rec.totalGoalsTarget - modelHomeGoals));
+      setPureModelPreKickoffAnchorV6(match.id, {
+        x12: [round4(modelX12Probs.home), round4(modelX12Probs.draw), round4(modelX12Probs.away)],
+        projection: {
+          home: modelHomeGoals,
+          away: modelAwayGoals,
+          total: round4(rec.totalGoalsTarget),
+          margin: round4(modelHomeGoals - modelAwayGoals),
+        },
+        soccerModelMarkets: rec.modelMarkets,
+        calibratedByV61: true,
+      });
+      const outcomeP: Record<string, number> = {
+        home: x12Probs.home,
+        draw: x12Probs.draw,
+        away: x12Probs.away,
+      };
+      const updatedMatch: MatchAnalysis = {
+        ...match,
+        x12: [pHome, pDraw, pAway],
+        projection,
+        picks: [],
+        mostLikelyScore: top
+          ? { home: top.homeGoals, away: top.awayGoals, p: round4(top.probability) }
+          : match.mostLikelyScore,
+        marketGroups: [
+          ...footballGroupsFromV6(rec, match),
+          ...preserveNonCoreSoccerGroups(match.marketGroups),
+        ],
+        outcomes: match.outcomes.map((oc) =>
+          outcomeP[oc.key] !== undefined
+            ? {
+                ...oc,
+                probability: round4(outcomeP[oc.key]!),
+                fairOdds: fairOddsOf(outcomeP[oc.key]!),
+              }
+            : oc,
+        ),
+      };
+      return {
+        match: updatedMatch,
+        signal: alignSignalToLocalMatch(updatedMatch, signal, nowMs),
+      };
+    }
+
+    const usSport = resolveUsSportFromMatch(match);
+    if (usSport) {
+      const usMarketAnchor = extractUsMarketAnchorFromPulseOrSignalV61({
+        pulse: match.marketPulse,
+        signalMarket: freshSigMarket,
+      });
+      const usProj = tryProjectMultiSportFromStateV6({
+        sport: usSport,
+        homeTeam: match.home.name,
+        awayTeam: match.away.name,
+        homeCode: match.home.code,
+        awayCode: match.away.code,
+        gameDate: match.day || match.kickoffUtc.slice(0, 10),
+        neutralSite: Boolean(match.neutralSite ?? false),
+        nhlGoalies: usSport === "nhl" ? extractNhlGoalieConfirmationV61(match.preGame) : null,
+        marketAnchor: usMarketAnchor,
+      });
+      if (usProj && usProj.usedLiveState) {
+        const out = usProj.outlook;
+        const modOut = usProj.modelOutlook;
+        const pHome = round4(out.p_home);
+        const pAway = round4(out.p_away);
+        const extractUsProj = (oUs: MultiSportWalkforwardOutlookV60) => {
+          if (oUs.sport === "nba" || oUs.sport === "nfl") {
+            const total = round4(oUs.expected_total);
+            const margin = round4(oUs.expected_margin);
+            return {
+              home: round4(0.5 * (total + margin)),
+              away: round4(0.5 * (total - margin)),
+              total,
+              margin,
+            };
+          }
+          if (oUs.sport === "nhl") {
+            const home = round4(oUs.expected_goals_home_full);
+            const away = round4(oUs.expected_goals_away_full);
+            return {
+              home,
+              away,
+              total: round4(oUs.expected_total_goals),
+              margin: round4(home - away),
+            };
+          }
+          const home = round4(oUs.full_game.expected_runs_home);
+          const away = round4(oUs.full_game.expected_runs_away);
+          return {
+            home,
+            away,
+            total: round4(oUs.full_game.expected_total_runs),
+            margin: round4(home - away),
+          };
+        };
+        const pubProj = extractUsProj(out);
+        const modProj = extractUsProj(modOut);
+        setPureModelPreKickoffAnchorV6(match.id, {
+          x12: [round4(usProj.pHomeModel), 0, round4(1 - usProj.pHomeModel)],
+          projection: modProj,
+          usModelOutlook: modOut,
+          calibratedByV61: true,
+        });
+        const updatedUs: MatchAnalysis = {
+          ...match,
+          x12: [pHome, 0, pAway],
+          projection: pubProj.total > 0 ? pubProj : match.projection,
+          marketGroups: usMarketGroupsFromV61(out, match),
+          outcomes: match.outcomes.map((oc) =>
+            oc.key === "home"
+              ? { ...oc, probability: pHome, fairOdds: fairOddsOf(pHome) }
+              : oc.key === "away"
+                ? { ...oc, probability: pAway, fairOdds: fairOddsOf(pAway) }
+                : oc,
+          ),
+        };
+        return {
+          match: updatedUs,
+          signal: alignSignalToLocalMatch(updatedUs, signal, nowMs),
+        };
+      }
+    }
+
+    return { match, signal };
   }
   const matchGeneratedAtMs = resolveGameGeneratedAtMs(match, snapshotGeneratedAt);
   const outlookGeneratedAtMs = resolveOutlookGeneratedAtMs(o);

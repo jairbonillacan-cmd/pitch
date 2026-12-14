@@ -351,11 +351,28 @@ describe("Parte 3 · Validador común previo a publicar snapshots", () => {
   it("permite avance de ventana en Liguilla cuando salen finales previos fuera del rango temporal, pero rechaza regresiones reales", () => {
     const previous = loadRealSnapshot("liga-mx");
     const prevMs = Date.parse(previous.updatedAt);
-    const laterFinals = previous.games.filter((g) => g.status !== "final").slice(0, 3);
+    const existingOpen = previous.games.filter((g) => g.status !== "final").slice(0, 3);
+    const basePrevious: LeagueSnapshot =
+      existingOpen.length > 0
+        ? previous
+        : {
+            ...structuredClone(previous),
+            games: [
+              ...structuredClone(previous.games),
+              ...previous.games.slice(0, 3).map((g, idx) => ({
+                ...structuredClone(g),
+                id: `${g.id}-open-${idx}` as LeagueSnapshot["games"][number]["id"],
+                status: "scheduled" as const,
+                startTime: new Date(prevMs + (idx + 2) * 3_600_000).toISOString(),
+                result: undefined,
+              })),
+            ],
+          };
+    const laterFinals = basePrevious.games.filter((g) => g.status !== "final").slice(0, 3);
     expect(laterFinals.length).toBeGreaterThan(0);
 
     const rolledForward: LeagueSnapshot = {
-      ...structuredClone(previous),
+      ...structuredClone(basePrevious),
       updatedAt: new Date(prevMs + 3_600_000).toISOString(),
       games: laterFinals.map((g) => ({
         ...structuredClone(g),
@@ -363,12 +380,12 @@ describe("Parte 3 · Validador común previo a publicar snapshots", () => {
         result: { home: 2, away: 1, observedAt: new Date(prevMs + 3_600_000).toISOString(), source: "espn" },
       })),
     };
-    const resRolled = validateLeagueSnapshotCandidate(rolledForward, previous, {
+    const resRolled = validateLeagueSnapshotCandidate(rolledForward, basePrevious, {
       nowMs: prevMs + 3_660_000,
     });
     expect(resRolled.issues.filter((i) => i.code === "EMPTY_OR_REGRESSED_SNAPSHOT")).toEqual([]);
 
-    const regressed: LeagueSnapshot = structuredClone(previous);
+    const regressed: LeagueSnapshot = structuredClone(basePrevious);
     regressed.updatedAt = new Date(prevMs + 3_600_000).toISOString();
     const firstFinalIdx = regressed.games.findIndex((g) => g.status === "final");
     expect(firstFinalIdx).toBeGreaterThanOrEqual(0);
@@ -377,7 +394,7 @@ describe("Parte 3 · Validador común previo a publicar snapshots", () => {
       status: "scheduled",
       result: undefined,
     };
-    const resRegressed = validateLeagueSnapshotCandidate(regressed, previous, {
+    const resRegressed = validateLeagueSnapshotCandidate(regressed, basePrevious, {
       nowMs: prevMs + 3_660_000,
     });
     expect(resRegressed.ok).toBe(false);

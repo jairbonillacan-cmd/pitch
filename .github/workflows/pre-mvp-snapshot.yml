@@ -181,7 +181,7 @@ jobs:
           fi
           pnpm --filter @pitchlab/ingest exec tsx src/cli.ts "$MODE_ARG" $MATCHDAY_ARG
 
-      - name: Refrescar plantillas de fútbol preservando retratos y DT (2×/semana)
+      - name: Refrescar plantillas de fútbol y US preservando retratos y DT (2×/semana)
         if: >-
           inputs.mode != 'injuries' && inputs.mode != 'odds' &&
           (github.event_name == 'workflow_dispatch' || github.event.schedule == '0 11 * * *')
@@ -190,6 +190,7 @@ jobs:
           DOW="$(date -u +%u)"
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "$DOW" = "1" ] || [ "$DOW" = "4" ]; then
             pnpm --filter @pitchlab/ingest squads:snapshot
+            pnpm --filter @pitchlab/ingest exec tsx src/enrich-people-cli.ts --leagues=nba,nhl,mlb,nfl --with-stats
           else
             echo "Refresco de plantillas programado lunes y jueves (hoy día UTC $DOW); omitido."
           fi
@@ -241,6 +242,10 @@ jobs:
           BZZOIRO_API_KEY: ${{ secrets.BZZOIRO_API_KEY }}
           BZZOIRO_UNLIMITED: ${{ vars.BZZOIRO_UNLIMITED }}
         run: pnpm --filter @pitchlab/ingest national:snapshot
+
+      - name: Refrescar estado causal Spacetime v6.1 (live_causal_state_v6_1.json)
+        continue-on-error: true
+        run: pnpm --filter @pitchlab/ingest spacetime:refresh-state
 
       - name: Regenerar panorama vivo Spacetime (live-outlooks.json)
         continue-on-error: true

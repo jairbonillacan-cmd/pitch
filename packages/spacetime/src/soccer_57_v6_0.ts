@@ -260,7 +260,8 @@ export interface ClusterBootstrapResultV60 {
   readonly ci95_hi: number | null;
   readonly p_value_one_sided: number | null;
   readonly significant_improvement: boolean | null;
-  readonly verdict: "significativa" | "no significativa" | null;
+  readonly significant_regression?: boolean | null;
+  readonly verdict: "significativa" | "regresión significativa" | "no significativa" | null;
   readonly bootstrap_method: "cluster_mulberry32";
   readonly n_resamples: number;
   readonly seed: number;
@@ -1033,6 +1034,7 @@ export function clusterBootstrapDiffV60(params: {
       ci95_hi: null,
       p_value_one_sided: null,
       significant_improvement: false,
+      significant_regression: false,
       verdict: "no significativa" as const,
       bootstrap_method: "cluster_mulberry32" as const,
       n_resamples: nResamples,
@@ -1097,6 +1099,7 @@ export function clusterBootstrapDiffV60(params: {
   const se = Math.sqrt(varSum / Math.max(1, nResamples - 1));
   const pOne = geZero / nResamples;
   const sig = ciHi < 0.0;
+  const sigReg = ciLo > 0.0;
 
   return Object.freeze({
     n_rows: nRows,
@@ -1109,7 +1112,12 @@ export function clusterBootstrapDiffV60(params: {
     ci95_hi: Math.round(ciHi * 1e8) / 1e8,
     p_value_one_sided: Math.round(pOne * 1e6) / 1e6,
     significant_improvement: sig,
-    verdict: sig ? ("significativa" as const) : ("no significativa" as const),
+    significant_regression: sigReg,
+    verdict: sig
+      ? ("significativa" as const)
+      : sigReg
+        ? ("regresión significativa" as const)
+        : ("no significativa" as const),
     bootstrap_method: "cluster_mulberry32" as const,
     n_resamples: nResamples,
     seed,
