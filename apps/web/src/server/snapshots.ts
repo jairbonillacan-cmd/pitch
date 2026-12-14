@@ -180,6 +180,64 @@ function getMultisportArtifactNoNbaInjuriesV6Local(): MultiSportModelArtifactV60
 const preKickoffSealLedger = new Map<string, SealedPreKickoffRecordV6>();
 const sealVersionByLeague = new Map<string, number>();
 const leagueCausalityAuditCache = new Map<string, PreKickoffCausalityAuditReportV6>();
+const DEFAULT_RUNTIME_STAMP_TTL_MS = 5_000;
+const MAX_MTIME_TTL_ENTRIES = 1024;
+const MAX_STAMP_TTL_ENTRIES = 64;
+let sealLedgerGeneration = 0;
+let stampTtlOverrideMs: number | null = null;
+const fileMtimeTtlCache = new Map<
+  string,
+  { readonly mtimeMs: number; readonly expiresAtMs: number }
+>();
+
+interface SnapshotsStampCacheEntry {
+  readonly root: string;
+  readonly stamp: string;
+  readonly indexMtime: number;
+  readonly sealGeneration: number;
+  readonly expiresAtMs: number;
+  readonly stattedByLeague: ReadonlyMap<ProductLeague, PreStattedLeagueFiles>;
+}
+
+const snapshotsRootStampCache = new Map<string, SnapshotsStampCacheEntry>();
+
+export function getEffectiveStampTtlMs(): number {
+  if (stampTtlOverrideMs !== null) {
+    return stampTtlOverrideMs > 0 ? stampTtlOverrideMs : 0;
+  }
+  if (process.env.VITEST === "true" || process.env.NODE_ENV === "test") {
+    return 0;
+  }
+  return DEFAULT_RUNTIME_STAMP_TTL_MS;
+}
+
+export function invalidateSnapshotsStampCache(): void {
+  snapshotsRootStampCache.clear();
+  fileMtimeTtlCache.clear();
+}
+
+export function setSnapshotsStampTtlMsForTests(ttlMs: number | null): void {
+  stampTtlOverrideMs = ttlMs;
+  invalidateSnapshotsStampCache();
+}
+
+export function getCachedFileMtimeMs(filePath: string, nowMs: number = Date.now()): number {
+  const ttlMs = getEffectiveStampTtlMs();
+  if (ttlMs > 0) {
+    const cached = fileMtimeTtlCache.get(filePath);
+    if (cached && nowMs < cached.expiresAtMs) {
+      return cached.mtimeMs;
+    }
+  }
+  const mtimeMs = safeStatMtimeMs(filePath);
+  if (ttlMs > 0) {
+    if (fileMtimeTtlCache.size >= MAX_MTIME_TTL_ENTRIES) {
+      fileMtimeTtlCache.clear();
+    }
+    fileMtimeTtlCache.set(filePath, { mtimeMs, expiresAtMs: nowMs + ttlMs });
+  }
+  return mtimeMs;
+}
 
 function getLeagueSealVersion(leagueKey: string): number {
   return sealVersionByLeague.get(leagueKey) ?? 0;
@@ -1037,6 +1095,7 @@ function storeNewLedgerSeal(key: string, record: SealedPreKickoffRecordV6): void
     const sep = key.indexOf("::");
     const leagueKey = sep > 0 ? key.slice(0, sep) : key;
     sealVersionByLeague.set(leagueKey, getLeagueSealVersion(leagueKey) + 1);
+    sealLedgerGeneration += 1;
   }
 }
 
@@ -1211,7 +1270,7 @@ function reconcileShellIndexEnvelopeV6(
 const snapshotCache = new Map<string, { key: string; envelope: SnapshotEnvelope }>();
 
 function fileMtime(file: string): number {
-  return safeStatMtimeMs(file);
+  return getCachedFileMtimeMs(file);
 }
 
 function loadMarketPulse(file: string, knownMtime?: number): Map<string, MarketPulseView> {
@@ -1465,6 +1524,7 @@ export function clearSnapshotCausalityCachesForTests(): void {
   shellLeagueMetaCache = null;
   preKickoffSealLedger.clear();
   sealVersionByLeague.clear();
+  sealLedgerGeneration = 0;
   leagueCausalityAuditCache.clear();
   historicalDatedFileCache.clear();
   latestCausalityMetaCache.clear();
@@ -1473,6 +1533,7 @@ export function clearSnapshotCausalityCachesForTests(): void {
   marketPulseCache.clear();
   injuriesCache.clear();
   cortexWriteupCache.clear();
+  invalidateSnapshotsStampCache();
 }
 
 interface ShellIndexFile {
@@ -1741,12 +1802,29 @@ function safeStatMtimeAndSize(filePath: string): { readonly mtimeMs: number; rea
   }
 }
 
-function statLeagueSnapshotFiles(root: string, league: ProductLeague): PreStattedLeagueFiles {
+function statLeagueSnapshotFiles(
+  root: string,
+  league: ProductLeague,
+  nowMs: number = Date.now(),
+  ttlMs: number = getEffectiveStampTtlMs(),
+): PreStattedLeagueFiles {
   const leagueDir = path.join(root, league);
-  const latest = safeStatMtimeAndSize(path.join(leagueDir, "latest.json"));
-  const injuries = safeStatMtimeAndSize(path.join(leagueDir, "injuries.json"));
-  const pulse = safeStatMtimeAndSize(path.join(leagueDir, "market-pulse.json"));
+  const latestPath = path.join(leagueDir, "latest.json");
+  const injuriesPath = path.join(leagueDir, "injuries.json");
+  const pulsePath = path.join(leagueDir, "market-pulse.json");
+  const latest = safeStatMtimeAndSize(latestPath);
+  const injuries = safeStatMtimeAndSize(injuriesPath);
+  const pulse = safeStatMtimeAndSize(pulsePath);
   const dir = safeStatMtimeAndSize(leagueDir);
+  if (ttlMs > 0) {
+    const expiresAtMs = nowMs + ttlMs;
+    if (fileMtimeTtlCache.size >= MAX_MTIME_TTL_ENTRIES) {
+      fileMtimeTtlCache.clear();
+    }
+    fileMtimeTtlCache.set(latestPath, { mtimeMs: latest.mtimeMs, expiresAtMs });
+    fileMtimeTtlCache.set(injuriesPath, { mtimeMs: injuries.mtimeMs, expiresAtMs });
+    fileMtimeTtlCache.set(pulsePath, { mtimeMs: pulse.mtimeMs, expiresAtMs });
+  }
   return {
     latestM: latest.mtimeMs,
     latestSize: latest.size,
@@ -1758,15 +1836,84 @@ function statLeagueSnapshotFiles(root: string, league: ProductLeague): PreStatte
   };
 }
 
-export function getSnapshotsRootStamp(leagues: readonly ProductLeague[] = PRODUCT_LEAGUES): string {
-  const root = resolveSnapshotsRoot();
-  const indexMtime = fileMtime(path.join(root, "shell-index.json"));
+function computeSnapshotsStampEntry(
+  root: string,
+  leagues: readonly ProductLeague[],
+  nowMs: number,
+): SnapshotsStampCacheEntry {
+  const ttlMs = getEffectiveStampTtlMs();
+  const leaguesKey = leagues === PRODUCT_LEAGUES ? "__ALL__" : leagues.join(",");
+  const cacheKey = `${root}|${leaguesKey}`;
+  if (ttlMs > 0) {
+    const cached = snapshotsRootStampCache.get(cacheKey);
+    if (cached && cached.sealGeneration === sealLedgerGeneration && nowMs < cached.expiresAtMs) {
+      return cached;
+    }
+    if (leagues !== PRODUCT_LEAGUES) {
+      const allCached = snapshotsRootStampCache.get(`${root}|__ALL__`);
+      if (
+        allCached &&
+        allCached.sealGeneration === sealLedgerGeneration &&
+        nowMs < allCached.expiresAtMs
+      ) {
+        const subsetStatted = new Map<ProductLeague, PreStattedLeagueFiles>();
+        const parts: string[] = [root, String(allCached.indexMtime)];
+        let allPresent = true;
+        for (const league of leagues) {
+          const st = allCached.stattedByLeague.get(league);
+          if (!st) {
+            allPresent = false;
+            break;
+          }
+          subsetStatted.set(league, st);
+          parts.push(`${league}:${st.latestM}:${st.injuriesM}:${st.pulseM}:${getLeagueSealVersion(league)}`);
+        }
+        if (allPresent) {
+          const derived: SnapshotsStampCacheEntry = {
+            root,
+            stamp: parts.join("|"),
+            indexMtime: allCached.indexMtime,
+            sealGeneration: sealLedgerGeneration,
+            expiresAtMs: allCached.expiresAtMs,
+            stattedByLeague: subsetStatted,
+          };
+          if (snapshotsRootStampCache.size >= MAX_STAMP_TTL_ENTRIES) {
+            snapshotsRootStampCache.clear();
+          }
+          snapshotsRootStampCache.set(cacheKey, derived);
+          return derived;
+        }
+      }
+    }
+  }
+  const indexMtime = getCachedFileMtimeMs(path.join(root, "shell-index.json"), nowMs);
+  const stattedByLeague = new Map<ProductLeague, PreStattedLeagueFiles>();
   const parts: string[] = [root, String(indexMtime)];
   for (const league of leagues) {
-    const st = statLeagueSnapshotFiles(root, league);
+    const st = statLeagueSnapshotFiles(root, league, nowMs, ttlMs);
+    stattedByLeague.set(league, st);
     parts.push(`${league}:${st.latestM}:${st.injuriesM}:${st.pulseM}:${getLeagueSealVersion(league)}`);
   }
-  return parts.join("|");
+  const entry: SnapshotsStampCacheEntry = {
+    root,
+    stamp: parts.join("|"),
+    indexMtime,
+    sealGeneration: sealLedgerGeneration,
+    expiresAtMs: ttlMs > 0 ? nowMs + ttlMs : 0,
+    stattedByLeague,
+  };
+  if (ttlMs > 0) {
+    if (snapshotsRootStampCache.size >= MAX_STAMP_TTL_ENTRIES) {
+      snapshotsRootStampCache.clear();
+    }
+    snapshotsRootStampCache.set(cacheKey, entry);
+  }
+  return entry;
+}
+
+export function getSnapshotsRootStamp(leagues: readonly ProductLeague[] = PRODUCT_LEAGUES): string {
+  const root = resolveSnapshotsRoot();
+  return computeSnapshotsStampEntry(root, leagues, Date.now()).stamp;
 }
 
 interface CausalityCutLeagueDiskEntry {
@@ -2004,11 +2151,16 @@ export function loadSelectedLeagueSnapshots(
   const root = resolveSnapshotsRoot();
   const precompiled = readFreshShellIndex(root);
   const result: Partial<Record<ProductLeague, SnapshotEnvelope>> = {};
+  const uniqueLeagues: ProductLeague[] = [];
   const seen = new Set<ProductLeague>();
   for (const league of leagues) {
     if (seen.has(league)) continue;
     seen.add(league);
-    const files = statLeagueSnapshotFiles(root, league);
+    uniqueLeagues.push(league);
+  }
+  const stampEntry = computeSnapshotsStampEntry(root, uniqueLeagues, Date.now());
+  for (const league of uniqueLeagues) {
+    const files = stampEntry.stattedByLeague.get(league) ?? statLeagueSnapshotFiles(root, league);
     result[league] = resolveLeagueEnvelopeWithPrecompiled(root, league, precompiled, files);
   }
   return result;
@@ -2016,21 +2168,15 @@ export function loadSelectedLeagueSnapshots(
 
 export function loadAllActiveLeagueSnapshots(): Record<ProductLeague, SnapshotEnvelope> {
   const root = resolveSnapshotsRoot();
-  const precompiled = readFreshShellIndex(root);
-  const indexMtime = precompiled?.mtime ?? 0;
-  const stattedByLeague = new Map<ProductLeague, PreStattedLeagueFiles>();
-  const stampParts: string[] = [root, String(indexMtime)];
-  for (const league of PRODUCT_LEAGUES) {
-    const files = statLeagueSnapshotFiles(root, league);
-    stattedByLeague.set(league, files);
-    stampParts.push(
-      `${league}:${files.latestM}:${files.injuriesM}:${files.pulseM}:${getLeagueSealVersion(league)}`,
-    );
-  }
-  const stamp = stampParts.join("|");
-  if (allSnapshotsMemo && allSnapshotsMemo.root === root && allSnapshotsMemo.stamp === stamp) {
+  const nowMs = Date.now();
+  const stampEntry = computeSnapshotsStampEntry(root, PRODUCT_LEAGUES, nowMs);
+  if (allSnapshotsMemo && allSnapshotsMemo.root === root && allSnapshotsMemo.stamp === stampEntry.stamp) {
     return allSnapshotsMemo.envelopes;
   }
+
+  const precompiled = readFreshShellIndex(root);
+  const indexMtime = precompiled?.mtime ?? stampEntry.indexMtime;
+  const stattedByLeague = stampEntry.stattedByLeague;
 
   const diskCut = precompiled ? readCausalityCutDiskFile(root, indexMtime) : null;
   const nextDiskLeagues: Record<string, CausalityCutLeagueDiskEntry> = diskCut
@@ -2091,8 +2237,20 @@ export function loadAllActiveLeagueSnapshots(): Record<ProductLeague, SnapshotEn
       `${league}:${files.latestM}:${files.injuriesM}:${files.pulseM}:${getLeagueSealVersion(league)}`,
     );
   }
+  const afterStamp = afterStampParts.join("|");
+  const ttlMs = getEffectiveStampTtlMs();
+  if (ttlMs > 0) {
+    snapshotsRootStampCache.set(`${root}|__ALL__`, {
+      root,
+      stamp: afterStamp,
+      indexMtime,
+      sealGeneration: sealLedgerGeneration,
+      expiresAtMs: Date.now() + ttlMs,
+      stattedByLeague,
+    });
+  }
   const envelopes = Object.fromEntries(entries) as Record<ProductLeague, SnapshotEnvelope>;
-  allSnapshotsMemo = { root, stamp: afterStampParts.join("|"), envelopes };
+  allSnapshotsMemo = { root, stamp: afterStamp, envelopes };
   return envelopes;
 }
 

@@ -37,10 +37,15 @@ export const metadata: Metadata = {
   },
 };
 
+const RESULTADOS_INITIAL_BOARD_LIMIT = 36;
+
 async function ResultadosStreamContent(): Promise<React.JSX.Element> {
   const props = await loadResultadosViewProps();
   const siteUrl = getSiteUrl();
-  const boardResults = selectProjectedResultadosBoard(props.results);
+  const boardResults = selectProjectedResultadosBoard(
+    props.results,
+    RESULTADOS_INITIAL_BOARD_LIMIT,
+  );
 
   const breadcrumbNode: Record<string, unknown> = {
     "@context": "https://schema.org",

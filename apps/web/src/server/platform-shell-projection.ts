@@ -19,17 +19,29 @@ export const CORE_SHELL_LEAGUES = new Set<string>(TIER1_LEAGUE_IDS);
 export interface ExtendedShellPickWire {
   readonly id: string;
   readonly slotIndex: number;
+  readonly category?: MatchPick["category"];
+  readonly categoryLabel?: string;
+  readonly risk?: MatchPick["risk"];
+  readonly engineKey?: MatchPick["engineKey"];
+  readonly engineName?: string;
+  readonly marketGroup?: string;
+  readonly selectionKey?: string;
   readonly market?: string;
   readonly line?: number | null;
+  readonly conflictGroup?: MatchPick["conflictGroup"];
   readonly label: string;
   readonly p: number;
   readonly fairDecimal: number;
   readonly marketDecimal: number | null;
   readonly marketBookLabel?: string | null;
+  readonly marketCapturedAtUtc?: string | null;
+  readonly bookQuotes?: MatchPick["bookQuotes"];
   readonly edgePts: number | null;
+  readonly suggestedUnits?: number;
   readonly result?: MatchPick["result"];
   readonly isDailyOpenPromo?: boolean;
   readonly isTipsterWeeklyOpen?: boolean;
+  readonly tipsterSlug?: string;
   readonly isRedacted?: boolean;
 }
 
@@ -37,6 +49,7 @@ export interface ExtendedShellGameWire {
   readonly id: string;
   readonly league: PlatformGame["league"];
   readonly leagueLabel: string;
+  readonly leagueLogoUrl?: string;
   readonly sport: PlatformSport;
   readonly dayId: string;
   readonly kickoffUtc: string;
@@ -67,7 +80,7 @@ export interface ExtendedShellGameWire {
   readonly confidenceLevel: PlatformGame["confidenceLevel"];
   readonly picks: readonly (MatchPick | ExtendedShellPickWire)[];
   readonly parlayCandidates?: MatchPick[];
-  readonly preGame: {
+  readonly preGame?: {
     readonly isRedacted?: boolean;
     readonly lineupsConfirmed60m?: boolean;
   };
@@ -79,18 +92,34 @@ export interface ExtendedShellPayload {
   readonly isRedactedForVisitor: boolean;
 }
 
-export function mxDayId(date: Date): string {
+let cachedMxDayFormatter: Intl.DateTimeFormat | null | undefined;
+
+function getMxDayFormatter(): Intl.DateTimeFormat | null {
+  if (cachedMxDayFormatter !== undefined) return cachedMxDayFormatter;
   try {
-    return new Intl.DateTimeFormat("en-CA", {
+    cachedMxDayFormatter = new Intl.DateTimeFormat("en-CA", {
       timeZone: "America/Mexico_City",
       year: "numeric",
       month: "2-digit",
       day: "2-digit",
-    }).format(date);
+    });
   } catch (err) {
     void err;
-    return date.toISOString().slice(0, 10);
+    cachedMxDayFormatter = null;
   }
+  return cachedMxDayFormatter;
+}
+
+export function mxDayId(date: Date): string {
+  const formatter = getMxDayFormatter();
+  if (formatter) {
+    try {
+      return formatter.format(date);
+    } catch (err) {
+      void err;
+    }
+  }
+  return date.toISOString().slice(0, 10);
 }
 
 export const INITIAL_SHELL_MAX_GAMES = 52;
@@ -459,6 +488,205 @@ function selectNeededParlayCandidates(
     if (chosenExtras.length >= 2) break;
   }
   return chosenExtras.length > 0 ? chosenExtras : undefined;
+}
+
+export function projectParlayExtendPick(pk: MatchPick): ExtendedShellPickWire {
+  return {
+    id: pk.id,
+    slotIndex: pk.slotIndex,
+    ...(pk.category !== "principal" ? { category: pk.category } : {}),
+    ...(pk.categoryLabel && pk.categoryLabel !== "Pick principal"
+      ? { categoryLabel: pk.categoryLabel }
+      : {}),
+    ...(pk.risk !== "medio" ? { risk: pk.risk } : {}),
+    ...(pk.engineKey !== "tachyon" ? { engineKey: pk.engineKey } : {}),
+    ...(pk.engineName && pk.engineName !== "Spacetime" ? { engineName: pk.engineName } : {}),
+    ...(pk.marketGroup ? { marketGroup: pk.marketGroup } : {}),
+    ...(pk.selectionKey ? { selectionKey: pk.selectionKey } : {}),
+    ...(pk.market !== undefined ? { market: pk.market } : {}),
+    ...(pk.line !== undefined && pk.line !== null ? { line: pk.line } : {}),
+    ...(pk.conflictGroup !== "independent" ? { conflictGroup: pk.conflictGroup } : {}),
+    label: pk.label,
+    p: pk.p,
+    fairDecimal: pk.fairDecimal,
+    marketDecimal: pk.marketDecimal,
+    ...(pk.marketBookLabel ? { marketBookLabel: pk.marketBookLabel } : {}),
+    ...(pk.marketCapturedAtUtc ? { marketCapturedAtUtc: pk.marketCapturedAtUtc } : {}),
+    ...(pk.bookQuotes && pk.bookQuotes.length > 0 ? { bookQuotes: pk.bookQuotes } : {}),
+    edgePts: pk.edgePts,
+    ...(pk.suggestedUnits !== 1 ? { suggestedUnits: pk.suggestedUnits } : {}),
+    ...(pk.result === "hit" || pk.result === "miss" ? { result: pk.result } : {}),
+    ...(pk.isDailyOpenPromo ? { isDailyOpenPromo: true } : {}),
+    ...(pk.isTipsterWeeklyOpen ? { isTipsterWeeklyOpen: true } : {}),
+    ...(pk.tipsterSlug ? { tipsterSlug: pk.tipsterSlug } : {}),
+    ...(pk.isRedacted ? { isRedacted: true } : {}),
+  };
+}
+
+const PARLAY_EXTEND_MAX_BYTES = 280 * 1024;
+const PARLAY_EXTEND_MAX_GAMES = 180;
+
+export function projectParlayExtendPayload(
+  slim: PlatformDataset,
+  nowMs: number,
+): ExtendedShellPayload {
+  const parlayHorizonMs = nowMs + 2 * 86_400_000;
+  const extendedHorizonMs = nowMs + 7 * 86_400_000;
+  const isVisitorRedacted = slim.isServerRedactedForVisitor;
+
+  const activeGames = slim.games
+    .filter((g) => g.status !== "FT")
+    .sort((a, b) => {
+      const aLive = a.status === "LIVE" ? 0 : 1;
+      const bLive = b.status === "LIVE" ? 0 : 1;
+      if (aLive !== bLive) return aLive - bLive;
+      const aMs = Date.parse(a.kickoffUtc);
+      const bMs = Date.parse(b.kickoffUtc);
+      const aInWindow = !Number.isFinite(aMs) || aMs <= parlayHorizonMs ? 0 : 1;
+      const bInWindow = !Number.isFinite(bMs) || bMs <= parlayHorizonMs ? 0 : 1;
+      if (aInWindow !== bInWindow) return aInWindow - bInWindow;
+      return compareShellGamePriority(a, b);
+    });
+
+  const wireGames: ExtendedShellGameWire[] = [];
+  const coreTeamKeys = new Set<string>();
+
+  for (const g of activeGames) {
+    if (wireGames.length >= PARLAY_EXTEND_MAX_GAMES) break;
+    const kickoffMs = Date.parse(g.kickoffUtc);
+    const isCoreLeague = CORE_SHELL_LEAGUES.has(g.league);
+    const withinParlayHorizon = !Number.isFinite(kickoffMs) || kickoffMs <= parlayHorizonMs;
+    const withinExtendedHorizon = !Number.isFinite(kickoffMs) || kickoffMs <= extendedHorizonMs;
+    if (g.status !== "LIVE" && !withinExtendedHorizon && !isCoreLeague) {
+      continue;
+    }
+
+    const hasPromoOpenPick = g.picks.some(
+      (p) => Boolean(p.isDailyOpenPromo) || Boolean(p.isTipsterWeeklyOpen),
+    );
+    const lockedVisitorGame = isVisitorRedacted && !hasPromoOpenPick;
+    if (isCoreLeague) {
+      coreTeamKeys.add(`${g.league}:${g.home.slug}`);
+      coreTeamKeys.add(`${g.league}:${g.away.slug}`);
+    }
+    const pickLimit = lockedVisitorGame
+      ? 1
+      : withinParlayHorizon
+        ? 4
+        : isCoreLeague
+          ? 2
+          : 1;
+    const keptPicks = g.picks.slice(0, pickLimit);
+    const canUseParlayWindow = !lockedVisitorGame && withinParlayHorizon;
+    const overflowPicks = g.picks.slice(keptPicks.length);
+    const hasKeptEligibleLeg = keptPicks.some((pk) => {
+      if (pk.isRedacted || pk.market === "correct_score") return false;
+      const dec = roundShellPickDecimal(pk);
+      return Number.isFinite(pk.p) && pk.p >= 0.52 && Number.isFinite(dec) && dec >= 1.35;
+    });
+    const rawCandidates = canUseParlayWindow
+      ? selectNeededParlayCandidates(
+          keptPicks,
+          [...overflowPicks, ...(g.parlayCandidates ?? [])],
+          nowMs,
+        )
+      : undefined;
+    const parlayCandidates =
+      rawCandidates && hasKeptEligibleLeg ? rawCandidates.slice(0, 1) : rawCandidates;
+
+    const projectedPicks = keptPicks.map((pk, idx) => {
+      const wire = projectParlayExtendPick(pk);
+      if (!withinParlayHorizon && idx >= 1 && wire.bookQuotes) {
+        return { ...wire, bookQuotes: undefined };
+      }
+      if (idx >= 2 && wire.bookQuotes && wire.bookQuotes.length > 2) {
+        return { ...wire, bookQuotes: wire.bookQuotes.slice(0, 2) };
+      }
+      return wire;
+    });
+
+    wireGames.push({
+      id: g.id,
+      league: g.league,
+      leagueLabel: g.leagueLabel,
+      ...(g.leagueLogoUrl ? { leagueLogoUrl: g.leagueLogoUrl } : {}),
+      sport: g.sport,
+      dayId: g.dayId,
+      kickoffUtc: g.kickoffUtc,
+      kickoffLocal: g.kickoffLocal,
+      status: g.status,
+      ...(g.score ? { score: g.score } : {}),
+      home: {
+        slug: g.home.slug,
+        name: g.home.name,
+        shortName: g.home.shortName,
+        code: g.home.code,
+        ...(g.home.logoUrl ? { logoUrl: g.home.logoUrl } : {}),
+      },
+      away: {
+        slug: g.away.slug,
+        name: g.away.name,
+        shortName: g.away.shortName,
+        code: g.away.code,
+        ...(g.away.logoUrl ? { logoUrl: g.away.logoUrl } : {}),
+      },
+      ...(g.hasForecast !== undefined ? { hasForecast: g.hasForecast } : {}),
+      x12: g.x12,
+      ...(g.projection ? { projection: g.projection } : {}),
+      confidenceScore: g.confidenceScore,
+      confidenceLevel: g.confidenceLevel,
+      picks: projectedPicks,
+      ...(parlayCandidates ? { parlayCandidates } : {}),
+      ...(lockedVisitorGame || g.preGame?.isRedacted
+        ? { preGame: { isRedacted: true } }
+        : {}),
+    });
+  }
+
+  const coreActiveTeams = (slim.teams ?? [])
+    .filter((t) => coreTeamKeys.has(`${t.league}:${t.slug}`))
+    .slice(0, 24);
+  const resolvedTeams =
+    coreActiveTeams.length > 0 ? coreActiveTeams : (slim.teams ?? []).slice(0, 16);
+
+  let gamesOut = wireGames;
+  let payload: ExtendedShellPayload = {
+    games: gamesOut,
+    teams: resolvedTeams,
+    isRedactedForVisitor: isVisitorRedacted,
+  };
+
+  if (Buffer.byteLength(JSON.stringify(payload), "utf8") > PARLAY_EXTEND_MAX_BYTES) {
+    gamesOut = gamesOut.map((g) => ({
+      ...g,
+      picks: g.picks.map((pk, idx) =>
+        idx >= 1 && pk.bookQuotes ? { ...pk, bookQuotes: undefined } : pk,
+      ),
+    }));
+    payload = { ...payload, games: gamesOut };
+  }
+
+  if (Buffer.byteLength(JSON.stringify(payload), "utf8") > PARLAY_EXTEND_MAX_BYTES) {
+    let low = 1;
+    let high = gamesOut.length;
+    let best = 1;
+    while (low <= high) {
+      const mid = (low + high) >> 1;
+      const candidate: ExtendedShellPayload = {
+        ...payload,
+        games: gamesOut.slice(0, mid),
+      };
+      if (Buffer.byteLength(JSON.stringify(candidate), "utf8") <= PARLAY_EXTEND_MAX_BYTES) {
+        best = mid;
+        low = mid + 1;
+      } else {
+        high = mid - 1;
+      }
+    }
+    payload = { ...payload, games: gamesOut.slice(0, best) };
+  }
+
+  return payload;
 }
 
 export function projectExtendShellDataset(

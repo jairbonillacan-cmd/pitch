@@ -249,11 +249,12 @@ describe("Streaming RSC inmediato en /app/**, club-shell-viewer y diferimiento d
     expect(shouldDeferLayoutDataset("/app/juego-responsable")).toBe(true);
     expect(shouldDeferLayoutDataset("/app/u/sofia_nfl")).toBe(true);
 
-    expect(shouldDeferLayoutDataset("/app/parlays")).toBe(false);
-    expect(shouldDeferLayoutDataset("/app/social")).toBe(false);
-    expect(shouldDeferLayoutDataset("/app/lab")).toBe(false);
-    expect(shouldDeferLayoutDataset("/app/momios")).toBe(false);
-    expect(shouldDeferLayoutDataset("/app/tipster")).toBe(false);
+    expect(shouldDeferLayoutDataset("/app/parlays")).toBe(true);
+    expect(shouldDeferLayoutDataset("/app/social")).toBe(true);
+    expect(shouldDeferLayoutDataset("/app/lab")).toBe(true);
+    expect(shouldDeferLayoutDataset("/app/momios")).toBe(true);
+    expect(shouldDeferLayoutDataset("/app/tipster")).toBe(true);
+    expect(shouldDeferLayoutDataset("/app/ruta-no-diferida")).toBe(false);
   });
 
   it("loadClubShellViewerState resuelve identidad y emptyShellDataset en < 20 ms sin construir Stage-1 ni filtrar datos a visitantes", async () => {
@@ -383,12 +384,42 @@ describe("Streaming RSC inmediato en /app/**, club-shell-viewer y diferimiento d
     ).rejects.toThrow(/^NEXT_PERMANENT_REDIRECT:\/app\/premier-league\/g\//);
     expect(mocks.loadLeagueSnapshotEnvelope).toHaveBeenCalledTimes(1);
 
+    for (const deferredToolPath of [
+      "/app/parlays",
+      "/app/social",
+      "/app/lab",
+      "/app/momios",
+      "/app/tipster",
+    ]) {
+      mocks.loadClubPlatformState.mockClear();
+      mocks.headersMap.set("x-pitchlab-club-path", deferredToolPath);
+      const element = await ClubAppLayout({
+        children: React.createElement("div"),
+      });
+      expect(mocks.loadClubPlatformState).not.toHaveBeenCalled();
+      const bridgeProps = element.props as {
+        dataset: PlatformDataset;
+        deferredShellExtend?: boolean;
+      };
+      expect(bridgeProps.deferredShellExtend).toBe(true);
+      expect(bridgeProps.dataset.games).toEqual([]);
+      expect(bridgeProps.dataset.isServerRedactedForVisitor).toBe(false);
+    }
+
+    mocks.getViewerAccess.mockResolvedValue(ACCESS_EXPIRED_VISITOR);
     mocks.loadClubPlatformState.mockClear();
     mocks.headersMap.set("x-pitchlab-club-path", "/app/parlays");
-    await ClubAppLayout({
+    const visitorParlaysEl = await ClubAppLayout({
       children: React.createElement("div"),
     });
-    expect(mocks.loadClubPlatformState).toHaveBeenCalledTimes(1);
+    expect(mocks.loadClubPlatformState).not.toHaveBeenCalled();
+    const visitorParlaysProps = visitorParlaysEl.props as {
+      dataset: PlatformDataset;
+      deferredShellExtend?: boolean;
+    };
+    expect(visitorParlaysProps.deferredShellExtend).toBe(true);
+    expect(visitorParlaysProps.dataset.isServerRedactedForVisitor).toBe(true);
+    mocks.getViewerAccess.mockResolvedValue(ACCESS_BETA);
   });
 
   it("ClubHomePage y ClubPicksPage exponen Suspense con esqueletos geométricos y propagan Stage-1 vía PlatformGamesSupplement", async () => {

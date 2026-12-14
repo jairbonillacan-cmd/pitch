@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { withSessionRead } from "../../../../src/server/api-guards";
 import { buildServerTimingHeader, nowPerfMs } from "../../../../src/server/perf-cache";
 import {
-  loadExtendedShellSerializedJson,
+  loadExtendedShellSerializedBuffer,
   type ShellExtendScope,
 } from "../../../../src/server/platform-data";
 
@@ -38,14 +38,14 @@ export const GET = withSessionRead(
       );
     }
     const startedAt = nowPerfMs();
-    const jsonBody = loadExtendedShellSerializedJson(access.fullAccess, scope);
+    const bodyBytes = loadExtendedShellSerializedBuffer(access.fullAccess, scope);
     const serverTiming = buildServerTimingHeader([
       {
         stage: scope === "parlays" ? "shell_extend_parlays" : "shell_extend",
         durationMs: nowPerfMs() - startedAt,
       },
     ]);
-    return new NextResponse(jsonBody, {
+    return new NextResponse(bodyBytes, {
       status: 200,
       headers: {
         "Content-Type": "application/json; charset=utf-8",

@@ -12,6 +12,7 @@ import type {
 import { paymentMode } from "./billing/payment-mode";
 import {
   accountsEnabled,
+  hasWarmInitialShellCache,
   loadMonth1Flag,
   previewToolsEnabled,
   PRODUCT_LEAGUES,
@@ -26,6 +27,11 @@ const DEFERRED_STATIC_PATHS: ReadonlySet<string> = new Set([
   "/app",
   "/app/picks",
   "/app/props",
+  "/app/parlays",
+  "/app/social",
+  "/app/lab",
+  "/app/momios",
+  "/app/tipster",
   "/app/comparar",
   "/app/alertas",
   "/app/notifications",
@@ -42,19 +48,34 @@ let cachedDeferredLeagues: {
   readonly key: string;
   readonly summaries: readonly PlatformLeagueSummary[];
 } | null = null;
+let cachedMxDayFormatter: Intl.DateTimeFormat | null | undefined;
 
-function resolveMxDay(nowMs: number): string {
+function getMxDayFormatter(): Intl.DateTimeFormat | null {
+  if (cachedMxDayFormatter !== undefined) return cachedMxDayFormatter;
   try {
-    return new Intl.DateTimeFormat("en-CA", {
+    cachedMxDayFormatter = new Intl.DateTimeFormat("en-CA", {
       timeZone: "America/Mexico_City",
       year: "numeric",
       month: "2-digit",
       day: "2-digit",
-    }).format(new Date(nowMs));
+    });
   } catch (err) {
     void err;
-    return new Date(nowMs).toISOString().slice(0, 10);
+    cachedMxDayFormatter = null;
   }
+  return cachedMxDayFormatter;
+}
+
+function resolveMxDay(nowMs: number): string {
+  const formatter = getMxDayFormatter();
+  if (formatter) {
+    try {
+      return formatter.format(new Date(nowMs));
+    } catch (err) {
+      void err;
+    }
+  }
+  return new Date(nowMs).toISOString().slice(0, 10);
 }
 
 function windowBoundsForDay(todayIso: string): {
@@ -245,12 +266,13 @@ export async function loadClubShellViewerState(
   };
 }
 
-export function yieldForStreamFlush(): Promise<void> {
+export function yieldForStreamFlush(options?: { readonly force?: boolean }): Promise<void> {
+  if (!options?.force && hasWarmInitialShellCache()) {
+    return Promise.resolve().then(() => undefined);
+  }
   return new Promise<void>((resolve) => {
     if (typeof setImmediate === "function") {
-      setImmediate(() => {
-        setTimeout(resolve, 0);
-      });
+      setImmediate(resolve);
       return;
     }
     setTimeout(resolve, 0);

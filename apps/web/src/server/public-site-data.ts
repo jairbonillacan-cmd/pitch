@@ -92,13 +92,79 @@ function getPublicRedactedDataset(memo: PublicSiteMemo) {
   return memo.redacted;
 }
 
+const LANDING_PREVIEW_LEAGUE_ORDER: readonly LeagueId[] = [
+  asLeagueId("liga-mx"),
+  asLeagueId("nfl"),
+  asLeagueId("premier-league"),
+  asLeagueId("laliga"),
+  asLeagueId("bundesliga"),
+  asLeagueId("serie-a"),
+  asLeagueId("nba"),
+  asLeagueId("nhl"),
+  asLeagueId("champions-league"),
+  asLeagueId("mlb"),
+];
+
+interface LandingViewPropsResult {
+  heroCards: LandingHeroLeagueCard[];
+  recentResults: LandingFinishedResultItem[];
+  parlayDemo: LandingParlayDemoData;
+  featuredPick: LandingFeaturedCommunityPick;
+}
+
+let landingSelectiveMemo: {
+  readonly datasetRef: ReturnType<typeof buildServerRawPlatformDataset>;
+  readonly value: LandingViewPropsResult;
+} | null = null;
+
+function buildEnrichedHeroCards(
+  rawDataset: ReturnType<typeof buildServerRawPlatformDataset>,
+): LandingHeroLeagueCard[] {
+  return buildHeroLeagueCards(rawDataset.games, rawDataset.leagues).map((card) => ({
+    ...card,
+    leagueEmblemSrc: resolveServerEditorialLeagueEmblem(card.league),
+    home: {
+      ...card.home,
+      emblemSrc: resolveServerEditorialTeamEmblem(card.league, card.home.slug),
+    },
+    away: {
+      ...card.away,
+      emblemSrc: resolveServerEditorialTeamEmblem(card.league, card.away.slug),
+    },
+  }));
+}
+
+function buildEnrichedFinishedResults(
+  games: ReturnType<typeof buildServerRawPlatformDataset>["games"],
+): LandingFinishedResultItem[] {
+  return buildFinishedResultItems(games).map((item) => ({
+    ...item,
+    leagueEmblemSrc: resolveServerEditorialLeagueEmblem(item.league),
+    home: {
+      ...item.home,
+      emblemSrc: resolveServerEditorialTeamEmblem(item.league, item.home.slug),
+    },
+    away: {
+      ...item.away,
+      emblemSrc: resolveServerEditorialTeamEmblem(item.league, item.away.slug),
+    },
+  }));
+}
+
 function getPublicFinishedGames(memo: PublicSiteMemo) {
   if (!memo.finished) {
-    const dataset = getPublicRedactedDataset(memo);
-    memo.finished = withoutGameDetail({
-      ...dataset,
-      games: dataset.games.filter((g) => g.status === "FT"),
-    }).games;
+    if (memo.redacted) {
+      memo.finished = withoutGameDetail({
+        ...memo.redacted,
+        games: memo.redacted.games.filter((g) => g.status === "FT"),
+      }).games;
+    } else {
+      const redactedFt = redactDatasetForVisitor({
+        ...memo.rawRef,
+        games: memo.rawRef.games.filter((g) => g.status === "FT"),
+      });
+      memo.finished = withoutGameDetail(redactedFt).games;
+    }
   }
   return memo.finished;
 }
@@ -113,40 +179,14 @@ function resolveServerEditorialTeamEmblem(league: LeagueId, slug: string): strin
 
 function getPublicHeroCards(memo: PublicSiteMemo): LandingHeroLeagueCard[] {
   if (!memo.heroCards) {
-    memo.heroCards = buildHeroLeagueCards(memo.rawRef.games, memo.rawRef.leagues).map(
-      (card) => ({
-        ...card,
-        leagueEmblemSrc: resolveServerEditorialLeagueEmblem(card.league),
-        home: {
-          ...card.home,
-          emblemSrc: resolveServerEditorialTeamEmblem(card.league, card.home.slug),
-        },
-        away: {
-          ...card.away,
-          emblemSrc: resolveServerEditorialTeamEmblem(card.league, card.away.slug),
-        },
-      }),
-    );
+    memo.heroCards = buildEnrichedHeroCards(memo.rawRef);
   }
   return memo.heroCards;
 }
 
 function getPublicAllFinishedResults(memo: PublicSiteMemo): LandingFinishedResultItem[] {
   if (!memo.allFinishedResults) {
-    memo.allFinishedResults = buildFinishedResultItems(getPublicFinishedGames(memo)).map(
-      (item) => ({
-        ...item,
-        leagueEmblemSrc: resolveServerEditorialLeagueEmblem(item.league),
-        home: {
-          ...item.home,
-          emblemSrc: resolveServerEditorialTeamEmblem(item.league, item.home.slug),
-        },
-        away: {
-          ...item.away,
-          emblemSrc: resolveServerEditorialTeamEmblem(item.league, item.away.slug),
-        },
-      }),
-    );
+    memo.allFinishedResults = buildEnrichedFinishedResults(getPublicFinishedGames(memo));
   }
   return memo.allFinishedResults;
 }
@@ -166,12 +206,42 @@ function getPublicFeaturedPick(memo: PublicSiteMemo): LandingFeaturedCommunityPi
   return memo.featuredPick;
 }
 
-export async function loadLandingViewProps(): Promise<{
-  heroCards: LandingHeroLeagueCard[];
-  recentResults: LandingFinishedResultItem[];
-  parlayDemo: LandingParlayDemoData;
-  featuredPick: LandingFeaturedCommunityPick;
-}> {
+function buildLandingViewPropsFromDataset(
+  rawDataset: ReturnType<typeof buildServerRawPlatformDataset>,
+): LandingViewPropsResult {
+  const redacted = redactDatasetForVisitor(rawDataset);
+  const allHeroCards = buildEnrichedHeroCards(rawDataset);
+  const heroCards = selectHeroMainCards(allHeroCards);
+  const finishedGames = withoutGameDetail({
+    ...redacted,
+    games: redacted.games.filter((g) => g.status === "FT"),
+  }).games;
+  const recentResults = buildEnrichedFinishedResults(finishedGames).slice(0, 4);
+  const parlayDemo = buildParlayDemoData(redacted.games);
+  const featuredPick = buildFeaturedCommunityPick(redacted.games, redacted.tipsterWeeklyPickId);
+  return {
+    heroCards,
+    recentResults,
+    parlayDemo,
+    featuredPick,
+  };
+}
+
+export async function loadLandingViewProps(): Promise<LandingViewPropsResult> {
+  if (!publicSiteMemo) {
+    const selective = loadSelectivePublicPreviewDataset(LANDING_PREVIEW_LEAGUE_ORDER, 8);
+    if (selective) {
+      if (landingSelectiveMemo && landingSelectiveMemo.datasetRef === selective) {
+        return landingSelectiveMemo.value;
+      }
+      const built = buildLandingViewPropsFromDataset(selective);
+      if (built.heroCards.length >= 4 && built.recentResults.length >= 4) {
+        landingSelectiveMemo = { datasetRef: selective, value: built };
+        return built;
+      }
+    }
+  }
+
   const memo = getPublicSiteMemo();
   const allHeroCards = getPublicHeroCards(memo);
   const heroCards = selectHeroMainCards(allHeroCards);
@@ -242,6 +312,19 @@ export async function loadResultadosPageData(options?: {
 export async function loadParlaysViewProps(): Promise<{
   parlayDemo: LandingParlayDemoData;
 }> {
+  if (!publicSiteMemo) {
+    const selective = loadSelectivePublicPreviewDataset(LANDING_PREVIEW_LEAGUE_ORDER, 8);
+    if (selective) {
+      if (landingSelectiveMemo && landingSelectiveMemo.datasetRef === selective) {
+        return { parlayDemo: landingSelectiveMemo.value.parlayDemo };
+      }
+      const redacted = redactDatasetForVisitor(selective);
+      const parlayDemo = buildParlayDemoData(redacted.games);
+      if (parlayDemo.legs.length > 0) {
+        return { parlayDemo };
+      }
+    }
+  }
   const memo = getPublicSiteMemo();
   return {
     parlayDemo: getPublicParlayDemo(memo),
@@ -289,6 +372,12 @@ function buildLoginPreviewFromDataset(
     primaryCard,
     secondaryCard,
   };
+}
+
+export function clearPublicSiteMemoForTests(): void {
+  publicSiteMemo = null;
+  landingSelectiveMemo = null;
+  loginPreviewMemo = null;
 }
 
 export async function loadLoginPreviewData(): Promise<LoginPreviewData> {

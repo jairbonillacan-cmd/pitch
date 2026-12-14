@@ -1,7 +1,6 @@
 import { playerExistsInSnapshots } from "./team-profile";
 import fs from "node:fs";
 import path from "node:path";
-import { safeStatMtimeMs } from "./perf-cache";
 import {
   COMPETITION_BY_ID,
   LeagueSnapshotSchema,
@@ -44,7 +43,14 @@ import {
   type NbaGuardedPlayerProp,
   type NbaRealInjuryBridgeItem,
 } from "./player-live-stats";
-import { PRODUCT_LEAGUES, resolveSnapshotsRoot, type ProductLeague } from "./snapshots";
+import {
+  PRODUCT_LEAGUES,
+  getCachedFileMtimeMs,
+  loadRawLeagueSnapshot,
+  resolveSnapshotsRoot,
+  type ProductLeague,
+} from "./snapshots";
+import { buildLeagueAttackDefenseTable } from "./standings-brackets";
 
 export {
   checkStrictPlayerMinutesAndAvailabilityGuardV6,
@@ -177,16 +183,24 @@ function defaultLineFromValues(values: readonly number[]): {
   };
 }
 
+const MX_KICKOFF_TIME_FMT = new Intl.DateTimeFormat("es-MX", {
+  hour: "2-digit",
+  minute: "2-digit",
+  hour12: false,
+  timeZone: "America/Mexico_City",
+});
+
+const PRODUCT_LEAGUE_SET: ReadonlySet<string> = new Set(PRODUCT_LEAGUES);
+
+function isProductLeague(value: string): value is ProductLeague {
+  return PRODUCT_LEAGUE_SET.has(value);
+}
+
 function formatKickoffMx(startTimeIso: string): string {
   try {
     const d = new Date(startTimeIso);
     if (Number.isNaN(d.getTime())) return "";
-    return new Intl.DateTimeFormat("es-MX", {
-      hour: "2-digit",
-      minute: "2-digit",
-      hour12: false,
-      timeZone: "America/Mexico_City",
-    }).format(d);
+    return MX_KICKOFF_TIME_FMT.format(d);
   } catch (err) {
     void err;
     return "";
@@ -198,11 +212,13 @@ interface TrackedFileMtime {
   readonly mtimeMs: number;
 }
 
-interface StreakCandidateTeamRaw {
+type ParsedSquadPlayer = LeagueSquadsFile["teams"][number]["players"][number];
+
+interface StreakCandidateTeamParsed {
   readonly teamId: string;
   readonly teamSlug: string;
   readonly teamName: string;
-  readonly rawPlayers: readonly unknown[];
+  readonly players: readonly ParsedSquadPlayer[];
 }
 
 const squadsFileCache = new Map<
@@ -214,7 +230,7 @@ const squadsRecentLogMetaCache = new Map<
   {
     readonly mtimeMs: number;
     readonly hasLogs: boolean;
-    readonly teams: readonly StreakCandidateTeamRaw[];
+    readonly teams: readonly StreakCandidateTeamParsed[];
   }
 >();
 const snapshotFileCache = new Map<
@@ -223,7 +239,7 @@ const snapshotFileCache = new Map<
 >();
 
 function safeStatMtime(filePath: string): number {
-  return safeStatMtimeMs(filePath);
+  return getCachedFileMtimeMs(filePath);
 }
 
 function areTrackedFilesFresh(tracked: readonly TrackedFileMtime[]): boolean {
@@ -257,7 +273,7 @@ function readStreakCandidateTeams(
   root: string,
   league: string,
   fileTracker: Map<string, number>,
-): readonly StreakCandidateTeamRaw[] {
+): readonly StreakCandidateTeamParsed[] {
   const squadsPath = path.join(root, league, "squads.json");
   const mtimeMs = safeStatMtime(squadsPath);
   trackFileMtime(fileTracker, squadsPath, mtimeMs);
@@ -268,7 +284,7 @@ function readStreakCandidateTeams(
   const fullCached = squadsFileCache.get(squadsPath);
   if (fullCached && fullCached.mtimeMs === mtimeMs) {
     if (!fullCached.data) return [];
-    const out: StreakCandidateTeamRaw[] = [];
+    const out: StreakCandidateTeamParsed[] = [];
     for (const team of fullCached.data.teams) {
       if (!isSafePublicLabel(team.teamName)) continue;
       const withLogs = team.players.filter(
@@ -279,7 +295,7 @@ function readStreakCandidateTeams(
           teamId: team.teamId,
           teamSlug: team.teamSlug,
           teamName: team.teamName,
-          rawPlayers: withLogs,
+          players: withLogs,
         });
       }
     }
@@ -300,7 +316,7 @@ function readStreakCandidateTeams(
       squadsRecentLogMetaCache.set(squadsPath, { mtimeMs, hasLogs: false, teams: [] });
       return [];
     }
-    const candidateTeams: StreakCandidateTeamRaw[] = [];
+    const candidateTeams: StreakCandidateTeamParsed[] = [];
     for (const rawTeam of rawJson.teams) {
       if (!isRecordObject(rawTeam)) continue;
       const teamName = typeof rawTeam.teamName === "string" ? rawTeam.teamName : "";
@@ -309,19 +325,22 @@ function readStreakCandidateTeams(
       if (!teamName || !teamSlug || !teamId || !isSafePublicLabel(teamName)) continue;
       const players = Array.isArray(rawTeam.players) ? rawTeam.players : null;
       if (!players) continue;
-      const rawPlayersWithLogs: unknown[] = [];
+      const parsedPlayersWithLogs: ParsedSquadPlayer[] = [];
       for (const rp of players) {
         if (!isRecordObject(rp)) continue;
         if (Array.isArray(rp.recentGames) && rp.recentGames.length >= 3) {
-          rawPlayersWithLogs.push(rp);
+          const parsedPlayer = SquadPlayerEntrySchema.safeParse(rp);
+          if (parsedPlayer.success) {
+            parsedPlayersWithLogs.push(parsedPlayer.data);
+          }
         }
       }
-      if (rawPlayersWithLogs.length > 0) {
+      if (parsedPlayersWithLogs.length > 0) {
         candidateTeams.push({
           teamId,
           teamSlug,
           teamName,
-          rawPlayers: rawPlayersWithLogs,
+          players: parsedPlayersWithLogs,
         });
       }
     }
@@ -453,6 +472,9 @@ function lookupLeagueInjury(
 }
 
 function readSnapshotFile(root: string, league: string): LeagueSnapshot | null {
+  if (root === resolveSnapshotsRoot() && isProductLeague(league)) {
+    return loadRawLeagueSnapshot(league);
+  }
   const snapPath = path.join(root, league, "latest.json");
   const mtimeMs = safeStatMtime(snapPath);
   if (mtimeMs === 0) {
@@ -584,9 +606,10 @@ function findLineupStatusInSnapshot(
   gameId: string,
   teamSlug: string,
   playerName: string,
+  resolvedGame?: LeagueSnapshot["games"][number] | null,
 ): "confirmed" | "probable" | null {
   if (!snapshot) return null;
-  const game = snapshot.games.find((g) => g.id === gameId);
+  const game = resolvedGame !== undefined ? resolvedGame : snapshot.games.find((g) => g.id === gameId);
   const lineups = snapshot.analyses[gameId]?.lineups;
   if (!game || !lineups) return null;
 
@@ -612,9 +635,10 @@ function findLineupStatusInSnapshot(
 function extractRefereeSummaryFromSnapshot(
   snapshot: LeagueSnapshot | null,
   gameId: string,
+  resolvedGame?: LeagueSnapshot["games"][number] | null,
 ): PropsLabRefereeSummary | null {
   if (!snapshot) return null;
-  const game = snapshot.games.find((g) => g.id === gameId);
+  const game = resolvedGame !== undefined ? resolvedGame : snapshot.games.find((g) => g.id === gameId);
   const ctx = snapshot.analyses[gameId]?.matchContext;
   const refName = (game?.referee ?? ctx?.referee ?? "").trim();
   if (!refName) return null;
@@ -628,6 +652,69 @@ function extractRefereeSummaryFromSnapshot(
     avgFouls,
     rigorLabel: classifyRigorFromAvgYellow(avgYellow),
   };
+}
+
+export interface RivalDefenseContextEntry {
+  readonly opponentName: string;
+  readonly defenseRank: number;
+  readonly leagueSize: number;
+  readonly ebLabel: string;
+}
+
+const rivalDefenseLeagueCache = new Map<
+  string,
+  {
+    readonly tableRef: ReturnType<typeof buildLeagueAttackDefenseTable>;
+    readonly entries: ReadonlyArray<readonly [string, RivalDefenseContextEntry]>;
+  }
+>();
+
+export function buildRivalDefenseIndexCached(
+  leagues: readonly string[],
+): Readonly<Record<string, RivalDefenseContextEntry>> {
+  const index: Record<string, RivalDefenseContextEntry> = {};
+  const seen = new Set<string>();
+
+  for (const league of leagues) {
+    if (seen.has(league)) continue;
+    seen.add(league);
+    const table = buildLeagueAttackDefenseTable(league);
+    if (!table || table.teams.length === 0) continue;
+
+    const cached = rivalDefenseLeagueCache.get(league);
+    if (cached && cached.tableRef === table) {
+      for (const [k, v] of cached.entries) {
+        index[k] = v;
+      }
+      continue;
+    }
+
+    const entries: Array<readonly [string, RivalDefenseContextEntry]> = [];
+    for (const row of table.teams) {
+      const conceded = row.goalsAgainstPerGame.value;
+      const ebLabel =
+        table.sport === "basketball"
+          ? conceded !== null
+            ? `Rival permite ${conceded.toFixed(1)} pts/p`
+            : `Defensa rival ${row.defenseRank}.º de ${table.leagueSize}`
+          : conceded !== null
+            ? `Rival cede ${conceded.toFixed(2)} goles/p`
+            : `Defensa rival ${row.defenseRank}.º de ${table.leagueSize}`;
+
+      const key = `${league}:${row.teamSlug.toLowerCase()}`;
+      const value: RivalDefenseContextEntry = {
+        opponentName: row.shortName || row.name,
+        defenseRank: row.defenseRank,
+        leagueSize: table.leagueSize,
+        ebLabel,
+      };
+      entries.push([key, value]);
+      index[key] = value;
+    }
+    rivalDefenseLeagueCache.set(league, { tableRef: table, entries });
+  }
+
+  return index;
 }
 
 interface ExplorerStreakCacheEntry {
@@ -647,6 +734,7 @@ export function clearPropsExplorerCachesForTests(): void {
   squadsRecentLogMetaCache.clear();
   snapshotFileCache.clear();
   leagueInjuriesCache.clear();
+  rivalDefenseLeagueCache.clear();
 }
 
 export function loadPlayerPropStreakCards(maxCards = 36): ExplorerStreakCard[] {
@@ -786,10 +874,7 @@ export function loadPlayerPropStreakCards(maxCards = 36): ExplorerStreakCard[] {
     const leagueInjMap = readLeagueInjuriesMap(root, lg);
 
     for (const team of candidateTeams) {
-      for (const rawPlayer of team.rawPlayers) {
-        const parsedPlayer = SquadPlayerEntrySchema.safeParse(rawPlayer);
-        if (!parsedPlayer.success) continue;
-        const player = parsedPlayer.data;
+      for (const player of team.players) {
         if (!isSafePublicLabel(player.name)) continue;
         const leagueInj = lookupLeagueInjury(
           leagueInjMap,
@@ -1141,6 +1226,10 @@ export function loadStructuredPlayerProps(options: {
   }
 
   if (nbaSquads && upcomingNbaGames.length > 0) {
+    const nbaTeamBySlug = new Map<string, LeagueSquadsFile["teams"][number]>();
+    for (const team of nbaSquads.teams) {
+      nbaTeamBySlug.set(team.teamSlug.toLowerCase(), team);
+    }
     let nbaDerivedCount = 0;
     for (const game of upcomingNbaGames.slice(0, 14)) {
       const sides = [
@@ -1151,9 +1240,7 @@ export function loadStructuredPlayerProps(options: {
       const kickoffLocal = formatKickoffMx(game.startTime);
 
       for (const side of sides) {
-        const teamEntry = nbaSquads.teams.find(
-          (t) => t.teamSlug.toLowerCase() === side.slug,
-        );
+        const teamEntry = nbaTeamBySlug.get(side.slug);
         if (!teamEntry || !isSafePublicLabel(teamEntry.teamName)) continue;
 
         const rankedPlayers = teamEntry.players
@@ -1281,6 +1368,14 @@ export function loadStructuredPlayerProps(options: {
     const leagueLabel = COMPETITION_BY_ID[cfg.league]?.label ?? cfg.league.toUpperCase();
     let leagueAdded = 0;
 
+    const usTeamBySlug = new Map<string, LeagueSquadsFile["teams"][number]>();
+    for (const team of squads.teams) {
+      const lowerSlug = team.teamSlug.toLowerCase();
+      if (!usTeamBySlug.has(lowerSlug)) usTeamBySlug.set(lowerSlug, team);
+      const canonSlug = cleanTeamRouteSlug(team.teamSlug);
+      if (canonSlug && !usTeamBySlug.has(canonSlug)) usTeamBySlug.set(canonSlug, team);
+    }
+
     for (const game of upcomingGames) {
       const sides = [
         { slug: teamSlugFromId(game.home.id), rawId: game.home.id, opponent: game.away.shortName },
@@ -1290,11 +1385,8 @@ export function loadStructuredPlayerProps(options: {
       const kickoffLocal = formatKickoffMx(game.startTime);
 
       for (const side of sides) {
-        const teamEntry = squads.teams.find(
-          (t) =>
-            t.teamSlug.toLowerCase() === side.slug ||
-            cleanTeamRouteSlug(t.teamSlug) === cleanTeamRouteSlug(side.slug),
-        );
+        const teamEntry =
+          usTeamBySlug.get(side.slug) ?? usTeamBySlug.get(cleanTeamRouteSlug(side.slug));
         if (!teamEntry || !isSafePublicLabel(teamEntry.teamName)) continue;
 
         for (const player of teamEntry.players.slice(0, 6)) {
@@ -1377,7 +1469,13 @@ export function loadStructuredPlayerProps(options: {
   }
 
   const squadsByLeague = new Map<string, LeagueSquadsFile | null>();
+  const teamIndexByLeague = new Map<string, Map<string, LeagueSquadsFile["teams"][number]>>();
+  const playerIndexByTeam = new WeakMap<
+    LeagueSquadsFile["teams"][number],
+    Map<string, ParsedSquadPlayer>
+  >();
   const snapshotByLeague = new Map<string, LeagueSnapshot | null>();
+  const gameIndexByLeague = new Map<string, Map<string, LeagueSnapshot["games"][number]>>();
   const injuriesByLeague = new Map<string, ReadonlyMap<string, LeagueInjuryLookupEntry>>();
 
   for (const rawProp of options.baseProps ?? []) {
@@ -1394,12 +1492,29 @@ export function loadStructuredPlayerProps(options: {
       trackFileMtime(fileTracker, path.join(root, lgKey, "squads.json"));
       squads = readSquadsFile(root, lgKey);
       squadsByLeague.set(lgKey, squads);
+      const teamMap = new Map<string, LeagueSquadsFile["teams"][number]>();
+      if (squads) {
+        for (const t of squads.teams) {
+          const lower = t.teamSlug.toLowerCase();
+          if (!teamMap.has(lower)) teamMap.set(lower, t);
+          const canon = cleanTeamRouteSlug(t.teamSlug);
+          if (canon && !teamMap.has(canon)) teamMap.set(canon, t);
+        }
+      }
+      teamIndexByLeague.set(lgKey, teamMap);
     }
     let snapshot = snapshotByLeague.get(lgKey);
     if (snapshot === undefined) {
       trackFileMtime(fileTracker, path.join(root, lgKey, "latest.json"));
       snapshot = readSnapshotFile(root, lgKey);
       snapshotByLeague.set(lgKey, snapshot);
+      const gameMap = new Map<string, LeagueSnapshot["games"][number]>();
+      if (snapshot) {
+        for (const g of snapshot.games) {
+          gameMap.set(g.id, g);
+        }
+      }
+      gameIndexByLeague.set(lgKey, gameMap);
     }
     let leagueInjMap = injuriesByLeague.get(lgKey);
     if (leagueInjMap === undefined) {
@@ -1408,14 +1523,23 @@ export function loadStructuredPlayerProps(options: {
       injuriesByLeague.set(lgKey, leagueInjMap);
     }
 
-    const teamEntry = squads?.teams.find(
-      (t) =>
-        t.teamSlug.toLowerCase() === rawProp.teamSlug.toLowerCase() ||
-        cleanTeamRouteSlug(t.teamSlug) === cleanTeamRouteSlug(rawProp.teamSlug),
-    );
-    const matchedPlayer = teamEntry?.players.find(
-      (p) => normKey(p.name) === normKey(rawProp.player),
-    );
+    const teamMap = teamIndexByLeague.get(lgKey);
+    const propTeamLower = rawProp.teamSlug.toLowerCase();
+    const teamEntry =
+      teamMap?.get(propTeamLower) ?? teamMap?.get(cleanTeamRouteSlug(rawProp.teamSlug));
+    let matchedPlayer: ParsedSquadPlayer | undefined;
+    if (teamEntry) {
+      let pMap = playerIndexByTeam.get(teamEntry);
+      if (!pMap) {
+        pMap = new Map<string, ParsedSquadPlayer>();
+        for (const p of teamEntry.players) {
+          const nk = normKey(p.name);
+          if (nk && !pMap.has(nk)) pMap.set(nk, p);
+        }
+        playerIndexByTeam.set(teamEntry, pMap);
+      }
+      matchedPlayer = pMap.get(normKey(rawProp.player));
+    }
     const leagueInj = lookupLeagueInjury(
       leagueInjMap,
       [rawProp.teamSlug, teamEntry?.teamSlug, teamEntry?.teamId],
@@ -1432,15 +1556,17 @@ export function loadStructuredPlayerProps(options: {
       continue;
     }
 
+    const resolvedSnapGame = gameIndexByLeague.get(lgKey)?.get(rawProp.gameId) ?? null;
     const lineupStatus = findLineupStatusInSnapshot(
       snapshot,
       rawProp.gameId,
       rawProp.teamSlug,
       rawProp.player,
+      resolvedSnapGame,
     );
     const refereeSummary =
       sport === "football"
-        ? extractRefereeSummaryFromSnapshot(snapshot, rawProp.gameId)
+        ? extractRefereeSummaryFromSnapshot(snapshot, rawProp.gameId, resolvedSnapGame)
         : null;
     const availabilityStatus: "available" | "doubtful" = isDoubtfulAvailabilityV6(
       matchedPlayer?.availability,
@@ -1457,7 +1583,7 @@ export function loadStructuredPlayerProps(options: {
       if (minutesMeta.avgMinutes === null || minutesMeta.avgMinutes < FOOTBALL_MIN_MINUTES) {
         continue;
       }
-      const snapGame = snapshot?.games.find((g) => g.id === rawProp.gameId) ?? null;
+      const snapGame = resolvedSnapGame;
       const snapAnalysis = snapshot?.analyses[rawProp.gameId] ?? null;
       const matchCtx = snapAnalysis?.matchContext ?? null;
       const targetTeam = rawProp.teamSlug.trim().toLowerCase();

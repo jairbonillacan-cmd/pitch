@@ -34,7 +34,7 @@ async function LeagueHubStreamContent({
   await yieldForStreamFlush();
   const access = await getViewerAccess();
   const [leagueGames, news, standingsMeta, initialStandings, enrichment] = await Promise.all([
-    loadLeagueHubGames(league),
+    loadLeagueHubGames(league, access.fullAccess),
     loadLeagueNews(league, access.fullAccess),
     Promise.resolve().then(() => loadLeagueStandingsMeta(league)),
     Promise.resolve().then(() => loadLeagueStandings(league)),

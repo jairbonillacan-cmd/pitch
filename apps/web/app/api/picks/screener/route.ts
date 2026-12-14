@@ -1,8 +1,9 @@
 import { NextResponse } from "next/server";
 import { parseStrictFiniteNumber } from "@pitchlab/contracts";
 import { withSessionRead } from "../../../../src/server/api-guards";
+import { buildServerTimingHeader, nowPerfMs } from "../../../../src/server/perf-cache";
 import {
-  loadScreenerApiPage,
+  loadScreenerApiSerializedBuffer,
   type ScreenerBandFilter,
   type ScreenerPickTypeFilter,
   type ScreenerSortFilter,
@@ -167,7 +168,8 @@ export const GET = withSessionRead(
     const pickType = parsePickTypeFilter(sp.get("pickType"));
     const onlyPositiveEdge = parseOptionalBool(sp.get("onlyPositiveEdge"));
 
-    const payload = loadScreenerApiPage({
+    const startedAt = nowPerfMs();
+    const bodyBytes = loadScreenerApiSerializedBuffer({
       fullAccess: access.fullAccess,
       page,
       pageSize,
@@ -187,10 +189,16 @@ export const GET = withSessionRead(
       includeTrivial,
       q,
     });
+    const serverTiming = buildServerTimingHeader([
+      { stage: "screener", durationMs: nowPerfMs() - startedAt },
+    ]);
 
-    return NextResponse.json(payload, {
+    return new NextResponse(bodyBytes, {
+      status: 200,
       headers: {
+        "Content-Type": "application/json; charset=utf-8",
         "Cache-Control": "private, no-store",
+        ...(serverTiming ? { "Server-Timing": serverTiming } : {}),
       },
     });
   },

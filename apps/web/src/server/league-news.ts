@@ -13,9 +13,10 @@ import {
   getOfficialEspnTeamLogoUrl,
 } from "@pitchlab/sports-assets";
 import type { LeagueNewsItem } from "@pitchlab/ui/types";
-import { fetchEspnLeagueNews } from "./espn-news";
+import { fetchEspnLeagueNews, LEAGUE_NEWS_SSR_MAX_WAIT_MS } from "./espn-news";
 import { logSecurityEvent } from "./safe-logger";
 import {
+  getCachedFileMtimeMs,
   LEAGUE_LABELS,
   loadRawLeagueSnapshot,
   resolveSnapshotsRoot,
@@ -155,18 +156,51 @@ function loadStandingNews(
   return items;
 }
 
+const injuryNewsCache = new Map<
+  string,
+  { readonly stamp: string; readonly items: readonly LeagueNewsItem[] }
+>();
+const marketNewsCache = new Map<
+  string,
+  { readonly stamp: string; readonly items: readonly LeagueNewsItem[] }
+>();
+const localSignalsCache = new Map<
+  string,
+  { readonly stamp: string; readonly items: readonly LeagueNewsItem[] }
+>();
+
+export function clearLeagueNewsCachesForTests(): void {
+  injuryNewsCache.clear();
+  marketNewsCache.clear();
+  localSignalsCache.clear();
+}
+
 function loadInjuryNews(
   league: ProductLeague,
   snapshot: LeagueSnapshot,
-): LeagueNewsItem[] {
-  const file = path.join(resolveSnapshotsRoot(), league, "injuries.json");
-  if (!fs.existsSync(file)) return [];
+): readonly LeagueNewsItem[] {
+  const root = resolveSnapshotsRoot();
+  const file = path.join(root, league, "injuries.json");
+  const mtimeMs = getCachedFileMtimeMs(file);
+  if (mtimeMs <= 0) {
+    injuryNewsCache.delete(league);
+    return [];
+  }
+  const stamp = `${root}|${snapshot.updatedAt}|${mtimeMs}`;
+  const cached = injuryNewsCache.get(league);
+  if (cached && cached.stamp === stamp) {
+    return cached.items;
+  }
   try {
     const parsed = LeagueInjuriesFileSchema.parse(
       JSON.parse(fs.readFileSync(file, "utf8")),
     );
-    if (!parsed.entries.length) return [];
+    if (!parsed.entries.length) {
+      injuryNewsCache.set(league, { stamp, items: [] });
+      return [];
+    }
 
+    const gamesById = new Map(snapshot.games.map((g) => [String(g.id), g]));
     const teamInfoById = new Map<
       string,
       { name: string; shortName: string; slug: string; gameId?: string; oppName?: string; kickoffLabel?: string }
@@ -208,7 +242,7 @@ function loadInjuryNews(
       grouped.set(entry.teamId, bucket);
     }
 
-    return Array.from(grouped.entries())
+    const items = Array.from(grouped.entries())
       .map(([teamId, entries]) => {
         const bajas = entries.filter((e) => /baja|out/i.test(e.status));
         const dudas = entries.filter((e) => !/baja|out/i.test(e.status));
@@ -226,6 +260,7 @@ function loadInjuryNews(
             ].join(" — "),
           );
         const priorityScore = bajas.length * 3 + dudas.length;
+        const matchedGame = gameId ? gamesById.get(String(gameId)) : undefined;
         return {
           priorityScore,
           item: {
@@ -248,16 +283,13 @@ function loadInjuryNews(
               name,
               logoUrl: teamLogoOf(league, slug),
             },
-            href: (() => {
-              const g = gameId ? snapshot.games.find((x) => String(x.id) === String(gameId)) : undefined;
-              return g
-                ? canonicalGameHref(league, {
-                    id: g.id,
-                    home: { slug: g.home.id, name: g.home.name, shortName: g.home.shortName },
-                    away: { slug: g.away.id, name: g.away.name, shortName: g.away.shortName },
-                  })
-                : canonicalTeamHref(league, slug);
-            })(),
+            href: matchedGame
+              ? canonicalGameHref(league, {
+                  id: matchedGame.id,
+                  home: { slug: matchedGame.home.id, name: matchedGame.home.name, shortName: matchedGame.home.shortName },
+                  away: { slug: matchedGame.away.id, name: matchedGame.away.name, shortName: matchedGame.away.shortName },
+                })
+              : canonicalTeamHref(league, slug),
             ctaLabel: gameId ? "Ver impacto en el partido" : `Ver perfil de ${name}`,
           },
         };
@@ -265,6 +297,8 @@ function loadInjuryNews(
       .sort((a, b) => b.priorityScore - a.priorityScore)
       .slice(0, 6)
       .map((x) => x.item);
+    injuryNewsCache.set(league, { stamp, items });
+    return items;
   } catch (err) {
     logSecurityEvent("warn", "league_news_injuries_read_failed", { league, error: err });
     return [];
@@ -274,9 +308,19 @@ function loadInjuryNews(
 function loadMarketNews(
   league: ProductLeague,
   snapshot: LeagueSnapshot,
-): LeagueNewsItem[] {
-  const file = path.join(resolveSnapshotsRoot(), league, "market-pulse.json");
-  if (!fs.existsSync(file)) return [];
+): readonly LeagueNewsItem[] {
+  const root = resolveSnapshotsRoot();
+  const file = path.join(root, league, "market-pulse.json");
+  const mtimeMs = getCachedFileMtimeMs(file);
+  if (mtimeMs <= 0) {
+    marketNewsCache.delete(league);
+    return [];
+  }
+  const stamp = `${root}|${snapshot.updatedAt}|${mtimeMs}`;
+  const cached = marketNewsCache.get(league);
+  if (cached && cached.stamp === stamp) {
+    return cached.items;
+  }
   try {
     const parsed = MarketPulseFileSchema.parse(
       JSON.parse(fs.readFileSync(file, "utf8")),
@@ -342,10 +386,12 @@ function loadMarketNews(
       });
     }
 
-    return items
+    const sortedItems = items
       .sort((a, b) => b.weight - a.weight)
       .slice(0, 4)
       .map((x) => x.item);
+    marketNewsCache.set(league, { stamp, items: sortedItems });
+    return sortedItems;
   } catch (err) {
     logSecurityEvent("warn", "league_news_market_pulse_read_failed", { league, error: err });
     return [];
@@ -451,20 +497,40 @@ function loadAnalysisAndResultNews(
   return items;
 }
 
-export async function loadLeagueNews(
+function loadLocalLeagueSignalsCached(
   league: ProductLeague,
+  snapshot: LeagueSnapshot,
   fullAccess: boolean,
-): Promise<LeagueNewsItem[]> {
-  const snapshot = loadRawLeagueSnapshot(league);
-  const liveHeadlines = await fetchEspnLeagueNews(league, snapshot);
-  if (!snapshot) return liveHeadlines.slice(0, 14);
-
-  const localSignals: LeagueNewsItem[] = [
+): readonly LeagueNewsItem[] {
+  const root = resolveSnapshotsRoot();
+  const injMtime = fullAccess ? getCachedFileMtimeMs(path.join(root, league, "injuries.json")) : 0;
+  const pulseMtime = fullAccess ? getCachedFileMtimeMs(path.join(root, league, "market-pulse.json")) : 0;
+  const cacheKey = `${league}|${fullAccess ? "1" : "0"}`;
+  const stamp = `${root}|${snapshot.updatedAt}|${injMtime}|${pulseMtime}`;
+  const cached = localSignalsCache.get(cacheKey);
+  if (cached && cached.stamp === stamp) {
+    return cached.items;
+  }
+  const items: LeagueNewsItem[] = [
     ...(fullAccess ? loadInjuryNews(league, snapshot) : []),
     ...(fullAccess ? loadMarketNews(league, snapshot) : []),
     ...loadStandingNews(league, snapshot),
     ...loadAnalysisAndResultNews(league, snapshot, fullAccess),
   ];
+  localSignalsCache.set(cacheKey, { stamp, items });
+  return items;
+}
 
+export async function loadLeagueNews(
+  league: ProductLeague,
+  fullAccess: boolean,
+  options?: { readonly maxWaitMs?: number },
+): Promise<LeagueNewsItem[]> {
+  const snapshot = loadRawLeagueSnapshot(league);
+  const maxWaitMs = options?.maxWaitMs ?? LEAGUE_NEWS_SSR_MAX_WAIT_MS;
+  const liveHeadlines = await fetchEspnLeagueNews(league, snapshot, undefined, { maxWaitMs });
+  if (!snapshot) return liveHeadlines.slice(0, 14);
+
+  const localSignals = loadLocalLeagueSignalsCached(league, snapshot, fullAccess);
   return [...liveHeadlines, ...localSignals].slice(0, 16);
 }

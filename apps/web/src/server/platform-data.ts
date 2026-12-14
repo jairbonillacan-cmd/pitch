@@ -50,7 +50,7 @@ import {
   enforceStage1ByteBudget,
   mxDayId,
   projectBaseExtendGame,
-  projectExtendShellDataset,
+  projectParlayExtendPayload,
   projectShellGame,
   splitInitialShellDataset,
   withoutGameDetail,
@@ -98,7 +98,9 @@ import {
 } from "@pitchlab/db";
 import {
   findLeagueForGameIdInSnapshots,
+  getCachedFileMtimeMs,
   getSnapshotsRootStamp,
+  invalidateSnapshotsStampCache,
   loadAllActiveLeagueSnapshots,
   loadLeagueSnapshotEnvelope,
   loadSelectedLeagueSnapshots,
@@ -130,7 +132,6 @@ import {
   loadCachedLeagueInjuries,
   loadCachedLeagueSquads,
   loadTeamHistoryForGame,
-  safeStatMtime,
   sanitizeServerPhotoKey,
 } from "./platform-history-candidates";
 
@@ -265,20 +266,16 @@ interface DatasetMemoBundle {
   slimVisitorShell: PlatformDataset | null;
   extendBaseMemberPayload: ExtendedShellPayload | null;
   extendBaseVisitorPayload: ExtendedShellPayload | null;
-  extendMemberPayload: {
-    readonly games: PlatformGame[];
-    readonly teams: NonNullable<PlatformDataset["teams"]>;
-    readonly isRedactedForVisitor: boolean;
-  } | null;
-  extendVisitorPayload: {
-    readonly games: PlatformGame[];
-    readonly teams: NonNullable<PlatformDataset["teams"]>;
-    readonly isRedactedForVisitor: boolean;
-  } | null;
+  extendMemberPayload: ExtendedShellPayload | null;
+  extendVisitorPayload: ExtendedShellPayload | null;
   extendBaseMemberJson: string | null;
   extendBaseVisitorJson: string | null;
   slimMemberShellJson: string | null;
   slimVisitorShellJson: string | null;
+  extendBaseMemberBytes: Uint8Array<ArrayBuffer> | null;
+  extendBaseVisitorBytes: Uint8Array<ArrayBuffer> | null;
+  slimMemberShellBytes: Uint8Array<ArrayBuffer> | null;
+  slimVisitorShellBytes: Uint8Array<ArrayBuffer> | null;
   initialMemberShell: PlatformDataset | null;
   initialVisitorShell: PlatformDataset | null;
   shellPlayerPropsMember: PlayerPropItem[] | null;
@@ -370,12 +367,24 @@ function toProductLeagueKey(raw: string): ProductLeague | null {
   return PRODUCT_LEAGUE_BY_ID.get(raw) ?? null;
 }
 
-function getPlatformDataFilesStamp(leagues: readonly ProductLeague[] = PRODUCT_LEAGUES): string {
+const UTF8_ENCODER = new TextEncoder();
+
+function encodeUtf8Bytes(text: string): Uint8Array<ArrayBuffer> {
+  return UTF8_ENCODER.encode(text);
+}
+
+export function getPlatformDataFilesStamp(
+  leagues: readonly ProductLeague[] = PRODUCT_LEAGUES,
+): string {
   const snapStamp = getSnapshotsRootStamp(leagues);
-  const quotesMtime = safeStatMtime(
+  const quotesMtime = getCachedFileMtimeMs(
     path.resolve(resolveSnapshotsRoot(), "..", "odds_timeseries", "quotes_latest.json"),
   );
   return `${snapStamp}|q:${quotesMtime}`;
+}
+
+export function invalidatePlatformDataStampCache(): void {
+  invalidateSnapshotsStampCache();
 }
 
 function eligibleCalendarGames(data: NonNullable<SnapshotEnvelope["data"]>, nowMs: number) {
@@ -469,6 +478,10 @@ function createDatasetMemoBundle(params: {
     extendBaseVisitorJson: null,
     slimMemberShellJson: null,
     slimVisitorShellJson: null,
+    extendBaseMemberBytes: null,
+    extendBaseVisitorBytes: null,
+    slimMemberShellBytes: null,
+    slimVisitorShellBytes: null,
     initialMemberShell: null,
     initialVisitorShell: null,
     shellPlayerPropsMember: null,
@@ -497,24 +510,72 @@ function createDatasetMemoBundle(params: {
 
 let datasetMemo: DatasetMemoBundle | null = null;
 let screenerSelectiveBundleMemo: DatasetMemoBundle | null = null;
+const screenerApiFastBundleCache = new BoundedStampCache<DatasetMemoBundle>(12);
+const screenerApiWireCache = new BoundedStampCache<{
+  readonly json: string;
+  readonly bytes: Uint8Array<ArrayBuffer>;
+}>(128);
 const singleLeagueBundleCache = new BoundedStampCache<DatasetMemoBundle>(24);
 let stage1MemberSelectiveMemo: { readonly key: string; readonly at: number; readonly dataset: PlatformDataset } | null = null;
 let stage1VisitorSelectiveMemo: { readonly key: string; readonly at: number; readonly dataset: PlatformDataset } | null = null;
 let propsSelectiveMemo: { readonly key: string; readonly at: number; readonly items: PlayerPropItem[] } | null = null;
-let publicPreviewSelectiveMemo: { readonly key: string; readonly at: number; readonly dataset: PlatformDataset } | null = null;
+const publicPreviewSelectiveCache = new BoundedStampCache<{
+  readonly at: number;
+  readonly dataset: PlatformDataset;
+}>(12);
 const previewStaticCache = new BoundedStampCache<Omit<GamePreviewPayload, "detail" | "ok"> & { readonly staticDetail: PlatformGameDetail }>(256);
 const previewWireCache = new BoundedStampCache<string>(256);
+let backgroundFullDatasetWarmupScheduled = false;
+
+export function hasWarmInitialShellCache(nowMs: number = Date.now()): boolean {
+  if (datasetMemo && nowMs - datasetMemo.at < DATASET_WINDOW_MS) {
+    return true;
+  }
+  if (stage1MemberSelectiveMemo && nowMs - stage1MemberSelectiveMemo.at < DATASET_WINDOW_MS) {
+    return true;
+  }
+  if (stage1VisitorSelectiveMemo && nowMs - stage1VisitorSelectiveMemo.at < DATASET_WINDOW_MS) {
+    return true;
+  }
+  return false;
+}
+
+function scheduleBackgroundFullDatasetWarmup(): void {
+  if (
+    backgroundFullDatasetWarmupScheduled ||
+    process.env.VITEST === "true" ||
+    process.env.NODE_ENV === "test"
+  ) {
+    return;
+  }
+  backgroundFullDatasetWarmupScheduled = true;
+  const timer = setTimeout(() => {
+    backgroundFullDatasetWarmupScheduled = false;
+    try {
+      getDatasetMemoBundle();
+    } catch (err) {
+      void err;
+    }
+  }, 150);
+  if (typeof timer === "object" && timer !== null && "unref" in timer && typeof timer.unref === "function") {
+    timer.unref();
+  }
+}
 
 export function clearPlatformDataCachesForTests(): void {
   datasetMemo = null;
   screenerSelectiveBundleMemo = null;
+  screenerApiFastBundleCache.clear();
+  screenerApiWireCache.clear();
   singleLeagueBundleCache.clear();
   stage1MemberSelectiveMemo = null;
   stage1VisitorSelectiveMemo = null;
   propsSelectiveMemo = null;
-  publicPreviewSelectiveMemo = null;
+  publicPreviewSelectiveCache.clear();
   previewStaticCache.clear();
   previewWireCache.clear();
+  backgroundFullDatasetWarmupScheduled = false;
+  invalidateSnapshotsStampCache();
   clearPropsExplorerCachesForTests();
   clearPlatformHistoryCandidateCaches();
 }
@@ -912,31 +973,17 @@ function getExtendedShellBaseBundlePayload(
 function getExtendedShellBundlePayload(
   bundle: DatasetMemoBundle,
   fullAccess: boolean,
-): {
-  readonly games: PlatformGame[];
-  readonly teams: NonNullable<PlatformDataset["teams"]>;
-  readonly isRedactedForVisitor: boolean;
-} {
+): ExtendedShellPayload {
   if (fullAccess) {
     if (!bundle.extendMemberPayload) {
       const slim = getSlimMemberShell(bundle);
-      const projected = projectExtendShellDataset(slim, bundle.at);
-      bundle.extendMemberPayload = {
-        games: projected.games,
-        teams: projected.teams ?? [],
-        isRedactedForVisitor: false,
-      };
+      bundle.extendMemberPayload = projectParlayExtendPayload(slim, bundle.at);
     }
     return bundle.extendMemberPayload;
   }
   if (!bundle.extendVisitorPayload) {
     const slim = getSlimVisitorShell(bundle);
-    const projected = projectExtendShellDataset(slim, bundle.at);
-    bundle.extendVisitorPayload = {
-      games: projected.games,
-      teams: projected.teams ?? [],
-      isRedactedForVisitor: true,
-    };
+    bundle.extendVisitorPayload = projectParlayExtendPayload(slim, bundle.at);
   }
   return bundle.extendVisitorPayload;
 }
@@ -978,6 +1025,47 @@ export function loadExtendedShellSerializedJson(
     bundle.extendBaseVisitorJson = JSON.stringify(getExtendedShellBaseBundlePayload(bundle, false));
   }
   return bundle.extendBaseVisitorJson;
+}
+
+export function loadExtendedShellSerializedBuffer(
+  fullAccess: boolean,
+  scope: ShellExtendScope = "base",
+): Uint8Array<ArrayBuffer> {
+  const bundle = getDatasetMemoBundle();
+  if (scope === "parlays") {
+    if (fullAccess) {
+      if (!bundle.slimMemberShellBytes) {
+        if (!bundle.slimMemberShellJson) {
+          bundle.slimMemberShellJson = JSON.stringify(getExtendedShellBundlePayload(bundle, true));
+        }
+        bundle.slimMemberShellBytes = encodeUtf8Bytes(bundle.slimMemberShellJson);
+      }
+      return bundle.slimMemberShellBytes;
+    }
+    if (!bundle.slimVisitorShellBytes) {
+      if (!bundle.slimVisitorShellJson) {
+        bundle.slimVisitorShellJson = JSON.stringify(getExtendedShellBundlePayload(bundle, false));
+      }
+      bundle.slimVisitorShellBytes = encodeUtf8Bytes(bundle.slimVisitorShellJson);
+    }
+    return bundle.slimVisitorShellBytes;
+  }
+  if (fullAccess) {
+    if (!bundle.extendBaseMemberBytes) {
+      if (!bundle.extendBaseMemberJson) {
+        bundle.extendBaseMemberJson = JSON.stringify(getExtendedShellBaseBundlePayload(bundle, true));
+      }
+      bundle.extendBaseMemberBytes = encodeUtf8Bytes(bundle.extendBaseMemberJson);
+    }
+    return bundle.extendBaseMemberBytes;
+  }
+  if (!bundle.extendBaseVisitorBytes) {
+    if (!bundle.extendBaseVisitorJson) {
+      bundle.extendBaseVisitorJson = JSON.stringify(getExtendedShellBaseBundlePayload(bundle, false));
+    }
+    bundle.extendBaseVisitorBytes = encodeUtf8Bytes(bundle.extendBaseVisitorJson);
+  }
+  return bundle.extendBaseVisitorBytes;
 }
 
 export const buildServerRawPlatformDataset = cache(function buildServerRawPlatformDatasetCached(): PlatformDataset {
@@ -1039,13 +1127,11 @@ export function loadSelectivePublicPreviewDataset(
   if (selectedLeagues.length === 0) return null;
 
   const stamp = getPlatformDataFilesStamp(selectedLeagues);
-  const memoKey = `${selectedLeagues.join(",")}|${stamp}|${mxDay}`;
-  if (
-    publicPreviewSelectiveMemo &&
-    publicPreviewSelectiveMemo.key === memoKey &&
-    now - publicPreviewSelectiveMemo.at < DATASET_WINDOW_MS
-  ) {
-    return publicPreviewSelectiveMemo.dataset;
+  const cacheKey = selectedLeagues.join(",");
+  const cacheStamp = `${stamp}|${mxDay}`;
+  const cachedSelective = publicPreviewSelectiveCache.get(cacheKey, cacheStamp);
+  if (cachedSelective && now - cachedSelective.at < DATASET_WINDOW_MS) {
+    return cachedSelective.dataset;
   }
 
   const selectedEnvelopes = loadSelectedLeagueSnapshots(selectedLeagues);
@@ -1058,11 +1144,10 @@ export function loadSelectivePublicPreviewDataset(
     playerProps: [],
   };
   const resolvedStamp = getPlatformDataFilesStamp(selectedLeagues);
-  publicPreviewSelectiveMemo = {
-    key: `${selectedLeagues.join(",")}|${resolvedStamp}|${mxDay}`,
+  publicPreviewSelectiveCache.set(cacheKey, `${resolvedStamp}|${mxDay}`, {
     at: now,
     dataset: result,
-  };
+  });
   return result;
 }
 
@@ -1239,10 +1324,13 @@ export function loadLeagueStandings(league: ProductLeague): StandingRow[] {
   return rows;
 }
 
-export async function loadLeagueHubGames(league: ProductLeague): Promise<PlatformGame[]> {
+export async function loadLeagueHubGames(
+  league: ProductLeague,
+  fullAccessOverride?: boolean,
+): Promise<PlatformGame[]> {
   const [bundle, hasSession] = [
     getOrBuildSingleLeagueBundle(league),
-    await hasAuthenticatedBetaSession(),
+    fullAccessOverride ?? (await hasAuthenticatedBetaSession()),
   ];
   const cacheMap = hasSession
     ? bundle.memberLeagueHubGamesByLeague
@@ -1392,7 +1480,10 @@ function getOrBuildEnrichedCatalogForGame(
     : [];
   const footballPlayers = allowFull ? extractFootballCandidatesForGame(game) : [];
   const nbaPlayers = allowFull ? extractNbaCandidatesForGame(game) : [];
-  const gamePlayerProps = allowFull ? getGamePlayerProps(bundle, game.id, game, true) : [];
+  const gamePlayerProps =
+    allowFull && game.status !== "FT" && (game.sport === "football" || game.sport === "basketball")
+      ? getGamePlayerProps(bundle, game.id, game, true)
+      : [];
 
   const catalog = buildServerMatchPicksCatalog(game, {
     fullAccess,
@@ -1642,6 +1733,127 @@ function buildScreenerEntryFromGame(
   };
 }
 
+function getOrBuildScreenerApiFastBundle(
+  sportFilter?: string,
+  tabFilter?: ScreenerTabFilter,
+): DatasetMemoBundle {
+  const now = Date.now();
+  const mxDay = mxDayId(new Date(now));
+  if (datasetMemo && now - datasetMemo.at < DATASET_WINDOW_MS && datasetMemo.mxDay === mxDay) {
+    const fullStamp = getPlatformDataFilesStamp();
+    if (datasetMemo.stamp === fullStamp) {
+      return datasetMemo;
+    }
+  }
+
+  const shellIndex = readShellIndexEntryFast();
+  if (!shellIndex) {
+    return getDatasetMemoBundle();
+  }
+
+  const normSport =
+    sportFilter && sportFilter !== "all" && sportFilter !== "todos"
+      ? sportFilter.trim().toLowerCase()
+      : "";
+  const scopeKey = `${normSport || "all"}|${tabFilter === "settled" ? "settled" : "default"}`;
+
+  const selectedSet = new Set<ProductLeague>();
+  let promoCandidatesAdded = 0;
+  const liveCandidates: Array<{ readonly league: ProductLeague; readonly kickoffUtc: string }> = [];
+  const upcomingCandidates: Array<{ readonly league: ProductLeague; readonly kickoffUtc: string }> = [];
+  const finishedCandidates: Array<{ readonly league: ProductLeague; readonly kickoffUtc: string }> = [];
+
+  for (const lg of PRODUCT_LEAGUES) {
+    const data = shellIndex.leagues[lg]?.data;
+    if (!data || data.games.length === 0) continue;
+    if (normSport && data.sport.toLowerCase() !== normSport) continue;
+
+    let hasUpcoming = false;
+    let hasLive = false;
+    let hasFinished = false;
+    for (const g of eligibleCalendarGames(data, now)) {
+      if (g.status === "FT") {
+        if (g.hasForecast !== false) {
+          hasFinished = true;
+          finishedCandidates.push({ league: lg, kickoffUtc: g.kickoffUtc || "" });
+        }
+        continue;
+      }
+      hasUpcoming = true;
+      if (g.hasForecast === false) continue;
+      if (g.status === "LIVE") {
+        hasLive = true;
+        liveCandidates.push({ league: lg, kickoffUtc: g.kickoffUtc || "" });
+      } else {
+        upcomingCandidates.push({ league: lg, kickoffUtc: g.kickoffUtc || "" });
+      }
+    }
+
+    if (CORE_SHELL_LEAGUES.has(lg) && (hasUpcoming || hasLive || hasFinished)) {
+      selectedSet.add(lg);
+    }
+    if (hasUpcoming && promoCandidatesAdded < 3) {
+      selectedSet.add(lg);
+      promoCandidatesAdded += 1;
+    }
+    if (!normSport && lg === "nfl" && hasUpcoming) {
+      selectedSet.add(lg);
+    }
+  }
+
+  liveCandidates.sort((a, b) =>
+    compareLeagueKickoffPriority(a.league, a.kickoffUtc, b.league, b.kickoffUtc),
+  );
+  for (const item of liveCandidates.slice(0, 12)) {
+    selectedSet.add(item.league);
+  }
+  upcomingCandidates.sort((a, b) =>
+    compareLeagueKickoffPriority(a.league, a.kickoffUtc, b.league, b.kickoffUtc),
+  );
+  for (const item of upcomingCandidates.slice(0, 18)) {
+    selectedSet.add(item.league);
+  }
+  finishedCandidates.sort((a, b) => b.kickoffUtc.localeCompare(a.kickoffUtc));
+  for (const item of finishedCandidates.slice(0, tabFilter === "settled" ? 16 : 8)) {
+    selectedSet.add(item.league);
+  }
+
+  const selectedLeagues = PRODUCT_LEAGUES.filter((lg) => selectedSet.has(lg));
+  if (selectedLeagues.length === 0) {
+    return getDatasetMemoBundle();
+  }
+
+  const stamp = `${getPlatformDataFilesStamp(selectedLeagues)}|${mxDay}`;
+  const cached = screenerApiFastBundleCache.get(scopeKey, stamp);
+  if (cached && now - cached.at < DATASET_WINDOW_MS) {
+    scheduleBackgroundFullDatasetWarmup();
+    return cached;
+  }
+
+  const selectedEnvelopes = loadSelectedLeagueSnapshots(selectedLeagues);
+  const inputs = buildInputsFromEnvelopes(selectedEnvelopes, selectedLeagues);
+  const rawSelected = enrichDatasetWithBookQuotes(buildPlatformDataset(inputs));
+  const value: PlatformDataset = {
+    ...rawSelected,
+    serverNowUtc: new Date(now).toISOString(),
+    leagues: [],
+    teams: [],
+    playerProps: [],
+  };
+  const resolvedStamp = `${getPlatformDataFilesStamp(selectedLeagues)}|${mxDay}`;
+  const built = createDatasetMemoBundle({
+    value,
+    stamp: resolvedStamp,
+    mxDay,
+    isFullDataset: false,
+    envelopesByLeague: selectedEnvelopes,
+    at: now,
+  });
+  screenerApiFastBundleCache.set(scopeKey, resolvedStamp, built);
+  scheduleBackgroundFullDatasetWarmup();
+  return built;
+}
+
 function getOrBuildScreenerBaseIndex(
   bundle: DatasetMemoBundle,
   fullAccess: boolean,
@@ -1649,16 +1861,49 @@ function getOrBuildScreenerBaseIndex(
   const existing = fullAccess ? bundle.screenerBaseIndexMember : bundle.screenerBaseIndexVisitor;
   if (existing) return existing;
 
-  const baseGames = upcomingPlusRecentFinished(bundle.value, 24)
-    .games.filter((g) => g.status === "FT" || g.hasForecast !== false)
-    .slice()
-    .sort((a, b) => {
-      const aRank = a.status === "LIVE" ? 0 : a.status === "NS" ? 1 : 2;
-      const bRank = b.status === "LIVE" ? 0 : b.status === "NS" ? 1 : 2;
-      if (aRank !== bRank) return aRank - bRank;
-      if (aRank === 2) return (b.kickoffUtc || "").localeCompare(a.kickoffUtc || "");
-      return compareShellGamePriority(a, b);
-    });
+  const isSingleLeague = Object.keys(bundle.envelopesByLeague).length <= 1;
+  const maxFinishedGames = isSingleLeague ? 24 : bundle.isFullDataset ? 18 : 12;
+  const maxUpcomingGames = isSingleLeague ? 64 : bundle.isFullDataset ? 64 : 36;
+  const horizonGames = upcomingPlusRecentFinished(bundle.value, maxFinishedGames)
+    .games.filter((g) => g.status === "FT" || g.hasForecast !== false);
+
+  const liveGames: PlatformGame[] = [];
+  const upcomingGames: PlatformGame[] = [];
+  const finishedGames: PlatformGame[] = [];
+  for (const g of horizonGames) {
+    if (g.status === "LIVE") liveGames.push(g);
+    else if (g.status === "FT") finishedGames.push(g);
+    else upcomingGames.push(g);
+  }
+  liveGames.sort(compareShellGamePriority);
+  upcomingGames.sort(compareShellGamePriority);
+  finishedGames.sort((a, b) => (b.kickoffUtc || "").localeCompare(a.kickoffUtc || ""));
+
+  const selectedUpcoming: PlatformGame[] = [];
+  const selectedIds = new Set<string>();
+  const perLeagueSeen = new Map<string, number>();
+  for (const g of upcomingGames) {
+    if (selectedUpcoming.length >= maxUpcomingGames) break;
+    const count = perLeagueSeen.get(g.league) ?? 0;
+    if (count === 0) {
+      selectedUpcoming.push(g);
+      selectedIds.add(g.id);
+      perLeagueSeen.set(g.league, 1);
+    }
+  }
+  for (const g of upcomingGames) {
+    if (selectedUpcoming.length >= maxUpcomingGames) break;
+    if (selectedIds.has(g.id)) continue;
+    selectedUpcoming.push(g);
+    selectedIds.add(g.id);
+  }
+  selectedUpcoming.sort(compareShellGamePriority);
+
+  const baseGames = [
+    ...liveGames,
+    ...selectedUpcoming,
+    ...finishedGames.slice(0, maxFinishedGames),
+  ];
 
   const entries: ScreenerCachedEntry[] = [];
   const potdPool: CatalogPickItem[] = [];
@@ -1761,7 +2006,7 @@ function screenerEntrySortValue(
   return Math.max(...catalog.picks.map((pk) => pk.recommendationScore ?? 0));
 }
 
-export function loadScreenerApiPage(params: {
+export interface ScreenerApiQueryParams {
   readonly fullAccess: boolean;
   readonly page?: number;
   readonly pageSize?: number;
@@ -1780,7 +2025,84 @@ export function loadScreenerApiPage(params: {
   readonly onlyRecommended?: boolean;
   readonly includeTrivial?: boolean;
   readonly q?: string;
-}): ScreenerExtendedApiResponse {
+}
+
+function resolveScreenerActiveBundle(
+  params: ScreenerApiQueryParams,
+): {
+  readonly bundle: DatasetMemoBundle;
+  readonly gameIdFilter: string | undefined;
+} {
+  const gameIdFilter = params.gameId?.trim() || undefined;
+  if (gameIdFilter) {
+    const hintedLeague = findLeagueForGameIdInSnapshots(gameIdFilter);
+    return {
+      bundle: hintedLeague
+        ? getOrBuildSingleLeagueBundle(hintedLeague)
+        : getDatasetMemoBundle(),
+      gameIdFilter,
+    };
+  }
+  const leagueFilter = params.league?.trim().toLowerCase();
+  const leagueKey =
+    leagueFilter && leagueFilter !== "all" && leagueFilter !== "todas"
+      ? toProductLeagueKey(leagueFilter)
+      : null;
+  if (leagueKey) {
+    return {
+      bundle: getOrBuildSingleLeagueBundle(leagueKey),
+      gameIdFilter: undefined,
+    };
+  }
+  const sportFilter = params.sport?.trim().toLowerCase();
+  return {
+    bundle: getOrBuildScreenerApiFastBundle(sportFilter, params.tab),
+    gameIdFilter: undefined,
+  };
+}
+
+function buildScreenerWireCacheKey(params: ScreenerApiQueryParams, todayStr: string): string {
+  const page =
+    typeof params.page === "number" && Number.isFinite(params.page) && params.page >= 1
+      ? Math.floor(params.page)
+      : 1;
+  const pageSize =
+    typeof params.pageSize === "number" &&
+    Number.isFinite(params.pageSize) &&
+    params.pageSize >= 1
+      ? Math.min(MAX_SCREENER_PAGE_SIZE, Math.floor(params.pageSize))
+      : DEFAULT_SCREENER_PAGE_SIZE;
+  const qNorm = params.q ? normalizeSearchToken(params.q) : "";
+  return [
+    params.fullAccess ? "1" : "0",
+    page,
+    pageSize,
+    params.sport?.trim().toLowerCase() ?? "",
+    params.league?.trim().toLowerCase() ?? "",
+    params.gameId?.trim() ?? "",
+    params.tab ?? "all",
+    params.day?.trim().toLowerCase() ?? "all",
+    typeof params.minOdds === "number" && Number.isFinite(params.minOdds) ? params.minOdds : "",
+    typeof params.maxOdds === "number" && Number.isFinite(params.maxOdds) ? params.maxOdds : "",
+    params.sort ?? "recomendados",
+    params.band ?? "all",
+    params.family?.trim().toLowerCase() ?? "",
+    params.pickType ?? "all",
+    params.onlyPositiveEdge === true ? "1" : "0",
+    params.onlyRecommended === true ? "1" : "0",
+    params.includeTrivial === true ? "1" : "0",
+    qNorm,
+    todayStr,
+  ].join("|");
+}
+
+function loadScreenerApiPageWithBundle(
+  params: ScreenerApiQueryParams,
+  activeBundle: DatasetMemoBundle,
+  gameIdFilter: string | undefined,
+  nowMs: number,
+  todayStr: string,
+): ScreenerExtendedApiResponse {
   const page =
     typeof params.page === "number" && Number.isFinite(params.page) && params.page >= 1
       ? Math.floor(params.page)
@@ -1792,7 +2114,6 @@ export function loadScreenerApiPage(params: {
 
   const sportFilter = params.sport?.trim().toLowerCase();
   const leagueFilter = params.league?.trim().toLowerCase();
-  const gameIdFilter = params.gameId?.trim();
   const qNorm = params.q ? normalizeSearchToken(params.q) : "";
   const includeTrivial = params.includeTrivial === true;
   const onlyRecommended = params.onlyRecommended === true;
@@ -1807,20 +2128,12 @@ export function loadScreenerApiPage(params: {
   const hasMaxOdds = typeof params.maxOdds === "number" && Number.isFinite(params.maxOdds);
   const minOddsVal = hasMinOdds ? params.minOdds! : 1.01;
   const maxOddsVal = hasMaxOdds ? params.maxOdds! : Number.POSITIVE_INFINITY;
-
-  const nowMs = Date.now();
-  const todayStr = mxDayId(new Date(nowMs));
   const plus2DaysStr = mxDayId(new Date(nowMs + 2 * 86_400_000));
 
-  let activeBundle: DatasetMemoBundle;
   let entries: readonly ScreenerCachedEntry[];
   let cachedUnfilteredPotd: readonly CatalogPickItem[] | null = null;
 
   if (gameIdFilter) {
-    const hintedLeague = findLeagueForGameIdInSnapshots(gameIdFilter);
-    activeBundle = hintedLeague
-      ? getOrBuildSingleLeagueBundle(hintedLeague)
-      : getDatasetMemoBundle();
     const targetGame = activeBundle.gamesById.get(gameIdFilter);
     if (!targetGame) {
       entries = [];
@@ -1829,11 +2142,6 @@ export function loadScreenerApiPage(params: {
       entries = builtEntry ? [builtEntry] : [];
     }
   } else {
-    const leagueKey =
-      leagueFilter && leagueFilter !== "all" && leagueFilter !== "todas"
-        ? toProductLeagueKey(leagueFilter)
-        : null;
-    activeBundle = leagueKey ? getOrBuildSingleLeagueBundle(leagueKey) : getDatasetMemoBundle();
     const baseIndex = getOrBuildScreenerBaseIndex(activeBundle, params.fullAccess);
     entries = baseIndex.entries;
     if (
@@ -2071,6 +2379,49 @@ export function loadScreenerApiPage(params: {
     leagueFacets,
     games,
   };
+}
+
+export function loadScreenerApiPage(params: ScreenerApiQueryParams): ScreenerExtendedApiResponse {
+  const nowMs = Date.now();
+  const todayStr = mxDayId(new Date(nowMs));
+  const { bundle, gameIdFilter } = resolveScreenerActiveBundle(params);
+  return loadScreenerApiPageWithBundle(params, bundle, gameIdFilter, nowMs, todayStr);
+}
+
+export function loadScreenerApiSerializedJson(params: ScreenerApiQueryParams): string {
+  const nowMs = Date.now();
+  const todayStr = mxDayId(new Date(nowMs));
+  const { bundle, gameIdFilter } = resolveScreenerActiveBundle(params);
+  const cacheKey = buildScreenerWireCacheKey(params, todayStr);
+  const cacheStamp = `${bundle.stamp}|${bundle.isFullDataset ? "full" : "fast"}`;
+  const cached = screenerApiWireCache.get(cacheKey, cacheStamp);
+  if (cached) {
+    return cached.json;
+  }
+  const payload = loadScreenerApiPageWithBundle(params, bundle, gameIdFilter, nowMs, todayStr);
+  const json = JSON.stringify(payload);
+  const bytes = encodeUtf8Bytes(json);
+  screenerApiWireCache.set(cacheKey, cacheStamp, { json, bytes });
+  return json;
+}
+
+export function loadScreenerApiSerializedBuffer(
+  params: ScreenerApiQueryParams,
+): Uint8Array<ArrayBuffer> {
+  const nowMs = Date.now();
+  const todayStr = mxDayId(new Date(nowMs));
+  const { bundle, gameIdFilter } = resolveScreenerActiveBundle(params);
+  const cacheKey = buildScreenerWireCacheKey(params, todayStr);
+  const cacheStamp = `${bundle.stamp}|${bundle.isFullDataset ? "full" : "fast"}`;
+  const cached = screenerApiWireCache.get(cacheKey, cacheStamp);
+  if (cached) {
+    return cached.bytes;
+  }
+  const payload = loadScreenerApiPageWithBundle(params, bundle, gameIdFilter, nowMs, todayStr);
+  const json = JSON.stringify(payload);
+  const bytes = encodeUtf8Bytes(json);
+  screenerApiWireCache.set(cacheKey, cacheStamp, { json, bytes });
+  return bytes;
 }
 
 function buildPlayerLabBars(
@@ -2546,30 +2897,14 @@ export async function loadGameDetail(gameId: string): Promise<PlatformGameDetail
   return loadGameDetailInternal(bundle, gameId, access.fullAccess);
 }
 
-export async function loadGamePreviewPayload(
-  gameId: string,
+async function loadGamePreviewPayloadWithResolved(
+  bundle: DatasetMemoBundle,
+  rawGame: PlatformGame,
   fullAccess: boolean,
+  frozenPromise: Promise<PlatformGameDetail["frozenMainPick"] | null>,
 ): Promise<GamePreviewPayload | null> {
-  const cleanId = gameId.trim();
-  if (
-    !cleanId ||
-    cleanId.length > 160 ||
-    cleanId.includes("..") ||
-    !SAFE_ENTITY_ID_RE.test(cleanId)
-  ) {
-    return null;
-  }
-
-  const bundle = resolveBundleForGameId(cleanId);
-  const rawGame = bundle.gamesById.get(cleanId);
-  if (!rawGame) return null;
-
+  const cleanId = rawGame.id;
   const allowFull = fullAccess || rawGame.status === "FT";
-  const frozenPromise =
-    allowFull && rawGame.status !== "FT"
-      ? resolveServerFrozenMainPick(rawGame)
-      : Promise.resolve(null);
-
   const cacheKey = `${cleanId}:${fullAccess}`;
   const cachedStatic = previewStaticCache.get(cacheKey, bundle.stamp);
   if (cachedStatic) {
@@ -2698,21 +3033,73 @@ export async function loadGamePreviewPayload(
   };
 }
 
+export async function loadGamePreviewPayload(
+  gameId: string,
+  fullAccess: boolean,
+): Promise<GamePreviewPayload | null> {
+  const cleanId = gameId.trim();
+  if (
+    !cleanId ||
+    cleanId.length > 160 ||
+    cleanId.includes("..") ||
+    !SAFE_ENTITY_ID_RE.test(cleanId)
+  ) {
+    return null;
+  }
+
+  const bundle = resolveBundleForGameId(cleanId);
+  const rawGame = bundle.gamesById.get(cleanId);
+  if (!rawGame) return null;
+
+  const allowFull = fullAccess || rawGame.status === "FT";
+  const frozenPromise =
+    allowFull && rawGame.status !== "FT"
+      ? resolveServerFrozenMainPick(rawGame)
+      : Promise.resolve(null);
+
+  return loadGamePreviewPayloadWithResolved(bundle, rawGame, fullAccess, frozenPromise);
+}
+
 export async function loadGamePreviewSerializedJson(
   gameId: string,
   fullAccess: boolean,
 ): Promise<string | null> {
-  const payload = await loadGamePreviewPayload(gameId, fullAccess);
-  if (!payload) return null;
-  const stamp = getPlatformDataFilesStamp();
-  const frozen = payload.detail.frozenMainPick;
-  const wireKey = `${payload.gameId}:${payload.fullAccess}:${frozen?.pickId ?? "none"}:${frozen?.freezeAtUtc ?? "none"}`;
-  const cached = previewWireCache.get(wireKey, stamp);
+  const cleanId = gameId.trim();
+  if (
+    !cleanId ||
+    cleanId.length > 160 ||
+    cleanId.includes("..") ||
+    !SAFE_ENTITY_ID_RE.test(cleanId)
+  ) {
+    return null;
+  }
+
+  const bundle = resolveBundleForGameId(cleanId);
+  const rawGame = bundle.gamesById.get(cleanId);
+  if (!rawGame) return null;
+
+  const allowFull = fullAccess || rawGame.status === "FT";
+  const frozen =
+    allowFull && rawGame.status !== "FT"
+      ? await resolveServerFrozenMainPick(rawGame)
+      : null;
+
+  const wireKey = `${rawGame.id}:${fullAccess}:${frozen?.pickId ?? "none"}:${frozen?.freezeAtUtc ?? "none"}`;
+  const cached = previewWireCache.get(wireKey, bundle.stamp);
   if (cached) {
     return cached;
   }
+
+  const payload = await loadGamePreviewPayloadWithResolved(
+    bundle,
+    rawGame,
+    fullAccess,
+    Promise.resolve(frozen),
+  );
+  if (!payload) return null;
+
   const json = JSON.stringify(payload);
-  previewWireCache.set(wireKey, stamp, json);
+  previewWireCache.set(wireKey, bundle.stamp, json);
   return json;
 }
 

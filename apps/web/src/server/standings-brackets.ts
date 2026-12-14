@@ -9,7 +9,6 @@ import {
   cleanTeamRouteSlug,
   getLeagueCapability,
   isNationalCompetition,
-  LeagueSquadsFileSchema,
   parseStrictFiniteNumber,
   sportForLeague,
   sportScoringUnit,
@@ -24,6 +23,7 @@ import {
   type LeagueRefereeRankingResponse,
 } from "./referees";
 import {
+  getCachedFileMtimeMs,
   LEAGUE_LABELS,
   loadRawLeagueSnapshot,
   PRODUCT_LEAGUES,
@@ -172,12 +172,21 @@ interface SplitAccumulator {
 
 const PRODUCT_LEAGUE_SET: ReadonlySet<string> = new Set(PRODUCT_LEAGUES);
 
+interface SharedLeagueMatchesContext {
+  readonly key: string;
+  readonly snapshot: LeagueSnapshot | null;
+  readonly registry: Map<string, TeamMetaRecord>;
+  readonly allMatches: readonly UnifiedMatchRecord[];
+}
+
+const unifiedMatchesCache = new Map<string, SharedLeagueMatchesContext>();
 const splitsCache = new Map<string, { key: string; payload: LeagueStandingsSplitsPayload | null }>();
 const attackDefenseCache = new Map<string, { key: string; payload: LeagueAttackDefensePayload | null }>();
 const bracketCache = new Map<string, { key: string; payload: LeagueKnockoutBracketPayload | null }>();
 const enrichmentCache = new Map<string, { key: string; payload: LeagueHubEnrichmentPayload }>();
 
 export function resetStandingsBracketsCacheForTests(): void {
+  unifiedMatchesCache.clear();
   splitsCache.clear();
   attackDefenseCache.clear();
   bracketCache.clear();
@@ -201,12 +210,7 @@ function round3(value: number): number {
 }
 
 function safeFileMtime(filePath: string): number {
-  try {
-    return fs.statSync(filePath).mtimeMs;
-  } catch (err) {
-    void err;
-    return 0;
-  }
+  return getCachedFileMtimeMs(filePath);
 }
 
 function leagueFilesCacheKey(league: ProductLeague): string {
@@ -425,6 +429,23 @@ function loadUnifiedMatches(
   }
 
   return Array.from(byKey.values()).sort((a, b) => a.dateIso.localeCompare(b.dateIso));
+}
+
+function getLeagueSharedContext(
+  league: ProductLeague,
+  knownCacheKey?: string,
+): SharedLeagueMatchesContext {
+  const key = knownCacheKey ?? leagueFilesCacheKey(league);
+  const cached = unifiedMatchesCache.get(league);
+  if (cached && cached.key === key) {
+    return cached;
+  }
+  const snapshot = loadRawLeagueSnapshot(league);
+  const registry = buildTeamMetaRegistry(league, snapshot);
+  const allMatches = loadUnifiedMatches(league, snapshot, registry);
+  const entry: SharedLeagueMatchesContext = { key, snapshot, registry, allMatches };
+  unifiedMatchesCache.set(league, entry);
+  return entry;
 }
 
 function isRegularSeasonRound(round: string | null): boolean {
@@ -666,22 +687,23 @@ function materializeSplitRows(
   });
 }
 
-export function buildLeagueStandingsSplits(league: string): LeagueStandingsSplitsPayload | null {
+export function buildLeagueStandingsSplits(
+  league: string,
+  knownCacheKey?: string,
+): LeagueStandingsSplitsPayload | null {
   const normalized = league.trim().toLowerCase();
   if (!isProductLeagueKey(normalized)) return null;
 
   const capability = getLeagueCapability(normalized);
   if (!capability || !capability.hasStandingsTable) return null;
 
-  const cacheKey = leagueFilesCacheKey(normalized);
+  const cacheKey = knownCacheKey ?? leagueFilesCacheKey(normalized);
   const cached = splitsCache.get(normalized);
   if (cached && cached.key === cacheKey) {
     return cached.payload;
   }
 
-  const snapshot = loadRawLeagueSnapshot(normalized);
-  const registry = buildTeamMetaRegistry(normalized, snapshot);
-  const allMatches = loadUnifiedMatches(normalized, snapshot, registry);
+  const { snapshot, registry, allMatches } = getLeagueSharedContext(normalized, cacheKey);
   const finished = allMatches.filter(
     (m) => m.status === "FT" && m.homeScore !== null && m.awayScore !== null,
   );
@@ -790,27 +812,18 @@ function loadSquadShotsIndex(
   league: ProductLeague,
 ): Map<string, { readonly shots: number; readonly shotsOnTarget: number }> {
   const index = new Map<string, { readonly shots: number; readonly shotsOnTarget: number }>();
-  const filePath = path.join(resolveSnapshotsRoot(), league, "squads.json");
-  if (!fs.existsSync(filePath)) return index;
-  try {
-    const parsed = LeagueSquadsFileSchema.safeParse(
-      JSON.parse(fs.readFileSync(filePath, "utf8")),
-    );
-    if (!parsed.success) return index;
-    const squads: LeagueSquadsFile = parsed.data;
-    for (const team of squads.teams) {
-      let shots = 0;
-      let shotsOnTarget = 0;
-      for (const player of team.players) {
-        shots += player.stats.shots;
-        shotsOnTarget += player.stats.shotsOnTarget;
-      }
-      if (shots > 0 || shotsOnTarget > 0) {
-        index.set(canonicalSlug(team.teamSlug), { shots, shotsOnTarget });
-      }
+  const squads = loadRawLeagueSquads(league);
+  if (!squads) return index;
+  for (const team of squads.teams) {
+    let shots = 0;
+    let shotsOnTarget = 0;
+    for (const player of team.players) {
+      shots += player.stats.shots;
+      shotsOnTarget += player.stats.shotsOnTarget;
     }
-  } catch (err) {
-    void err;
+    if (shots > 0 || shotsOnTarget > 0) {
+      index.set(canonicalSlug(team.teamSlug), { shots, shotsOnTarget });
+    }
   }
   return index;
 }
@@ -853,19 +866,20 @@ function meanOfValues(values: ReadonlyArray<number | null>): number | null {
   return count > 0 ? round2(sum / count) : null;
 }
 
-export function buildLeagueAttackDefenseTable(league: string): LeagueAttackDefensePayload | null {
+export function buildLeagueAttackDefenseTable(
+  league: string,
+  knownCacheKey?: string,
+): LeagueAttackDefensePayload | null {
   const normalized = league.trim().toLowerCase();
   if (!isProductLeagueKey(normalized)) return null;
 
-  const cacheKey = leagueFilesCacheKey(normalized);
+  const cacheKey = knownCacheKey ?? leagueFilesCacheKey(normalized);
   const cached = attackDefenseCache.get(normalized);
   if (cached && cached.key === cacheKey) {
     return cached.payload;
   }
 
-  const snapshot = loadRawLeagueSnapshot(normalized);
-  const registry = buildTeamMetaRegistry(normalized, snapshot);
-  const allMatches = loadUnifiedMatches(normalized, snapshot, registry);
+  const { snapshot, registry, allMatches } = getLeagueSharedContext(normalized, cacheKey);
   const finished = allMatches.filter(
     (m) => m.status === "FT" && m.homeScore !== null && m.awayScore !== null,
   );
@@ -1379,22 +1393,23 @@ export function getTeamAttackDefenseComparison(
   };
 }
 
-export function buildLeagueKnockoutBracket(league: string): LeagueKnockoutBracketPayload | null {
+export function buildLeagueKnockoutBracket(
+  league: string,
+  knownCacheKey?: string,
+): LeagueKnockoutBracketPayload | null {
   const normalized = league.trim().toLowerCase();
   if (!isProductLeagueKey(normalized)) return null;
 
   const capability = getLeagueCapability(normalized);
   if (!capability || !capability.hasKnockoutBracket) return null;
 
-  const cacheKey = leagueFilesCacheKey(normalized);
+  const cacheKey = knownCacheKey ?? leagueFilesCacheKey(normalized);
   const cached = bracketCache.get(normalized);
   if (cached && cached.key === cacheKey) {
     return cached.payload;
   }
 
-  const snapshot = loadRawLeagueSnapshot(normalized);
-  const registry = buildTeamMetaRegistry(normalized, snapshot);
-  const allMatches = loadUnifiedMatches(normalized, snapshot, registry);
+  const { snapshot, registry, allMatches } = getLeagueSharedContext(normalized, cacheKey);
   const payload = selectBracketBuilderOrProjected(
     normalized,
     LEAGUE_LABELS[normalized] ?? normalized,
@@ -1402,7 +1417,7 @@ export function buildLeagueKnockoutBracket(league: string): LeagueKnockoutBracke
     registry,
     allMatches,
     capability,
-    () => buildLeagueStandingsSplits(normalized),
+    () => buildLeagueStandingsSplits(normalized, cacheKey),
   );
 
   bracketCache.set(normalized, { key: cacheKey, payload });
@@ -2202,19 +2217,20 @@ export function loadLeagueHubEnrichment(
 ): LeagueHubEnrichmentPayload {
   const capability = getLeagueCapability(league);
   const mapKey = `${league}|${fullAccess ? "full" : "visitor"}`;
-  const cacheKey = `${leagueFilesCacheKey(league)}|${fullAccess ? "full" : "visitor"}`;
+  const filesKey = leagueFilesCacheKey(league);
+  const cacheKey = `${filesKey}|${fullAccess ? "full" : "visitor"}`;
   const cached = enrichmentCache.get(mapKey);
   if (cached && cached.key === cacheKey) {
     return cached.payload;
   }
 
-  const snapshot = loadRawLeagueSnapshot(league);
   const sport = sportForLeague(league);
-  const registry = buildTeamMetaRegistry(league, snapshot);
-  const allMatches = loadUnifiedMatches(league, snapshot, registry);
-  const standingsSplits = buildLeagueStandingsSplits(league);
-  const bracket = capability.hasKnockoutBracket ? buildLeagueKnockoutBracket(league) : null;
-  const attackDefense = fullAccess ? buildLeagueAttackDefenseTable(league) : null;
+  const { snapshot, allMatches } = getLeagueSharedContext(league, filesKey);
+  const standingsSplits = buildLeagueStandingsSplits(league, filesKey);
+  const bracket = capability.hasKnockoutBracket
+    ? buildLeagueKnockoutBracket(league, filesKey)
+    : null;
+  const attackDefense = fullAccess ? buildLeagueAttackDefenseTable(league, filesKey) : null;
   const seasonProgress = buildLeagueSeasonProgress(
     league,
     sport,

@@ -82,7 +82,9 @@ const ESPN_NEWS_SLUGS: Readonly<
 };
 
 const NEWS_CACHE_TTL_MS = 10 * 60 * 1000;
+const NEWS_STALE_TTL_MS = 60 * 60 * 1000;
 const FETCH_TIMEOUT_MS = 4_000;
+export const LEAGUE_NEWS_SSR_MAX_WAIT_MS = 160;
 const OPAQUE_NEWS_ID_RE = /^n_[A-Za-z0-9_-]{16}$/;
 
 function newsOpaqueSecret(): string {
@@ -373,7 +375,9 @@ async function loadOrRefreshFeed(
       const denied = err instanceof Error && /\b(401|403|429)\b/.test(err.message);
       const timeout = err instanceof Error && err.name === "TimeoutError";
       store.retryAt.set(league, nowMs + (denied ? 60_000 : 15_000));
-      store.entries.delete(league);
+      if (!cached || nowMs - cached.fetchedAtMs >= NEWS_STALE_TTL_MS) {
+        store.entries.delete(league);
+      }
       logSecurityEvent("warn", "news_feed_fetch_failed", {
         league, reason: denied ? "denied" : timeout ? "timeout" : "unavailable",
         ageMs: cached ? nowMs - cached.fetchedAtMs : null,
@@ -434,38 +438,46 @@ export function classifyEspnArticle(article: ParsedEspnArticle): {
   return { category: "jornada", categoryLabel: "Actualidad" };
 }
 
-function matchTeamInSnapshot(
-  league: ProductLeague,
-  article: ParsedEspnArticle,
-  snapshot: LeagueSnapshot | null,
-): {
+interface SnapshotTeamCandidate {
   slug: string;
   name: string;
-  logoUrl?: string;
+  shortName: string;
+  aliases: string[];
+  aliasPatterns: readonly RegExp[];
   gameId?: string;
-} | null {
-  if (!snapshot) return null;
+}
 
-  interface Candidate {
-    slug: string;
-    name: string;
-    shortName: string;
-    aliases: string[];
-    gameId?: string;
-  }
+const snapshotTeamCandidatesCache = new WeakMap<
+  LeagueSnapshot,
+  readonly SnapshotTeamCandidate[]
+>();
 
-  const bySlug = new Map<string, Candidate>();
+function getSnapshotTeamCandidates(snapshot: LeagueSnapshot): readonly SnapshotTeamCandidate[] {
+  const cached = snapshotTeamCandidatesCache.get(snapshot);
+  if (cached) return cached;
+
+  const bySlug = new Map<string, SnapshotTeamCandidate>();
   const slugOf = (id: string) => (id.includes(".") ? id.split(".").slice(1).join(".") : id);
 
   const registerTeam = (id: string, name: string, shortName: string | undefined, gameId?: string) => {
     const slug = slugOf(id);
     const existing = bySlug.get(slug);
-    const normFull = normalize(name);
-    const normShort = normalize(shortName || name);
-    const normSlug = normalize(slug.replace(/-/g, " "));
-    const aliases = [...new Set([normFull, normShort, normSlug].filter((a) => a.length >= 4))];
     if (!existing) {
-      bySlug.set(slug, { slug, name, shortName: shortName || name, aliases, gameId });
+      const normFull = normalize(name);
+      const normShort = normalize(shortName || name);
+      const normSlug = normalize(slug.replace(/-/g, " "));
+      const aliases = [...new Set([normFull, normShort, normSlug].filter((a) => a.length >= 4))];
+      const aliasPatterns = aliases
+        .filter((alias) => alias.length >= 5)
+        .map((alias) => new RegExp(`\\b${alias}\\b`));
+      bySlug.set(slug, {
+        slug,
+        name,
+        shortName: shortName || name,
+        aliases,
+        aliasPatterns,
+        gameId,
+      });
     } else if (!existing.gameId && gameId) {
       existing.gameId = gameId;
     }
@@ -480,10 +492,28 @@ function matchTeamInSnapshot(
     registerTeam(row.teamId, row.name, row.shortName);
   }
 
+  const list = Array.from(bySlug.values());
+  snapshotTeamCandidatesCache.set(snapshot, list);
+  return list;
+}
+
+function matchTeamInSnapshot(
+  league: ProductLeague,
+  article: ParsedEspnArticle,
+  snapshot: LeagueSnapshot | null,
+): {
+  slug: string;
+  name: string;
+  logoUrl?: string;
+  gameId?: string;
+} | null {
+  if (!snapshot) return null;
+
+  const candidates = getSnapshotTeamCandidates(snapshot);
   const tagsNorm = article.teamTags.map(normalize);
   const textNorm = normalize(article.headline);
 
-  for (const cand of bySlug.values()) {
+  for (const cand of candidates) {
     for (const tag of tagsNorm) {
       if (
         cand.aliases.some(
@@ -503,12 +533,8 @@ function matchTeamInSnapshot(
     }
   }
 
-  for (const cand of bySlug.values()) {
-    if (
-      cand.aliases.some(
-        (alias) => alias.length >= 5 && new RegExp(`\\b${alias}\\b`).test(textNorm),
-      )
-    ) {
+  for (const cand of candidates) {
+    if (cand.aliasPatterns.some((pattern) => pattern.test(textNorm))) {
       return {
         slug: cand.slug,
         name: cand.name,
@@ -573,6 +599,7 @@ export function buildNewsItemsFromEspn(
   const pool = nonNoise.length >= 4 ? nonNoise : sorted;
 
   const seenHeadlines = new Set<string>();
+  const gamesById = snapshot ? new Map(snapshot.games.map((g) => [String(g.id), g])) : null;
   const out: LeagueNewsItem[] = [];
 
   for (const art of pool) {
@@ -585,8 +612,8 @@ export function buildNewsItemsFromEspn(
     const matchedTeam = matchTeamInSnapshot(league, art, snapshot);
 
     const matchedGame =
-      matchedTeam?.gameId && snapshot
-        ? snapshot.games.find((g) => String(g.id) === matchedTeam.gameId)
+      matchedTeam?.gameId && gamesById
+        ? gamesById.get(matchedTeam.gameId)
         : undefined;
     const href = matchedGame
       ? canonicalGameHref(league, {
@@ -741,8 +768,67 @@ export async function fetchEspnLeagueNews(
   league: ProductLeague,
   snapshot: LeagueSnapshot | null,
   fetcher?: NewsFetcher,
+  options?: {
+    readonly maxWaitMs?: number;
+    readonly nowMs?: number;
+  },
 ): Promise<LeagueNewsItem[]> {
-  const entry = await loadOrRefreshFeed(league, fetcher);
+  const nowMs = options?.nowMs ?? Date.now();
+  const maxWaitMs = options?.maxWaitMs;
+  const hasWaitBudget =
+    typeof maxWaitMs === "number" && Number.isFinite(maxWaitMs) && maxWaitMs >= 0;
+
+  if (hasWaitBudget) {
+    if (!fetcher && process.env.PITCHLAB_OFFLINE === "1") {
+      return [];
+    }
+    const store = getCacheStore();
+    const cached = store.entries.get(league);
+    if (cached) {
+      const ageMs = nowMs - cached.fetchedAtMs;
+      if (ageMs < NEWS_CACHE_TTL_MS) {
+        return cached.articles.length > 0
+          ? buildNewsItemsFromEspn(league, cached.articles, snapshot)
+          : [];
+      }
+      if (ageMs < NEWS_STALE_TTL_MS) {
+        void loadOrRefreshFeed(league, fetcher ?? defaultFetcher, nowMs).catch(() => null);
+        return cached.articles.length > 0
+          ? buildNewsItemsFromEspn(league, cached.articles, snapshot)
+          : [];
+      }
+    }
+    if ((store.retryAt.get(league) ?? 0) > nowMs) {
+      return [];
+    }
+    const refreshPromise = loadOrRefreshFeed(league, fetcher ?? defaultFetcher, nowMs);
+    void refreshPromise.catch(() => null);
+    if (maxWaitMs === 0) {
+      return [];
+    }
+    let timeoutHandle: ReturnType<typeof setTimeout> | null = null;
+    const entry = await Promise.race<LeagueCacheEntry | null>([
+      refreshPromise,
+      new Promise<null>((resolve) => {
+        timeoutHandle = setTimeout(() => resolve(null), maxWaitMs);
+        if (
+          typeof timeoutHandle === "object" &&
+          timeoutHandle !== null &&
+          "unref" in timeoutHandle &&
+          typeof timeoutHandle.unref === "function"
+        ) {
+          timeoutHandle.unref();
+        }
+      }),
+    ]);
+    if (timeoutHandle !== null) {
+      clearTimeout(timeoutHandle);
+    }
+    if (!entry || entry.articles.length === 0) return [];
+    return buildNewsItemsFromEspn(league, entry.articles, snapshot);
+  }
+
+  const entry = await loadOrRefreshFeed(league, fetcher, nowMs);
   if (!entry || entry.articles.length === 0) return [];
   return buildNewsItemsFromEspn(league, entry.articles, snapshot);
 }
