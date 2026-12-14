@@ -1,6 +1,7 @@
 import "../../league-hub.css";
 import "../../referee-rigor.css";
 import "../../sport-outlook.css";
+import "../../sport-outlook-panorama.css";
 import "../../alerts-referees.css";
 import "../../atomic-kit.css";
 import React, { Suspense } from "react";

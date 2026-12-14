@@ -3,6 +3,7 @@ import "../native-controls.css";
 import "../sofascore-kit.css";
 import "../badges.css";
 import "../shell-ergonomics.css";
+import "../club-home-shared.css";
 import React from "react";
 import type { Metadata } from "next";
 import { headers } from "next/headers";

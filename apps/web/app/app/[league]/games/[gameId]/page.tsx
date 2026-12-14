@@ -1,6 +1,7 @@
 import "../../../../live.css";
 import "../../../../pre-match.css";
 import "../../../../sport-outlook.css";
+import "../../../../sport-outlook-panorama.css";
 import { notFound, permanentRedirect } from "next/navigation";
 import { canonicalGameHref, resolveGameBySlugOrId } from "@pitchlab/contracts";
 import {

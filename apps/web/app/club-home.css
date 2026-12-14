@@ -23,20 +23,6 @@
   background: var(--pl-surface-elevated);
 }
 
-:is(.pl-home-md-full-cta, .pl-home-cal-today-btn) :is(.pl-maestro-icon, .pl-pack-icon):not(.pl-emblem) {
-  filter: brightness(0);
-}
-
-html[data-theme="light"] :is(.pl-home-md-full-cta, .pl-home-cal-today-btn) :is(.pl-maestro-icon, .pl-pack-icon):not(.pl-emblem) {
-  filter: brightness(0) invert(1);
-}
-
-@media (forced-colors: active) {
-:is(.pl-home-md-full-cta, .pl-home-cal-today-btn) :is(.pl-maestro-icon, .pl-pack-icon) {
-    filter: none;
-  }
-}
-
 .pl-home-filterbar {
   display: flex;
   flex-direction: column;
@@ -55,13 +41,6 @@ html[data-theme="light"] :is(.pl-home-md-full-cta, .pl-home-cal-today-btn) :is(.
   padding: 4px 2px;
   margin: -4px -2px;
   overscroll-behavior-x: contain;
-}
-
-.pl-stage .pl-home-leagues::-webkit-scrollbar,
-.pl-stage .pl-home-chips::-webkit-scrollbar {
-  display: none;
-  width: 0;
-  height: 0;
 }
 
 .pl-home-league:hover {
@@ -424,12 +403,6 @@ html[data-theme="light"] :is(.pl-home-md-full-cta, .pl-home-cal-today-btn) :is(.
   font-weight: 700;
 }
 
-.pl-astro-topbar {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
 .pl-astro-stripbar {
   display: flex;
   align-items: center;
@@ -439,10 +412,6 @@ html[data-theme="light"] :is(.pl-home-md-full-cta, .pl-home-cal-today-btn) :is(.
 
 .pl-astro-stripbar .pl-home-chips {
   gap: 5px;
-}
-
-.pl-astro-topbar + .pl-astro-workspace {
-  margin-top: 14px;
 }
 
 .pl-astro-stripbar .pl-home-chip:not(.is-live),
@@ -477,21 +446,6 @@ html[data-theme="light"] :is(.pl-home-md-full-cta, .pl-home-cal-today-btn) :is(.
   font-size: 12px;
   font-weight: 800;
   flex-shrink: 0;
-}
-
-.pl-astro-workspace {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: 20px;
-}
-
-.pl-astro-center {
-  flex: 999 1 540px;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
 }
 
 .pl-home-board-bar {
@@ -1103,25 +1057,6 @@ html[data-theme="light"] :is(.pl-home-md-full-cta, .pl-home-cal-today-btn) :is(.
   }
 }
 
-dialog.pl-native-dialog.pl-home-fmodal-dialog[open] {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
-
-@media (max-width: 767px) {
-  dialog.pl-native-dialog.pl-home-fmodal-dialog[open] {
-    position: fixed;
-    inset: auto 0 0 0;
-    margin: 0;
-    width: 100%;
-    max-width: 100%;
-    border-radius: 22px 22px 0 0;
-    border-inline: 0;
-    border-bottom: 0;
-  }
-}
-
 .pl-home-fmodal {
   display: flex;
   flex-direction: column;
@@ -1478,15 +1413,6 @@ dialog.pl-native-dialog.pl-home-fmodal-dialog[open] {
   }
 }
 
-.pl-astro-league-title {
-  margin: 0;
-  font-size: 14px;
-  font-weight: 800;
-  color: var(--pl-text);
-  line-height: 1.2;
-  transition: color 170ms ease;
-}
-
 .pl-astro-league-sub {
   display: block;
   font-size: 11.5px;
@@ -1550,11 +1476,6 @@ dialog.pl-native-dialog.pl-home-fmodal-dialog[open] {
     align-items: center;
     gap: 18px;
   }
-}
-
-.pl-home-rail-card .seg-well.pl-daily-styles {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 4px;
 }
 
 .pl-home-rail .pl-daily-legs {
@@ -1690,18 +1611,6 @@ dialog.pl-native-dialog.pl-home-fmodal-dialog[open] {
   display: flex;
   flex-direction: column;
   gap: 12px;
-}
-
-.pl-home-rail-card .seg-well {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-.pl-home-rail-card .seg-btn {
-  min-width: 0;
-  justify-content: center;
-  padding: 0 6px;
-  font-size: 0.75rem;
 }
 
 .pl-home-rail-card.is-parlay {
@@ -1977,10 +1886,6 @@ dialog.pl-native-dialog.pl-home-fmodal-dialog[open] {
   color: var(--pl-text-muted);
 }
 
-.pl-league-link:hover :is(.pl-astro-league-title) {
-  color: var(--pl-brand);
-}
-
 @media (prefers-reduced-motion: reduce) {
 .pl-home-switch,
 .pl-home-switch::after {
@@ -2108,12 +2013,6 @@ dialog.pl-native-dialog.pl-home-fmodal-dialog[open] {
   }
 }
 
-@supports (corner-shape: squircle) {
-.pl-stage :is(.pl-astro-league-block) {
-    corner-shape: squircle;
-  }
-}
-
 .pl-astro-league-title,
 .pl-home-fmodal-title {
     text-wrap: balance;
@@ -2126,14 +2025,6 @@ dialog.pl-native-dialog.pl-home-fmodal-dialog[open] {
 @media (forced-colors: active) {
 .pl-home-board-tab[aria-selected="true"]::after {
       border-block-end-color: Highlight;
-    }
-}
-
-@media (max-width: 767px) {
-dialog.pl-native-dialog.pl-home-fmodal-dialog[open] {
-      max-block-size: min(88vh, 88dvh);
-      max-block-size: min(88dvh, calc(100dvh - env(safe-area-inset-top, 0px) - 16px));
-      overscroll-behavior: contain;
     }
 }
 
@@ -2163,10 +2054,6 @@ dialog.pl-native-dialog.pl-home-fmodal-dialog[open] {
       min-inline-size: 44px;
     }
 
-.pl-home-rail-card .seg-btn {
-      min-block-size: 44px;
-    }
-
 .pl-home-cal-day {
       min-block-size: 44px;
     }
@@ -2188,29 +2075,11 @@ dialog.pl-native-dialog.pl-home-fmodal-dialog[open] {
   }
 
 @media (min-width: 1024px) {
-    .pl-astro-workspace {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 336px;
-      align-items: start;
-      gap: 20px;
-    }
-
-    .pl-astro-center {
-      width: 100%;
-      flex: initial;
-    }
 
     .pl-home-rail {
       width: 100%;
       flex: initial;
       max-width: none;
-    }
-  }
-
-@media (min-width: 1280px) {
-    .pl-astro-workspace {
-      grid-template-columns: minmax(0, 1fr) 372px;
-      gap: 24px;
     }
   }
 
@@ -2390,23 +2259,6 @@ dialog.pl-native-dialog.pl-home-fmodal-dialog[open] {
     }
 }
 
-.pl-astro-workspace.pl-home-md-workspace {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    min-inline-size: 0;
-  }
-
-.pl-home-md-master {
-    min-inline-size: 0;
-    inline-size: 100%;
-    flex: initial;
-  }
-
-.pl-home-md-detail-pane {
-    display: none;
-  }
-
 .pl-home-md-mobile-rail {
     display: block;
     inline-size: 100%;
@@ -2414,44 +2266,9 @@ dialog.pl-native-dialog.pl-home-fmodal-dialog[open] {
   }
 
 @media (min-width: 1024px) {
-    .pl-astro-workspace.pl-home-md-workspace {
-      display: grid;
-      grid-template-columns: minmax(360px, 41%) minmax(0, 59%);
-      align-items: start;
-      gap: 18px;
-    }
-
-    .pl-home-md-detail-pane {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      position: sticky;
-      inset-block-start: 116px;
-      align-self: start;
-      max-block-size: calc(100dvh - 132px);
-      overflow-y: auto;
-      overscroll-behavior: contain;
-      scrollbar-gutter: stable;
-      min-inline-size: 0;
-      padding-inline-end: 4px;
-      scrollbar-width: thin;
-      scrollbar-color: var(--pl-scroll-thumb) transparent;
-    }
-
-    body:has(.panel-header .pl-header-leagueband[data-open="true"]) .pl-home-md-detail-pane {
-      inset-block-start: 156px;
-      max-block-size: calc(100dvh - 172px);
-    }
 
     .pl-home-md-mobile-rail {
       display: none;
-    }
-  }
-
-@media (min-width: 1280px) {
-    .pl-astro-workspace.pl-home-md-workspace {
-      grid-template-columns: minmax(400px, 40%) minmax(0, 60%);
-      gap: 20px;
     }
   }
 
@@ -2738,17 +2555,6 @@ dialog.pl-native-dialog.pl-home-fmodal-dialog[open] {
     display: inline-flex;
     align-items: center;
     flex: none;
-  }
-
-.pl-home-md-form-strip .pl-atom-form {
-    gap: 2px;
-  }
-
-.pl-home-md-form-strip .pl-atom-form--xs .pl-atom-form-cell {
-    inline-size: 14px;
-    block-size: 14px;
-    border-radius: 4px;
-    font-size: 0.56rem;
   }
 
 @media (max-width: 420px) {
@@ -3640,68 +3446,6 @@ dialog.pl-native-dialog.pl-home-fmodal-dialog[open] {
     font-weight: 750;
   }
 
-.pl-home-md-panel .pl-ev-win-strip {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 5px;
-  }
-
-.pl-home-md-panel .pl-ev-win-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    padding: 2px 6px;
-    border-radius: 5px;
-    border: 0;
-    background: var(--pl-surface);
-    font-size: 0.7rem;
-    color: var(--pl-text-secondary);
-  }
-
-.pl-home-md-panel .pl-ev-win-pill.is-high {
-    background: var(--pl-surface);
-    color: var(--pl-text-secondary);
-  }
-
-.pl-home-md-panel .pl-ev-win-pill.is-high .pl-ev-win-val {
-    color: var(--pl-pill-success-fg);
-  }
-
-.pl-home-md-panel .pl-ev-win-pill.is-mid {
-    background: var(--pl-surface);
-    color: var(--pl-text-secondary);
-  }
-
-.pl-home-md-panel .pl-ev-win-pill.is-mid .pl-ev-win-val {
-    color: var(--pl-pill-warning-fg);
-  }
-
-.pl-home-md-panel .pl-ev-win-pill.is-low {
-    background: var(--pl-surface);
-    color: var(--pl-text-secondary);
-  }
-
-.pl-home-md-panel .pl-ev-win-pill.is-low .pl-ev-win-val {
-    color: var(--pl-pill-danger-fg);
-  }
-
-.pl-home-md-panel .pl-ev-win-pill.is-info {
-    background: var(--pl-surface);
-    color: var(--pl-text-secondary);
-  }
-
-.pl-home-md-panel .pl-ev-win-pill.is-info .pl-ev-win-val {
-    color: var(--pl-pill-info-fg);
-  }
-
-.pl-home-md-panel .pl-ev-win-key {
-    font-weight: 650;
-  }
-
-.pl-home-md-panel .pl-ev-win-val {
-    font-weight: 800;
-  }
-
 .pl-home-md-ev-bullets {
     list-style: none;
     margin: 0;
@@ -4571,51 +4315,5 @@ dialog.pl-native-dialog.pl-home-fmodal-dialog[open] {
         filter: none;
       }
 }
-}
-
-dialog.pl-native-dialog.pl-home-fmodal-dialog {
-    overscroll-behavior-y: contain;
-  }
-
-dialog.pl-native-dialog.pl-home-fmodal-dialog::backdrop {
-    background: var(--pl-modal-backdrop);
-    overflow: hidden;
-    overscroll-behavior: contain;
-    opacity: 0;
-  }
-
-dialog.pl-native-dialog.pl-home-fmodal-dialog[open]:where(:not([data-closing]))::backdrop {
-    opacity: 1;
-  }
-
-@media (prefers-reduced-motion: no-preference) {
-dialog.pl-native-dialog.pl-home-fmodal-dialog[open]:where(:not([data-closing])) {
-      transform: translateY(0);
-      opacity: 1;
-    }
-
-dialog.pl-native-dialog.pl-home-fmodal-dialog[data-closing] {
-      transform: translateY(24px);
-      opacity: 0;
-    }
-
-dialog.pl-native-dialog.pl-home-fmodal-dialog::backdrop {
-      transition-property: opacity, display, overlay;
-      transition-duration: 200ms;
-      transition-timing-function: ease-out;
-      transition-behavior: allow-discrete;
-    }
-
-@starting-style {
-dialog.pl-native-dialog.pl-home-fmodal-dialog[open]::backdrop {
-        opacity: 0;
-      }
-}
-}
-
-@media (prefers-reduced-motion: reduce) {
-dialog.pl-native-dialog.pl-home-fmodal-dialog::backdrop {
-      transition: none;
-    }
 }
 }
