@@ -1,6 +1,6 @@
 {
   "schema_version": "quotes_latest_v1.0.0",
-  "updated_at_utc": "2026-12-13T23:29:16Z",
+  "updated_at_utc": "2026-12-14T01:07:01Z",
   "max_quote_age_hours": 72,
   "active_sources": [
     "bzzoiro_odds"
@@ -258269,7 +258269,7 @@
       "price_decimal": 3.4,
       "opening_price": 3.25,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -258284,7 +258284,7 @@
       "price_decimal": 3.6,
       "opening_price": 3.25,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws",
       "is_best_odds": true
@@ -258300,7 +258300,7 @@
       "price_decimal": 2.05,
       "opening_price": 2.2,
       "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -258312,12 +258312,13 @@
       "line": null,
       "selection": "away",
       "book": "betonline",
-      "price_decimal": 3.61,
+      "price_decimal": 3.62,
       "opening_price": 3.16,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
-      "source": "scraped_ws"
+      "source": "scraped_ws",
+      "is_best_odds": true
     },
     {
       "event_id": "ws:football:MEX:20261214:chivas:cruz_azul",
@@ -258327,10 +258328,10 @@
       "line": null,
       "selection": "draw",
       "book": "betonline",
-      "price_decimal": 3.52,
+      "price_decimal": 3.48,
       "opening_price": 3.26,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -258342,10 +258343,10 @@
       "line": null,
       "selection": "home",
       "book": "betonline",
-      "price_decimal": 2.11,
+      "price_decimal": 2.12,
       "opening_price": 2.34,
       "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -258360,7 +258361,7 @@
       "price_decimal": 3.4,
       "opening_price": 3.1,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -258375,7 +258376,7 @@
       "price_decimal": 3.4,
       "opening_price": 3.1,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -258390,7 +258391,7 @@
       "price_decimal": 2.05,
       "opening_price": 2.3,
       "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -258405,7 +258406,7 @@
       "price_decimal": 3.4,
       "opening_price": 3.5,
       "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -258420,7 +258421,7 @@
       "price_decimal": 3.3,
       "opening_price": 3.2,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -258435,7 +258436,7 @@
       "price_decimal": 2.1,
       "opening_price": 2.1,
       "movement_direction": "stable",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -258450,7 +258451,7 @@
       "price_decimal": 3.35,
       "opening_price": 3.6,
       "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -258465,7 +258466,7 @@
       "price_decimal": 3.35,
       "opening_price": 3.05,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -258480,7 +258481,7 @@
       "price_decimal": 2,
       "opening_price": 2,
       "movement_direction": "stable",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -258495,7 +258496,7 @@
       "price_decimal": 3.45,
       "opening_price": 3.4,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -258510,7 +258511,7 @@
       "price_decimal": 3.4,
       "opening_price": 3.3,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -258525,7 +258526,7 @@
       "price_decimal": 2.1,
       "opening_price": 2.15,
       "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -258540,7 +258541,7 @@
       "price_decimal": 3.4,
       "opening_price": 3.1,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -258552,10 +258553,10 @@
       "line": null,
       "selection": "draw",
       "book": "fanduel",
-      "price_decimal": 3.5,
+      "price_decimal": 3.4,
       "opening_price": 3.2,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -258570,7 +258571,7 @@
       "price_decimal": 2.05,
       "opening_price": 2.35,
       "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -258582,10 +258583,10 @@
       "line": null,
       "selection": "away",
       "book": "pinnacle",
-      "price_decimal": 3.63,
+      "price_decimal": 3.62,
       "opening_price": 3.38,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws",
       "is_best_odds": true
@@ -258598,10 +258599,10 @@
       "line": null,
       "selection": "draw",
       "book": "pinnacle",
-      "price_decimal": 3.52,
+      "price_decimal": 3.51,
       "opening_price": 3.27,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -258613,10 +258614,10 @@
       "line": null,
       "selection": "home",
       "book": "pinnacle",
-      "price_decimal": 2.12,
+      "price_decimal": 2.13,
       "opening_price": 2.24,
       "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws",
       "is_best_odds": true
@@ -258629,10 +258630,10 @@
       "line": null,
       "selection": "away",
       "book": "unibet",
-      "price_decimal": 3.2,
+      "price_decimal": 3.4,
       "opening_price": 3,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -258644,10 +258645,10 @@
       "line": null,
       "selection": "draw",
       "book": "unibet",
-      "price_decimal": 3.3,
+      "price_decimal": 3.35,
       "opening_price": 3.3,
-      "movement_direction": "stable",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "movement_direction": "drifting",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -258659,10 +258660,10 @@
       "line": null,
       "selection": "home",
       "book": "unibet",
-      "price_decimal": 2.1,
+      "price_decimal": 2.02,
       "opening_price": 2.23,
       "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -258674,10 +258675,10 @@
       "line": null,
       "selection": "away",
       "book": "william_hill",
-      "price_decimal": 3.2,
+      "price_decimal": 3.3,
       "opening_price": 3.2,
-      "movement_direction": "stable",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "movement_direction": "drifting",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -258692,7 +258693,7 @@
       "price_decimal": 3.1,
       "opening_price": 3.1,
       "movement_direction": "stable",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -258704,10 +258705,10 @@
       "line": null,
       "selection": "home",
       "book": "william_hill",
-      "price_decimal": 2.05,
+      "price_decimal": 2,
       "opening_price": 2,
-      "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "movement_direction": "stable",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -258722,7 +258723,7 @@
       "price_decimal": 1.9,
       "opening_price": 1.78,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -258737,7 +258738,7 @@
       "price_decimal": 1.13,
       "opening_price": 1.11,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -258752,7 +258753,7 @@
       "price_decimal": 1.23,
       "opening_price": 1.2,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -258767,7 +258768,7 @@
       "price_decimal": 1.48,
       "opening_price": 1.43,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -258782,7 +258783,7 @@
       "price_decimal": 2.68,
       "opening_price": 2.38,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -258797,7 +258798,7 @@
       "price_decimal": 3.8,
       "opening_price": 3.45,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -258812,7 +258813,7 @@
       "price_decimal": 6,
       "opening_price": 5.75,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -258827,7 +258828,7 @@
       "price_decimal": 1.19,
       "opening_price": 1.17,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -258842,7 +258843,7 @@
       "price_decimal": 6.6,
       "opening_price": 5.9,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -258857,7 +258858,7 @@
       "price_decimal": 1.68,
       "opening_price": 1.6,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -258872,7 +258873,7 @@
       "price_decimal": 2.3,
       "opening_price": 2.08,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -258887,7 +258888,7 @@
       "price_decimal": 3.1,
       "opening_price": 2.75,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -258902,7 +258903,7 @@
       "price_decimal": 1.27,
       "opening_price": 1.24,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -258917,7 +258918,7 @@
       "price_decimal": 5.75,
       "opening_price": 4.8,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -258932,7 +258933,7 @@
       "price_decimal": 1.9,
       "opening_price": 2.03,
       "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws",
       "is_best_odds": true
@@ -258948,7 +258949,7 @@
       "price_decimal": 5.9,
       "opening_price": 6.6,
       "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws",
       "is_best_odds": true
@@ -258964,7 +258965,7 @@
       "price_decimal": 4,
       "opening_price": 4.4,
       "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws",
       "is_best_odds": true
@@ -258980,7 +258981,7 @@
       "price_decimal": 2.6,
       "opening_price": 2.75,
       "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws",
       "is_best_odds": true
@@ -258996,7 +258997,7 @@
       "price_decimal": 1.45,
       "opening_price": 1.55,
       "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws",
       "is_best_odds": true
@@ -259012,7 +259013,7 @@
       "price_decimal": 1.25,
       "opening_price": 1.3,
       "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws",
       "is_best_odds": true
@@ -259028,7 +259029,7 @@
       "price_decimal": 1.13,
       "opening_price": 1.14,
       "movement_direction": "stable",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws",
       "is_best_odds": true
@@ -259044,7 +259045,7 @@
       "price_decimal": 4.5,
       "opening_price": 5,
       "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws",
       "is_best_odds": true
@@ -259060,7 +259061,7 @@
       "price_decimal": 1.11,
       "opening_price": 1.13,
       "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws",
       "is_best_odds": true
@@ -259076,9 +259077,10 @@
       "price_decimal": 2.15,
       "opening_price": 2.3,
       "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
-      "source": "scraped_ws"
+      "source": "scraped_ws",
+      "is_best_odds": true
     },
     {
       "event_id": "ws:football:MEX:20261214:chivas:cruz_azul",
@@ -259091,7 +259093,7 @@
       "price_decimal": 1.6,
       "opening_price": 1.73,
       "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -259106,7 +259108,7 @@
       "price_decimal": 1.35,
       "opening_price": 1.43,
       "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -259121,7 +259123,7 @@
       "price_decimal": 3.55,
       "opening_price": 3.9,
       "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -259136,7 +259138,7 @@
       "price_decimal": 1.14,
       "opening_price": 1.18,
       "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws",
       "is_best_odds": true
@@ -259152,9 +259154,10 @@
       "price_decimal": 1.79,
       "opening_price": 1.63,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
-      "source": "scraped_ws"
+      "source": "scraped_ws",
+      "is_best_odds": true
     },
     {
       "event_id": "ws:football:MEX:20261214:chivas:cruz_azul",
@@ -259167,7 +259170,7 @@
       "price_decimal": 2.2,
       "opening_price": 2.2,
       "movement_direction": "stable",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -259179,10 +259182,10 @@
       "line": -0.5,
       "selection": "home",
       "book": "betonline",
-      "price_decimal": 2.11,
+      "price_decimal": 2.12,
       "opening_price": 2.2,
       "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -259197,7 +259200,7 @@
       "price_decimal": 1.63,
       "opening_price": 1.63,
       "movement_direction": "stable",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws",
       "is_best_odds": true
@@ -259213,7 +259216,7 @@
       "price_decimal": 1.62,
       "opening_price": 1.68,
       "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -259228,9 +259231,10 @@
       "price_decimal": 2.15,
       "opening_price": 2.05,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
-      "source": "scraped_ws"
+      "source": "scraped_ws",
+      "is_best_odds": true
     },
     {
       "event_id": "ws:football:MEX:20261214:chivas:cruz_azul",
@@ -259243,7 +259247,7 @@
       "price_decimal": 1.28,
       "opening_price": 1.28,
       "movement_direction": "stable",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -259258,7 +259262,7 @@
       "price_decimal": 1.62,
       "opening_price": 1.7,
       "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -259273,7 +259277,7 @@
       "price_decimal": 1.82,
       "opening_price": 1.9,
       "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -259288,7 +259292,7 @@
       "price_decimal": 2.65,
       "opening_price": 2.85,
       "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -259303,7 +259307,7 @@
       "price_decimal": 2.25,
       "opening_price": 2.5,
       "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -259318,7 +259322,7 @@
       "price_decimal": 1.43,
       "opening_price": 1.43,
       "movement_direction": "stable",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -259333,7 +259337,7 @@
       "price_decimal": 2.85,
       "opening_price": 2.85,
       "movement_direction": "stable",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -259348,7 +259352,7 @@
       "price_decimal": 1.28,
       "opening_price": 1.28,
       "movement_direction": "stable",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -259363,7 +259367,7 @@
       "price_decimal": 3.1,
       "opening_price": 3.1,
       "movement_direction": "stable",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -259378,7 +259382,7 @@
       "price_decimal": 2.05,
       "opening_price": 1.95,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -259393,7 +259397,7 @@
       "price_decimal": 1.82,
       "opening_price": 1.72,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -259408,7 +259412,7 @@
       "price_decimal": 1.4,
       "opening_price": 1.33,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -259423,7 +259427,7 @@
       "price_decimal": 1.53,
       "opening_price": 1.43,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -259438,7 +259442,7 @@
       "price_decimal": 2.5,
       "opening_price": 2.5,
       "movement_direction": "stable",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -259453,7 +259457,7 @@
       "price_decimal": 1.33,
       "opening_price": 1.33,
       "movement_direction": "stable",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -259468,7 +259472,7 @@
       "price_decimal": 3.1,
       "opening_price": 3.1,
       "movement_direction": "stable",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -259483,7 +259487,7 @@
       "price_decimal": 1.95,
       "opening_price": 1.86,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -259498,7 +259502,7 @@
       "price_decimal": 1.19,
       "opening_price": 1.19,
       "movement_direction": "stable",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -259513,7 +259517,7 @@
       "price_decimal": 1.04,
       "opening_price": 1.03,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws",
       "is_best_odds": true
@@ -259529,7 +259533,7 @@
       "price_decimal": 7,
       "opening_price": 7,
       "movement_direction": "stable",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws",
       "is_best_odds": true
@@ -259545,7 +259549,7 @@
       "price_decimal": 1.69,
       "opening_price": 1.66,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -259560,7 +259564,7 @@
       "price_decimal": 2.4,
       "opening_price": 2.3,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -259575,7 +259579,7 @@
       "price_decimal": 3.1,
       "opening_price": 3.1,
       "movement_direction": "stable",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -259590,7 +259594,7 @@
       "price_decimal": 1.77,
       "opening_price": 1.8,
       "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -259605,7 +259609,7 @@
       "price_decimal": 4.2,
       "opening_price": 4,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -259620,7 +259624,7 @@
       "price_decimal": 8.5,
       "opening_price": 8,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws",
       "is_best_odds": true
@@ -259636,7 +259640,7 @@
       "price_decimal": 1.07,
       "opening_price": 1.05,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -259651,7 +259655,7 @@
       "price_decimal": 2.05,
       "opening_price": 2.05,
       "movement_direction": "stable",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -259666,7 +259670,7 @@
       "price_decimal": 1.51,
       "opening_price": 1.52,
       "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -259681,7 +259685,7 @@
       "price_decimal": 1.32,
       "opening_price": 1.3,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -259693,10 +259697,10 @@
       "line": -0.25,
       "selection": "away",
       "book": "novibet",
-      "price_decimal": 1.9,
+      "price_decimal": 1.92,
       "opening_price": 1.93,
-      "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "movement_direction": "stable",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -259708,10 +259712,10 @@
       "line": -1.75,
       "selection": "away",
       "book": "novibet",
-      "price_decimal": 1.14,
+      "price_decimal": 1.15,
       "opening_price": 1.15,
-      "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "movement_direction": "stable",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws",
       "is_best_odds": true
@@ -259727,7 +259731,7 @@
       "price_decimal": 1.26,
       "opening_price": 1.27,
       "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -259739,10 +259743,10 @@
       "line": -0.75,
       "selection": "away",
       "book": "novibet",
-      "price_decimal": 1.5,
+      "price_decimal": 1.51,
       "opening_price": 1.52,
-      "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "movement_direction": "stable",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -259754,10 +259758,10 @@
       "line": 0.25,
       "selection": "away",
       "book": "novibet",
-      "price_decimal": 2.75,
+      "price_decimal": 2.8,
       "opening_price": 2.75,
-      "movement_direction": "stable",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "movement_direction": "drifting",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -259769,10 +259773,10 @@
       "line": 0.75,
       "selection": "away",
       "book": "novibet",
-      "price_decimal": 4,
+      "price_decimal": 4.05,
       "opening_price": 4,
-      "movement_direction": "stable",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "movement_direction": "drifting",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -259784,10 +259788,10 @@
       "line": 1.25,
       "selection": "away",
       "book": "novibet",
-      "price_decimal": 6.5,
+      "price_decimal": 6.6,
       "opening_price": 6.5,
-      "movement_direction": "stable",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "movement_direction": "drifting",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws",
       "is_best_odds": true
@@ -259803,7 +259807,7 @@
       "price_decimal": 1.22,
       "opening_price": 1.23,
       "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws",
       "is_best_odds": true
@@ -259816,10 +259820,10 @@
       "line": -0.5,
       "selection": "away",
       "book": "novibet",
-      "price_decimal": 1.68,
+      "price_decimal": 1.69,
       "opening_price": 1.7,
-      "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "movement_direction": "stable",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -259834,7 +259838,7 @@
       "price_decimal": 2.35,
       "opening_price": 2.35,
       "movement_direction": "stable",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -259846,10 +259850,10 @@
       "line": 0.5,
       "selection": "away",
       "book": "novibet",
-      "price_decimal": 3.15,
+      "price_decimal": 3.2,
       "opening_price": 3.15,
-      "movement_direction": "stable",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "movement_direction": "drifting",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -259861,10 +259865,10 @@
       "line": -1,
       "selection": "away",
       "book": "novibet",
-      "price_decimal": 1.31,
+      "price_decimal": 1.32,
       "opening_price": 1.33,
-      "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "movement_direction": "stable",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -259876,10 +259880,10 @@
       "line": 1,
       "selection": "away",
       "book": "novibet",
-      "price_decimal": 6,
+      "price_decimal": 6.1,
       "opening_price": 6,
-      "movement_direction": "stable",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "movement_direction": "drifting",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws",
       "is_best_odds": true
@@ -259892,13 +259896,12 @@
       "line": -0.25,
       "selection": "home",
       "book": "novibet",
-      "price_decimal": 1.9,
+      "price_decimal": 1.88,
       "opening_price": 1.88,
-      "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "movement_direction": "stable",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
-      "source": "scraped_ws",
-      "is_best_odds": true
+      "source": "scraped_ws"
     },
     {
       "event_id": "ws:football:MEX:20261214:chivas:cruz_azul",
@@ -259908,10 +259911,10 @@
       "line": -1.75,
       "selection": "home",
       "book": "novibet",
-      "price_decimal": 5.6,
+      "price_decimal": 5.45,
       "opening_price": 5.35,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -259923,10 +259926,10 @@
       "line": -1.25,
       "selection": "home",
       "book": "novibet",
-      "price_decimal": 3.9,
+      "price_decimal": 3.8,
       "opening_price": 3.75,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -259938,13 +259941,12 @@
       "line": -0.75,
       "selection": "home",
       "book": "novibet",
-      "price_decimal": 2.6,
+      "price_decimal": 2.55,
       "opening_price": 2.55,
-      "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "movement_direction": "stable",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
-      "source": "scraped_ws",
-      "is_best_odds": true
+      "source": "scraped_ws"
     },
     {
       "event_id": "ws:football:MEX:20261214:chivas:cruz_azul",
@@ -259954,13 +259956,12 @@
       "line": 0.25,
       "selection": "home",
       "book": "novibet",
-      "price_decimal": 1.45,
+      "price_decimal": 1.44,
       "opening_price": 1.45,
-      "movement_direction": "stable",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "movement_direction": "shortening",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
-      "source": "scraped_ws",
-      "is_best_odds": true
+      "source": "scraped_ws"
     },
     {
       "event_id": "ws:football:MEX:20261214:chivas:cruz_azul",
@@ -259973,7 +259974,7 @@
       "price_decimal": 1.24,
       "opening_price": 1.24,
       "movement_direction": "stable",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -259988,7 +259989,7 @@
       "price_decimal": 1.11,
       "opening_price": 1.11,
       "movement_direction": "stable",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -260000,10 +260001,10 @@
       "line": -1.5,
       "selection": "home",
       "book": "novibet",
-      "price_decimal": 4.3,
+      "price_decimal": 4.25,
       "opening_price": 4.15,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -260015,10 +260016,10 @@
       "line": -0.5,
       "selection": "home",
       "book": "novibet",
-      "price_decimal": 2.2,
+      "price_decimal": 2.15,
       "opening_price": 2.15,
-      "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "movement_direction": "stable",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws",
       "is_best_odds": true
@@ -260031,10 +260032,10 @@
       "line": 0,
       "selection": "home",
       "book": "novibet",
-      "price_decimal": 1.61,
+      "price_decimal": 1.59,
       "opening_price": 1.59,
-      "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "movement_direction": "stable",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -260046,13 +260047,12 @@
       "line": 0.5,
       "selection": "home",
       "book": "novibet",
-      "price_decimal": 1.36,
+      "price_decimal": 1.35,
       "opening_price": 1.36,
-      "movement_direction": "stable",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "movement_direction": "shortening",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
-      "source": "scraped_ws",
-      "is_best_odds": true
+      "source": "scraped_ws"
     },
     {
       "event_id": "ws:football:MEX:20261214:chivas:cruz_azul",
@@ -260062,10 +260062,10 @@
       "line": -1,
       "selection": "home",
       "book": "novibet",
-      "price_decimal": 3.45,
+      "price_decimal": 3.4,
       "opening_price": 3.3,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -260077,10 +260077,10 @@
       "line": 1,
       "selection": "home",
       "book": "novibet",
-      "price_decimal": 1.13,
+      "price_decimal": 1.12,
       "opening_price": 1.13,
-      "movement_direction": "stable",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "movement_direction": "shortening",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -260092,10 +260092,10 @@
       "line": -0.25,
       "selection": "away",
       "book": "pinnacle",
-      "price_decimal": 2.09,
+      "price_decimal": 2.08,
       "opening_price": 1.82,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws",
       "is_best_odds": true
@@ -260111,7 +260111,7 @@
       "price_decimal": 1.32,
       "opening_price": 1.29,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws",
       "is_best_odds": true
@@ -260127,7 +260127,7 @@
       "price_decimal": 1.59,
       "opening_price": 1.53,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws",
       "is_best_odds": true
@@ -260143,7 +260143,7 @@
       "price_decimal": 3.12,
       "opening_price": 2.98,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws",
       "is_best_odds": true
@@ -260159,7 +260159,7 @@
       "price_decimal": 4.66,
       "opening_price": 4.44,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws",
       "is_best_odds": true
@@ -260172,10 +260172,10 @@
       "line": -0.5,
       "selection": "away",
       "book": "pinnacle",
-      "price_decimal": 1.8,
+      "price_decimal": 1.79,
       "opening_price": 1.72,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws",
       "is_best_odds": true
@@ -260191,7 +260191,7 @@
       "price_decimal": 2.64,
       "opening_price": 2.5,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws",
       "is_best_odds": true
@@ -260207,7 +260207,7 @@
       "price_decimal": 3.58,
       "opening_price": 3.44,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws",
       "is_best_odds": true
@@ -260220,10 +260220,10 @@
       "line": -1,
       "selection": "away",
       "book": "pinnacle",
-      "price_decimal": 1.39,
+      "price_decimal": 1.38,
       "opening_price": 1.35,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws",
       "is_best_odds": true
@@ -260236,10 +260236,10 @@
       "line": -0.25,
       "selection": "home",
       "book": "pinnacle",
-      "price_decimal": 1.83,
+      "price_decimal": 1.84,
       "opening_price": 2.04,
       "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -260251,10 +260251,10 @@
       "line": -1.25,
       "selection": "home",
       "book": "pinnacle",
-      "price_decimal": 3.62,
+      "price_decimal": 3.63,
       "opening_price": 3.78,
       "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -260266,10 +260266,10 @@
       "line": -0.75,
       "selection": "home",
       "book": "pinnacle",
-      "price_decimal": 2.48,
+      "price_decimal": 2.49,
       "opening_price": 2.6,
       "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -260281,10 +260281,10 @@
       "line": 0.25,
       "selection": "home",
       "book": "pinnacle",
-      "price_decimal": 1.4,
+      "price_decimal": 1.41,
       "opening_price": 1.43,
       "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -260299,7 +260299,7 @@
       "price_decimal": 1.22,
       "opening_price": 1.23,
       "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -260314,7 +260314,7 @@
       "price_decimal": 2.12,
       "opening_price": 2.2,
       "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -260329,7 +260329,7 @@
       "price_decimal": 1.54,
       "opening_price": 1.58,
       "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -260344,7 +260344,7 @@
       "price_decimal": 1.32,
       "opening_price": 1.33,
       "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -260359,7 +260359,7 @@
       "price_decimal": 3.18,
       "opening_price": 3.34,
       "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -260374,7 +260374,7 @@
       "price_decimal": 1.91,
       "opening_price": 1.81,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -260389,7 +260389,7 @@
       "price_decimal": 1.5,
       "opening_price": 1.45,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -260404,7 +260404,7 @@
       "price_decimal": 2.7,
       "opening_price": 2.55,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -260419,7 +260419,7 @@
       "price_decimal": 1.68,
       "opening_price": 1.62,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -260434,7 +260434,7 @@
       "price_decimal": 1.23,
       "opening_price": 1.25,
       "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -260446,10 +260446,10 @@
       "line": 0.75,
       "selection": "away",
       "book": "unibet",
-      "price_decimal": 4,
+      "price_decimal": 3.9,
       "opening_price": 3.9,
-      "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "movement_direction": "stable",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -260461,10 +260461,10 @@
       "line": 0,
       "selection": "away",
       "book": "unibet",
-      "price_decimal": 2.3,
+      "price_decimal": 2.25,
       "opening_price": 2.3,
-      "movement_direction": "stable",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "movement_direction": "shortening",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -260476,10 +260476,10 @@
       "line": 0.5,
       "selection": "away",
       "book": "unibet",
-      "price_decimal": 3.1,
+      "price_decimal": 3,
       "opening_price": 3.1,
-      "movement_direction": "stable",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "movement_direction": "shortening",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -260494,7 +260494,7 @@
       "price_decimal": 1.29,
       "opening_price": 1.3,
       "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -260509,7 +260509,7 @@
       "price_decimal": 1.8,
       "opening_price": 1.9,
       "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -260524,7 +260524,7 @@
       "price_decimal": 2.4,
       "opening_price": 2.6,
       "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -260539,7 +260539,7 @@
       "price_decimal": 1.4,
       "opening_price": 1.46,
       "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -260554,7 +260554,7 @@
       "price_decimal": 2.06,
       "opening_price": 2.17,
       "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -260569,7 +260569,7 @@
       "price_decimal": 4,
       "opening_price": 3.9,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws",
       "is_best_odds": true
@@ -260582,12 +260582,13 @@
       "line": 0.75,
       "selection": "home",
       "book": "unibet",
-      "price_decimal": 1.23,
+      "price_decimal": 1.25,
       "opening_price": 1.23,
-      "movement_direction": "stable",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "movement_direction": "drifting",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
-      "source": "scraped_ws"
+      "source": "scraped_ws",
+      "is_best_odds": true
     },
     {
       "event_id": "ws:football:MEX:20261214:chivas:cruz_azul",
@@ -260597,10 +260598,10 @@
       "line": 0,
       "selection": "home",
       "book": "unibet",
-      "price_decimal": 1.6,
+      "price_decimal": 1.62,
       "opening_price": 1.6,
-      "movement_direction": "stable",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "movement_direction": "drifting",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -260612,12 +260613,13 @@
       "line": 0.5,
       "selection": "home",
       "book": "unibet",
-      "price_decimal": 1.35,
+      "price_decimal": 1.37,
       "opening_price": 1.35,
-      "movement_direction": "stable",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "movement_direction": "drifting",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
-      "source": "scraped_ws"
+      "source": "scraped_ws",
+      "is_best_odds": true
     },
     {
       "event_id": "ws:football:MEX:20261214:chivas:cruz_azul",
@@ -260630,7 +260632,7 @@
       "price_decimal": 3.6,
       "opening_price": 3.4,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws",
       "is_best_odds": true
@@ -260646,7 +260648,7 @@
       "price_decimal": 1.65,
       "opening_price": 1.7,
       "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -260661,7 +260663,7 @@
       "price_decimal": 2.05,
       "opening_price": 2,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -260673,10 +260675,10 @@
       "line": null,
       "selection": "no",
       "book": "bet365",
-      "price_decimal": 1.95,
+      "price_decimal": 2,
       "opening_price": 1.8,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -260688,10 +260690,10 @@
       "line": null,
       "selection": "yes",
       "book": "bet365",
-      "price_decimal": 1.8,
+      "price_decimal": 1.75,
       "opening_price": 1.95,
       "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -260706,7 +260708,7 @@
       "price_decimal": 2,
       "opening_price": 1.95,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -260721,7 +260723,7 @@
       "price_decimal": 1.75,
       "opening_price": 1.75,
       "movement_direction": "stable",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -260736,7 +260738,7 @@
       "price_decimal": 1.93,
       "opening_price": 2,
       "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -260751,7 +260753,7 @@
       "price_decimal": 1.75,
       "opening_price": 1.71,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -260766,7 +260768,7 @@
       "price_decimal": 1.9,
       "opening_price": 1.95,
       "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -260781,7 +260783,7 @@
       "price_decimal": 1.72,
       "opening_price": 1.7,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -260796,7 +260798,7 @@
       "price_decimal": 2.05,
       "opening_price": 2.1,
       "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -260811,7 +260813,7 @@
       "price_decimal": 1.71,
       "opening_price": 1.65,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -260823,10 +260825,10 @@
       "line": null,
       "selection": "no",
       "book": "novibet",
-      "price_decimal": 2.01,
+      "price_decimal": 2.03,
       "opening_price": 2.08,
       "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -260838,10 +260840,10 @@
       "line": null,
       "selection": "yes",
       "book": "novibet",
-      "price_decimal": 1.77,
+      "price_decimal": 1.75,
       "opening_price": 1.72,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -260853,10 +260855,10 @@
       "line": null,
       "selection": "no",
       "book": "pinnacle",
-      "price_decimal": 2.06,
+      "price_decimal": 2.07,
       "opening_price": 2.2,
       "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws",
       "is_best_odds": true
@@ -260869,10 +260871,10 @@
       "line": null,
       "selection": "yes",
       "book": "pinnacle",
-      "price_decimal": 1.81,
+      "price_decimal": 1.79,
       "opening_price": 1.67,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws",
       "is_best_odds": true
@@ -260888,7 +260890,7 @@
       "price_decimal": 2.05,
       "opening_price": 2.04,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -260903,7 +260905,7 @@
       "price_decimal": 1.64,
       "opening_price": 1.64,
       "movement_direction": "stable",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -260918,7 +260920,7 @@
       "price_decimal": 2.05,
       "opening_price": 2.05,
       "movement_direction": "stable",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -260933,7 +260935,7 @@
       "price_decimal": 1.7,
       "opening_price": 1.7,
       "movement_direction": "stable",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -260948,7 +260950,7 @@
       "price_decimal": 1.41,
       "opening_price": 1.41,
       "movement_direction": "stable",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws",
       "is_best_odds": true
@@ -260964,7 +260966,7 @@
       "price_decimal": 1.67,
       "opening_price": 1.67,
       "movement_direction": "stable",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -260979,7 +260981,7 @@
       "price_decimal": 2.1,
       "opening_price": 2.1,
       "movement_direction": "stable",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -260994,7 +260996,7 @@
       "price_decimal": 2.7,
       "opening_price": 2.7,
       "movement_direction": "stable",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws",
       "is_best_odds": true
@@ -261010,7 +261012,7 @@
       "price_decimal": 3.65,
       "opening_price": 3.6,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws",
       "is_best_odds": true
@@ -261026,7 +261028,7 @@
       "price_decimal": 2.7,
       "opening_price": 2.7,
       "movement_direction": "stable",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws",
       "is_best_odds": true
@@ -261042,7 +261044,7 @@
       "price_decimal": 2.05,
       "opening_price": 2.05,
       "movement_direction": "stable",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -261057,7 +261059,7 @@
       "price_decimal": 1.67,
       "opening_price": 1.67,
       "movement_direction": "stable",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -261072,7 +261074,7 @@
       "price_decimal": 1.41,
       "opening_price": 1.42,
       "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws",
       "is_best_odds": true
@@ -261088,7 +261090,7 @@
       "price_decimal": 1.24,
       "opening_price": 1.25,
       "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws",
       "is_best_odds": true
@@ -261120,7 +261122,7 @@
       "price_decimal": 1.7,
       "opening_price": 1.78,
       "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws",
       "is_best_odds": true
@@ -261133,10 +261135,10 @@
       "line": 10.5,
       "selection": "over",
       "book": "pinnacle",
-      "price_decimal": 2.11,
+      "price_decimal": 2.12,
       "opening_price": 2.23,
       "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws",
       "is_best_odds": true
@@ -261149,10 +261151,10 @@
       "line": 9,
       "selection": "over",
       "book": "pinnacle",
-      "price_decimal": 1.5,
+      "price_decimal": 1.51,
       "opening_price": 1.51,
-      "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "movement_direction": "stable",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws",
       "is_best_odds": true
@@ -261165,10 +261167,10 @@
       "line": 10,
       "selection": "over",
       "book": "pinnacle",
-      "price_decimal": 1.91,
+      "price_decimal": 1.92,
       "opening_price": 1.92,
-      "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "movement_direction": "stable",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws",
       "is_best_odds": true
@@ -261181,10 +261183,10 @@
       "line": 11,
       "selection": "over",
       "book": "pinnacle",
-      "price_decimal": 2.45,
+      "price_decimal": 2.46,
       "opening_price": 2.47,
-      "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "movement_direction": "stable",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws",
       "is_best_odds": true
@@ -261213,10 +261215,10 @@
       "line": 9.5,
       "selection": "under",
       "book": "pinnacle",
-      "price_decimal": 2.1,
+      "price_decimal": 2.11,
       "opening_price": 2,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws",
       "is_best_odds": true
@@ -261229,10 +261231,10 @@
       "line": 10.5,
       "selection": "under",
       "book": "pinnacle",
-      "price_decimal": 1.69,
+      "price_decimal": 1.7,
       "opening_price": 1.62,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws",
       "is_best_odds": true
@@ -261245,10 +261247,10 @@
       "line": 9,
       "selection": "under",
       "book": "pinnacle",
-      "price_decimal": 2.46,
+      "price_decimal": 2.47,
       "opening_price": 2.44,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws",
       "is_best_odds": true
@@ -261261,10 +261263,10 @@
       "line": 10,
       "selection": "under",
       "book": "pinnacle",
-      "price_decimal": 1.89,
+      "price_decimal": 1.9,
       "opening_price": 1.88,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws",
       "is_best_odds": true
@@ -261277,10 +261279,10 @@
       "line": 11,
       "selection": "under",
       "book": "pinnacle",
-      "price_decimal": 1.5,
+      "price_decimal": 1.51,
       "opening_price": 1.5,
-      "movement_direction": "stable",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "movement_direction": "drifting",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws",
       "is_best_odds": true
@@ -261293,10 +261295,10 @@
       "line": null,
       "selection": "away",
       "book": "bet365",
-      "price_decimal": 2.25,
+      "price_decimal": 2.2,
       "opening_price": 2.25,
-      "movement_direction": "stable",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "movement_direction": "shortening",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -261308,10 +261310,10 @@
       "line": null,
       "selection": "home",
       "book": "bet365",
-      "price_decimal": 1.571,
+      "price_decimal": 1.615,
       "opening_price": 1.571,
-      "movement_direction": "stable",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "movement_direction": "drifting",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -261326,7 +261328,7 @@
       "price_decimal": 2.3,
       "opening_price": 2.4,
       "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -261341,7 +261343,7 @@
       "price_decimal": 1.55,
       "opening_price": 1.533,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -261353,10 +261355,10 @@
       "line": null,
       "selection": "away",
       "book": "bwin",
-      "price_decimal": 2.25,
+      "price_decimal": 2.2,
       "opening_price": 2.3,
       "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -261368,10 +261370,10 @@
       "line": null,
       "selection": "home",
       "book": "bwin",
-      "price_decimal": 1.55,
+      "price_decimal": 1.57,
       "opening_price": 1.53,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -261386,7 +261388,7 @@
       "price_decimal": 2.5,
       "opening_price": 2.4,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -261401,7 +261403,7 @@
       "price_decimal": 1.53,
       "opening_price": 1.56,
       "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -261416,7 +261418,7 @@
       "price_decimal": 2.3,
       "opening_price": 2.3,
       "movement_direction": "stable",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -261428,10 +261430,10 @@
       "line": null,
       "selection": "home",
       "book": "novibet",
-      "price_decimal": 1.58,
+      "price_decimal": 1.57,
       "opening_price": 1.57,
-      "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "movement_direction": "stable",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -261443,10 +261445,10 @@
       "line": null,
       "selection": "away",
       "book": "pinnacle",
-      "price_decimal": 2.62,
+      "price_decimal": 2.61,
       "opening_price": 2.47,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws",
       "is_best_odds": true
@@ -261459,10 +261461,10 @@
       "line": null,
       "selection": "home",
       "book": "pinnacle",
-      "price_decimal": 1.52,
+      "price_decimal": 1.53,
       "opening_price": 1.56,
       "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -261474,10 +261476,10 @@
       "line": null,
       "selection": "away",
       "book": "unibet",
-      "price_decimal": 2.25,
+      "price_decimal": 2.2,
       "opening_price": 2.25,
-      "movement_direction": "stable",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "movement_direction": "shortening",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -261489,10 +261491,10 @@
       "line": null,
       "selection": "home",
       "book": "unibet",
-      "price_decimal": 1.6,
+      "price_decimal": 1.62,
       "opening_price": 1.58,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws",
       "is_best_odds": true
@@ -261505,10 +261507,10 @@
       "line": null,
       "selection": "away",
       "book": "william_hill",
-      "price_decimal": 2.3,
+      "price_decimal": 2.45,
       "opening_price": 2.3,
-      "movement_direction": "stable",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "movement_direction": "drifting",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -261520,10 +261522,10 @@
       "line": null,
       "selection": "home",
       "book": "william_hill",
-      "price_decimal": 1.53,
+      "price_decimal": 1.44,
       "opening_price": 1.5,
-      "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "movement_direction": "shortening",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -261538,7 +261540,7 @@
       "price_decimal": 1.32,
       "opening_price": 1.31,
       "movement_direction": "stable",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -261553,7 +261555,7 @@
       "price_decimal": 1.31,
       "opening_price": 1.3,
       "movement_direction": "stable",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -261568,7 +261570,7 @@
       "price_decimal": 1.69,
       "opening_price": 1.65,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -261583,7 +261585,7 @@
       "price_decimal": 1.34,
       "opening_price": 1.34,
       "movement_direction": "stable",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws",
       "is_best_odds": true
@@ -261596,10 +261598,10 @@
       "line": null,
       "selection": "1X",
       "book": "pinnacle",
-      "price_decimal": 1.32,
+      "price_decimal": 1.33,
       "opening_price": 1.33,
-      "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "movement_direction": "stable",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws",
       "is_best_odds": true
@@ -261612,10 +261614,10 @@
       "line": null,
       "selection": "X2",
       "book": "pinnacle",
-      "price_decimal": 1.76,
+      "price_decimal": 1.75,
       "opening_price": 1.67,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws",
       "is_best_odds": true
@@ -261631,7 +261633,7 @@
       "price_decimal": 1.3,
       "opening_price": 1.3,
       "movement_direction": "stable",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -261643,10 +261645,10 @@
       "line": null,
       "selection": "1X",
       "book": "william_hill",
-      "price_decimal": 1.3,
+      "price_decimal": 1.29,
       "opening_price": 1.3,
-      "movement_direction": "stable",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "movement_direction": "shortening",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -261658,10 +261660,10 @@
       "line": null,
       "selection": "X2",
       "book": "william_hill",
-      "price_decimal": 1.65,
+      "price_decimal": 1.7,
       "opening_price": 1.65,
-      "movement_direction": "stable",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "movement_direction": "drifting",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -261676,7 +261678,7 @@
       "price_decimal": 2,
       "opening_price": 2.25,
       "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -261691,7 +261693,7 @@
       "price_decimal": 1.3,
       "opening_price": 1.33,
       "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -261706,7 +261708,7 @@
       "price_decimal": 3.5,
       "opening_price": 3.5,
       "movement_direction": "stable",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws",
       "is_best_odds": true
@@ -261722,7 +261724,7 @@
       "price_decimal": 1.06,
       "opening_price": 1.06,
       "movement_direction": "stable",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws",
       "is_best_odds": true
@@ -261738,7 +261740,7 @@
       "price_decimal": 1.8,
       "opening_price": 1.61,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -261753,7 +261755,7 @@
       "price_decimal": 3.4,
       "opening_price": 3.25,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -261768,7 +261770,7 @@
       "price_decimal": 1.29,
       "opening_price": 1.29,
       "movement_direction": "stable",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -261783,7 +261785,7 @@
       "price_decimal": 10,
       "opening_price": 10,
       "movement_direction": "stable",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws",
       "is_best_odds": true
@@ -261799,7 +261801,7 @@
       "price_decimal": 2.04,
       "opening_price": 1.86,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws",
       "is_best_odds": true
@@ -261815,7 +261817,7 @@
       "price_decimal": 1.85,
       "opening_price": 1.91,
       "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -261830,7 +261832,7 @@
       "price_decimal": 1.25,
       "opening_price": 1.25,
       "movement_direction": "stable",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -261845,7 +261847,7 @@
       "price_decimal": 1.91,
       "opening_price": 1.91,
       "movement_direction": "stable",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -261860,7 +261862,7 @@
       "price_decimal": 3.1,
       "opening_price": 3.1,
       "movement_direction": "stable",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -261875,7 +261877,7 @@
       "price_decimal": 1.05,
       "opening_price": 1.05,
       "movement_direction": "stable",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -261890,10 +261892,9 @@
       "price_decimal": 3.6,
       "opening_price": 3.5,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
-      "source": "scraped_ws",
-      "is_best_odds": true
+      "source": "scraped_ws"
     },
     {
       "event_id": "ws:football:MEX:20261214:chivas:cruz_azul",
@@ -261906,7 +261907,7 @@
       "price_decimal": 1.85,
       "opening_price": 1.78,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -261921,7 +261922,7 @@
       "price_decimal": 1.33,
       "opening_price": 1.3,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws",
       "is_best_odds": true
@@ -261937,7 +261938,7 @@
       "price_decimal": 9,
       "opening_price": 9,
       "movement_direction": "stable",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -261952,7 +261953,7 @@
       "price_decimal": 1.29,
       "opening_price": 1.28,
       "movement_direction": "stable",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -261967,7 +261968,7 @@
       "price_decimal": 1.87,
       "opening_price": 1.9,
       "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -261982,7 +261983,7 @@
       "price_decimal": 3.1,
       "opening_price": 3.2,
       "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -261997,7 +261998,7 @@
       "price_decimal": 1.06,
       "opening_price": 1.06,
       "movement_direction": "stable",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws",
       "is_best_odds": true
@@ -262013,7 +262014,7 @@
       "price_decimal": 3.3,
       "opening_price": 3.3,
       "movement_direction": "stable",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -262028,7 +262029,7 @@
       "price_decimal": 1.82,
       "opening_price": 1.78,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -262043,7 +262044,7 @@
       "price_decimal": 1.31,
       "opening_price": 1.3,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -262058,7 +262059,7 @@
       "price_decimal": 8.75,
       "opening_price": 9,
       "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -262073,7 +262074,7 @@
       "price_decimal": 1.25,
       "opening_price": 1.28,
       "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -262088,7 +262089,7 @@
       "price_decimal": 1.8,
       "opening_price": 1.85,
       "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -262103,7 +262104,7 @@
       "price_decimal": 2.95,
       "opening_price": 3,
       "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -262118,7 +262119,7 @@
       "price_decimal": 1.05,
       "opening_price": 1.05,
       "movement_direction": "stable",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -262133,7 +262134,7 @@
       "price_decimal": 3.25,
       "opening_price": 3.1,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -262148,7 +262149,7 @@
       "price_decimal": 1.83,
       "opening_price": 1.8,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -262163,7 +262164,7 @@
       "price_decimal": 1.3,
       "opening_price": 1.3,
       "movement_direction": "stable",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -262178,7 +262179,7 @@
       "price_decimal": 7,
       "opening_price": 6.5,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -262193,9 +262194,10 @@
       "price_decimal": 1.31,
       "opening_price": 1.29,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
-      "source": "scraped_ws"
+      "source": "scraped_ws",
+      "is_best_odds": true
     },
     {
       "event_id": "ws:football:MEX:20261214:chivas:cruz_azul",
@@ -262208,7 +262210,7 @@
       "price_decimal": 1.95,
       "opening_price": 1.86,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -262223,7 +262225,7 @@
       "price_decimal": 3.35,
       "opening_price": 3.15,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -262238,7 +262240,7 @@
       "price_decimal": 1.04,
       "opening_price": 1.04,
       "movement_direction": "stable",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -262253,7 +262255,7 @@
       "price_decimal": 3.3,
       "opening_price": 3.3,
       "movement_direction": "stable",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -262268,7 +262270,7 @@
       "price_decimal": 1.8,
       "opening_price": 1.8,
       "movement_direction": "stable",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -262283,7 +262285,7 @@
       "price_decimal": 1.3,
       "opening_price": 1.31,
       "movement_direction": "stable",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -262298,7 +262300,7 @@
       "price_decimal": 9,
       "opening_price": 8.5,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -262310,10 +262312,10 @@
       "line": 1.5,
       "selection": "over",
       "book": "pinnacle",
-      "price_decimal": 1.32,
+      "price_decimal": 1.31,
       "opening_price": 1.41,
       "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws",
       "is_best_odds": true
@@ -262326,13 +262328,12 @@
       "line": 2.5,
       "selection": "over",
       "book": "pinnacle",
-      "price_decimal": 2.04,
+      "price_decimal": 2.03,
       "opening_price": 2.29,
       "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
-      "source": "scraped_ws",
-      "is_best_odds": true
+      "source": "scraped_ws"
     },
     {
       "event_id": "ws:football:MEX:20261214:chivas:cruz_azul",
@@ -262342,10 +262343,10 @@
       "line": 3.5,
       "selection": "over",
       "book": "pinnacle",
-      "price_decimal": 3.46,
+      "price_decimal": 3.45,
       "opening_price": 4.15,
       "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -262357,10 +262358,10 @@
       "line": 1.5,
       "selection": "under",
       "book": "pinnacle",
-      "price_decimal": 3.56,
+      "price_decimal": 3.58,
       "opening_price": 2.91,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -262375,10 +262376,9 @@
       "price_decimal": 1.86,
       "opening_price": 1.65,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
-      "source": "scraped_ws",
-      "is_best_odds": true
+      "source": "scraped_ws"
     },
     {
       "event_id": "ws:football:MEX:20261214:chivas:cruz_azul",
@@ -262391,7 +262391,7 @@
       "price_decimal": 1.33,
       "opening_price": 1.24,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws",
       "is_best_odds": true
@@ -262404,10 +262404,10 @@
       "line": 2.5,
       "selection": "over",
       "book": "unibet",
-      "price_decimal": 1.84,
+      "price_decimal": 1.83,
       "opening_price": 1.85,
       "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -262422,7 +262422,7 @@
       "price_decimal": 1.25,
       "opening_price": 1.25,
       "movement_direction": "stable",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -262437,7 +262437,7 @@
       "price_decimal": 3.2,
       "opening_price": 3.2,
       "movement_direction": "stable",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -262452,7 +262452,7 @@
       "price_decimal": 1.02,
       "opening_price": 1.02,
       "movement_direction": "stable",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -262464,13 +262464,12 @@
       "line": 2.5,
       "selection": "under",
       "book": "unibet",
-      "price_decimal": 1.86,
+      "price_decimal": 1.87,
       "opening_price": 1.85,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
-      "source": "scraped_ws",
-      "is_best_odds": true
+      "source": "scraped_ws"
     },
     {
       "event_id": "ws:football:MEX:20261214:chivas:cruz_azul",
@@ -262483,7 +262482,7 @@
       "price_decimal": 3.55,
       "opening_price": 3.55,
       "movement_direction": "stable",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -262498,7 +262497,7 @@
       "price_decimal": 1.3,
       "opening_price": 1.3,
       "movement_direction": "stable",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -262513,7 +262512,7 @@
       "price_decimal": 9.5,
       "opening_price": 9.5,
       "movement_direction": "stable",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -262525,10 +262524,10 @@
       "line": 1.5,
       "selection": "over",
       "book": "william_hill",
-      "price_decimal": 1.29,
+      "price_decimal": 1.25,
       "opening_price": 1.25,
-      "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "movement_direction": "stable",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -262540,10 +262539,10 @@
       "line": 2.5,
       "selection": "over",
       "book": "william_hill",
-      "price_decimal": 1.95,
+      "price_decimal": 1.91,
       "opening_price": 1.91,
-      "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "movement_direction": "stable",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -262555,10 +262554,10 @@
       "line": 3.5,
       "selection": "over",
       "book": "william_hill",
-      "price_decimal": 3.4,
+      "price_decimal": 3.25,
       "opening_price": 3.25,
-      "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "movement_direction": "stable",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -262573,7 +262572,7 @@
       "price_decimal": 1.05,
       "opening_price": 1.04,
       "movement_direction": "drifting",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },
@@ -262585,12 +262584,13 @@
       "line": 1.5,
       "selection": "under",
       "book": "william_hill",
-      "price_decimal": 3.5,
+      "price_decimal": 3.75,
       "opening_price": 3.75,
-      "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "movement_direction": "stable",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
-      "source": "scraped_ws"
+      "source": "scraped_ws",
+      "is_best_odds": true
     },
     {
       "event_id": "ws:football:MEX:20261214:chivas:cruz_azul",
@@ -262600,12 +262600,13 @@
       "line": 2.5,
       "selection": "under",
       "book": "william_hill",
-      "price_decimal": 1.8,
+      "price_decimal": 1.91,
       "opening_price": 1.91,
-      "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "movement_direction": "stable",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
-      "source": "scraped_ws"
+      "source": "scraped_ws",
+      "is_best_odds": true
     },
     {
       "event_id": "ws:football:MEX:20261214:chivas:cruz_azul",
@@ -262615,12 +262616,13 @@
       "line": 3.5,
       "selection": "under",
       "book": "william_hill",
-      "price_decimal": 1.3,
+      "price_decimal": 1.33,
       "opening_price": 1.33,
-      "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "movement_direction": "stable",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
-      "source": "scraped_ws"
+      "source": "scraped_ws",
+      "is_best_odds": true
     },
     {
       "event_id": "ws:football:MEX:20261214:chivas:cruz_azul",
@@ -262633,7 +262635,7 @@
       "price_decimal": 9,
       "opening_price": 10,
       "movement_direction": "shortening",
-      "ts_captured": "2026-12-13T23:29:16Z",
+      "ts_captured": "2026-12-14T01:07:01Z",
       "ts_event_start": "2026-12-14T02:05:00Z",
       "source": "scraped_ws"
     },

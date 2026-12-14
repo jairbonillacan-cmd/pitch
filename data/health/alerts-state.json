@@ -1,7 +1,20 @@
 {
   "schemaVersion": 1,
-  "updatedAtUtc": "2026-12-13T23:29:16Z",
+  "updatedAtUtc": "2026-12-14T01:07:01Z",
   "openIncidents": {
+    "stale::calendario::laliga": {
+      "incidentKey": "stale::calendario::laliga",
+      "kind": "stale_data",
+      "severity": "critical",
+      "targetLabel": "LaLiga · Calendario y resultados",
+      "league": "laliga",
+      "dataType": "calendario",
+      "message": "Partidos ya jugados siguen sin marcador final tras 5.6 h (umbral jornada: 12 h).",
+      "failingSinceUtc": "2026-12-14T01:07:01Z",
+      "lastSeenAtUtc": "2026-12-14T01:07:01Z",
+      "emailedAtUtc": null,
+      "occurrences": 1
+    },
     "stale::calendario::bundesliga": {
       "incidentKey": "stale::calendario::bundesliga",
       "kind": "stale_data",
@@ -9,9 +22,35 @@
       "targetLabel": "Bundesliga · Calendario y resultados",
       "league": "bundesliga",
       "dataType": "calendario",
-      "message": "Partidos ya jugados siguen sin marcador final tras 4 h (umbral jornada: 12 h).",
+      "message": "Partidos ya jugados siguen sin marcador final tras 5.6 h (umbral jornada: 12 h).",
       "failingSinceUtc": "2026-12-13T23:29:16Z",
-      "lastSeenAtUtc": "2026-12-13T23:29:16Z",
+      "lastSeenAtUtc": "2026-12-14T01:07:01Z",
+      "emailedAtUtc": null,
+      "occurrences": 2
+    },
+    "stale::calendario::serie-a": {
+      "incidentKey": "stale::calendario::serie-a",
+      "kind": "stale_data",
+      "severity": "critical",
+      "targetLabel": "Serie A · Calendario y resultados",
+      "league": "serie-a",
+      "dataType": "calendario",
+      "message": "Partidos ya jugados siguen sin marcador final tras 5.6 h (umbral jornada: 12 h).",
+      "failingSinceUtc": "2026-12-14T01:07:01Z",
+      "lastSeenAtUtc": "2026-12-14T01:07:01Z",
+      "emailedAtUtc": null,
+      "occurrences": 1
+    },
+    "stale::calendario::ligue-1": {
+      "incidentKey": "stale::calendario::ligue-1",
+      "kind": "stale_data",
+      "severity": "critical",
+      "targetLabel": "Ligue 1 · Calendario y resultados",
+      "league": "ligue-1",
+      "dataType": "calendario",
+      "message": "Partidos ya jugados siguen sin marcador final tras 5.6 h (umbral jornada: 12 h).",
+      "failingSinceUtc": "2026-12-14T01:07:01Z",
+      "lastSeenAtUtc": "2026-12-14T01:07:01Z",
       "emailedAtUtc": null,
       "occurrences": 1
     },
@@ -22,11 +61,37 @@
       "targetLabel": "MLS · Calendario y resultados",
       "league": "mls",
       "dataType": "calendario",
-      "message": "Partidos ya jugados siguen sin marcador final tras 20.9 h (umbral jornada: 12 h).",
+      "message": "Partidos ya jugados siguen sin marcador final tras 22.5 h (umbral jornada: 12 h).",
       "failingSinceUtc": "2026-12-13T06:35:29.146Z",
-      "lastSeenAtUtc": "2026-12-13T23:29:16Z",
+      "lastSeenAtUtc": "2026-12-14T01:07:01Z",
       "emailedAtUtc": null,
-      "occurrences": 4
+      "occurrences": 5
+    },
+    "stale::calendario::nfl": {
+      "incidentKey": "stale::calendario::nfl",
+      "kind": "stale_data",
+      "severity": "critical",
+      "targetLabel": "NFL · Calendario y resultados",
+      "league": "nfl",
+      "dataType": "calendario",
+      "message": "Partidos ya jugados siguen sin marcador final tras 5.6 h (umbral jornada: 12 h).",
+      "failingSinceUtc": "2026-12-14T01:07:01Z",
+      "lastSeenAtUtc": "2026-12-14T01:07:01Z",
+      "emailedAtUtc": null,
+      "occurrences": 1
+    },
+    "stale::calendario::nba": {
+      "incidentKey": "stale::calendario::nba",
+      "kind": "stale_data",
+      "severity": "critical",
+      "targetLabel": "NBA · Calendario y resultados",
+      "league": "nba",
+      "dataType": "calendario",
+      "message": "Partidos ya jugados siguen sin marcador final tras 5.6 h (umbral jornada: 12 h).",
+      "failingSinceUtc": "2026-12-14T01:07:01Z",
+      "lastSeenAtUtc": "2026-12-14T01:07:01Z",
+      "emailedAtUtc": null,
+      "occurrences": 1
     },
     "stale::calendario::nhl": {
       "incidentKey": "stale::calendario::nhl",
@@ -35,11 +100,11 @@
       "targetLabel": "NHL · Calendario y resultados",
       "league": "nhl",
       "dataType": "calendario",
-      "message": "Partidos ya jugados siguen sin marcador final tras 4 h (umbral jornada: 12 h).",
+      "message": "Partidos ya jugados siguen sin marcador final tras 5.6 h (umbral jornada: 12 h).",
       "failingSinceUtc": "2026-12-13T23:29:16Z",
-      "lastSeenAtUtc": "2026-12-13T23:29:16Z",
+      "lastSeenAtUtc": "2026-12-14T01:07:01Z",
       "emailedAtUtc": null,
-      "occurrences": 1
+      "occurrences": 2
     }
   }
 }
