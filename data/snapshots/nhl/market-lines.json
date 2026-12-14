@@ -1,345 +1,8 @@
 {
   "schemaVersion": 1,
   "league": "nhl",
-  "updatedAt": "2026-12-14T03:41:32.601Z",
+  "updatedAt": "2026-12-14T06:38:48.288Z",
   "lines": [
-    {
-      "gameId": "nhl-2026-12-14-ana-tor",
-      "homeName": "Toronto Maple Leafs",
-      "awayName": "Anaheim Ducks",
-      "market": "moneyline",
-      "outcome": "home",
-      "line": null,
-      "book": "unibet",
-      "decimal": 1.7,
-      "movement": "shortening",
-      "capturedAtUtc": "2026-12-14T03:41:32.601Z"
-    },
-    {
-      "gameId": "nhl-2026-12-14-ana-tor",
-      "homeName": "Toronto Maple Leafs",
-      "awayName": "Anaheim Ducks",
-      "market": "moneyline",
-      "outcome": "away",
-      "line": null,
-      "book": "unibet",
-      "decimal": 2.2,
-      "movement": "drifting",
-      "capturedAtUtc": "2026-12-14T03:41:32.601Z"
-    },
-    {
-      "gameId": "nhl-2026-12-14-ana-tor",
-      "homeName": "Toronto Maple Leafs",
-      "awayName": "Anaheim Ducks",
-      "market": "spread",
-      "outcome": "home",
-      "line": -1.5,
-      "book": "novibet",
-      "decimal": 2.65,
-      "capturedAtUtc": "2026-12-14T03:41:32.601Z"
-    },
-    {
-      "gameId": "nhl-2026-12-14-ana-tor",
-      "homeName": "Toronto Maple Leafs",
-      "awayName": "Anaheim Ducks",
-      "market": "spread",
-      "outcome": "away",
-      "line": -1.5,
-      "book": "novibet",
-      "decimal": 1.46,
-      "movement": "drifting",
-      "capturedAtUtc": "2026-12-14T03:41:32.601Z"
-    },
-    {
-      "gameId": "nhl-2026-12-14-tbl-stl",
-      "homeName": "St. Louis Blues",
-      "awayName": "Tampa Bay Lightning",
-      "market": "moneyline",
-      "outcome": "home",
-      "line": null,
-      "book": "unibet",
-      "decimal": 2.02,
-      "movement": "shortening",
-      "capturedAtUtc": "2026-12-14T03:41:32.601Z"
-    },
-    {
-      "gameId": "nhl-2026-12-14-tbl-stl",
-      "homeName": "St. Louis Blues",
-      "awayName": "Tampa Bay Lightning",
-      "market": "moneyline",
-      "outcome": "away",
-      "line": null,
-      "book": "unibet",
-      "decimal": 1.83,
-      "movement": "drifting",
-      "capturedAtUtc": "2026-12-14T03:41:32.601Z"
-    },
-    {
-      "gameId": "nhl-2026-12-14-tbl-stl",
-      "homeName": "St. Louis Blues",
-      "awayName": "Tampa Bay Lightning",
-      "market": "spread",
-      "outcome": "home",
-      "line": 1.5,
-      "book": "novibet",
-      "decimal": 1.37,
-      "movement": "shortening",
-      "capturedAtUtc": "2026-12-14T03:41:32.601Z"
-    },
-    {
-      "gameId": "nhl-2026-12-14-tbl-stl",
-      "homeName": "St. Louis Blues",
-      "awayName": "Tampa Bay Lightning",
-      "market": "spread",
-      "outcome": "away",
-      "line": 1.5,
-      "book": "novibet",
-      "decimal": 3,
-      "movement": "drifting",
-      "capturedAtUtc": "2026-12-14T03:41:32.601Z"
-    },
-    {
-      "gameId": "nhl-2026-12-14-ana-tor",
-      "homeName": "Toronto Maple Leafs",
-      "awayName": "Anaheim Ducks",
-      "market": "moneyline",
-      "outcome": "home",
-      "line": null,
-      "book": "novibet",
-      "decimal": 1.68,
-      "capturedAtUtc": "2026-12-14T03:41:32.601Z"
-    },
-    {
-      "gameId": "nhl-2026-12-14-ana-tor",
-      "homeName": "Toronto Maple Leafs",
-      "awayName": "Anaheim Ducks",
-      "market": "moneyline",
-      "outcome": "away",
-      "line": null,
-      "book": "novibet",
-      "decimal": 2.1,
-      "capturedAtUtc": "2026-12-14T03:41:32.601Z"
-    },
-    {
-      "gameId": "nhl-2026-12-14-ana-tor",
-      "homeName": "Toronto Maple Leafs",
-      "awayName": "Anaheim Ducks",
-      "market": "spread",
-      "outcome": "home",
-      "line": 1.5,
-      "book": "novibet",
-      "decimal": 1.3,
-      "capturedAtUtc": "2026-12-14T03:41:32.601Z"
-    },
-    {
-      "gameId": "nhl-2026-12-14-ana-tor",
-      "homeName": "Toronto Maple Leafs",
-      "awayName": "Anaheim Ducks",
-      "market": "spread",
-      "outcome": "away",
-      "line": 1.5,
-      "book": "novibet",
-      "decimal": 3.45,
-      "capturedAtUtc": "2026-12-14T03:41:32.601Z"
-    },
-    {
-      "gameId": "nhl-2026-12-14-ana-tor",
-      "homeName": "Toronto Maple Leafs",
-      "awayName": "Anaheim Ducks",
-      "market": "spread",
-      "outcome": "home",
-      "line": -2.5,
-      "book": "novibet",
-      "decimal": 3.6,
-      "capturedAtUtc": "2026-12-14T03:41:32.601Z"
-    },
-    {
-      "gameId": "nhl-2026-12-14-ana-tor",
-      "homeName": "Toronto Maple Leafs",
-      "awayName": "Anaheim Ducks",
-      "market": "spread",
-      "outcome": "away",
-      "line": -2.5,
-      "book": "novibet",
-      "decimal": 1.28,
-      "capturedAtUtc": "2026-12-14T03:41:32.601Z"
-    },
-    {
-      "gameId": "nhl-2026-12-14-ana-tor",
-      "homeName": "Toronto Maple Leafs",
-      "awayName": "Anaheim Ducks",
-      "market": "spread",
-      "outcome": "home",
-      "line": 2.5,
-      "book": "novibet",
-      "decimal": 1.17,
-      "capturedAtUtc": "2026-12-14T03:41:32.601Z"
-    },
-    {
-      "gameId": "nhl-2026-12-14-ana-tor",
-      "homeName": "Toronto Maple Leafs",
-      "awayName": "Anaheim Ducks",
-      "market": "spread",
-      "outcome": "away",
-      "line": 2.5,
-      "book": "novibet",
-      "decimal": 5,
-      "capturedAtUtc": "2026-12-14T03:41:32.601Z"
-    },
-    {
-      "gameId": "nhl-2026-12-14-tbl-stl",
-      "homeName": "St. Louis Blues",
-      "awayName": "Tampa Bay Lightning",
-      "market": "moneyline",
-      "outcome": "home",
-      "line": null,
-      "book": "novibet",
-      "decimal": 1.98,
-      "capturedAtUtc": "2026-12-14T03:41:32.601Z"
-    },
-    {
-      "gameId": "nhl-2026-12-14-tbl-stl",
-      "homeName": "St. Louis Blues",
-      "awayName": "Tampa Bay Lightning",
-      "market": "moneyline",
-      "outcome": "away",
-      "line": null,
-      "book": "novibet",
-      "decimal": 1.78,
-      "capturedAtUtc": "2026-12-14T03:41:32.601Z"
-    },
-    {
-      "gameId": "nhl-2026-12-14-tbl-stl",
-      "homeName": "St. Louis Blues",
-      "awayName": "Tampa Bay Lightning",
-      "market": "spread",
-      "outcome": "home",
-      "line": 1.5,
-      "book": "unibet",
-      "decimal": 1.38,
-      "capturedAtUtc": "2026-12-14T03:41:32.601Z"
-    },
-    {
-      "gameId": "nhl-2026-12-14-tbl-stl",
-      "homeName": "St. Louis Blues",
-      "awayName": "Tampa Bay Lightning",
-      "market": "spread",
-      "outcome": "away",
-      "line": 1.5,
-      "book": "unibet",
-      "decimal": 3.1,
-      "capturedAtUtc": "2026-12-14T03:41:32.601Z"
-    },
-    {
-      "gameId": "nhl-2026-12-14-tbl-stl",
-      "homeName": "St. Louis Blues",
-      "awayName": "Tampa Bay Lightning",
-      "market": "spread",
-      "outcome": "home",
-      "line": -1.5,
-      "book": "novibet",
-      "decimal": 3.4,
-      "capturedAtUtc": "2026-12-14T03:41:32.601Z"
-    },
-    {
-      "gameId": "nhl-2026-12-14-tbl-stl",
-      "homeName": "St. Louis Blues",
-      "awayName": "Tampa Bay Lightning",
-      "market": "spread",
-      "outcome": "away",
-      "line": -1.5,
-      "book": "novibet",
-      "decimal": 1.31,
-      "capturedAtUtc": "2026-12-14T03:41:32.601Z"
-    },
-    {
-      "gameId": "nhl-2026-12-14-tbl-stl",
-      "homeName": "St. Louis Blues",
-      "awayName": "Tampa Bay Lightning",
-      "market": "spread",
-      "outcome": "home",
-      "line": -1.5,
-      "book": "unibet",
-      "decimal": 3.5,
-      "capturedAtUtc": "2026-12-14T03:41:32.601Z"
-    },
-    {
-      "gameId": "nhl-2026-12-14-tbl-stl",
-      "homeName": "St. Louis Blues",
-      "awayName": "Tampa Bay Lightning",
-      "market": "spread",
-      "outcome": "away",
-      "line": -1.5,
-      "book": "unibet",
-      "decimal": 1.32,
-      "capturedAtUtc": "2026-12-14T03:41:32.601Z"
-    },
-    {
-      "gameId": "nhl-2026-12-14-tbl-stl",
-      "homeName": "St. Louis Blues",
-      "awayName": "Tampa Bay Lightning",
-      "market": "spread",
-      "outcome": "home",
-      "line": 2.5,
-      "book": "novibet",
-      "decimal": 1.2,
-      "capturedAtUtc": "2026-12-14T03:41:32.601Z"
-    },
-    {
-      "gameId": "nhl-2026-12-14-tbl-stl",
-      "homeName": "St. Louis Blues",
-      "awayName": "Tampa Bay Lightning",
-      "market": "spread",
-      "outcome": "away",
-      "line": 2.5,
-      "book": "novibet",
-      "decimal": 4.4,
-      "capturedAtUtc": "2026-12-14T03:41:32.601Z"
-    },
-    {
-      "gameId": "nhl-2026-12-14-tbl-stl",
-      "homeName": "St. Louis Blues",
-      "awayName": "Tampa Bay Lightning",
-      "market": "spread",
-      "outcome": "home",
-      "line": 2.5,
-      "book": "unibet",
-      "decimal": 1.21,
-      "capturedAtUtc": "2026-12-14T03:41:32.601Z"
-    },
-    {
-      "gameId": "nhl-2026-12-14-tbl-stl",
-      "homeName": "St. Louis Blues",
-      "awayName": "Tampa Bay Lightning",
-      "market": "spread",
-      "outcome": "away",
-      "line": 2.5,
-      "book": "unibet",
-      "decimal": 4.5,
-      "capturedAtUtc": "2026-12-14T03:41:32.601Z"
-    },
-    {
-      "gameId": "nhl-2026-12-14-tbl-stl",
-      "homeName": "St. Louis Blues",
-      "awayName": "Tampa Bay Lightning",
-      "market": "spread",
-      "outcome": "home",
-      "line": 0.5,
-      "book": "unibet",
-      "decimal": 1.62,
-      "capturedAtUtc": "2026-12-14T03:41:32.601Z"
-    },
-    {
-      "gameId": "nhl-2026-12-14-tbl-stl",
-      "homeName": "St. Louis Blues",
-      "awayName": "Tampa Bay Lightning",
-      "market": "spread",
-      "outcome": "away",
-      "line": 0.5,
-      "book": "unibet",
-      "decimal": 2.33,
-      "capturedAtUtc": "2026-12-14T03:41:32.601Z"
-    },
     {
       "gameId": "nhl-2026-12-14-buf-ott",
       "homeName": "Ottawa Senators",
@@ -349,7 +12,7 @@
       "line": null,
       "book": "unibet",
       "decimal": 1.54,
-      "capturedAtUtc": "2026-12-14T03:41:32.601Z"
+      "capturedAtUtc": "2026-12-14T06:38:48.288Z"
     },
     {
       "gameId": "nhl-2026-12-14-buf-ott",
@@ -360,7 +23,7 @@
       "line": null,
       "book": "unibet",
       "decimal": 2.5,
-      "capturedAtUtc": "2026-12-14T03:41:32.601Z"
+      "capturedAtUtc": "2026-12-14T06:38:48.288Z"
     },
     {
       "gameId": "nhl-2026-12-14-buf-ott",
@@ -371,7 +34,7 @@
       "line": -1.5,
       "book": "novibet",
       "decimal": 2.35,
-      "capturedAtUtc": "2026-12-14T03:41:32.601Z"
+      "capturedAtUtc": "2026-12-14T06:38:48.288Z"
     },
     {
       "gameId": "nhl-2026-12-14-buf-ott",
@@ -382,7 +45,7 @@
       "line": -1.5,
       "book": "novibet",
       "decimal": 1.55,
-      "capturedAtUtc": "2026-12-14T03:41:32.601Z"
+      "capturedAtUtc": "2026-12-14T06:38:48.288Z"
     },
     {
       "gameId": "nhl-2026-12-14-buf-ott",
@@ -393,7 +56,7 @@
       "line": 1.5,
       "book": "novibet",
       "decimal": 1.2,
-      "capturedAtUtc": "2026-12-14T03:41:32.601Z"
+      "capturedAtUtc": "2026-12-14T06:38:48.288Z"
     },
     {
       "gameId": "nhl-2026-12-14-buf-ott",
@@ -404,7 +67,7 @@
       "line": 1.5,
       "book": "novibet",
       "decimal": 4,
-      "capturedAtUtc": "2026-12-14T03:41:32.601Z"
+      "capturedAtUtc": "2026-12-14T06:38:48.288Z"
     },
     {
       "gameId": "nhl-2026-12-14-buf-ott",
@@ -415,7 +78,7 @@
       "line": -2.5,
       "book": "novibet",
       "decimal": 3.3,
-      "capturedAtUtc": "2026-12-14T03:41:32.601Z"
+      "capturedAtUtc": "2026-12-14T06:38:48.288Z"
     },
     {
       "gameId": "nhl-2026-12-14-buf-ott",
@@ -426,7 +89,7 @@
       "line": -2.5,
       "book": "novibet",
       "decimal": 1.3,
-      "capturedAtUtc": "2026-12-14T03:41:32.601Z"
+      "capturedAtUtc": "2026-12-14T06:38:48.288Z"
     },
     {
       "gameId": "nhl-2026-12-15-fla-phi",
@@ -437,7 +100,7 @@
       "line": null,
       "book": "unibet",
       "decimal": 2.15,
-      "capturedAtUtc": "2026-12-14T03:41:32.601Z"
+      "capturedAtUtc": "2026-12-14T06:38:48.288Z"
     },
     {
       "gameId": "nhl-2026-12-15-fla-phi",
@@ -448,7 +111,7 @@
       "line": null,
       "book": "unibet",
       "decimal": 1.73,
-      "capturedAtUtc": "2026-12-14T03:41:32.601Z"
+      "capturedAtUtc": "2026-12-14T06:38:48.288Z"
     },
     {
       "gameId": "nhl-2026-12-15-fla-phi",
@@ -459,7 +122,7 @@
       "line": 1.5,
       "book": "novibet",
       "decimal": 1.42,
-      "capturedAtUtc": "2026-12-14T03:41:32.601Z"
+      "capturedAtUtc": "2026-12-14T06:38:48.288Z"
     },
     {
       "gameId": "nhl-2026-12-15-fla-phi",
@@ -470,7 +133,7 @@
       "line": 1.5,
       "book": "novibet",
       "decimal": 2.7,
-      "capturedAtUtc": "2026-12-14T03:41:32.601Z"
+      "capturedAtUtc": "2026-12-14T06:38:48.288Z"
     },
     {
       "gameId": "nhl-2026-12-15-edm-mtl",
@@ -481,7 +144,7 @@
       "line": null,
       "book": "unibet",
       "decimal": 1.83,
-      "capturedAtUtc": "2026-12-14T03:41:32.601Z"
+      "capturedAtUtc": "2026-12-14T06:38:48.288Z"
     },
     {
       "gameId": "nhl-2026-12-15-edm-mtl",
@@ -492,7 +155,7 @@
       "line": null,
       "book": "unibet",
       "decimal": 2.02,
-      "capturedAtUtc": "2026-12-14T03:41:32.601Z"
+      "capturedAtUtc": "2026-12-14T06:38:48.288Z"
     },
     {
       "gameId": "nhl-2026-12-15-edm-mtl",
@@ -503,7 +166,7 @@
       "line": -1.5,
       "book": "novibet",
       "decimal": 2.8,
-      "capturedAtUtc": "2026-12-14T03:41:32.601Z"
+      "capturedAtUtc": "2026-12-14T06:38:48.288Z"
     },
     {
       "gameId": "nhl-2026-12-15-edm-mtl",
@@ -514,7 +177,7 @@
       "line": -1.5,
       "book": "novibet",
       "decimal": 1.38,
-      "capturedAtUtc": "2026-12-14T03:41:32.601Z"
+      "capturedAtUtc": "2026-12-14T06:38:48.288Z"
     },
     {
       "gameId": "nhl-2026-12-15-uta-col",
@@ -525,7 +188,7 @@
       "line": null,
       "book": "unibet",
       "decimal": 1.62,
-      "capturedAtUtc": "2026-12-14T03:41:32.601Z"
+      "capturedAtUtc": "2026-12-14T06:38:48.288Z"
     },
     {
       "gameId": "nhl-2026-12-15-uta-col",
@@ -536,7 +199,7 @@
       "line": null,
       "book": "unibet",
       "decimal": 2.27,
-      "capturedAtUtc": "2026-12-14T03:41:32.601Z"
+      "capturedAtUtc": "2026-12-14T06:38:48.288Z"
     },
     {
       "gameId": "nhl-2026-12-15-uta-col",
@@ -547,7 +210,7 @@
       "line": -1.5,
       "book": "novibet",
       "decimal": 2.4,
-      "capturedAtUtc": "2026-12-14T03:41:32.601Z"
+      "capturedAtUtc": "2026-12-14T06:38:48.288Z"
     },
     {
       "gameId": "nhl-2026-12-15-uta-col",
@@ -558,7 +221,7 @@
       "line": -1.5,
       "book": "novibet",
       "decimal": 1.5,
-      "capturedAtUtc": "2026-12-14T03:41:32.601Z"
+      "capturedAtUtc": "2026-12-14T06:38:48.288Z"
     },
     {
       "gameId": "nhl-2026-12-15-van-sjs",
@@ -569,7 +232,7 @@
       "line": null,
       "book": "unibet",
       "decimal": 1.42,
-      "capturedAtUtc": "2026-12-14T03:41:32.601Z"
+      "capturedAtUtc": "2026-12-14T06:38:48.288Z"
     },
     {
       "gameId": "nhl-2026-12-15-van-sjs",
@@ -580,7 +243,7 @@
       "line": null,
       "book": "unibet",
       "decimal": 2.8,
-      "capturedAtUtc": "2026-12-14T03:41:32.601Z"
+      "capturedAtUtc": "2026-12-14T06:38:48.288Z"
     },
     {
       "gameId": "nhl-2026-12-15-van-sjs",
@@ -591,7 +254,7 @@
       "line": -1.5,
       "book": "novibet",
       "decimal": 2.02,
-      "capturedAtUtc": "2026-12-14T03:41:32.601Z"
+      "capturedAtUtc": "2026-12-14T06:38:48.288Z"
     },
     {
       "gameId": "nhl-2026-12-15-van-sjs",
@@ -602,7 +265,7 @@
       "line": -1.5,
       "book": "novibet",
       "decimal": 1.7,
-      "capturedAtUtc": "2026-12-14T03:41:32.601Z"
+      "capturedAtUtc": "2026-12-14T06:38:48.288Z"
     }
   ]
 }

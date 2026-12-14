@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "nfl",
   "season": "nfl-2026",
-  "updatedAt": "2026-12-14T03:43:23.017Z",
+  "updatedAt": "2026-12-14T06:40:31.024Z",
   "matches": [
     {
       "id": "nfl-2026-w1-new-england-patriots-seattle-seahawks",
@@ -2268,6 +2268,17 @@
       "awayTeam": "nfl.los-angeles-rams",
       "homeScore": 27,
       "awayScore": 12,
+      "neutralSite": false
+    },
+    {
+      "id": "nfl-2026-w14-buffalo-bills-green-bay-packers",
+      "date": "2026-12-14",
+      "startTime": "2026-12-14T01:20:00.000Z",
+      "round": "Semana 14",
+      "homeTeam": "nfl.green-bay-packers",
+      "awayTeam": "nfl.buffalo-bills",
+      "homeScore": 37,
+      "awayScore": 40,
       "neutralSite": false
     }
   ]
