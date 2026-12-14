@@ -592,7 +592,13 @@ describe("Fase 2A · UX Móvil App-Like, diálogos nativos y contratos PWA", () 
   it("verifica interactiveWidget en layout, badge monocromo PNG en sw.js y esqueletos contextuales de rutas", () => {
     const rootLayout = fs.readFileSync(path.join(REPO_ROOT, "apps/web/app/layout.tsx"), "utf8");
     expect(rootLayout).toContain('interactiveWidget: "resizes-content"');
-    expect(rootLayout).toContain("./public-mobile-nav.css");
+    expect(rootLayout).not.toContain("./public-mobile-nav.css");
+
+    const publicSurfacesCss = fs.readFileSync(
+      path.join(REPO_ROOT, "apps/web/app/public-surfaces.css"),
+      "utf8",
+    );
+    expect(publicSurfacesCss).toContain("./public-mobile-nav.css");
 
     const badgePath = path.join(REPO_ROOT, "apps/web/public/brand/app-icons/badge-96.png");
     expect(fs.existsSync(badgePath)).toBe(true);

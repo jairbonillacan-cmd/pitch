@@ -207,21 +207,29 @@ describe("Frente B: code-splitting JS, sports-assets liviano, zonas horarias y C
 
     const shellSrc = readRepoFile("packages/ui/src/platform/components/ShellChrome.tsx");
     expect(shellSrc).not.toMatch(/^import\s+[\s\S]*from\s+["']\.\/CoreOverlays["']/m);
-    expect(shellSrc).not.toMatch(/^import\s+[\s\S]*from\s+["']\.\/NotificationInbox["']/m);
     expect(shellSrc).not.toMatch(/^import\s+[\s\S]*from\s+["']\.\.\/profile-stats["']/m);
     expect(shellSrc).not.toMatch(/^import\s+[\s\S]*from\s+["']\.\.\/\.\.\/sports["']/m);
     expect(shellSrc).not.toMatch(/^import\s+[\s\S]*from\s+["']@pitchlab\/contracts["']/m);
     expect(shellSrc).toContain("LazyRoleSimulatorBar");
     expect(shellSrc).toContain("LazyToastViewport");
-    expect(shellSrc).toContain("LazyNotificationBell");
+
+    const notifInboxSrc = readRepoFile("packages/ui/src/platform/components/NotificationInbox.tsx");
+    expect(notifInboxSrc).toContain("LazyNotificationInboxPanel");
 
     const g1 = buildMinimalGame("g-1");
     const g2 = buildMinimalGame("g-2");
     const emptyDs = buildMinimalDataset([]);
     const filledDs = buildMinimalDataset([g1, g2]);
+    const redactedG1: PlatformGame = {
+      ...g1,
+      x12: null,
+    };
 
     expect(isSupplementAlreadyInDataset(emptyDs, { games: [g1, g2] })).toBe(false);
     expect(isSupplementAlreadyInDataset(filledDs, { games: [g1, g2] })).toBe(true);
+    expect(isSupplementAlreadyInDataset(buildMinimalDataset([redactedG1]), { games: [g1] })).toBe(
+      false,
+    );
     expect(isSupplementAlreadyInDataset(filledDs, { games: [buildMinimalGame("g-3")] })).toBe(
       false,
     );
@@ -250,8 +258,9 @@ describe("Frente B: code-splitting JS, sports-assets liviano, zonas horarias y C
     const matchSrc = readRepoFile("packages/ui/src/platform/club/CoreMatchViews.tsx");
     expect(matchSrc).not.toMatch(/from\s+["']@pitchlab\/contracts["']/);
     expect(matchSrc).not.toMatch(/from\s+["']@pitchlab\/sports-assets["']/);
-    expect(matchSrc).not.toMatch(/^import\s+\{[^}]*PreMatchModule/m);
-    expect(matchSrc).toContain("LazyPreMatchModule");
+    expect(matchSrc).toContain("LazySportOutlookCard");
+    expect(matchSrc).toContain("LazyMatchContextPanel");
+    expect(matchSrc).toContain("LazyMatchLineupsPanel");
     expect(matchSrc).toContain('isTabMounted("resumen") && !isFinished');
 
     const leagueSrc = readRepoFile(

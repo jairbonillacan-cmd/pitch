@@ -52,6 +52,7 @@ import {
   type MaestroIconName,
 } from "./MaestroPrimitives";
 import { NetworkAndSwBanners } from "./NetworkAndSwBanners";
+import { NotificationBell } from "./NotificationInbox";
 import { useSheetSwipeDismiss } from "./use-sheet-swipe-dismiss";
 
 const LazyRoleSimulatorBar = lazy(() =>
@@ -59,9 +60,6 @@ const LazyRoleSimulatorBar = lazy(() =>
 );
 const LazyToastViewport = lazy(() =>
   import("./CoreOverlays").then((m) => ({ default: m.ToastViewport })),
-);
-const LazyNotificationBell = lazy(() =>
-  import("./NotificationInbox").then((m) => ({ default: m.NotificationBell })),
 );
 
 const LazyMobileParlaySheet = lazy(() =>
@@ -122,58 +120,6 @@ function LazyToastViewportSlot(): React.JSX.Element | null {
   return (
     <Suspense fallback={null}>
       <LazyToastViewport />
-    </Suspense>
-  );
-}
-
-function StaticNotificationBellFallback({
-  onActivate,
-}: {
-  onActivate?: () => void;
-}): React.JSX.Element {
-  return (
-    <div className="pl-bell-wrap">
-      <button
-        type="button"
-        className="pl-btn-glass pl-bell-btn"
-        aria-label="Notificaciones"
-        aria-haspopup="dialog"
-        aria-expanded={false}
-        data-notifications-trigger=""
-        onPointerEnter={onActivate}
-        onPointerDown={onActivate}
-        onFocus={onActivate}
-        onClick={onActivate}
-      >
-        <MaestroIcon name="bell" size={17} />
-      </button>
-    </div>
-  );
-}
-
-function LazyNotificationBellSlot(): React.JSX.Element {
-  const [hydrated, setHydrated] = useState<boolean>(false);
-  const activate = () => setHydrated(true);
-
-  useSafeEffect(() => {
-    if (hydrated || typeof window === "undefined") return;
-    if (
-      typeof window.requestIdleCallback === "function" &&
-      typeof window.cancelIdleCallback === "function"
-    ) {
-      const id = window.requestIdleCallback(() => setHydrated(true), { timeout: 1_800 });
-      return () => window.cancelIdleCallback(id);
-    }
-    const timer = window.setTimeout(() => setHydrated(true), 900);
-    return () => window.clearTimeout(timer);
-  }, [hydrated]);
-
-  if (!hydrated) {
-    return <StaticNotificationBellFallback onActivate={activate} />;
-  }
-  return (
-    <Suspense fallback={<StaticNotificationBellFallback />}>
-      <LazyNotificationBell />
     </Suspense>
   );
 }
@@ -1280,7 +1226,7 @@ function ClubWorkspaceShellImpl({
             </div>
 
             <div className="flex items-center gap-2 shrink-0">
-            <LazyNotificationBellSlot />
+            <NotificationBell />
 
             <button
               ref={profileTriggerRef}

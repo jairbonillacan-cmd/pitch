@@ -460,7 +460,7 @@ function useLazyParlayDraft(
     const activeScope = scope;
     void import("./parlay-draft")
       .then(({ resolveDraft }) => {
-        if (cancelled || owner.current !== activeScope) return;
+        if (cancelled || typeof window === "undefined" || owner.current !== activeScope) return;
         const result = activeScope ? resolveDraft(raw, activeScope, games, Date.now()) : null;
         if (result === "pending") {
           waiting.current = true;
@@ -538,7 +538,15 @@ function isSameScopedSupplement(
     for (let i = 0; i < a.games.length; i += 1) {
       const ag = a.games[i];
       const bg = b.games[i];
-      if (!ag || !bg || ag.id !== bg.id || ag.status !== bg.status || ag.picks.length !== bg.picks.length) {
+      if (
+        !ag ||
+        !bg ||
+        ag.id !== bg.id ||
+        ag.status !== bg.status ||
+        ag.picks.length !== bg.picks.length ||
+        Boolean(ag.x12) !== Boolean(bg.x12) ||
+        ag.picks.some((p) => p.isRedacted) !== bg.picks.some((p) => p.isRedacted)
+      ) {
         return false;
       }
     }
@@ -577,7 +585,26 @@ export function isSupplementAlreadyInDataset(
       if (
         !existing ||
         existing.status !== incoming.status ||
-        existing.picks.length < incoming.picks.length
+        existing.picks.length < incoming.picks.length ||
+        Boolean(existing.x12) !== Boolean(incoming.x12) ||
+        existing.picks.some((p) => p.isRedacted) !== incoming.picks.some((p) => p.isRedacted) ||
+        (incoming.spacetime && !existing.spacetime) ||
+        (incoming.confidenceDetail && !existing.confidenceDetail) ||
+        (incoming.picks.some((p) => p.rationale) && !existing.picks.some((p) => p.rationale)) ||
+        ((!existing.home.form || existing.home.form.length === 0) &&
+          Boolean(incoming.home.form && incoming.home.form.length > 0)) ||
+        ((!existing.away.form || existing.away.form.length === 0) &&
+          Boolean(incoming.away.form && incoming.away.form.length > 0)) ||
+        Boolean(
+          incoming.preGame &&
+            ((incoming.preGame.absences?.length ?? 0) > (existing.preGame?.absences?.length ?? 0) ||
+              (incoming.preGame.cortexSynthesis && !existing.preGame?.cortexSynthesis) ||
+              (incoming.preGame.tacticalKeys?.length ?? 0) >
+                (existing.preGame?.tacticalKeys?.length ?? 0) ||
+              (incoming.preGame.probableLineups && !existing.preGame?.probableLineups) ||
+              (incoming.preGame.matchContext?.weather &&
+                !existing.preGame?.matchContext?.weather)),
+        )
       ) {
         return false;
       }
@@ -585,9 +612,20 @@ export function isSupplementAlreadyInDataset(
   }
 
   if (supplement.leagues && supplement.leagues.length > 0) {
-    const existingLeagues = new Set(dataset.leagues.map((l) => l.league));
-    for (const league of supplement.leagues) {
-      if (!existingLeagues.has(league.league)) return false;
+    const existingLeagues = new Map(dataset.leagues.map((l) => [l.league, l]));
+    for (const incoming of supplement.leagues) {
+      const existing = existingLeagues.get(incoming.league);
+      if (!existing) return false;
+      const takeCounts =
+        (incoming.totalGames > 0 || existing.totalGames === 0) &&
+        (incoming.totalGames !== existing.totalGames ||
+          incoming.upcomingCount !== existing.upcomingCount ||
+          incoming.finishedCount !== existing.finishedCount ||
+          (incoming.activeInWindow !== undefined &&
+            incoming.activeInWindow !== existing.activeInWindow));
+      const takeStandings = incoming.standings.length > 0 && existing.standings.length === 0;
+      const takeLogo = Boolean(incoming.logoUrl && !existing.logoUrl);
+      if (takeCounts || takeStandings || takeLogo) return false;
     }
   }
 
@@ -711,10 +749,11 @@ export function PlatformProvider({
     const snapshotGames = rawDataset.games;
     void import("./community-examples")
       .then(({ attachExamplePostPicks }) => {
-        if (cancelled) return;
+        if (cancelled || typeof window === "undefined") return;
         if (hasNs) examplePicksAttachedRef.current.ns = true;
         if (hasFt) examplePicksAttachedRef.current.ft = true;
         startTransition(() => {
+          if (cancelled || typeof window === "undefined") return;
           setSocialPosts((prev) => attachExamplePostPicks(prev, snapshotGames));
         });
       })
@@ -2574,36 +2613,24 @@ export function PlatformGamesSupplement({
     () => isSupplementAlreadyInDataset(core.rawDataset, supplement),
     [core.rawDataset, supplement],
   );
-  const alreadyMergedInRoot = Boolean(
-    alreadyCoveredByRootDataset ||
-      (activeSupplement && isSameScopedSupplement(activeSupplement, scopedSupplement)),
+  const hasSameRootSupplement = Boolean(
+    activeSupplement && isSameScopedSupplement(activeSupplement, scopedSupplement),
   );
+  const reuseRootContext = alreadyCoveredByRootDataset || hasSameRootSupplement;
+  const hasSupplementPayload = Boolean(
+    games.length > 0 ||
+      (leagues && leagues.length > 0) ||
+      (teams && teams.length > 0) ||
+      dailyPromoPickId ||
+      tipsterWeeklyPickId ||
+      tipsterWeeklySlug,
+  );
+  const needsSupplementRegistration = !reuseRootContext && hasSupplementPayload;
 
   useIsomorphicLayoutEffect(() => {
-    if (!registerSupplement) return;
-    if (alreadyMergedInRoot) return;
-    if (
-      games.length === 0 &&
-      (!leagues || leagues.length === 0) &&
-      (!teams || teams.length === 0) &&
-      !dailyPromoPickId &&
-      !tipsterWeeklyPickId &&
-      !tipsterWeeklySlug
-    ) {
-      return;
-    }
+    if (!registerSupplement || !needsSupplementRegistration) return;
     registerSupplement(scopedSupplement);
-  }, [
-    alreadyMergedInRoot,
-    dailyPromoPickId,
-    games.length,
-    leagues,
-    registerSupplement,
-    scopedSupplement,
-    teams,
-    tipsterWeeklyPickId,
-    tipsterWeeklySlug,
-  ]);
+  }, [needsSupplementRegistration, registerSupplement, scopedSupplement]);
 
   const merge = useCallback(
     (base: PlatformDataset, applyTz: boolean): PlatformDataset =>
@@ -2613,17 +2640,17 @@ export function PlatformGamesSupplement({
 
   const patchedCore = useMemo<PlatformCoreValue>(
     () =>
-      alreadyMergedInRoot
+      reuseRootContext
         ? core
         : { ...core, dataset: merge(core.dataset, true), rawDataset: merge(core.rawDataset, false) },
-    [alreadyMergedInRoot, core, merge],
+    [core, merge, reuseRootContext],
   );
   const patchedFull = useMemo<PlatformContextValue>(
     () =>
-      alreadyMergedInRoot
+      reuseRootContext
         ? full
         : { ...full, dataset: patchedCore.dataset, rawDataset: patchedCore.rawDataset },
-    [alreadyMergedInRoot, full, patchedCore],
+    [full, patchedCore, reuseRootContext],
   );
 
   return (

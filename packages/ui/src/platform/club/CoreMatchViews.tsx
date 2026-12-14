@@ -25,6 +25,7 @@ import {
 } from "./match/MatchHeroAndRail";
 import { MatchPicksEvidenceBoard } from "./match/MatchPicksEvidenceBoard";
 import { MatchTabPanel, MatchTabs, useMatchUrlTab } from "./match/MatchTabs";
+import { PreMatchModule } from "./match/PreMatchModule";
 import { useLiveMatch } from "../live/live-store";
 import {
   AtmosphereStage,
@@ -47,9 +48,6 @@ import type {
 const loadMatchPlayerPicksBoard = () =>
   import("./match/MatchPlayerPicksBoard").then((m) => ({ default: m.MatchPlayerPicksBoard }));
 const LazyMatchPlayerPicksBoard = lazy(loadMatchPlayerPicksBoard);
-const LazyPreMatchModule = lazy(() =>
-  import("./match/PreMatchModule").then((m) => ({ default: m.PreMatchModule })),
-);
 const LazySportOutlookCard = lazy(() =>
   import("./match/sport-outlook/GameSportOutlookSection").then((m) => ({
     default: m.GameSportOutlookSection,
@@ -483,11 +481,7 @@ export function MatchStudioClubView({
                 </Suspense>
               ) : null}
 
-              {isTabMounted("resumen") && !isFinished ? (
-                <Suspense fallback={<MatchTabFallback />}>
-                  <LazyPreMatchModule game={game} detail={detail} />
-                </Suspense>
-              ) : null}
+              {isFinished ? null : <PreMatchModule game={game} detail={detail} />}
               {isTabMounted("resumen") && !isFinished ? (
                 <Suspense fallback={<MatchTabFallback />}>
                   <LazySportOutlookCard
