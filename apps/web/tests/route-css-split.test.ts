@@ -68,4 +68,31 @@ describe("CSS dividido por ruta", () => {
       expect(read(rel).trimStart().startsWith("@layer components")).toBe(true);
     }
   });
+
+  it("public-mobile-nav.css y badges.css salen de los layouts globales y viven en sus superficies", () => {
+    expect(read("layout.tsx")).not.toContain("public-mobile-nav.css");
+    expect(read("public-surfaces.css")).toContain('@import "./public-mobile-nav.css";');
+
+    const clubLayout = read("app/layout.tsx");
+    expect(clubLayout).not.toContain("badges.css");
+    expect(clubLayout).not.toMatch(/^import\s+\{[^}]*ExpiredPassGate/m);
+
+    for (const rel of [
+      "app/account/page.tsx",
+      "app/u/[handle]/page.tsx",
+      "app/lab/page.tsx",
+      "app/social/page.tsx",
+    ]) {
+      expect(read(rel), rel).toContain("badges.css");
+    }
+
+    const labPage = read("app/lab/page.tsx");
+    expect(labPage).not.toContain("live.css");
+    expect(labPage).not.toContain("account-v2.css");
+
+    const clubLegacy = read("club-legacy.css");
+    expect(clubLegacy).not.toContain(".pl-header-overlay-link");
+    expect(clubLegacy).not.toContain(".pl-more-sheet-dialog");
+    expect(clubLegacy).not.toContain(".pl-more-sheet-inner");
+  });
 });

@@ -162,8 +162,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .pl-header-sportband,
-  .pl-mobile-league-strip {
+  .pl-header-sportband {
     animation: pl-header-band-in 240ms var(--pl-ease-rail) backwards;
   }
 }
@@ -221,15 +220,6 @@
       transform 240ms var(--pl-ease-rail);
     animation: pl-header-band-in 240ms var(--pl-ease-rail) backwards;
   }
-}
-
-.pl-mobile-league-strip {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
-
-.pl-mobile-league-strip::-webkit-scrollbar {
-  display: none;
 }
 
 :is(.pl-header-sportband, .pl-header-leagueband) .pl-astro-sportbar-wrap.pl-header-scroll-wrap,
@@ -664,12 +654,6 @@
   }
 }
 
-.pl-header-overlay-link:focus-visible,
-.pl-header-overlay-close:focus-visible {
-  outline: 2px solid var(--pl-brand);
-  outline-offset: 2px;
-}
-
 .pl-header-nav-icon[aria-current="page"],
 .pl-header-nav-icon[data-active="true"] {
   background: var(--pl-surface-active);
@@ -712,150 +696,6 @@
   background: var(--pl-brand-solid);
   color: var(--pl-on-solid);
   border-color: transparent;
-}
-
-.pl-header-overlay-col {
-  min-width: 0;
-}
-
-.pl-header-overlay-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 10px;
-  min-height: 24px;
-}
-
-.pl-header-overlay-title {
-  margin: 0;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--pl-text-muted);
-}
-
-.pl-header-overlay-subheading {
-  display: block;
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--pl-text-muted);
-}
-
-.pl-header-overlay-leagues {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px;
-}
-
-@media (min-width: 1280px) {
-  .pl-header-overlay-leagues {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-.pl-header-overlay-link {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  width: 100%;
-  min-height: 40px;
-  padding: 7px 11px;
-  border-radius: 10px;
-  background: var(--pl-surface-elevated);
-  border: 1px solid var(--pl-border);
-  color: var(--pl-text-secondary);
-  font-size: 0.84rem;
-  font-weight: 600;
-  text-decoration: none;
-  transition:
-    background-color var(--time-fast) ease,
-    border-color var(--time-fast) ease,
-    color var(--time-fast) ease;
-}
-
-.pl-header-overlay-link--explore {
-  align-items: flex-start;
-  justify-content: flex-start;
-  padding: 9px 12px;
-}
-
-.pl-header-overlay-icon {
-  color: var(--pl-text-muted);
-  transition: color var(--time-fast) ease;
-}
-
-.pl-header-overlay-link:hover {
-  background: var(--pl-surface-hover);
-  border-color: var(--pl-border-strong);
-  color: var(--pl-text);
-}
-
-.pl-header-overlay-link:hover .pl-header-overlay-icon {
-  color: var(--pl-text);
-}
-
-.pl-header-overlay-link[aria-current="page"] {
-  background: var(--pl-surface-active);
-  border-color: color-mix(in srgb, var(--pl-brand) 48%, var(--pl-border));
-  box-shadow: none;
-  color: var(--pl-text);
-  font-weight: 700;
-}
-
-.pl-header-overlay-link.league-tab[aria-current="page"]::after {
-  content: none;
-}
-
-.pl-header-overlay-link[aria-current="page"] .pl-header-overlay-icon {
-  color: var(--pl-brand);
-}
-
-.pl-header-overlay-count {
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--pl-text-muted);
-  flex-shrink: 0;
-}
-
-.pl-header-overlay-link[aria-current="page"] .pl-header-overlay-count {
-  color: var(--pl-brand);
-}
-
-.pl-header-overlay-hint {
-  margin-top: 2px;
-  font-size: 0.72rem;
-  font-weight: 500;
-  color: var(--pl-text-muted);
-}
-
-.pl-header-overlay-close {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  height: 24px;
-  padding: 0 8px;
-  border-radius: 7px;
-  border: 1px solid var(--pl-border);
-  background: var(--pl-surface-elevated);
-  color: var(--pl-text-muted);
-  font-size: 0.68rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition:
-    background-color var(--time-fast) ease,
-    border-color var(--time-fast) ease,
-    color var(--time-fast) ease;
-}
-
-.pl-header-overlay-close:hover {
-  background: var(--pl-surface-hover);
-  border-color: var(--pl-border-strong);
-  color: var(--pl-text);
 }
 
 .mobile-dock {
@@ -1040,11 +880,7 @@ dialog.pl-native-dialog.pl-cmd-dialog {
   color: var(--pl-text);
   overflow: hidden;
   box-shadow: var(--pl-lens-shadow), var(--shadow-overlay);
-  opacity: 0;
-  transition-property: opacity, display, overlay;
-  transition-duration: 180ms;
-  transition-timing-function: var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1));
-  transition-behavior: allow-discrete;
+  opacity: 1;
 }
 
 @media (max-width: 639px) {
@@ -1071,56 +907,23 @@ html[data-theme="light"] dialog.pl-native-dialog.pl-cmd-dialog {
 }
 
 dialog.pl-native-dialog.pl-cmd-dialog::backdrop {
-  background-color: transparent;
-  transition-property: background-color, display, overlay;
-  transition-duration: 180ms;
-  transition-timing-function: ease;
-  transition-behavior: allow-discrete;
-}
-
-dialog.pl-native-dialog.pl-cmd-dialog:is([open]):where(:not([data-closing])) {
-  opacity: 1;
-}
-
-dialog.pl-native-dialog.pl-cmd-dialog:is([open]):where(:not([data-closing]))::backdrop {
   background-color: var(--pl-modal-backdrop);
 }
 
-@starting-style {
-  dialog.pl-native-dialog.pl-cmd-dialog:is([open]):where(:not([data-closing])) {
-    opacity: 0;
-  }
-
-  dialog.pl-native-dialog.pl-cmd-dialog:is([open]):where(:not([data-closing]))::backdrop {
-    background-color: transparent;
-  }
+dialog.pl-native-dialog.pl-cmd-dialog[data-closing] {
+  opacity: 0;
+  transition: opacity 90ms ease;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  dialog.pl-native-dialog.pl-cmd-dialog {
-    transform: translateY(-8px) scale(0.975);
-    transition-property: opacity, transform, display, overlay;
-    transition-duration: 200ms;
-    transition-timing-function: var(--pl-ease-rail, cubic-bezier(0.22, 1, 0.36, 1));
-    transition-behavior: allow-discrete;
-  }
-
-  dialog.pl-native-dialog.pl-cmd-dialog:is([open]):where(:not([data-closing])) {
-    transform: translateY(0) scale(1);
-  }
-
-  @starting-style {
-    dialog.pl-native-dialog.pl-cmd-dialog:is([open]):where(:not([data-closing])) {
-      opacity: 0;
-      transform: translateY(-8px) scale(0.975);
-    }
-  }
+dialog.pl-native-dialog.pl-cmd-dialog[data-closing]::backdrop {
+  background-color: transparent;
+  transition: background-color 90ms ease;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  dialog.pl-native-dialog.pl-cmd-dialog,
-  dialog.pl-native-dialog.pl-cmd-dialog::backdrop {
-    transition-duration: 90ms;
+  dialog.pl-native-dialog.pl-cmd-dialog[data-closing],
+  dialog.pl-native-dialog.pl-cmd-dialog[data-closing]::backdrop {
+    transition: none;
   }
   .pl-cmd-row-arrow,
   .pl-cmd-close,
@@ -3651,57 +3454,6 @@ html[data-theme="light"] .pl-menu-seg button[aria-pressed="true"] {
   }
 }
 
-dialog.pl-native-dialog.pl-more-sheet-dialog[open] {
-  overflow: hidden;
-}
-
-.pl-more-sheet-inner {
-  border-radius: 24px;
-  padding: 20px;
-  max-height: 85dvh;
-}
-
-@media (max-width: 767px) {
-  dialog.pl-native-dialog.pl-more-sheet-dialog[open] {
-    margin: auto 0 0 0;
-    width: 100%;
-    max-width: 100%;
-    max-height: 85dvh;
-    border-radius: 22px 22px 0 0;
-    border-inline: 0;
-    border-bottom: 0;
-  }
-
-  dialog.pl-native-dialog.pl-more-sheet-dialog .pl-more-sheet-inner {
-    border-radius: 22px 22px 0 0;
-    padding: 12px 16px calc(22px + env(safe-area-inset-bottom, 0px));
-    max-height: 85dvh;
-  }
-}
-
-@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
-  dialog.pl-native-dialog.pl-more-sheet-dialog {
-    transition-property: opacity, transform, display, overlay;
-    transition-duration: 240ms;
-    transition-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
-    transition-behavior: allow-discrete;
-    transform: translateY(28px);
-    opacity: 0;
-  }
-
-  dialog.pl-native-dialog.pl-more-sheet-dialog[open] {
-    transform: translateY(0);
-    opacity: 1;
-  }
-
-  @starting-style {
-    dialog.pl-native-dialog.pl-more-sheet-dialog[open] {
-      transform: translateY(28px);
-      opacity: 0;
-    }
-  }
-}
-
 .mobile-dock {
   left: max(12px, env(safe-area-inset-left, 0px));
   right: max(12px, env(safe-area-inset-right, 0px));
@@ -3856,6 +3608,44 @@ dialog.pl-native-dialog.pl-more-sheet-dialog[open] {
   text-decoration: underline;
 }
 
+.pl-acct-switch.switch {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 48px;
+  min-height: 44px;
+  --switch-control-bg: color-mix(in srgb, var(--pl-text) 20%, transparent);
+  --switch-control-bg-hover: color-mix(in srgb, var(--pl-text) 26%, transparent);
+  --switch-control-bg-pressed: color-mix(in srgb, var(--pl-text) 30%, transparent);
+  --switch-control-bg-checked: var(--pl-success);
+  --switch-control-bg-checked-hover: color-mix(in srgb, var(--pl-success) 88%, var(--pl-text));
+}
+
+.pl-acct-switch .switch__control,
+.pl-acct-switch .pl-acct-switch-control {
+  width: 48px;
+  height: 28px;
+  border-radius: 999px;
+}
+
+.pl-acct-switch .switch__thumb,
+.pl-acct-switch .pl-acct-switch-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  margin-inline-start: 3px;
+  background: var(--share-card-fg);
+  --switch-thumb-offset: 20px;
+}
+
+.pl-acct-switch[aria-checked="true"] .switch__thumb,
+.pl-acct-switch[data-selected="true"] .switch__thumb,
+.pl-acct-switch[aria-checked="true"] .pl-acct-switch-thumb,
+.pl-acct-switch[data-selected="true"] .pl-acct-switch-thumb {
+  background: var(--share-card-fg);
+}
+
 .pl-com-char-count {
   font-size: 12px;
   color: var(--pl-text-muted);
@@ -3863,7 +3653,6 @@ dialog.pl-native-dialog.pl-more-sheet-dialog[open] {
 }
 
 .pl-bottom-sheet-dialog,
-.pl-more-sheet-inner,
 .pl-profile-menu,
 .pl-bottom-sheet-inner {
   overscroll-behavior-y: contain;

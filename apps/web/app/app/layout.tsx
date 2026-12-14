@@ -1,7 +1,6 @@
 import "../club-legacy.css";
 import "../native-controls.css";
 import "../sofascore-kit.css";
-import "../badges.css";
 import "../shell-ergonomics.css";
 import "../club-home-shared.css";
 import React from "react";
@@ -13,7 +12,6 @@ import {
   CLUB_REQUEST_PATH_HEADER,
 } from "../../src/profile-path";
 import { canonicalGameHref, resolveGameBySlugOrId } from "@pitchlab/contracts";
-import { ExpiredPassGate } from "@pitchlab/ui/expired-pass";
 import { ClubShellBridge } from "../../src/client/club-shell-bridge";
 import { PlatformClientBridge } from "../../src/client/platform-client-bridge";
 import { sanitizeNextPath } from "../../src/server/beta-auth";
@@ -143,6 +141,9 @@ export default async function ClubAppLayout({
   const showExpiredPassGate =
     passExpired &&
     !isAllowedRecoveryRoute(safeNext);
+  const ExpiredPassGateComponent = showExpiredPassGate
+    ? (await import("@pitchlab/ui/expired-pass")).ExpiredPassGate
+    : null;
 
   return (
     <PlatformClientBridge
@@ -156,8 +157,8 @@ export default async function ClubAppLayout({
       serverMonth1NoCardMode={state.serverMonth1NoCardMode}
       viewerIdentity={state.viewerIdentity}
     >
-      {showExpiredPassGate ? (
-        <ExpiredPassGate
+      {ExpiredPassGateComponent ? (
+        <ExpiredPassGateComponent
           memberHandle={state.viewerIdentity?.handle ?? null}
           paymentMode={state.paymentMode}
         />

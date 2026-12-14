@@ -9,19 +9,16 @@ import React, {
   useMemo,
   useRef,
   useState,
+  type SetStateAction,
 } from "react";
-import { type LeagueId } from "@pitchlab/contracts";
-import { getTeamColors } from "@pitchlab/sports-assets";
+import { type LeagueId } from "@pitchlab/contracts/client";
+import { getCachedTeamColors, loadTeamColors } from "@pitchlab/sports-assets/client";
 import { AuthRuntimeProvider, type AuthRuntimeContextValue } from "./auth-runtime-context";
 import {
+  decimalToAmericanInt,
+  pickReferenceDecimal,
   redactDatasetForVisitor,
 } from "./access-guard";
-import {
-  buildParlayMatchSummary,
-  buildParlayPickSummary,
-  normalizePickLabelWithUnit,
-  sanitizeJournalDisplayNote,
-} from "./club/record/record-audit-helpers";
 import { sanitizeInternalHref } from "./navigation-helpers";
 import {
   buildJournalCsvContent,
@@ -53,14 +50,7 @@ import type {
   LeagueFilter,
   SportFilter,
 } from "./club/home/home-model";
-import {
-  buildSmartAutoParlay,
-  checkParlayCompatibility,
-  computeParlaySummary,
-} from "./parlay-engine";
-import { useParlayDraft } from "./hooks/useParlayDraft";
 import { INITIAL_SOCIAL_POSTS } from "./spacetime-catalog";
-import { attachExamplePostPicks } from "./community-examples";
 import {
   DEFAULT_STORED_PREFS_V1,
   formatKickoffByTimezone,
@@ -90,6 +80,7 @@ import type {
   MatchPick,
   OddsFormat,
   ParlayLeg,
+  ParlaySummary,
   PaymentMode,
   PlatformDataset,
   PlatformGame,
@@ -266,6 +257,352 @@ function isSocialFeedRoutePath(pathname: string): boolean {
 }
 
 
+const DEFAULT_AURA_PAIR: readonly [string, string] = [
+  "var(--pl-aura-default-home)",
+  "var(--pl-aura-default-away)",
+];
+
+const PARLAY_DRAFT_STORAGE_KEY = "pl-parlay-draft-v1";
+
+type ParlayEngineModule = typeof import("./parlay-engine");
+
+let cachedParlayEngine: ParlayEngineModule | null = null;
+let parlayEnginePromise: Promise<ParlayEngineModule> | null = null;
+
+function loadParlayEngine(): Promise<ParlayEngineModule> {
+  if (cachedParlayEngine) return Promise.resolve(cachedParlayEngine);
+  if (!parlayEnginePromise) {
+    parlayEnginePromise = import("./parlay-engine").then((mod) => {
+      cachedParlayEngine = mod;
+      return mod;
+    });
+  }
+  return parlayEnginePromise;
+}
+
+function buildEmptyParlaySummary(stakeUnits: number): ParlaySummary {
+  const cleanStake = Math.max(0.25, Math.min(10, stakeUnits));
+  return {
+    legs: [],
+    hasSgpCorrelation: false,
+    sgpPairsCount: 0,
+    combinedProbability: 0,
+    fairDecimal: 0,
+    fairAmerican: 0,
+    bookDecimal: 0,
+    bookAmerican: 0,
+    edgePts: 0,
+    stakeUnits: cleanStake,
+    projectedReturnUnits: 0,
+    projectedProfitUnits: 0,
+  };
+}
+
+function computeBasicParlaySummary(
+  legs: readonly ParlayLeg[],
+  stakeUnits: number,
+): ParlaySummary {
+  const cleanStake = Math.max(0.25, Math.min(10, stakeUnits));
+  if (legs.length === 0) return buildEmptyParlaySummary(cleanStake);
+  let rawProb = 1;
+  let bookDecimal = 1;
+  const gameCounts = new Map<string, number>();
+  for (const { pick } of legs) {
+    rawProb *= pick.p;
+    bookDecimal *= pickReferenceDecimal(pick);
+    gameCounts.set(pick.gameId, (gameCounts.get(pick.gameId) ?? 0) + 1);
+  }
+  let sgpPairsCount = 0;
+  for (const count of gameCounts.values()) {
+    if (count >= 2) sgpPairsCount += 1;
+  }
+  const combinedProbability = Math.min(0.92, Math.max(0.0001, rawProb));
+  const fairDecimal = Math.max(1.05, Math.round((1 / combinedProbability) * 100) / 100);
+  const roundedBook = Math.max(1.08, Math.round(bookDecimal * (sgpPairsCount > 0 ? 0.94 : 1) * 100) / 100);
+  const edgePts = Math.round((combinedProbability - 1 / roundedBook) * 1000) / 10;
+  const projectedReturnUnits = Math.round(cleanStake * roundedBook * 100) / 100;
+  const projectedProfitUnits = Math.round((projectedReturnUnits - cleanStake) * 100) / 100;
+  return {
+    legs: [...legs],
+    hasSgpCorrelation: sgpPairsCount > 0,
+    sgpPairsCount,
+    combinedProbability,
+    fairDecimal,
+    fairAmerican: decimalToAmericanInt(fairDecimal),
+    bookDecimal: roundedBook,
+    bookAmerican: decimalToAmericanInt(roundedBook),
+    edgePts,
+    stakeUnits: cleanStake,
+    projectedReturnUnits,
+    projectedProfitUnits,
+  };
+}
+
+function quickValidateParlayCandidate(
+  existingLegs: readonly ParlayLeg[],
+  candidate: MatchPick,
+  allowSgp: boolean,
+): { readonly ok: true; readonly needsSgpEngine: boolean } | { readonly ok: false; readonly reason: string } {
+  if (candidate.isRedacted) {
+    return { ok: false, reason: "Desbloquea Pase PitchLab Ultra para agregar este pick al boleto combinado." };
+  }
+  if (candidate.gameStatus === "FT") {
+    return { ok: false, reason: "Este partido ya finalizó; el armador solo combina encuentros por jugarse." };
+  }
+  if (candidate.gameStatus === "LIVE") {
+    return { ok: false, reason: "Este partido ya está en vivo; el parlay pre-partido solo admite encuentros antes del arranque." };
+  }
+  if (!Number.isFinite(candidate.p) || candidate.p <= 0.01 || candidate.p >= 0.99 || candidate.fairDecimal <= 1.01) {
+    return { ok: false, reason: "Esta selección tiene una probabilidad extrema o línea cerrada y no es elegible para parlay." };
+  }
+  if (existingLegs.some((leg) => leg.pick.id === candidate.id)) {
+    return { ok: false, reason: "Esa selección ya está en tu parlay." };
+  }
+  if (existingLegs.length >= MAX_PARLAY_LEGS) {
+    return { ok: false, reason: `El parlay admite máximo ${MAX_PARLAY_LEGS} selecciones.` };
+  }
+  let sameGameCount = 0;
+  for (const leg of existingLegs) {
+    if (leg.pick.gameId === candidate.gameId) sameGameCount += 1;
+  }
+  if (!allowSgp && sameGameCount >= 1) {
+    return {
+      ok: false,
+      reason: "Ya tienes 1 pick de este partido. Activa «Mismo Partido (SGP)» para combinar hasta 2 selecciones compatibles.",
+    };
+  }
+  if (allowSgp && sameGameCount >= 2) {
+    return { ok: false, reason: "Máximo 2 selecciones del mismo partido (SGP) por boleto." };
+  }
+  return { ok: true, needsSgpEngine: sameGameCount > 0 };
+}
+
+function encodeParlayDraftPayload(
+  scope: string,
+  legs: readonly ParlayLeg[],
+  allowSgp: boolean,
+  now: number,
+): string {
+  return JSON.stringify({
+    scope,
+    allowSgp,
+    savedAt: now,
+    items: legs.map(({ pick }) => ({
+      id: pick.id,
+      gameId: pick.gameId,
+      market: pick.marketDecimal,
+      fair: pick.fairDecimal,
+      line: pick.line ?? null,
+      selection: pick.selectionKey,
+    })),
+  });
+}
+
+function useLazyParlayDraft(
+  scope: string | null,
+  games: readonly PlatformGame[] | null,
+  requestCatalog?: () => void,
+  onDiscard?: () => void,
+) {
+  const [legs, updateLegs] = useState<ParlayLeg[]>([]);
+  const [allowSgp, setAllowSgpState] = useState(false);
+  const [parlayStakeUnits, setParlayStakeUnits] = useState(1);
+  const owner = useRef<string | null | undefined>(undefined);
+  const restored = useRef<ParlayLeg[] | null>(null);
+  const waiting = useRef(false);
+
+  const setParlayLegs = useCallback(
+    (action: SetStateAction<ParlayLeg[]>) => {
+      if (owner.current !== scope) return;
+      waiting.current = false;
+      restored.current = null;
+      updateLegs(action);
+    },
+    [scope],
+  );
+
+  const setAllowSgp = useCallback((next: boolean) => {
+    setAllowSgpState(next);
+    if (next) {
+      void loadParlayEngine().catch(() => undefined);
+    }
+  }, []);
+
+  const ready = owner.current === scope;
+
+  useIsomorphicLayoutEffect(() => {
+    const changing = scope !== owner.current;
+    if (!changing && (!waiting.current || !games)) return;
+    const mayRestore = owner.current === undefined || !changing;
+    owner.current = scope;
+    waiting.current = false;
+    let raw: string | null = null;
+    try {
+      raw = mayRestore && scope ? window.sessionStorage.getItem(PARLAY_DRAFT_STORAGE_KEY) : null;
+    } catch {
+      raw = null;
+    }
+    if (!raw) {
+      if (!scope) {
+        try {
+          window.sessionStorage.removeItem(PARLAY_DRAFT_STORAGE_KEY);
+        } catch {
+          void 0;
+        }
+      }
+      restored.current = null;
+      updateLegs([]);
+      setAllowSgpState(false);
+      setParlayStakeUnits(1);
+      return;
+    }
+    let cancelled = false;
+    const activeScope = scope;
+    void import("./parlay-draft")
+      .then(({ resolveDraft }) => {
+        if (cancelled || owner.current !== activeScope) return;
+        const result = activeScope ? resolveDraft(raw, activeScope, games, Date.now()) : null;
+        if (result === "pending") {
+          waiting.current = true;
+          requestCatalog?.();
+          return;
+        }
+        if (!result || result === "discard") {
+          try {
+            window.sessionStorage.removeItem(PARLAY_DRAFT_STORAGE_KEY);
+          } catch {
+            void 0;
+          }
+          if (result === "discard") onDiscard?.();
+          restored.current = null;
+          updateLegs([]);
+          setAllowSgpState(false);
+          setParlayStakeUnits(1);
+          return;
+        }
+        restored.current = result.legs;
+        updateLegs(result.legs);
+        setAllowSgpState(result.allowSgp);
+        setParlayStakeUnits(1);
+        void loadParlayEngine().catch(() => undefined);
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, [scope, games, requestCatalog, onDiscard]);
+
+  useIsomorphicLayoutEffect(() => {
+    if (!ready || !scope || waiting.current || restored.current === legs) return;
+    try {
+      if (legs.length > 0) {
+        window.sessionStorage.setItem(
+          PARLAY_DRAFT_STORAGE_KEY,
+          encodeParlayDraftPayload(scope, legs, allowSgp, Date.now()),
+        );
+      } else {
+        window.sessionStorage.removeItem(PARLAY_DRAFT_STORAGE_KEY);
+      }
+    } catch {
+      return;
+    }
+  }, [ready, scope, legs, allowSgp]);
+
+  return {
+    parlayLegs: ready ? legs : [],
+    setParlayLegs,
+    allowSgp: ready && allowSgp,
+    setAllowSgp,
+    parlayStakeUnits: ready ? parlayStakeUnits : 1,
+    setParlayStakeUnits,
+  };
+}
+
+function isSameScopedSupplement(
+  a: ScopedPlatformSupplement,
+  b: ScopedPlatformSupplement,
+): boolean {
+  if (a === b) return true;
+  if (
+    a.scopeKey !== b.scopeKey ||
+    a.dailyPromoPickId !== b.dailyPromoPickId ||
+    a.tipsterWeeklyPickId !== b.tipsterWeeklyPickId ||
+    a.tipsterWeeklySlug !== b.tipsterWeeklySlug ||
+    a.games.length !== b.games.length ||
+    (a.leagues?.length ?? 0) !== (b.leagues?.length ?? 0) ||
+    (a.teams?.length ?? 0) !== (b.teams?.length ?? 0)
+  ) {
+    return false;
+  }
+  if (a.games !== b.games) {
+    for (let i = 0; i < a.games.length; i += 1) {
+      const ag = a.games[i];
+      const bg = b.games[i];
+      if (!ag || !bg || ag.id !== bg.id || ag.status !== bg.status || ag.picks.length !== bg.picks.length) {
+        return false;
+      }
+    }
+  }
+  if (a.leagues !== b.leagues && a.leagues && b.leagues) {
+    for (let i = 0; i < a.leagues.length; i += 1) {
+      if (a.leagues[i]?.league !== b.leagues[i]?.league) return false;
+    }
+  }
+  if (a.teams !== b.teams && a.teams && b.teams) {
+    for (let i = 0; i < a.teams.length; i += 1) {
+      if (a.teams[i]?.slug !== b.teams[i]?.slug || a.teams[i]?.league !== b.teams[i]?.league) {
+        return false;
+      }
+    }
+  }
+  return true;
+}
+
+export function isSupplementAlreadyInDataset(
+  dataset: PlatformDataset,
+  supplement: PlatformSupplementData,
+): boolean {
+  if (supplement.dailyPromoPickId && !dataset.dailyPromoPickId) return false;
+  if (supplement.tipsterWeeklyPickId && !dataset.tipsterWeeklyPickId) return false;
+  if (supplement.tipsterWeeklySlug && !dataset.tipsterWeeklySlug) return false;
+
+  if (supplement.games.length > 0) {
+    if (dataset.games.length < supplement.games.length) return false;
+    const byId = new Map<string, PlatformGame>();
+    for (const game of dataset.games) {
+      byId.set(game.id, game);
+    }
+    for (const incoming of supplement.games) {
+      const existing = byId.get(incoming.id);
+      if (
+        !existing ||
+        existing.status !== incoming.status ||
+        existing.picks.length < incoming.picks.length
+      ) {
+        return false;
+      }
+    }
+  }
+
+  if (supplement.leagues && supplement.leagues.length > 0) {
+    const existingLeagues = new Set(dataset.leagues.map((l) => l.league));
+    for (const league of supplement.leagues) {
+      if (!existingLeagues.has(league.league)) return false;
+    }
+  }
+
+  if (supplement.teams && supplement.teams.length > 0) {
+    const existingTeams = new Set((dataset.teams ?? []).map((t) => `${t.league}:${t.slug}`));
+    for (const team of supplement.teams) {
+      if (!existingTeams.has(`${team.league}:${team.slug}`)) return false;
+    }
+  }
+
+  return true;
+}
+
+const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
+
 export function PlatformProvider({
   dataset: incomingRawDataset,
   initialRole = "visitor",
@@ -310,33 +647,32 @@ export function PlatformProvider({
   const [viewerRole, setViewerRoleState] = useState<ViewerRole>(initialRole);
   const [viewerIdentity, setViewerIdentity] = useState(initialViewerIdentity);
   const [clientSupplement, setClientSupplement] = useState<ScopedPlatformSupplement | null>(null);
+  const incomingGamesCountRef = useRef<number>(incomingRawDataset.games.length);
+  incomingGamesCountRef.current = incomingRawDataset.games.length;
+  const clientSupplementRef = useRef<ScopedPlatformSupplement | null>(clientSupplement);
+  clientSupplementRef.current = clientSupplement;
   const currentScopeKey = `${viewerRole}:${viewerIdentity?.handle ?? "anon"}:${incomingRawDataset.isServerRedactedForVisitor ? "1" : "0"}`;
   const inboxScopeKey = viewerIdentity?.handle ? `${viewerRole}:${viewerIdentity.handle}` : null;
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     setClientJsonCacheScope(currentScopeKey);
   }, [currentScopeKey]);
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     setNotificationInboxScope(inboxScopeKey);
   }, [inboxScopeKey]);
   const registerClientSupplement = useCallback((payload: ScopedPlatformSupplement) => {
-    startTransition(() => {
+    const apply = () => {
       setClientSupplement((prev) => {
-        if (!prev || prev.scopeKey !== payload.scopeKey) {
-          return payload;
-        }
-        if (
-          prev.games === payload.games &&
-          prev.leagues === payload.leagues &&
-          prev.teams === payload.teams &&
-          prev.dailyPromoPickId === payload.dailyPromoPickId &&
-          prev.tipsterWeeklyPickId === payload.tipsterWeeklyPickId &&
-          prev.tipsterWeeklySlug === payload.tipsterWeeklySlug
-        ) {
+        if (prev && isSameScopedSupplement(prev, payload)) {
           return prev;
         }
         return payload;
       });
-    });
+    };
+    if (incomingGamesCountRef.current === 0 && clientSupplementRef.current === null) {
+      apply();
+      return;
+    }
+    startTransition(apply);
   }, []);
   const supplementContextValue = useMemo<PlatformSupplementContextValue>(
     () => ({ register: registerClientSupplement, activeSupplement: clientSupplement }),
@@ -357,12 +693,10 @@ export function PlatformProvider({
   const upgradeHref = hasAccountSession ? "/app/account?tab=plan" : "/signup";
   const [oddsFormat, setOddsFormatState] = useState<OddsFormat>("american");
   const [journal, setJournal] = useState<JournalEntry[]>([]);
-  const [socialPosts, setSocialPosts] = useState<SocialPost[]>(() =>
-    attachExamplePostPicks(INITIAL_SOCIAL_POSTS, incomingRawDataset.games),
-  );
+  const [socialPosts, setSocialPosts] = useState<SocialPost[]>(() => [...INITIAL_SOCIAL_POSTS]);
   const examplePicksAttachedRef = useRef<{ ns: boolean; ft: boolean }>({
-    ns: incomingRawDataset.games.some((g) => g.status !== "FT"),
-    ft: incomingRawDataset.games.some((g) => g.status === "FT"),
+    ns: false,
+    ft: false,
   });
   useEffect(() => {
     const hasNs = rawDataset.games.some((g) => g.status !== "FT");
@@ -373,11 +707,21 @@ export function PlatformProvider({
     ) {
       return;
     }
-    if (hasNs) examplePicksAttachedRef.current.ns = true;
-    if (hasFt) examplePicksAttachedRef.current.ft = true;
-    startTransition(() => {
-      setSocialPosts((prev) => attachExamplePostPicks(prev, rawDataset.games));
-    });
+    let cancelled = false;
+    const snapshotGames = rawDataset.games;
+    void import("./community-examples")
+      .then(({ attachExamplePostPicks }) => {
+        if (cancelled) return;
+        if (hasNs) examplePicksAttachedRef.current.ns = true;
+        if (hasFt) examplePicksAttachedRef.current.ft = true;
+        startTransition(() => {
+          setSocialPosts((prev) => attachExamplePostPicks(prev, snapshotGames));
+        });
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
   }, [rawDataset.games]);
   const [socialOnServer, setSocialOnServer] = useState<boolean>(false);
   const [socialFeedPages, setSocialFeedPages] = useState<Record<string, SocialFeedPageState>>({});
@@ -488,28 +832,55 @@ export function PlatformProvider({
     [rawDataset.games],
   );
 
-  const resolveColorsForGame = useCallback(
+  const resolveCachedColorsForGame = useCallback(
     (game: PlatformGame | undefined): readonly [string, string] => {
       if (!game) {
-        return ["var(--pl-aura-default-home)", "var(--pl-aura-default-away)"];
+        return DEFAULT_AURA_PAIR;
       }
-      const homePair = getTeamColors(game.league, game.home.slug);
-      const awayPair = getTeamColors(game.league, game.away.slug);
+      const homePair = getCachedTeamColors(game.league, game.home.slug);
+      const awayPair = getCachedTeamColors(game.league, game.away.slug);
       return [
-        homePair?.[0] ?? "var(--pl-aura-default-home)",
-        awayPair?.[0] ?? "var(--pl-aura-default-away)",
+        homePair?.[0] ?? DEFAULT_AURA_PAIR[0],
+        awayPair?.[0] ?? DEFAULT_AURA_PAIR[1],
       ];
     },
     [],
   );
 
-  const [auraStore] = useState(() => createAuraStore(resolveColorsForGame(defaultGame)));
+  const [auraStore] = useState(() => createAuraStore(resolveCachedColorsForGame(defaultGame)));
+  const auraRequestSeqRef = useRef<number>(0);
 
   const setAuraFromGame = useCallback(
     (game: PlatformGame | undefined) => {
-      auraStore.set(resolveColorsForGame(game));
+      const seq = (auraRequestSeqRef.current += 1);
+      if (!game) {
+        auraStore.set(DEFAULT_AURA_PAIR);
+        return;
+      }
+      const cachedHome = getCachedTeamColors(game.league, game.home.slug);
+      const cachedAway = getCachedTeamColors(game.league, game.away.slug);
+      if (cachedHome || cachedAway) {
+        auraStore.set([
+          cachedHome?.[0] ?? DEFAULT_AURA_PAIR[0],
+          cachedAway?.[0] ?? DEFAULT_AURA_PAIR[1],
+        ]);
+        return;
+      }
+      auraStore.set(DEFAULT_AURA_PAIR);
+      void Promise.all([
+        loadTeamColors(game.league, game.home.slug),
+        loadTeamColors(game.league, game.away.slug),
+      ])
+        .then(([homePair, awayPair]) => {
+          if (auraRequestSeqRef.current !== seq) return;
+          auraStore.set([
+            homePair?.[0] ?? DEFAULT_AURA_PAIR[0],
+            awayPair?.[0] ?? DEFAULT_AURA_PAIR[1],
+          ]);
+        })
+        .catch(() => undefined);
     },
-    [auraStore, resolveColorsForGame],
+    [auraStore],
   );
 
   useEffect(() => {
@@ -806,12 +1177,25 @@ export function PlatformProvider({
   const onDraftDiscarded = useCallback(() => {
     pushToast("El borrador del parlay venció o sus selecciones cambiaron. Arma un boleto nuevo.");
   }, [pushToast]);
-  const { parlayLegs, setParlayLegs, allowSgp, setAllowSgp, parlayStakeUnits, setParlayStakeUnits } = useParlayDraft(
+  const { parlayLegs, setParlayLegs, allowSgp, setAllowSgp, parlayStakeUnits, setParlayStakeUnits } = useLazyParlayDraft(
     hasAccountSessionAuth && viewerRole !== "visitor" && !rawDataset.isServerRedactedForVisitor ? inboxScopeKey : null,
     draftCatalog === undefined ? rawDataset.games : draftCatalog,
     onRequestDraftCatalog,
     onDraftDiscarded,
   );
+  const [parlayEngineVersion, setParlayEngineVersion] = useState<number>(0);
+  useEffect(() => {
+    if (parlayLegs.length === 0 || cachedParlayEngine) return;
+    let cancelled = false;
+    void loadParlayEngine()
+      .then(() => {
+        if (!cancelled) setParlayEngineVersion((v) => v + 1);
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, [parlayLegs.length]);
 
   const setViewerRole = useCallback(
     (role: ViewerRole) => {
@@ -967,32 +1351,64 @@ export function PlatformProvider({
     };
   }, [rawDataset, userTimezone, viewerRole]);
 
-  const parlaySummary = useMemo(
-    () => computeParlaySummary(parlayLegs, parlayStakeUnits),
-    [parlayLegs, parlayStakeUnits],
-  );
+  const parlaySummary = useMemo(() => {
+    if (parlayLegs.length === 0) {
+      return buildEmptyParlaySummary(parlayStakeUnits);
+    }
+    if (cachedParlayEngine) {
+      return cachedParlayEngine.computeParlaySummary(parlayLegs, parlayStakeUnits);
+    }
+    return computeBasicParlaySummary(parlayLegs, parlayStakeUnits);
+  }, [parlayLegs, parlayStakeUnits, parlayEngineVersion]);
 
   const addPickToParlay = useCallback(
     (pick: MatchPick): boolean => {
-      if (parlayLegs.some((l) => l.pick.id === pick.id)) {
-        pushToast("Esa selección ya está en tu parlay.", "warning");
+      if (cachedParlayEngine) {
+        const check = cachedParlayEngine.checkParlayCompatibility(parlayLegs, pick, allowSgp);
+        if (!check.allowed) {
+          pushToast(check.reason ?? "Selección no compatible.", "warning");
+          return false;
+        }
+        setParlayLegs((prev) => [...prev, { pick }]);
+        triggerHaptic(8);
+        pushToast(`Agregado al Parlay: ${pick.label}`, "success");
+        return true;
+      }
+      const quick = quickValidateParlayCandidate(parlayLegs, pick, allowSgp);
+      if (!quick.ok) {
+        pushToast(quick.reason, "warning");
         return false;
       }
-      if (parlayLegs.length >= MAX_PARLAY_LEGS) {
-        pushToast(`El parlay admite máximo ${MAX_PARLAY_LEGS} selecciones.`, "warning");
-        return false;
+      if (!quick.needsSgpEngine) {
+        setParlayLegs((prev) => [...prev, { pick }]);
+        triggerHaptic(8);
+        pushToast(`Agregado al Parlay: ${pick.label}`, "success");
+        void loadParlayEngine()
+          .then(() => setParlayEngineVersion((v) => v + 1))
+          .catch(() => undefined);
+        return true;
       }
-      const check = checkParlayCompatibility(parlayLegs, pick, allowSgp);
-      if (!check.allowed) {
-        pushToast(check.reason ?? "Selección no compatible.", "warning");
-        return false;
-      }
-      setParlayLegs((prev) => [...prev, { pick }]);
-      triggerHaptic(8);
-      pushToast(`Agregado al Parlay: ${pick.label}`, "success");
+      void loadParlayEngine()
+        .then((mod) => {
+          setParlayEngineVersion((v) => v + 1);
+          const check = mod.checkParlayCompatibility(parlayLegs, pick, allowSgp);
+          if (!check.allowed) {
+            pushToast(check.reason ?? "Selección no compatible.", "warning");
+            return;
+          }
+          setParlayLegs((prev) => {
+            if (prev.some((l) => l.pick.id === pick.id) || prev.length >= MAX_PARLAY_LEGS) {
+              return prev;
+            }
+            return [...prev, { pick }];
+          });
+          triggerHaptic(8);
+          pushToast(`Agregado al Parlay: ${pick.label}`, "success");
+        })
+        .catch(() => undefined);
       return true;
     },
-    [parlayLegs, allowSgp, pushToast],
+    [parlayLegs, allowSgp, pushToast, setParlayLegs],
   );
 
   const removePickFromParlay = useCallback(
@@ -1047,26 +1463,40 @@ export function PlatformProvider({
       setAllowSgp(opts.allowSgp);
       const { games, ...rest } = opts;
       const clampedLegCount = Math.max(2, Math.min(MAX_PARLAY_LEGS, rest.legCount));
-      const built = buildSmartAutoParlay(games ?? dataset.games, {
-        ...rest,
-        legCount: clampedLegCount,
-        viewerRole,
-      }).slice(0, MAX_PARLAY_LEGS);
-      setParlayLegs(built);
-      if (built.length > 0) {
-        pushToast(
-          `Parlay ${opts.risk} generado con ${built.length} selecciones compatibles.`,
-          "success",
-        );
-      } else {
-        pushToast(
-          "No hay suficientes partidos abiertos con esos filtros.",
-          "warning",
-        );
+      const applyBuilt = (mod: ParlayEngineModule): number => {
+        const built = mod
+          .buildSmartAutoParlay(games ?? dataset.games, {
+            ...rest,
+            legCount: clampedLegCount,
+            viewerRole,
+          })
+          .slice(0, MAX_PARLAY_LEGS);
+        setParlayLegs(built);
+        if (built.length > 0) {
+          pushToast(
+            `Parlay ${opts.risk} generado con ${built.length} selecciones compatibles.`,
+            "success",
+          );
+        } else {
+          pushToast(
+            "No hay suficientes partidos abiertos con esos filtros.",
+            "warning",
+          );
+        }
+        return built.length;
+      };
+      if (cachedParlayEngine) {
+        return applyBuilt(cachedParlayEngine);
       }
-      return built.length;
+      void loadParlayEngine()
+        .then((mod) => {
+          setParlayEngineVersion((v) => v + 1);
+          applyBuilt(mod);
+        })
+        .catch(() => undefined);
+      return 0;
     },
-    [dataset.games, viewerRole, pushToast],
+    [dataset.games, viewerRole, pushToast, setAllowSgp, setParlayLegs],
   );
 
   const loadParlayPicks = useCallback(
@@ -1075,42 +1505,82 @@ export function PlatformProvider({
       options?: { allowSgp?: boolean; label?: string },
     ): number => {
       const nextAllowSgp = options?.allowSgp ?? false;
-      const accepted: ParlayLeg[] = [];
-      let truncatedByCap = false;
-      for (const pick of picks) {
-        if (accepted.length >= MAX_PARLAY_LEGS) {
-          truncatedByCap = true;
-          break;
+      const commitAccepted = (accepted: ParlayLeg[], truncatedByCap: boolean): number => {
+        if (accepted.length > 0) {
+          const replaced = parlayLegs.length > 0;
+          setAllowSgp(nextAllowSgp);
+          setParlayLegs(accepted);
+          const skipped = picks.length - accepted.length;
+          const skippedNote = truncatedByCap
+            ? ` (máximo ${MAX_PARLAY_LEGS} selecciones por parlay)`
+            : skipped > 0
+              ? ` (${skipped} ya no se podían agregar)`
+              : "";
+          pushToast(
+            `${options?.label ?? "Parlay"} cargado con ${accepted.length} ${accepted.length === 1 ? "selección" : "selecciones"}` +
+              skippedNote +
+              (replaced ? ". Reemplazó tu boleto anterior." : "."),
+            "success",
+          );
+        } else {
+          pushToast(
+            "No hay selecciones compatibles disponibles para cargar al boleto.",
+            "warning",
+          );
         }
-        if (checkParlayCompatibility(accepted, pick, nextAllowSgp).allowed) {
-          accepted.push({ pick });
+        return accepted.length;
+      };
+      if (cachedParlayEngine) {
+        const accepted: ParlayLeg[] = [];
+        let truncatedByCap = false;
+        for (const pick of picks) {
+          if (accepted.length >= MAX_PARLAY_LEGS) {
+            truncatedByCap = true;
+            break;
+          }
+          if (cachedParlayEngine.checkParlayCompatibility(accepted, pick, nextAllowSgp).allowed) {
+            accepted.push({ pick });
+          }
         }
+        return commitAccepted(accepted, truncatedByCap);
       }
-      if (accepted.length > 0) {
-        const replaced = parlayLegs.length > 0;
-        setAllowSgp(nextAllowSgp);
-        setParlayLegs(accepted);
-        const skipped = picks.length - accepted.length;
-        const skippedNote = truncatedByCap
-          ? ` (máximo ${MAX_PARLAY_LEGS} selecciones por parlay)`
-          : skipped > 0
-            ? ` (${skipped} ya no se podían agregar)`
-            : "";
-        pushToast(
-          `${options?.label ?? "Parlay"} cargado con ${accepted.length} ${accepted.length === 1 ? "selección" : "selecciones"}` +
-            skippedNote +
-            (replaced ? ". Reemplazó tu boleto anterior." : "."),
-          "success",
-        );
-      } else {
-        pushToast(
-          "No hay selecciones compatibles disponibles para cargar al boleto.",
-          "warning",
-        );
+      if (!nextAllowSgp) {
+        const accepted: ParlayLeg[] = [];
+        let truncatedByCap = false;
+        for (const pick of picks) {
+          if (accepted.length >= MAX_PARLAY_LEGS) {
+            truncatedByCap = true;
+            break;
+          }
+          if (quickValidateParlayCandidate(accepted, pick, false).ok) {
+            accepted.push({ pick });
+          }
+        }
+        void loadParlayEngine()
+          .then(() => setParlayEngineVersion((v) => v + 1))
+          .catch(() => undefined);
+        return commitAccepted(accepted, truncatedByCap);
       }
-      return accepted.length;
+      void loadParlayEngine()
+        .then((mod) => {
+          setParlayEngineVersion((v) => v + 1);
+          const accepted: ParlayLeg[] = [];
+          let truncatedByCap = false;
+          for (const pick of picks) {
+            if (accepted.length >= MAX_PARLAY_LEGS) {
+              truncatedByCap = true;
+              break;
+            }
+            if (mod.checkParlayCompatibility(accepted, pick, true).allowed) {
+              accepted.push({ pick });
+            }
+          }
+          commitAccepted(accepted, truncatedByCap);
+        })
+        .catch(() => undefined);
+      return 0;
     },
-    [parlayLegs.length, pushToast],
+    [parlayLegs.length, pushToast, setAllowSgp, setParlayLegs],
   );
 
   const saveJournalEntry = useCallback(
@@ -1142,44 +1612,50 @@ export function PlatformProvider({
 
   const sealPickToJournal = useCallback(
     (pick: MatchPick, units: number, userDecimal: number, note?: string) => {
-      const pFair = 1 / Math.max(1.04, pick.fairDecimal);
-      const pUser = 1 / Math.max(1.04, userDecimal);
-      const clvPct = Math.round((pFair - pUser) * 1000) / 10;
-      const linkedGame = dataset.games.find((g) => g.id === pick.gameId);
-      const normalizedPickLabel = normalizePickLabelWithUnit({
-        pickLabel: pick.label,
-        market: pick.market,
-        leagueLabel: pick.leagueLabel,
-        sport: linkedGame?.sport ?? null,
-      });
-      const entry: JournalEntry = {
-        id: `j-${Date.now()}`,
-        pickId: pick.id,
-        gameId: pick.gameId,
-        leagueLabel: pick.leagueLabel,
-        matchLabel: pick.matchLabel,
-        pickLabel: normalizedPickLabel,
-        origin: "Spacetime Suite",
-        units: Math.max(0.25, Math.min(5, units)),
-        userDecimal,
-        fairDecimal: pick.fairDecimal,
-        clvPct,
-        status:
-          pick.gameStatus === "FT"
-            ? pick.result === "miss"
-              ? "lost"
-              : "won"
-            : "pending",
-        sealedAt: "Sellado ahora",
-        sealedAtIso: new Date().toISOString(),
-        note: sanitizeJournalDisplayNote(note) ?? undefined,
-      };
-      void saveJournalEntry(entry, `Pick registrado en tu bitácora (${entry.units}u).`, () => {
-        if (parlayLegs.some((leg) => leg.pick.id === pick.id)) {
-          setParlayLegs((prev) => prev === parlayLegs ? prev.filter((leg) => leg.pick.id !== pick.id) : prev);
-        }
-        setComposerPick((prev) => prev?.id === pick.id ? null : prev);
-      });
+      void import("./club/record/record-audit-helpers")
+        .then(({ normalizePickLabelWithUnit, sanitizeJournalDisplayNote }) => {
+          const pFair = 1 / Math.max(1.04, pick.fairDecimal);
+          const pUser = 1 / Math.max(1.04, userDecimal);
+          const clvPct = Math.round((pFair - pUser) * 1000) / 10;
+          const linkedGame = dataset.games.find((g) => g.id === pick.gameId);
+          const normalizedPickLabel = normalizePickLabelWithUnit({
+            pickLabel: pick.label,
+            market: pick.market,
+            leagueLabel: pick.leagueLabel,
+            sport: linkedGame?.sport ?? null,
+          });
+          const entry: JournalEntry = {
+            id: `j-${Date.now()}`,
+            pickId: pick.id,
+            gameId: pick.gameId,
+            leagueLabel: pick.leagueLabel,
+            matchLabel: pick.matchLabel,
+            pickLabel: normalizedPickLabel,
+            origin: "Spacetime Suite",
+            units: Math.max(0.25, Math.min(5, units)),
+            userDecimal,
+            fairDecimal: pick.fairDecimal,
+            clvPct,
+            status:
+              pick.gameStatus === "FT"
+                ? pick.result === "miss"
+                  ? "lost"
+                  : "won"
+                : "pending",
+            sealedAt: "Sellado ahora",
+            sealedAtIso: new Date().toISOString(),
+            note: sanitizeJournalDisplayNote(note) ?? undefined,
+          };
+          void saveJournalEntry(entry, `Pick registrado en tu bitácora (${entry.units}u).`, () => {
+            if (parlayLegs.some((leg) => leg.pick.id === pick.id)) {
+              setParlayLegs((prev) =>
+                prev === parlayLegs ? prev.filter((leg) => leg.pick.id !== pick.id) : prev,
+              );
+            }
+            setComposerPick((prev) => (prev?.id === pick.id ? null : prev));
+          });
+        })
+        .catch(() => undefined);
     },
     [dataset.games, saveJournalEntry, parlayLegs, setParlayLegs],
   );
@@ -1197,105 +1673,120 @@ export function PlatformProvider({
         );
         return;
       }
-      const gamesById = new Map(dataset.games.map((g) => [g.id, g]));
-      let earliestGameId = parlaySummary.legs[0]!.pick.gameId;
-      let earliestTs = Number.POSITIVE_INFINITY;
-      for (const leg of parlaySummary.legs) {
-        const game = gamesById.get(leg.pick.gameId);
-        const ts = game ? Date.parse(game.kickoffUtc) : Number.NaN;
-        if (Number.isFinite(ts) && ts < earliestTs) {
-          earliestTs = ts;
-          earliestGameId = leg.pick.gameId;
-        }
-      }
-      const rawPickIds = parlaySummary.legs.map((l) => l.pick.id).sort();
-      const canonicalPickId = `parlay:${rawPickIds.join("+")}`;
-      const normalizedLegs = parlaySummary.legs.map((l) => {
-        const game = gamesById.get(l.pick.gameId);
-        const shortMatchLabel = game
-          ? `${game.home.shortName} vs ${game.away.shortName}`
-          : l.pick.matchLabel;
-        const normalizedPickLabel = normalizePickLabelWithUnit({
-          pickLabel: l.pick.label,
-          market: l.pick.market,
-          leagueLabel: l.pick.leagueLabel,
-          sport: game?.sport ?? null,
-        });
-        return {
-          pick: l.pick,
-          sport: game?.sport ?? null,
-          shortMatchLabel,
-          normalizedPickLabel,
-        };
-      });
-      const uniqueLeagues = new Set(
-        normalizedLegs.map((l) => l.pick.leagueLabel.trim()).filter(Boolean),
-      );
-      const cleanNote = sanitizeJournalDisplayNote(note) ?? undefined;
-      const resolvedUserDecimal =
-        typeof userDecimalOverride === "number" &&
-        Number.isFinite(userDecimalOverride) &&
-        userDecimalOverride > 1.01
-          ? userDecimalOverride
-          : parlaySummary.bookDecimal;
-      const resolvedClvPct =
-        Number.isFinite(parlaySummary.fairDecimal) &&
-        parlaySummary.fairDecimal > 1 &&
-        Number.isFinite(resolvedUserDecimal) &&
-        resolvedUserDecimal > 1
-          ? Math.round((1 / parlaySummary.fairDecimal - 1 / resolvedUserDecimal) * 1000) / 10
-          : parlaySummary.edgePts;
-      const entry: JournalEntry = {
-        id: `j-parlay-${Date.now()}`,
-        pickId: canonicalPickId,
-        gameId: earliestGameId,
-        leagueLabel:
-          uniqueLeagues.size === 1
-            ? (Array.from(uniqueLeagues)[0] ?? "Combinada Multi-Liga")
-            : "Combinada Multi-Liga",
-        matchLabel: buildParlayMatchSummary(
-          normalizedLegs.map((l) => ({
-            matchLabel: l.pick.matchLabel,
-            shortMatchLabel: l.shortMatchLabel,
-          })),
-          parlaySummary.hasSgpCorrelation,
-        ),
-        pickLabel: buildParlayPickSummary(
-          normalizedLegs.map((l) => ({
-            matchLabel: l.pick.matchLabel,
-            shortMatchLabel: l.shortMatchLabel,
-            pickLabel: l.normalizedPickLabel,
-            market: l.pick.market,
-            leagueLabel: l.pick.leagueLabel,
-            sport: l.sport,
-          })),
-        ),
-        origin: "Parlay Combinado",
-        units: Math.max(0.25, Math.min(5, parlaySummary.stakeUnits)),
-        userDecimal: resolvedUserDecimal,
-        fairDecimal: parlaySummary.fairDecimal,
-        clvPct: resolvedClvPct,
-        status: "pending",
-        pickKind: "parlay",
-        parlayLegs: normalizedLegs.map((l) => ({
-          pickId: l.pick.id,
-          gameId: l.pick.gameId,
-          leagueLabel: l.pick.leagueLabel,
-          matchLabel: l.pick.matchLabel,
-          pickLabel: l.normalizedPickLabel,
-          market: l.pick.market,
-          selection: l.pick.selectionKey,
-          line: l.pick.line ?? null,
-          p: l.pick.p,
-          fairDecimal: l.pick.fairDecimal,
-        })),
-        sealedAt: "Sellado ahora",
-        sealedAtIso: new Date().toISOString(),
-        note: cleanNote,
-      };
-      void saveJournalEntry(entry, `Boleto combinado de ${parlayLegs.length} selecciones sellado en Mi récord.`, () => {
-        setParlayLegs((prev) => prev === parlayLegs ? [] : prev);
-      });
+      void import("./club/record/record-audit-helpers")
+        .then(
+          ({
+            buildParlayMatchSummary,
+            buildParlayPickSummary,
+            normalizePickLabelWithUnit,
+            sanitizeJournalDisplayNote,
+          }) => {
+            const gamesById = new Map(dataset.games.map((g) => [g.id, g]));
+            let earliestGameId = parlaySummary.legs[0]!.pick.gameId;
+            let earliestTs = Number.POSITIVE_INFINITY;
+            for (const leg of parlaySummary.legs) {
+              const game = gamesById.get(leg.pick.gameId);
+              const ts = game ? Date.parse(game.kickoffUtc) : Number.NaN;
+              if (Number.isFinite(ts) && ts < earliestTs) {
+                earliestTs = ts;
+                earliestGameId = leg.pick.gameId;
+              }
+            }
+            const rawPickIds = parlaySummary.legs.map((l) => l.pick.id).sort();
+            const canonicalPickId = `parlay:${rawPickIds.join("+")}`;
+            const normalizedLegs = parlaySummary.legs.map((l) => {
+              const game = gamesById.get(l.pick.gameId);
+              const shortMatchLabel = game
+                ? `${game.home.shortName} vs ${game.away.shortName}`
+                : l.pick.matchLabel;
+              const normalizedPickLabel = normalizePickLabelWithUnit({
+                pickLabel: l.pick.label,
+                market: l.pick.market,
+                leagueLabel: l.pick.leagueLabel,
+                sport: game?.sport ?? null,
+              });
+              return {
+                pick: l.pick,
+                sport: game?.sport ?? null,
+                shortMatchLabel,
+                normalizedPickLabel,
+              };
+            });
+            const uniqueLeagues = new Set(
+              normalizedLegs.map((l) => l.pick.leagueLabel.trim()).filter(Boolean),
+            );
+            const cleanNote = sanitizeJournalDisplayNote(note) ?? undefined;
+            const resolvedUserDecimal =
+              typeof userDecimalOverride === "number" &&
+              Number.isFinite(userDecimalOverride) &&
+              userDecimalOverride > 1.01
+                ? userDecimalOverride
+                : parlaySummary.bookDecimal;
+            const resolvedClvPct =
+              Number.isFinite(parlaySummary.fairDecimal) &&
+              parlaySummary.fairDecimal > 1 &&
+              Number.isFinite(resolvedUserDecimal) &&
+              resolvedUserDecimal > 1
+                ? Math.round((1 / parlaySummary.fairDecimal - 1 / resolvedUserDecimal) * 1000) / 10
+                : parlaySummary.edgePts;
+            const entry: JournalEntry = {
+              id: `j-parlay-${Date.now()}`,
+              pickId: canonicalPickId,
+              gameId: earliestGameId,
+              leagueLabel:
+                uniqueLeagues.size === 1
+                  ? (Array.from(uniqueLeagues)[0] ?? "Combinada Multi-Liga")
+                  : "Combinada Multi-Liga",
+              matchLabel: buildParlayMatchSummary(
+                normalizedLegs.map((l) => ({
+                  matchLabel: l.pick.matchLabel,
+                  shortMatchLabel: l.shortMatchLabel,
+                })),
+                parlaySummary.hasSgpCorrelation,
+              ),
+              pickLabel: buildParlayPickSummary(
+                normalizedLegs.map((l) => ({
+                  matchLabel: l.pick.matchLabel,
+                  shortMatchLabel: l.shortMatchLabel,
+                  pickLabel: l.normalizedPickLabel,
+                  market: l.pick.market,
+                  leagueLabel: l.pick.leagueLabel,
+                  sport: l.sport,
+                })),
+              ),
+              origin: "Parlay Combinado",
+              units: Math.max(0.25, Math.min(5, parlaySummary.stakeUnits)),
+              userDecimal: resolvedUserDecimal,
+              fairDecimal: parlaySummary.fairDecimal,
+              clvPct: resolvedClvPct,
+              status: "pending",
+              pickKind: "parlay",
+              parlayLegs: normalizedLegs.map((l) => ({
+                pickId: l.pick.id,
+                gameId: l.pick.gameId,
+                leagueLabel: l.pick.leagueLabel,
+                matchLabel: l.pick.matchLabel,
+                pickLabel: l.normalizedPickLabel,
+                market: l.pick.market,
+                selection: l.pick.selectionKey,
+                line: l.pick.line ?? null,
+                p: l.pick.p,
+                fairDecimal: l.pick.fairDecimal,
+              })),
+              sealedAt: "Sellado ahora",
+              sealedAtIso: new Date().toISOString(),
+              note: cleanNote,
+            };
+            void saveJournalEntry(
+              entry,
+              `Boleto combinado de ${parlayLegs.length} selecciones sellado en Mi récord.`,
+              () => {
+                setParlayLegs((prev) => (prev === parlayLegs ? [] : prev));
+              },
+            );
+          },
+        )
+        .catch(() => undefined);
     },
     [parlayLegs, parlaySummary, dataset.games, saveJournalEntry, pushToast, setParlayLegs],
   );
@@ -2075,19 +2566,22 @@ export function PlatformGamesSupplement({
   );
 
   const scopeKey = `${core.viewerRole}:${core.viewerIdentity?.handle ?? "anon"}:${core.rawDataset.isServerRedactedForVisitor ? "1" : "0"}`;
+  const scopedSupplement = useMemo<ScopedPlatformSupplement>(
+    () => ({ ...supplement, scopeKey }),
+    [scopeKey, supplement],
+  );
+  const alreadyCoveredByRootDataset = useMemo(
+    () => isSupplementAlreadyInDataset(core.rawDataset, supplement),
+    [core.rawDataset, supplement],
+  );
   const alreadyMergedInRoot = Boolean(
-    activeSupplement &&
-      activeSupplement.scopeKey === scopeKey &&
-      activeSupplement.games === games &&
-      activeSupplement.leagues === leagues &&
-      activeSupplement.teams === teams &&
-      activeSupplement.dailyPromoPickId === dailyPromoPickId &&
-      activeSupplement.tipsterWeeklyPickId === tipsterWeeklyPickId &&
-      activeSupplement.tipsterWeeklySlug === tipsterWeeklySlug,
+    alreadyCoveredByRootDataset ||
+      (activeSupplement && isSameScopedSupplement(activeSupplement, scopedSupplement)),
   );
 
-  useEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     if (!registerSupplement) return;
+    if (alreadyMergedInRoot) return;
     if (
       games.length === 0 &&
       (!leagues || leagues.length === 0) &&
@@ -2098,14 +2592,14 @@ export function PlatformGamesSupplement({
     ) {
       return;
     }
-    registerSupplement({ ...supplement, scopeKey });
+    registerSupplement(scopedSupplement);
   }, [
+    alreadyMergedInRoot,
     dailyPromoPickId,
     games.length,
     leagues,
     registerSupplement,
-    scopeKey,
-    supplement,
+    scopedSupplement,
     teams,
     tipsterWeeklyPickId,
     tipsterWeeklySlug,

@@ -6,6 +6,12 @@ import {
   type RegisteredLeagueAsset,
   type RegisteredTeamAsset,
 } from "./registry.generated";
+import {
+  getLocalLeagueEmblemPath,
+  getLocalTeamEmblemPath,
+  hasLocalLeagueAsset,
+  hasLocalTeamAsset,
+} from "./bzzoiro";
 
 export {
   LEAGUE_ASSETS,
@@ -22,13 +28,11 @@ export function getLeagueAsset(leagueId: string): RegisteredLeagueAsset | null {
 }
 
 export function hasLeagueAsset(leagueId: string): boolean {
-  return Boolean(LEAGUE_ASSETS[leagueId]);
+  return hasLocalLeagueAsset(leagueId);
 }
 
 export function hasTeamAsset(league: string, slug?: string): boolean {
-  const cleanSlug = slug ? slug : league.split(".")[1] ?? "";
-  const leagueId = slug ? league : league.split(".")[0] ?? league;
-  return Boolean(TEAM_ASSETS[`${leagueId}.${cleanSlug}`]);
+  return hasLocalTeamAsset(league, slug);
 }
 
 export function getTeamAsset(
@@ -50,13 +54,7 @@ export function getTeamColors(
 }
 
 export function getEmblemPath(league: string, slug: string): string {
-  const cleanSlug = slug.includes(".") ? slug.split(".")[1]! : slug;
-  const asset = getTeamAsset(league, cleanSlug);
-  if (asset) {
-    return asset.svgPath;
-  }
-  const rev = league === "premier-league" ? "r2" : "r1";
-  return `/brand/sports/${league}/${rev}/svg/${cleanSlug}.svg`;
+  return getLocalTeamEmblemPath(league, slug);
 }
 
 export {
@@ -78,12 +76,9 @@ export {
 } from "./bzzoiro";
 
 export function getLeagueEmblemPath(league: string): string {
-  const asset = getLeagueAsset(league);
-  if (asset) {
-    return asset.svgPath;
-  }
-  const rev = league === "premier-league" ? "r2" : "r1";
-  return `/brand/sports/${league}/${rev}/svg/${league}.svg`;
+  return getLocalLeagueEmblemPath(league);
 }
+
+export { getCachedTeamColors, loadTeamColors } from "./client";
 
 export { getFaviconPath, getLogoPath, getMascotPath } from "./brand";

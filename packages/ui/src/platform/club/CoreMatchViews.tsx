@@ -3,14 +3,12 @@
 import React, { Suspense, lazy, useMemo, useRef, useState } from "react";
 import {
   canonicalGameHref,
+  isLiveCapableLeague,
   type LeagueId,
+  type LiveMatchDetail,
   type StandingRow,
 } from "@pitchlab/contracts/client";
-import {
-  isLiveCapableLeague,
-  type LiveMatchDetail,
-} from "@pitchlab/contracts";
-import { getTeamColors } from "@pitchlab/sports-assets";
+import { getCachedTeamColors, loadTeamColors } from "@pitchlab/sports-assets/client";
 import { useSafeEffect } from "../hooks";
 import { parseUserOdds } from "../../sports-badges";
 import {
@@ -27,7 +25,6 @@ import {
 } from "./match/MatchHeroAndRail";
 import { MatchPicksEvidenceBoard } from "./match/MatchPicksEvidenceBoard";
 import { MatchTabPanel, MatchTabs, useMatchUrlTab } from "./match/MatchTabs";
-import { PreMatchModule } from "./match/PreMatchModule";
 import { useLiveMatch } from "../live/live-store";
 import {
   AtmosphereStage,
@@ -50,6 +47,9 @@ import type {
 const loadMatchPlayerPicksBoard = () =>
   import("./match/MatchPlayerPicksBoard").then((m) => ({ default: m.MatchPlayerPicksBoard }));
 const LazyMatchPlayerPicksBoard = lazy(loadMatchPlayerPicksBoard);
+const LazyPreMatchModule = lazy(() =>
+  import("./match/PreMatchModule").then((m) => ({ default: m.PreMatchModule })),
+);
 const LazySportOutlookCard = lazy(() =>
   import("./match/sport-outlook/GameSportOutlookSection").then((m) => ({
     default: m.GameSportOutlookSection,
@@ -232,12 +232,41 @@ export function MatchStudioClubView({
     [detail?.enfrentamientos, game.away.slug, game.headToHead, game.home.name, game.home.shortName, game.home.slug, game.id, game.leagueLabel],
   );
 
-  const homePrimary =
-    getTeamColors(game.league, game.home.slug)?.[0] ??
-    "var(--pl-aura-default-home)";
-  const awayPrimary =
-    getTeamColors(game.league, game.away.slug)?.[0] ??
-    "var(--pl-aura-default-away)";
+  const [teamColorsPair, setTeamColorsPair] = useState<readonly [string, string]>(() => [
+    getCachedTeamColors(game.league, game.home.slug)?.[0] ?? "var(--pl-aura-default-home)",
+    getCachedTeamColors(game.league, game.away.slug)?.[0] ?? "var(--pl-aura-default-away)",
+  ]);
+
+  useSafeEffect(() => {
+    let cancelled = false;
+    const cachedHome = getCachedTeamColors(game.league, game.home.slug)?.[0];
+    const cachedAway = getCachedTeamColors(game.league, game.away.slug)?.[0];
+    if (cachedHome || cachedAway) {
+      setTeamColorsPair([
+        cachedHome ?? "var(--pl-aura-default-home)",
+        cachedAway ?? "var(--pl-aura-default-away)",
+      ]);
+      return;
+    }
+    void Promise.all([
+      loadTeamColors(game.league, game.home.slug),
+      loadTeamColors(game.league, game.away.slug),
+    ])
+      .then(([homePair, awayPair]) => {
+        if (cancelled) return;
+        setTeamColorsPair([
+          homePair?.[0] ?? "var(--pl-aura-default-home)",
+          awayPair?.[0] ?? "var(--pl-aura-default-away)",
+        ]);
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, [game.league, game.home.slug, game.away.slug]);
+
+  const homePrimary = teamColorsPair[0];
+  const awayPrimary = teamColorsPair[1];
 
   const studioPath = canonicalGameHref(game.league, game);
   const mainEngineName =
@@ -454,7 +483,11 @@ export function MatchStudioClubView({
                 </Suspense>
               ) : null}
 
-              {isFinished ? null : <PreMatchModule game={game} detail={detail} />}
+              {isTabMounted("resumen") && !isFinished ? (
+                <Suspense fallback={<MatchTabFallback />}>
+                  <LazyPreMatchModule game={game} detail={detail} />
+                </Suspense>
+              ) : null}
               {isTabMounted("resumen") && !isFinished ? (
                 <Suspense fallback={<MatchTabFallback />}>
                   <LazySportOutlookCard

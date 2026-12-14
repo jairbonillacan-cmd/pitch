@@ -4,7 +4,6 @@ import { DashboardEntryProvider } from "../src/client/dashboard-entry";
 import { PwaRuntimeMount } from "../src/client/pwa-runtime";
 import { DARK_THEME_COLOR, LIGHT_THEME_COLOR, THEME_INIT_SCRIPT } from "../src/theme-init-script";
 import "./globals.css";
-import "./public-mobile-nav.css";
 
 export const viewport: Viewport = {
   width: "device-width",

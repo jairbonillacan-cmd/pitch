@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
-import { PBar } from "../../../sports";
+import React, { Suspense, lazy, useMemo, useState } from "react";
+import { Button } from "../../../components/ui/button";
+import { PBar } from "../../../public-badges";
 import { isPickUnlocked } from "../../access-guard";
 import { resolvePreferredBookQuote } from "../../bookmakers";
 import { MaestroIcon } from "../../components/MaestroPrimitives";
@@ -14,13 +15,15 @@ import {
 import {
   CATALOG_CATEGORY_LABELS,
   CATALOG_CATEGORY_ORDER,
-  catalogEvidenceToWindowItems,
-  catalogPickItemToMatchPick,
   type CatalogCategoryKey,
   type MarketFamilyId,
   type MatchPicksCatalog,
   type PickSettlementStatus,
-} from "../../picks-catalog";
+} from "../../picks-catalog/catalog-types";
+import {
+  catalogEvidenceToWindowItems,
+  catalogPickItemToMatchPick,
+} from "../../picks-catalog/catalog-adapters";
 import {
   isConservativeChalkPick,
   partitionPlayableAndConservative,
@@ -38,15 +41,49 @@ import type {
   PlatformMarketRow,
 } from "../../types";
 import {
-  BetBuilderDrawer,
-  BetBuilderQuickButton,
   BookmakerComparePill,
-  EvidenceWindowPills,
   classifyOddsMovement,
   computeExpectedValuePct,
+} from "../picks/BookmakerComparePill";
+import {
+  EvidenceWindowPills,
   extractEvidenceWindows,
   type EvidenceWindowItem,
-} from "../picks";
+} from "../picks/EvidenceWindowPills";
+
+const loadBetBuilderDrawer = () =>
+  import("../picks/BetBuilderDrawer").then((m) => ({ default: m.BetBuilderDrawer }));
+const LazyBetBuilderDrawer = lazy(loadBetBuilderDrawer);
+function preloadBetBuilderDrawer(): void {
+  void loadBetBuilderDrawer().catch(() => undefined);
+}
+
+function EvidenceBetBuilderQuickButton({
+  pick,
+  onInspect,
+  compact = false,
+}: {
+  readonly pick: MatchPick;
+  readonly onInspect: (pick: MatchPick) => void;
+  readonly compact?: boolean;
+}): React.JSX.Element {
+  const inParlay = useIsPickInParlay(pick.id);
+  return (
+    <Button
+      variant={inParlay ? "secondary" : "ghost"}
+      size="sm"
+      className={`pl-scr-builder-btn min-w-11 ${compact ? "is-compact" : ""} ${inParlay ? "is-in-slip" : ""}`.trim()}
+      data-open-bet-builder={pick.id}
+      aria-label={`Abrir Bet Builder para ${pick.label}`}
+      onPointerEnter={preloadBetBuilderDrawer}
+      onFocus={preloadBetBuilderDrawer}
+      onClick={() => onInspect(pick)}
+    >
+      <MaestroIcon name="layers" size={13} />
+      <span>{inParlay ? "En boleto" : "Builder"}</span>
+    </Button>
+  );
+}
 
 type SortKey = "recomendados" | "tasa" | "valor" | "prob" | "movimiento";
 type BoardGroupKey = MatchPickMarketGroupKey | CatalogCategoryKey;
@@ -571,7 +608,7 @@ export function MatchPicksEvidenceBoard({
               {!isFinished ? (
                 <div className="pl-ev-actions">
                   <EvidenceParlayButton pick={item.pick} />
-                  <BetBuilderQuickButton
+                  <EvidenceBetBuilderQuickButton
                     pick={item.pick}
                     onInspect={setBuilderPick}
                     compact
@@ -759,12 +796,14 @@ export function MatchPicksEvidenceBoard({
       )}
 
       {builderPick ? (
-        <BetBuilderDrawer
-          open={Boolean(builderPick)}
-          pick={builderPick}
-          game={game}
-          onClose={() => setBuilderPick(null)}
-        />
+        <Suspense fallback={null}>
+          <LazyBetBuilderDrawer
+            open={Boolean(builderPick)}
+            pick={builderPick}
+            game={game}
+            onClose={() => setBuilderPick(null)}
+          />
+        </Suspense>
       ) : null}
     </section>
   );

@@ -6,7 +6,8 @@
   "sideEffects": false,
   "exports": {
     ".": "./src/index.ts",
-    "./brand": "./src/brand.ts"
+    "./brand": "./src/brand.ts",
+    "./client": "./src/client.ts"
   },
   "scripts": {
     "build": "node scripts/sync-assets.mjs && tsc --noEmit",

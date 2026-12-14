@@ -4,9 +4,138 @@ import {
   NATIONAL_COMPETITION_ASSETS,
   NATIONAL_COUNTRY_SLUGS,
 } from "./national-assets.generated";
-import { TEAM_ASSETS } from "./registry.generated";
 
 export { BZZOIRO_TEAM_IDS };
+
+const LOCAL_LEAGUE_SPEC: Readonly<
+  Record<string, { readonly rev: number; readonly slugs: ReadonlySet<string> }>
+> = {
+  "liga-mx": {
+    rev: 1,
+    slugs: new Set([
+      "america", "atlante", "atlas", "atletico-san-luis", "chivas", "cruz-azul",
+      "fc-juarez", "leon", "monterrey", "necaxa", "pachuca", "puebla",
+      "pumas-unam", "queretaro", "santos-laguna", "tigres-uanl", "tijuana", "toluca",
+    ]),
+  },
+  "premier-league": {
+    rev: 2,
+    slugs: new Set([
+      "afc-bournemouth", "arsenal", "aston-villa", "brentford", "brighton-hove-albion",
+      "chelsea", "coventry-city", "crystal-palace", "everton", "fulham",
+      "hull-city", "ipswich-town", "leeds-united", "liverpool", "manchester-city",
+      "manchester-united", "newcastle-united", "nottingham-forest", "sunderland", "tottenham-hotspur",
+    ]),
+  },
+  laliga: {
+    rev: 1,
+    slugs: new Set([
+      "athletic-club", "atletico-madrid", "osasuna", "celta-vigo", "alaves", "elche",
+      "barcelona", "getafe", "levante", "malaga", "racing-santander", "rayo-vallecano",
+      "deportivo-la-coruna", "espanyol", "real-betis", "real-madrid", "real-sociedad",
+      "sevilla", "valencia", "villarreal",
+    ]),
+  },
+  bundesliga: {
+    rev: 1,
+    slugs: new Set([
+      "augsburg", "bayer-leverkusen", "bayern-munchen", "borussia-dortmund",
+      "borussia-monchengladbach", "eintracht-frankfurt", "elversberg", "freiburg",
+      "hamburger", "hoffenheim", "koln", "mainz", "paderborn", "rb-leipzig",
+      "schalke", "stuttgart", "union-berlin", "werder-bremen",
+    ]),
+  },
+  "serie-a": {
+    rev: 1,
+    slugs: new Set([
+      "milan", "monza", "fiorentina", "roma", "atalanta-bc", "bologna", "cagliari",
+      "como", "internazionale-milano", "frosinone", "genoa-cfc", "juventus", "lazio",
+      "lecce", "napoli", "parma", "sassuolo", "torino", "udinese", "venezia",
+    ]),
+  },
+  "ligue-1": {
+    rev: 1,
+    slugs: new Set([
+      "angers-sco", "aj-auxerre", "stade-brestois", "le-havre", "le-mans", "racing-lens",
+      "lorient", "lille-osc", "olympique-lyonnais", "olympique-marseille", "monaco",
+      "ogc-nice", "paris", "paris-saint-germain", "stade-rennais", "strasbourg-alsace",
+      "toulouse", "es-troyes",
+    ]),
+  },
+  nfl: {
+    rev: 1,
+    slugs: new Set([
+      "arizona-cardinals", "atlanta-falcons", "baltimore-ravens", "buffalo-bills",
+      "carolina-panthers", "chicago-bears", "cincinnati-bengals", "cleveland-browns",
+      "dallas-cowboys", "denver-broncos", "detroit-lions", "green-bay-packers",
+      "houston-texans", "indianapolis-colts", "jacksonville-jaguars", "kansas-city-chiefs",
+      "las-vegas-raiders", "los-angeles-chargers", "los-angeles-rams", "miami-dolphins",
+      "minnesota-vikings", "new-england-patriots", "new-orleans-saints", "new-york-giants",
+      "new-york-jets", "philadelphia-eagles", "pittsburgh-steelers", "san-francisco-49ers",
+      "seattle-seahawks", "tampa-bay-buccaneers", "tennessee-titans", "washington-commanders",
+    ]),
+  },
+  mlb: {
+    rev: 1,
+    slugs: new Set([
+      "arizona-diamondbacks", "athletics", "atlanta-braves", "baltimore-orioles",
+      "boston-red-sox", "chicago-cubs", "chicago-white-sox", "cincinnati-reds",
+      "cleveland-guardians", "colorado-rockies", "detroit-tigers", "houston-astros",
+      "kansas-city-royals", "los-angeles-angels", "los-angeles-dodgers", "miami-marlins",
+      "milwaukee-brewers", "minnesota-twins", "new-york-mets", "new-york-yankees",
+      "philadelphia-phillies", "pittsburgh-pirates", "san-diego-padres", "san-francisco-giants",
+      "seattle-mariners", "st-louis-cardinals", "tampa-bay-rays", "texas-rangers",
+      "toronto-blue-jays", "washington-nationals",
+    ]),
+  },
+  nhl: {
+    rev: 1,
+    slugs: new Set([
+      "anaheim-ducks", "boston-bruins", "buffalo-sabres", "calgary-flames",
+      "carolina-hurricanes", "chicago-blackhawks", "colorado-avalanche", "columbus-blue-jackets",
+      "dallas-stars", "detroit-red-wings", "edmonton-oilers", "florida-panthers",
+      "los-angeles-kings", "minnesota-wild", "montreal-canadiens", "nashville-predators",
+      "new-jersey-devils", "new-york-islanders", "new-york-rangers", "ottawa-senators",
+      "philadelphia-flyers", "pittsburgh-penguins", "san-jose-sharks", "seattle-kraken",
+      "st-louis-blues", "tampa-bay-lightning", "toronto-maple-leafs", "utah-mammoth",
+      "vancouver-canucks", "vegas-golden-knights", "washington-capitals", "winnipeg-jets",
+    ]),
+  },
+};
+
+function lookupLocalTeamSpec(key: string): { readonly league: string; readonly slug: string; readonly rev: number } | null {
+  const dot = key.indexOf(".");
+  if (dot <= 0) return null;
+  const league = key.slice(0, dot);
+  const slug = key.slice(dot + 1);
+  const spec = LOCAL_LEAGUE_SPEC[league];
+  if (!spec || !spec.slugs.has(slug)) return null;
+  return { league, slug, rev: spec.rev };
+}
+
+export function hasLocalLeagueAsset(leagueId: string): boolean {
+  return Object.prototype.hasOwnProperty.call(LOCAL_LEAGUE_SPEC, leagueId);
+}
+
+export function hasLocalTeamAsset(league: string, slug?: string): boolean {
+  const cleanSlug = slug ? slug : league.split(".")[1] ?? "";
+  const leagueId = slug ? league : league.split(".")[0] ?? league;
+  const spec = LOCAL_LEAGUE_SPEC[leagueId];
+  return Boolean(spec && spec.slugs.has(cleanSlug));
+}
+
+export function getLocalLeagueEmblemPath(league: string): string {
+  const spec = LOCAL_LEAGUE_SPEC[league];
+  const rev = spec ? `r${spec.rev}` : league === "premier-league" ? "r2" : "r1";
+  return `/brand/sports/${league}/${rev}/svg/${league}.svg`;
+}
+
+export function getLocalTeamEmblemPath(league: string, slug: string): string {
+  const cleanSlug = slug.includes(".") ? slug.split(".")[1]! : slug;
+  const spec = LOCAL_LEAGUE_SPEC[league];
+  const rev = spec ? `r${spec.rev}` : league === "premier-league" ? "r2" : "r1";
+  return `/brand/sports/${league}/${rev}/svg/${cleanSlug}.svg`;
+}
 
 export const BZZOIRO_IMAGE_BASE_URL = "https://sports.bzzoiro.com/img";
 export const ESPN_IMAGE_BASE_URL = "/brand/official";
@@ -28,7 +157,7 @@ export function getOfficialEspnTeamLogoUrl(league: string, slug?: string): strin
     return null;
   }
   for (const key of target.keys) {
-    const asset = TEAM_ASSETS[key];
+    const asset = lookupLocalTeamSpec(key);
     if (!asset) continue;
     if (asset.league !== "nfl" && asset.league !== "nhl" && asset.league !== "mlb") return null;
     return `${ESPN_IMAGE_BASE_URL}/${asset.league}/${asset.slug}.png`;
@@ -131,8 +260,8 @@ function resolveEmblemTarget(
 }
 function resolveLocalSvgPath(league: string, slug: string): string | null {
   for (const key of resolveEmblemTarget(league, slug).keys) {
-    const asset = TEAM_ASSETS[key];
-    if (asset) return asset.svgPath;
+    const asset = lookupLocalTeamSpec(key);
+    if (asset) return `/brand/sports/${asset.league}/r${asset.rev}/svg/${asset.slug}.svg`;
   }
   return null;
 }

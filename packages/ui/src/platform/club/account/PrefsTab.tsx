@@ -57,12 +57,8 @@ import {
   MAX_SAVED_VIEWS_PREF,
   PRIORITY_MX_BOOKMAKER_IDS,
   describeSavedViewFilters,
-  detectDeviceTimezone,
-  formatCurrentTimeInTimezone,
   formatPreferredBooksSummary,
-  formatTimezoneShortLabel,
   getOddsFormatPreview,
-  listWorldTimezoneOptions,
   partitionPriorityBookmakers,
   readAccountSavedViews,
   readStoredPrefs,
@@ -79,8 +75,14 @@ import {
   type SessionAccountIdentity,
   type StoredAccountPrefsV1,
   type ThemePreference,
-  type WorldTimezoneOption,
 } from "./account-helpers";
+import {
+  detectDeviceTimezone,
+  formatCurrentTimeInTimezone,
+  formatTimezoneShortLabel,
+  listWorldTimezoneOptions,
+  type WorldTimezoneOption,
+} from "./world-timezones";
 import { PwaAndPushSection } from "./PwaAndPushSection";
 import { BlockedUsersSection } from "./BlockedUsersSection";
 import type { BlockedSocialUserView } from "../../social-blocks-client";

@@ -1,3 +1,4 @@
+import "../../badges.css";
 import "../../community-v2.css";
 import "../../community-social.css";
 import React from "react";

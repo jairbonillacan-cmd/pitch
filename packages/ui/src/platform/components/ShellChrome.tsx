@@ -14,14 +14,14 @@ import {
   getAvatarPreset,
   parseAvatarPresetRef,
   canonicalGameHref,
-} from "@pitchlab/contracts";
-import { BrandLogo, ThemeToggle } from "../../primitives";
-import { EmblemSurfaceProvider } from "../../sports";
+} from "@pitchlab/contracts/client";
+import { BrandLogo } from "../../brand-logo";
+import { ThemeToggle } from "../../primitives";
+import { EmblemSurfaceProvider } from "../../sports-badges";
 import { THEME_CHANGE_EVENT, applyThemeMode } from "../../theme-controller";
 import { useSafeEffect } from "../hooks";
 import { ProgressiveImage } from "./ProgressiveImage";
 import { encodeForensicTag, getSessionWatermark } from "../access-guard";
-import { formatUnits, profileRecord } from "../profile-stats";
 import {
   ownHandleFor,
   useAuraColors,
@@ -44,17 +44,25 @@ import {
   type SportFilter,
 } from "../club/home/home-model";
 import { HomeLeagueStrip, HomeSportStrip } from "../club/home/HomeSportStrip";
-import type { OddsFormat, ViewerRole } from "../types";
+import type { JournalEntry, OddsFormat, ViewerRole } from "../types";
 import {
   MaestroIcon,
   UltraTag,
   VerifiedBadge,
   type MaestroIconName,
 } from "./MaestroPrimitives";
-import { RoleSimulatorBar, ToastViewport } from "./CoreOverlays";
-import { NotificationBell } from "./NotificationInbox";
 import { NetworkAndSwBanners } from "./NetworkAndSwBanners";
 import { useSheetSwipeDismiss } from "./use-sheet-swipe-dismiss";
+
+const LazyRoleSimulatorBar = lazy(() =>
+  import("./CoreOverlays").then((m) => ({ default: m.RoleSimulatorBar })),
+);
+const LazyToastViewport = lazy(() =>
+  import("./CoreOverlays").then((m) => ({ default: m.ToastViewport })),
+);
+const LazyNotificationBell = lazy(() =>
+  import("./NotificationInbox").then((m) => ({ default: m.NotificationBell })),
+);
 
 const LazyMobileParlaySheet = lazy(() =>
   import("./MobileParlaySheet").then((m) => ({ default: m.MobileParlaySheet })),
@@ -86,6 +94,121 @@ function LazyParlayDockSlot(): React.JSX.Element | null {
       <LazyParlayFloatingDock />
     </Suspense>
   );
+}
+
+function LazyRoleSimulatorSlot({
+  activePath,
+}: {
+  activePath?: string;
+}): React.JSX.Element | null {
+  const { allowRoleSimulation } = usePlatformCore();
+  if (!allowRoleSimulation) return null;
+  return (
+    <Suspense fallback={null}>
+      <LazyRoleSimulatorBar activePath={activePath} />
+    </Suspense>
+  );
+}
+
+function LazyToastViewportSlot(): React.JSX.Element | null {
+  const { toasts } = useOverlayState();
+  const [everShown, setEverShown] = useState<boolean>(false);
+  useSafeEffect(() => {
+    if (toasts.length > 0 && !everShown) {
+      setEverShown(true);
+    }
+  }, [everShown, toasts.length]);
+  if (!everShown && toasts.length === 0) return null;
+  return (
+    <Suspense fallback={null}>
+      <LazyToastViewport />
+    </Suspense>
+  );
+}
+
+function StaticNotificationBellFallback({
+  onActivate,
+}: {
+  onActivate?: () => void;
+}): React.JSX.Element {
+  return (
+    <div className="pl-bell-wrap">
+      <button
+        type="button"
+        className="pl-btn-glass pl-bell-btn"
+        aria-label="Notificaciones"
+        aria-haspopup="dialog"
+        aria-expanded={false}
+        data-notifications-trigger=""
+        onPointerEnter={onActivate}
+        onPointerDown={onActivate}
+        onFocus={onActivate}
+        onClick={onActivate}
+      >
+        <MaestroIcon name="bell" size={17} />
+      </button>
+    </div>
+  );
+}
+
+function LazyNotificationBellSlot(): React.JSX.Element {
+  const [hydrated, setHydrated] = useState<boolean>(false);
+  const activate = () => setHydrated(true);
+
+  useSafeEffect(() => {
+    if (hydrated || typeof window === "undefined") return;
+    if (
+      typeof window.requestIdleCallback === "function" &&
+      typeof window.cancelIdleCallback === "function"
+    ) {
+      const id = window.requestIdleCallback(() => setHydrated(true), { timeout: 1_800 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const timer = window.setTimeout(() => setHydrated(true), 900);
+    return () => window.clearTimeout(timer);
+  }, [hydrated]);
+
+  if (!hydrated) {
+    return <StaticNotificationBellFallback onActivate={activate} />;
+  }
+  return (
+    <Suspense fallback={<StaticNotificationBellFallback />}>
+      <LazyNotificationBell />
+    </Suspense>
+  );
+}
+
+function summarizeHeaderRecord(entries: readonly JournalEntry[]): {
+  readonly settled: number;
+  readonly won: number;
+  readonly open: number;
+  readonly netUnits: number;
+} {
+  let settled = 0;
+  let won = 0;
+  let open = 0;
+  let netUnits = 0;
+  for (const entry of entries) {
+    if (entry.status === "pending") {
+      open += 1;
+      continue;
+    }
+    if (entry.status === "won") {
+      settled += 1;
+      won += 1;
+      netUnits += entry.units * (entry.userDecimal - 1);
+    } else if (entry.status === "lost") {
+      settled += 1;
+      netUnits -= entry.units;
+    }
+  }
+  return { settled, won, open, netUnits };
+}
+
+function formatHeaderUnits(units: number): string {
+  const rounded = Math.round(units * 10) / 10;
+  if (rounded === 0) return "0.0u";
+  return `${rounded > 0 ? "+" : "−"}${Math.abs(rounded).toFixed(1)}u`;
 }
 
 function LazyAppOverlays({ inClubApp }: { inClubApp: boolean }): React.JSX.Element {
@@ -465,12 +588,12 @@ function AtmosphereStageImpl({
           <>
             <FloatingQuickJumpBar activePath={activePath} />
             {activePath !== "/app/parlays" ? <LazyParlayDockSlot /> : null}
-            <RoleSimulatorBar activePath={activePath} />
+            <LazyRoleSimulatorSlot activePath={activePath} />
           </>
         ) : null}
         <LazyAppOverlays inClubApp={inClubApp} />
         <NetworkAndSwBanners />
-        <ToastViewport />
+        <LazyToastViewportSlot />
       </div>
     </EmblemSurfaceProvider>
   );
@@ -887,7 +1010,7 @@ function ClubWorkspaceShellImpl({
       menu.removeEventListener("toggle", onToggle);
     };
   }, []);
-  const ownRecord = useMemo(() => profileRecord(journal), [journal]);
+  const ownRecord = useMemo(() => summarizeHeaderRecord(journal), [journal]);
   const showHeaderRecord = (viewerRole !== "tipster" || Boolean(viewerIdentity)) && ownRecord.settled > 0;
   const showHeaderOpen = (viewerRole !== "tipster" || Boolean(viewerIdentity)) && ownRecord.open > 0;
   const profileMenuGroups = useMemo(() => {
@@ -1157,7 +1280,7 @@ function ClubWorkspaceShellImpl({
             </div>
 
             <div className="flex items-center gap-2 shrink-0">
-            <NotificationBell />
+            <LazyNotificationBellSlot />
 
             <button
               ref={profileTriggerRef}
@@ -1364,7 +1487,7 @@ function ClubWorkspaceShellImpl({
                         {showHeaderRecord ? (
                           <>
                             <span className={ownRecord.netUnits >= 0 ? "pl-tone-pos" : "pl-tone-neg"}>
-                              {formatUnits(ownRecord.netUnits)}
+                              {formatHeaderUnits(ownRecord.netUnits)}
                             </span>
                             <small>
                               {ownRecord.won} de {ownRecord.settled}

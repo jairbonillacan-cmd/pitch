@@ -10,7 +10,7 @@ import {
   getOfficialEspnTeamLogoUrl,
   getResolvedTeamEmblem,
   hasLeagueAsset,
-} from "@pitchlab/sports-assets";
+} from "@pitchlab/sports-assets/client";
 import { useSafeEffect } from "./platform/hooks/useSafeEffect";
 export {
   PBar,

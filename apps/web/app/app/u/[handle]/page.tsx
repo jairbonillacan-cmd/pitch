@@ -1,4 +1,5 @@
 import "../../../club-account-pages.css";
+import "../../../badges.css";
 import "../../../community-v2.css";
 import "../../../community-social.css";
 import "../../../daily-calendar.css";
