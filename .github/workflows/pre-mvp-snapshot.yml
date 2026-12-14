@@ -11,6 +11,10 @@ on:
     - cron: "30 16,21 * * 0,6"
     # Cierre nocturno diario de marcadores finales (NBA/NHL todos los días + NFL/Liga MX)
     - cron: "30 4 * * *"
+    # NFL sin marcador en vivo: cierre tras juegos tempranos/tardíos del domingo y tras SNF/MNF/TNF
+    - cron: "10 22 * * 0"
+    - cron: "15 1 * * 1"
+    - cron: "45 5 * * 1,2,5"
   workflow_dispatch:
     inputs:
       mode:
