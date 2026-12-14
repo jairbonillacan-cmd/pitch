@@ -952,9 +952,17 @@ describe("Fase 2B · Centro Único de Avisos, Onboarding 20 s y Glosario Inline"
     });
   });
 
-  it("respeta guardrails estáticos y CSS en GlossaryHint.tsx y alerts-referees.css", () => {
+  it("respeta guardrails estáticos y CSS en GlossaryHint.tsx, shell-ergonomics.css y alerts-referees.css", () => {
     const glossarySrc = fs.readFileSync(
       path.join(REPO_ROOT, "packages/ui/src/platform/components/GlossaryHint.tsx"),
+      "utf8",
+    );
+    const shellCss = fs.readFileSync(
+      path.join(REPO_ROOT, "apps/web/app/shell-ergonomics.css"),
+      "utf8",
+    );
+    const appLayout = fs.readFileSync(
+      path.join(REPO_ROOT, "apps/web/app/app/layout.tsx"),
       "utf8",
     );
     const alertsCss = fs.readFileSync(
@@ -967,9 +975,17 @@ describe("Fase 2B · Centro Único de Avisos, Onboarding 20 s y Glosario Inline"
     expect(glossarySrc).not.toMatch(/\bas\s+any\b|\bas\s+unknown\s+as\b/);
     expect(glossarySrc).not.toMatch(/(?<![.\w$])Number\s*\(/);
 
-    expect(alertsCss).toContain(".pl-avisos-bar");
-    expect(alertsCss).toContain(".pl-avisos-tab");
-    expect(alertsCss).toContain(".pl-glossary-popover");
+    expect(appLayout).toContain("../shell-ergonomics.css");
+    expect(shellCss).toContain(".pl-avisos-bar");
+    expect(shellCss).toContain(".pl-avisos-tab");
+    expect(shellCss).toContain(".pl-glossary-popover");
+    expect(shellCss).toContain("min-inline-size: 44px");
+    expect(shellCss).toContain("min-block-size: 44px");
+    expect(shellCss).not.toMatch(/backdrop-filter/i);
+    expect(shellCss).not.toMatch(/transition[^;{}]*box-shadow/i);
+    expect(shellCss).not.toMatch(/#[0-9a-fA-F]{3,8}\b/);
+    expect(shellCss).not.toMatch(/sofascore/i);
+
     expect(alertsCss).toContain("min-inline-size: 44px");
     expect(alertsCss).toContain("min-block-size: 44px");
     expect(alertsCss).not.toMatch(/backdrop-filter/i);

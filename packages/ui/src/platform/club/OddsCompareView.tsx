@@ -53,6 +53,7 @@ import {
   classifyOddsMovement,
   type OddsMovementKind,
 } from "./picks/BookmakerComparePill";
+import { PicksWorkspaceNav } from "./picks/PicksWorkspaceNav";
 
 const INITIAL_MATRIX_ROWS = 18;
 const MAX_MATRIX_BOOKS = 3;
@@ -1065,6 +1066,7 @@ export function OddsCompareClubView(): React.JSX.Element {
     <AtmosphereStage activePath="/app/momios">
       <ClubWorkspaceShell activePath="/app/momios">
         <div className="pl-mc-page" data-odds-spacetime-anchored="v5.1">
+          <PicksWorkspaceNav active="momios" />
           <header className="pl-mc-hero">
             <div className="pl-mc-hero-copy">
               <div className="pl-mc-title-row">

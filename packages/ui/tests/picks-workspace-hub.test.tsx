@@ -5,6 +5,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { asLeagueId } from "@pitchlab/contracts";
 import { HistorialClubView } from "../src/platform/club/HistorialClubView";
+import { OddsCompareClubView } from "../src/platform/club/OddsCompareView";
 import { PicksFinderClubView } from "../src/platform/club/PicksFinderView";
 import { PropsLabClubView } from "../src/platform/club/PropsLabClubView";
 import { PicksFilterRail, type PicksFilterRailProps } from "../src/platform/club/picks/PicksFilterRail";
@@ -165,7 +166,7 @@ describe("PicksWorkspaceNav y Hub Unificado de Picks (Fase 2A)", () => {
     }
   });
 
-  it("monta PicksWorkspaceNav en PicksFinderClubView, PropsLabClubView e HistorialClubView preservando títulos y Cero-Fuga", () => {
+  it("monta PicksWorkspaceNav en PicksFinderClubView, PropsLabClubView, OddsCompareClubView e HistorialClubView preservando títulos y Cero-Fuga", () => {
     const dataset = buildHubDataset();
 
     const picksHtml = renderToStaticMarkup(
@@ -226,6 +227,19 @@ describe("PicksWorkspaceNav y Hub Unificado de Picks (Fase 2A)", () => {
     expect(propsVisitorHtml).toContain('aria-current="page" data-picks-workspace-tab="jugadores"');
     expect(propsVisitorHtml).toContain('data-cero-fuga-lock="props-lab"');
     expect(propsVisitorHtml).not.toContain("Jugador Secreto");
+
+    const momiosHtml = renderToStaticMarkup(
+      <PlatformProvider dataset={dataset} initialRole="member">
+        <OddsCompareClubView />
+      </PlatformProvider>,
+    );
+    expect(momiosHtml).toContain('aria-label="Secciones de Picks"');
+    expect(momiosHtml).toContain('aria-current="page" data-picks-workspace-tab="momios"');
+    expect(momiosHtml).toContain(">Compara tu momio</h1>");
+    expect(momiosHtml).toContain('href="/app/picks"');
+    expect(momiosHtml).toContain('href="/app/props"');
+    expect(momiosHtml).toContain('href="/app/momios"');
+    expect(momiosHtml).toContain('href="/app/historial"');
 
     const histHtml = renderToStaticMarkup(
       <PlatformProvider dataset={dataset} initialRole="member">
@@ -346,20 +360,18 @@ describe("PicksWorkspaceNav y Hub Unificado de Picks (Fase 2A)", () => {
     expect(html).toContain(">Combinar<");
   });
 
-  it("picks-screener.css registra estilos @layer components sin backdrop-filter ni transición box-shadow", () => {
-    const cssPath = path.resolve(
-      process.cwd(),
-      "..",
-      "..",
-      "apps",
-      "web",
-      "app",
-      "picks-screener.css",
-    );
-    const css = readFileSync(cssPath, "utf8");
+  it("shell-ergonomics.css y picks-screener.css registran estilos @layer components sin backdrop-filter ni transición box-shadow", () => {
+    const appDir = path.resolve(process.cwd(), "..", "..", "apps", "web", "app");
+    const shellCss = readFileSync(path.join(appDir, "shell-ergonomics.css"), "utf8");
+    const appLayout = readFileSync(path.join(appDir, "app", "layout.tsx"), "utf8");
+    const css = readFileSync(path.join(appDir, "picks-screener.css"), "utf8");
+    expect(appLayout).toContain("../shell-ergonomics.css");
+    expect(shellCss).toContain("@layer components");
+    expect(shellCss).toContain(".pl-picks-ws-nav");
+    expect(shellCss).toContain('.pl-picks-ws-link[aria-current="page"]');
+    expect(shellCss).not.toMatch(/backdrop-filter\s*:/i);
+    expect(shellCss).not.toMatch(/transition[^;]*box-shadow/i);
     expect(css).toContain("@layer components");
-    expect(css).toContain(".pl-picks-ws-nav");
-    expect(css).toContain('.pl-picks-ws-link[aria-current="page"]');
     expect(css).toContain(".pl-scr-adv-group");
     expect(css).toContain(".pl-scr-adv-summary");
     expect(css).toContain(".pl-scr-adv-badge");

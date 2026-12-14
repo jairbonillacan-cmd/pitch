@@ -646,7 +646,7 @@ describe("PitchLab Spacetime Suite v3.0 & Liquid Glass Platform v4", () => {
     const value = game.picks.find((p) => p.category === "valor");
     if (value) {
       expect(value.marketDecimal).toBe(2.1);
-      expect(value.engineName).toBe("Motor Spacetime");
+      expect(value.engineName).toBe("Geodesic");
     }
     expect(game.preGame.moneyFlow?.homeShare).toBe(45);
     expect(game.preGame.absences).toHaveLength(1);

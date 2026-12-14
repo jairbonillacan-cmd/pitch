@@ -19,103 +19,6 @@
   overflow-x: clip;
 }
 
-.pl-picks-ws-nav {
-  min-inline-size: 0;
-  max-inline-size: 100%;
-  border-block-end: 1px solid var(--pl-border);
-}
-
-.pl-picks-ws-list {
-  display: flex;
-  flex-wrap: nowrap;
-  align-items: center;
-  gap: 4px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  min-inline-size: 0;
-  max-inline-size: 100%;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: inline proximity;
-  scrollbar-width: none;
-}
-
-.pl-picks-ws-list::-webkit-scrollbar {
-  display: none;
-}
-
-.pl-picks-ws-item {
-  flex: 0 0 auto;
-  scroll-snap-align: start;
-}
-
-.pl-picks-ws-link {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-inline-size: 44px;
-  min-block-size: 44px;
-  padding: 0 12px;
-  border-radius: 6px 6px 0 0;
-  background: transparent;
-  color: var(--pl-text-secondary);
-  font-size: 0.8125rem;
-  font-weight: 650;
-  line-height: 1;
-  text-decoration: none;
-  white-space: nowrap;
-  user-select: none;
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-  transition:
-    background-color var(--time-fast, 120ms) ease,
-    color var(--time-fast, 120ms) ease;
-}
-
-.pl-picks-ws-link:hover {
-  background: var(--pl-surface-hover);
-  color: var(--pl-text);
-}
-
-.pl-picks-ws-link:focus-visible {
-  outline: 2px solid var(--pl-brand);
-  outline-offset: -2px;
-}
-
-.pl-picks-ws-link[aria-current="page"] {
-  background: var(--pl-surface-elevated);
-  color: var(--pl-text);
-  font-weight: 750;
-}
-
-.pl-picks-ws-link[aria-current="page"]::after {
-  content: "";
-  position: absolute;
-  inset-inline: 8px;
-  inset-block-end: 0;
-  block-size: 2px;
-  background: var(--pl-brand);
-}
-
-.pl-picks-ws-icon {
-  flex: none;
-  object-fit: contain;
-}
-
-@media (forced-colors: active) {
-  .pl-picks-ws-link[aria-current="page"] {
-    color: HighlightText;
-    background: Highlight;
-  }
-
-  .pl-picks-ws-link[aria-current="page"]::after {
-    background: HighlightText;
-  }
-}
-
 .pl-scr-topbar {
   display: flex;
   flex-wrap: wrap;
@@ -3944,8 +3847,7 @@
   .pl-scr-acc-summary,
   .pl-scr-adv-summary,
   .pl-scr-rail-prefs-link,
-  .pl-scr-load-more-game,
-  .pl-picks-ws-link {
+  .pl-scr-load-more-game {
     min-block-size: 36px;
   }
 
@@ -3995,7 +3897,6 @@
   .pl-scr-toggle-row,
   .pl-scr-acc-summary,
   .pl-scr-adv-summary,
-  .pl-picks-ws-link,
   .pl-scr-reset-btn,
   .pl-scr-chev,
   .pl-scr-group-count-btn,
