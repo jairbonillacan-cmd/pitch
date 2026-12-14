@@ -57,6 +57,17 @@ export function AuthSurfaceV4({
   );
 }
 
+const POPULAR_MX_LEAGUE_IDS: readonly string[] = [
+  "liga-mx",
+  "nfl",
+  "premier-league",
+  "champions-league",
+  "laliga",
+  "nba",
+  "mlb",
+  "nhl",
+];
+
 export function OnboardingSurfaceV4({
   hasSession = false,
 }: {
@@ -64,6 +75,33 @@ export function OnboardingSurfaceV4({
 } = {}): React.JSX.Element {
   const { rawDataset, dataset, favoriteLeagues, riskPreference, oddsFormat, unitMxn, hasAccountSession, viewerRole, accountsEnabled } = usePlatformCore();
   const { setFavoriteLeagues, setRiskPreference, setOddsFormat, setUnitMxn, openBetaPin, navigateTo, pushToast } = usePlatformActions();
+  const [showAllLeagues, setShowAllLeagues] = useState<boolean>(false);
+  const [showOptionalSettings, setShowOptionalSettings] = useState<boolean>(false);
+
+  const { popularLeagues, extraLeagues } = useMemo(() => {
+    const byId = new Map(dataset.leagues.map((lg) => [String(lg.league), lg]));
+    const popular: typeof dataset.leagues = [];
+    const popularSet = new Set<string>();
+    for (const id of POPULAR_MX_LEAGUE_IDS) {
+      const match = byId.get(id);
+      if (match) {
+        popular.push(match);
+        popularSet.add(id);
+      }
+    }
+    if (popular.length === 0) {
+      return {
+        popularLeagues: dataset.leagues.slice(0, 8),
+        extraLeagues: dataset.leagues.slice(8),
+      };
+    }
+    return {
+      popularLeagues: popular,
+      extraLeagues: dataset.leagues.filter((lg) => !popularSet.has(String(lg.league))),
+    };
+  }, [dataset.leagues]);
+
+  const visibleLeagues = showAllLeagues ? [...popularLeagues, ...extraLeagues] : popularLeagues;
 
   useSafeEffect(() => {
     if (!accountsEnabled || typeof window === "undefined") return;
@@ -165,19 +203,25 @@ export function OnboardingSurfaceV4({
             </div>
 
             <div className="space-y-3">
-              <h2 className="m-0 text-base font-extrabold">
-                1. Elige tus ligas prioritarias
-              </h2>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-                {dataset.leagues.map((lg) => {
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h2 className="m-0 text-base font-extrabold">
+                  1. Elige tus ligas prioritarias
+                </h2>
+                <span className="text-xs font-medium" style={{ color: "var(--pl-text-muted)" }}>
+                  Las más seguidas primero
+                </span>
+              </div>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5" data-onboarding-leagues="">
+                {visibleLeagues.map((lg) => {
                   const active = favoriteLeagues.includes(lg.league);
                   return (
                     <button
                       key={lg.league}
                       type="button"
+                      data-league-id={lg.league}
                       aria-pressed={active}
                       onClick={() => toggleLeague(lg.league)}
-                      className="glass-ring rounded-xl p-3 text-left flex items-center justify-between gap-2 cursor-pointer border-0"
+                      className="glass-ring rounded-xl p-3 min-h-11 text-left flex items-center justify-between gap-2 cursor-pointer border-0"
                       style={{
                         background: active
                           ? "var(--pl-surface-active)"
@@ -200,125 +244,181 @@ export function OnboardingSurfaceV4({
                   );
                 })}
               </div>
-            </div>
-
-            <div className="ticket-perf" />
-
-            <div className="space-y-3">
-              <h2 className="m-0 text-base font-extrabold">
-                2. Tu perfil de riesgo predeterminado
-              </h2>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                {(
-                  [
-                    {
-                      id: "conservador",
-                      title: "Conservador",
-                      desc: "Alta probabilidad (~72–86 %), dobles oportunidades y líneas protegidas.",
-                    },
-                    {
-                      id: "medio",
-                      title: "Balanceado Medio",
-                      desc: "Picks de 56–71 % con algo de ventaja sobre el momio.",
-                    },
-                    {
-                      id: "arriesgado",
-                      title: "Agresivo · Valor",
-                      desc: "Momios altos (+105 o más) donde el modelo ve valor.",
-                    },
-                  ] as Array<{ id: RiskBand; title: string; desc: string }>
-                ).map((opt) => {
-                  const active = riskPreference === opt.id;
-                  return (
-                    <button
-                      key={opt.id}
-                      type="button"
-                      aria-pressed={active}
-                      onClick={() => setRiskPreference(opt.id)}
-                      className="glass-ring rounded-xl p-4 text-left space-y-1.5 cursor-pointer border-0"
+              {extraLeagues.length > 0 ? (
+                <div className="pt-0.5">
+                  <button
+                    type="button"
+                    aria-expanded={showAllLeagues}
+                    data-onboarding-toggle-leagues=""
+                    onClick={() => setShowAllLeagues((prev) => !prev)}
+                    className="pl-btn-glass glass-ring text-xs min-h-11 px-3.5"
+                  >
+                    <span>
+                      {showAllLeagues
+                        ? "Mostrar solo las populares"
+                        : `Ver todas las competencias (${dataset.leagues.length})`}
+                    </span>
+                    <MaestroIcon
+                      name="chevronDown"
+                      size={13}
                       style={{
-                        background: active
-                          ? "var(--pl-surface-active)"
-                          : "var(--pl-surface)",
-                        color: "var(--pl-text)",
+                        transform: showAllLeagues ? "rotate(180deg)" : undefined,
+                        transition: "transform 160ms ease",
                       }}
-                    >
-                      <div className="flex items-center justify-between gap-2">
-                        <strong className="text-sm font-bold">{opt.title}</strong>
-                        {active ? (
-                          <MaestroIcon
-                            name="check"
-                            size={14}
-                            style={{ color: "var(--pl-success)" }}
-                          />
-                        ) : null}
-                      </div>
-                      <p
-                        className="m-0 text-xs leading-relaxed"
-                        style={{ color: "var(--pl-text-secondary)" }}
-                      >
-                        {opt.desc}
-                      </p>
-                    </button>
-                  );
-                })}
-              </div>
+                    />
+                  </button>
+                </div>
+              ) : null}
             </div>
 
             <div className="ticket-perf" />
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="space-y-2">
-                <h2 className="m-0 text-sm font-extrabold">
-                  3. Cuánto vale 1 unidad (MXN)
-                </h2>
-                <div
-                  className="seg-well glass-ring w-full"
-                  role="group"
-                  aria-label="Cuánto vale 1 unidad en pesos mexicanos"
+            <div className="space-y-2.5">
+              <h2 className="m-0 text-base font-extrabold">
+                2. Formato de momio
+              </h2>
+              <div
+                className="seg-well glass-ring w-full"
+                role="group"
+                aria-label="Formato preferido de momio"
+              >
+                <button
+                  type="button"
+                  className="seg-btn flex-1 justify-center min-h-11 text-xs"
+                  aria-pressed={oddsFormat === "american"}
+                  onClick={() => setOddsFormat("american")}
                 >
-                  {[100, 250, 500, 1000].map((amount) => (
-                    <button
-                      key={amount}
-                      type="button"
-                      className="seg-btn flex-1 justify-center num text-xs"
-                      aria-pressed={unitMxn === amount}
-                      onClick={() => setUnitMxn(amount)}
-                    >
-                      ${amount.toLocaleString("es-MX")}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <div className="space-y-2">
-                <h2 className="m-0 text-sm font-extrabold">
-                  Formato de momio
-                </h2>
-                <div
-                  className="seg-well glass-ring w-full"
-                  role="group"
-                  aria-label="Formato preferido de momio"
+                  Americano −110
+                </button>
+                <button
+                  type="button"
+                  className="seg-btn flex-1 justify-center min-h-11 text-xs"
+                  aria-pressed={oddsFormat === "decimal"}
+                  onClick={() => setOddsFormat("decimal")}
                 >
-                  <button
-                    type="button"
-                    className="seg-btn flex-1 justify-center text-xs"
-                    aria-pressed={oddsFormat === "american"}
-                    onClick={() => setOddsFormat("american")}
-                  >
-                    Americano (-110 / +125)
-                  </button>
-                  <button
-                    type="button"
-                    className="seg-btn flex-1 justify-center text-xs"
-                    aria-pressed={oddsFormat === "decimal"}
-                    onClick={() => setOddsFormat("decimal")}
-                  >
-                    Decimal (1.91 / 2.25)
-                  </button>
-                </div>
+                  Decimal 1.91
+                </button>
               </div>
             </div>
+
+            <details
+              className="glass-ring rounded-xl overflow-hidden"
+              data-onboarding-optional=""
+              open={showOptionalSettings}
+              onToggle={(event) => setShowOptionalSettings(event.currentTarget.open)}
+              style={{ background: "var(--pl-surface)" }}
+            >
+              <summary
+                className="list-none [&::-webkit-details-marker]:hidden flex items-center gap-2.5 min-h-11 px-4 py-3 cursor-pointer select-none text-sm font-bold"
+                style={{ color: "var(--pl-text)" }}
+              >
+                <MaestroIcon
+                  name="chevronRight"
+                  size={14}
+                  style={{
+                    transform: showOptionalSettings ? "rotate(90deg)" : undefined,
+                    transition: "transform 160ms ease",
+                  }}
+                />
+                <span>Ajustes opcionales: perfil de riesgo y unidades</span>
+              </summary>
+
+              <div
+                className="p-4 pt-3 space-y-5 border-t"
+                style={{ borderColor: "var(--pl-border)" }}
+              >
+                <div className="space-y-3">
+                  <h3 className="m-0 text-sm font-extrabold">
+                    Tu perfil de riesgo predeterminado
+                  </h3>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    {(
+                      [
+                        {
+                          id: "conservador",
+                          title: "Conservador",
+                          desc: "Alta probabilidad (~72–86 %), dobles oportunidades y líneas protegidas.",
+                        },
+                        {
+                          id: "medio",
+                          title: "Balanceado Medio",
+                          desc: "Picks de 56–71 % con algo de ventaja sobre el momio.",
+                        },
+                        {
+                          id: "arriesgado",
+                          title: "Agresivo · Valor",
+                          desc: "Momios altos (+105 o más) donde el modelo ve valor.",
+                        },
+                      ] as Array<{ id: RiskBand; title: string; desc: string }>
+                    ).map((opt) => {
+                      const active = riskPreference === opt.id;
+                      return (
+                        <button
+                          key={opt.id}
+                          type="button"
+                          aria-pressed={active}
+                          onClick={() => setRiskPreference(opt.id)}
+                          className="glass-ring rounded-xl p-4 min-h-11 text-left space-y-1.5 cursor-pointer border-0"
+                          style={{
+                            background: active
+                              ? "var(--pl-surface-active)"
+                              : "var(--pl-surface-elevated)",
+                            color: "var(--pl-text)",
+                          }}
+                        >
+                          <div className="flex items-center justify-between gap-2">
+                            <strong className="text-sm font-bold">{opt.title}</strong>
+                            {active ? (
+                              <MaestroIcon
+                                name="check"
+                                size={14}
+                                style={{ color: "var(--pl-success)" }}
+                              />
+                            ) : null}
+                          </div>
+                          <p
+                            className="m-0 text-xs leading-relaxed"
+                            style={{ color: "var(--pl-text-secondary)" }}
+                          >
+                            {opt.desc}
+                          </p>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <div className="space-y-2">
+                  <h3 className="m-0 text-sm font-extrabold">
+                    Cuánto vale 1 unidad (MXN)
+                  </h3>
+                  <p
+                    className="m-0 text-xs leading-relaxed"
+                    style={{ color: "var(--pl-text-secondary)" }}
+                  >
+                    Una unidad (1u) es tu tamaño base de apuesta para llevar control y comparar
+                    resultados sin mostrar dinero real.
+                  </p>
+                  <div
+                    className="seg-well glass-ring w-full"
+                    role="group"
+                    aria-label="Cuánto vale 1 unidad en pesos mexicanos"
+                  >
+                    {[100, 250, 500, 1000].map((amount) => (
+                      <button
+                        key={amount}
+                        type="button"
+                        className="seg-btn flex-1 justify-center min-h-11 num text-xs"
+                        aria-pressed={unitMxn === amount}
+                        onClick={() => setUnitMxn(amount)}
+                      >
+                        ${amount.toLocaleString("es-MX")}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </details>
 
             <div
               className="glass-ring rounded-xl p-4 space-y-2.5 text-xs"
@@ -656,7 +756,7 @@ export function PublicSharedPickSurface({
                         <strong style={{ color: "var(--share-card-accent)" }}>
                           {(unlockedPick.p * 100).toFixed(1)} %
                         </strong>{" "}
-                        · Cuota justa{" "}
+                        · Momio justo{" "}
                         <strong>{formatOddsValue(unlockedPick.fairDecimal, oddsFormat)}</strong>
                       </span>
                       {unlockedPick.marketDecimal !== null ? (

@@ -2,6 +2,7 @@
 
 import React, { Suspense, lazy, useCallback, useMemo, useRef, useState } from "react";
 import { Button, SofascoreCard } from "../../components/ui/primitives";
+import { GlossaryHint } from "../components/GlossaryHint";
 import { MaestroIcon, type MaestroIconName } from "../components/MaestroPrimitives";
 import { AtmosphereStage, ClubWorkspaceShell } from "../components/ShellChrome";
 import {
@@ -216,6 +217,7 @@ export function BitacoraClubView({
     openShareTicket,
     pushToast,
     navigateTo,
+    prefetchRoute,
   } = usePlatformActions();
   const journal = useJournalEntries();
   const watchlistGameIds = useWatchlistGameIds();
@@ -353,6 +355,7 @@ export function BitacoraClubView({
   );
 
   const ownHandle = ownHandleFor(viewerIdentity, viewerRole);
+  const publicProfileHref = `/app/u/${encodeURIComponent(ownHandle)}`;
 
   const handleSaveBankroll = useCallback(
     (nextMxn: number | null) => {
@@ -620,6 +623,57 @@ export function BitacoraClubView({
     navigateTo("/verificacion");
   }, [navigateTo]);
 
+  const handleOpenPublicProfile = useCallback(
+    (event: React.MouseEvent<HTMLElement>) => {
+      if (
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey
+      ) {
+        return;
+      }
+      event.preventDefault();
+      navigateTo(publicProfileHref);
+    },
+    [navigateTo, publicProfileHref],
+  );
+
+  const handleOpenHomeLink = useCallback(
+    (event: React.MouseEvent<HTMLElement>) => {
+      if (
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey
+      ) {
+        return;
+      }
+      event.preventDefault();
+      navigateTo("/app");
+    },
+    [navigateTo],
+  );
+
+  const handleOpenPicksLink = useCallback(
+    (event: React.MouseEvent<HTMLElement>) => {
+      if (
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey
+      ) {
+        return;
+      }
+      event.preventDefault();
+      navigateTo("/app/picks");
+    },
+    [navigateTo],
+  );
+
   const handleCloseWinningEntry = useCallback(() => {
     setWinningEntry(null);
   }, []);
@@ -639,8 +693,9 @@ export function BitacoraClubView({
                   </span>
                 </div>
                 <p className="pl-rec-sub [text-wrap:pretty]">
-                  Tus picks y parlays en unidades (0.25u a 5.00u), calificados con el marcador
-                  oficial. Tú decides qué se ve en tu perfil público.
+                  Tus picks y parlays en unidades (0.25u a 5.00u){" "}
+                  <GlossaryHint term="unidades" />, calificados con el marcador oficial. Tú decides
+                  qué se ve en tu perfil público.
                 </p>
                 <div className="pl-rec-sync-row">
                   <p className="pl-rec-sync" data-local-storage-note="">
@@ -693,6 +748,20 @@ export function BitacoraClubView({
                 <Button
                   variant="secondary"
                   size="sm"
+                  render={<a href={publicProfileHref} />}
+                  nativeButton={false}
+                  data-public-profile-cta=""
+                  onPointerEnter={() => prefetchRoute(publicProfileHref)}
+                  onFocus={() => prefetchRoute(publicProfileHref)}
+                  onClick={handleOpenPublicProfile}
+                >
+                  <MaestroIcon name="user" size={14} />
+                  <span>Ver mi perfil público</span>
+                </Button>
+
+                <Button
+                  variant="secondary"
+                  size="sm"
                   onClick={() => exportJournalCsv()}
                 >
                   <MaestroIcon name="download" size={14} />
@@ -711,9 +780,11 @@ export function BitacoraClubView({
                   className={`pl-sf-kpi-item is-${item.tone}`}
                   data-pl-sf-kpi-tone={item.tone}
                 >
-                  <dt className="pl-sf-kpi-label pl-rec-kpi-label">
+                  <dt className="pl-sf-kpi-label pl-rec-kpi-label overflow-visible">
                     <MaestroIcon name={item.icon} size={14} />
                     <span>{item.label}</span>
+                    {item.id === "saldo" ? <GlossaryHint term="unidades" /> : null}
+                    {item.id === "rendimiento" ? <GlossaryHint term="clv" align="end" /> : null}
                   </dt>
                   <dd className="pl-sf-kpi-value-row num">
                     <span className="pl-sf-kpi-value">{item.value}</span>
@@ -733,6 +804,100 @@ export function BitacoraClubView({
               </p>
             ) : null}
           </SofascoreCard>
+
+          {journal.length === 0 ? (
+            <SofascoreCard
+              as="section"
+              density="compact"
+              title="Empieza en 1 minuto"
+              meta="3 pasos"
+              className="pl-rec-quickstart"
+            >
+              <div className="flex flex-col gap-3" data-record-quickstart="">
+                <ol className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 m-0 p-0 list-none">
+                  <li
+                    className="rounded-xl p-3 border flex items-start gap-2.5"
+                    style={{
+                      background: "var(--pl-surface-elevated)",
+                      borderColor: "var(--pl-border)",
+                    }}
+                  >
+                    <span className="pl-pill pl-pill--brand num shrink-0" aria-hidden="true">
+                      1
+                    </span>
+                    <span
+                      className="text-xs sm:text-sm font-semibold leading-snug"
+                      style={{ color: "var(--pl-text)" }}
+                    >
+                      Abre un partido en Hoy
+                    </span>
+                  </li>
+                  <li
+                    className="rounded-xl p-3 border flex items-start gap-2.5"
+                    style={{
+                      background: "var(--pl-surface-elevated)",
+                      borderColor: "var(--pl-border)",
+                    }}
+                  >
+                    <span className="pl-pill pl-pill--brand num shrink-0" aria-hidden="true">
+                      2
+                    </span>
+                    <span
+                      className="text-xs sm:text-sm font-semibold leading-snug inline-flex flex-wrap items-center gap-1"
+                      style={{ color: "var(--pl-text)" }}
+                    >
+                      <span>Compara tu momio contra el momio justo</span>
+                      <GlossaryHint term="momio_justo" />
+                    </span>
+                  </li>
+                  <li
+                    className="rounded-xl p-3 border flex items-start gap-2.5"
+                    style={{
+                      background: "var(--pl-surface-elevated)",
+                      borderColor: "var(--pl-border)",
+                    }}
+                  >
+                    <span className="pl-pill pl-pill--brand num shrink-0" aria-hidden="true">
+                      3
+                    </span>
+                    <span
+                      className="text-xs sm:text-sm font-semibold leading-snug inline-flex flex-wrap items-center gap-1"
+                      style={{ color: "var(--pl-text)" }}
+                    >
+                      <span>Guarda tu primer pick</span>
+                      <GlossaryHint term="sellar" align="end" />
+                    </span>
+                  </li>
+                </ol>
+                <div className="flex flex-wrap items-center gap-2">
+                  <Button
+                    variant="primary"
+                    size="sm"
+                    render={<a href="/app" />}
+                    nativeButton={false}
+                    onPointerEnter={() => prefetchRoute("/app")}
+                    onFocus={() => prefetchRoute("/app")}
+                    onClick={handleOpenHomeLink}
+                  >
+                    <span>Explorar partidos en Hoy</span>
+                    <MaestroIcon name="arrowRight" size={14} />
+                  </Button>
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    render={<a href="/app/picks" />}
+                    nativeButton={false}
+                    onPointerEnter={() => prefetchRoute("/app/picks")}
+                    onFocus={() => prefetchRoute("/app/picks")}
+                    onClick={handleOpenPicksLink}
+                  >
+                    <span>Ver picks de hoy</span>
+                    <MaestroIcon name="target-picks" size={14} />
+                  </Button>
+                </div>
+              </div>
+            </SofascoreCard>
+          ) : null}
 
           <div
             role="tablist"

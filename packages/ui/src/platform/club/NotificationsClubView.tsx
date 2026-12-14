@@ -125,9 +125,74 @@ export function NotificationsClubView({
     else if (typeof window !== "undefined") window.location.assign(href);
   };
 
+  const handleAvisosNavClick = (
+    event: React.MouseEvent<HTMLAnchorElement>,
+    href: string,
+  ): void => {
+    if (
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    ) {
+      return;
+    }
+    const safeHref = sanitizeInternalHref(href);
+    if (!safeHref) return;
+    if (actions) {
+      event.preventDefault();
+      actions.navigateTo(safeHref);
+    }
+  };
+
+  const avisosNav = (
+    <nav
+      aria-label="Centro de avisos"
+      className="pl-avisos-bar flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[var(--pl-border)]"
+      data-avisos-nav="bandeja"
+    >
+      <div className="pl-avisos-tabs inline-flex items-center gap-1 p-[3px] rounded-[10px] border border-[var(--pl-border)] bg-[var(--pl-surface-elevated)] max-w-full overflow-x-auto">
+        <a
+          href="/app/notifications"
+          aria-current="page"
+          data-active="true"
+          className="pl-avisos-tab inline-flex items-center justify-center gap-1.5 min-h-11 [@media(min-width:768px)_and_(pointer:fine)]:min-h-9 px-3.5 rounded-[7px] border border-[var(--pl-border-strong)] bg-[var(--pl-surface)] text-[var(--pl-text)] text-xs font-bold whitespace-nowrap no-underline"
+          onPointerEnter={() => actions?.prefetchRoute("/app/notifications")}
+          onFocus={() => actions?.prefetchRoute("/app/notifications")}
+          onClick={(event) => handleAvisosNavClick(event, "/app/notifications")}
+        >
+          <MaestroIcon name="bell" size={14} />
+          <span>Bandeja</span>
+        </a>
+        <a
+          href="/app/alertas"
+          className="pl-avisos-tab inline-flex items-center justify-center gap-1.5 min-h-11 [@media(min-width:768px)_and_(pointer:fine)]:min-h-9 px-3.5 rounded-[7px] border border-transparent bg-transparent text-[var(--pl-text-secondary)] text-xs font-semibold whitespace-nowrap no-underline hover:text-[var(--pl-text)] hover:bg-[var(--pl-surface-hover)]"
+          onPointerEnter={() => actions?.prefetchRoute("/app/alertas")}
+          onFocus={() => actions?.prefetchRoute("/app/alertas")}
+          onClick={(event) => handleAvisosNavClick(event, "/app/alertas")}
+        >
+          <MaestroIcon name="alert-market" size={14} />
+          <span>Mis alertas</span>
+        </a>
+      </div>
+      <a
+        href="/app/account?tab=prefs"
+        className="pl-avisos-prefs-link inline-flex items-center gap-1.5 min-h-11 [@media(min-width:768px)_and_(pointer:fine)]:min-h-9 px-2.5 rounded-lg text-xs font-semibold text-[var(--pl-text-secondary)] hover:text-[var(--pl-text)] hover:bg-[var(--pl-surface-hover)] no-underline whitespace-nowrap"
+        onPointerEnter={() => actions?.prefetchRoute("/app/account?tab=prefs")}
+        onFocus={() => actions?.prefetchRoute("/app/account?tab=prefs")}
+        onClick={(event) => handleAvisosNavClick(event, "/app/account?tab=prefs")}
+      >
+        <MaestroIcon name="settings" size={14} />
+        <span>Canales push y correo</span>
+      </a>
+    </nav>
+  );
+
   if (!accountReady) {
     return (
       <div className="pl-sf-notif-page">
+        {avisosNav}
         <EditorialCard title="Notificaciones">
           <EditorialEmptyState
             title="Inicia sesión para ver tus notificaciones"
@@ -142,6 +207,7 @@ export function NotificationsClubView({
 
   return (
     <div className="pl-sf-notif-page" data-filter={filter}>
+      {avisosNav}
       <header className="pl-sf-notif-head">
         <div className="pl-sf-notif-head-copy">
           <h1 className="pl-sf-notif-title">Notificaciones</h1>

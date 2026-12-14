@@ -45,8 +45,20 @@ export interface NotificationInboxPanelProps {
   onMarkAllRead: () => void;
   onBrowse: () => void;
   onViewAll?: () => void;
+  onOpenAlerts?: () => void;
+  onPrefetchHref?: (href: string) => void;
   titleId?: string;
   listRef?: React.RefObject<HTMLDivElement | null>;
+}
+
+function normalizeNotificationCopy(raw: string): string {
+  return raw
+    .replace(/\bla cuota justa\b/gi, (match) =>
+      match[0] === "L" ? "El momio justo" : "el momio justo",
+    )
+    .replace(/\bcuota justa\b/gi, (match) =>
+      match[0] === "C" ? "Momio justo" : "momio justo",
+    );
 }
 
 export function NotificationInboxPanel({
@@ -59,6 +71,8 @@ export function NotificationInboxPanel({
   onMarkAllRead,
   onBrowse,
   onViewAll,
+  onOpenAlerts,
+  onPrefetchHref,
   titleId,
   listRef,
 }: NotificationInboxPanelProps): React.JSX.Element {
@@ -131,8 +145,8 @@ export function NotificationInboxPanel({
             <strong>{hasWatchlist ? "Todo tranquilo" : "Sigue un partido para recibir avisos"}</strong>
             <p>
               {hasWatchlist
-                ? "Te avisamos 1 hora antes de que empiecen tus partidos, cuando la casa pague más que la cuota justa y al final."
-                : "Toca la campana en cualquier partido. Te avisamos antes de que empiece, si la casa paga más que la cuota justa y con el resultado."}
+                ? "Te avisamos 1 hora antes de que empiecen tus partidos, cuando la casa pague más que el momio justo y al final."
+                : "Toca la campana en cualquier partido. Te avisamos antes de que empiece, si la casa paga más que el momio justo y con el resultado."}
             </p>
             <button type="button" className="pl-notif-link" onClick={onBrowse}>
               Ver la jornada
@@ -173,11 +187,11 @@ export function NotificationInboxPanel({
                     <span className="pl-notif-row-title num">
                       {unread ? <span className="sr-only">No leída. </span> : null}
                       {urgent ? <span className="sr-only">Urgente. </span> : null}
-                      {n.title}
+                      {normalizeNotificationCopy(n.title)}
                     </span>
                     <span className="pl-notif-ctx num">
-                      {n.context.lead ? <b>{n.context.lead}</b> : null}
-                      {n.context.text}
+                      {n.context.lead ? <b>{normalizeNotificationCopy(n.context.lead)}</b> : null}
+                      {normalizeNotificationCopy(n.context.text)}
                     </span>
                     <span className="pl-notif-foot">
                       <span>
@@ -201,24 +215,40 @@ export function NotificationInboxPanel({
         )}
       </div>
 
-      {items.length > 0 || onViewAll ? (
-        <div className="pl-notif-bottom">
-          <span className="num">{total > 0 ? `${total} sin leer` : "Todo al día"}</span>
-          {onViewAll ? (
-            <a
-              href="/app/notifications"
-              className="pl-notif-link pl-notif-view-all inline-flex items-center gap-1.5"
-              onClick={(e) => {
-                e.preventDefault();
-                onViewAll();
-              }}
-            >
-              <span>Ver todas</span>
-              <MaestroIcon name="arrowRight" size={12} />
-            </a>
-          ) : null}
+      <div className="pl-notif-bottom" data-notif-footer="">
+        <span className="num shrink-0">{total > 0 ? `${total} sin leer` : "Todo al día"}</span>
+        <div className="inline-flex flex-wrap items-center justify-end gap-3">
+          <a
+            href="/app/notifications"
+            className="pl-notif-link pl-notif-view-all inline-flex items-center gap-1"
+            onPointerEnter={() => onPrefetchHref?.("/app/notifications")}
+            onFocus={() => onPrefetchHref?.("/app/notifications")}
+            onClick={(e) => {
+              if (!onViewAll) return;
+              if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+              e.preventDefault();
+              onViewAll();
+            }}
+          >
+            <span>Ver bandeja</span>
+          </a>
+          <a
+            href="/app/alertas"
+            className="pl-notif-link pl-notif-view-all inline-flex items-center gap-1"
+            onPointerEnter={() => onPrefetchHref?.("/app/alertas")}
+            onFocus={() => onPrefetchHref?.("/app/alertas")}
+            onClick={(e) => {
+              if (!onOpenAlerts) return;
+              if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+              e.preventDefault();
+              onOpenAlerts();
+            }}
+          >
+            <span>Mis alertas</span>
+            <MaestroIcon name="arrowRight" size={12} />
+          </a>
         </div>
-      ) : null}
+      </div>
     </div>
   );
 }

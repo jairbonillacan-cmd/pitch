@@ -79,7 +79,7 @@ const LazyNotificationInboxPanel = React.lazy(() =>
 
 export function NotificationBell(): React.JSX.Element {
   const { dataset, oddsFormat, favoriteLeagues, hasAccountSessionAuth, viewerIdentity } = usePlatformCore();
-  const { navigateTo, pushToast } = usePlatformActions();
+  const { navigateTo, prefetchRoute, pushToast } = usePlatformActions();
   const journal = useJournalEntries();
   const watchlistGameIds = useWatchlistGameIds();
   const followAlerts = useFollowAlerts();
@@ -300,14 +300,15 @@ export function NotificationBell(): React.JSX.Element {
               close();
               navigateTo("/app");
             }}
-            {...(socialEnabled
-              ? {
-                  onViewAll: () => {
-                    close();
-                    navigateTo("/app/notifications");
-                  },
-                }
-              : {})}
+            onViewAll={() => {
+              close();
+              navigateTo("/app/notifications");
+            }}
+            onOpenAlerts={() => {
+              close();
+              navigateTo("/app/alertas");
+            }}
+            onPrefetchHref={prefetchRoute}
           />
           </React.Suspense>
         ) : (

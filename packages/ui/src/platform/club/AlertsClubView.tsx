@@ -1436,8 +1436,70 @@ export function AlertsClubView({
     ],
   );
 
+  const handleAvisosNavClick = useCallback(
+    (event: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+      if (
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey
+      ) {
+        return;
+      }
+      const safeHref = sanitizeInternalHref(href);
+      if (!safeHref) return;
+      if (platformActions) {
+        event.preventDefault();
+        navigateSafe(safeHref);
+      }
+    },
+    [navigateSafe, platformActions],
+  );
+
   return (
     <div className={["pl-al-root", className].filter(Boolean).join(" ")} data-alerts-view="">
+      <nav
+        aria-label="Centro de avisos"
+        className="pl-avisos-bar flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[var(--pl-border)]"
+        data-avisos-nav="alertas"
+      >
+        <div className="pl-avisos-tabs inline-flex items-center gap-1 p-[3px] rounded-[10px] border border-[var(--pl-border)] bg-[var(--pl-surface-elevated)] max-w-full overflow-x-auto">
+          <a
+            href="/app/notifications"
+            className="pl-avisos-tab inline-flex items-center justify-center gap-1.5 min-h-11 [@media(min-width:768px)_and_(pointer:fine)]:min-h-9 px-3.5 rounded-[7px] border border-transparent bg-transparent text-[var(--pl-text-secondary)] text-xs font-semibold whitespace-nowrap no-underline hover:text-[var(--pl-text)] hover:bg-[var(--pl-surface-hover)]"
+            onPointerEnter={() => platformActions?.prefetchRoute("/app/notifications")}
+            onFocus={() => platformActions?.prefetchRoute("/app/notifications")}
+            onClick={(event) => handleAvisosNavClick(event, "/app/notifications")}
+          >
+            <MaestroIcon name="bell" size={14} />
+            <span>Bandeja</span>
+          </a>
+          <a
+            href="/app/alertas"
+            aria-current="page"
+            data-active="true"
+            className="pl-avisos-tab inline-flex items-center justify-center gap-1.5 min-h-11 [@media(min-width:768px)_and_(pointer:fine)]:min-h-9 px-3.5 rounded-[7px] border border-[var(--pl-border-strong)] bg-[var(--pl-surface)] text-[var(--pl-text)] text-xs font-bold whitespace-nowrap no-underline"
+            onPointerEnter={() => platformActions?.prefetchRoute("/app/alertas")}
+            onFocus={() => platformActions?.prefetchRoute("/app/alertas")}
+            onClick={(event) => handleAvisosNavClick(event, "/app/alertas")}
+          >
+            <MaestroIcon name="alert-market" size={14} />
+            <span>Mis alertas</span>
+          </a>
+        </div>
+        <a
+          href="/app/account?tab=prefs"
+          className="pl-avisos-prefs-link inline-flex items-center gap-1.5 min-h-11 [@media(min-width:768px)_and_(pointer:fine)]:min-h-9 px-2.5 rounded-lg text-xs font-semibold text-[var(--pl-text-secondary)] hover:text-[var(--pl-text)] hover:bg-[var(--pl-surface-hover)] no-underline whitespace-nowrap"
+          onPointerEnter={() => platformActions?.prefetchRoute("/app/account?tab=prefs")}
+          onFocus={() => platformActions?.prefetchRoute("/app/account?tab=prefs")}
+          onClick={(event) => handleAvisosNavClick(event, "/app/account?tab=prefs")}
+        >
+          <MaestroIcon name="settings" size={14} />
+          <span>Canales push y correo</span>
+        </a>
+      </nav>
+
       <header className="pl-al-header">
         <div className="pl-al-header-copy">
           <h1 className="pl-al-title">{title}</h1>
