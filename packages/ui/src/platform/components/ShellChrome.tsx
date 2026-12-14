@@ -14,16 +14,11 @@ import {
   getAvatarPreset,
   parseAvatarPresetRef,
   canonicalGameHref,
-  competitionPrestigeScore,
-  isNationalCompetition,
-  type LeagueId,
 } from "@pitchlab/contracts";
-import { usePackIconBase } from "../../pack-icon-theme";
 import { BrandLogo, ThemeToggle } from "../../primitives";
-import { EmblemSurfaceProvider, LeagueBadge } from "../../sports";
+import { EmblemSurfaceProvider } from "../../sports";
 import { THEME_CHANGE_EVENT, applyThemeMode } from "../../theme-controller";
-import { useMediaQuery, useSafeEffect } from "../hooks";
-import { usePwaInstallAndPush } from "../hooks/usePwaInstallAndPush";
+import { useSafeEffect } from "../hooks";
 import { ProgressiveImage } from "./ProgressiveImage";
 import { encodeForensicTag, getSessionWatermark } from "../access-guard";
 import { formatUnits, profileRecord } from "../profile-stats";
@@ -41,7 +36,6 @@ import {
   ALL,
   buildHomeSportLeagues,
   gamesForSelection,
-  leagueRank,
   matchesSportFilter,
   resolveHomeDay,
   todayId,
@@ -58,14 +52,10 @@ import {
   type MaestroIconName,
 } from "./MaestroPrimitives";
 import { RoleSimulatorBar, ToastViewport } from "./CoreOverlays";
-import { TopLayerModalDialog } from "./TopLayerModalDialog";
 import { NotificationBell } from "./NotificationInbox";
 import { NetworkAndSwBanners } from "./NetworkAndSwBanners";
 import { useSheetSwipeDismiss } from "./use-sheet-swipe-dismiss";
 
-const LazyLeagueCategorySheet = lazy(() =>
-  import("./LeagueCategorySheet").then((m) => ({ default: m.LeagueCategorySheet })),
-);
 const LazyMobileParlaySheet = lazy(() =>
   import("./MobileParlaySheet").then((m) => ({ default: m.MobileParlaySheet })),
 );
@@ -672,58 +662,26 @@ export function PublicFooterV4(): React.JSX.Element {
   );
 }
 
-type InterfazPackIconSlug =
-  | "target-picks"
-  | "player-props"
-  | "compare-h2h"
-  | "alert-market"
-  | "verified-seal";
-
-function ShellNavIcon({
-  icon,
-  packSlug,
-  size,
-  className,
-}: {
-  icon: MaestroIconName;
-  packSlug?: InterfazPackIconSlug;
-  size: number;
-  className?: string;
-}): React.JSX.Element {
-  const iconBase = usePackIconBase();
-  if (!packSlug) {
-    return <MaestroIcon name={icon} size={size} className={className} />;
-  }
-  return (
-    <img
-      src={`${iconBase}/32/interfaz/${packSlug}.webp`}
-      srcSet={`${iconBase}/32/interfaz/${packSlug}.webp 1x, ${iconBase}/64/interfaz/${packSlug}.webp 2x`}
-      width={size}
-      height={size}
-      alt=""
-      aria-hidden="true"
-      decoding="async"
-      draggable={false}
-      className={["pl-maestro-icon inline-block shrink-0", className].filter(Boolean).join(" ")}
-    />
-  );
-}
-
-interface RailNavItem {
+interface PrimaryNavItem {
   href: string;
   label: string;
-  navLabel?: string;
-  shortLabel?: string;
   icon: MaestroIconName;
-  packIconSlug?: InterfazPackIconSlug;
   badge?: string;
   badgeBrand?: boolean;
-  liveDot?: boolean;
 }
 
-interface RailNavGroup {
-  title: string;
-  items: RailNavItem[];
+const PICKS_SECTION_PATHS: ReadonlySet<string> = new Set([
+  "/app/picks",
+  "/app/props",
+  "/app/momios",
+  "/app/historial",
+]);
+
+function isPrimaryNavActive(itemHref: string, normalizedPath: string): boolean {
+  if (itemHref === "/app/picks") {
+    return PICKS_SECTION_PATHS.has(normalizedPath);
+  }
+  return normalizedPath === itemHref;
 }
 
 export const ACCOUNT_TAB_EVENT = "pl-account-tab";
@@ -879,17 +837,7 @@ function ClubWorkspaceShellImpl({
 
   const displayedLeagues = activeLeagueSnapshot ?? lastLeaguesSnapshot;
   const ownHandle = ownHandleFor(viewerIdentity, viewerRole);
-
-  const navContainerRef = useRef<HTMLElement>(null);
-  const navToggleRef = useRef<HTMLButtonElement>(null);
-  const headerNavPanelId = `pl-header-nav-panel${useId().replace(/:/g, "")}`;
-  const [navExpanded, setNavExpanded] = useState<boolean>(false);
-
-  const closeHeaderNav = () => setNavExpanded(false);
-
-  useSafeEffect(() => {
-    setNavExpanded(false);
-  }, [activePath]);
+  const ownProfileHref = `/app/u/${ownHandle}`;
 
   useSafeEffect(() => {
     if (typeof window === "undefined") return;
@@ -918,30 +866,6 @@ function ClubWorkspaceShellImpl({
     }
   }, [activePath]);
 
-  useSafeEffect(() => {
-    if (!navExpanded) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key !== "Escape") return;
-      const focusInside = Boolean(
-        navContainerRef.current && navContainerRef.current.contains(document.activeElement),
-      );
-      closeHeaderNav();
-      if (focusInside) navToggleRef.current?.focus();
-    };
-    const onPointerDown = (e: PointerEvent) => {
-      if (!navContainerRef.current?.contains(e.target as Node)) {
-        closeHeaderNav();
-      }
-    };
-    document.addEventListener("keydown", onKeyDown);
-    document.addEventListener("pointerdown", onPointerDown);
-    return () => {
-      document.removeEventListener("keydown", onKeyDown);
-      document.removeEventListener("pointerdown", onPointerDown);
-    };
-  }, [navExpanded]);
-
-  const handleNavTriggerClick = () => setNavExpanded((prev) => !prev);
   const [isApplePlatform, setIsApplePlatform] = useState(false);
   useSafeEffect(() => {
     const plat = typeof navigator !== "undefined" ? `${navigator.platform} ${navigator.userAgent}` : "";
@@ -964,6 +888,8 @@ function ClubWorkspaceShellImpl({
     };
   }, []);
   const ownRecord = useMemo(() => profileRecord(journal), [journal]);
+  const showHeaderRecord = (viewerRole !== "tipster" || Boolean(viewerIdentity)) && ownRecord.settled > 0;
+  const showHeaderOpen = (viewerRole !== "tipster" || Boolean(viewerIdentity)) && ownRecord.open > 0;
   const profileMenuGroups = useMemo(() => {
     if (viewerRole === "visitor") {
       return [
@@ -976,39 +902,12 @@ function ClubWorkspaceShellImpl({
         },
       ] satisfies ProfileMenuGroup[];
     }
-    const handle = ownHandle;
-    const showRecord = viewerRole !== "tipster" && ownRecord.settled > 0;
-    const profileTrail = showRecord ? (
-      <span className="pl-profile-menu-rec num" title="Saldo y cumplidos">
-        <span className={ownRecord.netUnits >= 0 ? "pl-tone-pos" : "pl-tone-neg"}>
-          {formatUnits(ownRecord.netUnits)}
-        </span>
-        <small>
-          {ownRecord.won} de {ownRecord.settled}
-        </small>
-      </span>
-    ) : undefined;
-    const journalTrail =
-      ownRecord.open > 0 ? (
-        <span className="pl-profile-menu-count num" title="Picks abiertos">
-          <i aria-hidden="true" />
-          {ownRecord.open} {ownRecord.open === 1 ? "abierto" : "abiertos"}
-        </span>
-      ) : journal.length === 0 ? (
-        <span className="pl-profile-menu-hint">Registra tu primer pick</span>
-      ) : undefined;
     const groups: ProfileMenuGroup[] = [
-      {
-        label: "Tus picks",
-        items: [
-          { href: `/app/u/${handle}`, label: "Ver mi perfil", icon: "user", trail: profileTrail },
-          { href: "/app/lab", label: "Mi récord", icon: "ticket", trail: journalTrail },
-        ],
-      },
       {
         label: "Tu cuenta",
         items: [
           { href: "/app/account?tab=plan", label: "Mi plan Ultra", icon: "crown", accountTab: "plan" },
+          { href: "/app/account?tab=referrals", label: "Invitar amigos", icon: "gift", accountTab: "referrals" },
           { href: "/app/account?tab=prefs", label: "Preferencias", icon: "settings", accountTab: "prefs" },
         ],
       },
@@ -1029,14 +928,14 @@ function ClubWorkspaceShellImpl({
       ],
     });
     return groups;
-  }, [viewerRole, ownRecord, journal.length, ownHandle]);
+  }, [viewerRole]);
 
   const docTheme = useDocumentTheme();
   const onProfileMenuKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
     if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(e.key)) return;
     const items = Array.from(
       e.currentTarget.querySelectorAll<HTMLElement>(
-        ".pl-profile-menu-group a, .pl-profile-menu-logout, .pl-profile-menu-cta",
+        "a.pl-profile-menu-head, .pl-profile-menu-group a, .pl-profile-menu-logout, .pl-profile-menu-cta",
       ),
     );
     if (items.length === 0) return;
@@ -1060,21 +959,8 @@ function ClubWorkspaceShellImpl({
       void err;
     }
   };
-  const [mobileMoreOpen, setMobileMoreOpen] = useState<boolean>(false);
-  const [leagueHubSheetOpen, setLeagueHubSheetOpen] = useState<boolean>(false);
-  const [installPromptDismissed, setInstallPromptDismissed] = useState<boolean>(() => {
-    if (typeof window === "undefined") return false;
-    try {
-      return window.sessionStorage.getItem("pl-pwa-install-dismissed") === "1";
-    } catch {
-      return false;
-    }
-  });
-  const isMobileOrCoarse = useMediaQuery("(max-width: 768px), (pointer: coarse)", false);
-  const pwaInstall = usePwaInstallAndPush({ enabled: false });
   const headerRef = useRef<HTMLElement>(null);
   const [headerCompact, setHeaderCompact] = useState<boolean>(false);
-  const moreSheetScrollRef = useRef<HTMLDivElement>(null);
   const profileSheetSwipe = useSheetSwipeDismiss({
     onDismiss: closeProfileMenu,
     disabled: false,
@@ -1146,63 +1032,9 @@ function ClubWorkspaceShellImpl({
     };
   }, [isHomeRoute, hasLeaguesOpen]);
 
-  const dismissInstallPrompt = () => {
-    setInstallPromptDismissed(true);
-    try {
-      window.sessionStorage.setItem("pl-pwa-install-dismissed", "1");
-    } catch (err) {
-      void err;
-    }
-  };
-
-  const railGroups: RailNavGroup[] = useMemo(() => {
-    const explore: RailNavItem[] = [
-      {
-        href: "/app/picks",
-        label: "Buscar picks",
-        shortLabel: "Buscar picks",
-        icon: "search",
-        packIconSlug: "target-picks",
-      },
-      {
-        href: "/app/props",
-        label: "Tendencias de jugadores",
-        shortLabel: "Player Props",
-        icon: "users",
-        packIconSlug: "player-props",
-      },
-      { href: "/app/momios", label: "Compara tu momio", shortLabel: "Momios", icon: "activity" },
-      {
-        href: "/app/comparar",
-        label: "Comparar H2H",
-        shortLabel: "Comparar H2H",
-        icon: "layers",
-        packIconSlug: "compare-h2h",
-      },
-      {
-        href: "/app/alertas",
-        label: "Alertas de mercado",
-        shortLabel: "Alertas",
-        icon: "bell",
-        packIconSlug: "alert-market",
-      },
-      {
-        href: "/app/historial",
-        label: "Resultados",
-        shortLabel: "Resultados",
-        icon: "shield",
-        packIconSlug: "verified-seal",
-      },
-    ];
-    return [
-      { title: "Club", items: primaryNavItems(parlayLegs.length, journal.length) },
-      { title: "Explorar", items: explore },
-    ];
-  }, [journal.length, parlayLegs.length]);
-
-  const allClubItems = useMemo(
-    () => railGroups.flatMap((g) => g.items),
-    [railGroups],
+  const navItems = useMemo(
+    () => primaryNavItems(parlayLegs.length, journal.length),
+    [journal.length, parlayLegs.length],
   );
 
   const profileHandle = `@${ownHandle}`;
@@ -1224,99 +1056,6 @@ function ClubWorkspaceShellImpl({
     : viewerRole === "tipster"
       ? "var(--avatar-grad-1)"
       : "var(--avatar-grad-2)";
-
-  const todayGamesByLeague = useMemo(() => {
-    const refDay = homeActiveDay || homeToday;
-    const map = new Map<LeagueId, number>();
-    for (const g of dataset.games) {
-      if (g.dayId === refDay) {
-        map.set(g.league, (map.get(g.league) ?? 0) + 1);
-      }
-    }
-    return map;
-  }, [dataset.games, homeActiveDay, homeToday]);
-
-  const activeLeagues30d = useMemo(() => {
-    const set = new Set<LeagueId>();
-    const startDate = new Date(`${homeToday}T00:00:00Z`);
-    const invalidDate = Number.isNaN(startDate.getTime());
-    const yesterdayIso = invalidDate
-      ? ""
-      : new Date(startDate.getTime() - 86_400_000).toISOString().slice(0, 10);
-    const endIso = invalidDate
-      ? ""
-      : new Date(startDate.getTime() + 30 * 86_400_000).toISOString().slice(0, 10);
-    for (const g of dataset.games) {
-      if (set.has(g.league)) continue;
-      if (invalidDate) {
-        if (g.status !== "FT") set.add(g.league);
-        continue;
-      }
-      if (g.status === "LIVE") {
-        set.add(g.league);
-        continue;
-      }
-      if (g.status === "FT") continue;
-      const day = g.dayId || (g.kickoffUtc ? g.kickoffUtc.slice(0, 10) : "");
-      if (day && day >= yesterdayIso && day <= endIso) {
-        set.add(g.league);
-      }
-    }
-    return set;
-  }, [dataset.games, homeToday]);
-
-  const activeDatasetLeagues = useMemo(() => {
-    const windowActive = dataset.leagues.filter(
-      (lg) => activeLeagues30d.has(lg.league) || lg.activeInWindow === true,
-    );
-    const routeLeague = dataset.leagues.find(
-      (lg) =>
-        activePath === `/app/${lg.league}` ||
-        activePath.startsWith(`/app/${lg.league}/`),
-    );
-    const baseList =
-      windowActive.length > 0
-        ? windowActive
-        : dataset.leagues.filter((lg) => lg.upcomingCount > 0 || lg.totalGames > 0).slice(0, 12);
-    const list =
-      routeLeague && !baseList.some((lg) => lg.league === routeLeague.league)
-        ? [...baseList, routeLeague]
-        : baseList;
-    return [...list].sort((a, b) => {
-      const aToday = todayGamesByLeague.get(a.league) ?? 0;
-      const bToday = todayGamesByLeague.get(b.league) ?? 0;
-      if ((aToday > 0) !== (bToday > 0)) return bToday > 0 ? 1 : -1;
-      if (aToday !== bToday) return bToday - aToday;
-      const aUp = a.upcomingCount > 0 ? 1 : 0;
-      const bUp = b.upcomingCount > 0 ? 1 : 0;
-      if (aUp !== bUp) return bUp - aUp;
-      const aFav = favoriteLeagues.includes(a.league) ? 1 : 0;
-      const bFav = favoriteLeagues.includes(b.league) ? 1 : 0;
-      if (aFav !== bFav) return bFav - aFav;
-      const prestigeDiff = competitionPrestigeScore(b.league) - competitionPrestigeScore(a.league);
-      if (prestigeDiff !== 0) return prestigeDiff;
-      const rankDiff = leagueRank(a.league) - leagueRank(b.league);
-      if (rankDiff !== 0) return rankDiff;
-      return b.upcomingCount - a.upcomingCount;
-    });
-  }, [activeLeagues30d, activePath, dataset.leagues, favoriteLeagues, todayGamesByLeague]);
-  const clubLeagues = useMemo(
-    () => activeDatasetLeagues.filter((lg) => !isNationalCompetition(lg.league)),
-    [activeDatasetLeagues],
-  );
-  const nationalLeagues = useMemo(
-    () => activeDatasetLeagues.filter((lg) => isNationalCompetition(lg.league)),
-    [activeDatasetLeagues],
-  );
-
-  const navExploreHints: Record<string, string> = {
-    "/app/picks": "Filtros por cuota, deporte y probabilidad",
-    "/app/props": "Rachas y proyecciones por jugador",
-    "/app/momios": "Tu momio contra el momio justo",
-    "/app/comparar": "Cara a cara entre clubes y jugadores",
-    "/app/alertas": "Avisos de cambios de línea y valor",
-    "/app/historial": "Aciertos, fallos y marcadores finales",
-  };
 
   return (
     <>
@@ -1340,7 +1079,6 @@ function ClubWorkspaceShellImpl({
                 href="/app"
                 onClick={(e) => {
                   e.preventDefault();
-                  closeHeaderNav();
                   homeNav?.resetFilters();
                   navigateTo("/app");
                 }}
@@ -1351,321 +1089,45 @@ function ClubWorkspaceShellImpl({
               </a>
 
               <nav
-                ref={navContainerRef}
                 aria-label="Menú de PitchLab"
-                data-expanded={navExpanded ? "true" : "false"}
                 className="hidden lg:flex h-full items-center pl-header-nav shrink-0"
-                onBlur={(e) => {
-                  if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
-                    closeHeaderNav();
-                  }
-                }}
               >
                 <div className="pl-header-nav-bar">
-                  {railGroups[0]!.items.map((item) => {
-                    const active = activePath === item.href;
-                    const visibleLabel = item.navLabel ?? item.label;
+                  {navItems.map((item) => {
+                    const active = isPrimaryNavActive(item.href, normalizedPath);
                     return (
                       <a
                         key={item.href}
                         href={item.href}
                         aria-current={active ? "page" : undefined}
-                        title={item.label}
+                        data-active={active ? "true" : undefined}
                         data-nav-group="primary"
                         onPointerEnter={() => prefetchRoute(item.href)}
                         onTouchStart={() => prefetchRoute(item.href)}
                         onClick={(e) => {
                           e.preventDefault();
-                          closeHeaderNav();
                           navigateTo(item.href);
                         }}
                         className="pl-header-nav-icon"
                       >
-                        <span className="pl-header-nav-glyph">
+                        <span className="pl-header-nav-glyph" aria-hidden="true">
                           <MaestroIcon name={item.icon} size={16} />
-                          {item.badge ? (
+                        </span>
+                        <span className="pl-header-nav-label">{item.label}</span>
+                        {item.badge ? (
+                          <>
                             <span
-                              className={`pl-header-nav-badge num ${item.badgeBrand ? "pl-header-nav-badge--brand" : ""}`}
+                              className={`pl-header-nav-badge num ${item.badgeBrand ? "pl-header-nav-badge--brand" : ""}`.trim()}
                               aria-hidden="true"
                             >
                               {item.badge}
                             </span>
-                          ) : null}
-                        </span>
-                        <span className="pl-header-nav-label-wrap">
-                          <span className="pl-header-nav-label">{visibleLabel}</span>
-                        </span>
+                            <span className="sr-only"> ({item.badge})</span>
+                          </>
+                        ) : null}
                       </a>
                     );
                   })}
-
-                  <span className="pl-header-nav-sep" aria-hidden="true" />
-
-                  {railGroups[1]!.items.map((item) => {
-                    const active = activePath === item.href;
-                    const visibleLabel = item.shortLabel ?? item.label;
-                    const accessibleLabel = item.label.toLowerCase().includes(visibleLabel.toLowerCase())
-                      ? item.label
-                      : `${visibleLabel} · ${item.label}`;
-                    return (
-                      <a
-                        key={item.href}
-                        href={item.href}
-                        aria-current={active ? "page" : undefined}
-                        aria-label={accessibleLabel}
-                        title={item.label !== visibleLabel ? item.label : undefined}
-                        data-nav-group="explore"
-                        onPointerEnter={() => prefetchRoute(item.href)}
-                        onTouchStart={() => prefetchRoute(item.href)}
-                        onClick={(e) => {
-                          e.preventDefault();
-                          closeHeaderNav();
-                          navigateTo(item.href);
-                        }}
-                        className="pl-header-nav-icon"
-                      >
-                        <span className="pl-header-nav-glyph">
-                          <ShellNavIcon icon={item.icon} packSlug={item.packIconSlug} size={16} />
-                        </span>
-                        <span className="pl-header-nav-label-wrap" aria-hidden="true">
-                          <span className="pl-header-nav-label">{visibleLabel}</span>
-                        </span>
-                      </a>
-                    );
-                  })}
-
-                  <span className="pl-header-nav-sep" aria-hidden="true" />
-
-                  <button
-                    ref={navToggleRef}
-                    type="button"
-                    className="pl-header-nav-toggle rail-group-toggle"
-                    aria-expanded={navExpanded}
-                    aria-controls={headerNavPanelId}
-                    aria-label={navExpanded ? "Cerrar menú expandido" : "Expandir menú"}
-                    title={navExpanded ? "Cerrar menú" : "Expandir menú"}
-                    onClick={handleNavTriggerClick}
-                  >
-                    <MaestroIcon name="chevronDown" size={14} className="pl-header-nav-chevron" />
-                  </button>
-                </div>
-
-                <div
-                  id={headerNavPanelId}
-                  aria-hidden={!navExpanded || undefined}
-                  inert={!navExpanded ? true : undefined}
-                  data-open={navExpanded ? "true" : "false"}
-                  className="pl-header-nav-overlay"
-                >
-                  <div className="pl-header-nav-overlay-inner">
-                    <section aria-labelledby="pl-nav-col-club" className="pl-header-overlay-col">
-                      <div className="pl-header-overlay-head">
-                        <h2 id="pl-nav-col-club" className="pl-header-overlay-title">
-                          Principal
-                        </h2>
-                      </div>
-                      <div className="space-y-1">
-                        {railGroups[0]!.items.map((item) => {
-                          const active = activePath === item.href;
-                          return (
-                            <a
-                              key={item.href}
-                              href={item.href}
-                              aria-current={active ? "page" : undefined}
-                              onPointerEnter={() => prefetchRoute(item.href)}
-                              onTouchStart={() => prefetchRoute(item.href)}
-                              onClick={(e) => {
-                                e.preventDefault();
-                                closeHeaderNav();
-                                navigateTo(item.href);
-                              }}
-                              className="pl-header-overlay-link"
-                            >
-                              <span className="flex items-center gap-2.5 min-w-0">
-                                <MaestroIcon name={item.icon} size={15} className="pl-header-overlay-icon shrink-0" />
-                                <span className="truncate">{item.label}</span>
-                              </span>
-                              {item.badge ? (
-                                <span
-                                  className={`pl-pill num text-[11px] shrink-0 ${item.badgeBrand ? "pl-pill--brand" : ""}`}
-                                >
-                                  {item.badge}
-                                </span>
-                              ) : null}
-                            </a>
-                          );
-                        })}
-                      </div>
-                    </section>
-
-                    <section aria-labelledby="pl-nav-col-leagues" className="pl-header-overlay-col">
-                      <div className="pl-header-overlay-head">
-                        <h2 id="pl-nav-col-leagues" className="pl-header-overlay-title">
-                          Ligas activas
-                        </h2>
-                        <span className="pl-pill num text-[11px]">{activeDatasetLeagues.length}</span>
-                      </div>
-                      <div className="pl-header-overlay-leagues">
-                        {clubLeagues.slice(0, 12).map((lg) => {
-                          const href = `/app/${lg.league}`;
-                          const active = activePath === href || activePath.startsWith(`${href}/`);
-                          return (
-                            <a
-                              key={lg.league}
-                              href={href}
-                              data-league={lg.league}
-                              data-active={active ? "true" : undefined}
-                              aria-current={active ? "page" : undefined}
-                              onPointerEnter={() => prefetchRoute(href)}
-                              onTouchStart={() => prefetchRoute(href)}
-                              onClick={(e) => {
-                                e.preventDefault();
-                                closeHeaderNav();
-                                navigateTo(href);
-                              }}
-                              className="league-tab pl-header-overlay-link"
-                            >
-                              <span className="flex items-center gap-2 min-w-0 flex-1">
-                                {navExpanded ? (
-                                  <LeagueBadge
-                                    league={lg.league}
-                                    label={lg.label}
-                                    logoUrl={lg.logoUrl}
-                                    size={18}
-                                    decorative
-                                    lowPriority
-                                  />
-                                ) : (
-                                  <span className="pl-header-overlay-emblem-ph" aria-hidden="true" />
-                                )}
-                                <span className="truncate">{lg.label}</span>
-                              </span>
-                              <span className="pl-header-overlay-count num">
-                                {lg.upcomingCount || lg.totalGames}
-                              </span>
-                            </a>
-                          );
-                        })}
-                      </div>
-                      {clubLeagues.length > 12 ? (
-                        <button
-                          type="button"
-                          className="pl-btn-glass text-xs min-h-9 px-3 mt-2 w-full justify-center"
-                          onClick={() => {
-                            closeHeaderNav();
-                            setLeagueHubSheetOpen(true);
-                          }}
-                        >
-                          Todas las ligas ({activeDatasetLeagues.length})
-                        </button>
-                      ) : null}
-
-                      {nationalLeagues.length > 0 ? (
-                        <div className="pt-2.5 mt-2.5 border-t" style={{ borderColor: "var(--pl-row-rule)" }}>
-                          <span className="pl-header-overlay-subheading">Selecciones</span>
-                          <div className="pl-header-overlay-leagues mt-1.5">
-                            {nationalLeagues.map((lg) => {
-                              const href = `/app/${lg.league}`;
-                              const active = activePath === href || activePath.startsWith(`${href}/`);
-                              return (
-                                <a
-                                  key={lg.league}
-                                  href={href}
-                                  data-league={lg.league}
-                                  data-active={active ? "true" : undefined}
-                                  aria-current={active ? "page" : undefined}
-                                  onClick={(e) => {
-                                    e.preventDefault();
-                                    closeHeaderNav();
-                                    navigateTo(href);
-                                  }}
-                                  className="league-tab pl-header-overlay-link"
-                                >
-                                  <span className="flex items-center gap-2 min-w-0 flex-1">
-                                    {navExpanded ? (
-                                      <LeagueBadge
-                                        league={lg.league}
-                                        label={lg.label}
-                                        logoUrl={lg.logoUrl}
-                                        size={18}
-                                        decorative
-                                        lowPriority
-                                      />
-                                    ) : (
-                                      <span className="pl-header-overlay-emblem-ph" aria-hidden="true" />
-                                    )}
-                                    <span className="truncate">{lg.label}</span>
-                                  </span>
-                                  <span className="pl-header-overlay-count num">
-                                    {lg.upcomingCount || lg.totalGames}
-                                  </span>
-                                </a>
-                              );
-                            })}
-                          </div>
-                        </div>
-                      ) : null}
-                    </section>
-
-                    <section aria-labelledby="pl-nav-col-explore" className="pl-header-overlay-col">
-                      <div className="pl-header-overlay-head">
-                        <h2 id="pl-nav-col-explore" className="pl-header-overlay-title">
-                          Explorar
-                        </h2>
-                        <button
-                          type="button"
-                          onClick={closeHeaderNav}
-                          className="pl-header-overlay-close"
-                          aria-label="Cerrar barra de navegación (Esc)"
-                        >
-                          <MaestroIcon name="x" size={13} />
-                          <span>Esc</span>
-                        </button>
-                      </div>
-                      <div className="space-y-1.5">
-                        {railGroups[1]!.items.map((item) => {
-                          const active = activePath === item.href;
-                          const hint = navExploreHints[item.href];
-                          return (
-                            <a
-                              key={item.href}
-                              href={item.href}
-                              aria-current={active ? "page" : undefined}
-                              onPointerEnter={() => prefetchRoute(item.href)}
-                              onTouchStart={() => prefetchRoute(item.href)}
-                              onClick={(e) => {
-                                e.preventDefault();
-                                closeHeaderNav();
-                                navigateTo(item.href);
-                              }}
-                              className="pl-header-overlay-link pl-header-overlay-link--explore"
-                            >
-                              {navExpanded ? (
-                                <ShellNavIcon
-                                  icon={item.icon}
-                                  packSlug={item.packIconSlug}
-                                  size={15}
-                                  className="pl-header-overlay-icon shrink-0 mt-0.5"
-                                />
-                              ) : (
-                                <MaestroIcon
-                                  name={item.icon}
-                                  size={15}
-                                  className="pl-header-overlay-icon shrink-0 mt-0.5"
-                                />
-                              )}
-                              <span className="min-w-0 flex-1">
-                                <span className="block truncate leading-snug">{item.label}</span>
-                                {hint ? (
-                                  <span className="pl-header-overlay-hint block truncate">{hint}</span>
-                                ) : null}
-                              </span>
-                            </a>
-                          );
-                        })}
-                      </div>
-                    </section>
-                  </div>
                 </div>
               </nav>
 
@@ -1857,7 +1319,18 @@ function ClubWorkspaceShellImpl({
                   </div>
                 </div>
               ) : (
-                <div className="pl-profile-menu-head">
+                <a
+                  href={ownProfileHref}
+                  className="pl-profile-menu-head pl-profile-menu-head--link"
+                  aria-current={normalizedPath === ownProfileHref ? "page" : undefined}
+                  onPointerEnter={() => prefetchRoute(ownProfileHref)}
+                  onTouchStart={() => prefetchRoute(ownProfileHref)}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    closeProfileMenu();
+                    navigateTo(ownProfileHref);
+                  }}
+                >
                   <span
                     className="pl-acct-avatar size-10 text-xs"
                     style={{ background: profileGrad }}
@@ -1879,15 +1352,42 @@ function ClubWorkspaceShellImpl({
                       profileInitials
                     )}
                   </span>
-                  <div className="min-w-0">
+                  <div className="min-w-0 flex-1">
                     <div className="pl-profile-menu-name">
                       <span className="truncate">{profileHandle}</span>
                       {viewerRole === "tipster" ? <VerifiedBadge size={15} /> : null}
                       <UltraTag />
                     </div>
                     <span className="pl-profile-menu-sub">{profileSubline}</span>
+                    {showHeaderRecord || showHeaderOpen ? (
+                      <span className="pl-profile-menu-head-record num">
+                        {showHeaderRecord ? (
+                          <>
+                            <span className={ownRecord.netUnits >= 0 ? "pl-tone-pos" : "pl-tone-neg"}>
+                              {formatUnits(ownRecord.netUnits)}
+                            </span>
+                            <small>
+                              {ownRecord.won} de {ownRecord.settled}
+                            </small>
+                          </>
+                        ) : null}
+                        {showHeaderOpen ? (
+                          <span className="pl-profile-menu-count">
+                            <i aria-hidden="true" />
+                            {ownRecord.open} {ownRecord.open === 1 ? "abierto" : "abiertos"}
+                          </span>
+                        ) : null}
+                      </span>
+                    ) : (
+                      <span className="pl-profile-menu-head-record">Ver perfil</span>
+                    )}
                   </div>
-                </div>
+                  <MaestroIcon
+                    name="chevronRight"
+                    size={15}
+                    className="pl-profile-menu-head-chevron"
+                  />
+                </a>
               )}
 
               {profileMenuGroups.map((group) => (
@@ -1973,13 +1473,8 @@ function ClubWorkspaceShellImpl({
                     <MaestroIcon name="logout" size={17} />
                     <span>Salir</span>
                   </button>
-                  <span className="pl-profile-menu-version num">v0.0.1-alpha</span>
                 </div>
-              ) : (
-                <div className="pl-profile-menu-group pl-profile-menu-foot pl-profile-menu-foot--visitor">
-                  <span className="pl-profile-menu-version num">v0.0.1-alpha</span>
-                </div>
-              )}
+              ) : null}
             </div>
             </div>
           </div>
@@ -2044,23 +1539,14 @@ function ClubWorkspaceShellImpl({
         aria-label="Navegación móvil"
         className="mobile-dock glass-pill-bar glass-ring"
       >
-        {(
-          [
-            ...primaryNavItems(parlayLegs.length, journal.length).map((i) => ({
-              href: i.href,
-              label: i.shortLabel ?? i.label,
-              icon: i.icon,
-              badge: i.badge,
-              badgeBrand: i.badgeBrand,
-            })),
-          ] as const
-        ).map((item) => {
-          const active = activePath === item.href;
+        {navItems.map((item) => {
+          const active = isPrimaryNavActive(item.href, normalizedPath);
           return (
             <a
               key={item.href}
               href={item.href}
               aria-current={active ? "page" : undefined}
+              data-active={active ? "true" : undefined}
               onPointerEnter={() => prefetchRoute(item.href)}
               onTouchStart={() => prefetchRoute(item.href)}
               onClick={(e) => {
@@ -2068,9 +1554,8 @@ function ClubWorkspaceShellImpl({
                 navigateTo(item.href);
               }}
               className="seg-btn flex-col justify-center gap-0.5 text-[11px] px-1 py-1"
-              data-active={active ? "true" : undefined}
             >
-              <span className="pl-mobile-dock-glyph">
+              <span className="pl-mobile-dock-glyph" aria-hidden="true">
                 <MaestroIcon name={item.icon} size={15} />
                 {item.badge ? (
                   <span
@@ -2088,220 +1573,8 @@ function ClubWorkspaceShellImpl({
             </a>
           );
         })}
-        <button
-          type="button"
-          data-mobile-more-trigger=""
-          aria-expanded={mobileMoreOpen}
-          onClick={() => setMobileMoreOpen(true)}
-          className="seg-btn flex-col justify-center gap-0.5 text-[11px] px-1 py-1"
-        >
-          <MaestroIcon name="layers" size={15} />
-          <span>Explorar</span>
-        </button>
       </nav>
 
-      <TopLayerModalDialog
-        open={mobileMoreOpen}
-        onClose={() => setMobileMoreOpen(false)}
-        ariaLabelledBy="mobile-more-dialog-title"
-        maxWidth="28rem"
-        dialogClassName="pl-more-sheet-dialog"
-        scrollContainerRef={moreSheetScrollRef}
-      >
-        <div className="pl-more-sheet-inner glass-lens glass-ring w-full space-y-4">
-          <div className="pl-sheet-drag-zone space-y-3">
-            <div className="pl-bottom-sheet-handle sm:hidden" aria-hidden="true" />
-            <div className="flex items-center justify-between">
-              <h2 id="mobile-more-dialog-title" className="m-0 text-base font-bold">
-                Explorar
-              </h2>
-              <button
-                type="button"
-                autoFocus={!isMobileOrCoarse}
-                className="pl-btn-glass px-2.5 min-h-11 min-w-11 inline-flex items-center justify-center"
-                aria-label="Cerrar menú móvil"
-                onClick={() => setMobileMoreOpen(false)}
-              >
-                <MaestroIcon name="x" size={16} />
-              </button>
-            </div>
-          </div>
-
-          <div ref={moreSheetScrollRef} className="pl-more-sheet-scroll space-y-4">
-
-          {!pwaInstall.isStandalone &&
-          !installPromptDismissed &&
-          (pwaInstall.canInstall || pwaInstall.isIosSafari) ? (
-            <div className="pl-more-pwa-banner" role="region" aria-label="Instalar aplicación">
-              <div className="min-w-0 flex-1">
-                <strong className="block text-xs font-bold text-[var(--pl-text)]">
-                  Instala PitchLab
-                </strong>
-                <p className="m-0 text-[11px] text-[var(--pl-text-secondary)]">
-                  {pwaInstall.canInstall
-                    ? "Ábrela directo desde tu pantalla de inicio."
-                    : "En Safari toca Compartir y Añadir a inicio."}
-                </p>
-                {pwaInstall.installStatusMessage ? (
-                  <p className="m-0 mt-1 text-[11px] text-[var(--pl-text-muted)]">
-                    {pwaInstall.installStatusMessage}
-                  </p>
-                ) : null}
-              </div>
-              <div className="flex items-center gap-1.5 shrink-0">
-                {pwaInstall.canInstall ? (
-                  <button
-                    type="button"
-                    className="pl-btn-glass min-h-11 px-3 text-xs font-semibold"
-                    disabled={pwaInstall.installBusy}
-                    onClick={() => {
-                      void pwaInstall.triggerInstall();
-                    }}
-                  >
-                    {pwaInstall.installBusy ? "Instalando…" : "Instalar app"}
-                  </button>
-                ) : null}
-                <button
-                  type="button"
-                  className="pl-btn-glass min-h-11 min-w-11 inline-flex items-center justify-center"
-                  aria-label="Ocultar aviso de instalación"
-                  onClick={dismissInstallPrompt}
-                >
-                  <MaestroIcon name="x" size={14} />
-                </button>
-              </div>
-            </div>
-          ) : null}
-
-          <div className="grid grid-cols-2 gap-2">
-            {allClubItems.map((m) => (
-              <a
-                key={m.href}
-                href={m.href}
-                aria-current={activePath === m.href ? "page" : undefined}
-                onPointerEnter={() => prefetchRoute(m.href)}
-                onTouchStart={() => prefetchRoute(m.href)}
-                onClick={(e) => {
-                  e.preventDefault();
-                  setMobileMoreOpen(false);
-                  navigateTo(m.href);
-                }}
-                className="pl-btn-glass min-h-11 text-xs justify-start gap-2"
-              >
-                <ShellNavIcon icon={m.icon} packSlug={m.packIconSlug} size={14} />
-                <span className="truncate">{m.shortLabel ?? m.label}</span>
-              </a>
-            ))}
-          </div>
-
-          <div className="ticket-perf" />
-
-          <div className="space-y-2">
-            <div className="flex items-center justify-between gap-2">
-              <span className="pl-header-overlay-subheading block">Ligas activas</span>
-              {clubLeagues.length > 10 ? (
-                <button
-                  type="button"
-                  className="pl-more-leagues-all-btn num"
-                  onClick={() => {
-                    setMobileMoreOpen(false);
-                    setLeagueHubSheetOpen(true);
-                  }}
-                >
-                  Ver todas ({activeDatasetLeagues.length})
-                </button>
-              ) : null}
-            </div>
-            <div className="grid grid-cols-2 gap-2">
-              {clubLeagues.slice(0, 10).map((lg) => {
-                const href = `/app/${lg.league}`;
-                const active = activePath === href || activePath.startsWith(`${href}/`);
-                return (
-                  <a
-                    key={lg.league}
-                    href={href}
-                    data-league={lg.league}
-                    data-active={active ? "true" : undefined}
-                    aria-current={active ? "page" : undefined}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      setMobileMoreOpen(false);
-                      navigateTo(href);
-                    }}
-                    className="league-tab pl-btn-glass min-h-11 text-xs justify-start gap-2"
-                  >
-                    <LeagueBadge league={lg.league} label={lg.label} logoUrl={lg.logoUrl} size={16} decorative />
-                    <span className="truncate">{lg.label}</span>
-                  </a>
-                );
-              })}
-            </div>
-          </div>
-
-          {nationalLeagues.length > 0 ? (
-            <div className="space-y-2 pt-1">
-              <span className="pl-header-overlay-subheading block">Selecciones</span>
-              <div className="grid grid-cols-2 gap-2">
-                {nationalLeagues.map((lg) => {
-                  const href = `/app/${lg.league}`;
-                  const active = activePath === href || activePath.startsWith(`${href}/`);
-                  return (
-                    <a
-                      key={lg.league}
-                      href={href}
-                      data-league={lg.league}
-                      data-active={active ? "true" : undefined}
-                      aria-current={active ? "page" : undefined}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        setMobileMoreOpen(false);
-                        navigateTo(href);
-                      }}
-                      className="league-tab pl-btn-glass min-h-11 text-xs justify-start gap-2"
-                    >
-                      <LeagueBadge league={lg.league} label={lg.label} logoUrl={lg.logoUrl} size={16} decorative />
-                      <span className="truncate">{lg.label}</span>
-                    </a>
-                  );
-                })}
-              </div>
-            </div>
-          ) : null}
-
-          <div className="pt-2 flex flex-wrap items-center justify-between gap-2 text-xs">
-            <a href="/legal/juego-responsable" className="underline min-h-11 inline-flex items-center">
-              Ayuda y juego responsable +18
-            </a>
-            <OddsFormatSegment />
-          </div>
-          </div>
-        </div>
-      </TopLayerModalDialog>
-
-      {leagueHubSheetOpen ? (
-        <Suspense fallback={null}>
-          <LazyLeagueCategorySheet
-            open={leagueHubSheetOpen}
-            onClose={() => setLeagueHubSheetOpen(false)}
-            title="Todas las competiciones"
-            selectedLeague="all"
-            includeAllOption={false}
-            allowShowInactive
-            onSelect={(next) => {
-              if (next !== "all") navigateTo(`/app/${next}`);
-            }}
-            leagues={dataset.leagues.map((lg) => ({
-              league: lg.league,
-              label: lg.label,
-              logoUrl: lg.logoUrl,
-              activeCount: lg.upcomingCount || lg.totalGames,
-              dayCount: todayGamesByLeague.get(lg.league) ?? 0,
-              isFavorite: favoriteLeagues.includes(lg.league),
-              isActive: activeLeagues30d.has(lg.league) || lg.activeInWindow === true,
-            }))}
-          />
-        </Suspense>
-      ) : null}
       {activePath !== "/app/parlays" && parlayLegs.length > 0 ? (
         <Suspense fallback={null}>
           <LazyMobileParlaySheet />
@@ -2311,28 +1584,21 @@ function ClubWorkspaceShellImpl({
   );
 }
 
-interface PrimaryNavItem extends RailNavItem {
-  shortLabel?: string;
-}
-
 function primaryNavItems(parlayCount: number, journalCount: number): PrimaryNavItem[] {
   return [
-    { href: "/app", label: "Hoy", navLabel: "Hoy", icon: "calendar" },
+    { href: "/app", label: "Hoy", icon: "calendar" },
+    { href: "/app/picks", label: "Picks", icon: "target-picks" },
     {
       href: "/app/parlays",
-      label: "Armar parlay",
-      navLabel: "Parlays",
-      shortLabel: "Parlay",
+      label: "Parlays",
       icon: "layers",
       badge: parlayCount > 0 ? `${parlayCount}` : undefined,
       badgeBrand: parlayCount > 0,
     },
-    { href: "/app/social", label: "Comunidad", navLabel: "Comunidad", icon: "users" },
+    { href: "/app/social", label: "Comunidad", icon: "users" },
     {
       href: "/app/lab",
       label: "Mi récord",
-      navLabel: "Mi récord",
-      shortLabel: "Récord",
       icon: "ticket",
       badge: journalCount > 0 ? `${journalCount}` : undefined,
     },

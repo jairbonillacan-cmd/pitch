@@ -8,7 +8,7 @@ import { ClubLayoutShell } from "../src/platform/components/ShellChrome";
 import { STORY_DATASET } from "../src/platform/story-fixtures";
 
 describe("ClubLayoutShell header navigation", () => {
-  it("mueve la navegación del sidebar al header y elimina el aside lateral", () => {
+  it("renderiza la barra superior limpia de 5 pestañas primarias sin aside lateral ni mega-menú", () => {
     const html = renderToStaticMarkup(
       <PlatformProvider dataset={STORY_DATASET} initialRole="member">
         <ClubLayoutShell activePath="/app">
@@ -22,37 +22,46 @@ describe("ClubLayoutShell header navigation", () => {
     expect(html).toContain("pl-header-nav");
     expect(html).toContain("pl-header-nav-bar");
     expect(html).toContain("pl-header-nav-label");
-    expect(html).toContain("pl-header-nav-overlay");
-    expect(html).toContain("rail-group-toggle");
-    expect(html).toContain('aria-expanded="false"');
+    expect(html).not.toContain("pl-header-nav-overlay");
+    expect(html).not.toContain("rail-group-toggle");
+    expect(html).not.toContain('data-nav-group="explore"');
     expect(html).not.toContain("pl-header-nav-ligas");
-    expect(html).toContain("Buscar picks");
-    expect(html).toContain("Compara tu momio");
-    expect(html).toContain("Resultados");
-    expect(html).toContain("pl-header-overlay-leagues");
+    expect(html).toContain(">Hoy<");
+    expect(html).toContain(">Picks<");
+    expect(html).toContain(">Parlays<");
+    expect(html).toContain(">Comunidad<");
+    expect(html).toContain(">Mi récord<");
     expect(html).toContain('href="/app"');
+    expect(html).toContain('href="/app/picks"');
+    expect(html).toContain('href="/app/parlays"');
+    expect(html).toContain('href="/app/social"');
+    expect(html).toContain('href="/app/lab"');
     expect(html).toContain('aria-label="PitchLab Inicio"');
     expect(html).not.toContain('href="/" aria-label="PitchLab Inicio"');
     expect(html).not.toContain('aria-label="Simulador de rol"');
     expect(html).not.toContain("data-role-option");
-    expect(html).toContain('href="/app/parlays"');
   });
 
-  it("marca el ítem de liga activo tanto en escritorio (overlay) como en móvil", () => {
+  it("oculta la tira de deportes en vistas de liga y activa Picks en sus sub-rutas", () => {
     const firstLeague = STORY_DATASET.leagues[0]!;
     const href = `/app/${firstLeague.league}`;
-    const html = renderToStaticMarkup(
+    const leagueHtml = renderToStaticMarkup(
       <PlatformProvider dataset={STORY_DATASET} initialRole="member">
         <ClubLayoutShell activePath={href}>
           <div>Vista liga</div>
         </ClubLayoutShell>
       </PlatformProvider>,
     );
+    expect(leagueHtml).not.toContain("pl-header-sportband");
 
-    expect(html).toContain(`data-league="${firstLeague.league}"`);
-    expect(html).toContain('data-active="true"');
-    expect(html).toContain('aria-current="page"');
-    expect(html).not.toContain("pl-header-sportband");
+    const picksSubHtml = renderToStaticMarkup(
+      <PlatformProvider dataset={STORY_DATASET} initialRole="member">
+        <ClubLayoutShell activePath="/app/momios">
+          <div>Vista momios</div>
+        </ClubLayoutShell>
+      </PlatformProvider>,
+    );
+    expect(picksSubHtml).toContain('href="/app/picks" aria-current="page" data-active="true"');
   });
 
   it("muestra la tira de deportes en el header solo en /app y la oculta en partido o jugador", () => {
@@ -172,7 +181,7 @@ describe("ClubLayoutShell header navigation", () => {
     }
   });
 
-  it("muestra Explorar e ícono con badge numérico en Parlay dentro del dock móvil y difiere emblemas img en el overlay SSR cerrado", () => {
+  it("muestra exactamente las 5 pestañas primarias en el dock móvil sin botón ni hoja Explorar", () => {
     const html = renderToStaticMarkup(
       <PlatformProvider dataset={STORY_DATASET} initialRole="member">
         <ClubLayoutShell activePath="/app">
@@ -181,13 +190,14 @@ describe("ClubLayoutShell header navigation", () => {
       </PlatformProvider>,
     );
 
-    expect(html).toContain(">Explorar<");
+    expect(html).not.toContain("data-mobile-more-trigger");
+    expect(html).not.toContain(">Explorar<");
     expect(html).not.toContain(">Más<");
-    expect(html).toContain("pl-header-overlay-emblem-ph");
-    expect(html).not.toContain("Parlay (");
+    expect(html).not.toContain("pl-header-overlay-emblem-ph");
+    expect(html).not.toContain("Parlays (");
   });
 
-  it("mantiene ligas activas en el menú al entrar directo a /app/[league] o /app/[league]/g/[slug] con layout diferido", () => {
+  it("mantiene las ligas accesibles desde CommandPaletteModal al entrar directo a /app/[league]", () => {
     const activeSlugs = [
       "premier-league",
       "laliga",
@@ -195,69 +205,29 @@ describe("ClubLayoutShell header navigation", () => {
       "serie-a",
       "ligue-1",
       "champions-league",
-      "europa-league",
-      "eredivisie",
-      "liga-portugal",
-      "brasileirao",
-      "mls",
-      "super-lig",
-      "saudi-pro-league",
       "liga-mx",
     ] as const;
-    const baseLeagues = STORY_DATASET.leagues.slice(0, 1);
-    const templateLeague = baseLeagues[0]!;
+    const templateLeague = STORY_DATASET.leagues[0]!;
     const deferredLeagues = activeSlugs.map((slug) => ({
       ...templateLeague,
-      league: slug as typeof templateLeague.league,
+      league: asLeagueId(slug),
       label: slug,
       totalGames: 20,
       upcomingCount: 10,
       finishedCount: 10,
-      activeInWindow: slug !== "premier-league" && slug !== "bundesliga",
+      activeInWindow: true,
       standings: [],
     }));
-    const premierGame = STORY_DATASET.games[0]!;
     const scopedDataset = {
       ...STORY_DATASET,
       leagues: deferredLeagues,
-      games: [
-        {
-          ...premierGame,
-          league: "premier-league" as typeof premierGame.league,
-        },
-      ],
     };
 
-    for (const directPath of [
-      "/app/premier-league",
-      "/app/premier-league/g/arsenal-chelsea",
-    ]) {
-      const html = renderToStaticMarkup(
-        <PlatformProvider dataset={scopedDataset} initialRole="member">
-          <ClubLayoutShell activePath={directPath}>
-            <div>Vista directa</div>
-          </ClubLayoutShell>
-        </PlatformProvider>,
-      );
-
-      expect(html).toContain('data-league="premier-league"');
-      expect(html).toContain('data-league="champions-league"');
-      expect(html).toContain('data-league="laliga"');
-      expect(html).toContain("Todas las ligas (");
-    }
-
-    const agedDataset = {
-      ...scopedDataset,
-      leagues: deferredLeagues.map((lg) => ({ ...lg, activeInWindow: false })),
-    };
-    const agedHtml = renderToStaticMarkup(
-      <PlatformProvider dataset={agedDataset} initialRole="member">
-        <ClubLayoutShell activePath="/app/premier-league">
-          <div>Vista con ventana vencida</div>
-        </ClubLayoutShell>
+    const html = renderToStaticMarkup(
+      <PlatformProvider dataset={scopedDataset} initialRole="member" initialCmdkOpen>
+        <CommandPaletteModal initialQuery="premier" />
       </PlatformProvider>,
     );
-    expect(agedHtml).toContain('data-league="premier-league"');
-    expect(agedHtml).toContain('data-league="laliga"');
+    expect(html).toContain('href="/app/premier-league"');
   });
 });

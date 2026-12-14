@@ -59,46 +59,46 @@ const CLUB_COMMAND_VIEWS: ReadonlyArray<{
   readonly icon: MaestroIconName;
 }> = [
   {
-    label: "Jornada y Partidos de Hoy",
+    label: "Jornada y partidos de hoy",
     subtitle: "Cartelera en vivo de las competiciones activas",
     href: "/app",
     icon: "calendar",
   },
   {
-    label: "Buscar picks",
-    subtitle: "Escudo, Principal, Totales, Táctico y Valor",
+    label: "Mercados y picks",
+    subtitle: "Filtros por deporte, cuota, probabilidad y valor esperado",
     href: "/app/picks",
-    icon: "sparkles",
+    icon: "target-picks",
   },
   {
-    label: "Armar parlay",
+    label: "Jugadores",
+    subtitle: "Tendencias, rachas y proyecciones individuales por jugador",
+    href: "/app/props",
+    icon: "player-props",
+  },
+  {
+    label: "Momios",
+    subtitle: "Comparativa de probabilidad estimada contra momio justo",
+    href: "/app/momios",
+    icon: "activity",
+  },
+  {
+    label: "Resultados del modelo",
+    subtitle: "Marcadores cerrados y registro público verificado sin ediciones",
+    href: "/app/historial",
+    icon: "verified-seal",
+  },
+  {
+    label: "Parlays",
     subtitle: "Combinadas de 2 a 6 selecciones sin selecciones opuestas",
     href: "/app/parlays",
     icon: "layers",
   },
   {
-    label: "Alertas de mercado",
-    subtitle: "Avisos de apertura, movimientos de línea y momios con valor",
-    href: "/app/alertas",
-    icon: "bell",
-  },
-  {
-    label: "Árbitros · Liga MX",
-    subtitle: "Ranking arbitral, tarjetas ajustadas y rigor por liga",
-    href: "/app/liga-mx/arbitros",
-    icon: "whistle",
-  },
-  {
-    label: "Comparar H2H",
-    subtitle: "Equipos cara a cara y jugadores lado a lado",
+    label: "Comparar cara a cara",
+    subtitle: "Equipos frente a frente y jugadores lado a lado",
     href: "/app/comparar",
-    icon: "sliders",
-  },
-  {
-    label: "Compara tu momio",
-    subtitle: "Comparativa de probabilidad estimada vs momio justo",
-    href: "/app/momios",
-    icon: "sliders",
+    icon: "compare-h2h",
   },
   {
     label: "Comunidad",
@@ -107,22 +107,28 @@ const CLUB_COMMAND_VIEWS: ReadonlyArray<{
     icon: "users",
   },
   {
-    label: "Portal Tipster Oficial",
-    subtitle: "1 pick abierto semanal y seguimiento de comisiones",
-    href: "/app/tipster",
-    icon: "crown",
-  },
-  {
-    label: "Resultados",
-    subtitle: "Marcadores cerrados y registro público sin ediciones",
-    href: "/app/historial",
-    icon: "shield",
-  },
-  {
-    label: "Mi récord y vigilancia",
-    subtitle: "Unidades, estadísticas, privacidad y alertas de partido",
+    label: "Mi récord",
+    subtitle: "Unidades, estadísticas, historial personal y partidos seguidos",
     href: "/app/lab",
-    icon: "chart",
+    icon: "ticket",
+  },
+  {
+    label: "Notificaciones",
+    subtitle: "Avisos de partidos seguidos, comunidad y resolución de picks",
+    href: "/app/notifications",
+    icon: "bell",
+  },
+  {
+    label: "Alertas de mercado",
+    subtitle: "Avisos de apertura, movimientos de línea y momios con valor",
+    href: "/app/alertas",
+    icon: "alert-market",
+  },
+  {
+    label: "Árbitros · Liga MX",
+    subtitle: "Ranking arbitral, tarjetas ajustadas y rigor por liga",
+    href: "/app/liga-mx/arbitros",
+    icon: "whistle",
   },
   {
     label: "Tecnología y precisión",
@@ -132,13 +138,19 @@ const CLUB_COMMAND_VIEWS: ReadonlyArray<{
   },
   {
     label: "Cuenta y referidos (+7 días)",
-    subtitle: "Embajador 5 amigos, unidad base y facturación SAT",
+    subtitle: "Invitar amigos, plan Ultra, unidad base y preferencias",
     href: "/app/account",
     icon: "gift",
   },
   {
-    label: "Consola Founder Admin",
-    subtitle: "Prueba sin tarjeta, códigos y seguridad",
+    label: "Portal tipster",
+    subtitle: "Publicación semanal y seguimiento de comisiones",
+    href: "/app/tipster",
+    icon: "crown",
+  },
+  {
+    label: "Consola",
+    subtitle: "Operación, códigos de acceso y seguridad",
     href: "/app/admin",
     icon: "bolt",
   },
@@ -408,6 +420,7 @@ function CommandPaletteModalBody({
   );
 
   const canSeeAdmin = viewerRole === "admin" || allowRoleSimulation;
+  const canSeeTipster = viewerRole === "tipster" || viewerRole === "admin" || allowRoleSimulation;
   const { matchingTeams, matchingGames, matchingLeagues, matchingTipsters, quickRoutes } = useMemo(() => {
     const all = activeScope === "all";
     return {
@@ -420,10 +433,12 @@ function CommandPaletteModalBody({
         : [],
       matchingTipsters: all ? TIPSTER_CREATORS.filter((c) => !nq ||
         [c.handle, c.name, c.specialty, c.promoCode].some((term) => normSearch(term).includes(nq))) : [],
-      quickRoutes: all ? CLUB_COMMAND_VIEWS.filter((r) => (r.href !== "/app/admin" || canSeeAdmin) &&
+      quickRoutes: all ? CLUB_COMMAND_VIEWS.filter((r) =>
+        (r.href !== "/app/admin" || canSeeAdmin) &&
+        (r.href !== "/app/tipster" || canSeeTipster) &&
         (!nq || normSearch(r.label).includes(nq) || normSearch(r.subtitle).includes(nq))) : [],
     };
-  }, [activeScope, nq, canSeeAdmin, indexedTeams, indexedGames, indexedLeagues]);
+  }, [activeScope, nq, canSeeAdmin, canSeeTipster, indexedTeams, indexedGames, indexedLeagues]);
 
   const matchingPlayers = useMemo(() => safeHits(playersRemote.data?.items), [playersRemote.data]);
   const matchingReferees = useMemo(() => safeHits(refereesRemote.data?.items), [refereesRemote.data]);
