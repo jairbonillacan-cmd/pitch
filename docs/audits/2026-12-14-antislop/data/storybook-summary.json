@@ -1,0 +1,2528 @@
+{
+  "generatedAt": "2026-12-14T18:34:01.165Z",
+  "summary": {
+    "totalStories": 764,
+    "totalGroups": 63,
+    "storiesWithIssuesDark": 160,
+    "storiesWithIssuesLight": 24,
+    "sbRenderErrors": 0,
+    "stillPreparingTimeouts": 0,
+    "emptyStories": 2,
+    "overflowStories": 0,
+    "brokenImageStories": 2,
+    "consoleErrorStories": 174,
+    "failedRequestStories": 174,
+    "storiesUsingGlass": 377,
+    "storiesUsingAstryx": 1,
+    "storiesUsingSofascoreKit": 318,
+    "storiesUsingPureBlackCards": 363,
+    "storiesWithEmojis": 0
+  },
+  "failedUrls": {
+    "404 /api/public/session": 29,
+    "404 /api/picks/screener?page=1&pageSize=24&tab=upcoming&day=all&sort=recomendados&onlyRecommended=1&includeTrivial=0": 3,
+    "404 /api/parlays/sgp": 6,
+    "404 /api/me/signup": 2,
+    "404 /api/live/games/story-qro-mty": 20,
+    "404 /api/live/games/story-qro-mty-noref": 4,
+    "404 /api/live/scoreboard": 121,
+    "404 /api/live/games/story-qro-mty-ft": 2,
+    "404 /api/live/games/story-qro-mty-vuelta": 2,
+    "404 /api/games/nfl-kc-buf/preview": 6,
+    "404 /api/live/games/lmx-ame-tig": 4,
+    "404 /api/live/games/story-prematch-qro-mty": 10,
+    "404 /_escudo-roto-demo.png": 5
+  },
+  "groups": {
+    "Platform v4 / Editorial Kit / Base": {
+      "total": 8,
+      "issues": 0,
+      "glass": 0,
+      "sf": 8,
+      "pureBlack": 4,
+      "failed4xx": 0,
+      "brokenImg": 0,
+      "empty": 0,
+      "maxPills": 3
+    },
+    "PitchLab/Arranque": {
+      "total": 8,
+      "issues": 0,
+      "glass": 0,
+      "sf": 0,
+      "pureBlack": 0,
+      "failed4xx": 0,
+      "brokenImg": 0,
+      "empty": 0,
+      "maxPills": 1
+    },
+    "PitchLab/Librerías · HeroUI + shadcn + Astryx": {
+      "total": 1,
+      "issues": 0,
+      "glass": 0,
+      "sf": 0,
+      "pureBlack": 0,
+      "failed4xx": 0,
+      "brokenImg": 0,
+      "empty": 0,
+      "maxPills": 3
+    },
+    "PitchLab v4 / Mi cuenta (CUENTA-2)": {
+      "total": 23,
+      "issues": 0,
+      "glass": 21,
+      "sf": 23,
+      "pureBlack": 12,
+      "failed4xx": 0,
+      "brokenImg": 0,
+      "empty": 0,
+      "maxPills": 5
+    },
+    "PitchLab v4 / Componentes Atómicos v2": {
+      "total": 5,
+      "issues": 0,
+      "glass": 2,
+      "sf": 1,
+      "pureBlack": 3,
+      "failed4xx": 0,
+      "brokenImg": 0,
+      "empty": 0,
+      "maxPills": 2
+    },
+    "Platform v4 / Componentes Atómicos v3": {
+      "total": 2,
+      "issues": 0,
+      "glass": 0,
+      "sf": 2,
+      "pureBlack": 2,
+      "failed4xx": 0,
+      "brokenImg": 0,
+      "empty": 0,
+      "maxPills": 25
+    },
+    "Platform v4 / Componentes Atómicos v4 (Goal 3)": {
+      "total": 6,
+      "issues": 0,
+      "glass": 4,
+      "sf": 2,
+      "pureBlack": 3,
+      "failed4xx": 0,
+      "brokenImg": 0,
+      "empty": 0,
+      "maxPills": 4
+    },
+    "Platform v4 / Atomic Kit / AtomicAveragePositionsPitch": {
+      "total": 8,
+      "issues": 0,
+      "glass": 0,
+      "sf": 0,
+      "pureBlack": 4,
+      "failed4xx": 0,
+      "brokenImg": 0,
+      "empty": 0,
+      "maxPills": 22
+    },
+    "Platform v4 / Atomic Kit / AtomicFormStrip": {
+      "total": 6,
+      "issues": 0,
+      "glass": 0,
+      "sf": 0,
+      "pureBlack": 3,
+      "failed4xx": 0,
+      "brokenImg": 0,
+      "empty": 0,
+      "maxPills": 0
+    },
+    "Platform v4 / Atomic Kit / AtomicLineupPitch": {
+      "total": 8,
+      "issues": 0,
+      "glass": 0,
+      "sf": 0,
+      "pureBlack": 4,
+      "failed4xx": 0,
+      "brokenImg": 0,
+      "empty": 0,
+      "maxPills": 32
+    },
+    "Platform v4 / Atomic Kit / AtomicMatchHeaderBar": {
+      "total": 14,
+      "issues": 0,
+      "glass": 0,
+      "sf": 0,
+      "pureBlack": 7,
+      "failed4xx": 0,
+      "brokenImg": 0,
+      "empty": 0,
+      "maxPills": 7
+    },
+    "Platform v4 / Atomic Kit / AtomicOddsChip": {
+      "total": 8,
+      "issues": 0,
+      "glass": 0,
+      "sf": 0,
+      "pureBlack": 2,
+      "failed4xx": 0,
+      "brokenImg": 0,
+      "empty": 0,
+      "maxPills": 0
+    },
+    "Platform v4 / Atomic Kit / AtomicShotmapPitch": {
+      "total": 10,
+      "issues": 0,
+      "glass": 0,
+      "sf": 0,
+      "pureBlack": 5,
+      "failed4xx": 0,
+      "brokenImg": 0,
+      "empty": 0,
+      "maxPills": 0
+    },
+    "Platform v4 / Atomic Kit / AtomicStatComparisonBar": {
+      "total": 8,
+      "issues": 0,
+      "glass": 0,
+      "sf": 0,
+      "pureBlack": 4,
+      "failed4xx": 0,
+      "brokenImg": 0,
+      "empty": 0,
+      "maxPills": 8
+    },
+    "Platform v4 / Atomic Kit / LivePickProgressBar": {
+      "total": 8,
+      "issues": 0,
+      "glass": 0,
+      "sf": 0,
+      "pureBlack": 4,
+      "failed4xx": 0,
+      "brokenImg": 0,
+      "empty": 0,
+      "maxPills": 20
+    },
+    "Platform v4 / Atomic Kit / PropBetLabChart": {
+      "total": 8,
+      "issues": 0,
+      "glass": 0,
+      "sf": 0,
+      "pureBlack": 4,
+      "failed4xx": 0,
+      "brokenImg": 0,
+      "empty": 0,
+      "maxPills": 1
+    },
+    "PitchLab v4 / Insignias": {
+      "total": 18,
+      "issues": 0,
+      "glass": 4,
+      "sf": 4,
+      "pureBlack": 7,
+      "failed4xx": 0,
+      "brokenImg": 0,
+      "empty": 0,
+      "maxPills": 6
+    },
+    "PitchLab v4 / Beta 1.0 · SPEI, Cupones y Operación": {
+      "total": 35,
+      "issues": 0,
+      "glass": 27,
+      "sf": 28,
+      "pureBlack": 20,
+      "failed4xx": 0,
+      "brokenImg": 0,
+      "empty": 0,
+      "maxPills": 7
+    },
+    "PitchLab v4 / Blog": {
+      "total": 12,
+      "issues": 7,
+      "glass": 0,
+      "sf": 0,
+      "pureBlack": 7,
+      "failed4xx": 7,
+      "brokenImg": 0,
+      "empty": 0,
+      "maxPills": 3
+    },
+    "PitchLab v4 / Calendario y Progreso en Vivo": {
+      "total": 4,
+      "issues": 1,
+      "glass": 4,
+      "sf": 0,
+      "pureBlack": 2,
+      "failed4xx": 1,
+      "brokenImg": 0,
+      "empty": 0,
+      "maxPills": 1
+    },
+    "PitchLab v4 / Herramientas del club": {
+      "total": 48,
+      "issues": 6,
+      "glass": 30,
+      "sf": 34,
+      "pureBlack": 22,
+      "failed4xx": 6,
+      "brokenImg": 0,
+      "empty": 0,
+      "maxPills": 13
+    },
+    "Platform v4 / Club / AlertsClubView": {
+      "total": 12,
+      "issues": 0,
+      "glass": 0,
+      "sf": 12,
+      "pureBlack": 6,
+      "failed4xx": 0,
+      "brokenImg": 0,
+      "empty": 0,
+      "maxPills": 13
+    },
+    "Platform v4 / Club / Perfil / Avatar editorial": {
+      "total": 6,
+      "issues": 0,
+      "glass": 0,
+      "sf": 0,
+      "pureBlack": 0,
+      "failed4xx": 0,
+      "brokenImg": 0,
+      "empty": 0,
+      "maxPills": 13
+    },
+    "Platform v4 / Club / Comunidad / Bloquear usuario": {
+      "total": 4,
+      "issues": 0,
+      "glass": 0,
+      "sf": 0,
+      "pureBlack": 0,
+      "failed4xx": 0,
+      "brokenImg": 0,
+      "empty": 0,
+      "maxPills": 1
+    },
+    "Platform v4 / Club / NotificationsClubView": {
+      "total": 8,
+      "issues": 0,
+      "glass": 0,
+      "sf": 8,
+      "pureBlack": 4,
+      "failed4xx": 0,
+      "brokenImg": 0,
+      "empty": 0,
+      "maxPills": 5
+    },
+    "Platform v4 / Club / RefereesClubView": {
+      "total": 12,
+      "issues": 0,
+      "glass": 0,
+      "sf": 12,
+      "pureBlack": 6,
+      "failed4xx": 0,
+      "brokenImg": 0,
+      "empty": 0,
+      "maxPills": 9
+    },
+    "Platform v4 / Club / StandingsBracketsSection": {
+      "total": 12,
+      "issues": 0,
+      "glass": 0,
+      "sf": 12,
+      "pureBlack": 6,
+      "failed4xx": 0,
+      "brokenImg": 0,
+      "empty": 0,
+      "maxPills": 18
+    },
+    "Platform v4 / Club / Cuenta / Usuarios bloqueados": {
+      "total": 8,
+      "issues": 0,
+      "glass": 0,
+      "sf": 8,
+      "pureBlack": 4,
+      "failed4xx": 0,
+      "brokenImg": 0,
+      "empty": 0,
+      "maxPills": 5
+    },
+    "Platform v4 / Home / HomeMatchDetailPanel": {
+      "total": 16,
+      "issues": 0,
+      "glass": 16,
+      "sf": 0,
+      "pureBlack": 8,
+      "failed4xx": 0,
+      "brokenImg": 0,
+      "empty": 0,
+      "maxPills": 8
+    },
+    "Platform/MatchDeepPanels": {
+      "total": 12,
+      "issues": 0,
+      "glass": 2,
+      "sf": 0,
+      "pureBlack": 3,
+      "failed4xx": 0,
+      "brokenImg": 0,
+      "empty": 0,
+      "maxPills": 9
+    },
+    "Platform v4 / Ficha del partido / MatchPicksEvidenceBoard": {
+      "total": 6,
+      "issues": 0,
+      "glass": 6,
+      "sf": 0,
+      "pureBlack": 3,
+      "failed4xx": 0,
+      "brokenImg": 0,
+      "empty": 0,
+      "maxPills": 0
+    },
+    "Platform v4 / Picks / BetBuilderDrawer": {
+      "total": 6,
+      "issues": 2,
+      "glass": 0,
+      "sf": 6,
+      "pureBlack": 3,
+      "failed4xx": 2,
+      "brokenImg": 0,
+      "empty": 0,
+      "maxPills": 0
+    },
+    "Platform v4 / Picks / BookmakerComparePill": {
+      "total": 6,
+      "issues": 0,
+      "glass": 0,
+      "sf": 2,
+      "pureBlack": 1,
+      "failed4xx": 0,
+      "brokenImg": 0,
+      "empty": 0,
+      "maxPills": 0
+    },
+    "Platform v4 / Picks / EvidenceWindowPills": {
+      "total": 6,
+      "issues": 0,
+      "glass": 0,
+      "sf": 6,
+      "pureBlack": 3,
+      "failed4xx": 0,
+      "brokenImg": 0,
+      "empty": 0,
+      "maxPills": 0
+    },
+    "Platform v4 / Picks / NonLinearOddsSlider": {
+      "total": 8,
+      "issues": 0,
+      "glass": 0,
+      "sf": 8,
+      "pureBlack": 4,
+      "failed4xx": 0,
+      "brokenImg": 0,
+      "empty": 0,
+      "maxPills": 3
+    },
+    "Platform v4 / Picks / PickEvidenceLabDrawer": {
+      "total": 16,
+      "issues": 0,
+      "glass": 0,
+      "sf": 16,
+      "pureBlack": 8,
+      "failed4xx": 0,
+      "brokenImg": 0,
+      "empty": 0,
+      "maxPills": 18
+    },
+    "Platform v4 / Picks / SavedViewsBar": {
+      "total": 6,
+      "issues": 0,
+      "glass": 0,
+      "sf": 6,
+      "pureBlack": 0,
+      "failed4xx": 0,
+      "brokenImg": 0,
+      "empty": 0,
+      "maxPills": 5
+    },
+    "PitchLab v4 / Comunidad": {
+      "total": 14,
+      "issues": 0,
+      "glass": 4,
+      "sf": 10,
+      "pureBlack": 7,
+      "failed4xx": 0,
+      "brokenImg": 0,
+      "empty": 0,
+      "maxPills": 44
+    },
+    "PitchLab v4 / Comparador H2H": {
+      "total": 4,
+      "issues": 0,
+      "glass": 4,
+      "sf": 4,
+      "pureBlack": 2,
+      "failed4xx": 0,
+      "brokenImg": 0,
+      "empty": 0,
+      "maxPills": 20
+    },
+    "Platform v4 / Iconos / Pack Deportivo WebP": {
+      "total": 10,
+      "issues": 0,
+      "glass": 0,
+      "sf": 0,
+      "pureBlack": 5,
+      "failed4xx": 0,
+      "brokenImg": 0,
+      "empty": 0,
+      "maxPills": 0
+    },
+    "Platform v4 / Salud de datos y captura de momios": {
+      "total": 12,
+      "issues": 0,
+      "glass": 4,
+      "sf": 10,
+      "pureBlack": 6,
+      "failed4xx": 0,
+      "brokenImg": 0,
+      "empty": 0,
+      "maxPills": 31
+    },
+    "PitchLab v4 / Legal": {
+      "total": 10,
+      "issues": 8,
+      "glass": 2,
+      "sf": 6,
+      "pureBlack": 5,
+      "failed4xx": 8,
+      "brokenImg": 0,
+      "empty": 0,
+      "maxPills": 0
+    },
+    "Platform v4 / Match Center en vivo": {
+      "total": 18,
+      "issues": 0,
+      "glass": 14,
+      "sf": 0,
+      "pureBlack": 7,
+      "failed4xx": 0,
+      "brokenImg": 0,
+      "empty": 0,
+      "maxPills": 8
+    },
+    "PitchLab v4 / Login Surface (LOGIN-2)": {
+      "total": 17,
+      "issues": 2,
+      "glass": 17,
+      "sf": 0,
+      "pureBlack": 17,
+      "failed4xx": 2,
+      "brokenImg": 0,
+      "empty": 0,
+      "maxPills": 0
+    },
+    "Platform v4 / Lista de partidos": {
+      "total": 5,
+      "issues": 0,
+      "glass": 5,
+      "sf": 0,
+      "pureBlack": 3,
+      "failed4xx": 0,
+      "brokenImg": 0,
+      "empty": 0,
+      "maxPills": 5
+    },
+    "Platform v4 / Panorama del partido": {
+      "total": 8,
+      "issues": 0,
+      "glass": 8,
+      "sf": 0,
+      "pureBlack": 4,
+      "failed4xx": 0,
+      "brokenImg": 0,
+      "empty": 0,
+      "maxPills": 0
+    },
+    "Platform v4 / Ficha del partido v2": {
+      "total": 44,
+      "issues": 28,
+      "glass": 40,
+      "sf": 0,
+      "pureBlack": 21,
+      "failed4xx": 28,
+      "brokenImg": 0,
+      "empty": 0,
+      "maxPills": 17
+    },
+    "PitchLab v4 / Fase 2 NBA y NHL": {
+      "total": 10,
+      "issues": 10,
+      "glass": 10,
+      "sf": 4,
+      "pureBlack": 5,
+      "failed4xx": 10,
+      "brokenImg": 0,
+      "empty": 0,
+      "maxPills": 8
+    },
+    "Platform v4 / Notificaciones": {
+      "total": 10,
+      "issues": 0,
+      "glass": 0,
+      "sf": 0,
+      "pureBlack": 5,
+      "failed4xx": 0,
+      "brokenImg": 0,
+      "empty": 0,
+      "maxPills": 0
+    },
+    "PitchLab v4 / Liquid Glass & Spacetime Suite": {
+      "total": 59,
+      "issues": 37,
+      "glass": 54,
+      "sf": 21,
+      "pureBlack": 32,
+      "failed4xx": 37,
+      "brokenImg": 0,
+      "empty": 0,
+      "maxPills": 54
+    },
+    "Platform v4 / Antes del partido": {
+      "total": 10,
+      "issues": 10,
+      "glass": 10,
+      "sf": 0,
+      "pureBlack": 5,
+      "failed4xx": 10,
+      "brokenImg": 0,
+      "empty": 0,
+      "maxPills": 3
+    },
+    "PitchLab v4 / Precio": {
+      "total": 4,
+      "issues": 0,
+      "glass": 4,
+      "sf": 0,
+      "pureBlack": 2,
+      "failed4xx": 0,
+      "brokenImg": 0,
+      "empty": 0,
+      "maxPills": 0
+    },
+    "PitchLab v4 / Perfil de socio": {
+      "total": 16,
+      "issues": 8,
+      "glass": 8,
+      "sf": 8,
+      "pureBlack": 8,
+      "failed4xx": 8,
+      "brokenImg": 0,
+      "empty": 0,
+      "maxPills": 24
+    },
+    "PitchLab v4 / Perfil Público (/u/[handle])": {
+      "total": 4,
+      "issues": 4,
+      "glass": 0,
+      "sf": 4,
+      "pureBlack": 2,
+      "failed4xx": 4,
+      "brokenImg": 0,
+      "empty": 0,
+      "maxPills": 2
+    },
+    "Platform v4 / Público / VerificationSurface": {
+      "total": 10,
+      "issues": 0,
+      "glass": 0,
+      "sf": 10,
+      "pureBlack": 5,
+      "failed4xx": 0,
+      "brokenImg": 0,
+      "empty": 0,
+      "maxPills": 3
+    },
+    "PitchLab v4 / Mi récord": {
+      "total": 24,
+      "issues": 14,
+      "glass": 14,
+      "sf": 24,
+      "pureBlack": 12,
+      "failed4xx": 14,
+      "brokenImg": 0,
+      "empty": 0,
+      "maxPills": 11
+    },
+    "Platform v4 / Referral Invite 3D": {
+      "total": 8,
+      "issues": 0,
+      "glass": 7,
+      "sf": 0,
+      "pureBlack": 0,
+      "failed4xx": 0,
+      "brokenImg": 0,
+      "empty": 0,
+      "maxPills": 0
+    },
+    "Platform v4 / Selecciones Nacionales": {
+      "total": 6,
+      "issues": 2,
+      "glass": 6,
+      "sf": 2,
+      "pureBlack": 3,
+      "failed4xx": 2,
+      "brokenImg": 0,
+      "empty": 0,
+      "maxPills": 6
+    },
+    "Platform v4 / Listas desplegables": {
+      "total": 6,
+      "issues": 2,
+      "glass": 4,
+      "sf": 0,
+      "pureBlack": 2,
+      "failed4xx": 2,
+      "brokenImg": 0,
+      "empty": 0,
+      "maxPills": 1
+    },
+    "Platform v4 / Spacetime v5.1 (Bandas, Pago Anticipado, SGP y En Vivo)": {
+      "total": 5,
+      "issues": 0,
+      "glass": 0,
+      "sf": 5,
+      "pureBlack": 3,
+      "failed4xx": 0,
+      "brokenImg": 0,
+      "empty": 0,
+      "maxPills": 0
+    },
+    "Platform v4 / Panorama por deporte": {
+      "total": 26,
+      "issues": 8,
+      "glass": 26,
+      "sf": 8,
+      "pureBlack": 13,
+      "failed4xx": 8,
+      "brokenImg": 0,
+      "empty": 0,
+      "maxPills": 6
+    },
+    "PitchLab v4 / Perfiles de Equipo": {
+      "total": 20,
+      "issues": 20,
+      "glass": 20,
+      "sf": 4,
+      "pureBlack": 10,
+      "failed4xx": 20,
+      "brokenImg": 0,
+      "empty": 0,
+      "maxPills": 20
+    },
+    "PitchLab/D1 Design System": {
+      "total": 12,
+      "issues": 7,
+      "glass": 0,
+      "sf": 0,
+      "pureBlack": 1,
+      "failed4xx": 5,
+      "brokenImg": 2,
+      "empty": 2,
+      "maxPills": 3
+    }
+  },
+  "issueStories": [
+    {
+      "id": "pitchlab-v4-blog--indice-oscuro",
+      "title": "PitchLab v4 / Blog",
+      "importPath": "./src/platform/blog.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/public/session"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-blog--indice-claro",
+      "title": "PitchLab v4 / Blog",
+      "importPath": "./src/platform/blog.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/public/session"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-blog--categoria-claro",
+      "title": "PitchLab v4 / Blog",
+      "importPath": "./src/platform/blog.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/public/session"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-blog--categoria-vacia-oscuro",
+      "title": "PitchLab v4 / Blog",
+      "importPath": "./src/platform/blog.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/public/session"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-blog--articulo-claro",
+      "title": "PitchLab v4 / Blog",
+      "importPath": "./src/platform/blog.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/public/session"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-blog--articulo-actualizado-sin-indice-oscuro",
+      "title": "PitchLab v4 / Blog",
+      "importPath": "./src/platform/blog.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/public/session"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-blog--articulo-vista-previa-claro",
+      "title": "PitchLab v4 / Blog",
+      "importPath": "./src/platform/blog.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/public/session"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-calendario-y-progreso-en-vivo--calendario-diario-oscuro",
+      "title": "PitchLab v4 / Calendario y Progreso en Vivo",
+      "importPath": "./src/platform/calendar-and-live.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/public/session"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-herramientas-del-club--buscador-de-picks",
+      "title": "PitchLab v4 / Herramientas del club",
+      "importPath": "./src/platform/club-tools.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/picks/screener?page=1&pageSize=24&tab=upcoming&day=all&sort=recomendados&onlyRecommended=1&includeTrivial=0"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-herramientas-del-club--buscador-de-picks-claro",
+      "title": "PitchLab v4 / Herramientas del club",
+      "importPath": "./src/platform/club-tools.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/picks/screener?page=1&pageSize=24&tab=upcoming&day=all&sort=recomendados&onlyRecommended=1&includeTrivial=0"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-herramientas-del-club--parlay-builder-sgp-multi-deporte-oscuro",
+      "title": "PitchLab v4 / Herramientas del club",
+      "importPath": "./src/platform/club-tools.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/parlays/sgp"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-herramientas-del-club--parlay-builder-sgp-multi-deporte-claro",
+      "title": "PitchLab v4 / Herramientas del club",
+      "importPath": "./src/platform/club-tools.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/parlays/sgp"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-herramientas-del-club--parlay-builder-movil-oscuro",
+      "title": "PitchLab v4 / Herramientas del club",
+      "importPath": "./src/platform/club-tools.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/parlays/sgp"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-herramientas-del-club--parlay-builder-movil-claro",
+      "title": "PitchLab v4 / Herramientas del club",
+      "importPath": "./src/platform/club-tools.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/parlays/sgp"
+      ]
+    },
+    {
+      "id": "platform-v4-picks-betbuilderdrawer--boleta-sgp-compatible-oscuro",
+      "title": "Platform v4 / Picks / BetBuilderDrawer",
+      "importPath": "./src/platform/club/picks/BetBuilderDrawer.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/parlays/sgp"
+      ]
+    },
+    {
+      "id": "platform-v4-picks-betbuilderdrawer--boleta-sgp-compatible-claro",
+      "title": "Platform v4 / Picks / BetBuilderDrawer",
+      "importPath": "./src/platform/club/picks/BetBuilderDrawer.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/parlays/sgp"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-legal--documento-oscuro",
+      "title": "PitchLab v4 / Legal",
+      "importPath": "./src/platform/legal.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/public/session"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-legal--documento-claro",
+      "title": "PitchLab v4 / Legal",
+      "importPath": "./src/platform/legal.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/public/session"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-legal--privacidad-arco-oscuro",
+      "title": "PitchLab v4 / Legal",
+      "importPath": "./src/platform/legal.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/public/session"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-legal--privacidad-arco-claro",
+      "title": "PitchLab v4 / Legal",
+      "importPath": "./src/platform/legal.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/public/session"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-legal--juego-responsable-oscuro",
+      "title": "PitchLab v4 / Legal",
+      "importPath": "./src/platform/legal.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/public/session"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-legal--juego-responsable-claro",
+      "title": "PitchLab v4 / Legal",
+      "importPath": "./src/platform/legal.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/public/session"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-legal--documento-corto-sin-indice-oscuro",
+      "title": "PitchLab v4 / Legal",
+      "importPath": "./src/platform/legal.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/public/session"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-legal--documento-corto-sin-indice-claro",
+      "title": "PitchLab v4 / Legal",
+      "importPath": "./src/platform/legal.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/public/session"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-login-surface-login-2--revisa-tu-correo-oscuro",
+      "title": "PitchLab v4 / Login Surface (LOGIN-2)",
+      "importPath": "./src/platform/login-v4.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/me/signup"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-login-surface-login-2--revisa-tu-correo-claro",
+      "title": "PitchLab v4 / Login Surface (LOGIN-2)",
+      "importPath": "./src/platform/login-v4.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/me/signup"
+      ]
+    },
+    {
+      "id": "platform-v4-ficha-del-partido-v2--contexto",
+      "title": "Platform v4 / Ficha del partido v2",
+      "importPath": "./src/platform/match-studio-v2.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/games/story-qro-mty"
+      ]
+    },
+    {
+      "id": "platform-v4-ficha-del-partido-v2--contexto-claro",
+      "title": "Platform v4 / Ficha del partido v2",
+      "importPath": "./src/platform/match-studio-v2.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/games/story-qro-mty"
+      ]
+    },
+    {
+      "id": "platform-v4-ficha-del-partido-v2--contexto-sin-arbitro",
+      "title": "Platform v4 / Ficha del partido v2",
+      "importPath": "./src/platform/match-studio-v2.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/games/story-qro-mty-noref"
+      ]
+    },
+    {
+      "id": "platform-v4-ficha-del-partido-v2--contexto-sin-arbitro-claro",
+      "title": "Platform v4 / Ficha del partido v2",
+      "importPath": "./src/platform/match-studio-v2.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/games/story-qro-mty-noref"
+      ]
+    },
+    {
+      "id": "platform-v4-ficha-del-partido-v2--ficha-resumen-oscuro",
+      "title": "Platform v4 / Ficha del partido v2",
+      "importPath": "./src/platform/match-studio-v2.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/games/story-qro-mty",
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "platform-v4-ficha-del-partido-v2--ficha-resumen-claro",
+      "title": "Platform v4 / Ficha del partido v2",
+      "importPath": "./src/platform/match-studio-v2.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/games/story-qro-mty",
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "platform-v4-ficha-del-partido-v2--ficha-analisis-ia-oscuro",
+      "title": "Platform v4 / Ficha del partido v2",
+      "importPath": "./src/platform/match-studio-v2.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/games/story-qro-mty",
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "platform-v4-ficha-del-partido-v2--ficha-analisis-ia-claro",
+      "title": "Platform v4 / Ficha del partido v2",
+      "importPath": "./src/platform/match-studio-v2.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/games/story-qro-mty",
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "platform-v4-ficha-del-partido-v2--ficha-numeros-oscuro",
+      "title": "Platform v4 / Ficha del partido v2",
+      "importPath": "./src/platform/match-studio-v2.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/games/story-qro-mty",
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "platform-v4-ficha-del-partido-v2--ficha-numeros-claro",
+      "title": "Platform v4 / Ficha del partido v2",
+      "importPath": "./src/platform/match-studio-v2.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/games/story-qro-mty",
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "platform-v4-ficha-del-partido-v2--ficha-dinero-oscuro",
+      "title": "Platform v4 / Ficha del partido v2",
+      "importPath": "./src/platform/match-studio-v2.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/games/story-qro-mty",
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "platform-v4-ficha-del-partido-v2--ficha-dinero-claro",
+      "title": "Platform v4 / Ficha del partido v2",
+      "importPath": "./src/platform/match-studio-v2.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/games/story-qro-mty",
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "platform-v4-ficha-del-partido-v2--ficha-contexto-oscuro",
+      "title": "Platform v4 / Ficha del partido v2",
+      "importPath": "./src/platform/match-studio-v2.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/games/story-qro-mty",
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "platform-v4-ficha-del-partido-v2--ficha-contexto-claro",
+      "title": "Platform v4 / Ficha del partido v2",
+      "importPath": "./src/platform/match-studio-v2.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/games/story-qro-mty",
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "platform-v4-ficha-del-partido-v2--ficha-visitante-bloqueado",
+      "title": "Platform v4 / Ficha del partido v2",
+      "importPath": "./src/platform/match-studio-v2.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/games/story-qro-mty",
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "platform-v4-ficha-del-partido-v2--ficha-visitante-bloqueado-claro",
+      "title": "Platform v4 / Ficha del partido v2",
+      "importPath": "./src/platform/match-studio-v2.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/games/story-qro-mty",
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "platform-v4-ficha-del-partido-v2--ficha-sin-arbitro-oscuro",
+      "title": "Platform v4 / Ficha del partido v2",
+      "importPath": "./src/platform/match-studio-v2.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/games/story-qro-mty-noref",
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "platform-v4-ficha-del-partido-v2--ficha-sin-arbitro-claro",
+      "title": "Platform v4 / Ficha del partido v2",
+      "importPath": "./src/platform/match-studio-v2.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/games/story-qro-mty-noref",
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "platform-v4-ficha-del-partido-v2--ficha-finalizado-oscuro",
+      "title": "Platform v4 / Ficha del partido v2",
+      "importPath": "./src/platform/match-studio-v2.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/games/story-qro-mty-ft",
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "platform-v4-ficha-del-partido-v2--ficha-finalizado-claro",
+      "title": "Platform v4 / Ficha del partido v2",
+      "importPath": "./src/platform/match-studio-v2.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/games/story-qro-mty-ft",
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "platform-v4-ficha-del-partido-v2--ficha-en-vivo-oscuro",
+      "title": "Platform v4 / Ficha del partido v2",
+      "importPath": "./src/platform/match-studio-v2.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/games/story-qro-mty",
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "platform-v4-ficha-del-partido-v2--ficha-en-vivo-claro",
+      "title": "Platform v4 / Ficha del partido v2",
+      "importPath": "./src/platform/match-studio-v2.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/games/story-qro-mty",
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "platform-v4-ficha-del-partido-v2--ficha-en-vivo-movil-oscuro",
+      "title": "Platform v4 / Ficha del partido v2",
+      "importPath": "./src/platform/match-studio-v2.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/games/story-qro-mty",
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "platform-v4-ficha-del-partido-v2--ficha-en-vivo-movil-claro",
+      "title": "Platform v4 / Ficha del partido v2",
+      "importPath": "./src/platform/match-studio-v2.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/games/story-qro-mty",
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "platform-v4-ficha-del-partido-v2--ficha-eliminatoria-vuelta-oscuro",
+      "title": "Platform v4 / Ficha del partido v2",
+      "importPath": "./src/platform/match-studio-v2.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/games/story-qro-mty-vuelta",
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "platform-v4-ficha-del-partido-v2--ficha-eliminatoria-vuelta-claro",
+      "title": "Platform v4 / Ficha del partido v2",
+      "importPath": "./src/platform/match-studio-v2.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/games/story-qro-mty-vuelta",
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "platform-v4-ficha-del-partido-v2--ficha-picks-evidencia-oscuro",
+      "title": "Platform v4 / Ficha del partido v2",
+      "importPath": "./src/platform/match-studio-v2.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/games/story-qro-mty",
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "platform-v4-ficha-del-partido-v2--ficha-picks-evidencia-claro",
+      "title": "Platform v4 / Ficha del partido v2",
+      "importPath": "./src/platform/match-studio-v2.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/games/story-qro-mty",
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-fase-2-nba-y-nhl--hub-nba-oscuro",
+      "title": "PitchLab v4 / Fase 2 NBA y NHL",
+      "importPath": "./src/platform/nba-nhl.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-fase-2-nba-y-nhl--hub-nba-claro",
+      "title": "PitchLab v4 / Fase 2 NBA y NHL",
+      "importPath": "./src/platform/nba-nhl.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-fase-2-nba-y-nhl--ficha-nba-oscuro",
+      "title": "PitchLab v4 / Fase 2 NBA y NHL",
+      "importPath": "./src/platform/nba-nhl.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-fase-2-nba-y-nhl--ficha-nba-claro",
+      "title": "PitchLab v4 / Fase 2 NBA y NHL",
+      "importPath": "./src/platform/nba-nhl.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-fase-2-nba-y-nhl--hub-nhl-oscuro",
+      "title": "PitchLab v4 / Fase 2 NBA y NHL",
+      "importPath": "./src/platform/nba-nhl.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-fase-2-nba-y-nhl--hub-nhl-claro",
+      "title": "PitchLab v4 / Fase 2 NBA y NHL",
+      "importPath": "./src/platform/nba-nhl.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-fase-2-nba-y-nhl--ficha-nhl-oscuro",
+      "title": "PitchLab v4 / Fase 2 NBA y NHL",
+      "importPath": "./src/platform/nba-nhl.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-fase-2-nba-y-nhl--ficha-nhl-claro",
+      "title": "PitchLab v4 / Fase 2 NBA y NHL",
+      "importPath": "./src/platform/nba-nhl.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-fase-2-nba-y-nhl--estado-vacio-sin-pronostico-oscuro",
+      "title": "PitchLab v4 / Fase 2 NBA y NHL",
+      "importPath": "./src/platform/nba-nhl.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-fase-2-nba-y-nhl--estado-vacio-sin-pronostico-claro",
+      "title": "PitchLab v4 / Fase 2 NBA y NHL",
+      "importPath": "./src/platform/nba-nhl.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-liquid-glass-spacetime-suite--public-landing",
+      "title": "PitchLab v4 / Liquid Glass & Spacetime Suite",
+      "importPath": "./src/platform/platform-v4.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/public/session"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-liquid-glass-spacetime-suite--public-landing-light",
+      "title": "PitchLab v4 / Liquid Glass & Spacetime Suite",
+      "importPath": "./src/platform/platform-v4.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/public/session"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-liquid-glass-spacetime-suite--public-landing-mobile",
+      "title": "PitchLab v4 / Liquid Glass & Spacetime Suite",
+      "importPath": "./src/platform/platform-v4.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/public/session"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-liquid-glass-spacetime-suite--public-landing-empty",
+      "title": "PitchLab v4 / Liquid Glass & Spacetime Suite",
+      "importPath": "./src/platform/platform-v4.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/public/session"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-liquid-glass-spacetime-suite--public-landing-empty-light",
+      "title": "PitchLab v4 / Liquid Glass & Spacetime Suite",
+      "importPath": "./src/platform/platform-v4.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/public/session"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-liquid-glass-spacetime-suite--public-tipster-ticket",
+      "title": "PitchLab v4 / Liquid Glass & Spacetime Suite",
+      "importPath": "./src/platform/platform-v4.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/public/session"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-liquid-glass-spacetime-suite--public-onboarding-18-plus",
+      "title": "PitchLab v4 / Liquid Glass & Spacetime Suite",
+      "importPath": "./src/platform/platform-v4.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/public/session"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-liquid-glass-spacetime-suite--club-jornada-home",
+      "title": "PitchLab v4 / Liquid Glass & Spacetime Suite",
+      "importPath": "./src/platform/platform-v4.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-liquid-glass-spacetime-suite--club-jornada-con-encabezado",
+      "title": "PitchLab v4 / Liquid Glass & Spacetime Suite",
+      "importPath": "./src/platform/platform-v4.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard",
+        "404 /api/games/nfl-kc-buf/preview"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-liquid-glass-spacetime-suite--club-inicio-oscuro",
+      "title": "PitchLab v4 / Liquid Glass & Spacetime Suite",
+      "importPath": "./src/platform/platform-v4.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/games/nfl-kc-buf/preview",
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-liquid-glass-spacetime-suite--club-inicio-claro",
+      "title": "PitchLab v4 / Liquid Glass & Spacetime Suite",
+      "importPath": "./src/platform/platform-v4.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard",
+        "404 /api/games/nfl-kc-buf/preview"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-liquid-glass-spacetime-suite--club-inicio-visitante",
+      "title": "PitchLab v4 / Liquid Glass & Spacetime Suite",
+      "importPath": "./src/platform/platform-v4.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/games/nfl-kc-buf/preview",
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-liquid-glass-spacetime-suite--club-inicio-visitante-claro",
+      "title": "PitchLab v4 / Liquid Glass & Spacetime Suite",
+      "importPath": "./src/platform/platform-v4.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard",
+        "404 /api/games/nfl-kc-buf/preview"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-liquid-glass-spacetime-suite--club-multi-picks",
+      "title": "PitchLab v4 / Liquid Glass & Spacetime Suite",
+      "importPath": "./src/platform/platform-v4.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/picks/screener?page=1&pageSize=24&tab=upcoming&day=all&sort=recomendados&onlyRecommended=1&includeTrivial=0",
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-liquid-glass-spacetime-suite--club-league-hub",
+      "title": "PitchLab v4 / Liquid Glass & Spacetime Suite",
+      "importPath": "./src/platform/platform-v4.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-liquid-glass-spacetime-suite--club-match-studio-5-picks",
+      "title": "PitchLab v4 / Liquid Glass & Spacetime Suite",
+      "importPath": "./src/platform/platform-v4.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/games/lmx-ame-tig",
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-liquid-glass-spacetime-suite--club-parlay-builder-sgp",
+      "title": "PitchLab v4 / Liquid Glass & Spacetime Suite",
+      "importPath": "./src/platform/platform-v4.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-liquid-glass-spacetime-suite--club-player-props-lab",
+      "title": "PitchLab v4 / Liquid Glass & Spacetime Suite",
+      "importPath": "./src/platform/platform-v4.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-liquid-glass-spacetime-suite--club-momios-explorer",
+      "title": "PitchLab v4 / Liquid Glass & Spacetime Suite",
+      "importPath": "./src/platform/platform-v4.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-liquid-glass-spacetime-suite--club-social-vip",
+      "title": "PitchLab v4 / Liquid Glass & Spacetime Suite",
+      "importPath": "./src/platform/platform-v4.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-liquid-glass-spacetime-suite--club-social-vip-claro",
+      "title": "PitchLab v4 / Liquid Glass & Spacetime Suite",
+      "importPath": "./src/platform/platform-v4.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-liquid-glass-spacetime-suite--club-tipster-creator-portal",
+      "title": "PitchLab v4 / Liquid Glass & Spacetime Suite",
+      "importPath": "./src/platform/platform-v4.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-liquid-glass-spacetime-suite--club-historial-audited",
+      "title": "PitchLab v4 / Liquid Glass & Spacetime Suite",
+      "importPath": "./src/platform/platform-v4.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-liquid-glass-spacetime-suite--club-bitacora-personal",
+      "title": "PitchLab v4 / Liquid Glass & Spacetime Suite",
+      "importPath": "./src/platform/platform-v4.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-liquid-glass-spacetime-suite--club-account-and-referrals",
+      "title": "PitchLab v4 / Liquid Glass & Spacetime Suite",
+      "importPath": "./src/platform/platform-v4.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-liquid-glass-spacetime-suite--club-founder-admin",
+      "title": "PitchLab v4 / Liquid Glass & Spacetime Suite",
+      "importPath": "./src/platform/platform-v4.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-liquid-glass-spacetime-suite--club-founder-admin-moderacion-oscuro",
+      "title": "PitchLab v4 / Liquid Glass & Spacetime Suite",
+      "importPath": "./src/platform/platform-v4.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-liquid-glass-spacetime-suite--club-founder-admin-moderacion-claro",
+      "title": "PitchLab v4 / Liquid Glass & Spacetime Suite",
+      "importPath": "./src/platform/platform-v4.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-liquid-glass-spacetime-suite--generador-personal-parlay-oscuro",
+      "title": "PitchLab v4 / Liquid Glass & Spacetime Suite",
+      "importPath": "./src/platform/platform-v4.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-liquid-glass-spacetime-suite--generador-personal-parlay-claro",
+      "title": "PitchLab v4 / Liquid Glass & Spacetime Suite",
+      "importPath": "./src/platform/platform-v4.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-liquid-glass-spacetime-suite--cabecera-club-oscuro",
+      "title": "PitchLab v4 / Liquid Glass & Spacetime Suite",
+      "importPath": "./src/platform/platform-v4.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-liquid-glass-spacetime-suite--cabecera-club-claro",
+      "title": "PitchLab v4 / Liquid Glass & Spacetime Suite",
+      "importPath": "./src/platform/platform-v4.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-liquid-glass-spacetime-suite--cabecera-club-liga-activa-oscuro",
+      "title": "PitchLab v4 / Liquid Glass & Spacetime Suite",
+      "importPath": "./src/platform/platform-v4.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-liquid-glass-spacetime-suite--cabecera-club-liga-activa-claro",
+      "title": "PitchLab v4 / Liquid Glass & Spacetime Suite",
+      "importPath": "./src/platform/platform-v4.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-liquid-glass-spacetime-suite--club-league-hub-claro",
+      "title": "PitchLab v4 / Liquid Glass & Spacetime Suite",
+      "importPath": "./src/platform/platform-v4.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-liquid-glass-spacetime-suite--marcador-pendiente-oscuro",
+      "title": "PitchLab v4 / Liquid Glass & Spacetime Suite",
+      "importPath": "./src/platform/platform-v4.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/games/lmx-ame-tig",
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-liquid-glass-spacetime-suite--marcador-pendiente-claro",
+      "title": "PitchLab v4 / Liquid Glass & Spacetime Suite",
+      "importPath": "./src/platform/platform-v4.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/games/lmx-ame-tig",
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "platform-v4-antes-del-partido--por-congelar-sin-bajas",
+      "title": "Platform v4 / Antes del partido",
+      "importPath": "./src/platform/pre-match.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/games/story-prematch-qro-mty"
+      ]
+    },
+    {
+      "id": "platform-v4-antes-del-partido--por-congelar-sin-bajas-claro",
+      "title": "Platform v4 / Antes del partido",
+      "importPath": "./src/platform/pre-match.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/games/story-prematch-qro-mty"
+      ]
+    },
+    {
+      "id": "platform-v4-antes-del-partido--congelado-con-bajas-y-aviso-activo",
+      "title": "Platform v4 / Antes del partido",
+      "importPath": "./src/platform/pre-match.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/games/story-prematch-qro-mty"
+      ]
+    },
+    {
+      "id": "platform-v4-antes-del-partido--congelado-con-bajas-y-aviso-activo-claro",
+      "title": "Platform v4 / Antes del partido",
+      "importPath": "./src/platform/pre-match.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/games/story-prematch-qro-mty"
+      ]
+    },
+    {
+      "id": "platform-v4-antes-del-partido--partido-ya-iniciado",
+      "title": "Platform v4 / Antes del partido",
+      "importPath": "./src/platform/pre-match.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/games/story-prematch-qro-mty"
+      ]
+    },
+    {
+      "id": "platform-v4-antes-del-partido--partido-ya-iniciado-claro",
+      "title": "Platform v4 / Antes del partido",
+      "importPath": "./src/platform/pre-match.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/games/story-prematch-qro-mty"
+      ]
+    },
+    {
+      "id": "platform-v4-antes-del-partido--visitante-bloqueado",
+      "title": "Platform v4 / Antes del partido",
+      "importPath": "./src/platform/pre-match.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/games/story-prematch-qro-mty"
+      ]
+    },
+    {
+      "id": "platform-v4-antes-del-partido--visitante-bloqueado-claro",
+      "title": "Platform v4 / Antes del partido",
+      "importPath": "./src/platform/pre-match.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/games/story-prematch-qro-mty"
+      ]
+    },
+    {
+      "id": "platform-v4-antes-del-partido--ficha-completa-con-modulo",
+      "title": "Platform v4 / Antes del partido",
+      "importPath": "./src/platform/pre-match.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard",
+        "404 /api/live/games/story-prematch-qro-mty"
+      ]
+    },
+    {
+      "id": "platform-v4-antes-del-partido--ficha-completa-con-modulo-claro",
+      "title": "Platform v4 / Antes del partido",
+      "importPath": "./src/platform/pre-match.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard",
+        "404 /api/live/games/story-prematch-qro-mty"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-perfil-de-socio--perfil-publico-oscuro",
+      "title": "PitchLab v4 / Perfil de socio",
+      "importPath": "./src/platform/profile.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-perfil-de-socio--perfil-publico-claro",
+      "title": "PitchLab v4 / Perfil de socio",
+      "importPath": "./src/platform/profile.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-perfil-de-socio--perfil-publico-con-foto-oscuro",
+      "title": "PitchLab v4 / Perfil de socio",
+      "importPath": "./src/platform/profile.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-perfil-de-socio--perfil-publico-con-foto-claro",
+      "title": "PitchLab v4 / Perfil de socio",
+      "importPath": "./src/platform/profile.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-perfil-de-socio--perfil-tipster-con-recibo-oscuro",
+      "title": "PitchLab v4 / Perfil de socio",
+      "importPath": "./src/platform/profile.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-perfil-de-socio--perfil-tipster-con-recibo-claro",
+      "title": "PitchLab v4 / Perfil de socio",
+      "importPath": "./src/platform/profile.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-perfil-de-socio--perfil-publico-avatar-editorial-oscuro",
+      "title": "PitchLab v4 / Perfil de socio",
+      "importPath": "./src/platform/profile.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-perfil-de-socio--perfil-publico-avatar-editorial-claro",
+      "title": "PitchLab v4 / Perfil de socio",
+      "importPath": "./src/platform/profile.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-perfil-público-u-handle--tipster-publico-oscuro",
+      "title": "PitchLab v4 / Perfil Público (/u/[handle])",
+      "importPath": "./src/platform/public-profile.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/public/session"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-perfil-público-u-handle--tipster-publico-claro",
+      "title": "PitchLab v4 / Perfil Público (/u/[handle])",
+      "importPath": "./src/platform/public-profile.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/public/session"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-perfil-público-u-handle--socio-con-record-privado",
+      "title": "PitchLab v4 / Perfil Público (/u/[handle])",
+      "importPath": "./src/platform/public-profile.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/public/session"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-perfil-público-u-handle--socio-con-record-privado-claro",
+      "title": "PitchLab v4 / Perfil Público (/u/[handle])",
+      "importPath": "./src/platform/public-profile.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/public/session"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-mi-récord--picks-oscuro",
+      "title": "PitchLab v4 / Mi récord",
+      "importPath": "./src/platform/record.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-mi-récord--picks-claro",
+      "title": "PitchLab v4 / Mi récord",
+      "importPath": "./src/platform/record.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-mi-récord--banca-y-estadisticas-oscuro",
+      "title": "PitchLab v4 / Mi récord",
+      "importPath": "./src/platform/record.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-mi-récord--banca-y-estadisticas-claro",
+      "title": "PitchLab v4 / Mi récord",
+      "importPath": "./src/platform/record.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-mi-récord--privacidad-con-vista-previa-oscuro",
+      "title": "PitchLab v4 / Mi récord",
+      "importPath": "./src/platform/record.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-mi-récord--privacidad-con-vista-previa-claro",
+      "title": "PitchLab v4 / Mi récord",
+      "importPath": "./src/platform/record.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-mi-récord--historial-resultados-oscuro",
+      "title": "PitchLab v4 / Mi récord",
+      "importPath": "./src/platform/record.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-mi-récord--historial-resultados-claro",
+      "title": "PitchLab v4 / Mi récord",
+      "importPath": "./src/platform/record.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-mi-récord--record-publico-compartido-oscuro",
+      "title": "PitchLab v4 / Mi récord",
+      "importPath": "./src/platform/record.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-mi-récord--record-publico-compartido-claro",
+      "title": "PitchLab v4 / Mi récord",
+      "importPath": "./src/platform/record.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-mi-récord--record-publico-privado-oscuro",
+      "title": "PitchLab v4 / Mi récord",
+      "importPath": "./src/platform/record.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-mi-récord--record-publico-privado-claro",
+      "title": "PitchLab v4 / Mi récord",
+      "importPath": "./src/platform/record.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-mi-récord--visitante-cero-fuga-oscuro",
+      "title": "PitchLab v4 / Mi récord",
+      "importPath": "./src/platform/record.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-mi-récord--visitante-cero-fuga-claro",
+      "title": "PitchLab v4 / Mi récord",
+      "importPath": "./src/platform/record.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "platform-v4-selecciones-nacionales--competencia-selecciones-oscuro",
+      "title": "Platform v4 / Selecciones Nacionales",
+      "importPath": "./src/platform/selecciones.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "platform-v4-selecciones-nacionales--competencia-selecciones-claro",
+      "title": "Platform v4 / Selecciones Nacionales",
+      "importPath": "./src/platform/selecciones.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "platform-v4-listas-desplegables--galeria-oscuro",
+      "title": "Platform v4 / Listas desplegables",
+      "importPath": "./src/platform/select.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "platform-v4-listas-desplegables--galeria-claro",
+      "title": "Platform v4 / Listas desplegables",
+      "importPath": "./src/platform/select.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "platform-v4-panorama-por-deporte--league-hub-enriquecido-oscuro",
+      "title": "Platform v4 / Panorama por deporte",
+      "importPath": "./src/platform/sport-outlook.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "platform-v4-panorama-por-deporte--league-hub-enriquecido-claro",
+      "title": "Platform v4 / Panorama por deporte",
+      "importPath": "./src/platform/sport-outlook.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "platform-v4-panorama-por-deporte--league-hub-vacio-sin-partidos-oscuro",
+      "title": "Platform v4 / Panorama por deporte",
+      "importPath": "./src/platform/sport-outlook.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "platform-v4-panorama-por-deporte--league-hub-vacio-sin-partidos-claro",
+      "title": "Platform v4 / Panorama por deporte",
+      "importPath": "./src/platform/sport-outlook.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "platform-v4-panorama-por-deporte--league-hub-visitante-cero-fuga-oscuro",
+      "title": "Platform v4 / Panorama por deporte",
+      "importPath": "./src/platform/sport-outlook.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "platform-v4-panorama-por-deporte--league-hub-visitante-cero-fuga-claro",
+      "title": "Platform v4 / Panorama por deporte",
+      "importPath": "./src/platform/sport-outlook.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "platform-v4-panorama-por-deporte--league-hub-movil-oscuro",
+      "title": "Platform v4 / Panorama por deporte",
+      "importPath": "./src/platform/sport-outlook.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "platform-v4-panorama-por-deporte--league-hub-movil-claro",
+      "title": "Platform v4 / Panorama por deporte",
+      "importPath": "./src/platform/sport-outlook.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-perfiles-de-equipo--futbol-resumen-oscuro",
+      "title": "PitchLab v4 / Perfiles de Equipo",
+      "importPath": "./src/platform/team-profile.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-perfiles-de-equipo--futbol-resumen-claro",
+      "title": "PitchLab v4 / Perfiles de Equipo",
+      "importPath": "./src/platform/team-profile.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-perfiles-de-equipo--futbol-partidos-oscuro",
+      "title": "PitchLab v4 / Perfiles de Equipo",
+      "importPath": "./src/platform/team-profile.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-perfiles-de-equipo--futbol-partidos-claro",
+      "title": "PitchLab v4 / Perfiles de Equipo",
+      "importPath": "./src/platform/team-profile.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-perfiles-de-equipo--nfl-con-bajas-oscuro",
+      "title": "PitchLab v4 / Perfiles de Equipo",
+      "importPath": "./src/platform/team-profile.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-perfiles-de-equipo--nfl-con-bajas-claro",
+      "title": "PitchLab v4 / Perfiles de Equipo",
+      "importPath": "./src/platform/team-profile.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-perfiles-de-equipo--nba-sin-empates-oscuro",
+      "title": "PitchLab v4 / Perfiles de Equipo",
+      "importPath": "./src/platform/team-profile.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-perfiles-de-equipo--nba-sin-empates-claro",
+      "title": "PitchLab v4 / Perfiles de Equipo",
+      "importPath": "./src/platform/team-profile.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-perfiles-de-equipo--nhl-prorroga-oscuro",
+      "title": "PitchLab v4 / Perfiles de Equipo",
+      "importPath": "./src/platform/team-profile.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-perfiles-de-equipo--nhl-prorroga-claro",
+      "title": "PitchLab v4 / Perfiles de Equipo",
+      "importPath": "./src/platform/team-profile.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-perfiles-de-equipo--visitante-cero-fuga-oscuro",
+      "title": "PitchLab v4 / Perfiles de Equipo",
+      "importPath": "./src/platform/team-profile.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-perfiles-de-equipo--visitante-cero-fuga-claro",
+      "title": "PitchLab v4 / Perfiles de Equipo",
+      "importPath": "./src/platform/team-profile.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-perfiles-de-equipo--estado-vacio-honesto-oscuro",
+      "title": "PitchLab v4 / Perfiles de Equipo",
+      "importPath": "./src/platform/team-profile.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-perfiles-de-equipo--estado-vacio-honesto-claro",
+      "title": "PitchLab v4 / Perfiles de Equipo",
+      "importPath": "./src/platform/team-profile.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-perfiles-de-equipo--futbol-plantilla-oscuro",
+      "title": "PitchLab v4 / Perfiles de Equipo",
+      "importPath": "./src/platform/team-profile.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-perfiles-de-equipo--futbol-plantilla-claro",
+      "title": "PitchLab v4 / Perfiles de Equipo",
+      "importPath": "./src/platform/team-profile.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-perfiles-de-equipo--perfil-jugador-oscuro",
+      "title": "PitchLab v4 / Perfiles de Equipo",
+      "importPath": "./src/platform/team-profile.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-perfiles-de-equipo--perfil-jugador-claro",
+      "title": "PitchLab v4 / Perfiles de Equipo",
+      "importPath": "./src/platform/team-profile.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-perfiles-de-equipo--perfil-jugador-mlb-oscuro",
+      "title": "PitchLab v4 / Perfiles de Equipo",
+      "importPath": "./src/platform/team-profile.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "pitchlab-v4-perfiles-de-equipo--perfil-jugador-mlb-claro",
+      "title": "PitchLab v4 / Perfiles de Equipo",
+      "importPath": "./src/platform/team-profile.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /api/live/scoreboard"
+      ]
+    },
+    {
+      "id": "pitchlab-d1-design-system--badges-showcase",
+      "title": "PitchLab/D1 Design System",
+      "importPath": "./src/ui.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /_escudo-roto-demo.png"
+      ]
+    },
+    {
+      "id": "pitchlab-d1-design-system--badges-showcase-dark",
+      "title": "PitchLab/D1 Design System",
+      "importPath": "./src/ui.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /_escudo-roto-demo.png"
+      ]
+    },
+    {
+      "id": "pitchlab-d1-design-system--badges-showcase-light",
+      "title": "PitchLab/D1 Design System",
+      "importPath": "./src/ui.stories.tsx",
+      "empty": false,
+      "brokenImages": [
+        "/_escudo-roto-demo.png"
+      ],
+      "failedRequests": [
+        "404 /_escudo-roto-demo.png"
+      ]
+    },
+    {
+      "id": "pitchlab-d1-design-system--club-escudos-estados-dark",
+      "title": "PitchLab/D1 Design System",
+      "importPath": "./src/ui.stories.tsx",
+      "empty": false,
+      "brokenImages": [],
+      "failedRequests": [
+        "404 /_escudo-roto-demo.png"
+      ]
+    },
+    {
+      "id": "pitchlab-d1-design-system--club-escudos-estados-light",
+      "title": "PitchLab/D1 Design System",
+      "importPath": "./src/ui.stories.tsx",
+      "empty": false,
+      "brokenImages": [
+        "/_escudo-roto-demo.png"
+      ],
+      "failedRequests": [
+        "404 /_escudo-roto-demo.png"
+      ]
+    },
+    {
+      "id": "pitchlab-d1-design-system--pin-pad-dialog",
+      "title": "PitchLab/D1 Design System",
+      "importPath": "./src/ui.stories.tsx",
+      "empty": true,
+      "brokenImages": [],
+      "failedRequests": []
+    },
+    {
+      "id": "pitchlab-d1-design-system--analysis-modal-result",
+      "title": "PitchLab/D1 Design System",
+      "importPath": "./src/ui.stories.tsx",
+      "empty": true,
+      "brokenImages": [],
+      "failedRequests": []
+    }
+  ]
+}

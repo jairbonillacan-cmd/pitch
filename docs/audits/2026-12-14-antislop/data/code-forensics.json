@@ -1,0 +1,299 @@
+{
+  "css": {
+    "fileCount": 49,
+    "totalKB": 1264.6,
+    "totalCssLines": 59874,
+    "totalImportant": 58,
+    "totalGradients": 104,
+    "totalShadows": 128,
+    "totalUppercase": 71,
+    "totalGlassSel": 54,
+    "totalSfSel": 257,
+    "totalAtomSel": 350,
+    "uniqueRadiiCount": 67,
+    "uniqueFontSizesCount": 143,
+    "uniqueFontWeightsCount": 21,
+    "sampleRadii": [
+      "10px",
+      "12px",
+      "999px",
+      "inherit",
+      "6px",
+      "16px",
+      "7px",
+      "14px",
+      "50%",
+      "var(--radius-panel, 12px)",
+      "1.5px",
+      "8px",
+      "9px",
+      "5px",
+      "11px",
+      "4px",
+      "var(--radius-control, 8px)",
+      "var(--radius-pill, 999px)",
+      "0",
+      "3px",
+      "var(--radius-overlay, 16px)",
+      "0 0 12px 12px",
+      "32px",
+      "20px",
+      "24px",
+      "22px",
+      "18px",
+      "28px",
+      "2px",
+      "0.5rem",
+      "22px 22px 0 0",
+      "999px 999px 0 0",
+      "11px 0 0 11px",
+      "0 11px 11px 0",
+      "2px 2px 0 0",
+      "13px",
+      "24px 24px 0 0",
+      "15px",
+      "20px 20px 0 0",
+      "1rem"
+    ],
+    "sampleFontWeights": [
+      "700",
+      "650",
+      "800",
+      "600",
+      "450",
+      "500",
+      "750",
+      "850",
+      "400",
+      "550",
+      "inherit",
+      "900",
+      "400 900",
+      "var(--weight-h1)",
+      "var(--weight-h2)",
+      "var(--weight-h3)",
+      "var(--weight-numeric-highlight)",
+      "var(--weight-button)",
+      "780",
+      "720",
+      "760"
+    ],
+    "top15": [
+      {
+        "f": "club-home.css",
+        "kb": 90.8,
+        "lines": 4320,
+        "imp": 0,
+        "grad": 3,
+        "sh": 11,
+        "up": 5,
+        "gl": 0
+      },
+      {
+        "f": "club-legacy.css",
+        "kb": 87.2,
+        "lines": 4191,
+        "imp": 1,
+        "grad": 3,
+        "sh": 21,
+        "up": 9,
+        "gl": 5
+      },
+      {
+        "f": "picks-screener.css",
+        "kb": 81.6,
+        "lines": 3927,
+        "imp": 0,
+        "grad": 2,
+        "sh": 0,
+        "up": 7,
+        "gl": 0
+      },
+      {
+        "f": "legacy-d1-storybook.css",
+        "kb": 72.1,
+        "lines": 3247,
+        "imp": 0,
+        "grad": 13,
+        "sh": 25,
+        "up": 6,
+        "gl": 0
+      },
+      {
+        "f": "public-surfaces.css",
+        "kb": 51.9,
+        "lines": 2804,
+        "imp": 9,
+        "grad": 8,
+        "sh": 10,
+        "up": 2,
+        "gl": 2
+      },
+      {
+        "f": "account-v2.css",
+        "kb": 51.4,
+        "lines": 2638,
+        "imp": 3,
+        "grad": 0,
+        "sh": 3,
+        "up": 1,
+        "gl": 0
+      },
+      {
+        "f": "community-social.css",
+        "kb": 49.9,
+        "lines": 2522,
+        "imp": 3,
+        "grad": 2,
+        "sh": 0,
+        "up": 1,
+        "gl": 0
+      },
+      {
+        "f": "match-studio.css",
+        "kb": 47.3,
+        "lines": 2221,
+        "imp": 0,
+        "grad": 0,
+        "sh": 6,
+        "up": 1,
+        "gl": 0
+      },
+      {
+        "f": "record-v2.css",
+        "kb": 42.7,
+        "lines": 2008,
+        "imp": 0,
+        "grad": 1,
+        "sh": 0,
+        "up": 2,
+        "gl": 0
+      },
+      {
+        "f": "atomic-kit.css",
+        "kb": 42.5,
+        "lines": 2009,
+        "imp": 0,
+        "grad": 0,
+        "sh": 0,
+        "up": 0,
+        "gl": 0
+      },
+      {
+        "f": "landing.css",
+        "kb": 39.4,
+        "lines": 1666,
+        "imp": 0,
+        "grad": 11,
+        "sh": 2,
+        "up": 1,
+        "gl": 0
+      },
+      {
+        "f": "auth-surfaces.css",
+        "kb": 34.7,
+        "lines": 1814,
+        "imp": 3,
+        "grad": 21,
+        "sh": 8,
+        "up": 1,
+        "gl": 7
+      },
+      {
+        "f": "team-profile.css",
+        "kb": 32.3,
+        "lines": 1686,
+        "imp": 9,
+        "grad": 0,
+        "sh": 2,
+        "up": 2,
+        "gl": 12
+      },
+      {
+        "f": "community-v2.css",
+        "kb": 32.1,
+        "lines": 1649,
+        "imp": 1,
+        "grad": 2,
+        "sh": 1,
+        "up": 2,
+        "gl": 0
+      },
+      {
+        "f": "pitchlab-v4.css",
+        "kb": 31.8,
+        "lines": 1336,
+        "imp": 3,
+        "grad": 4,
+        "sh": 12,
+        "up": 0,
+        "gl": 25
+      }
+    ]
+  },
+  "uiAndStorybook": {
+    "storyFiles": 63,
+    "prodUiFiles": 292,
+    "sbHero": 1,
+    "sbHeroFiles": [
+      "libraries.stories.tsx"
+    ],
+    "sbAstryx": 1,
+    "sbAstryxFiles": [
+      "libraries.stories.tsx"
+    ],
+    "sbGlass": 6,
+    "sbD1": 5,
+    "prodHero": 0,
+    "prodHeroFiles": [],
+    "prodAstryx": 1,
+    "prodAstryxFiles": [
+      "astryx.tsx"
+    ],
+    "prodGlass": 49,
+    "prodInlineSvg": 60,
+    "prodMaestroIcon": 497,
+    "prodPackIcon": 45,
+    "prodSf": 264,
+    "prodAtom": 285,
+    "prodTailwindClasses": 123,
+    "prodInlineStyles": 862
+  },
+  "exportCoverageUncovered": [
+    {
+      "sub": "./public-shell",
+      "target": "./src/platform/public/PublicSiteShell.tsx",
+      "base": "PublicSiteShell",
+      "covered": false
+    },
+    {
+      "sub": "./auth-runtime",
+      "target": "./src/platform/auth-runtime-context.tsx",
+      "base": "auth-runtime-context",
+      "covered": false
+    },
+    {
+      "sub": "./signup-preview",
+      "target": "./src/platform/public/SignupPreviewPanel.tsx",
+      "base": "SignupPreviewPanel",
+      "covered": false
+    },
+    {
+      "sub": "./brand-logo",
+      "target": "./src/brand-logo.tsx",
+      "base": "brand-logo",
+      "covered": false
+    },
+    {
+      "sub": "./route-skeletons",
+      "target": "./src/platform/components/RouteSkeletons.tsx",
+      "base": "RouteSkeletons",
+      "covered": false
+    }
+  ],
+  "exportCoverageStats": {
+    "totalTsxExports": 48,
+    "coveredInStories": 43,
+    "uncoveredInStories": 5
+  }
+}
