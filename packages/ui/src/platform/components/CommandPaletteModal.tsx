@@ -262,7 +262,7 @@ function CommandPaletteModalBody({
   readonly onClose: () => void;
 }): React.JSX.Element {
   const { dataset, rawDataset, viewerRole, viewerIdentity, allowRoleSimulation } = usePlatformCore();
-  const { navigateTo } = usePlatformActions();
+  const { navigateTo, prefetchRoute } = usePlatformActions();
   const [query, setQuery] = useState<string>(initialQuery);
   const [activeScope, setActiveScope] = useState<CommandScope>("all");
   const [activeHref, setActiveHref] = useState<string | null>(null);
@@ -483,6 +483,19 @@ function CommandPaletteModalBody({
     navigateTo(safeHref);
   };
 
+  const handleOptionClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const href = event.currentTarget.getAttribute("href");
+    if (href) selectHref(href);
+  };
+
+  const prepareOption = (event: React.PointerEvent<HTMLAnchorElement>) => {
+    if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const href = sanitizeInternalHref(event.currentTarget.getAttribute("href"));
+    if (href) prefetchRoute(href);
+  };
+
   const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
     if (event.target !== inputRef.current || event.nativeEvent.isComposing || event.keyCode === 229 || !hasResults) return;
     if (event.key === "ArrowDown") {
@@ -653,10 +666,8 @@ function CommandPaletteModalBody({
                       data-cmd-idx={idx}
                       data-active={active ? "true" : undefined}
                       onMouseEnter={() => setActiveHref(orderedTargets[idx] ?? null)}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        selectHref(teamItem.href);
-                      }}
+                      onPointerDown={prepareOption}
+                      onClick={handleOptionClick}
                       className={active ? "pl-cmd-row is-active" : "pl-cmd-row"}
                     >
                       <span className="flex items-center gap-2.5 min-w-0">
@@ -702,10 +713,8 @@ function CommandPaletteModalBody({
                       data-cmd-idx={idx}
                       data-active={active ? "true" : undefined}
                       onMouseEnter={() => setActiveHref(orderedTargets[idx] ?? null)}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        selectHref(playerItem.href);
-                      }}
+                      onPointerDown={prepareOption}
+                      onClick={handleOptionClick}
                       className={active ? "pl-cmd-row is-active" : "pl-cmd-row"}
                     >
                       <span className="flex items-center gap-2.5 min-w-0">
@@ -759,10 +768,8 @@ function CommandPaletteModalBody({
                       data-cmd-idx={idx}
                       data-active={active ? "true" : undefined}
                       onMouseEnter={() => setActiveHref(orderedTargets[idx] ?? null)}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        selectHref(refItem.href);
-                      }}
+                      onPointerDown={prepareOption}
+                      onClick={handleOptionClick}
                       className={active ? "pl-cmd-row is-active" : "pl-cmd-row"}
                     >
                       <span className="flex items-center gap-2.5 min-w-0">
@@ -827,10 +834,8 @@ function CommandPaletteModalBody({
                       data-cmd-idx={idx}
                       data-active={active ? "true" : undefined}
                       onMouseEnter={() => setActiveHref(orderedTargets[idx] ?? null)}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        selectHref(href);
-                      }}
+                      onPointerDown={prepareOption}
+                      onClick={handleOptionClick}
                       className={active ? "pl-cmd-row is-active" : "pl-cmd-row"}
                     >
                       <span className="flex items-center gap-2 min-w-0">
@@ -890,10 +895,8 @@ function CommandPaletteModalBody({
                       data-cmd-idx={idx}
                       data-active={active ? "true" : undefined}
                       onMouseEnter={() => setActiveHref(orderedTargets[idx] ?? null)}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        selectHref(href);
-                      }}
+                      onPointerDown={prepareOption}
+                      onClick={handleOptionClick}
                       className={
                         active ? "pl-cmd-league-tile is-active" : "pl-cmd-league-tile"
                       }
@@ -936,10 +939,8 @@ function CommandPaletteModalBody({
                       data-cmd-idx={idx}
                       data-active={active ? "true" : undefined}
                       onMouseEnter={() => setActiveHref(orderedTargets[idx] ?? null)}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        selectHref(href);
-                      }}
+                      onPointerDown={prepareOption}
+                      onClick={handleOptionClick}
                       className={active ? "pl-cmd-row is-active" : "pl-cmd-row"}
                     >
                       <span className="flex items-center gap-2.5 min-w-0">
@@ -993,10 +994,8 @@ function CommandPaletteModalBody({
                       data-cmd-idx={idx}
                       data-active={active ? "true" : undefined}
                       onMouseEnter={() => setActiveHref(orderedTargets[idx] ?? null)}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        selectHref(item.href);
-                      }}
+                      onPointerDown={prepareOption}
+                      onClick={handleOptionClick}
                       className={active ? "pl-cmd-row is-active" : "pl-cmd-row"}
                     >
                       <span className="flex items-center gap-2.5 min-w-0">

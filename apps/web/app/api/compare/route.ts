@@ -129,7 +129,11 @@ export const GET = withSessionRead(
     const opts = { fullAccess: access.fullAccess };
 
     if (mode === "jugadores") {
-      const playerOptions = listComparePlayersForLeague(league);
+      const includeOptions = url.searchParams.get("opciones") !== "0";
+      if (!includeOptions && (!a || !b || a === b)) {
+        return NextResponse.json({ error: "Selecciona dos jugadores distintos." }, { status: 400 });
+      }
+      const playerOptions = includeOptions ? listComparePlayersForLeague(league) : [];
       const refA = a || playerOptions[0]?.ref || "";
       const refB =
         b && b !== refA
@@ -137,7 +141,7 @@ export const GET = withSessionRead(
           : (playerOptions.find((p) => p.ref !== refA)?.ref ?? "");
       const playerComparison =
         refA && refB ? await loadPlayerComparison(league, refA, refB, opts) : null;
-      return NextResponse.json({ playerOptions, playerComparison });
+      return NextResponse.json(includeOptions ? { playerOptions, playerComparison } : { playerComparison });
     }
 
     const rawTeamComparison = a && b ? loadTeamComparison(league, a, b, opts) : null;

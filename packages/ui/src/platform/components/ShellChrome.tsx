@@ -78,9 +78,12 @@ const LazyPickComposerModal = lazy(() =>
 const LazyShareTicketModal = lazy(() =>
   import("./ShareTicketModal").then((m) => ({ default: m.ShareTicketModal })),
 );
-const LazyCommandPaletteModal = lazy(() =>
-  import("./CommandPaletteModal").then((m) => ({ default: m.CommandPaletteModal })),
-);
+const loadCommandPalette = () =>
+  import("./CommandPaletteModal").then((m) => ({ default: m.CommandPaletteModal }));
+const LazyCommandPaletteModal = lazy(loadCommandPalette);
+function prepareCommandPalette() {
+  void loadCommandPalette().catch(() => undefined);
+}
 const LazyBetaPinModal = lazy(() =>
   import("./BetaPinModal").then((m) => ({ default: m.BetaPinModal })),
 );
@@ -97,6 +100,10 @@ function LazyParlayDockSlot(): React.JSX.Element | null {
 
 function LazyAppOverlays({ inClubApp }: { inClubApp: boolean }): React.JSX.Element {
   const { composerPick, shareTicket, cmdkOpen, betaPinOpen } = useOverlayState();
+  const { requestFullShell } = usePlatformActions();
+  useSafeEffect(() => {
+    if (inClubApp && cmdkOpen) requestFullShell();
+  }, [inClubApp, cmdkOpen, requestFullShell]);
   const [cmdkMounted, setCmdkMounted] = useState(false);
   if (inClubApp && cmdkOpen && !cmdkMounted) {
     setCmdkMounted(true);
@@ -796,7 +803,7 @@ function ClubWorkspaceShellImpl({
   initialHomeLeague = ALL,
 }: ClubWorkspaceShellProps): React.JSX.Element {
   const { dataset, viewerRole, allowRoleSimulation, oddsFormat, favoriteLeagues, viewerIdentity, hasAccountSession, hasAccountSessionAuth, upgradeHref, userTimezone } = usePlatformCore();
-  const { setViewerRole, setCmdkOpen, logoutSession, navigateTo, prefetchRoute, requestFullShell, setOddsFormat } = usePlatformActions();
+  const { setViewerRole, setCmdkOpen, logoutSession, navigateTo, prefetchRoute, setOddsFormat } = usePlatformActions();
   const { parlayLegs } = useParlayState();
   const journal = useJournalEntries();
   const homeNav = useOptionalHomeNavFilter();
@@ -1666,17 +1673,16 @@ function ClubWorkspaceShellImpl({
                 type="button"
                 className="pl-btn-glass pl-header-search text-[13px] min-h-11 px-2.5 sm:px-3 inline-flex items-center justify-between gap-2"
                 aria-keyshortcuts={isApplePlatform ? "Meta+K" : "Control+K"}
-                onClick={() => {
-                  requestFullShell();
-                  setCmdkOpen(true);
-                }}
+                aria-haspopup="dialog"
+                onPointerEnter={prepareCommandPalette}
+                onPointerDown={prepareCommandPalette}
+                onFocus={prepareCommandPalette}
+                onClick={() => setCmdkOpen(true)}
               >
                 <span className="sr-only">Buscar partido, liga o @socio</span>
                 <span className="inline-flex items-center gap-1.5 sm:gap-2 min-w-0 sm:flex-1 overflow-hidden" style={{ color: "var(--pl-text-secondary)" }} aria-hidden="true">
                   <MaestroIcon name="search" size={16} className="shrink-0" />
-                  <span className="hidden sm:inline truncate">
-                    Buscar partido, liga o @socio
-                  </span>
+                  <span className="hidden sm:inline">Buscar</span>
                   <span className="pl-header-search-short sm:hidden font-semibold whitespace-nowrap">Buscar</span>
                 </span>
                 <span className="pl-header-kbd-group items-center shrink-0" aria-hidden="true">

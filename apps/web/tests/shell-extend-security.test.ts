@@ -356,6 +356,33 @@ describe("Seguridad del shell RSC, /api/shell/extend, /api/live/games/[gameId] y
     expect(mocks.getLiveMatchDetail).not.toHaveBeenCalled();
   });
 
+  it("solo omite la plantilla para una pareja explícita y conserva la comparación privada", async () => {
+    const offline = process.env.PITCHLAB_OFFLINE;
+    process.env.PITCHLAB_OFFLINE = "1";
+    const read = (params: URLSearchParams) => {
+      mocks.getViewerAccess.mockResolvedValueOnce(ACCESS_MEMBER);
+      return compareGET(new Request("http://localhost:9990/api/compare?" + params.toString()));
+    };
+    try {
+      const params = new URLSearchParams({ modo: "jugadores", liga: "mlb" });
+      const full = await (await read(params)).json();
+      expect(full.playerOptions.length).toBeGreaterThan(2);
+      params.set("opciones", "0");
+      params.set("a", full.playerComparison.playerA.ref);
+      params.set("b", full.playerComparison.playerB.ref);
+      const result = await read(params);
+      expect(result.headers.get("cache-control")).toBe("private, no-store");
+      expect(await result.json()).toEqual({ playerComparison: full.playerComparison });
+      params.set("b", full.playerComparison.playerA.ref);
+      expect((await read(params)).status).toBe(400);
+      params.delete("b");
+      expect((await read(params)).status).toBe(400);
+    } finally {
+      if (offline === undefined) delete process.env.PITCHLAB_OFFLINE;
+      else process.env.PITCHLAB_OFFLINE = offline;
+    }
+  });
+
   it("GET /api/compare devuelve 401 sin sesión, 400 con liga inválida o path traversal y 200 privado con liga válida", async () => {
     mocks.getViewerAccess.mockResolvedValueOnce(ACCESS_NONE);
     const unauthRes = await compareGET(

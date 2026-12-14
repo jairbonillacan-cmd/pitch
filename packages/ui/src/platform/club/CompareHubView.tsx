@@ -192,6 +192,16 @@ interface PlayerCompareApiResponse {
   readonly playerComparison?: PlayerComparisonPayload | null;
 }
 
+const NO_PLAYERS: readonly ComparePlayerOption[] = [];
+const comparePolicy = { staleTimeMs: 30_000, ttlMs: 180_000 };
+
+function pairUrl(mode: CompareMode, league: string, first: string, second: string): string {
+  const [a, b] = first < second ? [first, second] : [second, first];
+  const params = new URLSearchParams({ modo: mode, liga: league, a, b });
+  if (mode === "jugadores") params.set("opciones", "0");
+  return "/api/compare?" + params.toString();
+}
+
 function swapTeamComparison(payload: TeamComparisonPayload): TeamComparisonPayload {
   return {
     ...payload,
@@ -338,68 +348,22 @@ export function CompareHubView({
     initialPlayerComparison?.playerB.ref ?? initialPlayerOptions[1]?.ref ?? "",
   );
 
-  const matchesInitialTeam =
-    initialTeamComparison !== null &&
-    initialTeamComparison.league === league &&
-    initialTeamComparison.teamA.slug === teamASlug &&
-    initialTeamComparison.teamB.slug === teamBSlug;
-
-  const matchesSwappedInitialTeam =
-    initialTeamComparison !== null &&
-    initialTeamComparison.league === league &&
-    initialTeamComparison.teamA.slug === teamBSlug &&
-    initialTeamComparison.teamB.slug === teamASlug;
-
-  const teamFetchUrl = useMemo(() => {
-    if (disableLiveFetch || mode !== "equipos") return null;
-    if (!league || !teamASlug || !teamBSlug || teamASlug === teamBSlug) return null;
-    if (matchesInitialTeam || matchesSwappedInitialTeam) return null;
-    return `/api/compare?modo=equipos&liga=${encodeURIComponent(league)}&a=${encodeURIComponent(teamASlug)}&b=${encodeURIComponent(teamBSlug)}`;
-  }, [
-    disableLiveFetch,
-    league,
-    matchesInitialTeam,
-    matchesSwappedInitialTeam,
-    mode,
-    teamASlug,
-    teamBSlug,
-  ]);
-
-  const teamQuery = useClientJsonSwr<TeamCompareApiResponse>(teamFetchUrl, {
-    enabled: teamFetchUrl !== null,
-    staleTimeMs: 30_000,
-    ttlMs: 180_000,
-  });
-
-  const activeTeamComparison = useMemo<TeamComparisonPayload | null>(() => {
-    if (!teamASlug || !teamBSlug || teamASlug === teamBSlug) return null;
-    if (matchesInitialTeam) return initialTeamComparison;
-    if (matchesSwappedInitialTeam && initialTeamComparison) {
-      return swapTeamComparison(initialTeamComparison);
-    }
-    const fetched = teamQuery.data?.teamComparison ?? null;
-    if (
-      fetched &&
-      fetched.league === league &&
-      fetched.teamA.slug === teamASlug &&
-      fetched.teamB.slug === teamBSlug
-    ) {
-      return fetched;
-    }
-    if (teamQuery.loading) {
-      return fetched ?? initialTeamComparison;
-    }
-    return fetched;
-  }, [
-    initialTeamComparison,
-    league,
-    matchesInitialTeam,
-    matchesSwappedInitialTeam,
-    teamASlug,
-    teamBSlug,
-    teamQuery.data,
-    teamQuery.loading,
-  ]);
+  const initialTeams = initialTeamComparison?.league === league ? initialTeamComparison : null;
+  const hasInitialTeams = initialTeams && (
+    (initialTeams.teamA.slug === teamASlug && initialTeams.teamB.slug === teamBSlug) ||
+    (initialTeams.teamB.slug === teamASlug && initialTeams.teamA.slug === teamBSlug)
+  );
+  const teamFetchUrl = !disableLiveFetch && mode === "equipos" && !hasInitialTeams &&
+    teamASlug && teamBSlug && teamASlug !== teamBSlug
+    ? pairUrl("equipos", league, teamASlug, teamBSlug) : null;
+  const teamQuery = useClientJsonSwr<TeamCompareApiResponse>(teamFetchUrl, comparePolicy);
+  const activeTeamComparison = useMemo(() => {
+    const pair = hasInitialTeams ? initialTeams : teamQuery.data?.teamComparison;
+    if (!pair || pair.league !== league || teamASlug === teamBSlug) return null;
+    if (pair.teamA.slug === teamASlug && pair.teamB.slug === teamBSlug) return pair;
+    if (pair.teamB.slug === teamASlug && pair.teamA.slug === teamBSlug) return swapTeamComparison(pair);
+    return null;
+  }, [hasInitialTeams, initialTeams, teamQuery.data, league, teamASlug, teamBSlug]);
 
   const activeAttackDefense = useMemo<CompareAttackDefensePayload | null>(() => {
     if (!teamASlug || !teamBSlug || teamASlug === teamBSlug) return null;
@@ -418,112 +382,68 @@ export function CompareHubView({
     return resolveCandidate(initialAttackDefense) ?? resolveCandidate(teamQuery.data?.attackDefense);
   }, [initialAttackDefense, league, teamASlug, teamBSlug, teamQuery.data]);
 
-  const matchesInitialPlayer =
-    initialPlayerComparison !== null &&
-    initialPlayerComparison.league === league &&
-    playerARef.length > 0 &&
-    playerBRef.length > 0 &&
-    initialPlayerComparison.playerA.ref === playerARef &&
-    initialPlayerComparison.playerB.ref === playerBRef;
+  const hasInitialRoster = league === initialLeague && initialPlayerOptions.length > 0;
+  const rosterUrl = mode === "jugadores" && !disableLiveFetch && !hasInitialRoster
+    ? "/api/compare?modo=jugadores&liga=" + encodeURIComponent(league) : null;
+  const rosterQuery = useClientJsonSwr<PlayerCompareApiResponse>(rosterUrl, comparePolicy);
+  const defaultPair = hasInitialRoster ? initialPlayerComparison : rosterQuery.data?.playerComparison;
+  const activePlayerOptions = hasInitialRoster ? initialPlayerOptions : rosterQuery.data?.playerOptions ?? NO_PLAYERS;
+  const resolvedPlayerARef = playerARef || defaultPair?.playerA.ref || activePlayerOptions[0]?.ref || "";
+  const resolvedPlayerBRef = playerBRef || defaultPair?.playerB.ref ||
+    activePlayerOptions.find((p) => p.ref !== resolvedPlayerARef)?.ref || "";
+  const hasDefaultPair = defaultPair?.league === league && (
+    (defaultPair.playerA.ref === resolvedPlayerARef && defaultPair.playerB.ref === resolvedPlayerBRef) ||
+    (defaultPair.playerB.ref === resolvedPlayerARef && defaultPair.playerA.ref === resolvedPlayerBRef)
+  );
+  const playerFetchUrl = !disableLiveFetch && mode === "jugadores" && !hasDefaultPair &&
+    resolvedPlayerARef && resolvedPlayerBRef && resolvedPlayerARef !== resolvedPlayerBRef
+    ? pairUrl("jugadores", league, resolvedPlayerARef, resolvedPlayerBRef) : null;
+  const playerQuery = useClientJsonSwr<PlayerCompareApiResponse>(playerFetchUrl, comparePolicy);
+  const activePlayerComparison = useMemo(() => {
+    const pair = hasDefaultPair ? defaultPair : playerQuery.data?.playerComparison;
+    if (!pair || pair.league !== league || resolvedPlayerARef === resolvedPlayerBRef) return null;
+    if (pair.playerA.ref === resolvedPlayerARef && pair.playerB.ref === resolvedPlayerBRef) return pair;
+    if (pair.playerB.ref === resolvedPlayerARef && pair.playerA.ref === resolvedPlayerBRef) return swapPlayerComparison(pair);
+    return null;
+  }, [defaultPair, hasDefaultPair, playerQuery.data, league, resolvedPlayerARef, resolvedPlayerBRef]);
 
-  const matchesSwappedInitialPlayer =
-    initialPlayerComparison !== null &&
-    initialPlayerComparison.league === league &&
-    playerARef.length > 0 &&
-    playerBRef.length > 0 &&
-    initialPlayerComparison.playerA.ref === playerBRef &&
-    initialPlayerComparison.playerB.ref === playerARef;
-
-  const playerFetchUrl = useMemo(() => {
-    if (disableLiveFetch || mode !== "jugadores" || !league) return null;
-    if (
-      (matchesInitialPlayer || matchesSwappedInitialPlayer) &&
-      league === initialLeague &&
-      initialPlayerOptions.length > 0
-    ) {
-      return null;
+  const playerIndex = useMemo(() => {
+    const players = [...activePlayerOptions];
+    if (defaultPair?.league === league) {
+      for (const card of [defaultPair.playerA, defaultPair.playerB]) {
+        if (!players.some((p) => p.ref === card.ref)) players.push(card);
+      }
     }
-    const qs = new URLSearchParams({ modo: "jugadores", liga: league });
-    if (playerARef) qs.set("a", playerARef);
-    if (playerBRef) qs.set("b", playerBRef);
-    return `/api/compare?${qs.toString()}`;
-  }, [
-    disableLiveFetch,
-    initialLeague,
-    initialPlayerOptions.length,
-    league,
-    matchesInitialPlayer,
-    matchesSwappedInitialPlayer,
-    mode,
-    playerARef,
-    playerBRef,
-  ]);
+    return players.map((player) => ({
+      value: player.ref,
+      label: player.name,
+      description: player.teamName + " · " + player.positionLabel,
+      search: normalizeQuery([player.name, player.shortName, player.teamName, player.positionLabel].join(" ")),
+    }));
+  }, [activePlayerOptions, defaultPair, league]);
 
-  const playerQuery = useClientJsonSwr<PlayerCompareApiResponse>(playerFetchUrl, {
-    enabled: playerFetchUrl !== null,
-    staleTimeMs: 30_000,
-    ttlMs: 180_000,
-  });
+  const filter = normalizeQuery(playerSearch);
+  const playerChoices = useMemo(() => {
+    const matches = filter ? playerIndex.filter((p) => p.search.includes(filter)) : playerIndex;
+    const forSide = (selected: string, opposite: string) => {
+      const visible = matches.filter((p) => p.value !== opposite);
+      const current = playerIndex.find((p) => p.value === selected);
+      if (current && !visible.includes(current)) visible.unshift(current);
+      return visible;
+    };
+    return {
+      count: matches.length,
+      a: forSide(resolvedPlayerARef, resolvedPlayerBRef),
+      b: forSide(resolvedPlayerBRef, resolvedPlayerARef),
+    };
+  }, [filter, playerIndex, resolvedPlayerARef, resolvedPlayerBRef]);
 
-  const activePlayerOptions = useMemo<readonly ComparePlayerOption[]>(() => {
-    if (
-      playerQuery.data?.playerOptions &&
-      (playerQuery.data.playerComparison?.league === league || league !== initialLeague)
-    ) {
-      return playerQuery.data.playerOptions;
-    }
-    if (league === initialLeague) {
-      return initialPlayerOptions;
-    }
-    return playerQuery.data?.playerOptions ?? [];
-  }, [initialLeague, initialPlayerOptions, league, playerQuery.data]);
-
-  const activePlayerComparison = useMemo<PlayerComparisonPayload | null>(() => {
-    if (matchesInitialPlayer) return initialPlayerComparison;
-    if (matchesSwappedInitialPlayer && initialPlayerComparison) {
-      return swapPlayerComparison(initialPlayerComparison);
-    }
-    const fetched = playerQuery.data?.playerComparison ?? null;
-    if (fetched && fetched.league === league) return fetched;
-    if (league === initialLeague && !playerFetchUrl) return initialPlayerComparison;
-    return fetched;
-  }, [
-    initialLeague,
-    initialPlayerComparison,
-    league,
-    matchesInitialPlayer,
-    matchesSwappedInitialPlayer,
-    playerFetchUrl,
-    playerQuery.data,
-  ]);
-
-  const resolvedPlayerARef =
-    playerARef || activePlayerComparison?.playerA.ref || activePlayerOptions[0]?.ref || "";
-  const resolvedPlayerBRef =
-    playerBRef ||
-    activePlayerComparison?.playerB.ref ||
-    activePlayerOptions.find((opt) => opt.ref !== resolvedPlayerARef)?.ref ||
-    "";
-
-  const filteredPlayerOptions = useMemo(() => {
-    const q = normalizeQuery(playerSearch);
-    if (!q) return activePlayerOptions;
-    const matches = activePlayerOptions.filter(
-      (p) =>
-        normalizeQuery(p.name).includes(q) ||
-        normalizeQuery(p.teamName).includes(q) ||
-        normalizeQuery(p.positionLabel).includes(q),
-    );
-    const keepSelected = activePlayerOptions.filter(
-      (p) =>
-        (p.ref === resolvedPlayerARef || p.ref === resolvedPlayerBRef) &&
-        !matches.some((m) => m.ref === p.ref),
-    );
-    return [...keepSelected, ...matches];
-  }, [activePlayerOptions, playerSearch, resolvedPlayerARef, resolvedPlayerBRef]);
-
-  const loading = mode === "equipos" ? teamQuery.loading : playerQuery.loading;
+  const currentQuery = mode === "equipos" ? teamQuery : playerFetchUrl ? playerQuery : rosterQuery;
+  const loading = currentQuery.loading;
   const teamsForLeague = activeCatalog?.teams ?? [];
+  const playerCount = filter
+    ? playerChoices.count === 0 ? "Sin coincidencias" : playerChoices.count === 1 ? "1 coincidencia" : playerChoices.count + " coincidencias"
+    : playerIndex.length === 1 ? "1 jugador" : playerIndex.length + " jugadores";
 
   const navigateOnPlainClick = useCallback(
     (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
@@ -565,21 +485,27 @@ export function CompareHubView({
   };
 
   const handleTeamAChange = (nextSlug: string) => {
+    if (nextSlug === teamBSlug) return;
     setTeamASlug(nextSlug);
     syncCompareQuery({ mode: "equipos", league, a: nextSlug, b: teamBSlug });
   };
 
   const handleTeamBChange = (nextSlug: string) => {
+    if (nextSlug === teamASlug) return;
     setTeamBSlug(nextSlug);
     syncCompareQuery({ mode: "equipos", league, a: teamASlug, b: nextSlug });
   };
 
   const handlePlayerAChange = (nextRef: string) => {
+    if (nextRef === resolvedPlayerBRef) return;
     setPlayerARef(nextRef);
+    setPlayerBRef(resolvedPlayerBRef);
     syncCompareQuery({ mode: "jugadores", league, a: nextRef, b: resolvedPlayerBRef });
   };
 
   const handlePlayerBChange = (nextRef: string) => {
+    if (nextRef === resolvedPlayerARef) return;
+    setPlayerARef(resolvedPlayerARef);
     setPlayerBRef(nextRef);
     syncCompareQuery({ mode: "jugadores", league, a: resolvedPlayerARef, b: nextRef });
   };
@@ -681,6 +607,42 @@ export function CompareHubView({
     ];
   }, [activeTeamComparison, navigateOnPlainClick, prefetchRoute]);
 
+  const pending = currentQuery.error ? (
+    <div role="alert">
+      <SofascoreEmptyState
+        title="No se pudo cargar la comparación"
+        description={currentQuery.error}
+        actionLabel="Reintentar"
+        onAction={currentQuery.reload}
+      />
+    </div>
+  ) : loading ? (
+    <div
+      className="pl-skel-card rounded-2xl p-5 space-y-4"
+      role="status"
+      aria-busy="true"
+      aria-label="Cargando comparativa"
+    >
+      <span className="sr-only">Cargando comparativa</span>
+      <div className="grid grid-cols-2 gap-4">
+        {[0, 1].map((idx) => (
+          <div key={`pl-cmp-sk-${idx}`} className="flex items-center gap-3">
+            <span className="pl-skel-bar h-12 w-12 rounded-full shrink-0" />
+            <div className="flex-1 space-y-1.5">
+              <span className="pl-skel-bar h-4 w-3/4 rounded" />
+              <span className="pl-skel-bar h-3 w-1/2 rounded" />
+            </div>
+          </div>
+        ))}
+      </div>
+      <div className="space-y-2.5 pt-1">
+        {[0, 1, 2, 3, 4].map((idx) => (
+          <span key={`pl-m-sk-${idx}`} className="pl-skel-bar h-8 w-full rounded-lg" />
+        ))}
+      </div>
+    </div>
+  ) : null;
+
   const canShare =
     mode === "equipos" ? activeTeamComparison !== null : activePlayerComparison !== null;
 
@@ -692,8 +654,7 @@ export function CompareHubView({
             <div className="pl-mc-hero-copy">
               <h1 className="pl-mc-title">Comparador H2H</h1>
               <p className="pl-mc-subtitle">
-                Contrasta equipos por liga con rangos de ataque y defensa, historial directo real o
-                métricas acumuladas de jugadores.
+                Compara el historial de dos equipos o las estadísticas de dos jugadores.
               </p>
             </div>
             <div className="pl-mc-hero-actions">
@@ -735,7 +696,7 @@ export function CompareHubView({
                 }}
               >
                 <MaestroIcon name="share" size={14} />
-                <span className="num">9:16</span>
+                <span>Compartir</span>
               </Button>
 
               <SofascoreTabs
@@ -752,12 +713,12 @@ export function CompareHubView({
             className="pl-mc-cmp-filter-bar"
             searchValue={mode === "jugadores" ? playerSearch : undefined}
             onSearchChange={mode === "jugadores" ? setPlayerSearch : undefined}
-            searchPlaceholder="Filtrar jugador, club o posición…"
-            resultCount={
-              mode === "jugadores" && playerSearch.trim().length > 0
-                ? filteredPlayerOptions.length
-                : undefined
-            }
+            searchPlaceholder="Jugador, club o posición"
+            trailing={mode === "jugadores" ? (
+              <span className="pl-sf-filter-count num" role="status" aria-atomic="true">
+                {rosterQuery.loading ? "Cargando…" : rosterQuery.error ? "Lista no disponible" : playerCount}
+              </span>
+            ) : undefined}
           >
             <div className="pl-mc-cmp-controls">
               <div className="pl-mc-field">
@@ -766,7 +727,7 @@ export function CompareHubView({
                 </label>
                 <PlSelect
                   id={`${idBase}-league`}
-                  ariaLabel="Seleccionar liga para comparar"
+                  ariaLabel="Liga / competencia"
                   variant="field"
                   size="md"
                   fullWidth
@@ -794,7 +755,7 @@ export function CompareHubView({
                     </label>
                     <PlSelect
                       id={`${idBase}-team-a`}
-                      ariaLabel="Seleccionar primer equipo"
+                      ariaLabel="Equipo A"
                       variant="field"
                       size="md"
                       fullWidth
@@ -802,7 +763,7 @@ export function CompareHubView({
                       triggerClassName="pl-mc-select-trigger"
                       value={teamASlug}
                       onChange={handleTeamAChange}
-                      options={teamsForLeague.map((t) => ({
+                      options={teamsForLeague.filter((t) => t.slug !== teamBSlug).map((t) => ({
                         value: t.slug,
                         label: t.rank ? `#${t.rank} · ${t.name}` : t.name,
                       }))}
@@ -816,7 +777,7 @@ export function CompareHubView({
                       aria-label="Intercambiar lado A y lado B"
                       onClick={handleSwap}
                     >
-                      <span aria-hidden="true">⇄</span>
+                      <span aria-hidden="true" className="pl-mc-swap-icon">⇄</span>
                       <span className="pl-mc-swap-label">Intercambiar</span>
                     </Button>
                   </div>
@@ -826,7 +787,7 @@ export function CompareHubView({
                     </label>
                     <PlSelect
                       id={`${idBase}-team-b`}
-                      ariaLabel="Seleccionar segundo equipo"
+                      ariaLabel="Equipo B"
                       variant="field"
                       size="md"
                       fullWidth
@@ -834,7 +795,7 @@ export function CompareHubView({
                       triggerClassName="pl-mc-select-trigger"
                       value={teamBSlug}
                       onChange={handleTeamBChange}
-                      options={teamsForLeague.map((t) => ({
+                      options={teamsForLeague.filter((t) => t.slug !== teamASlug).map((t) => ({
                         value: t.slug,
                         label: t.rank ? `#${t.rank} · ${t.name}` : t.name,
                       }))}
@@ -849,7 +810,7 @@ export function CompareHubView({
                     </label>
                     <PlSelect
                       id={`${idBase}-player-a`}
-                      ariaLabel="Seleccionar primer jugador"
+                      ariaLabel="Jugador A"
                       variant="field"
                       size="md"
                       fullWidth
@@ -857,10 +818,9 @@ export function CompareHubView({
                       triggerClassName="pl-mc-select-trigger"
                       value={resolvedPlayerARef}
                       onChange={handlePlayerAChange}
-                      options={filteredPlayerOptions.map((p) => ({
-                        value: p.ref,
-                        label: `${p.name} · ${p.teamName} (${p.positionLabel})`,
-                      }))}
+                      options={playerChoices.a}
+                      placeholder={rosterQuery.loading ? "Cargando…" : "Sin jugadores"}
+                      isDisabled={playerChoices.a.length < 2}
                     />
                   </div>
                   <div className="pl-mc-swap-wrap">
@@ -869,9 +829,10 @@ export function CompareHubView({
                       size="sm"
                       className="pl-mc-swap-btn"
                       aria-label="Intercambiar jugador A y jugador B"
+                      disabled={!resolvedPlayerARef || !resolvedPlayerBRef}
                       onClick={handleSwap}
                     >
-                      <span aria-hidden="true">⇄</span>
+                      <span aria-hidden="true" className="pl-mc-swap-icon">⇄</span>
                       <span className="pl-mc-swap-label">Intercambiar</span>
                     </Button>
                   </div>
@@ -881,7 +842,7 @@ export function CompareHubView({
                     </label>
                     <PlSelect
                       id={`${idBase}-player-b`}
-                      ariaLabel="Seleccionar segundo jugador"
+                      ariaLabel="Jugador B"
                       variant="field"
                       size="md"
                       fullWidth
@@ -889,10 +850,9 @@ export function CompareHubView({
                       triggerClassName="pl-mc-select-trigger"
                       value={resolvedPlayerBRef}
                       onChange={handlePlayerBChange}
-                      options={filteredPlayerOptions.map((p) => ({
-                        value: p.ref,
-                        label: `${p.name} · ${p.teamName} (${p.positionLabel})`,
-                      }))}
+                      options={playerChoices.b}
+                      placeholder={rosterQuery.loading ? "Cargando…" : "Sin jugadores"}
+                      isDisabled={playerChoices.b.length < 2}
                     />
                   </div>
                 </>
@@ -902,7 +862,7 @@ export function CompareHubView({
 
           {mode === "equipos" ? (
             <div role="tabpanel" aria-label="Comparativa de equipos H2H" className="pl-mc-page">
-              {activeTeamComparison ? (
+              {pending ?? (activeTeamComparison ? (
                 <>
                   <SofascoreCard
                     title={`${activeTeamComparison.teamA.shortName} vs ${activeTeamComparison.teamB.shortName}`}
@@ -1133,11 +1093,11 @@ export function CompareHubView({
                   title="Elige dos equipos distintos"
                   description="Selecciona dos clubes de la misma competencia para generar el frente a frente y su historial directo."
                 />
-              )}
+              ))}
             </div>
           ) : (
             <div role="tabpanel" aria-label="Comparativa de jugadores" className="pl-mc-page">
-              {activePlayerComparison ? (
+              {pending ?? (activePlayerComparison ? (
                 <SofascoreCard
                   title={`${activePlayerComparison.playerA.shortName} vs ${activePlayerComparison.playerB.shortName}`}
                   meta={`${activePlayerComparison.leagueLabel} · ${activePlayerComparison.seasonLabel}`}
@@ -1228,37 +1188,12 @@ export function CompareHubView({
                     )}
                   </div>
                 </SofascoreCard>
-              ) : loading ? (
-                <div
-                  className="pl-skel-card rounded-2xl p-5 space-y-4"
-                  role="status"
-                  aria-busy="true"
-                  aria-label="Cargando comparativa de jugadores"
-                >
-                  <span className="sr-only">Cargando jugadores</span>
-                  <div className="grid grid-cols-2 gap-4">
-                    {[0, 1].map((idx) => (
-                      <div key={`pl-cmp-sk-${idx}`} className="flex items-center gap-3">
-                        <span className="pl-skel-bar h-12 w-12 rounded-full shrink-0" />
-                        <div className="flex-1 space-y-1.5">
-                          <span className="pl-skel-bar h-4 w-3/4 rounded" />
-                          <span className="pl-skel-bar h-3 w-1/2 rounded" />
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                  <div className="space-y-2.5 pt-1">
-                    {[0, 1, 2, 3, 4].map((idx) => (
-                      <span key={`pl-m-sk-${idx}`} className="pl-skel-bar h-8 w-full rounded-lg" />
-                    ))}
-                  </div>
-                </div>
               ) : (
                 <SofascoreEmptyState
-                  title="Elige dos jugadores"
-                  description="Selecciona dos jugadores de la liga para comparar sus métricas de temporada."
+                  title={playerIndex.length < 2 ? "Faltan jugadores en esta liga" : "Elige dos jugadores"}
+                  description={playerIndex.length < 2 ? "Prueba con otra competencia." : "Elige dos jugadores distintos para comparar su temporada."}
                 />
-              )}
+              ))}
             </div>
           )}
 

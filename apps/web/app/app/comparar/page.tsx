@@ -142,7 +142,7 @@ export default async function ComparePage({
       : (activeEntry?.teams.find((t) => t.slug !== teamA)?.slug ?? defaultTeamB);
 
   const rawTeamComparison =
-    teamA && teamB ? loadTeamComparison(activeLeague, teamA, teamB, opts) : null;
+    mode === "equipos" && teamA && teamB ? loadTeamComparison(activeLeague, teamA, teamB, opts) : null;
 
   const initialAttackDefense =
     access.fullAccess && rawTeamComparison && teamA && teamB && teamA !== teamB
@@ -162,7 +162,7 @@ export default async function ComparePage({
     initialAttackDefense,
   );
 
-  const initialPlayerOptions = listComparePlayersForLeague(activeLeague);
+  const initialPlayerOptions = mode === "jugadores" ? listComparePlayersForLeague(activeLeague) : [];
   const playerA =
     mode === "jugadores" && reqA ? reqA : (initialPlayerOptions[0]?.ref ?? "");
   const playerB =
