@@ -1,3 +1,4 @@
+import "../../../../club-sports-pages.css";
 import "../../../../match-studio.css";
 import "../../../../referee-rigor.css";
 import "../../../../live.css";

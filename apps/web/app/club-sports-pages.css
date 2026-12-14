@@ -1,0 +1,236 @@
+@layer components {
+
+:is(.pl-daily-leg, .pl-rail-top-pick, .pl-parlay-auto-box, .pl-league-news-card, .pl-factor-item, .pl-num-card, .pl-home-parlay-btn:not(.is-on), .pl-conf-chip, .pl-prematch-card, .pl-poll.pl-poll--embedded, .pl-dinero-side-tile, .pl-ctx-stats > div, .pl-ctx-absence-row, .pl-mkt-card, .pl-so-score, .pl-so-line, .pl-cortex-sec:not(.pl-cortex-sec--watch)) {
+  background: var(--pl-surface-elevated);
+}
+
+.pl-table-region {
+  overflow: auto;
+  max-inline-size: 100%;
+  max-block-size: 460px;
+  container-type: inline-size;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+}
+
+.pl-table-region .pl-ctx-standing-highlight {
+  background: color-mix(in srgb, var(--pl-brand) 12%, transparent);
+}
+
+.pl-table-region .pl-ctx-standing-highlight td:first-child {
+  border-inline-start: 3px solid var(--pl-brand);
+}
+
+.pl-table-region:focus-visible {
+  outline: 2px solid var(--pl-accent);
+  outline-offset: 2px;
+  border-radius: 10px;
+}
+
+.pl-table-region thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  background: var(--pl-table-head-bg);
+}
+
+.pl-table-region :is(thead th:first-child, tbody th:first-child, tbody td:first-child) {
+  position: sticky;
+  inset-inline-start: 0;
+}
+
+.pl-table-region thead th:first-child {
+  z-index: 3;
+  background: var(--pl-table-head-bg);
+  box-shadow: inset -1px 0 0 var(--pl-border);
+}
+
+.pl-table-region :is(tbody th:first-child, tbody td:first-child) {
+  z-index: 1;
+  background: var(--pl-stage-elevated);
+  box-shadow: 4px 0 10px -4px color-mix(in oklab, var(--pl-text) 14%, transparent), inset -1px 0 0 var(--pl-border);
+}
+
+.pl-pill--wrap {
+  white-space: normal;
+  max-inline-size: 100%;
+  height: auto;
+  min-block-size: 24px;
+  padding-block: 3px;
+  line-height: 1.3;
+  text-align: start;
+}
+
+.pl-pill--wrap svg {
+  flex-shrink: 0;
+}
+
+.pl-cv-card {
+  min-width: 0;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 420px;
+  /* content-visibility recorta lo que sale de la caja: este margen deja espacio al hover
+     (sube 2 px) y al anillo de la tarjeta sin cambiar la rejilla. */
+  padding: 6px;
+  margin: -6px;
+}
+
+@media (max-width: 767px) {
+.pl-home-parlay-btn.is-sm {
+    min-height: 44px;
+  }
+}
+
+.pl-ctx-stats {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  gap: 8px;
+}
+
+.pl-ctx-stats > div {
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--pl-surface-elevated);
+}
+
+.pl-ctx-stats dt {
+  font-size: 0.7rem;
+  color: var(--pl-text-muted);
+}
+
+.pl-ctx-stats dd {
+  margin: 2px 0 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.pl-ctx-stats small {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--pl-text-muted);
+}
+
+@media (forced-colors: active) {
+  .pl-match-tab[aria-selected="true"]::after {
+    border-block-end-color: Highlight;
+  }
+  .pl-rail-period-head::before {
+    border-color: CanvasText;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pl-match-tab,
+  .pl-match-tab::after,
+  .pl-match-rail-link,
+  .pl-mlist-row,
+  .pl-mlist-action-btn {
+    transition: none;
+  }
+}
+
+.pl-team-crumb-link:focus-visible {
+  outline: 2px solid var(--pl-brand);
+  outline-offset: 2px;
+}
+
+.pl-team-crumb + *,
+.pl-match-crumb + * {
+  margin-top: 12px !important;
+}
+
+.pl-team-country-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.875rem;
+  font-weight: 650;
+  color: var(--pl-text);
+}
+
+.pl-team-country-flag {
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  object-fit: contain;
+  flex-shrink: 0;
+  border: 0;
+}
+
+.pl-league-link:hover :is(.pl-mlist-league-title) {
+  color: var(--pl-brand);
+}
+
+.pl-table-region {
+  overflow-x: auto;
+  max-inline-size: 100%;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+}
+
+.pl-table-region:focus-visible {
+  outline: 2px solid var(--pl-brand);
+  outline-offset: 2px;
+  border-radius: 10px;
+}
+
+.pl-table-region {
+  padding-inline-end: 0;
+}
+
+.pl-table-region > table:not(.pl-st-table) {
+  min-width: max-content;
+}
+
+.pl-table-region > table :is(th:last-child, td:last-child) {
+  padding-inline-end: 12px;
+}
+
+@media (max-width: 767px), (pointer: coarse) {
+.pl-fav-star-btn {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 12px;
+  }
+
+.pl-team-compare-btn {
+    min-height: 44px;
+    padding: 0 12px;
+  }
+}
+
+@supports not (content-visibility: auto) {
+.pl-mkt-section:nth-of-type(n + 3),
+.pl-num-grid > .pl-num-card:nth-of-type(n + 4) {
+    contain: layout style paint;
+  }
+}
+
+.day-chips {
+  scroll-snap-type: x proximity;
+}
+
+.day-chips > * {
+  scroll-snap-align: start;
+}
+
+.pl-back-btn:hover {
+  background: var(--pl-surface-2);
+  border-color: var(--pl-border-strong);
+}
+
+.pl-back-btn:active {
+  transform: scale(0.97);
+}
+
+.pl-match-crumb,
+.pl-team-crumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+}
+}

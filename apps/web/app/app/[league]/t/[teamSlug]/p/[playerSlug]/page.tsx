@@ -1,3 +1,4 @@
+import "../../../../../../club-sports-pages.css";
 import "../../../../../../team-profile.css";
 import "../../../../../../atomic-kit.css";
 import "../../../../../../props-betlab.css";

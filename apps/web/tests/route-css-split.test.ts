@@ -28,8 +28,43 @@ describe("CSS dividido por ruta", () => {
     }
   });
 
+  it("las reglas del club que solo usan algunas páginas salen del layout", () => {
+    const layout = read("app/layout.tsx");
+    for (const sheet of ["club-sports-pages.css", "club-account-pages.css", "club-home-rail.css"]) {
+      expect(layout).not.toContain(sheet);
+    }
+    const imports: Array<[string, string]> = [
+      ["app/page.tsx", "club-sports-pages.css"],
+      ["app/page.tsx", "club-home-rail.css"],
+      ["app/[league]/page.tsx", "club-sports-pages.css"],
+      ["app/[league]/g/[gameSlug]/page.tsx", "club-sports-pages.css"],
+      ["app/[league]/t/[teamSlug]/page.tsx", "club-sports-pages.css"],
+      ["app/[league]/t/[teamSlug]/p/[playerSlug]/page.tsx", "club-sports-pages.css"],
+      ["app/[league]/arbitros/page.tsx", "club-sports-pages.css"],
+      ["app/[league]/r/[refereeSlug]/page.tsx", "club-sports-pages.css"],
+      ["app/account/page.tsx", "club-account-pages.css"],
+      ["app/lab/page.tsx", "club-account-pages.css"],
+      ["app/u/[handle]/page.tsx", "club-account-pages.css"],
+      ["app/juego-responsable/page.tsx", "club-account-pages.css"],
+    ];
+    for (const [rel, sheet] of imports) {
+      const src = read(rel);
+      const first = src.match(/^import "[^"]+\.css";$/m);
+      expect(first?.[0] ?? "", rel).toContain(rel === "app/page.tsx" ? "club-sports-pages.css" : sheet);
+      expect(src, rel).toContain(sheet);
+    }
+    const home = read("app/page.tsx");
+    expect(home.indexOf("club-home-rail.css")).toBeLessThan(home.indexOf("club-home.css"));
+  });
+
   it("las hojas nuevas viven en @layer components", () => {
-    for (const rel of ["club-home-shared.css", "sport-outlook-panorama.css"]) {
+    for (const rel of [
+      "club-home-shared.css",
+      "sport-outlook-panorama.css",
+      "club-sports-pages.css",
+      "club-account-pages.css",
+      "club-home-rail.css",
+    ]) {
       expect(read(rel).trimStart().startsWith("@layer components")).toBe(true);
     }
   });

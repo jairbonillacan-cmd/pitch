@@ -1,3 +1,4 @@
+import "../../club-account-pages.css";
 import "../../daily-calendar.css";
 import "../../record-v2.css";
 import "../../account-v2.css";

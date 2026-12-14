@@ -1,3 +1,4 @@
+import "../../club-account-pages.css";
 import "../../referral-card.css";
 import "../../account-v2.css";
 import React from "react";

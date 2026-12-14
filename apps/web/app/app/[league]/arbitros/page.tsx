@@ -1,3 +1,4 @@
+import "../../../club-sports-pages.css";
 import "../../../alerts-referees.css";
 import React from "react";
 import type { Metadata } from "next";

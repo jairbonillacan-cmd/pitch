@@ -1,3 +1,4 @@
+import "../../club-sports-pages.css";
 import "../../league-hub.css";
 import "../../referee-rigor.css";
 import "../../sport-outlook.css";
