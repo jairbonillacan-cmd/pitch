@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "ligapro-ecuador",
   "season": "2026",
-  "updatedAt": "2026-12-13T02:34:48.772Z",
+  "updatedAt": "2026-12-14T01:16:57.485Z",
   "matches": [
     {
       "id": "ligapro-ecuador-2026-07-15-manta-delfin-y7m7jr",
@@ -1806,6 +1806,39 @@
       "awayTeam": "ligapro-ecuador.tecnico-universitario",
       "homeScore": 1,
       "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "ligapro-ecuador-2026-12-13-independiente--barcelona-guay-b6ven4",
+      "date": "2026-12-13",
+      "startTime": "2026-12-13T19:00:00.000Z",
+      "round": "Regular season · Matchday 10",
+      "homeTeam": "ligapro-ecuador.independiente-valle",
+      "awayTeam": "ligapro-ecuador.barcelona-guayaquil",
+      "homeScore": 1,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "ligapro-ecuador-2026-12-13-universidad-ca-ldu-404bif",
+      "date": "2026-12-13",
+      "startTime": "2026-12-13T21:30:00.000Z",
+      "round": "Regular season · Matchday 10",
+      "homeTeam": "ligapro-ecuador.universidad-catolica-ecuador",
+      "awayTeam": "ligapro-ecuador.ldu",
+      "homeScore": 1,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "ligapro-ecuador-2026-12-13-macara-aucas-5e8nwq",
+      "date": "2026-12-13",
+      "startTime": "2026-12-13T21:30:00.000Z",
+      "round": "Regular season · Matchday 10",
+      "homeTeam": "ligapro-ecuador.macara",
+      "awayTeam": "ligapro-ecuador.aucas",
+      "homeScore": 0,
+      "awayScore": 3,
       "neutralSite": false
     }
   ]

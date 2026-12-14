@@ -4,8 +4,8 @@
   "logoUrl": "https://sports.bzzoiro.com/img/league/94/?bg=transparent",
   "season": "bundesliga-2-2026-27",
   "seasonLabel": "2026/27",
-  "periodLabel": "Regular season · Matchday 13",
-  "updatedAt": "2026-12-13T02:34:48.772Z",
+  "periodLabel": "Regular season · Matchday 14",
+  "updatedAt": "2026-12-14T01:16:57.485Z",
   "source": "pitchlab-football-v2",
   "provenance": "derived",
   "isDemo": false,
@@ -15,11 +15,11 @@
       "name": "VfL Bochum 1848",
       "shortName": "Bochum 1848",
       "code": "BOC",
-      "forPerGame": 1.1428571428571428,
-      "againstPerGame": 1.1428571428571428,
-      "gamesPlayed": 14,
-      "adjustedFor": 1.0402595586971277,
-      "adjustedAgainst": 1.044151736668899
+      "forPerGame": 1.3333333333333333,
+      "againstPerGame": 1.2,
+      "gamesPlayed": 15,
+      "adjustedFor": 1.1277593074699248,
+      "adjustedAgainst": 1.0811226384992016
     },
     "bundesliga-2.hertha-bsc": {
       "teamId": "bundesliga-2.hertha-bsc",
@@ -29,8 +29,8 @@
       "forPerGame": 2.466666666666667,
       "againstPerGame": 0.8666666666666667,
       "gamesPlayed": 15,
-      "adjustedFor": 1.7009475196732275,
-      "adjustedAgainst": 0.9011601742130558
+      "adjustedFor": 1.7004506327839004,
+      "adjustedAgainst": 0.8993387535552155
     },
     "bundesliga-2.karlsruher": {
       "teamId": "bundesliga-2.karlsruher",
@@ -40,8 +40,8 @@
       "forPerGame": 1.1333333333333333,
       "againstPerGame": 2.2,
       "gamesPlayed": 15,
-      "adjustedFor": 1.0290822256781658,
-      "adjustedAgainst": 1.5747060142362632
+      "adjustedFor": 1.0296945240184645,
+      "adjustedAgainst": 1.5718701377821886
     },
     "bundesliga-2.arminia-bielefeld": {
       "teamId": "bundesliga-2.arminia-bielefeld",
@@ -51,8 +51,8 @@
       "forPerGame": 1.4,
       "againstPerGame": 1.3333333333333333,
       "gamesPlayed": 15,
-      "adjustedFor": 1.14998754462608,
-      "adjustedAgainst": 1.125714058459906
+      "adjustedFor": 1.1487412345958414,
+      "adjustedAgainst": 1.1258312324503126
     },
     "bundesliga-2.darmstadt": {
       "teamId": "bundesliga-2.darmstadt",
@@ -62,8 +62,8 @@
       "forPerGame": 0.9333333333333333,
       "againstPerGame": 1.6666666666666667,
       "gamesPlayed": 15,
-      "adjustedFor": 0.9195323847357034,
-      "adjustedAgainst": 1.2555368269149727
+      "adjustedFor": 0.9175835638861826,
+      "adjustedAgainst": 1.2498877597254519
     },
     "bundesliga-2.holstein-kiel": {
       "teamId": "bundesliga-2.holstein-kiel",
@@ -73,8 +73,8 @@
       "forPerGame": 1.2666666666666666,
       "againstPerGame": 1.1333333333333333,
       "gamesPlayed": 15,
-      "adjustedFor": 1.0994250161508998,
-      "adjustedAgainst": 0.9999788892198761
+      "adjustedFor": 1.102405599389026,
+      "adjustedAgainst": 1.00226369906801
     },
     "bundesliga-2.magdeburg": {
       "teamId": "bundesliga-2.magdeburg",
@@ -84,8 +84,8 @@
       "forPerGame": 2.2,
       "againstPerGame": 1.1333333333333333,
       "gamesPlayed": 15,
-      "adjustedFor": 1.5608273306227447,
-      "adjustedAgainst": 1.0160528023003337
+      "adjustedFor": 1.5700925195307815,
+      "adjustedAgainst": 1.0209084291970854
     },
     "bundesliga-2.eintracht-braunschweig": {
       "teamId": "bundesliga-2.eintracht-braunschweig",
@@ -95,41 +95,41 @@
       "forPerGame": 1.5333333333333334,
       "againstPerGame": 1.5333333333333334,
       "gamesPlayed": 15,
-      "adjustedFor": 1.211743687433361,
-      "adjustedAgainst": 1.2307153696195163
+      "adjustedFor": 1.214730967466832,
+      "adjustedAgainst": 1.2326359166365097
     },
     "bundesliga-2.heidenheim": {
       "teamId": "bundesliga-2.heidenheim",
       "name": "1. FC Heidenheim",
       "shortName": "1. Heidenheim",
       "code": "HEI",
-      "forPerGame": 1.7142857142857142,
-      "againstPerGame": 1.8571428571428572,
-      "gamesPlayed": 14,
-      "adjustedFor": 1.3044826547607165,
-      "adjustedAgainst": 1.3979525461846958
+      "forPerGame": 1.7333333333333334,
+      "againstPerGame": 2,
+      "gamesPlayed": 15,
+      "adjustedFor": 1.3436423890515836,
+      "adjustedAgainst": 1.4890766492730356
     },
     "bundesliga-2.osnabruck": {
       "teamId": "bundesliga-2.osnabruck",
       "name": "VfL Osnabrück",
       "shortName": "Osnabrück",
       "code": "OSN",
-      "forPerGame": 1.0714285714285714,
-      "againstPerGame": 1.5,
-      "gamesPlayed": 14,
-      "adjustedFor": 0.9861376977271074,
-      "adjustedAgainst": 1.1835881988871684
+      "forPerGame": 1,
+      "againstPerGame": 1.4,
+      "gamesPlayed": 15,
+      "adjustedFor": 0.933121760955207,
+      "adjustedAgainst": 1.1381506471573768
     },
     "bundesliga-2.wolfsburg": {
       "teamId": "bundesliga-2.wolfsburg",
       "name": "VfL Wolfsburg",
       "shortName": "Wolfsburg",
       "code": "WOL",
-      "forPerGame": 2.142857142857143,
-      "againstPerGame": 1.4285714285714286,
-      "gamesPlayed": 14,
-      "adjustedFor": 1.536242887366882,
-      "adjustedAgainst": 1.1784333786913597
+      "forPerGame": 2.1333333333333333,
+      "againstPerGame": 1.3333333333333333,
+      "gamesPlayed": 15,
+      "adjustedFor": 1.5473499877817964,
+      "adjustedAgainst": 1.121194022462116
     },
     "bundesliga-2.kaiserslautern": {
       "teamId": "bundesliga-2.kaiserslautern",
@@ -139,30 +139,30 @@
       "forPerGame": 1.1333333333333333,
       "againstPerGame": 1.0666666666666667,
       "gamesPlayed": 15,
-      "adjustedFor": 1.0517331860962387,
-      "adjustedAgainst": 0.9892138887265735
+      "adjustedFor": 1.0511431383755163,
+      "adjustedAgainst": 0.9897534030237194
     },
     "bundesliga-2.st-pauli": {
       "teamId": "bundesliga-2.st-pauli",
       "name": "FC St. Pauli",
       "shortName": "St. Pauli",
       "code": "STP",
-      "forPerGame": 1.2857142857142858,
-      "againstPerGame": 1.3571428571428572,
-      "gamesPlayed": 14,
-      "adjustedFor": 1.0916956342665147,
-      "adjustedAgainst": 1.1485163431635956
+      "forPerGame": 1.2,
+      "againstPerGame": 1.2666666666666666,
+      "gamesPlayed": 15,
+      "adjustedFor": 1.0467581832845547,
+      "adjustedAgainst": 1.0944298031768127
     },
     "bundesliga-2.greuther-furth": {
       "teamId": "bundesliga-2.greuther-furth",
       "name": "SpVgg Greuther Fürth",
       "shortName": "SpVgg Greuther Fürth",
       "code": "GRE",
-      "forPerGame": 1.1428571428571428,
-      "againstPerGame": 1.7142857142857142,
-      "gamesPlayed": 14,
-      "adjustedFor": 1.0617138503647383,
-      "adjustedAgainst": 1.2905954741991401
+      "forPerGame": 1.0666666666666667,
+      "againstPerGame": 1.7333333333333334,
+      "gamesPlayed": 15,
+      "adjustedFor": 1.0019148159986957,
+      "adjustedAgainst": 1.3017403295965424
     },
     "bundesliga-2.energie-cottbus": {
       "teamId": "bundesliga-2.energie-cottbus",
@@ -172,8 +172,8 @@
       "forPerGame": 1.4,
       "againstPerGame": 2,
       "gamesPlayed": 15,
-      "adjustedFor": 1.1490279944533273,
-      "adjustedAgainst": 1.4347241694819384
+      "adjustedFor": 1.1502131658045311,
+      "adjustedAgainst": 1.4345918574238934
     },
     "bundesliga-2.hannover": {
       "teamId": "bundesliga-2.hannover",
@@ -183,8 +183,8 @@
       "forPerGame": 1.2,
       "againstPerGame": 1.7333333333333334,
       "gamesPlayed": 15,
-      "adjustedFor": 1.0755380312849887,
-      "adjustedAgainst": 1.317619733240834
+      "adjustedFor": 1.0764896304782297,
+      "adjustedAgainst": 1.3187048931760792
     },
     "bundesliga-2.nurnberg": {
       "teamId": "bundesliga-2.nurnberg",
@@ -194,8 +194,8 @@
       "forPerGame": 2,
       "againstPerGame": 1.4666666666666666,
       "gamesPlayed": 15,
-      "adjustedFor": 1.4330015700755088,
-      "adjustedAgainst": 1.2334197817065187
+      "adjustedFor": 1.4323168671704276,
+      "adjustedAgainst": 1.2316464811878085
     },
     "bundesliga-2.sg-dynamo-dresden": {
       "teamId": "bundesliga-2.sg-dynamo-dresden",
@@ -205,113 +205,11 @@
       "forPerGame": 1.4666666666666666,
       "againstPerGame": 1.5333333333333334,
       "gamesPlayed": 15,
-      "adjustedFor": 1.235184728853503,
-      "adjustedAgainst": 1.2086124556165485
+      "adjustedFor": 1.2344796622078655,
+      "adjustedAgainst": 1.2100477805465897
     }
   },
   "games": [
-    {
-      "id": "bundesliga-2-2026-11-29-magdeburg-energie-cottbu-h8zwyc",
-      "league": "bundesliga-2",
-      "season": "bundesliga-2-2026-27",
-      "week": 13,
-      "round": "Regular season · Matchday 13",
-      "phase": "Regular season",
-      "startTime": "2026-11-29T12:30:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "bundesliga-2.magdeburg",
-        "league": "bundesliga-2",
-        "name": "1. FC Magdeburg",
-        "shortName": "1. Magdeburg",
-        "code": "MAG",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/1838/?bg=transparent"
-      },
-      "away": {
-        "id": "bundesliga-2.energie-cottbus",
-        "league": "bundesliga-2",
-        "name": "Energie Cottbus",
-        "shortName": "Energie Cottbus",
-        "code": "ENE",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/1836/?bg=transparent"
-      },
-      "referee": "Jarno Wienefeld",
-      "neutralSite": false,
-      "result": {
-        "home": 2,
-        "away": 1,
-        "observedAt": "2026-12-13T02:34:48.772Z",
-        "source": "pitchlab-feed"
-      }
-    },
-    {
-      "id": "bundesliga-2-2026-12-04-energie-cottbu-osnabruck-qrmnba",
-      "league": "bundesliga-2",
-      "season": "bundesliga-2-2026-27",
-      "week": 14,
-      "round": "Regular season · Matchday 14",
-      "phase": "Regular season",
-      "startTime": "2026-12-04T17:30:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "bundesliga-2.energie-cottbus",
-        "league": "bundesliga-2",
-        "name": "Energie Cottbus",
-        "shortName": "Energie Cottbus",
-        "code": "ENE",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/1836/?bg=transparent"
-      },
-      "away": {
-        "id": "bundesliga-2.osnabruck",
-        "league": "bundesliga-2",
-        "name": "VfL Osnabrück",
-        "shortName": "Osnabrück",
-        "code": "OSN",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/3853/?bg=transparent"
-      },
-      "referee": "Eric-Dominic Weisbach",
-      "neutralSite": false,
-      "result": {
-        "home": 2,
-        "away": 1,
-        "observedAt": "2026-12-13T02:34:48.772Z",
-        "source": "pitchlab-feed"
-      }
-    },
-    {
-      "id": "bundesliga-2-2026-12-04-arminia-bielef-sg-dynamo-dres-0v946w",
-      "league": "bundesliga-2",
-      "season": "bundesliga-2-2026-27",
-      "week": 14,
-      "round": "Regular season · Matchday 14",
-      "phase": "Regular season",
-      "startTime": "2026-12-04T17:30:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "bundesliga-2.arminia-bielefeld",
-        "league": "bundesliga-2",
-        "name": "Arminia Bielefeld",
-        "shortName": "Arminia Bielefeld",
-        "code": "ARM",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/1839/?bg=transparent"
-      },
-      "away": {
-        "id": "bundesliga-2.sg-dynamo-dresden",
-        "league": "bundesliga-2",
-        "name": "SG Dynamo Dresden",
-        "shortName": "SG Dynamo Dresden",
-        "code": "SGD",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/1865/?bg=transparent"
-      },
-      "referee": "Martin Petersen",
-      "neutralSite": false,
-      "result": {
-        "home": 0,
-        "away": 0,
-        "observedAt": "2026-12-13T02:34:48.772Z",
-        "source": "pitchlab-feed"
-      }
-    },
     {
       "id": "bundesliga-2-2026-12-05-karlsruher-holstein-kiel-k8gfa3",
       "league": "bundesliga-2",
@@ -342,7 +240,7 @@
       "result": {
         "home": 0,
         "away": 1,
-        "observedAt": "2026-12-13T02:34:48.772Z",
+        "observedAt": "2026-12-14T01:16:57.485Z",
         "source": "pitchlab-feed"
       }
     },
@@ -376,7 +274,7 @@
       "result": {
         "home": 1,
         "away": 3,
-        "observedAt": "2026-12-13T02:34:48.772Z",
+        "observedAt": "2026-12-14T01:16:57.485Z",
         "source": "pitchlab-feed"
       }
     },
@@ -410,7 +308,7 @@
       "result": {
         "home": 3,
         "away": 2,
-        "observedAt": "2026-12-13T02:34:48.772Z",
+        "observedAt": "2026-12-14T01:16:57.485Z",
         "source": "pitchlab-feed"
       }
     },
@@ -444,7 +342,7 @@
       "result": {
         "home": 3,
         "away": 3,
-        "observedAt": "2026-12-13T02:34:48.772Z",
+        "observedAt": "2026-12-14T01:16:57.485Z",
         "source": "pitchlab-feed"
       }
     },
@@ -478,7 +376,7 @@
       "result": {
         "home": 0,
         "away": 3,
-        "observedAt": "2026-12-13T02:34:48.772Z",
+        "observedAt": "2026-12-14T01:16:57.485Z",
         "source": "pitchlab-feed"
       }
     },
@@ -512,7 +410,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-13T02:34:48.772Z",
+        "observedAt": "2026-12-14T01:16:57.485Z",
         "source": "pitchlab-feed"
       }
     },
@@ -546,7 +444,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-12-13T02:34:48.772Z",
+        "observedAt": "2026-12-14T01:16:57.485Z",
         "source": "pitchlab-feed"
       }
     },
@@ -580,7 +478,7 @@
       "result": {
         "home": 2,
         "away": 2,
-        "observedAt": "2026-12-13T02:34:48.772Z",
+        "observedAt": "2026-12-14T01:16:57.485Z",
         "source": "pitchlab-feed"
       }
     },
@@ -614,7 +512,7 @@
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-12-13T02:34:48.772Z",
+        "observedAt": "2026-12-14T01:16:57.485Z",
         "source": "pitchlab-feed"
       }
     },
@@ -648,7 +546,7 @@
       "result": {
         "home": 4,
         "away": 0,
-        "observedAt": "2026-12-13T02:34:48.772Z",
+        "observedAt": "2026-12-14T01:16:57.485Z",
         "source": "pitchlab-feed"
       }
     },
@@ -682,7 +580,7 @@
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-12-13T02:34:48.772Z",
+        "observedAt": "2026-12-14T01:16:57.485Z",
         "source": "pitchlab-feed"
       }
     },
@@ -716,7 +614,7 @@
       "result": {
         "home": 4,
         "away": 2,
-        "observedAt": "2026-12-13T02:34:48.772Z",
+        "observedAt": "2026-12-14T01:16:57.485Z",
         "source": "pitchlab-feed"
       }
     },
@@ -750,7 +648,7 @@
       "result": {
         "home": 3,
         "away": 0,
-        "observedAt": "2026-12-13T02:34:48.772Z",
+        "observedAt": "2026-12-14T01:16:57.485Z",
         "source": "pitchlab-feed"
       }
     },
@@ -762,7 +660,7 @@
       "round": "Regular season · Matchday 15",
       "phase": "Regular season",
       "startTime": "2026-12-13T12:30:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "bundesliga-2.osnabruck",
         "league": "bundesliga-2",
@@ -780,7 +678,13 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/91/?bg=transparent"
       },
       "referee": "Felix Wagner",
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 0,
+        "away": 0,
+        "observedAt": "2026-12-14T01:16:57.485Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "bundesliga-2-2026-12-13-bochum-heidenheim-wtylr1",
@@ -790,7 +694,7 @@
       "round": "Regular season · Matchday 15",
       "phase": "Regular season",
       "startTime": "2026-12-13T12:30:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "bundesliga-2.bochum",
         "league": "bundesliga-2",
@@ -808,7 +712,13 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/81/?bg=transparent"
       },
       "referee": "Justin Joel Hasmann",
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 4,
+        "away": 2,
+        "observedAt": "2026-12-14T01:16:57.485Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "bundesliga-2-2026-12-13-greuther-furth-wolfsburg-rdy1zh",
@@ -818,7 +728,7 @@
       "round": "Regular season · Matchday 15",
       "phase": "Regular season",
       "startTime": "2026-12-13T12:30:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "bundesliga-2.greuther-furth",
         "league": "bundesliga-2",
@@ -836,7 +746,13 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/82/?bg=transparent"
       },
       "referee": "Timo Gansloweit",
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 0,
+        "away": 2,
+        "observedAt": "2026-12-14T01:16:57.485Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "bundesliga-2-2026-12-18-energie-cottbu-holstein-kiel-4tcxyq",
@@ -1326,1471 +1242,6 @@
     }
   ],
   "analyses": {
-    "bundesliga-2-2026-11-29-magdeburg-energie-cottbu-h8zwyc": {
-      "game": "bundesliga-2-2026-11-29-magdeburg-energie-cottbu-h8zwyc",
-      "model": {
-        "id": "pitchlab-statistical-bundesliga-2",
-        "version": "2.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 3.2601550487287407,
-        "away": 1.3784564233320642,
-        "total": 4.638611472060805,
-        "margin": 1.8816986253966765
-      },
-      "x12": [
-        0.7393081218421325,
-        0.13467002900061392,
-        0.12602184915725384
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "1. Magdeburg gana",
-          "p": 0.7393081218421325,
-          "fairOdds": 1.352616007393916
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.13467002900061392,
-          "fairOdds": 7.425557174235414
-        },
-        {
-          "market": "h2h",
-          "selection": "Energie Cottbus gana",
-          "p": 0.12602184915725384,
-          "fairOdds": 7.935131936940316
-        },
-        {
-          "market": "double_chance",
-          "selection": "1. Magdeburg o empate",
-          "p": 0.8739781508427464,
-          "fairOdds": 1.144193363456209
-        },
-        {
-          "market": "double_chance",
-          "selection": "Energie Cottbus o empate",
-          "p": 0.26069187815786776,
-          "fairOdds": 3.8359461256189493
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.8653299709993862,
-          "fairOdds": 1.1556285272831597
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.9454367633508883,
-          "fairOdds": 1.0577122011373077
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.8413311963999138,
-          "fairOdds": 1.1885925593619202
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.15866880360008617,
-          "fairOdds": 6.30243612676649
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.6803627706785189,
-          "fairOdds": 1.469804114946957
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.3196372293214811,
-          "fairOdds": 3.1285467031571326
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.7193048152393436,
-          "fairOdds": 1.3902312049270198
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.28069518476065636,
-          "fairOdds": 3.5625833797351447
-        },
-        {
-          "market": "team_totals",
-          "selection": "1. Magdeburg más de 1.5",
-          "line": 1.5,
-          "p": 0.8363902157373364,
-          "fairOdds": 1.195614177669965
-        },
-        {
-          "market": "team_totals",
-          "selection": "1. Magdeburg menos de 1.5",
-          "line": 1.5,
-          "p": 0.1636097842626636,
-          "fairOdds": 6.112103897127405
-        },
-        {
-          "market": "team_totals",
-          "selection": "Energie Cottbus más de 1.5",
-          "line": 1.5,
-          "p": 0.40070688769299045,
-          "fairOdds": 2.4955897458048435
-        },
-        {
-          "market": "team_totals",
-          "selection": "Energie Cottbus menos de 1.5",
-          "line": 1.5,
-          "p": 0.5992931123070095,
-          "fairOdds": 1.6686325597009597
-        },
-        {
-          "market": "correct_score",
-          "selection": "3–1",
-          "p": 0.07703436553519527,
-          "fairOdds": 12.981219395428427
-        },
-        {
-          "market": "correct_score",
-          "selection": "2–1",
-          "p": 0.07088714897032329,
-          "fairOdds": 14.106929316887145
-        },
-        {
-          "market": "correct_score",
-          "selection": "4–1",
-          "p": 0.06278599393129554,
-          "fairOdds": 15.927119049740044
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "1. Magdeburg gana",
-              "p": 0.7393081218421325,
-              "fairOdds": 1.352616007393916
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.13467002900061392,
-              "fairOdds": 7.425557174235414
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Energie Cottbus gana",
-              "p": 0.12602184915725384,
-              "fairOdds": 7.935131936940316
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "1. Magdeburg o empate",
-              "p": 0.8739781508427464,
-              "fairOdds": 1.144193363456209
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Energie Cottbus o empate",
-              "p": 0.26069187815786776,
-              "fairOdds": 3.8359461256189493
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.8653299709993862,
-              "fairOdds": 1.1556285272831597
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.9454367633508883,
-              "fairOdds": 1.0577122011373077
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.8413311963999138,
-              "fairOdds": 1.1885925593619202
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.15866880360008617,
-              "fairOdds": 6.30243612676649
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.6803627706785189,
-              "fairOdds": 1.469804114946957
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.3196372293214811,
-              "fairOdds": 3.1285467031571326
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.7193048152393436,
-              "fairOdds": 1.3902312049270198
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.28069518476065636,
-              "fairOdds": 3.5625833797351447
-            }
-          ]
-        },
-        {
-          "group": "Goles por equipo (1.5)",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "1. Magdeburg más de 1.5",
-              "line": 1.5,
-              "p": 0.8363902157373364,
-              "fairOdds": 1.195614177669965
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "1. Magdeburg menos de 1.5",
-              "line": 1.5,
-              "p": 0.1636097842626636,
-              "fairOdds": 6.112103897127405
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "Energie Cottbus más de 1.5",
-              "line": 1.5,
-              "p": 0.40070688769299045,
-              "fairOdds": 2.4955897458048435
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "Energie Cottbus menos de 1.5",
-              "line": 1.5,
-              "p": 0.5992931123070095,
-              "fairOdds": 1.6686325597009597
-            }
-          ]
-        },
-        {
-          "group": "Marcador exacto (más probables)",
-          "rows": [
-            {
-              "market": "correct_score",
-              "selection": "3-1",
-              "label": "3–1",
-              "p": 0.07703436553519527,
-              "fairOdds": 12.981219395428427
-            },
-            {
-              "market": "correct_score",
-              "selection": "2-1",
-              "label": "2–1",
-              "p": 0.07088714897032329,
-              "fairOdds": 14.106929316887145
-            },
-            {
-              "market": "correct_score",
-              "selection": "4-1",
-              "label": "4–1",
-              "p": 0.06278599393129554,
-              "fairOdds": 15.927119049740044
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 3,
-        "away": 1,
-        "p": 0.07703436553519527
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "2.28 goles/partido",
-          "detail": "45 % más que la media · 11 partidos"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.58 concedidos/partido",
-          "detail": "19 % más que la media · 11 partidos"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "1.38 goles/partido",
-          "detail": "7 % más que la media · ajustado por rival"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "1.29 concedidos/partido",
-          "detail": "3 % menos que la media · ajustado por rival"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "×1.43",
-          "detail": "estimada de 99 partidos"
-        },
-        {
-          "key": "uncertainty",
-          "label": "Intervalo 90%",
-          "value": "goles 3.4–6.7",
-          "detail": "local 44%–92% · 99 partidos"
-        },
-        {
-          "key": "home_position",
-          "label": "Posición local",
-          "value": "4.º · 20 pts",
-          "detail": "de 18 equipos"
-        },
-        {
-          "key": "away_position",
-          "label": "Posición visitante",
-          "value": "12.º · 11 pts",
-          "detail": "de 18 equipos"
-        },
-        {
-          "key": "home_form",
-          "label": "Forma local",
-          "value": "G-P-G-E-G · 10 pts",
-          "detail": "14 goles a favor · 5 en contra"
-        },
-        {
-          "key": "away_form",
-          "label": "Forma visitante",
-          "value": "P-E-E-P-E · 3 pts",
-          "detail": "4 goles a favor · 7 en contra"
-        }
-      ],
-      "steps": [
-        "Sincronizando 2. Bundesliga · corte 19 nov 2026, 10:05",
-        "Fuerza ajustada por rival · MAG 1.45 / 0.97 · ENE 1.07 / 1.19",
-        "Ponderando 89.2 partidos por antigüedad y calidad del rival",
-        "Proyección de goles 3.26 – 1.38 · total 4.64",
-        "Simulando 121 marcadores con incertidumbre del ajuste",
-        "20 mercados listos · marcador proyectado 3–1"
-      ],
-      "inputsAsOf": "2026-11-19T16:05:39.021Z",
-      "publishedAt": "2026-11-19T16:05:39.021Z",
-      "source": "pitchlab-football-v2",
-      "picks": [
-        {
-          "profile": "conservadora",
-          "market": "totals",
-          "selection": "over_1.5",
-          "label": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.9454367633508883,
-          "fairOdds": 1.0577122011373077
-        },
-        {
-          "profile": "intermedia",
-          "market": "totals",
-          "selection": "over_3.5",
-          "label": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.6803627706785189,
-          "fairOdds": 1.469804114946957
-        },
-        {
-          "profile": "arriesgada",
-          "market": "team_totals",
-          "selection": "away_over",
-          "label": "Energie Cottbus más de 1.5",
-          "line": 1.5,
-          "p": 0.40070688769299045,
-          "fairOdds": 2.4955897458048435
-        }
-      ],
-      "confidence": {
-        "score": 82,
-        "level": "alta",
-        "reasons": [
-          "Favorito claro",
-          "Muestra suficiente",
-          "Rango de incertidumbre amplio"
-        ]
-      },
-      "projectedScore": {
-        "home": 3,
-        "away": 1,
-        "p": 0.07703436553519527
-      },
-      "insights": {
-        "why": [
-          "Se esperan 4.6 goles: 3.3 de 1. Magdeburg y 1.4 de Energie Cottbus.",
-          "1. Magdeburg anota 45 % más que la media.",
-          "Energie Cottbus concede 19 % más que la media."
-        ],
-        "restDays": {
-          "home": 21,
-          "away": 23
-        }
-      },
-      "picksAt": "2026-11-19T16:05:39.021Z",
-      "matchContext": {
-        "referee": "Jarno Wienefeld",
-        "refereeStats": {
-          "country": "Germany",
-          "matches": 18,
-          "avgYellow": 4.44,
-          "avgRed": 0.11,
-          "avgFouls": 25,
-          "avgGoals": 2.83
-        },
-        "weather": {
-          "description": "cloudy",
-          "temperatureC": 1,
-          "windSpeedKmh": 47
-        },
-        "travelDistanceKm": 188,
-        "halfTimeScore": {
-          "home": 1,
-          "away": 0
-        },
-        "stageName": "Regular season",
-        "venueCity": "Magdeburg",
-        "venueCountry": "Germany",
-        "venueCapacity": 30096
-      }
-    },
-    "bundesliga-2-2026-12-04-energie-cottbu-osnabruck-qrmnba": {
-      "game": "bundesliga-2-2026-12-04-energie-cottbu-osnabruck-qrmnba",
-      "model": {
-        "id": "pitchlab-statistical-bundesliga-2",
-        "version": "2.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 2.1291019852565434,
-        "away": 1.4918353171604553,
-        "total": 3.6209373024169986,
-        "margin": 0.6372666680960881
-      },
-      "x12": [
-        0.522683252082833,
-        0.20844032098635912,
-        0.26887642693080893
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Energie Cottbus gana",
-          "p": 0.522683252082833,
-          "fairOdds": 1.9132045957376946
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.20844032098635912,
-          "fairOdds": 4.797536269700154
-        },
-        {
-          "market": "h2h",
-          "selection": "Osnabrück gana",
-          "p": 0.26887642693080893,
-          "fairOdds": 3.719180634073712
-        },
-        {
-          "market": "double_chance",
-          "selection": "Energie Cottbus o empate",
-          "p": 0.7311235730691921,
-          "fairOdds": 1.3677578412662699
-        },
-        {
-          "market": "double_chance",
-          "selection": "Osnabrück o empate",
-          "p": 0.47731674791716805,
-          "fairOdds": 2.0950448614334745
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.7915596790136419,
-          "fairOdds": 1.2633286238709056
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.8763529943325822,
-          "fairOdds": 1.141092694915233
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.7009384733411059,
-          "fairOdds": 1.4266587411493936
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.2990615266588941,
-          "fairOdds": 3.343793536975379
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.48921681252655735,
-          "fairOdds": 2.044083470548581
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.5107831874734426,
-          "fairOdds": 1.9577778292712373
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.6828526606257876,
-          "fairOdds": 1.4644447589668443
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.31714733937421236,
-          "fairOdds": 3.1531085897588684
-        },
-        {
-          "market": "team_totals",
-          "selection": "Energie Cottbus más de 1.5",
-          "line": 1.5,
-          "p": 0.6278064312414409,
-          "fairOdds": 1.5928476521378951
-        },
-        {
-          "market": "team_totals",
-          "selection": "Energie Cottbus menos de 1.5",
-          "line": 1.5,
-          "p": 0.37219356875855913,
-          "fairOdds": 2.686773990575579
-        },
-        {
-          "market": "team_totals",
-          "selection": "Osnabrück más de 1.5",
-          "line": 1.5,
-          "p": 0.4394379173146493,
-          "fairOdds": 2.2756343060036244
-        },
-        {
-          "market": "team_totals",
-          "selection": "Osnabrück menos de 1.5",
-          "line": 1.5,
-          "p": 0.5605620826853507,
-          "fairOdds": 1.7839237274300452
-        },
-        {
-          "market": "correct_score",
-          "selection": "2–1",
-          "p": 0.09047682375953114,
-          "fairOdds": 11.052554217174942
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–1",
-          "p": 0.08499059639797317,
-          "fairOdds": 11.766007562971375
-        },
-        {
-          "market": "correct_score",
-          "selection": "2–2",
-          "p": 0.0674882605344854,
-          "fairOdds": 14.817391826079387
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Energie Cottbus gana",
-              "p": 0.522683252082833,
-              "fairOdds": 1.9132045957376946
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.20844032098635912,
-              "fairOdds": 4.797536269700154
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Osnabrück gana",
-              "p": 0.26887642693080893,
-              "fairOdds": 3.719180634073712
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Energie Cottbus o empate",
-              "p": 0.7311235730691921,
-              "fairOdds": 1.3677578412662699
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Osnabrück o empate",
-              "p": 0.47731674791716805,
-              "fairOdds": 2.0950448614334745
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.7915596790136419,
-              "fairOdds": 1.2633286238709056
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.8763529943325822,
-              "fairOdds": 1.141092694915233
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.7009384733411059,
-              "fairOdds": 1.4266587411493936
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.2990615266588941,
-              "fairOdds": 3.343793536975379
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.48921681252655735,
-              "fairOdds": 2.044083470548581
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.5107831874734426,
-              "fairOdds": 1.9577778292712373
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.6828526606257876,
-              "fairOdds": 1.4644447589668443
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.31714733937421236,
-              "fairOdds": 3.1531085897588684
-            }
-          ]
-        },
-        {
-          "group": "Goles por equipo (1.5)",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "Energie Cottbus más de 1.5",
-              "line": 1.5,
-              "p": 0.6278064312414409,
-              "fairOdds": 1.5928476521378951
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "Energie Cottbus menos de 1.5",
-              "line": 1.5,
-              "p": 0.37219356875855913,
-              "fairOdds": 2.686773990575579
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "Osnabrück más de 1.5",
-              "line": 1.5,
-              "p": 0.4394379173146493,
-              "fairOdds": 2.2756343060036244
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "Osnabrück menos de 1.5",
-              "line": 1.5,
-              "p": 0.5605620826853507,
-              "fairOdds": 1.7839237274300452
-            }
-          ]
-        },
-        {
-          "group": "Marcador exacto (más probables)",
-          "rows": [
-            {
-              "market": "correct_score",
-              "selection": "2-1",
-              "label": "2–1",
-              "p": 0.09047682375953114,
-              "fairOdds": 11.052554217174942
-            },
-            {
-              "market": "correct_score",
-              "selection": "1-1",
-              "label": "1–1",
-              "p": 0.08499059639797317,
-              "fairOdds": 11.766007562971375
-            },
-            {
-              "market": "correct_score",
-              "selection": "2-2",
-              "label": "2–2",
-              "p": 0.0674882605344854,
-              "fairOdds": 14.817391826079387
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 2,
-        "away": 1,
-        "p": 0.09047682375953114
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "1.49 goles/partido",
-          "detail": "7 % más que la media · 11 partidos"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.39 concedidos/partido",
-          "detail": "5 % más que la media · 11 partidos"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "1.49 goles/partido",
-          "detail": "5 % menos que la media · ajustado por rival"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "1.58 concedidos/partido",
-          "detail": "19 % más que la media · ajustado por rival"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "×1.43",
-          "detail": "estimada de 99 partidos"
-        },
-        {
-          "key": "uncertainty",
-          "label": "Intervalo 90%",
-          "value": "goles 2.6–5.1",
-          "detail": "local 27%–78% · 99 partidos"
-        },
-        {
-          "key": "home_position",
-          "label": "Posición local",
-          "value": "12.º · 11 pts",
-          "detail": "de 18 equipos"
-        },
-        {
-          "key": "away_position",
-          "label": "Posición visitante",
-          "value": "14.º · 11 pts",
-          "detail": "de 18 equipos"
-        },
-        {
-          "key": "home_form",
-          "label": "Forma local",
-          "value": "P-E-E-P-E · 3 pts",
-          "detail": "4 goles a favor · 7 en contra"
-        },
-        {
-          "key": "away_form",
-          "label": "Forma visitante",
-          "value": "E-P-G-P-P · 4 pts",
-          "detail": "5 goles a favor · 6 en contra"
-        }
-      ],
-      "steps": [
-        "Sincronizando 2. Bundesliga · corte 19 nov 2026, 10:05",
-        "Fuerza ajustada por rival · ENE 1.07 / 1.19 · OSN 0.95 / 1.05",
-        "Ponderando 89.2 partidos por antigüedad y calidad del rival",
-        "Proyección de goles 2.13 – 1.49 · total 3.62",
-        "Simulando 121 marcadores con incertidumbre del ajuste",
-        "20 mercados listos · marcador proyectado 2–1"
-      ],
-      "inputsAsOf": "2026-11-19T16:05:39.021Z",
-      "publishedAt": "2026-11-19T16:05:39.021Z",
-      "source": "pitchlab-football-v2",
-      "picks": [
-        {
-          "profile": "conservadora",
-          "market": "totals",
-          "selection": "over_1.5",
-          "label": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.8763529943325822,
-          "fairOdds": 1.141092694915233
-        },
-        {
-          "profile": "intermedia",
-          "market": "btts",
-          "selection": "yes",
-          "label": "Ambos anotan: Sí",
-          "p": 0.6828526606257876,
-          "fairOdds": 1.4644447589668443
-        },
-        {
-          "profile": "arriesgada",
-          "market": "totals",
-          "selection": "under_3.5",
-          "label": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.5107831874734426,
-          "fairOdds": 1.9577778292712373
-        }
-      ],
-      "confidence": {
-        "score": 50,
-        "level": "media",
-        "reasons": [
-          "Muestra suficiente",
-          "Rango de incertidumbre amplio"
-        ]
-      },
-      "projectedScore": {
-        "home": 2,
-        "away": 1,
-        "p": 0.09047682375953114
-      },
-      "insights": {
-        "why": [
-          "Se esperan 3.6 goles: 2.1 de Energie Cottbus y 1.5 de Osnabrück.",
-          "Energie Cottbus concede 19 % más que la media."
-        ],
-        "restDays": {
-          "home": 28,
-          "away": 27
-        }
-      },
-      "picksAt": "2026-11-19T16:05:39.021Z",
-      "matchContext": {
-        "referee": "Eric-Dominic Weisbach",
-        "refereeStats": {
-          "country": "Germany",
-          "matches": 35,
-          "avgYellow": 4.63,
-          "avgRed": 0.17,
-          "avgFouls": 24.7,
-          "avgGoals": 2.91
-        },
-        "weather": {
-          "description": "cloudy",
-          "temperatureC": -8,
-          "windSpeedKmh": 23
-        },
-        "travelDistanceKm": 434,
-        "halfTimeScore": {
-          "home": 1,
-          "away": 1
-        },
-        "stageName": "Regular season",
-        "venueCity": "Cottbus",
-        "venueCountry": "Germany",
-        "venueCapacity": 22528
-      }
-    },
-    "bundesliga-2-2026-12-04-arminia-bielef-sg-dynamo-dres-0v946w": {
-      "game": "bundesliga-2-2026-12-04-arminia-bielef-sg-dynamo-dres-0v946w",
-      "model": {
-        "id": "pitchlab-statistical-bundesliga-2",
-        "version": "2.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 2.475239720481277,
-        "away": 1.3389596855456727,
-        "total": 3.8141994060269497,
-        "margin": 1.1362800349356044
-      },
-      "x12": [
-        0.6230546238271643,
-        0.18332383331530297,
-        0.19362154285753272
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Arminia Bielefeld gana",
-          "p": 0.6230546238271643,
-          "fairOdds": 1.6049957126670817
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.18332383331530297,
-          "fairOdds": 5.45482811435694
-        },
-        {
-          "market": "h2h",
-          "selection": "SG Dynamo Dresden gana",
-          "p": 0.19362154285753272,
-          "fairOdds": 5.164714552118835
-        },
-        {
-          "market": "double_chance",
-          "selection": "Arminia Bielefeld o empate",
-          "p": 0.8063784571424673,
-          "fairOdds": 1.2401124945024722
-        },
-        {
-          "market": "double_chance",
-          "selection": "SG Dynamo Dresden o empate",
-          "p": 0.3769453761728357,
-          "fairOdds": 2.6529042752907612
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.816676166684697,
-          "fairOdds": 1.2244755519920552
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.893815059225887,
-          "fairOdds": 1.1187996774926543
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.7333739533118566,
-          "fairOdds": 1.363560834802057
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.2666260466881434,
-          "fairOdds": 3.7505713054720435
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.5293891630186559,
-          "fairOdds": 1.8889695329195084
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.4706108369813441,
-          "fairOdds": 2.124897944157716
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.675790784699111,
-          "fairOdds": 1.4797479081417777
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.324209215300889,
-          "fairOdds": 3.0844280569629388
-        },
-        {
-          "market": "team_totals",
-          "selection": "Arminia Bielefeld más de 1.5",
-          "line": 1.5,
-          "p": 0.7075670232997681,
-          "fairOdds": 1.4132936768823097
-        },
-        {
-          "market": "team_totals",
-          "selection": "Arminia Bielefeld menos de 1.5",
-          "line": 1.5,
-          "p": 0.29243297670023194,
-          "fairOdds": 3.4195869812079467
-        },
-        {
-          "market": "team_totals",
-          "selection": "SG Dynamo Dresden más de 1.5",
-          "line": 1.5,
-          "p": 0.38691595667413214,
-          "fairOdds": 2.584540603070084
-        },
-        {
-          "market": "team_totals",
-          "selection": "SG Dynamo Dresden menos de 1.5",
-          "line": 1.5,
-          "p": 0.6130840433258679,
-          "fairOdds": 1.6310977440795629
-        },
-        {
-          "market": "correct_score",
-          "selection": "2–1",
-          "p": 0.0904713125011288,
-          "fairOdds": 11.053227507753059
-        },
-        {
-          "market": "correct_score",
-          "selection": "3–1",
-          "p": 0.0746460620889561,
-          "fairOdds": 13.396553977734214
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–1",
-          "p": 0.07310105098308448,
-          "fairOdds": 13.679693883353321
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Arminia Bielefeld gana",
-              "p": 0.6230546238271643,
-              "fairOdds": 1.6049957126670817
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.18332383331530297,
-              "fairOdds": 5.45482811435694
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "SG Dynamo Dresden gana",
-              "p": 0.19362154285753272,
-              "fairOdds": 5.164714552118835
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Arminia Bielefeld o empate",
-              "p": 0.8063784571424673,
-              "fairOdds": 1.2401124945024722
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "SG Dynamo Dresden o empate",
-              "p": 0.3769453761728357,
-              "fairOdds": 2.6529042752907612
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.816676166684697,
-              "fairOdds": 1.2244755519920552
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.893815059225887,
-              "fairOdds": 1.1187996774926543
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.7333739533118566,
-              "fairOdds": 1.363560834802057
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.2666260466881434,
-              "fairOdds": 3.7505713054720435
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.5293891630186559,
-              "fairOdds": 1.8889695329195084
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.4706108369813441,
-              "fairOdds": 2.124897944157716
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.675790784699111,
-              "fairOdds": 1.4797479081417777
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.324209215300889,
-              "fairOdds": 3.0844280569629388
-            }
-          ]
-        },
-        {
-          "group": "Goles por equipo (1.5)",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "Arminia Bielefeld más de 1.5",
-              "line": 1.5,
-              "p": 0.7075670232997681,
-              "fairOdds": 1.4132936768823097
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "Arminia Bielefeld menos de 1.5",
-              "line": 1.5,
-              "p": 0.29243297670023194,
-              "fairOdds": 3.4195869812079467
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "SG Dynamo Dresden más de 1.5",
-              "line": 1.5,
-              "p": 0.38691595667413214,
-              "fairOdds": 2.584540603070084
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "SG Dynamo Dresden menos de 1.5",
-              "line": 1.5,
-              "p": 0.6130840433258679,
-              "fairOdds": 1.6310977440795629
-            }
-          ]
-        },
-        {
-          "group": "Marcador exacto (más probables)",
-          "rows": [
-            {
-              "market": "correct_score",
-              "selection": "2-1",
-              "label": "2–1",
-              "p": 0.0904713125011288,
-              "fairOdds": 11.053227507753059
-            },
-            {
-              "market": "correct_score",
-              "selection": "3-1",
-              "label": "3–1",
-              "p": 0.0746460620889561,
-              "fairOdds": 13.396553977734214
-            },
-            {
-              "market": "correct_score",
-              "selection": "1-1",
-              "label": "1–1",
-              "p": 0.07310105098308448,
-              "fairOdds": 13.679693883353321
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 2,
-        "away": 1,
-        "p": 0.0904713125011288
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "1.73 goles/partido",
-          "detail": "10 % más que la media · 11 partidos"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.57 concedidos/partido",
-          "detail": "19 % más que la media · 11 partidos"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "1.34 goles/partido",
-          "detail": "en la media de la liga · ajustado por rival"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "1.33 concedidos/partido",
-          "detail": "en la media de la liga · ajustado por rival"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "×1.43",
-          "detail": "estimada de 99 partidos"
-        },
-        {
-          "key": "uncertainty",
-          "label": "Intervalo 90%",
-          "value": "goles 2.7–5.6",
-          "detail": "local 33%–87% · 99 partidos"
-        },
-        {
-          "key": "home_position",
-          "label": "Posición local",
-          "value": "6.º · 17 pts",
-          "detail": "de 18 equipos"
-        },
-        {
-          "key": "away_position",
-          "label": "Posición visitante",
-          "value": "15.º · 11 pts",
-          "detail": "de 18 equipos"
-        },
-        {
-          "key": "home_form",
-          "label": "Forma local",
-          "value": "G-G-P-G-G · 12 pts",
-          "detail": "8 goles a favor · 4 en contra"
-        },
-        {
-          "key": "away_form",
-          "label": "Forma visitante",
-          "value": "E-G-P-P-G · 7 pts",
-          "detail": "7 goles a favor · 6 en contra"
-        }
-      ],
-      "steps": [
-        "Sincronizando 2. Bundesliga · corte 19 nov 2026, 10:05",
-        "Fuerza ajustada por rival · ARM 1.10 / 1.01 · SGD 1.00 / 1.19",
-        "Ponderando 89.2 partidos por antigüedad y calidad del rival",
-        "Proyección de goles 2.48 – 1.34 · total 3.81",
-        "Simulando 121 marcadores con incertidumbre del ajuste",
-        "20 mercados listos · marcador proyectado 2–1"
-      ],
-      "inputsAsOf": "2026-11-19T16:05:39.021Z",
-      "publishedAt": "2026-11-19T16:05:39.021Z",
-      "source": "pitchlab-football-v2",
-      "picks": [
-        {
-          "profile": "conservadora",
-          "market": "totals",
-          "selection": "over_1.5",
-          "label": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.893815059225887,
-          "fairOdds": 1.1187996774926543
-        },
-        {
-          "profile": "intermedia",
-          "market": "btts",
-          "selection": "yes",
-          "label": "Ambos anotan: Sí",
-          "p": 0.675790784699111,
-          "fairOdds": 1.4797479081417777
-        },
-        {
-          "profile": "arriesgada",
-          "market": "totals",
-          "selection": "under_3.5",
-          "label": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.4706108369813441,
-          "fairOdds": 2.124897944157716
-        }
-      ],
-      "confidence": {
-        "score": 64,
-        "level": "alta",
-        "reasons": [
-          "Favorito claro",
-          "Muestra suficiente",
-          "Rango de incertidumbre amplio"
-        ]
-      },
-      "projectedScore": {
-        "home": 2,
-        "away": 1,
-        "p": 0.0904713125011288
-      },
-      "insights": {
-        "why": [
-          "Se esperan 3.8 goles: 2.5 de Arminia Bielefeld y 1.3 de SG Dynamo Dresden.",
-          "SG Dynamo Dresden concede 19 % más que la media.",
-          "Arminia Bielefeld anota 10 % más que la media."
-        ],
-        "restDays": {
-          "home": 27,
-          "away": 28
-        }
-      },
-      "picksAt": "2026-11-19T16:05:39.021Z",
-      "matchContext": {
-        "referee": "Martin Petersen",
-        "refereeStats": {
-          "country": "Germany",
-          "matches": 52,
-          "avgYellow": 4.29,
-          "avgRed": 0.17,
-          "avgFouls": 22.4,
-          "avgGoals": 3.17
-        },
-        "weather": {
-          "temperatureC": -1,
-          "windSpeedKmh": 68
-        },
-        "travelDistanceKm": 379,
-        "halfTimeScore": {
-          "home": 0,
-          "away": 0
-        },
-        "stageName": "Regular season",
-        "venueCity": "Bielefeld",
-        "venueCountry": "Germany",
-        "venueCapacity": 26750
-      }
-    },
     "bundesliga-2-2026-12-05-karlsruher-holstein-kiel-k8gfa3": {
       "game": "bundesliga-2-2026-12-05-karlsruher-holstein-kiel-k8gfa3",
       "model": {
@@ -9571,17 +8022,22 @@
         "referee": "Felix Wagner",
         "refereeStats": {
           "country": "Germany",
-          "matches": 15,
-          "avgYellow": 4.87,
-          "avgRed": 0.27,
-          "avgFouls": 25.6,
-          "avgGoals": 2.87
+          "matches": 16,
+          "avgYellow": 4.75,
+          "avgRed": 0.31,
+          "avgFouls": 25.1,
+          "avgGoals": 2.69
         },
         "weather": {
+          "description": "cloudy",
           "temperatureC": 2,
           "windSpeedKmh": 69
         },
         "travelDistanceKm": 191,
+        "halfTimeScore": {
+          "home": 0,
+          "away": 0
+        },
         "stageName": "Regular season",
         "venueCity": "Osnabruck",
         "venueCountry": "Germany",
@@ -10053,11 +8509,11 @@
         "referee": "Justin Joel Hasmann",
         "refereeStats": {
           "country": "Germany",
-          "matches": 6,
-          "avgYellow": 2.5,
-          "avgRed": 0.17,
-          "avgFouls": 16.8,
-          "avgGoals": 3.17
+          "matches": 7,
+          "avgYellow": 2.14,
+          "avgRed": 0.14,
+          "avgFouls": 17.9,
+          "avgGoals": 3.57
         },
         "weather": {
           "description": "clear",
@@ -10065,6 +8521,10 @@
           "windSpeedKmh": 22
         },
         "travelDistanceKm": 377,
+        "halfTimeScore": {
+          "home": 2,
+          "away": 1
+        },
         "stageName": "Regular season",
         "venueCity": "Bochum",
         "venueCountry": "Germany",
@@ -10538,18 +8998,22 @@
         "referee": "Timo Gansloweit",
         "refereeStats": {
           "country": "Germany",
-          "matches": 25,
-          "avgYellow": 4.36,
+          "matches": 26,
+          "avgYellow": 4.27,
           "avgRed": 0.12,
-          "avgFouls": 24.9,
-          "avgGoals": 2.4
+          "avgFouls": 24.7,
+          "avgGoals": 2.38
         },
         "weather": {
-          "description": "rain",
+          "description": "cloudy",
           "temperatureC": 0,
           "windSpeedKmh": 81
         },
         "travelDistanceKm": 328,
+        "halfTimeScore": {
+          "home": 0,
+          "away": 1
+        },
         "stageName": "Regular season",
         "venueCity": "Fürth",
         "venueCountry": "Germany",
@@ -19011,6 +17475,26 @@
       ]
     },
     {
+      "teamId": "bundesliga-2.wolfsburg",
+      "name": "VfL Wolfsburg",
+      "shortName": "Wolfsburg",
+      "code": "WOL",
+      "played": 15,
+      "won": 7,
+      "drawn": 5,
+      "lost": 3,
+      "goalsFor": 32,
+      "goalsAgainst": 20,
+      "points": 26,
+      "form": [
+        "L",
+        "W",
+        "D",
+        "L",
+        "W"
+      ]
+    },
+    {
       "teamId": "bundesliga-2.kaiserslautern",
       "name": "1. FC Kaiserslautern",
       "shortName": "1. Kaiserslautern",
@@ -19051,23 +17535,23 @@
       ]
     },
     {
-      "teamId": "bundesliga-2.wolfsburg",
-      "name": "VfL Wolfsburg",
-      "shortName": "Wolfsburg",
-      "code": "WOL",
-      "played": 14,
-      "won": 6,
-      "drawn": 5,
-      "lost": 3,
-      "goalsFor": 30,
-      "goalsAgainst": 20,
+      "teamId": "bundesliga-2.bochum",
+      "name": "VfL Bochum 1848",
+      "shortName": "Bochum 1848",
+      "code": "BOC",
+      "played": 15,
+      "won": 7,
+      "drawn": 2,
+      "lost": 6,
+      "goalsFor": 20,
+      "goalsAgainst": 18,
       "points": 23,
       "form": [
         "W",
         "L",
         "W",
-        "D",
-        "L"
+        "W",
+        "W"
       ]
     },
     {
@@ -19091,26 +17575,6 @@
       ]
     },
     {
-      "teamId": "bundesliga-2.bochum",
-      "name": "VfL Bochum 1848",
-      "shortName": "Bochum 1848",
-      "code": "BOC",
-      "played": 14,
-      "won": 6,
-      "drawn": 2,
-      "lost": 6,
-      "goalsFor": 16,
-      "goalsAgainst": 16,
-      "points": 20,
-      "form": [
-        "W",
-        "W",
-        "L",
-        "W",
-        "W"
-      ]
-    },
-    {
       "teamId": "bundesliga-2.sg-dynamo-dresden",
       "name": "SG Dynamo Dresden",
       "shortName": "SG Dynamo Dresden",
@@ -19131,22 +17595,42 @@
       ]
     },
     {
+      "teamId": "bundesliga-2.st-pauli",
+      "name": "FC St. Pauli",
+      "shortName": "St. Pauli",
+      "code": "STP",
+      "played": 15,
+      "won": 4,
+      "drawn": 7,
+      "lost": 4,
+      "goalsFor": 18,
+      "goalsAgainst": 19,
+      "points": 19,
+      "form": [
+        "L",
+        "W",
+        "L",
+        "W",
+        "D"
+      ]
+    },
+    {
       "teamId": "bundesliga-2.heidenheim",
       "name": "1. FC Heidenheim",
       "shortName": "1. Heidenheim",
       "code": "HEI",
-      "played": 14,
+      "played": 15,
       "won": 5,
       "drawn": 4,
-      "lost": 5,
-      "goalsFor": 24,
-      "goalsAgainst": 26,
+      "lost": 6,
+      "goalsFor": 26,
+      "goalsAgainst": 30,
       "points": 19,
       "form": [
-        "L",
         "D",
         "L",
         "W",
+        "L",
         "L"
       ]
     },
@@ -19186,26 +17670,6 @@
         "D",
         "W",
         "D",
-        "L",
-        "W"
-      ]
-    },
-    {
-      "teamId": "bundesliga-2.st-pauli",
-      "name": "FC St. Pauli",
-      "shortName": "St. Pauli",
-      "code": "STP",
-      "played": 14,
-      "won": 4,
-      "drawn": 6,
-      "lost": 4,
-      "goalsFor": 18,
-      "goalsAgainst": 19,
-      "points": 18,
-      "form": [
-        "L",
-        "L",
-        "W",
         "L",
         "W"
       ]
@@ -19271,37 +17735,37 @@
       ]
     },
     {
-      "teamId": "bundesliga-2.greuther-furth",
-      "name": "SpVgg Greuther Fürth",
-      "shortName": "SpVgg Greuther Fürth",
-      "code": "GRE",
-      "played": 14,
-      "won": 3,
-      "drawn": 4,
-      "lost": 7,
-      "goalsFor": 16,
-      "goalsAgainst": 24,
-      "points": 13,
-      "form": [
-        "W",
-        "L",
-        "L",
-        "D",
-        "L"
-      ]
-    },
-    {
       "teamId": "bundesliga-2.osnabruck",
       "name": "VfL Osnabrück",
       "shortName": "Osnabrück",
       "code": "OSN",
-      "played": 14,
+      "played": 15,
       "won": 3,
-      "drawn": 3,
+      "drawn": 4,
       "lost": 8,
       "goalsFor": 15,
       "goalsAgainst": 21,
-      "points": 12,
+      "points": 13,
+      "form": [
+        "L",
+        "D",
+        "L",
+        "L",
+        "D"
+      ]
+    },
+    {
+      "teamId": "bundesliga-2.greuther-furth",
+      "name": "SpVgg Greuther Fürth",
+      "shortName": "SpVgg Greuther Fürth",
+      "code": "GRE",
+      "played": 15,
+      "won": 3,
+      "drawn": 4,
+      "lost": 8,
+      "goalsFor": 16,
+      "goalsAgainst": 26,
+      "points": 13,
       "form": [
         "L",
         "L",

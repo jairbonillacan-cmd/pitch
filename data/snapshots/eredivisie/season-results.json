@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "eredivisie",
   "season": "2026/27",
-  "updatedAt": "2026-12-13T02:34:48.772Z",
+  "updatedAt": "2026-12-14T01:16:57.485Z",
   "matches": [
     {
       "id": "eredivisie-2026-08-07-cambuur-excelsior-dhnxi3",
@@ -1509,6 +1509,61 @@
       "awayTeam": "eredivisie.excelsior",
       "homeScore": 0,
       "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "eredivisie-2026-12-13-psv-eindhoven-telstar-ynal79",
+      "date": "2026-12-13",
+      "startTime": "2026-12-13T11:15:00.000Z",
+      "round": "Regular season · Matchday 16",
+      "homeTeam": "eredivisie.psv-eindhoven",
+      "awayTeam": "eredivisie.telstar",
+      "homeScore": 4,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "eredivisie-2026-12-13-willem-ii-tilb-ado-den-haag-897fio",
+      "date": "2026-12-13",
+      "startTime": "2026-12-13T13:30:00.000Z",
+      "round": "Regular season · Matchday 16",
+      "homeTeam": "eredivisie.willem-ii-tilburg",
+      "awayTeam": "eredivisie.ado-den-haag",
+      "homeScore": 0,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "eredivisie-2026-12-13-groningen-feyenoord-oyb7t0",
+      "date": "2026-12-13",
+      "startTime": "2026-12-13T13:30:00.000Z",
+      "round": "Regular season · Matchday 16",
+      "homeTeam": "eredivisie.groningen",
+      "awayTeam": "eredivisie.feyenoord",
+      "homeScore": 6,
+      "awayScore": 5,
+      "neutralSite": false
+    },
+    {
+      "id": "eredivisie-2026-12-13-az-alkmaar-nec-nijmegen-g4lw5k",
+      "date": "2026-12-13",
+      "startTime": "2026-12-13T15:45:00.000Z",
+      "round": "Regular season · Matchday 16",
+      "homeTeam": "eredivisie.az-alkmaar",
+      "awayTeam": "eredivisie.nec-nijmegen",
+      "homeScore": 0,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "eredivisie-2026-12-13-ajax-cambuur-kimyd2",
+      "date": "2026-12-13",
+      "startTime": "2026-12-13T19:00:00.000Z",
+      "round": "Regular season · Matchday 16",
+      "homeTeam": "eredivisie.ajax",
+      "awayTeam": "eredivisie.cambuur",
+      "homeScore": 2,
+      "awayScore": 1,
       "neutralSite": false
     }
   ]

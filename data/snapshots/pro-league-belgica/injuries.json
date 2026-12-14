@@ -1,90 +1,63 @@
 {
   "schemaVersion": 1,
   "league": "pro-league-belgica",
-  "observedAt": "2026-12-13T02:34:48.772Z",
+  "observedAt": "2026-12-14T01:16:57.485Z",
   "source": "pitchlab-availability",
   "coverageStatus": "ok",
   "entries": [
     {
-      "teamId": "pro-league-belgica.rsc-anderlecht",
-      "player": "Lucas Hey",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "Broken Leg",
-      "injuryType": "Broken Leg",
-      "reportedAt": "2026-12-13T02:34:48.772Z"
-    },
-    {
-      "teamId": "pro-league-belgica.rsc-anderlecht",
-      "player": "Tawfik Bentayeb",
+      "teamId": "pro-league-belgica.kv-mechelen",
+      "player": "Adeshina Ibrahim Ayodele",
       "position": "Delantero",
       "status": "Baja",
-      "detail": "Muscle Injury",
-      "injuryType": "Muscle Injury",
-      "reportedAt": "2026-12-13T02:34:48.772Z"
+      "detail": "Cruciate Ligament Injury",
+      "injuryType": "Cruciate Ligament Injury",
+      "reportedAt": "2026-12-14T01:16:57.485Z"
     },
     {
-      "teamId": "pro-league-belgica.standard-liege",
-      "player": "Dennis Eckert Ayensa",
+      "teamId": "pro-league-belgica.kv-mechelen",
+      "player": "Benito Raman",
       "position": "Delantero",
-      "status": "Baja",
-      "detail": "Strain Injury",
-      "injuryType": "Strain Injury",
-      "reportedAt": "2026-12-13T02:34:48.772Z"
-    },
-    {
-      "teamId": "pro-league-belgica.standard-liege",
-      "player": "Gustav Mortensen",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "Strain Injury",
-      "injuryType": "Strain Injury",
-      "reportedAt": "2026-12-13T02:34:48.772Z"
-    },
-    {
-      "teamId": "pro-league-belgica.standard-liege",
-      "player": "Ibe Hautekiet",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "Knock Injury",
-      "injuryType": "Knock Injury",
-      "reportedAt": "2026-12-13T02:34:48.772Z"
-    },
-    {
-      "teamId": "pro-league-belgica.standard-liege",
-      "player": "Josué Homawoo",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "Achilles Tendon Injury",
-      "injuryType": "Achilles Tendon Injury",
-      "reportedAt": "2026-12-13T02:34:48.772Z"
-    },
-    {
-      "teamId": "pro-league-belgica.standard-liege",
-      "player": "Marlon Fossey",
-      "position": "Defensa",
       "status": "Baja",
       "detail": "Knee Injury",
       "injuryType": "Knee Injury",
-      "reportedAt": "2026-12-13T02:34:48.772Z"
+      "reportedAt": "2026-12-14T01:16:57.485Z"
     },
     {
-      "teamId": "pro-league-belgica.kvc-westerlo",
-      "player": "Dylan Ourega",
+      "teamId": "pro-league-belgica.kv-mechelen",
+      "player": "Bouke Boersma",
+      "position": "Delantero",
+      "status": "Baja",
+      "detail": "Unknown",
+      "injuryType": "Unknown",
+      "reportedAt": "2026-12-14T01:16:57.485Z"
+    },
+    {
+      "teamId": "pro-league-belgica.kv-mechelen",
+      "player": "Luc Marijnissen",
       "position": "Defensa",
       "status": "Baja",
-      "detail": "Thigh Injury",
-      "injuryType": "Thigh Injury",
-      "reportedAt": "2026-12-13T02:34:48.772Z"
+      "detail": "yellow_or_red_card_suspension",
+      "injuryType": "yellow_or_red_card_suspension",
+      "reportedAt": "2026-12-14T01:16:57.485Z"
     },
     {
-      "teamId": "pro-league-belgica.raal-la-louviere",
-      "player": "Joël Ito",
+      "teamId": "pro-league-belgica.kv-mechelen",
+      "player": "Marco Decherf",
       "position": "Mediocampista",
       "status": "Baja",
-      "detail": "Achilles Tendon Injury",
-      "injuryType": "Achilles Tendon Injury",
-      "reportedAt": "2026-12-13T02:34:48.772Z"
+      "detail": "Ankle Injury",
+      "injuryType": "Ankle Injury",
+      "reportedAt": "2026-12-14T01:16:57.485Z"
+    },
+    {
+      "teamId": "pro-league-belgica.sint-truidense-vv",
+      "player": "Nelson Ishiwatari",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "yellow_card_accumulation_suspension",
+      "injuryType": "yellow_card_accumulation_suspension",
+      "reportedAt": "2026-12-14T01:16:57.485Z"
     }
   ]
 }

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "liga-mx",
   "seasonLabel": "Apertura 2026",
-  "observedAt": "2026-12-10T01:26:44.677Z",
+  "observedAt": "2026-12-14T01:24:27.315Z",
   "teams": [
     {
       "teamId": "liga-mx.atlante",
@@ -26,7 +26,7 @@
           "winPct": 15
         }
       },
-      "updatedAt": "2026-12-10T01:26:44.677Z",
+      "updatedAt": "2026-12-14T01:24:27.315Z",
       "players": [
         {
           "id": "252405",
@@ -1068,17 +1068,17 @@
         },
         {
           "id": "229362",
-          "slug": "lucho-sanchez",
-          "name": "Lucho Sánchez",
+          "slug": "luis-sanchez",
+          "name": "Luis Sánchez",
           "shortName": "L. Sánchez",
           "jersey": "3",
-          "positionGroup": "DEF",
-          "positionLabel": "Defensa",
+          "positionGroup": "MID",
+          "positionLabel": "Mediocampista",
           "age": 26,
-          "heightCm": 178,
-          "weightKg": 59,
-          "nationality": "México",
-          "nationalityCode": "MEX",
+          "heightCm": 170,
+          "weightKg": 66,
+          "nationality": "Colombia",
+          "nationalityCode": "COL",
           "stats": {
             "appearances": 5,
             "subIns": 0,
@@ -1186,18 +1186,18 @@
         {
           "id": "126213",
           "slug": "maximiliano-garcia",
-          "name": "Maximiliano Garcia",
-          "shortName": "M. Garcia",
+          "name": "Maximiliano García",
+          "shortName": "M. García",
           "jersey": "13",
-          "positionGroup": "DEF",
-          "positionLabel": "Defensa",
-          "age": 23,
+          "positionGroup": "MID",
+          "positionLabel": "Mediocampista",
+          "age": 26,
           "birthDate": "2000-02-28",
           "heightCm": 173,
           "weightKg": 69,
           "preferredFoot": "R",
-          "nationality": "Paraguay",
-          "nationalityCode": "PAR",
+          "nationality": "México",
+          "nationalityCode": "MEX",
           "photoKey": "pl-p:61229",
           "fallbackPhotoKey": "https://a.espncdn.com/i/headshots/soccer/players/full/126213.png",
           "availability": "available",
@@ -1426,23 +1426,18 @@
           "candidatePicks": []
         },
         {
-          "id": "378912",
-          "slug": "jordan-garcia",
-          "name": "Jordan García",
-          "shortName": "J. García",
-          "jersey": "33",
+          "id": "5334027",
+          "slug": "diego-mendoza-torres",
+          "name": "Diego Mendoza Torres",
+          "shortName": "D. Mendoza Torres",
+          "jersey": "194",
           "positionGroup": "DEF",
           "positionLabel": "Defensa",
-          "age": 20,
-          "birthDate": "2005-06-20",
-          "heightCm": 185,
-          "weightKg": 84,
-          "preferredFoot": "R",
-          "nationality": "Honduras",
-          "nationalityCode": "HON",
-          "photoKey": "pl-p:10514",
-          "fallbackPhotoKey": "https://a.espncdn.com/i/headshots/soccer/players/full/378912.png",
-          "availability": "available",
+          "age": null,
+          "heightCm": null,
+          "weightKg": null,
+          "nationality": null,
+          "nationalityCode": null,
           "stats": {
             "appearances": 0,
             "subIns": 0,
@@ -1462,18 +1457,23 @@
           "candidatePicks": []
         },
         {
-          "id": "5334027",
-          "slug": "diego-mendoza-torres",
-          "name": "Diego Mendoza Torres",
-          "shortName": "D. Mendoza Torres",
-          "jersey": "194",
-          "positionGroup": "DEF",
-          "positionLabel": "Defensa",
-          "age": null,
-          "heightCm": null,
-          "weightKg": null,
-          "nationality": null,
-          "nationalityCode": null,
+          "id": "378912",
+          "slug": "jordan-garcia",
+          "name": "Jordan Garcia",
+          "shortName": "J. Garcia",
+          "jersey": "33",
+          "positionGroup": "MID",
+          "positionLabel": "Mediocampista",
+          "age": 18,
+          "birthDate": "2005-06-20",
+          "heightCm": 185,
+          "weightKg": 84,
+          "preferredFoot": "R",
+          "nationality": "Colombia",
+          "nationalityCode": "COL",
+          "photoKey": "pl-p:10514",
+          "fallbackPhotoKey": "https://a.espncdn.com/i/headshots/soccer/players/full/378912.png",
+          "availability": "available",
           "stats": {
             "appearances": 0,
             "subIns": 0,
@@ -1625,7 +1625,7 @@
           "winPct": 30.8
         }
       },
-      "updatedAt": "2026-12-10T01:26:44.677Z",
+      "updatedAt": "2026-12-14T01:24:27.315Z",
       "players": [
         {
           "id": "312549",
@@ -2130,7 +2130,7 @@
           "jersey": "23",
           "positionGroup": "MID",
           "positionLabel": "Mediocampista",
-          "age": 24,
+          "age": 22,
           "birthDate": "2004-05-02",
           "heightCm": null,
           "weightKg": null,
@@ -2202,7 +2202,7 @@
           "jersey": "3",
           "positionGroup": "DEF",
           "positionLabel": "Defensa",
-          "age": 28,
+          "age": 29,
           "birthDate": "1997-12-10",
           "heightCm": 175,
           "weightKg": 68,
@@ -3361,7 +3361,7 @@
           "winPct": 43.8
         }
       },
-      "updatedAt": "2026-12-10T01:26:44.677Z",
+      "updatedAt": "2026-12-14T01:24:27.315Z",
       "players": [
         {
           "id": "232323",
@@ -3417,11 +3417,11 @@
               "marketLabel": "Tiros totales",
               "selectionLabel": "Más de 1.5 tiros",
               "line": 1.5,
-              "projectionMean": 1.75,
-              "projectionSd": 1.22,
-              "p": 0.587,
-              "fairDecimal": 1.7,
-              "fairAmerican": -143,
+              "projectionMean": 1.73,
+              "projectionSd": 1.21,
+              "p": 0.58,
+              "fairDecimal": 1.72,
+              "fairAmerican": -139,
               "rationale": "34 remates totales en 17 partidos (2.00 p/p)."
             },
             {
@@ -3430,11 +3430,11 @@
               "marketLabel": "Anota o asiste",
               "selectionLabel": "Anota o asiste: Sí",
               "line": 0.5,
-              "projectionMean": 0.26,
+              "projectionMean": 0.25,
               "projectionSd": 0.65,
-              "p": 0.239,
-              "fairDecimal": 4.18,
-              "fairAmerican": 318,
+              "p": 0.238,
+              "fairDecimal": 4.2,
+              "fairAmerican": 320,
               "rationale": "3 goles y 2 asistencias en 17 apariciones (29 % de producción por partido)."
             }
           ]
@@ -3493,11 +3493,11 @@
               "marketLabel": "Tiros totales",
               "selectionLabel": "Más de 1.5 tiros",
               "line": 1.5,
-              "projectionMean": 1.96,
-              "projectionSd": 1.29,
-              "p": 0.647,
-              "fairDecimal": 1.55,
-              "fairAmerican": -182,
+              "projectionMean": 1.94,
+              "projectionSd": 1.28,
+              "p": 0.642,
+              "fairDecimal": 1.56,
+              "fairAmerican": -179,
               "rationale": "39 remates totales en 17 partidos (2.29 p/p)."
             },
             {
@@ -3508,9 +3508,9 @@
               "line": 0.5,
               "projectionMean": 0.25,
               "projectionSd": 0.65,
-              "p": 0.235,
-              "fairDecimal": 4.26,
-              "fairAmerican": 326,
+              "p": 0.234,
+              "fairDecimal": 4.27,
+              "fairAmerican": 327,
               "rationale": "4 goles y 1 asistencias en 17 apariciones (29 % de producción por partido)."
             },
             {
@@ -3521,9 +3521,9 @@
               "line": 0.5,
               "projectionMean": 0.2,
               "projectionSd": 0.55,
-              "p": 0.185,
-              "fairDecimal": 5.41,
-              "fairAmerican": 441,
+              "p": 0.184,
+              "fairDecimal": 5.43,
+              "fairAmerican": 443,
               "rationale": "4 goles en 17 apariciones (0.24 por partido)."
             }
           ]
@@ -3569,11 +3569,11 @@
               "marketLabel": "Tiros a puerta",
               "selectionLabel": "Más de 0.5 tiros a puerta",
               "line": 0.5,
-              "projectionMean": 0.72,
-              "projectionSd": 0.75,
-              "p": 0.623,
-              "fairDecimal": 1.61,
-              "fairAmerican": -164,
+              "projectionMean": 0.71,
+              "projectionSd": 0.74,
+              "p": 0.618,
+              "fairDecimal": 1.62,
+              "fairAmerican": -161,
               "rationale": "14 tiros a puerta en 17 partidos (0.82 p/p)."
             },
             {
@@ -3582,11 +3582,11 @@
               "marketLabel": "Tiros totales",
               "selectionLabel": "Más de 1.5 tiros",
               "line": 1.5,
-              "projectionMean": 1.95,
+              "projectionMean": 1.94,
               "projectionSd": 1.28,
-              "p": 0.645,
-              "fairDecimal": 1.55,
-              "fairAmerican": -182,
+              "p": 0.642,
+              "fairDecimal": 1.56,
+              "fairAmerican": -179,
               "rationale": "38 remates totales en 17 partidos (2.24 p/p)."
             }
           ]
@@ -3632,11 +3632,11 @@
               "marketLabel": "Tiros a puerta",
               "selectionLabel": "Más de 0.5 tiros a puerta",
               "line": 0.5,
-              "projectionMean": 0.26,
+              "projectionMean": 0.25,
               "projectionSd": 0.48,
-              "p": 0.3,
-              "fairDecimal": 3.33,
-              "fairAmerican": 233,
+              "p": 0.293,
+              "fairDecimal": 3.41,
+              "fairAmerican": 241,
               "rationale": "5 tiros a puerta en 17 partidos (0.29 p/p)."
             },
             {
@@ -3645,11 +3645,11 @@
               "marketLabel": "Tiros totales",
               "selectionLabel": "Más de 0.5 tiros",
               "line": 0.5,
-              "projectionMean": 0.67,
+              "projectionMean": 0.66,
               "projectionSd": 0.75,
-              "p": 0.595,
-              "fairDecimal": 1.68,
-              "fairAmerican": -147,
+              "p": 0.59,
+              "fairDecimal": 1.69,
+              "fairAmerican": -145,
               "rationale": "13 remates totales en 17 partidos (0.76 p/p)."
             }
           ]
@@ -3695,11 +3695,11 @@
               "marketLabel": "Tiros a puerta",
               "selectionLabel": "Más de 0.5 tiros a puerta",
               "line": 0.5,
-              "projectionMean": 0.26,
+              "projectionMean": 0.25,
               "projectionSd": 0.48,
-              "p": 0.3,
-              "fairDecimal": 3.33,
-              "fairAmerican": 233,
+              "p": 0.293,
+              "fairDecimal": 3.41,
+              "fairAmerican": 241,
               "rationale": "5 tiros a puerta en 17 partidos (0.29 p/p)."
             },
             {
@@ -3708,11 +3708,11 @@
               "marketLabel": "Tiros totales",
               "selectionLabel": "Más de 0.5 tiros",
               "line": 0.5,
-              "projectionMean": 0.62,
+              "projectionMean": 0.61,
               "projectionSd": 0.72,
-              "p": 0.57,
-              "fairDecimal": 1.75,
-              "fairAmerican": -133,
+              "p": 0.565,
+              "fairDecimal": 1.77,
+              "fairAmerican": -130,
               "rationale": "12 remates totales en 17 partidos (0.71 p/p)."
             }
           ]
@@ -3822,15 +3822,15 @@
           "name": "Leonardo Flores",
           "shortName": "L. Flores",
           "jersey": "20",
-          "positionGroup": "DEF",
-          "positionLabel": "Defensa",
-          "age": 29,
+          "positionGroup": "FWD",
+          "positionLabel": "Delantero",
+          "age": 23,
           "birthDate": "2003-04-21",
-          "heightCm": 170,
-          "weightKg": 68,
+          "heightCm": 180,
+          "weightKg": 71,
           "preferredFoot": "R",
-          "nationality": "Argentina",
-          "nationalityCode": "ARG",
+          "nationality": "México",
+          "nationalityCode": "MEX",
           "photoKey": "pl-p:10535",
           "fallbackPhotoKey": "https://a.espncdn.com/i/headshots/soccer/players/full/201060.png",
           "availability": "available",
@@ -3870,11 +3870,11 @@
               "marketLabel": "Tiros totales",
               "selectionLabel": "Más de 0.5 tiros",
               "line": 0.5,
-              "projectionMean": 0.69,
+              "projectionMean": 0.68,
               "projectionSd": 0.76,
-              "p": 0.604,
-              "fairDecimal": 1.66,
-              "fairAmerican": -152,
+              "p": 0.6,
+              "fairDecimal": 1.67,
+              "fairAmerican": -149,
               "rationale": "17 remates totales en 15 partidos (1.13 p/p)."
             }
           ]
@@ -3969,11 +3969,11 @@
               "marketLabel": "Tiros totales",
               "selectionLabel": "Más de 0.5 tiros",
               "line": 0.5,
-              "projectionMean": 1.3,
-              "projectionSd": 1.05,
-              "p": 0.786,
-              "fairDecimal": 1.27,
-              "fairAmerican": -370,
+              "projectionMean": 1.28,
+              "projectionSd": 1.04,
+              "p": 0.782,
+              "fairDecimal": 1.28,
+              "fairAmerican": -357,
               "rationale": "19 remates totales en 12 partidos (1.58 p/p)."
             },
             {
@@ -3984,9 +3984,9 @@
               "line": 0.5,
               "projectionMean": 0.34,
               "projectionSd": 0.65,
-              "p": 0.294,
-              "fairDecimal": 3.4,
-              "fairAmerican": 240,
+              "p": 0.292,
+              "fairDecimal": 3.42,
+              "fairAmerican": 242,
               "rationale": "3 goles y 2 asistencias en 12 apariciones (42 % de producción por partido)."
             },
             {
@@ -3997,9 +3997,9 @@
               "line": 0.5,
               "projectionMean": 0.2,
               "projectionSd": 0.55,
-              "p": 0.187,
-              "fairDecimal": 5.35,
-              "fairAmerican": 435,
+              "p": 0.186,
+              "fairDecimal": 5.38,
+              "fairAmerican": 438,
               "rationale": "3 goles en 12 apariciones (0.25 por partido)."
             }
           ]
@@ -4303,11 +4303,11 @@
               "marketLabel": "Tiros a puerta",
               "selectionLabel": "Más de 0.5 tiros a puerta",
               "line": 0.5,
-              "projectionMean": 0.14,
+              "projectionMean": 0.13,
               "projectionSd": 0.48,
-              "p": 0.219,
-              "fairDecimal": 4.57,
-              "fairAmerican": 357,
+              "p": 0.213,
+              "fairDecimal": 4.69,
+              "fairAmerican": 369,
               "rationale": "2 tiros a puerta en 8 partidos (0.25 p/p)."
             }
           ]
@@ -4805,7 +4805,7 @@
           "winPct": 46.8
         }
       },
-      "updatedAt": "2026-12-10T01:26:44.677Z",
+      "updatedAt": "2026-12-14T01:24:27.315Z",
       "players": [
         {
           "id": "131697",
@@ -4826,20 +4826,20 @@
           "fallbackPhotoKey": "https://a.espncdn.com/i/headshots/soccer/players/full/131697.png",
           "availability": "available",
           "stats": {
-            "appearances": 21,
+            "appearances": 22,
             "subIns": 1,
             "goals": 0,
             "assists": 1,
             "shots": 6,
             "shotsOnTarget": 0,
-            "foulsCommitted": 29,
-            "foulsSuffered": 10,
-            "yellowCards": 4,
+            "foulsCommitted": 31,
+            "foulsSuffered": 11,
+            "yellowCards": 5,
             "redCards": 0,
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 17
+            "goalsConceded": 19
           },
           "candidatePicks": []
         },
@@ -4862,20 +4862,20 @@
           "fallbackPhotoKey": "https://a.espncdn.com/i/headshots/soccer/players/full/228352.png",
           "availability": "available",
           "stats": {
-            "appearances": 20,
-            "subIns": 8,
+            "appearances": 21,
+            "subIns": 9,
             "goals": 6,
             "assists": 2,
             "shots": 26,
             "shotsOnTarget": 12,
-            "foulsCommitted": 27,
-            "foulsSuffered": 15,
+            "foulsCommitted": 28,
+            "foulsSuffered": 16,
             "yellowCards": 1,
             "redCards": 0,
             "offsides": 7,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 8
+            "goalsConceded": 9
           },
           "candidatePicks": [
             {
@@ -4884,12 +4884,12 @@
               "marketLabel": "Tiros a puerta",
               "selectionLabel": "Más de 0.5 tiros a puerta",
               "line": 0.5,
-              "projectionMean": 0.53,
-              "projectionSd": 0.64,
-              "p": 0.52,
-              "fairDecimal": 1.92,
-              "fairAmerican": -109,
-              "rationale": "12 tiros a puerta en 20 partidos (0.60 p/p)."
+              "projectionMean": 0.5,
+              "projectionSd": 0.62,
+              "p": 0.5,
+              "fairDecimal": 2,
+              "fairAmerican": 100,
+              "rationale": "12 tiros a puerta en 21 partidos (0.57 p/p)."
             },
             {
               "id": "ricardo-marin-shots-0.5",
@@ -4897,12 +4897,12 @@
               "marketLabel": "Tiros totales",
               "selectionLabel": "Más de 0.5 tiros",
               "line": 0.5,
-              "projectionMean": 1.16,
-              "projectionSd": 0.99,
-              "p": 0.757,
-              "fairDecimal": 1.32,
-              "fairAmerican": -312,
-              "rationale": "26 remates totales en 20 partidos (1.30 p/p)."
+              "projectionMean": 1.08,
+              "projectionSd": 0.96,
+              "p": 0.737,
+              "fairDecimal": 1.36,
+              "fairAmerican": -278,
+              "rationale": "26 remates totales en 21 partidos (1.24 p/p)."
             },
             {
               "id": "ricardo-marin-ga-05",
@@ -4910,12 +4910,12 @@
               "marketLabel": "Anota o asiste",
               "selectionLabel": "Anota o asiste: Sí",
               "line": 0.5,
-              "projectionMean": 0.36,
+              "projectionMean": 0.33,
               "projectionSd": 0.65,
-              "p": 0.304,
-              "fairDecimal": 3.29,
-              "fairAmerican": 229,
-              "rationale": "6 goles y 2 asistencias en 20 apariciones (40 % de producción por partido)."
+              "p": 0.288,
+              "fairDecimal": 3.47,
+              "fairAmerican": 247,
+              "rationale": "6 goles y 2 asistencias en 21 apariciones (38 % de producción por partido)."
             },
             {
               "id": "ricardo-marin-goal-05",
@@ -4923,12 +4923,12 @@
               "marketLabel": "Anotador",
               "selectionLabel": "Anota en cualquier momento: Sí",
               "line": 0.5,
-              "projectionMean": 0.27,
+              "projectionMean": 0.25,
               "projectionSd": 0.55,
-              "p": 0.229,
-              "fairDecimal": 4.37,
-              "fairAmerican": 337,
-              "rationale": "6 goles en 20 apariciones (0.30 por partido)."
+              "p": 0.217,
+              "fairDecimal": 4.61,
+              "fairAmerican": 361,
+              "rationale": "6 goles en 21 apariciones (0.29 por partido)."
             }
           ]
         },
@@ -4951,20 +4951,20 @@
           "fallbackPhotoKey": "https://a.espncdn.com/i/headshots/soccer/players/full/194308.png",
           "availability": "available",
           "stats": {
-            "appearances": 20,
+            "appearances": 21,
             "subIns": 0,
             "goals": 5,
             "assists": 1,
             "shots": 36,
             "shotsOnTarget": 16,
-            "foulsCommitted": 16,
-            "foulsSuffered": 36,
-            "yellowCards": 3,
+            "foulsCommitted": 17,
+            "foulsSuffered": 38,
+            "yellowCards": 4,
             "redCards": 0,
             "offsides": 3,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 15
+            "goalsConceded": 16
           },
           "candidatePicks": [
             {
@@ -4973,12 +4973,12 @@
               "marketLabel": "Tiros a puerta",
               "selectionLabel": "Más de 0.5 tiros a puerta",
               "line": 0.5,
-              "projectionMean": 0.84,
-              "projectionSd": 0.81,
-              "p": 0.672,
-              "fairDecimal": 1.49,
-              "fairAmerican": -204,
-              "rationale": "16 tiros a puerta en 20 partidos (0.80 p/p)."
+              "projectionMean": 0.79,
+              "projectionSd": 0.78,
+              "p": 0.653,
+              "fairDecimal": 1.53,
+              "fairAmerican": -189,
+              "rationale": "16 tiros a puerta en 21 partidos (0.76 p/p)."
             },
             {
               "id": "roberto-alvarado-shots-1.5",
@@ -4986,12 +4986,12 @@
               "marketLabel": "Tiros totales",
               "selectionLabel": "Más de 1.5 tiros",
               "line": 1.5,
-              "projectionMean": 1.89,
-              "projectionSd": 1.26,
-              "p": 0.628,
-              "fairDecimal": 1.59,
-              "fairAmerican": -169,
-              "rationale": "36 remates totales en 20 partidos (1.80 p/p)."
+              "projectionMean": 1.78,
+              "projectionSd": 1.23,
+              "p": 0.596,
+              "fairDecimal": 1.68,
+              "fairAmerican": -147,
+              "rationale": "36 remates totales en 21 partidos (1.71 p/p)."
             },
             {
               "id": "roberto-alvarado-ga-05",
@@ -4999,12 +4999,12 @@
               "marketLabel": "Anota o asiste",
               "selectionLabel": "Anota o asiste: Sí",
               "line": 0.5,
-              "projectionMean": 0.31,
+              "projectionMean": 0.3,
               "projectionSd": 0.65,
-              "p": 0.278,
-              "fairDecimal": 3.6,
-              "fairAmerican": 260,
-              "rationale": "5 goles y 1 asistencias en 20 apariciones (30 % de producción por partido)."
+              "p": 0.266,
+              "fairDecimal": 3.76,
+              "fairAmerican": 276,
+              "rationale": "5 goles y 1 asistencias en 21 apariciones (29 % de producción por partido)."
             },
             {
               "id": "roberto-alvarado-goal-05",
@@ -5012,12 +5012,98 @@
               "marketLabel": "Anotador",
               "selectionLabel": "Anota en cualquier momento: Sí",
               "line": 0.5,
-              "projectionMean": 0.26,
+              "projectionMean": 0.25,
               "projectionSd": 0.55,
-              "p": 0.226,
-              "fairDecimal": 4.42,
-              "fairAmerican": 342,
-              "rationale": "5 goles en 20 apariciones (0.25 por partido)."
+              "p": 0.216,
+              "fairDecimal": 4.63,
+              "fairAmerican": 363,
+              "rationale": "5 goles en 21 apariciones (0.24 por partido)."
+            }
+          ]
+        },
+        {
+          "id": "290889",
+          "slug": "diego-campillo",
+          "name": "Diego Campillo",
+          "shortName": "D. Campillo",
+          "jersey": "3",
+          "positionGroup": "DEF",
+          "positionLabel": "Defensa",
+          "age": 25,
+          "birthDate": "2001-10-19",
+          "heightCm": 180,
+          "weightKg": 78,
+          "preferredFoot": "R",
+          "nationality": "México",
+          "nationalityCode": "MEX",
+          "photoKey": "pl-p:10417",
+          "fallbackPhotoKey": "https://a.espncdn.com/i/headshots/soccer/players/full/290889.png",
+          "availability": "available",
+          "stats": {
+            "appearances": 21,
+            "subIns": 1,
+            "goals": 1,
+            "assists": 1,
+            "shots": 2,
+            "shotsOnTarget": 1,
+            "foulsCommitted": 16,
+            "foulsSuffered": 4,
+            "yellowCards": 1,
+            "redCards": 0,
+            "offsides": 0,
+            "saves": 0,
+            "shotsFaced": 0,
+            "goalsConceded": 19
+          },
+          "candidatePicks": []
+        },
+        {
+          "id": "290899",
+          "slug": "raul-rangel",
+          "name": "Raúl Rangel",
+          "shortName": "R. Rangel",
+          "jersey": "1",
+          "positionGroup": "GK",
+          "positionLabel": "Portero",
+          "age": 26,
+          "birthDate": "2000-02-25",
+          "heightCm": 191,
+          "weightKg": 87,
+          "preferredFoot": "R",
+          "nationality": "México",
+          "nationalityCode": "MEX",
+          "photoKey": "pl-p:10161",
+          "fallbackPhotoKey": "https://a.espncdn.com/i/headshots/soccer/players/full/290899.png",
+          "availability": "available",
+          "stats": {
+            "appearances": 21,
+            "subIns": 0,
+            "goals": 0,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsSuffered": 4,
+            "yellowCards": 1,
+            "redCards": 0,
+            "offsides": 0,
+            "saves": 72,
+            "shotsFaced": 0,
+            "goalsConceded": 19
+          },
+          "candidatePicks": [
+            {
+              "id": "raul-rangel-saves-3.5",
+              "marketKey": "player_saves",
+              "marketLabel": "Atajadas",
+              "selectionLabel": "Más de 3.5 atajadas",
+              "line": 3.5,
+              "projectionMean": 3.43,
+              "projectionSd": 1.78,
+              "p": 0.483,
+              "fairDecimal": 2.07,
+              "fairAmerican": 107,
+              "rationale": "72 atajadas registradas en 21 partidos (3.43 por encuentro)."
             }
           ]
         },
@@ -5062,98 +5148,12 @@
               "marketLabel": "Tiros totales",
               "selectionLabel": "Más de 0.5 tiros",
               "line": 0.5,
-              "projectionMean": 0.55,
+              "projectionMean": 0.54,
               "projectionSd": 0.68,
-              "p": 0.531,
-              "fairDecimal": 1.88,
-              "fairAmerican": -114,
+              "p": 0.525,
+              "fairDecimal": 1.9,
+              "fairAmerican": -111,
               "rationale": "12 remates totales en 20 partidos (0.60 p/p)."
-            }
-          ]
-        },
-        {
-          "id": "290889",
-          "slug": "diego-campillo",
-          "name": "Diego Campillo",
-          "shortName": "D. Campillo",
-          "jersey": "3",
-          "positionGroup": "DEF",
-          "positionLabel": "Defensa",
-          "age": 25,
-          "birthDate": "2001-10-19",
-          "heightCm": 180,
-          "weightKg": 78,
-          "preferredFoot": "R",
-          "nationality": "México",
-          "nationalityCode": "MEX",
-          "photoKey": "pl-p:10417",
-          "fallbackPhotoKey": "https://a.espncdn.com/i/headshots/soccer/players/full/290889.png",
-          "availability": "available",
-          "stats": {
-            "appearances": 20,
-            "subIns": 1,
-            "goals": 1,
-            "assists": 1,
-            "shots": 2,
-            "shotsOnTarget": 1,
-            "foulsCommitted": 16,
-            "foulsSuffered": 4,
-            "yellowCards": 1,
-            "redCards": 0,
-            "offsides": 0,
-            "saves": 0,
-            "shotsFaced": 0,
-            "goalsConceded": 17
-          },
-          "candidatePicks": []
-        },
-        {
-          "id": "290899",
-          "slug": "raul-rangel",
-          "name": "Raúl Rangel",
-          "shortName": "R. Rangel",
-          "jersey": "1",
-          "positionGroup": "GK",
-          "positionLabel": "Portero",
-          "age": 26,
-          "birthDate": "2000-02-25",
-          "heightCm": 191,
-          "weightKg": 87,
-          "preferredFoot": "R",
-          "nationality": "México",
-          "nationalityCode": "MEX",
-          "photoKey": "pl-p:10161",
-          "fallbackPhotoKey": "https://a.espncdn.com/i/headshots/soccer/players/full/290899.png",
-          "availability": "available",
-          "stats": {
-            "appearances": 20,
-            "subIns": 0,
-            "goals": 0,
-            "assists": 0,
-            "shots": 0,
-            "shotsOnTarget": 0,
-            "foulsCommitted": 0,
-            "foulsSuffered": 4,
-            "yellowCards": 1,
-            "redCards": 0,
-            "offsides": 0,
-            "saves": 66,
-            "shotsFaced": 0,
-            "goalsConceded": 17
-          },
-          "candidatePicks": [
-            {
-              "id": "raul-rangel-saves-3.5",
-              "marketKey": "player_saves",
-              "marketLabel": "Atajadas",
-              "selectionLabel": "Más de 3.5 atajadas",
-              "line": 3.5,
-              "projectionMean": 3.3,
-              "projectionSd": 1.74,
-              "p": 0.451,
-              "fairDecimal": 2.22,
-              "fairAmerican": 122,
-              "rationale": "66 atajadas registradas en 20 partidos (3.30 por encuentro)."
             }
           ]
         },
@@ -5176,20 +5176,20 @@
           "fallbackPhotoKey": "https://a.espncdn.com/i/headshots/soccer/players/full/118717.png",
           "availability": "available",
           "stats": {
-            "appearances": 18,
+            "appearances": 19,
             "subIns": 4,
             "goals": 5,
             "assists": 3,
-            "shots": 36,
-            "shotsOnTarget": 16,
+            "shots": 37,
+            "shotsOnTarget": 17,
             "foulsCommitted": 9,
-            "foulsSuffered": 50,
+            "foulsSuffered": 51,
             "yellowCards": 3,
             "redCards": 0,
-            "offsides": 3,
+            "offsides": 4,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 9
+            "goalsConceded": 10
           },
           "candidatePicks": [
             {
@@ -5198,12 +5198,12 @@
               "marketLabel": "Tiros a puerta",
               "selectionLabel": "Más de 0.5 tiros a puerta",
               "line": 0.5,
-              "projectionMean": 0.85,
-              "projectionSd": 0.81,
-              "p": 0.676,
-              "fairDecimal": 1.48,
-              "fairAmerican": -208,
-              "rationale": "16 tiros a puerta en 18 partidos (0.89 p/p)."
+              "projectionMean": 0.86,
+              "projectionSd": 0.82,
+              "p": 0.679,
+              "fairDecimal": 1.47,
+              "fairAmerican": -213,
+              "rationale": "17 tiros a puerta en 19 partidos (0.89 p/p)."
             },
             {
               "id": "santiago-sandoval-shots-1.5",
@@ -5211,12 +5211,12 @@
               "marketLabel": "Tiros totales",
               "selectionLabel": "Más de 1.5 tiros",
               "line": 1.5,
-              "projectionMean": 1.92,
-              "projectionSd": 1.27,
-              "p": 0.637,
-              "fairDecimal": 1.57,
-              "fairAmerican": -175,
-              "rationale": "36 remates totales en 18 partidos (2.00 p/p)."
+              "projectionMean": 1.86,
+              "projectionSd": 1.25,
+              "p": 0.62,
+              "fairDecimal": 1.61,
+              "fairAmerican": -164,
+              "rationale": "37 remates totales en 19 partidos (1.95 p/p)."
             },
             {
               "id": "santiago-sandoval-ga-05",
@@ -5224,12 +5224,12 @@
               "marketLabel": "Anota o asiste",
               "selectionLabel": "Anota o asiste: Sí",
               "line": 0.5,
-              "projectionMean": 0.43,
+              "projectionMean": 0.4,
               "projectionSd": 0.65,
-              "p": 0.346,
-              "fairDecimal": 2.89,
-              "fairAmerican": 189,
-              "rationale": "5 goles y 3 asistencias en 18 apariciones (44 % de producción por partido)."
+              "p": 0.332,
+              "fairDecimal": 3.01,
+              "fairAmerican": 201,
+              "rationale": "5 goles y 3 asistencias en 19 apariciones (42 % de producción por partido)."
             },
             {
               "id": "santiago-sandoval-goal-05",
@@ -5237,12 +5237,12 @@
               "marketLabel": "Anotador",
               "selectionLabel": "Anota en cualquier momento: Sí",
               "line": 0.5,
-              "projectionMean": 0.27,
+              "projectionMean": 0.25,
               "projectionSd": 0.55,
-              "p": 0.229,
-              "fairDecimal": 4.37,
-              "fairAmerican": 337,
-              "rationale": "5 goles en 18 apariciones (0.28 por partido)."
+              "p": 0.219,
+              "fairDecimal": 4.57,
+              "fairAmerican": 357,
+              "rationale": "5 goles en 19 apariciones (0.26 por partido)."
             }
           ]
         },
@@ -5265,8 +5265,8 @@
           "fallbackPhotoKey": "https://a.espncdn.com/i/headshots/soccer/players/full/260173.png",
           "availability": "available",
           "stats": {
-            "appearances": 18,
-            "subIns": 10,
+            "appearances": 19,
+            "subIns": 11,
             "goals": 2,
             "assists": 3,
             "shots": 19,
@@ -5278,7 +5278,7 @@
             "offsides": 3,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 6
+            "goalsConceded": 7
           },
           "candidatePicks": [
             {
@@ -5287,12 +5287,12 @@
               "marketLabel": "Tiros a puerta",
               "selectionLabel": "Más de 0.5 tiros a puerta",
               "line": 0.5,
-              "projectionMean": 0.46,
-              "projectionSd": 0.6,
-              "p": 0.472,
-              "fairDecimal": 2.12,
-              "fairAmerican": 112,
-              "rationale": "10 tiros a puerta en 18 partidos (0.56 p/p)."
+              "projectionMean": 0.43,
+              "projectionSd": 0.58,
+              "p": 0.449,
+              "fairDecimal": 2.23,
+              "fairAmerican": 123,
+              "rationale": "10 tiros a puerta en 19 partidos (0.53 p/p)."
             },
             {
               "id": "efrain-alvarez-shots-0.5",
@@ -5300,12 +5300,12 @@
               "marketLabel": "Tiros totales",
               "selectionLabel": "Más de 0.5 tiros",
               "line": 0.5,
-              "projectionMean": 0.87,
-              "projectionSd": 0.86,
-              "p": 0.676,
-              "fairDecimal": 1.48,
-              "fairAmerican": -208,
-              "rationale": "19 remates totales en 18 partidos (1.06 p/p)."
+              "projectionMean": 0.81,
+              "projectionSd": 0.83,
+              "p": 0.654,
+              "fairDecimal": 1.53,
+              "fairAmerican": -189,
+              "rationale": "19 remates totales en 19 partidos (1.00 p/p)."
             },
             {
               "id": "efrain-alvarez-ga-05",
@@ -5313,12 +5313,12 @@
               "marketLabel": "Anota o asiste",
               "selectionLabel": "Anota o asiste: Sí",
               "line": 0.5,
-              "projectionMean": 0.23,
+              "projectionMean": 0.21,
               "projectionSd": 0.65,
-              "p": 0.221,
-              "fairDecimal": 4.52,
-              "fairAmerican": 352,
-              "rationale": "2 goles y 3 asistencias en 18 apariciones (28 % de producción por partido)."
+              "p": 0.209,
+              "fairDecimal": 4.78,
+              "fairAmerican": 378,
+              "rationale": "2 goles y 3 asistencias en 19 apariciones (26 % de producción por partido)."
             }
           ]
         },
@@ -5341,20 +5341,20 @@
           "fallbackPhotoKey": "https://a.espncdn.com/i/headshots/soccer/players/full/133111.png",
           "availability": "available",
           "stats": {
-            "appearances": 18,
+            "appearances": 19,
             "subIns": 0,
             "goals": 0,
             "assists": 1,
             "shots": 12,
             "shotsOnTarget": 5,
-            "foulsCommitted": 24,
+            "foulsCommitted": 25,
             "foulsSuffered": 17,
-            "yellowCards": 4,
+            "yellowCards": 5,
             "redCards": 0,
             "offsides": 1,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 15
+            "goalsConceded": 16
           },
           "candidatePicks": [
             {
@@ -5363,12 +5363,12 @@
               "marketLabel": "Tiros a puerta",
               "selectionLabel": "Más de 0.5 tiros a puerta",
               "line": 0.5,
-              "projectionMean": 0.29,
+              "projectionMean": 0.27,
               "projectionSd": 0.48,
-              "p": 0.323,
-              "fairDecimal": 3.1,
-              "fairAmerican": 210,
-              "rationale": "5 tiros a puerta en 18 partidos (0.28 p/p)."
+              "p": 0.307,
+              "fairDecimal": 3.26,
+              "fairAmerican": 226,
+              "rationale": "5 tiros a puerta en 19 partidos (0.26 p/p)."
             },
             {
               "id": "daniel-aguirre-shots-0.5",
@@ -5376,12 +5376,12 @@
               "marketLabel": "Tiros totales",
               "selectionLabel": "Más de 0.5 tiros",
               "line": 0.5,
-              "projectionMean": 0.7,
-              "projectionSd": 0.77,
-              "p": 0.609,
-              "fairDecimal": 1.64,
-              "fairAmerican": -156,
-              "rationale": "12 remates totales en 18 partidos (0.67 p/p)."
+              "projectionMean": 0.66,
+              "projectionSd": 0.75,
+              "p": 0.59,
+              "fairDecimal": 1.69,
+              "fairAmerican": -145,
+              "rationale": "12 remates totales en 19 partidos (0.63 p/p)."
             }
           ]
         },
@@ -5404,20 +5404,20 @@
           "fallbackPhotoKey": "https://a.espncdn.com/i/headshots/soccer/players/full/190901.png",
           "availability": "available",
           "stats": {
-            "appearances": 17,
+            "appearances": 18,
             "subIns": 1,
             "goals": 0,
             "assists": 3,
             "shots": 14,
             "shotsOnTarget": 2,
-            "foulsCommitted": 8,
-            "foulsSuffered": 16,
+            "foulsCommitted": 12,
+            "foulsSuffered": 19,
             "yellowCards": 2,
-            "redCards": 1,
+            "redCards": 2,
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 12
+            "goalsConceded": 14
           },
           "candidatePicks": [
             {
@@ -5426,12 +5426,12 @@
               "marketLabel": "Tiros totales",
               "selectionLabel": "Más de 0.5 tiros",
               "line": 0.5,
-              "projectionMean": 0.84,
-              "projectionSd": 0.84,
-              "p": 0.665,
-              "fairDecimal": 1.5,
-              "fairAmerican": -200,
-              "rationale": "14 remates totales en 17 partidos (0.82 p/p)."
+              "projectionMean": 0.79,
+              "projectionSd": 0.82,
+              "p": 0.646,
+              "fairDecimal": 1.55,
+              "fairAmerican": -182,
+              "rationale": "14 remates totales en 18 partidos (0.78 p/p)."
             }
           ]
         },
@@ -5454,20 +5454,20 @@
           "fallbackPhotoKey": "https://a.espncdn.com/i/headshots/soccer/players/full/303577.png",
           "availability": "available",
           "stats": {
-            "appearances": 17,
-            "subIns": 10,
+            "appearances": 18,
+            "subIns": 11,
             "goals": 0,
             "assists": 2,
             "shots": 26,
             "shotsOnTarget": 6,
             "foulsCommitted": 18,
-            "foulsSuffered": 12,
+            "foulsSuffered": 13,
             "yellowCards": 0,
             "redCards": 0,
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 12
+            "goalsConceded": 13
           },
           "candidatePicks": [
             {
@@ -5476,12 +5476,12 @@
               "marketLabel": "Tiros a puerta",
               "selectionLabel": "Más de 0.5 tiros a puerta",
               "line": 0.5,
-              "projectionMean": 0.29,
+              "projectionMean": 0.27,
               "projectionSd": 0.48,
-              "p": 0.323,
-              "fairDecimal": 3.1,
-              "fairAmerican": 210,
-              "rationale": "6 tiros a puerta en 17 partidos (0.35 p/p)."
+              "p": 0.307,
+              "fairDecimal": 3.26,
+              "fairAmerican": 226,
+              "rationale": "6 tiros a puerta en 18 partidos (0.33 p/p)."
             },
             {
               "id": "brian-gutierrez-shots-0.5",
@@ -5489,12 +5489,12 @@
               "marketLabel": "Tiros totales",
               "selectionLabel": "Más de 0.5 tiros",
               "line": 0.5,
-              "projectionMean": 1.25,
-              "projectionSd": 1.03,
-              "p": 0.776,
-              "fairDecimal": 1.29,
-              "fairAmerican": -345,
-              "rationale": "26 remates totales en 17 partidos (1.53 p/p)."
+              "projectionMean": 1.15,
+              "projectionSd": 0.99,
+              "p": 0.754,
+              "fairDecimal": 1.33,
+              "fairAmerican": -303,
+              "rationale": "26 remates totales en 18 partidos (1.44 p/p)."
             }
           ]
         },
@@ -5517,35 +5517,22 @@
           "fallbackPhotoKey": "https://a.espncdn.com/i/headshots/soccer/players/full/151850.png",
           "availability": "available",
           "stats": {
-            "appearances": 16,
+            "appearances": 17,
             "subIns": 8,
             "goals": 2,
             "assists": 3,
-            "shots": 15,
+            "shots": 16,
             "shotsOnTarget": 4,
-            "foulsCommitted": 12,
-            "foulsSuffered": 15,
+            "foulsCommitted": 13,
+            "foulsSuffered": 17,
             "yellowCards": 0,
             "redCards": 1,
-            "offsides": 10,
+            "offsides": 11,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 11
+            "goalsConceded": 12
           },
           "candidatePicks": [
-            {
-              "id": "angel-sepulveda-sot-0.5",
-              "marketKey": "player_sot",
-              "marketLabel": "Tiros a puerta",
-              "selectionLabel": "Más de 0.5 tiros a puerta",
-              "line": 0.5,
-              "projectionMean": 0.21,
-              "projectionSd": 0.48,
-              "p": 0.264,
-              "fairDecimal": 3.79,
-              "fairAmerican": 279,
-              "rationale": "4 tiros a puerta en 16 partidos (0.25 p/p)."
-            },
             {
               "id": "angel-sepulveda-shots-0.5",
               "marketKey": "player_shots",
@@ -5557,7 +5544,7 @@
               "p": 0.65,
               "fairDecimal": 1.54,
               "fairAmerican": -185,
-              "rationale": "15 remates totales en 16 partidos (0.94 p/p)."
+              "rationale": "16 remates totales en 17 partidos (0.94 p/p)."
             },
             {
               "id": "angel-sepulveda-ga-05",
@@ -5565,12 +5552,12 @@
               "marketLabel": "Anota o asiste",
               "selectionLabel": "Anota o asiste: Sí",
               "line": 0.5,
-              "projectionMean": 0.27,
+              "projectionMean": 0.25,
               "projectionSd": 0.65,
-              "p": 0.245,
-              "fairDecimal": 4.08,
-              "fairAmerican": 308,
-              "rationale": "2 goles y 3 asistencias en 16 apariciones (31 % de producción por partido)."
+              "p": 0.235,
+              "fairDecimal": 4.26,
+              "fairAmerican": 326,
+              "rationale": "2 goles y 3 asistencias en 17 apariciones (29 % de producción por partido)."
             }
           ]
         },
@@ -5593,7 +5580,7 @@
           "fallbackPhotoKey": "https://a.espncdn.com/i/headshots/soccer/players/full/242614.png",
           "availability": "available",
           "stats": {
-            "appearances": 15,
+            "appearances": 16,
             "subIns": 0,
             "goals": 1,
             "assists": 2,
@@ -5606,7 +5593,7 @@
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 14
+            "goalsConceded": 16
           },
           "candidatePicks": [
             {
@@ -5615,12 +5602,12 @@
               "marketLabel": "Tiros a puerta",
               "selectionLabel": "Más de 0.5 tiros a puerta",
               "line": 0.5,
-              "projectionMean": 0.28,
+              "projectionMean": 0.26,
               "projectionSd": 0.48,
-              "p": 0.315,
-              "fairDecimal": 3.17,
-              "fairAmerican": 217,
-              "rationale": "4 tiros a puerta en 15 partidos (0.27 p/p)."
+              "p": 0.3,
+              "fairDecimal": 3.33,
+              "fairAmerican": 233,
+              "rationale": "4 tiros a puerta en 16 partidos (0.25 p/p)."
             },
             {
               "id": "luis-romo-shots-0.5",
@@ -5628,12 +5615,12 @@
               "marketLabel": "Tiros totales",
               "selectionLabel": "Más de 0.5 tiros",
               "line": 0.5,
-              "projectionMean": 0.91,
-              "projectionSd": 0.88,
-              "p": 0.689,
-              "fairDecimal": 1.45,
-              "fairAmerican": -222,
-              "rationale": "13 remates totales en 15 partidos (0.87 p/p)."
+              "projectionMean": 0.85,
+              "projectionSd": 0.85,
+              "p": 0.669,
+              "fairDecimal": 1.49,
+              "fairAmerican": -204,
+              "rationale": "13 remates totales en 16 partidos (0.81 p/p)."
             }
           ]
         },
@@ -5656,20 +5643,20 @@
           "fallbackPhotoKey": "https://a.espncdn.com/i/headshots/soccer/players/full/147715.png",
           "availability": "available",
           "stats": {
-            "appearances": 15,
-            "subIns": 10,
+            "appearances": 16,
+            "subIns": 11,
             "goals": 0,
             "assists": 0,
             "shots": 8,
             "shotsOnTarget": 3,
-            "foulsCommitted": 5,
-            "foulsSuffered": 1,
+            "foulsCommitted": 6,
+            "foulsSuffered": 2,
             "yellowCards": 0,
             "redCards": 0,
             "offsides": 1,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 6
+            "goalsConceded": 7
           },
           "candidatePicks": []
         },
@@ -5679,15 +5666,15 @@
           "name": "Bryan González",
           "shortName": "B. González",
           "jersey": "5",
-          "positionGroup": "MID",
-          "positionLabel": "Mediocampista",
+          "positionGroup": "DEF",
+          "positionLabel": "Defensa",
           "age": 23,
           "birthDate": "2003-04-10",
-          "heightCm": 165,
-          "weightKg": 64,
+          "heightCm": 183,
+          "weightKg": 79,
           "preferredFoot": "L",
-          "nationality": "Chile",
-          "nationalityCode": "CHI",
+          "nationality": "México",
+          "nationalityCode": "MEX",
           "photoKey": "pl-p:10164",
           "fallbackPhotoKey": "https://a.espncdn.com/i/headshots/soccer/players/full/297284.png",
           "availability": "available",
@@ -5727,9 +5714,9 @@
               "marketLabel": "Tiros totales",
               "selectionLabel": "Más de 1.5 tiros",
               "line": 1.5,
-              "projectionMean": 1.91,
+              "projectionMean": 1.9,
               "projectionSd": 1.27,
-              "p": 0.634,
+              "p": 0.631,
               "fairDecimal": 1.58,
               "fairAmerican": -172,
               "rationale": "26 remates totales en 13 partidos (2.00 p/p)."
@@ -5755,11 +5742,11 @@
           "fallbackPhotoKey": "https://a.espncdn.com/i/headshots/soccer/players/full/276398.png",
           "availability": "available",
           "stats": {
-            "appearances": 12,
-            "subIns": 10,
+            "appearances": 13,
+            "subIns": 11,
             "goals": 0,
             "assists": 0,
-            "shots": 14,
+            "shots": 15,
             "shotsOnTarget": 4,
             "foulsCommitted": 4,
             "foulsSuffered": 6,
@@ -5777,12 +5764,12 @@
               "marketLabel": "Tiros a puerta",
               "selectionLabel": "Más de 0.5 tiros a puerta",
               "line": 0.5,
-              "projectionMean": 0.24,
+              "projectionMean": 0.22,
               "projectionSd": 0.48,
-              "p": 0.285,
-              "fairDecimal": 3.51,
-              "fairAmerican": 251,
-              "rationale": "4 tiros a puerta en 12 partidos (0.33 p/p)."
+              "p": 0.271,
+              "fairDecimal": 3.69,
+              "fairAmerican": 269,
+              "rationale": "4 tiros a puerta en 13 partidos (0.31 p/p)."
             },
             {
               "id": "kevin-castaneda-shots-0.5",
@@ -5790,12 +5777,12 @@
               "marketLabel": "Tiros totales",
               "selectionLabel": "Más de 0.5 tiros",
               "line": 0.5,
-              "projectionMean": 0.84,
-              "projectionSd": 0.84,
-              "p": 0.665,
-              "fairDecimal": 1.5,
-              "fairAmerican": -200,
-              "rationale": "14 remates totales en 12 partidos (1.17 p/p)."
+              "projectionMean": 0.81,
+              "projectionSd": 0.83,
+              "p": 0.654,
+              "fairDecimal": 1.53,
+              "fairAmerican": -189,
+              "rationale": "15 remates totales en 13 partidos (1.15 p/p)."
             }
           ]
         },
@@ -5818,12 +5805,12 @@
           "fallbackPhotoKey": "https://a.espncdn.com/i/headshots/soccer/players/full/387984.png",
           "availability": "available",
           "stats": {
-            "appearances": 11,
-            "subIns": 5,
+            "appearances": 12,
+            "subIns": 6,
             "goals": 0,
             "assists": 2,
-            "shots": 6,
-            "shotsOnTarget": 2,
+            "shots": 7,
+            "shotsOnTarget": 3,
             "foulsCommitted": 9,
             "foulsSuffered": 14,
             "yellowCards": 2,
@@ -5831,9 +5818,36 @@
             "offsides": 4,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 2
+            "goalsConceded": 3
           },
-          "candidatePicks": []
+          "candidatePicks": [
+            {
+              "id": "hugo-camberos-sot-0.5",
+              "marketKey": "player_sot",
+              "marketLabel": "Tiros a puerta",
+              "selectionLabel": "Más de 0.5 tiros a puerta",
+              "line": 0.5,
+              "projectionMean": 0.21,
+              "projectionSd": 0.48,
+              "p": 0.264,
+              "fairDecimal": 3.79,
+              "fairAmerican": 279,
+              "rationale": "3 tiros a puerta en 12 partidos (0.25 p/p)."
+            },
+            {
+              "id": "hugo-camberos-shots-0.5",
+              "marketKey": "player_shots",
+              "marketLabel": "Tiros totales",
+              "selectionLabel": "Más de 0.5 tiros",
+              "line": 0.5,
+              "projectionMean": 0.49,
+              "projectionSd": 0.64,
+              "p": 0.493,
+              "fairDecimal": 2.03,
+              "fairAmerican": 103,
+              "rationale": "7 remates totales en 12 partidos (0.58 p/p)."
+            }
+          ]
         },
         {
           "id": "277191",
@@ -5889,11 +5903,11 @@
               "marketLabel": "Tiros totales",
               "selectionLabel": "Más de 0.5 tiros",
               "line": 0.5,
-              "projectionMean": 1.09,
+              "projectionMean": 1.08,
               "projectionSd": 0.96,
-              "p": 0.74,
-              "fairDecimal": 1.35,
-              "fairAmerican": -286,
+              "p": 0.737,
+              "fairDecimal": 1.36,
+              "fairAmerican": -278,
               "rationale": "15 remates totales en 11 partidos (1.36 p/p)."
             }
           ]
@@ -5917,20 +5931,20 @@
           "fallbackPhotoKey": "https://a.espncdn.com/i/headshots/soccer/players/full/3313.png",
           "availability": "available",
           "stats": {
-            "appearances": 9,
+            "appearances": 10,
             "subIns": 7,
             "goals": 0,
             "assists": 0,
             "shots": 2,
             "shotsOnTarget": 1,
-            "foulsCommitted": 9,
+            "foulsCommitted": 10,
             "foulsSuffered": 8,
             "yellowCards": 1,
             "redCards": 0,
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 3
+            "goalsConceded": 4
           },
           "candidatePicks": []
         },
@@ -5953,22 +5967,36 @@
           "fallbackPhotoKey": "https://a.espncdn.com/i/headshots/soccer/players/full/37249.png",
           "availability": "available",
           "stats": {
-            "appearances": 8,
+            "appearances": 9,
             "subIns": 2,
-            "goals": 1,
+            "goals": 2,
             "assists": 0,
-            "shots": 2,
-            "shotsOnTarget": 1,
-            "foulsCommitted": 6,
+            "shots": 4,
+            "shotsOnTarget": 2,
+            "foulsCommitted": 7,
             "foulsSuffered": 1,
             "yellowCards": 2,
             "redCards": 0,
-            "offsides": 0,
+            "offsides": 1,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 5
+            "goalsConceded": 7
           },
-          "candidatePicks": []
+          "candidatePicks": [
+            {
+              "id": "jose-castillo-goal-05",
+              "marketKey": "player_goal",
+              "marketLabel": "Anotador",
+              "selectionLabel": "Anota en cualquier momento: Sí",
+              "line": 0.5,
+              "projectionMean": 0.21,
+              "projectionSd": 0.55,
+              "p": 0.192,
+              "fairDecimal": 5.21,
+              "fairAmerican": 421,
+              "rationale": "2 goles en 9 apariciones (0.22 por partido)."
+            }
+          ]
         },
         {
           "id": "260311",
@@ -6024,11 +6052,11 @@
               "marketLabel": "Tiros totales",
               "selectionLabel": "Más de 0.5 tiros",
               "line": 0.5,
-              "projectionMean": 0.91,
-              "projectionSd": 0.88,
-              "p": 0.689,
-              "fairDecimal": 1.45,
-              "fairAmerican": -222,
+              "projectionMean": 0.9,
+              "projectionSd": 0.87,
+              "p": 0.686,
+              "fairDecimal": 1.46,
+              "fairAmerican": -217,
               "rationale": "7 remates totales en 5 partidos (1.40 p/p)."
             },
             {
@@ -6088,12 +6116,12 @@
           "name": "Jonathan Pérez",
           "shortName": "J. Pérez",
           "jersey": "18",
-          "positionGroup": "MID",
-          "positionLabel": "Mediocampista",
-          "age": 23,
+          "positionGroup": "DEF",
+          "positionLabel": "Defensa",
+          "age": 21,
           "birthDate": "2003-01-18",
-          "heightCm": 168,
-          "weightKg": 72,
+          "heightCm": 180,
+          "weightKg": 67,
           "preferredFoot": "L",
           "nationality": "México",
           "nationalityCode": "MEX",
@@ -6390,7 +6418,7 @@
           "winPct": 40
         }
       },
-      "updatedAt": "2026-12-10T01:26:44.677Z",
+      "updatedAt": "2026-12-14T01:24:27.315Z",
       "players": [
         {
           "id": "129421",
@@ -6702,15 +6730,15 @@
           "name": "Kevin Álvarez",
           "shortName": "K. Álvarez",
           "jersey": "5",
-          "positionGroup": "MID",
-          "positionLabel": "Mediocampista",
-          "age": 21,
+          "positionGroup": "DEF",
+          "positionLabel": "Defensa",
+          "age": 27,
           "birthDate": "1999-01-15",
           "heightCm": 175,
           "weightKg": 63,
           "preferredFoot": "R",
-          "nationality": "Colombia",
-          "nationalityCode": "COL",
+          "nationality": "México",
+          "nationalityCode": "MEX",
           "photoKey": "pl-p:10106",
           "fallbackPhotoKey": "https://a.espncdn.com/i/headshots/soccer/players/full/195312.png",
           "availability": "available",
@@ -8333,7 +8361,7 @@
           "winPct": 38
         }
       },
-      "updatedAt": "2026-12-10T01:26:44.677Z",
+      "updatedAt": "2026-12-14T01:24:27.315Z",
       "players": [
         {
           "id": "195695",
@@ -8439,11 +8467,11 @@
               "marketLabel": "Tiros totales",
               "selectionLabel": "Más de 2.5 tiros",
               "line": 2.5,
-              "projectionMean": 2.57,
-              "projectionSd": 1.47,
-              "p": 0.52,
-              "fairDecimal": 1.92,
-              "fairAmerican": -109,
+              "projectionMean": 2.58,
+              "projectionSd": 1.48,
+              "p": 0.523,
+              "fairDecimal": 1.91,
+              "fairAmerican": -110,
               "rationale": "53 remates totales en 18 partidos (2.94 p/p)."
             },
             {
@@ -8454,9 +8482,9 @@
               "line": 0.5,
               "projectionMean": 0.39,
               "projectionSd": 0.65,
-              "p": 0.323,
-              "fairDecimal": 3.1,
-              "fairAmerican": 210,
+              "p": 0.324,
+              "fairDecimal": 3.09,
+              "fairAmerican": 209,
               "rationale": "6 goles y 2 asistencias en 18 apariciones (44 % de producción por partido)."
             },
             {
@@ -8543,9 +8571,9 @@
               "line": 0.5,
               "projectionMean": 0.36,
               "projectionSd": 0.65,
-              "p": 0.308,
-              "fairDecimal": 3.25,
-              "fairAmerican": 225,
+              "p": 0.309,
+              "fairDecimal": 3.24,
+              "fairAmerican": 224,
               "rationale": "4 goles y 3 asistencias en 18 apariciones (39 % de producción por partido)."
             },
             {
@@ -8556,9 +8584,9 @@
               "line": 0.5,
               "projectionMean": 0.21,
               "projectionSd": 0.55,
-              "p": 0.189,
-              "fairDecimal": 5.29,
-              "fairAmerican": 429,
+              "p": 0.19,
+              "fairDecimal": 5.26,
+              "fairAmerican": 426,
               "rationale": "4 goles en 18 apariciones (0.22 por partido)."
             }
           ]
@@ -8604,11 +8632,11 @@
               "marketLabel": "Tiros a puerta",
               "selectionLabel": "Más de 0.5 tiros a puerta",
               "line": 0.5,
-              "projectionMean": 0.28,
+              "projectionMean": 0.29,
               "projectionSd": 0.48,
-              "p": 0.315,
-              "fairDecimal": 3.17,
-              "fairAmerican": 217,
+              "p": 0.323,
+              "fairDecimal": 3.1,
+              "fairAmerican": 210,
               "rationale": "6 tiros a puerta en 18 partidos (0.33 p/p)."
             },
             {
@@ -8667,11 +8695,11 @@
               "marketLabel": "Tiros a puerta",
               "selectionLabel": "Más de 0.5 tiros a puerta",
               "line": 0.5,
-              "projectionMean": 0.5,
-              "projectionSd": 0.62,
-              "p": 0.5,
-              "fairDecimal": 2,
-              "fairAmerican": 100,
+              "projectionMean": 0.51,
+              "projectionSd": 0.63,
+              "p": 0.507,
+              "fairDecimal": 1.97,
+              "fairAmerican": -103,
               "rationale": "11 tiros a puerta en 17 partidos (0.65 p/p)."
             },
             {
@@ -8680,11 +8708,11 @@
               "marketLabel": "Tiros totales",
               "selectionLabel": "Más de 1.5 tiros",
               "line": 1.5,
-              "projectionMean": 1.42,
+              "projectionMean": 1.43,
               "projectionSd": 1.1,
-              "p": 0.469,
-              "fairDecimal": 2.13,
-              "fairAmerican": 113,
+              "p": 0.473,
+              "fairDecimal": 2.11,
+              "fairAmerican": 111,
               "rationale": "31 remates totales en 17 partidos (1.82 p/p)."
             },
             {
@@ -8891,11 +8919,11 @@
               "marketLabel": "Tiros totales",
               "selectionLabel": "Más de 1.5 tiros",
               "line": 1.5,
-              "projectionMean": 1.46,
-              "projectionSd": 1.11,
-              "p": 0.485,
-              "fairDecimal": 2.06,
-              "fairAmerican": 106,
+              "projectionMean": 1.47,
+              "projectionSd": 1.12,
+              "p": 0.489,
+              "fairDecimal": 2.04,
+              "fairAmerican": 104,
               "rationale": "28 remates totales en 16 partidos (1.75 p/p)."
             },
             {
@@ -9117,11 +9145,11 @@
               "marketLabel": "Tiros totales",
               "selectionLabel": "Más de 0.5 tiros",
               "line": 0.5,
-              "projectionMean": 0.56,
+              "projectionMean": 0.57,
               "projectionSd": 0.69,
-              "p": 0.537,
-              "fairDecimal": 1.86,
-              "fairAmerican": -116,
+              "p": 0.543,
+              "fairDecimal": 1.84,
+              "fairAmerican": -119,
               "rationale": "10 remates totales en 14 partidos (0.71 p/p)."
             }
           ]
@@ -9132,15 +9160,15 @@
           "name": "Jesús Lara",
           "shortName": "J. Lara",
           "jersey": "203",
-          "positionGroup": "GK",
-          "positionLabel": "Portero",
-          "age": 20,
+          "positionGroup": "MID",
+          "positionLabel": "Mediocampista",
+          "age": 21,
           "birthDate": "2005-02-09",
-          "heightCm": 188,
+          "heightCm": 170,
           "weightKg": 78,
           "preferredFoot": "R",
-          "nationality": "Venezuela",
-          "nationalityCode": "VEN",
+          "nationality": "México",
+          "nationalityCode": "MEX",
           "photoKey": "pl-p:10420",
           "fallbackPhotoKey": "https://a.espncdn.com/i/headshots/soccer/players/full/372142.png",
           "availability": "available",
@@ -9160,7 +9188,21 @@
             "shotsFaced": 0,
             "goalsConceded": 6
           },
-          "candidatePicks": []
+          "candidatePicks": [
+            {
+              "id": "jesus-lara-sot-0.5",
+              "marketKey": "player_sot",
+              "marketLabel": "Tiros a puerta",
+              "selectionLabel": "Más de 0.5 tiros a puerta",
+              "line": 0.5,
+              "projectionMean": 0.25,
+              "projectionSd": 0.48,
+              "p": 0.293,
+              "fairDecimal": 3.41,
+              "fairAmerican": 241,
+              "rationale": "4 tiros a puerta en 13 partidos (0.31 p/p)."
+            }
+          ]
         },
         {
           "id": "356574",
@@ -9228,18 +9270,18 @@
         {
           "id": "190559",
           "slug": "sebastian-vegas",
-          "name": "Sebastian Vegas",
+          "name": "Sebastián Vegas",
           "shortName": "S. Vegas",
           "jersey": "5",
           "positionGroup": "DEF",
           "positionLabel": "Defensa",
-          "age": 17,
+          "age": 30,
           "birthDate": "1996-12-04",
           "heightCm": 183,
           "weightKg": 78,
           "preferredFoot": "L",
-          "nationality": "Venezuela",
-          "nationalityCode": "VEN",
+          "nationality": "Chile",
+          "nationalityCode": "CHI",
           "photoKey": "pl-p:10512",
           "fallbackPhotoKey": "https://a.espncdn.com/i/headshots/soccer/players/full/190559.png",
           "availability": "available",
@@ -9881,7 +9923,7 @@
           "winPct": 25
         }
       },
-      "updatedAt": "2026-12-10T01:26:44.677Z",
+      "updatedAt": "2026-12-14T01:24:27.315Z",
       "players": [
         {
           "id": "235122",
@@ -10023,11 +10065,11 @@
               "marketLabel": "Tiros totales",
               "selectionLabel": "Más de 0.5 tiros",
               "line": 0.5,
-              "projectionMean": 0.65,
-              "projectionSd": 0.74,
-              "p": 0.585,
-              "fairDecimal": 1.71,
-              "fairAmerican": -141,
+              "projectionMean": 0.66,
+              "projectionSd": 0.75,
+              "p": 0.59,
+              "fairDecimal": 1.69,
+              "fairAmerican": -145,
               "rationale": "13 remates totales en 17 partidos (0.76 p/p)."
             }
           ]
@@ -10528,9 +10570,9 @@
               "line": 0.5,
               "projectionMean": 0.17,
               "projectionSd": 0.55,
-              "p": 0.16,
-              "fairDecimal": 6.25,
-              "fairAmerican": 525,
+              "p": 0.161,
+              "fairDecimal": 6.21,
+              "fairAmerican": 521,
               "rationale": "3 goles en 12 apariciones (0.25 por partido)."
             }
           ]
@@ -10678,13 +10720,13 @@
           "jersey": "26",
           "positionGroup": "FWD",
           "positionLabel": "Delantero",
-          "age": 27,
+          "age": 29,
           "birthDate": "1997-04-30",
-          "heightCm": 165,
-          "weightKg": 63,
+          "heightCm": 173,
+          "weightKg": 64,
           "preferredFoot": "L",
-          "nationality": "Ecuador",
-          "nationalityCode": "ECU",
+          "nationality": "Colombia",
+          "nationalityCode": "COL",
           "photoKey": "pl-p:10519",
           "fallbackPhotoKey": "https://a.espncdn.com/i/headshots/soccer/players/full/275651.png",
           "availability": "available",
@@ -10739,9 +10781,9 @@
               "line": 0.5,
               "projectionMean": 0.29,
               "projectionSd": 0.65,
-              "p": 0.261,
-              "fairDecimal": 3.83,
-              "fairAmerican": 283,
+              "p": 0.262,
+              "fairDecimal": 3.82,
+              "fairAmerican": 282,
               "rationale": "2 goles y 2 asistencias en 11 apariciones (36 % de producción por partido)."
             },
             {
@@ -10750,7 +10792,7 @@
               "marketLabel": "Anotador",
               "selectionLabel": "Anota en cualquier momento: Sí",
               "line": 0.5,
-              "projectionMean": 0.14,
+              "projectionMean": 0.15,
               "projectionSd": 0.55,
               "p": 0.145,
               "fairDecimal": 6.9,
@@ -11381,7 +11423,7 @@
           "winPct": 53.9
         }
       },
-      "updatedAt": "2026-12-10T01:26:44.677Z",
+      "updatedAt": "2026-12-14T01:24:27.315Z",
       "players": [
         {
           "id": "239990",
@@ -11402,7 +11444,7 @@
           "fallbackPhotoKey": "https://a.espncdn.com/i/headshots/soccer/players/full/239990.png",
           "availability": "available",
           "stats": {
-            "appearances": 21,
+            "appearances": 22,
             "subIns": 3,
             "goals": 1,
             "assists": 7,
@@ -11415,7 +11457,7 @@
             "offsides": 1,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 26
+            "goalsConceded": 27
           },
           "candidatePicks": [
             {
@@ -11424,12 +11466,12 @@
               "marketLabel": "Tiros a puerta",
               "selectionLabel": "Más de 0.5 tiros a puerta",
               "line": 0.5,
-              "projectionMean": 0.33,
-              "projectionSd": 0.51,
-              "p": 0.361,
-              "fairDecimal": 2.77,
-              "fairAmerican": 177,
-              "rationale": "6 tiros a puerta en 21 partidos (0.29 p/p)."
+              "projectionMean": 0.32,
+              "projectionSd": 0.5,
+              "p": 0.351,
+              "fairDecimal": 2.85,
+              "fairAmerican": 185,
+              "rationale": "6 tiros a puerta en 22 partidos (0.27 p/p)."
             },
             {
               "id": "carlos-rodriguez-shots-0.5",
@@ -11437,12 +11479,12 @@
               "marketLabel": "Tiros totales",
               "selectionLabel": "Más de 0.5 tiros",
               "line": 0.5,
-              "projectionMean": 0.77,
-              "projectionSd": 0.81,
-              "p": 0.639,
-              "fairDecimal": 1.56,
-              "fairAmerican": -179,
-              "rationale": "14 remates totales en 21 partidos (0.67 p/p)."
+              "projectionMean": 0.74,
+              "projectionSd": 0.79,
+              "p": 0.626,
+              "fairDecimal": 1.6,
+              "fairAmerican": -167,
+              "rationale": "14 remates totales en 22 partidos (0.64 p/p)."
             },
             {
               "id": "carlos-rodriguez-ga-05",
@@ -11450,12 +11492,12 @@
               "marketLabel": "Anota o asiste",
               "selectionLabel": "Anota o asiste: Sí",
               "line": 0.5,
-              "projectionMean": 0.44,
+              "projectionMean": 0.42,
               "projectionSd": 0.65,
-              "p": 0.353,
-              "fairDecimal": 2.83,
-              "fairAmerican": 183,
-              "rationale": "1 goles y 7 asistencias en 21 apariciones (38 % de producción por partido)."
+              "p": 0.342,
+              "fairDecimal": 2.92,
+              "fairAmerican": 192,
+              "rationale": "1 goles y 7 asistencias en 22 apariciones (36 % de producción por partido)."
             }
           ]
         },
@@ -11478,12 +11520,12 @@
           "fallbackPhotoKey": "https://a.espncdn.com/i/headshots/soccer/players/full/136124.png",
           "availability": "available",
           "stats": {
-            "appearances": 21,
-            "subIns": 2,
+            "appearances": 22,
+            "subIns": 3,
             "goals": 1,
             "assists": 0,
-            "shots": 17,
-            "shotsOnTarget": 5,
+            "shots": 18,
+            "shotsOnTarget": 6,
             "foulsCommitted": 13,
             "foulsSuffered": 17,
             "yellowCards": 0,
@@ -11495,6 +11537,19 @@
           },
           "candidatePicks": [
             {
+              "id": "omar-campos-sot-0.5",
+              "marketKey": "player_sot",
+              "marketLabel": "Tiros a puerta",
+              "selectionLabel": "Más de 0.5 tiros a puerta",
+              "line": 0.5,
+              "projectionMean": 0.32,
+              "projectionSd": 0.5,
+              "p": 0.351,
+              "fairDecimal": 2.85,
+              "fairAmerican": 185,
+              "rationale": "6 tiros a puerta en 22 partidos (0.27 p/p)."
+            },
+            {
               "id": "omar-campos-shots-0.5",
               "marketKey": "player_shots",
               "marketLabel": "Tiros totales",
@@ -11505,7 +11560,7 @@
               "p": 0.701,
               "fairDecimal": 1.43,
               "fairAmerican": -233,
-              "rationale": "17 remates totales en 21 partidos (0.81 p/p)."
+              "rationale": "18 remates totales en 22 partidos (0.82 p/p)."
             }
           ]
         },
@@ -11528,12 +11583,12 @@
           "fallbackPhotoKey": "https://a.espncdn.com/i/headshots/soccer/players/full/207549.png",
           "availability": "available",
           "stats": {
-            "appearances": 20,
-            "subIns": 5,
-            "goals": 8,
+            "appearances": 21,
+            "subIns": 6,
+            "goals": 9,
             "assists": 3,
-            "shots": 50,
-            "shotsOnTarget": 25,
+            "shots": 51,
+            "shotsOnTarget": 26,
             "foulsCommitted": 15,
             "foulsSuffered": 10,
             "yellowCards": 2,
@@ -11550,12 +11605,12 @@
               "marketLabel": "Tiros a puerta",
               "selectionLabel": "Más de 0.5 tiros a puerta",
               "line": 0.5,
-              "projectionMean": 1.38,
-              "projectionSd": 1.03,
-              "p": 0.81,
-              "fairDecimal": 1.23,
-              "fairAmerican": -435,
-              "rationale": "25 tiros a puerta en 20 partidos (1.25 p/p)."
+              "projectionMean": 1.35,
+              "projectionSd": 1.02,
+              "p": 0.805,
+              "fairDecimal": 1.24,
+              "fairAmerican": -417,
+              "rationale": "26 tiros a puerta en 21 partidos (1.24 p/p)."
             },
             {
               "id": "nicolas-ibanez-shots-2.5",
@@ -11563,12 +11618,12 @@
               "marketLabel": "Tiros totales",
               "selectionLabel": "Más de 2.5 tiros",
               "line": 2.5,
-              "projectionMean": 2.76,
-              "projectionSd": 1.53,
-              "p": 0.572,
-              "fairDecimal": 1.75,
-              "fairAmerican": -133,
-              "rationale": "50 remates totales en 20 partidos (2.50 p/p)."
+              "projectionMean": 2.64,
+              "projectionSd": 1.49,
+              "p": 0.54,
+              "fairDecimal": 1.85,
+              "fairAmerican": -118,
+              "rationale": "51 remates totales en 21 partidos (2.43 p/p)."
             },
             {
               "id": "nicolas-ibanez-ga-05",
@@ -11576,12 +11631,12 @@
               "marketLabel": "Anota o asiste",
               "selectionLabel": "Anota o asiste: Sí",
               "line": 0.5,
-              "projectionMean": 0.61,
+              "projectionMean": 0.62,
               "projectionSd": 0.65,
-              "p": 0.441,
-              "fairDecimal": 2.27,
-              "fairAmerican": 127,
-              "rationale": "8 goles y 3 asistencias en 20 apariciones (55 % de producción por partido)."
+              "p": 0.447,
+              "fairDecimal": 2.24,
+              "fairAmerican": 124,
+              "rationale": "9 goles y 3 asistencias en 21 apariciones (57 % de producción por partido)."
             },
             {
               "id": "nicolas-ibanez-goal-05",
@@ -11589,12 +11644,12 @@
               "marketLabel": "Anotador",
               "selectionLabel": "Anota en cualquier momento: Sí",
               "line": 0.5,
-              "projectionMean": 0.44,
+              "projectionMean": 0.47,
               "projectionSd": 0.55,
-              "p": 0.333,
-              "fairDecimal": 3,
-              "fairAmerican": 200,
-              "rationale": "8 goles en 20 apariciones (0.40 por partido)."
+              "p": 0.347,
+              "fairDecimal": 2.88,
+              "fairAmerican": 188,
+              "rationale": "9 goles en 21 apariciones (0.43 por partido)."
             }
           ]
         },
@@ -11617,20 +11672,20 @@
           "fallbackPhotoKey": "https://a.espncdn.com/i/headshots/soccer/players/full/219001.png",
           "availability": "available",
           "stats": {
-            "appearances": 20,
+            "appearances": 21,
             "subIns": 4,
             "goals": 3,
             "assists": 3,
-            "shots": 51,
-            "shotsOnTarget": 11,
-            "foulsCommitted": 19,
-            "foulsSuffered": 18,
+            "shots": 52,
+            "shotsOnTarget": 12,
+            "foulsCommitted": 24,
+            "foulsSuffered": 19,
             "yellowCards": 3,
             "redCards": 0,
             "offsides": 2,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 22
+            "goalsConceded": 23
           },
           "candidatePicks": [
             {
@@ -11639,12 +11694,12 @@
               "marketLabel": "Tiros a puerta",
               "selectionLabel": "Más de 0.5 tiros a puerta",
               "line": 0.5,
-              "projectionMean": 0.62,
-              "projectionSd": 0.69,
-              "p": 0.573,
-              "fairDecimal": 1.75,
-              "fairAmerican": -133,
-              "rationale": "11 tiros a puerta en 20 partidos (0.55 p/p)."
+              "projectionMean": 0.65,
+              "projectionSd": 0.71,
+              "p": 0.589,
+              "fairDecimal": 1.7,
+              "fairAmerican": -143,
+              "rationale": "12 tiros a puerta en 21 partidos (0.57 p/p)."
             },
             {
               "id": "agustin-palavecino-shots-2.5",
@@ -11652,12 +11707,12 @@
               "marketLabel": "Tiros totales",
               "selectionLabel": "Más de 2.5 tiros",
               "line": 2.5,
-              "projectionMean": 2.87,
-              "projectionSd": 1.56,
-              "p": 0.6,
-              "fairDecimal": 1.67,
-              "fairAmerican": -149,
-              "rationale": "51 remates totales en 20 partidos (2.55 p/p)."
+              "projectionMean": 2.8,
+              "projectionSd": 1.54,
+              "p": 0.582,
+              "fairDecimal": 1.72,
+              "fairAmerican": -139,
+              "rationale": "52 remates totales en 21 partidos (2.48 p/p)."
             },
             {
               "id": "agustin-palavecino-ga-05",
@@ -11665,12 +11720,12 @@
               "marketLabel": "Anota o asiste",
               "selectionLabel": "Anota o asiste: Sí",
               "line": 0.5,
-              "projectionMean": 0.34,
+              "projectionMean": 0.32,
               "projectionSd": 0.65,
-              "p": 0.293,
-              "fairDecimal": 3.41,
-              "fairAmerican": 241,
-              "rationale": "3 goles y 3 asistencias en 20 apariciones (30 % de producción por partido)."
+              "p": 0.283,
+              "fairDecimal": 3.53,
+              "fairAmerican": 253,
+              "rationale": "3 goles y 3 asistencias en 21 apariciones (29 % de producción por partido)."
             }
           ]
         },
@@ -11693,20 +11748,20 @@
           "fallbackPhotoKey": "https://a.espncdn.com/i/headshots/soccer/players/full/115447.png",
           "availability": "available",
           "stats": {
-            "appearances": 19,
+            "appearances": 20,
             "subIns": 10,
-            "goals": 8,
-            "assists": 1,
-            "shots": 50,
-            "shotsOnTarget": 20,
-            "foulsCommitted": 16,
+            "goals": 9,
+            "assists": 2,
+            "shots": 56,
+            "shotsOnTarget": 23,
+            "foulsCommitted": 17,
             "foulsSuffered": 27,
             "yellowCards": 4,
             "redCards": 0,
-            "offsides": 10,
+            "offsides": 11,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 17
+            "goalsConceded": 18
           },
           "candidatePicks": [
             {
@@ -11715,12 +11770,12 @@
               "marketLabel": "Tiros a puerta",
               "selectionLabel": "Más de 0.5 tiros a puerta",
               "line": 0.5,
-              "projectionMean": 1.03,
-              "projectionSd": 0.89,
-              "p": 0.733,
-              "fairDecimal": 1.36,
-              "fairAmerican": -278,
-              "rationale": "20 tiros a puerta en 19 partidos (1.05 p/p)."
+              "projectionMean": 1.14,
+              "projectionSd": 0.94,
+              "p": 0.761,
+              "fairDecimal": 1.31,
+              "fairAmerican": -323,
+              "rationale": "23 tiros a puerta en 20 partidos (1.15 p/p)."
             },
             {
               "id": "gabriel-fernandez-shots-2.5",
@@ -11728,12 +11783,12 @@
               "marketLabel": "Tiros totales",
               "selectionLabel": "Más de 2.5 tiros",
               "line": 2.5,
-              "projectionMean": 2.57,
-              "projectionSd": 1.47,
-              "p": 0.52,
-              "fairDecimal": 1.92,
-              "fairAmerican": -109,
-              "rationale": "50 remates totales en 19 partidos (2.63 p/p)."
+              "projectionMean": 2.77,
+              "projectionSd": 1.53,
+              "p": 0.574,
+              "fairDecimal": 1.74,
+              "fairAmerican": -135,
+              "rationale": "56 remates totales en 20 partidos (2.80 p/p)."
             },
             {
               "id": "gabriel-fernandez-ga-05",
@@ -11741,12 +11796,12 @@
               "marketLabel": "Anota o asiste",
               "selectionLabel": "Anota o asiste: Sí",
               "line": 0.5,
-              "projectionMean": 0.46,
+              "projectionMean": 0.54,
               "projectionSd": 0.65,
-              "p": 0.366,
-              "fairDecimal": 2.73,
-              "fairAmerican": 173,
-              "rationale": "8 goles y 1 asistencias en 19 apariciones (47 % de producción por partido)."
+              "p": 0.409,
+              "fairDecimal": 2.44,
+              "fairAmerican": 144,
+              "rationale": "9 goles y 2 asistencias en 20 apariciones (55 % de producción por partido)."
             },
             {
               "id": "gabriel-fernandez-goal-05",
@@ -11754,12 +11809,12 @@
               "marketLabel": "Anotador",
               "selectionLabel": "Anota en cualquier momento: Sí",
               "line": 0.5,
-              "projectionMean": 0.41,
+              "projectionMean": 0.44,
               "projectionSd": 0.55,
-              "p": 0.316,
-              "fairDecimal": 3.16,
-              "fairAmerican": 216,
-              "rationale": "8 goles en 19 apariciones (0.42 por partido)."
+              "p": 0.335,
+              "fairDecimal": 2.99,
+              "fairAmerican": 199,
+              "rationale": "9 goles en 20 apariciones (0.45 por partido)."
             }
           ]
         },
@@ -11782,14 +11837,14 @@
           "fallbackPhotoKey": "https://a.espncdn.com/i/headshots/soccer/players/full/285862.png",
           "availability": "available",
           "stats": {
-            "appearances": 19,
-            "subIns": 4,
+            "appearances": 20,
+            "subIns": 5,
             "goals": 3,
             "assists": 2,
-            "shots": 24,
-            "shotsOnTarget": 9,
+            "shots": 25,
+            "shotsOnTarget": 10,
             "foulsCommitted": 17,
-            "foulsSuffered": 29,
+            "foulsSuffered": 30,
             "yellowCards": 6,
             "redCards": 0,
             "offsides": 1,
@@ -11804,12 +11859,12 @@
               "marketLabel": "Tiros a puerta",
               "selectionLabel": "Más de 0.5 tiros a puerta",
               "line": 0.5,
-              "projectionMean": 0.53,
-              "projectionSd": 0.64,
-              "p": 0.52,
-              "fairDecimal": 1.92,
-              "fairAmerican": -109,
-              "rationale": "9 tiros a puerta en 19 partidos (0.47 p/p)."
+              "projectionMean": 0.55,
+              "projectionSd": 0.65,
+              "p": 0.533,
+              "fairDecimal": 1.88,
+              "fairAmerican": -114,
+              "rationale": "10 tiros a puerta en 20 partidos (0.50 p/p)."
             },
             {
               "id": "angel-marquez-shots-1.5",
@@ -11817,12 +11872,12 @@
               "marketLabel": "Tiros totales",
               "selectionLabel": "Más de 1.5 tiros",
               "line": 1.5,
-              "projectionMean": 1.42,
-              "projectionSd": 1.1,
-              "p": 0.469,
-              "fairDecimal": 2.13,
-              "fairAmerican": 113,
-              "rationale": "24 remates totales en 19 partidos (1.26 p/p)."
+              "projectionMean": 1.38,
+              "projectionSd": 1.08,
+              "p": 0.453,
+              "fairDecimal": 2.21,
+              "fairAmerican": 121,
+              "rationale": "25 remates totales en 20 partidos (1.25 p/p)."
             },
             {
               "id": "angel-marquez-ga-05",
@@ -11830,12 +11885,12 @@
               "marketLabel": "Anota o asiste",
               "selectionLabel": "Anota o asiste: Sí",
               "line": 0.5,
-              "projectionMean": 0.3,
+              "projectionMean": 0.28,
               "projectionSd": 0.65,
-              "p": 0.265,
-              "fairDecimal": 3.77,
-              "fairAmerican": 277,
-              "rationale": "3 goles y 2 asistencias en 19 apariciones (26 % de producción por partido)."
+              "p": 0.252,
+              "fairDecimal": 3.97,
+              "fairAmerican": 297,
+              "rationale": "3 goles y 2 asistencias en 20 apariciones (25 % de producción por partido)."
             }
           ]
         },
@@ -11858,8 +11913,8 @@
           "fallbackPhotoKey": "https://a.espncdn.com/i/headshots/soccer/players/full/303844.png",
           "availability": "available",
           "stats": {
-            "appearances": 18,
-            "subIns": 13,
+            "appearances": 19,
+            "subIns": 14,
             "goals": 1,
             "assists": 3,
             "shots": 22,
@@ -11880,12 +11935,12 @@
               "marketLabel": "Tiros a puerta",
               "selectionLabel": "Más de 0.5 tiros a puerta",
               "line": 0.5,
-              "projectionMean": 0.3,
+              "projectionMean": 0.28,
               "projectionSd": 0.48,
-              "p": 0.33,
-              "fairDecimal": 3.03,
-              "fairAmerican": 203,
-              "rationale": "6 tiros a puerta en 18 partidos (0.33 p/p)."
+              "p": 0.315,
+              "fairDecimal": 3.17,
+              "fairAmerican": 217,
+              "rationale": "6 tiros a puerta en 19 partidos (0.32 p/p)."
             },
             {
               "id": "luka-romero-shots-0.5",
@@ -11893,12 +11948,12 @@
               "marketLabel": "Tiros totales",
               "selectionLabel": "Más de 0.5 tiros",
               "line": 0.5,
-              "projectionMean": 1.08,
-              "projectionSd": 0.96,
-              "p": 0.737,
-              "fairDecimal": 1.36,
-              "fairAmerican": -278,
-              "rationale": "22 remates totales en 18 partidos (1.22 p/p)."
+              "projectionMean": 1.02,
+              "projectionSd": 0.93,
+              "p": 0.722,
+              "fairDecimal": 1.39,
+              "fairAmerican": -256,
+              "rationale": "22 remates totales en 19 partidos (1.16 p/p)."
             }
           ]
         },
@@ -11921,8 +11976,8 @@
           "fallbackPhotoKey": "https://a.espncdn.com/i/headshots/soccer/players/full/318342.png",
           "availability": "available",
           "stats": {
-            "appearances": 18,
-            "subIns": 2,
+            "appearances": 19,
+            "subIns": 3,
             "goals": 1,
             "assists": 1,
             "shots": 12,
@@ -11943,12 +11998,12 @@
               "marketLabel": "Tiros totales",
               "selectionLabel": "Más de 0.5 tiros",
               "line": 0.5,
-              "projectionMean": 0.78,
-              "projectionSd": 0.81,
-              "p": 0.643,
-              "fairDecimal": 1.56,
-              "fairAmerican": -179,
-              "rationale": "12 remates totales en 18 partidos (0.67 p/p)."
+              "projectionMean": 0.72,
+              "projectionSd": 0.78,
+              "p": 0.618,
+              "fairDecimal": 1.62,
+              "fairAmerican": -161,
+              "rationale": "12 remates totales en 19 partidos (0.63 p/p)."
             }
           ]
         },
@@ -11971,20 +12026,20 @@
           "fallbackPhotoKey": "https://a.espncdn.com/i/headshots/soccer/players/full/276942.png",
           "availability": "available",
           "stats": {
-            "appearances": 18,
+            "appearances": 19,
             "subIns": 2,
             "goals": 1,
             "assists": 1,
-            "shots": 10,
+            "shots": 11,
             "shotsOnTarget": 4,
-            "foulsCommitted": 19,
-            "foulsSuffered": 15,
+            "foulsCommitted": 20,
+            "foulsSuffered": 17,
             "yellowCards": 3,
             "redCards": 0,
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 21
+            "goalsConceded": 22
           },
           "candidatePicks": [
             {
@@ -11993,12 +12048,12 @@
               "marketLabel": "Tiros totales",
               "selectionLabel": "Más de 0.5 tiros",
               "line": 0.5,
-              "projectionMean": 0.65,
-              "projectionSd": 0.74,
-              "p": 0.585,
-              "fairDecimal": 1.71,
-              "fairAmerican": -141,
-              "rationale": "10 remates totales en 18 partidos (0.56 p/p)."
+              "projectionMean": 0.68,
+              "projectionSd": 0.76,
+              "p": 0.6,
+              "fairDecimal": 1.67,
+              "fairAmerican": -149,
+              "rationale": "11 remates totales en 19 partidos (0.58 p/p)."
             }
           ]
         },
@@ -12021,20 +12076,20 @@
           "fallbackPhotoKey": "https://a.espncdn.com/i/headshots/soccer/players/full/336641.png",
           "availability": "available",
           "stats": {
-            "appearances": 17,
+            "appearances": 18,
             "subIns": 9,
             "goals": 6,
             "assists": 6,
-            "shots": 34,
+            "shots": 36,
             "shotsOnTarget": 12,
             "foulsCommitted": 6,
-            "foulsSuffered": 12,
+            "foulsSuffered": 13,
             "yellowCards": 1,
             "redCards": 0,
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 11
+            "goalsConceded": 12
           },
           "candidatePicks": [
             {
@@ -12043,12 +12098,12 @@
               "marketLabel": "Tiros a puerta",
               "selectionLabel": "Más de 0.5 tiros a puerta",
               "line": 0.5,
-              "projectionMean": 0.69,
-              "projectionSd": 0.73,
-              "p": 0.609,
-              "fairDecimal": 1.64,
-              "fairAmerican": -156,
-              "rationale": "12 tiros a puerta en 17 partidos (0.71 p/p)."
+              "projectionMean": 0.66,
+              "projectionSd": 0.71,
+              "p": 0.594,
+              "fairDecimal": 1.68,
+              "fairAmerican": -147,
+              "rationale": "12 tiros a puerta en 18 partidos (0.67 p/p)."
             },
             {
               "id": "andres-montano-shots-1.5",
@@ -12056,12 +12111,12 @@
               "marketLabel": "Tiros totales",
               "selectionLabel": "Más de 1.5 tiros",
               "line": 1.5,
-              "projectionMean": 1.95,
-              "projectionSd": 1.28,
-              "p": 0.645,
-              "fairDecimal": 1.55,
-              "fairAmerican": -182,
-              "rationale": "34 remates totales en 17 partidos (2.00 p/p)."
+              "projectionMean": 1.98,
+              "projectionSd": 1.29,
+              "p": 0.653,
+              "fairDecimal": 1.53,
+              "fairAmerican": -189,
+              "rationale": "36 remates totales en 18 partidos (2.00 p/p)."
             },
             {
               "id": "andres-montano-ga-05",
@@ -12069,12 +12124,12 @@
               "marketLabel": "Anota o asiste",
               "selectionLabel": "Anota o asiste: Sí",
               "line": 0.5,
-              "projectionMean": 0.69,
+              "projectionMean": 0.66,
               "projectionSd": 0.65,
-              "p": 0.478,
-              "fairDecimal": 2.09,
-              "fairAmerican": 109,
-              "rationale": "6 goles y 6 asistencias en 17 apariciones (71 % de producción por partido)."
+              "p": 0.465,
+              "fairDecimal": 2.15,
+              "fairAmerican": 115,
+              "rationale": "6 goles y 6 asistencias en 18 apariciones (67 % de producción por partido)."
             },
             {
               "id": "andres-montano-goal-05",
@@ -12082,12 +12137,12 @@
               "marketLabel": "Anotador",
               "selectionLabel": "Anota en cualquier momento: Sí",
               "line": 0.5,
-              "projectionMean": 0.34,
+              "projectionMean": 0.33,
               "projectionSd": 0.55,
-              "p": 0.277,
-              "fairDecimal": 3.61,
-              "fairAmerican": 261,
-              "rationale": "6 goles en 17 apariciones (0.35 por partido)."
+              "p": 0.269,
+              "fairDecimal": 3.72,
+              "fairAmerican": 272,
+              "rationale": "6 goles en 18 apariciones (0.33 por partido)."
             }
           ]
         },
@@ -12110,20 +12165,20 @@
           "fallbackPhotoKey": "https://a.espncdn.com/i/headshots/soccer/players/full/277270.png",
           "availability": "available",
           "stats": {
-            "appearances": 17,
+            "appearances": 18,
             "subIns": 4,
             "goals": 6,
             "assists": 5,
-            "shots": 34,
+            "shots": 37,
             "shotsOnTarget": 14,
             "foulsCommitted": 10,
-            "foulsSuffered": 31,
+            "foulsSuffered": 35,
             "yellowCards": 4,
             "redCards": 0,
             "offsides": 2,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 23
+            "goalsConceded": 24
           },
           "candidatePicks": [
             {
@@ -12132,12 +12187,12 @@
               "marketLabel": "Tiros a puerta",
               "selectionLabel": "Más de 0.5 tiros a puerta",
               "line": 0.5,
-              "projectionMean": 0.91,
-              "projectionSd": 0.84,
-              "p": 0.697,
-              "fairDecimal": 1.43,
-              "fairAmerican": -233,
-              "rationale": "14 tiros a puerta en 17 partidos (0.82 p/p)."
+              "projectionMean": 0.87,
+              "projectionSd": 0.82,
+              "p": 0.683,
+              "fairDecimal": 1.46,
+              "fairAmerican": -217,
+              "rationale": "14 tiros a puerta en 18 partidos (0.78 p/p)."
             },
             {
               "id": "jose-paradela-shots-1.5",
@@ -12145,12 +12200,12 @@
               "marketLabel": "Tiros totales",
               "selectionLabel": "Más de 1.5 tiros",
               "line": 1.5,
-              "projectionMean": 2.22,
-              "projectionSd": 1.37,
-              "p": 0.71,
-              "fairDecimal": 1.41,
-              "fairAmerican": -244,
-              "rationale": "34 remates totales en 17 partidos (2.00 p/p)."
+              "projectionMean": 2.3,
+              "projectionSd": 1.4,
+              "p": 0.726,
+              "fairDecimal": 1.38,
+              "fairAmerican": -263,
+              "rationale": "37 remates totales en 18 partidos (2.06 p/p)."
             },
             {
               "id": "jose-paradela-ga-05",
@@ -12158,12 +12213,12 @@
               "marketLabel": "Anota o asiste",
               "selectionLabel": "Anota o asiste: Sí",
               "line": 0.5,
-              "projectionMean": 0.72,
+              "projectionMean": 0.68,
               "projectionSd": 0.65,
-              "p": 0.491,
-              "fairDecimal": 2.04,
-              "fairAmerican": 104,
-              "rationale": "6 goles y 5 asistencias en 17 apariciones (65 % de producción por partido)."
+              "p": 0.475,
+              "fairDecimal": 2.11,
+              "fairAmerican": 111,
+              "rationale": "6 goles y 5 asistencias en 18 apariciones (61 % de producción por partido)."
             },
             {
               "id": "jose-paradela-goal-05",
@@ -12171,12 +12226,12 @@
               "marketLabel": "Anotador",
               "selectionLabel": "Anota en cualquier momento: Sí",
               "line": 0.5,
-              "projectionMean": 0.39,
+              "projectionMean": 0.37,
               "projectionSd": 0.55,
-              "p": 0.306,
-              "fairDecimal": 3.27,
-              "fairAmerican": 227,
-              "rationale": "6 goles en 17 apariciones (0.35 por partido)."
+              "p": 0.294,
+              "fairDecimal": 3.4,
+              "fairAmerican": 240,
+              "rationale": "6 goles en 18 apariciones (0.33 por partido)."
             }
           ]
         },
@@ -12262,20 +12317,20 @@
           "fallbackPhotoKey": "https://a.espncdn.com/i/headshots/soccer/players/full/192166.png",
           "availability": "available",
           "stats": {
-            "appearances": 16,
+            "appearances": 17,
             "subIns": 1,
             "goals": 1,
             "assists": 0,
-            "shots": 15,
-            "shotsOnTarget": 6,
-            "foulsCommitted": 20,
+            "shots": 16,
+            "shotsOnTarget": 7,
+            "foulsCommitted": 22,
             "foulsSuffered": 8,
-            "yellowCards": 5,
+            "yellowCards": 6,
             "redCards": 0,
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 21
+            "goalsConceded": 22
           },
           "candidatePicks": [
             {
@@ -12284,12 +12339,12 @@
               "marketLabel": "Tiros a puerta",
               "selectionLabel": "Más de 0.5 tiros a puerta",
               "line": 0.5,
-              "projectionMean": 0.45,
-              "projectionSd": 0.59,
-              "p": 0.464,
-              "fairDecimal": 2.16,
-              "fairAmerican": 116,
-              "rationale": "6 tiros a puerta en 16 partidos (0.38 p/p)."
+              "projectionMean": 0.49,
+              "projectionSd": 0.62,
+              "p": 0.493,
+              "fairDecimal": 2.03,
+              "fairAmerican": 103,
+              "rationale": "7 tiros a puerta en 17 partidos (0.41 p/p)."
             },
             {
               "id": "gonzalo-piovi-shots-0.5",
@@ -12302,7 +12357,7 @@
               "p": 0.747,
               "fairDecimal": 1.34,
               "fairAmerican": -294,
-              "rationale": "15 remates totales en 16 partidos (0.94 p/p)."
+              "rationale": "16 remates totales en 17 partidos (0.94 p/p)."
             }
           ]
         },
@@ -12325,20 +12380,20 @@
           "fallbackPhotoKey": "https://a.espncdn.com/i/headshots/soccer/players/full/270229.png",
           "availability": "available",
           "stats": {
-            "appearances": 16,
+            "appearances": 17,
             "subIns": 2,
             "goals": 1,
             "assists": 0,
-            "shots": 6,
+            "shots": 9,
             "shotsOnTarget": 2,
-            "foulsCommitted": 19,
-            "foulsSuffered": 6,
+            "foulsCommitted": 20,
+            "foulsSuffered": 7,
             "yellowCards": 5,
             "redCards": 0,
             "offsides": 0,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 23
+            "goalsConceded": 24
           },
           "candidatePicks": []
         },
@@ -12361,20 +12416,20 @@
           "fallbackPhotoKey": "https://a.espncdn.com/i/headshots/soccer/players/full/257640.png",
           "availability": "available",
           "stats": {
-            "appearances": 12,
+            "appearances": 13,
             "subIns": 8,
             "goals": 1,
-            "assists": 2,
+            "assists": 3,
             "shots": 12,
             "shotsOnTarget": 7,
-            "foulsCommitted": 5,
-            "foulsSuffered": 3,
+            "foulsCommitted": 6,
+            "foulsSuffered": 5,
             "yellowCards": 2,
             "redCards": 0,
             "offsides": 1,
             "saves": 0,
             "shotsFaced": 0,
-            "goalsConceded": 8
+            "goalsConceded": 9
           },
           "candidatePicks": [
             {
@@ -12383,12 +12438,12 @@
               "marketLabel": "Tiros a puerta",
               "selectionLabel": "Más de 0.5 tiros a puerta",
               "line": 0.5,
-              "projectionMean": 0.53,
-              "projectionSd": 0.64,
-              "p": 0.52,
-              "fairDecimal": 1.92,
-              "fairAmerican": -109,
-              "rationale": "7 tiros a puerta en 12 partidos (0.58 p/p)."
+              "projectionMean": 0.5,
+              "projectionSd": 0.62,
+              "p": 0.5,
+              "fairDecimal": 2,
+              "fairAmerican": 100,
+              "rationale": "7 tiros a puerta en 13 partidos (0.54 p/p)."
             },
             {
               "id": "rodolfo-rotondi-shots-0.5",
@@ -12396,12 +12451,12 @@
               "marketLabel": "Tiros totales",
               "selectionLabel": "Más de 0.5 tiros",
               "line": 0.5,
-              "projectionMean": 0.91,
-              "projectionSd": 0.88,
-              "p": 0.689,
-              "fairDecimal": 1.45,
-              "fairAmerican": -222,
-              "rationale": "12 remates totales en 12 partidos (1.00 p/p)."
+              "projectionMean": 0.86,
+              "projectionSd": 0.85,
+              "p": 0.672,
+              "fairDecimal": 1.49,
+              "fairAmerican": -204,
+              "rationale": "12 remates totales en 13 partidos (0.92 p/p)."
             },
             {
               "id": "rodolfo-rotondi-ga-05",
@@ -12409,12 +12464,134 @@
               "marketLabel": "Anota o asiste",
               "selectionLabel": "Anota o asiste: Sí",
               "line": 0.5,
-              "projectionMean": 0.23,
+              "projectionMean": 0.29,
               "projectionSd": 0.65,
-              "p": 0.219,
-              "fairDecimal": 4.57,
-              "fairAmerican": 357,
-              "rationale": "1 goles y 2 asistencias en 12 apariciones (25 % de producción por partido)."
+              "p": 0.26,
+              "fairDecimal": 3.85,
+              "fairAmerican": 285,
+              "rationale": "1 goles y 3 asistencias en 13 apariciones (31 % de producción por partido)."
+            }
+          ]
+        },
+        {
+          "id": "291186",
+          "slug": "amaury-garcia",
+          "name": "Amaury García",
+          "shortName": "A. García",
+          "jersey": "17",
+          "positionGroup": "MID",
+          "positionLabel": "Mediocampista",
+          "age": 24,
+          "birthDate": "2001-12-19",
+          "heightCm": 180,
+          "weightKg": 68,
+          "preferredFoot": "R",
+          "nationality": "México",
+          "nationalityCode": "MEX",
+          "photoKey": "pl-p:10055",
+          "fallbackPhotoKey": "https://a.espncdn.com/i/headshots/soccer/players/full/291186.png",
+          "availability": "available",
+          "stats": {
+            "appearances": 12,
+            "subIns": 5,
+            "goals": 0,
+            "assists": 0,
+            "shots": 2,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 15,
+            "foulsSuffered": 6,
+            "yellowCards": 3,
+            "redCards": 0,
+            "offsides": 0,
+            "saves": 0,
+            "shotsFaced": 0,
+            "goalsConceded": 5
+          },
+          "candidatePicks": []
+        },
+        {
+          "id": "215785",
+          "slug": "alan-mozo",
+          "name": "Alan Mozo",
+          "shortName": "A. Mozo",
+          "jersey": "2",
+          "positionGroup": "DEF",
+          "positionLabel": "Defensa",
+          "age": 29,
+          "birthDate": "1997-04-05",
+          "heightCm": 180,
+          "weightKg": 72,
+          "preferredFoot": "R",
+          "nationality": "México",
+          "nationalityCode": "MEX",
+          "photoKey": "pl-p:10178",
+          "fallbackPhotoKey": "https://a.espncdn.com/i/headshots/soccer/players/full/215785.png",
+          "availability": "available",
+          "stats": {
+            "appearances": 11,
+            "subIns": 5,
+            "goals": 0,
+            "assists": 2,
+            "shots": 1,
+            "shotsOnTarget": 1,
+            "foulsCommitted": 10,
+            "foulsSuffered": 4,
+            "yellowCards": 0,
+            "redCards": 0,
+            "offsides": 0,
+            "saves": 0,
+            "shotsFaced": 0,
+            "goalsConceded": 8
+          },
+          "candidatePicks": []
+        },
+        {
+          "id": "224752",
+          "slug": "andres-gudino",
+          "name": "Andrés Gudiño",
+          "shortName": "A. Gudiño",
+          "jersey": "1",
+          "positionGroup": "GK",
+          "positionLabel": "Portero",
+          "age": 29,
+          "birthDate": "1997-01-27",
+          "heightCm": 183,
+          "weightKg": 86,
+          "preferredFoot": "R",
+          "nationality": "México",
+          "nationalityCode": "MEX",
+          "photoKey": "pl-p:10052",
+          "fallbackPhotoKey": "https://a.espncdn.com/i/headshots/soccer/players/full/224752.png",
+          "availability": "available",
+          "stats": {
+            "appearances": 11,
+            "subIns": 0,
+            "goals": 0,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsSuffered": 1,
+            "yellowCards": 0,
+            "redCards": 0,
+            "offsides": 0,
+            "saves": 43,
+            "shotsFaced": 0,
+            "goalsConceded": 14
+          },
+          "candidatePicks": [
+            {
+              "id": "andres-gudino-saves-3.5",
+              "marketKey": "player_saves",
+              "marketLabel": "Atajadas",
+              "selectionLabel": "Más de 3.5 atajadas",
+              "line": 3.5,
+              "projectionMean": 3.91,
+              "projectionSd": 1.9,
+              "p": 0.591,
+              "fairDecimal": 1.69,
+              "fairAmerican": -145,
+              "rationale": "43 atajadas registradas en 11 partidos (3.91 por encuentro)."
             }
           ]
         },
@@ -12465,128 +12642,6 @@
               "fairDecimal": 2.05,
               "fairAmerican": 105,
               "rationale": "38 atajadas registradas en 11 partidos (3.45 por encuentro)."
-            }
-          ]
-        },
-        {
-          "id": "291186",
-          "slug": "amaury-garcia",
-          "name": "Amaury García",
-          "shortName": "A. García",
-          "jersey": "17",
-          "positionGroup": "MID",
-          "positionLabel": "Mediocampista",
-          "age": 24,
-          "birthDate": "2001-12-19",
-          "heightCm": 180,
-          "weightKg": 68,
-          "preferredFoot": "R",
-          "nationality": "México",
-          "nationalityCode": "MEX",
-          "photoKey": "pl-p:10055",
-          "fallbackPhotoKey": "https://a.espncdn.com/i/headshots/soccer/players/full/291186.png",
-          "availability": "available",
-          "stats": {
-            "appearances": 11,
-            "subIns": 4,
-            "goals": 0,
-            "assists": 0,
-            "shots": 1,
-            "shotsOnTarget": 0,
-            "foulsCommitted": 14,
-            "foulsSuffered": 6,
-            "yellowCards": 3,
-            "redCards": 0,
-            "offsides": 0,
-            "saves": 0,
-            "shotsFaced": 0,
-            "goalsConceded": 5
-          },
-          "candidatePicks": []
-        },
-        {
-          "id": "215785",
-          "slug": "alan-mozo",
-          "name": "Alan Mozo",
-          "shortName": "A. Mozo",
-          "jersey": "2",
-          "positionGroup": "DEF",
-          "positionLabel": "Defensa",
-          "age": 29,
-          "birthDate": "1997-04-05",
-          "heightCm": 180,
-          "weightKg": 72,
-          "preferredFoot": "R",
-          "nationality": "México",
-          "nationalityCode": "MEX",
-          "photoKey": "pl-p:10178",
-          "fallbackPhotoKey": "https://a.espncdn.com/i/headshots/soccer/players/full/215785.png",
-          "availability": "available",
-          "stats": {
-            "appearances": 10,
-            "subIns": 5,
-            "goals": 0,
-            "assists": 2,
-            "shots": 1,
-            "shotsOnTarget": 1,
-            "foulsCommitted": 10,
-            "foulsSuffered": 4,
-            "yellowCards": 0,
-            "redCards": 0,
-            "offsides": 0,
-            "saves": 0,
-            "shotsFaced": 0,
-            "goalsConceded": 7
-          },
-          "candidatePicks": []
-        },
-        {
-          "id": "224752",
-          "slug": "andres-gudino",
-          "name": "Andrés Gudiño",
-          "shortName": "A. Gudiño",
-          "jersey": "1",
-          "positionGroup": "GK",
-          "positionLabel": "Portero",
-          "age": 29,
-          "birthDate": "1997-01-27",
-          "heightCm": 183,
-          "weightKg": 86,
-          "preferredFoot": "R",
-          "nationality": "México",
-          "nationalityCode": "MEX",
-          "photoKey": "pl-p:10052",
-          "fallbackPhotoKey": "https://a.espncdn.com/i/headshots/soccer/players/full/224752.png",
-          "availability": "available",
-          "stats": {
-            "appearances": 10,
-            "subIns": 0,
-            "goals": 0,
-            "assists": 0,
-            "shots": 0,
-            "shotsOnTarget": 0,
-            "foulsCommitted": 0,
-            "foulsSuffered": 1,
-            "yellowCards": 0,
-            "redCards": 0,
-            "offsides": 0,
-            "saves": 41,
-            "shotsFaced": 0,
-            "goalsConceded": 13
-          },
-          "candidatePicks": [
-            {
-              "id": "andres-gudino-saves-3.5",
-              "marketKey": "player_saves",
-              "marketLabel": "Atajadas",
-              "selectionLabel": "Más de 3.5 atajadas",
-              "line": 3.5,
-              "projectionMean": 4.1,
-              "projectionSd": 1.94,
-              "p": 0.628,
-              "fairDecimal": 1.59,
-              "fairAmerican": -169,
-              "rationale": "41 atajadas registradas en 10 partidos (4.10 por encuentro)."
             }
           ]
         },
@@ -13390,7 +13445,7 @@
           "winPct": 50
         }
       },
-      "updatedAt": "2026-12-10T01:26:44.677Z",
+      "updatedAt": "2026-12-14T01:24:27.315Z",
       "players": [
         {
           "id": "266679",
@@ -13433,11 +13488,11 @@
               "marketLabel": "Tiros a puerta",
               "selectionLabel": "Más de 0.5 tiros a puerta",
               "line": 0.5,
-              "projectionMean": 1.41,
-              "projectionSd": 1.04,
-              "p": 0.815,
-              "fairDecimal": 1.23,
-              "fairAmerican": -435,
+              "projectionMean": 1.42,
+              "projectionSd": 1.05,
+              "p": 0.817,
+              "fairDecimal": 1.22,
+              "fairAmerican": -455,
               "rationale": "23 tiros a puerta en 18 partidos (1.28 p/p)."
             },
             {
@@ -13446,11 +13501,11 @@
               "marketLabel": "Tiros totales",
               "selectionLabel": "Más de 2.5 tiros",
               "line": 2.5,
-              "projectionMean": 3.01,
+              "projectionMean": 3.02,
               "projectionSd": 1.6,
-              "p": 0.633,
-              "fairDecimal": 1.58,
-              "fairAmerican": -172,
+              "p": 0.635,
+              "fairDecimal": 1.57,
+              "fairAmerican": -175,
               "rationale": "49 remates totales en 18 partidos (2.72 p/p)."
             },
             {
@@ -13474,9 +13529,9 @@
               "line": 0.5,
               "projectionMean": 0.43,
               "projectionSd": 0.55,
-              "p": 0.327,
-              "fairDecimal": 3.06,
-              "fairAmerican": 206,
+              "p": 0.328,
+              "fairDecimal": 3.05,
+              "fairAmerican": 205,
               "rationale": "7 goles en 18 apariciones (0.39 por partido)."
             }
           ]
@@ -13550,9 +13605,9 @@
               "line": 0.5,
               "projectionMean": 0.52,
               "projectionSd": 0.65,
-              "p": 0.394,
-              "fairDecimal": 2.54,
-              "fairAmerican": 154,
+              "p": 0.395,
+              "fairDecimal": 2.53,
+              "fairAmerican": 153,
               "rationale": "8 goles y 1 asistencias en 18 apariciones (50 % de producción por partido)."
             },
             {
@@ -13563,7 +13618,7 @@
               "line": 0.5,
               "projectionMean": 0.46,
               "projectionSd": 0.55,
-              "p": 0.342,
+              "p": 0.343,
               "fairDecimal": 2.92,
               "fairAmerican": 192,
               "rationale": "8 goles en 18 apariciones (0.44 por partido)."
@@ -13667,9 +13722,9 @@
           "jersey": "8",
           "positionGroup": "MID",
           "positionLabel": "Mediocampista",
-          "age": 36,
+          "age": 26,
           "birthDate": "2000-11-01",
-          "heightCm": 180,
+          "heightCm": 183,
           "weightKg": 78,
           "preferredFoot": "R",
           "nationality": "Argentina",
@@ -13713,11 +13768,11 @@
               "marketLabel": "Tiros totales",
               "selectionLabel": "Más de 2.5 tiros",
               "line": 2.5,
-              "projectionMean": 2.58,
+              "projectionMean": 2.59,
               "projectionSd": 1.48,
-              "p": 0.523,
-              "fairDecimal": 1.91,
-              "fairAmerican": -110,
+              "p": 0.526,
+              "fairDecimal": 1.9,
+              "fairAmerican": -111,
               "rationale": "43 remates totales en 18 partidos (2.39 p/p)."
             },
             {
@@ -13867,15 +13922,15 @@
           "name": "Franco Romero",
           "shortName": "F. Romero",
           "jersey": "5",
-          "positionGroup": "MID",
-          "positionLabel": "Mediocampista",
-          "age": 26,
+          "positionGroup": "DEF",
+          "positionLabel": "Defensa",
+          "age": 31,
           "birthDate": "2000-04-23",
-          "heightCm": 178,
-          "weightKg": 63,
+          "heightCm": 188,
+          "weightKg": 83,
           "preferredFoot": "R",
-          "nationality": "Argentina",
-          "nationalityCode": "ARG",
+          "nationality": "Uruguay",
+          "nationalityCode": "URU",
           "photoKey": "pl-p:10086",
           "fallbackPhotoKey": "https://a.espncdn.com/i/headshots/soccer/players/full/128422.png",
           "availability": "available",
@@ -14015,11 +14070,11 @@
               "marketLabel": "Tiros totales",
               "selectionLabel": "Más de 0.5 tiros",
               "line": 0.5,
-              "projectionMean": 0.92,
-              "projectionSd": 0.88,
-              "p": 0.692,
-              "fairDecimal": 1.45,
-              "fairAmerican": -222,
+              "projectionMean": 0.93,
+              "projectionSd": 0.89,
+              "p": 0.695,
+              "fairDecimal": 1.44,
+              "fairAmerican": -227,
               "rationale": "13 remates totales en 17 partidos (0.76 p/p)."
             }
           ]
@@ -14150,9 +14205,9 @@
               "marketLabel": "Tiros totales",
               "selectionLabel": "Más de 2.5 tiros",
               "line": 2.5,
-              "projectionMean": 3.69,
+              "projectionMean": 3.7,
               "projectionSd": 1.77,
-              "p": 0.759,
+              "p": 0.76,
               "fairDecimal": 1.32,
               "fairAmerican": -312,
               "rationale": "48 remates totales en 14 partidos (3.43 p/p)."
@@ -14178,9 +14233,9 @@
               "line": 0.5,
               "projectionMean": 0.46,
               "projectionSd": 0.55,
-              "p": 0.344,
-              "fairDecimal": 2.91,
-              "fairAmerican": 191,
+              "p": 0.345,
+              "fairDecimal": 2.9,
+              "fairAmerican": 190,
               "rationale": "6 goles en 14 apariciones (0.43 por partido)."
             }
           ]
@@ -14315,13 +14370,13 @@
           "jersey": "24",
           "positionGroup": "MID",
           "positionLabel": "Mediocampista",
-          "age": 31,
+          "age": 30,
           "birthDate": "1996-11-27",
-          "heightCm": 185,
-          "weightKg": 78,
+          "heightCm": 183,
+          "weightKg": 77,
           "preferredFoot": "R",
-          "nationality": "Argentina",
-          "nationalityCode": "ARG",
+          "nationality": "Estados Unidos",
+          "nationalityCode": "USA",
           "photoKey": "pl-p:10099",
           "fallbackPhotoKey": "https://a.espncdn.com/i/headshots/soccer/players/full/202164.png",
           "availability": "available",
@@ -14506,11 +14561,11 @@
               "marketLabel": "Tiros a puerta",
               "selectionLabel": "Más de 0.5 tiros a puerta",
               "line": 0.5,
-              "projectionMean": 0.6,
-              "projectionSd": 0.68,
-              "p": 0.562,
-              "fairDecimal": 1.78,
-              "fairAmerican": -128,
+              "projectionMean": 0.61,
+              "projectionSd": 0.69,
+              "p": 0.568,
+              "fairDecimal": 1.76,
+              "fairAmerican": -132,
               "rationale": "5 tiros a puerta en 10 partidos (0.50 p/p)."
             },
             {
@@ -15122,7 +15177,7 @@
           "winPct": 35
         }
       },
-      "updatedAt": "2026-12-10T01:26:44.677Z",
+      "updatedAt": "2026-12-14T01:24:27.315Z",
       "players": [
         {
           "id": "219158",
@@ -16375,13 +16430,13 @@
           "jersey": "15",
           "positionGroup": "MID",
           "positionLabel": "Mediocampista",
-          "age": 32,
+          "age": 24,
           "birthDate": "2002-08-29",
-          "heightCm": 173,
-          "weightKg": 68,
+          "heightCm": 188,
+          "weightKg": 79,
           "preferredFoot": "R",
-          "nationality": "Argentina",
-          "nationalityCode": "ARG",
+          "nationality": "Paraguay",
+          "nationalityCode": "PAR",
           "photoKey": "pl-p:16911",
           "fallbackPhotoKey": "https://a.espncdn.com/i/headshots/soccer/players/full/77577.png",
           "availability": "injured",
@@ -16711,7 +16766,7 @@
           "winPct": 43.3
         }
       },
-      "updatedAt": "2026-12-10T01:26:44.677Z",
+      "updatedAt": "2026-12-14T01:24:27.315Z",
       "players": [
         {
           "id": "342767",
@@ -16880,9 +16935,9 @@
               "marketLabel": "Tiros a puerta",
               "selectionLabel": "Más de 0.5 tiros a puerta",
               "line": 0.5,
-              "projectionMean": 1,
+              "projectionMean": 1.01,
               "projectionSd": 0.88,
-              "p": 0.725,
+              "p": 0.727,
               "fairDecimal": 1.38,
               "fairAmerican": -263,
               "rationale": "18 tiros a puerta en 15 partidos (1.20 p/p)."
@@ -16908,7 +16963,7 @@
               "line": 0.5,
               "projectionMean": 0.56,
               "projectionSd": 0.65,
-              "p": 0.416,
+              "p": 0.417,
               "fairDecimal": 2.4,
               "fairAmerican": 140,
               "rationale": "8 goles y 2 asistencias en 15 apariciones (67 % de producción por partido)."
@@ -17696,15 +17751,15 @@
           "name": "Diego Ochoa",
           "shortName": "D. Ochoa",
           "jersey": "15",
-          "positionGroup": "GK",
-          "positionLabel": "Portero",
-          "age": 19,
+          "positionGroup": "DEF",
+          "positionLabel": "Defensa",
+          "age": 21,
           "birthDate": "2005-04-20",
-          "heightCm": 185,
-          "weightKg": 86,
+          "heightCm": 188,
+          "weightKg": 78,
           "preferredFoot": "R",
-          "nationality": "Venezuela",
-          "nationalityCode": "VEN",
+          "nationality": "México",
+          "nationalityCode": "MEX",
           "photoKey": "pl-p:10428",
           "fallbackPhotoKey": "https://a.espncdn.com/i/headshots/soccer/players/full/372152.png",
           "availability": "available",
@@ -17724,7 +17779,21 @@
             "shotsFaced": 0,
             "goalsConceded": 13
           },
-          "candidatePicks": []
+          "candidatePicks": [
+            {
+              "id": "diego-ochoa-shots-0.5",
+              "marketKey": "player_shots",
+              "marketLabel": "Tiros totales",
+              "selectionLabel": "Más de 0.5 tiros",
+              "line": 0.5,
+              "projectionMean": 0.98,
+              "projectionSd": 0.91,
+              "p": 0.71,
+              "fairDecimal": 1.41,
+              "fairAmerican": -244,
+              "rationale": "8 remates totales en 7 partidos (1.14 p/p)."
+            }
+          ]
         },
         {
           "id": "333401",
@@ -18015,12 +18084,12 @@
           "jersey": "210",
           "positionGroup": "MID",
           "positionLabel": "Mediocampista",
-          "age": 18,
+          "age": 19,
           "birthDate": "2007-01-01",
-          "heightCm": 178,
+          "heightCm": 180,
           "weightKg": 73,
-          "nationality": "Honduras",
-          "nationalityCode": "HON",
+          "nationality": "México",
+          "nationalityCode": "MEX",
           "photoKey": "pl-p:10532",
           "fallbackPhotoKey": "https://a.espncdn.com/i/headshots/soccer/players/full/387739.png",
           "availability": "available",
@@ -18278,7 +18347,7 @@
           "winPct": 46.2
         }
       },
-      "updatedAt": "2026-12-10T01:26:44.677Z",
+      "updatedAt": "2026-12-14T01:24:27.315Z",
       "players": [
         {
           "id": "127570",
@@ -18725,11 +18794,11 @@
               "marketLabel": "Tiros a puerta",
               "selectionLabel": "Más de 0.5 tiros a puerta",
               "line": 0.5,
-              "projectionMean": 0.4,
-              "projectionSd": 0.56,
-              "p": 0.424,
-              "fairDecimal": 2.36,
-              "fairAmerican": 136,
+              "projectionMean": 0.39,
+              "projectionSd": 0.55,
+              "p": 0.416,
+              "fairDecimal": 2.4,
+              "fairAmerican": 140,
               "rationale": "6 tiros a puerta en 18 partidos (0.33 p/p)."
             },
             {
@@ -19001,11 +19070,11 @@
               "marketLabel": "Tiros totales",
               "selectionLabel": "Más de 0.5 tiros",
               "line": 0.5,
-              "projectionMean": 1.21,
+              "projectionMean": 1.2,
               "projectionSd": 1.01,
-              "p": 0.767,
-              "fairDecimal": 1.3,
-              "fairAmerican": -333,
+              "p": 0.765,
+              "fairDecimal": 1.31,
+              "fairAmerican": -323,
               "rationale": "17 remates totales en 14 partidos (1.21 p/p)."
             }
           ]
@@ -19064,11 +19133,11 @@
               "marketLabel": "Tiros totales",
               "selectionLabel": "Más de 0.5 tiros",
               "line": 0.5,
-              "projectionMean": 0.74,
+              "projectionMean": 0.73,
               "projectionSd": 0.79,
-              "p": 0.626,
-              "fairDecimal": 1.6,
-              "fairAmerican": -167,
+              "p": 0.622,
+              "fairDecimal": 1.61,
+              "fairAmerican": -164,
               "rationale": "13 remates totales en 13 partidos (1.00 p/p)."
             }
           ]
@@ -19828,7 +19897,7 @@
           "winPct": 38.5
         }
       },
-      "updatedAt": "2026-12-10T01:26:44.677Z",
+      "updatedAt": "2026-12-14T01:24:27.315Z",
       "players": [
         {
           "id": "239983",
@@ -19899,9 +19968,9 @@
               "line": 0.5,
               "projectionMean": 0.56,
               "projectionSd": 0.65,
-              "p": 0.418,
-              "fairDecimal": 2.39,
-              "fairAmerican": 139,
+              "p": 0.417,
+              "fairDecimal": 2.4,
+              "fairAmerican": 140,
               "rationale": "9 goles y 1 asistencias en 17 apariciones (59 % de producción por partido)."
             },
             {
@@ -19910,7 +19979,7 @@
               "marketLabel": "Anotador",
               "selectionLabel": "Anota en cualquier momento: Sí",
               "line": 0.5,
-              "projectionMean": 0.51,
+              "projectionMean": 0.5,
               "projectionSd": 0.55,
               "p": 0.367,
               "fairDecimal": 2.72,
@@ -19996,11 +20065,11 @@
               "marketLabel": "Tiros totales",
               "selectionLabel": "Más de 0.5 tiros",
               "line": 0.5,
-              "projectionMean": 0.73,
-              "projectionSd": 0.79,
-              "p": 0.622,
-              "fairDecimal": 1.61,
-              "fairAmerican": -164,
+              "projectionMean": 0.72,
+              "projectionSd": 0.78,
+              "p": 0.618,
+              "fairDecimal": 1.62,
+              "fairAmerican": -161,
               "rationale": "15 remates totales en 17 partidos (0.88 p/p)."
             }
           ]
@@ -20160,7 +20229,7 @@
               "line": 0.5,
               "projectionMean": 0.55,
               "projectionSd": 0.65,
-              "p": 0.412,
+              "p": 0.411,
               "fairDecimal": 2.43,
               "fairAmerican": 143,
               "rationale": "5 goles y 4 asistencias en 16 apariciones (56 % de producción por partido)."
@@ -20171,7 +20240,7 @@
               "marketLabel": "Anotador",
               "selectionLabel": "Anota en cualquier momento: Sí",
               "line": 0.5,
-              "projectionMean": 0.31,
+              "projectionMean": 0.3,
               "projectionSd": 0.55,
               "p": 0.253,
               "fairDecimal": 3.95,
@@ -20221,11 +20290,11 @@
               "marketLabel": "Tiros a puerta",
               "selectionLabel": "Más de 0.5 tiros a puerta",
               "line": 0.5,
-              "projectionMean": 0.31,
-              "projectionSd": 0.49,
-              "p": 0.341,
-              "fairDecimal": 2.93,
-              "fairAmerican": 193,
+              "projectionMean": 0.3,
+              "projectionSd": 0.48,
+              "p": 0.33,
+              "fairDecimal": 3.03,
+              "fairAmerican": 203,
               "rationale": "5 tiros a puerta en 16 partidos (0.31 p/p)."
             },
             {
@@ -20249,15 +20318,15 @@
           "name": "Alan Medina",
           "shortName": "A. Medina",
           "jersey": "22",
-          "positionGroup": "MID",
-          "positionLabel": "Mediocampista",
-          "age": 28,
+          "positionGroup": "FWD",
+          "positionLabel": "Delantero",
+          "age": 29,
           "birthDate": "1997-08-19",
-          "heightCm": 170,
+          "heightCm": 183,
           "weightKg": 73,
           "preferredFoot": "R",
-          "nationality": "Uruguay",
-          "nationalityCode": "URU",
+          "nationality": "México",
+          "nationalityCode": "MEX",
           "photoKey": "pl-p:10069",
           "fallbackPhotoKey": "https://a.espncdn.com/i/headshots/soccer/players/full/260054.png",
           "availability": "available",
@@ -20618,11 +20687,11 @@
               "marketLabel": "Tiros totales",
               "selectionLabel": "Más de 2.5 tiros",
               "line": 2.5,
-              "projectionMean": 2.56,
+              "projectionMean": 2.55,
               "projectionSd": 1.47,
-              "p": 0.517,
-              "fairDecimal": 1.93,
-              "fairAmerican": -108,
+              "p": 0.514,
+              "fairDecimal": 1.95,
+              "fairAmerican": -105,
               "rationale": "22 remates totales en 8 partidos (2.75 p/p)."
             },
             {
@@ -21285,14 +21354,14 @@
           "name": "Manuel Sánchez",
           "shortName": "M. Sánchez",
           "jersey": "184",
-          "positionGroup": "DEF",
-          "positionLabel": "Defensa",
-          "age": 30,
+          "positionGroup": "MID",
+          "positionLabel": "Mediocampista",
+          "age": 20,
           "birthDate": "2006-02-06",
-          "heightCm": 183,
-          "weightKg": 73,
-          "nationality": "España",
-          "nationalityCode": "ESP",
+          "heightCm": 175,
+          "weightKg": 62,
+          "nationality": "México",
+          "nationalityCode": "MEX",
           "photoKey": "pl-p:119835",
           "fallbackPhotoKey": "https://a.espncdn.com/i/headshots/soccer/players/full/214383.png",
           "availability": "available",
@@ -21412,7 +21481,7 @@
           "winPct": 34.3
         }
       },
-      "updatedAt": "2026-12-10T01:26:44.677Z",
+      "updatedAt": "2026-12-14T01:24:27.315Z",
       "players": [
         {
           "id": "297287",
@@ -21724,15 +21793,15 @@
           "name": "Daniel Parra",
           "shortName": "D. Parra",
           "jersey": "27",
-          "positionGroup": "GK",
-          "positionLabel": "Portero",
-          "age": 26,
+          "positionGroup": "DEF",
+          "positionLabel": "Defensa",
+          "age": 27,
           "birthDate": "1999-07-20",
-          "heightCm": 188,
+          "heightCm": 175,
           "weightKg": 66,
           "preferredFoot": "L",
-          "nationality": "España",
-          "nationalityCode": "ESP",
+          "nationality": "México",
+          "nationalityCode": "MEX",
           "photoKey": "pl-p:10508",
           "fallbackPhotoKey": "https://a.espncdn.com/i/headshots/soccer/players/full/240560.png",
           "availability": "available",
@@ -21752,7 +21821,21 @@
             "shotsFaced": 0,
             "goalsConceded": 24
           },
-          "candidatePicks": []
+          "candidatePicks": [
+            {
+              "id": "daniel-parra-shots-0.5",
+              "marketKey": "player_shots",
+              "marketLabel": "Tiros totales",
+              "selectionLabel": "Más de 0.5 tiros",
+              "line": 0.5,
+              "projectionMean": 0.87,
+              "projectionSd": 0.86,
+              "p": 0.676,
+              "fairDecimal": 1.48,
+              "fairAmerican": -208,
+              "rationale": "16 remates totales en 16 partidos (1.00 p/p)."
+            }
+          ]
         },
         {
           "id": "149407",
@@ -21886,7 +21969,7 @@
           "jersey": "2",
           "positionGroup": "DEF",
           "positionLabel": "Defensa",
-          "age": 30,
+          "age": 31,
           "birthDate": "1995-12-10",
           "heightCm": 180,
           "weightKg": 79,
@@ -22020,11 +22103,11 @@
               "marketLabel": "Tiros totales",
               "selectionLabel": "Más de 1.5 tiros",
               "line": 1.5,
-              "projectionMean": 2.2,
-              "projectionSd": 1.36,
-              "p": 0.705,
-              "fairDecimal": 1.42,
-              "fairAmerican": -238,
+              "projectionMean": 2.21,
+              "projectionSd": 1.37,
+              "p": 0.708,
+              "fairDecimal": 1.41,
+              "fairAmerican": -244,
               "rationale": "34 remates totales en 13 partidos (2.62 p/p)."
             },
             {
@@ -22048,9 +22131,9 @@
               "line": 0.5,
               "projectionMean": 0.32,
               "projectionSd": 0.55,
-              "p": 0.265,
-              "fairDecimal": 3.77,
-              "fairAmerican": 277,
+              "p": 0.266,
+              "fairDecimal": 3.76,
+              "fairAmerican": 276,
               "rationale": "5 goles en 13 apariciones (0.38 por partido)."
             }
           ]
@@ -22124,9 +22207,9 @@
               "line": 0.5,
               "projectionMean": 0.23,
               "projectionSd": 0.65,
-              "p": 0.219,
-              "fairDecimal": 4.57,
-              "fairAmerican": 357,
+              "p": 0.22,
+              "fairDecimal": 4.55,
+              "fairAmerican": 355,
               "rationale": "1 goles y 3 asistencias en 13 apariciones (31 % de producción por partido)."
             }
           ]
@@ -22877,7 +22960,7 @@
           "winPct": 46.5
         }
       },
-      "updatedAt": "2026-12-10T01:26:44.677Z",
+      "updatedAt": "2026-12-14T01:24:27.315Z",
       "players": [
         {
           "id": "173233",
@@ -23087,9 +23170,9 @@
               "line": 0.5,
               "projectionMean": 0.23,
               "projectionSd": 0.65,
-              "p": 0.222,
-              "fairDecimal": 4.5,
-              "fairAmerican": 350,
+              "p": 0.221,
+              "fairDecimal": 4.52,
+              "fairAmerican": 352,
               "rationale": "4 goles y 1 asistencias en 19 apariciones (26 % de producción por partido)."
             },
             {
@@ -23809,9 +23892,9 @@
               "marketLabel": "Tiros totales",
               "selectionLabel": "Más de 0.5 tiros",
               "line": 0.5,
-              "projectionMean": 1.19,
+              "projectionMean": 1.18,
               "projectionSd": 1,
-              "p": 0.763,
+              "p": 0.761,
               "fairDecimal": 1.31,
               "fairAmerican": -323,
               "rationale": "14 remates totales en 10 partidos (1.40 p/p)."
@@ -24549,7 +24632,7 @@
           "winPct": 33.3
         }
       },
-      "updatedAt": "2026-12-10T01:26:44.677Z",
+      "updatedAt": "2026-12-14T01:24:27.315Z",
       "players": [
         {
           "id": "282380",
@@ -24967,9 +25050,9 @@
               "line": 0.5,
               "projectionMean": 0.16,
               "projectionSd": 0.55,
-              "p": 0.156,
-              "fairDecimal": 6.41,
-              "fairAmerican": 541,
+              "p": 0.155,
+              "fairDecimal": 6.45,
+              "fairAmerican": 545,
               "rationale": "3 goles en 15 apariciones (0.20 por partido)."
             }
           ]
@@ -25066,11 +25149,11 @@
               "marketLabel": "Tiros totales",
               "selectionLabel": "Más de 1.5 tiros",
               "line": 1.5,
-              "projectionMean": 1.49,
+              "projectionMean": 1.48,
               "projectionSd": 1.12,
-              "p": 0.496,
-              "fairDecimal": 2.02,
-              "fairAmerican": 102,
+              "p": 0.492,
+              "fairDecimal": 2.03,
+              "fairAmerican": 103,
               "rationale": "24 remates totales en 14 partidos (1.71 p/p)."
             }
           ]
@@ -25255,11 +25338,11 @@
               "marketLabel": "Tiros totales",
               "selectionLabel": "Más de 0.5 tiros",
               "line": 0.5,
-              "projectionMean": 1.13,
-              "projectionSd": 0.98,
-              "p": 0.75,
-              "fairDecimal": 1.33,
-              "fairAmerican": -303,
+              "projectionMean": 1.12,
+              "projectionSd": 0.97,
+              "p": 0.747,
+              "fairDecimal": 1.34,
+              "fairAmerican": -294,
               "rationale": "15 remates totales en 10 partidos (1.50 p/p)."
             },
             {
@@ -25268,7 +25351,7 @@
               "marketLabel": "Anota o asiste",
               "selectionLabel": "Anota o asiste: Sí",
               "line": 0.5,
-              "projectionMean": 0.23,
+              "projectionMean": 0.22,
               "projectionSd": 0.65,
               "p": 0.217,
               "fairDecimal": 4.61,
@@ -25281,7 +25364,7 @@
               "marketLabel": "Anotador",
               "selectionLabel": "Anota en cualquier momento: Sí",
               "line": 0.5,
-              "projectionMean": 0.23,
+              "projectionMean": 0.22,
               "projectionSd": 0.55,
               "p": 0.201,
               "fairDecimal": 4.98,
@@ -25445,7 +25528,7 @@
               "marketLabel": "Anota o asiste",
               "selectionLabel": "Anota o asiste: Sí",
               "line": 0.5,
-              "projectionMean": 0.63,
+              "projectionMean": 0.62,
               "projectionSd": 0.65,
               "p": 0.449,
               "fairDecimal": 2.23,
@@ -25458,7 +25541,7 @@
               "marketLabel": "Anotador",
               "selectionLabel": "Anota en cualquier momento: Sí",
               "line": 0.5,
-              "projectionMean": 0.63,
+              "projectionMean": 0.62,
               "projectionSd": 0.55,
               "p": 0.425,
               "fairDecimal": 2.35,
@@ -25681,11 +25764,11 @@
               "marketLabel": "Tiros a puerta",
               "selectionLabel": "Más de 0.5 tiros a puerta",
               "line": 0.5,
-              "projectionMean": 0.57,
+              "projectionMean": 0.56,
               "projectionSd": 0.66,
-              "p": 0.545,
-              "fairDecimal": 1.83,
-              "fairAmerican": -120,
+              "p": 0.539,
+              "fairDecimal": 1.86,
+              "fairAmerican": -116,
               "rationale": "2 tiros a puerta en 3 partidos (0.67 p/p)."
             },
             {
@@ -25694,11 +25777,11 @@
               "marketLabel": "Tiros totales",
               "selectionLabel": "Más de 1.5 tiros",
               "line": 1.5,
-              "projectionMean": 1.42,
-              "projectionSd": 1.1,
-              "p": 0.469,
-              "fairDecimal": 2.13,
-              "fairAmerican": 113,
+              "projectionMean": 1.41,
+              "projectionSd": 1.09,
+              "p": 0.465,
+              "fairDecimal": 2.15,
+              "fairAmerican": 115,
               "rationale": "5 remates totales en 3 partidos (1.67 p/p)."
             }
           ]
@@ -26108,7 +26191,7 @@
           "winPct": 36.1
         }
       },
-      "updatedAt": "2026-12-10T01:26:44.677Z",
+      "updatedAt": "2026-12-14T01:24:27.315Z",
       "players": [
         {
           "id": "68340",
@@ -27337,16 +27420,16 @@
         {
           "id": "16756",
           "slug": "diego-ramirez",
-          "name": "Diego Ramírez",
-          "shortName": "D. Ramírez",
+          "name": "Diego Ramirez",
+          "shortName": "D. Ramirez",
           "jersey": "200",
-          "positionGroup": "MID",
-          "positionLabel": "Mediocampista",
-          "age": 34,
-          "heightCm": 173,
+          "positionGroup": "DEF",
+          "positionLabel": "Defensa",
+          "age": 19,
+          "heightCm": 175,
           "weightKg": 72,
-          "nationality": "Argentina",
-          "nationalityCode": "ARG",
+          "nationality": "México",
+          "nationalityCode": "MEX",
           "photoKey": "pl-p:83326",
           "fallbackPhotoKey": "https://a.espncdn.com/i/headshots/soccer/players/full/16756.png",
           "availability": "available",
@@ -27813,7 +27896,7 @@
           "winPct": 36.5
         }
       },
-      "updatedAt": "2026-12-10T01:26:44.677Z",
+      "updatedAt": "2026-12-14T01:24:27.315Z",
       "players": [
         {
           "id": "285904",
@@ -28199,9 +28282,9 @@
           "name": "Jesus Vega",
           "shortName": "J. Vega",
           "jersey": "16",
-          "positionGroup": "FWD",
-          "positionLabel": "Delantero",
-          "age": 41,
+          "positionGroup": "DEF",
+          "positionLabel": "Defensa",
+          "age": 26,
           "birthDate": "2000-03-18",
           "heightCm": 165,
           "weightKg": 68,
@@ -28586,9 +28669,9 @@
               "line": 0.5,
               "projectionMean": 0.55,
               "projectionSd": 0.65,
-              "p": 0.41,
-              "fairDecimal": 2.44,
-              "fairAmerican": 144,
+              "p": 0.411,
+              "fairDecimal": 2.43,
+              "fairAmerican": 143,
               "rationale": "6 goles y 1 asistencias en 12 apariciones (58 % de producción por partido)."
             },
             {

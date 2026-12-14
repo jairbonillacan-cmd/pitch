@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "championship",
   "seasonLabel": "2026/27",
-  "observedAt": "2026-12-13T02:34:48.772Z",
+  "observedAt": "2026-12-14T01:16:57.485Z",
   "teams": [
     {
       "teamId": "championship.birmingham-city",
@@ -3185,7 +3185,7 @@
       "teamName": "Bristol City",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-13T02:34:48.772Z",
+      "updatedAt": "2026-12-14T01:16:57.485Z",
       "players": [
         {
           "id": "championship.bristol-city.adam-randell",
@@ -4157,7 +4157,7 @@
       "teamName": "Burnley",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-12T03:58:59.689Z",
+      "updatedAt": "2026-12-14T01:16:57.485Z",
       "players": [
         {
           "id": "championship.burnley.aaron-ramsey",
@@ -7665,7 +7665,7 @@
       "teamName": "Derby County",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-13T02:34:48.772Z",
+      "updatedAt": "2026-12-14T01:16:57.485Z",
       "players": [
         {
           "id": "championship.derby-county.alex-mowatt",
@@ -8719,8 +8719,8 @@
           "nationality": "Wales",
           "nationalityCode": null,
           "photoKey": "pl-p:6453",
-          "availability": "available",
-          "injuryDetail": null,
+          "availability": "injured",
+          "injuryDetail": "Muscle Injury",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -8859,7 +8859,7 @@
       "teamName": "Lincoln City",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-13T02:34:48.772Z",
+      "updatedAt": "2026-12-14T01:16:57.485Z",
       "players": [
         {
           "id": "championship.lincoln-city.adam-reach",
@@ -9395,7 +9395,7 @@
           "nationality": "Ukraine",
           "nationalityCode": null,
           "photoKey": "pl-p:33537",
-          "availability": "injured",
+          "availability": "available",
           "injuryDetail": "Muscle Injury",
           "expectedReturn": null,
           "stats": {
@@ -9580,7 +9580,7 @@
           "nationality": "Denmark",
           "nationalityCode": null,
           "photoKey": "pl-p:26264",
-          "availability": "doubtful",
+          "availability": "available",
           "injuryDetail": "Hamstring Injury",
           "expectedReturn": null,
           "stats": {
@@ -11136,7 +11136,7 @@
       "teamName": "Portsmouth",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-13T02:34:48.772Z",
+      "updatedAt": "2026-12-14T01:16:57.485Z",
       "players": [
         {
           "id": "championship.portsmouth.abu-kamara",
@@ -12330,7 +12330,7 @@
       "teamName": "Preston North End",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-13T02:34:48.772Z",
+      "updatedAt": "2026-12-14T01:16:57.485Z",
       "players": [
         {
           "id": "championship.preston-north-end.alfie-devine",
@@ -14607,7 +14607,7 @@
       "teamName": "Southampton",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-08T22:14:22.285Z",
+      "updatedAt": "2026-12-14T01:16:57.485Z",
       "players": [
         {
           "id": "championship.southampton.aaron-ramsdale",
@@ -14736,8 +14736,8 @@
           "nationality": "Germany",
           "nationalityCode": null,
           "photoKey": "pl-p:6407",
-          "availability": "available",
-          "injuryDetail": null,
+          "availability": "suspended",
+          "injuryDetail": "yellow_or_red_card_suspension",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -15024,7 +15024,7 @@
           "jersey": "14",
           "positionGroup": "DEF",
           "positionLabel": "Defensa",
-          "age": 28,
+          "age": 29,
           "birthDate": "1997-12-10",
           "heightCm": 178,
           "weightKg": null,
@@ -15653,7 +15653,7 @@
       "teamName": "Stoke City",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-13T02:34:48.772Z",
+      "updatedAt": "2026-12-14T01:16:57.485Z",
       "players": [
         {
           "id": "championship.stoke-city.aaron-cresswell",
@@ -15782,8 +15782,8 @@
           "nationality": "England",
           "nationalityCode": null,
           "photoKey": "pl-p:6159",
-          "availability": "available",
-          "injuryDetail": null,
+          "availability": "injured",
+          "injuryDetail": "Muscle Injury",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -16004,8 +16004,8 @@
           "nationality": "Northern Ireland",
           "nationalityCode": null,
           "photoKey": "pl-p:6523",
-          "availability": "available",
-          "injuryDetail": null,
+          "availability": "injured",
+          "injuryDetail": "Muscle Injury",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,

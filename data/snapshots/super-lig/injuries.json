@@ -1,208 +1,10 @@
 {
   "schemaVersion": 1,
   "league": "super-lig",
-  "observedAt": "2026-12-13T02:34:48.772Z",
+  "observedAt": "2026-12-14T01:16:57.485Z",
   "source": "pitchlab-availability",
   "coverageStatus": "ok",
   "entries": [
-    {
-      "teamId": "super-lig.fenerbahce",
-      "player": "Marco Asensio",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Knee Injury",
-      "injuryType": "Knee Injury",
-      "reportedAt": "2026-12-13T02:34:48.772Z"
-    },
-    {
-      "teamId": "super-lig.erzurumspor",
-      "player": "Festy Ebosele",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "Hamstring Injury",
-      "injuryType": "Hamstring Injury",
-      "reportedAt": "2026-12-13T02:34:48.772Z"
-    },
-    {
-      "teamId": "super-lig.erzurumspor",
-      "player": "Mustafa Yumlu",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "red_card_suspension",
-      "injuryType": "red_card_suspension",
-      "reportedAt": "2026-12-13T02:34:48.772Z"
-    },
-    {
-      "teamId": "super-lig.erzurumspor",
-      "player": "Nihad Mujakić",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "Muscle Injury",
-      "injuryType": "Muscle Injury",
-      "reportedAt": "2026-12-13T02:34:48.772Z"
-    },
-    {
-      "teamId": "super-lig.goztepe",
-      "player": "Efkan Bekiroğlu",
-      "position": "Delantero",
-      "status": "Duda",
-      "detail": "Muscle Injury",
-      "injuryType": "Muscle Injury",
-      "reportedAt": "2026-12-13T02:34:48.772Z"
-    },
-    {
-      "teamId": "super-lig.goztepe",
-      "player": "Luka Gugeshashvili",
-      "position": "Portero",
-      "status": "Baja",
-      "detail": "club_decision",
-      "injuryType": "club_decision",
-      "reportedAt": "2026-12-13T02:34:48.772Z"
-    },
-    {
-      "teamId": "super-lig.goztepe",
-      "player": "Novatus Miroshi",
-      "position": "Mediocampista",
-      "status": "Duda",
-      "detail": "Muscle Injury",
-      "injuryType": "Muscle Injury",
-      "reportedAt": "2026-12-13T02:34:48.772Z"
-    },
-    {
-      "teamId": "super-lig.goztepe",
-      "player": "Tino Anjorin",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Muscle Injury",
-      "injuryType": "Muscle Injury",
-      "reportedAt": "2026-12-13T02:34:48.772Z"
-    },
-    {
-      "teamId": "super-lig.trabzonspor",
-      "player": "Aral Şimşir",
-      "position": "Delantero",
-      "status": "Baja",
-      "detail": "Muscle Injury",
-      "injuryType": "Muscle Injury",
-      "reportedAt": "2026-12-13T02:34:48.772Z"
-    },
-    {
-      "teamId": "super-lig.trabzonspor",
-      "player": "Mohamed Salah",
-      "position": "Mediocampista",
-      "status": "Duda",
-      "detail": "Groin Injury",
-      "injuryType": "Groin Injury",
-      "reportedAt": "2026-12-13T02:34:48.772Z"
-    },
-    {
-      "teamId": "super-lig.trabzonspor",
-      "player": "Okay Yokuşlu",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Knee Surgery",
-      "injuryType": "Knee Surgery",
-      "reportedAt": "2026-12-13T02:34:48.772Z"
-    },
-    {
-      "teamId": "super-lig.besiktas-jk",
-      "player": "Amir Murillo",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "Muscle Injury",
-      "injuryType": "Muscle Injury",
-      "reportedAt": "2026-12-13T02:34:48.772Z"
-    },
-    {
-      "teamId": "super-lig.besiktas-jk",
-      "player": "Dušan Vlahović",
-      "position": "Delantero",
-      "status": "Baja",
-      "detail": "Muscle Injury",
-      "injuryType": "Muscle Injury",
-      "reportedAt": "2026-12-13T02:34:48.772Z"
-    },
-    {
-      "teamId": "super-lig.besiktas-jk",
-      "player": "Emmanuel Agbadou",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "Broken Ankle",
-      "injuryType": "Broken Ankle",
-      "reportedAt": "2026-12-13T02:34:48.772Z"
-    },
-    {
-      "teamId": "super-lig.besiktas-jk",
-      "player": "Leandro Trossard",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "yellow_card_accumulation_suspension",
-      "injuryType": "yellow_card_accumulation_suspension",
-      "reportedAt": "2026-12-13T02:34:48.772Z"
-    },
-    {
-      "teamId": "super-lig.besiktas-jk",
-      "player": "Wilfred Ndidi",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Thigh Injury",
-      "injuryType": "Thigh Injury",
-      "reportedAt": "2026-12-13T02:34:48.772Z"
-    },
-    {
-      "teamId": "super-lig.galatasaray",
-      "player": "Rafael Leão",
-      "position": "Delantero",
-      "status": "Baja",
-      "detail": "Hamstring Injury",
-      "injuryType": "Hamstring Injury",
-      "reportedAt": "2026-12-13T02:34:48.772Z"
-    },
-    {
-      "teamId": "super-lig.caykur-rizespor",
-      "player": "Attila Mocsi",
-      "position": "Defensa",
-      "status": "Duda",
-      "detail": "Muscle Injury",
-      "injuryType": "Muscle Injury",
-      "reportedAt": "2026-12-13T02:34:48.772Z"
-    },
-    {
-      "teamId": "super-lig.caykur-rizespor",
-      "player": "Can Bozdoğan",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Knee Injury",
-      "injuryType": "Knee Injury",
-      "reportedAt": "2026-12-13T02:34:48.772Z"
-    },
-    {
-      "teamId": "super-lig.caykur-rizespor",
-      "player": "Taha Şahin",
-      "position": "Defensa",
-      "status": "Duda",
-      "detail": "Groin Injury",
-      "injuryType": "Groin Injury",
-      "reportedAt": "2026-12-13T02:34:48.772Z"
-    },
-    {
-      "teamId": "super-lig.caykur-rizespor",
-      "player": "Yahia Fofana",
-      "position": "Portero",
-      "status": "Baja",
-      "detail": "Thigh Injury",
-      "injuryType": "Thigh Injury",
-      "reportedAt": "2026-12-13T02:34:48.772Z"
-    },
-    {
-      "teamId": "super-lig.caykur-rizespor",
-      "player": "Zafer Görgen",
-      "position": "Portero",
-      "status": "Baja",
-      "detail": "Muscle Injury",
-      "injuryType": "Muscle Injury",
-      "reportedAt": "2026-12-13T02:34:48.772Z"
-    },
     {
       "teamId": "super-lig.konyaspor",
       "player": "Adil Demirbağ",
@@ -210,7 +12,7 @@
       "status": "Baja",
       "detail": "Cruciate Ligament Injury",
       "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-12-13T02:34:48.772Z"
+      "reportedAt": "2026-12-14T01:16:57.485Z"
     },
     {
       "teamId": "super-lig.konyaspor",
@@ -219,7 +21,7 @@
       "status": "Baja",
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
-      "reportedAt": "2026-12-13T02:34:48.772Z"
+      "reportedAt": "2026-12-14T01:16:57.485Z"
     },
     {
       "teamId": "super-lig.konyaspor",
@@ -228,7 +30,7 @@
       "status": "Duda",
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
-      "reportedAt": "2026-12-13T02:34:48.772Z"
+      "reportedAt": "2026-12-14T01:16:57.485Z"
     },
     {
       "teamId": "super-lig.konyaspor",
@@ -237,7 +39,7 @@
       "status": "Baja",
       "detail": "yellow_card_accumulation_suspension",
       "injuryType": "yellow_card_accumulation_suspension",
-      "reportedAt": "2026-12-13T02:34:48.772Z"
+      "reportedAt": "2026-12-14T01:16:57.485Z"
     },
     {
       "teamId": "super-lig.konyaspor",
@@ -246,7 +48,232 @@
       "status": "Duda",
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
-      "reportedAt": "2026-12-13T02:34:48.772Z"
+      "reportedAt": "2026-12-14T01:16:57.485Z"
+    },
+    {
+      "teamId": "super-lig.gaziantep",
+      "player": "Abakar Sylla",
+      "position": "Defensa",
+      "status": "Duda",
+      "detail": "Muscle Injury",
+      "injuryType": "Muscle Injury",
+      "reportedAt": "2026-12-14T01:16:57.485Z"
+    },
+    {
+      "teamId": "super-lig.gaziantep",
+      "player": "Drissa Camara",
+      "position": "Mediocampista",
+      "status": "Duda",
+      "detail": "Muscle Injury",
+      "injuryType": "Muscle Injury",
+      "reportedAt": "2026-12-14T01:16:57.485Z"
+    },
+    {
+      "teamId": "super-lig.gaziantep",
+      "player": "Fuat Bavuk",
+      "position": "Delantero",
+      "status": "Baja",
+      "detail": "Ligament Injury",
+      "injuryType": "Ligament Injury",
+      "reportedAt": "2026-12-14T01:16:57.485Z"
+    },
+    {
+      "teamId": "super-lig.gaziantep",
+      "player": "Nazım Sangaré",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Hernia",
+      "injuryType": "Hernia",
+      "reportedAt": "2026-12-14T01:16:57.485Z"
+    },
+    {
+      "teamId": "super-lig.amedspor",
+      "player": "Ali Turap Bülbül",
+      "position": "Defensa",
+      "status": "Duda",
+      "detail": "Muscle Injury",
+      "injuryType": "Muscle Injury",
+      "reportedAt": "2026-12-14T01:16:57.485Z"
+    },
+    {
+      "teamId": "super-lig.amedspor",
+      "player": "Berk Kızıldemir",
+      "position": "Delantero",
+      "status": "Baja",
+      "detail": "Thigh Injury",
+      "injuryType": "Thigh Injury",
+      "reportedAt": "2026-12-14T01:16:57.485Z"
+    },
+    {
+      "teamId": "super-lig.amedspor",
+      "player": "Ermal Krasniqi",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Muscle Injury",
+      "injuryType": "Muscle Injury",
+      "reportedAt": "2026-12-14T01:16:57.485Z"
+    },
+    {
+      "teamId": "super-lig.amedspor",
+      "player": "Kahraman Demirtaş",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Muscle Injury",
+      "injuryType": "Muscle Injury",
+      "reportedAt": "2026-12-14T01:16:57.485Z"
+    },
+    {
+      "teamId": "super-lig.amedspor",
+      "player": "Mehmet Yeşil",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Foot Injury",
+      "injuryType": "Foot Injury",
+      "reportedAt": "2026-12-14T01:16:57.485Z"
+    },
+    {
+      "teamId": "super-lig.amedspor",
+      "player": "Samuel Ballet",
+      "position": "Delantero",
+      "status": "Baja",
+      "detail": "yellow_card_accumulation_suspension",
+      "injuryType": "yellow_card_accumulation_suspension",
+      "reportedAt": "2026-12-14T01:16:57.485Z"
+    },
+    {
+      "teamId": "super-lig.basaksehir",
+      "player": "Abbosbek Fayzullaev",
+      "position": "Mediocampista",
+      "status": "Duda",
+      "detail": "Muscle Injury",
+      "injuryType": "Muscle Injury",
+      "reportedAt": "2026-12-14T01:16:57.485Z"
+    },
+    {
+      "teamId": "super-lig.basaksehir",
+      "player": "Emin Bayram",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Cruciate Ligament Injury",
+      "injuryType": "Cruciate Ligament Injury",
+      "reportedAt": "2026-12-14T01:16:57.485Z"
+    },
+    {
+      "teamId": "super-lig.basaksehir",
+      "player": "Hamza Güreler",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Hamstring Injury",
+      "injuryType": "Hamstring Injury",
+      "reportedAt": "2026-12-14T01:16:57.485Z"
+    },
+    {
+      "teamId": "super-lig.basaksehir",
+      "player": "Ousseynou Ba",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Ankle Injury",
+      "injuryType": "Ankle Injury",
+      "reportedAt": "2026-12-14T01:16:57.485Z"
+    },
+    {
+      "teamId": "super-lig.basaksehir",
+      "player": "Yusuf Sarı",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Knee Injury",
+      "injuryType": "Knee Injury",
+      "reportedAt": "2026-12-14T01:16:57.485Z"
+    },
+    {
+      "teamId": "super-lig.fenerbahce",
+      "player": "Marco Asensio",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Knee Injury",
+      "injuryType": "Knee Injury",
+      "reportedAt": "2026-12-14T01:16:57.485Z"
+    },
+    {
+      "teamId": "super-lig.fenerbahce",
+      "player": "Mert Hakan Yandaş",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Thigh Injury",
+      "injuryType": "Thigh Injury",
+      "reportedAt": "2026-12-14T01:16:57.485Z"
+    },
+    {
+      "teamId": "super-lig.fenerbahce",
+      "player": "Romelu Lukaku",
+      "position": "Delantero",
+      "status": "Baja",
+      "detail": "Shoulder Injury",
+      "injuryType": "Shoulder Injury",
+      "reportedAt": "2026-12-14T01:16:57.485Z"
+    },
+    {
+      "teamId": "super-lig.erzurumspor",
+      "player": "Festy Ebosele",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Hamstring Injury",
+      "injuryType": "Hamstring Injury",
+      "reportedAt": "2026-12-14T01:16:57.485Z"
+    },
+    {
+      "teamId": "super-lig.erzurumspor",
+      "player": "Mustafa Yumlu",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "red_card_suspension",
+      "injuryType": "red_card_suspension",
+      "reportedAt": "2026-12-14T01:16:57.485Z"
+    },
+    {
+      "teamId": "super-lig.erzurumspor",
+      "player": "Nihad Mujakić",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Muscle Injury",
+      "injuryType": "Muscle Injury",
+      "reportedAt": "2026-12-14T01:16:57.485Z"
+    },
+    {
+      "teamId": "super-lig.kocaelispor",
+      "player": "Dan Agyei",
+      "position": "Delantero",
+      "status": "Baja",
+      "detail": "Muscle Injury",
+      "injuryType": "Muscle Injury",
+      "reportedAt": "2026-12-14T01:16:57.485Z"
+    },
+    {
+      "teamId": "super-lig.kocaelispor",
+      "player": "Massadio Haïdara",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Thigh Injury",
+      "injuryType": "Thigh Injury",
+      "reportedAt": "2026-12-14T01:16:57.485Z"
+    },
+    {
+      "teamId": "super-lig.kocaelispor",
+      "player": "Show",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Muscle Injury",
+      "injuryType": "Muscle Injury",
+      "reportedAt": "2026-12-14T01:16:57.485Z"
+    },
+    {
+      "teamId": "super-lig.kocaelispor",
+      "player": "Tayfur Bingöl",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "yellow_card_accumulation_suspension",
+      "injuryType": "yellow_card_accumulation_suspension",
+      "reportedAt": "2026-12-14T01:16:57.485Z"
     }
   ]
 }

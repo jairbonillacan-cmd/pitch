@@ -1,54 +1,18 @@
 {
   "schemaVersion": 1,
   "league": "liga-portugal",
-  "observedAt": "2026-12-13T02:34:48.772Z",
+  "observedAt": "2026-12-14T01:16:57.485Z",
   "source": "pitchlab-availability",
   "coverageStatus": "ok",
   "entries": [
     {
-      "teamId": "liga-portugal.porto",
-      "player": "Santiago Giménez",
-      "position": "Delantero",
-      "status": "Baja",
-      "detail": "Ankle Injury",
-      "injuryType": "Ankle Injury",
-      "reportedAt": "2026-12-13T02:34:48.772Z"
-    },
-    {
-      "teamId": "liga-portugal.sporting-cp",
-      "player": "Fotis Ioannidis",
-      "position": "Delantero",
-      "status": "Baja",
-      "detail": "Unknown",
-      "injuryType": "Unknown",
-      "reportedAt": "2026-12-13T02:34:48.772Z"
-    },
-    {
-      "teamId": "liga-portugal.casa-pia",
-      "player": "David Sousa",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "yellow_card_accumulation_suspension",
-      "injuryType": "yellow_card_accumulation_suspension",
-      "reportedAt": "2026-12-13T02:34:48.772Z"
-    },
-    {
-      "teamId": "liga-portugal.sporting-braga",
-      "player": "Gabriel Martínez",
+      "teamId": "liga-portugal.nacional",
+      "player": "Filipe Soares",
       "position": "Mediocampista",
       "status": "Baja",
-      "detail": "red_card_suspension",
-      "injuryType": "red_card_suspension",
-      "reportedAt": "2026-12-13T02:34:48.772Z"
-    },
-    {
-      "teamId": "liga-portugal.sporting-braga",
-      "player": "Vítor Carvalho",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "Unknown",
-      "injuryType": "Unknown",
-      "reportedAt": "2026-12-13T02:34:48.772Z"
+      "detail": "Broken Ankle",
+      "injuryType": "Broken Ankle",
+      "reportedAt": "2026-12-14T01:16:57.485Z"
     },
     {
       "teamId": "liga-portugal.benfica",
@@ -57,7 +21,7 @@
       "status": "Baja",
       "detail": "Knee Injury",
       "injuryType": "Knee Injury",
-      "reportedAt": "2026-12-13T02:34:48.772Z"
+      "reportedAt": "2026-12-14T01:16:57.485Z"
     },
     {
       "teamId": "liga-portugal.benfica",
@@ -66,7 +30,7 @@
       "status": "Baja",
       "detail": "Leg Injury",
       "injuryType": "Leg Injury",
-      "reportedAt": "2026-12-13T02:34:48.772Z"
+      "reportedAt": "2026-12-14T01:16:57.485Z"
     },
     {
       "teamId": "liga-portugal.benfica",
@@ -75,7 +39,7 @@
       "status": "Baja",
       "detail": "Cruciate Ligament Injury",
       "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-12-13T02:34:48.772Z"
+      "reportedAt": "2026-12-14T01:16:57.485Z"
     },
     {
       "teamId": "liga-portugal.benfica",
@@ -84,25 +48,52 @@
       "status": "Baja",
       "detail": "yellow_card_accumulation_suspension",
       "injuryType": "yellow_card_accumulation_suspension",
-      "reportedAt": "2026-12-13T02:34:48.772Z"
+      "reportedAt": "2026-12-14T01:16:57.485Z"
     },
     {
-      "teamId": "liga-portugal.cs-maritimo",
-      "player": "Ibrahim Alani",
+      "teamId": "liga-portugal.porto",
+      "player": "Santiago Giménez",
+      "position": "Delantero",
+      "status": "Baja",
+      "detail": "Ankle Injury",
+      "injuryType": "Ankle Injury",
+      "reportedAt": "2026-12-14T01:16:57.485Z"
+    },
+    {
+      "teamId": "liga-portugal.sporting-braga",
+      "player": "Gabriel Martínez",
       "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "red_card_suspension",
+      "injuryType": "red_card_suspension",
+      "reportedAt": "2026-12-14T01:16:57.485Z"
+    },
+    {
+      "teamId": "liga-portugal.sporting-braga",
+      "player": "Vítor Carvalho",
+      "position": "Defensa",
       "status": "Baja",
       "detail": "Unknown",
       "injuryType": "Unknown",
-      "reportedAt": "2026-12-13T02:34:48.772Z"
+      "reportedAt": "2026-12-14T01:16:57.485Z"
     },
     {
-      "teamId": "liga-portugal.nacional",
-      "player": "Filipe Soares",
-      "position": "Mediocampista",
+      "teamId": "liga-portugal.rio-ave",
+      "player": "Marios Vrousai",
+      "position": "Defensa",
       "status": "Baja",
-      "detail": "Broken Ankle",
-      "injuryType": "Broken Ankle",
-      "reportedAt": "2026-12-13T02:34:48.772Z"
+      "detail": "Unknown",
+      "injuryType": "Unknown",
+      "reportedAt": "2026-12-14T01:16:57.485Z"
+    },
+    {
+      "teamId": "liga-portugal.casa-pia",
+      "player": "David Sousa",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "yellow_card_accumulation_suspension",
+      "injuryType": "yellow_card_accumulation_suspension",
+      "reportedAt": "2026-12-14T01:16:57.485Z"
     }
   ]
 }

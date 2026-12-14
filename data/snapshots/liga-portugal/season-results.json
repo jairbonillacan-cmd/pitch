@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "liga-portugal",
   "season": "2026/27",
-  "updatedAt": "2026-12-13T02:34:48.772Z",
+  "updatedAt": "2026-12-14T01:16:57.485Z",
   "matches": [
     {
       "id": "liga-portugal-2026-08-07-estoril-praia-famalicao-wyu5am",
@@ -1322,6 +1322,50 @@
       "awayTeam": "liga-portugal.sporting-cp",
       "homeScore": 0,
       "awayScore": 4,
+      "neutralSite": false
+    },
+    {
+      "id": "liga-portugal-2026-12-13-moreirense-famalicao-beb3ni",
+      "date": "2026-12-13",
+      "startTime": "2026-12-13T15:30:00.000Z",
+      "round": "Regular season · Matchday 14",
+      "homeTeam": "liga-portugal.moreirense",
+      "awayTeam": "liga-portugal.famalicao",
+      "homeScore": 2,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "liga-portugal-2026-12-13-casa-pia-nacional-aewy77",
+      "date": "2026-12-13",
+      "startTime": "2026-12-13T15:30:00.000Z",
+      "round": "Regular season · Matchday 14",
+      "homeTeam": "liga-portugal.casa-pia",
+      "awayTeam": "liga-portugal.nacional",
+      "homeScore": 0,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "liga-portugal-2026-12-13-vitoria-alverca-2y5utf",
+      "date": "2026-12-13",
+      "startTime": "2026-12-13T18:00:00.000Z",
+      "round": "Regular season · Matchday 14",
+      "homeTeam": "liga-portugal.vitoria",
+      "awayTeam": "liga-portugal.alverca",
+      "homeScore": 2,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "liga-portugal-2026-12-13-porto-estrela-amador-ti6ygj",
+      "date": "2026-12-13",
+      "startTime": "2026-12-13T20:30:00.000Z",
+      "round": "Regular season · Matchday 14",
+      "homeTeam": "liga-portugal.porto",
+      "awayTeam": "liga-portugal.estrela-amadora",
+      "homeScore": 3,
+      "awayScore": 2,
       "neutralSite": false
     }
   ]

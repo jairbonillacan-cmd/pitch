@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "league": "bundesliga",
-  "observedAt": "2026-12-13T19:29:50.052Z",
+  "observedAt": "2026-12-14T01:24:51.597Z",
   "entries": [
     {
       "gameId": "bundesliga-2026-27-md13-borussia-dortmund-augsburg",
@@ -207,6 +207,213 @@
           "side": "away",
           "volume": 1158.592443,
           "price": 0.515
+        }
+      ]
+    },
+    {
+      "gameId": "bundesliga-2026-27-md14-augsburg-paderborn",
+      "source": "polymarket",
+      "unit": "usd",
+      "observedAt": "2026-12-14T01:24:51.597Z",
+      "outcomes": [
+        {
+          "side": "home",
+          "volume": 1469.897463,
+          "price": 0.595
+        },
+        {
+          "side": "draw",
+          "volume": 4.545455,
+          "price": 0.205
+        },
+        {
+          "side": "away",
+          "volume": 5.827505,
+          "price": 0.205
+        }
+      ]
+    },
+    {
+      "gameId": "bundesliga-2026-27-md14-bayer-leverkusen-eintracht-frankfurt",
+      "source": "polymarket",
+      "unit": "usd",
+      "observedAt": "2026-12-14T01:24:51.597Z",
+      "outcomes": [
+        {
+          "side": "home",
+          "volume": 0,
+          "price": 0.67
+        },
+        {
+          "side": "draw",
+          "volume": 105.263158,
+          "price": 0.175
+        },
+        {
+          "side": "away",
+          "volume": 147.098204,
+          "price": 0.16
+        }
+      ]
+    },
+    {
+      "gameId": "bundesliga-2026-27-md14-bayern-munchen-werder-bremen",
+      "source": "polymarket",
+      "unit": "usd",
+      "observedAt": "2026-12-14T01:24:51.597Z",
+      "outcomes": [
+        {
+          "side": "home",
+          "volume": 2533.287082,
+          "price": 0.725
+        },
+        {
+          "side": "draw",
+          "volume": 221.40784599999998,
+          "price": 0.155
+        },
+        {
+          "side": "away",
+          "volume": 10526.623101000005,
+          "price": 0.125
+        }
+      ]
+    },
+    {
+      "gameId": "bundesliga-2026-27-md14-elversberg-hamburger",
+      "source": "polymarket",
+      "unit": "usd",
+      "observedAt": "2026-12-14T01:24:51.597Z",
+      "outcomes": [
+        {
+          "side": "home",
+          "volume": 3.80987,
+          "price": 0.525
+        },
+        {
+          "side": "draw",
+          "volume": 0,
+          "price": 0.235
+        },
+        {
+          "side": "away",
+          "volume": 0,
+          "price": 0.24
+        }
+      ]
+    },
+    {
+      "gameId": "bundesliga-2026-27-md14-freiburg-stuttgart",
+      "source": "polymarket",
+      "unit": "usd",
+      "observedAt": "2026-12-14T01:24:51.597Z",
+      "outcomes": [
+        {
+          "side": "home",
+          "volume": 2.12766,
+          "price": 0.475
+        },
+        {
+          "side": "draw",
+          "volume": 0,
+          "price": 0.245
+        },
+        {
+          "side": "away",
+          "volume": 0,
+          "price": 0.285
+        }
+      ]
+    },
+    {
+      "gameId": "bundesliga-2026-27-md14-mainz-koln",
+      "source": "polymarket",
+      "unit": "usd",
+      "observedAt": "2026-12-14T01:24:51.597Z",
+      "outcomes": [
+        {
+          "side": "home",
+          "volume": 0,
+          "price": 0.5
+        },
+        {
+          "side": "draw",
+          "volume": 4.166667,
+          "price": 0.24
+        },
+        {
+          "side": "away",
+          "volume": 73.92,
+          "price": 0.265
+        }
+      ]
+    },
+    {
+      "gameId": "bundesliga-2026-27-md14-rb-leipzig-borussia-dortmund",
+      "source": "polymarket",
+      "unit": "usd",
+      "observedAt": "2026-12-14T01:24:51.597Z",
+      "outcomes": [
+        {
+          "side": "home",
+          "volume": 535.57143,
+          "price": 0.425
+        },
+        {
+          "side": "draw",
+          "volume": 4.347827,
+          "price": 0.225
+        },
+        {
+          "side": "away",
+          "volume": 432.05299,
+          "price": 0.335
+        }
+      ]
+    },
+    {
+      "gameId": "bundesliga-2026-27-md14-schalke-borussia-monchengladbach",
+      "source": "polymarket",
+      "unit": "usd",
+      "observedAt": "2026-12-14T01:24:51.597Z",
+      "outcomes": [
+        {
+          "side": "home",
+          "volume": 17.577779,
+          "price": 0.455
+        },
+        {
+          "side": "draw",
+          "volume": 0,
+          "price": 0.25
+        },
+        {
+          "side": "away",
+          "volume": 8.13,
+          "price": 0.3
+        }
+      ]
+    },
+    {
+      "gameId": "bundesliga-2026-27-md14-union-berlin-hoffenheim",
+      "source": "polymarket",
+      "unit": "usd",
+      "observedAt": "2026-12-14T01:24:51.597Z",
+      "outcomes": [
+        {
+          "side": "home",
+          "volume": 0,
+          "price": 0.24
+        },
+        {
+          "side": "draw",
+          "volume": 0,
+          "price": 0.21
+        },
+        {
+          "side": "away",
+          "volume": 497.14133899999996,
+          "price": 0.545
         }
       ]
     }

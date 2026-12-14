@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "liga-f",
   "season": "2026/27",
-  "updatedAt": "2026-12-13T02:34:48.772Z",
+  "updatedAt": "2026-12-14T01:16:57.485Z",
   "matches": [
     {
       "id": "liga-f-2026-08-29-real-sociedad-logrono-united-3z20hf",
@@ -1168,6 +1168,61 @@
       "awayTeam": "liga-f.real-madrid",
       "homeScore": 2,
       "awayScore": 3,
+      "neutralSite": false
+    },
+    {
+      "id": "liga-f-2026-12-13-real-sociedad-atletico-madri-eulc8t",
+      "date": "2026-12-13",
+      "startTime": "2026-12-13T11:00:00.000Z",
+      "round": "Regular season · Matchday 14",
+      "homeTeam": "liga-f.real-sociedad",
+      "awayTeam": "liga-f.atletico-madrid",
+      "homeScore": 0,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "liga-f-2026-12-13-granada-athletic-y4sek6",
+      "date": "2026-12-13",
+      "startTime": "2026-12-13T11:00:00.000Z",
+      "round": "Regular season · Matchday 14",
+      "homeTeam": "liga-f.granada",
+      "awayTeam": "liga-f.athletic",
+      "homeScore": 0,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "liga-f-2026-12-13-espanyol-barce-sevilla-st117w",
+      "date": "2026-12-13",
+      "startTime": "2026-12-13T15:00:00.000Z",
+      "round": "Regular season · Matchday 14",
+      "homeTeam": "liga-f.espanyol-barcelona",
+      "awayTeam": "liga-f.sevilla",
+      "homeScore": 2,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "liga-f-2026-12-13-costa-adeje-te-sd-eibar-c3y26l",
+      "date": "2026-12-13",
+      "startTime": "2026-12-13T16:30:00.000Z",
+      "round": "Regular season · Matchday 14",
+      "homeTeam": "liga-f.costa-adeje-tenerife",
+      "awayTeam": "liga-f.sd-eibar",
+      "homeScore": 0,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "liga-f-2026-12-13-logrono-united-real-deportivo-gic31x",
+      "date": "2026-12-13",
+      "startTime": "2026-12-13T17:30:00.000Z",
+      "round": "Regular season · Matchday 14",
+      "homeTeam": "liga-f.logrono-united",
+      "awayTeam": "liga-f.real-deportivo-a-coruna",
+      "homeScore": 2,
+      "awayScore": 2,
       "neutralSite": false
     }
   ]

@@ -5,43 +5,21 @@
   "season": "mls-2026",
   "seasonLabel": "2026",
   "periodLabel": "League phase",
-  "updatedAt": "2026-12-13T02:34:48.772Z",
+  "updatedAt": "2026-12-14T01:16:57.485Z",
   "source": "pitchlab-football-v2",
   "provenance": "derived",
   "isDemo": false,
   "teamRates": {
-    "mls.montreal": {
-      "teamId": "mls.montreal",
-      "name": "CF Montréal",
-      "shortName": "Montréal",
-      "code": "MON",
-      "forPerGame": 0.75,
-      "againstPerGame": 1.9,
-      "gamesPlayed": 20,
-      "adjustedFor": 0.9028233035923645,
-      "adjustedAgainst": 1.5410146771219282
-    },
-    "mls.toronto": {
-      "teamId": "mls.toronto",
-      "name": "Toronto FC",
-      "shortName": "Toronto",
-      "code": "TOR",
-      "forPerGame": 1.5,
-      "againstPerGame": 1.9,
-      "gamesPlayed": 20,
-      "adjustedFor": 1.416706604591711,
-      "adjustedAgainst": 1.5611023799242414
-    },
     "mls.st-louis-city": {
       "teamId": "mls.st-louis-city",
       "name": "St.Louis City",
       "shortName": "St.Louis City",
       "code": "STL",
-      "forPerGame": 2.0833333333333335,
-      "againstPerGame": 1.4166666666666667,
-      "gamesPlayed": 24,
-      "adjustedFor": 1.6688801654990852,
-      "adjustedAgainst": 1.3113948149522776
+      "forPerGame": 2,
+      "againstPerGame": 1.44,
+      "gamesPlayed": 25,
+      "adjustedFor": 1.6290700312777824,
+      "adjustedAgainst": 1.310829454828361
     },
     "mls.sporting-kansas-city": {
       "teamId": "mls.sporting-kansas-city",
@@ -51,8 +29,8 @@
       "forPerGame": 1.3,
       "againstPerGame": 2.25,
       "gamesPlayed": 20,
-      "adjustedFor": 1.2528059045186366,
-      "adjustedAgainst": 1.7816901259486848
+      "adjustedFor": 1.252796472510273,
+      "adjustedAgainst": 1.7853239735524122
     },
     "mls.chicago-fire": {
       "teamId": "mls.chicago-fire",
@@ -62,19 +40,19 @@
       "forPerGame": 1.7727272727272727,
       "againstPerGame": 1.9090909090909092,
       "gamesPlayed": 22,
-      "adjustedFor": 1.5964235317609012,
-      "adjustedAgainst": 1.4975112382234614
+      "adjustedFor": 1.5974227791251607,
+      "adjustedAgainst": 1.4983410656772491
     },
     "mls.vancouver-whitecaps": {
       "teamId": "mls.vancouver-whitecaps",
       "name": "Vancouver Whitecaps",
       "shortName": "Vancouver Whitecaps",
       "code": "VAN",
-      "forPerGame": 2.0434782608695654,
-      "againstPerGame": 1.0434782608695652,
-      "gamesPlayed": 23,
-      "adjustedFor": 1.6521717813383208,
-      "adjustedAgainst": 1.0827302059923407
+      "forPerGame": 2.0416666666666665,
+      "againstPerGame": 1,
+      "gamesPlayed": 24,
+      "adjustedFor": 1.648834291991632,
+      "adjustedAgainst": 1.0417237626228277
     },
     "mls.seattle-sounders": {
       "teamId": "mls.seattle-sounders",
@@ -84,8 +62,8 @@
       "forPerGame": 1.2727272727272727,
       "againstPerGame": 1.6363636363636365,
       "gamesPlayed": 22,
-      "adjustedFor": 1.1858731419704642,
-      "adjustedAgainst": 1.431451571075688
+      "adjustedFor": 1.185110085373389,
+      "adjustedAgainst": 1.4305539109893548
     },
     "mls.portland-timbers": {
       "teamId": "mls.portland-timbers",
@@ -95,8 +73,8 @@
       "forPerGame": 1.9090909090909092,
       "againstPerGame": 1.7272727272727273,
       "gamesPlayed": 22,
-      "adjustedFor": 1.5426833081005953,
-      "adjustedAgainst": 1.5102834694479648
+      "adjustedFor": 1.5406876866124655,
+      "adjustedAgainst": 1.5134187211948456
     },
     "mls.nashville": {
       "teamId": "mls.nashville",
@@ -106,8 +84,8 @@
       "forPerGame": 1.8181818181818181,
       "againstPerGame": 0.7272727272727273,
       "gamesPlayed": 22,
-      "adjustedFor": 1.471458301921557,
-      "adjustedAgainst": 0.8478952305910639
+      "adjustedFor": 1.4653864709147477,
+      "adjustedAgainst": 0.8454819137083999
     },
     "mls.atlanta-united": {
       "teamId": "mls.atlanta-united",
@@ -117,8 +95,8 @@
       "forPerGame": 1.45,
       "againstPerGame": 1.85,
       "gamesPlayed": 20,
-      "adjustedFor": 1.3135080875232656,
-      "adjustedAgainst": 1.5062892286758627
+      "adjustedFor": 1.3104331802084324,
+      "adjustedAgainst": 1.5046078047660683
     },
     "mls.la-galaxy": {
       "teamId": "mls.la-galaxy",
@@ -128,8 +106,8 @@
       "forPerGame": 1.4736842105263157,
       "againstPerGame": 1.8421052631578947,
       "gamesPlayed": 19,
-      "adjustedFor": 1.3337953791657515,
-      "adjustedAgainst": 1.5845952183841439
+      "adjustedFor": 1.3321522838282274,
+      "adjustedAgainst": 1.5861321793861076
     },
     "mls.los-angeles": {
       "teamId": "mls.los-angeles",
@@ -139,8 +117,8 @@
       "forPerGame": 1.5454545454545454,
       "againstPerGame": 1.2727272727272727,
       "gamesPlayed": 22,
-      "adjustedFor": 1.3352157759732077,
-      "adjustedAgainst": 1.2155923687177277
+      "adjustedFor": 1.3364064969546932,
+      "adjustedAgainst": 1.2200729664576144
     },
     "mls.new-england-revolution": {
       "teamId": "mls.new-england-revolution",
@@ -150,8 +128,19 @@
       "forPerGame": 1.64,
       "againstPerGame": 1.28,
       "gamesPlayed": 25,
-      "adjustedFor": 1.4343584330355765,
-      "adjustedAgainst": 1.1344613704813566
+      "adjustedFor": 1.4309569510639535,
+      "adjustedAgainst": 1.133128310404707
+    },
+    "mls.toronto": {
+      "teamId": "mls.toronto",
+      "name": "Toronto FC",
+      "shortName": "Toronto",
+      "code": "TOR",
+      "forPerGame": 1.5789473684210527,
+      "againstPerGame": 2,
+      "gamesPlayed": 19,
+      "adjustedFor": 1.4625714411418653,
+      "adjustedAgainst": 1.598711020750333
     },
     "mls.philadelphia-union": {
       "teamId": "mls.philadelphia-union",
@@ -161,8 +150,8 @@
       "forPerGame": 2.272727272727273,
       "againstPerGame": 1.1818181818181819,
       "gamesPlayed": 22,
-      "adjustedFor": 1.8014934186430858,
-      "adjustedAgainst": 1.1453032314187828
+      "adjustedFor": 1.7964564915335213,
+      "adjustedAgainst": 1.1443818304830629
     },
     "mls.new-york-red-bulls": {
       "teamId": "mls.new-york-red-bulls",
@@ -172,8 +161,8 @@
       "forPerGame": 1.2105263157894737,
       "againstPerGame": 1.5789473684210527,
       "gamesPlayed": 19,
-      "adjustedFor": 1.2125763274524877,
-      "adjustedAgainst": 1.334259038952366
+      "adjustedFor": 1.2113355508034314,
+      "adjustedAgainst": 1.3359715993088876
     },
     "mls.columbus-crew": {
       "teamId": "mls.columbus-crew",
@@ -183,8 +172,8 @@
       "forPerGame": 1.9545454545454546,
       "againstPerGame": 1.4090909090909092,
       "gamesPlayed": 22,
-      "adjustedFor": 1.651374731418895,
-      "adjustedAgainst": 1.238808541263945
+      "adjustedFor": 1.6462335373741734,
+      "adjustedAgainst": 1.2369819928197223
     },
     "mls.new-york-city": {
       "teamId": "mls.new-york-city",
@@ -194,8 +183,8 @@
       "forPerGame": 1.263157894736842,
       "againstPerGame": 1.263157894736842,
       "gamesPlayed": 19,
-      "adjustedFor": 1.2017514637043492,
-      "adjustedAgainst": 1.1682005448738024
+      "adjustedFor": 1.1977958041429424,
+      "adjustedAgainst": 1.165580260348142
     },
     "mls.cincinnati": {
       "teamId": "mls.cincinnati",
@@ -205,8 +194,8 @@
       "forPerGame": 1.608695652173913,
       "againstPerGame": 1.826086956521739,
       "gamesPlayed": 23,
-      "adjustedFor": 1.5030830682802074,
-      "adjustedAgainst": 1.459825852403526
+      "adjustedFor": 1.5038849308471647,
+      "adjustedAgainst": 1.4610213644853478
     },
     "mls.inter-miami": {
       "teamId": "mls.inter-miami",
@@ -216,8 +205,8 @@
       "forPerGame": 1.9523809523809523,
       "againstPerGame": 1.6666666666666667,
       "gamesPlayed": 21,
-      "adjustedFor": 1.6277017599458612,
-      "adjustedAgainst": 1.4237226444631517
+      "adjustedFor": 1.6225437275098444,
+      "adjustedAgainst": 1.421896354811312
     },
     "mls.charlotte": {
       "teamId": "mls.charlotte",
@@ -227,8 +216,8 @@
       "forPerGame": 2.130434782608696,
       "againstPerGame": 1.434782608695652,
       "gamesPlayed": 23,
-      "adjustedFor": 1.7283430194613136,
-      "adjustedAgainst": 1.2576219554388983
+      "adjustedFor": 1.7228986950187892,
+      "adjustedAgainst": 1.2549570214084802
     },
     "mls.houston-dynamo": {
       "teamId": "mls.houston-dynamo",
@@ -238,8 +227,8 @@
       "forPerGame": 1.2608695652173914,
       "againstPerGame": 1.173913043478261,
       "gamesPlayed": 23,
-      "adjustedFor": 1.1100291535200213,
-      "adjustedAgainst": 1.1386335707380357
+      "adjustedFor": 1.109816677572433,
+      "adjustedAgainst": 1.1411645606147105
     },
     "mls.dc-united": {
       "teamId": "mls.dc-united",
@@ -249,8 +238,8 @@
       "forPerGame": 0.9473684210526315,
       "againstPerGame": 1.894736842105263,
       "gamesPlayed": 19,
-      "adjustedFor": 1.025250200985844,
-      "adjustedAgainst": 1.5377586578603044
+      "adjustedFor": 1.0234421474346371,
+      "adjustedAgainst": 1.534283286252247
     },
     "mls.minnesota-united": {
       "teamId": "mls.minnesota-united",
@@ -260,8 +249,19 @@
       "forPerGame": 2,
       "againstPerGame": 1.894736842105263,
       "gamesPlayed": 19,
-      "adjustedFor": 1.6068293192190397,
-      "adjustedAgainst": 1.6086363730776005
+      "adjustedFor": 1.6064327234606404,
+      "adjustedAgainst": 1.6124897109169196
+    },
+    "mls.montreal": {
+      "teamId": "mls.montreal",
+      "name": "CF Montréal",
+      "shortName": "Montréal",
+      "code": "MON",
+      "forPerGame": 0.7894736842105263,
+      "againstPerGame": 2,
+      "gamesPlayed": 19,
+      "adjustedFor": 0.9420705906696174,
+      "adjustedAgainst": 1.5844544135249816
     },
     "mls.colorado-rapids": {
       "teamId": "mls.colorado-rapids",
@@ -271,8 +271,8 @@
       "forPerGame": 1.1578947368421053,
       "againstPerGame": 1.368421052631579,
       "gamesPlayed": 19,
-      "adjustedFor": 1.0758668469525154,
-      "adjustedAgainst": 1.3012519296213314
+      "adjustedFor": 1.0747376766583803,
+      "adjustedAgainst": 1.301870746856878
     },
     "mls.san-diego": {
       "teamId": "mls.san-diego",
@@ -282,8 +282,8 @@
       "forPerGame": 1.4210526315789473,
       "againstPerGame": 1.894736842105263,
       "gamesPlayed": 19,
-      "adjustedFor": 1.2901356953218162,
-      "adjustedAgainst": 1.5633983242137357
+      "adjustedFor": 1.2904078636107355,
+      "adjustedAgainst": 1.5659337227618897
     },
     "mls.austin": {
       "teamId": "mls.austin",
@@ -293,8 +293,8 @@
       "forPerGame": 1.2105263157894737,
       "againstPerGame": 1.7894736842105263,
       "gamesPlayed": 19,
-      "adjustedFor": 1.1753712467025548,
-      "adjustedAgainst": 1.5528317110814536
+      "adjustedFor": 1.176826714135624,
+      "adjustedAgainst": 1.5536790455551317
     },
     "mls.dallas": {
       "teamId": "mls.dallas",
@@ -304,8 +304,8 @@
       "forPerGame": 1.6818181818181819,
       "againstPerGame": 1.5,
       "gamesPlayed": 22,
-      "adjustedFor": 1.414088620512737,
-      "adjustedAgainst": 1.3009289338369847
+      "adjustedFor": 1.413453380680777,
+      "adjustedAgainst": 1.3038978976159987
     },
     "mls.san-jose-earthquakes": {
       "teamId": "mls.san-jose-earthquakes",
@@ -315,8 +315,8 @@
       "forPerGame": 1.391304347826087,
       "againstPerGame": 1.9565217391304348,
       "gamesPlayed": 23,
-      "adjustedFor": 1.3209522708409522,
-      "adjustedAgainst": 1.6761590088131226
+      "adjustedFor": 1.3203746968690162,
+      "adjustedAgainst": 1.6776039859169685
     },
     "mls.orlando-city": {
       "teamId": "mls.orlando-city",
@@ -326,8 +326,8 @@
       "forPerGame": 2.05,
       "againstPerGame": 1.85,
       "gamesPlayed": 20,
-      "adjustedFor": 1.6621663700737934,
-      "adjustedAgainst": 1.5346316846738888
+      "adjustedFor": 1.658038530305341,
+      "adjustedAgainst": 1.5321956561274706
     },
     "mls.real-salt-lake": {
       "teamId": "mls.real-salt-lake",
@@ -337,44 +337,11 @@
       "forPerGame": 1.2173913043478262,
       "againstPerGame": 1.608695652173913,
       "gamesPlayed": 23,
-      "adjustedFor": 1.1821288233044174,
-      "adjustedAgainst": 1.3511134222796306
+      "adjustedFor": 1.1851651264999303,
+      "adjustedAgainst": 1.3541767498761914
     }
   },
   "games": [
-    {
-      "id": "mls-2026-11-28-columbus-crew-inter-miami-8iiytl",
-      "league": "mls",
-      "season": "mls-2026",
-      "round": "League phase",
-      "phase": "League phase",
-      "startTime": "2026-11-28T01:00:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "mls.columbus-crew",
-        "league": "mls",
-        "name": "Columbus Crew",
-        "shortName": "Columbus Crew",
-        "code": "COL",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/295/?bg=transparent"
-      },
-      "away": {
-        "id": "mls.inter-miami",
-        "league": "mls",
-        "name": "Inter Miami CF",
-        "shortName": "Inter Miami",
-        "code": "INT",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/293/?bg=transparent"
-      },
-      "referee": "Drew Fischer",
-      "neutralSite": false,
-      "result": {
-        "home": 1,
-        "away": 0,
-        "observedAt": "2026-12-13T02:34:48.772Z",
-        "source": "pitchlab-feed"
-      }
-    },
     {
       "id": "mls-2026-11-28-real-salt-lake-vancouver-whit-uaet10",
       "league": "mls",
@@ -404,7 +371,7 @@
       "result": {
         "home": 0,
         "away": 1,
-        "observedAt": "2026-12-13T02:34:48.772Z",
+        "observedAt": "2026-12-14T01:16:57.485Z",
         "source": "pitchlab-feed"
       }
     },
@@ -437,7 +404,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-13T02:34:48.772Z",
+        "observedAt": "2026-12-14T01:16:57.485Z",
         "source": "pitchlab-feed"
       }
     },
@@ -470,7 +437,7 @@
       "result": {
         "home": 3,
         "away": 2,
-        "observedAt": "2026-12-13T02:34:48.772Z",
+        "observedAt": "2026-12-14T01:16:57.485Z",
         "source": "pitchlab-feed"
       }
     },
@@ -503,7 +470,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-12-13T02:34:48.772Z",
+        "observedAt": "2026-12-14T01:16:57.485Z",
         "source": "pitchlab-feed"
       }
     },
@@ -536,7 +503,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-12-13T02:34:48.772Z",
+        "observedAt": "2026-12-14T01:16:57.485Z",
         "source": "pitchlab-feed"
       }
     },
@@ -569,7 +536,7 @@
       "result": {
         "home": 4,
         "away": 1,
-        "observedAt": "2026-12-13T02:34:48.772Z",
+        "observedAt": "2026-12-14T01:16:57.485Z",
         "source": "pitchlab-feed"
       }
     },
@@ -602,7 +569,7 @@
       "result": {
         "home": 2,
         "away": 2,
-        "observedAt": "2026-12-13T02:34:48.772Z",
+        "observedAt": "2026-12-14T01:16:57.485Z",
         "source": "pitchlab-feed"
       }
     },
@@ -635,7 +602,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-13T02:34:48.772Z",
+        "observedAt": "2026-12-14T01:16:57.485Z",
         "source": "pitchlab-feed"
       }
     },
@@ -668,7 +635,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-12-13T02:34:48.772Z",
+        "observedAt": "2026-12-14T01:16:57.485Z",
         "source": "pitchlab-feed"
       }
     },
@@ -701,7 +668,7 @@
       "result": {
         "home": 3,
         "away": 1,
-        "observedAt": "2026-12-13T02:34:48.772Z",
+        "observedAt": "2026-12-14T01:16:57.485Z",
         "source": "pitchlab-feed"
       }
     },
@@ -735,7 +702,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-13T02:34:48.772Z",
+        "observedAt": "2026-12-14T01:16:57.485Z",
         "source": "pitchlab-feed"
       }
     },
@@ -769,7 +736,7 @@
       "result": {
         "home": 3,
         "away": 1,
-        "observedAt": "2026-12-13T02:34:48.772Z",
+        "observedAt": "2026-12-14T01:16:57.485Z",
         "source": "pitchlab-feed"
       }
     },
@@ -803,7 +770,7 @@
       "result": {
         "home": 0,
         "away": 2,
-        "observedAt": "2026-12-13T02:34:48.772Z",
+        "observedAt": "2026-12-14T01:16:57.485Z",
         "source": "pitchlab-feed"
       }
     },
@@ -837,7 +804,7 @@
       "result": {
         "home": 4,
         "away": 2,
-        "observedAt": "2026-12-13T02:34:48.772Z",
+        "observedAt": "2026-12-14T01:16:57.485Z",
         "source": "pitchlab-feed"
       }
     },
@@ -871,7 +838,7 @@
       "result": {
         "home": 2,
         "away": 0,
-        "observedAt": "2026-12-13T02:34:48.772Z",
+        "observedAt": "2026-12-14T01:16:57.485Z",
         "source": "pitchlab-feed"
       }
     },
@@ -883,7 +850,7 @@
       "round": "Western conference finals",
       "phase": "Western conference finals",
       "startTime": "2026-12-13T02:00:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "mls.vancouver-whitecaps",
         "league": "mls",
@@ -901,513 +868,16 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/274/?bg=transparent"
       },
       "referee": "Jon Freemon",
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 2,
+        "away": 0,
+        "observedAt": "2026-12-14T01:16:57.485Z",
+        "source": "pitchlab-feed"
+      }
     }
   ],
   "analyses": {
-    "mls-2026-11-28-columbus-crew-inter-miami-8iiytl": {
-      "game": "mls-2026-11-28-columbus-crew-inter-miami-8iiytl",
-      "model": {
-        "id": "pitchlab-statistical-mls",
-        "version": "2.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 2.33592153871069,
-        "away": 1.9276099072441462,
-        "total": 4.263531445954836,
-        "margin": 0.40831163146654403
-      },
-      "x12": [
-        0.47397129560905643,
-        0.2041650807320448,
-        0.3218636236588981
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Columbus Crew gana",
-          "p": 0.47397129560905643,
-          "fairOdds": 2.1098324081313677
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.2041650807320448,
-          "fairOdds": 4.897997230547195
-        },
-        {
-          "market": "h2h",
-          "selection": "Inter Miami gana",
-          "p": 0.3218636236588981,
-          "fairOdds": 3.1069059269020456
-        },
-        {
-          "market": "double_chance",
-          "selection": "Columbus Crew o empate",
-          "p": 0.6781363763411012,
-          "fairOdds": 1.4746296392408862
-        },
-        {
-          "market": "double_chance",
-          "selection": "Inter Miami o empate",
-          "p": 0.5260287043909428,
-          "fairOdds": 1.9010369427612133
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.7958349192679546,
-          "fairOdds": 1.2565419985841357
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.9297279614073329,
-          "fairOdds": 1.0755834410812986
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.7980178156399383,
-          "fairOdds": 1.2531048560589968
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.20198218436006166,
-          "fairOdds": 4.9509317030523805
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.6162377517868818,
-          "fairOdds": 1.622750305544146
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.3837622482131182,
-          "fairOdds": 2.605780023064334
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.7756541522304289,
-          "fairOdds": 1.2892343799416974
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.22434584776957112,
-          "fairOdds": 4.457403646833324
-        },
-        {
-          "market": "team_totals",
-          "selection": "Columbus Crew más de 1.5",
-          "line": 1.5,
-          "p": 0.6773343783820974,
-          "fairOdds": 1.4763756748751362
-        },
-        {
-          "market": "team_totals",
-          "selection": "Columbus Crew menos de 1.5",
-          "line": 1.5,
-          "p": 0.3226656216179026,
-          "fairOdds": 3.0991835913160592
-        },
-        {
-          "market": "team_totals",
-          "selection": "Inter Miami más de 1.5",
-          "line": 1.5,
-          "p": 0.5740433232001194,
-          "fairOdds": 1.7420287974526032
-        },
-        {
-          "market": "team_totals",
-          "selection": "Inter Miami menos de 1.5",
-          "line": 1.5,
-          "p": 0.4259566767998806,
-          "fairOdds": 2.3476565915406735
-        },
-        {
-          "market": "correct_score",
-          "selection": "2–1",
-          "p": 0.07401074006883843,
-          "fairOdds": 13.51155249994644
-        },
-        {
-          "market": "correct_score",
-          "selection": "2–2",
-          "p": 0.07133191789958213,
-          "fairOdds": 14.018969760602191
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–1",
-          "p": 0.06716953730926248,
-          "fairOdds": 14.88770118209677
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Columbus Crew gana",
-              "p": 0.47397129560905643,
-              "fairOdds": 2.1098324081313677
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.2041650807320448,
-              "fairOdds": 4.897997230547195
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Inter Miami gana",
-              "p": 0.3218636236588981,
-              "fairOdds": 3.1069059269020456
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Columbus Crew o empate",
-              "p": 0.6781363763411012,
-              "fairOdds": 1.4746296392408862
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Inter Miami o empate",
-              "p": 0.5260287043909428,
-              "fairOdds": 1.9010369427612133
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.7958349192679546,
-              "fairOdds": 1.2565419985841357
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.9297279614073329,
-              "fairOdds": 1.0755834410812986
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.7980178156399383,
-              "fairOdds": 1.2531048560589968
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.20198218436006166,
-              "fairOdds": 4.9509317030523805
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.6162377517868818,
-              "fairOdds": 1.622750305544146
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.3837622482131182,
-              "fairOdds": 2.605780023064334
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.7756541522304289,
-              "fairOdds": 1.2892343799416974
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.22434584776957112,
-              "fairOdds": 4.457403646833324
-            }
-          ]
-        },
-        {
-          "group": "Goles por equipo (1.5)",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "Columbus Crew más de 1.5",
-              "line": 1.5,
-              "p": 0.6773343783820974,
-              "fairOdds": 1.4763756748751362
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "Columbus Crew menos de 1.5",
-              "line": 1.5,
-              "p": 0.3226656216179026,
-              "fairOdds": 3.0991835913160592
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "Inter Miami más de 1.5",
-              "line": 1.5,
-              "p": 0.5740433232001194,
-              "fairOdds": 1.7420287974526032
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "Inter Miami menos de 1.5",
-              "line": 1.5,
-              "p": 0.4259566767998806,
-              "fairOdds": 2.3476565915406735
-            }
-          ]
-        },
-        {
-          "group": "Marcador exacto (más probables)",
-          "rows": [
-            {
-              "market": "correct_score",
-              "selection": "2-1",
-              "label": "2–1",
-              "p": 0.07401074006883843,
-              "fairOdds": 13.51155249994644
-            },
-            {
-              "market": "correct_score",
-              "selection": "2-2",
-              "label": "2–2",
-              "p": 0.07133191789958213,
-              "fairOdds": 14.018969760602191
-            },
-            {
-              "market": "correct_score",
-              "selection": "1-1",
-              "label": "1–1",
-              "p": 0.06716953730926248,
-              "fairOdds": 14.88770118209677
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 2,
-        "away": 1,
-        "p": 0.07401074006883843
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "1.90 goles/partido",
-          "detail": "25 % más que la media · 19 partidos"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.52 concedidos/partido",
-          "detail": "en la media de la liga · 19 partidos"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "1.93 goles/partido",
-          "detail": "33 % más que la media · ajustado por rival"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "1.45 concedidos/partido",
-          "detail": "4 % menos que la media · ajustado por rival"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "×1.23",
-          "detail": "estimada de 294 partidos"
-        },
-        {
-          "key": "uncertainty",
-          "label": "Intervalo 90%",
-          "value": "goles 3.2–5.8",
-          "detail": "local 26%–71% · 294 partidos"
-        },
-        {
-          "key": "home_position",
-          "label": "Posición local",
-          "value": "10.º · 31 pts",
-          "detail": "de 30 equipos"
-        },
-        {
-          "key": "away_position",
-          "label": "Posición visitante",
-          "value": "11.º · 29 pts",
-          "detail": "de 30 equipos"
-        },
-        {
-          "key": "home_form",
-          "label": "Forma local",
-          "value": "G-G-G-G-G · 15 pts",
-          "detail": "15 goles a favor · 5 en contra"
-        },
-        {
-          "key": "away_form",
-          "label": "Forma visitante",
-          "value": "G-P-E-G-E · 8 pts",
-          "detail": "10 goles a favor · 9 en contra"
-        }
-      ],
-      "steps": [
-        "Sincronizando MLS · corte 21 nov 2026, 04:14",
-        "Fuerza ajustada por rival · COL 1.25 / 0.96 · INT 1.33 / 1.01",
-        "Ponderando 259.8 partidos por antigüedad y calidad del rival",
-        "Proyección de goles 2.34 – 1.93 · total 4.26",
-        "Simulando 121 marcadores con incertidumbre del ajuste",
-        "20 mercados listos · marcador proyectado 2–1"
-      ],
-      "inputsAsOf": "2026-11-21T04:14:45.246Z",
-      "publishedAt": "2026-11-21T04:14:45.246Z",
-      "source": "pitchlab-football-v2",
-      "picks": [
-        {
-          "profile": "conservadora",
-          "market": "totals",
-          "selection": "over_1.5",
-          "label": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.9297279614073329,
-          "fairOdds": 1.0755834410812986
-        },
-        {
-          "profile": "intermedia",
-          "market": "double_chance",
-          "selection": "1x",
-          "label": "Columbus Crew o empate",
-          "p": 0.6781363763411012,
-          "fairOdds": 1.4746296392408862
-        },
-        {
-          "profile": "arriesgada",
-          "market": "h2h",
-          "selection": "home",
-          "label": "Columbus Crew gana",
-          "p": 0.47397129560905643,
-          "fairOdds": 2.1098324081313677
-        }
-      ],
-      "confidence": {
-        "score": 45,
-        "level": "media",
-        "reasons": [
-          "Muestra suficiente",
-          "Rango de incertidumbre amplio"
-        ]
-      },
-      "projectedScore": {
-        "home": 2,
-        "away": 1,
-        "p": 0.07401074006883843
-      },
-      "insights": {
-        "why": [
-          "Columbus Crew gana en 47% de los escenarios; el empate, en 20%.",
-          "Inter Miami anota 33 % más que la media.",
-          "Columbus Crew anota 25 % más que la media."
-        ],
-        "headToHead": [
-          {
-            "date": "2026-09-27",
-            "homeTeamId": "mls.columbus-crew",
-            "awayTeamId": "mls.inter-miami",
-            "homeGoals": 2,
-            "awayGoals": 1
-          },
-          {
-            "date": "2026-08-02",
-            "homeTeamId": "mls.inter-miami",
-            "awayTeamId": "mls.columbus-crew",
-            "homeGoals": 2,
-            "awayGoals": 2
-          }
-        ],
-        "restDays": {
-          "home": 21,
-          "away": 21
-        }
-      },
-      "picksAt": "2026-11-21T04:14:45.246Z",
-      "matchContext": {
-        "referee": "Drew Fischer",
-        "refereeStats": {
-          "country": "Canada",
-          "matches": 69,
-          "avgYellow": 3.84,
-          "avgRed": 0.12,
-          "avgFouls": 24.2,
-          "avgGoals": 3.06
-        },
-        "weather": {
-          "description": "cloudy",
-          "temperatureC": 3,
-          "windSpeedKmh": 42
-        },
-        "travelDistanceKm": 1558,
-        "halfTimeScore": {
-          "home": 0,
-          "away": 0
-        },
-        "stageName": "League phase",
-        "venueCity": "Columbus",
-        "venueCountry": "USA",
-        "venueCapacity": 20371
-      }
-    },
     "mls-2026-11-28-real-salt-lake-vancouver-whit-uaet10": {
       "game": "mls-2026-11-28-real-salt-lake-vancouver-whit-uaet10",
       "model": {
@@ -2981,11 +2451,11 @@
         "referee": "Rubiel Vazquez",
         "refereeStats": {
           "country": "USA",
-          "matches": 77,
-          "avgYellow": 3.53,
-          "avgRed": 0.13,
-          "avgFouls": 22.5,
-          "avgGoals": 3.18
+          "matches": 78,
+          "avgYellow": 3.59,
+          "avgRed": 0.14,
+          "avgFouls": 22.7,
+          "avgGoals": 3.19
         },
         "weather": {
           "description": "clear",
@@ -3484,11 +2954,11 @@
         "referee": "Pierre-Luc Lauziere",
         "refereeStats": {
           "country": "USA",
-          "matches": 66,
-          "avgYellow": 3.67,
-          "avgRed": 0.08,
-          "avgFouls": 23.6,
-          "avgGoals": 3.05
+          "matches": 67,
+          "avgYellow": 3.69,
+          "avgRed": 0.07,
+          "avgFouls": 23.7,
+          "avgGoals": 3.03
         },
         "weather": {
           "description": "cloudy",
@@ -3837,11 +3307,11 @@
         "referee": "Victor Rivas",
         "refereeStats": {
           "country": "USA",
-          "matches": 69,
-          "avgYellow": 4.72,
+          "matches": 70,
+          "avgYellow": 4.73,
           "avgRed": 0.26,
           "avgFouls": 23.7,
-          "avgGoals": 3.17
+          "avgGoals": 3.2
         },
         "weather": {
           "description": "rain",
@@ -4204,11 +3674,11 @@
         "referee": "Jon Freemon",
         "refereeStats": {
           "country": "USA",
-          "matches": 65,
-          "avgYellow": 4.58,
-          "avgRed": 0.17,
-          "avgFouls": 24.8,
-          "avgGoals": 3.23
+          "matches": 67,
+          "avgYellow": 4.6,
+          "avgRed": 0.18,
+          "avgFouls": 24.6,
+          "avgGoals": 3.22
         },
         "weather": {
           "description": "cloudy",
@@ -4719,11 +4189,11 @@
         "referee": "Guido Gonzales Jr",
         "refereeStats": {
           "country": "USA",
-          "matches": 69,
-          "avgYellow": 4.49,
-          "avgRed": 0.22,
-          "avgFouls": 24,
-          "avgGoals": 2.81
+          "matches": 70,
+          "avgYellow": 4.57,
+          "avgRed": 0.21,
+          "avgFouls": 24.1,
+          "avgGoals": 2.84
         },
         "weather": {
           "description": "clear",
@@ -5222,11 +4692,11 @@
         "referee": "Allen Chapman",
         "refereeStats": {
           "country": "USA",
-          "matches": 72,
-          "avgYellow": 3.26,
-          "avgRed": 0.12,
+          "matches": 73,
+          "avgYellow": 3.29,
+          "avgRed": 0.14,
           "avgFouls": 20.2,
-          "avgGoals": 3.17
+          "avgGoals": 3.19
         },
         "weather": {
           "description": "clear",
@@ -5739,11 +5209,11 @@
         "referee": "Pierre-Luc Lauziere",
         "refereeStats": {
           "country": "USA",
-          "matches": 66,
-          "avgYellow": 3.67,
-          "avgRed": 0.08,
-          "avgFouls": 23.6,
-          "avgGoals": 3.05
+          "matches": 67,
+          "avgYellow": 3.69,
+          "avgRed": 0.07,
+          "avgFouls": 23.7,
+          "avgGoals": 3.03
         },
         "weather": {
           "description": "clear",
@@ -7708,11 +7178,11 @@
         "referee": "Rubiel Vazquez",
         "refereeStats": {
           "country": "USA",
-          "matches": 77,
-          "avgYellow": 3.53,
-          "avgRed": 0.13,
-          "avgFouls": 22.5,
-          "avgGoals": 3.18
+          "matches": 78,
+          "avgYellow": 3.59,
+          "avgRed": 0.14,
+          "avgFouls": 22.7,
+          "avgGoals": 3.19
         },
         "weather": {
           "description": "cloudy",
@@ -8193,11 +7663,11 @@
         "referee": "Allen Chapman",
         "refereeStats": {
           "country": "USA",
-          "matches": 72,
-          "avgYellow": 3.26,
-          "avgRed": 0.12,
+          "matches": 73,
+          "avgYellow": 3.29,
+          "avgRed": 0.14,
           "avgFouls": 20.2,
-          "avgGoals": 3.17
+          "avgGoals": 3.19
         },
         "weather": {
           "description": "cloudy",
@@ -8693,15 +8163,20 @@
         "referee": "Jon Freemon",
         "refereeStats": {
           "country": "USA",
-          "matches": 65,
-          "avgYellow": 4.58,
-          "avgRed": 0.17,
-          "avgFouls": 24.8,
-          "avgGoals": 3.23
+          "matches": 67,
+          "avgYellow": 4.6,
+          "avgRed": 0.18,
+          "avgFouls": 24.6,
+          "avgGoals": 3.22
         },
         "weather": {
+          "description": "cloudy",
           "temperatureC": 3,
           "windSpeedKmh": 43
+        },
+        "halfTimeScore": {
+          "home": 1,
+          "away": 0
         },
         "stageName": "Western conference finals"
       }
@@ -8713,19 +8188,19 @@
       "name": "St.Louis City",
       "shortName": "St.Louis City",
       "code": "STL",
-      "played": 24,
+      "played": 25,
       "won": 14,
       "drawn": 5,
-      "lost": 5,
+      "lost": 6,
       "goalsFor": 50,
-      "goalsAgainst": 34,
+      "goalsAgainst": 36,
       "points": 47,
       "form": [
         "W",
-        "W",
         "L",
         "W",
-        "W"
+        "W",
+        "L"
       ]
     },
     {
@@ -8769,6 +8244,26 @@
       ]
     },
     {
+      "teamId": "mls.vancouver-whitecaps",
+      "name": "Vancouver Whitecaps",
+      "shortName": "Vancouver Whitecaps",
+      "code": "VAN",
+      "played": 24,
+      "won": 13,
+      "drawn": 5,
+      "lost": 6,
+      "goalsFor": 49,
+      "goalsAgainst": 24,
+      "points": 44,
+      "form": [
+        "W",
+        "W",
+        "W",
+        "W",
+        "W"
+      ]
+    },
+    {
       "teamId": "mls.nashville",
       "name": "Nashville SC",
       "shortName": "Nashville",
@@ -8806,26 +8301,6 @@
         "W",
         "W",
         "L"
-      ]
-    },
-    {
-      "teamId": "mls.vancouver-whitecaps",
-      "name": "Vancouver Whitecaps",
-      "shortName": "Vancouver Whitecaps",
-      "code": "VAN",
-      "played": 23,
-      "won": 12,
-      "drawn": 5,
-      "lost": 6,
-      "goalsFor": 47,
-      "goalsAgainst": 24,
-      "points": 41,
-      "form": [
-        "W",
-        "W",
-        "W",
-        "W",
-        "W"
       ]
     },
     {
@@ -9049,26 +8524,6 @@
       ]
     },
     {
-      "teamId": "mls.toronto",
-      "name": "Toronto FC",
-      "shortName": "Toronto",
-      "code": "TOR",
-      "played": 20,
-      "won": 6,
-      "drawn": 7,
-      "lost": 7,
-      "goalsFor": 30,
-      "goalsAgainst": 38,
-      "points": 25,
-      "form": [
-        "W",
-        "L",
-        "W",
-        "L",
-        "L"
-      ]
-    },
-    {
       "teamId": "mls.la-galaxy",
       "name": "LA Galaxy",
       "shortName": "LA Galaxy",
@@ -9085,6 +8540,26 @@
         "D",
         "D",
         "W",
+        "L"
+      ]
+    },
+    {
+      "teamId": "mls.toronto",
+      "name": "Toronto FC",
+      "shortName": "Toronto",
+      "code": "TOR",
+      "played": 19,
+      "won": 6,
+      "drawn": 6,
+      "lost": 7,
+      "goalsFor": 30,
+      "goalsAgainst": 38,
+      "points": 24,
+      "form": [
+        "W",
+        "L",
+        "W",
+        "L",
         "L"
       ]
     },
@@ -9293,13 +8768,13 @@
       "name": "CF Montréal",
       "shortName": "Montréal",
       "code": "MON",
-      "played": 20,
+      "played": 19,
       "won": 2,
-      "drawn": 6,
+      "drawn": 5,
       "lost": 12,
       "goalsFor": 15,
       "goalsAgainst": 38,
-      "points": 12,
+      "points": 11,
       "form": [
         "D",
         "L",

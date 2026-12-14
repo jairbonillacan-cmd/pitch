@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "bundesliga-2",
   "season": "2026/27",
-  "updatedAt": "2026-12-13T02:34:48.772Z",
+  "updatedAt": "2026-12-14T01:16:57.485Z",
   "matches": [
     {
       "id": "bundesliga-2-2026-08-07-bochum-hertha-bsc-1qv1vj",
@@ -1454,6 +1454,39 @@
       "awayTeam": "bundesliga-2.energie-cottbus",
       "homeScore": 3,
       "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "bundesliga-2-2026-12-13-osnabruck-st-pauli-x5i7ja",
+      "date": "2026-12-13",
+      "startTime": "2026-12-13T12:30:00.000Z",
+      "round": "Regular season · Matchday 15",
+      "homeTeam": "bundesliga-2.osnabruck",
+      "awayTeam": "bundesliga-2.st-pauli",
+      "homeScore": 0,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "bundesliga-2-2026-12-13-bochum-heidenheim-wtylr1",
+      "date": "2026-12-13",
+      "startTime": "2026-12-13T12:30:00.000Z",
+      "round": "Regular season · Matchday 15",
+      "homeTeam": "bundesliga-2.bochum",
+      "awayTeam": "bundesliga-2.heidenheim",
+      "homeScore": 4,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "bundesliga-2-2026-12-13-greuther-furth-wolfsburg-rdy1zh",
+      "date": "2026-12-13",
+      "startTime": "2026-12-13T12:30:00.000Z",
+      "round": "Regular season · Matchday 15",
+      "homeTeam": "bundesliga-2.greuther-furth",
+      "awayTeam": "bundesliga-2.wolfsburg",
+      "homeScore": 0,
+      "awayScore": 2,
       "neutralSite": false
     }
   ]

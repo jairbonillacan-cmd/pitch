@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "league": "nhl",
-  "observedAt": "2026-12-13T19:28:51.265Z",
+  "observedAt": "2026-12-14T01:16:23.655Z",
   "source": "espn-public-nhl",
   "coverageStatus": "ok",
   "entries": [
@@ -502,7 +502,7 @@
       "status": "Baja",
       "detail": "Lower Body",
       "injuryType": "Lower Body",
-      "returnDate": "2027-04-01",
+      "returnDate": "2027-04-06",
       "reportedAt": "2026-12-10T18:18:00.000Z"
     },
     {
@@ -666,16 +666,6 @@
       "reportedAt": "2026-11-15T23:51:00.000Z"
     },
     {
-      "teamId": "nhl.san-jose-sharks",
-      "player": "Kyle Keyser",
-      "position": "G",
-      "status": "Baja",
-      "detail": "Upper Body",
-      "injuryType": "Upper Body",
-      "returnDate": "2026-12-29",
-      "reportedAt": "2026-09-28T22:10:00.000Z"
-    },
-    {
       "teamId": "nhl.seattle-kraken",
       "player": "Mackie Samoskevich",
       "position": "RW",
@@ -694,16 +684,6 @@
       "injuryType": "Knee",
       "returnDate": "2027-05-01",
       "reportedAt": "2026-12-02T19:01:00.000Z"
-    },
-    {
-      "teamId": "nhl.st-louis-blues",
-      "player": "Robert Thomas",
-      "position": "C",
-      "status": "Duda",
-      "detail": "Lower Body",
-      "injuryType": "Lower Body",
-      "returnDate": "2026-12-13",
-      "reportedAt": "2026-12-13T14:25:00.000Z"
     },
     {
       "teamId": "nhl.st-louis-blues",

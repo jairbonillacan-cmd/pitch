@@ -1,46 +1,10 @@
 {
   "schemaVersion": 1,
   "league": "bundesliga-2",
-  "observedAt": "2026-12-13T02:34:48.772Z",
+  "observedAt": "2026-12-14T01:16:57.485Z",
   "source": "pitchlab-availability",
   "coverageStatus": "ok",
   "entries": [
-    {
-      "teamId": "bundesliga-2.magdeburg",
-      "player": "Lubambo Musonda",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "Achilles Tendon Injury",
-      "injuryType": "Achilles Tendon Injury",
-      "reportedAt": "2026-12-13T02:34:48.772Z"
-    },
-    {
-      "teamId": "bundesliga-2.sg-dynamo-dresden",
-      "player": "Brooklyn Kevin Ezeh",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "Physical Discomfort",
-      "injuryType": "Physical Discomfort",
-      "reportedAt": "2026-12-13T02:34:48.772Z"
-    },
-    {
-      "teamId": "bundesliga-2.sg-dynamo-dresden",
-      "player": "Kenneth Schmidt",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "Cruciate Ligament Injury",
-      "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-12-13T02:34:48.772Z"
-    },
-    {
-      "teamId": "bundesliga-2.sg-dynamo-dresden",
-      "player": "Luca Herrmann",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Physical Discomfort",
-      "injuryType": "Physical Discomfort",
-      "reportedAt": "2026-12-13T02:34:48.772Z"
-    },
     {
       "teamId": "bundesliga-2.karlsruher",
       "player": "Moritz Broschinski",
@@ -48,7 +12,7 @@
       "status": "Baja",
       "detail": "Ankle Injury",
       "injuryType": "Ankle Injury",
-      "reportedAt": "2026-12-13T02:34:48.772Z"
+      "reportedAt": "2026-12-14T01:16:57.485Z"
     },
     {
       "teamId": "bundesliga-2.nurnberg",
@@ -57,7 +21,7 @@
       "status": "Baja",
       "detail": "Unknown",
       "injuryType": "Unknown",
-      "reportedAt": "2026-12-13T02:34:48.772Z"
+      "reportedAt": "2026-12-14T01:16:57.485Z"
     },
     {
       "teamId": "bundesliga-2.nurnberg",
@@ -66,7 +30,34 @@
       "status": "Baja",
       "detail": "Dislocated Shoulder",
       "injuryType": "Dislocated Shoulder",
-      "reportedAt": "2026-12-13T02:34:48.772Z"
+      "reportedAt": "2026-12-14T01:16:57.485Z"
+    },
+    {
+      "teamId": "bundesliga-2.bochum",
+      "player": "Charalampos Drakas",
+      "position": "Delantero",
+      "status": "Baja",
+      "detail": "Unknown",
+      "injuryType": "Unknown",
+      "reportedAt": "2026-12-14T01:16:57.485Z"
+    },
+    {
+      "teamId": "bundesliga-2.kaiserslautern",
+      "player": "Leon Robinson",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Foot Injury",
+      "injuryType": "Foot Injury",
+      "reportedAt": "2026-12-14T01:16:57.485Z"
+    },
+    {
+      "teamId": "bundesliga-2.greuther-furth",
+      "player": "Maxim Dal",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Shoulder Injury",
+      "injuryType": "Shoulder Injury",
+      "reportedAt": "2026-12-14T01:16:57.485Z"
     }
   ]
 }

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "laliga",
   "season": "laliga-2026-27",
-  "updatedAt": "2026-12-13T19:29:27.274Z",
+  "updatedAt": "2026-12-14T01:24:11.761Z",
   "matches": [
     {
       "id": "laliga-2026-27-md1-alaves-getafe",
@@ -2007,6 +2007,17 @@
       "homeTeam": "laliga.real-sociedad",
       "awayTeam": "laliga.getafe",
       "homeScore": 2,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "laliga-2026-27-md16-real-madrid-osasuna",
+      "date": "2026-12-13",
+      "startTime": "2026-12-13T20:00:00.000Z",
+      "round": "Jornada 16",
+      "homeTeam": "laliga.real-madrid",
+      "awayTeam": "laliga.osasuna",
+      "homeScore": 5,
       "awayScore": 0,
       "neutralSite": false
     }

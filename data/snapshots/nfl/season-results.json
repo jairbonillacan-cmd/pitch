@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "nfl",
   "season": "nfl-2026",
-  "updatedAt": "2026-12-13T19:29:27.274Z",
+  "updatedAt": "2026-12-14T01:24:11.761Z",
   "matches": [
     {
       "id": "nfl-2026-w1-new-england-patriots-seattle-seahawks",
@@ -2136,6 +2136,138 @@
       "awayTeam": "nfl.minnesota-vikings",
       "homeScore": 9,
       "awayScore": 10,
+      "neutralSite": false
+    },
+    {
+      "id": "nfl-2026-w14-tampa-bay-buccaneers-baltimore-ravens",
+      "date": "2026-12-13",
+      "startTime": "2026-12-13T18:00:00.000Z",
+      "round": "Semana 14",
+      "homeTeam": "nfl.baltimore-ravens",
+      "awayTeam": "nfl.tampa-bay-buccaneers",
+      "homeScore": 32,
+      "awayScore": 33,
+      "neutralSite": false
+    },
+    {
+      "id": "nfl-2026-w14-new-orleans-saints-carolina-panthers",
+      "date": "2026-12-13",
+      "startTime": "2026-12-13T18:00:00.000Z",
+      "round": "Semana 14",
+      "homeTeam": "nfl.carolina-panthers",
+      "awayTeam": "nfl.new-orleans-saints",
+      "homeScore": 52,
+      "awayScore": 35,
+      "neutralSite": false
+    },
+    {
+      "id": "nfl-2026-w14-atlanta-falcons-cleveland-browns",
+      "date": "2026-12-13",
+      "startTime": "2026-12-13T18:00:00.000Z",
+      "round": "Semana 14",
+      "homeTeam": "nfl.cleveland-browns",
+      "awayTeam": "nfl.atlanta-falcons",
+      "homeScore": 27,
+      "awayScore": 13,
+      "neutralSite": false
+    },
+    {
+      "id": "nfl-2026-w14-tennessee-titans-detroit-lions",
+      "date": "2026-12-13",
+      "startTime": "2026-12-13T18:00:00.000Z",
+      "round": "Semana 14",
+      "homeTeam": "nfl.detroit-lions",
+      "awayTeam": "nfl.tennessee-titans",
+      "homeScore": 31,
+      "awayScore": 24,
+      "neutralSite": false
+    },
+    {
+      "id": "nfl-2026-w14-chicago-bears-miami-dolphins",
+      "date": "2026-12-13",
+      "startTime": "2026-12-13T18:00:00.000Z",
+      "round": "Semana 14",
+      "homeTeam": "nfl.miami-dolphins",
+      "awayTeam": "nfl.chicago-bears",
+      "homeScore": 23,
+      "awayScore": 29,
+      "neutralSite": false
+    },
+    {
+      "id": "nfl-2026-w14-denver-broncos-new-york-jets",
+      "date": "2026-12-13",
+      "startTime": "2026-12-13T18:00:00.000Z",
+      "round": "Semana 14",
+      "homeTeam": "nfl.new-york-jets",
+      "awayTeam": "nfl.denver-broncos",
+      "homeScore": 22,
+      "awayScore": 24,
+      "neutralSite": false
+    },
+    {
+      "id": "nfl-2026-w14-indianapolis-colts-philadelphia-eagles",
+      "date": "2026-12-13",
+      "startTime": "2026-12-13T18:00:00.000Z",
+      "round": "Semana 14",
+      "homeTeam": "nfl.philadelphia-eagles",
+      "awayTeam": "nfl.indianapolis-colts",
+      "homeScore": 0,
+      "awayScore": 27,
+      "neutralSite": false
+    },
+    {
+      "id": "nfl-2026-w14-houston-texans-washington-commanders",
+      "date": "2026-12-13",
+      "startTime": "2026-12-13T18:00:00.000Z",
+      "round": "Semana 14",
+      "homeTeam": "nfl.washington-commanders",
+      "awayTeam": "nfl.houston-texans",
+      "homeScore": 22,
+      "awayScore": 19,
+      "neutralSite": false
+    },
+    {
+      "id": "nfl-2026-w14-kansas-city-chiefs-cincinnati-bengals",
+      "date": "2026-12-13",
+      "startTime": "2026-12-13T18:00:00.000Z",
+      "round": "Semana 14",
+      "homeTeam": "nfl.cincinnati-bengals",
+      "awayTeam": "nfl.kansas-city-chiefs",
+      "homeScore": 30,
+      "awayScore": 20,
+      "neutralSite": false
+    },
+    {
+      "id": "nfl-2026-w14-los-angeles-chargers-las-vegas-raiders",
+      "date": "2026-12-13",
+      "startTime": "2026-12-13T21:05:00.000Z",
+      "round": "Semana 14",
+      "homeTeam": "nfl.las-vegas-raiders",
+      "awayTeam": "nfl.los-angeles-chargers",
+      "homeScore": 18,
+      "awayScore": 41,
+      "neutralSite": false
+    },
+    {
+      "id": "nfl-2026-w14-new-york-giants-seattle-seahawks",
+      "date": "2026-12-13",
+      "startTime": "2026-12-13T21:25:00.000Z",
+      "round": "Semana 14",
+      "homeTeam": "nfl.seattle-seahawks",
+      "awayTeam": "nfl.new-york-giants",
+      "homeScore": 38,
+      "awayScore": 10,
+      "neutralSite": false
+    },
+    {
+      "id": "nfl-2026-w14-los-angeles-rams-san-francisco-49ers",
+      "date": "2026-12-13",
+      "startTime": "2026-12-13T21:25:00.000Z",
+      "round": "Semana 14",
+      "homeTeam": "nfl.san-francisco-49ers",
+      "awayTeam": "nfl.los-angeles-rams",
+      "homeScore": 27,
+      "awayScore": 12,
       "neutralSite": false
     }
   ]

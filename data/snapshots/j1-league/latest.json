@@ -4,8 +4,8 @@
   "logoUrl": "https://sports.bzzoiro.com/img/league/49/?bg=transparent",
   "season": "j1-league-2026",
   "seasonLabel": "2026",
-  "periodLabel": "Regular season · Matchday 17",
-  "updatedAt": "2026-12-13T02:34:48.772Z",
+  "periodLabel": "Regular season · Matchday 18",
+  "updatedAt": "2026-12-14T01:16:57.485Z",
   "source": "pitchlab-football-v2",
   "provenance": "derived",
   "isDemo": false,
@@ -15,22 +15,22 @@
       "name": "Yokohama F. Marinos",
       "shortName": "Yokohama F. Marinos",
       "code": "YOK",
-      "forPerGame": 1.4444444444444444,
-      "againstPerGame": 1.0555555555555556,
-      "gamesPlayed": 18,
-      "adjustedFor": 1.2812468590838129,
-      "adjustedAgainst": 1.0226740757458204
+      "forPerGame": 1.4210526315789473,
+      "againstPerGame": 1,
+      "gamesPlayed": 19,
+      "adjustedFor": 1.2669858922764277,
+      "adjustedAgainst": 0.996133706732398
     },
     "j1-league.kashima-antlers": {
       "teamId": "j1-league.kashima-antlers",
       "name": "Kashima Antlers",
       "shortName": "Kashima Antlers",
       "code": "KAS",
-      "forPerGame": 1.9411764705882353,
-      "againstPerGame": 1.7058823529411764,
-      "gamesPlayed": 17,
-      "adjustedFor": 1.5286729814808255,
-      "adjustedAgainst": 1.4617097250173383
+      "forPerGame": 1.8888888888888888,
+      "againstPerGame": 1.7777777777777777,
+      "gamesPlayed": 18,
+      "adjustedFor": 1.5320206200857294,
+      "adjustedAgainst": 1.4975425917404075
     },
     "j1-league.gamba-osaka": {
       "teamId": "j1-league.gamba-osaka",
@@ -40,19 +40,19 @@
       "forPerGame": 1.0555555555555556,
       "againstPerGame": 1.4444444444444444,
       "gamesPlayed": 18,
-      "adjustedFor": 1.0386451221023576,
-      "adjustedAgainst": 1.259941584618486
+      "adjustedFor": 1.0436797256461023,
+      "adjustedAgainst": 1.2661440488359872
     },
     "j1-league.urawa-red-diamonds": {
       "teamId": "j1-league.urawa-red-diamonds",
       "name": "Urawa Red Diamonds",
       "shortName": "Urawa Red Diamonds",
       "code": "URA",
-      "forPerGame": 1.4444444444444444,
-      "againstPerGame": 1.8888888888888888,
-      "gamesPlayed": 18,
-      "adjustedFor": 1.2766542359619162,
-      "adjustedAgainst": 1.5126684393921779
+      "forPerGame": 1.368421052631579,
+      "againstPerGame": 1.9473684210526316,
+      "gamesPlayed": 19,
+      "adjustedFor": 1.2263307844780993,
+      "adjustedAgainst": 1.5658079259237325
     },
     "j1-league.nagoya-grampus": {
       "teamId": "j1-league.nagoya-grampus",
@@ -60,10 +60,10 @@
       "shortName": "Nagoya Grampus",
       "code": "NAG",
       "forPerGame": 1,
-      "againstPerGame": 1.3333333333333333,
-      "gamesPlayed": 18,
-      "adjustedFor": 1.0128108302309,
-      "adjustedAgainst": 1.1556751108048293
+      "againstPerGame": 1.3157894736842106,
+      "gamesPlayed": 19,
+      "adjustedFor": 1.0075677899704085,
+      "adjustedAgainst": 1.1675889112563818
     },
     "j1-league.shimizu-s-pulse": {
       "teamId": "j1-league.shimizu-s-pulse",
@@ -73,41 +73,41 @@
       "forPerGame": 0.8947368421052632,
       "againstPerGame": 1.5789473684210527,
       "gamesPlayed": 19,
-      "adjustedFor": 0.9577408036409806,
-      "adjustedAgainst": 1.3617290081234583
+      "adjustedFor": 0.9631448862665897,
+      "adjustedAgainst": 1.372282374134327
     },
     "j1-league.kashiwa-reysol": {
       "teamId": "j1-league.kashiwa-reysol",
       "name": "Kashiwa Reysol",
       "shortName": "Kashiwa Reysol",
       "code": "KAS",
-      "forPerGame": 2.0588235294117645,
-      "againstPerGame": 1.2941176470588236,
-      "gamesPlayed": 17,
-      "adjustedFor": 1.6100559698276498,
-      "adjustedAgainst": 1.178618163369696
+      "forPerGame": 1.9444444444444444,
+      "againstPerGame": 1.2222222222222223,
+      "gamesPlayed": 18,
+      "adjustedFor": 1.5627852977366976,
+      "adjustedAgainst": 1.1349054921639519
     },
     "j1-league.mito-hollyhock": {
       "teamId": "j1-league.mito-hollyhock",
       "name": "Mito Hollyhock",
       "shortName": "Mito Hollyhock",
       "code": "MIT",
-      "forPerGame": 0.9444444444444444,
-      "againstPerGame": 1.5555555555555556,
-      "gamesPlayed": 18,
-      "adjustedFor": 0.9638384251466319,
-      "adjustedAgainst": 1.3147122081586164
+      "forPerGame": 0.9473684210526315,
+      "againstPerGame": 1.5263157894736843,
+      "gamesPlayed": 19,
+      "adjustedFor": 0.9726890696162592,
+      "adjustedAgainst": 1.3140843450172506
     },
     "j1-league.tokyo": {
       "teamId": "j1-league.tokyo",
       "name": "FC Tokyo",
       "shortName": "Tokyo",
       "code": "TOK",
-      "forPerGame": 2.2222222222222223,
-      "againstPerGame": 0.6111111111111112,
-      "gamesPlayed": 18,
-      "adjustedFor": 1.726086088248159,
-      "adjustedAgainst": 0.7659558950924267
+      "forPerGame": 2.263157894736842,
+      "againstPerGame": 0.631578947368421,
+      "gamesPlayed": 19,
+      "adjustedFor": 1.7782225301379615,
+      "adjustedAgainst": 0.7827362300208728
     },
     "j1-league.machida-zelvia": {
       "teamId": "j1-league.machida-zelvia",
@@ -117,8 +117,8 @@
       "forPerGame": 2.0555555555555554,
       "againstPerGame": 0.7222222222222222,
       "gamesPlayed": 18,
-      "adjustedFor": 1.598842139811678,
-      "adjustedAgainst": 0.8552923232020142
+      "adjustedFor": 1.6145824948622933,
+      "adjustedAgainst": 0.8593440335657039
     },
     "j1-league.cerezo-osaka": {
       "teamId": "j1-league.cerezo-osaka",
@@ -128,30 +128,30 @@
       "forPerGame": 1.105263157894737,
       "againstPerGame": 1.9473684210526316,
       "gamesPlayed": 19,
-      "adjustedFor": 1.0913579028206597,
-      "adjustedAgainst": 1.5926864922976833
+      "adjustedFor": 1.0989484453030915,
+      "adjustedAgainst": 1.6050851253761516
     },
     "j1-league.fagiano-okayama": {
       "teamId": "j1-league.fagiano-okayama",
       "name": "Fagiano Okayama",
       "shortName": "Fagiano Okayama",
       "code": "FAG",
-      "forPerGame": 1.1666666666666667,
-      "againstPerGame": 1.3333333333333333,
-      "gamesPlayed": 18,
-      "adjustedFor": 1.1205683516167444,
-      "adjustedAgainst": 1.1958409185682608
+      "forPerGame": 1.105263157894737,
+      "againstPerGame": 1.263157894736842,
+      "gamesPlayed": 19,
+      "adjustedFor": 1.0781805400298898,
+      "adjustedAgainst": 1.1464074465125973
     },
     "j1-league.avispa-fukuoka": {
       "teamId": "j1-league.avispa-fukuoka",
       "name": "Avispa Fukuoka",
       "shortName": "Avispa Fukuoka",
       "code": "AVI",
-      "forPerGame": 0.8333333333333334,
-      "againstPerGame": 1.6666666666666667,
-      "gamesPlayed": 18,
-      "adjustedFor": 0.8895473872364517,
-      "adjustedAgainst": 1.4047034761669779
+      "forPerGame": 0.8421052631578947,
+      "againstPerGame": 1.736842105263158,
+      "gamesPlayed": 19,
+      "adjustedFor": 0.9088412381709775,
+      "adjustedAgainst": 1.452353610548588
     },
     "j1-league.vissel-kobe": {
       "teamId": "j1-league.vissel-kobe",
@@ -161,30 +161,30 @@
       "forPerGame": 1.6666666666666667,
       "againstPerGame": 1.1111111111111112,
       "gamesPlayed": 18,
-      "adjustedFor": 1.4158176808669836,
-      "adjustedAgainst": 1.0937126065767528
+      "adjustedFor": 1.4288877730054759,
+      "adjustedAgainst": 1.1003270734879411
     },
     "j1-league.sanfrecce-hiroshima": {
       "teamId": "j1-league.sanfrecce-hiroshima",
       "name": "Sanfrecce Hiroshima",
       "shortName": "Sanfrecce Hiroshima",
       "code": "SAN",
-      "forPerGame": 2.0555555555555554,
+      "forPerGame": 2.1052631578947367,
       "againstPerGame": 1,
-      "gamesPlayed": 18,
-      "adjustedFor": 1.6429860125890994,
-      "adjustedAgainst": 1.0287221220506846
+      "gamesPlayed": 19,
+      "adjustedFor": 1.679407094673903,
+      "adjustedAgainst": 1.0268615525767584
     },
     "j1-league.jef-united-chiba": {
       "teamId": "j1-league.jef-united-chiba",
       "name": "JEF United Chiba",
       "shortName": "JEF United Chiba",
       "code": "JEF",
-      "forPerGame": 1.2222222222222223,
-      "againstPerGame": 1.7222222222222223,
-      "gamesPlayed": 18,
-      "adjustedFor": 1.167828284150998,
-      "adjustedAgainst": 1.413923898976038
+      "forPerGame": 1.3157894736842106,
+      "againstPerGame": 1.6842105263157894,
+      "gamesPlayed": 19,
+      "adjustedFor": 1.2391427269003719,
+      "adjustedAgainst": 1.400045446989021
     },
     "j1-league.tokyo-verdy": {
       "teamId": "j1-league.tokyo-verdy",
@@ -194,282 +194,44 @@
       "forPerGame": 0.7368421052631579,
       "againstPerGame": 1.4736842105263157,
       "gamesPlayed": 19,
-      "adjustedFor": 0.8520728968070507,
-      "adjustedAgainst": 1.2819089298598554
+      "adjustedFor": 0.8560565040307451,
+      "adjustedAgainst": 1.291118627848964
     },
     "j1-league.kawasaki-frontale": {
       "teamId": "j1-league.kawasaki-frontale",
       "name": "Kawasaki Frontale",
       "shortName": "Kawasaki Frontale",
       "code": "KAW",
-      "forPerGame": 1.7777777777777777,
-      "againstPerGame": 1.5555555555555556,
-      "gamesPlayed": 18,
-      "adjustedFor": 1.4817815295874628,
-      "adjustedAgainst": 1.3401485952038394
+      "forPerGame": 1.8421052631578947,
+      "againstPerGame": 1.4736842105263157,
+      "gamesPlayed": 19,
+      "adjustedFor": 1.5336195981140541,
+      "adjustedAgainst": 1.2928364045973244
     },
     "j1-league.v-varen-nagasaki": {
       "teamId": "j1-league.v-varen-nagasaki",
       "name": "V-Varen Nagasaki",
       "shortName": "V-Varen Nagasaki",
       "code": "VVA",
-      "forPerGame": 1.1111111111111112,
-      "againstPerGame": 1.5,
-      "gamesPlayed": 18,
-      "adjustedFor": 1.06690019384453,
-      "adjustedAgainst": 1.2856851601590193
+      "forPerGame": 1.0526315789473684,
+      "againstPerGame": 1.4736842105263157,
+      "gamesPlayed": 19,
+      "adjustedFor": 1.039921904212842,
+      "adjustedAgainst": 1.2727892409296728
     },
     "j1-league.kyoto-sanga": {
       "teamId": "j1-league.kyoto-sanga",
       "name": "Kyoto Sanga FC",
       "shortName": "Kyoto Sanga",
       "code": "KYO",
-      "forPerGame": 1.4705882352941178,
-      "againstPerGame": 1.5294117647058822,
-      "gamesPlayed": 17,
-      "adjustedFor": 1.301813802906183,
-      "adjustedAgainst": 1.306785384943459
+      "forPerGame": 1.4444444444444444,
+      "againstPerGame": 1.6111111111111112,
+      "gamesPlayed": 18,
+      "adjustedFor": 1.2834339733726434,
+      "adjustedAgainst": 1.3827850711186322
     }
   },
   "games": [
-    {
-      "id": "j1-league-2026-11-29-nagoya-grampus-avispa-fukuoka-kkinp9",
-      "league": "j1-league",
-      "season": "j1-league-2026",
-      "week": 17,
-      "round": "Regular season · Matchday 17",
-      "phase": "Regular season",
-      "startTime": "2026-11-29T06:00:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "j1-league.nagoya-grampus",
-        "league": "j1-league",
-        "name": "Nagoya Grampus",
-        "shortName": "Nagoya Grampus",
-        "code": "NAG",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/1942/?bg=transparent"
-      },
-      "away": {
-        "id": "j1-league.avispa-fukuoka",
-        "league": "j1-league",
-        "name": "Avispa Fukuoka",
-        "shortName": "Avispa Fukuoka",
-        "code": "AVI",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/1940/?bg=transparent"
-      },
-      "referee": "Futoshi Nakamura",
-      "neutralSite": false,
-      "result": {
-        "home": 1,
-        "away": 0,
-        "observedAt": "2026-12-13T02:34:48.772Z",
-        "source": "pitchlab-feed"
-      }
-    },
-    {
-      "id": "j1-league-2026-11-29-kawasaki-front-gamba-osaka-l8utko",
-      "league": "j1-league",
-      "season": "j1-league-2026",
-      "week": 17,
-      "round": "Regular season · Matchday 17",
-      "phase": "Regular season",
-      "startTime": "2026-11-29T06:00:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "j1-league.kawasaki-frontale",
-        "league": "j1-league",
-        "name": "Kawasaki Frontale",
-        "shortName": "Kawasaki Frontale",
-        "code": "KAW",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/1944/?bg=transparent"
-      },
-      "away": {
-        "id": "j1-league.gamba-osaka",
-        "league": "j1-league",
-        "name": "Gamba Osaka",
-        "shortName": "Gamba Osaka",
-        "code": "GAM",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/1939/?bg=transparent"
-      },
-      "referee": "Koei Koya",
-      "neutralSite": false,
-      "result": {
-        "home": 1,
-        "away": 2,
-        "observedAt": "2026-12-13T02:34:48.772Z",
-        "source": "pitchlab-feed"
-      }
-    },
-    {
-      "id": "j1-league-2026-11-29-machida-zelvia-tokyo-verdy-7gqx22",
-      "league": "j1-league",
-      "season": "j1-league-2026",
-      "week": 17,
-      "round": "Regular season · Matchday 17",
-      "phase": "Regular season",
-      "startTime": "2026-11-29T07:00:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "j1-league.machida-zelvia",
-        "league": "j1-league",
-        "name": "Machida Zelvia",
-        "shortName": "Machida Zelvia",
-        "code": "MAC",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/1929/?bg=transparent"
-      },
-      "away": {
-        "id": "j1-league.tokyo-verdy",
-        "league": "j1-league",
-        "name": "Tokyo Verdy",
-        "shortName": "Tokyo Verdy",
-        "code": "TOK",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/1946/?bg=transparent"
-      },
-      "referee": "Koichiro Fukushima",
-      "neutralSite": false,
-      "result": {
-        "home": 4,
-        "away": 1,
-        "observedAt": "2026-12-13T02:34:48.772Z",
-        "source": "pitchlab-feed"
-      }
-    },
-    {
-      "id": "j1-league-2026-12-04-tokyo-kawasaki-front-v28i2q",
-      "league": "j1-league",
-      "season": "j1-league-2026",
-      "week": 18,
-      "round": "Regular season · Matchday 18",
-      "phase": "Regular season",
-      "startTime": "2026-12-04T09:30:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "j1-league.tokyo",
-        "league": "j1-league",
-        "name": "FC Tokyo",
-        "shortName": "Tokyo",
-        "code": "TOK",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/1936/?bg=transparent"
-      },
-      "away": {
-        "id": "j1-league.kawasaki-frontale",
-        "league": "j1-league",
-        "name": "Kawasaki Frontale",
-        "shortName": "Kawasaki Frontale",
-        "code": "KAW",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/1944/?bg=transparent"
-      },
-      "referee": "Akihiko Ikeuchi",
-      "neutralSite": false,
-      "result": {
-        "home": 1,
-        "away": 0,
-        "observedAt": "2026-12-13T02:34:48.772Z",
-        "source": "pitchlab-feed"
-      }
-    },
-    {
-      "id": "j1-league-2026-12-05-jef-united-chi-kashima-antler-y4r0uh",
-      "league": "j1-league",
-      "season": "j1-league-2026",
-      "week": 18,
-      "round": "Regular season · Matchday 18",
-      "phase": "Regular season",
-      "startTime": "2026-12-05T04:00:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "j1-league.jef-united-chiba",
-        "league": "j1-league",
-        "name": "JEF United Chiba",
-        "shortName": "JEF United Chiba",
-        "code": "JEF",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/1934/?bg=transparent"
-      },
-      "away": {
-        "id": "j1-league.kashima-antlers",
-        "league": "j1-league",
-        "name": "Kashima Antlers",
-        "shortName": "Kashima Antlers",
-        "code": "KAS",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/1937/?bg=transparent"
-      },
-      "referee": "Futoshi Nakamura",
-      "neutralSite": false,
-      "result": {
-        "home": 3,
-        "away": 2,
-        "observedAt": "2026-12-13T02:34:48.772Z",
-        "source": "pitchlab-feed"
-      }
-    },
-    {
-      "id": "j1-league-2026-12-05-urawa-red-diam-nagoya-grampus-rwyoyw",
-      "league": "j1-league",
-      "season": "j1-league-2026",
-      "week": 18,
-      "round": "Regular season · Matchday 18",
-      "phase": "Regular season",
-      "startTime": "2026-12-05T05:00:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "j1-league.urawa-red-diamonds",
-        "league": "j1-league",
-        "name": "Urawa Red Diamonds",
-        "shortName": "Urawa Red Diamonds",
-        "code": "URA",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/1935/?bg=transparent"
-      },
-      "away": {
-        "id": "j1-league.nagoya-grampus",
-        "league": "j1-league",
-        "name": "Nagoya Grampus",
-        "shortName": "Nagoya Grampus",
-        "code": "NAG",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/1942/?bg=transparent"
-      },
-      "referee": "Takafumi Mikuriya",
-      "neutralSite": false,
-      "result": {
-        "home": 0,
-        "away": 0,
-        "observedAt": "2026-12-13T02:34:48.772Z",
-        "source": "pitchlab-feed"
-      }
-    },
-    {
-      "id": "j1-league-2026-12-05-tokyo-verdy-kyoto-sanga-of52wd",
-      "league": "j1-league",
-      "season": "j1-league-2026",
-      "week": 18,
-      "round": "Regular season · Matchday 18",
-      "phase": "Regular season",
-      "startTime": "2026-12-05T05:00:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "j1-league.tokyo-verdy",
-        "league": "j1-league",
-        "name": "Tokyo Verdy",
-        "shortName": "Tokyo Verdy",
-        "code": "TOK",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/1946/?bg=transparent"
-      },
-      "away": {
-        "id": "j1-league.kyoto-sanga",
-        "league": "j1-league",
-        "name": "Kyoto Sanga FC",
-        "shortName": "Kyoto Sanga",
-        "code": "KYO",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/1930/?bg=transparent"
-      },
-      "referee": "Hayato Shimizu",
-      "neutralSite": false,
-      "result": {
-        "home": 1,
-        "away": 0,
-        "observedAt": "2026-12-13T02:34:48.772Z",
-        "source": "pitchlab-feed"
-      }
-    },
     {
       "id": "j1-league-2026-12-05-v-varen-nagasa-shimizu-s-puls-u17qsn",
       "league": "j1-league",
@@ -500,7 +262,7 @@
       "result": {
         "home": 2,
         "away": 2,
-        "observedAt": "2026-12-13T02:34:48.772Z",
+        "observedAt": "2026-12-14T01:16:57.485Z",
         "source": "pitchlab-feed"
       }
     },
@@ -534,7 +296,7 @@
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-12-13T02:34:48.772Z",
+        "observedAt": "2026-12-14T01:16:57.485Z",
         "source": "pitchlab-feed"
       }
     },
@@ -568,7 +330,7 @@
       "result": {
         "home": 0,
         "away": 1,
-        "observedAt": "2026-12-13T02:34:48.772Z",
+        "observedAt": "2026-12-14T01:16:57.485Z",
         "source": "pitchlab-feed"
       }
     },
@@ -602,7 +364,7 @@
       "result": {
         "home": 0,
         "away": 0,
-        "observedAt": "2026-12-13T02:34:48.772Z",
+        "observedAt": "2026-12-14T01:16:57.485Z",
         "source": "pitchlab-feed"
       }
     },
@@ -636,7 +398,7 @@
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-12-13T02:34:48.772Z",
+        "observedAt": "2026-12-14T01:16:57.485Z",
         "source": "pitchlab-feed"
       }
     },
@@ -670,7 +432,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-12-13T02:34:48.772Z",
+        "observedAt": "2026-12-14T01:16:57.485Z",
         "source": "pitchlab-feed"
       }
     },
@@ -704,7 +466,7 @@
       "result": {
         "home": 3,
         "away": 2,
-        "observedAt": "2026-12-13T02:34:48.772Z",
+        "observedAt": "2026-12-14T01:16:57.485Z",
         "source": "pitchlab-feed"
       }
     },
@@ -738,7 +500,7 @@
       "result": {
         "home": 1,
         "away": 2,
-        "observedAt": "2026-12-13T02:34:48.772Z",
+        "observedAt": "2026-12-14T01:16:57.485Z",
         "source": "pitchlab-feed"
       }
     },
@@ -772,7 +534,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-12-13T02:34:48.772Z",
+        "observedAt": "2026-12-14T01:16:57.485Z",
         "source": "pitchlab-feed"
       }
     },
@@ -784,7 +546,7 @@
       "round": "Regular season · Matchday 19",
       "phase": "Regular season",
       "startTime": "2026-12-13T04:00:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "j1-league.yokohama-f-marinos",
         "league": "j1-league",
@@ -801,7 +563,14 @@
         "code": "VVA",
         "logoUrl": "https://sports.bzzoiro.com/img/team/1932/?bg=transparent"
       },
-      "neutralSite": false
+      "referee": "Koji Takasaki",
+      "neutralSite": false,
+      "result": {
+        "home": 1,
+        "away": 0,
+        "observedAt": "2026-12-14T01:16:57.485Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "j1-league-2026-12-13-sanfrecce-hiro-kashima-antler-yk9za1",
@@ -811,7 +580,7 @@
       "round": "Regular season · Matchday 19",
       "phase": "Regular season",
       "startTime": "2026-12-13T05:00:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "j1-league.sanfrecce-hiroshima",
         "league": "j1-league",
@@ -828,7 +597,14 @@
         "code": "KAS",
         "logoUrl": "https://sports.bzzoiro.com/img/team/1937/?bg=transparent"
       },
-      "neutralSite": false
+      "referee": "Atsushi Kamimura",
+      "neutralSite": false,
+      "result": {
+        "home": 3,
+        "away": 1,
+        "observedAt": "2026-12-14T01:16:57.485Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "j1-league-2026-12-13-kyoto-sanga-jef-united-chi-ewwwkh",
@@ -838,7 +614,7 @@
       "round": "Regular season · Matchday 19",
       "phase": "Regular season",
       "startTime": "2026-12-13T05:00:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "j1-league.kyoto-sanga",
         "league": "j1-league",
@@ -855,7 +631,14 @@
         "code": "JEF",
         "logoUrl": "https://sports.bzzoiro.com/img/team/1934/?bg=transparent"
       },
-      "neutralSite": false
+      "referee": "Yusuke Ohashi",
+      "neutralSite": false,
+      "result": {
+        "home": 1,
+        "away": 3,
+        "observedAt": "2026-12-14T01:16:57.485Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "j1-league-2026-12-13-fagiano-okayam-kashiwa-reysol-mss6sg",
@@ -865,7 +648,7 @@
       "round": "Regular season · Matchday 19",
       "phase": "Regular season",
       "startTime": "2026-12-13T05:00:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "j1-league.fagiano-okayama",
         "league": "j1-league",
@@ -882,7 +665,14 @@
         "code": "KAS",
         "logoUrl": "https://sports.bzzoiro.com/img/team/1945/?bg=transparent"
       },
-      "neutralSite": false
+      "referee": "Masuya Ueda",
+      "neutralSite": false,
+      "result": {
+        "home": 0,
+        "away": 0,
+        "observedAt": "2026-12-14T01:16:57.485Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "j1-league-2026-12-13-urawa-red-diam-kawasaki-front-db1pa2",
@@ -892,7 +682,7 @@
       "round": "Regular season · Matchday 19",
       "phase": "Regular season",
       "startTime": "2026-12-13T06:00:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "j1-league.urawa-red-diamonds",
         "league": "j1-league",
@@ -909,7 +699,14 @@
         "code": "KAW",
         "logoUrl": "https://sports.bzzoiro.com/img/team/1944/?bg=transparent"
       },
-      "neutralSite": false
+      "referee": "Yusuke Araki",
+      "neutralSite": false,
+      "result": {
+        "home": 0,
+        "away": 3,
+        "observedAt": "2026-12-14T01:16:57.485Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "j1-league-2026-12-13-nagoya-grampus-mito-hollyhock-nr8pg7",
@@ -919,7 +716,7 @@
       "round": "Regular season · Matchday 19",
       "phase": "Regular season",
       "startTime": "2026-12-13T06:00:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "j1-league.nagoya-grampus",
         "league": "j1-league",
@@ -936,7 +733,14 @@
         "code": "MIT",
         "logoUrl": "https://sports.bzzoiro.com/img/team/1947/?bg=transparent"
       },
-      "neutralSite": false
+      "referee": "Hayato Shimizu",
+      "neutralSite": false,
+      "result": {
+        "home": 1,
+        "away": 1,
+        "observedAt": "2026-12-14T01:16:57.485Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "j1-league-2026-12-13-avispa-fukuoka-tokyo-8kgf46",
@@ -946,7 +750,7 @@
       "round": "Regular season · Matchday 19",
       "phase": "Regular season",
       "startTime": "2026-12-13T06:00:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "j1-league.avispa-fukuoka",
         "league": "j1-league",
@@ -963,7 +767,14 @@
         "code": "TOK",
         "logoUrl": "https://sports.bzzoiro.com/img/team/1936/?bg=transparent"
       },
-      "neutralSite": false
+      "referee": "Koki Nagamine",
+      "neutralSite": false,
+      "result": {
+        "home": 1,
+        "away": 3,
+        "observedAt": "2026-12-14T01:16:57.485Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "j1-league-2026-12-16-kashima-antler-machida-zelvia-5hqez6",
@@ -1291,3422 +1102,6 @@
     }
   ],
   "analyses": {
-    "j1-league-2026-11-29-nagoya-grampus-avispa-fukuoka-kkinp9": {
-      "game": "j1-league-2026-11-29-nagoya-grampus-avispa-fukuoka-kkinp9",
-      "model": {
-        "id": "pitchlab-statistical-j1-league",
-        "version": "2.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 1.7223266593947362,
-        "away": 1.0500139421274992,
-        "total": 2.7723406015222354,
-        "margin": 0.672312717267237
-      },
-      "x12": [
-        0.5170940876178761,
-        0.26647307494935174,
-        0.21643283743277233
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Nagoya Grampus gana",
-          "p": 0.5170940876178761,
-          "fairOdds": 1.933884033767919
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.26647307494935174,
-          "fairOdds": 3.7527243613264454
-        },
-        {
-          "market": "h2h",
-          "selection": "Avispa Fukuoka gana",
-          "p": 0.21643283743277233,
-          "fairOdds": 4.620370974485869
-        },
-        {
-          "market": "double_chance",
-          "selection": "Nagoya Grampus o empate",
-          "p": 0.7835671625672278,
-          "fairOdds": 1.2762147876688272
-        },
-        {
-          "market": "double_chance",
-          "selection": "Avispa Fukuoka o empate",
-          "p": 0.4829059123821241,
-          "fairOdds": 2.070796762597304
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.7335269250506484,
-          "fairOdds": 1.3632764740448378
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.7783018989120184,
-          "fairOdds": 1.2848484648410745
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.5239261006791798,
-          "fairOdds": 1.9086661242943854
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.4760738993208202,
-          "fairOdds": 2.100514229884534
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.30191372526610993,
-          "fairOdds": 3.3122045018608857
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.6980862747338901,
-          "fairOdds": 1.4324876969987688
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.5480645725249625,
-          "fairOdds": 1.824602519723081
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.45193542747503745,
-          "fairOdds": 2.212705486682021
-        },
-        {
-          "market": "team_totals",
-          "selection": "Nagoya Grampus más de 1.5",
-          "line": 1.5,
-          "p": 0.5136553218608341,
-          "fairOdds": 1.9468307976977068
-        },
-        {
-          "market": "team_totals",
-          "selection": "Nagoya Grampus menos de 1.5",
-          "line": 1.5,
-          "p": 0.48634467813916593,
-          "fairOdds": 2.0561549143010325
-        },
-        {
-          "market": "team_totals",
-          "selection": "Avispa Fukuoka más de 1.5",
-          "line": 1.5,
-          "p": 0.28263272535989536,
-          "fairOdds": 3.5381606950385254
-        },
-        {
-          "market": "team_totals",
-          "selection": "Avispa Fukuoka menos de 1.5",
-          "line": 1.5,
-          "p": 0.7173672746401046,
-          "fairOdds": 1.3939860868363267
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–1",
-          "p": 0.12718965520443065,
-          "fairOdds": 7.862274635407338
-        },
-        {
-          "market": "correct_score",
-          "selection": "2–1",
-          "p": 0.09736094842569572,
-          "fairOdds": 10.271058531883384
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–0",
-          "p": 0.09354016857521634,
-          "fairOdds": 10.690594374927736
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Nagoya Grampus gana",
-              "p": 0.5170940876178761,
-              "fairOdds": 1.933884033767919
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.26647307494935174,
-              "fairOdds": 3.7527243613264454
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Avispa Fukuoka gana",
-              "p": 0.21643283743277233,
-              "fairOdds": 4.620370974485869
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Nagoya Grampus o empate",
-              "p": 0.7835671625672278,
-              "fairOdds": 1.2762147876688272
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Avispa Fukuoka o empate",
-              "p": 0.4829059123821241,
-              "fairOdds": 2.070796762597304
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.7335269250506484,
-              "fairOdds": 1.3632764740448378
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.7783018989120184,
-              "fairOdds": 1.2848484648410745
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.5239261006791798,
-              "fairOdds": 1.9086661242943854
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.4760738993208202,
-              "fairOdds": 2.100514229884534
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.30191372526610993,
-              "fairOdds": 3.3122045018608857
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.6980862747338901,
-              "fairOdds": 1.4324876969987688
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.5480645725249625,
-              "fairOdds": 1.824602519723081
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.45193542747503745,
-              "fairOdds": 2.212705486682021
-            }
-          ]
-        },
-        {
-          "group": "Goles por equipo (1.5)",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "Nagoya Grampus más de 1.5",
-              "line": 1.5,
-              "p": 0.5136553218608341,
-              "fairOdds": 1.9468307976977068
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "Nagoya Grampus menos de 1.5",
-              "line": 1.5,
-              "p": 0.48634467813916593,
-              "fairOdds": 2.0561549143010325
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "Avispa Fukuoka más de 1.5",
-              "line": 1.5,
-              "p": 0.28263272535989536,
-              "fairOdds": 3.5381606950385254
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "Avispa Fukuoka menos de 1.5",
-              "line": 1.5,
-              "p": 0.7173672746401046,
-              "fairOdds": 1.3939860868363267
-            }
-          ]
-        },
-        {
-          "group": "Marcador exacto (más probables)",
-          "rows": [
-            {
-              "market": "correct_score",
-              "selection": "1-1",
-              "label": "1–1",
-              "p": 0.12718965520443065,
-              "fairOdds": 7.862274635407338
-            },
-            {
-              "market": "correct_score",
-              "selection": "2-1",
-              "label": "2–1",
-              "p": 0.09736094842569572,
-              "fairOdds": 10.271058531883384
-            },
-            {
-              "market": "correct_score",
-              "selection": "1-0",
-              "label": "1–0",
-              "p": 0.09354016857521634,
-              "fairOdds": 10.690594374927736
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 1,
-        "away": 1,
-        "p": 0.12718965520443065
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "1.44 goles/partido",
-          "detail": "14 % menos que la media · 14 partidos"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.68 concedidos/partido",
-          "detail": "26 % más que la media · 14 partidos"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "1.05 goles/partido",
-          "detail": "25 % menos que la media · ajustado por rival"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "1.41 concedidos/partido",
-          "detail": "6 % más que la media · ajustado por rival"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "×1.20",
-          "detail": "estimada de 140 partidos"
-        },
-        {
-          "key": "uncertainty",
-          "label": "Intervalo 90%",
-          "value": "goles 1.9–4.0",
-          "detail": "local 25%–76% · 140 partidos"
-        },
-        {
-          "key": "home_position",
-          "label": "Posición local",
-          "value": "13.º · 14 pts",
-          "detail": "de 20 equipos"
-        },
-        {
-          "key": "away_position",
-          "label": "Posición visitante",
-          "value": "20.º · 8 pts",
-          "detail": "de 20 equipos"
-        },
-        {
-          "key": "home_form",
-          "label": "Forma local",
-          "value": "G-E-E-P-P · 5 pts",
-          "detail": "6 goles a favor · 8 en contra"
-        },
-        {
-          "key": "away_form",
-          "label": "Forma visitante",
-          "value": "P-P-P-P-E · 1 pts",
-          "detail": "3 goles a favor · 12 en contra"
-        }
-      ],
-      "steps": [
-        "Sincronizando J1 League · corte 19 nov 2026, 10:05",
-        "Fuerza ajustada por rival · NAG 0.86 / 1.06 · AVI 0.75 / 1.26",
-        "Ponderando 125.7 partidos por antigüedad y calidad del rival",
-        "Proyección de goles 1.72 – 1.05 · total 2.77",
-        "Simulando 121 marcadores con incertidumbre del ajuste",
-        "20 mercados listos · marcador proyectado 2–1"
-      ],
-      "inputsAsOf": "2026-11-19T16:05:39.021Z",
-      "publishedAt": "2026-11-19T16:05:39.021Z",
-      "source": "pitchlab-football-v2",
-      "picks": [
-        {
-          "profile": "conservadora",
-          "market": "double_chance",
-          "selection": "1x",
-          "label": "Nagoya Grampus o empate",
-          "p": 0.7835671625672278,
-          "fairOdds": 1.2762147876688272
-        },
-        {
-          "profile": "intermedia",
-          "market": "totals",
-          "selection": "under_3.5",
-          "label": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.6980862747338901,
-          "fairOdds": 1.4324876969987688
-        },
-        {
-          "profile": "arriesgada",
-          "market": "h2h",
-          "selection": "home",
-          "label": "Nagoya Grampus gana",
-          "p": 0.5170940876178761,
-          "fairOdds": 1.933884033767919
-        }
-      ],
-      "confidence": {
-        "score": 49,
-        "level": "media",
-        "reasons": [
-          "Muestra suficiente",
-          "Rango de incertidumbre amplio"
-        ]
-      },
-      "projectedScore": {
-        "home": 2,
-        "away": 1,
-        "p": 0.09736094842569572
-      },
-      "insights": {
-        "why": [
-          "Se esperan 2.8 goles: 1.7 de Nagoya Grampus y 1.1 de Avispa Fukuoka.",
-          "Avispa Fukuoka anota 25 % menos que la media.",
-          "Avispa Fukuoka concede 26 % más que la media."
-        ],
-        "restDays": {
-          "home": 22,
-          "away": 22
-        }
-      },
-      "picksAt": "2026-11-19T16:05:39.021Z",
-      "matchContext": {
-        "referee": "Futoshi Nakamura",
-        "refereeStats": {
-          "country": "Japan",
-          "matches": 61,
-          "avgYellow": 2.75,
-          "avgRed": 0.11,
-          "avgFouls": 22.1,
-          "avgGoals": 2.69
-        },
-        "weather": {
-          "description": "clear",
-          "temperatureC": 16,
-          "windSpeedKmh": 24
-        },
-        "travelDistanceKm": 620,
-        "halfTimeScore": {
-          "home": 0,
-          "away": 0
-        },
-        "stageName": "Regular season",
-        "venueCity": "Toyota",
-        "venueCountry": "Japan",
-        "venueCapacity": 44380
-      }
-    },
-    "j1-league-2026-11-29-kawasaki-front-gamba-osaka-l8utko": {
-      "game": "j1-league-2026-11-29-kawasaki-front-gamba-osaka-l8utko",
-      "model": {
-        "id": "pitchlab-statistical-j1-league",
-        "version": "2.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 2.512093698793671,
-        "away": 1.3842257717876507,
-        "total": 3.8963194705813216,
-        "margin": 1.1278679270060203
-      },
-      "x12": [
-        0.6114377915270389,
-        0.19973072893328028,
-        0.18883147953968077
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Kawasaki Frontale gana",
-          "p": 0.6114377915270389,
-          "fairOdds": 1.6354893561658073
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.19973072893328028,
-          "fairOdds": 5.006740852250373
-        },
-        {
-          "market": "h2h",
-          "selection": "Gamba Osaka gana",
-          "p": 0.18883147953968077,
-          "fairOdds": 5.295727187213303
-        },
-        {
-          "market": "double_chance",
-          "selection": "Kawasaki Frontale o empate",
-          "p": 0.8111685204603192,
-          "fairOdds": 1.2327894571556146
-        },
-        {
-          "market": "double_chance",
-          "selection": "Gamba Osaka o empate",
-          "p": 0.3885622084729611,
-          "fairOdds": 2.573590478420361
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.8002692710667196,
-          "fairOdds": 1.249579405525654
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.9093486864966671,
-          "fairOdds": 1.0996881777578342
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.7462914359772899,
-          "fairOdds": 1.3399590988076548
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.25370856402271014,
-          "fairOdds": 3.9415303296994235
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.5459870730632109,
-          "fairOdds": 1.83154519463179
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.4540129269367891,
-          "fairOdds": 2.2025804567878025
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.6975280597368473,
-          "fairOdds": 1.4336340825876808
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.3024719402631527,
-          "fairOdds": 3.306091795258737
-        },
-        {
-          "market": "team_totals",
-          "selection": "Kawasaki Frontale más de 1.5",
-          "line": 1.5,
-          "p": 0.7151569801687839,
-          "fairOdds": 1.398294399313547
-        },
-        {
-          "market": "team_totals",
-          "selection": "Kawasaki Frontale menos de 1.5",
-          "line": 1.5,
-          "p": 0.28484301983121607,
-          "fairOdds": 3.510705653214008
-        },
-        {
-          "market": "team_totals",
-          "selection": "Gamba Osaka más de 1.5",
-          "line": 1.5,
-          "p": 0.4027091335966666,
-          "fairOdds": 2.483181821750162
-        },
-        {
-          "market": "team_totals",
-          "selection": "Gamba Osaka menos de 1.5",
-          "line": 1.5,
-          "p": 0.5972908664033334,
-          "fairOdds": 1.6742261706120392
-        },
-        {
-          "market": "correct_score",
-          "selection": "2–1",
-          "p": 0.08874146346360225,
-          "fairOdds": 11.268689527642904
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–1",
-          "p": 0.07948282060059603,
-          "fairOdds": 12.58133509157954
-        },
-        {
-          "market": "correct_score",
-          "selection": "3–1",
-          "p": 0.07430895706288132,
-          "fairOdds": 13.457327885167134
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Kawasaki Frontale gana",
-              "p": 0.6114377915270389,
-              "fairOdds": 1.6354893561658073
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.19973072893328028,
-              "fairOdds": 5.006740852250373
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Gamba Osaka gana",
-              "p": 0.18883147953968077,
-              "fairOdds": 5.295727187213303
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Kawasaki Frontale o empate",
-              "p": 0.8111685204603192,
-              "fairOdds": 1.2327894571556146
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Gamba Osaka o empate",
-              "p": 0.3885622084729611,
-              "fairOdds": 2.573590478420361
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.8002692710667196,
-              "fairOdds": 1.249579405525654
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.9093486864966671,
-              "fairOdds": 1.0996881777578342
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.7462914359772899,
-              "fairOdds": 1.3399590988076548
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.25370856402271014,
-              "fairOdds": 3.9415303296994235
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.5459870730632109,
-              "fairOdds": 1.83154519463179
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.4540129269367891,
-              "fairOdds": 2.2025804567878025
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.6975280597368473,
-              "fairOdds": 1.4336340825876808
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.3024719402631527,
-              "fairOdds": 3.306091795258737
-            }
-          ]
-        },
-        {
-          "group": "Goles por equipo (1.5)",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "Kawasaki Frontale más de 1.5",
-              "line": 1.5,
-              "p": 0.7151569801687839,
-              "fairOdds": 1.398294399313547
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "Kawasaki Frontale menos de 1.5",
-              "line": 1.5,
-              "p": 0.28484301983121607,
-              "fairOdds": 3.510705653214008
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "Gamba Osaka más de 1.5",
-              "line": 1.5,
-              "p": 0.4027091335966666,
-              "fairOdds": 2.483181821750162
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "Gamba Osaka menos de 1.5",
-              "line": 1.5,
-              "p": 0.5972908664033334,
-              "fairOdds": 1.6742261706120392
-            }
-          ]
-        },
-        {
-          "group": "Marcador exacto (más probables)",
-          "rows": [
-            {
-              "market": "correct_score",
-              "selection": "2-1",
-              "label": "2–1",
-              "p": 0.08874146346360225,
-              "fairOdds": 11.268689527642904
-            },
-            {
-              "market": "correct_score",
-              "selection": "1-1",
-              "label": "1–1",
-              "p": 0.07948282060059603,
-              "fairOdds": 12.58133509157954
-            },
-            {
-              "market": "correct_score",
-              "selection": "3-1",
-              "label": "3–1",
-              "p": 0.07430895706288132,
-              "fairOdds": 13.457327885167134
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 2,
-        "away": 1,
-        "p": 0.08874146346360225
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "2.09 goles/partido",
-          "detail": "35 % más que la media · 14 partidos"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.55 concedidos/partido",
-          "detail": "16 % más que la media · 14 partidos"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "1.38 goles/partido",
-          "detail": "13 % menos que la media · ajustado por rival"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "1.58 concedidos/partido",
-          "detail": "19 % más que la media · ajustado por rival"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "×1.20",
-          "detail": "estimada de 140 partidos"
-        },
-        {
-          "key": "uncertainty",
-          "label": "Intervalo 90%",
-          "value": "goles 2.7–5.9",
-          "detail": "local 37%–86% · 140 partidos"
-        },
-        {
-          "key": "home_position",
-          "label": "Posición local",
-          "value": "8.º · 22 pts",
-          "detail": "de 20 equipos"
-        },
-        {
-          "key": "away_position",
-          "label": "Posición visitante",
-          "value": "18.º · 12 pts",
-          "detail": "de 20 equipos"
-        },
-        {
-          "key": "home_form",
-          "label": "Forma local",
-          "value": "G-G-G-P-P · 9 pts",
-          "detail": "11 goles a favor · 10 en contra"
-        },
-        {
-          "key": "away_form",
-          "label": "Forma visitante",
-          "value": "E-G-E-E-P · 6 pts",
-          "detail": "8 goles a favor · 8 en contra"
-        }
-      ],
-      "steps": [
-        "Sincronizando J1 League · corte 19 nov 2026, 10:05",
-        "Fuerza ajustada por rival · KAW 1.35 / 1.19 · GAM 0.87 / 1.16",
-        "Ponderando 125.7 partidos por antigüedad y calidad del rival",
-        "Proyección de goles 2.51 – 1.38 · total 3.90",
-        "Simulando 121 marcadores con incertidumbre del ajuste",
-        "20 mercados listos · marcador proyectado 2–1"
-      ],
-      "inputsAsOf": "2026-11-19T16:05:39.021Z",
-      "publishedAt": "2026-11-19T16:05:39.021Z",
-      "source": "pitchlab-football-v2",
-      "picks": [
-        {
-          "profile": "conservadora",
-          "market": "totals",
-          "selection": "over_1.5",
-          "label": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.9093486864966671,
-          "fairOdds": 1.0996881777578342
-        },
-        {
-          "profile": "intermedia",
-          "market": "btts",
-          "selection": "yes",
-          "label": "Ambos anotan: Sí",
-          "p": 0.6975280597368473,
-          "fairOdds": 1.4336340825876808
-        },
-        {
-          "profile": "arriesgada",
-          "market": "totals",
-          "selection": "under_3.5",
-          "label": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.4540129269367891,
-          "fairOdds": 2.2025804567878025
-        }
-      ],
-      "confidence": {
-        "score": 63,
-        "level": "alta",
-        "reasons": [
-          "Favorito claro",
-          "Muestra suficiente",
-          "Rango de incertidumbre amplio"
-        ]
-      },
-      "projectedScore": {
-        "home": 2,
-        "away": 1,
-        "p": 0.08874146346360225
-      },
-      "insights": {
-        "why": [
-          "Se esperan 3.9 goles: 2.5 de Kawasaki Frontale y 1.4 de Gamba Osaka.",
-          "Kawasaki Frontale anota 35 % más que la media.",
-          "Kawasaki Frontale concede 19 % más que la media."
-        ],
-        "restDays": {
-          "home": 22,
-          "away": 21
-        }
-      },
-      "picksAt": "2026-11-19T16:05:39.021Z",
-      "matchContext": {
-        "referee": "Koei Koya",
-        "refereeStats": {
-          "country": "Japan",
-          "matches": 48,
-          "avgYellow": 2.46,
-          "avgRed": 0.12,
-          "avgFouls": 21.8,
-          "avgGoals": 2.54
-        },
-        "weather": {
-          "description": "clear",
-          "temperatureC": 16,
-          "windSpeedKmh": 27
-        },
-        "travelDistanceKm": 385,
-        "halfTimeScore": {
-          "home": 1,
-          "away": 0
-        },
-        "stageName": "Regular season",
-        "venueCity": "Kawasaki",
-        "venueCountry": "Japan",
-        "venueCapacity": 26232
-      }
-    },
-    "j1-league-2026-11-29-machida-zelvia-tokyo-verdy-7gqx22": {
-      "game": "j1-league-2026-11-29-machida-zelvia-tokyo-verdy-7gqx22",
-      "model": {
-        "id": "pitchlab-statistical-j1-league",
-        "version": "2.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 2.3177312541351407,
-        "away": 0.5613887314908949,
-        "total": 2.8791199856260357,
-        "margin": 1.7563425226442457
-      },
-      "x12": [
-        0.7610461167421242,
-        0.17508197450821483,
-        0.06387190874966125
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Machida Zelvia gana",
-          "p": 0.7610461167421242,
-          "fairOdds": 1.3139808192975038
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.17508197450821483,
-          "fairOdds": 5.711610248907035
-        },
-        {
-          "market": "h2h",
-          "selection": "Tokyo Verdy gana",
-          "p": 0.06387190874966125,
-          "fairOdds": 15.656334992576896
-        },
-        {
-          "market": "double_chance",
-          "selection": "Machida Zelvia o empate",
-          "p": 0.936128091250339,
-          "fairOdds": 1.0682298815158409
-        },
-        {
-          "market": "double_chance",
-          "selection": "Tokyo Verdy o empate",
-          "p": 0.2389538832578761,
-          "fairOdds": 4.184907926023585
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.8249180254917854,
-          "fairOdds": 1.212241664138491
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.7911862089414909,
-          "fairOdds": 1.2639249631738096
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.5491758989389474,
-          "fairOdds": 1.8209102073344472
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.45082410106105264,
-          "fairOdds": 2.21816002659666
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.32568706264643876,
-          "fairOdds": 3.0704320640626297
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.6743129373535612,
-          "fairOdds": 1.4829909743755545
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.39640797524098836,
-          "fairOdds": 2.5226535853423986
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.6035920247590116,
-          "fairOdds": 1.6567481990824133
-        },
-        {
-          "market": "team_totals",
-          "selection": "Machida Zelvia más de 1.5",
-          "line": 1.5,
-          "p": 0.6732037802503907,
-          "fairOdds": 1.4854343206867628
-        },
-        {
-          "market": "team_totals",
-          "selection": "Machida Zelvia menos de 1.5",
-          "line": 1.5,
-          "p": 0.32679621974960926,
-          "fairOdds": 3.060010916791505
-        },
-        {
-          "market": "team_totals",
-          "selection": "Tokyo Verdy más de 1.5",
-          "line": 1.5,
-          "p": 0.10935832573022974,
-          "fairOdds": 9.144251188216314
-        },
-        {
-          "market": "team_totals",
-          "selection": "Tokyo Verdy menos de 1.5",
-          "line": 1.5,
-          "p": 0.8906416742697703,
-          "fairOdds": 1.1227859967589005
-        },
-        {
-          "market": "correct_score",
-          "selection": "2–0",
-          "p": 0.15091206109354197,
-          "fairOdds": 6.626375604135151
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–0",
-          "p": 0.12108566903534772,
-          "fairOdds": 8.258615639379064
-        },
-        {
-          "market": "correct_score",
-          "selection": "3–0",
-          "p": 0.11659120020748469,
-          "fairOdds": 8.576976634775255
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Machida Zelvia gana",
-              "p": 0.7610461167421242,
-              "fairOdds": 1.3139808192975038
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.17508197450821483,
-              "fairOdds": 5.711610248907035
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Tokyo Verdy gana",
-              "p": 0.06387190874966125,
-              "fairOdds": 15.656334992576896
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Machida Zelvia o empate",
-              "p": 0.936128091250339,
-              "fairOdds": 1.0682298815158409
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Tokyo Verdy o empate",
-              "p": 0.2389538832578761,
-              "fairOdds": 4.184907926023585
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.8249180254917854,
-              "fairOdds": 1.212241664138491
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.7911862089414909,
-              "fairOdds": 1.2639249631738096
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.5491758989389474,
-              "fairOdds": 1.8209102073344472
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.45082410106105264,
-              "fairOdds": 2.21816002659666
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.32568706264643876,
-              "fairOdds": 3.0704320640626297
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.6743129373535612,
-              "fairOdds": 1.4829909743755545
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.39640797524098836,
-              "fairOdds": 2.5226535853423986
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.6035920247590116,
-              "fairOdds": 1.6567481990824133
-            }
-          ]
-        },
-        {
-          "group": "Goles por equipo (1.5)",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "Machida Zelvia más de 1.5",
-              "line": 1.5,
-              "p": 0.6732037802503907,
-              "fairOdds": 1.4854343206867628
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "Machida Zelvia menos de 1.5",
-              "line": 1.5,
-              "p": 0.32679621974960926,
-              "fairOdds": 3.060010916791505
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "Tokyo Verdy más de 1.5",
-              "line": 1.5,
-              "p": 0.10935832573022974,
-              "fairOdds": 9.144251188216314
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "Tokyo Verdy menos de 1.5",
-              "line": 1.5,
-              "p": 0.8906416742697703,
-              "fairOdds": 1.1227859967589005
-            }
-          ]
-        },
-        {
-          "group": "Marcador exacto (más probables)",
-          "rows": [
-            {
-              "market": "correct_score",
-              "selection": "2-0",
-              "label": "2–0",
-              "p": 0.15091206109354197,
-              "fairOdds": 6.626375604135151
-            },
-            {
-              "market": "correct_score",
-              "selection": "1-0",
-              "label": "1–0",
-              "p": 0.12108566903534772,
-              "fairOdds": 8.258615639379064
-            },
-            {
-              "market": "correct_score",
-              "selection": "3-0",
-              "label": "3–0",
-              "p": 0.11659120020748469,
-              "fairOdds": 8.576976634775255
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 2,
-        "away": 0,
-        "p": 0.15091206109354197
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "1.93 goles/partido",
-          "detail": "38 % más que la media · 14 partidos"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.40 concedidos/partido",
-          "detail": "5 % más que la media · 14 partidos"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "0.56 goles/partido",
-          "detail": "29 % menos que la media · ajustado por rival"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "0.79 concedidos/partido",
-          "detail": "40 % menos que la media · ajustado por rival"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "×1.20",
-          "detail": "estimada de 140 partidos"
-        },
-        {
-          "key": "uncertainty",
-          "label": "Intervalo 90%",
-          "value": "goles 1.9–4.3",
-          "detail": "local 54%–90% · 140 partidos"
-        },
-        {
-          "key": "home_position",
-          "label": "Posición local",
-          "value": "4.º · 29 pts",
-          "detail": "de 20 equipos"
-        },
-        {
-          "key": "away_position",
-          "label": "Posición visitante",
-          "value": "14.º · 14 pts",
-          "detail": "de 20 equipos"
-        },
-        {
-          "key": "home_form",
-          "label": "Forma local",
-          "value": "G-G-E-E-E · 9 pts",
-          "detail": "8 goles a favor · 0 en contra"
-        },
-        {
-          "key": "away_form",
-          "label": "Forma visitante",
-          "value": "P-E-G-G-G · 10 pts",
-          "detail": "8 goles a favor · 8 en contra"
-        }
-      ],
-      "steps": [
-        "Sincronizando J1 League · corte 19 nov 2026, 10:05",
-        "Fuerza ajustada por rival · MAC 1.38 / 0.60 · TOK 0.71 / 1.05",
-        "Ponderando 125.7 partidos por antigüedad y calidad del rival",
-        "Proyección de goles 2.32 – 0.56 · total 2.88",
-        "Simulando 121 marcadores con incertidumbre del ajuste",
-        "20 mercados listos · marcador proyectado 3–0"
-      ],
-      "inputsAsOf": "2026-11-19T16:05:39.021Z",
-      "publishedAt": "2026-11-19T16:05:39.021Z",
-      "source": "pitchlab-football-v2",
-      "picks": [
-        {
-          "profile": "conservadora",
-          "market": "double_chance",
-          "selection": "1x",
-          "label": "Machida Zelvia o empate",
-          "p": 0.936128091250339,
-          "fairOdds": 1.0682298815158409
-        },
-        {
-          "profile": "intermedia",
-          "market": "totals",
-          "selection": "under_3.5",
-          "label": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.6743129373535612,
-          "fairOdds": 1.4829909743755545
-        },
-        {
-          "profile": "arriesgada",
-          "market": "totals",
-          "selection": "under_2.5",
-          "label": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.45082410106105264,
-          "fairOdds": 2.21816002659666
-        }
-      ],
-      "confidence": {
-        "score": 89,
-        "level": "alta",
-        "reasons": [
-          "Favorito claro",
-          "Muestra suficiente"
-        ]
-      },
-      "projectedScore": {
-        "home": 3,
-        "away": 0,
-        "p": 0.11659120020748469
-      },
-      "insights": {
-        "why": [
-          "Se esperan 2.9 goles: 2.3 de Machida Zelvia y 0.6 de Tokyo Verdy.",
-          "Machida Zelvia concede 40 % menos que la media.",
-          "Tokyo Verdy anota 29 % menos que la media."
-        ],
-        "restDays": {
-          "home": 21,
-          "away": 22
-        }
-      },
-      "picksAt": "2026-11-19T16:05:39.021Z",
-      "matchContext": {
-        "referee": "Koichiro Fukushima",
-        "refereeStats": {
-          "country": "Japan",
-          "matches": 59,
-          "avgYellow": 1.9,
-          "avgRed": 0.08,
-          "avgFouls": 22.9,
-          "avgGoals": 2.58
-        },
-        "weather": {
-          "description": "cloudy",
-          "temperatureC": 15,
-          "windSpeedKmh": 11
-        },
-        "travelDistanceKm": 11,
-        "isLocalDerby": true,
-        "halfTimeScore": {
-          "home": 2,
-          "away": 0
-        },
-        "stageName": "Regular season",
-        "venueCity": "Tokyo",
-        "venueCountry": "Japan",
-        "venueCapacity": 15320
-      }
-    },
-    "j1-league-2026-12-04-tokyo-kawasaki-front-v28i2q": {
-      "game": "j1-league-2026-12-04-tokyo-kawasaki-front-v28i2q",
-      "model": {
-        "id": "pitchlab-statistical-j1-league",
-        "version": "2.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 2.8260597099438804,
-        "away": 0.9504711605057319,
-        "total": 3.776530870449612,
-        "margin": 1.8755885494381486
-      },
-      "x12": [
-        0.7533681571221005,
-        0.15577434946477461,
-        0.09085749341312492
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Tokyo gana",
-          "p": 0.7533681571221005,
-          "fairOdds": 1.3273722688519833
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.15577434946477461,
-          "fairOdds": 6.4195421353766005
-        },
-        {
-          "market": "h2h",
-          "selection": "Kawasaki Frontale gana",
-          "p": 0.09085749341312492,
-          "fairOdds": 11.006246842547649
-        },
-        {
-          "market": "double_chance",
-          "selection": "Tokyo o empate",
-          "p": 0.9091425065868751,
-          "fairOdds": 1.0999375705732035
-        },
-        {
-          "market": "double_chance",
-          "selection": "Kawasaki Frontale o empate",
-          "p": 0.24663184287789952,
-          "fairOdds": 4.0546264761727135
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.8442256505352254,
-          "fairOdds": 1.1845174324731975
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.8982794561944328,
-          "fairOdds": 1.113239307772335
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.727243250666505,
-          "fairOdds": 1.375055731467454
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.27275674933349503,
-          "fairOdds": 3.66627041289936
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.5216171331714776,
-          "fairOdds": 1.9171149419880302
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.4783828668285224,
-          "fairOdds": 2.0903758669903465
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.584781836855085,
-          "fairOdds": 1.7100394317613021
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.415218163144915,
-          "fairOdds": 2.408372486468013
-        },
-        {
-          "market": "team_totals",
-          "selection": "Tokyo más de 1.5",
-          "line": 1.5,
-          "p": 0.7732817244500612,
-          "fairOdds": 1.2931897501019765
-        },
-        {
-          "market": "team_totals",
-          "selection": "Tokyo menos de 1.5",
-          "line": 1.5,
-          "p": 0.22671827554993884,
-          "fairOdds": 4.410760436380135
-        },
-        {
-          "market": "team_totals",
-          "selection": "Kawasaki Frontale más de 1.5",
-          "line": 1.5,
-          "p": 0.2460281081118496,
-          "fairOdds": 4.06457622941757
-        },
-        {
-          "market": "team_totals",
-          "selection": "Kawasaki Frontale menos de 1.5",
-          "line": 1.5,
-          "p": 0.7539718918881504,
-          "fairOdds": 1.3263093899902931
-        },
-        {
-          "market": "correct_score",
-          "selection": "2–0",
-          "p": 0.0914709269159595,
-          "fairOdds": 10.932435405609997
-        },
-        {
-          "market": "correct_score",
-          "selection": "2–1",
-          "p": 0.08694047805834702,
-          "fairOdds": 11.502122168328606
-        },
-        {
-          "market": "correct_score",
-          "selection": "3–0",
-          "p": 0.08616743372947146,
-          "fairOdds": 11.605312549281301
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Tokyo gana",
-              "p": 0.7533681571221005,
-              "fairOdds": 1.3273722688519833
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.15577434946477461,
-              "fairOdds": 6.4195421353766005
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Kawasaki Frontale gana",
-              "p": 0.09085749341312492,
-              "fairOdds": 11.006246842547649
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Tokyo o empate",
-              "p": 0.9091425065868751,
-              "fairOdds": 1.0999375705732035
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Kawasaki Frontale o empate",
-              "p": 0.24663184287789952,
-              "fairOdds": 4.0546264761727135
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.8442256505352254,
-              "fairOdds": 1.1845174324731975
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.8982794561944328,
-              "fairOdds": 1.113239307772335
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.727243250666505,
-              "fairOdds": 1.375055731467454
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.27275674933349503,
-              "fairOdds": 3.66627041289936
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.5216171331714776,
-              "fairOdds": 1.9171149419880302
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.4783828668285224,
-              "fairOdds": 2.0903758669903465
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.584781836855085,
-              "fairOdds": 1.7100394317613021
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.415218163144915,
-              "fairOdds": 2.408372486468013
-            }
-          ]
-        },
-        {
-          "group": "Goles por equipo (1.5)",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "Tokyo más de 1.5",
-              "line": 1.5,
-              "p": 0.7732817244500612,
-              "fairOdds": 1.2931897501019765
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "Tokyo menos de 1.5",
-              "line": 1.5,
-              "p": 0.22671827554993884,
-              "fairOdds": 4.410760436380135
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "Kawasaki Frontale más de 1.5",
-              "line": 1.5,
-              "p": 0.2460281081118496,
-              "fairOdds": 4.06457622941757
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "Kawasaki Frontale menos de 1.5",
-              "line": 1.5,
-              "p": 0.7539718918881504,
-              "fairOdds": 1.3263093899902931
-            }
-          ]
-        },
-        {
-          "group": "Marcador exacto (más probables)",
-          "rows": [
-            {
-              "market": "correct_score",
-              "selection": "2-0",
-              "label": "2–0",
-              "p": 0.0914709269159595,
-              "fairOdds": 10.932435405609997
-            },
-            {
-              "market": "correct_score",
-              "selection": "2-1",
-              "label": "2–1",
-              "p": 0.08694047805834702,
-              "fairOdds": 11.502122168328606
-            },
-            {
-              "market": "correct_score",
-              "selection": "3-0",
-              "label": "3–0",
-              "p": 0.08616743372947146,
-              "fairOdds": 11.605312549281301
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 2,
-        "away": 0,
-        "p": 0.0914709269159595
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "2.36 goles/partido",
-          "detail": "49 % más que la media · 14 partidos"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.58 concedidos/partido",
-          "detail": "19 % más que la media · 14 partidos"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "0.95 goles/partido",
-          "detail": "35 % más que la media · ajustado por rival"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "0.70 concedidos/partido",
-          "detail": "47 % menos que la media · ajustado por rival"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "×1.20",
-          "detail": "estimada de 140 partidos"
-        },
-        {
-          "key": "uncertainty",
-          "label": "Intervalo 90%",
-          "value": "goles 2.7–6.0",
-          "detail": "local 57%–92% · 140 partidos"
-        },
-        {
-          "key": "home_position",
-          "label": "Posición local",
-          "value": "1.º · 33 pts",
-          "detail": "de 20 equipos"
-        },
-        {
-          "key": "away_position",
-          "label": "Posición visitante",
-          "value": "8.º · 22 pts",
-          "detail": "de 20 equipos"
-        },
-        {
-          "key": "home_form",
-          "label": "Forma local",
-          "value": "G-E-G-G-G · 13 pts",
-          "detail": "16 goles a favor · 0 en contra"
-        },
-        {
-          "key": "away_form",
-          "label": "Forma visitante",
-          "value": "G-G-G-P-P · 9 pts",
-          "detail": "11 goles a favor · 10 en contra"
-        }
-      ],
-      "steps": [
-        "Sincronizando J1 League · corte 19 nov 2026, 10:05",
-        "Fuerza ajustada por rival · TOK 1.49 / 0.53 · KAW 1.35 / 1.19",
-        "Ponderando 125.7 partidos por antigüedad y calidad del rival",
-        "Proyección de goles 2.83 – 0.95 · total 3.78",
-        "Simulando 121 marcadores con incertidumbre del ajuste",
-        "20 mercados listos · marcador proyectado 2–1"
-      ],
-      "inputsAsOf": "2026-11-19T16:05:39.021Z",
-      "publishedAt": "2026-11-19T16:05:39.021Z",
-      "source": "pitchlab-football-v2",
-      "picks": [
-        {
-          "profile": "conservadora",
-          "market": "double_chance",
-          "selection": "1x",
-          "label": "Tokyo o empate",
-          "p": 0.9091425065868751,
-          "fairOdds": 1.0999375705732035
-        },
-        {
-          "profile": "intermedia",
-          "market": "btts",
-          "selection": "yes",
-          "label": "Ambos anotan: Sí",
-          "p": 0.584781836855085,
-          "fairOdds": 1.7100394317613021
-        },
-        {
-          "profile": "arriesgada",
-          "market": "totals",
-          "selection": "under_3.5",
-          "label": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.4783828668285224,
-          "fairOdds": 2.0903758669903465
-        }
-      ],
-      "confidence": {
-        "score": 90,
-        "level": "alta",
-        "reasons": [
-          "Favorito claro",
-          "Muestra suficiente"
-        ]
-      },
-      "projectedScore": {
-        "home": 2,
-        "away": 1,
-        "p": 0.08694047805834702
-      },
-      "insights": {
-        "why": [
-          "Se esperan 3.8 goles: 2.8 de Tokyo y 1.0 de Kawasaki Frontale.",
-          "Tokyo concede 47 % menos que la media.",
-          "Tokyo anota 49 % más que la media."
-        ],
-        "restDays": {
-          "home": 27,
-          "away": 27
-        }
-      },
-      "picksAt": "2026-11-19T16:05:39.021Z",
-      "matchContext": {
-        "referee": "Akihiko Ikeuchi",
-        "refereeStats": {
-          "country": "Japan",
-          "matches": 66,
-          "avgYellow": 2.47,
-          "avgRed": 0.11,
-          "avgFouls": 20.1,
-          "avgGoals": 2.56
-        },
-        "weather": {
-          "description": "cloudy",
-          "temperatureC": 14,
-          "windSpeedKmh": 36
-        },
-        "travelDistanceKm": 14,
-        "isLocalDerby": true,
-        "halfTimeScore": {
-          "home": 1,
-          "away": 0
-        },
-        "stageName": "Regular season",
-        "venueCity": "Tokyo",
-        "venueCountry": "Japan"
-      }
-    },
-    "j1-league-2026-12-05-jef-united-chi-kashima-antler-y4r0uh": {
-      "game": "j1-league-2026-12-05-jef-united-chi-kashima-antler-y4r0uh",
-      "model": {
-        "id": "pitchlab-statistical-j1-league",
-        "version": "2.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 1.6127636894664603,
-        "away": 2.080288439745466,
-        "total": 3.6930521292119263,
-        "margin": -0.46752475027900586
-      },
-      "x12": [
-        0.2912519175031592,
-        0.23176500029701194,
-        0.4769830821998289
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "JEF United Chiba gana",
-          "p": 0.2912519175031592,
-          "fairOdds": 3.4334537900137705
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.23176500029701194,
-          "fairOdds": 4.314715331126262
-        },
-        {
-          "market": "h2h",
-          "selection": "Kashima Antlers gana",
-          "p": 0.4769830821998289,
-          "fairOdds": 2.0965104158160828
-        },
-        {
-          "market": "double_chance",
-          "selection": "JEF United Chiba o empate",
-          "p": 0.5230169178001711,
-          "fairOdds": 1.9119840409867384
-        },
-        {
-          "market": "double_chance",
-          "selection": "Kashima Antlers o empate",
-          "p": 0.7087480824968408,
-          "fairOdds": 1.4109385615226089
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.768234999702988,
-          "fairOdds": 1.3016850317762352
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.8936016168561918,
-          "fairOdds": 1.1190669098363226
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.713385472186433,
-          "fairOdds": 1.4017667011568529
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.286614527813567,
-          "fairOdds": 3.4890066725803446
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.5043891918488019,
-          "fairOdds": 1.9825960114937686
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.49561080815119807,
-          "fairOdds": 2.0177122523424185
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.7111052809138606,
-          "fairOdds": 1.4062615295373324
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.2888947190861394,
-          "fairOdds": 3.461468604075906
-        },
-        {
-          "market": "team_totals",
-          "selection": "JEF United Chiba más de 1.5",
-          "line": 1.5,
-          "p": 0.4791816934316412,
-          "fairOdds": 2.086891076406819
-        },
-        {
-          "market": "team_totals",
-          "selection": "JEF United Chiba menos de 1.5",
-          "line": 1.5,
-          "p": 0.5208183065683588,
-          "fairOdds": 1.9200553962646612
-        },
-        {
-          "market": "team_totals",
-          "selection": "Kashima Antlers más de 1.5",
-          "line": 1.5,
-          "p": 0.6152853098848363,
-          "fairOdds": 1.6252622709083875
-        },
-        {
-          "market": "team_totals",
-          "selection": "Kashima Antlers menos de 1.5",
-          "line": 1.5,
-          "p": 0.3847146901151637,
-          "fairOdds": 2.5993288681039233
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–1",
-          "p": 0.09396807027394223,
-          "fairOdds": 10.641912695288205
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–2",
-          "p": 0.08688030679825406,
-          "fairOdds": 11.510088268013527
-        },
-        {
-          "market": "correct_score",
-          "selection": "2–2",
-          "p": 0.0700587020669651,
-          "fairOdds": 14.273744310080955
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "JEF United Chiba gana",
-              "p": 0.2912519175031592,
-              "fairOdds": 3.4334537900137705
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.23176500029701194,
-              "fairOdds": 4.314715331126262
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Kashima Antlers gana",
-              "p": 0.4769830821998289,
-              "fairOdds": 2.0965104158160828
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "JEF United Chiba o empate",
-              "p": 0.5230169178001711,
-              "fairOdds": 1.9119840409867384
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Kashima Antlers o empate",
-              "p": 0.7087480824968408,
-              "fairOdds": 1.4109385615226089
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.768234999702988,
-              "fairOdds": 1.3016850317762352
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.8936016168561918,
-              "fairOdds": 1.1190669098363226
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.713385472186433,
-              "fairOdds": 1.4017667011568529
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.286614527813567,
-              "fairOdds": 3.4890066725803446
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.5043891918488019,
-              "fairOdds": 1.9825960114937686
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.49561080815119807,
-              "fairOdds": 2.0177122523424185
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.7111052809138606,
-              "fairOdds": 1.4062615295373324
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.2888947190861394,
-              "fairOdds": 3.461468604075906
-            }
-          ]
-        },
-        {
-          "group": "Goles por equipo (1.5)",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "JEF United Chiba más de 1.5",
-              "line": 1.5,
-              "p": 0.4791816934316412,
-              "fairOdds": 2.086891076406819
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "JEF United Chiba menos de 1.5",
-              "line": 1.5,
-              "p": 0.5208183065683588,
-              "fairOdds": 1.9200553962646612
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "Kashima Antlers más de 1.5",
-              "line": 1.5,
-              "p": 0.6152853098848363,
-              "fairOdds": 1.6252622709083875
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "Kashima Antlers menos de 1.5",
-              "line": 1.5,
-              "p": 0.3847146901151637,
-              "fairOdds": 2.5993288681039233
-            }
-          ]
-        },
-        {
-          "group": "Marcador exacto (más probables)",
-          "rows": [
-            {
-              "market": "correct_score",
-              "selection": "1-1",
-              "label": "1–1",
-              "p": 0.09396807027394223,
-              "fairOdds": 10.641912695288205
-            },
-            {
-              "market": "correct_score",
-              "selection": "1-2",
-              "label": "1–2",
-              "p": 0.08688030679825406,
-              "fairOdds": 11.510088268013527
-            },
-            {
-              "market": "correct_score",
-              "selection": "2-2",
-              "label": "2–2",
-              "p": 0.0700587020669651,
-              "fairOdds": 14.273744310080955
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 1,
-        "away": 1,
-        "p": 0.09396807027394223
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "1.34 goles/partido",
-          "detail": "13 % menos que la media · 14 partidos"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.55 concedidos/partido",
-          "detail": "17 % más que la media · 14 partidos"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "2.08 goles/partido",
-          "detail": "33 % más que la media · ajustado por rival"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "1.56 concedidos/partido",
-          "detail": "18 % más que la media · ajustado por rival"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "×1.20",
-          "detail": "estimada de 140 partidos"
-        },
-        {
-          "key": "uncertainty",
-          "label": "Intervalo 90%",
-          "value": "goles 2.7–5.2",
-          "detail": "local 10%–50% · 140 partidos"
-        },
-        {
-          "key": "home_position",
-          "label": "Posición local",
-          "value": "17.º · 13 pts",
-          "detail": "de 20 equipos"
-        },
-        {
-          "key": "away_position",
-          "label": "Posición visitante",
-          "value": "6.º · 23 pts",
-          "detail": "de 20 equipos"
-        },
-        {
-          "key": "home_form",
-          "label": "Forma local",
-          "value": "E-P-E-G-G · 8 pts",
-          "detail": "8 goles a favor · 5 en contra"
-        },
-        {
-          "key": "away_form",
-          "label": "Forma visitante",
-          "value": "G-E-P-G-P · 7 pts",
-          "detail": "10 goles a favor · 8 en contra"
-        }
-      ],
-      "steps": [
-        "Sincronizando J1 League · corte 19 nov 2026, 10:05",
-        "Fuerza ajustada por rival · JEF 0.87 / 1.18 · KAS 1.33 / 1.17",
-        "Ponderando 125.7 partidos por antigüedad y calidad del rival",
-        "Proyección de goles 1.61 – 2.08 · total 3.69",
-        "Simulando 121 marcadores con incertidumbre del ajuste",
-        "20 mercados listos · marcador proyectado 1–2"
-      ],
-      "inputsAsOf": "2026-11-19T16:05:39.021Z",
-      "publishedAt": "2026-11-19T16:05:39.021Z",
-      "source": "pitchlab-football-v2",
-      "picks": [
-        {
-          "profile": "conservadora",
-          "market": "totals",
-          "selection": "over_1.5",
-          "label": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.8936016168561918,
-          "fairOdds": 1.1190669098363226
-        },
-        {
-          "profile": "intermedia",
-          "market": "team_totals",
-          "selection": "away_over",
-          "label": "Kashima Antlers más de 1.5",
-          "line": 1.5,
-          "p": 0.6152853098848363,
-          "fairOdds": 1.6252622709083875
-        },
-        {
-          "profile": "arriesgada",
-          "market": "totals",
-          "selection": "over_3.5",
-          "label": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.5043891918488019,
-          "fairOdds": 1.9825960114937686
-        }
-      ],
-      "confidence": {
-        "score": 48,
-        "level": "media",
-        "reasons": [
-          "Muestra suficiente",
-          "Rango de incertidumbre amplio"
-        ]
-      },
-      "projectedScore": {
-        "home": 1,
-        "away": 2,
-        "p": 0.08688030679825406
-      },
-      "insights": {
-        "why": [
-          "Se esperan 3.7 goles: 1.6 de JEF United Chiba y 2.1 de Kashima Antlers.",
-          "Kashima Antlers anota 33 % más que la media.",
-          "JEF United Chiba concede 18 % más que la media."
-        ],
-        "restDays": {
-          "home": 27,
-          "away": 28
-        }
-      },
-      "picksAt": "2026-11-19T16:05:39.021Z",
-      "matchContext": {
-        "referee": "Futoshi Nakamura",
-        "refereeStats": {
-          "country": "Japan",
-          "matches": 61,
-          "avgYellow": 2.75,
-          "avgRed": 0.11,
-          "avgFouls": 22.1,
-          "avgGoals": 2.69
-        },
-        "weather": {
-          "description": "clear",
-          "temperatureC": 18,
-          "windSpeedKmh": 35
-        },
-        "travelDistanceKm": 66,
-        "halfTimeScore": {
-          "home": 1,
-          "away": 1
-        },
-        "stageName": "Regular season",
-        "venueCity": "Chiba",
-        "venueCountry": "Japan",
-        "venueCapacity": 19781
-      }
-    },
-    "j1-league-2026-12-05-urawa-red-diam-nagoya-grampus-rwyoyw": {
-      "game": "j1-league-2026-12-05-urawa-red-diam-nagoya-grampus-rwyoyw",
-      "model": {
-        "id": "pitchlab-statistical-j1-league",
-        "version": "2.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 2.002972679973647,
-        "away": 1.5059734061123453,
-        "total": 3.5089460860859925,
-        "margin": 0.4969992738613016
-      },
-      "x12": [
-        0.48166571081045984,
-        0.23853888212296537,
-        0.2797954070665741
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Urawa Red Diamonds gana",
-          "p": 0.48166571081045984,
-          "fairOdds": 2.076128687502752
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.23853888212296537,
-          "fairOdds": 4.192188674232598
-        },
-        {
-          "market": "h2h",
-          "selection": "Nagoya Grampus gana",
-          "p": 0.2797954070665741,
-          "fairOdds": 3.5740400833744266
-        },
-        {
-          "market": "double_chance",
-          "selection": "Urawa Red Diamonds o empate",
-          "p": 0.7202045929334252,
-          "fairOdds": 1.3884943387086102
-        },
-        {
-          "market": "double_chance",
-          "selection": "Nagoya Grampus o empate",
-          "p": 0.5183342891895395,
-          "fairOdds": 1.9292568924266742
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.7614611178770339,
-          "fairOdds": 1.313264691423794
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.8763377724603997,
-          "fairOdds": 1.1411125155456978
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.6808014170661296,
-          "fairOdds": 1.4688571071274152
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.3191985829338704,
-          "fairOdds": 3.1328459882516895
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.46529171806956504,
-          "fairOdds": 2.149189338999779
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.534708281930435,
-          "fairOdds": 1.8701786259785276
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.6844772952969295,
-          "fairOdds": 1.4609688398301002
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.31552270470307053,
-          "fairOdds": 3.1693440284783043
-        },
-        {
-          "market": "team_totals",
-          "selection": "Urawa Red Diamonds más de 1.5",
-          "line": 1.5,
-          "p": 0.5947947564839194,
-          "fairOdds": 1.6812522119586566
-        },
-        {
-          "market": "team_totals",
-          "selection": "Urawa Red Diamonds menos de 1.5",
-          "line": 1.5,
-          "p": 0.40520524351608056,
-          "fairOdds": 2.4678851421633072
-        },
-        {
-          "market": "team_totals",
-          "selection": "Nagoya Grampus más de 1.5",
-          "line": 1.5,
-          "p": 0.4441715572141032,
-          "fairOdds": 2.2513823403554225
-        },
-        {
-          "market": "team_totals",
-          "selection": "Nagoya Grampus menos de 1.5",
-          "line": 1.5,
-          "p": 0.5558284427858968,
-          "fairOdds": 1.7991162794545879
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–1",
-          "p": 0.10156237197262298,
-          "fairOdds": 9.846166258007036
-        },
-        {
-          "market": "correct_score",
-          "selection": "2–1",
-          "p": 0.09041184727754892,
-          "fairOdds": 11.060497380726787
-        },
-        {
-          "market": "correct_score",
-          "selection": "2–2",
-          "p": 0.06807891879873977,
-          "fairOdds": 14.68883492342583
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Urawa Red Diamonds gana",
-              "p": 0.48166571081045984,
-              "fairOdds": 2.076128687502752
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.23853888212296537,
-              "fairOdds": 4.192188674232598
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Nagoya Grampus gana",
-              "p": 0.2797954070665741,
-              "fairOdds": 3.5740400833744266
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Urawa Red Diamonds o empate",
-              "p": 0.7202045929334252,
-              "fairOdds": 1.3884943387086102
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Nagoya Grampus o empate",
-              "p": 0.5183342891895395,
-              "fairOdds": 1.9292568924266742
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.7614611178770339,
-              "fairOdds": 1.313264691423794
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.8763377724603997,
-              "fairOdds": 1.1411125155456978
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.6808014170661296,
-              "fairOdds": 1.4688571071274152
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.3191985829338704,
-              "fairOdds": 3.1328459882516895
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.46529171806956504,
-              "fairOdds": 2.149189338999779
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.534708281930435,
-              "fairOdds": 1.8701786259785276
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.6844772952969295,
-              "fairOdds": 1.4609688398301002
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.31552270470307053,
-              "fairOdds": 3.1693440284783043
-            }
-          ]
-        },
-        {
-          "group": "Goles por equipo (1.5)",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "Urawa Red Diamonds más de 1.5",
-              "line": 1.5,
-              "p": 0.5947947564839194,
-              "fairOdds": 1.6812522119586566
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "Urawa Red Diamonds menos de 1.5",
-              "line": 1.5,
-              "p": 0.40520524351608056,
-              "fairOdds": 2.4678851421633072
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "Nagoya Grampus más de 1.5",
-              "line": 1.5,
-              "p": 0.4441715572141032,
-              "fairOdds": 2.2513823403554225
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "Nagoya Grampus menos de 1.5",
-              "line": 1.5,
-              "p": 0.5558284427858968,
-              "fairOdds": 1.7991162794545879
-            }
-          ]
-        },
-        {
-          "group": "Marcador exacto (más probables)",
-          "rows": [
-            {
-              "market": "correct_score",
-              "selection": "1-1",
-              "label": "1–1",
-              "p": 0.10156237197262298,
-              "fairOdds": 9.846166258007036
-            },
-            {
-              "market": "correct_score",
-              "selection": "2-1",
-              "label": "2–1",
-              "p": 0.09041184727754892,
-              "fairOdds": 11.060497380726787
-            },
-            {
-              "market": "correct_score",
-              "selection": "2-2",
-              "label": "2–2",
-              "p": 0.06807891879873977,
-              "fairOdds": 14.68883492342583
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 1,
-        "away": 1,
-        "p": 0.10156237197262298
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "1.67 goles/partido",
-          "detail": "19 % más que la media · 14 partidos"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.41 concedidos/partido",
-          "detail": "6 % más que la media · 14 partidos"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "1.51 goles/partido",
-          "detail": "14 % menos que la media · ajustado por rival"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "1.76 concedidos/partido",
-          "detail": "33 % más que la media · ajustado por rival"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "×1.20",
-          "detail": "estimada de 140 partidos"
-        },
-        {
-          "key": "uncertainty",
-          "label": "Intervalo 90%",
-          "value": "goles 2.6–5.1",
-          "detail": "local 28%–74% · 140 partidos"
-        },
-        {
-          "key": "home_position",
-          "label": "Posición local",
-          "value": "9.º · 22 pts",
-          "detail": "de 20 equipos"
-        },
-        {
-          "key": "away_position",
-          "label": "Posición visitante",
-          "value": "13.º · 14 pts",
-          "detail": "de 20 equipos"
-        },
-        {
-          "key": "home_form",
-          "label": "Forma local",
-          "value": "G-G-G-P-E · 10 pts",
-          "detail": "7 goles a favor · 8 en contra"
-        },
-        {
-          "key": "away_form",
-          "label": "Forma visitante",
-          "value": "G-E-E-P-P · 5 pts",
-          "detail": "6 goles a favor · 8 en contra"
-        }
-      ],
-      "steps": [
-        "Sincronizando J1 League · corte 19 nov 2026, 10:05",
-        "Fuerza ajustada por rival · URA 1.19 / 1.33 · NAG 0.86 / 1.06",
-        "Ponderando 125.7 partidos por antigüedad y calidad del rival",
-        "Proyección de goles 2.00 – 1.51 · total 3.51",
-        "Simulando 121 marcadores con incertidumbre del ajuste",
-        "20 mercados listos · marcador proyectado 2–1"
-      ],
-      "inputsAsOf": "2026-11-19T16:05:39.021Z",
-      "publishedAt": "2026-11-19T16:05:39.021Z",
-      "source": "pitchlab-football-v2",
-      "picks": [
-        {
-          "profile": "conservadora",
-          "market": "totals",
-          "selection": "over_1.5",
-          "label": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.8763377724603997,
-          "fairOdds": 1.1411125155456978
-        },
-        {
-          "profile": "intermedia",
-          "market": "btts",
-          "selection": "yes",
-          "label": "Ambos anotan: Sí",
-          "p": 0.6844772952969295,
-          "fairOdds": 1.4609688398301002
-        },
-        {
-          "profile": "arriesgada",
-          "market": "double_chance",
-          "selection": "x2",
-          "label": "Nagoya Grampus o empate",
-          "p": 0.5183342891895395,
-          "fairOdds": 1.9292568924266742
-        }
-      ],
-      "confidence": {
-        "score": 46,
-        "level": "media",
-        "reasons": [
-          "Muestra suficiente",
-          "Rango de incertidumbre amplio"
-        ]
-      },
-      "projectedScore": {
-        "home": 2,
-        "away": 1,
-        "p": 0.09041184727754892
-      },
-      "insights": {
-        "why": [
-          "Se esperan 3.5 goles: 2.0 de Urawa Red Diamonds y 1.5 de Nagoya Grampus.",
-          "Urawa Red Diamonds concede 33 % más que la media.",
-          "Urawa Red Diamonds anota 19 % más que la media."
-        ],
-        "restDays": {
-          "home": 27,
-          "away": 28
-        }
-      },
-      "picksAt": "2026-11-19T16:05:39.021Z",
-      "matchContext": {
-        "referee": "Takafumi Mikuriya",
-        "refereeStats": {
-          "country": "Japan",
-          "matches": 48,
-          "avgYellow": 2.12,
-          "avgRed": 0.12,
-          "avgFouls": 23,
-          "avgGoals": 2.23
-        },
-        "weather": {
-          "description": "clear",
-          "temperatureC": 18,
-          "windSpeedKmh": 27
-        },
-        "travelDistanceKm": 248,
-        "halfTimeScore": {
-          "home": 0,
-          "away": 0
-        },
-        "stageName": "Regular season",
-        "venueCity": "Saitama",
-        "venueCountry": "Japan",
-        "venueCapacity": 63700
-      }
-    },
-    "j1-league-2026-12-05-tokyo-verdy-kyoto-sanga-of52wd": {
-      "game": "j1-league-2026-12-05-tokyo-verdy-kyoto-sanga-of52wd",
-      "model": {
-        "id": "pitchlab-statistical-j1-league",
-        "version": "2.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 1.2278282818344086,
-        "away": 1.4096918308391897,
-        "total": 2.6375201126735983,
-        "margin": -0.18186354900478108
-      },
-      "x12": [
-        0.3120189751259032,
-        0.29139753578932887,
-        0.39658348908476815
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Tokyo Verdy gana",
-          "p": 0.3120189751259032,
-          "fairOdds": 3.204933288420964
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.29139753578932887,
-          "fairOdds": 3.4317380114119023
-        },
-        {
-          "market": "h2h",
-          "selection": "Kyoto Sanga gana",
-          "p": 0.39658348908476815,
-          "fairOdds": 2.521537147973031
-        },
-        {
-          "market": "double_chance",
-          "selection": "Tokyo Verdy o empate",
-          "p": 0.6034165109152321,
-          "fairOdds": 1.6572300921684258
-        },
-        {
-          "market": "double_chance",
-          "selection": "Kyoto Sanga o empate",
-          "p": 0.687981024874097,
-          "fairOdds": 1.4535284605894525
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.7086024642106714,
-          "fairOdds": 1.4112285103523075
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.7552552076580052,
-          "fairOdds": 1.3240557494478344
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.49094814994196945,
-          "fairOdds": 2.0368749736977336
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.5090518500580306,
-          "fairOdds": 1.9644364319391092
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.272184165747964,
-          "fairOdds": 3.6739830079828226
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.727815834252036,
-          "fairOdds": 1.373973954589327
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.5498696939525323,
-          "fairOdds": 1.81861268405588
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.45013030604746773,
-          "fairOdds": 2.221578921847903
-        },
-        {
-          "market": "team_totals",
-          "selection": "Tokyo Verdy más de 1.5",
-          "line": 1.5,
-          "p": 0.3474065668296451,
-          "fairOdds": 2.8784717834374205
-        },
-        {
-          "market": "team_totals",
-          "selection": "Tokyo Verdy menos de 1.5",
-          "line": 1.5,
-          "p": 0.6525934331703549,
-          "fairOdds": 1.5323476289700222
-        },
-        {
-          "market": "team_totals",
-          "selection": "Kyoto Sanga más de 1.5",
-          "line": 1.5,
-          "p": 0.41150842006531807,
-          "fairOdds": 2.430083933255294
-        },
-        {
-          "market": "team_totals",
-          "selection": "Kyoto Sanga menos de 1.5",
-          "line": 1.5,
-          "p": 0.5884915799346819,
-          "fairOdds": 1.6992596565459652
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–1",
-          "p": 0.13930094819942568,
-          "fairOdds": 7.178702032726887
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–2",
-          "p": 0.08727618164661491,
-          "fairOdds": 11.457879814782043
-        },
-        {
-          "market": "correct_score",
-          "selection": "0–0",
-          "p": 0.08701636743432238,
-          "fairOdds": 11.492090850089475
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Tokyo Verdy gana",
-              "p": 0.3120189751259032,
-              "fairOdds": 3.204933288420964
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.29139753578932887,
-              "fairOdds": 3.4317380114119023
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Kyoto Sanga gana",
-              "p": 0.39658348908476815,
-              "fairOdds": 2.521537147973031
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Tokyo Verdy o empate",
-              "p": 0.6034165109152321,
-              "fairOdds": 1.6572300921684258
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Kyoto Sanga o empate",
-              "p": 0.687981024874097,
-              "fairOdds": 1.4535284605894525
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.7086024642106714,
-              "fairOdds": 1.4112285103523075
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.7552552076580052,
-              "fairOdds": 1.3240557494478344
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.49094814994196945,
-              "fairOdds": 2.0368749736977336
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.5090518500580306,
-              "fairOdds": 1.9644364319391092
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.272184165747964,
-              "fairOdds": 3.6739830079828226
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.727815834252036,
-              "fairOdds": 1.373973954589327
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.5498696939525323,
-              "fairOdds": 1.81861268405588
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.45013030604746773,
-              "fairOdds": 2.221578921847903
-            }
-          ]
-        },
-        {
-          "group": "Goles por equipo (1.5)",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "Tokyo Verdy más de 1.5",
-              "line": 1.5,
-              "p": 0.3474065668296451,
-              "fairOdds": 2.8784717834374205
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "Tokyo Verdy menos de 1.5",
-              "line": 1.5,
-              "p": 0.6525934331703549,
-              "fairOdds": 1.5323476289700222
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "Kyoto Sanga más de 1.5",
-              "line": 1.5,
-              "p": 0.41150842006531807,
-              "fairOdds": 2.430083933255294
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "Kyoto Sanga menos de 1.5",
-              "line": 1.5,
-              "p": 0.5884915799346819,
-              "fairOdds": 1.6992596565459652
-            }
-          ]
-        },
-        {
-          "group": "Marcador exacto (más probables)",
-          "rows": [
-            {
-              "market": "correct_score",
-              "selection": "1-1",
-              "label": "1–1",
-              "p": 0.13930094819942568,
-              "fairOdds": 7.178702032726887
-            },
-            {
-              "market": "correct_score",
-              "selection": "1-2",
-              "label": "1–2",
-              "p": 0.08727618164661491,
-              "fairOdds": 11.457879814782043
-            },
-            {
-              "market": "correct_score",
-              "selection": "0-0",
-              "label": "0–0",
-              "p": 0.08701636743432238,
-              "fairOdds": 11.492090850089475
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 1,
-        "away": 1,
-        "p": 0.13930094819942568
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "1.02 goles/partido",
-          "detail": "29 % menos que la media · 14 partidos"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.44 concedidos/partido",
-          "detail": "9 % más que la media · 14 partidos"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "1.41 goles/partido",
-          "detail": "en la media de la liga · ajustado por rival"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "1.40 concedidos/partido",
-          "detail": "5 % más que la media · ajustado por rival"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "×1.20",
-          "detail": "estimada de 140 partidos"
-        },
-        {
-          "key": "uncertainty",
-          "label": "Intervalo 90%",
-          "value": "goles 1.9–3.8",
-          "detail": "local 15%–53% · 140 partidos"
-        },
-        {
-          "key": "home_position",
-          "label": "Posición local",
-          "value": "14.º · 14 pts",
-          "detail": "de 20 equipos"
-        },
-        {
-          "key": "away_position",
-          "label": "Posición visitante",
-          "value": "12.º · 16 pts",
-          "detail": "de 20 equipos"
-        },
-        {
-          "key": "home_form",
-          "label": "Forma local",
-          "value": "P-E-G-G-G · 10 pts",
-          "detail": "8 goles a favor · 8 en contra"
-        },
-        {
-          "key": "away_form",
-          "label": "Forma visitante",
-          "value": "P-E-E-G-G · 8 pts",
-          "detail": "8 goles a favor · 7 en contra"
-        }
-      ],
-      "steps": [
-        "Sincronizando J1 League · corte 19 nov 2026, 10:05",
-        "Fuerza ajustada por rival · TOK 0.71 / 1.05 · KYO 1.01 / 1.09",
-        "Ponderando 125.7 partidos por antigüedad y calidad del rival",
-        "Proyección de goles 1.23 – 1.41 · total 2.64",
-        "Simulando 121 marcadores con incertidumbre del ajuste",
-        "20 mercados listos · marcador proyectado 0–1"
-      ],
-      "inputsAsOf": "2026-11-19T16:05:39.021Z",
-      "publishedAt": "2026-11-19T16:05:39.021Z",
-      "source": "pitchlab-football-v2",
-      "picks": [
-        {
-          "profile": "conservadora",
-          "market": "totals",
-          "selection": "over_1.5",
-          "label": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.7552552076580052,
-          "fairOdds": 1.3240557494478344
-        },
-        {
-          "profile": "intermedia",
-          "market": "double_chance",
-          "selection": "x2",
-          "label": "Kyoto Sanga o empate",
-          "p": 0.687981024874097,
-          "fairOdds": 1.4535284605894525
-        },
-        {
-          "profile": "arriesgada",
-          "market": "totals",
-          "selection": "under_2.5",
-          "label": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.5090518500580306,
-          "fairOdds": 1.9644364319391092
-        }
-      ],
-      "confidence": {
-        "score": 38,
-        "level": "baja",
-        "reasons": [
-          "Partido parejo",
-          "Muestra suficiente"
-        ]
-      },
-      "projectedScore": {
-        "home": 0,
-        "away": 1,
-        "p": 0.0853693337765423
-      },
-      "insights": {
-        "why": [
-          "Kyoto Sanga gana en 40% de los escenarios; el empate, en 29%.",
-          "Tokyo Verdy anota 29 % menos que la media.",
-          "Kyoto Sanga concede 9 % más que la media."
-        ],
-        "restDays": {
-          "home": 28,
-          "away": 28
-        }
-      },
-      "picksAt": "2026-11-19T16:05:39.021Z",
-      "matchContext": {
-        "referee": "Hayato Shimizu",
-        "refereeStats": {
-          "country": "Japan",
-          "matches": 50,
-          "avgYellow": 2.52,
-          "avgRed": 0.1,
-          "avgFouls": 19.7,
-          "avgGoals": 2.84
-        },
-        "weather": {
-          "description": "clear",
-          "temperatureC": 18,
-          "windSpeedKmh": 41
-        },
-        "travelDistanceKm": 355,
-        "halfTimeScore": {
-          "home": 0,
-          "away": 0
-        },
-        "stageName": "Regular season",
-        "venueCity": "Tokyo",
-        "venueCountry": "Japan",
-        "venueCapacity": 49970
-      }
-    },
     "j1-league-2026-12-05-v-varen-nagasa-shimizu-s-puls-u17qsn": {
       "game": "j1-league-2026-12-05-v-varen-nagasa-shimizu-s-puls-u17qsn",
       "model": {
@@ -5661,11 +2056,11 @@
         "referee": "Koji Takasaki",
         "refereeStats": {
           "country": "Japan",
-          "matches": 49,
-          "avgYellow": 3.02,
+          "matches": 50,
+          "avgYellow": 3,
           "avgRed": 0.18,
           "avgFouls": 22.3,
-          "avgGoals": 2.37
+          "avgGoals": 2.34
         },
         "weather": {
           "description": "cloudy",
@@ -6636,11 +3031,11 @@
         "referee": "Masuya Ueda",
         "refereeStats": {
           "country": "Japan",
-          "matches": 55,
-          "avgYellow": 2.76,
+          "matches": 56,
+          "avgYellow": 2.75,
           "avgRed": 0.11,
-          "avgFouls": 23.5,
-          "avgGoals": 2.45
+          "avgFouls": 23.6,
+          "avgGoals": 2.41
         },
         "weather": {
           "description": "clear",
@@ -7124,11 +3519,11 @@
         "referee": "Koki Nagamine",
         "refereeStats": {
           "country": "Japan",
-          "matches": 37,
-          "avgYellow": 2.92,
+          "matches": 38,
+          "avgYellow": 2.95,
           "avgRed": 0.11,
-          "avgFouls": 21.4,
-          "avgGoals": 2.46
+          "avgFouls": 21.6,
+          "avgGoals": 2.5
         },
         "weather": {
           "description": "cloudy",
@@ -9550,12 +5945,25 @@
       },
       "picksAt": "2026-11-21T12:53:07.742Z",
       "matchContext": {
+        "referee": "Koji Takasaki",
+        "refereeStats": {
+          "country": "Japan",
+          "matches": 50,
+          "avgYellow": 3,
+          "avgRed": 0.18,
+          "avgFouls": 22.3,
+          "avgGoals": 2.34
+        },
         "weather": {
-          "description": "rain",
+          "description": "cloudy",
           "temperatureC": 9,
           "windSpeedKmh": 32
         },
         "travelDistanceKm": 930,
+        "halfTimeScore": {
+          "home": 1,
+          "away": 0
+        },
         "stageName": "Regular season",
         "venueCity": "Yokohama",
         "venueCountry": "Japan",
@@ -10025,12 +6433,25 @@
       },
       "picksAt": "2026-11-21T12:53:07.742Z",
       "matchContext": {
+        "referee": "Atsushi Kamimura",
+        "refereeStats": {
+          "country": "Japan",
+          "matches": 3,
+          "avgYellow": 2.33,
+          "avgRed": 0,
+          "avgFouls": 23,
+          "avgGoals": 4
+        },
         "weather": {
           "description": "cloudy",
           "temperatureC": 10,
           "windSpeedKmh": 18
         },
         "travelDistanceKm": 770,
+        "halfTimeScore": {
+          "home": 0,
+          "away": 1
+        },
         "stageName": "Regular season",
         "venueCity": "Hiroshima",
         "venueCountry": "Japan",
@@ -10500,12 +6921,25 @@
       },
       "picksAt": "2026-11-25T20:23:50.754Z",
       "matchContext": {
+        "referee": "Yusuke Ohashi",
+        "refereeStats": {
+          "country": "Japan",
+          "matches": 31,
+          "avgYellow": 1.9,
+          "avgRed": 0.16,
+          "avgFouls": 19.6,
+          "avgGoals": 2.84
+        },
         "weather": {
-          "description": "rain",
+          "description": "clear",
           "temperatureC": 11,
           "windSpeedKmh": 15
         },
         "travelDistanceKm": 406,
+        "halfTimeScore": {
+          "home": 0,
+          "away": 2
+        },
         "stageName": "Regular season",
         "venueCity": "Kyoto",
         "venueCountry": "Japan",
@@ -10975,12 +7409,25 @@
       },
       "picksAt": "2026-11-25T20:23:50.754Z",
       "matchContext": {
+        "referee": "Masuya Ueda",
+        "refereeStats": {
+          "country": "Japan",
+          "matches": 56,
+          "avgYellow": 2.75,
+          "avgRed": 0.11,
+          "avgFouls": 23.6,
+          "avgGoals": 2.41
+        },
         "weather": {
           "description": "cloudy",
           "temperatureC": 11,
           "windSpeedKmh": 4
         },
         "travelDistanceKm": 566,
+        "halfTimeScore": {
+          "home": 0,
+          "away": 0
+        },
         "stageName": "Regular season",
         "venueCity": "Okayama",
         "venueCountry": "Japan",
@@ -11449,13 +7896,26 @@
       },
       "picksAt": "2026-11-25T20:23:50.754Z",
       "matchContext": {
+        "referee": "Yusuke Araki",
+        "refereeStats": {
+          "country": "Japan",
+          "matches": 52,
+          "avgYellow": 2.81,
+          "avgRed": 0.13,
+          "avgFouls": 21.9,
+          "avgGoals": 2.81
+        },
         "weather": {
-          "description": "rain",
+          "description": "cloudy",
           "temperatureC": 10,
           "windSpeedKmh": 33
         },
         "travelDistanceKm": 36,
         "isLocalDerby": true,
+        "halfTimeScore": {
+          "home": 0,
+          "away": 1
+        },
         "stageName": "Regular season",
         "venueCity": "Saitama",
         "venueCountry": "Japan",
@@ -11924,12 +8384,25 @@
       },
       "picksAt": "2026-11-25T20:23:50.754Z",
       "matchContext": {
+        "referee": "Hayato Shimizu",
+        "refereeStats": {
+          "country": "Japan",
+          "matches": 51,
+          "avgYellow": 2.55,
+          "avgRed": 0.1,
+          "avgFouls": 19.7,
+          "avgGoals": 2.82
+        },
         "weather": {
-          "description": "rain",
+          "description": "clear",
           "temperatureC": 11,
           "windSpeedKmh": 36
         },
         "travelDistanceKm": 325,
+        "halfTimeScore": {
+          "home": 1,
+          "away": 0
+        },
         "stageName": "Regular season",
         "venueCity": "Toyota",
         "venueCountry": "Japan",
@@ -12397,12 +8870,25 @@
       },
       "picksAt": "2026-11-25T20:23:50.754Z",
       "matchContext": {
+        "referee": "Koki Nagamine",
+        "refereeStats": {
+          "country": "Japan",
+          "matches": 38,
+          "avgYellow": 2.95,
+          "avgRed": 0.11,
+          "avgFouls": 21.6,
+          "avgGoals": 2.5
+        },
         "weather": {
-          "description": "clear",
+          "description": "cloudy",
           "temperatureC": 12,
           "windSpeedKmh": 28
         },
         "travelDistanceKm": 863,
+        "halfTimeScore": {
+          "home": 0,
+          "away": 0
+        },
         "stageName": "Regular season",
         "venueCity": "Fukuoka",
         "venueCountry": "Japan",
@@ -18176,19 +14662,39 @@
       "name": "FC Tokyo",
       "shortName": "Tokyo",
       "code": "TOK",
-      "played": 18,
-      "won": 12,
+      "played": 19,
+      "won": 13,
       "drawn": 5,
       "lost": 1,
-      "goalsFor": 40,
-      "goalsAgainst": 11,
-      "points": 41,
+      "goalsFor": 43,
+      "goalsAgainst": 12,
+      "points": 44,
       "form": [
         "W",
+        "D",
+        "D",
         "W",
-        "D",
-        "D",
         "W"
+      ]
+    },
+    {
+      "teamId": "j1-league.kashiwa-reysol",
+      "name": "Kashiwa Reysol",
+      "shortName": "Kashiwa Reysol",
+      "code": "KAS",
+      "played": 18,
+      "won": 12,
+      "drawn": 2,
+      "lost": 4,
+      "goalsFor": 35,
+      "goalsAgainst": 22,
+      "points": 38,
+      "form": [
+        "W",
+        "L",
+        "W",
+        "W",
+        "D"
       ]
     },
     {
@@ -18212,22 +14718,22 @@
       ]
     },
     {
-      "teamId": "j1-league.kashiwa-reysol",
-      "name": "Kashiwa Reysol",
-      "shortName": "Kashiwa Reysol",
-      "code": "KAS",
-      "played": 17,
-      "won": 12,
-      "drawn": 1,
+      "teamId": "j1-league.sanfrecce-hiroshima",
+      "name": "Sanfrecce Hiroshima",
+      "shortName": "Sanfrecce Hiroshima",
+      "code": "SAN",
+      "played": 19,
+      "won": 10,
+      "drawn": 5,
       "lost": 4,
-      "goalsFor": 35,
-      "goalsAgainst": 22,
-      "points": 37,
+      "goalsFor": 40,
+      "goalsAgainst": 19,
+      "points": 35,
       "form": [
-        "W",
-        "W",
+        "D",
+        "D",
         "L",
-        "W",
+        "L",
         "W"
       ]
     },
@@ -18252,43 +14758,23 @@
       ]
     },
     {
-      "teamId": "j1-league.sanfrecce-hiroshima",
-      "name": "Sanfrecce Hiroshima",
-      "shortName": "Sanfrecce Hiroshima",
-      "code": "SAN",
-      "played": 18,
-      "won": 9,
-      "drawn": 5,
-      "lost": 4,
-      "goalsFor": 37,
-      "goalsAgainst": 18,
-      "points": 32,
-      "form": [
-        "D",
-        "D",
-        "D",
-        "L",
-        "L"
-      ]
-    },
-    {
       "teamId": "j1-league.yokohama-f-marinos",
       "name": "Yokohama F. Marinos",
       "shortName": "Yokohama F. Marinos",
       "code": "YOK",
-      "played": 18,
-      "won": 6,
+      "played": 19,
+      "won": 7,
       "drawn": 10,
       "lost": 2,
-      "goalsFor": 26,
+      "goalsFor": 27,
       "goalsAgainst": 19,
-      "points": 28,
+      "points": 31,
       "form": [
-        "D",
         "D",
         "W",
         "D",
-        "D"
+        "D",
+        "W"
       ]
     },
     {
@@ -18296,39 +14782,19 @@
       "name": "Kawasaki Frontale",
       "shortName": "Kawasaki Frontale",
       "code": "KAW",
-      "played": 18,
-      "won": 8,
+      "played": 19,
+      "won": 9,
       "drawn": 4,
       "lost": 6,
-      "goalsFor": 32,
+      "goalsFor": 35,
       "goalsAgainst": 28,
-      "points": 28,
-      "form": [
-        "L",
-        "W",
-        "W",
-        "L",
-        "L"
-      ]
-    },
-    {
-      "teamId": "j1-league.kashima-antlers",
-      "name": "Kashima Antlers",
-      "shortName": "Kashima Antlers",
-      "code": "KAS",
-      "played": 17,
-      "won": 7,
-      "drawn": 4,
-      "lost": 6,
-      "goalsFor": 33,
-      "goalsAgainst": 29,
-      "points": 25,
+      "points": 31,
       "form": [
         "W",
+        "W",
         "L",
-        "D",
-        "D",
-        "L"
+        "L",
+        "W"
       ]
     },
     {
@@ -18336,19 +14802,39 @@
       "name": "Fagiano Okayama",
       "shortName": "Fagiano Okayama",
       "code": "FAG",
+      "played": 19,
+      "won": 7,
+      "drawn": 5,
+      "lost": 7,
+      "goalsFor": 21,
+      "goalsAgainst": 24,
+      "points": 26,
+      "form": [
+        "W",
+        "W",
+        "D",
+        "D",
+        "D"
+      ]
+    },
+    {
+      "teamId": "j1-league.kashima-antlers",
+      "name": "Kashima Antlers",
+      "shortName": "Kashima Antlers",
+      "code": "KAS",
       "played": 18,
       "won": 7,
       "drawn": 4,
       "lost": 7,
-      "goalsFor": 21,
-      "goalsAgainst": 24,
+      "goalsFor": 34,
+      "goalsAgainst": 32,
       "points": 25,
       "form": [
+        "L",
         "D",
-        "W",
-        "W",
         "D",
-        "D"
+        "L",
+        "L"
       ]
     },
     {
@@ -18356,38 +14842,18 @@
       "name": "Urawa Red Diamonds",
       "shortName": "Urawa Red Diamonds",
       "code": "URA",
-      "played": 18,
+      "played": 19,
       "won": 7,
       "drawn": 3,
-      "lost": 8,
+      "lost": 9,
       "goalsFor": 26,
-      "goalsAgainst": 34,
+      "goalsAgainst": 37,
       "points": 24,
       "form": [
-        "D",
         "L",
         "D",
         "L",
-        "D"
-      ]
-    },
-    {
-      "teamId": "j1-league.kyoto-sanga",
-      "name": "Kyoto Sanga FC",
-      "shortName": "Kyoto Sanga",
-      "code": "KYO",
-      "played": 17,
-      "won": 6,
-      "drawn": 4,
-      "lost": 7,
-      "goalsFor": 25,
-      "goalsAgainst": 26,
-      "points": 22,
-      "form": [
-        "W",
-        "W",
-        "W",
-        "W",
+        "D",
         "L"
       ]
     },
@@ -18396,19 +14862,59 @@
       "name": "Nagoya Grampus",
       "shortName": "Nagoya Grampus",
       "code": "NAG",
+      "played": 19,
+      "won": 6,
+      "drawn": 5,
+      "lost": 8,
+      "goalsFor": 19,
+      "goalsAgainst": 25,
+      "points": 23,
+      "form": [
+        "D",
+        "W",
+        "W",
+        "D",
+        "D"
+      ]
+    },
+    {
+      "teamId": "j1-league.kyoto-sanga",
+      "name": "Kyoto Sanga FC",
+      "shortName": "Kyoto Sanga",
+      "code": "KYO",
       "played": 18,
       "won": 6,
       "drawn": 4,
       "lost": 8,
-      "goalsFor": 18,
-      "goalsAgainst": 24,
+      "goalsFor": 26,
+      "goalsAgainst": 29,
       "points": 22,
       "form": [
+        "W",
+        "W",
+        "W",
         "L",
-        "D",
+        "L"
+      ]
+    },
+    {
+      "teamId": "j1-league.jef-united-chiba",
+      "name": "JEF United Chiba",
+      "shortName": "JEF United Chiba",
+      "code": "JEF",
+      "played": 19,
+      "won": 6,
+      "drawn": 4,
+      "lost": 9,
+      "goalsFor": 25,
+      "goalsAgainst": 32,
+      "points": 22,
+      "form": [
         "W",
+        "L",
+        "L",
         "W",
-        "D"
+        "W"
       ]
     },
     {
@@ -18432,6 +14938,26 @@
       ]
     },
     {
+      "teamId": "j1-league.mito-hollyhock",
+      "name": "Mito Hollyhock",
+      "shortName": "Mito Hollyhock",
+      "code": "MIT",
+      "played": 19,
+      "won": 5,
+      "drawn": 5,
+      "lost": 9,
+      "goalsFor": 18,
+      "goalsAgainst": 29,
+      "points": 20,
+      "form": [
+        "W",
+        "W",
+        "W",
+        "D",
+        "D"
+      ]
+    },
+    {
       "teamId": "j1-league.gamba-osaka",
       "name": "Gamba Osaka",
       "shortName": "Gamba Osaka",
@@ -18449,46 +14975,6 @@
         "W",
         "D",
         "W"
-      ]
-    },
-    {
-      "teamId": "j1-league.jef-united-chiba",
-      "name": "JEF United Chiba",
-      "shortName": "JEF United Chiba",
-      "code": "JEF",
-      "played": 18,
-      "won": 5,
-      "drawn": 4,
-      "lost": 9,
-      "goalsFor": 22,
-      "goalsAgainst": 31,
-      "points": 19,
-      "form": [
-        "W",
-        "W",
-        "L",
-        "L",
-        "W"
-      ]
-    },
-    {
-      "teamId": "j1-league.mito-hollyhock",
-      "name": "Mito Hollyhock",
-      "shortName": "Mito Hollyhock",
-      "code": "MIT",
-      "played": 18,
-      "won": 5,
-      "drawn": 4,
-      "lost": 9,
-      "goalsFor": 17,
-      "goalsAgainst": 28,
-      "points": 19,
-      "form": [
-        "L",
-        "W",
-        "W",
-        "W",
-        "D"
       ]
     },
     {
@@ -18536,19 +15022,19 @@
       "name": "V-Varen Nagasaki",
       "shortName": "V-Varen Nagasaki",
       "code": "VVA",
-      "played": 18,
+      "played": 19,
       "won": 3,
       "drawn": 6,
-      "lost": 9,
+      "lost": 10,
       "goalsFor": 20,
-      "goalsAgainst": 27,
+      "goalsAgainst": 28,
       "points": 15,
       "form": [
         "D",
+        "L",
+        "L",
         "D",
-        "L",
-        "L",
-        "D"
+        "L"
       ]
     },
     {
@@ -18556,15 +15042,15 @@
       "name": "Avispa Fukuoka",
       "shortName": "Avispa Fukuoka",
       "code": "AVI",
-      "played": 18,
+      "played": 19,
       "won": 2,
       "drawn": 2,
-      "lost": 14,
-      "goalsFor": 15,
-      "goalsAgainst": 30,
+      "lost": 15,
+      "goalsFor": 16,
+      "goalsAgainst": 33,
       "points": 8,
       "form": [
-        "D",
+        "L",
         "L",
         "L",
         "L",

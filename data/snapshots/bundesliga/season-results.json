@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "bundesliga",
   "season": "bundesliga-2026-27",
-  "updatedAt": "2026-12-13T19:29:27.274Z",
+  "updatedAt": "2026-12-14T01:24:11.761Z",
   "matches": [
     {
       "id": "bundesliga-2026-27-md1-bayern-munchen-stuttgart",
@@ -1278,6 +1278,17 @@
       "awayTeam": "bundesliga.bayern-munchen",
       "homeScore": 3,
       "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "bundesliga-2026-27-md13-werder-bremen-bayer-leverkusen",
+      "date": "2026-12-13",
+      "startTime": "2026-12-13T18:30:00.000Z",
+      "round": "Jornada 13",
+      "homeTeam": "bundesliga.werder-bremen",
+      "awayTeam": "bundesliga.bayer-leverkusen",
+      "homeScore": 0,
+      "awayScore": 3,
       "neutralSite": false
     }
   ]
