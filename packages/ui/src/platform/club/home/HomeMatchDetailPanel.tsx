@@ -159,7 +159,7 @@ function incidentLabelEs(inc: LiveIncident): string {
 function settlementLabelEs(status: PickSettlementStatus | "hit" | "miss" | null | undefined): string | null {
   if (status === "hit") return "Acertado";
   if (status === "miss") return "Fallado";
-  if (status === "push") return "Push";
+  if (status === "push") return "Reembolso";
   return null;
 }
 
@@ -1347,7 +1347,14 @@ export function HomeMatchDetailPanel({
     }
   };
 
-  const venueName = preview?.game.venueName ?? (game.venue || null);
+  const supportsReferees = Boolean(capability?.providers.referees);
+  const rawVenueName = preview?.game.venueName ?? (game.venue || null);
+  const venueName =
+    rawVenueName &&
+    rawVenueName.trim().length > 0 &&
+    rawVenueName.trim().toLowerCase() !== "arena"
+      ? rawVenueName.trim()
+      : null;
   const refereeName =
     preview?.game.refereeName ??
     game.referee ??
@@ -1358,6 +1365,7 @@ export function HomeMatchDetailPanel({
     refereeSlug && isSafePublicLabel(refereeSlug)
       ? `/app/${encodeURIComponent(game.league)}/r/${encodeURIComponent(refereeSlug)}`
       : null;
+  const hasMetaStripContent = Boolean(venueName || refereeName || supportsReferees);
 
   const activeTabId = `${uid}-tab-${activeTab}`;
 
@@ -1541,7 +1549,7 @@ export function HomeMatchDetailPanel({
           </div>
         ) : null}
 
-        <div className="pl-home-md-meta-strip">
+        <div className={`pl-home-md-meta-strip ${hasMetaStripContent ? "" : "is-empty"}`.trim()}>
           {venueName ? (
             <span className="pl-home-md-meta-item">
               <MaestroIcon name="stadium" size={13} />
@@ -1569,12 +1577,12 @@ export function HomeMatchDetailPanel({
                 <span className="truncate">{refereeName}</span>
               </span>
             )
-          ) : (
+          ) : supportsReferees ? (
             <span className="pl-home-md-meta-item" data-home-md-referee-pending="">
               <MaestroIcon name="whistle" size={13} />
               <span>{isFinished ? "Árbitro no reportado" : "Árbitro por confirmar"}</span>
             </span>
-          )}
+          ) : null}
         </div>
 
         <div className="pl-home-md-cta-row">
@@ -1892,7 +1900,7 @@ export function HomeMatchDetailPanel({
                             }}
                             className="pl-home-md-lab-link no-underline"
                           >
-                            <span>Abrir en Bet Lab</span>
+                            <span>Ver evidencia</span>
                             <MaestroIcon name="arrowRight" size={12} />
                           </a>
                         ) : null}

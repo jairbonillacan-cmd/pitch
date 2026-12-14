@@ -4,66 +4,17 @@ import React from "react";
 import {
   formatOddsCaptureEs,
   isPermittedMarketQuoteBook,
-  isSafePublicLabel,
 } from "@pitchlab/contracts";
 import { formatOddsValue } from "../../access-guard";
+import {
+  MAX_AUDITABLE_EDGE_PTS,
+  computePolicyExpectedValuePct,
+  evaluatePolicyAuditableEv,
+  isQuoteTimestampFresh,
+  isSafePermittedBookLabel,
+} from "../../picks-catalog/odds-policy";
 import { useOptionalPlatformCore } from "../../platform-provider";
 import type { BookQuoteItem, OddsFormat } from "../../types";
-
-const MAX_QUOTE_AGE_MS = 72 * 60 * 60 * 1000;
-const MAX_FUTURE_SKEW_MS = 6 * 60 * 60 * 1000;
-const MAX_SHARP_AUDITABLE_EV_PCT = 18;
-const MAX_SOFT_AUDITABLE_EV_PCT = 20;
-const MAX_AUDITABLE_EDGE_PTS = 15;
-
-const SHARP_BOOK_TOKENS = new Set([
-  "pinnacle",
-  "betfair",
-  "betfairexchange",
-  "matchbook",
-  "smarkets",
-  "circa",
-  "circasports",
-  "betcris",
-  "bookmaker",
-  "lowvig",
-]);
-
-function isSharpHouseLabel(label: string | null | undefined): boolean {
-  if (!label) return false;
-  const cleaned = label.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
-  if (!cleaned) return false;
-  for (const token of cleaned.split(/\s+/)) {
-    if (SHARP_BOOK_TOKENS.has(token)) return true;
-  }
-  return false;
-}
-
-function isFreshQuoteTimestamp(
-  capturedAtUtc: string | null | undefined,
-  anchorMs: number | null,
-): boolean {
-  if (anchorMs !== null) {
-    if (!capturedAtUtc) return false;
-    const ms = Date.parse(capturedAtUtc);
-    if (!Number.isFinite(ms)) return false;
-    const ageMs = anchorMs - ms;
-    return ageMs >= -MAX_FUTURE_SKEW_MS && ageMs <= MAX_QUOTE_AGE_MS;
-  }
-  if (!capturedAtUtc) return true;
-  return Number.isFinite(Date.parse(capturedAtUtc));
-}
-
-function isAllowedHouseBookLabel(label: string | null | undefined): boolean {
-  if (label == null || label.trim().length === 0) return true;
-  const trimmed = label.trim();
-  if (trimmed.toLowerCase() === "tu momio") return true;
-  const primary = trimmed.split(/[·|]/)[0]?.trim() ?? trimmed;
-  return (
-    isSafePublicLabel(trimmed) &&
-    isPermittedMarketQuoteBook(primary, trimmed)
-  );
-}
 
 export type OddsMovementKind = "steam" | "shortening" | "drifting" | "stable";
 
@@ -78,17 +29,7 @@ export function computeExpectedValuePct(
   probability: number,
   houseDecimal: number | null | undefined,
 ): number | null {
-  if (
-    !Number.isFinite(probability) ||
-    probability <= 0.005 ||
-    probability >= 0.995 ||
-    houseDecimal == null ||
-    !Number.isFinite(houseDecimal) ||
-    houseDecimal <= 1.01
-  ) {
-    return null;
-  }
-  return Math.round((probability * houseDecimal - 1) * 1000) / 10;
+  return computePolicyExpectedValuePct(probability, houseDecimal);
 }
 
 export function classifyOddsMovement(
@@ -188,14 +129,17 @@ export function BookmakerComparePill({
           Number.isFinite(q.decimal) &&
           q.decimal > 1.01 &&
           isPermittedMarketQuoteBook(q.book, q.bookLabel) &&
-          isFreshQuoteTimestamp(q.capturedAtUtc, anchorMs),
+          isQuoteTimestampFresh(q.capturedAtUtc, anchorMs, { allowUnanchored: true }),
       )
     : [];
 
   const houseAllowed =
     hasValidSpacetimeAnchor &&
-    isAllowedHouseBookLabel(houseBookLabel) &&
-    isFreshQuoteTimestamp(capturedAtUtc, anchorMs);
+    isSafePermittedBookLabel(houseBookLabel, {
+      allowEmpty: true,
+      allowManualAlias: true,
+    }) &&
+    isQuoteTimestampFresh(capturedAtUtc, anchorMs, { allowUnanchored: true });
 
   const effectiveHouse =
     houseAllowed && houseDecimal != null && Number.isFinite(houseDecimal) && houseDecimal > 1.01
@@ -219,21 +163,23 @@ export function BookmakerComparePill({
       ? (movementDirection ?? quoteWithOpening?.movementDirection ?? null)
       : null;
 
-  const valuePct = hasValidSpacetimeAnchor
-    ? computeExpectedValuePct(probability, effectiveHouse)
+  const evEval = hasValidSpacetimeAnchor
+    ? evaluatePolicyAuditableEv({
+        probability,
+        houseDecimal: effectiveHouse,
+        bookKeyOrLabel: houseBookLabel,
+      })
     : null;
+  const valuePct = evEval?.rawEvPct ?? null;
   const edgePts = !hasValidSpacetimeAnchor
     ? null
     : effectiveHouse !== null
       ? Math.round((probability - 1 / effectiveHouse) * 1000) / 10
       : (edgePtsOverride ?? null);
 
-  const evCapPct = isSharpHouseLabel(houseBookLabel)
-    ? MAX_SHARP_AUDITABLE_EV_PCT
-    : MAX_SOFT_AUDITABLE_EV_PCT;
-  const isOutlierEv = valuePct !== null && valuePct > evCapPct;
+  const isOutlierEv = evEval?.isOutlierEv ?? false;
   const auditablePositiveEv =
-    valuePct !== null && valuePct > 0 && !isOutlierEv ? valuePct : null;
+    evEval !== null && evEval.evPct !== null && evEval.evPct > 0 ? evEval.evPct : null;
   const isOutlierEdgePts =
     !isOutlierEv &&
     valuePct === null &&

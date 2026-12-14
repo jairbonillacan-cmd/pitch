@@ -457,11 +457,21 @@ describe("Componentes atómicos editoriales (`packages/ui/src/platform/atomic/*`
     expect(tipsHtml).toContain("has-tooltip");
     assertCleanEditorialHtml(tipsHtml, "AtomicFormStrip(tooltips)");
 
-    const usHtml = renderToStaticMarkup(
+    const nbaAutoHtml = renderToStaticMarkup(
       <AtomicFormStrip form="WWLWL" sport="basketball" teamName="Lakers" />,
     );
-    expect(usHtml).toContain("Forma de Lakers (últimos 5): Victoria, Victoria, Derrota, Victoria, Derrota");
-    assertCleanEditorialHtml(usHtml, "AtomicFormStrip(us)");
+    expect(nbaAutoHtml).toContain("Forma de Lakers (últimos 5): Ganó, Ganó, Perdió, Ganó, Perdió");
+    expect(nbaAutoHtml).toContain(">G<");
+    expect(nbaAutoHtml).toContain(">P<");
+    expect(nbaAutoHtml).not.toContain(">W<");
+    expect(nbaAutoHtml).not.toContain(">L<");
+    assertCleanEditorialHtml(nbaAutoHtml, "AtomicFormStrip(nba-auto-es)");
+
+    const explicitUsHtml = renderToStaticMarkup(
+      <AtomicFormStrip form="WWLWL" sport="basketball" notation="us" teamName="Lakers" />,
+    );
+    expect(explicitUsHtml).toContain("Forma de Lakers (últimos 5): Victoria, Victoria, Derrota, Victoria, Derrota");
+    assertCleanEditorialHtml(explicitUsHtml, "AtomicFormStrip(explicit-us)");
 
     const emptyHtml = renderToStaticMarkup(<AtomicFormStrip form="" />);
     expect(emptyHtml).toContain('data-atomic-form="empty"');

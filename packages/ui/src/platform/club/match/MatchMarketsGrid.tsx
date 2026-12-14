@@ -2,6 +2,7 @@ import React, { memo, useMemo, useState } from "react";
 import type { PlatformSport } from "@pitchlab/contracts";
 import { parseUserOdds } from "../../../sports";
 import { MaestroIcon } from "../../components/MaestroPrimitives";
+import { publicEngineLabel } from "../../engine-label";
 import {
   useIsPickInParlay,
   useOptionalPlatformActions,
@@ -203,7 +204,7 @@ function buildPickFromMarketRow(
     categoryLabel: row.group,
     risk: row.p >= 0.68 ? "conservador" : row.p >= 0.54 ? "medio" : "arriesgado",
     engineKey: "geodesic",
-    engineName: "Motor Spacetime",
+    engineName: publicEngineLabel("geodesic"),
     marketGroup: row.group,
     selectionKey: row.selection,
     market: row.market,

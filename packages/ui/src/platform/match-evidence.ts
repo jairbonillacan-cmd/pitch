@@ -1,4 +1,5 @@
 import { parseStrictFiniteNumber } from "@pitchlab/contracts";
+import { publicEngineLabel } from "./engine-label";
 import type {
   MatchIntelligenceV5View,
   MatchPick,
@@ -282,7 +283,7 @@ function marketRowToPick(game: PlatformGame, row: PlatformMarketRow, idx: number
     categoryLabel: row.group,
     risk: row.p >= 0.68 ? "conservador" : row.p >= 0.54 ? "medio" : "arriesgado",
     engineKey: "geodesic",
-    engineName: "Motor Spacetime",
+    engineName: publicEngineLabel("geodesic"),
     marketGroup: row.group,
     selectionKey: row.selection,
     market: row.market,

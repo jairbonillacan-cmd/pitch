@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useCallback, useId, useMemo, useState } from "react";
-import { parseStrictFiniteNumber, type LivePhase } from "@pitchlab/contracts";
 import {
   Button,
   SofascoreCard,
@@ -10,18 +9,20 @@ import {
 } from "../../../components/ui/primitives";
 import { LeagueBadge, TeamBadge } from "../../../sports";
 import { formatOddsValue } from "../../access-guard";
-import {
-  LivePickProgressBar,
-  type LiveAsianPickState,
-  type LivePickLineupAlert,
-} from "../../atomic";
+import { LivePickProgressBar } from "../../atomic";
 import { DailyResultsCalendar } from "../../components/DailyResultsCalendar";
 import { MaestroIcon } from "../../components/MaestroPrimitives";
 import { MatchTicketCard } from "../../components/MatchTicketCard";
 import { MarketCategoryIcon } from "../../components/PackSportIcons";
 import { ConfirmActionDialog } from "../../components/CoreOverlays";
-import { useSafeEffect, useVisibilityPolling } from "../../hooks";
 import { computeLivePickProgress } from "../../live/live-pick-progress";
+import {
+  isActiveLiveTrackedPick,
+  isLivePhaseOrAlertActive,
+  useLiveTrackedPicks,
+  type LiveTrackedPickLegSnapshot,
+  type LiveTrackedPickSnapshot,
+} from "../../live/use-live-tracked-picks";
 import {
   useOptionalPlatformActions,
   useOptionalPlatformCore,
@@ -70,191 +71,7 @@ const ORIGIN_SHORT_LABEL: Record<string, string> = {
   Propio: "Propio",
 };
 
-export interface LiveTrackedPickLegSnapshot {
-  readonly pickId: string;
-  readonly gameId: string;
-  readonly phase: LivePhase;
-  readonly matchLabel: string;
-  readonly pickLabel: string;
-  readonly clockLabel: string;
-  readonly actualValue: number;
-  readonly targetLine: number;
-  readonly unitLabel: string;
-  readonly direction: "over" | "under" | "handicap";
-  readonly projectedFinal: number | null;
-  readonly asianState: LiveAsianPickState | null;
-  readonly starterAlert: LivePickLineupAlert;
-  readonly starterAlertDetail: string | null;
-}
-
-export interface LiveTrackedPickSnapshot {
-  readonly id: string;
-  readonly pickId: string;
-  readonly gameId: string;
-  readonly pickKind: "single" | "parlay";
-  readonly phase: LivePhase;
-  readonly matchLabel: string;
-  readonly pickLabel: string;
-  readonly href: string | null;
-  readonly clockLabel: string;
-  readonly actualValue: number;
-  readonly targetLine: number;
-  readonly unitLabel: string;
-  readonly direction: "over" | "under" | "handicap";
-  readonly projectedFinal: number | null;
-  readonly asianState: LiveAsianPickState | null;
-  readonly starterAlert: LivePickLineupAlert;
-  readonly starterAlertDetail: string | null;
-  readonly legs: readonly LiveTrackedPickLegSnapshot[];
-}
-
-interface ParsedLivePicksResponse {
-  readonly nextPollSeconds: number | null;
-  readonly items: readonly LiveTrackedPickSnapshot[];
-}
-
-function isPlainRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
-}
-
-function parseLivePhase(raw: unknown): LivePhase {
-  if (
-    raw === "scheduled" ||
-    raw === "live" ||
-    raw === "halftime" ||
-    raw === "final" ||
-    raw === "penalties" ||
-    raw === "postponed" ||
-    raw === "cancelled" ||
-    raw === "unknown"
-  ) {
-    return raw;
-  }
-  return "unknown";
-}
-
-function isLivePhaseOrAlertActive(
-  phase: LivePhase,
-  starterAlert: LivePickLineupAlert,
-): boolean {
-  return (
-    phase === "live" ||
-    phase === "halftime" ||
-    phase === "penalties" ||
-    starterAlert === "titular_en_banca"
-  );
-}
-
-function isActiveLiveTrackedPick(item: LiveTrackedPickSnapshot): boolean {
-  return isLivePhaseOrAlertActive(item.phase, item.starterAlert);
-}
-
-function parseDirection(raw: unknown): "over" | "under" | "handicap" {
-  if (raw === "under" || raw === "handicap") return raw;
-  return "over";
-}
-
-function parseAsianState(raw: unknown): LiveAsianPickState | null {
-  if (
-    raw === "won_full" ||
-    raw === "won_half" ||
-    raw === "push" ||
-    raw === "lost_half" ||
-    raw === "lost_full"
-  ) {
-    return raw;
-  }
-  return null;
-}
-
-function parseStarterAlert(raw: unknown): LivePickLineupAlert {
-  return raw === "titular_en_banca" ? "titular_en_banca" : null;
-}
-
-function parseLiveLeg(raw: unknown): LiveTrackedPickLegSnapshot | null {
-  if (!isPlainRecord(raw)) return null;
-  const pickId = typeof raw.pickId === "string" ? raw.pickId : "";
-  const gameId = typeof raw.gameId === "string" ? raw.gameId : "";
-  const pickLabel = typeof raw.pickLabel === "string" ? raw.pickLabel : "";
-  const matchLabel = typeof raw.matchLabel === "string" ? raw.matchLabel : "";
-  const clockLabel = typeof raw.clockLabel === "string" ? raw.clockLabel : "En vivo";
-  const actualValue = parseStrictFiniteNumber(raw.actualValue);
-  const targetLine = parseStrictFiniteNumber(raw.targetLine);
-  if (!pickId || !pickLabel || actualValue === null || targetLine === null) return null;
-  const unitLabel = typeof raw.unitLabel === "string" && raw.unitLabel.length > 0 ? raw.unitLabel : "unid.";
-  const projectedFinal = parseStrictFiniteNumber(raw.projectedFinal);
-  return {
-    pickId,
-    gameId,
-    phase: parseLivePhase(raw.phase),
-    matchLabel,
-    pickLabel,
-    clockLabel,
-    actualValue,
-    targetLine,
-    unitLabel,
-    direction: parseDirection(raw.direction),
-    projectedFinal,
-    asianState: parseAsianState(raw.asianState),
-    starterAlert: parseStarterAlert(raw.starterAlert),
-    starterAlertDetail: typeof raw.starterAlertDetail === "string" ? raw.starterAlertDetail : null,
-  };
-}
-
-function parseLiveTrackedPicksPayload(raw: unknown): ParsedLivePicksResponse | null {
-  if (!isPlainRecord(raw) || !Array.isArray(raw.items)) return null;
-  const parsedPoll = parseStrictFiniteNumber(raw.nextPollSeconds);
-  const items: LiveTrackedPickSnapshot[] = [];
-
-  for (const entry of raw.items) {
-    if (!isPlainRecord(entry)) continue;
-    const id = typeof entry.id === "string" ? entry.id : "";
-    const pickId = typeof entry.pickId === "string" ? entry.pickId : id;
-    const gameId = typeof entry.gameId === "string" ? entry.gameId : "";
-    const pickLabel = typeof entry.pickLabel === "string" ? entry.pickLabel : "";
-    const matchLabel = typeof entry.matchLabel === "string" ? entry.matchLabel : "";
-    const clockLabel = typeof entry.clockLabel === "string" ? entry.clockLabel : "En vivo";
-    const actualValue = parseStrictFiniteNumber(entry.actualValue);
-    const targetLine = parseStrictFiniteNumber(entry.targetLine);
-    if (!id || !pickLabel || actualValue === null || targetLine === null) continue;
-    const unitLabel =
-      typeof entry.unitLabel === "string" && entry.unitLabel.length > 0 ? entry.unitLabel : "unid.";
-    const projectedFinal = parseStrictFiniteNumber(entry.projectedFinal);
-    const legs: LiveTrackedPickLegSnapshot[] = [];
-    if (Array.isArray(entry.legs)) {
-      for (const legRaw of entry.legs) {
-        const parsedLeg = parseLiveLeg(legRaw);
-        if (parsedLeg) legs.push(parsedLeg);
-      }
-    }
-    items.push({
-      id,
-      pickId,
-      gameId,
-      pickKind: entry.pickKind === "parlay" ? "parlay" : "single",
-      phase: parseLivePhase(entry.phase),
-      matchLabel,
-      pickLabel,
-      href: typeof entry.href === "string" && entry.href.startsWith("/") ? entry.href : null,
-      clockLabel,
-      actualValue,
-      targetLine,
-      unitLabel,
-      direction: parseDirection(entry.direction),
-      projectedFinal,
-      asianState: parseAsianState(entry.asianState),
-      starterAlert: parseStarterAlert(entry.starterAlert),
-      starterAlertDetail:
-        typeof entry.starterAlertDetail === "string" ? entry.starterAlertDetail : null,
-      legs,
-    });
-  }
-
-  return {
-    nextPollSeconds: parsedPoll !== null && parsedPoll > 0 ? parsedPoll : null,
-    items,
-  };
-}
+export type { LiveTrackedPickLegSnapshot, LiveTrackedPickSnapshot };
 
 export function isParlayJournalEntry(entry: JournalEntry): boolean {
   return (
@@ -663,10 +480,6 @@ export function RecordPicksTab({
   const [confirmClearWatchOpen, setConfirmClearWatchOpen] = useState(false);
   const [watchOpen, setWatchOpen] = useState<boolean>(() => watchedGames.length > 0);
 
-  const [serverLiveItems, setServerLiveItems] = useState<readonly LiveTrackedPickSnapshot[]>([]);
-  const [serverPollSeconds, setServerPollSeconds] = useState<number | null>(null);
-  const [livePollBlocked, setLivePollBlocked] = useState<boolean>(false);
-
   const optCore = useOptionalPlatformCore();
   const optActions = useOptionalPlatformActions();
   const userTz = optCore?.userTimezone ?? "America/Mexico_City";
@@ -715,63 +528,10 @@ export function RecordPicksTab({
     [journal],
   );
 
-  const canPollServerLive = Boolean(
-    hasAccountSessionAuth && !overrideLiveTrackedPicks && !livePollBlocked,
-  );
-
-  const fetchServerLivePicks = useCallback(async (signal?: AbortSignal) => {
-    if (typeof fetch !== "function") return;
-    try {
-      const response = await fetch("/api/me/live-picks", {
-        method: "GET",
-        credentials: "same-origin",
-        cache: "no-store",
-        headers: { accept: "application/json" },
-        signal,
-      });
-      if (response.status === 401 || response.status === 403) {
-        setLivePollBlocked(true);
-        setServerLiveItems([]);
-        setServerPollSeconds(null);
-        return;
-      }
-      if (!response.ok) return;
-      const raw: unknown = await response.json().catch(() => null);
-      if (signal?.aborted) return;
-      const parsed = parseLiveTrackedPicksPayload(raw);
-      if (!parsed) return;
-      setServerLiveItems(parsed.items);
-      setServerPollSeconds(parsed.nextPollSeconds);
-    } catch (err) {
-      void err;
-    }
-  }, []);
-
-  useSafeEffect(() => {
-    if (!canPollServerLive) return;
-    const controller = new AbortController();
-    void fetchServerLivePicks(controller.signal);
-    return () => {
-      controller.abort();
-    };
-  }, [canPollServerLive, fetchServerLivePicks]);
-
-  const pollIntervalMs = useMemo(() => {
-    if (!canPollServerLive) return null;
-    if (serverPollSeconds !== null) {
-      return Math.max(15, Math.min(120, serverPollSeconds)) * 1000;
-    }
-    if (serverLiveItems.length > 0 || hasPendingEntries) {
-      return 30_000;
-    }
-    return null;
-  }, [canPollServerLive, hasPendingEntries, serverLiveItems.length, serverPollSeconds]);
-
-  useVisibilityPolling(
-    () => fetchServerLivePicks(),
-    pollIntervalMs,
-    canPollServerLive,
-  );
+  const { items: serverLiveItems } = useLiveTrackedPicks({
+    enabled: Boolean(hasAccountSessionAuth && !overrideLiveTrackedPicks),
+    hasPendingEntries,
+  });
 
   const localFallbackLiveItems = useMemo<readonly LiveTrackedPickSnapshot[]>(() => {
     if (overrideLiveTrackedPicks || serverLiveItems.length > 0) return [];
@@ -1871,7 +1631,7 @@ export function RecordPicksTab({
       >
         <summary className="pl-rec-watch-summary">
           <MaestroIcon name="chevronRight" size={14} className="pl-rec-watch-chevron" />
-          <span className="pl-rec-watch-title">Partidos en vigilancia</span>
+          <span className="pl-rec-watch-title">Partidos en seguimiento</span>
           <span className="pl-pill num">{watchedGames.length}</span>
           <span className="pl-rec-watch-hint">Avisos de valor antes del arranque</span>
         </summary>
@@ -1891,7 +1651,7 @@ export function RecordPicksTab({
                   onClick={() => setConfirmClearWatchOpen(true)}
                 >
                   <MaestroIcon name="trash" size={13} />
-                  <span>Limpiar vigilancia</span>
+                  <span>Limpiar seguimiento</span>
                 </Button>
               ) : null}
               <Button variant="secondary" size="sm" onClick={onNavigateHome}>
@@ -1916,8 +1676,8 @@ export function RecordPicksTab({
                 style={{ color: "var(--pl-text-muted)" }}
               >
                 {watchedGames.length === 0
-                  ? "Vigila partidos próximos:"
-                  : "Agregar más partidos a vigilancia:"}
+                  ? "Sigue partidos próximos:"
+                  : "Agregar más partidos a seguimiento:"}
               </span>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                 {suggestedUpcoming.map((g) => (
@@ -1948,7 +1708,7 @@ export function RecordPicksTab({
                       onClick={() => onToggleWatchlist(g.id)}
                     >
                       <MaestroIcon name="bell" size={13} />
-                      <span>+ Vigilar</span>
+                      <span>+ Seguir</span>
                     </Button>
                   </div>
                 ))}
@@ -1960,9 +1720,9 @@ export function RecordPicksTab({
 
       <ConfirmActionDialog
         open={confirmClearWatchOpen}
-        title={`¿Limpiar ${watchedGames.length} partidos en vigilancia?`}
-        description="Se quitarán todos los partidos de tu lista de vigilancia. Podrás volver a seguirlos cuando quieras; tus picks sellados no se ven afectados."
-        confirmLabel="Limpiar vigilancia"
+        title={`¿Limpiar ${watchedGames.length} partidos en seguimiento?`}
+        description="Se quitarán todos los partidos de tu lista de seguimiento. Podrás volver a seguirlos cuando quieras; tus picks sellados no se ven afectados."
+        confirmLabel="Limpiar seguimiento"
         cancelLabel="Cancelar"
         tone="danger"
         onConfirm={handleConfirmClearWatchlist}

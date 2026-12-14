@@ -11,6 +11,7 @@ import {
   type StandingRow,
 } from "@pitchlab/contracts";
 import { decimalToAmericanInt } from "./access-guard";
+import { publicEngineLabel } from "./engine-label";
 import { isConservativeChalkPick, isPlayableValueOdds } from "./pick-quality-ranker";
 import type {
   EngineKey,
@@ -156,7 +157,7 @@ const ENGINE_NAMES = {
   tachyon: "PitchLab Tachyon v3.0",
   minkowski: "PitchLab Minkowski v3.0",
   singularity: "PitchLab Singularity v3.0",
-  geodesic: "Motor Spacetime",
+  geodesic: publicEngineLabel("geodesic"),
 } as const;
 
 function moneylineSide(market: string, selection: string): Side | null {

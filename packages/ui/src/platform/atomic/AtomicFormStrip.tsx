@@ -13,20 +13,8 @@ export interface AtomicFormEntry {
   readonly tooltip?: string | null;
 }
 
-const US_SPORTS: ReadonlySet<PlatformSport> = new Set([
-  "american-football",
-  "basketball",
-  "baseball",
-  "ice-hockey",
-]);
-
-function resolveNotation(
-  notation: AtomicFormNotation,
-  sport?: PlatformSport,
-): "es" | "us" {
-  if (notation === "es" || notation === "us") return notation;
-  if (sport && US_SPORTS.has(sport)) return "us";
-  return "es";
+function resolveNotation(notation: AtomicFormNotation): "es" | "us" {
+  return notation === "us" ? "us" : "es";
 }
 
 function outcomeToEntry(
@@ -75,7 +63,7 @@ export function parseAtomicForm(
     readonly tooltips?: readonly string[];
   },
 ): AtomicFormEntry[] {
-  const resolved = resolveNotation(opts?.notation ?? "auto", opts?.sport);
+  const resolved = resolveNotation(opts?.notation ?? "auto");
   const max = opts?.max ?? 5;
 
   let tokens: string[];

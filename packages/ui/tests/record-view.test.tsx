@@ -80,7 +80,7 @@ describe("Mi récord (/app/lab) y Récord público en perfil", () => {
     );
     expect(picksHtml).toContain("Mi récord");
     expect(picksHtml).toContain("Picks sellados");
-    expect(picksHtml).toContain("Partidos en vigilancia");
+    expect(picksHtml).toContain("Partidos en seguimiento");
     expect(picksHtml).toContain('id="pl-rec-tab-picks"');
     expect(picksHtml).toContain('id="pl-rec-tab-banca"');
     expect(picksHtml).toContain('id="pl-rec-tab-privacidad"');

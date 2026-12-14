@@ -4,9 +4,6 @@ import React, { useId, useMemo, useState } from "react";
 import {
   canonicalGameHref,
   formatOddsCaptureEs,
-  isBlockedMarketQuoteBook,
-  isPermittedMarketQuoteBook,
-  isSafePublicLabel,
   type LeagueId,
 } from "@pitchlab/contracts";
 import {
@@ -26,7 +23,6 @@ import { TeamBadge, parseUserOdds } from "../../sports";
 import { decimalToAmericanInt, formatOddsValue, isPickUnlocked } from "../access-guard";
 import { AtomicOddsChip, type OddsMovementDirection } from "../atomic";
 import {
-  ALLOWED_BOOKMAKER_IDS,
   BOOKMAKER_OPTIONS,
   computeDeVigProbs,
   computeMarketOverroundPct,
@@ -39,6 +35,13 @@ import { AtmosphereStage, ClubWorkspaceShell } from "../components/ShellChrome";
 import { useSafeEffect } from "../hooks";
 import { setActiveSharedTransition } from "../navigation-helpers";
 import {
+  evaluatePolicyAuditableEv,
+  isPermittedBookKey,
+  isQuoteTimestampFresh,
+  isSafePermittedBookLabel,
+  sharpBookPriorityRank,
+} from "../picks-catalog/odds-policy";
+import {
   useParlayState,
   usePlatformActions,
   usePlatformCore,
@@ -48,47 +51,11 @@ import { partitionPriorityBookmakers } from "./account/account-helpers";
 import { todayId } from "./home/home-model";
 import {
   classifyOddsMovement,
-  computeExpectedValuePct,
   type OddsMovementKind,
 } from "./picks/BookmakerComparePill";
 
 const INITIAL_MATRIX_ROWS = 18;
-const MAX_QUOTE_AGE_MS = 72 * 60 * 60 * 1000;
-const MAX_FUTURE_SKEW_MS = 6 * 60 * 60 * 1000;
 const MAX_MATRIX_BOOKS = 3;
-const MAX_SHARP_EV_PCT = 18;
-const MAX_SOFT_EV_PCT = 22;
-const MAX_DEVIG_PROB_DIVERGENCE = 0.12;
-const SHARP_BOOK_PRIORITY: readonly string[] = [
-  "pinnacle",
-  "betcris",
-  "betonline",
-  "betonlineag",
-];
-
-function isSharpOddsBook(raw: string | null | undefined): boolean {
-  if (!raw) return false;
-  const key = normalizeBookKey(raw);
-  if (key.length === 0) return false;
-  return SHARP_BOOK_PRIORITY.some((token) => key.includes(token));
-}
-
-function isPermittedBookKey(raw: string): boolean {
-  const key = normalizeBookKey(raw);
-  return key.length > 0 && isPermittedMarketQuoteBook(key) && ALLOWED_BOOKMAKER_IDS.has(key);
-}
-
-function isSafeBookLabel(label: string | null | undefined): boolean {
-  if (typeof label !== "string") return false;
-  const trimmed = label.trim();
-  if (trimmed.length === 0) return false;
-  if (!isSafePublicLabel(trimmed)) return false;
-  const primary = trimmed.split(/[·|]/)[0]?.trim() ?? trimmed;
-  return (
-    !isBlockedMarketQuoteBook(primary, trimmed) &&
-    isPermittedMarketQuoteBook(primary, trimmed)
-  );
-}
 
 function normalizeMarketFamilyForDeVig(rawMarket: string | undefined): string {
   const m = (rawMarket ?? "").trim().toLowerCase();
@@ -204,8 +171,8 @@ function resolveSameBookDeVigForPick(
       row.currentDecimal !== null &&
       Number.isFinite(row.currentDecimal) &&
       row.currentDecimal > 1.01 &&
-      isSafeBookLabel(row.quoteBookLabel) &&
-      isFreshQuoteStamp(row.quoteCapturedAtUtc, anchorMs)
+      isSafePermittedBookLabel(row.quoteBookLabel) &&
+      isQuoteTimestampFresh(row.quoteCapturedAtUtc, anchorMs)
     ) {
       const bk = normalizeBookKey(row.quoteBookLabel ?? "");
       if (bk) map.set(bk, row.currentDecimal);
@@ -221,10 +188,8 @@ function resolveSameBookDeVigForPick(
   }
   if (commonBooks.length === 0) return null;
   commonBooks.sort((a, b) => {
-    const pa = SHARP_BOOK_PRIORITY.findIndex((t) => a.includes(t));
-    const pb = SHARP_BOOK_PRIORITY.findIndex((t) => b.includes(t));
-    const ra = pa >= 0 ? pa : 99;
-    const rb = pb >= 0 ? pb : 99;
+    const ra = sharpBookPriorityRank(a);
+    const rb = sharpBookPriorityRank(b);
     if (ra !== rb) return ra - rb;
     return a.localeCompare(b);
   });
@@ -242,32 +207,16 @@ function computeGuardedOddsEvaluation(
   bookKeyOrLabel: string | null | undefined,
   deVigProb: number | null,
 ): { readonly evPct: number | null; readonly edgePts: number | null } {
-  if (decimal === null || !Number.isFinite(decimal) || decimal <= 1.01) {
-    return { evPct: null, edgePts: null };
-  }
-  if (deVigProb !== null && Math.abs(p - deVigProb) > MAX_DEVIG_PROB_DIVERGENCE) {
-    return { evPct: null, edgePts: null };
-  }
-  const rawEv = computeExpectedValuePct(p, decimal);
-  const evLimit = isSharpOddsBook(bookKeyOrLabel) ? MAX_SHARP_EV_PCT : MAX_SOFT_EV_PCT;
-  if (rawEv === null || rawEv > evLimit) {
-    return { evPct: null, edgePts: null };
-  }
+  const evaluated = evaluatePolicyAuditableEv({
+    probability: p,
+    houseDecimal: decimal,
+    bookKeyOrLabel,
+    deVigProb,
+  });
   return {
-    evPct: rawEv,
-    edgePts: edgeAgainstBook(p, decimal),
+    evPct: evaluated.evPct,
+    edgePts: evaluated.edgePts,
   };
-}
-
-function isFreshQuoteStamp(
-  capturedAtUtc: string | null | undefined,
-  anchorMs: number,
-): boolean {
-  if (!capturedAtUtc || !Number.isFinite(anchorMs)) return false;
-  const capturedMs = Date.parse(capturedAtUtc);
-  if (!Number.isFinite(capturedMs)) return false;
-  const ageMs = anchorMs - capturedMs;
-  return ageMs >= -MAX_FUTURE_SKEW_MS && ageMs <= MAX_QUOTE_AGE_MS;
 }
 
 function resolveAnchorMs(
@@ -391,8 +340,8 @@ function filterFreshPermittedQuotes(
       Number.isFinite(q.decimal) &&
       q.decimal > 1.01 &&
       isPermittedBookKey(q.book) &&
-      isSafeBookLabel(q.bookLabel) &&
-      isFreshQuoteStamp(q.capturedAtUtc, anchorMs),
+      isSafePermittedBookLabel(q.bookLabel) &&
+      isQuoteTimestampFresh(q.capturedAtUtc, anchorMs),
   );
 }
 
@@ -436,8 +385,8 @@ function resolvePickReferenceQuote(
     pk.marketDecimal !== null &&
     Number.isFinite(pk.marketDecimal) &&
     pk.marketDecimal > 1.01 &&
-    isFreshQuoteStamp(pk.marketCapturedAtUtc, anchorMs) &&
-    isSafeBookLabel(pk.marketBookLabel)
+    isQuoteTimestampFresh(pk.marketCapturedAtUtc, anchorMs) &&
+    isSafePermittedBookLabel(pk.marketBookLabel)
   ) {
     const label = pk.marketBookLabel!.trim();
     return {

@@ -18,6 +18,7 @@ import {
   getSessionWatermark,
   isPreGameIntelUnlocked,
 } from "../access-guard";
+import { publicEngineLabel } from "../engine-label";
 import type { CortexSectionView } from "./match/CortexAnalysisCard";
 import {
   MatchBreadcrumb,
@@ -285,7 +286,7 @@ export function MatchStudioClubView({
       categoryLabel: m.group,
       risk: m.p >= 0.68 ? "conservador" : m.p >= 0.52 ? "medio" : "arriesgado",
       engineKey: "geodesic",
-      engineName: "Motor Spacetime",
+      engineName: publicEngineLabel("geodesic"),
       marketGroup: m.group,
       selectionKey: m.selection,
       market: m.market,

@@ -21,6 +21,7 @@ import {
 } from "../daily-parlay";
 import { assessParlayRisk } from "../parlay-engine";
 import { matchPickToBetBuilderLeg } from "../picks-catalog/bet-builder-math";
+import { BARE_TOTAL_RE, HAS_UNIT_RE } from "../picks-catalog/odds-policy";
 import {
   usePlatformActions,
   usePlatformCore,
@@ -30,10 +31,6 @@ import { ALL, SPORTS, sportOf, type SportFilter } from "./home/home-model";
 
 const MAX_QUICK_LEGS = 6;
 const QUICK_LEG_COUNTS = [2, 3, 4, 5, 6] as const;
-
-const HAS_UNIT_RE =
-  /\b(goles|gol|puntos|punto|pts|carreras|carrera|córners|corners|esquinas|faltas|tarjetas|amarillas|tiros|remates|rebotes|asistencias|triples)\b/i;
-const BARE_TOTAL_RE = /^(?:más|menos)\s+de\s+\d+(?:[.,]\d+)?$/i;
 
 function formatQuickOdds(
   decimalOdds: number | null | undefined,

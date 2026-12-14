@@ -142,6 +142,15 @@ export function PickComposerModal(): React.JSX.Element | null {
 
           <div className="ticket-perf" />
 
+          <p
+            className="m-0 text-xs leading-relaxed [text-wrap:pretty]"
+            style={{ color: "var(--pl-text-muted)" }}
+            data-composer-seal-hint=""
+          >
+            Se guarda con hora exacta y queda sellado al iniciar el partido sin poder editarse. 1u
+            representa tu apuesta base para medir tu récord de forma pareja.
+          </p>
+
           <div className="grid grid-cols-3 gap-2.5 text-sm">
             <div
               className="glass-card glass-ring rounded-xl p-3"

@@ -58,6 +58,11 @@ import {
   matchPickToBetBuilderLeg,
 } from "../picks-catalog/bet-builder-math";
 import {
+  BARE_TOTAL_RE,
+  HAS_UNIT_RE,
+  evaluatePolicyAuditableEv,
+} from "../picks-catalog/odds-policy";
+import {
   useIsPickInParlay,
   useParlayState,
   usePlatformActions,
@@ -71,10 +76,7 @@ import type {
   SgpCopulaAuditView,
 } from "../types";
 import { ALL, SPORTS, shortDateLabel, sportOf, type SportFilter } from "./home/home-model";
-import {
-  classifyOddsMovement,
-  computeExpectedValuePct,
-} from "./picks/BookmakerComparePill";
+import { classifyOddsMovement } from "./picks/BookmakerComparePill";
 
 const loadOddsCompareClubView = () =>
   import("./OddsCompareView").then((mod) => ({
@@ -113,13 +115,13 @@ const ParlayBetBuilderButton = memo(function ParlayBetBuilderButton({
       size="sm"
       className={`pl-scr-builder-btn min-w-11 ${compact ? "is-compact" : ""} ${inParlay ? "is-in-slip" : ""}`.trim()}
       data-open-bet-builder={pick.id}
-      aria-label={`Abrir Bet Builder para ${pick.label}`}
       onPointerEnter={prefetchParlayBetBuilderDrawer}
       onFocus={prefetchParlayBetBuilderDrawer}
       onClick={handleClick}
     >
       <MaestroIcon name="layers" size={13} />
-      <span>{inParlay ? "En boleto" : "Builder"}</span>
+      <span>{inParlay ? "En boleto" : "Combinar"}</span>
+      <span className="sr-only"> ({pick.label})</span>
     </Button>
   );
 });
@@ -160,12 +162,7 @@ const INITIAL_MANUAL_ROWS = 12;
 const MANUAL_PAGE_STEP = 12;
 const AUTO_PREVIEW_LIMIT = 6;
 const LEAGUE_CHIP_LIMIT = 7;
-const MAX_DISPLAY_LEG_EV_PCT = 20;
 const MAX_DISPLAY_SLIP_EV_PCT = 50;
-
-const HAS_UNIT_RE =
-  /\b(goles|gol|puntos|punto|pts|carreras|carrera|córners|corners|esquinas|faltas|tarjetas|amarillas|tiros|remates|rebotes|asistencias|triples)\b/i;
-const BARE_TOTAL_RE = /^(?:más|menos)\s+de\s+\d+(?:[.,]\d+)?$/i;
 
 const CATEGORY_TABS: readonly SofascoreTabItem[] = [
   { id: "all", label: "Todos" },
@@ -707,9 +704,11 @@ export function ParlayBuilderClubView(): React.JSX.Element {
       const prefQuote = resolvePreferredBookQuote(pick.bookQuotes, preferredBooks);
       const bestOddsDecimal = prefQuote?.decimal ?? pick.marketDecimal ?? null;
       const bestBookLabel = prefQuote?.bookLabel ?? pick.marketBookLabel ?? null;
-      const rawEvPct = computeExpectedValuePct(pick.p, bestOddsDecimal);
-      const evPct =
-        rawEvPct !== null && rawEvPct <= MAX_DISPLAY_LEG_EV_PCT ? rawEvPct : null;
+      const evPct = evaluatePolicyAuditableEv({
+        probability: pick.p,
+        houseDecimal: bestOddsDecimal,
+        bookKeyOrLabel: prefQuote?.book ?? bestBookLabel,
+      }).evPct;
       const movementInfo = classifyOddsMovement(
         prefQuote?.openingDecimal ?? null,
         bestOddsDecimal,
@@ -1339,7 +1338,7 @@ export function ParlayBuilderClubView(): React.JSX.Element {
       },
       {
         id: "ev",
-        label: "EV",
+        label: "Valor",
         value:
           hasSlipLegs && effectiveSlipEvPct !== null
             ? `${effectiveSlipEvPct >= 0 ? "+" : ""}${effectiveSlipEvPct.toFixed(1)} %`
