@@ -71,7 +71,7 @@ export const SPACETIME_ENGINES: readonly SpacetimeEngineSpec[] = [
     version: "v3.0",
     pillar: "Data Science",
     domain: "NFL · 29 variables + capa de contexto en vivo",
-    roleLabel: "NFL",
+    roleLabel: "NFL · eficiencia y lesiones",
     colorVar: "var(--engine-minkowski)",
     readsText:
       "Eficiencia por jugada, lesiones de QB y titulares, disciplina, clima y altitud de cada juego.",
@@ -320,7 +320,7 @@ export const INITIAL_SOCIAL_POSTS: readonly SocialPost[] = [
     verifiedRecord: "+18.4u · 142 picks",
     clvBadge: "Ventaja +4.2 %",
     leagueLabel: "NFL",
-    matchLabel: "Radiografía estelar de la semana",
+    matchLabel: "Partido de la semana",
     pickBadge: "Pick principal · 2.0u",
     originType: "Spacetime Suite",
     createdAt: "Hace 18 min",
@@ -336,7 +336,7 @@ export const INITIAL_SOCIAL_POSTS: readonly SocialPost[] = [
         authorName: "Carlos Vega",
         verifiedBadge: "+14.9u · Ventaja +3.9 %",
         createdAt: "Hace 11 min",
-        body: "Totalmente alineado. Yo lo combiné en un Parlay Conservador de 2 selecciones con el escudo de Premier League.",
+        body: "De acuerdo. Yo lo combiné en un Parlay Conservador de 2 selecciones con el escudo de Premier League.",
         helpfulCount: 4,
       },
       {
@@ -377,7 +377,7 @@ export const INITIAL_SOCIAL_POSTS: readonly SocialPost[] = [
     pickBadge: "Línea de Totales · 1.5u",
     originType: "Spacetime Suite",
     createdAt: "Hace 42 min",
-    body: "Ojo al reporte 60m de Cortex IA: ambos laterales titulares están confirmados y Tachyon v3.0 sube la proyección combinada de goles a 2.95. Buena ventana para registrar en mi bitácora.",
+    body: "Ojo al reporte de 60 min de Cortex IA: ambos laterales titulares están confirmados y Tachyon sube la proyección de goles a 2.95. Buena ventana para registrar en mi bitácora.",
     likes: 27,
     comments: [
       {
@@ -404,7 +404,7 @@ export const INITIAL_SOCIAL_POSTS: readonly SocialPost[] = [
     pickBadge: "Escudo Conservador · 2.0u",
     originType: "Bitácora Propia",
     createdAt: "Hace 1 h",
-    body: "En Liga MX la doble oportunidad local con más de 1.5 goles sigue pagando por encima del momio justo de Singularity v3.0 cuando el visitante acumula viaje doble.",
+    body: "En Liga MX la doble oportunidad local con más de 1.5 goles sigue pagando por encima del momio justo de Singularity cuando el visitante acumula viaje doble.",
     likes: 19,
     comments: [],
   },

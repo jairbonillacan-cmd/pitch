@@ -320,7 +320,7 @@ export function deriveMatchPlayerPropsV6(
               availabilityStatus,
               engineName: "PitchLab Spacetime v6.0",
               source: "spacetime_goalkeeper_saves_v6",
-              rationaleEs: `${player.stats.saves} atajadas en ${player.stats.appearances} PJ · proyección acoplada ${gkEval.expectedSaves.toFixed(2)} atajadas.`,
+              rationaleEs: `${player.stats.saves} atajadas en ${player.stats.appearances} PJ · proyección ${gkEval.expectedSaves.toFixed(2)} atajadas.`,
               recentValues: [],
               allCanonicalLines: gkEval.lines
                 .filter(
@@ -407,7 +407,7 @@ export function deriveMatchPlayerPropsV6(
               availabilityStatus,
               engineName: "PitchLab Spacetime v6.0",
               source: "spacetime_coupled_shots_v6",
-              rationaleEs: `${item.count} ${bestLine.unitEs} en ${player.stats.appearances} PJ · proyección acoplada ${coupled.muProjected.toFixed(2)} ${bestLine.unitEs}.`,
+              rationaleEs: `${item.count} ${bestLine.unitEs} en ${player.stats.appearances} PJ · proyección ${coupled.muProjected.toFixed(2)} ${bestLine.unitEs}.`,
               recentValues: [],
               allCanonicalLines: coupled.lines
                 .filter(

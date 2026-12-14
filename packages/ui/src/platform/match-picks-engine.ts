@@ -541,7 +541,7 @@ function buildMatchPicksAndParlayCandidates(
         engineName: ENGINE_NAMES.geodesic,
         marketGroup: valueRow.group,
         row: { ...valueRow.row, p: bestValue.prob, fairOdds: fairOddsOf(bestValue.prob) },
-        rationale: `${ENGINE_NAMES.geodesic}: ventaja de ${(bestValue.edge * 100).toFixed(1)} pts contra el momio de ${signal?.market?.bookLabel ?? "la casa"}${bestValue.institutionalConfirmation ? ", confirmada por dinero institucional" : ""}.`,
+        rationale: `Geodesic: ventaja de ${(bestValue.edge * 100).toFixed(1)} pts contra el momio de ${signal?.market?.bookLabel ?? "la casa"}${bestValue.institutionalConfirmation ? ", confirmada por el movimiento del mercado" : ""}.`,
         units: 0.75,
         marketDecimal: Math.round(bestValue.decimalOdds * 100) / 100,
       });

@@ -651,7 +651,7 @@ export function ShareTicketModal(): React.JSX.Element | null {
                 className="m-0 text-xs leading-relaxed"
                 style={{ color: "var(--share-card-muted)" }}
               >
-                Visible automáticamente al arranque.
+                Se muestra al iniciar el partido.
               </p>
             </div>
           )}

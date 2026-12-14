@@ -124,8 +124,7 @@ export function CortexAnalysisCard({
             </div>
           </header>
           <p className="pl-cortex-sec-text m-0">
-            Radiografía cuantitativa, proyección exacta de puntos y análisis de Cortex IA están
-            disponibles para socios con Pase PitchLab Ultra.
+            La proyección de puntos y el análisis de Cortex IA son parte del Pase PitchLab Ultra.
           </p>
           {onUpgrade ? (
             <div className="pt-1">
@@ -400,9 +399,8 @@ export function CortexAnalysisCard({
         <details className="pl-cortex-trust">
           <summary>Cómo se genera y verifica esta lectura</summary>
           <p>
-            Todas las cifras provienen del modelo estadístico prepartido de PitchLab y de los
-            reportes oficiales de bajas cargados en el corte. No se inventan jugadores, cuotas de
-            casas ni factores externos no confirmados.
+            Las cifras salen del modelo prepartido de PitchLab y de los reportes oficiales de bajas
+            del último corte. Si un dato no está confirmado, no aparece.
           </p>
         </details>
       </article>

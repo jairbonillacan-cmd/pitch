@@ -964,7 +964,7 @@ function ProfileContent({
           </span>
           <span className="pl-prof-shortcut-copy">
             <strong>Gestionar mi récord privado</strong>
-            <span>Banca en MXN, curva de unidades, calibración avanzada y privacidad</span>
+            <span>Banca en MXN, curva de unidades, calibración y privacidad</span>
           </span>
           <ChevronRightIcon size={16} />
         </a>

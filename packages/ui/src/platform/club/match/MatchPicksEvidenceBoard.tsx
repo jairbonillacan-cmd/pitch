@@ -545,7 +545,7 @@ export function MatchPicksEvidenceBoard({
             </>
           ) : (
             <p className="m-0 text-xs" style={{ color: "var(--pl-text-muted)" }}>
-              Evidencia histórica y tasas reales disponibles con Pase PitchLab Ultra.
+              La evidencia de cada pick es parte del Pase PitchLab Ultra.
             </p>
           )}
         </div>

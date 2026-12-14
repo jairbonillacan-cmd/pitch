@@ -369,10 +369,10 @@ export function buildCortexEditorialSections(
   } else {
     const gapNote =
       gapPts <= 8
-        ? "El cruce llega muy cerrado, por lo que cualquier ajuste táctico o balón dividido puede inclinar el cierre."
+        ? "Partido muy parejo."
         : gapPts <= 22
-          ? `${favSide.shortName} parte un paso adelante por consistencia, aunque el margen todavía deja espacio para pelea.`
-          : `La ventaja estadística favorece con claridad a ${favSide.shortName} según su producción reciente y balance del plantel.`;
+          ? `${favSide.shortName} es ligero favorito.`
+          : `${favSide.shortName} es favorito claro.`;
     const drawClause =
       hasDraw && drawPct > 0 ? ` y ${drawPct} % al empate` : "";
     const marketClause = game.spacetime?.market
@@ -409,20 +409,20 @@ export function buildCortexEditorialSections(
     if (overRows.length >= 2) {
       const r1 = overRows[0]!;
       const r2 = overRows[1]!;
-      totalsSentence = ` Con esa cifra, superar ${r1.line} ${unit.plural} registra ${Math.round(r1.row.p * 100)} % y superar ${r2.line} queda en ${Math.round(r2.row.p * 100)} %.`;
+      totalsSentence = ` Más de ${r1.line} ${unit.plural}: ${Math.round(r1.row.p * 100)} %. Más de ${r2.line}: ${Math.round(r2.row.p * 100)} %.`;
     } else if (overRows.length === 1) {
       const r1 = overRows[0]!;
       const fair = r1.row.fairDecimal > 1 ? ` (justo ${formatOddsValue(r1.row.fairDecimal, oddsFormat)})` : "";
-      totalsSentence = ` Superar la línea de ${r1.line} ${unit.plural} marca ${Math.round(r1.row.p * 100)} % de probabilidad${fair}.`;
+      totalsSentence = ` Más de ${r1.line} ${unit.plural}: ${Math.round(r1.row.p * 100)} %${fair}.`;
     } else if (game.goalLine) {
-      totalsSentence = ` La línea de ${game.goalLine.line} ${unit.plural} ubica el Más en ${Math.round(game.goalLine.pOver * 100)} %.`;
+      totalsSentence = ` Más de ${game.goalLine.line} ${unit.plural}: ${Math.round(game.goalLine.pOver * 100)} %.`;
     }
 
     const bttsRow = game.markets.find(
       (m) => m.market === "btts" && /^(yes|sí|si)$/i.test(m.selection || m.label),
     );
     const bttsClause = bttsRow
-      ? ` El escenario de ambos equipos anotando alcanza ${Math.round(bttsRow.p * 100)} %.`
+      ? ` Ambos anotan: ${Math.round(bttsRow.p * 100)} %.`
       : "";
 
     const countsParts: string[] = [];
@@ -433,7 +433,7 @@ export function buildCortexEditorialSections(
       countsParts.push(`${game.counts.yellow.total.toFixed(1)} tarjetas amarillas`);
     }
     const countsClause =
-      countsParts.length > 0 ? ` En ritmo del juego se proyectan ${countsParts.join(" y ")}.` : "";
+      countsParts.length > 0 ? ` También se proyectan ${countsParts.join(" y ")}.` : "";
 
     items.push({
       key: "totales",
@@ -487,7 +487,7 @@ export function buildCortexEditorialSections(
         .slice(0, 2)
         .map((m) => `${m.label} (${Math.round(m.p * 100)} %)`)
         .join(" y ");
-      parts.push(`En cobertura de marcador, las opciones de doble oportunidad registran ${desc}.`);
+      parts.push(`Doble oportunidad: ${desc}.`);
     }
 
     if (intervalFactor) {
@@ -585,7 +585,7 @@ export function buildCortexEditorialSections(
     }
     if (!game.spacetime?.market && game.status !== "FT") {
       watchParts.push(
-        "Sin momios de casa capturados en ventana vigente; todas las cuotas mostradas son momios justos del modelo.",
+        "Sin momios recientes de casas: las cuotas que ves son momios justos del modelo.",
       );
     }
     if (watchParts.length === 0) {

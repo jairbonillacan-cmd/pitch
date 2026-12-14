@@ -505,7 +505,7 @@ export const ScreenerPickRow = memo(function ScreenerPickRow({
                     <span
                       className="pl-scr-ev-tag is-outlier"
                       data-ev-outlier="true"
-                      title="Divergencia atípica entre el modelo y la cuota capturada; verifica la línea antes de jugar"
+                      title="El momio de la casa se aleja mucho del modelo; revisa la línea"
                     >
                       <MaestroIcon name="alert-warning" size={12} />
                       <span>Divergencia</span>

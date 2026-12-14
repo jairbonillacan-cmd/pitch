@@ -296,7 +296,7 @@ export async function shareH2hStoryCard(
   ctx.fillText("PitchLab · Comparativa verificada de datos", 112, 1778);
   return emitCanvasAsShareOrDownload(canvas, "pitchlab-h2h-9x16.png", {
     title: `${input.leftTitle} vs ${input.rightTitle} · PitchLab`,
-    text: `Comparativa H2H en PitchLab (${input.leagueLabel})`,
+    text: `Cara a cara en PitchLab (${input.leagueLabel})`,
     url: shareUrl,
   });
 }

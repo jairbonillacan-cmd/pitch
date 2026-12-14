@@ -972,7 +972,7 @@ export function CompareHubView({
                     activeAttackDefense.defenseMetrics.length > 0) ? (
                     <SofascoreCard
                       title="Ataque vs Defensa en la liga"
-                      meta={`Puesto ordinal 1.º–${activeAttackDefense.leagueSize}.º`}
+                      meta={`Puesto en la liga, de 1 a ${activeAttackDefense.leagueSize}`}
                     >
                       <div className="pl-mc-card-stack">
                         <div className="pl-mc-legend-row">
@@ -1081,7 +1081,7 @@ export function CompareHubView({
                         emptyState={
                           <SofascoreEmptyState
                             title="Sin enfrentamientos directos recientes"
-                            description={`No hay cruces registrados en la ventana actual entre ${activeTeamComparison.teamA.shortName} y ${activeTeamComparison.teamB.shortName}.`}
+                            description={`No hay partidos recientes entre ${activeTeamComparison.teamA.shortName} y ${activeTeamComparison.teamB.shortName}.`}
                           />
                         }
                       />

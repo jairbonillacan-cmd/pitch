@@ -111,7 +111,7 @@ ${subject ? `<p><strong>Asunto:</strong> ${escapeHtml(subject)}</p>` : ""}
       createdAtIso: saved.createdAt.toISOString(),
       message:
         kind === "feedback"
-          ? "¡Gracias! Tu idea llegó directo al equipo de PitchLab."
+          ? "Gracias. Tu idea ya la tiene el equipo de PitchLab."
           : "Recibimos tu mensaje. El equipo de PitchLab te responderá pronto.",
     });
   },

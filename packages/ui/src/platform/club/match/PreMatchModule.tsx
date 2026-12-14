@@ -122,15 +122,15 @@ function formatWindowSummary(
   }
   if (isFrozen) {
     if (minutesUntilKickoff !== null && minutesUntilKickoff > 0) {
-      return `Últimos ${minutesUntilKickoff} min antes del saque inicial · lectura congelada`;
+      return `Faltan ${minutesUntilKickoff} min · pick congelado`;
     }
-    return "Ventana final previa al saque inicial · lectura congelada";
+    return "Por iniciar · pick congelado";
   }
   if (isWithinMatchdayHours && minutesUntilKickoff !== null) {
     const hours = Math.max(1, Math.round(minutesUntilKickoff / 60));
-    return `Activo a ${hours} ${hours === 1 ? "hora" : "horas"} del saque inicial`;
+    return `Faltan ${hours} ${hours === 1 ? "hora" : "horas"} para el inicio`;
   }
-  return "Preparación previa rumbo al saque inicial";
+  return "Antes del partido";
 }
 
 export function PreMatchModule({

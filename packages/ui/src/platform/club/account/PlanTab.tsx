@@ -1267,8 +1267,7 @@ export function PlanTab({
           data-plan-checkout-notice="success"
         >
           <span>
-            ¡Pago recibido! Estamos confirmando tu Pase PitchLab Ultra; en unos segundos verás tu
-            suscripción activa.
+            Pago recibido. Tu Pase PitchLab Ultra se activa en unos segundos.
           </span>
         </div>
       ) : checkoutNotice === "cancelled" ? (
@@ -1719,7 +1718,7 @@ export function PlanTab({
                       </dl>
                     ) : (
                       <p className="m-0 text-xs leading-relaxed pt-1 text-[var(--pl-warning)]">
-                        Los datos de CLABE están actualizándose en esta instancia. Escríbenos a{" "}
+                        La cuenta para transferir todavía no está disponible. Escríbenos a{" "}
                         <strong>{transferBank.supportEmail}</strong> indicando tu referencia{" "}
                         <strong className="num">{activePending.referenceCode}</strong> para recibir
                         la CLABE al instante.

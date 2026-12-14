@@ -382,8 +382,8 @@ export function loadServerDataHealthReport(nowMs: number = Date.now()): DataHeal
         sourceLabel: "solo snapshot (latest.json)",
         recordsCount: 0,
         note: isTier1League(leagueKey)
-          ? "Liga cubierta por snapshot (latest.json); sin pipeline separado de bajas todavía."
-          : "Liga Tier 2 cubierta por snapshot; módulo de bajas oculto hasta contar con fuente.",
+          ? "Cubierta por el corte diario (latest.json). Aún no hay fuente propia de bajas."
+          : "Tier 2 cubierta por el corte diario. Bajas ocultas hasta tener fuente.",
         lastError: prevRow?.cells.bajas.lastError ?? null,
       };
     } else {
@@ -473,8 +473,8 @@ export function loadServerDataHealthReport(nowMs: number = Date.now()): DataHeal
         sourceLabel: "solo snapshot (latest.json)",
         recordsCount: 0,
         note: isTier1League(leagueKey)
-          ? "Liga Tier 1 esperando captura reciente de momios en el pipeline."
-          : "Liga Tier 2 cubierta por snapshot; módulo de momios oculto hasta captura fresca.",
+          ? "Tier 1 sin captura reciente de momios."
+          : "Tier 2 cubierta por el corte diario. Momios ocultos hasta tener captura reciente.",
         lastError: prevOddsErr,
       };
     } else {

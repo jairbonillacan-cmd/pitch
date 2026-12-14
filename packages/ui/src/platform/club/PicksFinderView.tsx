@@ -1299,8 +1299,8 @@ export function PicksFinderClubView({
       ) : (
         <p className="pl-scr-live-tracker-note">
           {hasAccountSessionAuth && liveTrackerLoaded
-            ? "No tienes picks sellados en juego ahora mismo. Sella un pick desde Próximos para seguir su avance actual / línea aquí."
-            : "Inicia sesión con tu cuenta de socio para seguir tus picks sellados en tiempo real con barra actual / línea y alertas de alineación."}
+            ? "No tienes picks sellados en juego. Sella uno desde Próximos y aquí verás su avance contra la línea."
+            : "Inicia sesión para seguir en vivo tus picks sellados contra su línea."}
         </p>
       )}
     </SofascoreCard>

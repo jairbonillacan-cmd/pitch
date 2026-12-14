@@ -55,7 +55,7 @@ export function evaluateAsianHandicapLive(
     return { state: "covering_half", label: "Media ganancia parcial", tone: "success" };
   }
   if (adjusted === 0) {
-    return { state: "push", label: "Empate en línea (push)", tone: "brand" };
+    return { state: "push", label: "En la línea · reembolso", tone: "brand" };
   }
   if (adjusted < 0 && adjusted > -0.5) {
     return { state: "losing_half", label: "Media pérdida parcial", tone: "warning" };

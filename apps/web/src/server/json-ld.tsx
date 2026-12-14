@@ -528,7 +528,7 @@ export function buildHomePageJsonLd(
     url: `${origin}/`,
     inLanguage: "es-MX",
     description:
-      "Probabilidad deportiva calculada antes del partido, momio justo sin margen, armador de parlays y récord verificable.",
+      "Análisis deportivo con IA, estadísticas por equipo y probabilidades de cada resultado antes del partido.",
   };
   return [organizationNode, webSiteNode];
 }

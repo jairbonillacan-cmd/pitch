@@ -150,12 +150,12 @@ export function redactDatasetForVisitor(
           }
         : {
             cortexSynthesis:
-              "Radiografía ejecutiva de PitchLab Cortex IA y reporte de bajas 60m reservados para socios con Pase PitchLab Ultra activo.",
+              "El análisis de Cortex IA y las bajas 60 min antes del partido son parte del Pase PitchLab Ultra.",
             tacticalKeys: [
-              "Síntesis cuantitativa bloqueada en vista visitante",
-              "Reporte de convocatoria 60m protegido",
+              "Análisis con Pase PitchLab Ultra",
+              "Alineaciones 60 min antes con Pase PitchLab Ultra",
             ],
-            lineupStatusLabel: "Convocatoria 60m reservada",
+            lineupStatusLabel: "Alineaciones con Pase PitchLab Ultra",
             lineupsConfirmed60m: false,
             confirmedLineups: null,
             absences: [],

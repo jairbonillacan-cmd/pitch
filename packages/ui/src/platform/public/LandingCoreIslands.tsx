@@ -10,6 +10,7 @@ import {
 } from "../membership-spec";
 import { LensGlowOrbs } from "../components/MaestroIcon";
 import { CountUpNumber } from "./CountUpNumber";
+import { formatFairAmericanFromProb, formatFairDecimalFromProb } from "./fair-odds";
 import type {
   LandingFinishedResultItem,
   LandingHeroLeagueCard,
@@ -154,14 +155,177 @@ export interface HeroMatchDemoIslandProps {
   inputId?: string;
   containerId?: string;
   maxLeagues?: number;
-  variant?: "clean";
 }
+
+function FormPills({
+  form,
+  teamName,
+}: {
+  form?: readonly ("G" | "E" | "P")[];
+  teamName: string;
+}): React.JSX.Element | null {
+  if (!form || form.length === 0) return null;
+  return (
+    <span className="pl-clean-form">
+      <span className="sr-only">
+        Últimos {form.length} partidos de {teamName}: {form.join(", ")}
+      </span>
+      {form.map((res, idx) => (
+        <span key={`${teamName}-${idx}`} className="pl-clean-form-pill" data-res={res} aria-hidden="true">
+          {res}
+        </span>
+      ))}
+    </span>
+  );
+}
+
+function MatchForecast({ card }: { card: LandingHeroLeagueCard }): React.JSX.Element {
+  const inputId = "tu-momio";
+  const favorite = card.splitProbabilities.indexOf(card.mostProbable.p);
+  const tied = card.splitProbabilities.lastIndexOf(card.mostProbable.p) !== favorite;
+  const [outcome, setOutcome] = useState(favorite);
+  const [oddsInput, setOddsInput] = useState("");
+  const probability = card.splitProbabilities[outcome] ?? card.mostProbable.p;
+  const comparison = compareUserOddsInput(probability, oddsInput);
+  const resultId = `${inputId}-res`;
+  return (
+    <>
+      <div className="pl-clean-match" aria-live="polite" aria-atomic="true">
+        <p className="pl-clean-match-meta">
+          {card.status === "FT" && <strong className="pl-clean-status-badge">Partido finalizado · Pronóstico previo</strong>}
+          {card.status === "LIVE" && <strong className="pl-clean-status-badge pl-clean-status-badge--live">En juego · Pronóstico previo</strong>}
+          <span className="pl-clean-meta-line">{card.roundLabel} · <span>{card.whenLabel}</span></span>
+        </p>
+        <div className="pl-clean-teams">
+          {card.splitProbabilities.map((chance, index) => {
+            const team = index === 0 ? card.home : index === card.splitLabels.length - 1 ? card.away : null;
+            return (
+              <div key={card.splitLabels[index]} data-favorite={!tied && index === favorite}>
+                {team ? (
+                  <>
+                    <PublicTeamBadge league={card.league} slug={team.slug} name={team.name} emblemSrc={team.emblemSrc} size={76} decorative />
+                    <strong>{team.name}</strong>
+                    <small className="num">{team.note.replace(/^\d+ PJ · (.+)\/p$/, "$1/partido")}</small>
+                    <FormPills form={team.form} teamName={team.name} />
+                  </>
+                ) : <small>Empate</small>}
+                <b className="num">{formatPctOneDecimal(chance)}</b>
+              </div>
+            );
+          })}
+          <i aria-hidden="true">VS</i>
+        </div>
+        <ProbSplit probabilities={card.splitProbabilities} labels={card.splitLabels} />
+        <div className="pl-clean-verdict">
+          <h3>
+            {tied
+              ? "Sin un favorito claro"
+              : card.mostProbable.label === "Empate"
+                ? "El empate es el resultado más probable"
+                : `Favorito: ${card.splitLabels[favorite]}`}
+          </h3>
+          {card.projection ? (
+            <span className="pl-clean-proj-chip num">
+              Proy. {card.projection.home}–{card.projection.away} {card.projection.unitLabel}
+            </span>
+          ) : null}
+        </div>
+        {card.cortexHighlight ? (
+          <p className="pl-clean-cortex-line">
+            <span className="pl-clean-cortex-tag">Cortex IA</span>
+            <span>{card.cortexHighlight}</span>
+          </p>
+        ) : null}
+      </div>
+      <div className="pl-clean-odds">
+        <div className="pl-clean-odds-head">
+          <h3>Compara tu momio</h3>
+          <span className="pl-clean-odds-hint num">{formatPctOneDecimal(probability)}</span>
+        </div>
+        <div role="group" aria-label="Elegir resultado para comparar" className="pl-clean-outcomes">
+          {card.splitLabels.map((label, index) => (
+            <button
+              type="button"
+              key={label}
+              aria-pressed={index === outcome}
+              onClick={() => {
+                if (index !== outcome) setOddsInput("");
+                setOutcome(index);
+              }}
+            >
+              <span>{label}</span>
+            </button>
+          ))}
+        </div>
+        <div className="pl-clean-quote">
+          <div className="pl-clean-quote-fair" aria-live="polite" aria-atomic="true">
+            <span>Momio justo</span>
+            <strong className="num">{formatFairAmericanFromProb(probability)} <small>/ {formatFairDecimalFromProb(probability)}</small></strong>
+          </div>
+          <label htmlFor={inputId}>
+            Tu momio <span className="sr-only">para {card.splitLabels[outcome]}</span>
+            <input
+              id={inputId}
+              className="num"
+              type="text"
+              inputMode="text"
+              enterKeyHint="done"
+              autoComplete="off"
+              value={oddsInput}
+              onChange={(event) => setOddsInput(event.target.value)}
+              placeholder="−110 o 1.90"
+              aria-invalid={comparison.kind === "invalid"}
+              aria-describedby={resultId}
+            />
+          </label>
+        </div>
+        <p id={resultId} className="num pl-clean-odds-res" data-tone={comparison.tone} data-kind={comparison.kind} aria-live="polite">
+          {comparison.kind === "empty" ? "Escribe el momio de tu casa de apuestas para ver si paga más o menos que el justo." : comparison.text}
+        </p>
+      </div>
+    </>
+  );
+}
+
+export function LandingMatchdayIsland({ cards, parlayDemo, results }: {
+  cards: readonly LandingHeroLeagueCard[];
+  parlayDemo: LandingParlayDemoData;
+  results: readonly LandingFinishedResultItem[];
+}): React.JSX.Element {
+  const [selectedIndex, setSelectedIndex] = useState(0);
+  const active = cards[selectedIndex] ?? cards[0];
+  return (
+    <>
+      <section id="hoy" className="pl-matchday" aria-labelledby="pl-matchday-title">
+        <div className="pl-lp-wrap">
+          <h2 id="pl-matchday-title" className="sr-only">Análisis de partidos</h2>
+          <div className="pl-clean-workbench">
+            {cards.length > 1 ? (
+              <div role="group" aria-label="Elegir liga" className="pl-clean-leagues">
+                {cards.map((card, index) => (
+                  <button key={card.league} type="button" aria-pressed={active === card} onClick={() => setSelectedIndex(index)}>
+                    <PublicLeagueBadge league={card.league} label={card.leagueLabel} emblemSrc={card.leagueEmblemSrc} size={30} decorative />
+                    <span>{card.leagueShort}<small>{card.home.name} vs. {card.away.name}</small></span>
+                  </button>
+                ))}
+              </div>
+            ) : null}
+            <div className="pl-matchday-analysis">
+              {active ? <MatchForecast key={active.league} card={active} /> : <p className="pl-clean-empty-msg">Por ahora no hay partidos para analizar.</p>}
+            </div>
+          </div>
+        </div>
+      </section>
+      <FeatureShowcaseIsland parlayDemo={parlayDemo} results={results} heroCard={active} />
+    </>
+  );
+}
+
 export function HeroMatchDemoIsland({
   cards,
   inputId = "tu-momio",
   containerId = "hoy",
   maxLeagues = 4,
-  variant,
 }: HeroMatchDemoIslandProps): React.JSX.Element {
   const visibleCards = cards.length > 0 ? cards.slice(0, maxLeagues) : [FALLBACK_DEMO_CARD];
   const [selectedIndex, setSelectedIndex] = useState(0);
@@ -178,89 +342,13 @@ export function HeroMatchDemoIsland({
       : comparison.tone === "negative"
         ? "pl-lp-odds-res--neg"
         : "";
-  if (variant === "clean") {
-    if (cards.length === 0) {
-      return (
-        <div id={containerId} className="pl-clean-comparator">
-          <p>No hay partidos publicados para comparar en este momento.</p>
-        </div>
-      );
-    }
-    return (
-      <div id={containerId} className="pl-clean-comparator">
-        {visibleCards.length > 1 ? (
-          <div role="group" aria-label="Elegir liga" className="pl-clean-leagues">
-            {visibleCards.map((card, index) => (
-              <button
-                key={card.league}
-                type="button"
-                aria-pressed={index === safeIndex}
-                onClick={() => setSelectedIndex(index)}
-              >
-                {card.leagueShort}
-              </button>
-            ))}
-          </div>
-        ) : null}
-        <div className="pl-clean-match" key={`${active.league}-match`}>
-          <p className="pl-clean-match-meta">{active.roundLabel} · {active.whenLabel}</p>
-          <div className="pl-clean-teams">
-            {[active.home, active.away].map((team) => (
-              <div key={team.slug}>
-                <PublicTeamBadge
-                  league={active.league}
-                  slug={team.slug}
-                  name={team.name}
-                  emblemSrc={team.emblemSrc}
-                  size={36}
-                  decorative
-                />
-                <strong>{team.name}</strong>
-              </div>
-            ))}
-          </div>
-        </div>
-        <div className="pl-clean-prediction" key={`${active.league}-prediction`}>
-          <div>
-            <p>Lo más probable</p>
-            <strong>{active.mostProbable.label}</strong>
-          </div>
-          <div className="pl-clean-stat num">
-            <strong>{formatPctOneDecimal(active.mostProbable.p)}</strong>
-            <p>Justo {active.mostProbable.fairAmerican}</p>
-          </div>
-        </div>
-        <div className="pl-clean-split" key={`${active.league}-split`}>
-          <ProbSplit probabilities={active.splitProbabilities} labels={active.splitLabels} showLabels />
-        </div>
-        <div className="pl-clean-odds">
-          <div>
-            <label htmlFor={inputId}>Tu momio</label>
-            <input
-              id={inputId}
-              className="num"
-              type="text"
-              inputMode="text"
-              value={oddsInput}
-              onChange={(event) => setOddsInput(event.target.value)}
-              placeholder="−200"
-              aria-describedby={resultId}
-            />
-          </div>
-          <p id={resultId} className="num" data-tone={comparison.tone} style={{ color: comparison.colorVar }} aria-live="polite">
-            {comparison.text}
-          </p>
-        </div>
-      </div>
-    );
-  }
   return (
     <div id={containerId} className="pl-lp-hero-device-stage">
       <div className="pl-lp-hero-floating-summary glass-card glass-ring">
         <div className="pl-lp-hero-floating-head">
           <span className="pl-lp-live-dot" aria-hidden="true" />
           <span className="pl-lp-hero-floating-title">
-            Pulso auditado · 5 motores
+            Lectura de los 5 motores
           </span>
           <span className="pl-lp-hero-floating-badge num">Ejemplo</span>
         </div>
@@ -430,31 +518,27 @@ interface ShowcasePillar {
 }
 const SHOWCASE_PILLARS: readonly ShowcasePillar[] = [
   {
-    id: "momio-justo",
-    title: "Probabilidad y momio justo",
-    description:
-      "Compara el precio de tu casa con la probabilidad del modelo.",
+    id: "analisis",
+    title: "Análisis",
+    description: "Revisa las probabilidades y el momio justo de cada pronóstico.",
     icon: "target",
   },
   {
     id: "parlays-sin-choques",
-    title: "Parlays sin contradicciones",
-    description:
-      "Combina de 2 a 6 selecciones que no se contradicen.",
+    title: "Parlays",
+    description: "Combina de 2 a 6 selecciones. Te avisamos si se contradicen.",
     icon: "layers",
   },
   {
     id: "match-center-vivo",
-    title: "Avisos de tus partidos",
-    description:
-      "Vigila un partido y recibe un aviso antes del inicio.",
+    title: "Avisos",
+    description: "Recibe un recordatorio una hora antes del partido.",
     icon: "bolt",
   },
   {
     id: "historial-integro",
-    title: "Bitácora verificable",
-    description:
-      "Revisa qué se pronosticó antes del partido y cómo se calificó.",
+    title: "Bitácora",
+    description: "Contrasta el pronóstico original con el marcador final.",
     icon: "shield",
   },
 ];
@@ -491,6 +575,55 @@ function ShowcasePillarIcon({ icon }: { icon: ShowcasePillar["icon"] }): React.J
       );
   }
 }
+function buildLiveParlayFromHero(
+  heroCard?: LandingHeroLeagueCard,
+): LandingParlayDemoData | null {
+  if (!heroCard || heroCard.otherMarkets.length === 0) return null;
+  const matchLabel = `${heroCard.home.name} vs. ${heroCard.away.name}`;
+  const secondary =
+    heroCard.otherMarkets.find((market) =>
+      /^(más|menos|ambos)/i.test(market.label),
+    ) ?? heroCard.otherMarkets[heroCard.otherMarkets.length - 1];
+  if (!secondary) return null;
+  const favIsHome = heroCard.mostProbable.label
+    .toLowerCase()
+    .includes(heroCard.home.name.toLowerCase());
+  const blockedTeam = favIsHome ? heroCard.away.name : heroCard.home.name;
+  const blockedLabel = `${blockedTeam} gana`;
+  const combinedProbability = Math.max(
+    0.02,
+    Math.min(0.95, heroCard.mostProbable.p * secondary.p),
+  );
+  return {
+    isExample: false,
+    legs: [
+      {
+        league: heroCard.league,
+        teamSlug: favIsHome ? heroCard.home.slug : heroCard.away.slug,
+        teamName: favIsHome ? heroCard.home.name : heroCard.away.name,
+        label: heroCard.mostProbable.label,
+        matchLabel,
+        p: heroCard.mostProbable.p,
+      },
+      {
+        league: heroCard.league,
+        teamSlug: heroCard.home.slug,
+        teamName: heroCard.home.name,
+        label: secondary.label,
+        matchLabel,
+        p: secondary.p,
+      },
+    ],
+    blockedLeg: {
+      label: blockedLabel,
+      conflictWithLabel: heroCard.mostProbable.label,
+    },
+    combinedProbability,
+    fairAmerican: formatFairAmericanFromProb(combinedProbability),
+    note: "El constructor bloquea selecciones contradictorias del mismo partido antes de combinarlas.",
+  };
+}
+
 export function FeatureShowcaseIsland({
   parlayDemo,
   results = [],
@@ -503,77 +636,16 @@ export function FeatureShowcaseIsland({
   const [activeIndex, setActiveIndex] = useState(0);
   const stageId = useId();
   const result = results[0];
+  const liveParlay = parlayDemo.isExample
+    ? buildLiveParlayFromHero(heroCard)
+    : parlayDemo;
   return (
     <section id="que-obtienes" className="pl-clean-section" aria-labelledby="pl-clean-features">
-      <div className="pl-lp-wrap">
-        <header className="pl-clean-heading">
-          <h2 id="pl-clean-features">¿Qué obtienes?</h2>
-          <p>Analiza un partido, compara el momio y registra tus decisiones.</p>
-        </header>
-        <div className="pl-clean-showcase">
-          <div className="pl-clean-showcase-stage" id={stageId}>
-            {activeIndex === 0 ? (
-              <figure className="pl-clean-market-captures">
-                <img
-                  src="/landing/feature-odds.webp"
-                  width={816}
-                  height={491}
-                  alt="Comparador de PitchLab con un momio ingresado para Tigres vs. América"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <img
-                  className="pl-clean-market-goals"
-                  src="/landing/feature-expected-goals.webp"
-                  width={502}
-                  height={586}
-                  alt="Goles esperados y probabilidades de Tigres vs. América"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </figure>
-            ) : null}
-            {activeIndex === 1 ? (
-              <div className="pl-clean-preview">
-                <p className="pl-clean-proof">Armador de parlay</p>
-                <h3>Selecciones compatibles</h3>
-                <ul>
-                  {parlayDemo.legs.map((leg) => (
-                    <li key={leg.label}><strong>{leg.label}</strong><span>{leg.matchLabel}</span></li>
-                  ))}
-                  <li>
-                    <strong className="pl-clean-warning">{parlayDemo.blockedLeg.label} · Bloqueada</strong>
-                    <span>Contradice «{parlayDemo.blockedLeg.conflictWithLabel}».</span>
-                  </li>
-                </ul>
-              </div>
-            ) : null}
-            {activeIndex === 2 ? (
-              <div className="pl-clean-preview">
-                <p className="pl-clean-proof">Avisos</p>
-                <h3>Tu partido está por empezar</h3>
-                <ul>
-                  {heroCard ? (
-                    <li><strong>{heroCard.home.name} vs {heroCard.away.name}</strong><span>{heroCard.leagueShort} · {heroCard.whenLabel}</span></li>
-                  ) : null}
-                  <li><strong>Partido vigilado</strong><span>Aviso 60 minutos antes del inicio.</span></li>
-                </ul>
-              </div>
-            ) : null}
-            {activeIndex === 3 ? (
-              <div className="pl-clean-preview">
-                <p className="pl-clean-proof">Bitácora</p>
-                <h3>Pronóstico registrado antes del partido</h3>
-                {result ? (
-                  <ul>
-                    <li><strong>{result.pickLabel}</strong><span>{result.metaLabel}</span></li>
-                    <li><strong>Resultado registrado</strong><span>{result.scoreLabel}</span></li>
-                    <li><strong>Calificación</strong><span>{result.hit ? "Se cumplió" : "No se cumplió"}</span></li>
-                  </ul>
-                ) : <p>Aún no hay resultados publicados para mostrar.</p>}
-              </div>
-            ) : null}
-          </div>
+      <div className="pl-lp-wrap pl-clean-showcase">
+        <div>
+          <header className="pl-clean-heading">
+            <h2 id="pl-clean-features">Herramientas para tus picks</h2>
+          </header>
           <div className="pl-clean-showcase-controls" role="group" aria-label="Herramientas incluidas">
             {SHOWCASE_PILLARS.map((pillar, index) => (
               <button
@@ -584,11 +656,141 @@ export function FeatureShowcaseIsland({
                 onClick={() => setActiveIndex(index)}
               >
                 <ShowcasePillarIcon icon={pillar.icon} />
-                <span><strong>{pillar.title}</strong><span>{pillar.description}</span></span>
+                <strong>{pillar.title}</strong>
+                <span>{pillar.description}</span>
               </button>
             ))}
           </div>
         </div>
+          <div className="pl-clean-showcase-stage" id={stageId} aria-live="polite">
+            <p>{SHOWCASE_PILLARS[activeIndex]?.description}</p>
+            {activeIndex === 0 ? (
+              <div className="pl-clean-preview">
+                {heroCard ? (
+                  <>
+                    <div className="pl-clean-preview-head">
+                      <div className="pl-clean-preview-match">
+                        <PublicTeamBadge league={heroCard.league} slug={heroCard.home.slug} name={heroCard.home.name} emblemSrc={heroCard.home.emblemSrc} size={24} decorative />
+                        <PublicTeamBadge league={heroCard.league} slug={heroCard.away.slug} name={heroCard.away.name} emblemSrc={heroCard.away.emblemSrc} size={24} decorative />
+                        <h3>{heroCard.home.name} vs. {heroCard.away.name}</h3>
+                      </div>
+                      <span className="pl-clean-tag">{heroCard.leagueShort}</span>
+                    </div>
+                    <table>
+                      <thead><tr><th>Pronóstico</th><th>Probabilidad</th><th>Momio justo</th></tr></thead>
+                      <tbody>
+                        {[heroCard.mostProbable, ...heroCard.otherMarkets].map((market, idx) => (
+                          <tr key={market.label} data-lead={idx === 0 ? "true" : undefined}>
+                            <th scope="row">{market.label}</th>
+                            <td className="num">
+                              <span aria-hidden="true"><span style={{ width: `${market.p * 100}%` }} /></span>
+                              {formatPctOneDecimal(market.p)}
+                            </td>
+                            <td className="num"><span className="pl-clean-odds-chip">{market.fairAmerican}</span></td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </>
+                ) : <p className="pl-clean-empty-msg">No hay mercados publicados por ahora.</p>}
+              </div>
+            ) : null}
+            {activeIndex === 1 ? (
+              <div className="pl-clean-preview">
+                <div className="pl-clean-preview-head">
+                  <h3>Selecciones compatibles</h3>
+                  {liveParlay ? (
+                    <span className="pl-clean-tag num">
+                      {formatPctOneDecimal(liveParlay.combinedProbability)} · {liveParlay.fairAmerican}
+                    </span>
+                  ) : null}
+                </div>
+                {!liveParlay ? <p className="pl-clean-empty-msg">No hay combinaciones disponibles por ahora.</p> : (
+                  <>
+                    <ul className="pl-clean-slip-list">
+                      {liveParlay.legs.map((leg) => (
+                        <li key={leg.label} className="pl-clean-slip-row">
+                          <div className="pl-clean-slip-main">
+                            <span className="pl-clean-badge pl-clean-badge--ok" aria-hidden="true">✓</span>
+                            <div>
+                              <strong>{leg.label}</strong>
+                              <span>{leg.matchLabel}</span>
+                            </div>
+                          </div>
+                          <span className="pl-clean-slip-prob num">{formatPctOneDecimal(leg.p)}</span>
+                        </li>
+                      ))}
+                      <li className="pl-clean-slip-row pl-clean-slip-row--blocked">
+                        <div className="pl-clean-slip-main">
+                          <span className="pl-clean-badge pl-clean-badge--warn" aria-hidden="true">✕</span>
+                          <div>
+                            <strong className="pl-clean-warning">{liveParlay.blockedLeg.label} · Bloqueada</strong>
+                            <span>Contradice «{liveParlay.blockedLeg.conflictWithLabel}».</span>
+                          </div>
+                        </div>
+                      </li>
+                    </ul>
+                    <p className="pl-clean-preview-foot">{liveParlay.note}</p>
+                  </>
+                )}
+              </div>
+            ) : null}
+            {activeIndex === 2 ? (
+              <div className="pl-clean-preview">
+                <div className="pl-clean-preview-head">
+                  <h3>Recordatorio de partido</h3>
+                  <span className="pl-clean-tag">60 min antes</span>
+                </div>
+                <ul className="pl-clean-alert-list">
+                  {!heroCard ? (
+                    <li>Cuando se publique la jornada, elige un partido para recibir avisos.</li>
+                  ) : heroCard.status === "FT" || heroCard.status === "LIVE" ? (
+                    <li>Este partido ya empezó. Puedes activar avisos para los siguientes.</li>
+                  ) : (
+                    <li className="pl-clean-alert-card">
+                      <div className="pl-clean-alert-top">
+                        <div className="pl-clean-preview-match">
+                          <PublicTeamBadge league={heroCard.league} slug={heroCard.home.slug} name={heroCard.home.name} emblemSrc={heroCard.home.emblemSrc} size={24} decorative />
+                          <PublicTeamBadge league={heroCard.league} slug={heroCard.away.slug} name={heroCard.away.name} emblemSrc={heroCard.away.emblemSrc} size={24} decorative />
+                          <strong>{heroCard.home.name} vs. {heroCard.away.name}</strong>
+                        </div>
+                        <span className="pl-clean-alert-time num">{heroCard.whenLabel}</span>
+                      </div>
+                      <p className="pl-clean-alert-body num">
+                        {heroCard.leagueShort} · Lo más probable: <strong>{heroCard.mostProbable.label}</strong> ({formatPctOneDecimal(heroCard.mostProbable.p)} · justo {heroCard.mostProbable.fairAmerican})
+                      </p>
+                    </li>
+                  )}
+                </ul>
+              </div>
+            ) : null}
+            {activeIndex === 3 ? (
+              <div className="pl-clean-preview">
+                <div className="pl-clean-preview-head">
+                  <h3>Pronóstico registrado antes del partido</h3>
+                  {result ? (
+                    <span className={`pl-clean-tag ${result.hit ? "pl-clean-tag--ok" : "pl-clean-tag--miss"}`}>
+                      {result.hit ? "Se cumplió" : "No se cumplió"}
+                    </span>
+                  ) : null}
+                </div>
+                {result ? (
+                  <ul className="pl-clean-receipt-list">
+                    <li>
+                      <div className="pl-clean-preview-match">
+                        <PublicTeamBadge league={result.league} slug={result.home.slug} name={result.home.name} emblemSrc={result.home.emblemSrc} size={22} decorative />
+                        <PublicTeamBadge league={result.league} slug={result.away.slug} name={result.away.name} emblemSrc={result.away.emblemSrc} size={22} decorative />
+                        <strong>{result.pickLabel}</strong>
+                      </div>
+                      <span className="num">{formatPctOneDecimal(result.p)} · justo {result.fairAmerican}</span>
+                    </li>
+                    <li><strong>Marcador final</strong><span className="num">{result.scoreLabel}</span></li>
+                    <li><strong>Jornada</strong><span>{result.metaLabel}</span></li>
+                  </ul>
+                ) : <p className="pl-clean-empty-msg">Aún no hay resultados publicados para mostrar.</p>}
+              </div>
+            ) : null}
+          </div>
       </div>
     </section>
   );
@@ -601,7 +803,7 @@ export function PricingCardIsland({
 }: {
   hasSession?: boolean;
   animated?: boolean;
-  layout?: "single" | "compare";
+  layout?: "single" | "compare" | "landing";
 } = {}): React.JSX.Element {
   const [billing, setBilling] = useState<"monthly" | "annual">("monthly");
   const selectBilling = (next: "monthly" | "annual") => {
@@ -625,7 +827,8 @@ export function PricingCardIsland({
     ) : (
       MEMBERSHIP_SPEC.name
     );
-  if (layout === "compare") {
+  if (layout !== "single") {
+    const landing = layout === "landing";
     return (
       <div className="pl-lp-pricing-compare-wrap">
         <div className="pl-lp-billing-center">
@@ -648,7 +851,7 @@ export function PricingCardIsland({
               aria-pressed={isAnnual}
               onClick={() => selectBilling("annual")}
             >
-              Anual (Ahorras {MEMBERSHIP_SPEC.annualSavingsPct} %)
+              {landing ? `Anual · Ahorra ${MEMBERSHIP_SPEC.annualSavingsPct} %` : `Anual (Ahorras ${MEMBERSHIP_SPEC.annualSavingsPct} %)`}
             </button>
           </div>
         </div>
@@ -667,13 +870,13 @@ export function PricingCardIsland({
               </p>
             </div>
             <ul className="pl-lp-features">
-              {[
+              {(landing ? ["Un partido por liga", "Estadísticas y probabilidades", "Metodología e historial público"] : [
                 "Partido destacado por liga",
                 "Probabilidades del modelo",
                 "Comparador de momio justo",
                 "Metodología de los cinco motores",
                 "Muestra del historial público",
-              ].map((item) => (
+              ]).map((item) => (
                 <li key={item} className="pl-lp-row" style={{ alignItems: "flex-start" }}>
                   <svg
                     width="18"
@@ -694,7 +897,7 @@ export function PricingCardIsland({
               ))}
             </ul>
             <a className="pl-lp-btn pl-lp-btn--full pl-lp-btn-ghost" href="#hoy">
-              Explorar comparador gratis
+              {landing ? "Ver el pronóstico" : "Explorar comparador gratis"}
             </a>
             <p className="pl-lp-pricing-foot">
               Sin cuenta ni tarjeta.
@@ -710,10 +913,12 @@ export function PricingCardIsland({
                 <span className="pl-lp-price-currency">$</span>
                 <span className="pl-lp-price-amount" key={billing}>{amountLabel}</span>
               </p>
-              <p className="pl-lp-price-note num">{noteLabel}</p>
+              <p className="pl-lp-price-note num" aria-live="polite">
+                {landing ? (isAnnual ? `Al año · $${MEMBERSHIP_SPEC.annualMonthlyEquivalentMxn} al mes` : "Al mes") : noteLabel}
+              </p>
             </div>
             <ul className="pl-lp-features">
-              {ULTRA_LANDING_FEATURES.map((feature) => (
+              {(landing ? ["Análisis de Cortex IA para toda la jornada", "Parlays de 2 a 6 selecciones", "Comunidad e historial de tipsters"] : ULTRA_LANDING_FEATURES).map((feature) => (
                 <li key={feature} className="pl-lp-row" style={{ alignItems: "flex-start" }}>
                   <svg
                     width="18"
@@ -748,7 +953,7 @@ export function PricingCardIsland({
                   <path d="M5 12l5 5 9-10" pathLength={1} />
                 </svg>
                 <span>
-                  Programa de referidos: cuando un amigo activa su pase, los dos suman{" "}
+                  {landing ? "Si invitas a un amigo y activa su pase, los dos suman" : "Programa de referidos: cuando un amigo activa su pase, los dos suman"}{" "}
                   {MEMBERSHIP_SPEC.referralBothRewardDays} días sin costo.
                 </span>
               </li>
@@ -763,7 +968,7 @@ export function PricingCardIsland({
               </span>
             </a>
             <p className="pl-lp-pricing-foot">
-              Sin tarjeta para la prueba · al terminar no se cobra nada si no eliges pagar
+              {landing ? "Sin tarjeta ni cobros automáticos." : "Sin tarjeta para la prueba · al terminar no se cobra nada si no eliges pagar"}
             </p>
           </article>
         </div>

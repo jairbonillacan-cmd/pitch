@@ -136,7 +136,7 @@ export function CouponRedeemBox({
         setNewUntilIso(previewRes.newAccessUntilIso);
         const untilPreview = formatCouponDate(previewRes.newAccessUntilIso);
         const okPreview = previewRes.transferActivated
-          ? `¡Cupón ${previewRes.code} canjeado! Tu suscripción Pase PitchLab Ultra quedó activa por +${previewRes.days} días${
+          ? `Cupón ${previewRes.code} canjeado: Pase PitchLab Ultra activo por +${previewRes.days} días${
               untilPreview ? ` (hasta el ${untilPreview})` : ""
             }.`
           : `Vista previa lista: con cuentas activas el código ${previewRes.code} sumaría +${previewRes.days} días a tu cuenta.`;
@@ -190,12 +190,12 @@ export function CouponRedeemBox({
         setNewUntilIso(json.newAccessUntilIso ?? null);
         const untilText = formatCouponDate(json.newAccessUntilIso);
         const okText = json.transferActivated
-          ? `¡Cupón ${json.code ?? cleaned} canjeado! Tu suscripción Pase PitchLab Ultra quedó activa por +${redeemedDays} días${
+          ? `Cupón ${json.code ?? cleaned} canjeado: Pase PitchLab Ultra activo por +${redeemedDays} días${
               untilText ? ` (hasta el ${untilText})` : ""
             }.`
           : untilText
-            ? `¡Cupón ${json.code ?? cleaned} canjeado! Sumaste +${redeemedDays} días (acceso hasta el ${untilText}).`
-            : `¡Cupón ${json.code ?? cleaned} canjeado! Sumaste +${redeemedDays} días a tu pase.`;
+            ? `Cupón ${json.code ?? cleaned} canjeado: +${redeemedDays} días (acceso hasta el ${untilText}).`
+            : `Cupón ${json.code ?? cleaned} canjeado: +${redeemedDays} días a tu pase.`;
         setMessage(okText);
         pushToast(`+${redeemedDays} días abonados a tu pase`, "success");
         if (typeof window !== "undefined") {

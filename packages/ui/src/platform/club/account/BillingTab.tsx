@@ -170,8 +170,8 @@ export function BillingTab({
           }
         >
           <p className="m-0 text-sm leading-relaxed text-[var(--pl-text-secondary)]">
-            En Beta 1.0 las facturas CFDI 4.0 se emiten bajo solicitud después de aprobar tu
-            transferencia SPEI. Valida aquí tus datos fiscales y envíalos junto con tu referencia{" "}
+            Emitimos tu factura CFDI 4.0 a solicitud, después de aprobar tu transferencia. Revisa
+            aquí tus datos fiscales y envíalos con tu referencia{" "}
             <code className="pl-acct-mono">PL-...</code> a{" "}
             <a href="mailto:soporte@pitchlab.mx" className="font-bold underline break-all">
               soporte@pitchlab.mx
@@ -184,7 +184,7 @@ export function BillingTab({
       <SofascoreCard
         id="pl-acct-cfdi"
         title="Facturación CFDI 4.0"
-        meta="Solo en memoria · sin localStorage"
+        meta="No se guarda en este navegador"
       >
         <p className="pl-acct-subcopy mt-0 mb-4">{MEMBERSHIP_SPEC.cfdiNote}</p>
 

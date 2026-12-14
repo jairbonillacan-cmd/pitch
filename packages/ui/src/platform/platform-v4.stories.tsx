@@ -84,11 +84,31 @@ export default {
 
 export const PublicLanding = {
   globals: { theme: "dark" },
-  render: () => <LandingSurface dataset={VISITOR_REDACTED_DATASET} />,
+  render: () => <LandingSurface dataset={STORY_DATASET} />,
 };
 
 export const PublicLandingLight = {
   ...PublicLanding,
+  globals: { theme: "light" },
+};
+
+export const PublicLandingMobile = {
+  ...PublicLanding,
+  globals: { theme: "dark", viewport: { value: "mobile1" } },
+};
+
+export const PublicLandingMobileLight = {
+  ...PublicLanding,
+  globals: { theme: "light", viewport: { value: "mobile1" } },
+};
+
+export const PublicLandingEmpty = {
+  globals: { theme: "dark" },
+  render: () => <LandingSurface heroCards={[]} />,
+};
+
+export const PublicLandingEmptyLight = {
+  ...PublicLandingEmpty,
   globals: { theme: "light" },
 };
 

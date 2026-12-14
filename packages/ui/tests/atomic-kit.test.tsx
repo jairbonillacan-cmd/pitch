@@ -490,7 +490,7 @@ describe("Componentes atómicos editoriales (`packages/ui/src/platform/atomic/*`
     expect(steamHtml).toContain("1.72");
     expect(steamHtml).toContain("Casa");
     expect(steamHtml).toContain("1.85");
-    expect(steamHtml).toContain("Steam");
+    expect(steamHtml).toContain("Caída fuerte");
     expect(steamHtml).toContain("Valor +7.6 %");
     expect(steamHtml).not.toMatch(/<span[^>]*aria-label=/);
     assertCleanEditorialHtml(steamHtml, "AtomicOddsChip(steam)");
@@ -512,7 +512,7 @@ describe("Componentes atómicos editoriales (`packages/ui/src/platform/atomic/*`
     expect(cellHtml).toContain("1.85");
     expect(cellHtml).toContain("Justo 1.72");
     expect(cellHtml).toContain("+7.6%");
-    expect(cellHtml).toContain("Steam");
+    expect(cellHtml).toContain("Caída fuerte");
     expect(cellHtml).not.toMatch(/<span[^>]*aria-label=/);
     assertCleanEditorialHtml(cellHtml, "AtomicOddsChip(cell)");
 

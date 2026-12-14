@@ -930,7 +930,7 @@ export function ParlayBuilderClubView(): React.JSX.Element {
     ) {
       return {
         tone: "danger",
-        title: `Margen oculto elevado (${betBuilderEval.effectiveHoldPct.toFixed(1)} pts)`,
+        title: `Margen alto de la casa (${betBuilderEval.effectiveHoldPct.toFixed(1)} pts)`,
         detail: "Compara con el momio justo antes de registrar el boleto.",
         code: "sgp_hold",
       };

@@ -1143,7 +1143,7 @@ function enrichFootballCatalogWithV6(params: {
               finalStats: options.finalStats,
               precomputedWindows: windows,
               contextBullets: [
-                `Proyección acoplada ${muVal.toFixed(2)} ${ln.unitEs} · Guardia >= ${FOOTBALL_PROP_MIN_MINUTES} min (${apps} PJ)`,
+                `Proyección ${muVal.toFixed(2)} ${ln.unitEs} · ≥ ${FOOTBALL_PROP_MIN_MINUTES} min por partido (${apps} PJ)`,
               ],
               playerMeta: meta,
               isDerived: !quoteAllowed,
@@ -1248,7 +1248,7 @@ function enrichFootballCatalogWithV6(params: {
             awayHistory: options.awayHistory,
             finalStats: options.finalStats,
             contextBullets: [
-              `Proyección ${gkEval.expectedSaves.toFixed(2)} atajadas · Guardia >= ${FOOTBALL_PROP_MIN_MINUTES} min (${gk.appearances} PJ)`,
+              `Proyección ${gkEval.expectedSaves.toFixed(2)} atajadas · ≥ ${FOOTBALL_PROP_MIN_MINUTES} min por partido (${gk.appearances} PJ)`,
             ],
             playerMeta: meta,
             isDerived: !quoteAllowed,
@@ -1762,7 +1762,7 @@ function enrichUsCatalogWithV6(params: {
           item.direction === "away" ? proj.p_away_cover_no_push : proj.p_home_cover_no_push;
         updated = repriceCatalogPickWithV6Prob(item, rawP, {
           extraBullets: [
-            `Núcleo discreto NFL (±3 ${(nflSpreadEval.keyNumberMasses.m3 * 100).toFixed(1)} % · ±7 ${(nflSpreadEval.keyNumberMasses.m7 * 100).toFixed(1)} %)`,
+            `Números clave NFL (±3 ${(nflSpreadEval.keyNumberMasses.m3 * 100).toFixed(1)} % · ±7 ${(nflSpreadEval.keyNumberMasses.m7 * 100).toFixed(1)} %)`,
           ],
         });
       }
@@ -1808,9 +1808,9 @@ function enrichUsCatalogWithV6(params: {
       const notes =
         proj.p_push > 0.005
           ? [
-              `Núcleo discreto NFL (±3 / ±7) · push ${(proj.p_push * 100).toFixed(1)} %`,
+              `Números clave NFL (±3 / ±7) · reembolso ${(proj.p_push * 100).toFixed(1)} %`,
             ]
-          : ["Núcleo discreto de números clave NFL (±3 / ±7)"];
+          : ["Números clave NFL (±3 / ±7)"];
 
       const homeKey = `home_${formatSignedLine(hLine)}`;
       const homeDedup = `nfl_spread|${homeKey.toLowerCase()}|${hLine}`;

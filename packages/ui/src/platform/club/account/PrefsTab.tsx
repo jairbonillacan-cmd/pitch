@@ -1923,11 +1923,11 @@ export function PrefsTab({
             <SettingsGroup title="Comunidad">
               <SettingsRow
                 icon="share"
-                title="Únete a nuestra comunidad de Telegram"
+                title="Canal de Telegram"
                 subtitle={
                   telegramUrl
-                    ? "Canal oficial de novedades y análisis"
-                    : "Próximamente · avisos y novedades"
+                    ? "Novedades de PitchLab"
+                    : "Aún no disponible"
                 }
                 href={telegramUrl || undefined}
                 external={Boolean(telegramUrl)}
@@ -2267,7 +2267,7 @@ export function PrefsTab({
 
                   <div className="space-y-2 min-w-0" data-priority-mx-books="">
                     <p className="m-0 text-[11px] font-bold uppercase tracking-wider text-[var(--pl-brand)]">
-                      Prioritarias en México y línea sharp
+                      Más usadas en México y de referencia
                     </p>
                     <div
                       className="flex flex-wrap gap-2"

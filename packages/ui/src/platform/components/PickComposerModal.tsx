@@ -200,7 +200,7 @@ export function PickComposerModal(): React.JSX.Element | null {
                   className="block text-xs"
                   style={{ color: "var(--pl-text-muted)" }}
                 >
-                  Paso fino de 0.25u para gestión disciplinada
+                  Sube o baja de 0.25u en 0.25u
                 </span>
               </div>
               <div

@@ -191,8 +191,8 @@ export function EpistemicBandStrip({
           <span>¿Cómo leer el rango al 90 % y el piso justo?</span>
         </summary>
         <p className="m-0 pt-1.5 leading-relaxed" style={{ textWrap: "pretty" }}>
-          {meta.hint} El <strong>piso justo</strong> calcula el momio mínimo exigente usando el
-          extremo conservador del intervalo para evitar sobreestimar ventaja en partidos volátiles.
+          {meta.hint} El <strong>piso justo</strong> es el momio mínimo que pedimos: sale del extremo
+          bajo del rango, para no inflar la ventaja en partidos inciertos.
         </p>
       </details>
     </section>

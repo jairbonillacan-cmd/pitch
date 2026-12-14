@@ -456,7 +456,7 @@ export function ClubResponsiblePlayView({
               <SettingsRow
                 icon="bankroll-wallet"
                 title="Mostrar récord solo en unidades"
-                subtitle="Oculta cualquier equivalencia referencial en pesos mexicanos (MXN) dentro de Mi récord."
+                subtitle="Oculta los montos en pesos (MXN) en Mi récord."
                 trailing={
                   <button
                     type="button"
@@ -475,7 +475,7 @@ export function ClubResponsiblePlayView({
               <SettingsRow
                 icon="shield"
                 title="Compromiso legal y política +18"
-                subtitle="Marco informativo SEGOB, LFPDPPP y principios completos de juego responsable."
+                subtitle="Reglas de SEGOB, privacidad (LFPDPPP) y juego responsable."
                 href="/legal/juego-responsable"
                 onClick={(e) => {
                   e.preventDefault();

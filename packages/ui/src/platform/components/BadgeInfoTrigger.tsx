@@ -58,7 +58,7 @@ function resolveBadgeExtendedNote(badgeId: string | undefined, family: string): 
     case "precision":
       return "Se calcula automáticamente sobre picks cerrados y sellados antes del partido en tu récord verificado.";
     case "constancy":
-      return "Premia la disciplina sostenida en tu récord sin incentivar volumen innecesario.";
+      return "Premia la constancia en tu récord, no el volumen.";
     case "community":
       return "Refleja aportaciones útiles dentro de Comunidad PitchLab.";
     case "seniority":

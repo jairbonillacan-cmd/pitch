@@ -311,7 +311,7 @@ describe("Kit Base de Primitivas Neutrales (.pl-sf-*) y Botón 3 Jerarquías", (
     expect(html).toContain('tabindex="0"');
     expect(html).toContain("Justo 1.77");
     expect(html).toContain("Pinnacle");
-    expect(html).toContain("↓↓ Steam");
+    expect(html).toContain("↓↓ Caída fuerte");
     expect(html).toContain("↑ Subiendo");
     expect(html).toContain("pl-sf-settings-group");
     expect(html).toContain("pl-sf-settings-row");

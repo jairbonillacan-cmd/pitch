@@ -508,8 +508,8 @@ export function TipsterPortalClubView({
               badgeText="Pagos"
               title="Tu cuenta de Stripe Connect quedó conectada"
             >
-              Tus datos fiscales y bancarios quedaron registrados de forma cifrada en Stripe. Las
-              comisiones liberadas se depositarán automáticamente.
+              Stripe guarda tus datos fiscales y bancarios. Las comisiones liberadas se depositan
+              solas.
             </TipsterEditorialNotice>
           ) : paymentMode !== "transfer" && connectNotice === "retry" ? (
             <TipsterEditorialNotice
@@ -545,9 +545,8 @@ export function TipsterPortalClubView({
                   title="Tus comisiones se liquidan por transferencia SPEI verificada"
                 >
                   Tu {activeTipster.commissionPct} % se calcula sobre el ingreso neto después de
-                  IVA (16 %). Cada pago pasa 14 días en ventana de validación y, al liberarse, el
-                  equipo registra el folio SPEI directamente en tu historial sin exponer datos
-                  bancarios en pantalla.
+                  IVA (16 %). Cada pago se libera a los 14 días y el equipo registra el folio SPEI en
+                  tu historial.
                 </TipsterEditorialNotice>
               ) : null
             ) : (
@@ -569,7 +568,7 @@ export function TipsterPortalClubView({
                 }
               >
                 Tu {activeTipster.commissionPct} % sobre el neto se libera 14 días después de cada
-                cobro y se deposita automáticamente sin almacenar tu cuenta bancaria en claro.
+                cobro y se deposita solo. PitchLab no guarda tu cuenta bancaria.
               </TipsterEditorialNotice>
             )
           ) : null}
@@ -594,8 +593,8 @@ export function TipsterPortalClubView({
               }
             >
               <span>
-                Como Tipster Oficial liberas 1 Pick abierto a la semana con tu código de 5 días
-                gratis mientras los otros 4 picks del partido siguen protegidos.
+                Como Tipster Oficial abres 1 pick a la semana con tu código de 5 días gratis. Los
+                otros 4 picks del partido siguen siendo para socios.
               </span>
             </TipsterEditorialNotice>
           ) : null}
@@ -630,9 +629,8 @@ export function TipsterPortalClubView({
                   )}
                 </div>
                 <p className="pl-ta-subtitle">
-                  Libera <strong>1 Pick abierto a la semana</strong> con branding oficial de
-                  PitchLab y tu código promocional. Los otros 4 picks del partido permanecen
-                  protegidos bajo suscripción.
+                  Abre <strong>1 pick a la semana</strong> con la marca de PitchLab y tu código.
+                  Los otros 4 picks del partido siguen siendo para socios.
                 </p>
               </div>
             </div>
@@ -686,7 +684,7 @@ export function TipsterPortalClubView({
             <SofascoreCard title="Configurador de Pick abierto semanal">
               <div className="pl-ta-stack">
                 <div className="pl-ta-stack-sm">
-                  <span className="pl-ta-label">1. Origen de tu Pick abierto de la semana</span>
+                  <span className="pl-ta-label">1. De dónde sale tu pick abierto de la semana</span>
                   <SofascoreTabs
                     items={originTabs}
                     value={isSpacetimeOrigin ? "spacetime" : "bitacora"}

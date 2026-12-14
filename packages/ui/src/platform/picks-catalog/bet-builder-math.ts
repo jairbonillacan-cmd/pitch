@@ -974,7 +974,7 @@ function checkSameGameBasketContradiction(
     (l) => l.axis === "goals_total" && l.direction === "over" && l.line !== null && l.line >= 0.5,
   );
   if (hasDraw && hasBttsNo && hasOverAnyGoal) {
-    return "Contradicción lógica multi-pierna: un empate con «Ambos anotan: No» solo puede acabar 0-0 y choca con «Más de goles».";
+    return "Contradicción entre selecciones: un empate con «Ambos anotan: No» solo puede acabar 0-0 y choca con «Más de goles».";
   }
   const homeScores = legs.some(
     (l) =>
@@ -985,7 +985,7 @@ function checkSameGameBasketContradiction(
       l.axis === "team_goals_away" && l.direction === "over" && l.line !== null && l.line >= 0.5,
   );
   if (hasBttsNo && homeScores && awayScores) {
-    return "Contradicción lógica multi-pierna: si ambos equipos anotan al menos 1 gol, «Ambos anotan: No» es imposible.";
+    return "Contradicción entre selecciones: si ambos equipos anotan al menos 1 gol, «Ambos anotan: No» es imposible.";
   }
   const cornersHomeOver = legs.find(
     (l) =>
@@ -1015,10 +1015,10 @@ function checkSameGameBasketContradiction(
     minIntForOver(cornersHomeOver.line!) + minIntForOver(cornersAwayOver.line!) >
       maxIntForUnder(cornersTotalUnder.line!)
   ) {
-    return "Contradicción lógica multi-pierna: la suma mínima de córners por equipo supera el máximo permitido en córners totales.";
+    return "Contradicción entre selecciones: la suma mínima de córners por equipo supera el máximo permitido en córners totales.";
   }
   if (legs.every((l) => l.sport === "football") && !hasFeasibleFootballScore(legs)) {
-    return "Contradicción lógica multi-pierna: ningún marcador final satisface simultáneamente todas las selecciones combinadas del partido.";
+    return "Contradicción entre selecciones: ningún marcador final satisface simultáneamente todas las selecciones combinadas del partido.";
   }
   return null;
 }
@@ -1565,7 +1565,7 @@ export function evaluateBetBuilder(
     warnings.push({
       code: "longshot_leg",
       severity: "warning",
-      message: `Incluye selección exigente («${weakest.label}», ${(weakest.p * 100).toFixed(1)} %), lo que eleva la varianza del boleto.`,
+      message: `Incluye selección exigente («${weakest.label}», ${(weakest.p * 100).toFixed(1)} %) y vuelve el boleto más incierto.`,
     });
   }
   if (legs.length >= 5) {

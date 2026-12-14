@@ -519,7 +519,7 @@ function resultAriaLabel(result: "W" | "D" | "L"): string {
 
 function outcomeStatusText(outcome: BarOutcome, line: number, direction: "over" | "under"): string {
   const lineStr = formatNumeric(line);
-  if (outcome === "push") return `Igualó línea ${lineStr} (push)`;
+  if (outcome === "push") return `Igualó la línea ${lineStr} · reembolso`;
   if (outcome === "hit") {
     return direction === "over" ? `Superó línea ${lineStr}` : `Debajo de línea ${lineStr}`;
   }
@@ -1298,8 +1298,8 @@ export function PickEvidenceLabDrawer({
                   </div>
                 ) : (
                   <p className="pl-pick-lab-subtitle m-0">
-                    Línea manual sin cuota verificada. Mostramos únicamente la muestra histórica
-                    observada sin fabricar ventaja esperada.
+                    Línea manual sin momio verificado: solo mostramos su historial, sin calcular
+                    ventaja.
                   </p>
                 )}
               </div>
@@ -1825,7 +1825,7 @@ export function PickEvidenceLabDrawer({
                   <span
                     className="pl-sf-signal-pill is-neutral"
                     data-ev-outlier="true"
-                    title="Diferencia atípica frente a la cuota capturada; verifica la línea antes de jugar"
+                    title="El momio de la casa se aleja mucho del modelo; revisa la línea"
                   >
                     <MaestroIcon name="alert-warning" size={12} />
                     <span>Divergencia</span>

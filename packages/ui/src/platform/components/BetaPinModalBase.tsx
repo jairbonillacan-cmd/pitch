@@ -119,7 +119,7 @@ export function BetaPinModalBase({
               className="m-0 text-xs text-center"
               style={{ color: "var(--pl-text-muted)" }}
             >
-              Sesión encriptada por 30 días en este dispositivo.
+              Tu sesión dura 30 días en este dispositivo.
             </p>
           )}
 

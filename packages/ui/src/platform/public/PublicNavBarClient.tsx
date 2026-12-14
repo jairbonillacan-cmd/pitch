@@ -28,9 +28,9 @@ interface BackgroundTaskScheduler {
 }
 
 const LANDING_NAV_ITEMS = [
-  { href: "#que-obtienes", label: "Funciones" },
-  { href: "#motores", label: "Motores" },
-  { href: "#precio", label: "Precio" },
+  { href: "#hoy", label: "Partidos" },
+  { href: "#que-obtienes", label: "Herramientas" },
+  { href: "#precio", label: "Planes" },
   { href: "#faq", label: "Preguntas" },
 ] as const;
 

@@ -1490,7 +1490,7 @@ export function LeagueHubClubView({
                       ) : (
                           <SofascoreEmptyState
                             title={`Clasificación · ${leagueSummary.label}`}
-                            description="La clasificación actualizada aún no está disponible en el corte vigente de esta competición."
+                            description="La clasificación de esta competición aún no está disponible."
                           />
                         )}
                       </div>
@@ -1783,7 +1783,7 @@ export function LeagueHubClubView({
                               Noticias y novedades · {leagueSummary.label}
                             </h2>
                             <p className="pl-lh-muted-note">
-                              Titulares actualizados de la liga, parte médico, pulso de mercado y claves del modelo.
+                              Noticias, bajas, mercado y claves del modelo.
                             </p>
                           </div>
                           <span className="pl-lh-meta-chip num">

@@ -721,7 +721,7 @@ export function SignupSurfaceV4({
       setSubmitting(false);
       setCaptchaRequired(true);
       setSubmitError(
-        "No pudimos iniciar la verificación humana. Revisa si tu navegador bloquea el widget e intenta de nuevo.",
+        "No cargó la verificación anti-robots. Desactiva el bloqueador de contenido e inténtalo de nuevo.",
       );
       return;
     }

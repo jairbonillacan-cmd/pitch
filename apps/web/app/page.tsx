@@ -1,4 +1,5 @@
 import "./public-surfaces.css";
+import "./landing.css";
 import React from "react";
 import type { Metadata } from "next";
 import { LandingSurface } from "@pitchlab/ui/landing";
@@ -8,9 +9,9 @@ import { getSiteUrl } from "../src/server/site-url";
 
 export const revalidate = 300;
 
-const TITLE = "PitchLab — Lo más probable de cada partido, con su momio justo";
+const TITLE = "PitchLab — Análisis deportivo con IA";
 const DESCRIPTION =
-  "Ves qué resultado es más probable según los datos, cuánto debería pagar y si el momio de tu casa paga más o menos que eso. Tú decides.";
+  "Descubre quién es favorito y por qué antes de apostar. Consulta las estadísticas de cada equipo, los pronósticos de PitchLab y el análisis de Cortex IA.";
 
 export const metadata: Metadata = {
   title: TITLE,

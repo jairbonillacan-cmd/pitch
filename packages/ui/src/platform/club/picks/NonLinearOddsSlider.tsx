@@ -113,7 +113,7 @@ export function NonLinearOddsSlider({
           <span className="pl-nlos-title">Rango de momios</span>
           {!compact ? (
             <span className="pl-nlos-sub">
-              Curva C¹ · precisión 1.30–3.00 · amplia hasta 10.00+
+              Más detalle entre 1.30 y 3.00 · llega hasta 10.00+
               {!isUnrestricted ? ` · liquidez ${midpointLiquidityPct} %` : ""}
             </span>
           ) : null}

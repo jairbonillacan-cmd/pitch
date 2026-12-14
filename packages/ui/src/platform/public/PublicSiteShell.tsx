@@ -11,7 +11,7 @@ function buildFooterLinks(activePath?: PublicNavPath) {
       title: "Producto",
       links: [
         { href: isHome ? "#que-obtienes" : "/#que-obtienes", label: "Funciones" },
-        { href: isHome ? "#hoy" : "/#hoy", label: "Comparador" },
+        { href: isHome ? "#hoy" : "/#hoy", label: "Análisis previo" },
         { href: "/precio", label: "Precio" },
         { href: "/blog", label: "Blog" },
       ],
@@ -87,16 +87,16 @@ export function ClosingCtaSection({
   hasSession?: boolean;
   variant?: "banner";
 } = {}): React.JSX.Element {
-  void variant;
+  const landing = variant === "banner";
   return (
     <section className="pl-clean-section pl-clean-closing" aria-labelledby="pl-clean-cta-title">
       <div className="pl-lp-wrap">
         <div className="pl-clean-banner">
           <div className="pl-clean-banner-copy">
-            <h2 id="pl-clean-cta-title">Lee el juego con datos.</h2>
-            <p>Abre la jornada y compara el momio justo antes de decidir.</p>
+            <h2 id="pl-clean-cta-title">{landing ? "¿A quién sigues?" : "Lee el juego con datos."}</h2>
+            <p>{landing ? "Elige tu equipo y revisa el pronóstico de su próximo partido." : "Abre la jornada y compara el momio justo antes de decidir."}</p>
             <a className="pl-lp-btn" href={hasSession ? "/app" : "/signup"}>
-              Probar 7 días gratis <span aria-hidden="true">→</span>
+              {landing && hasSession ? "Ir a la app" : "Probar 7 días gratis"} <span aria-hidden="true">→</span>
             </a>
           </div>
           <figure className="pl-clean-banner-render">

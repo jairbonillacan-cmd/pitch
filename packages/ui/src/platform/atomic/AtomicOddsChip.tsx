@@ -22,8 +22,8 @@ export function resolveOddsMovement(opts: {
     return {
       direction: "steam",
       symbol: "↓",
-      tag: "Steam",
-      ariaLabel: "Movimiento fuerte a la baja (Steam)",
+      tag: "Caída fuerte",
+      ariaLabel: "El momio cae rápido",
     };
   }
   if (opts.movement === "shortening") {
@@ -59,8 +59,8 @@ export function resolveOddsMovement(opts: {
       return {
         direction: "steam",
         symbol: "↓",
-        tag: "Steam",
-        ariaLabel: "Movimiento fuerte a la baja (Steam)",
+        tag: "Caída fuerte",
+        ariaLabel: "El momio cae rápido",
       };
     }
     if (diff <= -0.03) {

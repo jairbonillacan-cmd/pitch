@@ -366,7 +366,7 @@ export const LeagueHubSidebar = React.memo(function LeagueHubSidebar(
                     </a>
                     {viewerRole === "visitor" ? (
                       <p className="pl-lh-muted-note">
-                        La proyección de campeón Spacetime se desbloquea con Pase Ultra.
+                        La proyección de campeón es parte del Pase Ultra.
                       </p>
                     ) : null}
                     <button

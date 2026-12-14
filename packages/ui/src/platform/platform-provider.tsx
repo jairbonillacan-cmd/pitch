@@ -1411,8 +1411,8 @@ export function PlatformProvider({
       const next = prev + 1;
       pushToast(
         next === 5
-          ? "¡Insignia Embajador desbloqueada! +7 días por tu amigo y +30 días extra acumulados."
-          : "¡Referido verificado! Ambos recibieron +7 días gratis en su Pase PitchLab Ultra.",
+          ? "Insignia Embajador: +7 días por tu amigo y +30 días extra."
+          : "Referido verificado: los dos reciben +7 días de Pase PitchLab Ultra.",
         "success",
       );
       return next;

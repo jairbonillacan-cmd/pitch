@@ -1423,7 +1423,7 @@ export function ComunidadPageSurface({
           <div className="pl-lp-section-head">
             <p className="pl-lp-eyebrow">Programa Tipster Oficial</p>
             <h2 className="pl-lp-h2 text-balance">
-              ¿Tienes comunidad deportiva? Audita tu récord con nosotros.
+              ¿Tienes comunidad deportiva? Publica tu récord verificado con nosotros.
             </h2>
             <p className="pl-lp-lede text-pretty">
               Los Tipsters Oficiales comparten 1 pick abierto por semana, regalan{" "}

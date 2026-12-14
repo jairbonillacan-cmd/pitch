@@ -694,7 +694,7 @@ export function ProfileVerificationReceipt({
     <SofascoreCard
       as="section"
       density="compact"
-      title="Recibo criptográfico"
+      title="Recibo verificable"
       meta={
         <span className="pl-prof-receipt-badge num">
           <MaestroIcon name="shield" size={12} />
@@ -729,7 +729,7 @@ export function ProfileVerificationReceipt({
             </>
           ) : (
             <p className="pl-prof-receipt-desc">
-              Cuando @{handle} liquide su primer pick aparecerá aquí su recibo SHA-256 auditable.
+              Cuando @{handle} liquide su primer pick aparecerá aquí su recibo verificable (SHA-256).
             </p>
           )}
         </div>

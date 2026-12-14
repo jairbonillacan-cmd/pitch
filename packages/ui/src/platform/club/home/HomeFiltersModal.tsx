@@ -160,7 +160,7 @@ export function HomeFiltersModal({
             </div>
           </section>
 
-          <section className="pl-home-fmodal-section" aria-label="Señal de inteligencia">
+          <section className="pl-home-fmodal-section" aria-label="Señal del modelo">
             <h3 className="pl-home-fmodal-h3">Señal del modelo</h3>
             <div className="pl-home-fmodal-pills" role="group" aria-label="Elegir señal del modelo">
               {(

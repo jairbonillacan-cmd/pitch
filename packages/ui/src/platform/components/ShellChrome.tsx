@@ -318,7 +318,7 @@ function FloatingQuickJumpBar({
 
   return (
     <aside
-      aria-label="Salto rápido de 11 vistas PitchLab"
+      aria-label="Accesos rápidos"
       data-quick-jump-bar=""
       className="pl-quick-jump-bar glass-ring hidden lg:inline-flex lg:max-w-[calc(100vw-16rem)]"
     >
@@ -327,11 +327,11 @@ function FloatingQuickJumpBar({
           type="button"
           className="seg-btn text-xs min-h-7 px-3 inline-flex items-center gap-1.5 font-bold"
           aria-expanded={false}
-          aria-label="11 Vistas Maestro · expandir barra rápida"
+          aria-label="Accesos rápidos: mostrar"
           onClick={() => setCollapsed(false)}
         >
           <MaestroIcon name="sparkles" size={13} style={{ color: "var(--pl-brand)" }} />
-          <span>11 Vistas Maestro</span>
+          <span>Accesos rápidos</span>
           <MaestroIcon name="chevronRight" size={13} />
         </button>
       ) : (
@@ -341,7 +341,7 @@ function FloatingQuickJumpBar({
             style={{ color: "var(--pl-brand)" }}
           >
             <MaestroIcon name="sparkles" size={13} />
-            <span>Maestro</span>
+            <span>Accesos</span>
           </span>
 
           {items.map((item) => {
@@ -364,7 +364,7 @@ function FloatingQuickJumpBar({
             type="button"
             className="pl-btn-glass rounded-full px-2 min-h-7 text-xs shrink-0"
             aria-expanded={true}
-            aria-label="11 Vistas Maestro · colapsar barra rápida"
+            aria-label="Ocultar accesos rápidos"
             onClick={() => setCollapsed(true)}
           >
             <MaestroIcon name="x" size={13} />

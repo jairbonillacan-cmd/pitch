@@ -288,7 +288,7 @@ export function TechPrecisionSection({
           <div className="pl-ed-stack">
             <p className="pl-ed-subcopy">
               Si decimos 70 %, esos picks deberían cumplirse cerca de 7 de cada 10 veces. Aquí
-              publicamos la banda de referencia y su seguimiento auditado.
+              publicamos cada banda y qué tanto se ha cumplido.
             </p>
             <EditorialTable
               caption="Probabilidad anunciada contra resultado real, por rango"

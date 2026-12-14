@@ -58,14 +58,14 @@ export const MultiPickRow = React.memo(function MultiPickRow({
             <span className="pl-pill">{pick.categoryLabel}</span>
           </div>
           <div className="locked-redact text-sm font-bold" aria-hidden="true">
-            Selección oculta · Línea calibrada Spacetime
+            Selección oculta
           </div>
           <p
             className="m-0 text-xs font-semibold inline-flex items-center gap-1.5"
             style={{ color: "var(--pl-brand)" }}
           >
             <MaestroIcon name="lock" size={12} />
-            <span>Exclusivo Pase PitchLab Ultra · Cero fuga pre-partido</span>
+            <span>Con Pase PitchLab Ultra</span>
           </p>
         </div>
 

@@ -281,14 +281,14 @@ export function usePwaInstallAndPush(
           });
           setIsSubscribed(false);
           setActiveEndpoint(null);
-          setPushStatusMessage("Avisos push desactivados en este dispositivo.");
-          onNotifyRef.current?.("Avisos push desactivados.", "default");
+          setPushStatusMessage("Notificaciones desactivadas en este dispositivo.");
+          onNotifyRef.current?.("Notificaciones desactivadas.", "default");
           return;
         }
 
         if (!serverConfigured || !vapidPublicKey) {
           setPushStatusMessage(
-            "Las notificaciones push aún no tienen clave VAPID activa en este entorno.",
+            "Las notificaciones todavía no están disponibles.",
           );
           return;
         }
@@ -299,7 +299,7 @@ export function usePwaInstallAndPush(
             : await Notification.requestPermission();
         setPermissionState(perm);
         if (perm !== "granted") {
-          setPushStatusMessage("Permiso de notificaciones denegado por el navegador.");
+          setPushStatusMessage("Tu navegador bloqueó las notificaciones.");
           return;
         }
 
@@ -326,16 +326,16 @@ export function usePwaInstallAndPush(
           }),
         });
         if (!res.ok) {
-          setPushStatusMessage("No se pudo guardar la suscripción push en el servidor.");
+          setPushStatusMessage("No pudimos activar las notificaciones. Inténtalo de nuevo.");
           return;
         }
         setIsSubscribed(true);
         setActiveEndpoint(subscription.endpoint);
-        setPushStatusMessage("Notificaciones push activas en este dispositivo.");
-        onNotifyRef.current?.("Notificaciones push activadas.", "success");
+        setPushStatusMessage("Notificaciones activas en este dispositivo.");
+        onNotifyRef.current?.("Notificaciones activadas.", "success");
       } catch (err) {
         void err;
-        setPushStatusMessage("No se pudo actualizar el estado de notificaciones push.");
+        setPushStatusMessage("No pudimos cambiar las notificaciones. Inténtalo de nuevo.");
       } finally {
         setPushLoading(false);
       }

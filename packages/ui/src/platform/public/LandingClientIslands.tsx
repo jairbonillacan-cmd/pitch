@@ -969,7 +969,7 @@ export function SpeiTransferPricingIsland({
                     </>
                   ) : (
                     <p style={{ margin: 0, fontSize: 13, color: "var(--pl-text-secondary)", lineHeight: 1.5 }} data-precio-spei-unconfigured="">
-                      La cuenta CLABE se lee de las variables de entorno <span className="num">PITCHLAB_TRANSFER_*</span> y aún no está activa en esta instancia. Escribe a{" "}
+                      La cuenta para transferir todavía no está disponible. Escribe a{" "}
                       <strong>{context.bank?.supportEmail ?? "soporte@pitchlab.mx"}</strong> indicando tu referencia{" "}
                       <strong className="num">{speiRef}</strong>.
                     </p>
@@ -997,8 +997,8 @@ export function SpeiTransferPricingIsland({
                     </strong>
                     <p style={{ margin: "2px 0 0", fontSize: 13, color: "var(--pl-text-muted)" }}>
                       {activePending
-                        ? `Revisaremos en consola tu pago de ${formatCentavosMxnPublic(activePending.amountCentavosMxn)} con referencia ${activePending.referenceCode} y te enviaremos el cupón desde noreply@pitchlab.mx.`
-                        : "Registrar tu aviso coloca tu transferencia en la fila de revisión del fundador."}
+                        ? `Revisamos tu pago de ${formatCentavosMxnPublic(activePending.amountCentavosMxn)} con referencia ${activePending.referenceCode} y te enviamos el cupón desde noreply@pitchlab.mx.`
+                        : "Avísanos y revisamos tu transferencia."}
                     </p>
                   </div>
                   {activePending ? (

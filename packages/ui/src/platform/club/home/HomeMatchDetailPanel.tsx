@@ -1772,7 +1772,7 @@ export function HomeMatchDetailPanel({
                         <MaestroIcon name="lock" size={13} />
                       </div>
                       <p className="pl-home-md-lock-copy">
-                        Pronóstico calibrado, momio justo y evidencia histórica disponibles con Pase PitchLab Ultra.
+                        El pronóstico, el momio justo y la evidencia son parte del Pase PitchLab Ultra.
                       </p>
                       <a
                         href={upgradeHref}

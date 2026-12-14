@@ -4,6 +4,7 @@ import "../../../apps/web/app/astryx-pitchlab.css";
 import "../../../apps/web/app/globals.css";
 import "../../../apps/web/app/not-found.css";
 import "../../../apps/web/app/public-surfaces.css";
+import "../../../apps/web/app/landing.css";
 import "../../../apps/web/app/auth-surfaces.css";
 import "../../../apps/web/app/referral-card.css";
 import "../../../apps/web/app/native-controls.css";

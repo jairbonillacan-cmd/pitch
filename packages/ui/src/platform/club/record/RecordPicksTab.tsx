@@ -1387,8 +1387,7 @@ export function RecordPicksTab({
               >
                 <table className="pl-sf-table pl-rec-ledger-table">
                   <caption id={tableCaptionId} className="sr-only">
-                    Registro auditable e inmutable de picks sellados con momio capturado, EV, CLV y
-                    estado final
+                    Picks sellados con su momio, EV, CLV y resultado final
                   </caption>
                   <thead>
                     <tr>

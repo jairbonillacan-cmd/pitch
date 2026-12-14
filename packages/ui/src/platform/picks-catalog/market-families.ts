@@ -69,7 +69,7 @@ export const MARKET_FAMILIES: Readonly<Record<MarketFamilyId, MarketFamilySpec>>
     requiresLineupGuard: false,
     usesRefereeAdjustment: false,
     sgpEligible: true,
-    description: "Ganador del encuentro con devolución (push) en caso de empate.",
+    description: "Ganador del partido; si empatan, se devuelve lo apostado.",
   },
   btts: {
     id: "btts",
@@ -181,7 +181,7 @@ export const MARKET_FAMILIES: Readonly<Record<MarketFamilyId, MarketFamilySpec>>
     requiresLineupGuard: false,
     usesRefereeAdjustment: false,
     sgpEligible: true,
-    description: "Ventaja o desventaja de goles desde -2.5 hasta +2.5 con push en líneas enteras.",
+    description: "Ventaja o desventaja de goles desde -2.5 hasta +2.5, con devolución en líneas enteras.",
   },
   clean_sheet: {
     id: "clean_sheet",
@@ -251,7 +251,7 @@ export const MARKET_FAMILIES: Readonly<Record<MarketFamilyId, MarketFamilySpec>>
     requiresLineupGuard: false,
     usesRefereeAdjustment: false,
     sgpEligible: true,
-    description: "Volumen total de remates proyectado según ritmo ofensivo y dispersión del partido.",
+    description: "Remates totales proyectados según el ritmo ofensivo del partido.",
   },
   shots_on_target: {
     id: "shots_on_target",
@@ -308,7 +308,7 @@ export const MARKET_FAMILIES: Readonly<Record<MarketFamilyId, MarketFamilySpec>>
     usesRefereeAdjustment: true,
     sgpEligible: true,
     description:
-      "Tiros, tiros a puerta, gol/asistencia, faltas y tarjetas con guardia >= 45 min y estado de alineación.",
+      "Tiros, tiros a puerta, gol/asistencia, faltas y tarjetas de jugadores con 45 min o más por partido y alineación confirmada o probable.",
   },
 
   nba_moneyline: {
@@ -380,7 +380,7 @@ export const MARKET_FAMILIES: Readonly<Record<MarketFamilyId, MarketFamilySpec>>
     requiresLineupGuard: false,
     usesRefereeAdjustment: false,
     sgpEligible: true,
-    description: "Ganador de juego completo MLB incluyendo resolución de extra innings.",
+    description: "Ganador del juego MLB, incluidas las entradas extra.",
   },
   mlb_run_line: {
     id: "mlb_run_line",
@@ -394,7 +394,7 @@ export const MARKET_FAMILIES: Readonly<Record<MarketFamilyId, MarketFamilySpec>>
     requiresLineupGuard: false,
     usesRefereeAdjustment: false,
     sgpEligible: true,
-    description: "Hándicap de carreras integrando victorias de 2+ en entradas extra.",
+    description: "Hándicap de carreras, incluidas victorias por 2+ en entradas extra.",
   },
   mlb_f5: {
     id: "mlb_f5",
@@ -422,7 +422,7 @@ export const MARKET_FAMILIES: Readonly<Record<MarketFamilyId, MarketFamilySpec>>
     requiresLineupGuard: false,
     usesRefereeAdjustment: false,
     sgpEligible: true,
-    description: "Más/Menos carreras combinadas integrando la masa exacta de extra innings.",
+    description: "Más/Menos carreras combinadas, incluidas las entradas extra.",
   },
 
   nhl_moneyline: {
@@ -451,7 +451,7 @@ export const MARKET_FAMILIES: Readonly<Record<MarketFamilyId, MarketFamilySpec>>
     requiresLineupGuard: false,
     usesRefereeAdjustment: false,
     sgpEligible: true,
-    description: "Diferencial de goles NHL ajustado por efecto de portería vacía (empty-net).",
+    description: "Diferencia de goles NHL, considerando la portería vacía al final.",
   },
   nhl_totals: {
     id: "nhl_totals",
@@ -465,7 +465,7 @@ export const MARKET_FAMILIES: Readonly<Record<MarketFamilyId, MarketFamilySpec>>
     requiresLineupGuard: false,
     usesRefereeAdjustment: false,
     sgpEligible: true,
-    description: "Más/Menos goles totales integrando gol decisivo de prórroga y empty-net.",
+    description: "Más/Menos goles totales, incluidos prórroga y portería vacía.",
   },
 
   nfl_moneyline: {
@@ -913,7 +913,7 @@ function emitFootballCatalog(
     marketBookLabel: qDnbH?.bookLabel,
     marketCapturedAtUtc: qDnbH?.capturedAtUtc,
     isDerived: !qDnbH,
-    contextBullets: [`Empate devuelve importe (P empate ${(pDraw * 100).toFixed(1)} %)`],
+    contextBullets: [`Empate devuelve lo apostado (empate: ${(pDraw * 100).toFixed(1)} %)`],
   });
   emit({
     family: "dnb",
@@ -928,7 +928,7 @@ function emitFootballCatalog(
     marketBookLabel: qDnbA?.bookLabel,
     marketCapturedAtUtc: qDnbA?.capturedAtUtc,
     isDerived: !qDnbA,
-    contextBullets: [`Empate devuelve importe (P empate ${(pDraw * 100).toFixed(1)} %)`],
+    contextBullets: [`Empate devuelve lo apostado (empate: ${(pDraw * 100).toFixed(1)} %)`],
   });
 
   const pBttsYes = clampProb(
@@ -1951,7 +1951,7 @@ function emitFootballPlayerProps(
         isDerived: !quote?.overDecimal,
         precomputedWindows: windows,
         contextBullets: [
-          `Proyección ajustada ${mean.toFixed(2)} · Guardia >= ${minMinutesGuard} min (${nObs} PJ, ${lineupText})`,
+          `Proyección ajustada ${mean.toFixed(2)} · ≥ ${minMinutesGuard} min por partido (${nObs} PJ, ${lineupText})`,
         ],
         playerMeta: meta,
       });

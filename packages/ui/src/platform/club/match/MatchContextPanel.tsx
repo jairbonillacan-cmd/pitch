@@ -1029,7 +1029,7 @@ export function MatchContextPanel({
             </div>
             {!canReadContext ? (
               <p className="m-0 text-xs" style={{ color: "var(--pl-text-muted)" }}>
-                El reporte detallado de bajas y plantilla fuera está disponible con Pase PitchLab Ultra.
+                El reporte de bajas es parte del Pase PitchLab Ultra.
               </p>
             ) : absences.length > 0 ? (
               <ul className="pl-ctx-absences" role="list" tabIndex={0}>

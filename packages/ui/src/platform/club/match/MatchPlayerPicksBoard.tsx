@@ -167,7 +167,7 @@ export function MatchPlayerPicksBoard({
           </h3>
         </div>
         <p className="m-0 text-xs" style={{ color: "var(--pl-text-muted)" }}>
-          Probabilidades por jugador, tasas reales L5/L10/L20, filtro Más de / Menos de y registro directo en Bitácora.
+          Probabilidad por jugador con lo que hizo en sus últimos 5, 10 y 20 partidos.
         </p>
         <a
           href={upgradeHref}

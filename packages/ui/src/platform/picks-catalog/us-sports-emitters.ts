@@ -512,7 +512,7 @@ export function emitMlbCatalog(
     marketCapturedAtUtc: qH?.capturedAtUtc,
     bookQuotes: qH?.bookQuotes,
     isDerived: false,
-    contextBullets: [`Probabilidad de extra innings: ${(pTie9 * 100).toFixed(1)} %`],
+    contextBullets: [`Probabilidad de entradas extra: ${(pTie9 * 100).toFixed(1)} %`],
   });
   emit({
     family: "mlb_moneyline",
@@ -528,7 +528,7 @@ export function emitMlbCatalog(
     marketCapturedAtUtc: qA?.capturedAtUtc,
     bookQuotes: qA?.bookQuotes,
     isDerived: false,
-    contextBullets: [`Probabilidad de extra innings: ${(pTie9 * 100).toFixed(1)} %`],
+    contextBullets: [`Probabilidad de entradas extra: ${(pTie9 * 100).toFixed(1)} %`],
   });
 
   const homeFav = pHomeMl >= 0.5;
@@ -848,7 +848,7 @@ export function emitNhlCatalog(
     marketBookLabel: qPlH?.bookLabel,
     marketCapturedAtUtc: qPlH?.capturedAtUtc,
     isDerived: !qPlH,
-    contextBullets: ["Incluye ajuste de gol a portería vacía (empty-net)"],
+    contextBullets: ["Incluye goles con la portería vacía al final"],
   });
   emit({
     family: "nhl_puck_line",
@@ -863,7 +863,7 @@ export function emitNhlCatalog(
     marketBookLabel: qPlA?.bookLabel,
     marketCapturedAtUtc: qPlA?.capturedAtUtc,
     isDerived: !qPlA,
-    contextBullets: ["Incluye ajuste de gol a portería vacía (empty-net)"],
+    contextBullets: ["Incluye goles con la portería vacía al final"],
   });
 
   const nhlLines = Array.from(new Set([5.5, roundToHalf(totalFull), 6.5]))
@@ -1066,8 +1066,8 @@ export function emitNflCatalog(
     const comp = resolveSameBookCompanionDecimals([qSH, qSA]);
     const notes =
       pPush > 0.005
-        ? [`Núcleo números clave NFL (±3 / ±7) · push ${(pPush * 100).toFixed(1)} %`]
-        : ["Núcleo discreto de números clave NFL (±3 / ±7)"];
+        ? [`Números clave NFL (±3 / ±7) · reembolso ${(pPush * 100).toFixed(1)} %`]
+        : ["Números clave NFL (±3 / ±7)"];
     emit({
       family: "nfl_spread",
       selectionKey: `home_${formatSignedLine(hLine)}`,

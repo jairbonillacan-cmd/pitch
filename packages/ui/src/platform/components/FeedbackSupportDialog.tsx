@@ -161,7 +161,7 @@ export function FeedbackSupportDialog({
 
     if (!accountsEnabled) {
       const msg = isFeedback
-        ? "Tu sugerencia se guardó localmente en modo prueba."
+        ? "Tu sugerencia quedó guardada en este navegador."
         : "En modo prueba escribe directo a soporte@pitchlab.mx.";
       setDoneMessage(msg);
       onSuccessToast?.(msg);
@@ -218,7 +218,7 @@ export function FeedbackSupportDialog({
               : isSupport
                 ? "Recibe ayuda directa del equipo de PitchLab (soporte@pitchlab.mx)."
                 : isTelegram
-                  ? "Canal oficial de avisos, nuevas ligas y novedades de PitchLab."
+                  ? "Avisos y novedades de PitchLab."
                   : "Eliminaremos tu perfil, bitácora y preferencias en un máximo de 72 horas hábiles."}
           </p>
         </div>
@@ -236,8 +236,8 @@ export function FeedbackSupportDialog({
         <>
           <div className="pl-native-modal-body" tabIndex={0}>
             <p className="m-0 text-sm" style={{ color: "var(--pl-text-secondary)" }}>
-              Nuestro canal oficial de Telegram estará disponible muy pronto para socios de PitchLab. Mientras tanto,
-              puedes participar en <strong>Comunidad</strong> dentro de la app o escribirnos por{" "}
+              Aún no tenemos canal de Telegram. Mientras tanto, participa en <strong>Comunidad</strong> o
+              escríbenos por{" "}
               <strong>Feedback e ideas</strong>.
             </p>
           </div>
@@ -318,7 +318,7 @@ export function FeedbackSupportDialog({
                     ? "Cuéntanos si algo no funcionó como esperabas…"
                     : isFeedback
                       ? "Describe qué liga, estadística o mejora te gustaría ver…"
-                      : "Detalla lo que ocurrió y revisaremos tu cuenta de inmediato."
+                      : "Cuéntanos qué pasó y revisamos tu cuenta."
                 }
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}

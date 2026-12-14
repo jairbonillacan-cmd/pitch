@@ -428,7 +428,7 @@ export function buildFallbackLeagueNews(
         id: `${league}-fb-abs-${g.id}`,
         category: "lesiones",
         categoryLabel: "Parte médico",
-        title: `Disponibilidad rumbo a ${g.home.shortName} vs ${g.away.shortName}`,
+        title: `Bajas para ${g.home.shortName} vs ${g.away.shortName}`,
         summary: sample,
         publishedAtLabel: `${shortDateLabel(g.dayId)} · ${g.kickoffLocal}`,
         badge: `${g.preGame.absences.length} reportes`,

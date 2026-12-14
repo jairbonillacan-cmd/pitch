@@ -622,12 +622,11 @@ export function FounderAdminClubView({
           <header className="pl-ta-header">
             <div className="pl-ta-header-copy">
               <span className="pl-ta-eyebrow">
-                Consola Operativa Founder · Configuración y auditoría
+                Admin · Configuración y auditoría
               </span>
               <h1 className="pl-ta-title">Consola del fundador</h1>
               <p className="pl-ta-subtitle">
-                Operación segmentada en 4 áreas: salud de ingesta, seguridad anti-scraping, pagos
-                SPEI/cupones y moderación de socios.
+                Salud de datos, seguridad, pagos SPEI y cupones, y moderación de socios.
               </p>
             </div>
             <div className="pl-ta-header-actions">
@@ -680,14 +679,14 @@ export function FounderAdminClubView({
                 <div className="pl-ta-stack">
                   <p className="pl-ta-muted-text">
                     {isDemoFunnel
-                      ? "Cifras ilustrativas sin cuentas activas · sin trackers externos."
-                      : "Mide exclusivamente sesiones que aceptaron analítica anónima (analyticsConsent)."}
+                      ? "Cifras de ejemplo: todavía no hay cuentas activas."
+                      : "Solo cuenta sesiones que aceptaron la analítica anónima."}
                   </p>
 
                   {funnelStages.length === 0 ? (
                     <SofascoreEmptyState
                       title="Sin sesiones consentidas en los últimos 30 días"
-                      description="Las métricas de embudo aparecerán aquí conforme existan sesiones con analyticsConsent."
+                      description="Aparecerán cuando haya sesiones que aceptaron la analítica anónima."
                     />
                   ) : (
                     <div
@@ -821,12 +820,12 @@ export function FounderAdminClubView({
                   <div className="pl-ta-header-copy">
                     <strong style={{ fontSize: "0.875rem" }}>
                       {month1NoCardMode
-                        ? "Mes 1 Lanzamiento · Sin pedir tarjeta ($0 OAuth)"
-                        : "Mes 2+ · Verificación bancaria $0.00 MXN"}
+                        ? "Lanzamiento · Prueba sin tarjeta"
+                        : "Prueba con verificación bancaria de $0.00 MXN"}
                     </strong>
                     <p className="pl-ta-muted-text">
-                      Escudo anti-abuso activo: normalización de alias Gmail, bloqueo de dominios
-                      desechables, anti-bot configurable por entorno y huella por dispositivo.
+                      Anti-abuso: normaliza alias de Gmail, bloquea dominios desechables, anti-bot
+                      según el entorno y huella por dispositivo.
                     </p>
                   </div>
                   <div className="pl-ta-switch-wrap">

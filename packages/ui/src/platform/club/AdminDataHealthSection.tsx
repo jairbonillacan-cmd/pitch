@@ -148,7 +148,7 @@ function buildFallbackReportFromDataset(dataset: PlatformDataset): DataHealthRep
         maxHours: DATA_FRESHNESS_THRESHOLDS_HOURS.alineaciones.staleHours,
         sourceLabel: "Apagado (sin fuente verificada)",
         recordsCount: 0,
-        note: "Ranura preparada · apagada hasta verificar fuente oficial",
+        note: "Apagado hasta tener una fuente oficial verificada",
         lastError: null,
       },
     },
@@ -177,7 +177,7 @@ function buildFallbackReportFromDataset(dataset: PlatformDataset): DataHealthRep
         lastSuccessAtUtc: dataset.generatedAt,
         durationMs: 480,
         cadenceLabel:
-          "Multi-régimen: cada 90–120 min en jornada y pre-partido · 3×/día entre semana",
+          "Cada 90–120 min en jornada y antes del partido · 3 veces al día entre semana",
         lastError: null,
       },
       {
@@ -410,14 +410,14 @@ export function AdminDataHealthSection({
       <header className="pl-dh-header">
         <div className="pl-dh-title-wrap">
           <span className="pl-dh-eyebrow">
-            Operación continua · Validación previa y alertas
+            Admin · Datos
           </span>
           <h2 id={headingId} className="pl-dh-heading">
             Salud de datos
           </h2>
           <p className="pl-dh-subtitle">
-            Última captura verificada por liga y tipo de dato, estado de los workflows de GitHub
-            Actions y avisos únicos por Resend sin repetir el mismo incidente.
+            Última captura por liga y tipo de dato, estado de los workflows de GitHub Actions y
+            avisos por correo, uno por incidente.
           </p>
         </div>
 
@@ -586,8 +586,8 @@ export function AdminDataHealthSection({
         </div>
       ) : (
         <p className="pl-dh-muted-text">
-          Sin incidencias abiertas · Los avisos a <code>PITCHLAB_ADMIN_EMAILS</code> por Resend
-          están armados y solo se disparan cuando algo falla o supera su umbral.
+          Sin incidencias abiertas. Si algo falla o pasa su umbral, avisamos por Resend a{" "}
+          <code>PITCHLAB_ADMIN_EMAILS</code>.
         </p>
       )}
 

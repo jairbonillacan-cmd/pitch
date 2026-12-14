@@ -6,6 +6,8 @@ import {
   type LeagueId,
 } from "@pitchlab/contracts/client";
 import { checkParlayCompatibility, computeParlaySummary } from "../parlay-engine";
+import { formatFairAmericanFromProb, formatFairDecimalFromProb } from "./fair-odds";
+export { formatFairAmericanFromProb, formatFairDecimalFromProb } from "./fair-odds";
 import {
   buildGoalModel,
   buildPointsModel,
@@ -18,15 +20,38 @@ import type {
   PlatformLeagueSummary,
 } from "../types";
 
+export type LandingFormResult = "G" | "E" | "P";
+
 export interface LandingHeroLeagueCard {
   league: LeagueId;
+  status?: PlatformGame["status"];
   leagueShort: string;
   leagueLabel: string;
   leagueEmblemSrc?: string | null;
   roundLabel: string;
   whenLabel: string;
-  home: { slug: string; name: string; note: string; emblemSrc?: string | null };
-  away: { slug: string; name: string; note: string; emblemSrc?: string | null };
+  venue?: string;
+  projection?: {
+    home: string;
+    away: string;
+    total: string;
+    unitLabel: string;
+  };
+  cortexHighlight?: string;
+  home: {
+    slug: string;
+    name: string;
+    note: string;
+    emblemSrc?: string | null;
+    form?: readonly LandingFormResult[];
+  };
+  away: {
+    slug: string;
+    name: string;
+    note: string;
+    emblemSrc?: string | null;
+    form?: readonly LandingFormResult[];
+  };
   splitProbabilities: readonly number[];
   splitLabels: readonly string[];
   mostProbable: {
@@ -120,21 +145,6 @@ export function formatPctEs(p: number): string {
   return `${(p * 100).toFixed(1)} %`;
 }
 
-export function formatFairDecimalFromProb(p: number): string {
-  const clamped = Math.min(0.99, Math.max(0.01, p));
-  return (1 / clamped).toFixed(2);
-}
-
-export function formatFairAmericanFromProb(p: number): string {
-  const clamped = Math.min(0.99, Math.max(0.01, p));
-  if (clamped >= 0.5) {
-    const val = Math.max(100, Math.round((clamped / (1 - clamped)) * 100));
-    return `\u2212${val}`;
-  }
-  const val = Math.max(100, Math.round(((1 - clamped) / clamped) * 100));
-  return `+${val}`;
-}
-
 function formatSignedAmericanInt(american: number): string {
   const rounded = Math.round(american);
   if (rounded < 0) {
@@ -172,6 +182,77 @@ function buildRoundLabel(game: PlatformGame, summary?: PlatformLeagueSummary): s
     return round;
   }
   return `${leagueTitle} · ${round}`;
+}
+
+function normalizeFormToken(token: string): LandingFormResult | null {
+  const upper = token.trim().toUpperCase();
+  if (upper === "G" || upper === "W") return "G";
+  if (upper === "E" || upper === "D") return "E";
+  if (upper === "P" || upper === "L") return "P";
+  return null;
+}
+
+function extractTeamForm(
+  game: PlatformGame,
+  side: "home" | "away",
+): readonly LandingFormResult[] | undefined {
+  const team = side === "home" ? game.home : game.away;
+  if (team.form && team.form.length > 0) {
+    const parsed = team.form
+      .map(normalizeFormToken)
+      .filter((item): item is LandingFormResult => item !== null)
+      .slice(-5);
+    if (parsed.length > 0) return parsed;
+  }
+  const factorNeedle = side === "home" ? "forma local" : "forma visitante";
+  const formFactor = game.factors.find((factor) =>
+    factor.label.toLowerCase().includes(factorNeedle),
+  );
+  if (!formFactor) return undefined;
+  const sequencePart = formFactor.value.split("·")[0] ?? "";
+  const parsed = sequencePart
+    .split(/[-–\s,]+/)
+    .map(normalizeFormToken)
+    .filter((item): item is LandingFormResult => item !== null)
+    .slice(-5);
+  return parsed.length > 0 ? parsed : undefined;
+}
+
+function buildProjectionSummary(
+  game: PlatformGame,
+): LandingHeroLeagueCard["projection"] {
+  if (!game.projection) return undefined;
+  const unit = sportScoringUnit(game.sport);
+  return {
+    home: game.projection.home.toFixed(1),
+    away: game.projection.away.toFixed(1),
+    total: game.projection.total.toFixed(1),
+    unitLabel: unit.short,
+  };
+}
+
+function buildCortexHighlight(game: PlatformGame): string | undefined {
+  const raw = (game.preGame?.cortexSynthesis ?? "").trim();
+  const match = /Factores con más peso:\s*([^.]+)\./i.exec(raw);
+  if (match && match[1]) {
+    const cleaned = match[1]
+      .trim()
+      .replace(/\bxg\b/gi, "xG")
+      .replace(/\bqb\b/gi, "QB");
+    if (cleaned.length > 0) {
+      return `Factores clave: ${cleaned}.`;
+    }
+  }
+  const homePos = game.factors.find((f) =>
+    f.label.toLowerCase().includes("posición local"),
+  );
+  const awayPos = game.factors.find((f) =>
+    f.label.toLowerCase().includes("posición visitante"),
+  );
+  if (homePos && awayPos) {
+    return `Tabla: ${homePos.value} frente a ${awayPos.value}.`;
+  }
+  return undefined;
 }
 
 function buildTeamNote(
@@ -347,8 +428,9 @@ function pickPreferredHeroGame(
       game.projection !== null,
   );
   if (withForecast.length === 0) return undefined;
-  const upcoming = withForecast.filter((game) => game.status !== "FT");
-  const pool = upcoming.length > 0 ? upcoming : withForecast;
+  const upcoming = withForecast.filter((game) => game.status === "NS");
+  const live = withForecast.filter((game) => game.status === "LIVE");
+  const pool = upcoming.length ? upcoming : live.length ? live : withForecast;
 
   if (league === "liga-mx") {
     const qroMty = pool.find(
@@ -426,19 +508,25 @@ export function buildHeroLeagueCards(
 
     cards.push({
       league,
+      status: chosen.status,
       leagueShort: LEAGUE_SHORT_NAMES[league] ?? summary?.label ?? chosen.leagueLabel,
       leagueLabel: summary?.label ?? chosen.leagueLabel,
       roundLabel: buildRoundLabel(chosen, summary),
       whenLabel: buildWhenLabel(chosen),
+      venue: chosen.venue?.trim() || undefined,
+      projection: buildProjectionSummary(chosen),
+      cortexHighlight: buildCortexHighlight(chosen),
       home: {
         slug: chosen.home.slug,
         name: homeName,
         note: buildTeamNote(chosen, "home"),
+        form: extractTeamForm(chosen, "home"),
       },
       away: {
         slug: chosen.away.slug,
         name: awayName,
         note: buildTeamNote(chosen, "away"),
+        form: extractTeamForm(chosen, "away"),
       },
       splitProbabilities,
       splitLabels,

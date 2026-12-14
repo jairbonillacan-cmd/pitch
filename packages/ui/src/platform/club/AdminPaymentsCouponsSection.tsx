@@ -1429,7 +1429,7 @@ export function AdminPaymentsCouponsSection({
                 if (isAdminOpsTabKey(next)) setSelectedTab(next);
               }}
               variant="segmented"
-              ariaLabel="Operación comercial Beta 1.0"
+              ariaLabel="Secciones de cobros"
             />
           ) : null}
 
@@ -1706,7 +1706,7 @@ export function AdminPaymentsCouponsSection({
                   description={
                     canFetchAdmin
                       ? "No hay socios que coincidan con la búsqueda."
-                      : "Conecta cuentas y sesión fundadora para consultar y ajustar vigencias de socios."
+                      : "Inicia sesión como fundador, con cuentas activas, para consultar y ajustar vigencias."
                   }
                 />
               ) : (
@@ -2021,8 +2021,8 @@ export function AdminPaymentsCouponsSection({
             <div className="pl-ta-stack" role="tabpanel" aria-label="Liquidaciones tipsters">
               {paymentMode === "transfer" ? (
                 <p className="pl-ta-secondary-text">
-                  Modo transferencia manual activo: las comisiones del 25 % sobre ventas netas (sin
-                  IVA) maduran a los 14 días y se liquidan por SPEI fuera de línea; registra aquí tu
+                  Transferencia manual: las comisiones del 25 % sobre ventas netas (sin IVA) se
+                  liberan a los 14 días y se liquidan por SPEI fuera de línea; registra aquí tu
                   folio para emitir su recibo.
                 </p>
               ) : null}

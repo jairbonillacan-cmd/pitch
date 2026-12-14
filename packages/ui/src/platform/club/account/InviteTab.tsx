@@ -736,7 +736,7 @@ export function InviteTab({
 
       <p className="pl-acct-legal-foot">
         Los días se suman cuando tu amigo paga su primer mes; si cancela durante la prueba, no
-        cuenta. Información para decidir, no una garantía. Solo mayores de 18.
+        cuenta. Solo mayores de 18.
       </p>
 
       {allowRoleSimulation ? (

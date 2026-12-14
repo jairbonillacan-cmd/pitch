@@ -222,10 +222,10 @@ export function MatchNumbersPanel({
           <MaestroIcon name="lock" size={16} />
           <div>
             <p className="m-0 text-sm font-bold">
-              Goles, córners, faltas y tarjetas esperadas reservadas
+              Goles, córners, faltas y tarjetas esperadas
             </p>
             <p className="m-0 text-xs mt-0.5" style={{ color: "var(--pl-text-muted)" }}>
-              Activa tu Pase PitchLab Ultra para desbloquear la proyección por equipo y los mercados de conteos.
+              La proyección por equipo y los mercados de conteos son parte del Pase PitchLab Ultra.
             </p>
           </div>
         </div>

@@ -39,14 +39,14 @@ export function PwaAndPushSection({
   });
 
   const pushDetailText = !accountsEnabled
-    ? "Inicia sesión con tu cuenta para recibir avisos push de goles, inicio en 60 min y picks liquidados."
+    ? "Inicia sesión para recibir avisos de goles, inicios en 60 min y picks liquidados."
     : !pwa.pushSupported && !storyPushState
-      ? "Este navegador no admite Web Push."
+      ? "Este navegador no admite notificaciones."
       : pwa.permissionState === "denied"
-        ? "Permiso bloqueado en el navegador; habilítalo en la configuración del sitio."
+        ? "Las notificaciones están bloqueadas. Actívalas en los ajustes del sitio en tu navegador."
         : !pwa.serverConfigured
-          ? "Base Web Push lista en el dispositivo; pendiente habilitar claves VAPID en producción."
-          : "Recibe avisos instantáneos de partidos vigilados, goles en vivo y picks liquidados.";
+          ? "Las notificaciones todavía no están disponibles."
+          : "Avisos de tus partidos vigilados, goles en vivo y picks liquidados.";
 
   const switchDisabled =
     !storyPushState &&

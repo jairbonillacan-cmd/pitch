@@ -138,7 +138,7 @@ const CLUB_COMMAND_VIEWS: ReadonlyArray<{
   },
   {
     label: "Consola Founder Admin",
-    subtitle: "Interruptor Mes 1 Sin Tarjeta, códigos y telemetría",
+    subtitle: "Prueba sin tarjeta, códigos y seguridad",
     href: "/app/admin",
     icon: "bolt",
   },

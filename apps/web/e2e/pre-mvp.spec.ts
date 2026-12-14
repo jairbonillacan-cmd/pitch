@@ -104,16 +104,13 @@ test.describe("PitchLab v4 Liquid Glass & Spacetime Suite E2E", () => {
     expect(homeRes?.status()).toBe(200);
     expect(elapsed).toBeLessThan(6000);
 
-    await expect(page.locator("h1")).toContainText(
-      "Lo más probable de cada partido, con su momio justo.",
-    );
-
-    const heroImage = page.locator('#top img[src="/landing/app-phones.webp"]');
-    await expect(heroImage).toHaveAttribute("fetchpriority", "high");
-    await expect(heroImage).toHaveAttribute("width", "913");
-    await expect(heroImage).toHaveAttribute("height", "1000");
+    await expect(page.locator("h1")).toHaveText("¿Quién gana? ¿Cuánto paga?");
+    await expect(page.locator("#top")).toContainText("Análisis deportivo con IA");
+    await expect(page.locator("#hoy .pl-clean-match h3")).toContainText(/favorito|empate/i);
+    await expect(page.locator("#hoy #tu-momio")).toHaveValue("");
+    await expect(page.locator("#hoy .pl-clean-quote strong")).toHaveText(/[+−]\d+\s*\/\s*\d+\.\d{2}/);
     await expect(page.locator("#main")).not.toContainText(/\bejemplo\b/i);
-    await expect(page.locator("#main > section")).toHaveCount(6);
+    await expect(page.locator("#main > section")).toHaveCount(7);
     await expect(page.locator("#faq details")).toHaveCount(5);
     await expect(page.locator('img[src*="/mascot/"]')).toHaveCount(0);
 
@@ -158,8 +155,9 @@ test.describe("PitchLab v4 Liquid Glass & Spacetime Suite E2E", () => {
 
     // Comparador interactivo «Tu momio» (#tu-momio)
     const oddsInput = page.locator("#tu-momio");
-    await expect(oddsInput).toBeVisible();
-    const oddsFeedback = page.locator('#hoy [aria-live="polite"]').first();
+    await page.getByRole("link", { name: "Ver análisis", exact: true }).click();
+    await expect(oddsInput).toBeInViewport();
+    const oddsFeedback = page.locator("#tu-momio-res");
 
     await oddsInput.fill("−200");
     await expect(oddsFeedback).toContainText("pts");
@@ -181,11 +179,22 @@ test.describe("PitchLab v4 Liquid Glass & Spacetime Suite E2E", () => {
     await expect(oddsFeedback).toContainText("pts");
 
     // Cambio de liga en el hero (aria-pressed="true" cambia)
-    const heroLeagueButtons = page.locator('#hoy [role="group"] button[aria-pressed]');
+    const outcomes = page.getByRole("group", { name: "Elegir resultado para comparar" });
+    const alternative = outcomes.locator('button[aria-pressed="false"]').first();
+    const label = await alternative.locator("span").innerText();
+    await alternative.click();
+    await expect(outcomes.locator('button[aria-pressed="true"]')).toContainText(label);
+    await expect(oddsInput).toHaveValue("");
+    await expect(oddsInput).toHaveAccessibleName(`Tu momio para ${label}`);
+    const heroLeagueButtons = page.getByRole("group", { name: "Elegir liga", exact: true }).getByRole("button");
     expect(await heroLeagueButtons.count()).toBeGreaterThanOrEqual(2);
     await expect(heroLeagueButtons.nth(0)).toHaveAttribute("aria-pressed", "true");
     await heroLeagueButtons.nth(1).click();
     await expect(heroLeagueButtons.nth(1)).toHaveAttribute("aria-pressed", "true");
+    await expect(oddsInput).toBeVisible();
+    await expect(oddsInput).toHaveValue("");
+    const homeTeam = await page.locator("#hoy .pl-clean-teams strong").first().innerText();
+    await expect(page.locator("#que-obtienes h3")).toContainText(homeTeam);
     await expect(heroLeagueButtons.nth(0)).toHaveAttribute("aria-pressed", "false");
     await heroLeagueButtons.nth(0).click();
     await expect(heroLeagueButtons.nth(0)).toHaveAttribute("aria-pressed", "true");
@@ -195,7 +204,7 @@ test.describe("PitchLab v4 Liquid Glass & Spacetime Suite E2E", () => {
     await expect(features).toHaveCount(4);
     for (const [index, title] of [
       [1, "Selecciones compatibles"],
-      [2, "Tu partido está por empezar"],
+      [2, "Recordatorio de partido"],
       [3, "Pronóstico registrado antes del partido"],
     ] as const) {
       await features.nth(index).click();
@@ -204,9 +213,9 @@ test.describe("PitchLab v4 Liquid Glass & Spacetime Suite E2E", () => {
       await expect(page.locator("#que-obtienes")).not.toContainText(/\bejemplo\b/i);
     }
     await features.nth(0).click();
-    await expect(page.locator('#que-obtienes img[src="/landing/feature-odds.webp"]')).toBeVisible();
-    await expect(page.locator('#que-obtienes img[src="/landing/feature-expected-goals.webp"]')).toBeVisible();
-    await expect(page.locator('img[src="/landing/app-phones.webp"]')).toHaveCount(1);
+    const markets = page.locator("#que-obtienes").getByRole("table");
+    await expect(markets.getByRole("columnheader")).toHaveText(["Pronóstico", "Probabilidad", "Momio justo"]);
+    await expect(markets.locator("tbody tr").first()).toContainText("%");
 
     // Conmutador Mensual / Anual en Precio (aria-pressed="true" cambia y actualiza $299 <-> $2,390)
     const precioSection = page.locator("#precio");

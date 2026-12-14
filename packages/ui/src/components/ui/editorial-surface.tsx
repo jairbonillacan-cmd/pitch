@@ -209,7 +209,7 @@ export interface EditorialSignalPairProps {
 const MOVEMENT_META: Readonly<
   Record<"steam" | "shortening" | "drifting", { label: string; shortLabel: string }>
 > = {
-  steam: { label: "↓↓ Steam", shortLabel: "↓↓ Steam" },
+  steam: { label: "↓↓ Caída fuerte", shortLabel: "↓↓ Caída fuerte" },
   shortening: { label: "↓ Bajando", shortLabel: "↓ Baja" },
   drifting: { label: "↑ Subiendo", shortLabel: "↑ Sube" },
 };

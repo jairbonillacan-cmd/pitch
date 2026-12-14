@@ -336,7 +336,7 @@ export function assessParlayRisk(summary: Pick<ParlaySummary, "legs" | "combined
       tone: "info",
       meterPct: 0,
       oneIn: 1,
-      headline: "Agrega 2 o más selecciones (sin límite) para medir el riesgo en vivo.",
+      headline: "Agrega 2 o más selecciones para medir el riesgo.",
       guidance: "El medidor calcula qué tan probable es acertar todas tus selecciones a la vez.",
       suggestedMaxUnits: 1.0,
       weakestLeg: null,
@@ -436,8 +436,8 @@ export function assessParlayRisk(summary: Pick<ParlaySummary, "legs" | "combined
       : `Se acierta ~1 de cada ${oneIn} veces (${pctText} % con ${n} selecciones)`;
   const guidance =
     weakest && n >= 2
-      ? `Selección más exigente: ${weakest.label} (${(weakest.p * 100).toFixed(1)} %) · Stake prudente ≤ ${chosen.suggestedMaxUnits}u`
-      : `Stake prudente recomendado ≤ ${chosen.suggestedMaxUnits}u`;
+      ? `Selección más exigente: ${weakest.label} (${(weakest.p * 100).toFixed(1)} %) · Máximo prudente ${chosen.suggestedMaxUnits}u`
+      : `Máximo prudente ${chosen.suggestedMaxUnits}u`;
   return {
     level: chosen.level,
     label: chosen.label,

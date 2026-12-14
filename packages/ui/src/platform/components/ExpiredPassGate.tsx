@@ -157,8 +157,8 @@ export function ExpiredPassGate({
               Tu pase terminó, pero tus datos siguen intactos
             </h1>
             <p className="m-0 text-sm leading-relaxed" style={{ color: "var(--pl-text-secondary)" }}>
-              Tu bitácora personal, tu watchlist, tu racha y tus datos de cuenta se conservan guardados. Activa de nuevo
-              cuando tú decidas — sin cargos automáticos ni renovaciones sorpresa.
+              Tu bitácora, los partidos que sigues, tu racha y tu cuenta siguen guardados. Actívalo de nuevo cuando quieras;
+              no hay cargos automáticos.
             </p>
           </div>
           <div className="relative z-10 glass-ring rounded-2xl p-4 sm:p-5 space-y-3" style={{ background: "var(--pl-surface)" }}>

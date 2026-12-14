@@ -1285,7 +1285,7 @@ export function OddsCompareClubView(): React.JSX.Element {
                   </li>
                   <li>
                     <strong>Movimiento:</strong> ↓ el momio baja porque entra dinero de ese lado; ↑ el
-                    momio sube. «Steam» marca una caída rápida.
+                    momio sube. «Caída fuerte» marca una baja rápida.
                   </li>
                   <li>
                     Los momios son informativos, con su hora de captura (últimas 72 h). Sin enlaces

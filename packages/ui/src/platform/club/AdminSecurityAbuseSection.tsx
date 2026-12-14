@@ -309,7 +309,7 @@ export function AdminSecurityAbuseSection({
 
   return (
     <SofascoreCard
-      title="Telemetría de seguridad y anti-scraping"
+      title="Seguridad y anti-scraping"
       meta={
         <span className="pl-ta-badge" data-tone={isPreviewMode ? "info" : "success"}>
           <MaestroIcon name="shield" size={12} />
@@ -322,7 +322,7 @@ export function AdminSecurityAbuseSection({
 
         <div className="pl-ta-guard-grid" aria-label="Defensas activas de borde HTTP">
           <div className="pl-ta-guard-tile">
-            <span className="pl-ta-guard-title">Scraping velocity (5 min)</span>
+            <span className="pl-ta-guard-title">Velocidad de scraping (5 min)</span>
             <p className="pl-ta-guard-desc num">
               35 recursos: registro · 50 recursos: HTTP 429 · 75 recursos: revocación inmediata + HTTP 403.
             </p>
@@ -330,13 +330,13 @@ export function AdminSecurityAbuseSection({
           <div className="pl-ta-guard-tile">
             <span className="pl-ta-guard-title">Rate limit distribuido</span>
             <p className="pl-ta-guard-desc">
-              Cubetas PostgreSQL UNLOGGED con política fail-closed en rutas de sesión, mutaciones y admin.
+              Contadores en PostgreSQL. Si no responden, se bloquean las rutas de sesión, mutaciones y admin.
             </p>
           </div>
           <div className="pl-ta-guard-tile">
             <span className="pl-ta-guard-title">Integridad y trazabilidad</span>
             <p className="pl-ta-guard-desc">
-              Validación Origin/CSRF, anti-IDOR, watermark X-PitchLab-Trace y respuestas private, no-store.
+              Validación de Origin y CSRF, cada socio solo ve lo suyo, marca X-PitchLab-Trace y respuestas private, no-store.
             </p>
           </div>
         </div>
@@ -408,18 +408,18 @@ export function AdminSecurityAbuseSection({
           </div>
         ) : isPreviewMode ? (
           <SofascoreEmptyState
-            title="Telemetría real disponible con sesión de administrador"
+            title="Inicia sesión como administrador para ver eventos"
             description={
               accountsEnabled
-                ? "Inicia sesión con un correo fundador verificado para consultar eventos reales de security_abuse_events."
-                : "En modo vista previa beta no se realizan consultas a /api/admin/security-abuse para evitar errores 401/403. Al conectar PostgreSQL aparecerán aquí los últimos 40 eventos."
+                ? "Entra con un correo de fundador verificado para ver los eventos de seguridad."
+                : "La vista previa no consulta /api/admin/security-abuse. Con PostgreSQL conectado verás aquí los últimos 40 eventos."
             }
           />
         ) : loading && !activeData ? (
           <p className="pl-ta-muted-text">Cargando eventos de seguridad…</p>
         ) : (
           <SofascoreTable
-            caption="Últimos eventos registrados en security_abuse_events"
+            caption="Últimos eventos de seguridad"
             columns={columns}
             rows={filteredEvents}
             rowKey={(row) => row.id}

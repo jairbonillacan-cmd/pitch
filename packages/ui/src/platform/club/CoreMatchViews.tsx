@@ -292,7 +292,7 @@ export function MatchStudioClubView({
       ...(m.line !== undefined ? { line: m.line } : {}),
       conflictGroup: "independent",
       label: m.label,
-      rationale: `Línea directa del panel de mercados (${(m.p * 100).toFixed(1)} % de probabilidad real).`,
+      rationale: `Del panel de mercados: ${(m.p * 100).toFixed(1)} % según el modelo.`,
       p: m.p,
       fairDecimal: m.fairDecimal,
       fairAmerican: m.fairAmerican,
@@ -482,7 +482,7 @@ export function MatchStudioClubView({
 
                 {!intelUnlocked && !isFinished ? (
                   <p className="m-0 text-xs" style={{ color: "var(--pl-text-muted)" }}>
-                    Los factores cuantitativos del encuentro están reservados para socios con Pase PitchLab Ultra.
+                    Los factores del partido son parte del Pase PitchLab Ultra.
                   </p>
                 ) : game.factors.length > 0 ? (
                   <div className="pl-factors-grid" data-factor-count={game.factors.length}>

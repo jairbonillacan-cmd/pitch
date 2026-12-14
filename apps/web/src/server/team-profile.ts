@@ -208,8 +208,8 @@ const KICKOFF_TIME_MX = new Intl.DateTimeFormat("es-MX", {
 });
 
 const ENGINE_BY_SPORT: Readonly<Record<PlatformSport, string>> = {
-  football: "Tachyon v3.0 · Índice de fuerza",
-  "american-football": "Minkowski v3.0 · Eficiencia por jugada",
+  football: "Tachyon · Índice de fuerza",
+  "american-football": "Minkowski · Eficiencia por jugada",
   basketball: "Motor NBA · Ritmo y eficiencia",
   "ice-hockey": "Motor NHL · Peligro y posesión",
   baseball: "Motor MLB · Pitcheo y carreras",
@@ -625,7 +625,7 @@ function buildModelMetrics(
           id: "intl-power-index",
           label: "Índice de fuerza internacional",
           value: `${intlPower} pts`,
-          detail: "Calibración relativa frente al universo FIFA",
+          detail: "Comparado con selecciones de todo el mundo",
           tone: intlPower >= 1620 ? "positive" : intlPower >= 1490 ? "brand" : "neutral",
         });
       }

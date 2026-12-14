@@ -1795,11 +1795,11 @@ export function PlayerProfileClubView({
                   <div className="pl-pb-lock-body" data-cero-fuga-lock="player-picks">
                     <h3 className="pl-pb-lock-title">
                       <MaestroIcon name="lock" size={16} style={{ color: "var(--pl-brand)" }} />
-                      <span>Proyecciones y líneas reservadas para Pase PitchLab Ultra</span>
+                      <span>Proyecciones y líneas con Pase PitchLab Ultra</span>
                     </h3>
                     <p className="pl-pb-lock-desc">
-                      Las líneas sugeridas, probabilidades calibradas, momios justos y registro
-                      directo en Bitácora se habilitan con membresía activa.
+                      Líneas sugeridas, probabilidad y momio justo de este jugador, listos para tu
+                      bitácora.
                     </p>
                     <Button
                       variant="primary"
@@ -1827,8 +1827,8 @@ export function PlayerProfileClubView({
                     title="Sin líneas individuales habilitadas"
                     description={
                       !minutesGuard.qualified
-                        ? `Muestra estadística por debajo del umbral mínimo (${guardLabelEs}) para habilitar líneas individuales confiables en este torneo.`
-                        : "Muestra estadística todavía acotada (< 3 apariciones o volumen debajo del umbral) para habilitar líneas individuales confiables en este torneo."
+                        ? `Aún no juega lo suficiente en este torneo para proponer líneas (${guardLabelEs}).`
+                        : "Necesitamos al menos 3 partidos suyos en este torneo para proponer líneas."
                     }
                   />
                 ) : (

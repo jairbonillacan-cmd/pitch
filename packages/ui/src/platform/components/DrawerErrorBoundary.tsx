@@ -41,7 +41,7 @@ export class DrawerErrorBoundary extends React.Component<
           <div className="space-y-1.5">
             <h2 className="m-0 text-base font-bold text-[var(--pl-text)]">{heading}</h2>
             <p className="m-0 text-sm text-[var(--pl-text-secondary)]">
-              Ocurrió un problema inesperado al dibujar esta vista. Puedes reintentar sin perder tu sesión.
+              No pudimos mostrar esta vista. Reintenta; tu sesión sigue activa.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">

@@ -214,10 +214,10 @@ function TeamModelSection({
               style={{ color: "var(--pl-brand)" }}
             >
               <MaestroIcon name="lock" size={13} />
-              <span>Exclusivo Pase PitchLab Ultra · Cero fuga</span>
+              <span>Con Pase PitchLab Ultra</span>
             </p>
             <p className="m-0 text-xs" style={{ color: "var(--pl-text-secondary)" }}>
-              Activa tu pase para consultar las métricas ajustadas por rival, eficiencia avanzada y fuerza relativa de este equipo.
+              Métricas ajustadas por rival y fuerza relativa de este equipo.
             </p>
           </div>
           <a
@@ -829,7 +829,7 @@ function TeamRefereeDisciplineCard({
             (refereeInfo.projectedYellowTotal !== null ||
               refereeInfo.projectedFoulsTotal !== null) ? (
               <p className="m-0 text-xs num" style={{ color: "var(--pl-text-secondary)" }}>
-                Proyección Spacetime del encuentro:{" "}
+                Proyección del partido:{" "}
                 {[
                   refereeInfo.projectedYellowTotal !== null
                     ? `${refereeInfo.projectedYellowTotal.toFixed(1)} amarillas`

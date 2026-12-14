@@ -110,7 +110,7 @@ export function classifyOddsMovement(
     : null;
 
   if (explicitSignal === "STEAM" || (deltaPct !== null && deltaPct <= -6.0)) {
-    return { kind: "steam", label: "Steam", arrow: "↓↓", deltaPct };
+    return { kind: "steam", label: "Caída fuerte", arrow: "↓↓", deltaPct };
   }
 
   if (
@@ -310,7 +310,7 @@ export function BookmakerComparePill({
           <span
             className="pl-bk-ev-badge is-neutral num"
             data-ev-outlier="true"
-            title="Divergencia atípica entre el modelo y la cuota capturada; verifica la línea antes de jugar"
+            title="El momio de la casa se aleja mucho del modelo; revisa la línea"
           >
             Divergencia
           </span>
@@ -327,7 +327,7 @@ export function BookmakerComparePill({
             }
           >
             {movement.kind === "steam"
-              ? "↓↓ Steam"
+              ? "↓↓ Caída fuerte"
               : `${movement.arrow} ${movement.label}`}
           </span>
         ) : null}
@@ -375,7 +375,7 @@ export function BookmakerComparePill({
           <span
             className="pl-bk-ev-badge is-neutral"
             data-ev-outlier="true"
-            title="Divergencia atípica entre el modelo y la cuota capturada; verifica la línea antes de jugar"
+            title="El momio de la casa se aleja mucho del modelo; revisa la línea"
           >
             Divergencia
           </span>
@@ -393,7 +393,7 @@ export function BookmakerComparePill({
             data-line-movement={movement.kind}
           >
             {movement.kind === "steam"
-              ? "↓↓ Steam"
+              ? "↓↓ Caída fuerte"
               : `${movement.arrow} ${movement.label}`}
           </span>
           {openFormatted ? (

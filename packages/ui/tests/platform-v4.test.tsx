@@ -848,6 +848,11 @@ describe("PitchLab Spacetime Suite v3.0 & Liquid Glass Platform v4", () => {
   it("builds public hero cards (Founder h2h 1/p rule), finished results, parlay demo, and validates Tu momio strictly", () => {
     const heroCards = buildHeroLeagueCards(dataset.games, dataset.leagues);
     expect(heroCards.length).toBeGreaterThanOrEqual(2);
+    const finishedCards = buildHeroLeagueCards(dataset.games.map((game) => ({ ...game, status: "FT" })));
+    expect(finishedCards[0]?.status).toBe("FT");
+    expect(renderToStaticMarkup(<LandingSurface heroCards={finishedCards} />)).toContain("Partido finalizado · Pronóstico previo");
+    const mixedCards = [finishedCards[0]!, { ...heroCards[1]!, status: "NS" as const }];
+    expect(renderToStaticMarkup(<LandingSurface heroCards={mixedCards} />)).not.toContain("Partido finalizado");
     for (const card of heroCards) {
       const maxSplitP = Math.max(...card.splitProbabilities);
       expect(card.mostProbable.p).toBeCloseTo(maxSplitP, 6);
@@ -984,14 +989,16 @@ describe("PitchLab Spacetime Suite v3.0 & Liquid Glass Platform v4", () => {
       </PlatformProvider>,
     );
 
-    expect(landingAndMenuHtml).toContain("Lo más probable de cada partido, con su momio justo.");
+    expect(landingAndMenuHtml.replace(/<[^>]+>/g, "")).toContain("Análisis deportivo con IA");
+    expect(landingAndMenuHtml.replace(/<[^>]+>/g, "")).toContain("¿Quién gana? ¿Cuánto paga?");
+    expect(landingAndMenuHtml).toContain("Compara tu momio");
     expect(landingAndMenuHtml).toContain("Tachyon");
     expect(landingAndMenuHtml).toContain("Singularity");
     expect(landingAndMenuHtml).toContain("Minkowski");
     expect(landingAndMenuHtml).toContain("Geodesic");
     expect(landingAndMenuHtml).toContain("Cortex IA");
     expect(landingAndMenuHtml).toContain("+100,000");
-    expect(landingAndMenuHtml).toContain("Partidos históricos en los motores");
+    expect(landingAndMenuHtml).toContain("Partidos históricos");
     expect(landingAndMenuHtml).toContain("16,126");
     expect(landingAndMenuHtml).toContain("los dos suman 7 días");
 
