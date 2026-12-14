@@ -67,6 +67,7 @@ import {
   PER_MATCH_LOAD_STEP,
   QUICK_PRESETS,
   TRIVIAL_ODDS_FLOOR,
+  countAdvancedLayerFilters,
   normText,
   parseLiveTrackedPicksPayload,
   toSavedKind,
@@ -97,6 +98,7 @@ import {
 } from "./picks/PicksScreenerWidgets";
 
 import { PicksFilterRail } from "./picks/PicksFilterRail";
+import { PicksWorkspaceNav } from "./picks/PicksWorkspaceNav";
 import {
   buildAllScreenerItems,
   computeSettledScreenerKpis,
@@ -209,6 +211,7 @@ export function PicksFinderClubView({
   const [openAccordions, setOpenAccordions] = useState<ReadonlySet<FilterAccordionId>>(
     () => new Set<FilterAccordionId>(["casas"]),
   );
+  const [advancedFiltersOpen, setAdvancedFiltersOpen] = useState<boolean>(false);
   const [mobileSheetOpen, setMobileSheetOpen] = useState<boolean>(false);
   const [potdExpanded, setPotdExpanded] = useState<boolean>(false);
   const [visibleGamesCount, setVisibleGamesCount] = useState<number>(INITIAL_GAMES_SHOWN);
@@ -784,22 +787,46 @@ export function PicksFinderClubView({
     [activePresetId],
   );
 
+  const advancedLayerCount = useMemo(
+    () =>
+      countAdvancedLayerFilters({
+        timing,
+        includeTrivialOdds,
+        groupMode,
+        sort,
+        directionFilter,
+        periodFilter,
+        positionFilter,
+        teamFilter,
+        minOddsStep,
+        maxOddsStep,
+        band,
+      }),
+    [
+      band,
+      directionFilter,
+      groupMode,
+      includeTrivialOdds,
+      maxOddsStep,
+      minOddsStep,
+      periodFilter,
+      positionFilter,
+      sort,
+      teamFilter,
+      timing,
+    ],
+  );
+
   const activeAdvancedCount =
     (sport !== "all" ? 1 : 0) +
     (league !== "all" ? 1 : 0) +
-    (teamFilter !== "all" ? 1 : 0) +
     (windowFilter !== "all" ? 1 : 0) +
-    (band !== "all" ? 1 : 0) +
     (family !== "all" ? 1 : 0) +
     (pickTypeFilter !== "all" ? 1 : 0) +
-    (directionFilter !== "all" ? 1 : 0) +
-    (periodFilter !== "all" ? 1 : 0) +
-    (positionFilter !== "all" ? 1 : 0) +
     (onlyPositiveEdge ? 1 : 0) +
-    (includeTrivialOdds ? 1 : 0) +
     (!onlyRecommended ? 1 : 0) +
-    (minOddsStep > 0 || maxOddsStep < 100 ? 1 : 0) +
-    (normalizedSearch.length > 0 ? 1 : 0);
+    (normalizedSearch.length > 0 ? 1 : 0) +
+    advancedLayerCount;
 
   const matchesWindow = useCallback(
     (game: PlatformGame): boolean => {
@@ -1200,6 +1227,9 @@ export function PicksFinderClubView({
       preferredBooks={preferredBooks}
       preferredBookSet={preferredBookSet}
       activeAdvancedCount={activeAdvancedCount}
+      advancedLayerCount={advancedLayerCount}
+      advancedFiltersOpen={advancedFiltersOpen}
+      onAdvancedFiltersToggle={setAdvancedFiltersOpen}
       savedScreenerViews={savedScreenerViews}
       activeViewId={activeViewId}
       oddsSliderSlot={oddsSliderSlot}
@@ -1317,6 +1347,7 @@ export function PicksFinderClubView({
           className="pl-scr-root"
           data-catalog-wired={Object.keys(mergedCatalogs).length > 0 ? "true" : "false"}
         >
+          <PicksWorkspaceNav active="mercados" />
           <header className="pl-scr-topbar">
             <div className="pl-scr-topbar-left">
               <h1 className="pl-scr-h1">Explorar picks</h1>
@@ -1455,7 +1486,7 @@ export function PicksFinderClubView({
               <div
                 className="pl-scr-presets-bar"
                 role="group"
-                aria-label="Presets rápidos de picks"
+                aria-label="Filtros rápidos de picks"
                 data-picks-presets=""
                 data-finder-quick-chips=""
               >
@@ -1716,7 +1747,7 @@ export function PicksFinderClubView({
             <aside
               id="pl-finder-advanced-panel"
               className="pl-scr-filter-rail"
-              aria-label="Filtros del screener"
+              aria-label="Filtros de picks"
               data-picks-filter-rail=""
             >
               <div className="pl-scr-rail-card">

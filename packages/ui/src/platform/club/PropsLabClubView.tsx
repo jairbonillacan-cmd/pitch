@@ -41,6 +41,7 @@ import {
 import { resolveMatchRefereeAnalytics } from "../referee-stats";
 import type { MatchPick, OddsFormat, PlayerPropItem } from "../types";
 import { PersonAvatar } from "./team/PersonAvatar";
+import { PicksWorkspaceNav } from "./picks/PicksWorkspaceNav";
 import { publicEngineLabel } from "../engine-label";
 import {
   FOOTBALL_MIN_MINUTES_GUARD,
@@ -1323,13 +1324,14 @@ export function PropsLabClubView({
     <AtmosphereStage activePath="/app/props">
       <ClubWorkspaceShell activePath="/app/props">
         <div className="pl-pb-page">
+          <PicksWorkspaceNav active="jugadores" />
           <header className="pl-pb-head">
             <div className="pl-pb-head-copy">
               <span className="pl-pb-eyebrow">
                 <MaestroIcon name="sliders" size={12} />
-                <span>Bet Lab</span>
+                <span>Proyecciones</span>
               </span>
-              <h1 className="pl-pb-title">Tendencias y props de jugadores</h1>
+              <h1 className="pl-pb-title">Mercados de jugadores</h1>
               <p className="pl-pb-subtitle">
                 Puntos, rebotes, asistencias y triples en NBA, y props de fútbol, con su proyección,
                 minutos esperados y momio justo. Solo entran jugadores con minutos suficientes.

@@ -24,6 +24,7 @@ import { usePlatformActions, usePlatformCore } from "../platform-provider";
 import { buildModelDailyCalendar } from "../record-stats";
 import type { MatchPick, PlatformGame } from "../types";
 import { DailyParlaysResultsSection } from "./DailyParlaysResultsSection";
+import { PicksWorkspaceNav } from "./picks/PicksWorkspaceNav";
 import { formatShortIsoDay, formatSignedPctValue } from "./record/PublicRecordSections";
 import {
   classifyMarketFamily,
@@ -568,9 +569,10 @@ export function HistorialClubView(): React.JSX.Element {
     <AtmosphereStage>
       <ClubWorkspaceShell activePath="/app/historial">
         <div className="pl-rec pl-hist-page">
+          <PicksWorkspaceNav active="resultados" />
           <header className="pl-hist-header">
             <div className="pl-hist-header-copy">
-              <h1 className="pl-rec-title [text-wrap:balance]">Resultados</h1>
+              <h1 className="pl-rec-title [text-wrap:balance]">Resultados del modelo</h1>
               <p className="pl-rec-sub [text-wrap:pretty]">
                 Picks publicados antes del inicio y calificados con el marcador oficial. Todos los
                 partidos terminados permanecen visibles.

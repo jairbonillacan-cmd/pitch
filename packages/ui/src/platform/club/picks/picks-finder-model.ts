@@ -208,7 +208,7 @@ export const WINDOW_OPTIONS: ReadonlyArray<{ id: ScreenerWindowFilter; label: st
 export const PICK_TYPE_OPTIONS: ReadonlyArray<{ id: PickTypeFilter; label: string }> = [
   { id: "all", label: "Todos" },
   { id: "team_match", label: "Equipo y partido" },
-  { id: "player", label: "Props de jugador" },
+  { id: "player", label: "Jugadores" },
 ];
 
 export const DIRECTION_OPTIONS: ReadonlyArray<{ id: DirectionFilter; label: string }> = [
@@ -253,8 +253,8 @@ export const MARKET_FAMILY_GROUPS: ReadonlyArray<{ id: LegacyFamilyGroup; label:
   { id: "ambos", label: "Ambos anotan y portería" },
   { id: "handicap", label: "Hándicaps y spreads" },
   { id: "conteos", label: "Córners, tiros y tarjetas" },
-  { id: "props", label: "Props Jugador" },
-  { id: "nba", label: "NBA (ML / Spread / Props)" },
+  { id: "props", label: "Jugadores" },
+  { id: "nba", label: "NBA (ML / Spread / Jugadores)" },
   { id: "mlb", label: "MLB (ML / Run Line / F5)" },
   { id: "nhl", label: "NHL (ML / Puck Line)" },
   { id: "nfl", label: "NFL (ML / Spread / Totales)" },
@@ -266,7 +266,7 @@ export const MARKET_FAMILY_SHORT_LABELS: Readonly<Record<Exclude<LegacyFamilyGro
   ambos: "Ambos anotan y portería",
   handicap: "Hándicaps y spreads",
   conteos: "Córners, tiros y tarjetas",
-  props: "Props de jugador",
+  props: "Jugadores",
   nba: "NBA",
   mlb: "MLB",
   nhl: "NHL",
@@ -304,9 +304,37 @@ export const QUICK_PRESETS: ReadonlyArray<QuickPresetSpec> = [
   { id: "alta-prob", label: "Alta probabilidad", maestroIcon: "verified-seal" },
   { id: "goles", label: "Goles", marketIcon: "over-under" },
   { id: "principales", label: "Mercados principales", marketIcon: "result-1x2" },
-  { id: "props", label: "Props", maestroIcon: "player-props" },
+  { id: "props", label: "Jugadores", maestroIcon: "player-props" },
   { id: "en-vivo", label: "En vivo", maestroIcon: "live-pulse" },
 ];
+
+export interface AdvancedLayerFilterState {
+  readonly timing: TimingMode;
+  readonly includeTrivialOdds: boolean;
+  readonly groupMode: GroupMode;
+  readonly sort: ScreenerSortExtended;
+  readonly directionFilter: DirectionFilter;
+  readonly periodFilter: PeriodFilter;
+  readonly positionFilter: PositionFilter;
+  readonly teamFilter: string;
+  readonly minOddsStep: number;
+  readonly maxOddsStep: number;
+  readonly band: Band;
+}
+
+export function countAdvancedLayerFilters(state: AdvancedLayerFilterState): number {
+  return (
+    (state.timing === "upcoming" && state.includeTrivialOdds ? 1 : 0) +
+    (state.groupMode !== "match" ? 1 : 0) +
+    (state.sort !== "recomendados" ? 1 : 0) +
+    (state.directionFilter !== "all" ? 1 : 0) +
+    (state.periodFilter !== "all" ? 1 : 0) +
+    (state.positionFilter !== "all" ? 1 : 0) +
+    (state.teamFilter !== "all" ? 1 : 0) +
+    (state.minOddsStep > 0 || state.maxOddsStep < 100 ? 1 : 0) +
+    (state.band !== "all" ? 1 : 0)
+  );
+}
 
 export const EXTENDED_SYNTH_MARKETS = new Set([
   "corners_total",

@@ -33,3 +33,10 @@ export {
   type PickEvidenceLabDrawerProps,
   type PickLabCustomSelection,
 } from "./PickEvidenceLabDrawer";
+export {
+  PICKS_WORKSPACE_NAV_ITEMS,
+  PicksWorkspaceNav,
+  type PicksWorkspaceNavItem,
+  type PicksWorkspaceNavProps,
+  type PicksWorkspaceSectionId,
+} from "./PicksWorkspaceNav";

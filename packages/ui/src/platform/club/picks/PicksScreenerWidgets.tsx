@@ -105,13 +105,13 @@ export const ScreenerBetBuilderButton = memo(function ScreenerBetBuilderButton({
       size="sm"
       className={`pl-scr-builder-btn min-w-11 ${compact ? "is-compact" : ""} ${inParlay ? "is-in-slip" : ""}`.trim()}
       data-open-bet-builder={pick.id}
-      aria-label={`Abrir Bet Builder para ${pick.label}`}
       onPointerEnter={prefetchBetBuilderDrawer}
       onFocus={prefetchBetBuilderDrawer}
       onClick={handleClick}
     >
       <MaestroIcon name="layers" size={13} />
-      <span>{inParlay ? "En boleto" : "Builder"}</span>
+      <span>{inParlay ? "En boleto" : "Combinar"}</span>
+      <span className="sr-only"> {pick.label}</span>
     </Button>
   );
 });
@@ -351,7 +351,6 @@ export const ScreenerPickRow = memo(function ScreenerPickRow({
             <button
               type="button"
               className="pl-scr-pick-open-btn"
-              aria-label={`Analizar ${pick.label} (${game.home.shortName} vs ${game.away.shortName}) en Bet Lab`}
               onPointerEnter={prefetchPickEvidenceLabDrawer}
               onFocus={prefetchPickEvidenceLabDrawer}
               onClick={handleOpenLabClick}
@@ -362,6 +361,10 @@ export const ScreenerPickRow = memo(function ScreenerPickRow({
                 className="pl-scr-bet-icon"
               />
               <span className="pl-scr-pick-title">{pick.label}</span>
+              <span className="sr-only">
+                {" "}
+                — Ver evidencia ({game.home.shortName} vs {game.away.shortName})
+              </span>
             </button>
           ) : (
             <div className="pl-scr-bet-main">
@@ -957,7 +960,7 @@ export const ScreenerPotdSection = memo(function ScreenerPotdSection({
               onFocus={prefetchPickEvidenceLabDrawer}
               onClick={handleOpenFeatured}
             >
-              <span>Analizar</span>
+              <span>Ver evidencia</span>
               <MaestroIcon name="arrowRight" size={12} />
             </button>
             <ParlayRowButton pick={featuredPotd.pick} />
@@ -1013,7 +1016,7 @@ export const ScreenerPotdSection = memo(function ScreenerPotdSection({
                   onFocus={prefetchPickEvidenceLabDrawer}
                   onClick={() => onOpenLab(candidate)}
                 >
-                  Analizar
+                  Ver evidencia
                 </button>
               </div>
             </div>
