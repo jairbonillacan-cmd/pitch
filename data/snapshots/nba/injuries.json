@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "league": "nba",
-  "observedAt": "2026-12-14T21:29:54.701Z",
+  "observedAt": "2026-12-14T23:25:20.463Z",
   "source": "espn-public-nba",
   "coverageStatus": "ok",
   "entries": [
@@ -22,7 +22,7 @@
       "status": "Baja",
       "detail": "Tobillo",
       "injuryType": "Ankle",
-      "returnDate": "2026-12-17",
+      "returnDate": "2026-12-26",
       "reportedAt": "2026-12-14T00:06:00.000Z"
     },
     {
@@ -139,11 +139,11 @@
       "teamId": "nba.chicago-bulls",
       "player": "Leonard Miller",
       "position": "F",
-      "status": "Duda",
+      "status": "Baja",
       "detail": "Enfermedad",
       "injuryType": "Illness",
       "returnDate": "2026-12-16",
-      "reportedAt": "2026-12-14T16:57:00.000Z"
+      "reportedAt": "2026-12-14T21:58:00.000Z"
     },
     {
       "teamId": "nba.chicago-bulls",
@@ -162,28 +162,18 @@
       "status": "Baja",
       "detail": "Espalda",
       "injuryType": "Back",
-      "returnDate": "2026-12-15",
-      "reportedAt": "2026-11-30T18:16:00.000Z"
+      "returnDate": "2027-01-06",
+      "reportedAt": "2026-12-14T22:05:00.000Z"
     },
     {
       "teamId": "nba.dallas-mavericks",
       "player": "Kyrie Irving",
       "position": "G",
-      "status": "Duda",
+      "status": "Baja",
       "detail": "Thumb",
       "injuryType": "Thumb",
-      "returnDate": "2026-12-14",
-      "reportedAt": "2026-12-13T23:28:00.000Z"
-    },
-    {
-      "teamId": "nba.dallas-mavericks",
-      "player": "Moussa Cisse",
-      "position": "C",
-      "status": "Duda",
-      "detail": "Hombro",
-      "injuryType": "Shoulder",
-      "returnDate": "2026-12-14",
-      "reportedAt": "2026-12-13T23:25:00.000Z"
+      "returnDate": "2026-12-16",
+      "reportedAt": "2026-12-14T23:04:00.000Z"
     },
     {
       "teamId": "nba.dallas-mavericks",
@@ -237,6 +227,16 @@
     },
     {
       "teamId": "nba.detroit-pistons",
+      "player": "Jalen Duren",
+      "position": "C",
+      "status": "Baja",
+      "detail": "Tobillo",
+      "injuryType": "Ankle",
+      "returnDate": "2026-12-16",
+      "reportedAt": "2026-12-14T22:39:00.000Z"
+    },
+    {
+      "teamId": "nba.detroit-pistons",
       "player": "Javonte Green",
       "position": "G",
       "status": "Baja",
@@ -254,16 +254,6 @@
       "injuryType": "Ankle",
       "returnDate": "2026-12-16",
       "reportedAt": "2026-12-14T18:23:00.000Z"
-    },
-    {
-      "teamId": "nba.detroit-pistons",
-      "player": "Jalen Duren",
-      "position": "C",
-      "status": "Baja",
-      "detail": "Tobillo",
-      "injuryType": "Ankle",
-      "returnDate": "2026-12-16",
-      "reportedAt": "2026-12-14T18:20:00.000Z"
     },
     {
       "teamId": "nba.detroit-pistons",
@@ -747,16 +737,6 @@
     },
     {
       "teamId": "nba.philadelphia-76ers",
-      "player": "Dominick Barlow",
-      "position": "F",
-      "status": "Duda",
-      "detail": "Rodilla",
-      "injuryType": "Knee",
-      "returnDate": "2026-12-14",
-      "reportedAt": "2026-12-13T22:16:00.000Z"
-    },
-    {
-      "teamId": "nba.philadelphia-76ers",
       "player": "Dean Wade",
       "position": "F",
       "status": "Baja",
@@ -783,7 +763,7 @@
       "detail": "Espalda",
       "injuryType": "Back",
       "returnDate": "2026-12-16",
-      "reportedAt": "2026-12-14T21:04:00.000Z"
+      "reportedAt": "2026-12-14T23:21:00.000Z"
     },
     {
       "teamId": "nba.phoenix-suns",
@@ -867,6 +847,36 @@
     },
     {
       "teamId": "nba.san-antonio-spurs",
+      "player": "Dylan Harper",
+      "position": "G",
+      "status": "Duda",
+      "detail": "Tobillo",
+      "injuryType": "Ankle",
+      "returnDate": "2026-12-15",
+      "reportedAt": "2026-12-14T22:32:00.000Z"
+    },
+    {
+      "teamId": "nba.san-antonio-spurs",
+      "player": "Luke Kornet",
+      "position": "C",
+      "status": "Baja",
+      "detail": "Personal",
+      "injuryType": "Personal",
+      "returnDate": "2026-12-16",
+      "reportedAt": "2026-12-14T22:28:00.000Z"
+    },
+    {
+      "teamId": "nba.san-antonio-spurs",
+      "player": "Jayden Quaintance",
+      "position": "F",
+      "status": "Baja",
+      "detail": "Rodilla",
+      "injuryType": "Knee",
+      "returnDate": "2027-01-01",
+      "reportedAt": "2026-12-14T22:27:00.000Z"
+    },
+    {
+      "teamId": "nba.san-antonio-spurs",
       "player": "De'Aaron Fox",
       "position": "G",
       "status": "Baja",
@@ -874,16 +884,6 @@
       "injuryType": "Hamstring",
       "returnDate": "2027-01-06",
       "reportedAt": "2026-12-14T17:28:00.000Z"
-    },
-    {
-      "teamId": "nba.san-antonio-spurs",
-      "player": "Dylan Harper",
-      "position": "G",
-      "status": "Duda",
-      "detail": "Tobillo",
-      "injuryType": "Ankle",
-      "returnDate": "2026-12-15",
-      "reportedAt": "2026-12-14T15:17:00.000Z"
     },
     {
       "teamId": "nba.san-antonio-spurs",
@@ -896,24 +896,14 @@
       "reportedAt": "2026-12-10T16:22:00.000Z"
     },
     {
-      "teamId": "nba.san-antonio-spurs",
-      "player": "Jayden Quaintance",
-      "position": "F",
-      "status": "Baja",
-      "detail": "Rodilla",
-      "injuryType": "Knee",
-      "returnDate": "2026-12-15",
-      "reportedAt": "2026-12-03T23:20:00.000Z"
-    },
-    {
       "teamId": "nba.toronto-raptors",
       "player": "Collin Murray-Boyles",
       "position": "F",
-      "status": "Duda",
+      "status": "Baja",
       "detail": "Lower Leg",
       "injuryType": "Lower Leg",
-      "returnDate": "2026-12-14",
-      "reportedAt": "2026-12-14T17:56:00.000Z"
+      "returnDate": "2026-12-16",
+      "reportedAt": "2026-12-14T22:38:00.000Z"
     },
     {
       "teamId": "nba.toronto-raptors",

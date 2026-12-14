@@ -5,7 +5,7 @@
   "season": "nhl-2026-27",
   "seasonLabel": "Temporada 2026-27",
   "periodLabel": "13 dic – 16 dic",
-  "updatedAt": "2026-12-14T21:29:54.701Z",
+  "updatedAt": "2026-12-14T23:25:20.463Z",
   "source": "bzzoiro",
   "provenance": "derived",
   "isDemo": false,
@@ -388,7 +388,7 @@
       "result": {
         "home": 4,
         "away": 1,
-        "observedAt": "2026-12-14T21:28:56.024Z",
+        "observedAt": "2026-12-14T23:24:21.891Z",
         "source": "bzzoiro"
       }
     },
@@ -416,7 +416,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-14T21:28:56.024Z",
+        "observedAt": "2026-12-14T23:24:21.891Z",
         "source": "bzzoiro"
       }
     },
@@ -444,7 +444,7 @@
       "result": {
         "home": 3,
         "away": 4,
-        "observedAt": "2026-12-14T21:28:56.024Z",
+        "observedAt": "2026-12-14T23:24:21.891Z",
         "source": "bzzoiro"
       }
     },
@@ -472,7 +472,7 @@
       "result": {
         "home": 2,
         "away": 7,
-        "observedAt": "2026-12-14T21:28:56.024Z",
+        "observedAt": "2026-12-14T23:24:21.891Z",
         "source": "bzzoiro"
       }
     },
@@ -7403,23 +7403,23 @@
       "shortName": "Senators",
       "code": "OTT",
       "logoUrl": "/brand/official/nhl/ottawa-senators.png",
-      "played": 35,
+      "played": 36,
       "won": 22,
       "drawn": 0,
       "lost": 9,
-      "goalsFor": 113,
-      "goalsAgainst": 93,
-      "points": 48,
+      "goalsFor": 116,
+      "goalsAgainst": 97,
+      "points": 49,
       "conference": "Este",
       "division": "Atlántico",
-      "otLosses": 4,
-      "winPct": 0.629,
+      "otLosses": 5,
+      "winPct": 0.611,
       "seed": 3,
       "form": [
         "W",
         "W",
         "W",
-        "W",
+        "L",
         "L"
       ]
     },
@@ -7762,6 +7762,32 @@
       ]
     },
     {
+      "teamId": "nhl.buffalo-sabres",
+      "name": "Buffalo Sabres",
+      "shortName": "Sabres",
+      "code": "BUF",
+      "logoUrl": "/brand/official/nhl/buffalo-sabres.png",
+      "played": 33,
+      "won": 15,
+      "drawn": 0,
+      "lost": 13,
+      "goalsFor": 104,
+      "goalsAgainst": 110,
+      "points": 35,
+      "conference": "Este",
+      "division": "Atlántico",
+      "otLosses": 5,
+      "winPct": 0.455,
+      "seed": 9,
+      "form": [
+        "W",
+        "L",
+        "L",
+        "W",
+        "W"
+      ]
+    },
+    {
       "teamId": "nhl.new-york-islanders",
       "name": "New York Islanders",
       "shortName": "Islanders",
@@ -7778,7 +7804,7 @@
       "division": "Metropolitana",
       "otLosses": 7,
       "winPct": 0.438,
-      "seed": 9,
+      "seed": 10,
       "form": [
         "W",
         "L",
@@ -7804,38 +7830,12 @@
       "division": "Metropolitana",
       "otLosses": 0,
       "winPct": 0.567,
-      "seed": 10,
-      "form": [
-        "L",
-        "W",
-        "W",
-        "W",
-        "W"
-      ]
-    },
-    {
-      "teamId": "nhl.buffalo-sabres",
-      "name": "Buffalo Sabres",
-      "shortName": "Sabres",
-      "code": "BUF",
-      "logoUrl": "/brand/official/nhl/buffalo-sabres.png",
-      "played": 32,
-      "won": 14,
-      "drawn": 0,
-      "lost": 13,
-      "goalsFor": 100,
-      "goalsAgainst": 107,
-      "points": 33,
-      "conference": "Este",
-      "division": "Atlántico",
-      "otLosses": 5,
-      "winPct": 0.438,
       "seed": 11,
       "form": [
+        "L",
         "W",
         "W",
-        "L",
-        "L",
+        "W",
         "W"
       ]
     },

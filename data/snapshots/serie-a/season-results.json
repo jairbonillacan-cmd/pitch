@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "serie-a",
   "season": "serie-a-2026-27",
-  "updatedAt": "2026-12-14T21:30:38.764Z",
+  "updatedAt": "2026-12-14T23:25:54.471Z",
   "matches": [
     {
       "id": "serie-a-2026-27-md1-udinese-como",
@@ -1641,6 +1641,17 @@
       "awayTeam": "serie-a.genoa-cfc",
       "homeScore": 3,
       "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "serie-a-2026-27-md15-juventus-monza",
+      "date": "2026-12-14",
+      "startTime": "2026-12-14T19:45:00.000Z",
+      "round": "Jornada 15",
+      "homeTeam": "serie-a.juventus",
+      "awayTeam": "serie-a.monza",
+      "homeScore": 1,
+      "awayScore": 2,
       "neutralSite": false
     }
   ]
