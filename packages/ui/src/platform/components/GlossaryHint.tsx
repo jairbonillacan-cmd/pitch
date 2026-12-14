@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useId, useRef, useState } from "react";
-import { MaestroIcon } from "./MaestroPrimitives";
 
 export type GlossaryTermKey =
   | "momio_justo"
@@ -235,7 +234,7 @@ export function GlossaryHint({
         }}
         onClick={(event) => event.stopPropagation()}
       >
-        <span className="pl-glossary-head flex items-start justify-between gap-2">
+        <span className="pl-glossary-head flex items-center justify-between gap-2">
           <strong
             id={titleId}
             className="pl-glossary-title text-xs font-extrabold leading-snug"
@@ -246,15 +245,26 @@ export function GlossaryHint({
           <button
             type="button"
             data-glossary-close=""
-            className="pl-glossary-close inline-flex items-center justify-center min-w-11 min-h-11 -mt-2.5 -mr-2.5 [@media(min-width:768px)_and_(pointer:fine)]:min-w-7 [@media(min-width:768px)_and_(pointer:fine)]:min-h-7 [@media(min-width:768px)_and_(pointer:fine)]:m-0 rounded-lg border-0 bg-transparent cursor-pointer shrink-0"
-            style={{ color: "var(--pl-text-secondary)" }}
+            className="pl-glossary-close inline-flex items-center justify-center rounded-lg border-0 bg-transparent text-[var(--pl-text-secondary)] hover:bg-[var(--pl-surface-hover)] hover:text-[var(--pl-text)] cursor-pointer shrink-0"
             aria-label={`Cerrar definición de ${entry.term}`}
             onClick={(event) => {
               event.stopPropagation();
               closePopover(true);
             }}
           >
-            <MaestroIcon name="x" size={14} />
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.25"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
           </button>
         </span>
         <span

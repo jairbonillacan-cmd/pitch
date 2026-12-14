@@ -1003,7 +1003,7 @@ dialog[data-league-category-sheet]::backdrop {
 
   .pl-glossary-head {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     justify-content: space-between;
     gap: 8px;
   }
@@ -1021,6 +1021,8 @@ dialog[data-league-category-sheet]::backdrop {
     justify-content: center;
     min-inline-size: 28px;
     min-block-size: 28px;
+    margin-block: -4px;
+    margin-inline-end: -4px;
     padding: 0;
     border: 0;
     border-radius: 8px;
@@ -1036,6 +1038,13 @@ dialog[data-league-category-sheet]::backdrop {
   .pl-glossary-close:hover {
     background: var(--pl-surface-hover);
     color: var(--pl-text);
+  }
+
+  .pl-glossary-close svg {
+    display: block;
+    inline-size: 14px;
+    block-size: 14px;
+    flex: none;
   }
 
   .pl-glossary-summary {
@@ -1073,6 +1082,11 @@ dialog[data-league-category-sheet]::backdrop {
     .pl-glossary-close {
       min-inline-size: 44px;
       min-block-size: 44px;
+    }
+
+    .pl-glossary-close {
+      margin-block: -10px;
+      margin-inline-end: -10px;
     }
   }
 

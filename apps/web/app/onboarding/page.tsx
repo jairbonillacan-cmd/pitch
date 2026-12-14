@@ -1,3 +1,4 @@
+import "../public-surfaces.css";
 import "../auth-surfaces.css";
 import "../native-controls.css";
 import "../login-motion.css";
@@ -23,9 +24,30 @@ export default async function OnboardingPage(): Promise<React.JSX.Element> {
     hasPublicSessionCookie(),
   ]);
 
+  const onboardingLeagues = state.dataset.leagues.map((lg) => ({
+    league: lg.league,
+    label: lg.label,
+    logoUrl: lg.logoUrl,
+    sport: lg.sport,
+    season: lg.season,
+    roundLabel: lg.roundLabel,
+    generatedAt: lg.generatedAt,
+    totalGames: lg.totalGames,
+    upcomingCount: lg.upcomingCount,
+    finishedCount: lg.finishedCount,
+    activeInWindow: lg.activeInWindow,
+    standings: [],
+  }));
+
   return (
     <PlatformClientBridge
-      dataset={{ ...state.dataset, leagues: [], games: [] }}
+      dataset={{
+        ...state.dataset,
+        leagues: onboardingLeagues,
+        games: [],
+        teams: [],
+        playerProps: [],
+      }}
       initialRole={state.initialRole}
       allowRoleSimulation={state.allowRoleSimulation}
       accountsEnabled={state.accountsEnabled}

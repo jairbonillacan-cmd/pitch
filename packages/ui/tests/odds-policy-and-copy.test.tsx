@@ -582,6 +582,94 @@ describe("Fase 0 · Purga de jerga, G/E/P uniforme y ruido sin dato", () => {
     );
     expect(mxHtml).toContain("Estadio Azteca");
     expect(mxHtml).toContain("Árbitro por confirmar");
+
+    const nbaDs = buildPlatformDataset([
+      {
+        league: asLeagueId("nba"),
+        leagueLabel: "NBA",
+        sport: "basketball",
+        season: "2026-27",
+        roundLabel: "Temporada Regular",
+        generatedAt: NOW_ISO,
+        games: [
+          makeMatchAnalysis({
+            id: "nba-no-ref-1",
+            league: asLeagueId("nba"),
+            leagueLabel: "NBA",
+            sport: "basketball",
+            venue: "Kia Center",
+            referee: undefined,
+            status: "NS",
+            home: { slug: "magic", name: "Orlando Magic", shortName: "Magic", code: "ORL", record: "12G-6P" },
+            away: { slug: "76ers", name: "Philadelphia 76ers", shortName: "76ers", code: "PHI", record: "10G-8P" },
+          }),
+          makeMatchAnalysis({
+            id: "nba-with-ref-2",
+            league: asLeagueId("nba"),
+            leagueLabel: "NBA",
+            sport: "basketball",
+            venue: "TD Garden",
+            referee: "Scott Foster",
+            status: "NS",
+            home: { slug: "celtics", name: "Boston Celtics", shortName: "Celtics", code: "BOS", record: "14G-4P" },
+            away: { slug: "heat", name: "Miami Heat", shortName: "Heat", code: "MIA", record: "9G-9P" },
+          }),
+        ],
+        standings: [],
+      },
+    ]);
+    const nbaNoRefGame = nbaDs.games[0]!;
+    const nbaNoRefHtml = renderToStaticMarkup(
+      <PlatformProvider dataset={nbaDs} initialRole="member">
+        <HomeMatchDetailPanel game={nbaNoRefGame} previewOverride={null} />
+      </PlatformProvider>,
+    );
+    expect(nbaNoRefHtml).toContain("Kia Center");
+    expect(nbaNoRefHtml).not.toContain("Árbitro por confirmar");
+    expect(nbaNoRefHtml).not.toContain("Árbitro no reportado");
+    expect(nbaNoRefHtml).not.toContain("data-home-md-referee-pending");
+
+    const nbaWithRefGame = nbaDs.games[1]!;
+    const nbaWithRefHtml = renderToStaticMarkup(
+      <PlatformProvider dataset={nbaDs} initialRole="member">
+        <HomeMatchDetailPanel game={nbaWithRefGame} previewOverride={null} />
+      </PlatformProvider>,
+    );
+    expect(nbaWithRefHtml).toContain("Scott Foster");
+    expect(nbaWithRefHtml).not.toContain("Árbitro por confirmar");
+
+    const nflDs = buildPlatformDataset([
+      {
+        league: asLeagueId("nfl"),
+        leagueLabel: "NFL",
+        sport: "american-football",
+        season: "2026",
+        roundLabel: "Semana 14",
+        generatedAt: NOW_ISO,
+        games: [
+          makeMatchAnalysis({
+            id: "nfl-no-ref-1",
+            league: asLeagueId("nfl"),
+            leagueLabel: "NFL",
+            sport: "american-football",
+            venue: "Arrowhead Stadium",
+            referee: undefined,
+            status: "FT",
+            score: { home: 27, away: 20 },
+            home: { slug: "chiefs", name: "Kansas City Chiefs", shortName: "Chiefs", code: "KC", record: "11G-2P" },
+            away: { slug: "bills", name: "Buffalo Bills", shortName: "Bills", code: "BUF", record: "10G-3P" },
+          }),
+        ],
+        standings: [],
+      },
+    ]);
+    const nflNoRefHtml = renderToStaticMarkup(
+      <PlatformProvider dataset={nflDs} initialRole="member">
+        <HomeMatchDetailPanel game={nflDs.games[0]!} previewOverride={null} />
+      </PlatformProvider>,
+    );
+    expect(nflNoRefHtml).not.toContain("Árbitro por confirmar");
+    expect(nflNoRefHtml).not.toContain("Árbitro no reportado");
   });
 
   it("elimina vigilancia en RecordPicksTab y consume LiveTrackedPickSnapshot compartido", () => {

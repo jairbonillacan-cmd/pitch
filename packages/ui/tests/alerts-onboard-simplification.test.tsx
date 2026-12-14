@@ -808,6 +808,33 @@ describe("Fase 2B · Centro Único de Avisos, Onboarding 20 s y Glosario Inline"
     await act(async () => {
       root.unmount();
     });
+
+    const emptyDataset = { ...dataset, leagues: [] };
+    const fallbackRoot = createRoot(container as unknown as Element);
+    await act(async () => {
+      fallbackRoot.render(
+        <PlatformProvider dataset={emptyDataset} initialRole="member" accountsEnabled={true}>
+          <OnboardingSurfaceV4 hasSession={true} />
+        </PlatformProvider>,
+      );
+    });
+
+    const fallbackButtons = container.querySelector("[data-onboarding-leagues]")!.querySelectorAll("button");
+    expect(fallbackButtons).toHaveLength(8);
+    expect(fallbackButtons.filter((b) => b.getAttribute("aria-pressed") === "true")).toHaveLength(3);
+    expect(container.textContent).toContain("3 ligas activas");
+
+    const nbaButton = fallbackButtons.find((b) => b.getAttribute("data-league-id") === "nba");
+    expect(nbaButton).toBeDefined();
+    await act(async () => {
+      nbaButton!.dispatchEvent(new Event("click", { bubbles: true, cancelable: true }));
+    });
+    expect(nbaButton!.getAttribute("aria-pressed")).toBe("true");
+    expect(container.textContent).toContain("4 ligas activas");
+
+    await act(async () => {
+      fallbackRoot.unmount();
+    });
   });
 
   it("GlossaryHint define los 5 términos, abre al clic y cierra con Escape y clic fuera sin useEffect", async () => {
@@ -860,13 +887,31 @@ describe("Fase 2B · Centro Único de Avisos, Onboarding 20 s y Glosario Inline"
     });
     expect(trigger!.getAttribute("aria-expanded")).toBe("true");
 
+    const closeBtn = panel!.querySelector("[data-glossary-close]");
+    expect(closeBtn).not.toBeNull();
+    const closeSvg = closeBtn!.querySelector("svg");
+    expect(closeSvg).not.toBeNull();
+    expect(closeSvg!.getAttribute("stroke")).toBe("currentColor");
+
+    await act(async () => {
+      closeBtn!.dispatchEvent(new Event("click", { bubbles: true, cancelable: true }));
+    });
+    expect(trigger!.getAttribute("aria-expanded")).toBe("false");
+    expect(panel!.getAttribute("data-open")).toBe("false");
+    expect(trigger!.focusCount).toBeGreaterThanOrEqual(1);
+
+    await act(async () => {
+      trigger!.dispatchEvent(new Event("click", { bubbles: true, cancelable: true }));
+    });
+    expect(trigger!.getAttribute("aria-expanded")).toBe("true");
+
     await act(async () => {
       const esc = new Event("keydown", { bubbles: true, cancelable: true });
       Object.assign(esc, { key: "Escape" });
       panel!.dispatchEvent(esc);
     });
     expect(trigger!.getAttribute("aria-expanded")).toBe("false");
-    expect(trigger!.focusCount).toBeGreaterThanOrEqual(1);
+    expect(trigger!.focusCount).toBeGreaterThanOrEqual(2);
 
     await act(async () => {
       root.unmount();
@@ -969,16 +1014,32 @@ describe("Fase 2B · Centro Único de Avisos, Onboarding 20 s y Glosario Inline"
       path.join(REPO_ROOT, "apps/web/app/alerts-referees.css"),
       "utf8",
     );
+    const onboardingPageSrc = fs.readFileSync(
+      path.join(REPO_ROOT, "apps/web/app/onboarding/page.tsx"),
+      "utf8",
+    );
+
+    expect(onboardingPageSrc).toContain('import "../public-surfaces.css"');
+    expect(onboardingPageSrc).toContain("state.dataset.leagues");
+    expect(onboardingPageSrc).not.toMatch(/leagues:\s*\[\]/);
+    expect(onboardingPageSrc).toContain("games: []");
 
     expect(glossarySrc).not.toMatch(/\buse(?:Layout)?Effect\s*\(/);
     expect(glossarySrc).not.toMatch(/backdrop-filter|backdrop-blur/i);
     expect(glossarySrc).not.toMatch(/\bas\s+any\b|\bas\s+unknown\s+as\b/);
     expect(glossarySrc).not.toMatch(/(?<![.\w$])Number\s*\(/);
+    expect(glossarySrc).toContain('stroke="currentColor"');
+    expect(glossarySrc).toContain("text-[var(--pl-text-secondary)]");
+    expect(glossarySrc).toContain("hover:text-[var(--pl-text)]");
+    expect(glossarySrc).toContain("hover:bg-[var(--pl-surface-hover)]");
 
     expect(appLayout).toContain("../shell-ergonomics.css");
     expect(shellCss).toContain(".pl-avisos-bar");
     expect(shellCss).toContain(".pl-avisos-tab");
     expect(shellCss).toContain(".pl-glossary-popover");
+    expect(shellCss).toContain(".pl-glossary-close");
+    expect(shellCss).toContain("color: var(--pl-text-secondary)");
+    expect(shellCss).toContain("background: var(--pl-surface-hover)");
     expect(shellCss).toContain("min-inline-size: 44px");
     expect(shellCss).toContain("min-block-size: 44px");
     expect(shellCss).not.toMatch(/backdrop-filter/i);

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import { formatOddsCaptureEs, type LeagueId } from "@pitchlab/contracts/client";
+import { asLeagueId, formatOddsCaptureEs, type LeagueId } from "@pitchlab/contracts/client";
 import { getTeamColors } from "@pitchlab/sports-assets";
 import { LeagueBadge, TeamBadge } from "../../sports-badges";
 import { formatEdgePts, formatOddsValue } from "../access-guard";
@@ -68,6 +68,23 @@ const POPULAR_MX_LEAGUE_IDS: readonly string[] = [
   "nhl",
 ];
 
+interface OnboardingLeagueOption {
+  readonly league: LeagueId;
+  readonly label: string;
+  readonly logoUrl?: string;
+}
+
+const FALLBACK_POPULAR_MX_LEAGUES: readonly OnboardingLeagueOption[] = Object.freeze([
+  { league: asLeagueId("liga-mx"), label: "Liga MX" },
+  { league: asLeagueId("nfl"), label: "NFL" },
+  { league: asLeagueId("premier-league"), label: "Premier League" },
+  { league: asLeagueId("champions-league"), label: "Champions League" },
+  { league: asLeagueId("laliga"), label: "LaLiga" },
+  { league: asLeagueId("nba"), label: "NBA" },
+  { league: asLeagueId("mlb"), label: "MLB" },
+  { league: asLeagueId("nhl"), label: "NHL" },
+]);
+
 export function OnboardingSurfaceV4({
   hasSession = false,
 }: {
@@ -78,9 +95,11 @@ export function OnboardingSurfaceV4({
   const [showAllLeagues, setShowAllLeagues] = useState<boolean>(false);
   const [showOptionalSettings, setShowOptionalSettings] = useState<boolean>(false);
 
-  const { popularLeagues, extraLeagues } = useMemo(() => {
-    const byId = new Map(dataset.leagues.map((lg) => [String(lg.league), lg]));
-    const popular: typeof dataset.leagues = [];
+  const { popularLeagues, extraLeagues, totalLeagueCount } = useMemo(() => {
+    const sourceLeagues: readonly OnboardingLeagueOption[] =
+      dataset.leagues.length > 0 ? dataset.leagues : FALLBACK_POPULAR_MX_LEAGUES;
+    const byId = new Map(sourceLeagues.map((lg) => [String(lg.league), lg]));
+    const popular: OnboardingLeagueOption[] = [];
     const popularSet = new Set<string>();
     for (const id of POPULAR_MX_LEAGUE_IDS) {
       const match = byId.get(id);
@@ -91,17 +110,26 @@ export function OnboardingSurfaceV4({
     }
     if (popular.length === 0) {
       return {
-        popularLeagues: dataset.leagues.slice(0, 8),
-        extraLeagues: dataset.leagues.slice(8),
+        popularLeagues: sourceLeagues.slice(0, 8),
+        extraLeagues: sourceLeagues.slice(8),
+        totalLeagueCount: sourceLeagues.length,
       };
     }
     return {
       popularLeagues: popular,
-      extraLeagues: dataset.leagues.filter((lg) => !popularSet.has(String(lg.league))),
+      extraLeagues: sourceLeagues.filter((lg) => !popularSet.has(String(lg.league))),
+      totalLeagueCount: sourceLeagues.length,
     };
   }, [dataset.leagues]);
 
   const visibleLeagues = showAllLeagues ? [...popularLeagues, ...extraLeagues] : popularLeagues;
+  const activeFavoriteLeagues = useMemo<readonly LeagueId[]>(
+    () =>
+      favoriteLeagues.length > 0
+        ? favoriteLeagues
+        : popularLeagues.slice(0, 3).map((lg) => lg.league),
+    [favoriteLeagues, popularLeagues],
+  );
 
   useSafeEffect(() => {
     if (!accountsEnabled || typeof window === "undefined") return;
@@ -143,18 +171,21 @@ export function OnboardingSurfaceV4({
   const canFinish = hasAccountSession || unitBankrollAck;
 
   const toggleLeague = (lg: LeagueId) => {
-    if (favoriteLeagues.includes(lg)) {
-      if (favoriteLeagues.length > 1) {
-        setFavoriteLeagues(favoriteLeagues.filter((x) => x !== lg));
+    if (activeFavoriteLeagues.includes(lg)) {
+      if (activeFavoriteLeagues.length > 1) {
+        setFavoriteLeagues(activeFavoriteLeagues.filter((x) => x !== lg));
       }
     } else {
-      setFavoriteLeagues([...favoriteLeagues, lg]);
+      setFavoriteLeagues([...activeFavoriteLeagues, lg]);
     }
   };
 
   const handleFinish = () => {
+    if (favoriteLeagues.length === 0 && activeFavoriteLeagues.length > 0) {
+      setFavoriteLeagues([...activeFavoriteLeagues]);
+    }
     pushToast(
-      `Perfil guardado (${favoriteLeagues.length} ligas · 1.0u = $${unitMxn} MXN simulados).`,
+      `Perfil guardado (${activeFavoriteLeagues.length} ligas · 1.0u = $${unitMxn} MXN simulados).`,
       "success",
     );
     if (accountsEnabled) {
@@ -189,7 +220,7 @@ export function OnboardingSurfaceV4({
                 <span>Configura tu cuenta</span>
               </span>
               <span className="text-xs font-semibold num" style={{ color: "var(--pl-text-muted)" }}>
-                {favoriteLeagues.length} ligas activas · 1.0u = ${unitMxn} MXN
+                {activeFavoriteLeagues.length} ligas activas · 1.0u = ${unitMxn} MXN
               </span>
             </div>
 
@@ -213,7 +244,7 @@ export function OnboardingSurfaceV4({
               </div>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5" data-onboarding-leagues="">
                 {visibleLeagues.map((lg) => {
-                  const active = favoriteLeagues.includes(lg.league);
+                  const active = activeFavoriteLeagues.includes(lg.league);
                   return (
                     <button
                       key={lg.league}
@@ -230,7 +261,7 @@ export function OnboardingSurfaceV4({
                       }}
                     >
                       <span className="flex items-center gap-2 min-w-0">
-                        <LeagueBadge league={lg.league} label={lg.label} size={20} />
+                        <LeagueBadge league={lg.league} label={lg.label} logoUrl={lg.logoUrl} size={20} />
                         <span className="text-xs font-bold truncate">{lg.label}</span>
                       </span>
                       {active ? (
@@ -256,7 +287,7 @@ export function OnboardingSurfaceV4({
                     <span>
                       {showAllLeagues
                         ? "Mostrar solo las populares"
-                        : `Ver todas las competencias (${dataset.leagues.length})`}
+                        : `Ver todas las competencias (${totalLeagueCount})`}
                     </span>
                     <MaestroIcon
                       name="chevronDown"

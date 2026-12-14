@@ -1347,7 +1347,8 @@ export function HomeMatchDetailPanel({
     }
   };
 
-  const supportsReferees = Boolean(capability?.providers.referees);
+  const supportsReferees =
+    game.sport === "football" && Boolean(capability?.providers.referees);
   const rawVenueName = preview?.game.venueName ?? (game.venue || null);
   const venueName =
     rawVenueName &&
