@@ -6,7 +6,6 @@ import { isPickUnlocked } from "../../access-guard";
 import { resolvePreferredBookQuote } from "../../bookmakers";
 import { MaestroIcon } from "../../components/MaestroPrimitives";
 import {
-  MATCH_PICK_GROUP_LABELS,
   MATCH_PICK_GROUP_ORDER,
   buildEnrichedMatchPicks,
   type MatchPickMarketGroupKey,
@@ -626,7 +625,7 @@ export function MatchPicksEvidenceBoard({
         <div className="min-w-0">
           <h2 className="m-0 text-lg font-extrabold">Picks y evidencia del modelo</h2>
           <p className="m-0 text-xs mt-0.5" style={{ color: "var(--pl-text-muted)" }}>
-            Evidencia real por ventana, probabilidad Spacetime, momio justo y comparativa de casas.
+            Rachas recientes, probabilidad del modelo, momio justo y momios de cada casa.
           </p>
         </div>
         <span className="pl-pill text-xs num">
@@ -667,8 +666,8 @@ export function MatchPicksEvidenceBoard({
             aria-label="Ordenar selecciones"
           >
             <option value="recomendados">Recomendados</option>
-            <option value="valor">Valor real EV+</option>
-            <option value="prob">Probabilidad Spacetime</option>
+            <option value="valor">Valor</option>
+            <option value="prob">Probabilidad del modelo</option>
             <option value="movimiento">Movimiento de línea</option>
             <option value="tasa">Mayor tasa real</option>
           </select>
@@ -681,7 +680,7 @@ export function MatchPicksEvidenceBoard({
             aria-pressed={onlyValue}
             onClick={() => setOnlyValue((v) => !v)}
           >
-            Solo EV+
+            Solo con valor
           </button>
         ) : null}
       </div>

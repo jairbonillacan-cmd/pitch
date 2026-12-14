@@ -1680,7 +1680,7 @@ export function PlayerProfileClubView({
                         </div>
                       ) : (
                         <p className="pl-pb-comparator-hint">
-                          Ingresa el momio de tu casa para calcular EV+ frente al momio justo de
+                          Escribe el momio de tu casa para ver si paga más que el momio justo de
                           esta línea ({activeLabLine.toFixed(1)} {activeLabSeries.unit}).
                         </p>
                       )}

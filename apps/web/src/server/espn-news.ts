@@ -856,23 +856,6 @@ export async function resolveVerifiedNewsArticleSummary(
   store.summaries.set(cacheKey, { fetchedAtMs: nowMs, summary });
   return summary;
 }
-
-export async function resolveVerifiedNewsArticleUrl(
-  league: ProductLeague,
-  articleId: string,
-  fetcher?: NewsFetcher,
-): Promise<string | null> {
-  const opaqueId = parseOpaqueNewsId(articleId);
-  if (!opaqueId) return null;
-  const store = getCacheStore();
-  let entry: LeagueCacheEntry | null | undefined = store.entries.get(league);
-  if (!entry || !entry.urlsByOpaqueId.has(opaqueId)) {
-    entry = await loadOrRefreshFeed(league, fetcher);
-  }
-  const url = entry?.urlsByOpaqueId.get(opaqueId);
-  return isValidEspnArticleUrl(url) ? url : null;
-}
-
 export function clearEspnNewsCacheForTest(): void {
   const store = getCacheStore();
   store.entries.clear();

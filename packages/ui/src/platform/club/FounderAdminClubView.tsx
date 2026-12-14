@@ -633,7 +633,7 @@ export function FounderAdminClubView({
             <div className="pl-ta-header-actions">
               <span className="pl-ta-badge num" data-tone="success">
                 <MaestroIcon name="activity" size={13} />
-                <span>5 motores Spacetime en línea</span>
+                <span>5 motores en línea</span>
               </span>
             </div>
           </header>
@@ -777,7 +777,7 @@ export function FounderAdminClubView({
               </SofascoreCard>
 
               <SofascoreCard
-                title="Motores Spacetime Suite · Telemetría"
+                title="Motores · Estado"
                 meta={
                   <span className="num">
                     {SPACETIME_METRICS_HEADLINE.historicalMatches} hist. · {dataCutLabel}
@@ -785,7 +785,7 @@ export function FounderAdminClubView({
                 }
               >
                 <SofascoreTable
-                  caption="Estado de los 5 motores Spacetime Suite"
+                  caption="Estado de los 5 motores"
                   columns={engineColumns}
                   rows={SPACETIME_ENGINES}
                   rowKey={(eng) => eng.key}

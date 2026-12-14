@@ -25,6 +25,7 @@ import {
   usePlatformCore,
 } from "../platform-provider";
 import type { MatchPick, PlatformGame } from "../types";
+import { publicEngineLabel } from "../engine-label";
 import { CrestPedestal, MaestroIcon } from "./MaestroPrimitives";
 
 export const MultiPickRow = React.memo(function MultiPickRow({
@@ -108,7 +109,7 @@ export const MultiPickRow = React.memo(function MultiPickRow({
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className={riskBadgeClass} title={pick.engineName}>
+          <span className={riskBadgeClass} title={publicEngineLabel(pick.engineName)}>
             {pick.categoryLabel}
           </span>
           {pick.isDailyOpenPromo ? (
@@ -290,15 +291,17 @@ export const MatchTicketCard = React.memo(function MatchTicketCard({
 
   const inParlay = useIsPickInParlay(mainPick?.id);
 
-  const shortEngineLabel = mainPick
-    ? mainPick.engineName.replace("PitchLab ", "")
-    : game.sport === "american-football"
-      ? "Minkowski v5.1"
-      : game.sport === "basketball"
-        ? "Motor NBA"
-        : game.sport === "ice-hockey"
-          ? "Motor NHL"
-          : "Tachyon v5.1";
+  const shortEngineLabel = publicEngineLabel(
+    mainPick
+      ? mainPick.engineName
+      : game.sport === "american-football"
+        ? "Minkowski"
+        : game.sport === "basketball"
+          ? "NBA"
+          : game.sport === "ice-hockey"
+            ? "NHL"
+            : "Tachyon",
+  );
 
   const handleOpenStudio = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
@@ -513,7 +516,7 @@ export const MatchTicketCard = React.memo(function MatchTicketCard({
                 style={{ color: "var(--pl-brand)" }}
               >
                 <MaestroIcon name="lock" size={12} />
-                <span>Picks listos en Spacetime Suite</span>
+                <span>Picks listos para socios</span>
               </span>
               <span className="locked-redact block mt-0.5" aria-hidden="true">
                 Pick principal oculto

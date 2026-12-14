@@ -969,7 +969,6 @@ function TeamStatsSection({
   const unit = sportScoringUnit(sport);
   const hasDraw = sportHasDraw(sport);
   const dec = unit.decimals === 0 ? 1 : unit.decimals;
-  const maxPtsPerGame = hasDraw ? 3 : 2;
 
   interface StatsSplitRow {
     id: string;

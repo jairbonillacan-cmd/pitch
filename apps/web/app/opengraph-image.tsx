@@ -12,16 +12,16 @@ export const contentType = OG_CARD_CONTENT_TYPE;
 
 export default function HomeOpenGraphImage() {
   return renderEditorialOgCard({
-    eyebrow: "Análisis cuantitativo deportivo",
-    badge: "MODELO CALIBRADO",
+    eyebrow: "Probabilidad deportiva",
+    badge: "7 DÍAS GRATIS",
     title: "Lo más probable de cada partido, con su momio justo.",
     subtitle:
-      "Compara nuestra estimación previa contra la cuota de tu casa y lleva un récord auditable antes del saque.",
+      "Compara nuestra probabilidad con el momio de tu casa y lleva tu récord, registrado antes del partido.",
     stats: [
       { label: "Cobertura", value: "5 deportes", tone: "accent" },
       { label: "Ligas", value: "57 activas" },
-      { label: "Auditoría", value: "Pública", tone: "success" },
-      { label: "Registro", value: "Sellado" },
+      { label: "Historial", value: "Público", tone: "success" },
+      { label: "Registro", value: "Antes del inicio" },
     ],
     footnote: "pitchlab.mx",
   });

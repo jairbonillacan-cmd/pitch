@@ -2,27 +2,19 @@
 
 import React, { Suspense, lazy, useId, useMemo, useRef, useState } from "react";
 import {
-  COMPETITION_BY_ID,
-  canonicalGameHref,
   canonicalTeamHref,
   getLeagueCapability,
-  isBlockedMarketQuoteBook,
   isKnockoutCupCompetition,
   isLivePhaseActive,
   isNationalCompetition,
-  isPermittedMarketQuoteBook,
-  isSafePublicLabel,
-  parseStrictFiniteNumber,
   sportForLeague,
   sportHasDraw,
   sportScoringUnit,
   type LeagueId,
   type LiveScoreboardEntry,
-  type PlatformSport,
   type StandingRow,
 } from "@pitchlab/contracts";
 import {
-  SofascoreCard,
   SofascoreEmptyState,
   SofascoreTabs,
   type SofascoreTabItem,
@@ -33,13 +25,7 @@ import {
   usePackIconBase,
 } from "../../../pack-icon-theme";
 import { LeagueBadge, TeamBadge } from "../../../sports";
-import {
-  formatOddsValue,
-  isPickUnlocked,
-  isPreGameIntelUnlocked,
-} from "../../access-guard";
 import { AtomicFormStrip } from "../../atomic/AtomicFormStrip";
-import { normalizeBookKey, resolvePreferredBookQuote } from "../../bookmakers";
 import { MaestroIcon } from "../../components/MaestroPrimitives";
 import { MatchList } from "../../components/MatchList";
 import { PlLeagueSelect } from "../../components/PlSelect";
@@ -53,17 +39,11 @@ import type {
   LeagueNewsArticleSummary,
   LeagueNewsCategory,
   LeagueNewsItem,
-  PlatformGame,
-  PlatformLeagueSummary,
-  ViewerRole,
 } from "../../types";
 import { useFollowedTopics } from "../followed-topics";
 import { groupMatchesByDayAndLeague, shortDateLabel } from "../home/home-model";
-import type { LeagueRefereeRankingData, RefereeProfileTier } from "../RefereesClubView";
+import type { RefereeProfileTier } from "../RefereesClubView";
 import type {
-  LeagueAttackDefenseTeamData,
-  LeagueKnockoutBracketData,
-  LeagueStandingsSplitsData,
   StandingsSplitKey,
   StandingsSplitRow,
 } from "../StandingsBracketsSection";
@@ -71,7 +51,6 @@ import {
   resolveLeagueStandingsZones,
   resolveLeagueTieBreakers,
   type LeagueStandingsMeta,
-  type LeagueStandingsSplitMeta,
 } from "./league-standings-zones";
 
 const LazyKnockoutBracketSvgPanel = lazy(() =>
@@ -116,11 +95,8 @@ import {
   LEAGUE_SPORT_CRUMB,
   NEWS_CATEGORY_FILTERS,
   buildFallbackLeagueNews,
-  extractRoundOrder,
-  formatSlashDateFull,
   groupLeagueCompactMatches,
   normalizeLeagueSection,
-  resolveFeaturedOutcomeBookQuote,
   safePublicText,
   scrollLeagueTabIntoView,
   type LeagueAttackDefenseTableData,
@@ -1778,7 +1754,7 @@ export function LeagueHubClubView({
                         ) : (
                           <SofascoreEmptyState
                             title="Sin marcadores cerrados aún"
-                            description="Aún no hay marcadores cerrados (FT) registrados en este corte de la jornada."
+                            description="Todavía no hay partidos terminados en esta jornada."
                           />
                         )}
                       </div>
@@ -2065,10 +2041,10 @@ export function LeagueHubClubView({
                               </h2>
                               <p className="pl-lh-muted-note">
                                 {enrichment?.refereeRanking
-                                  ? `Promedio ajustado por muestra (κ = ${enrichment.refereeRanking.kappa}) frente a la media de la liga (${enrichment.refereeRanking.leagueMeanYellow.toFixed(2)} amar./p).`
+                                  ? `Amarillas por partido, ajustadas por número de partidos, contra la media de la liga (${enrichment.refereeRanking.leagueMeanYellow.toFixed(2)} por partido).`
                                   : leagueReferees[0]
-                                    ? `Promedio de amarillas ajustado por muestra frente a la media (${leagueReferees[0].leagueMeanYellow.toFixed(2)} amar./p).`
-                                    : "Índice disciplinario arbitral de la competición."}
+                                    ? `Amarillas por partido contra la media de la liga (${leagueReferees[0].leagueMeanYellow.toFixed(2)} por partido).`
+                                    : "Tarjetas por partido de cada árbitro de la liga."}
                               </p>
                             </div>
                             <a

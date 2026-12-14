@@ -142,7 +142,7 @@ function TopPicksRail({
           <span className="pl-pill pl-pill--success num">Top {items.length}</span>
         </div>
         <span className="text-xs leading-relaxed" style={{ color: "var(--pl-text-muted)" }}>
-          Las selecciones principales más sólidas del modelo hoy.
+          Las selecciones de hoy con mayor probabilidad.
         </span>
       </div>
       <div className="flex flex-col gap-2.5">

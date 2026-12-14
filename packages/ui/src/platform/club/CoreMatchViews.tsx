@@ -126,8 +126,8 @@ export function MatchStudioClubView({
   liveDetailOverride?: LiveMatchDetail | null;
   initialTab?: MatchTabKey;
 }): React.JSX.Element {
-  const { dataset, viewerRole, viewerIdentity, hasAccountSessionAuth, oddsFormat, upgradeHref } = usePlatformCore();
-  const { setSelectedTipsterPickId, sealPickToJournal, addPickToParlay, removePickFromParlay, openComposer, navigateTo, pushToast } = usePlatformActions();
+  const { dataset, viewerRole, viewerIdentity, oddsFormat, upgradeHref } = usePlatformCore();
+  const { addPickToParlay, removePickFromParlay, openComposer, navigateTo, pushToast } = usePlatformActions();
   const { parlaySummary } = useParlayState();
   const journal = useJournalEntries();
 
@@ -475,7 +475,7 @@ export function MatchStudioClubView({
                       Factores del partido
                     </h2>
                     <p className="m-0 text-xs mt-0.5" style={{ color: "var(--pl-text-muted)" }}>
-                      Señales cuantitativas que explican las probabilidades del modelo.
+                      Los datos detrás de las probabilidades del modelo.
                     </p>
                   </div>
                 </div>

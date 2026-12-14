@@ -377,7 +377,7 @@ describe("Kit Base de Primitivas Neutrales (.pl-sf-*) y Botón 3 Jerarquías", (
         <StandingsBracketsSection />
       </div>,
     );
-    expect(stubsHtml).toContain("Verificación Spacetime");
+    expect(stubsHtml).toContain("Verificador de recibos");
     expect(stubsHtml).toContain("Alertas de mercado");
     expect(stubsHtml).toContain("Árbitros");
     expect(stubsHtml).toContain("Tabla y llaves");

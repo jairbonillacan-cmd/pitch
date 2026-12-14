@@ -1,45 +1,28 @@
-import fs from "node:fs";
 import path from "node:path";
 import { cache } from "react";
-import { z } from "zod";
 import {
   COMPETITION_BY_ID,
   FORBIDDEN_PROVIDER_TOKENS,
-  LeagueInjuriesFileSchema,
-  MAX_POSITIVE_DECIMAL_ODDS,
-  TIER1_LEAGUE_IDS,
   canonicalGameHref,
   canonicalGameSlug,
   cleanTeamRouteSlug,
   getLeagueCapability,
   isOverdueEvent,
   isTier1League,
-  isBlockedMarketQuoteBook,
-  isPermittedMarketQuoteBook,
   isSafePublicLabel,
   parseCanonicalPublicSlug,
   sportScoringUnit,
-  type LeagueSquadsFile,
   type PlatformSport,
   type StandingRow,
-  type TeamInjuryEntry,
-  type TeamSquadEntry,
 } from "@pitchlab/contracts";
-import { resolvePersonPhotoUrl } from "@pitchlab/sports-assets";
 import { redactDatasetForVisitor } from "@pitchlab/ui/access-guard";
-import { ALLOWED_BOOKMAKER_IDS } from "@pitchlab/ui/bookmakers";
 import {
   catalogCategoryToLegacyFilter,
   selectPicksOfTheDay,
   type CatalogPickItem,
-  type FootballPlayerMatchLog,
-  type FootballPlayerPropCandidateInput,
   type GamePreviewPayload,
   type MarketFamilyId,
   type MatchPicksCatalog,
-  type NbaPlayerMatchLog,
-  type NbaPlayerPropCandidateInput,
-  type NbaPlayerPropStatKey,
   type PickLabMatchBar,
   type PickLabResponsePayload,
   type ScreenerApiResponse,
@@ -49,7 +32,6 @@ import type { ViewerIdentity } from "@pitchlab/ui/platform-provider";
 import type {
   MatchIntelligenceV5View,
   MatchOutlookSummary,
-  MatchPick,
   PaymentMode,
   PlatformDataset,
   PlatformGame,
@@ -62,24 +44,17 @@ import type {
 import { paymentMode } from "./billing/payment-mode";
 import {
   CORE_SHELL_LEAGUES,
-  INITIAL_SHELL_MAX_BYTES,
-  INITIAL_SHELL_MAX_GAMES,
   collectPromoGameIds,
   compareLeagueKickoffPriority,
   compareShellGamePriority,
   enforceStage1ByteBudget,
-  filterTeamsForGames,
   mxDayId,
   projectBaseExtendGame,
-  projectBaseExtendPick,
   projectExtendShellDataset,
   projectShellGame,
-  projectShellPick,
   splitInitialShellDataset,
   withoutGameDetail,
-  type ExtendedShellGameWire,
   type ExtendedShellPayload,
-  type ExtendedShellPickWire,
 } from "./platform-shell-projection";
 
 export {
@@ -88,12 +63,12 @@ export {
   type ExtendedShellPayload,
 };
 import { getViewerAccess, type ViewerAccess } from "./viewer-access";
-import { buildSpacetimeSignals, isMarketFresh } from "./spacetime";
+import { buildSpacetimeSignals } from "./spacetime";
 import { buildMatchDetailV5 } from "./spacetime-v5";
 import { resolveServerFrozenMainPick } from "./frozen-picks";
 import { applyOutlook, outlookDetailFor } from "./outlook";
 import { logSecurityEvent } from "./safe-logger";
-import { BoundedStampCache, safeStatMtimeMs } from "./perf-cache";
+import { BoundedStampCache } from "./perf-cache";
 import {
   buildDerivedFootballFallbackRows,
   buildDerivedUsSportRows,
@@ -106,13 +81,10 @@ import { buildServerMatchPicksCatalog } from "./picks-catalog";
 import { loadLeagueRefereeRanking, slugifyRefereeName } from "./referees";
 import { buildLeagueStandingsSplits } from "./standings-brackets";
 import {
-  FOOTBALL_STARTER_MIN_MINUTES,
-  NBA_STARTER_MIN_MINUTES,
   buildAvailableLines,
   historyToLabBars,
   historyToRecentRows,
   normalizeSearchToken,
-  parseStatNumeric,
   playerRecentGamesToLabBars,
   type CachedTeamHistoryEntry,
 } from "./pick-lab-bars";
@@ -127,7 +99,6 @@ import {
 import {
   findLeagueForGameIdInSnapshots,
   getSnapshotsRootStamp,
-  LEAGUE_LABELS,
   loadAllActiveLeagueSnapshots,
   loadLeagueSnapshotEnvelope,
   loadSelectedLeagueSnapshots,
@@ -1196,13 +1167,6 @@ function getOrBuildSingleLeagueBundle(league: ProductLeague): DatasetMemoBundle 
   });
   return singleLeagueBundleCache.set(league, resolvedLeagueStamp, singleBundle);
 }
-
-export function upcomingOnly(dataset: PlatformDataset): PlatformDataset {
-  const upcoming = dataset.games.filter((g) => g.status !== "FT");
-  return upcoming.length > 0 ? { ...dataset, games: upcoming } : dataset;
-}
-
-
 export function upcomingPlusRecentFinished(
   dataset: PlatformDataset,
   maxFinished = 12,
@@ -1399,12 +1363,6 @@ export function loadShellPlayerProps(options?: { fullAccess?: boolean }): Player
 }
 
 
-function collectOpenPromoPickIds(dataset: PlatformDataset): ReadonlySet<string> {
-  const ids = new Set<string>();
-  if (dataset.dailyPromoPickId) ids.add(dataset.dailyPromoPickId);
-  if (dataset.tipsterWeeklyPickId) ids.add(dataset.tipsterWeeklyPickId);
-  return ids;
-}
 
 function getOrBuildEnrichedCatalogForGame(
   bundle: DatasetMemoBundle,
@@ -2579,13 +2537,6 @@ async function loadGameDetailInternal(
   };
 }
 
-async function loadGameDetailForAccess(
-  gameId: string,
-  hasSession: boolean,
-): Promise<PlatformGameDetail | null> {
-  const bundle = resolveBundleForGameId(gameId);
-  return loadGameDetailInternal(bundle, gameId, hasSession);
-}
 
 export async function loadGameDetail(gameId: string): Promise<PlatformGameDetail | null> {
   const [bundle, access] = await Promise.all([

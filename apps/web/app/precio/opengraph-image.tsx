@@ -7,7 +7,7 @@ import {
 
 export const runtime = "nodejs";
 export const revalidate = 3600;
-export const alt = "Pase PitchLab Ultra — Acceso total con 7 días de prueba gratis";
+export const alt = "Pase PitchLab Ultra con 7 días de prueba gratis";
 export const size = OG_CARD_SIZE;
 export const contentType = OG_CARD_CONTENT_TYPE;
 
@@ -15,9 +15,9 @@ export default function PrecioOpenGraphImage() {
   return renderEditorialOgCard({
     eyebrow: "Pase PitchLab Ultra",
     badge: "7 DÍAS SIN TARJETA",
-    title: "Acceso completo a probabilidades, momio justo y comparativa multi-casa.",
+    title: `Todos los partidos, mercados y parlays por $${MEMBERSHIP_SPEC.monthlyMxn} al mes.`,
     subtitle:
-      "Precios en pesos mexicanos con IVA incluido, CFDI bajo solicitud y activación vía SPEI.",
+      "IVA incluido, factura CFDI si la pides y pago por transferencia SPEI.",
     stats: [
       { label: "Plan mensual", value: `$${MEMBERSHIP_SPEC.monthlyMxn} MXN`, tone: "accent" },
       {

@@ -15,7 +15,7 @@ export const SPACETIME_METRICS_HEADLINE = {
   postMatchData: "Cero",
   telemetryPoints: "108,167",
   closingLineBeatPct: "+1.35 %",
-  calibrationError: "< 0.02 ECE",
+  calibrationError: "< 2 pts",
   retrainSchedule: "Recalibración en laboratorio con validación fuera de muestra",
   activeLeaguesCount: 7,
   picksPerMatchRange: "3 a 5",
@@ -57,7 +57,7 @@ export const SPACETIME_ENGINES: readonly SpacetimeEngineSpec[] = [
     summary:
       "Mezcla la probabilidad de Tachyon con el mercado sin margen de la casa y corrige el sesgo del público en Liga MX.",
     inputsLabel:
-      "Mejor log-loss que el momio de cierre en 16,126 partidos 2024–25 (IC 95 % sin cruzar cero).",
+      "Pronosticó mejor que el momio de cierre en 16,126 partidos de 2024–25.",
     proofFigure: "16,126",
     proofTone: "neutral",
     proofContext: "partidos donde pronosticó mejor que el momio de cierre",
@@ -94,9 +94,9 @@ export const SPACETIME_ENGINES: readonly SpacetimeEngineSpec[] = [
     roleLabel: "Momio justo y ventaja",
     colorVar: "var(--engine-geodesic)",
     readsText:
-      "Quita el margen de la casa, calcula la ventaja contra el momio real y solo la marca si el dinero grande no va en contra.",
+      "Quita el margen de la casa, calcula la ventaja contra el momio real y solo la marca si el mercado no se mueve en contra.",
     summary:
-      "Quita el margen de la casa, calcula la ventaja contra el momio real y solo marca valor cuando el dinero institucional no va en contra.",
+      "Quita el margen de la casa, calcula la ventaja contra el momio real y solo marca valor si el mercado no se mueve en contra.",
     inputsLabel: "3,670 momios evaluados fuera de muestra.",
     proofFigure: "3,670",
     proofTone: "neutral",
@@ -120,7 +120,7 @@ export const SPACETIME_ENGINES: readonly SpacetimeEngineSpec[] = [
     inputsLabel: "Solo usa números de los motores; si un dato falta, lo dice.",
     proofFigure: "0",
     proofTone: "neutral",
-    proofContext: "datos inventados: si falta uno, lo dice",
+    proofContext: "datos inventados: si falta uno, lo avisa",
     retrainCadence: "Se genera con cada corte de datos.",
   },
 ] as const;
@@ -193,7 +193,7 @@ export const SPACETIME_VS_TIPSTER_ROWS: readonly SpacetimeVsTipsterRow[] = [
   },
   {
     criterion: "Historial",
-    pitchlab: "Inmutable desde antes del partido, con fallos",
+    pitchlab: "Fijo desde antes del partido, con aciertos y fallos",
     tipster: "Difícil de verificar",
   },
   {
@@ -281,7 +281,7 @@ export const TIPSTER_CREATORS: readonly TipsterCreator[] = [
     weeklyPickSlug: "carlos-sem",
     weeklyPickGameId: "",
     weeklyPickThesis:
-      "Cruce con diferencial claro en generación ofensiva local según Tachyon v3.0 y confirmación de cuadro titular en Cortex IA.",
+      "El local genera más ataque según Tachyon y Cortex IA confirma la alineación titular.",
   },
   {
     isExample: true,
@@ -386,7 +386,7 @@ export const INITIAL_SOCIAL_POSTS: readonly SocialPost[] = [
         authorName: "Jair R.",
         verifiedBadge: "+9.2u · Ventaja +2.8 %",
         createdAt: "Hace 20 min",
-        body: "Registrado en mi bitácora a −112 antes del ajuste de línea en Motor Spacetime.",
+        body: "Registrado en mi bitácora a −112 antes de que se moviera la línea.",
       },
     ],
   },
@@ -422,7 +422,7 @@ export const INITIAL_SOCIAL_POSTS: readonly SocialPost[] = [
     pickBadge: "Pick principal · 2.0u · Cumplido",
     originType: "Spacetime Suite",
     createdAt: "Ayer · Cumplido",
-    body: "Registrado 2 horas antes del silbatazo inicial siguiendo la señal de Singularity v3.0. Cero edición posterior al partido y superando el momio de cierre por +3.8 %.",
+    body: "Lo registré 2 horas antes del inicio con la señal de Singularity. No lo edité después y le gané al momio de cierre por 3.8 %.",
     likes: 31,
     comments: [
       {
@@ -431,7 +431,7 @@ export const INITIAL_SOCIAL_POSTS: readonly SocialPost[] = [
         authorName: "Sofía Méndez",
         verifiedBadge: "+18.4u · Ventaja +4.2 %",
         createdAt: "Ayer",
-        body: "Cumplido y con ventaja frente al momio de cierre verificada en bitácora.",
+        body: "Se cumplió, y la bitácora confirma que le gané al momio de cierre.",
       },
     ],
   },

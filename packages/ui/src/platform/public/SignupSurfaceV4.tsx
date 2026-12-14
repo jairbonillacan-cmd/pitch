@@ -34,8 +34,6 @@ import {
 } from "./email-confirmation";
 
 import {
-  buildLocalHandleSuggestions,
-  handleSuggestionQueryFromBases,
   normalizeSignupHandle,
   SIGNUP_HANDLE_PATTERN,
   useHandleAvailability,

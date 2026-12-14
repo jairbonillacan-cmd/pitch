@@ -435,7 +435,7 @@ test.describe("PitchLab v4 Liquid Glass & Spacetime Suite E2E", () => {
     expect(tipsterPublicA11y.violations).toEqual([]);
 
     // Visitar /app sin cookie redirige a /login?next=%2Fapp
-    await page.goto("/app", { waitUntil: "domcontentloaded" });
+    await page.goto("/app", { waitUntil: "load" });
     await expect(page).toHaveURL(/\/login\?next=%2Fapp/);
 
     await page.screenshot({
@@ -640,7 +640,7 @@ test.describe("PitchLab v4 Liquid Glass & Spacetime Suite E2E", () => {
       await bundesligaTab.click();
     } else {
       const exploreAllLeaguesBtn = page
-        .getByRole("button", { name: /Explorar todas las ligas por región|Ver todas/i })
+        .getByRole("button", { name: /Todas las ligas|Ver todas/i })
         .first();
       if ((await exploreAllLeaguesBtn.count()) > 0 && (await exploreAllLeaguesBtn.isVisible())) {
         await exploreAllLeaguesBtn.click();

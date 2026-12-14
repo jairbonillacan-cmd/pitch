@@ -4,8 +4,6 @@ import React, { useMemo, useState } from "react";
 import {
   canonicalGameHref,
   canonicalTeamHref,
-  LIVE_PHASE_LABEL_ES,
-  isLiveCapableLeague,
   isLivePhaseActive,
   type LiveAveragePosition,
   type LiveIncident,
@@ -26,15 +24,12 @@ import { handleRovingTablistKeyDown, sanitizeInternalHref } from "../navigation-
 import {
   useOptionalPlatformActions,
   useOptionalPlatformCore,
-  usePlatformActions,
-  usePlatformCore,
 } from "../platform-provider";
 import type { PlatformGame } from "../types";
 import { LiveStatBars, MomentumChart, XgRaceChart } from "./live-charts";
 import { FollowControl, LivePhaseBadge, formatLivePhaseText } from "./LiveMatchControls";
 import { LiveScoreTelemetry } from "./LiveScoreTelemetry";
 import { LiveWinProbBar } from "./LiveWinProbBar";
-import { useLiveMatch, useLiveScoreboard } from "./live-store";
 
 export { FollowControl, LivePhaseBadge };
 
@@ -664,32 +659,6 @@ export function LiveMatchPanelView({
     </section>
   );
 }
-
-export function LiveMatchPanel({
-  game,
-  hideMomentum = false,
-  hideScoreboard = false,
-}: {
-  game: PlatformGame;
-  hideMomentum?: boolean;
-  hideScoreboard?: boolean;
-}): React.JSX.Element | null {
-  const supported = isLiveCapableLeague(game.league);
-  const snap = useLiveMatch(game.id, supported);
-  if (!supported) return null;
-  return (
-    <LiveMatchPanelView
-      game={game}
-      detail={snap.data}
-      loading={snap.loading}
-      error={snap.error}
-      showFollow={false}
-      hideMomentum={hideMomentum}
-      hideScoreboard={hideScoreboard}
-    />
-  );
-}
-
 export interface LiveScoreboardViewProps {
   board: LiveScoreboard | null;
   games: readonly PlatformGame[];
@@ -759,18 +728,5 @@ export function LiveScoreboardView({ board, games, onOpen, showFollow = true }: 
         ))}
       </ul>
     </section>
-  );
-}
-
-export function LiveScoreboardStrip(): React.JSX.Element | null {
-  const { dataset } = usePlatformCore();
-  const { navigateTo } = usePlatformActions();
-  const snap = useLiveScoreboard(true);
-  return (
-    <LiveScoreboardView
-      board={snap.data}
-      games={dataset.games}
-      onOpen={(g) => navigateTo(canonicalGameHref(g.league, g))}
-    />
   );
 }

@@ -10,7 +10,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Preferencias de avisos y baja · PitchLab",
   description:
-    "Administra qué avisos por correo deseas recibir de tu cuenta de PitchLab o solicita la revocación de envíos opcionales.",
+    "Elige qué avisos por correo recibes de PitchLab o pide que dejemos de enviarte novedades.",
   robots: { index: false, follow: false },
 };
 
@@ -43,9 +43,8 @@ export default async function UnsubscribePreferencesPage(): Promise<React.JSX.El
                 color: "var(--pl-text-secondary)",
               }}
             >
-              Desde las preferencias de tu cuenta (<code>/app/account?tab=prefs</code>) puedes
-              activar o desactivar con un clic cada categoría de alerta sin afectar tu vigencia ni
-              tu bitácora:
+              En las preferencias de tu cuenta puedes activar o apagar cada tipo de aviso. Tu pase y
+              tu bitácora no cambian:
             </p>
             <ul
               style={{
@@ -59,18 +58,17 @@ export default async function UnsubscribePreferencesPage(): Promise<React.JSX.El
               }}
             >
               <li>
-                <strong>Alertas configurables:</strong> alertas de valor, recordatorio 30 minutos
-                antes del partido, resultado de tus picks liquidados y aviso previo de renovación.
+                <strong>Avisos:</strong> alertas de valor, recordatorio 30 minutos antes del
+                partido, resultado de tus picks y aviso antes de la renovación.
               </li>
               <li>
-                <strong>Descanso y Comunidad:</strong> puedes activar <em>Pausar Comunidad</em> o un
-                descanso voluntario de 24 horas, 7 días o 30 días.
+                <strong>Descansos:</strong> puedes pausar Comunidad o tomar un descanso de 24 horas,
+                7 días o 30 días.
               </li>
               <li>
-                <strong>Novedades opcionales y derechos ARCO:</strong> para revocar el envío de
-                novedades opcionales (<code>marketingConsent</code>), la analítica anónima (
-                <code>analyticsConsent</code>) o ejercer tus derechos ARCO conforme a la LFPDPPP,
-                escríbenos desde tu correo registrado a{" "}
+                <strong>Novedades y derechos ARCO:</strong> para dejar de recibir novedades, apagar
+                la analítica anónima o ejercer tus derechos ARCO, escríbenos desde el correo de tu
+                cuenta a{" "}
                 <a href="mailto:soporte@pitchlab.mx">soporte@pitchlab.mx</a>.
               </li>
             </ul>
@@ -86,10 +84,9 @@ export default async function UnsubscribePreferencesPage(): Promise<React.JSX.El
               </a>
             </div>
             <p className="pl-lp-fine" style={{ marginTop: 18, color: "var(--pl-text-muted)" }}>
-              Los correos transaccionales indispensables —enlaces de acceso desde{" "}
-              <code>acceso@pitchlab.mx</code>, entrega de cupones SPEI y comprobantes desde{" "}
-              <code>noreply@pitchlab.mx</code>, o respuestas de seguridad y derechos ARCO— solo se
-              envían cuando tú solicitas o realizas esa operación. Consulta más detalles en el{" "}
+              Los correos necesarios (enlaces de acceso desde <code>acceso@pitchlab.mx</code>,
+              cupones y comprobantes desde <code>noreply@pitchlab.mx</code>, y respuestas de
+              seguridad o ARCO) solo llegan cuando tú haces esa operación. Más detalles en el{" "}
               <a href="/legal/privacidad">Aviso de privacidad</a>.
             </p>
           </div>

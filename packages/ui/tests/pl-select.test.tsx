@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vitest";
-import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { asLeagueId } from "@pitchlab/contracts";
 import { PlLeagueSelect, PlSelect } from "../src/platform";

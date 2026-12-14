@@ -49,7 +49,7 @@ export function resolveBadgeIconSlug(
 
 function resolveBadgeExtendedNote(badgeId: string | undefined, family: string): string {
   if (badgeId === "tipster-verificado") {
-    return "Los tipsters verificados publican pronósticos auditados y sellados antes del inicio de cada encuentro, con historial íntegro e inmutable.";
+    return "Los tipsters verificados registran sus pronósticos antes del inicio de cada partido. Su historial no se puede editar.";
   }
   if (badgeId === "fundador-beta") {
     return "Reconocimiento permanente para quienes formaron parte de la etapa beta fundacional de PitchLab.";
@@ -66,7 +66,7 @@ function resolveBadgeExtendedNote(badgeId: string | undefined, family: string): 
     case "top":
       return "Se otorga a los perfiles con mejor desempeño verificado dentro del periodo.";
     default:
-      return "Insignia oficial del ecosistema PitchLab verificada automáticamente por el sistema.";
+      return "Insignia oficial de PitchLab, asignada automáticamente.";
   }
 }
 

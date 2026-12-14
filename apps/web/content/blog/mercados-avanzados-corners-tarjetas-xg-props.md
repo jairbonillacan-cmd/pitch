@@ -1,6 +1,6 @@
 ---
 title: "Mercados avanzados: cómo leer xG, córners, tarjetas y props"
-description: "Guía práctica para leer xG real, córners, tarjetas con rigor arbitral y props de jugador con muestra suficiente, momio justo y juego responsable."
+description: "Guía práctica para leer xG real, córners, tarjetas según el árbitro y props de jugador con muestra suficiente, momio justo y juego responsable."
 date: 2026-11-20
 category: guias
 tags: [mercados avanzados, xg, corners, tarjetas, arbitros, player props, juego responsable]

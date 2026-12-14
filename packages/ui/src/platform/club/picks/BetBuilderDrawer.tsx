@@ -418,7 +418,7 @@ export function BetBuilderDrawer({
           <section className="pl-bb-focal" aria-label="Detalle del pick seleccionado">
             <div className="pl-bb-focal-top">
               <div className="pl-bb-prob-block num">
-                <span className="pl-bb-metric-label">Probabilidad Spacetime</span>
+                <span className="pl-bb-metric-label">Probabilidad del modelo</span>
                 <strong className="pl-bb-prob-val">{(pick.p * 100).toFixed(1)} %</strong>
                 <PBar p={pick.p} lead={pick.p >= 0.65} />
               </div>

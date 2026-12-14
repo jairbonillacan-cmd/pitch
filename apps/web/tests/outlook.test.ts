@@ -6,7 +6,6 @@ import {
   applyOutlookWithMatchOutlook,
   findOutlook,
   isStaleInflatedFootballOutlook,
-  OUTLOOK_SNAPSHOT_GENERATED_AT,
   outlookDetailFor,
   outlookDetailFromMatchOutlook,
 } from "../src/server/outlook";

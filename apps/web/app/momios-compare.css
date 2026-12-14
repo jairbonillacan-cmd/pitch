@@ -52,21 +52,6 @@
     text-wrap: pretty;
   }
 
-  .pl-mc-anchor-tag {
-    display: inline-flex;
-    align-items: center;
-    min-block-size: 22px;
-    padding: 2px 7px;
-    border-radius: 6px;
-    border: 0;
-    background: var(--pl-pill-brand-bg);
-    color: var(--pl-pill-brand-fg);
-    font-size: 0.7rem;
-    font-weight: 700;
-    line-height: 1.1;
-    white-space: nowrap;
-  }
-
   .pl-mc-hero-actions {
     display: flex;
     flex-wrap: wrap;

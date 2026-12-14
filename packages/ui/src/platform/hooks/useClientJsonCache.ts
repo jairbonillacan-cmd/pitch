@@ -107,25 +107,6 @@ function mapClientHttpError(status: number): string {
   }
   return "No se pudo cargar la información.";
 }
-
-export function resolveShortSwrPolicy(url: string | null | undefined): {
-  staleTimeMs: number;
-  ttlMs: number;
-} | null {
-  if (!url) return null;
-  if (/^\/api\/games\/[^/?#]+\/preview(?:$|\?)/.test(url)) {
-    return { staleTimeMs: 30_000, ttlMs: 180_000 };
-  }
-  if (
-    url.startsWith("/api/picks/screener") ||
-    url.startsWith("/api/picks/lab/") ||
-    url.startsWith("/api/compare")
-  ) {
-    return { staleTimeMs: 25_000, ttlMs: 120_000 };
-  }
-  return null;
-}
-
 function isTypedPayload<T>(value: unknown): value is T {
   return value !== undefined;
 }

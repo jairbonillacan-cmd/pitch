@@ -221,9 +221,9 @@ export const DIRECTION_OPTIONS: ReadonlyArray<{ id: DirectionFilter; label: stri
 
 export const BANDS: ReadonlyArray<{ id: Band; label: string; hint: string }> = [
   { id: "all", label: "Todas", hint: "" },
-  { id: "alta", label: "≥ 70 %", hint: "Probabilidad Spacetime 70 % o más" },
-  { id: "media", label: "55–69 %", hint: "Probabilidad Spacetime 55 a 69 %" },
-  { id: "baja", label: "< 55 %", hint: "Probabilidad Spacetime menor a 55 %" },
+  { id: "alta", label: "≥ 70 %", hint: "Probabilidad del modelo de 70 % o más" },
+  { id: "media", label: "55–69 %", hint: "Probabilidad del modelo de 55 a 69 %" },
+  { id: "baja", label: "< 55 %", hint: "Probabilidad del modelo menor a 55 %" },
 ];
 
 export const PERIOD_OPTIONS: ReadonlyArray<{ id: PeriodFilter; label: string }> = [
@@ -247,7 +247,7 @@ export const POSITION_OPTIONS: ReadonlyArray<{ id: PositionFilter; label: string
 ];
 
 export const MARKET_FAMILY_GROUPS: ReadonlyArray<{ id: LegacyFamilyGroup; label: string }> = [
-  { id: "all", label: "Todos (34 familias)" },
+  { id: "all", label: "Todos los mercados" },
   { id: "resultado", label: "Resultado (1X2 / DC / DNB)" },
   { id: "goles", label: "Goles y totales" },
   { id: "ambos", label: "Ambos anotan y portería" },
@@ -291,8 +291,8 @@ export const GROUP_MODES: ReadonlyArray<{ id: GroupMode; label: string; shortLab
 
 export const SORT_OPTIONS: ReadonlyArray<{ id: ScreenerSortExtended; label: string }> = [
   { id: "recomendados", label: "Recomendados" },
-  { id: "ev", label: "Valor real EV+" },
-  { id: "p", label: "Probabilidad Spacetime" },
+  { id: "ev", label: "Valor" },
+  { id: "p", label: "Probabilidad del modelo" },
   { id: "movimiento", label: "Movimiento de línea" },
   { id: "hora", label: "Próximo inicio" },
   { id: "relevancia", label: "Balance prob. y momio" },
@@ -1251,7 +1251,7 @@ export function marketRowToScreenerPick(game: PlatformGame, m: PlatformMarketRow
     ...(typeof m.line === "number" ? { line: m.line } : {}),
     conflictGroup,
     label: m.label,
-    rationale: `${m.group} · probabilidad calibrada ${(m.p * 100).toFixed(1)} %.`,
+    rationale: `${m.group} · probabilidad del modelo ${(m.p * 100).toFixed(1)} %.`,
     p: m.p,
     fairDecimal: m.fairDecimal,
     fairAmerican: m.fairAmerican,

@@ -22,7 +22,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Alertas de mercado | PitchLab",
   description:
-    "Configura alertas de apertura de línea, movimiento sharp, líneas rezagadas EV+, alineaciones confirmadas y cambios de calendario.",
+    "Recibe avisos cuando abre una línea, se mueve fuerte, una casa paga con valor, se confirma la alineación o cambia el horario.",
 };
 
 const VALID_TRIGGERS: readonly MarketAlertTrigger[] = [

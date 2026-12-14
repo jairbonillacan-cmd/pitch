@@ -863,7 +863,7 @@ export function OddsCompare({
           <span className="caption muted">Diferencia</span>
           <b>
             {diffPp !== null
-              ? `${diffPp >= 0 ? "+" : ""}${diffPp.toFixed(1)} pp`
+              ? `${diffPp >= 0 ? "+" : ""}${diffPp.toFixed(1)} pts`
               : "—"}
           </b>
         </div>

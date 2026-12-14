@@ -1378,7 +1378,7 @@ function evaluateFile(rel, content) {
           hit.line,
           `Jerga matemática o interna prohibida (${hit.value}) en interfaz`,
           "Expone terminología académica o nombres internos erradicados del copy visible (Ola 7 / ADR-061)",
-          "lenguaje editorial claro orientado al usuario (Armador de Parlays, límite de correlación o Motor Spacetime)",
+          "lenguaje editorial claro orientado al usuario (Armador de Parlays, límite de correlación o el nombre público del motor vía publicEngineLabel)",
         ),
       );
     }

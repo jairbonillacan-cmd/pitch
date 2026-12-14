@@ -2203,7 +2203,7 @@ export function AdminPaymentsCouponsSection({
                       description={
                         canFetchAdmin
                           ? "Aún no existen movimientos administrativos registrados."
-                          : "Al iniciar sesión como fundador con PostgreSQL verás aquí la bitácora auditable."
+                          : "Al iniciar sesión como fundador con PostgreSQL verás aquí la bitácora de movimientos."
                       }
                     />
                   }

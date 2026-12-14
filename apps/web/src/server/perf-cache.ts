@@ -132,19 +132,3 @@ export function buildServerTimingHeader(entries: readonly ServerTimingEntry[]): 
   }
   return parts.join(", ");
 }
-
-export async function measureServerStage<T>(
-  stage: string,
-  sink: ServerTimingEntry[],
-  run: () => Promise<T> | T,
-): Promise<T> {
-  const startedAt = nowPerfMs();
-  try {
-    return await run();
-  } finally {
-    const safeStage = sanitizeServerTimingStage(stage);
-    if (safeStage) {
-      sink.push({ stage: safeStage, durationMs: Math.max(0, nowPerfMs() - startedAt) });
-    }
-  }
-}

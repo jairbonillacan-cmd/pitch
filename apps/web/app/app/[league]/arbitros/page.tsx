@@ -55,7 +55,7 @@ export async function generateMetadata({
     normalized;
   return {
     title: `Árbitros · ${leagueLabel} | PitchLab`,
-    description: `Ranking arbitral de ${leagueLabel}: tasas suavizadas de tarjetas amarillas, rojas, penales, faltas y perfil de rigor.`,
+    description: `Árbitros de ${leagueLabel}: tarjetas amarillas y rojas, penales y faltas por partido, y qué tan estrictos son.`,
   };
 }
 

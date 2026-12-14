@@ -934,7 +934,7 @@ function ProfileContent({
             title="Sin picks cerrados todavía"
             description={
               isOwn
-                ? "Registra tu primer pick antes del inicio del partido para comenzar tu historial auditable."
+                ? "Registra tu primer pick antes del inicio del partido para empezar tu historial."
                 : undefined
             }
             actionLabel={isOwn ? "Registra tu primer pick" : undefined}

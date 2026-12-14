@@ -158,7 +158,7 @@ function InteractiveSavedViewsDemo({
             {activeView ? (
               <>
                 Vista activa: <strong style={{ color: "var(--pl-text)" }}>{activeView.name}</strong>
-                {activeView.onlyPositiveEdge ? " · Solo EV+" : ""} · Orden: {activeView.sort}
+                {activeView.onlyPositiveEdge ? " · Solo con valor" : ""} · Orden: {activeView.sort}
               </>
             ) : (
               "Sin vista activa · usando filtros manuales"

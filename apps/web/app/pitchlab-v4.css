@@ -1168,24 +1168,6 @@ body {
   #main > .pl-page-enter > :not(.pl-route-skel) {
     animation: pl-soft-reveal 220ms var(--pl-ease-reveal) backwards;
   }
-  .pl-reveal-stagger > :nth-child(1) {
-    animation: pl-soft-reveal 210ms var(--pl-ease-reveal) 0ms backwards;
-  }
-  .pl-reveal-stagger > :nth-child(2) {
-    animation: pl-soft-reveal 210ms var(--pl-ease-reveal) 28ms backwards;
-  }
-  .pl-reveal-stagger > :nth-child(3) {
-    animation: pl-soft-reveal 210ms var(--pl-ease-reveal) 56ms backwards;
-  }
-  .pl-reveal-stagger > :nth-child(4) {
-    animation: pl-soft-reveal 210ms var(--pl-ease-reveal) 84ms backwards;
-  }
-  .pl-reveal-stagger > :nth-child(5) {
-    animation: pl-soft-reveal 210ms var(--pl-ease-reveal) 112ms backwards;
-  }
-  .pl-reveal-stagger > :nth-child(n + 6) {
-    animation: pl-soft-reveal 210ms var(--pl-ease-reveal) 140ms backwards;
-  }
   .pl-soft-busy {
     transition:
       opacity 170ms ease-out,
@@ -1232,8 +1214,7 @@ body {
     opacity: 0.72;
   }
   .pl-soft-reveal,
-  #main > .pl-page-enter > :not(.pl-route-skel),
-  .pl-reveal-stagger > * {
+  #main > .pl-page-enter > :not(.pl-route-skel) {
     animation: none;
     opacity: 1;
     translate: none;
@@ -1258,12 +1239,6 @@ body {
   ::view-transition-old(*),
   ::view-transition-new(*) {
     animation: none !important;
-  }
-}
-
-@media (display-mode: standalone) {
-  .pl-public-header {
-    padding-top: max(12px, env(safe-area-inset-top, 0px));
   }
 }
 

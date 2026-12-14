@@ -106,7 +106,7 @@ export function EarlyPayoutStrip({
                 style={{ color: "var(--pl-success)" }}
               >
                 <MaestroIcon name="bolt" size={11} />
-                <span>+{s.liftPts.toFixed(1)} pp</span>
+                <span>+{s.liftPts.toFixed(1)} pts</span>
               </span>
             </div>
           </div>

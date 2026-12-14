@@ -1,4 +1,3 @@
-import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { buildCommentTree, reparentDeletedComment } from "../src/platform/club/comment-tree";

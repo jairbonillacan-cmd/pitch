@@ -78,7 +78,7 @@ const CLUB_COMMAND_VIEWS: ReadonlyArray<{
   },
   {
     label: "Alertas de mercado",
-    subtitle: "Copiloto en español, apertura de líneas, movimiento sharp y EV+",
+    subtitle: "Avisos de apertura, movimientos de línea y momios con valor",
     href: "/app/alertas",
     icon: "bell",
   },

@@ -247,16 +247,6 @@ export async function loadParlaysViewProps(): Promise<{
     parlayDemo: getPublicParlayDemo(memo),
   };
 }
-
-export async function loadComunidadViewProps(): Promise<{
-  featuredPick: LandingFeaturedCommunityPick;
-}> {
-  const memo = getPublicSiteMemo();
-  return {
-    featuredPick: getPublicFeaturedPick(memo),
-  };
-}
-
 export interface LoginPreviewData {
   primaryCard: LandingHeroLeagueCard | null;
   secondaryCard: LandingHeroLeagueCard | null;

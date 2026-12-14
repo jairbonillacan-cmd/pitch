@@ -2,7 +2,6 @@ import {
   MAX_POSITIVE_DECIMAL_ODDS,
   isPermittedMarketQuoteBook,
   parseStrictFiniteNumber,
-  sportScoringUnit,
 } from "@pitchlab/contracts";
 import { resolvePersonPhotoUrl } from "@pitchlab/sports-assets";
 import { normalCdf } from "../spacetime-markets";
@@ -14,7 +13,6 @@ import type {
   PlatformMarketRow,
 } from "../types";
 import {
-  type CatalogBuildContext,
   type EvidenceWindowStat,
   type FootballPlayerPropStatKey,
   type LineupConfirmationStatus,

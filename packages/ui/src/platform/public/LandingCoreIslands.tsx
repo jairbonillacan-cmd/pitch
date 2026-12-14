@@ -440,7 +440,7 @@ const SHOWCASE_PILLARS: readonly ShowcasePillar[] = [
     id: "parlays-sin-choques",
     title: "Parlays sin contradicciones",
     description:
-      "Combina de 2 a 6 selecciones y descubre cuáles son compatibles.",
+      "Combina de 2 a 6 selecciones que no se contradicen.",
     icon: "layers",
   },
   {
@@ -508,7 +508,7 @@ export function FeatureShowcaseIsland({
       <div className="pl-lp-wrap">
         <header className="pl-clean-heading">
           <h2 id="pl-clean-features">¿Qué obtienes?</h2>
-          <p>Investiga un partido, compara el momio y sigue tus decisiones en una sola app.</p>
+          <p>Analiza un partido, compara el momio y registra tus decisiones.</p>
         </header>
         <div className="pl-clean-showcase">
           <div className="pl-clean-showcase-stage" id={stageId}>
@@ -663,7 +663,7 @@ export function PricingCardIsland({
                 <span className="pl-lp-price-amount">0</span>
               </p>
               <p className="pl-lp-price-note">
-                Sin registro · para probar el estándar antes de entrar al club
+                Vista previa pública
               </p>
             </div>
             <ul className="pl-lp-features">
@@ -697,7 +697,7 @@ export function PricingCardIsland({
               Explorar comparador gratis
             </a>
             <p className="pl-lp-pricing-foot">
-              Acceso libre a la vista previa pública.
+              Sin cuenta ni tarjeta.
             </p>
           </article>
           <article className="pl-lp-card pl-lp-pricing-card pl-lp-pricing-card--featured glass-lens glass-ring glass-ring--featured">

@@ -174,8 +174,7 @@
 }
 
 @media (max-width: 639px) {
-  .pl-acct-steps,
-  .pl-acct-perk-strip {
+  .pl-acct-steps {
     grid-template-columns: minmax(0, 1fr);
   }
 }
@@ -2451,50 +2450,6 @@ html[data-theme="light"] .pl-acct-seg-btn[aria-pressed="true"] {
   background: var(--share-card-fg);
 }
 
-.pl-acct-break-controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-}
-
-.pl-acct-pause-banner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 14px 16px;
-  border-radius: 12px;
-  background: var(--pl-pill-warning-bg);
-  color: var(--pl-pill-warning-fg);
-  border: 1px solid var(--pl-pill-warning-border);
-  font-size: 13.5px;
-  font-weight: 600;
-  line-height: 1.45;
-}
-
-.pl-acct-help-link {
-  align-self: flex-start;
-  display: inline-flex;
-  align-items: center;
-  min-height: 36px;
-  color: var(--pl-brand);
-  font-size: 13px;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.pl-acct-help-link:hover {
-  color: var(--pl-brand-hover);
-  text-decoration: underline;
-}
-
-.pl-acct-help-link:focus-visible {
-  outline: 2px solid var(--pl-focus-ring);
-  outline-offset: 2px;
-}
-
 .pl-acct-view-form {
   display: flex;
   flex-direction: column;
@@ -2591,7 +2546,6 @@ html[data-theme="light"] .pl-acct-seg-btn[aria-pressed="true"] {
   .pl-acct-league-pill,
   .pl-acct-chip-btn,
   .pl-acct-seg-btn,
-  .pl-acct-help-link,
   .pl-acct-handle-link,
   .pl-acct-check-label,
   .pl-acct-select-trigger,

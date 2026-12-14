@@ -289,7 +289,7 @@ function marketRowToPick(game: PlatformGame, row: PlatformMarketRow, idx: number
     ...(typeof row.line === "number" ? { line: row.line } : {}),
     conflictGroup: isOver ? "over_total" : isUnder ? "under_total" : "independent",
     label: row.label,
-    rationale: `${row.group} · probabilidad calibrada ${(row.p * 100).toFixed(1)} %.`,
+    rationale: `${row.group} · probabilidad del modelo ${(row.p * 100).toFixed(1)} %.`,
     p: row.p,
     fairDecimal: row.fairDecimal,
     fairAmerican: row.fairAmerican,

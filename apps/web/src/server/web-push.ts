@@ -72,11 +72,6 @@ export function parseAllowedWebPushEndpoint(raw: unknown): string | null {
     return null;
   }
 }
-
-export function isAllowedWebPushEndpoint(raw: unknown): boolean {
-  return parseAllowedWebPushEndpoint(raw) !== null;
-}
-
 export interface WebPushMessagePayload {
   title: string;
   body: string;

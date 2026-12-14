@@ -427,7 +427,7 @@ export function HistorialClubView(): React.JSX.Element {
         delta:
           evSummary.avgEvPct !== null
             ? `${evSummary.evCount} con cuota de casa`
-            : "Promedio calibrado",
+            : "Promedio del modelo",
         tone:
           evSummary.avgEvPct !== null && evSummary.avgEvPct > 0 ? "positive" : "default",
       },
@@ -722,7 +722,7 @@ export function HistorialClubView(): React.JSX.Element {
                       </div>
 
                       <SofascoreTable
-                        caption="Historial auditable de partidos finalizados (FT) con pick principal, momio justo, casa y resultado"
+                        caption="Partidos terminados con su pick principal, momio justo, casa y resultado"
                         columns={historyColumns}
                         rows={visibleHistoryRows}
                         rowKey={(item) => item.game.id}

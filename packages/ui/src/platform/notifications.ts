@@ -186,7 +186,7 @@ export function buildNotifications(input: BuildNotificationsInput): PlatformNoti
       if (pick && pick.marketDecimal !== null) {
         const label = pick.isRedacted ? `Selección para socios en ${matchTitle(g)}` : pick.label;
         const displayEngine = /geodesic/i.test(pick.engineName)
-          ? "Motor Spacetime"
+          ? "Modelo PitchLab"
           : pick.engineName;
         out.push({
           id: `value:${pick.id}`,

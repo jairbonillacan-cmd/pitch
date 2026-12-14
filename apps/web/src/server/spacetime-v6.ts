@@ -1992,14 +1992,6 @@ export function resolveOfficialPriorByDivV6(
   }
   return resolveOfficialPriorServerV6({ refereeName: refereeName ?? null, league });
 }
-
-export function getOfficialCompetitionPriorV6(league: string): CompetitionDisciplinaryPriorV6 | null {
-  const slug = normalizeLeagueSlugV6(league);
-  const officialsArtifact = getOfficialsFreezeArtifactV6();
-  if (!hasOwn(officialsArtifact.competition_priors, slug)) return null;
-  return officialsArtifact.competition_priors[slug] ?? null;
-}
-
 export function computeBookingPointsServerV6(params: {
   readonly yellowRatePrior: number;
   readonly redCardRatePrior: number;

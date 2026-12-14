@@ -1185,12 +1185,12 @@ export function getPairwiseCorrelationRho(
     if (legIsStrictDraw(resLeg)) {
       return {
         rho: 0.14 * bSign,
-        explanation: "Empates 1-1 concentran gran parte de la masa de ambos anotan.",
+        explanation: "Muchos partidos donde ambos anotan terminan 1-1.",
       };
     }
     return {
       rho: -0.08 * bSign,
-      explanation: "Dependencia moderada entre ganador en tiempo reglamentario y ambos anotan.",
+      explanation: "El ganador y si ambos anotan se relacionan de forma moderada.",
     };
   }
   if (
@@ -1218,7 +1218,7 @@ export function getPairwiseCorrelationRho(
         explanation: "Si el rival anota múltiples goles, disminuye la probabilidad de victoria.",
       };
     }
-    return { rho: 0.08 * tSign, explanation: "Acoplamiento leve entre resultado y goles por equipo." };
+    return { rho: 0.08 * tSign, explanation: "El resultado y los goles de cada equipo se relacionan un poco." };
   }
   if (
     (x.axis === "result_ft" && (y.axis === "clean_sheet_home" || y.axis === "clean_sheet_away")) ||
@@ -1268,7 +1268,7 @@ export function getPairwiseCorrelationRho(
   if (pairKey === "goals_total|sot_total") {
     return {
       rho: 0.44 * directionSign(x) * directionSign(y),
-      explanation: "Más remates a puerta elevan directamente los goles esperados del encuentro.",
+      explanation: "Más remates a puerta suben los goles esperados del partido.",
     };
   }
   if (pairKey === "goals_total|shots_total") {
@@ -1301,7 +1301,7 @@ export function getPairwiseCorrelationRho(
   if (pairKey === "cards_total|fouls_total") {
     return {
       rho: 0.46 * directionSign(x) * directionSign(y),
-      explanation: "Mayor volumen de faltas y rigor arbitral elevan las tarjetas del encuentro.",
+      explanation: "Más faltas y un árbitro estricto suben las tarjetas del partido.",
     };
   }
   if (x.axis === "player_prop" || y.axis === "player_prop") {
@@ -1331,7 +1331,7 @@ export function getPairwiseCorrelationRho(
         }
         return {
           rho: 0.22 * directionSign(x) * directionSign(y),
-          explanation: "Exposición compartida por minutos jugados del mismo futbolista/jugador.",
+          explanation: "Las dos dependen de los minutos que juegue el mismo jugador.",
         };
       }
       const sameTeam = x.playerTeamSide !== null && x.playerTeamSide === y.playerTeamSide;
@@ -1354,7 +1354,7 @@ export function getPairwiseCorrelationRho(
     ) {
       return {
         rho: 0.28 * pSign * mSign,
-        explanation: "Un partido de mayor ritmo/puntos favorece la producción ofensiva del jugador.",
+        explanation: "Un partido con más ritmo y puntos favorece al jugador en ataque.",
       };
     }
     if (
@@ -1367,7 +1367,7 @@ export function getPairwiseCorrelationRho(
     ) {
       return {
         rho: 0.32 * pSign * mSign,
-        explanation: "El volumen de ataque del partido acopla la producción individual del jugador.",
+        explanation: "Si el partido tiene mucho ataque, el jugador suele producir más.",
       };
     }
     if (
@@ -1376,7 +1376,7 @@ export function getPairwiseCorrelationRho(
     ) {
       return {
         rho: 0.34 * pSign * mSign,
-        explanation: "El rigor arbitral y la fricción del partido impulsan faltas y tarjetas individuales.",
+        explanation: "Un árbitro estricto y un partido trabado suben las faltas y tarjetas del jugador.",
       };
     }
     if (
@@ -1586,7 +1586,7 @@ export function evaluateBetBuilder(
     warnings.push({
       code: "excessive_sgp_hold",
       severity: "high",
-      message: `Margen oculto SGP elevado (${effectiveHoldPct.toFixed(1)} pts contra el momio justo calibrado).`,
+      message: `La casa cobra un margen alto en este parlay del mismo partido (${effectiveHoldPct.toFixed(1)} pts sobre el momio justo).`,
     });
   }
   return {

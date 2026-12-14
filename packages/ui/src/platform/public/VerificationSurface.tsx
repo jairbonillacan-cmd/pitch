@@ -131,7 +131,7 @@ function parseJsonReceiptInput(
       return {
         canonicalPayload: JSON.stringify(parsed),
         embeddedHash: fallbackHash,
-        formatLabel: "Tupla canónica JSON",
+        formatLabel: "Recibo JSON",
         kickoffUtc: kickoffCandidate,
         sealedAtUtc: sealedCandidate,
       };
@@ -355,7 +355,7 @@ const VERIFIER_MODE_TABS: readonly EditorialTabItem[] = [
 ];
 
 export function VerificationSurface({
-  title = "Verificación Spacetime",
+  title = "Verificador de recibos",
   className,
 }: VerificationSurfaceProps = {}): React.JSX.Element {
   const baseId = useId();
@@ -424,7 +424,7 @@ export function VerificationSurface({
           return;
         }
         canonicalPayload = built.canonicalPayload;
-        formatLabel = "Campos canónicos pitchlab-receipt-v1";
+        formatLabel = "Campos del recibo";
         kickoffUtc = nextFields.kickoffUtc.trim();
         sealedAtUtc = nextFields.sealedAtUtc.trim();
       }
@@ -579,12 +579,11 @@ export function VerificationSurface({
 
   return (
     <div className={className ? `pl-ver-grid ${className}` : "pl-ver-grid"} data-verification-surface="">
-      <EditorialCard title={title} meta="WebCrypto SHA-256 · 100 % local">
+      <EditorialCard title={title} meta="SHA-256">
         <div className="pl-ed-stack">
           <p className="pl-ed-subcopy">
-            Calcula la huella criptográfica <strong>SHA-256</strong> directamente en tu navegador
-            sin enviar ningún dato al servidor. Si cambia una sola letra, cifra o segundo en el
-            recibo, la huella deja de coincidir.
+            Si cambia una sola letra, cifra o segundo del recibo, su huella{" "}
+            <strong>SHA-256</strong> deja de coincidir.
           </p>
 
           <div className="pl-ed-head-row">
@@ -630,12 +629,11 @@ export function VerificationSurface({
             {mode === "json" ? (
               <div className="pl-ver-field">
                 <label htmlFor={receiptId} className="pl-ver-label">
-                  Recibo JSON, tupla canónica o recibo de perfil
+                  Recibo
                 </label>
                 <p id={receiptHintId} className="pl-ver-hint">
-                  Pega un recibo JSON (pitchlab-receipt-v1 o pitchlab-profile-receipt-v1 copiado
-                  desde un perfil público) o texto plano con pie SHA-256. El cálculo corre solo en
-                  memoria local.
+                  Pega el recibo JSON de un pick o el que copiaste de un perfil público. También
+                  acepta texto con la huella SHA-256 al final.
                 </p>
                 <textarea
                   ref={receiptInputRef}
@@ -779,8 +777,8 @@ export function VerificationSurface({
                 Huella SHA-256 esperada (opcional si viene dentro del JSON)
               </label>
               <p id={hashHintId} className="pl-ver-hint">
-                Formato: 64 caracteres hexadecimales (0–9, a–f). Si queda vacío, solo calculamos la
-                huella local.
+                64 caracteres: números del 0 al 9 y letras de la a a la f. Si lo dejas vacío,
+                solo calculamos la huella.
               </p>
               <input
                 ref={hashInputRef}
@@ -889,8 +887,8 @@ export function VerificationSurface({
                 {outcome.preKickoffStatus !== "unknown" ? (
                   <p className="pl-ed-muted num">
                     {outcome.preKickoffStatus === "valid"
-                      ? "Integridad horaria: marca de registro anterior al inicio oficial del partido."
-                      : "Advertencia horaria: la marca de registro es igual o posterior al inicio oficial."}
+                      ? "Hora correcta: se registró antes del inicio oficial del partido."
+                      : "Atención: se registró al inicio oficial o después."}
                   </p>
                 ) : null}
 
@@ -931,7 +929,7 @@ export function VerificationSurface({
         </div>
       </EditorialCard>
 
-      <EditorialCard title="Cómo funciona el registro previo inmutable" meta="Sin servidor externo">
+      <EditorialCard title="Cómo se protege cada registro">
         <div className="pl-ed-stack">
           <ol className="pl-ver-steps">
             <li className="pl-ver-step">
@@ -941,8 +939,8 @@ export function VerificationSurface({
               <div>
                 <h3 className="pl-ed-h3">Registro antes del inicio</h3>
                 <p className="pl-ed-muted">
-                  Cada pick y parlay se bloquea con la hora oficial de inicio. La base de datos
-                  rechaza cualquier registro con marca igual o posterior al silbatazo.
+                  Cada pick y parlay queda fijado con la hora oficial de inicio. No se acepta ningún
+                  registro hecho a partir del silbatazo.
                 </p>
               </div>
             </li>
@@ -951,10 +949,10 @@ export function VerificationSurface({
                 2
               </span>
               <div>
-                <h3 className="pl-ed-h3">Inmutabilidad en base de datos</h3>
+                <h3 className="pl-ed-h3">Sin cambios después</h3>
                 <p className="pl-ed-muted">
-                  Un disparador impide borrar boletos cerrados o alterar la selección, el momio y
-                  las unidades después del partido. Lo que no se cumplió permanece visible.
+                  Nadie puede borrar un boleto cerrado ni cambiar su selección, momio o unidades
+                  después del partido. Lo que no se cumplió sigue visible.
                 </p>
               </div>
             </li>
@@ -963,10 +961,9 @@ export function VerificationSurface({
                 3
               </span>
               <div>
-                <h3 className="pl-ed-h3">Comprobación privada en tu navegador</h3>
+                <h3 className="pl-ed-h3">Compruébalo tú</h3>
                 <p className="pl-ed-muted">
-                  Esta herramienta ejecuta la API nativa WebCrypto de tu dispositivo. Tus recibos y
-                  notas nunca viajan por red ni se almacenan aquí.
+                  El verificador corre en tu dispositivo. Tus recibos no se envían ni se guardan.
                 </p>
               </div>
             </li>

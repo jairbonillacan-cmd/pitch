@@ -1377,7 +1377,7 @@ export function PrefsTab({
           : generalModal === "books"
             ? {
                 title: "Casas preferidas",
-                subtitle: "Prioritarias MX y referencia sharp (máx. 12).",
+                subtitle: "Casas de México y de referencia (máx. 12).",
                 maxWidth: "36rem",
               }
             : generalModal === "views"
@@ -1464,7 +1464,7 @@ export function PrefsTab({
             <SettingsRow
               icon="ticket"
               title="Casas preferidas"
-              subtitle="Prioritarias MX y referencia sharp (máx. 12)"
+              subtitle="Casas de México y de referencia (máx. 12)"
               value={formatPreferredBooksSummary(boundedPreferredBooks)}
               dataAttr="prefs-general-books"
               onClick={() => setGeneralModal("books")}
@@ -2381,7 +2381,7 @@ export function PrefsTab({
                           maxLength={40}
                           autoComplete="off"
                           enterKeyHint="done"
-                          placeholder="Ej. EV+ Fútbol hoy"
+                          placeholder="Ej. Fútbol con valor hoy"
                           value={newViewName}
                           onChange={(e) => {
                             setNewViewName(e.target.value);
@@ -2421,7 +2421,7 @@ export function PrefsTab({
                             onChange={(e) => setNewViewEvOnly(e.target.checked)}
                             className="pl-acct-checkbox"
                           />
-                          <span>Solo EV+</span>
+                          <span>Solo con valor</span>
                         </label>
 
                         <label className="pl-acct-check-label">

@@ -1,4 +1,3 @@
-import React from "react";
 import type { Meta } from "@storybook/react-vite";
 import { ClubResponsiblePlayView } from "./club/ClubResponsiblePlayView";
 import { buildPlatformDataset } from "./match-picks-engine";

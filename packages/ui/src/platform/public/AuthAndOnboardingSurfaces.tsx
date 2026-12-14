@@ -148,7 +148,7 @@ export function OnboardingSurfaceV4({
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="pl-pill pl-pill--brand">
                 <MaestroIcon name="sliders" size={13} />
-                <span>Onboarding PitchLab · Configuración 18+</span>
+                <span>Configura tu cuenta</span>
               </span>
               <span className="text-xs font-semibold num" style={{ color: "var(--pl-text-muted)" }}>
                 {favoriteLeagues.length} ligas activas · 1.0u = ${unitMxn} MXN
@@ -270,12 +270,12 @@ export function OnboardingSurfaceV4({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-2">
                 <h2 className="m-0 text-sm font-extrabold">
-                  3. Equivalencia simulada de 1.0 unidad (MXN)
+                  3. Cuánto vale 1 unidad (MXN)
                 </h2>
                 <div
                   className="seg-well glass-ring w-full"
                   role="group"
-                  aria-label="Equivalencia simulada de 1 unidad en pesos mexicanos"
+                  aria-label="Cuánto vale 1 unidad en pesos mexicanos"
                 >
                   {[100, 250, 500, 1000].map((amount) => (
                     <button
@@ -293,7 +293,7 @@ export function OnboardingSurfaceV4({
 
               <div className="space-y-2">
                 <h2 className="m-0 text-sm font-extrabold">
-                  Formato preferido de cuota
+                  Formato de momio
                 </h2>
                 <div
                   className="seg-well glass-ring w-full"
@@ -328,9 +328,9 @@ export function OnboardingSurfaceV4({
               }}
             >
               <p className="m-0 leading-relaxed">
-                PitchLab es inteligencia deportiva por suscripción. Todas las bitácoras operan en{" "}
-                <strong>unidades simuladas (0.5u–5.0u)</strong>; no aceptamos apuestas ni
-                garantizamos rendimientos futuros.
+                PitchLab es un servicio de análisis deportivo. Las bitácoras usan{" "}
+                <strong>unidades simuladas (0.5u a 5.0u)</strong>, no dinero. No aceptamos apuestas
+                ni garantizamos resultados.
               </p>
               {!hasAccountSession ? (
                 <div className="flex items-start gap-2.5 pt-1">

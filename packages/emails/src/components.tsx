@@ -1,4 +1,4 @@
-import { Button, Heading, Hr, Link, Section, Text } from "@react-email/components";
+import { Button, Heading, Link, Section, Text } from "@react-email/components";
 import type { ReactNode } from "react";
 
 import { COLORS, FONT_STACK } from "./brand";
@@ -281,11 +281,6 @@ export function Facts({ rows }: { rows: ReadonlyArray<readonly [label: string, v
     </Section>
   );
 }
-
-export function Divider() {
-  return <Hr style={{ borderColor: COLORS.rule, margin: "24px 0" }} />;
-}
-
 export function TextLink({ href, children }: { href: string; children: ReactNode }) {
   return (
     <Link href={href} style={{ color: COLORS.brand, textDecoration: "underline" }}>

@@ -1,4 +1,3 @@
-import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { asLeagueId } from "@pitchlab/contracts";
@@ -244,7 +243,7 @@ describe("ClubLayoutShell header navigation", () => {
       expect(html).toContain('data-league="premier-league"');
       expect(html).toContain('data-league="champions-league"');
       expect(html).toContain('data-league="laliga"');
-      expect(html).toContain("Explorar todas las ligas por región");
+      expect(html).toContain("Todas las ligas (");
     }
 
     const agedDataset = {

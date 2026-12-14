@@ -1,4 +1,4 @@
-import { createHash, createHmac } from "node:crypto";
+import { createHash } from "node:crypto";
 import {
   and,
   desc,
@@ -91,16 +91,6 @@ export function sealHashOf(userId: string, input: SealInput, sealedAt: Date): st
   const canonicalPayload = canonicalSealPayload(userId, input, sealedAt);
   return createHash("sha256").update(canonicalPayload).digest("hex");
 }
-
-export function sealSignatureOf(userId: string, input: SealInput, sealedAt: Date): string | null {
-  const serverSecret = process.env.BETTER_AUTH_SECRET?.trim();
-  if (!serverSecret || serverSecret.length < 16) {
-    return null;
-  }
-  const canonicalPayload = canonicalSealPayload(userId, input, sealedAt);
-  return createHmac("sha256", serverSecret).update(canonicalPayload).digest("hex");
-}
-
 export type SealResult =
   | { ok: true; id: string; sealHash: string }
   | { ok: false; reason: "partido_iniciado" | "unidades_invalidas" | "momio_invalido" | "ya_sellado" };

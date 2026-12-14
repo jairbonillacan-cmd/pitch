@@ -1,9 +1,4 @@
 @layer components {
-.pl-profile-editor-backdrop.modal__backdrop,
-.pl-profile-editor-backdrop.drawer__backdrop {
-  z-index: 1000;
-  background: var(--pl-modal-backdrop);
-}
 
 .pl-profile-editor.modal__dialog,
 .pl-profile-editor.drawer__dialog {
@@ -154,14 +149,6 @@
 @media (max-width: 767px) {
   .pl-profile-editor-actions > button {
     flex: 1;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .pl-profile-editor-backdrop,
-  .pl-profile-editor-backdrop * {
-    animation: none !important;
-    transition: none !important;
   }
 }
 

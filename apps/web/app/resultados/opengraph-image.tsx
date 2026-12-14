@@ -6,21 +6,21 @@ import {
 
 export const runtime = "nodejs";
 export const revalidate = 3600;
-export const alt = "Resultados publicados y auditados en PitchLab";
+export const alt = "Resultados publicados en PitchLab";
 export const size = OG_CARD_SIZE;
 export const contentType = OG_CARD_CONTENT_TYPE;
 
 export default function ResultadosOpenGraphImage() {
   return renderEditorialOgCard({
-    eyebrow: "Transparencia verificable",
+    eyebrow: "Resultados",
     badge: "HISTORIAL ÍNTEGRO",
     title: "Resultados publicados antes del partido, aciertos y fallos incluidos.",
     subtitle:
-      "Cada lectura queda congelada antes del inicio y se contrasta frente al marcador final sin ediciones posteriores.",
+      "Cada pick se registra antes del inicio y se califica con el marcador final. Nada se edita después.",
     stats: [
-      { label: "Publicación", value: "Pre-saque", tone: "accent" },
+      { label: "Publicación", value: "Antes del inicio", tone: "accent" },
       { label: "Integridad", value: "Sin editar", tone: "success" },
-      { label: "Cierre", value: "Auditado" },
+      { label: "Calificación", value: "Marcador oficial" },
     ],
     footnote: "pitchlab.mx/resultados",
   });

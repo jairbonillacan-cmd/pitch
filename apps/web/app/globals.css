@@ -302,7 +302,6 @@ body {
 h1,
 h2,
 h3,
-.h-display,
 .h1,
 .h2,
 .h3 {
@@ -394,13 +393,6 @@ html[data-theme="light"] .only-light {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--text-muted);
-  margin: 0;
-}
-.h-display {
-  font-size: var(--type-display);
-  line-height: var(--line-display);
-  font-weight: var(--weight-display);
-  letter-spacing: var(--tracking-display);
   margin: 0;
 }
 .h1 {

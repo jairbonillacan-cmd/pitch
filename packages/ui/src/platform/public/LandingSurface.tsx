@@ -104,7 +104,7 @@ export function LandingSurface({
         <div className="pl-lp-wrap">
           <header className="pl-clean-heading">
             <p className="pl-clean-proof">Partidos históricos en los motores</p>
-            <h2 id="pl-clean-method">Cada partido, probado desde cinco ángulos.</h2>
+            <h2 id="pl-clean-method">Cinco motores analizan cada partido.</h2>
             <p>
               Entrenados con <span className="num">{SPACETIME_METRICS_HEADLINE.historicalMatches}</span> partidos históricos y medidos fuera de muestra en{" "}
               <span className="num">{SPACETIME_METRICS_HEADLINE.holdoutTestMatches}</span> encuentros, sin datos posteriores al inicio.
@@ -112,8 +112,8 @@ export function LandingSurface({
           </header>
           <div className="pl-clean-analysis">
             <div className="pl-clean-callouts pl-clean-callouts--left">
-              <p><strong>Cinco motores propios</strong>Fuerza real, mercado sin margen y contexto previo.<CalloutArrow /></p>
-              <p><strong>Probabilidad y reparto</strong>Resultado más probable y distribución completa del partido.<CalloutArrow /></p>
+              <p><strong>Cinco motores propios</strong>Fuerza de cada equipo, mercado sin margen y bajas previas.<CalloutArrow /></p>
+              <p><strong>Probabilidad por resultado</strong>Local, empate y visita, con el más probable al frente.<CalloutArrow /></p>
             </div>
             <div className="pl-clean-analysis-stage">
               <aside className="pl-clean-engine-sheet" aria-label="Cinco motores propios de PitchLab">
@@ -133,9 +133,9 @@ export function LandingSurface({
       <section id="precio" className="pl-clean-section" aria-labelledby="pl-clean-pricing">
         <div className="pl-lp-wrap pl-clean-pricing">
           <header className="pl-clean-heading">
-            <p className="pl-clean-proof">Un solo pase · sin niveles ocultos</p>
+            <p className="pl-clean-proof">Un solo pase</p>
             <h2 id="pl-clean-pricing">Elige tu plan.</h2>
-            <p>Usa el comparador público gratis o abre todos los partidos, mercados y parlays con el Pase PitchLab Ultra. Precios en MXN con IVA incluido.</p>
+            <p>Usa el comparador gratis o abre todos los partidos, mercados y parlays con el Pase PitchLab Ultra. Precios en MXN con IVA incluido.</p>
           </header>
           <PricingCardIsland layout="compare" hasSession={hasSession} />
         </div>

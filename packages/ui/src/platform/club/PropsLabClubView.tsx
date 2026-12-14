@@ -41,6 +41,7 @@ import {
 import { resolveMatchRefereeAnalytics } from "../referee-stats";
 import type { MatchPick, OddsFormat, PlayerPropItem } from "../types";
 import { PersonAvatar } from "./team/PersonAvatar";
+import { publicEngineLabel } from "../engine-label";
 import {
   FOOTBALL_MIN_MINUTES_GUARD,
   MIN_SAMPLE_GUARD_LABEL,
@@ -378,7 +379,7 @@ const PropsBetLabInspector = memo(function PropsBetLabInspector({
 
   return (
     <aside className="pl-pb-lab-col" aria-label="Inspector Bet Lab">
-      <SofascoreCard title="Bet Lab · Inspector de línea" meta={prop.engineName}>
+      <SofascoreCard title="Bet Lab · Línea" meta={publicEngineLabel(prop.engineName)}>
         <div className="pl-pb-lab-body">
           <div className="pl-pb-lab-identity">
             <div className="pl-pb-lab-person">
@@ -445,7 +446,7 @@ const PropsBetLabInspector = memo(function PropsBetLabInspector({
           <div className="pl-pb-line-bar num">
             <div className="pl-pb-line-readout">
               <span className="pl-pb-line-readout-label">
-                Distribución Spacetime ({prop.statLabel})
+                Distribución proyectada ({prop.statLabel})
               </span>
               <div className="pl-pb-line-readout-vals">
                 <strong>{data.activeLine.toFixed(1)}</strong>
@@ -579,8 +580,8 @@ const PropsBetLabInspector = memo(function PropsBetLabInspector({
               </div>
             ) : (
               <p className="pl-pb-comparator-hint">
-                Escribe el momio de tu casa (decimal o americano) para medir EV+ frente al momio
-                justo PitchLab.
+                Escribe el momio de tu casa (decimal o americano) para ver si paga más que el momio
+                justo.
               </p>
             )}
           </div>
@@ -945,7 +946,7 @@ export function PropsLabClubView({
     if (streakCards.length > 0) {
       items.push({
         id: "rachas",
-        label: "Rachas U5–U20",
+        label: "Rachas",
         count: filteredStreaks.length,
       });
     }
@@ -956,30 +957,30 @@ export function PropsLabClubView({
     const items: SofascoreKpiItem[] = [
       {
         id: "props-active",
-        label: "Props calibrados",
+        label: "Props activos",
         value: String(enrichedCatalog.length),
         delta: totalNbaProps > 0 ? `NBA ${totalNbaProps}` : null,
         tone: "brand",
       },
       {
         id: "props-guard",
-        label: "Guardia minutos",
+        label: "Con minutos suficientes",
         value: String(minGuardCount),
-        delta: "≥45m / ≥18m",
+        delta: "45 min fútbol · 18 min NBA",
         tone: "positive",
       },
       {
         id: "props-lineup",
-        label: "Titularidad real",
+        label: "Titularidad",
         value: String(lineupSignalCount),
-        delta: lineupSignalCount > 0 ? "confirm./prob." : "pendiente",
+        delta: lineupSignalCount > 0 ? "confirmada o probable" : "pendiente",
         tone: "default",
       },
       {
         id: "props-streaks",
-        label: "Rachas U5–U20",
+        label: "Rachas",
         value: String(streakCards.length),
-        delta: "Tasa ajustada",
+        delta: "Últimos 5 a 20 partidos",
         tone: "default",
       },
     ];
@@ -1326,12 +1327,12 @@ export function PropsLabClubView({
             <div className="pl-pb-head-copy">
               <span className="pl-pb-eyebrow">
                 <MaestroIcon name="sliders" size={12} />
-                <span>Bet Lab · Spacetime v5.1</span>
+                <span>Bet Lab</span>
               </span>
               <h1 className="pl-pb-title">Tendencias y props de jugadores</h1>
               <p className="pl-pb-subtitle">
-                Props NBA (PTS, REB, AST, 3PM) y fútbol anclados a proyección Spacetime, curva de
-                minutos, momio justo y guardia mínima de participación.
+                Puntos, rebotes, asistencias y triples en NBA, y props de fútbol, con su proyección,
+                minutos esperados y momio justo. Solo entran jugadores con minutos suficientes.
               </p>
             </div>
           </header>
@@ -1345,8 +1346,8 @@ export function PropsLabClubView({
                 </h2>
                 <p className="pl-pb-lock-desc">
                   {hasAccountSession
-                    ? "Activa tu Pase PitchLab Ultra para explorar proyecciones individuales calibradas de NBA, fútbol y ligas principales."
-                    : "Activa tus 7 días gratis para explorar proyecciones individuales calibradas de NBA, fútbol y ligas principales."}
+                    ? "Activa tu Pase PitchLab Ultra para explorar proyecciones por jugador de NBA y fútbol."
+                    : "Activa tus 7 días gratis para explorar proyecciones por jugador de NBA y fútbol."}
                 </p>
                 <Button
                   variant="primary"
@@ -1380,8 +1381,8 @@ export function PropsLabClubView({
             <div data-props-empty="">
               <SofascoreCard>
                 <SofascoreEmptyState
-                  title="Sin props calibrados en este corte"
-                  description="Spacetime Suite v5.1 todavía no publica líneas individuales validadas para este corte. Cuando haya muestra y proyecciones verificadas, aquí verás curva de minutos, momio justo y ventaja contra tu casa."
+                  title="Todavía no hay props para este corte"
+                  description="Cuando haya suficientes partidos para proyectar, aquí verás minutos esperados, momio justo y ventaja contra tu casa."
                 />
               </SofascoreCard>
             </div>
@@ -1505,7 +1506,7 @@ export function PropsLabClubView({
               </div>
 
               {activeTab === "proyecciones" && enrichedCatalog.length > 0 ? (
-                <section aria-label="Props calibrados por partido">
+                <section aria-label="Props por partido">
                   {filteredCatalog.length === 0 ? (
                     <SofascoreEmptyState
                       title="Sin proyecciones para este filtro"
@@ -1517,12 +1518,12 @@ export function PropsLabClubView({
                     <div className="pl-pb-workspace">
                       <div className="pl-pb-table-col">
                         <SofascoreCard
-                          title="Catálogo de proyecciones calibradas"
+                          title="Proyecciones por jugador"
                           meta={`${visibleCatalog.length} de ${filteredCatalog.length}`}
                           density="compact"
                         >
                           <SofascoreTable
-                            caption="Catálogo calibrado de player props con momio justo y señal"
+                            caption="Props de jugadores con proyección, momio justo y señal"
                             columns={tableColumns}
                             rows={evaluatedVisibleCatalog}
                             rowKey={(row) => row.entry.prop.id}

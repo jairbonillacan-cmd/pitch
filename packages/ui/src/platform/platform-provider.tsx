@@ -1,7 +1,6 @@
 "use client";
 
 import React, {
-  createContext,
   startTransition,
   useCallback,
   useContext,
@@ -10,14 +9,11 @@ import React, {
   useMemo,
   useRef,
   useState,
-  useSyncExternalStore,
 } from "react";
 import { type LeagueId } from "@pitchlab/contracts";
 import { getTeamColors } from "@pitchlab/sports-assets";
 import { AuthRuntimeProvider, type AuthRuntimeContextValue } from "./auth-runtime-context";
 import {
-  containsExternalLink,
-  journalRecord,
   redactDatasetForVisitor,
 } from "./access-guard";
 import {
@@ -29,30 +25,22 @@ import {
 import { sanitizeInternalHref } from "./navigation-helpers";
 import {
   buildJournalCsvContent,
-  DEFAULT_FOLLOW_ALERTS,
-  formatClvBadge,
   isJournalEntry,
   isOwnSocialPost,
   MAX_PARLAY_LEGS,
-  mergeSupplementalDataset,
-  ownHandleFor,
   readStoredArray,
   sanitizeFollowAlerts,
-  socialScopeKey,
   STORAGE_KEYS,
   writeStored,
   type FollowAlerts,
   type PinUnlockResult,
-  type ShareTicketLegItem,
   type ShareTicketPayload,
   type SocialFeedPageState,
-  type SocialFeedScope,
   type ToastMessage,
   type ToastOptions,
   type ViewerIdentity,
 } from "./platform-storage";
 import {
-  buildSocialFeedQueryParams,
   fromServerRow,
   getJson,
   postJson,
@@ -66,20 +54,11 @@ import type {
   SportFilter,
 } from "./club/home/home-model";
 import {
-  fromServerComment,
-  fromServerPost,
-  isPendingPost,
-  mergeSocialPosts,
-  type ServerSocialComment,
-  type ServerSocialPost,
-} from "./social-sync";
-import {
   buildSmartAutoParlay,
   checkParlayCompatibility,
   computeParlaySummary,
 } from "./parlay-engine";
 import { useParlayDraft } from "./hooks/useParlayDraft";
-import { reparentDeletedComment } from "./club/comment-tree";
 import { INITIAL_SOCIAL_POSTS } from "./spacetime-catalog";
 import { attachExamplePostPicks } from "./community-examples";
 import {
@@ -100,9 +79,8 @@ import {
   type SavedScreenerView,
 } from "./screener-views";
 import { triggerHaptic } from "./navigation-helpers";
-import { clearClientJsonCache, invalidateClientJsonCache, setClientJsonCacheScope } from "./hooks/useClientJsonCache";
+import { clearClientJsonCache, setClientJsonCacheScope } from "./hooks/useClientJsonCache";
 import {
-  refreshInboxServerRows,
   resetNotificationInboxStore,
   setNotificationInboxScope,
 } from "./notification-inbox-store";
@@ -112,13 +90,11 @@ import type {
   MatchPick,
   OddsFormat,
   ParlayLeg,
-  ParlaySummary,
   PaymentMode,
   PlatformDataset,
   PlatformGame,
   RiskBand,
   SocialPost,
-  SocialReportReason,
   ViewerRole,
   ViewerVia,
 } from "./types";
@@ -170,10 +146,8 @@ import {
   usePlatformCore,
   useSocialState,
   useWatchlistGameIds,
-  type AuraStore,
   type HomeNavFilterValue,
   type OverlayStateValue,
-  type ParlayIdStore,
   type ParlayStateValue,
   type PlatformActions,
   type PlatformContextValue,
@@ -1339,7 +1313,7 @@ export function PlatformProvider({
       a.click();
       a.remove();
       window.setTimeout(() => URL.revokeObjectURL(url), 1_000);
-      pushToast("Bitácora exportada en CSV auditado.", "success");
+      pushToast("Bitácora exportada en CSV.", "success");
     } catch (err) {
       void err;
     }

@@ -16,13 +16,6 @@ export {
   type MascotEdition,
 };
 
-const MASCOT_ALIASES: Record<string, string> = {
-  tactico: "radar",
-  futbol: "soccer",
-  americano: "american-football",
-  "futbol-americano": "american-football",
-  celebrando: "liga-mx",
-};
 
 export function getLeagueAsset(leagueId: string): RegisteredLeagueAsset | null {
   return LEAGUE_ASSETS[leagueId] ?? null;

@@ -53,7 +53,6 @@ import {
   type MarketFamilyFilter,
   type PeriodFilter,
   type PickTypeFilter,
-  type PositionFilter,
   type ScreenerItem,
   type ScreenerSortExtended,
   type TimingMode,
@@ -924,7 +923,7 @@ export function computeSettledScreenerKpis(
     return [
       {
         id: "settled-total",
-        label: "Picks FT auditables",
+        label: "Picks terminados",
         value: String(rows.length),
         delta: pushes > 0 ? `${pushes} push` : null,
       },

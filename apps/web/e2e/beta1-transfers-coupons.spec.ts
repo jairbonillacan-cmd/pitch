@@ -363,7 +363,7 @@ test.describe("Beta 1.0 · SPEI + cupón de 1 uso, páginas legales México y Ax
     const bajaText = (await page.locator("body").textContent()) ?? "";
     expect(bajaText).toContain("noreply@pitchlab.mx");
     expect(bajaText).toContain("acceso@pitchlab.mx");
-    expect(bajaText).toContain("/app/account?tab=prefs");
+    await expect(page.locator('a[href="/app/account?tab=prefs"]')).toBeVisible();
     await assertNoHorizontalOverflow(page, "/baja");
     expect((await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze()).violations).toEqual([]);
 

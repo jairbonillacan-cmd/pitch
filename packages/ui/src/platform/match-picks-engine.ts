@@ -495,7 +495,7 @@ function buildMatchPicksAndParlayCandidates(
       row: totals.row,
       rationale: proj
         ? `Total proyectado de ${proj.total.toFixed(unit.decimals)} ${unit.plural}.`
-        : `Probabilidad calibrada de ${Math.round(totals.row.p * 100)} %.`,
+        : `Probabilidad del modelo de ${Math.round(totals.row.p * 100)} %.`,
       units: 1.25,
     });
   }
@@ -992,7 +992,7 @@ export function buildPlatformDataset(inputs: readonly RawLeagueInput[]): Platfor
         headToHead: m.headToHead ?? [],
         restDays: m.restDays,
         ...(m.counts ? { counts: m.counts } : {}),
-        updatedAtLabel: m.updatedAt ?? "Corte reciente Spacetime Suite",
+        updatedAtLabel: m.updatedAt ?? "Último corte de datos",
         spacetime: signal,
       });
     }

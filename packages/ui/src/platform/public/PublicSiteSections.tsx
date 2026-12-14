@@ -25,7 +25,6 @@ import {
   SPACETIME_VS_TIPSTER_ROWS,
   TIPSTER_CREATORS,
 } from "../spacetime-catalog";
-import type { PlatformGame } from "../types";
 import {
   HeroMatchDemoIsland,
   PricingCardIsland,
@@ -158,7 +157,7 @@ export function EnginesSection({
       id: "historical",
       label: "Partidos históricos en los motores",
       value: SPACETIME_METRICS_HEADLINE.historicalMatches,
-      delta: `${SPACETIME_METRICS_HEADLINE.holdoutTestMatches} prueba`,
+      delta: `${SPACETIME_METRICS_HEADLINE.holdoutTestMatches} de prueba`,
       tone: "brand",
     },
     {
@@ -171,14 +170,14 @@ export function EnginesSection({
       id: "leak",
       label: "Datos posteriores al partido",
       value: SPACETIME_METRICS_HEADLINE.postMatchData,
-      delta: "Sin fuga temporal",
+      delta: "Solo datos previos al inicio",
       tone: "positive",
     },
     {
       id: "calib",
-      label: variant === "page" ? "Calibración · CLV" : "Error de calibración",
-      value: SPACETIME_METRICS_HEADLINE.calibrationError,
-      delta: `CLV ${SPACETIME_METRICS_HEADLINE.closingLineBeatPct}`,
+      label: "Contra el momio de cierre",
+      value: SPACETIME_METRICS_HEADLINE.closingLineBeatPct,
+      delta: `Desvío de calibración ${SPACETIME_METRICS_HEADLINE.calibrationError}`,
       tone: "positive",
     },
   ];
@@ -191,7 +190,7 @@ export function EnginesSection({
             <p className="pl-ed-eyebrow">Los motores</p>
             <h2 className="pl-ed-h2">
               {variant === "page"
-                ? "Arquitectura y pruebas fuera de muestra."
+                ? "Qué hace cada motor y cómo se probó."
                 : "Cinco motores. Cada uno probado con partidos que no vio."}
             </h2>
             <p className="pl-ed-subcopy">
@@ -201,7 +200,7 @@ export function EnginesSection({
           </div>
           <span className="pl-ed-badge pl-ed-badge--ok">
             <span className="pl-ed-badge-dot" aria-hidden="true" />
-            <span>Validación fuera de muestra · 2024–25</span>
+            <span>Probados con la temporada 2024–25</span>
           </span>
         </div>
 
@@ -209,8 +208,8 @@ export function EnginesSection({
 
         <div className="pl-ed-table-stack">
           <EditorialCard
-            title="Cinco motores propietarios de PitchLab"
-            meta={`${SPACETIME_ENGINES.length} modelos activos`}
+            title="Los cinco motores"
+            meta={`${SPACETIME_ENGINES.length} activos`}
           >
             <div
               className="pl-sf-table-wrap"
@@ -221,8 +220,7 @@ export function EnginesSection({
             >
               <table className="pl-sf-table">
                 <caption id="pl-ed-engines-caption" className="sr-only">
-                  Arquitectura de los cinco motores Spacetime de PitchLab y su validación fuera de
-                  muestra
+                  Los cinco motores de PitchLab y cómo se probaron
                 </caption>
                 <thead>
                   <tr>
@@ -247,13 +245,12 @@ export function EnginesSection({
                           </span>
                           <div className="pl-ed-engine-meta">
                             <span className="pl-ed-engine-name">
-                              {engine.shortName}{" "}
-                              <span className="pl-ed-engine-sub num">{engine.version}</span>
+                              {engine.shortName}
                             </span>
                             <span className="pl-ed-engine-sub">{engine.roleLabel}</span>
                             {variant === "page" ? (
                               <span className="pl-ed-engine-sub num">
-                                {engine.pillar} · {engine.domain}
+                                {engine.domain}
                               </span>
                             ) : null}
                           </div>
@@ -336,12 +333,12 @@ export function EnginesSection({
             </EditorialCard>
           </div>
 
-          <EditorialCard title="Cortex IA lo explica en claro" meta="Cero datos inventados">
+          <EditorialCard title="Cortex IA lo explica en claro" meta="Solo datos de los motores">
             <div className="pl-ed-stack">
               <blockquote className="pl-ed-quote">{CORTEX_SAMPLE_QUOTE}</blockquote>
               <p className="pl-ed-subcopy">
                 Solo resume los números que entregan Tachyon, Singularity, Minkowski y Geodesic. Si
-                falta un dato clave o una alineación, lo indica explícitamente.
+                falta un dato clave o una alineación, lo dice.
               </p>
               <div className="pl-ed-actions">
                 {variant === "teaser" ? (
@@ -351,10 +348,10 @@ export function EnginesSection({
                 ) : (
                   <>
                     <a className="pl-ed-link-btn" href="/resultados">
-                      Ver resultados FT
+                      Ver resultados
                     </a>
                     <a className="pl-ed-link-btn" href="/verificacion">
-                      Verificar huella SHA-256
+                      Verificar un recibo
                     </a>
                   </>
                 )}
@@ -428,7 +425,7 @@ export function CalibrationCard({
   return (
     <EditorialCard
       title="Probabilidad anunciada contra resultado real"
-      meta={hasObserved ? `${validResults.length} picks FT` : "Bandas calibradas"}
+      meta={hasObserved ? `${validResults.length} picks terminados` : "Por rango de probabilidad"}
     >
       <div className="pl-ed-stack">
         <p className="pl-ed-subcopy">
@@ -483,7 +480,7 @@ export function CalibrationCard({
               <span>
                 {hasObserved
                   ? "Sin muestra en esta banda"
-                  : "Real: se publica con los primeros picks auditados"}
+                  : "Real: se publica con los primeros picks calificados"}
               </span>
             </span>
           ) : null}
@@ -742,7 +739,7 @@ export function PricingSection({
               Un solo pase. Todo incluido.
             </h1>
             <p className="pl-lp-lede text-pretty">
-              Pase PitchLab Ultra: todos los partidos, todos los mercados, parlays y comunidad. IVA incluido y CFDI bajo solicitud.
+              Pase PitchLab Ultra: todos los partidos, todos los mercados, parlays y comunidad. IVA incluido y factura CFDI si la pides.
             </p>
             <UltraPassCardStageIsland />
           </div>
@@ -1005,13 +1002,13 @@ export function MotoresPageSurface({
       <section className="pl-lp-section pl-lp-section--top">
         <div className="pl-lp-wrap pl-ed-page-head">
           <div className="pl-ed-head-copy">
-            <p className="pl-ed-eyebrow">Motores Spacetime</p>
+            <p className="pl-ed-eyebrow">Motores</p>
             <h1 className="pl-ed-title">
               Cinco motores. Cada uno probado con partidos que no vio.
             </h1>
             <p className="pl-ed-lede">
-              Cada motor cumple una tarea distinta: medir fuerza deportiva pura, cruzarla con el
-              mercado sin margen, filtrar ventaja real y explicarla en lenguaje claro.
+              Cada motor tiene una tarea: medir la fuerza de cada equipo, cruzarla con el mercado
+              sin margen, marcar dónde hay ventaja y explicarlo en lenguaje claro.
             </p>
             <div className="pl-ed-actions">
               <a
@@ -1024,7 +1021,7 @@ export function MotoresPageSurface({
                 Ver resultados publicados
               </a>
               <a className="pl-ed-link-btn" href="/verificacion">
-                Verificar recibo SHA-256
+                Verificar un recibo
               </a>
             </div>
           </div>
@@ -1039,18 +1036,18 @@ export function MotoresPageSurface({
             <p className="pl-ed-eyebrow">Calibración</p>
             <h2 className="pl-ed-h2">La probabilidad anunciada se mide contra la realidad.</h2>
             <p className="pl-ed-lede">
-              {SPACETIME_METRICS_HEADLINE.retrainSchedule}. En{" "}
+              En{" "}
               <span className="num">{SPACETIME_METRICS_HEADLINE.activeLeaguesCount}</span> ligas
-              activas publicamos de{" "}
+              publicamos de{" "}
               <span className="num">{SPACETIME_METRICS_HEADLINE.picksPerMatchRange}</span> picks
-              estructurados por partido.
+              por partido y los calificamos al terminar.
             </p>
             <div className="pl-ed-actions">
               <a className="pl-ed-link-btn" href="/resultados">
-                Explorar tabla pública FT
+                Ver resultados
               </a>
               <a className="pl-ed-link-btn" href="/verificacion">
-                Abrir verificador SHA-256
+                Verificar un recibo
               </a>
             </div>
           </div>
@@ -1124,7 +1121,7 @@ export function ResultadosPageSurface({
   const kpiItems: EditorialKpiItem[] = [
     {
       id: "settled",
-      label: "Partidos FT auditados",
+      label: "Partidos calificados",
       value: String(stats.total),
       delta: `${stats.uniqueLeagues} ${stats.uniqueLeagues === 1 ? "liga" : "ligas"}`,
     },
@@ -1137,16 +1134,16 @@ export function ResultadosPageSurface({
     },
     {
       id: "ece-brier",
-      label: "ECE · Brier",
+      label: "Desvío de calibración",
       value:
         stats.ece !== null
-          ? `${(stats.ece * 100).toFixed(1)} pp`
+          ? `${(stats.ece * 100).toFixed(1)} pts`
           : SPACETIME_METRICS_HEADLINE.calibrationError,
-      delta: stats.brierScore !== null ? `Brier ${stats.brierScore.toFixed(3)}` : "Prueba 2024–25",
+      delta: stats.ece !== null ? "Anunciado contra real" : "Prueba 2024–25",
     },
     {
       id: "clv",
-      label: "CLV fuera de muestra",
+      label: "Contra el momio de cierre",
       value: SPACETIME_METRICS_HEADLINE.closingLineBeatPct,
       delta: `${SPACETIME_METRICS_HEADLINE.holdoutTestMatches} partidos`,
       tone: "brand",
@@ -1169,7 +1166,7 @@ export function ResultadosPageSurface({
               </div>
               <div className="pl-ed-actions">
                 <a className="pl-ed-link-btn pl-ed-link-btn--primary" href="/verificacion">
-                  Verificar recibo SHA-256 →
+                  Verificar un recibo →
                 </a>
                 <a className="pl-ed-link-btn" href="/motores">
                   Cómo calculamos
@@ -1182,25 +1179,25 @@ export function ResultadosPageSurface({
 
           {effectiveBoardResults.length < results.length ? (
             <p className="pl-v4-sub m-0">
-              Ventana interactiva: muestra reciente de{" "}
-              <strong className="num">{effectiveBoardResults.length}</strong> partidos (
-              <strong className="num">{coveredLeagueCount}</strong> ligas cubiertas) de{" "}
-              <strong className="num">{results.length}</strong> registros auditados. Los indicadores
-              y la curva superior cubren el historial completo.
+              Se muestran los{" "}
+              <strong className="num">{effectiveBoardResults.length}</strong> partidos más recientes (
+              <strong className="num">{coveredLeagueCount}</strong> ligas) de{" "}
+              <strong className="num">{results.length}</strong>. Las cifras de arriba y la curva
+              cubren el historial completo.
             </p>
           ) : null}
           <ResultadosEditorialBoard results={effectiveBoardResults} />
 
           <div className="pl-ed-callout">
             <div className="pl-ed-callout-copy">
-              <h2 className="pl-ed-h3">Auditoría criptográfica local (SHA-256)</h2>
+              <h2 className="pl-ed-h3">Comprueba un recibo</h2>
               <p className="pl-ed-subcopy">
-                Comprueba directamente en tu navegador que un recibo registrado antes del partido
-                coincide con su huella SHA-256, sin enviar datos privados a ningún servidor.
+                Revisa en tu navegador que un recibo registrado antes del partido no se modificó.
+                No se envía nada a nuestros servidores.
               </p>
             </div>
             <a className="pl-ed-link-btn" href="/verificacion">
-              Abrir verificador local →
+              Abrir verificador →
             </a>
           </div>
 
@@ -1208,7 +1205,7 @@ export function ResultadosPageSurface({
             <CalibrationCurveChart
               summaryOverride={calibrationSummary}
               title="Curva de calibración observada"
-              subtitle="Comparación directa entre la probabilidad publicada antes del partido y el porcentaje real cumplido."
+              subtitle="Probabilidad publicada antes del partido contra el porcentaje que se cumplió."
             />
           ) : null}
 
@@ -1590,8 +1587,8 @@ export function PrecioPageSurface({
               <div className="pl-lp-step-body">
                 <h3 className="pl-lp-step-title text-balance">Los dos suman tiempo</h3>
                 <p className="pl-lp-step-desc text-pretty">
-                  Al activar su primer mes pagado, los dos suman{" "}
-                  {MEMBERSHIP_SPEC.referralBothRewardDays} días sin costo adicional.
+                  Cuando tu amigo paga su primer mes, cada uno recibe{" "}
+                  {MEMBERSHIP_SPEC.referralBothRewardDays} días.
                 </p>
               </div>
             </li>

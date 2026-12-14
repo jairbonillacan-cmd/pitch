@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Notificaciones | PitchLab",
-  description: "Tus picks calificados, alertas de mercado y actividad de Comunidad en un solo lugar.",
+  description: "Tus picks calificados, alertas de mercado y actividad de Comunidad.",
 };
 
 const PAGE_SIZE = 40;

@@ -32,6 +32,7 @@ import {
   usePlatformCore,
 } from "../platform-provider";
 import { TIPSTER_CREATORS } from "../spacetime-catalog";
+import { publicEngineLabel } from "../engine-label";
 import { shortDateLabel } from "./home/home-model";
 
 export { SocialVipClubView } from "./CommunityClubView";
@@ -394,7 +395,7 @@ export function TipsterPortalClubView({
 
   const originTabs = useMemo<readonly SofascoreTabItem[]>(
     () => [
-      { id: "spacetime", label: "Pick Oficial Spacetime" },
+      { id: "spacetime", label: "Pick del modelo" },
       { id: "bitacora", label: "Pick de mi Bitácora", count: journal.length },
     ],
     [journal.length],
@@ -934,8 +935,8 @@ export function TipsterPortalClubView({
                         </div>
                         <div style={{ fontSize: "0.75rem", color: "var(--share-card-accent)" }}>
                           {isSpacetimeOrigin
-                            ? `Respaldado por ${activePick?.engineName && !/geodesic/i.test(activePick.engineName) ? activePick.engineName : "Motor Spacetime"}`
-                            : "Tesis propia auditada en Bitácora PitchLab"}
+                            ? `Respaldado por ${publicEngineLabel(activePick?.engineName)}`
+                            : "Análisis propio registrado en PitchLab"}
                         </div>
                       </div>
                     </div>
@@ -1035,8 +1036,8 @@ export function TipsterPortalClubView({
                           title: `${activeTipster.name} · @${activeTipster.handle}`,
                           subtitle: previewMatchTitle,
                           badge: isSpacetimeOrigin
-                            ? `Respaldado por ${activePick?.engineName && !/geodesic/i.test(activePick.engineName) ? activePick.engineName : "Motor Spacetime"}`
-                            : "Tesis propia auditada en Bitácora PitchLab",
+                            ? `Respaldado por ${publicEngineLabel(activePick?.engineName)}`
+                            : "Análisis propio registrado en PitchLab",
                           badgeTone: "success",
                           units: "",
                           mainLine: previewSelectionLabel,
@@ -1109,9 +1110,7 @@ export function TipsterPortalClubView({
                   </h2>
                   <p className="pl-ta-muted-text">
                     {previewMatchTitle} ·{" "}
-                    {activePick?.engineName && !/geodesic/i.test(activePick.engineName)
-                      ? activePick.engineName
-                      : "Motor Spacetime"}
+                    {publicEngineLabel(activePick?.engineName)}
                   </p>
                 </div>
               </div>
@@ -1125,7 +1124,7 @@ export function TipsterPortalClubView({
                   {previewSelectionLabel}
                 </div>
                 <div className="pl-ta-secondary-text num">
-                  Probabilidad Spacetime Suite:{" "}
+                  Probabilidad del modelo:{" "}
                   <strong style={{ color: "var(--pl-brand)" }}>
                     {(previewProb * 100).toFixed(1)} %
                   </strong>{" "}

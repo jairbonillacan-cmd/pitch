@@ -1,6 +1,5 @@
 import fs from "node:fs";
 import path from "node:path";
-import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { asLeagueId } from "@pitchlab/contracts";

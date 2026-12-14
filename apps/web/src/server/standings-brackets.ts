@@ -33,7 +33,6 @@ import {
 import { findSpacetimeTeamRecord } from "./spacetime";
 import {
   canonicalSlug,
-  CONMEBOL_CUP_COMPETITIONS,
   humanizeSlug,
   normalizeIsoUtc,
   resolveOrCreateTeamMeta,
@@ -2192,7 +2191,7 @@ function buildSpacetimeTitleProjection(
 
   return {
     titleLabel,
-    subtitle: "Modelo Spacetime según ritmo ajustado y tabla vigente",
+    subtitle: "Proyección del modelo según ritmo y tabla actual",
     candidates: ranked,
   };
 }

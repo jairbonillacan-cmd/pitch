@@ -919,7 +919,7 @@ export function ParlayBuilderClubView(): React.JSX.Element {
       return {
         tone: "danger",
         title: `Sobrecargo alto SGP (${activeSgpAudit.bookQuoteAudit.effectiveHoldPct.toFixed(1)} % margen)`,
-        detail: `Tu casa paga ${formatSafeOdds(activeSgpAudit.bookQuoteAudit.offeredDecimal, oddsFormat)} frente al justo calibrado ${formatSafeOdds(activeSgpAudit.bookQuoteAudit.fairCombinedDecimal, oddsFormat)}.`,
+        detail: `Tu casa paga ${formatSafeOdds(activeSgpAudit.bookQuoteAudit.offeredDecimal, oddsFormat)} frente al justo de ${formatSafeOdds(activeSgpAudit.bookQuoteAudit.fairCombinedDecimal, oddsFormat)}.`,
         code: "sgp_hold",
       };
     }
@@ -931,7 +931,7 @@ export function ParlayBuilderClubView(): React.JSX.Element {
       return {
         tone: "danger",
         title: `Margen oculto elevado (${betBuilderEval.effectiveHoldPct.toFixed(1)} pts)`,
-        detail: "Compara contra el momio justo calibrado antes de sellar el boleto.",
+        detail: "Compara con el momio justo antes de registrar el boleto.",
         code: "sgp_hold",
       };
     }
@@ -1120,7 +1120,7 @@ export function ParlayBuilderClubView(): React.JSX.Element {
       title: `Parlay · ${parlaySummary.legs.length} selecciones`,
       subtitle: parlaySummary.hasSgpCorrelation
         ? "Mismo partido · Ajuste por correlación"
-        : "Combinada calibrada · PitchLab",
+        : "Parlay · PitchLab",
       leagueLabel: uniqueLeagues.length === 1 ? uniqueLeagues[0]! : "Multi-Liga",
       pickLabel: formattedLegs.map((l) => l.summaryLine).join(" · "),
       legs: formattedLegs.map((l) => ({

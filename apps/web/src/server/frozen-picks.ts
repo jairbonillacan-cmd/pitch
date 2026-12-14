@@ -14,8 +14,6 @@ import {
   sealPreKickoffOutlookV6,
   type PreKickoffAnalysisPayloadV6,
   type PreKickoffCausalityAuditReportV6,
-  type SealPreKickoffInputV6,
-  type SealPreKickoffOutcomeV6,
   type SealedPreKickoffRecordV6,
   type SnapshotCausalityObservationV6,
 } from "@pitchlab/spacetime/v6";
@@ -174,24 +172,6 @@ export function getServerPreKickoffSealRecordV6(
 ): SealedPreKickoffRecordV6 | null {
   return memorySealRecordByGame.get(gameId) ?? null;
 }
-
-export function sealServerMatchOutlookV6(
-  input: Omit<SealPreKickoffInputV6, "existingSealedRecord"> & {
-    readonly existingSealedRecord?: SealedPreKickoffRecordV6 | null;
-  },
-): SealPreKickoffOutcomeV6 {
-  const existing = input.existingSealedRecord ?? memorySealRecordByGame.get(input.matchId) ?? null;
-  const outcome = sealPreKickoffOutlookV6({
-    ...input,
-    existingSealedRecord: existing,
-    allowPreKickoffRefresh: false,
-  });
-  if (outcome.sealedRecord && verifyPreKickoffSealHashV6(outcome.sealedRecord)) {
-    memorySealRecordByGame.set(input.matchId, outcome.sealedRecord);
-  }
-  return outcome;
-}
-
 export function auditServerPreKickoffCausalityV6(
   observations: readonly SnapshotCausalityObservationV6[],
   options?: { readonly allowPreKickoffRefresh?: boolean },

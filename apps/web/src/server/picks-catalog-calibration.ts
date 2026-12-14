@@ -11,18 +11,14 @@ import {
   isMarketQuoteFreshWithin72h,
   type CatalogEvidenceBullet,
   type CatalogPickItem,
-  type MarketFamilyId,
 } from "@pitchlab/ui/picks-catalog";
 import type {
   BookQuoteItem,
   EpistemicBandView,
-  PlatformGame,
   PlatformMarketRow,
 } from "@pitchlab/ui/types";
 import { PROPS_V6_SHARP_EV_CAP_PCT, PROPS_V6_SOFT_EV_CAP_PCT } from "./props-quant-v6";
 import {
-  PLAYABLE_ODDS_MAX_V60,
-  PLAYABLE_ODDS_MIN_V60,
   calibratePlayableOddsV6,
   type VennAbersPlayableEvaluationV60,
 } from "./spacetime-v6";

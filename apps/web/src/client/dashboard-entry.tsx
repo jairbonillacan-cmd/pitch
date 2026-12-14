@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useCallback, useContext, useEffect, useState, useTransition } from "react";
+import React, { createContext, useCallback, useEffect, useState, useTransition } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { DashboardLoading } from "@pitchlab/ui/loading";
 
@@ -37,10 +37,4 @@ export function DashboardEntryProvider({ children }: { children: React.ReactNode
       )}
     </DashboardEntryContext.Provider>
   );
-}
-
-export function useDashboardEntry(): (href: string) => void {
-  const enter = useContext(DashboardEntryContext);
-  if (!enter) throw new Error("DashboardEntryProvider is required");
-  return enter;
 }

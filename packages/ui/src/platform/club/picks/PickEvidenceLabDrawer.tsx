@@ -1263,7 +1263,7 @@ export function PickEvidenceLabDrawer({
                 {activePricing ? (
                   <div className="pl-pick-lab-kpi-grid num">
                     <div className="pl-pick-lab-kpi-item">
-                      <span className="pl-pick-lab-kpi-label">Prob. Spacetime</span>
+                      <span className="pl-pick-lab-kpi-label">Prob. del modelo</span>
                       <strong className="pl-pick-lab-kpi-val">
                         {(activePricing.p * 100).toFixed(1)} %
                       </strong>
@@ -1282,7 +1282,7 @@ export function PickEvidenceLabDrawer({
                     </div>
                     <div className="pl-pick-lab-kpi-item">
                       <span className="pl-pick-lab-kpi-label">
-                        {isActiveOutlierEv ? "Señal" : "EV+"}
+                        {isActiveOutlierEv ? "Señal" : "Valor"}
                       </span>
                       <strong
                         className={`pl-pick-lab-kpi-val ${activeEvPct !== null ? "is-pos" : ""}`.trim()}

@@ -38,7 +38,7 @@ export async function generateMetadata({
     const leagueLabel = COMPETITION_BY_ID[normalizedLeague]?.label ?? normalizedLeague;
     return {
       title: `Árbitros · ${leagueLabel} | PitchLab`,
-      description: `Perfil disciplinario y métricas arbitrales de ${leagueLabel} disponibles con Pase PitchLab Ultra.`,
+      description: `Tarjetas y faltas por partido de los árbitros de ${leagueLabel}, con el Pase PitchLab Ultra.`,
     };
   }
   const profile = loadRefereeProfile(normalizedSlug, normalizedLeague);
@@ -47,7 +47,7 @@ export async function generateMetadata({
   }
   return {
     title: `${profile.name} · Árbitro ${profile.primaryLeagueLabel} | PitchLab`,
-    description: `Perfil disciplinario de ${profile.name} en ${profile.primaryLeagueLabel}: tarjetas ajustadas, rigor, partidos recientes y jugadores propensos a amonestación.`,
+    description: `${profile.name} en ${profile.primaryLeagueLabel}: tarjetas por partido, qué tan estricto es, sus partidos recientes y los jugadores que más amonesta.`,
   };
 }
 

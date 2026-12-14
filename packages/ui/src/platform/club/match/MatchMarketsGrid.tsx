@@ -210,7 +210,7 @@ function buildPickFromMarketRow(
     ...(typeof row.line === "number" ? { line: row.line } : {}),
     conflictGroup,
     label: row.label,
-    rationale: `${row.group} · probabilidad calibrada ${(row.p * 100).toFixed(1)} %.`,
+    rationale: `${row.group} · probabilidad del modelo ${(row.p * 100).toFixed(1)} %.`,
     p: row.p,
     fairDecimal: row.fairDecimal,
     fairAmerican: row.fairAmerican,

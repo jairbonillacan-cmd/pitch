@@ -119,7 +119,7 @@ function MatchChipButton({
       onClick={() => onSelect(game)}
     >
       <span className="sr-only">
-        {`${live ? `En vivo (${livePhaseLabel})` : time}: ${game.home.shortName} contra ${game.away.shortName}${scoreText ? `, ${scoreText}` : ""} · `}
+        {`${live ? (livePhaseLabel && livePhaseLabel !== "En vivo" ? `En vivo (${livePhaseLabel})` : "En vivo") : time}: ${game.home.shortName} contra ${game.away.shortName}${scoreText ? `, ${scoreText}` : ""} · `}
       </span>
       {live ? (
         <>

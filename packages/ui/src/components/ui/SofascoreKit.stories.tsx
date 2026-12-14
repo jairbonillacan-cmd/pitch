@@ -63,7 +63,7 @@ const SAMPLE_KPIS: readonly SofascoreKpiItem[] = [
 
 const SAMPLE_TABS: readonly SofascoreTabItem[] = [
   { id: "todos", label: "Todos", count: 4 },
-  { id: "ev", label: "Solo EV+", count: 3 },
+  { id: "ev", label: "Solo con valor", count: 3 },
   { id: "steam", label: "Movimiento fuerte", count: 1 },
   { id: "archivados", label: "Archivados", disabled: true },
 ];
@@ -243,7 +243,7 @@ function EditorialKitShowcase(): React.JSX.Element {
           </SofascoreFilterBar>
 
           <SofascoreTable
-            caption="Selecciones con probabilidad calibrada y mejor cuota de casa"
+            caption="Selecciones con probabilidad del modelo y mejor momio de casa"
             columns={MARKET_COLUMNS}
             rows={visibleRows}
             rowKey={(row) => row.id}

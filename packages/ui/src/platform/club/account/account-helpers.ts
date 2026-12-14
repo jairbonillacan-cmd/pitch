@@ -435,7 +435,7 @@ export function describeSavedViewFilters(view: AccountSavedView): string {
   }
   const bandLabel = BAND_LABELS_ES[view.band];
   if (bandLabel) parts.push(bandLabel);
-  if (view.onlyPositiveEdge) parts.push("Solo EV+");
+  if (view.onlyPositiveEdge) parts.push("Solo con valor");
   const windowLabel = WINDOW_LABELS_ES[view.window];
   if (windowLabel) parts.push(windowLabel);
   return parts.join(" · ");

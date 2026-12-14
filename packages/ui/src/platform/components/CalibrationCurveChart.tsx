@@ -59,7 +59,7 @@ const CALIBRATION_COLUMNS: readonly SofascoreTableColumn<CalibrationBucketRow>[]
     align: "end",
     render: (row) => {
       const sign = row.gapPts > 0 ? "+" : "";
-      return `${sign}${row.gapPts.toFixed(1)} pp`;
+      return `${sign}${row.gapPts.toFixed(1)} pts`;
     },
   },
   {
@@ -102,25 +102,25 @@ export function CalibrationCurveChart({
       ? [
           {
             id: "sample",
-            label: "Muestra FT",
+            label: "Partidos terminados",
             value: String(summary.total),
             delta: `${summary.hits} cumplidos`,
           },
           {
             id: "ece",
-            label: "ECE",
-            value: summary.ece !== null ? `${(summary.ece * 100).toFixed(1)} pp` : "—",
+            label: "Desvío de calibración",
+            value: summary.ece !== null ? `${(summary.ece * 100).toFixed(1)} pts` : "—",
             tone: summary.ece !== null && summary.ece <= 0.05 ? "positive" : "default",
           },
           {
             id: "brier",
-            label: "Brier",
+            label: "Error promedio",
             value: summary.brierScore !== null ? summary.brierScore.toFixed(3) : "—",
             tone: summary.brierScore !== null && summary.brierScore <= 0.22 ? "brand" : "default",
           },
           {
             id: "rate",
-            label: "Real vs. Est.",
+            label: "Real contra estimado",
             value: `${(summary.overallHitRate * 100).toFixed(1)} %`,
             delta: `Est. ${(summary.meanPredicted * 100).toFixed(1)} %`,
           },
@@ -131,7 +131,7 @@ export function CalibrationCurveChart({
     <div data-calibration-curve="">
       <SofascoreCard
         title={title}
-        meta={summary.total > 0 ? `${summary.total} partidos FT` : "Sin muestra"}
+        meta={summary.total > 0 ? `${summary.total} partidos terminados` : "Sin muestra"}
       >
         <div className="pl-ed-stack">
           <p className="pl-ed-subcopy">{subtitle}</p>
@@ -197,7 +197,7 @@ export function CalibrationCurveChart({
                   })}
                 </svg>
                 <figcaption className="pl-cal-caption">
-                  Línea punteada = calibración ideal. Puntos más cerca de la diagonal indican probabilidades más honestas.
+                  La línea punteada es la calibración ideal: entre más cerca de ella, más exacta la probabilidad.
                 </figcaption>
               </figure>
 

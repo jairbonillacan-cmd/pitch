@@ -1451,14 +1451,6 @@ export function getCachedLeagueCausalityAuditV6(
 ): PreKickoffCausalityAuditReportV6 | null {
   return leagueCausalityAuditCache.get(leagueKey) ?? null;
 }
-
-export function auditLeagueSnapshotCausalityV6(
-  leagueKey: ProductLeague,
-): PreKickoffCausalityAuditReportV6 | null {
-  loadLeagueSnapshotEnvelope(leagueKey);
-  return leagueCausalityAuditCache.get(leagueKey) ?? null;
-}
-
 export function getSnapshotPreKickoffSealV6(
   leagueKey: string,
   gameId: string,

@@ -1311,11 +1311,11 @@ function ClubWorkspaceShellImpl({
 
   const navExploreHints: Record<string, string> = {
     "/app/picks": "Filtros por cuota, deporte y probabilidad",
-    "/app/props": "Rachas U5/U10/U20 contra línea deslizable",
-    "/app/momios": "Calcula tu ventaja real frente a tu casa",
+    "/app/props": "Rachas y proyecciones por jugador",
+    "/app/momios": "Tu momio contra el momio justo",
     "/app/comparar": "Cara a cara entre clubes y jugadores",
-    "/app/alertas": "Copiloto NL, apertura de líneas, steam y EV+",
-    "/app/historial": "Balance verificado, calibración y marcadores finales",
+    "/app/alertas": "Avisos de cambios de línea y valor",
+    "/app/historial": "Aciertos, fallos y marcadores finales",
   };
 
   return (
@@ -1556,7 +1556,7 @@ function ClubWorkspaceShellImpl({
                             setLeagueHubSheetOpen(true);
                           }}
                         >
-                          Explorar todas las ligas por región ({activeDatasetLeagues.length})
+                          Todas las ligas ({activeDatasetLeagues.length})
                         </button>
                       ) : null}
 

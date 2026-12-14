@@ -265,7 +265,7 @@ export function ResultadosEditorialBoard({
 
       {viewMode === "calendar" && hasCalendarDates ? (
         <EditorialCard
-          title="Calendario diario de partidos FT"
+          title="Partidos terminados por día"
           meta={`${hitsCount} cumplidos · ${missesCount} no cumplidos`}
         >
           <Suspense
@@ -288,7 +288,7 @@ export function ResultadosEditorialBoard({
       ) : (
         <div className="pl-ed-table-stack">
           <EditorialCard
-            title="Registro público de partidos finalizados (FT)"
+            title="Partidos terminados"
             meta={`${hitsCount} cumplidos · ${missesCount} no cumplidos`}
           >
             {filtered.length === 0 ? (
@@ -309,7 +309,7 @@ export function ResultadosEditorialBoard({
             ) : (
               <>
                 <EditorialTable
-                  caption="Partidos finalizados calificados públicamente sin omitir fallos"
+                  caption="Partidos terminados y su calificación, con aciertos y fallos"
                   columns={RESULTS_TABLE_COLUMNS}
                   rows={visibleItems}
                   rowKey={(item) => item.id}

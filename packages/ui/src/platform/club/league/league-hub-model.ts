@@ -6,15 +6,11 @@ import {
   isPermittedMarketQuoteBook,
   isSafePublicLabel,
   parseStrictFiniteNumber,
-  sportForLeague,
-  type LeagueId,
   type PlatformSport,
-  type StandingRow,
 } from "@pitchlab/contracts";
 import { isPreGameIntelUnlocked } from "../../access-guard";
 import { normalizeBookKey, resolvePreferredBookQuote } from "../../bookmakers";
 import type {
-  LeagueNewsArticleSummary,
   LeagueNewsCategory,
   LeagueNewsItem,
   PlatformGame,
@@ -27,7 +23,6 @@ import type {
   LeagueAttackDefenseTeamData,
   LeagueKnockoutBracketData,
   LeagueStandingsSplitsData,
-  StandingsSplitKey,
 } from "../StandingsBracketsSection";
 
 export type LeagueHubSectionKey =

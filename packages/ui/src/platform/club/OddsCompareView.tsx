@@ -498,7 +498,7 @@ function ConverterCard(): React.JSX.Element {
   const rawBInvalid = Boolean(rawB.trim() && !decB);
 
   return (
-    <SofascoreCard title="Convertidor y margen real" density="compact">
+    <SofascoreCard title="Convertidor y margen de la casa" density="compact">
       <div className="pl-mc-conv-body">
         <div className="pl-mc-conv-fields">
           <label className="pl-mc-field" htmlFor={`${idBase}-side-a`}>
@@ -516,7 +516,7 @@ function ConverterCard(): React.JSX.Element {
             />
           </label>
           <label className="pl-mc-field" htmlFor={`${idBase}-side-b`}>
-            <span className="pl-mc-field-label">Lado B (opcional, ver margen)</span>
+            <span className="pl-mc-field-label">Lado contrario (opcional, para ver el margen)</span>
             <input
               id={`${idBase}-side-b`}
               className="pl-mc-input num"
@@ -844,7 +844,7 @@ export function OddsCompareClubView(): React.JSX.Element {
       { id: "evaluated", label: "Con cuota vigente", value: String(stats.evaluated) },
       {
         id: "ev-plus",
-        label: "Valor EV+",
+        label: "Valor",
         value: String(stats.positiveEv),
         tone: stats.positiveEv > 0 ? "positive" : "default",
       },
@@ -1120,11 +1120,10 @@ export function OddsCompareClubView(): React.JSX.Element {
             <div className="pl-mc-hero-copy">
               <div className="pl-mc-title-row">
                 <h1 className="pl-mc-title">Compara tu momio</h1>
-                <span className="pl-mc-anchor-tag num">Spacetime v5.1</span>
               </div>
               <p className="pl-mc-subtitle">
-                Matriz multi-casa anclada al momio justo de PitchLab. Captura el momio de tu casa o
-                contrasta cuotas vigentes (≤ 72 h) con señal de movimiento y valor esperado.
+                Escribe el momio de tu casa o revisa los de otras casas (de las últimas 72 h) contra
+                el momio justo de PitchLab, con su movimiento reciente.
               </p>
             </div>
             <div className="pl-mc-hero-actions">
@@ -1173,7 +1172,7 @@ export function OddsCompareClubView(): React.JSX.Element {
                     setVisibleLimit(INITIAL_MATRIX_ROWS);
                   }}
                 >
-                  Solo EV+
+                  Solo con valor
                 </Button>
               }
             >
@@ -1237,7 +1236,7 @@ export function OddsCompareClubView(): React.JSX.Element {
                 className="pl-mc-matrix-card"
               >
                 <SofascoreTable
-                  caption="Matriz multi-casa anclada al momio justo de Spacetime v5.1"
+                  caption="Momios por casa comparados con el momio justo de PitchLab"
                   columns={tableColumns}
                   rows={visibleRows}
                   rowKey={(row) => row.id}
@@ -1246,7 +1245,7 @@ export function OddsCompareClubView(): React.JSX.Element {
                   emptyState={
                     <SofascoreEmptyState
                       title="Sin mercados con ese filtro"
-                      description="Cambia de liga, desactiva Solo EV+ o limpia el texto de búsqueda."
+                      description="Cambia de liga, desactiva «Solo con valor» o limpia el texto de búsqueda."
                       actionLabel="Restablecer filtros"
                       onAction={handleResetFilters}
                     />
@@ -1256,7 +1255,7 @@ export function OddsCompareClubView(): React.JSX.Element {
                 {displayedRows.length > 0 ? (
                   <div className="pl-mc-table-footer">
                     <p className="pl-mc-table-summary num">
-                      Mostrando {visibleRows.length} de {displayedRows.length} mercados evaluables
+                      Mostrando {visibleRows.length} de {displayedRows.length} mercados
                     </p>
                     {displayedRows.length > visibleLimit ? (
                       <Button
@@ -1275,23 +1274,22 @@ export function OddsCompareClubView(): React.JSX.Element {
 
             <aside className="pl-mc-odds-side">
               <ConverterCard />
-              <SofascoreCard title="Cómo leer la matriz" density="compact">
+              <SofascoreCard title="Cómo leer la tabla" density="compact">
                 <ul className="pl-mc-guide-list">
                   <li>
-                    <strong>Momio justo:</strong> inverso de la probabilidad calibrada Spacetime
-                    v5.1, sin comisión de casa.
+                    <strong>Momio justo:</strong> lo que debería pagar según la probabilidad del
+                    modelo, sin el margen de la casa.
                   </li>
                   <li>
-                    <strong>Valor EV+:</strong> cuota vigente por encima del momio justo, con valor
-                    esperado matemático positivo.
+                    <strong>Valor:</strong> la casa paga más que el momio justo.
                   </li>
                   <li>
-                    <strong>Movimiento:</strong> Steam indica caída acelerada; ↓ bajando muestra
-                    dinero a favor y ↑ subiendo cuota en alza.
+                    <strong>Movimiento:</strong> ↓ el momio baja porque entra dinero de ese lado; ↑ el
+                    momio sube. «Steam» marca una caída rápida.
                   </li>
                   <li>
-                    Cuotas informativas con sello horario vigente (≤ 72 h), sin enlaces de afiliado
-                    ni garantías de resultado.
+                    Los momios son informativos, con su hora de captura (últimas 72 h). Sin enlaces
+                    de afiliado.
                   </li>
                 </ul>
               </SofascoreCard>

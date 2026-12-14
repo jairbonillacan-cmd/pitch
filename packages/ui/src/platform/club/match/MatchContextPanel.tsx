@@ -41,10 +41,9 @@ import {
   resolveProbableLineupSlotState,
 } from "./pre-match-logic";
 
-import { parseForm, type FormResult } from "./form-utils";
+import { parseForm } from "./form-utils";
 export { parseForm };
 
-type Result = FormResult;
 
 interface SelectedPitchPlayer {
   readonly name: string;

@@ -60,7 +60,7 @@ function resolveRationale(item: CatalogPickItem): string {
   if (firstBullet) return firstBullet;
   const xgSummary = item.evidence.xgSignal?.summary?.trim();
   if (xgSummary) return xgSummary;
-  return `${item.familyLabel} · probabilidad calibrada ${(item.pricing.p * 100).toFixed(1)} %.`;
+  return `${item.familyLabel} · probabilidad del modelo ${(item.pricing.p * 100).toFixed(1)} %.`;
 }
 
 export function catalogPickItemToMatchPick(

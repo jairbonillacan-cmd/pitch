@@ -317,9 +317,6 @@ export function classifyMarketFamily(input: {
 export const MAX_CREDIBLE_SINGLE_EV_PCT = MAX_CREDIBLE_SINGLE_CLV_PCT;
 export const MAX_CREDIBLE_PARLAY_EV_PCT = MAX_CREDIBLE_PARLAY_CLV_PCT;
 export const MIN_CREDIBLE_EV_PCT = MIN_CREDIBLE_CLV_PCT;
-export const MAX_CREDIBLE_CLV_PCT = MAX_CREDIBLE_SINGLE_CLV_PCT;
-export const MAX_CREDIBLE_CLOSING_CLV_PCT = 35;
-
 const LEGACY_SYSTEM_NOTE_RE =
   /^(?:armador\s+inteligente(?:\s+geodesic)?(?:\s+v?\d+(?:\.\d+)*)?|geodesic\s+v?\d+(?:\.\d+)*)$/i;
 const LEGACY_JARGON_NOTE_RE =

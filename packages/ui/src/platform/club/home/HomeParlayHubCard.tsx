@@ -274,7 +274,7 @@ export function HomeParlayHubCard({
           {legs.length === 0 ? (
             <>
               <p className="m-0 text-xs leading-relaxed" style={{ color: "var(--pl-text-muted)" }}>
-                Toca <strong style={{ color: "var(--pl-text)" }}>+ Parlay</strong> en cualquier partido o genera una combinada calibrada:
+                Toca <strong style={{ color: "var(--pl-text)" }}>+ Parlay</strong> en cualquier partido o arma uno en automático:
               </p>
               {autoBuilderControls}
               <button
@@ -283,7 +283,7 @@ export function HomeParlayHubCard({
                 onClick={() => setActiveTab("daily")}
               >
                 <MaestroIcon name="sparkles" size={13} />
-                <span>Ver el Parlay oficial del día curado por el modelo</span>
+                <span>Ver el parlay oficial del día</span>
                 <MaestroIcon name="arrowRight" size={12} />
               </button>
             </>

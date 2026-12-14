@@ -512,7 +512,7 @@ export function BitacoraClubView({
       parts.push(`EV ${formatSignedPctValue(auditSummary.avgEvPct)}`);
     }
     if (parts.length > 0) return parts.join(" · ");
-    return journal.length === 0 ? "Yield y CLV auditados" : "CLV —";
+    return journal.length === 0 ? "Rendimiento y CLV" : "CLV —";
   }, [auditSummary.avgClvPct, auditSummary.avgEvPct, journal.length, stats.roiPct]);
 
   const kpiItems = useMemo<readonly RecordKpiItem[]>(
@@ -639,14 +639,14 @@ export function BitacoraClubView({
                   </span>
                 </div>
                 <p className="pl-rec-sub [text-wrap:pretty]">
-                  Tus picks y parlays en unidades (0.25u–5.00u), con liquidación auditable, banca
-                  privada opcional y control de tu perfil público.
+                  Tus picks y parlays en unidades (0.25u a 5.00u), calificados con el marcador
+                  oficial. Tú decides qué se ve en tu perfil público.
                 </p>
                 <div className="pl-rec-sync-row">
                   <p className="pl-rec-sync" data-local-storage-note="">
                     {hasAccountSessionAuth
-                      ? "Sincronizado en tu cuenta (registro inmutable)."
-                      : "Guardado en este navegador; inicia sesión para sincronizar y sellar en servidor."}
+                      ? "Guardado en tu cuenta. No se puede editar."
+                      : "Guardado solo en este navegador. Inicia sesión para guardarlo en tu cuenta."}
                   </p>
                   <a
                     href="/verificacion"

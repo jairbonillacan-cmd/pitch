@@ -78,9 +78,6 @@ function parseRfc7239ForwardedFor(header: string | null): string {
   }
   return sanitizeIpCandidate(raw);
 }
-
-export type TrustedProxyMode = "cloudflare" | "fly" | "vercel" | "xff-last" | "auto";
-
 function parseXForwardedForLast(header: string | null): string {
   if (!header) return "";
   const parts = header.split(",");

@@ -1052,8 +1052,7 @@
   }
 }
 
-.pl-quick-jump-bar,
-.proto-switcher {
+.pl-quick-jump-bar {
   position: fixed;
   left: 50%;
   bottom: 8px;
@@ -1071,14 +1070,12 @@
   scrollbar-width: none;
 }
 
-.pl-quick-jump-bar::-webkit-scrollbar,
-.proto-switcher::-webkit-scrollbar {
+.pl-quick-jump-bar::-webkit-scrollbar {
   display: none;
 }
 
 @media (max-width: 1023px) {
-  .pl-quick-jump-bar,
-  .proto-switcher {
+  .pl-quick-jump-bar {
     bottom: 74px;
   }
 }
@@ -3147,21 +3144,16 @@ html[data-theme="light"] .pl-menu-seg button[aria-pressed="true"] {
 
 @media (prefers-reduced-motion: reduce) {
   .pl-cortex-skeleton span,
-  .pl-cortex-steps li.is-active .pl-cortex-dot,
-  .pl-cortex-caret,
-  .pl-cortex-grid,
   .pl-sim-events li {
     animation: none;
   }
 }
 
-.pl-hist-streak > .is-hit,
 .pl-hist-chip.is-hit {
   color: var(--pl-success);
   background: color-mix(in oklab, var(--pl-success) 16%, transparent);
 }
 
-.pl-hist-streak > .is-miss,
 .pl-hist-chip.is-miss {
   color: var(--pl-text-secondary);
   background: var(--pl-surface-hover);
@@ -3251,9 +3243,7 @@ html[data-theme="light"] .pl-menu-seg button[aria-pressed="true"] {
   font-weight: 700;
 }
 
-.pl-daily-style-btn[aria-pressed="true"],
-.pl-quickbar-count[aria-pressed="true"],
-.pl-quickbar-pill[aria-pressed="true"] {
+.pl-daily-style-btn[aria-pressed="true"] {
   box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--pl-brand) 60%, var(--pl-border));
   font-weight: 700;
 }
@@ -3428,7 +3418,6 @@ html[data-theme="light"] .pl-menu-seg button[aria-pressed="true"] {
     border-color: CanvasText;
   }
   .pl-rail-event.is-goal,
-  .pl-match-rail-odd.is-fav,
   .pl-cmd-row.is-active,
   .pl-cmd-row[data-active="true"],
   .pl-cmd-league-tile.is-active,
@@ -3721,7 +3710,6 @@ html[data-theme="light"] .pl-menu-seg button[aria-pressed="true"] {
     height: 44px;
   }
 
-  .pl-sheet-search-input,
   .pl-sheet-search-box input {
     font-size: 16px;
   }
@@ -3735,7 +3723,6 @@ html[data-theme="light"] .pl-menu-seg button[aria-pressed="true"] {
   width: min(44rem, calc(100vw - 24px));
 }
 
-.pl-sheet-controls,
 .pl-sheet-search-row {
   display: flex;
   flex-wrap: wrap;
@@ -3746,7 +3733,6 @@ html[data-theme="light"] .pl-menu-seg button[aria-pressed="true"] {
   background: var(--pl-surface-elevated);
 }
 
-.pl-sheet-search,
 .pl-sheet-search-box {
   display: flex;
   align-items: center;
@@ -3761,7 +3747,6 @@ html[data-theme="light"] .pl-menu-seg button[aria-pressed="true"] {
   color: var(--pl-text-muted);
 }
 
-.pl-sheet-search-input,
 .pl-sheet-search-box input {
   width: 100%;
   min-width: 0;
@@ -3896,7 +3881,6 @@ html[data-theme="light"] .pl-menu-seg button[aria-pressed="true"] {
   flex: 1 1 auto;
 }
 
-.pl-sheet-item-name,
 .pl-sheet-item-copy strong {
   font-size: 0.84rem;
   font-weight: 700;
@@ -3907,7 +3891,6 @@ html[data-theme="light"] .pl-menu-seg button[aria-pressed="true"] {
   white-space: nowrap;
 }
 
-.pl-sheet-item-sub,
 .pl-sheet-item-copy small {
   font-size: 0.72rem;
   line-height: 1.2;
@@ -4364,15 +4347,13 @@ dialog.pl-native-dialog.pl-more-sheet-dialog[open] {
 @media (max-width: 1023px) {
   /* En móvil/tableta el dock inferior + «Más del Club» + Menú de cuenta reemplazan los flotantes de preview. */
   .role-sim-pill,
-  .pl-quick-jump-bar,
-  .proto-switcher {
+  .pl-quick-jump-bar {
     display: none;
   }
 }
 
 @media (min-width: 1024px) {
-  .pl-quick-jump-bar,
-  .proto-switcher {
+  .pl-quick-jump-bar {
     left: 16px;
     transform: none;
     bottom: 12px;
@@ -4440,17 +4421,9 @@ dialog.pl-native-dialog.pl-more-sheet-dialog[open] {
   }
 }
 
-.pl-rec-card:nth-of-type(n + 3) {
-  content-visibility: auto;
-  contain-intrinsic-size: auto none auto 320px;
-}
-
 @supports not (content-visibility: auto) {
-.pl-props-grid > .pl-prop-card:nth-of-type(n + 5),
-.pl-finder-list > .pl-finder-row:nth-of-type(n + 9),
 .pl-mkt-section:nth-of-type(n + 3),
-.pl-num-grid > .pl-num-card:nth-of-type(n + 4),
-.pl-rec-card:nth-of-type(n + 3) {
+.pl-num-grid > .pl-num-card:nth-of-type(n + 4) {
     contain: layout style paint;
   }
 }
@@ -4554,7 +4527,6 @@ dialog.pl-native-dialog.pl-more-sheet-dialog[open] {
 }
 
 .mobile-dock,
-.pl-header,
 .pl-back-btn,
 .day-chip,
 .pl-astro-sport-tab,
@@ -4570,13 +4542,11 @@ dialog.pl-native-dialog.pl-more-sheet-dialog[open] {
   }
 }
 
-.day-chips,
-.pl-props-streaks-rail {
+.day-chips {
   scroll-snap-type: x proximity;
 }
 
-.day-chips > *,
-.pl-props-streaks-rail > * {
+.day-chips > * {
   scroll-snap-align: start;
 }
 
@@ -4619,12 +4589,6 @@ dialog.pl-native-dialog.pl-more-sheet-dialog[open] {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px 10px;
-}
-
-@media (display-mode: standalone) {
-  .pl-header {
-    padding-top: max(12px, env(safe-area-inset-top, 0px));
-  }
 }
 
 .pl-stage :is(.pl-native-modal-title, .pl-sheet-title) {
@@ -4757,14 +4721,6 @@ html:has(.panel-header) {
   }
 }
 
-.row-hover {
-  transition: background-color var(--time-fast) ease;
-}
-
-.row-hover:hover {
-  background: var(--pl-surface-hover);
-}
-
 .hover-lift {
   transition:
     transform var(--time-fast) var(--ease-out),
@@ -4784,7 +4740,6 @@ html:has(.panel-header) {
   margin-left: -7px;
 }
 
-dialog.pl-modal-dialog,
 dialog.pl-native-drawer {
   border: 0;
   padding: 0;
@@ -4793,24 +4748,14 @@ dialog.pl-native-drawer {
   overflow: auto;
 }
 
-dialog.pl-modal-dialog:modal,
 dialog.pl-native-drawer:modal {
   overscroll-behavior: contain;
 }
 
-dialog.pl-modal-dialog::backdrop,
 dialog.pl-native-drawer::backdrop {
   overflow: hidden;
   overscroll-behavior: contain;
   background: var(--pl-modal-backdrop);
-}
-
-dialog.pl-modal-dialog[open] {
-  margin: auto;
-  width: min(calc(100vw - 32px), var(--pl-dialog-max-w, 32rem));
-  max-width: calc(100vw - 32px);
-  max-height: calc(100dvh - 32px);
-  border-radius: 20px;
 }
 
 dialog.pl-native-drawer[open] {
@@ -4824,7 +4769,6 @@ dialog.pl-native-drawer[open] {
   border-color: var(--pl-border-strong);
 }
 
-dialog.pl-modal-dialog .glass-lens,
 dialog.pl-native-drawer .glass-lens {
   background: var(--pl-glass-modal);
 }

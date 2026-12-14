@@ -1,6 +1,5 @@
 import fs from "node:fs";
 import path from "node:path";
-import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { BadgeInfoTrigger } from "../src/platform/components/BadgeInfoTrigger";
@@ -294,7 +293,6 @@ describe("Fase 1: Ergonomía táctil, badges CSS y contraste WCAG AA en toasts",
     expect(overlaysTsx).toContain("min-h-11 md:min-h-7");
     expect(overlaysTsx).not.toContain("!min-h-[26px]");
     expect(overlaysTsx).not.toContain("!min-h-[28px]");
-    expect(primitivesTsx).toContain("seg-btn min-h-11 md:min-h-7 px-2.5 text-xs");
     expect(primitivesTsx).not.toContain("!min-h-[28px]");
   });
 });

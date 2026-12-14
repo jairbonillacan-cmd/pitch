@@ -1012,77 +1012,6 @@
     min-inline-size: 0;
   }
 
-  .pl-pb-player-picks-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
-    min-inline-size: 0;
-  }
-
-  @media (min-width: 960px) {
-    .pl-pb-player-picks-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  .pl-pb-pick-tile {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    padding: 14px;
-    border-radius: 10px;
-    border: 1px solid var(--pl-row-rule, var(--pl-border));
-    background: var(--pl-surface-elevated);
-    min-inline-size: 0;
-  }
-
-  .pl-pb-pick-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 8px;
-    min-inline-size: 0;
-  }
-
-  .pl-pb-pick-copy {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    min-inline-size: 0;
-    flex: 1 1 180px;
-  }
-
-  .pl-pb-pick-title {
-    margin: 0;
-    font-size: 0.9375rem;
-    font-weight: 800;
-    line-height: 1.25;
-    color: var(--pl-text);
-    text-wrap: balance;
-  }
-
-  .pl-pb-pick-market {
-    font-size: 0.7rem;
-    font-weight: 750;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--pl-brand);
-  }
-
-  .pl-pb-pick-inputs {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 10px;
-    min-inline-size: 0;
-  }
-
-  @media (min-width: 520px) {
-    .pl-pb-pick-inputs {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
   .pl-pb-field {
     display: flex;
     flex-direction: column;
@@ -1094,13 +1023,6 @@
     font-size: 0.72rem;
     font-weight: 650;
     color: var(--pl-text-muted);
-  }
-
-  .pl-pb-pick-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
   }
 
   .pl-pb-teammates-grid {
@@ -1233,11 +1155,6 @@
     contain-intrinsic-size: auto none auto 248px;
   }
 
-  .pl-pb-pick-tile:nth-child(n + 6):not(:focus-within) {
-    content-visibility: auto;
-    contain-intrinsic-size: auto none auto 184px;
-  }
-
   .pl-pb-teammate-link:nth-child(n + 6):not(:focus-within) {
     content-visibility: auto;
     contain-intrinsic-size: auto none auto 48px;
@@ -1245,17 +1162,12 @@
 
   @supports not (content-visibility: auto) {
     .pl-pb-streak-card:nth-child(n + 6):not(:focus-within),
-    .pl-pb-pick-tile:nth-child(n + 6):not(:focus-within),
     .pl-pb-teammate-link:nth-child(n + 6):not(:focus-within) {
       contain: layout style paint;
     }
   }
 
 @media (max-width: 767px), (pointer: coarse) {
-  .pl-prop-win-btn {
-    min-block-size: 44px;
-    min-inline-size: 44px;
-  }
 
   .pl-range-slider {
     min-block-size: 44px;

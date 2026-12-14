@@ -10,7 +10,6 @@ import { refreshInboxServerRows } from "./notification-inbox-store";
 import { notifyPlanUpdatedIfExpired } from "./platform-contexts";
 import {
   formatClvBadge,
-  isOwnSocialPost,
   ownHandleFor,
   socialScopeKey,
   type SocialFeedPageState,

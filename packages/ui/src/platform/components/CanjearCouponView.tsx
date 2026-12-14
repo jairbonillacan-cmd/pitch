@@ -462,8 +462,7 @@ export function CanjearCouponView({
             </strong>
           </div>
           <p className="m-0 text-[13px] leading-relaxed text-[var(--pl-text-secondary)]">
-            Vista previa del canje de cupones. Con cuentas activas valida disponibilidad y suma días
-            reales al socio.
+            Vista previa. Con una cuenta real, el cupón se valida y los días se suman a tu pase.
           </p>
         </div>
       ) : null}
@@ -481,9 +480,9 @@ export function CanjearCouponView({
                 : "Canjea un cupón de acceso"}
             </h1>
             <p className="m-0 text-sm leading-relaxed [text-wrap:pretty] text-[var(--pl-text-secondary)]">
-              Si confirmamos tu transferencia SPEI, ingresa aquí el cupón de un solo uso que
-              recibiste desde <strong className="num">noreply@pitchlab.mx</strong> para activar tu
-              suscripción. Los días se acumulan sin pedir tarjeta ni cobros automáticos.
+              Escribe el cupón que te llegó de <strong className="num">noreply@pitchlab.mx</strong>{" "}
+              al confirmar tu transferencia. Es de un solo uso. Los días se suman a tu pase, sin
+              tarjeta ni cobros automáticos.
             </p>
           </div>
 

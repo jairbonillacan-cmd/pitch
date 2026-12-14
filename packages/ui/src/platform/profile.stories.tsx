@@ -1,4 +1,3 @@
-import React from "react";
 import type { Meta } from "@storybook/react-vite";
 import { avatarPresetRef, type PublicMemberProfile } from "@pitchlab/contracts";
 import { badgeFactsFromEntries, computeBadges, publicBadges } from "./badges";

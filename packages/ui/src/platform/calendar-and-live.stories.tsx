@@ -1,4 +1,3 @@
-import React from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { asLeagueId, asMarketKey } from "@pitchlab/contracts";
 import { DailyResultsCalendar } from "./components/DailyResultsCalendar";

@@ -16,8 +16,7 @@
     "sync:bzzoiro": "node scripts/sync-bzzoiro-teams.mjs"
   },
   "dependencies": {
-    "@pitchlab/contracts": "workspace:*",
-    "zod": "4.6.7"
+    "@pitchlab/contracts": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "26.6.6",

@@ -3,7 +3,6 @@ import {
   GameIdSchema,
   LeagueIdSchema,
   SeasonIdSchema,
-  SportIdSchema,
   TeamIdSchema,
   type GameId,
   type LeagueId,

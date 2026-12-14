@@ -16,7 +16,6 @@ import { useAbortableJson, useSafeEffect } from "../hooks";
 import {
   type ViewerIdentity,
   useJournalEntries,
-  useOptionalPlatformCore,
   usePlatformActions,
   usePlatformCore,
 } from "../platform-provider";
@@ -230,20 +229,6 @@ export function shortDate(iso?: string, timeZone?: string): string {
     return SHORT_DATE.format(d).replace(/\./g, "");
   }
 }
-
-export function relativeTime(iso: string | undefined, now: Date = new Date()): string {
-  if (!iso) return "";
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return iso;
-  const mins = Math.round((now.getTime() - d.getTime()) / 60000);
-  if (mins < 1) return "ahora";
-  if (mins < 60) return `hace ${mins} min`;
-  const hours = Math.round(mins / 60);
-  if (hours < 24) return `hace ${hours} h`;
-  if (hours < 48) return "ayer";
-  return shortDate(iso);
-}
-
 export function Avatar({
   initials,
   gradVar,

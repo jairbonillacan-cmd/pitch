@@ -550,7 +550,7 @@ export function buildPricingPageJsonLd(
     url: pricingUrl,
     inLanguage: "es-MX",
     description:
-      "Probabilidad calibrada por partido, momio justo sin margen, mercados avanzados, armador de parlays y récord verificable. No somos casa de apuestas.",
+      "Probabilidad por partido, momio justo sin margen, mercados avanzados, armador de parlays y récord verificable. No somos casa de apuestas.",
     publisher: {
       "@type": "Organization",
       name: "PitchLab",

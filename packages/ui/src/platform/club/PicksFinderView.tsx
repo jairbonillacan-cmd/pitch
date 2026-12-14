@@ -10,7 +10,7 @@ import React, {
   useState,
   useSyncExternalStore,
 } from "react";
-import { isLivePhaseActive, type LiveScoreboardEntry } from "@pitchlab/contracts";
+import { type LiveScoreboardEntry } from "@pitchlab/contracts";
 import {
   Button,
   SofascoreCard,
@@ -18,8 +18,8 @@ import {
   SofascoreKpiStrip,
   type SofascoreKpiItem,
 } from "../../components/ui/primitives";
-import { formatOddsValue, isPickUnlocked } from "../access-guard";
-import { normalizeBookKey, resolvePreferredBookQuote } from "../bookmakers";
+import { isPickUnlocked } from "../access-guard";
+import { normalizeBookKey } from "../bookmakers";
 import { MaestroIcon, type MaestroIconName } from "../components/MaestroPrimitives";
 import { MarketCategoryIcon } from "../components/PackSportIcons";
 import { AtmosphereStage, ClubWorkspaceShell } from "../components/ShellChrome";
@@ -30,19 +30,9 @@ import {
   useSafeEffect,
   useVisibilityPolling,
 } from "../hooks";
+import { useLiveScoreboard } from "../live/live-store";
 import {
-  computeLivePickProgress,
-  type LivePickProgressItem,
-} from "../live/live-pick-progress";
-import { liveMatchStore, useLiveScoreboard } from "../live/live-store";
-import {
-  MARKET_FAMILIES,
-  MARKET_FAMILY_IDS,
-  catalogCategoryToLegacyFilter,
-  catalogEvidenceToWindowItems,
   catalogPickItemToMatchPick,
-  scoreRecommendedCatalogPick,
-  selectPicksOfTheDay,
   type CatalogPickItem,
   type MatchPicksCatalog,
   type PickLabResponsePayload,
@@ -56,81 +46,29 @@ import {
 import {
   MAX_SAVED_SCREENER_VIEWS,
   sliderStepToOdds,
-  smoothOddsWeight,
   type SavedScreenerView,
   type ScreenerSportFilter,
   type ScreenerWindowFilter,
 } from "../screener-views";
 import type {
-  JournalEntry,
   MatchPick,
   PlatformGame,
-  PlatformMarketRow,
 } from "../types";
 import { addDays, matchesSportFilter, todayId } from "./home/home-model";
-import { classifyOddsMovement } from "./picks/BookmakerComparePill";
-import { extractEvidenceWindows } from "./picks/EvidenceWindowPills";
 import type { PickLabCustomSelection } from "./picks/PickEvidenceLabDrawer";
-import { SavedViewsBar } from "./picks/SavedViewsBar";
 import {
-  BANDS,
   DEFAULT_LIVE_TRACKER_POLL_MS,
-  DIRECTION_OPTIONS,
-  EXTENDED_SYNTH_MARKETS,
   FLAT_PICKS_STEP,
   GAMES_PAGE_STEP,
-  GROUP_MODES,
   INITIAL_FLAT_PICKS,
   INITIAL_GAMES_SHOWN,
-  MARKET_FAMILY_GROUPS,
   MARKET_FAMILY_SHORT_LABELS,
-  MAX_AUDITABLE_EDGE_PTS,
-  MAX_DEVIG_DIVERGENCE_PROB,
-  MAX_SHARP_AUDITABLE_EV_PCT,
-  MAX_SOFT_AUDITABLE_EV_PCT,
-  PERIOD_OPTIONS,
   PER_MATCH_INITIAL_PICKS,
   PER_MATCH_LOAD_STEP,
-  PICK_TYPE_OPTIONS,
-  POSITION_OPTIONS,
-  QUICK_BOOKS,
   QUICK_PRESETS,
-  SORT_OPTIONS,
-  SPORT_OPTIONS,
   TRIVIAL_ODDS_FLOOR,
-  WINDOW_OPTIONS,
-  bandOf,
-  buildCompactEvidenceBullets,
-  buildFallbackCatalogPickItem,
-  buildMarketLookupKey,
-  defaultFamilyForSport,
-  directionToFilterBucket,
-  ensurePickLabelWithUnit,
-  evaluateAuditableQuotePricing,
-  formatProjectedScore,
-  isCatalogFamilyId,
-  isLineSensitiveMarket,
-  isSharpQuoteBook,
-  marketRowToScreenerPick,
-  matchesMarketFamily,
   normText,
-  parseDirectionFilter,
-  parseFamilyFilter,
   parseLiveTrackedPicksPayload,
-  parsePeriodFilter,
-  parsePickTypeFilter,
-  parsePositionFilter,
-  parseSortExtended,
-  parseSportFilter,
-  parseWindowFilter,
-  primaryFamilyOf,
-  resolveMarketFamilyIdFromRaw,
-  resolvePickPeriod,
-  resolvePlayerPositionBucket,
-  resolveSameBookDeVigProbForMarket,
-  resolveSettlementStatus,
-  resolveSideBucket,
-  safeParseTimestamp,
   toSavedKind,
   toSavedSort,
   type Band,
@@ -953,7 +891,7 @@ export function PicksFinderClubView({
       },
       {
         id: "settled",
-        label: "Liquidados FT",
+        label: "Terminados",
         count: timingCounts.settled,
         icon: "verified-seal",
       },
@@ -1564,7 +1502,7 @@ export function PicksFinderClubView({
                     }
                     description={
                       timing === "live"
-                        ? "Explora los picks recomendados próximos o revisa los picks liquidados FT auditables."
+                        ? "Revisa los picks recomendados de los próximos partidos o los de partidos terminados."
                         : "Ajusta los filtros del panel derecho o incluye cuotas menores a 1.25 para ampliar resultados."
                     }
                     actionLabel={

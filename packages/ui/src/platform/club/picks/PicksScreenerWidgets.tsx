@@ -425,7 +425,7 @@ export const ScreenerPickRow = memo(function ScreenerPickRow({
           />
         ) : (
           <span className="pl-scr-ev-fallback">
-            {pick.rationale ? pick.rationale.slice(0, 76) : "Modelo calibrado Spacetime v5.1"}
+            {pick.rationale ? pick.rationale.slice(0, 76) : "Pick del modelo"}
           </span>
         )}
       </td>
@@ -497,9 +497,9 @@ export const ScreenerPickRow = memo(function ScreenerPickRow({
                     <span
                       className="pl-scr-ev-tag"
                       data-ev-positive="true"
-                      title="Valor esperado positivo calculado con probabilidad calibrada Spacetime"
+                      title="La casa paga más que el momio justo del modelo"
                     >
-                      +{auditablePositiveEv.toFixed(1)} % EV+
+                      +{auditablePositiveEv.toFixed(1)} % de valor
                     </span>
                   ) : isOutlierEv ? (
                     <span
@@ -513,8 +513,8 @@ export const ScreenerPickRow = memo(function ScreenerPickRow({
                   ) : null}
                   <span className="pl-scr-spacetime-line">
                     {hasHouseQuote
-                      ? `Spacetime ${(pick.p * 100).toFixed(1)} % · Justo ${formatOddsValue(pick.fairDecimal, oddsFormat)}`
-                      : `Spacetime ${(pick.p * 100).toFixed(1)} %`}
+                      ? `Modelo ${(pick.p * 100).toFixed(1)} % · Justo ${formatOddsValue(pick.fairDecimal, oddsFormat)}`
+                      : `Modelo ${(pick.p * 100).toFixed(1)} %`}
                   </span>
                 </div>
               </div>
@@ -873,7 +873,7 @@ export const ScreenerPotdSection = memo(function ScreenerPotdSection({
   return (
     <section
       className="pl-scr-potd"
-      aria-label="Pick del día seleccionado por Spacetime"
+      aria-label="Pick del día"
       data-picks-potd=""
     >
       <div className="pl-scr-potd-row">
@@ -941,7 +941,7 @@ export const ScreenerPotdSection = memo(function ScreenerPotdSection({
               {(featuredPotd.pick.p * 100).toFixed(1)} %
             </strong>
             <span className="pl-scr-potd-prob-lbl">
-              Prob. Spacetime ·{" "}
+              Prob. del modelo ·{" "}
               {featuredPotd.houseDecimal !== null
                 ? `${featuredPotd.houseLabel ?? "Casa"} ${formatOddsValue(featuredPotd.houseDecimal, oddsFormat)}`
                 : `Justo ${formatOddsValue(featuredPotd.pick.fairDecimal, oddsFormat)}`}

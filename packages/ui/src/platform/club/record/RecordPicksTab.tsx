@@ -1329,7 +1329,7 @@ export function RecordPicksTab({
               </p>
               <p className="pl-sf-empty-desc [text-wrap:pretty]">
                 {journal.length === 0
-                  ? "Sella tu primer pick o combina 2 a 6 selecciones antes del arranque para llevar registro inmutable y seguimiento en vivo."
+                  ? "Registra tu primer pick o un parlay de 2 a 6 selecciones antes del inicio. Lo seguimos en vivo y queda fijo."
                   : kindFilter === "parlay" && parlayCount === 0
                     ? "Combina selecciones en Parlays y séllalo antes del arranque con desglose pierna por pierna."
                     : "Prueba cambiando el filtro de tipo o estado."}

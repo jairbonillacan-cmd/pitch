@@ -6,21 +6,21 @@ import {
 
 export const runtime = "nodejs";
 export const revalidate = 3600;
-export const alt = "Verificación criptográfica SHA-256 local en PitchLab";
+export const alt = "Verificador de recibos de PitchLab";
 export const size = OG_CARD_SIZE;
 export const contentType = OG_CARD_CONTENT_TYPE;
 
 export default function VerificacionOpenGraphImage() {
   return renderEditorialOgCard({
-    eyebrow: "Auditoría criptográfica",
-    badge: "SHA-256 · WEBCRYPTO",
-    title: "Comprueba la huella SHA-256 de cualquier recibo en tu navegador.",
+    eyebrow: "Verificación",
+    badge: "SHA-256",
+    title: "Comprueba que un recibo no se modificó.",
     subtitle:
-      "Recálculo determinista directamente en tu dispositivo para validar que ninguna selección fue alterada después del saque.",
+      "Calcula su huella en tu dispositivo y confirma que la selección no cambió después del inicio.",
     stats: [
-      { label: "Ejecución", value: "100 % local", tone: "success" },
-      { label: "Algoritmo", value: "SHA-256", tone: "accent" },
-      { label: "Privacidad", value: "Cero envíos" },
+      { label: "Dónde corre", value: "En tu dispositivo", tone: "success" },
+      { label: "Huella", value: "SHA-256", tone: "accent" },
+      { label: "Datos enviados", value: "Ninguno" },
     ],
     footnote: "pitchlab.mx/verificacion",
   });

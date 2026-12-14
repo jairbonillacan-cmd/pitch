@@ -1,36 +1,20 @@
 import {
-  MAX_POSITIVE_DECIMAL_ODDS,
-  isPermittedMarketQuoteBook,
-  parseStrictFiniteNumber,
   sportScoringUnit,
   type PlatformSport,
 } from "@pitchlab/contracts";
-import { resolvePersonPhotoUrl } from "@pitchlab/sports-assets";
-import { normalCdf } from "../spacetime-markets";
 import type {
-  BookQuoteItem,
-  MatchPick,
-  PickConflictGroup,
   PlatformGame,
-  PlatformMarketRow,
 } from "../types";
 import {
   FOOTBALL_PROP_MIN_MINUTES,
   MARKET_FAMILY_IDS,
-  NBA_PROP_DEFAULT_MIN_MINUTES,
   type CatalogBuildContext,
   type CatalogPickItem,
-  type EvidenceWindowStat,
   type FootballPlayerPropCandidateInput,
   type FootballPlayerPropStatKey,
-  type LineupConfirmationStatus,
   type MarketFamilyId,
   type MarketFamilySpec,
   type MatchPicksCatalog,
-  type NbaPlayerPropCandidateInput,
-  type NbaPlayerPropStatKey,
-  type PickAxisKey,
-  type PickDirection,
   type PlayerPropMeta,
   type RefereeEvidenceSignal,
 } from "./catalog-types";
@@ -39,8 +23,6 @@ import {
   buildNumericSeriesEvidenceWindows,
   computePickPricing,
   gradeCatalogPick,
-  isMarketBookLabelPermitted,
-  isMarketQuoteFreshWithin72h,
   resolveRefereeEvidenceSignal,
   resolveXgEvidenceSignal,
   scoreRecommendedCatalogPick,
@@ -369,7 +351,7 @@ export const MARKET_FAMILIES: Readonly<Record<MarketFamilyId, MarketFamilySpec>>
     requiresLineupGuard: false,
     usesRefereeAdjustment: false,
     sgpEligible: true,
-    description: "Más/Menos puntos totales combinados con ritmo y eficiencia calibrados.",
+    description: "Más o menos puntos totales, según el ritmo y la eficiencia de los dos equipos.",
   },
   nba_player_props: {
     id: "nba_player_props",
@@ -383,7 +365,7 @@ export const MARKET_FAMILIES: Readonly<Record<MarketFamilyId, MarketFamilySpec>>
     requiresLineupGuard: true,
     usesRefereeAdjustment: false,
     sgpEligible: true,
-    description: "Proyecciones calibradas de Puntos (PTS), Rebotes (REB), Asistencias (AST) y Triples (3PM).",
+    description: "Proyecciones de puntos, rebotes, asistencias y triples por jugador.",
   },
 
   mlb_moneyline: {
@@ -512,7 +494,7 @@ export const MARKET_FAMILIES: Readonly<Record<MarketFamilyId, MarketFamilySpec>>
     requiresLineupGuard: false,
     usesRefereeAdjustment: false,
     sgpEligible: true,
-    description: "Spread calibrado con núcleo discreto en números clave (±3 y ±7).",
+    description: "Spread que da más peso a los números clave (±3 y ±7).",
   },
   nfl_totals: {
     id: "nfl_totals",

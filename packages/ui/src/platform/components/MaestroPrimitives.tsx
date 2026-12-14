@@ -2,11 +2,6 @@
 
 import React from "react";
 import { buildPackIconSources, usePackIconBase } from "../../pack-icon-theme";
-import {
-  usePlatformActions,
-  usePlatformCore,
-} from "../platform-provider";
-import type { ViewerRole } from "../types";
 import { BadgeInfoTrigger } from "./BadgeInfoTrigger";
 import {
   LensGlowOrbs,
@@ -300,91 +295,6 @@ export function GlassActionRow({
     <button type="button" onClick={onClick} className={sharedClassName}>
       {content}
     </button>
-  );
-}
-
-const ROLE_OPTIONS: ReadonlyArray<{
-  role: ViewerRole;
-  label: string;
-  compactLabel: string;
-}> = [
-  {
-    role: "visitor",
-    label: "Visitante (Cero fuga)",
-    compactLabel: "Visitante",
-  },
-  { role: "member", label: "Suscriptor", compactLabel: "Suscriptor" },
-  { role: "tipster", label: "Tipster", compactLabel: "Tipster" },
-  { role: "admin", label: "Admin", compactLabel: "Admin" },
-];
-
-export function RoleSwitcherPill({
-  compact = false,
-  className,
-}: {
-  compact?: boolean;
-  className?: string;
-}): React.JSX.Element | null {
-  const { viewerRole, rawDataset, allowRoleSimulation } = usePlatformCore();
-  const { setViewerRole, openBetaPin, pushToast } = usePlatformActions();
-
-  const handleSelectRole = (role: ViewerRole) => {
-    try {
-      if (typeof window !== "undefined") {
-        window.localStorage.setItem("pl-sim-role", role);
-      }
-    } catch (err) {
-      void err;
-    }
-
-    setViewerRole(role);
-
-    if (role !== "visitor" && rawDataset.isServerRedactedForVisitor) {
-      const nextTarget =
-        typeof window !== "undefined"
-          ? window.location.pathname + window.location.search
-          : "/";
-      openBetaPin(nextTarget);
-      return;
-    }
-
-    pushToast(
-      role === "visitor"
-        ? "Modo Visitante activo: candado Cero-Fuga encendido."
-        : role === "tipster"
-          ? "Modo Tipster Oficial (@sofia_nfl) activo."
-          : role === "admin"
-            ? "Modo Founder Admin activo."
-            : "Modo Suscriptor Pase PitchLab Ultra activo.",
-      "default",
-    );
-  };
-
-  if (!allowRoleSimulation) return null;
-
-  return (
-    <div
-      className={["seg-well glass-ring", className].filter(Boolean).join(" ")}
-      role="group"
-      aria-label="Simulador de rol"
-    >
-      {ROLE_OPTIONS.map((opt) => {
-        const active = viewerRole === opt.role;
-        return (
-          <button
-            key={opt.role}
-            type="button"
-            className="seg-btn min-h-11 md:min-h-7 px-2.5 text-xs"
-            aria-pressed={active}
-            data-active={active ? "true" : undefined}
-            data-role-option={opt.role}
-            onClick={() => handleSelectRole(opt.role)}
-          >
-            {compact ? opt.compactLabel : opt.label}
-          </button>
-        );
-      })}
-    </div>
   );
 }
 

@@ -1,4 +1,3 @@
-import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import {
@@ -609,7 +608,7 @@ describe("Componentes atómicos editoriales (`packages/ui/src/platform/atomic/*`
     expect(footballHtml).toContain("Rival cede +1.7 remates/p vs media");
     expect(footballHtml).toContain("4/5");
     expect(footballHtml).toContain("80 %");
-    expect(footballHtml).toContain("p calibrada");
+    expect(footballHtml).toContain("Prob. del modelo");
     expect(footballHtml).toContain("64.0 %");
     expect(footballHtml).toContain("Momio justo");
     expect(footballHtml).toContain("1.56");
@@ -842,7 +841,7 @@ describe("Componentes del Screener de Picks (`packages/ui/src/platform/club/pick
     expect(html).toContain('aria-pressed="true"');
     expect(html).toContain("EV+ Fútbol 1.50–2.40");
     expect(html).toContain("NBA Totales");
-    expect(html).toContain("Solo con valor EV+");
+    expect(html).toContain("Solo con valor");
     expect(html).toContain("Guardar vista");
     expect(html).toContain("2/12");
     assertCleanEditorialHtml(html, "SavedViewsBar");
@@ -992,7 +991,7 @@ describe("Componentes del Screener de Picks (`packages/ui/src/platform/club/pick
     expect(drawerHtml).toContain(`data-open-bet-builder="${enrichedPick.id}"`);
     expect(drawerHtml).toContain('data-bet-builder-drawer=""');
     expect(drawerHtml).toContain("Bet Builder · Combinada rápida");
-    expect(drawerHtml).toContain("Probabilidad Spacetime");
+    expect(drawerHtml).toContain("Probabilidad del modelo");
     expect(drawerHtml).toContain('data-bookmaker-compare="box"');
     expect(drawerHtml).toContain('data-builder-compat="allowed"');
     expect(drawerHtml).toContain("Agregar al boleto");

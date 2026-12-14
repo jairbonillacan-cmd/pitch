@@ -1,4 +1,3 @@
-import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import {
@@ -68,7 +67,7 @@ describe("Componentes atómicos Spacetime v5.1 → UI", () => {
     );
     expect(html).toContain("Pago anticipado");
     expect(html).toContain("Ventaja de +2 goles");
-    expect(html).toContain("+2.6 pp");
+    expect(html).toContain("+2.6 pts");
     expect(html).toContain("doble cobro");
   });
 

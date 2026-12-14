@@ -29,8 +29,6 @@ export const BLOG_CATEGORIES = [
     description: "Cómo sacarle provecho a cada pantalla de PitchLab, paso a paso.",
   },
 ] as const;
-
-export type BlogCategorySlug = (typeof BLOG_CATEGORIES)[number]["slug"];
 export type BlogCategory = (typeof BLOG_CATEGORIES)[number];
 
 export interface BlogTocItem {

@@ -369,7 +369,7 @@ export function RefereesDirectoryClubView({
         id: "total",
         label: "Árbitros",
         value: String(ranking.totalReferees),
-        delta: "Índice de rigor PitchLab",
+        delta: "Comparado con la media de la liga",
         tone: "brand",
       },
       {
@@ -643,8 +643,8 @@ export function RefereesDirectoryClubView({
           <div className="pl-rf-hero-copy">
             <h1 className="pl-rf-title">Árbitros · {safeLeagueLabel}</h1>
             <p className="pl-rf-subtitle num">
-              Temporada {safeText(ranking.season, "2026")} · Promedio ajustado por muestra e Índice
-              de rigor PitchLab frente a la media de la liga.
+              Temporada {safeText(ranking.season, "2026")} · Promedios por partido, ajustados por
+              número de partidos y comparados con la media de la liga.
             </p>
           </div>
         </div>

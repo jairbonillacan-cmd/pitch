@@ -1,4 +1,3 @@
-import React from "react";
 import { asLeagueId, asMarketKey, type MatchAnalysis } from "@pitchlab/contracts";
 import { redactDatasetForVisitor } from "./access-guard";
 import { groupMatchesByDayAndLeague } from "./club/home/home-model";

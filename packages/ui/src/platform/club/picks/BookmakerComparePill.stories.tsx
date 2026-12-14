@@ -1,4 +1,3 @@
-import React from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { SofascoreCard } from "../../../components/ui/primitives";
 import type { BookQuoteItem } from "../../types";

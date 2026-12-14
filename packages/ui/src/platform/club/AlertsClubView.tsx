@@ -164,22 +164,22 @@ const TRIGGER_META: Readonly<
   market_opened: {
     label: "Apertura de línea",
     shortLabel: "Apertura",
-    hint: "Avisa en cuanto se publica la cuota del mercado",
+    hint: "Avisa en cuanto se publica el momio del mercado",
   },
   sharp_steam: {
-    label: "Movimiento sharp",
-    shortLabel: "Steam",
-    hint: "Detecta desplazamientos de probabilidad sin margen (pp)",
+    label: "Movimiento fuerte de línea",
+    shortLabel: "Movimiento",
+    hint: "Avisa cuando la probabilidad sin margen se mueve varios puntos",
   },
   stale_line_ev: {
-    label: "Línea rezagada EV+",
-    shortLabel: "Rezagada EV+",
-    hint: "Detecta casas lentas con valor esperado positivo",
+    label: "Casa atrasada con valor",
+    shortLabel: "Casa atrasada",
+    hint: "Avisa cuando una casa tarda en ajustar y paga más que el momio justo",
   },
   lineup_confirmed: {
     label: "Titular confirmado",
     shortLabel: "Titularidad",
-    hint: "Dispara cuando se confirma el once o alineación inicial",
+    hint: "Avisa cuando se confirma la alineación titular",
   },
   schedule_change: {
     label: "Cambio de calendario",
@@ -224,14 +224,14 @@ const CHANNEL_ORDER: readonly MarketAlertChannel[] = ["push", "in_app", "both"];
 
 const SOURCE_LABELS: Readonly<Record<CopilotResolutionSource, string>> = {
   copilot_llm: "Copiloto IA",
-  deterministic: "Motor determinista",
-  deterministic_fallback: "Respaldo determinista",
+  deterministic: "Reglas automáticas",
+  deterministic_fallback: "Reglas automáticas",
   local_preview: "Vista previa local",
 };
 
 const COPILOT_EXAMPLES: readonly string[] = [
   "Avísame al abrir 1X2 del América en Liga MX con +4% EV",
-  "Alerta de movimiento sharp de 3.5 pp en totales de puntos NBA",
+  "Avísame si el total de puntos NBA se mueve 3.5 puntos porcentuales",
   "Línea rezagada en Caliente para córners en Premier League con +5% EV",
   "Avísame por cambio de horario en partidos de MLB",
 ];
@@ -600,7 +600,7 @@ function buildValidatedMutationBody(draft: AlertDraftForm):
   if (rawThreshold.length > 0) {
     const parsed = parseStrictFiniteNumber(rawThreshold);
     if (parsed === null || parsed < -50 || parsed > 500) {
-      return { ok: false, error: "El umbral EV% / pp debe ser un número entre -50 y 500." };
+      return { ok: false, error: "El umbral debe ser un número entre -50 y 500." };
     }
     thresholdEvPct = parsed;
   }
@@ -634,12 +634,12 @@ function buildValidatedMutationBody(draft: AlertDraftForm):
   if (rawCooldown.length > 0) {
     const parsedCooldown = parseStrictFiniteNumber(rawCooldown);
     if (parsedCooldown === null) {
-      return { ok: false, error: "El enfriamiento debe ser un número entre 5 y 1440 minutos." };
+      return { ok: false, error: "La espera entre avisos debe ser de 5 a 1440 minutos." };
     }
     cooldownMinutes = Math.round(parsedCooldown);
   }
   if (cooldownMinutes < 5 || cooldownMinutes > 1440) {
-    return { ok: false, error: "El enfriamiento debe estar entre 5 y 1440 minutos." };
+    return { ok: false, error: "La espera entre avisos debe ser de 5 a 1440 minutos." };
   }
 
   const cleanBook = normalizeBookValue(draft.bookmaker) || null;
@@ -674,7 +674,7 @@ function describeCondition(row: MarketAlertItem): string {
   const parts: string[] = [];
   if (row.thresholdEvPct !== null && Number.isFinite(row.thresholdEvPct)) {
     if (row.trigger === "sharp_steam") {
-      parts.push(`Δ >= ${row.thresholdEvPct.toFixed(1)} pp`);
+      parts.push(`Movimiento de ${row.thresholdEvPct.toFixed(1)} pts o más`);
     } else {
       const sign = row.thresholdEvPct > 0 ? "+" : "";
       parts.push(`EV ${sign}${row.thresholdEvPct.toFixed(1)}%`);
@@ -805,14 +805,14 @@ export function AlertsClubView({
       },
       {
         id: "fired",
-        label: "Disparos registrados",
+        label: "Avisos enviados",
         value: String(totalFired),
         tone: totalFired > 0 ? "positive" : "default",
       },
       {
         id: "coverage",
         label: "Cobertura",
-        value: "5 disparadores · 34 mercados",
+        value: "5 tipos · 34 mercados",
         tone: "default",
       },
     ],
@@ -1442,7 +1442,7 @@ export function AlertsClubView({
         <div className="pl-al-header-copy">
           <h1 className="pl-al-title">{title}</h1>
           <p className="pl-al-subtitle">
-            Reglas deterministas y Copiloto en español sobre 57 ligas y 34 familias de mercado.
+            Escribe tu regla en español o ármala paso a paso. Cubre 57 ligas y 34 tipos de mercado.
           </p>
         </div>
         <div className="pl-al-header-actions">
@@ -1474,8 +1474,8 @@ export function AlertsClubView({
               </strong>
               <p>
                 {resolvedAccountReady
-                  ? "Puedes probar el Copiloto y editar borradores; para guardar alertas y recibir avisos push necesitas Pase Ultra vigente."
-                  : "Puedes redactar y ajustar reglas con el Copiloto en vista previa. Inicia sesión con cuenta y Pase Ultra para guardarlas y recibir notificaciones."}
+                  ? "Puedes probar el Copiloto y editar borradores. Para guardar alertas y recibir avisos necesitas el Pase Ultra activo."
+                  : "Puedes probar el Copiloto. Para guardar reglas y recibir avisos, entra con tu cuenta y tu Pase Ultra."}
               </p>
             </div>
             <div className="pl-al-gate-actions">
@@ -1496,12 +1496,12 @@ export function AlertsClubView({
       <SofascoreKpiStrip items={kpiItems} />
 
       <SofascoreCard
-        title="Copiloto de alertas en español"
+        title="Copiloto de alertas"
         meta={
           copilotSource ? (
             <span className="pl-al-source-pill">{SOURCE_LABELS[copilotSource]}</span>
           ) : (
-            <span>5 disparadores</span>
+            <span>5 tipos de aviso</span>
           )
         }
       >
@@ -1616,7 +1616,7 @@ export function AlertsClubView({
               {draft.thresholdEvPct ? (
                 <span className="pl-al-summary-pill num">
                   {draft.trigger === "sharp_steam"
-                    ? `Δ ${draft.thresholdEvPct} pp`
+                    ? `Movimiento de ${draft.thresholdEvPct} pts`
                     : `EV +${draft.thresholdEvPct}%`}
                 </span>
               ) : null}
@@ -1639,7 +1639,7 @@ export function AlertsClubView({
                   maxLength={120}
                   value={draft.name}
                   onChange={(event) => patchDraft({ name: event.target.value })}
-                  placeholder="Ej. América 1X2 EV+ en Liga MX"
+                  placeholder="Ej. América gana en Liga MX con valor"
                   className="pl-al-input"
                 />
               </div>
@@ -1755,7 +1755,7 @@ export function AlertsClubView({
 
               <div className="pl-al-field">
                 <label htmlFor={draftThresholdId} className="pl-al-label">
-                  {draft.trigger === "sharp_steam" ? "Umbral Δ no-vig (pp)" : "Umbral EV mínimo (%)"}
+                  {draft.trigger === "sharp_steam" ? "Movimiento mínimo (puntos)" : "Valor mínimo (%)"}
                 </label>
                 <input
                   id={draftThresholdId}
@@ -1819,7 +1819,7 @@ export function AlertsClubView({
 
               <div className="pl-al-field">
                 <label htmlFor={draftCooldownId} className="pl-al-label">
-                  Enfriamiento (minutos)
+                  Espera entre avisos (minutos)
                 </label>
                 <div className="pl-al-cooldown-wrap">
                   <input
@@ -1830,7 +1830,7 @@ export function AlertsClubView({
                     onChange={(event) => patchDraft({ cooldownMinutes: event.target.value })}
                     className="pl-al-input num"
                   />
-                  <div className="pl-al-cooldown-presets" role="group" aria-label="Enfriamientos rápidos">
+                  <div className="pl-al-cooldown-presets" role="group" aria-label="Esperas rápidas">
                     {COOLDOWN_PRESETS.map((minutes) => (
                       <button
                         key={minutes}
@@ -1940,7 +1940,7 @@ export function AlertsClubView({
           resultCount={filteredAlerts.length}
         >
           <label htmlFor={filterTriggerId} className="sr-only">
-            Filtrar por disparador
+            Filtrar por tipo
           </label>
           <select
             id={filterTriggerId}
@@ -1951,7 +1951,7 @@ export function AlertsClubView({
             }}
             className="pl-al-select pl-al-filter-select"
           >
-            <option value="all">Todos los disparadores</option>
+            <option value="all">Todos los tipos</option>
             {TRIGGER_ORDER.map((trigger) => (
               <option key={trigger} value={trigger}>
                 {TRIGGER_META[trigger].label}
@@ -2052,7 +2052,7 @@ export function AlertsClubView({
               }
               description={
                 alerts.length === 0
-                  ? "Usa el Copiloto en español o crea una regla manual para monitorear aperturas, steam sharp y líneas con valor esperado."
+                  ? "Escríbele al Copiloto o crea una regla manual para vigilar aperturas, movimientos de línea y momios con valor."
                   : "Prueba limpiando la búsqueda o seleccionando otro disparador."
               }
               actionLabel={alerts.length === 0 ? "Crear primera regla" : "Limpiar filtros"}

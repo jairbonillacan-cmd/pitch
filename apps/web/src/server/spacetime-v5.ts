@@ -1346,7 +1346,7 @@ function buildMatchDetailV5Uncached(
         {
           label: "Probabilidad de Prórroga",
           value: `${(msOut.p_overtime * 100).toFixed(1)} %`,
-          sub: "Banda epistémica calibrada al 90 %",
+          sub: "Rango probable al 90 %",
         },
       );
     }

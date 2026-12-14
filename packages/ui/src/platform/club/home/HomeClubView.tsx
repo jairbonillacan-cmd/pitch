@@ -148,11 +148,6 @@ interface HomePinnedViewItem {
   readonly band: string;
 }
 
-interface PreferencesSavedViewsPayload {
-  readonly preferences?: {
-    readonly savedViews?: unknown;
-  };
-}
 
 const EMPTY_PINNED_VIEWS: readonly HomePinnedViewItem[] = [];
 

@@ -17,7 +17,7 @@ export const HONEST_NO_ABSENCES_COPY = "Sin bajas reportadas en nuestras fuentes
 
 export const CONFIRMED_LINEUP_OFF_BADGE = "Apagado";
 export const CONFIRMED_LINEUP_OFF_COPY =
-  "Se activa únicamente cuando exista una fuente oficial verificada. Nunca mostramos alineaciones probables.";
+  "Aparece cuando se publica la alineación oficial. No mostramos alineaciones probables.";
 
 const CLIENT_FROZEN_STORAGE_KEY = "pl-frozen-picks-v1";
 const ISO_NO_OFFSET_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?$/;

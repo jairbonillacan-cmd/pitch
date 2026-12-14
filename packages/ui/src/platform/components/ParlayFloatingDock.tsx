@@ -134,7 +134,7 @@ export function ParlayFloatingDock(): React.JSX.Element | null {
                       : `Parlay · ${parlaySummary.legs.length} selecciones`,
                   subtitle: parlaySummary.hasSgpCorrelation
                     ? "Mismo partido · Ajuste por correlación"
-                    : "Combinada calibrada · PitchLab",
+                    : "Parlay · PitchLab",
                   leagueLabel: uniqueLeagues.length === 1 ? uniqueLeagues[0]! : "Multi-Liga",
                   pickLabel: formattedLegs.map((l) => l.summaryLine).join(" · "),
                   legs: formattedLegs.map((l) => ({

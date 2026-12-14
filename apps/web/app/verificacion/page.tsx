@@ -12,7 +12,7 @@ export const revalidate = 3600;
 
 const TITLE = "Verificación SHA-256 · PitchLab";
 const DESCRIPTION =
-  "Comprueba localmente en tu navegador la huella criptográfica SHA-256 de cualquier recibo registrado antes del partido, sin enviar datos a ningún servidor.";
+  "Comprueba en tu navegador que un recibo registrado antes del partido no se modificó. Nada se envía a nuestros servidores.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -65,14 +65,13 @@ export default function VerificacionPage(): React.JSX.Element {
             <div className="pl-ed-page-head">
               <div className="pl-ed-head-row">
                 <div className="pl-ed-head-copy">
-                  <p className="pl-ed-eyebrow">Auditoría criptográfica</p>
+                  <p className="pl-ed-eyebrow">Verificación</p>
                   <h1 className="pl-ed-title">
-                    Comprueba un recibo SHA-256 directamente en tu navegador.
+                    Comprueba que un recibo no se modificó.
                   </h1>
                   <p className="pl-ed-lede">
-                    Pega un recibo JSON o captura sus campos para recalcular su huella SHA-256 con
-                    WebCrypto. Todo corre 100 % en tu dispositivo, sin enviar información a ningún
-                    servidor.
+                    Pega un recibo o captura sus campos. Calculamos su huella SHA-256 en tu
+                    dispositivo, sin enviarla a ningún servidor.
                   </p>
                 </div>
                 <div className="pl-ed-actions">

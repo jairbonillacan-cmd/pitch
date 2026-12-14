@@ -477,7 +477,7 @@ export function PropBetLabChart({
         </div>
         {normalizedProbPct !== null ? (
           <div className="pl-atom-betlab-kpi is-accent">
-            <span className="pl-atom-betlab-kpi-label">p calibrada</span>
+            <span className="pl-atom-betlab-kpi-label">Prob. del modelo</span>
             <strong>{`${normalizedProbPct.toFixed(1)} %`}</strong>
           </div>
         ) : null}

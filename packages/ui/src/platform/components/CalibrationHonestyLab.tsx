@@ -127,17 +127,17 @@ export function CalibrationHonestyLab({
   return (
     <div data-calibration-honesty-lab="">
       <SofascoreCard
-        title="¿Por qué una racha reciente no equivale a probabilidad real?"
+        title="¿Por qué una racha no es una probabilidad?"
         meta={
           typeof settledCount === "number" && settledCount > 0
-            ? `${settledCount} partidos auditados sin ediciones`
-            : "Estándar de integridad PitchLab"
+            ? `${settledCount} partidos calificados`
+            : "Simulador"
         }
       >
         <div className="pl-ed-stack">
           <p className="pl-ed-subcopy">
-            Prueba una racha común (como 4 de 5) frente a un momio de casa. PitchLab aplica
-            contracción estadística y compara siempre contra el momio justo antes de marcar ventaja.
+            Prueba una racha (como 4 de 5) contra un momio de casa. Con pocos partidos, PitchLab
+            acerca la racha al promedio y la compara con el momio justo antes de marcar ventaja.
           </p>
 
           <div className="pl-ed-honesty-grid">
@@ -203,8 +203,8 @@ export function CalibrationHonestyLab({
               <SofascoreKpiStrip items={kpiItems} />
               <p className="pl-ed-subcopy">
                 {evPositive
-                  ? `El momio ${formatOddsValue(bookDecimal, oddsFormat)} paga por encima del momio justo (${formatOddsValue(metrics.fairDecimal, oddsFormat)}) incluso tras ajustar el tamaño de muestra.`
-                  : `Aunque la racha marque ${metrics.rawPct.toFixed(0)} %, con ${sampleSize} partidos el ajuste bayesiano sitúa la probabilidad real cerca de ${metrics.calibratedPct.toFixed(1)} %: pagar ${formatOddsValue(bookDecimal, oddsFormat)} deja valor esperado negativo.`}
+                  ? `El momio ${formatOddsValue(bookDecimal, oddsFormat)} paga más que el momio justo (${formatOddsValue(metrics.fairDecimal, oddsFormat)}) aun después de ajustar por la muestra.`
+                  : `Aunque la racha marque ${metrics.rawPct.toFixed(0)} %, con ${sampleSize} partidos la probabilidad ajustada queda cerca de ${metrics.calibratedPct.toFixed(1)} %: pagar ${formatOddsValue(bookDecimal, oddsFormat)} deja valor esperado negativo.`}
               </p>
             </div>
           </div>
@@ -212,15 +212,15 @@ export function CalibrationHonestyLab({
           <ul className="pl-ed-guarantees" role="list">
             <li>
               <MaestroIcon name="lock" size={15} />
-              <span>Publicación registrada antes del silbatazo inicial</span>
+              <span>Se registra antes del inicio del partido</span>
             </li>
             <li>
               <MaestroIcon name="shield" size={15} />
-              <span>Cero picks eliminados ni ocultos tras finalizar el partido</span>
+              <span>Ningún pick se borra ni se oculta al terminar</span>
             </li>
             <li>
               <MaestroIcon name="activity" size={15} />
-              <span>Aciertos, fallos y calibración real siempre auditables</span>
+              <span>Aciertos y fallos a la vista</span>
             </li>
           </ul>
         </div>

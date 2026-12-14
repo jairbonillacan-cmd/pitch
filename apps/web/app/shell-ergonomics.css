@@ -1,13 +1,4 @@
 @layer components {
-.pl-odds-hero h1,
-.pl-parlay-grid h2 {
-    text-wrap: balance;
-  }
-
-.pl-odds-hero p,
-.pl-odds-conv li {
-    text-wrap: pretty;
-  }
 
 @media (min-width: 640px) {
     .pl-header-bar .pl-bell-btn,
@@ -145,7 +136,6 @@ dialog.pl-native-dialog.pl-more-sheet-dialog[open] {
 
 @media (max-width: 767px), (pointer: coarse) {
 .pl-more-sheet-inner .seg-btn,
-.pl-prop-win-btn,
 .pl-match-share-btn,
 [data-share-match-story],
 .pl-match-rail-link,
@@ -180,269 +170,7 @@ select.pl-ev-sort-select,
 .sl-stepper > span {
       min-block-size: 44px;
     }
-
-.pl-odds-search input,
-.pl-odds-input,
-.pl-odds-conv input {
-      font-size: max(1rem, 1em);
-    }
 }
-
-.pl-parlay-surface-tile {
-    background: var(--pl-surface);
-    border: 1px solid var(--pl-border);
-  }
-
-.pl-odds-search-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-    min-width: 0;
-  }
-
-.pl-odds-game {
-    overflow: hidden;
-    gap: 0;
-    padding: 0;
-  }
-
-.pl-odds-game-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px 12px;
-    padding: 12px 16px;
-    border-bottom: 1px solid var(--pl-row-rule);
-    background: var(--pl-surface-elevated);
-  }
-
-.pl-odds-game-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    min-width: 0;
-  }
-
-.pl-odds-table-wrap {
-    container: odds-table / inline-size;
-    max-inline-size: 100%;
-    overflow-x: auto;
-  }
-
-.pl-odds-table-wrap:focus-visible {
-    outline: 2px solid var(--pl-brand);
-    outline-offset: -2px;
-  }
-
-.pl-odds-table {
-    width: 100%;
-    border-collapse: separate;
-    border-spacing: 0;
-    font-size: 0.875rem;
-  }
-
-.pl-odds-table thead th {
-    position: sticky;
-    inset-block-start: 0;
-    z-index: 1;
-    padding: 8px 12px;
-    font-size: 0.7rem;
-    font-weight: 750;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    text-align: left;
-    color: var(--pl-text-muted);
-    background: var(--pl-surface);
-    border-bottom: 1px solid var(--pl-row-rule);
-    white-space: nowrap;
-  }
-
-.pl-odds-table thead th.is-num {
-    text-align: right;
-  }
-
-.pl-odds-table thead th.is-action {
-    width: 52px;
-  }
-
-.pl-odds-tr > th,
-  .pl-odds-tr > td {
-    padding: 10px 12px;
-    vertical-align: middle;
-    border-bottom: 1px solid var(--pl-row-rule);
-    background: transparent;
-    transition: background-color 140ms ease;
-  }
-
-.pl-odds-tr:last-child > th,
-  .pl-odds-tr:last-child > td {
-    border-bottom: 0;
-  }
-
-@media (hover: hover) {
-    .pl-odds-tr:hover > th,
-    .pl-odds-tr:hover > td {
-      background: color-mix(in srgb, var(--pl-surface-hover) 42%, transparent);
-    }
-  }
-
-.pl-odds-cell-pick {
-    font-weight: 600;
-    text-align: left;
-    min-width: 0;
-    max-width: 280px;
-  }
-
-.pl-odds-cell-sub {
-    display: none;
-  }
-
-.pl-odds-cell-prob,
-  .pl-odds-cell-fair,
-  .pl-odds-cell-edge {
-    text-align: right;
-    white-space: nowrap;
-  }
-
-.pl-odds-cell-prob {
-    color: var(--pl-text-secondary);
-    font-weight: 650;
-  }
-
-.pl-odds-cell-input {
-    width: 112px;
-  }
-
-.pl-odds-cell-edge {
-    width: 92px;
-  }
-
-.pl-odds-cell-action {
-    width: 52px;
-    text-align: right;
-  }
-
-.pl-odds-table .pl-odds-input {
-    min-height: 36px;
-    padding: 4px 8px;
-    font-size: 0.85rem;
-    text-align: right;
-  }
-
-.pl-odds-verdict.is-neg {
-    color: var(--pl-text-muted);
-  }
-
-.pl-odds-parlay-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 10px;
-    border: 1px solid var(--pl-border);
-    background: var(--pl-surface-elevated);
-    color: var(--pl-text-secondary);
-    cursor: pointer;
-    transition:
-      background-color 140ms ease,
-      border-color 140ms ease,
-      color 140ms ease;
-  }
-
-.pl-odds-parlay-btn:hover {
-    border-color: var(--pl-border-strong);
-    background: var(--pl-surface-hover);
-    color: var(--pl-text);
-  }
-
-.pl-odds-parlay-btn.is-on {
-    border-color: var(--pl-brand);
-    background: var(--pl-surface-active);
-    color: var(--pl-brand);
-  }
-
-@container odds-table (inline-size < 600px) {
-    .pl-odds-table,
-    .pl-odds-table tbody {
-      display: block;
-      width: 100%;
-    }
-
-    .pl-odds-table thead {
-      display: none;
-    }
-
-    .pl-odds-tr {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto auto;
-      grid-template-areas:
-        "pick pick pick"
-        "input edge action";
-      align-items: center;
-      gap: 8px 10px;
-      padding: 12px 14px;
-      border-bottom: 1px solid var(--pl-row-rule);
-    }
-
-    .pl-odds-tr:last-child {
-      border-bottom: 0;
-    }
-
-    .pl-odds-tr > th,
-    .pl-odds-tr > td {
-      display: block;
-      padding: 0;
-      border-bottom: 0;
-      width: auto;
-      max-width: none;
-    }
-
-    .pl-odds-cell-pick {
-      grid-area: pick;
-    }
-
-    .pl-odds-cell-sub {
-      display: block;
-      margin-top: 2px;
-    }
-
-    .pl-odds-cell-prob,
-    .pl-odds-cell-fair {
-      display: none;
-    }
-
-    .pl-odds-cell-input {
-      grid-area: input;
-      min-width: 0;
-    }
-
-    .pl-odds-table .pl-odds-input {
-      min-height: 44px;
-      padding: 8px 10px;
-      font-size: max(1rem, 1em);
-      text-align: left;
-    }
-
-    .pl-odds-cell-edge {
-      grid-area: edge;
-      text-align: right;
-    }
-
-    .pl-odds-cell-action {
-      grid-area: action;
-    }
-  }
-
-@media (max-width: 400px) {
-    .pl-odds-hero-kpis {
-      gap: 6px;
-    }
-
-    .pl-odds-mini-kpi {
-      padding: 8px;
-    }
-  }
 
 .pl-ctx-inspector-bar {
     display: flex;
@@ -650,7 +378,6 @@ select.pl-ev-sort-select,
 }
 
 @layer components {
-.pl-progressive-reveal,
 .pl-scr-root,
 .pl-lh-hero,
 .pl-lh-grid,
@@ -661,7 +388,6 @@ select.pl-ev-sort-select,
   }
 
 @media (prefers-reduced-motion: no-preference) {
-.pl-progressive-reveal,
 .pl-scr-root,
 .pl-lh-hero,
 .pl-lh-grid,
@@ -673,7 +399,6 @@ select.pl-ev-sort-select,
     }
 
 @starting-style {
-.pl-progressive-reveal,
 .pl-scr-root,
 .pl-lh-hero,
 .pl-lh-grid,
@@ -686,7 +411,6 @@ select.pl-ev-sort-select,
 }
 
 @media (prefers-reduced-motion: reduce) {
-.pl-progressive-reveal,
 .pl-scr-root,
 .pl-lh-hero,
 .pl-lh-grid,
@@ -698,7 +422,6 @@ select.pl-ev-sort-select,
     }
 
 @starting-style {
-.pl-progressive-reveal,
 .pl-scr-root,
 .pl-lh-hero,
 .pl-lh-grid,

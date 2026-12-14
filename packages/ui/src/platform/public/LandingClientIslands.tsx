@@ -3,7 +3,6 @@
 import React, { Suspense, lazy, useId, useRef, useState } from "react";
 import { LeagueBadge, TeamBadge } from "../../sports-badges";
 import { useSafeEffect } from "../hooks";
-import { MEMBERSHIP_SPEC } from "../membership-spec";
 import {
   cancelPreviewTransfer,
   createOrUpdatePreviewTransfer,
@@ -640,13 +639,12 @@ export function SpeiTransferPricingIsland({
     >
       <div className="pl-lp-wrap pl-lp-stack">
         <div className="pl-lp-section-head">
-          <p className="pl-lp-eyebrow">Activación por transferencia + cupón</p>
+          <p className="pl-lp-eyebrow">Pago por transferencia</p>
           <h2 id="pl-lp-spei-heading" className="pl-lp-h2">
             Paga por transferencia SPEI sin cargos automáticos.
           </h2>
           <p className="pl-lp-lede">
-            Transfiere desde tu banca móvil usando tu referencia única, recibe por correo tu cupón personal desde{" "}
-            <strong className="num">noreply@pitchlab.mx</strong> y activa tus días en{" "}
+            Transfiere con tu referencia, recibe tu cupón por correo y actívalo en{" "}
             <a href="/canjear" style={{ color: "var(--pl-brand)", textDecoration: "underline" }}>
               /canjear
             </a>
@@ -659,7 +657,7 @@ export function SpeiTransferPricingIsland({
             <div className="pl-lp-step-body">
               <h3 className="pl-lp-h3">Copia tu referencia única</h3>
               <p style={{ margin: 0, color: "var(--pl-text-secondary)", lineHeight: 1.5, fontSize: 14 }}>
-                Cada cuenta tiene un código permanente <span className="num">PL-…</span> para poner como concepto o referencia al transferir.
+                Tu cuenta tiene un código fijo <span className="num">PL-…</span>. Ponlo como concepto o referencia de la transferencia.
               </p>
             </div>
           </li>
@@ -668,7 +666,7 @@ export function SpeiTransferPricingIsland({
             <div className="pl-lp-step-body">
               <h3 className="pl-lp-h3">Confirmamos tu pago</h3>
               <p style={{ margin: 0, color: "var(--pl-text-secondary)", lineHeight: 1.5, fontSize: 14 }}>
-                Revisamos las transferencias pendientes con esa referencia y validamos el depósito recibido.
+                Buscamos tu transferencia por esa referencia y confirmamos el depósito.
               </p>
             </div>
           </li>
@@ -677,17 +675,21 @@ export function SpeiTransferPricingIsland({
             <div className="pl-lp-step-body">
               <h3 className="pl-lp-h3">Recibes tu cupón por correo</h3>
               <p style={{ margin: 0, color: "var(--pl-text-secondary)", lineHeight: 1.5, fontSize: 14 }}>
-                Te enviamos un cupón personal de un solo uso con 30 días de vigencia desde{" "}
-                <span className="num">noreply@pitchlab.mx</span>.
+                Te llega desde <span className="num">noreply@pitchlab.mx</span>. Es de un solo uso y
+                vence en 30 días.
               </p>
             </div>
           </li>
           <li>
             <span className="pl-lp-step-idx num">04</span>
             <div className="pl-lp-step-body">
-              <h3 className="pl-lp-h3">Canjéalo en /canjear</h3>
+              <h3 className="pl-lp-h3">Canjéalo</h3>
               <p style={{ margin: 0, color: "var(--pl-text-secondary)", lineHeight: 1.5, fontSize: 14 }}>
-                Ingresa tu código en <span className="num">/canjear</span> y tu suscripción queda activa por el periodo pagado.
+                Escribe el cupón en{" "}
+                <a href="/canjear" style={{ color: "var(--pl-brand)", textDecoration: "underline" }}>
+                  /canjear
+                </a>{" "}
+                y tu pase queda activo por el periodo que pagaste.
               </p>
             </div>
           </li>
@@ -696,7 +698,7 @@ export function SpeiTransferPricingIsland({
           {isPreview ? (
             <div className="pl-lp-row pl-lp-row--between" style={{ flexWrap: "wrap", gap: 8 }}>
               <span style={{ fontSize: 13, color: "var(--pl-text-secondary)" }}>
-                Modo vista previa activo: referencia y avisos de demostración en esta sesión.
+                Vista previa: la referencia y los avisos son de ejemplo.
               </span>
               <span className="pl-lp-pill" data-example-badge="">
                 Ejemplo
@@ -712,7 +714,7 @@ export function SpeiTransferPricingIsland({
                     : "Inicia sesión para ver la cuenta destino y tu referencia única SPEI"}
                 </h3>
                 <p style={{ margin: 0, fontSize: 14, color: "var(--pl-text-secondary)", lineHeight: 1.55 }}>
-                  Tu código de referencia está ligado directamente a tu cuenta de PitchLab para identificar tu transferencia sin confusiones y enviarte el cupón a tu correo registrado.
+                  La referencia identifica tu transferencia, y el cupón llega al correo de tu cuenta.
                 </p>
               </div>
               <div className="pl-lp-hero-ctas" style={{ marginTop: 0 }}>

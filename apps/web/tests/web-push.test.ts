@@ -1,5 +1,4 @@
 import {
-  createCipheriv,
   createDecipheriv,
   createECDH,
   createVerify,

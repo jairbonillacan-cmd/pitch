@@ -17,17 +17,12 @@ import {
 } from "./player-live-stats";
 import {
   evaluateCoupledFootballShotsV6,
-  evaluateFootballPropV6,
   evaluateGoalkeeperSavesV6,
   normKey,
   parseNumericStat,
-  resolveFootballTeamExpectedVolumeV6,
-  resolveSoccerKnockoutLegTypeV5,
-  resolveSoccerPositionClusterV5,
   round1,
   round2,
   selectPlayableCanonicalLine,
-  teamSlugFromId,
   type GuardedCoupledShotLineV6,
   type GuardedGoalkeeperSavesLineV6,
 } from "./props-quant-v6";

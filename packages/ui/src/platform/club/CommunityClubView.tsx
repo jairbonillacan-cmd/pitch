@@ -446,7 +446,7 @@ function CommunityContent(): React.JSX.Element {
       <header className="pl-com-header">
         <h1 className="pl-com-title">Comunidad</h1>
         <p className="pl-com-subtitle">
-          Lecturas de socios, picks sellados antes del partido y consenso frente al modelo.
+          Picks de socios registrados antes del partido y qué opina la mayoría contra el modelo.
         </p>
       </header>
       <UnderlineTabs

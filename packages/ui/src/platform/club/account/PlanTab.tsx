@@ -466,8 +466,8 @@ export function PlanTab({
   const subline = useMemo(() => {
     if (isTrial) {
       return isTransferMode
-        ? "Al terminar no hay cobro automático. Activa mensual o anual por transferencia SPEI o canjea un cupón; tu bitácora siempre se queda guardada."
-        : "Al terminar no hay cobro automático. Activa mensual o anual para conservar el acceso completo; tu bitácora siempre se queda guardada.";
+        ? "Al terminar no se cobra nada. Activa mensual o anual por transferencia SPEI o canjea un cupón. Tu bitácora se queda guardada."
+        : "Al terminar no se cobra nada. Activa mensual o anual para conservar el acceso completo. Tu bitácora se queda guardada.";
     }
     if (isExpiredPass) {
       return "Activa mensual o anual por transferencia SPEI o canjea un cupón abajo para recuperar tu acceso completo. Tu bitácora y picks siguen guardados.";
@@ -1550,7 +1550,7 @@ export function PlanTab({
           <div className="space-y-5">
             <p className="m-0 text-xs text-[var(--pl-text-muted)]">
               {isTransferMode
-                ? "Activa o renueva sin tarjeta con transferencia SPEI o canjea un cupón directo."
+                ? "Activa o renueva por transferencia SPEI, sin tarjeta, o canjea un cupón."
                 : "Si recibiste un código promocional o regalo, súmalo a tu acceso actual."}
             </p>
 
@@ -1984,7 +1984,7 @@ export function PlanTab({
 
       <p className="pl-acct-legal-foot">
         {isTransferMode
-          ? "En Beta 1.0 el pago se realiza por transferencia SPEI única sin cargos automáticos ni tarjeta guardada. Solo mayores de 18."
+          ? "Durante la beta se paga por transferencia SPEI: sin cargos automáticos ni tarjeta guardada. Solo mayores de 18."
           : "El cobro lo procesa Stripe; PitchLab no guarda tu tarjeta. Si cancelas, conservas el acceso hasta el final del periodo pagado y tus días a favor. Solo mayores de 18."}
       </p>
 

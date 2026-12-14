@@ -1,8 +1,6 @@
 import {
   MAX_POSITIVE_DECIMAL_ODDS,
-  isPermittedMarketQuoteBook,
   isSafePublicLabel,
-  probabilityToFairOdds,
   slugifyPlayerName,
 } from "@pitchlab/contracts";
 import {
@@ -38,7 +36,6 @@ import {
 } from "./picks-catalog-calibration";
 import { checkStrictPlayerMinutesAndAvailabilityGuardV6 } from "./player-live-stats";
 import {
-  evaluateGoalkeeperSavesSgpComboV6,
   evaluateGoalkeeperSavesV6,
   resolveFootballTeamExpectedVolumeV6,
 } from "./props-quant-v6";

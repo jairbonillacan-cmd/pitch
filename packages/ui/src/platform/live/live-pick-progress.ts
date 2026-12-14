@@ -191,7 +191,7 @@ export function computeLivePickProgress(params: {
           clockLabel,
           scoreLabel,
           statusText: met
-            ? "Línea cumplida (provisional hasta FT)"
+            ? "Línea cumplida (falta el final del partido)"
             : remaining === 1
               ? `Falta 1 ${unitSingular}`
               : `Faltan ${remaining} ${unitWord}`,

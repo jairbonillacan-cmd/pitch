@@ -47,7 +47,7 @@ export default function MotoresPage(): React.JSX.Element {
     {
       "@context": "https://schema.org",
       "@type": "ItemList",
-      name: "Motores Spacetime de PitchLab",
+      name: "Motores de PitchLab",
       url: `${siteUrl}/motores`,
       numberOfItems: SPACETIME_ENGINES.length,
       itemListElement: SPACETIME_ENGINES.map((engine, index) => ({

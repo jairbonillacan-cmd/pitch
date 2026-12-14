@@ -211,8 +211,8 @@ describe("Experiencia progresiva, caché corta SWR y proyección /resultados", (
       <ResultadosPageSurface results={allResults} boardResults={projected} />,
     );
     expect(surfaceHtml).toContain("240");
-    expect(surfaceHtml).toContain("Ventana interactiva: muestra reciente de");
-    expect(surfaceHtml).toContain("ligas cubiertas");
+    expect(surfaceHtml).toContain("Se muestran los");
+    expect(surfaceHtml).toContain("partidos más recientes");
     expect(surfaceHtml).toContain("36");
   });
 

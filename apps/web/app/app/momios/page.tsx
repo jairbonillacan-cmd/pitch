@@ -7,7 +7,7 @@ import { OddsCompareClubView } from "@pitchlab/ui/momios";
 export const metadata: Metadata = {
   title: "Comparador de momios | PitchLab",
   description:
-    "Matriz multi-casa anclada al momio justo de Spacetime v5.1 con señal de movimiento, valor esperado y convertidor de margen real.",
+    "Compara los momios de varias casas con el momio justo de PitchLab, su movimiento reciente y el margen de cada casa.",
 };
 
 export default function ClubMomiosPage(): React.JSX.Element {

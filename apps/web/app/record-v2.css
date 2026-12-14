@@ -325,14 +325,6 @@
     font-weight: 700;
   }
 
-  .pl-rec-filter-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px;
-    min-inline-size: 0;
-  }
-
   .pl-rec-chip {
     display: inline-flex;
     align-items: center;
@@ -1661,24 +1653,6 @@
     }
   }
 
-  .pl-hist-ed-league-select {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    min-inline-size: 0;
-  }
-
-  .pl-hist-ed-parlay-card {
-    border-radius: 12px;
-    border: 1px solid var(--pl-border);
-    background: var(--pl-surface-elevated);
-    padding: 12px 14px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    min-inline-size: 0;
-  }
-
   .pl-hist-ed-match {
     display: flex;
     flex-direction: column;
@@ -1960,11 +1934,6 @@
     contain-intrinsic-size: auto none auto 64px;
   }
 
-  .pl-hist-ed-parlay-card:nth-child(n + 6):not(:focus-within) {
-    content-visibility: auto;
-    contain-intrinsic-size: auto none auto 168px;
-  }
-
   .pl-ticket-card:nth-child(n + 6):not(:focus-within) {
     content-visibility: auto;
     contain-intrinsic-size: auto none auto 152px;
@@ -1978,7 +1947,6 @@
   @supports not (content-visibility: auto) {
     .pl-rec-live-link:nth-child(n + 6):not(:focus-within),
     .pl-rec-pub-pick:nth-child(n + 6):not(:focus-within),
-    .pl-hist-ed-parlay-card:nth-child(n + 6):not(:focus-within),
     .pl-ticket-card:nth-child(n + 6):not(:focus-within),
     .pl-ticket-pick-row:nth-child(n + 6):not(:focus-within) {
       contain: layout style paint;

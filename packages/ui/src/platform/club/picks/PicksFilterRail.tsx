@@ -3,7 +3,6 @@
 import React from "react";
 import { formatOddsValue } from "../../access-guard";
 import { normalizeBookKey } from "../../bookmakers";
-import { MarketCategoryIcon } from "../../components/PackSportIcons";
 import { MARKET_FAMILIES, MARKET_FAMILY_IDS } from "../../picks-catalog";
 import type { SavedScreenerView, ScreenerSportFilter, ScreenerWindowFilter } from "../../screener-views";
 import type { OddsFormat } from "../../types";
@@ -14,7 +13,6 @@ import {
   GROUP_MODES,
   INITIAL_GAMES_SHOWN,
   MARKET_FAMILY_GROUPS,
-  MARKET_FAMILY_SHORT_LABELS,
   PERIOD_OPTIONS,
   PICK_TYPE_OPTIONS,
   POSITION_OPTIONS,
@@ -22,7 +20,6 @@ import {
   SORT_OPTIONS,
   SPORT_OPTIONS,
   WINDOW_OPTIONS,
-  defaultFamilyForSport,
   isCatalogFamilyId,
   parseDirectionFilter,
   parseFamilyFilter,
@@ -135,7 +132,6 @@ export const PicksFilterRail = React.memo(function PicksFilterRail(
     minOddsVal,
     maxOddsVal,
     oddsFormat,
-    all,
     preferredBooks,
     preferredBookSet,
     activeAdvancedCount,
@@ -209,7 +205,7 @@ export const PicksFilterRail = React.memo(function PicksFilterRail(
           <label className="pl-scr-toggle-row">
             <span className="pl-scr-toggle-copy">
               <strong>Solo recomendados</strong>
-              <span>Filtro Spacetime (excluye ruido)</span>
+              <span>Oculta los picks sin ventaja clara</span>
             </span>
             <input
               type="checkbox"
@@ -226,7 +222,7 @@ export const PicksFilterRail = React.memo(function PicksFilterRail(
 
         <label className="pl-scr-toggle-row">
           <span className="pl-scr-toggle-copy">
-            <strong>Solo EV+</strong>
+            <strong>Solo con valor</strong>
             <span>Casa paga arriba del momio justo</span>
           </span>
           <input
@@ -624,7 +620,7 @@ export const PicksFilterRail = React.memo(function PicksFilterRail(
               <div
                 className="pl-scr-band-group is-rail"
                 role="group"
-                aria-label="Probabilidad calibrada Spacetime"
+                aria-label="Probabilidad del modelo"
               >
                 {BANDS.map((b) => (
                   <button

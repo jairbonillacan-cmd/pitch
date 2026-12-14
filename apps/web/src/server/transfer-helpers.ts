@@ -1,5 +1,4 @@
-import { parseStrictFiniteNumber } from "@pitchlab/contracts";
-import type { CouponErrorReason, TransferRequestRow } from "@pitchlab/db";
+import type { CouponErrorReason } from "@pitchlab/db";
 import type { AdminTransferRequestItem } from "@pitchlab/db";
 import { serializeTransferRequest } from "./member-plan";
 export const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -11,60 +10,6 @@ export interface ParsedReceiptFields {
   payerName?: string | null;
   transferDate?: string | null;
   userNote?: string | null;
-}
-export function parseTransferReceiptFields(
-  body: Record<string, unknown> | null,
-): { ok: true; fields: ParsedReceiptFields } | { ok: false; error: string } {
-  if (!body) return { ok: true, fields: {} };
-  const fields: ParsedReceiptFields = {};
-
-  if (body.originBank !== undefined) {
-    fields.originBank = typeof body.originBank === "string" ? body.originBank : null;
-  }
-  if (body.receiptReference !== undefined) {
-    fields.receiptReference = typeof body.receiptReference === "string" ? body.receiptReference : null;
-  }
-  if (body.payerName !== undefined) {
-    fields.payerName = typeof body.payerName === "string" ? body.payerName : null;
-  }
-  if (body.userNote !== undefined) {
-    fields.userNote = typeof body.userNote === "string" ? body.userNote : null;
-  }
-  if (body.transferDate !== undefined) {
-    if (body.transferDate === null || body.transferDate === "") {
-      fields.transferDate = null;
-    } else if (typeof body.transferDate === "string") {
-      const trimmed = body.transferDate.trim();
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(trimmed)) {
-        return { ok: false, error: "La fecha de transferencia debe tener formato AAAA-MM-DD." };
-      }
-      fields.transferDate = trimmed;
-    } else {
-      return { ok: false, error: "Fecha de transferencia inválida." };
-    }
-  }
-  if (body.reportedAmountCentavosMxn !== undefined) {
-    if (body.reportedAmountCentavosMxn === null || body.reportedAmountCentavosMxn === "") {
-      fields.reportedAmountCentavosMxn = null;
-    } else {
-      const val = parseStrictFiniteNumber(body.reportedAmountCentavosMxn);
-      if (val === null || !Number.isInteger(val) || val <= 0 || val > 50_000_000) {
-        return { ok: false, error: "El monto transferido debe ser mayor a $0 MXN." };
-      }
-      fields.reportedAmountCentavosMxn = val;
-    }
-  } else if (body.reportedAmountMxn !== undefined) {
-    if (body.reportedAmountMxn === null || body.reportedAmountMxn === "") {
-      fields.reportedAmountCentavosMxn = null;
-    } else {
-      const pesos = parseStrictFiniteNumber(body.reportedAmountMxn);
-      if (pesos === null || pesos <= 0 || pesos > 500_000) {
-        return { ok: false, error: "El monto transferido debe ser mayor a $0 MXN." };
-      }
-      fields.reportedAmountCentavosMxn = Math.round(pesos * 100);
-    }
-  }
-  return { ok: true, fields };
 }
 export function serializeAdminTransferRequest(row: AdminTransferRequestItem) {
   return {

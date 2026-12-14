@@ -8,11 +8,6 @@ export const US_LIVE_LEAGUES = {
 } as const;
 
 export type UsLiveLeague = keyof typeof US_LIVE_LEAGUES;
-
-export function isUsLiveLeague(league: string): league is UsLiveLeague {
-  return Object.prototype.hasOwnProperty.call(US_LIVE_LEAGUES, league);
-}
-
 const REGULATION_PERIODS: Record<UsLiveLeague, number> = { nfl: 4, nba: 4, nhl: 3, mlb: 9 };
 
 export interface UsLiveCandidate {

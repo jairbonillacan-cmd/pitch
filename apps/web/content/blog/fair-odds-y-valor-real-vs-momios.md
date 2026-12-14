@@ -1,6 +1,6 @@
 ---
 title: "Momio justo (fair odds) y valor real frente a la casa"
-description: "Aprende qué son los fair odds, cómo quitar el margen de la casa (de-vig) y cómo medir el valor matemático real al comparar momios en México y LATAM."
+description: "Aprende qué son los fair odds, cómo quitar el margen de la casa (de-vig) y cómo saber si un momio tiene valor en México y LATAM."
 date: 2026-11-20
 category: momios
 tags: [fair odds, momio justo, de-vig, valor esperado, margen de casa, momios]
@@ -46,7 +46,7 @@ Dividir cada probabilidad entre la suma total (de-vig proporcional) es un buen p
 
 ## Ventaja matemática: puntos de ventaja y valor esperado
 
-Una vez que tienes tu probabilidad estimada —o la probabilidad calibrada de un modelo— y conoces el precio de tu casa, hay dos formas claras de medir si existe valor:
+Una vez que tienes tu probabilidad estimada —o la de un modelo— y conoces el precio de tu casa, hay dos formas claras de medir si existe valor:
 
 1. **Ventaja en puntos:** probabilidad estimada menos la probabilidad implícita del momio que te ofrecen.
 2. **Valor esperado (EV):** `(probabilidad estimada × momio decimal) − 1`, expresado en porcentaje.
@@ -63,7 +63,7 @@ El segundo y el tercer escenario tienen exactamente la misma probabilidad deport
 
 ## Por qué tener valor no significa acertar siempre
 
-Conviene decirlo sin rodeos: **valor matemático positivo no es una promesa de acierto**.
+**Que un momio tenga valor no es una promesa de acierto**.
 
 Un resultado con **54.0 %** de probabilidad y **+5.3 %** de valor esperado seguirá sin cumplirse **46 de cada 100 veces**. En una racha corta de diez o veinte partidos puedes ver varios fallos seguidos aun tomando precios por encima del justo.
 

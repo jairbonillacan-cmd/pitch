@@ -186,8 +186,8 @@ export const LeagueHubSidebar = React.memo(function LeagueHubSidebar(
                       <div className="pl-lh-featured-odds">
                         <span className="pl-lh-sublabel">
                           {hasDraw
-                            ? "1X2 · Probabilidad Spacetime y momio justo"
-                            : "Ganador · Probabilidad Spacetime y momio justo"}
+                            ? "1X2 · Probabilidad del modelo y momio justo"
+                            : "Ganador · Probabilidad del modelo y momio justo"}
                         </span>
                         <div
                           className={`pl-lh-outcomes ${hasDraw ? "is-three" : "is-two"} num`}
@@ -272,7 +272,7 @@ export const LeagueHubSidebar = React.memo(function LeagueHubSidebar(
               {titleProjection && titleProjection.candidates.length > 0 ? (
                 <SofascoreCard
                   title={titleProjection.titleLabel}
-                  meta="Spacetime"
+                  meta="Modelo"
                   density="compact"
                   className="pl-lh-title-card"
                 >

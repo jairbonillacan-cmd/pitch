@@ -8,11 +8,8 @@ import {
 } from "@pitchlab/contracts";
 import type { NbaPropStatCode } from "@pitchlab/ui/parlays";
 import {
-  CANONICAL_GK_SAVES_LINES_V6,
-  CANONICAL_SHOT_LINES_V6,
   evaluateGoalkeeperSavesLinkedSgpV6,
   isDoubtfulAvailabilityV6,
-  isHardBlockedAvailabilityV6,
   projectCoupledPlayerShotsMultiLineV6,
   projectGoalkeeperSavesMultiLineV6,
   type CoupledShotMetricV6,

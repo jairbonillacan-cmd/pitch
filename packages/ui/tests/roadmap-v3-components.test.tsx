@@ -1,4 +1,3 @@
-import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { asLeagueId } from "@pitchlab/contracts";
@@ -106,6 +105,6 @@ describe("Componentes atómicos v3 (ADR-046)", () => {
     const html = renderToStaticMarkup(<CalibrationCurveChart samples={samples} />);
     expect(html).toContain("data-calibration-curve");
     expect(html).toContain("Muestra pequeña (5 partidos)");
-    expect(html).toContain("Brier");
+    expect(html).toContain("Error promedio");
   });
 });

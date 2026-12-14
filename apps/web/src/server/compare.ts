@@ -10,7 +10,6 @@ import {
   sportForLeague,
   sportHasDraw,
   sportScoringUnit,
-  type LeagueId,
 } from "@pitchlab/contracts";
 import { resolvePersonPhotoUrl } from "@pitchlab/sports-assets";
 import type {

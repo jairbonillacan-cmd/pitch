@@ -50,9 +50,8 @@ const ENGINE_COLUMNS: readonly EditorialTableColumn<SpacetimeEngineSpec>[] = [
         </span>
         <div className="pl-ed-engine-meta">
           <span className="pl-ed-engine-name">
-            {eng.shortName} <span className="pl-ed-engine-sub num">{eng.version}</span>
+            {eng.shortName}
           </span>
-          <span className="pl-ed-engine-sub">{eng.pillar}</span>
           <span className="pl-ed-engine-sub num">{eng.domain}</span>
         </div>
       </div>
@@ -115,7 +114,7 @@ const PRECISION_COLUMNS: readonly EditorialTableColumn<PrecisionBucket>[] = [
   },
   {
     key: "actual",
-    header: "Real auditado",
+    header: "Real",
     numeric: true,
     align: "end",
     render: (bucket) =>
@@ -144,7 +143,7 @@ const PRECISION_COLUMNS: readonly EditorialTableColumn<PrecisionBucket>[] = [
       <span className="num pl-ed-muted">
         {bucket.auditedPicksCount === null
           ? "Auditoría en curso"
-          : `${bucket.auditedPicksCount.toLocaleString("es-MX")} auditados`}
+          : `${bucket.auditedPicksCount.toLocaleString("es-MX")} calificados`}
       </span>
     ),
   },
@@ -198,14 +197,14 @@ export function TechPrecisionSection({
     },
     {
       id: "clv",
-      label: "Ventaja CLV fuera de muestra",
+      label: "Contra el momio de cierre",
       value: SPACETIME_METRICS_HEADLINE.closingLineBeatPct,
       delta: "Temporada 2024–25",
       tone: "positive",
     },
     {
       id: "ece",
-      label: "Error de calibración",
+      label: "Desvío de calibración",
       value: SPACETIME_METRICS_HEADLINE.calibrationError,
       delta: "5 modelos propios",
       tone: "positive",
@@ -238,12 +237,12 @@ export function TechPrecisionSection({
                 <strong className="num">
                   {SPACETIME_METRICS_HEADLINE.holdoutTestMatches} partidos
                 </strong>{" "}
-                fuera de muestra antes de publicarse, sin datos posteriores al silbatazo.
+                que no usaron para aprender, sin datos posteriores al inicio.
               </p>
             </div>
             <span className="pl-ed-badge pl-ed-badge--ok">
               <span className="pl-ed-badge-dot" aria-hidden="true" />
-              <span>Validación fuera de muestra · 2024–25</span>
+              <span>Probados con la temporada 2024–25</span>
             </span>
           </div>
 
@@ -269,11 +268,11 @@ export function TechPrecisionSection({
 
       <div className="pl-ed-table-stack">
         <EditorialCard
-          title="Cinco motores propietarios de PitchLab"
+          title="Los cinco motores"
           meta="Sin datos posteriores al partido"
         >
           <EditorialTable
-            caption="Motores estadísticos de PitchLab, alcance y evidencia fuera de muestra"
+            caption="Los cinco motores de PitchLab y cómo se probaron"
             columns={ENGINE_COLUMNS}
             rows={SPACETIME_ENGINES}
             rowKey={(eng) => eng.key}
@@ -292,7 +291,7 @@ export function TechPrecisionSection({
               publicamos la banda de referencia y su seguimiento auditado.
             </p>
             <EditorialTable
-              caption="Bandas de calibración anunciada contra resultado auditado"
+              caption="Probabilidad anunciada contra resultado real, por rango"
               columns={PRECISION_COLUMNS}
               rows={PRECISION_BUCKETS}
               rowKey={(bucket) => bucket.id}
@@ -305,7 +304,7 @@ export function TechPrecisionSection({
         <div className="pl-ed-table-stack">
           <EditorialCard title="PitchLab contra un tipster típico" meta="Comparativa directa">
             <EditorialTable
-              caption="Comparativa estructural entre PitchLab y un tipster típico"
+              caption="Comparativa entre PitchLab y un tipster típico"
               columns={VS_TIPSTER_COLUMNS}
               rows={SPACETIME_VS_TIPSTER_ROWS}
               rowKey={(row) => row.criterion}
@@ -491,7 +490,7 @@ export function PlansAndReferralsSection({
           </div>
         </EditorialCard>
 
-        <EditorialCard title="Invita a un amigo y los dos suman días" meta="Referidos Doble Vía">
+        <EditorialCard title="Invita a un amigo y los dos suman días" meta="Referidos">
           <div className="pl-ed-stack">
             <ol className="pl-ver-steps">
               <li className="pl-ver-step">
@@ -510,7 +509,7 @@ export function PlansAndReferralsSection({
                 </span>
                 <span className="pl-ed-subcopy">
                   En cuanto paga su primer mes,{" "}
-                  <strong>ambos suman +7 días gratis</strong> acumulados automáticamente.
+                  <strong>cada uno recibe 7 días</strong> en su pase.
                 </span>
               </li>
               <li className="pl-ver-step">
@@ -518,8 +517,8 @@ export function PlansAndReferralsSection({
                   3
                 </span>
                 <span className="pl-ed-subcopy">
-                  Al llegar a 5 amigos activos sumas <strong>+1 mes completo extra</strong> e
-                  insignia Embajador.
+                  Con 5 amigos activos recibes <strong>1 mes extra</strong> y la insignia
+                  Embajador.
                 </span>
               </li>
             </ol>
@@ -564,15 +563,15 @@ export function PricingSurface(): React.JSX.Element {
   const faqs = [
     {
       q: "¿Por qué solo existe un Pase PitchLab Ultra?",
-      a: "Eliminamos escalones artificiales. Con una sola suscripción ($299 MXN/mes o $2,390 MXN/año) tienes acceso a todos los picks de cada partido (hasta 5), el resumen previo de cada partido, el armador de parlays y la comunidad.",
+      a: "Para que no tengas que elegir entre niveles. Con una sola suscripción ($299 MXN/mes o $2,390 MXN/año) tienes acceso a todos los picks de cada partido (hasta 5), el resumen previo de cada partido, el armador de parlays y la comunidad.",
     },
     {
       q: "¿Cómo funciona la prueba gratis?",
       a: "Te registras con Google o tu correo y tienes 7 días gratis. Durante el lanzamiento no pedimos tarjeta. Hay una prueba por persona.",
     },
     {
-      q: "¿Cómo sumamos días gratis mi amigo y yo con los referidos?",
-      a: "Tu invitado recibe 7 días gratis + 30 % de descuento en su primer mes ($209 MXN). En cuanto completa el pago de su primer mes, el sistema abona automáticamente +7 días gratis tanto a tu cuenta como a la suya.",
+      q: "¿Cómo funcionan los referidos?",
+      a: "Tu invitado recibe 7 días gratis + 30 % de descuento en su primer mes ($209 MXN). En cuanto completa el pago de su primer mes, se suman 7 días a tu cuenta y 7 a la suya.",
     },
     {
       q: "¿Emiten factura fiscal mexicana CFDI 4.0?",

@@ -1,4 +1,3 @@
-import React from "react";
 import { ReferralCard3D } from "./public/ReferralCard3D";
 import { ReferralInviteSurface } from "./public/ReferralInviteSurface";
 

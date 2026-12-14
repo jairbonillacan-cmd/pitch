@@ -803,15 +803,6 @@ html[data-theme="light"] :is(.pl-home-md-full-cta, .pl-home-cal-today-btn) :is(.
   font-weight: 800;
 }
 
-.pl-home-cal-summary {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 8px 12px;
-  border-top: 1px solid var(--pl-row-rule);
-  background: var(--pl-surface-elevated);
-}
-
 .pl-home-cal-legend {
   display: flex;
   flex-wrap: wrap;
@@ -1576,10 +1567,6 @@ dialog.pl-native-dialog.pl-home-fmodal-dialog[open] {
     display: none;
   }
 
-.pl-astro-status-btn {
-    min-height: 44px;
-  }
-
 .pl-astro-rows {
     padding: 8px;
     gap: 10px;
@@ -1719,22 +1706,6 @@ dialog.pl-native-dialog.pl-home-fmodal-dialog[open] {
 
 .pl-home-rail-card.is-parlay {
   border-color: color-mix(in srgb, var(--pl-brand) 35%, transparent);
-}
-
-.pl-home-day-head {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--pl-text-secondary);
-}
-
-.pl-home-day-head::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: var(--pl-border);
 }
 
 .pl-home-card {
@@ -2137,16 +2108,6 @@ dialog.pl-native-dialog.pl-home-fmodal-dialog[open] {
   }
 }
 
-.pl-astro-league-strip,
-.pl-home-sport-strip {
-  scroll-snap-type: x proximity;
-}
-
-.pl-astro-league-strip > *,
-.pl-home-sport-strip > * {
-  scroll-snap-align: start;
-}
-
 @supports (corner-shape: squircle) {
 .pl-stage :is(.pl-astro-league-block) {
     corner-shape: squircle;
@@ -2280,43 +2241,6 @@ dialog.pl-native-dialog.pl-home-fmodal-dialog[open] {
     }
   }
 
-.pl-astro-time-badge {
-    padding: 0;
-    border: 0;
-    border-radius: 0;
-    background: transparent;
-    gap: 6px;
-  }
-
-.pl-astro-outcome-strip {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 8px;
-    padding-top: 4px;
-    border-top: 1px solid var(--pl-row-rule);
-  }
-
-.pl-astro-outcome-summary {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 6px;
-  }
-
-.pl-astro-pick-odds-inline {
-    display: inline-flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 4px;
-  }
-
-.pl-astro-pick-hints {
-    display: inline-flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px;
-  }
-
 @container match-feed (inline-size >= 620px) {
     .pl-astro-row {
       padding: 14px 18px;
@@ -2328,54 +2252,12 @@ dialog.pl-native-dialog.pl-home-fmodal-dialog[open] {
       gap: 18px;
     }
 
-    .pl-astro-prob-box {
-      padding: 2px 0 2px 16px;
-      border-radius: 0;
-      border: 0;
-      border-inline-start: 1px solid var(--pl-row-rule);
-      background: transparent;
-      gap: 6px;
-    }
-
-    .pl-astro-pick-card {
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: color-mix(in srgb, var(--pl-surface-elevated) 82%, transparent);
-      border: 1px solid var(--pl-border);
-      gap: 10px 14px;
-    }
-
     /* En desktop el orden Local (arriba) / Visita (abajo) es estándar: evita ruido visual */
-    .pl-astro-team-sub .pl-side-tag {
-      display: none;
-    }
   }
 
 @container match-feed (inline-size < 620px) {
     .pl-astro-row {
       padding: 12px 14px;
-    }
-
-    .pl-astro-prob-box {
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: var(--pl-surface-elevated);
-      border: 1px solid var(--pl-border);
-    }
-
-    .pl-astro-pick-card {
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: var(--pl-surface-elevated);
-      border: 1px solid var(--pl-border);
-    }
-
-    .pl-astro-pick-actions {
-      width: 100%;
-    }
-
-    .pl-astro-pick-actions > * {
-      flex: 1 1 0;
     }
   }
 
@@ -3583,7 +3465,6 @@ dialog.pl-native-dialog.pl-home-fmodal-dialog[open] {
   .pl-home-md-stats-pane,
   .pl-home-md-timeline-pane,
   .pl-home-md-lineups-pane,
-  .pl-home-md-h2h-pane,
   .pl-home-md-standings-pane {
     display: flex;
     flex-direction: column;
@@ -4000,16 +3881,14 @@ dialog.pl-native-dialog.pl-home-fmodal-dialog[open] {
   }
 }
 
-.pl-home-md-stats-grid,
-  .pl-home-md-injuries-grid {
+.pl-home-md-stats-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 12px;
   }
 
 @container home-detail (inline-size >= 520px) {
-    .pl-home-md-stats-grid,
-    .pl-home-md-injuries-grid {
+    .pl-home-md-stats-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
@@ -4130,144 +4009,6 @@ dialog.pl-native-dialog.pl-home-fmodal-dialog[open] {
 .pl-home-md-event-score {
     font-weight: 800;
     color: var(--pl-text);
-  }
-
-.pl-home-md-h2h-summary {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
-    gap: 8px;
-  }
-
-.pl-home-md-h2h-kpi {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2px;
-    padding: 10px;
-    border-radius: 12px;
-    border: 1px solid var(--pl-border);
-    background: var(--pl-surface-elevated);
-  }
-
-.pl-home-md-h2h-kpi span {
-    font-size: 0.72rem;
-    font-weight: 700;
-    color: var(--pl-text-muted);
-  }
-
-.pl-home-md-h2h-kpi strong {
-    font-size: 1.1rem;
-    font-weight: 900;
-    color: var(--pl-text);
-  }
-
-.pl-home-md-h2h-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-
-.pl-home-md-h2h-row {
-    display: grid;
-    grid-template-columns: 76px minmax(0, 1fr) auto minmax(0, 1fr);
-    align-items: center;
-    gap: 8px;
-    padding: 8px 10px;
-    border-radius: 10px;
-    border: 1px solid var(--pl-border);
-    background: var(--pl-surface-elevated);
-    font-size: 0.76rem;
-  }
-
-.pl-home-md-h2h-date {
-    font-size: 0.7rem;
-    color: var(--pl-text-muted);
-  }
-
-.pl-home-md-h2h-team.is-home {
-    text-align: end;
-    font-weight: 650;
-    color: var(--pl-text);
-  }
-
-.pl-home-md-h2h-team.is-away {
-    text-align: start;
-    font-weight: 650;
-    color: var(--pl-text);
-  }
-
-.pl-home-md-h2h-score {
-    padding: 2px 7px;
-    border-radius: 6px;
-    background: var(--pl-surface);
-    border: 1px solid var(--pl-border);
-    color: var(--pl-text);
-    white-space: nowrap;
-  }
-
-.pl-home-md-injury-col {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    min-inline-size: 0;
-  }
-
-.pl-home-md-injury-team {
-    margin: 0;
-    font-size: 0.78rem;
-    font-weight: 800;
-    color: var(--pl-text-secondary);
-  }
-
-.pl-home-md-injury-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-
-.pl-home-md-injury-row {
-    display: grid;
-    grid-template-columns: 16px minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 8px;
-    padding: 7px 9px;
-    border-radius: 10px;
-    border: 1px solid var(--pl-border);
-    background: var(--pl-surface);
-    font-size: 0.76rem;
-  }
-
-.pl-home-md-injury-copy {
-    display: flex;
-    flex-direction: column;
-    min-inline-size: 0;
-  }
-
-.pl-home-md-injury-copy strong {
-    color: var(--pl-text);
-    font-weight: 750;
-  }
-
-.pl-home-md-injury-copy span {
-    font-size: 0.7rem;
-    color: var(--pl-text-muted);
-  }
-
-.pl-home-md-injury-status {
-    padding: 2px 7px;
-    border-radius: 999px;
-    border: 1px solid var(--pl-pill-warning-border);
-    background: var(--pl-pill-warning-bg);
-    color: var(--pl-pill-warning-fg);
-    font-size: 0.68rem;
-    font-weight: 750;
-    white-space: nowrap;
   }
 
 .pl-home-cal-popover {

@@ -72,7 +72,7 @@ export function SavedViewsBar({
                 {view.onlyPositiveEdge ? (
                   <>
                     <span className="pl-scr-view-ev-dot" aria-hidden="true" />
-                    <span className="sr-only">Solo con valor EV+</span>
+                    <span className="sr-only">Solo con valor</span>
                   </>
                 ) : null}
               </button>
@@ -121,7 +121,7 @@ export function SavedViewsBar({
                   setSaveName("");
                 }
               }}
-              placeholder="Ej. EV+ Fútbol 1.50–2.40"
+              placeholder="Ej. Fútbol con valor 1.50–2.40"
               aria-label="Nombre de la vista guardada"
               maxLength={40}
               autoFocus
