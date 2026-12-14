@@ -11,7 +11,7 @@ import React, {
   useState,
   useSyncExternalStore,
 } from "react";
-import { type LiveScoreboardEntry } from "@pitchlab/contracts";
+import { type LiveScoreboardEntry } from "@pitchlab/contracts/client";
 import {
   Button,
   SofascoreCard,
@@ -129,6 +129,45 @@ function getServerVisibilitySnapshot(): boolean {
   return true;
 }
 
+function areGameListsStructurallySame(
+  prev: readonly PlatformGame[],
+  next: readonly PlatformGame[],
+): boolean {
+  if (prev === next) return true;
+  if (prev.length !== next.length) return false;
+  for (let i = 0; i < prev.length; i += 1) {
+    const a = prev[i]!;
+    const b = next[i]!;
+    if (
+      a.id !== b.id ||
+      a.status !== b.status ||
+      a.kickoffLocal !== b.kickoffLocal ||
+      a.score?.home !== b.score?.home ||
+      a.score?.away !== b.score?.away ||
+      a.picks.length !== b.picks.length ||
+      (a.parlayCandidates?.length ?? 0) !== (b.parlayCandidates?.length ?? 0) ||
+      a.markets.length !== b.markets.length
+    ) {
+      return false;
+    }
+    for (let j = 0; j < a.picks.length; j += 1) {
+      const ap = a.picks[j]!;
+      const bp = b.picks[j]!;
+      if (
+        ap.id !== bp.id ||
+        ap.label !== bp.label ||
+        ap.result !== bp.result ||
+        ap.isRedacted !== bp.isRedacted ||
+        ap.marketDecimal !== bp.marketDecimal ||
+        (ap.bookQuotes?.length ?? 0) !== (bp.bookQuotes?.length ?? 0)
+      ) {
+        return false;
+      }
+    }
+  }
+  return true;
+}
+
 export interface PicksFinderClubViewProps {
   readonly initialCatalogs?: Readonly<Record<string, MatchPicksCatalog>> | null;
   readonly initialPicksOfTheDay?: readonly CatalogPickItem[] | null;
@@ -174,6 +213,38 @@ export function PicksFinderClubView({
   const journalEntries = useJournalEntries();
   const journalCount = journalEntries.length;
   const isDesktopViewport = useMediaQuery("(min-width: 1024px)", false);
+  const [hideDesktopRailOnMobile, setHideDesktopRailOnMobile] = useState<boolean>(false);
+  useSafeEffect(() => {
+    if (typeof window === "undefined" || typeof window.matchMedia !== "function") return;
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const sync = () => {
+      const shouldHide = !mq.matches;
+      startTransition(() => {
+        setHideDesktopRailOnMobile((prev) => (prev === shouldHide ? prev : shouldHide));
+      });
+    };
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+  const stableGamesRef = useRef<{
+    readonly redacted: boolean;
+    readonly games: readonly PlatformGame[];
+  }>({
+    redacted: Boolean(dataset.isServerRedactedForVisitor),
+    games: dataset.games,
+  });
+  const stableDatasetGames = useMemo<readonly PlatformGame[]>(() => {
+    const nextRedacted = Boolean(dataset.isServerRedactedForVisitor);
+    if (
+      stableGamesRef.current.redacted === nextRedacted &&
+      areGameListsStructurallySame(stableGamesRef.current.games, dataset.games)
+    ) {
+      return stableGamesRef.current.games;
+    }
+    stableGamesRef.current = { redacted: nextRedacted, games: dataset.games };
+    return dataset.games;
+  }, [dataset.games, dataset.isServerRedactedForVisitor]);
   const tabsUid = useId();
   const tabPanelId = `${tabsUid}-panel`;
   const tabButtonRefs = useRef<Record<TimingMode, HTMLButtonElement | null>>({
@@ -452,9 +523,9 @@ export function PicksFinderClubView({
 
   const screenerGames = useMemo<readonly PlatformGame[]>(() => {
     const apiList = Object.values(apiGamesById);
-    if (apiList.length === 0) return dataset.games;
-    const seen = new Set(dataset.games.map((g) => g.id));
-    const merged = [...dataset.games];
+    if (apiList.length === 0) return stableDatasetGames;
+    const seen = new Set(stableDatasetGames.map((g) => g.id));
+    const merged = [...stableDatasetGames];
     for (const game of apiList) {
       if (!seen.has(game.id)) {
         seen.add(game.id);
@@ -462,7 +533,7 @@ export function PicksFinderClubView({
       }
     }
     return merged;
-  }, [apiGamesById, dataset.games]);
+  }, [apiGamesById, stableDatasetGames]);
 
   const canPollLiveTrackedPicks =
     hasAccountSessionAuth && viewerRole !== "visitor" && !liveTrackerAuthBlocked;
@@ -536,8 +607,8 @@ export function PicksFinderClubView({
   );
 
   const hasDatasetLiveGames = useMemo(
-    () => dataset.games.some((g) => g.status === "LIVE"),
-    [dataset.games],
+    () => stableDatasetGames.some((g) => g.status === "LIVE"),
+    [stableDatasetGames],
   );
   const liveBoard = useLiveScoreboard(
     viewerRole !== "visitor" && (timing === "live" || hasDatasetLiveGames) && isPageVisible,
@@ -1283,21 +1354,26 @@ export function PicksFinderClubView({
     startTransition(() => setWindowFilter(v));
   }, []);
 
-  const oddsSliderSlot = (
-    <Suspense fallback={null}>
-      <LazyNonLinearOddsSlider
-        minStep={minOddsStep}
-        maxStep={maxOddsStep}
-        oddsFormat={oddsFormat}
-        compact
-        onChange={(nextMin, nextMax) => {
-          setActiveViewId(null);
-          setMinOddsStep(nextMin);
-          setMaxOddsStep(nextMax);
-          setVisibleGamesCount(INITIAL_GAMES_SHOWN);
-        }}
-      />
-    </Suspense>
+  const oddsAccordionOpen = openAccordions.has("odds");
+  const oddsSliderSlot = useMemo(
+    () =>
+      oddsAccordionOpen ? (
+        <Suspense fallback={null}>
+          <LazyNonLinearOddsSlider
+            minStep={minOddsStep}
+            maxStep={maxOddsStep}
+            oddsFormat={oddsFormat}
+            compact
+            onChange={(nextMin, nextMax) => {
+              setActiveViewId(null);
+              setMinOddsStep(nextMin);
+              setMaxOddsStep(nextMax);
+              setVisibleGamesCount(INITIAL_GAMES_SHOWN);
+            }}
+          />
+        </Suspense>
+      ) : null,
+    [maxOddsStep, minOddsStep, oddsAccordionOpen, oddsFormat],
   );
   const renderFilterRailContent = (inSheet: boolean) => (
     <PicksFilterRail
@@ -1855,22 +1931,24 @@ export function PicksFinderClubView({
               )}
             </div>
 
-            <aside
-              id="pl-finder-advanced-panel"
-              className="pl-scr-filter-rail"
-              aria-label="Filtros de picks"
-              data-picks-filter-rail=""
-            >
-              <div className="pl-scr-rail-card">
-                <div className="pl-scr-rail-head">
-                  <span className="pl-scr-rail-title">Filtros</span>
-                  {activeAdvancedCount > 0 ? (
-                    <span className="pl-scr-rail-badge num">{activeAdvancedCount}</span>
-                  ) : null}
+            {!hideDesktopRailOnMobile ? (
+              <aside
+                id="pl-finder-advanced-panel"
+                className="pl-scr-filter-rail"
+                aria-label="Filtros de picks"
+                data-picks-filter-rail=""
+              >
+                <div className="pl-scr-rail-card">
+                  <div className="pl-scr-rail-head">
+                    <span className="pl-scr-rail-title">Filtros</span>
+                    {activeAdvancedCount > 0 ? (
+                      <span className="pl-scr-rail-badge num">{activeAdvancedCount}</span>
+                    ) : null}
+                  </div>
+                  {!mobileSheetOpen ? renderFilterRailContent(false) : null}
                 </div>
-                {!mobileSheetOpen ? renderFilterRailContent(false) : null}
-              </div>
-            </aside>
+              </aside>
+            ) : null}
           </div>
         </div>
 

@@ -9,10 +9,10 @@ import {
   sportHasDraw,
   type LeagueId,
   type LiveScoreboardEntry,
-} from "@pitchlab/contracts";
-import { LeagueBadge, TeamBadge } from "../../../sports";
+} from "@pitchlab/contracts/client";
+import { LeagueBadge, TeamBadge } from "../../../sports-badges";
 import { formatOddsValue, isPickUnlocked } from "../../access-guard";
-import { AtomicFormStrip, parseAtomicForm } from "../../atomic";
+import { AtomicFormStrip, parseAtomicForm } from "../../atomic/AtomicFormStrip";
 import { MaestroIcon } from "../../components/MaestroPrimitives";
 import { ParlayPickButton } from "../../components/MatchList";
 import { setActiveSharedTransition } from "../../navigation-helpers";
@@ -243,11 +243,13 @@ export const AstroMatchRow = React.memo(function AstroMatchRow({
           <span className="pl-home-md-row-time num">
             {live ? (
               <span className="pl-home-md-live-chip pl-home-card-live">
-                <span className="pl-home-live-sport" aria-hidden="true">
-                  <LiveSportBallIcon sport={game.sport} />
+                <span className="pl-home-md-live-head" aria-hidden="true">
+                  <span className="pl-home-live-sport">
+                    <LiveSportBallIcon sport={game.sport} />
+                  </span>
+                  <span className="pl-home-live-dot" />
                 </span>
-                <span className="pl-home-live-dot" aria-hidden="true" />
-                <span>{formatLiveChipPhase(liveEntry)}</span>
+                <span className="pl-home-md-live-phase">{formatLiveChipPhase(liveEntry)}</span>
               </span>
             ) : (
               <>

@@ -129,12 +129,12 @@ export interface WireExtendedGame {
 }
 
 const MAX_PREFETCHED_ROUTES = 80;
-export const BACKGROUND_SHELL_IDLE_DELAY_MS = 2_500;
-export const LONG_TASK_BUDGET_MS = 50;
+export const BACKGROUND_SHELL_IDLE_DELAY_MS = 4_000;
+export const LONG_TASK_BUDGET_MS = 24;
+const INTERACTION_WAKE_COOLDOWN_MS = 650;
 const INTERACTION_WAKE_EVENTS = ["pointerdown", "keydown", "scroll", "touchstart"] as const;
 
 const EAGER_EXTEND_PATHS: ReadonlySet<string> = new Set([
-  "/app/parlays",
   "/app/social",
   "/app/lab",
   "/app/momios",
@@ -322,14 +322,14 @@ export async function yieldToMainThread(): Promise<void> {
 export async function hydrateExtendedGamesChunked(
   rawGames: readonly WireExtendedGame[],
 ): Promise<PlatformGame[]> {
-  if (rawGames.length <= 16 || typeof performance === "undefined") {
+  if (rawGames.length <= 8 || typeof performance === "undefined") {
     return rawGames.map(hydrateExtendedGame);
   }
   const out: PlatformGame[] = new Array(rawGames.length);
   let deadline = performance.now() + LONG_TASK_BUDGET_MS;
   for (let i = 0; i < rawGames.length; i += 1) {
     out[i] = hydrateExtendedGame(rawGames[i]!);
-    if ((i & 7) === 7 && performance.now() >= deadline) {
+    if ((i & 3) === 3 && performance.now() >= deadline) {
       await yieldToMainThread();
       deadline = performance.now() + LONG_TASK_BUDGET_MS;
     }
@@ -599,11 +599,12 @@ function ScopedBridge({
     let cancelled = false;
     let scheduled = false;
     let delayHandle: number | null = null;
+    let cooldownHandle: number | null = null;
     let idleHandle: number | null = null;
     let timeoutHandle: number | null = null;
     const abortController = typeof AbortController !== "undefined" ? new AbortController() : null;
 
-    const scheduleBackgroundExtend = () => {
+    const runBackgroundExtend = () => {
       if (cancelled || baseStartedRef.current || baseDoneRef.current) return;
       const scheduler = getBrowserScheduler();
       if (scheduler && typeof scheduler.postTask === "function") {
@@ -624,23 +625,28 @@ function ScopedBridge({
           });
         return;
       }
+      requestFullShellBackground();
+    };
+
+    const scheduleBackgroundExtend = () => {
+      if (cancelled || baseStartedRef.current || baseDoneRef.current) return;
       if (typeof window.requestIdleCallback === "function") {
         idleHandle = window.requestIdleCallback(
           () => {
-            if (!cancelled) requestFullShellBackground();
+            if (!cancelled) runBackgroundExtend();
           },
-          { timeout: 1200 },
+          { timeout: 1500 },
         );
         return;
       }
       timeoutHandle = window.setTimeout(() => {
-        if (!cancelled) requestFullShellBackground();
+        if (!cancelled) runBackgroundExtend();
       }, 180);
     };
 
     const detachInteractionListeners = () => {
       for (const evt of INTERACTION_WAKE_EVENTS) {
-        window.removeEventListener(evt, triggerDeferredSchedule);
+        window.removeEventListener(evt, triggerInteractionWake);
       }
     };
 
@@ -655,10 +661,24 @@ function ScopedBridge({
       scheduleBackgroundExtend();
     };
 
+    const triggerInteractionWake = () => {
+      if (cancelled || scheduled) return;
+      scheduled = true;
+      detachInteractionListeners();
+      if (delayHandle !== null) {
+        window.clearTimeout(delayHandle);
+        delayHandle = null;
+      }
+      cooldownHandle = window.setTimeout(() => {
+        cooldownHandle = null;
+        if (!cancelled) scheduleBackgroundExtend();
+      }, INTERACTION_WAKE_COOLDOWN_MS);
+    };
+
     const armPostLcpDeferral = () => {
       if (cancelled || scheduled) return;
       for (const evt of INTERACTION_WAKE_EVENTS) {
-        window.addEventListener(evt, triggerDeferredSchedule, { passive: true, once: true });
+        window.addEventListener(evt, triggerInteractionWake, { passive: true, once: true });
       }
       delayHandle = window.setTimeout(triggerDeferredSchedule, BACKGROUND_SHELL_IDLE_DELAY_MS);
     };
@@ -679,6 +699,9 @@ function ScopedBridge({
       }
       if (delayHandle !== null) {
         window.clearTimeout(delayHandle);
+      }
+      if (cooldownHandle !== null) {
+        window.clearTimeout(cooldownHandle);
       }
       if (idleHandle !== null && typeof window.cancelIdleCallback === "function") {
         window.cancelIdleCallback(idleHandle);

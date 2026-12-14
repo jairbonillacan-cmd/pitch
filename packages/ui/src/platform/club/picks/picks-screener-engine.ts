@@ -1,4 +1,4 @@
-import { isLivePhaseActive, type LiveScoreboardEntry } from "@pitchlab/contracts";
+import { isLivePhaseActive, type LiveScoreboardEntry } from "@pitchlab/contracts/client";
 import type { SofascoreKpiItem } from "../../../components/ui/primitives";
 import { isPickUnlocked } from "../../access-guard";
 import { resolvePreferredBookQuote, normalizeBookKey } from "../../bookmakers";
@@ -83,22 +83,25 @@ export function buildAllScreenerItems(params: BuildAllScreenerItemsParams): Scre
       const tabBucket: TimingMode = isSettled ? "settled" : isLiveGame ? "live" : "upcoming";
       const gameProjectedLabel = formatProjectedScore(game);
 
-      const marketByKey = new Map<string, PlatformMarketRow>();
-      for (const m of game.markets) {
-        const normMarket = m.market.toLowerCase();
-        marketByKey.set(buildMarketLookupKey(normMarket, m.selection, m.line), m);
-        if (normMarket === "h2h") {
-          marketByKey.set(buildMarketLookupKey("1x2", m.selection, m.line), m);
-        } else if (normMarket === "1x2") {
-          marketByKey.set(buildMarketLookupKey("h2h", m.selection, m.line), m);
-        } else if (
-          (normMarket.startsWith("totals_") || normMarket === "over_under") &&
-          typeof m.line === "number" &&
-          Number.isFinite(m.line)
-        ) {
-          const aliasKey = buildMarketLookupKey("totals", m.selection, m.line);
-          if (!marketByKey.has(aliasKey)) {
-            marketByKey.set(aliasKey, m);
+      const marketByKey =
+        game.markets.length > 0 ? new Map<string, PlatformMarketRow>() : null;
+      if (marketByKey) {
+        for (const m of game.markets) {
+          const normMarket = m.market.toLowerCase();
+          marketByKey.set(buildMarketLookupKey(normMarket, m.selection, m.line), m);
+          if (normMarket === "h2h") {
+            marketByKey.set(buildMarketLookupKey("1x2", m.selection, m.line), m);
+          } else if (normMarket === "1x2") {
+            marketByKey.set(buildMarketLookupKey("h2h", m.selection, m.line), m);
+          } else if (
+            (normMarket.startsWith("totals_") || normMarket === "over_under") &&
+            typeof m.line === "number" &&
+            Number.isFinite(m.line)
+          ) {
+            const aliasKey = buildMarketLookupKey("totals", m.selection, m.line);
+            if (!marketByKey.has(aliasKey)) {
+              marketByKey.set(aliasKey, m);
+            }
           }
         }
       }
@@ -139,15 +142,9 @@ export function buildAllScreenerItems(params: BuildAllScreenerItemsParams): Scre
           const isCatalogLocked =
             catItem.isRedacted || !isPickUnlocked(pick, game.status, viewerRole);
           const directionBucket = directionToFilterBucket(catItem.direction);
-          const searchHaystack = isCatalogLocked
-            ? normText(
-                `${game.home.name} ${game.home.shortName} ${game.away.name} ${game.away.shortName} ${game.leagueLabel}`,
-              )
-            : normText(
-                `${game.home.name} ${game.home.shortName} ${game.away.name} ${game.away.shortName} ${game.leagueLabel} ${pick.label} ${pick.categoryLabel} ${catItem.familyLabel} ${playerMeta?.playerName ?? ""}`,
-              );
 
           if (isCatalogLocked) {
+            let cachedLockedSearch: string | null = null;
             out.push({
               game,
               pick,
@@ -181,16 +178,24 @@ export function buildAllScreenerItems(params: BuildAllScreenerItemsParams): Scre
               edgePts: null,
               isPricingAnomalous: false,
               evidenceWindows: [],
-              searchHaystack,
+              get searchHaystack(): string {
+                if (cachedLockedSearch === null) {
+                  cachedLockedSearch = normText(
+                    `${game.home.name} ${game.home.shortName} ${game.away.name} ${game.away.shortName} ${game.leagueLabel}`,
+                  );
+                }
+                return cachedLockedSearch;
+              },
             });
             continue;
           }
 
-          const matchedRow =
-            marketByKey.get(buildMarketLookupKey(catItem.family, catItem.selectionKey, catItem.line)) ??
-            (!isLineSensitiveMarket(catItem.family)
-              ? marketByKey.get(buildMarketLookupKey(catItem.family, catItem.selectionKey, null))
-              : undefined);
+          const matchedRow = marketByKey
+            ? (marketByKey.get(buildMarketLookupKey(catItem.family, catItem.selectionKey, catItem.line)) ??
+              (!isLineSensitiveMarket(catItem.family)
+                ? marketByKey.get(buildMarketLookupKey(catItem.family, catItem.selectionKey, null))
+                : undefined))
+            : undefined;
           const quotes = pick.bookQuotes ?? matchedRow?.bookQuotes;
           const prefQuote = resolvePreferredBookQuote(quotes, preferredBooks);
           const houseDecimal =
@@ -304,23 +309,27 @@ export function buildAllScreenerItems(params: BuildAllScreenerItemsParams): Scre
             });
           }
 
-          const catalogWindows = catalogEvidenceToWindowItems(catItem.evidence, catItem.sport);
-          const baseWindows =
-            catalogWindows.length > 0 ? catalogWindows : extractEvidenceWindows({ game, pick });
-          const evidenceWindows = buildCompactEvidenceBullets(
-            baseWindows,
-            catItem.evidence.bullets,
-          );
-
-          const scored = scoreRecommendedCatalogPick(catItem);
-          const recommendationScore = catItem.recommendationScore ?? scored.score;
-          const isRecommended = catItem.isRecommendedByModel ?? scored.isRecommended;
-          const convergenceCount = catItem.convergenceCount ?? scored.convergenceCount;
-          const valueThresholdLabel = catItem.pickOfTheDayReason ?? scored.valueThresholdLabel;
+          const needsModelScoring =
+            catItem.recommendationScore === undefined ||
+            catItem.isRecommendedByModel === undefined ||
+            catItem.convergenceCount === undefined;
+          const scored = needsModelScoring ? scoreRecommendedCatalogPick(catItem) : null;
+          const recommendationScore = catItem.recommendationScore ?? scored!.score;
+          const isRecommended = catItem.isRecommendedByModel ?? scored!.isRecommended;
+          const convergenceCount = catItem.convergenceCount ?? scored!.convergenceCount;
+          let cachedThresholdLabel: string | null | undefined =
+            catItem.pickOfTheDayReason !== undefined
+              ? catItem.pickOfTheDayReason
+              : scored
+                ? scored.valueThresholdLabel
+                : undefined;
+          let cachedEvidenceWindows: ScreenerItem["evidenceWindows"] | null = null;
+          let cachedSearchHaystack: string | null = null;
+          const resolvedPick = quotes && !pick.bookQuotes ? { ...pick, bookQuotes: quotes } : pick;
 
           out.push({
             game,
-            pick: quotes && !pick.bookQuotes ? { ...pick, bookQuotes: quotes } : pick,
+            pick: resolvedPick,
             catalogPick: catItem,
             tabBucket,
             isLiveGame,
@@ -338,7 +347,12 @@ export function buildAllScreenerItems(params: BuildAllScreenerItemsParams): Scre
             recommendationScore,
             isRecommended,
             convergenceCount,
-            valueThresholdLabel,
+            get valueThresholdLabel(): string | null {
+              if (cachedThresholdLabel === undefined) {
+                cachedThresholdLabel = scoreRecommendedCatalogPick(catItem).valueThresholdLabel;
+              }
+              return cachedThresholdLabel;
+            },
             projectedScoreLabel: catItem.projectedScoreLabel ?? gameProjectedLabel,
             houseDecimal,
             houseLabel,
@@ -350,8 +364,28 @@ export function buildAllScreenerItems(params: BuildAllScreenerItemsParams): Scre
             valuePct,
             edgePts,
             isPricingAnomalous,
-            evidenceWindows,
-            searchHaystack,
+            get evidenceWindows(): ScreenerItem["evidenceWindows"] {
+              if (cachedEvidenceWindows === null) {
+                const catalogWindows = catalogEvidenceToWindowItems(catItem.evidence, catItem.sport);
+                const baseWindows =
+                  catalogWindows.length > 0
+                    ? catalogWindows
+                    : extractEvidenceWindows({ game, pick: resolvedPick });
+                cachedEvidenceWindows = buildCompactEvidenceBullets(
+                  baseWindows,
+                  catItem.evidence.bullets,
+                );
+              }
+              return cachedEvidenceWindows;
+            },
+            get searchHaystack(): string {
+              if (cachedSearchHaystack === null) {
+                cachedSearchHaystack = normText(
+                  `${game.home.name} ${game.home.shortName} ${game.away.name} ${game.away.shortName} ${game.leagueLabel} ${resolvedPick.label} ${resolvedPick.categoryLabel} ${catItem.familyLabel} ${playerMeta?.playerName ?? ""}`,
+                );
+              }
+              return cachedSearchHaystack;
+            },
           });
         }
         continue;
@@ -388,12 +422,13 @@ export function buildAllScreenerItems(params: BuildAllScreenerItemsParams): Scre
       }
 
       for (const pick of gamePicks) {
-        const matchedRow = pick.market
-          ? (marketByKey.get(buildMarketLookupKey(pick.market, pick.selectionKey, pick.line)) ??
-            (!isLineSensitiveMarket(pick.market)
-              ? marketByKey.get(buildMarketLookupKey(pick.market, pick.selectionKey, null))
-              : undefined))
-          : undefined;
+        const matchedRow =
+          marketByKey && pick.market
+            ? (marketByKey.get(buildMarketLookupKey(pick.market, pick.selectionKey, pick.line)) ??
+              (!isLineSensitiveMarket(pick.market)
+                ? marketByKey.get(buildMarketLookupKey(pick.market, pick.selectionKey, null))
+                : undefined))
+            : undefined;
         const quotes = pick.bookQuotes ?? matchedRow?.bookQuotes;
         const prefQuote = resolvePreferredBookQuote(quotes, preferredBooks);
         const houseDecimal =
@@ -509,14 +544,7 @@ export function buildAllScreenerItems(params: BuildAllScreenerItemsParams): Scre
             }
           : scoreRecommendedCatalogPick(catalogPick);
 
-        const searchHaystack = isFallbackLocked
-          ? normText(
-              `${game.home.name} ${game.home.shortName} ${game.away.name} ${game.away.shortName} ${game.leagueLabel}`,
-            )
-          : normText(
-              `${game.home.name} ${game.home.shortName} ${game.away.name} ${game.away.shortName} ${game.leagueLabel} ${normalizedPick.label} ${normalizedPick.categoryLabel} ${normalizedPick.marketGroup}`,
-            );
-
+        let cachedFallbackSearch: string | null = null;
         out.push({
           game,
           pick:
@@ -553,7 +581,18 @@ export function buildAllScreenerItems(params: BuildAllScreenerItemsParams): Scre
           edgePts: isFallbackLocked ? null : edgePts,
           isPricingAnomalous: isFallbackLocked ? false : fallbackPricing.isAnomalous,
           evidenceWindows: isFallbackLocked ? [] : evidenceWindows,
-          searchHaystack,
+          get searchHaystack(): string {
+            if (cachedFallbackSearch === null) {
+              cachedFallbackSearch = isFallbackLocked
+                ? normText(
+                    `${game.home.name} ${game.home.shortName} ${game.away.name} ${game.away.shortName} ${game.leagueLabel}`,
+                  )
+                : normText(
+                    `${game.home.name} ${game.home.shortName} ${game.away.name} ${game.away.shortName} ${game.leagueLabel} ${normalizedPick.label} ${normalizedPick.categoryLabel} ${normalizedPick.marketGroup}`,
+                  );
+            }
+            return cachedFallbackSearch;
+          },
         });
       }
     }
@@ -572,14 +611,20 @@ export interface ResolvePicksOfTheDayParams {
 
 export function resolvePicksOfTheDayItems(params: ResolvePicksOfTheDayParams): readonly ScreenerItem[] {
   const { all, apiPicksOfTheDay, initialPicksOfTheDay, itemByPickId, gameById, league, sport } = params;
-    const candidateCatalogs: CatalogPickItem[] = [];
-    for (const item of all) {
-      if (item.tabBucket !== "upcoming") continue;
-      if (sport !== "all" && !matchesSportFilter(item.game, sport)) continue;
-      if (league !== "all" && item.game.league !== league) continue;
-      if (item.catalogPick.isRedacted) continue;
-      candidateCatalogs.push(item.catalogPick);
-    }
+    let candidateCatalogsCache: CatalogPickItem[] | null = null;
+    const getCandidateCatalogs = (): CatalogPickItem[] => {
+      if (candidateCatalogsCache !== null) return candidateCatalogsCache;
+      const list: CatalogPickItem[] = [];
+      for (const item of all) {
+        if (item.tabBucket !== "upcoming") continue;
+        if (sport !== "all" && !matchesSportFilter(item.game, sport)) continue;
+        if (league !== "all" && item.game.league !== league) continue;
+        if (item.catalogPick.isRedacted) continue;
+        list.push(item.catalogPick);
+      }
+      candidateCatalogsCache = list;
+      return list;
+    };
 
     const useServerSeed =
       sport === "all" &&
@@ -589,7 +634,7 @@ export function resolvePicksOfTheDayItems(params: ResolvePicksOfTheDayParams): r
 
     const selectedRaw = useServerSeed
       ? useServerSeed
-      : selectPicksOfTheDay(candidateCatalogs, 3);
+      : selectPicksOfTheDay(getCandidateCatalogs(), 3);
 
     const resolved: ScreenerItem[] = [];
     for (const catPick of selectedRaw) {
@@ -663,7 +708,7 @@ export function resolvePicksOfTheDayItems(params: ResolvePicksOfTheDayParams): r
     }
 
     if (resolved.length > 0) return resolved.slice(0, 3);
-    const derivedFallback = selectPicksOfTheDay(candidateCatalogs, 3);
+    const derivedFallback = selectPicksOfTheDay(getCandidateCatalogs(), 3);
     return derivedFallback
       .map((c) => itemByPickId.get(c.id))
       .filter((x): x is ScreenerItem => Boolean(x))

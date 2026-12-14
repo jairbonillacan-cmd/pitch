@@ -3888,6 +3888,17 @@
   }
 }
 
+.pl-scr-group:nth-of-type(n + 2) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 420px;
+}
+
+@supports not (content-visibility: auto) {
+  .pl-scr-group:nth-of-type(n + 2) {
+    contain: layout style paint;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .pl-scr-search-input,
   .pl-scr-preset-pill,

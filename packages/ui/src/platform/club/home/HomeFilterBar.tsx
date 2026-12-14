@@ -4,9 +4,9 @@ import React, { useCallback, useId, useMemo, useRef, useState } from "react";
 import {
   canonicalGameHref,
   type LiveScoreboardEntry,
-} from "@pitchlab/contracts";
+} from "@pitchlab/contracts/client";
 import { usePackIconBase } from "../../../pack-icon-theme";
-import { LeagueBadge, TeamBadge } from "../../../sports";
+import { LeagueBadge, TeamBadge } from "../../../sports-badges";
 import { MaestroIcon } from "../../components/MaestroPrimitives";
 import { useSafeEffect } from "../../hooks";
 import { handleRovingTablistKeyDown } from "../../navigation-helpers";

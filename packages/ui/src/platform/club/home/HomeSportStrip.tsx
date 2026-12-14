@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useCallback, useMemo, useRef, useState } from "react";
+import React, { memo, useCallback, useMemo, useRef, useState } from "react";
 import { usePackIconBase } from "../../../pack-icon-theme";
-import { LeagueBadge } from "../../../sports";
+import { LeagueBadge } from "../../../sports-badges";
 import { LeagueCategorySheet } from "../../components/LeagueCategorySheet";
 import { MaestroIcon } from "../../components/MaestroPrimitives";
 import { useSafeEffect } from "../../hooks";
@@ -258,7 +258,7 @@ function HeaderScrollTrack({
   );
 }
 
-export function HomeSportStrip({
+export const HomeSportStrip = memo(function HomeSportStrip({
   dayGames,
   sport,
   onSelectSport,
@@ -358,7 +358,7 @@ export function HomeSportStrip({
       </div>
     </div>
   );
-}
+});
 
 export function HomeLeagueStrip({
   leagues,

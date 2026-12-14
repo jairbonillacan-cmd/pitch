@@ -46,11 +46,12 @@ describe("Frente C · Perf runtime, hidratación, INP, animaciones y navegación
     expect(src).toContain("if (expiredPassGate && !isAllowedRecoveryPath(pathname))");
   });
 
-  it("difiere /api/shell/extend post-LCP (>= 2500 ms o primera interacción) con priority low y cortes de 50 ms con scheduler.yield", () => {
+  it("difiere /api/shell/extend post-LCP (>= 4000 ms o post-interacción con enfriamiento) con priority low y cortes <= 28 ms con scheduler.yield", () => {
     const src = readRepoFile("apps/web/src/client/platform-client-bridge.tsx");
 
-    expect(src).toContain("export const BACKGROUND_SHELL_IDLE_DELAY_MS = 2_500;");
-    expect(src).toContain("export const LONG_TASK_BUDGET_MS = 50;");
+    expect(src).toContain("export const BACKGROUND_SHELL_IDLE_DELAY_MS = 4_000;");
+    expect(src).toContain("export const LONG_TASK_BUDGET_MS = 24;");
+    expect(src).toContain("INTERACTION_WAKE_COOLDOWN_MS");
     expect(src).toContain('priority: background ? "low" : "auto"');
     expect(src).toContain("scheduler.yield");
     expect(src).toContain("scheduler.postTask");
@@ -59,6 +60,10 @@ describe("Frente C · Perf runtime, hidratación, INP, animaciones y navegación
     expect(src).toContain("{ passive: true, once: true }");
     expect(src).toContain("armPostLcpDeferral");
     expect(src).toContain("performance.now() >= deadline");
+
+    const eagerMatch = src.match(/const EAGER_EXTEND_PATHS[\s\S]*?\]\);/);
+    expect(eagerMatch).not.toBeNull();
+    expect(eagerMatch![0]).not.toContain('"/app/parlays"');
   });
 
   it("difiere el chunk lazy HomeMatchDetailPanel tras el primer paint y envuelve filtros/selección en startTransition y useDeferredValue", () => {
@@ -325,5 +330,58 @@ describe("Frente C · Perf runtime, hidratación, INP, animaciones y navegación
       </PublicSiteShell>,
     );
     expect(dynamicPublicHtml).not.toContain("speculationrules");
+  });
+
+  it("Ola 2 · precarga CommandPalette en idle post-LCP, difiere requestFullShell tras paint y aísla ProfileMenuControl sin reflow en click", () => {
+    const shellSrc = readRepoFile("packages/ui/src/platform/components/ShellChrome.tsx");
+    const cmdkSrc = readRepoFile("packages/ui/src/platform/components/CommandPaletteModal.tsx");
+
+    expect(shellSrc).toContain("let cmdkPreloaded = false;");
+    expect(shellSrc).toContain("window.requestIdleCallback(preload");
+    expect(shellSrc).toContain("const ProfileMenuBody = memo(");
+    expect(shellSrc).toContain("const ProfileMenuControl = memo(");
+    expect(shellSrc).toContain("const ClubFooter = memo(");
+    expect(shellSrc).not.toMatch(/data-profile-menu-trigger=""[\s\S]{0,250}getBoundingClientRect/);
+
+    expect(cmdkSrc).toContain("useDeferredValue");
+    expect(cmdkSrc).toContain("needsTeamIndex");
+    expect(cmdkSrc).toContain("needsSearchIndex");
+    expect(cmdkSrc).toContain('from "../../sports-badges"');
+    expect(cmdkSrc).not.toContain('from "../../sports"');
+  });
+
+  it("Ola 2 · blinda CLS en /app móvil (P1 intacto) y /app/parlays y recorta trabajo síncrono/DOM móvil en /app/picks", () => {
+    const homeSrc = readRepoFile("packages/ui/src/platform/club/home/HomeClubView.tsx");
+    const homeCss = readRepoFile("apps/web/app/club-home.css");
+    const parlaysSrc = readRepoFile("packages/ui/src/platform/club/ParlayAndQuantViews.tsx");
+    const parlaysCss = readRepoFile("apps/web/app/parlays-builder.css");
+    const picksViewSrc = readRepoFile("packages/ui/src/platform/club/PicksFinderView.tsx");
+    const picksWidgetsSrc = readRepoFile("packages/ui/src/platform/club/picks/PicksScreenerWidgets.tsx");
+    const picksEngineSrc = readRepoFile("packages/ui/src/platform/club/picks/picks-screener-engine.ts");
+    const picksCss = readRepoFile("apps/web/app/picks-screener.css");
+
+    expect(homeSrc).toContain("lockedRecommendedRef");
+    expect(homeSrc).toContain("areGameListsStructurallySame");
+    expect(homeCss).toContain(".pl-home-md-live-head");
+    expect(homeCss).toContain("min-block-size: 48px;");
+    expect(homeCss).toContain("min-block-size: 22px;");
+    expect(homeCss).toContain("min-block-size: 56px;");
+
+    expect(parlaysSrc).toContain("if (dataset.games.length === 0)");
+    expect(parlaysSrc).toContain("pl-pb-preview-card");
+    expect(parlaysSrc).toContain("pl-pb-manual-card");
+    expect(parlaysCss).toContain("min-block-size: 640px;");
+    expect(parlaysCss).toContain(".pl-pb-preview-card");
+
+    expect(picksViewSrc).toContain("hideDesktopRailOnMobile");
+    expect(picksViewSrc).toContain("areGameListsStructurallySame");
+    expect(picksWidgetsSrc).not.toContain('from "../../atomic"');
+    expect(picksWidgetsSrc).not.toContain('from "../../../sports"');
+    expect(picksWidgetsSrc).toContain("LazyLivePickProgressBar");
+    expect(picksEngineSrc).toContain("get searchHaystack()");
+    expect(picksEngineSrc).toContain("get evidenceWindows()");
+    expect(picksEngineSrc).toContain("needsModelScoring");
+    expect(picksCss).toContain(".pl-scr-group:nth-of-type(n + 2)");
+    expect(picksCss).toContain("content-visibility: auto");
   });
 });

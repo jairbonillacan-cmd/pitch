@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { parseStrictFiniteNumber } from "@pitchlab/contracts";
+import { parseStrictFiniteNumber } from "@pitchlab/contracts/client";
 import type { PickEvidenceBullet } from "../../match-evidence";
 import type {
   MatchIntelligenceV5View,

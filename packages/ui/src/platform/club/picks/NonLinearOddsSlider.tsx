@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useId, useMemo } from "react";
-import { parseStrictFiniteNumber } from "@pitchlab/contracts";
+import { parseStrictFiniteNumber } from "@pitchlab/contracts/client";
 import { formatOddsValue } from "../../access-guard";
 import { oddsToSliderStep, sliderStepToOdds, smoothOddsWeight } from "../../screener-views";
 import type { OddsFormat } from "../../types";

@@ -4,7 +4,7 @@ import React from "react";
 import {
   formatOddsCaptureEs,
   isPermittedMarketQuoteBook,
-} from "@pitchlab/contracts";
+} from "@pitchlab/contracts/client";
 import { formatOddsValue } from "../../access-guard";
 import {
   MAX_AUDITABLE_EDGE_PTS,

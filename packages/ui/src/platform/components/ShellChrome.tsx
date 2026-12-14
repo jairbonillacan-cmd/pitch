@@ -4,6 +4,8 @@ import React, {
   Suspense,
   createContext,
   lazy,
+  memo,
+  useCallback,
   useContext,
   useId,
   useMemo,
@@ -77,8 +79,14 @@ const LazyShareTicketModal = lazy(() =>
 const loadCommandPalette = () =>
   import("./CommandPaletteModal").then((m) => ({ default: m.CommandPaletteModal }));
 const LazyCommandPaletteModal = lazy(loadCommandPalette);
+let cmdkPreloaded = false;
 function prepareCommandPalette() {
-  void loadCommandPalette().catch(() => undefined);
+  if (cmdkPreloaded) return;
+  cmdkPreloaded = true;
+  void loadCommandPalette().catch((err) => {
+    void err;
+    cmdkPreloaded = false;
+  });
 }
 const LazyBetaPinModal = lazy(() =>
   import("./BetaPinModal").then((m) => ({ default: m.BetaPinModal })),
@@ -160,13 +168,77 @@ function formatHeaderUnits(units: number): string {
 function LazyAppOverlays({ inClubApp }: { inClubApp: boolean }): React.JSX.Element {
   const { composerPick, shareTicket, cmdkOpen, betaPinOpen } = useOverlayState();
   const { requestFullShell } = usePlatformActions();
-  useSafeEffect(() => {
-    if (inClubApp && cmdkOpen) requestFullShell();
-  }, [inClubApp, cmdkOpen, requestFullShell]);
   const [cmdkMounted, setCmdkMounted] = useState(false);
-  if (inClubApp && cmdkOpen && !cmdkMounted) {
-    setCmdkMounted(true);
-  }
+
+  useSafeEffect(() => {
+    if (!inClubApp || cmdkPreloaded || typeof window === "undefined") return;
+    let cancelled = false;
+    let idleHandle: number | null = null;
+    let fallbackHandle: number | null = null;
+    const preload = () => {
+      if (!cancelled) prepareCommandPalette();
+    };
+    const timer = window.setTimeout(() => {
+      if (cancelled) return;
+      if (typeof window.requestIdleCallback === "function") {
+        idleHandle = window.requestIdleCallback(preload, { timeout: 2500 });
+        return;
+      }
+      fallbackHandle = window.setTimeout(preload, 200);
+    }, 1800);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+      if (idleHandle !== null && typeof window.cancelIdleCallback === "function") {
+        window.cancelIdleCallback(idleHandle);
+      }
+      if (fallbackHandle !== null) {
+        window.clearTimeout(fallbackHandle);
+      }
+    };
+  }, [inClubApp]);
+
+  useSafeEffect(() => {
+    if (!inClubApp || !cmdkOpen || typeof window === "undefined") return;
+    let cancelled = false;
+    let raf1: number | null = null;
+    let raf2: number | null = null;
+    let timer: number | null = null;
+    const scheduleExtend = () => {
+      timer = window.setTimeout(() => {
+        if (!cancelled) requestFullShell();
+      }, 280);
+    };
+    if (typeof window.requestAnimationFrame === "function") {
+      raf1 = window.requestAnimationFrame(() => {
+        if (cancelled) return;
+        raf2 = window.requestAnimationFrame(() => {
+          if (!cancelled) scheduleExtend();
+        });
+      });
+    } else {
+      scheduleExtend();
+    }
+    return () => {
+      cancelled = true;
+      if (raf1 !== null && typeof window.cancelAnimationFrame === "function") {
+        window.cancelAnimationFrame(raf1);
+      }
+      if (raf2 !== null && typeof window.cancelAnimationFrame === "function") {
+        window.cancelAnimationFrame(raf2);
+      }
+      if (timer !== null) {
+        window.clearTimeout(timer);
+      }
+    };
+  }, [inClubApp, cmdkOpen, requestFullShell]);
+
+  useSafeEffect(() => {
+    if (inClubApp && cmdkOpen && !cmdkMounted) {
+      setCmdkMounted(true);
+    }
+  }, [inClubApp, cmdkOpen, cmdkMounted]);
+
   return (
     <Suspense fallback={null}>
       {inClubApp && composerPick ? <LazyPickComposerModal /> : null}
@@ -777,7 +849,7 @@ const CLUB_FOOTER_LINKS = [
   { href: "/legal/creditos", label: "Créditos de datos" },
 ] as const;
 
-function ClubFooter(): React.JSX.Element {
+const ClubFooter = memo(function ClubFooter(): React.JSX.Element {
   const { navigateTo } = usePlatformActions();
   return (
     <footer className="pl-club-footer">
@@ -800,7 +872,595 @@ function ClubFooter(): React.JSX.Element {
       </nav>
     </footer>
   );
+});
+
+interface ProfileMenuBodyProps {
+  readonly activePath: string;
+  readonly normalizedPath: string;
+  readonly profileMenuId: string;
+  readonly ownHandle: string;
+  readonly profileHandle: string;
+  readonly profileAvatarUrl: string | null;
+  readonly showProfileAvatarImg: boolean;
+  readonly profileInitials: string;
+  readonly profileGrad: string;
+  readonly onAvatarError: () => void;
+  readonly onClose: () => void;
 }
+
+const ProfileMenuBody = memo(function ProfileMenuBody({
+  activePath,
+  normalizedPath,
+  profileMenuId,
+  ownHandle,
+  profileHandle,
+  profileAvatarUrl,
+  showProfileAvatarImg,
+  profileInitials,
+  profileGrad,
+  onAvatarError,
+  onClose,
+}: ProfileMenuBodyProps): React.JSX.Element {
+  const {
+    viewerRole,
+    allowRoleSimulation,
+    oddsFormat,
+    viewerIdentity,
+    hasAccountSession,
+    hasAccountSessionAuth,
+    upgradeHref,
+  } = usePlatformCore();
+  const { setViewerRole, logoutSession, navigateTo, prefetchRoute, setOddsFormat } =
+    usePlatformActions();
+  const journal = useJournalEntries();
+  const docTheme = useDocumentTheme();
+
+  const ownProfileHref = `/app/u/${ownHandle}`;
+  const ownRecord = useMemo(() => summarizeHeaderRecord(journal), [journal]);
+  const showHeaderRecord =
+    (viewerRole !== "tipster" || Boolean(viewerIdentity)) && ownRecord.settled > 0;
+  const showHeaderOpen =
+    (viewerRole !== "tipster" || Boolean(viewerIdentity)) && ownRecord.open > 0;
+  const roleLabel =
+    viewerRole === "tipster" ? "Tipster verificado" : viewerRole === "admin" ? "Admin" : "Socio";
+  const profileSubline = viewerIdentity
+    ? `${viewerIdentity.displayName} · ${roleLabel}`
+    : viewerRole === "tipster"
+      ? "Sofía Méndez · Tipster verificado"
+      : roleLabel;
+
+  const profileMenuGroups = useMemo(() => {
+    if (viewerRole === "visitor") {
+      return [
+        {
+          label: "Ayuda",
+          items: [
+            { href: "/app/tech", label: "Cómo calculamos", icon: "cpu" },
+            {
+              href: "/app/juego-responsable",
+              label: "Juego responsable",
+              icon: "responsible-play",
+            },
+          ],
+        },
+      ] satisfies ProfileMenuGroup[];
+    }
+    const groups: ProfileMenuGroup[] = [
+      {
+        label: "Tu cuenta",
+        items: [
+          {
+            href: "/app/account?tab=plan",
+            label: "Mi plan Ultra",
+            icon: "crown",
+            accountTab: "plan",
+          },
+          {
+            href: "/app/account?tab=referrals",
+            label: "Invitar amigos",
+            icon: "gift",
+            accountTab: "referrals",
+          },
+          {
+            href: "/app/account?tab=prefs",
+            label: "Preferencias",
+            icon: "settings",
+            accountTab: "prefs",
+          },
+        ],
+      },
+    ];
+    const roleItems: ProfileMenuItem[] = [];
+    if (viewerRole === "tipster" || viewerRole === "admin") {
+      roleItems.push({ href: "/app/tipster", label: "Portal tipster", icon: "star" });
+    }
+    if (viewerRole === "admin") {
+      roleItems.push({ href: "/app/admin", label: "Consola", icon: "chart" });
+    }
+    if (roleItems.length > 0) groups.push({ label: "Herramientas", items: roleItems });
+    groups.push({
+      label: "Ayuda",
+      items: [
+        { href: "/app/tech", label: "Cómo calculamos", icon: "cpu" },
+        {
+          href: "/app/juego-responsable",
+          label: "Juego responsable",
+          icon: "responsible-play",
+        },
+      ],
+    });
+    return groups;
+  }, [viewerRole]);
+
+  return (
+    <>
+      <div className="pl-profile-menu-sheet-top pl-sheet-drag-zone">
+        <span className="pl-profile-menu-grab" aria-hidden="true" />
+        <button
+          type="button"
+          className="pl-profile-menu-close"
+          aria-label="Cerrar menú de tu cuenta"
+          onClick={onClose}
+        >
+          <MaestroIcon name="x" size={16} />
+        </button>
+      </div>
+      {viewerRole === "visitor" && hasAccountSession && viewerIdentity ? (
+        <div className="pl-profile-menu-head pl-profile-menu-head--visitor">
+          <div className="flex items-center gap-3">
+            <span
+              className="pl-acct-avatar size-10 text-xs"
+              style={{ background: profileGrad }}
+              aria-hidden="true"
+            >
+              {viewerIdentity.initials}
+            </span>
+            <div className="min-w-0">
+              <strong className="pl-profile-menu-name">
+                {viewerIdentity.displayName}
+              </strong>
+              <span className="pl-profile-menu-sub">
+                {viewerIdentity.handle ? `@${viewerIdentity.handle} · ` : ""}
+                Prueba finalizada · SIN PASE
+              </span>
+            </div>
+          </div>
+          <div className="pl-profile-menu-ctas">
+            <a
+              href={upgradeHref}
+              className="pl-profile-menu-cta pl-profile-menu-cta--primary"
+              onClick={(e) => {
+                e.preventDefault();
+                onClose();
+                navigateTo(upgradeHref);
+              }}
+            >
+              Activar Pase Ultra
+            </a>
+            <a
+              href="/app/account"
+              className="pl-profile-menu-cta"
+              onClick={(e) => {
+                e.preventDefault();
+                onClose();
+                navigateTo("/app/account");
+              }}
+            >
+              Mi cuenta
+            </a>
+          </div>
+        </div>
+      ) : viewerRole === "visitor" ? (
+        <div className="pl-profile-menu-head pl-profile-menu-head--visitor">
+          <div className="flex items-center gap-3">
+            <span className="pl-acct-avatar pl-acct-avatar--empty size-10" aria-hidden="true">
+              <MaestroIcon name="sparkles" size={18} />
+            </span>
+            <div className="min-w-0">
+              <strong className="pl-profile-menu-name">Estás de visita</strong>
+              <span className="pl-profile-menu-sub">Crea tu cuenta para registrar picks y seguir socios.</span>
+            </div>
+          </div>
+          <div className="pl-profile-menu-ctas">
+            <a
+              href="/signup"
+              className="pl-profile-menu-cta pl-profile-menu-cta--primary"
+              onClick={(e) => {
+                e.preventDefault();
+                onClose();
+                navigateTo("/signup");
+              }}
+            >
+              Hazte socio
+            </a>
+            <a
+              href="/login"
+              className="pl-profile-menu-cta"
+              onClick={(e) => {
+                e.preventDefault();
+                onClose();
+                navigateTo("/login");
+              }}
+            >
+              Entrar
+            </a>
+          </div>
+        </div>
+      ) : (
+        <a
+          href={ownProfileHref}
+          className="pl-profile-menu-head pl-profile-menu-head--link"
+          aria-current={normalizedPath === ownProfileHref ? "page" : undefined}
+          onPointerEnter={() => prefetchRoute(ownProfileHref)}
+          onTouchStart={() => prefetchRoute(ownProfileHref)}
+          onClick={(e) => {
+            e.preventDefault();
+            onClose();
+            navigateTo(ownProfileHref);
+          }}
+        >
+          <span
+            className="pl-acct-avatar size-10 text-xs"
+            style={{ background: profileGrad }}
+            aria-hidden="true"
+          >
+            {showProfileAvatarImg ? (
+              <ProgressiveImage
+                src={profileAvatarUrl!}
+                alt=""
+                width={40}
+                height={40}
+                loading="lazy"
+                fetchPriority="low"
+                decoding="async"
+                className="pl-avatar-img"
+                onError={onAvatarError}
+              />
+            ) : (
+              profileInitials
+            )}
+          </span>
+          <div className="min-w-0 flex-1">
+            <div className="pl-profile-menu-name">
+              <span className="truncate">{profileHandle}</span>
+              {viewerRole === "tipster" ? <VerifiedBadge size={15} /> : null}
+              <UltraTag />
+            </div>
+            <span className="pl-profile-menu-sub">{profileSubline}</span>
+            {showHeaderRecord || showHeaderOpen ? (
+              <span className="pl-profile-menu-head-record num">
+                {showHeaderRecord ? (
+                  <>
+                    <span className={ownRecord.netUnits >= 0 ? "pl-tone-pos" : "pl-tone-neg"}>
+                      {formatHeaderUnits(ownRecord.netUnits)}
+                    </span>
+                    <small>
+                      {ownRecord.won} de {ownRecord.settled}
+                    </small>
+                  </>
+                ) : null}
+                {showHeaderOpen ? (
+                  <span className="pl-profile-menu-count">
+                    <i aria-hidden="true" />
+                    {ownRecord.open} {ownRecord.open === 1 ? "abierto" : "abiertos"}
+                  </span>
+                ) : null}
+              </span>
+            ) : (
+              <span className="pl-profile-menu-head-record">Ver perfil</span>
+            )}
+          </div>
+          <MaestroIcon
+            name="chevronRight"
+            size={15}
+            className="pl-profile-menu-head-chevron"
+          />
+        </a>
+      )}
+
+      {profileMenuGroups.map((group) => (
+        <nav key={group.label} className="pl-profile-menu-group" aria-label={group.label}>
+          {group.items.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              aria-current={activePath === item.href ? "page" : undefined}
+              onClick={(e) => {
+                e.preventDefault();
+                onClose();
+                if (item.accountTab) {
+                  window.dispatchEvent(
+                    new CustomEvent(ACCOUNT_TAB_EVENT, { detail: item.accountTab }),
+                  );
+                }
+                navigateTo(item.href);
+              }}
+            >
+              <MaestroIcon name={item.icon} size={17} />
+              <span>{item.label}</span>
+              {item.trail ?? null}
+            </a>
+          ))}
+        </nav>
+      ))}
+
+      <div className="pl-profile-menu-group pl-profile-menu-settings">
+        <div className="pl-profile-menu-setting">
+          <span id={`${profileMenuId}-odds`}>Momio</span>
+          <MenuSegment<OddsFormat>
+            labelledBy={`${profileMenuId}-odds`}
+            value={oddsFormat}
+            onChange={setOddsFormat}
+            options={[
+              { value: "american", label: "Americano", hint: "−150" },
+              { value: "decimal", label: "Decimal", hint: "1.67" },
+            ]}
+          />
+        </div>
+        <div className="pl-profile-menu-setting">
+          <span id={`${profileMenuId}-theme`}>Tema</span>
+          <MenuSegment<"dark" | "light">
+            labelledBy={`${profileMenuId}-theme`}
+            value={docTheme}
+            onChange={(next) => applyTheme(next, hasAccountSessionAuth)}
+            dataAttr="data-theme-option"
+            options={[
+              { value: "dark", label: "Oscuro", icon: "moon" },
+              { value: "light", label: "Claro", icon: "sun" },
+            ]}
+          />
+        </div>
+        {allowRoleSimulation ? (
+          <div className="pl-profile-menu-setting pl-profile-menu-setting--mobile-only">
+            <span id={`${profileMenuId}-role`}>Rol</span>
+            <MenuSegment<ViewerRole>
+              labelledBy={`${profileMenuId}-role`}
+              value={viewerRole}
+              onChange={setViewerRole}
+              options={[
+                { value: "visitor", label: "Visita" },
+                { value: "member", label: "Socio" },
+                { value: "tipster", label: "Tipster" },
+                { value: "admin", label: "Admin" },
+              ]}
+            />
+          </div>
+        ) : null}
+      </div>
+
+      {viewerRole !== "visitor" ? (
+        <div className="pl-profile-menu-group pl-profile-menu-foot">
+          <button
+            type="button"
+            className="pl-profile-menu-logout"
+            onClick={() => {
+              onClose();
+              void logoutSession();
+            }}
+          >
+            <MaestroIcon name="logout" size={17} />
+            <span>Salir</span>
+          </button>
+        </div>
+      ) : null}
+    </>
+  );
+});
+
+const ProfileMenuControl = memo(function ProfileMenuControl({
+  activePath,
+  normalizedPath,
+}: {
+  readonly activePath: string;
+  readonly normalizedPath: string;
+}): React.JSX.Element {
+  const { viewerRole, viewerIdentity } = usePlatformCore();
+  const profileTriggerRef = useRef<HTMLButtonElement>(null);
+  const profileMenuRef = useRef<HTMLDivElement>(null);
+  const profileMenuId = `pl-profile-menu${useId().replace(/:/g, "")}`;
+  const [profileMenuOpen, setProfileMenuOpen] = useState<boolean>(false);
+  const [brokenAvatarUrl, setBrokenAvatarUrl] = useState<string | null>(null);
+  const positionedRef = useRef<boolean>(false);
+
+  const syncMenuPosition = useCallback(() => {
+    if (typeof window === "undefined" || window.innerWidth < 768) return;
+    const trigger = profileTriggerRef.current;
+    const menu = profileMenuRef.current;
+    if (!trigger || !menu) return;
+    const rect = trigger.getBoundingClientRect();
+    const clientWidth = document.documentElement.clientWidth;
+    menu.style.setProperty("--menu-top", `${rect.bottom + 8}px`);
+    menu.style.setProperty("--menu-right", `${Math.max(8, clientWidth - rect.right)}px`);
+    positionedRef.current = true;
+  }, []);
+
+  useSafeEffect(() => {
+    const trigger = profileTriggerRef.current;
+    if (!trigger || typeof window === "undefined") return;
+    let rafHandle: number | null = null;
+    const scheduleSync = () => {
+      if (rafHandle !== null) return;
+      if (typeof window.requestAnimationFrame === "function") {
+        rafHandle = window.requestAnimationFrame(() => {
+          rafHandle = null;
+          syncMenuPosition();
+        });
+      } else {
+        syncMenuPosition();
+      }
+    };
+    scheduleSync();
+    const observer = typeof ResizeObserver === "function" ? new ResizeObserver(scheduleSync) : null;
+    observer?.observe(trigger);
+    window.addEventListener("resize", scheduleSync, { passive: true });
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener("resize", scheduleSync);
+      if (rafHandle !== null && typeof window.cancelAnimationFrame === "function") {
+        window.cancelAnimationFrame(rafHandle);
+      }
+    };
+  }, [syncMenuPosition]);
+
+  useSafeEffect(() => {
+    const menu = profileMenuRef.current;
+    if (!menu) return;
+    const onToggle = (e: Event) => {
+      const nextOpen = (e as ToggleEvent).newState === "open";
+      setProfileMenuOpen(nextOpen);
+      if (nextOpen && !positionedRef.current && typeof window !== "undefined") {
+        if (typeof window.requestAnimationFrame === "function") {
+          window.requestAnimationFrame(syncMenuPosition);
+        } else {
+          syncMenuPosition();
+        }
+      }
+    };
+    menu.addEventListener("beforetoggle", onToggle);
+    menu.addEventListener("toggle", onToggle);
+    return () => {
+      menu.removeEventListener("beforetoggle", onToggle);
+      menu.removeEventListener("toggle", onToggle);
+    };
+  }, [syncMenuPosition]);
+
+  const closeProfileMenu = useCallback(() => {
+    try {
+      profileMenuRef.current?.hidePopover();
+    } catch (err) {
+      void err;
+    }
+  }, []);
+
+  const onProfileMenuKeyDown = useCallback((e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(e.key)) return;
+    const items = Array.from(
+      e.currentTarget.querySelectorAll<HTMLElement>(
+        "a.pl-profile-menu-head, .pl-profile-menu-group a, .pl-profile-menu-logout, .pl-profile-menu-cta",
+      ),
+    );
+    if (items.length === 0) return;
+    e.preventDefault();
+    const i = items.indexOf(document.activeElement as HTMLElement);
+    const next =
+      e.key === "Home"
+        ? 0
+        : e.key === "End"
+          ? items.length - 1
+          : i < 0
+            ? 0
+            : (i + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length;
+    items[next]?.focus();
+  }, []);
+
+  const profileSheetSwipe = useSheetSwipeDismiss({
+    onDismiss: closeProfileMenu,
+    disabled: false,
+    scrollContainerRef: profileMenuRef,
+    dragHandleSelector: ".pl-sheet-drag-zone",
+  });
+
+  const ownHandle = ownHandleFor(viewerIdentity, viewerRole);
+  const profileHandle = `@${ownHandle}`;
+  const profileAvatarUrl = viewerIdentity?.avatarUrl ?? null;
+  const profileAvatarPreset = parseAvatarPresetRef(profileAvatarUrl);
+  const showProfileAvatarImg = Boolean(
+    profileAvatarUrl && !profileAvatarPreset && brokenAvatarUrl !== profileAvatarUrl,
+  );
+  const profileInitials = viewerIdentity?.initials ?? (viewerRole === "tipster" ? "SM" : "SP");
+  const profileGrad = profileAvatarPreset
+    ? getAvatarPreset(profileAvatarPreset).background
+    : viewerRole === "tipster"
+      ? "var(--avatar-grad-1)"
+      : "var(--avatar-grad-2)";
+
+  const handleAvatarError = useCallback(() => {
+    setBrokenAvatarUrl(profileAvatarUrl);
+  }, [profileAvatarUrl]);
+
+  const prepareDesktopPosition = useCallback(() => {
+    if (!positionedRef.current) {
+      syncMenuPosition();
+    }
+  }, [syncMenuPosition]);
+
+  return (
+    <>
+      <button
+        ref={profileTriggerRef}
+        type="button"
+        popoverTarget={profileMenuId}
+        className="pl-btn-glass pl-profile-chip"
+        aria-haspopup="dialog"
+        aria-expanded={profileMenuOpen}
+        data-profile-menu-trigger=""
+        onPointerEnter={prepareDesktopPosition}
+        onFocus={prepareDesktopPosition}
+      >
+        {viewerRole === "visitor" ? (
+          <>
+            <span className="sr-only">Menú de cuenta, </span>
+            <span className="pl-profile-chip-label">Entrar</span>
+          </>
+        ) : (
+          <>
+            <span className="sr-only">{`Menú de ${profileHandle}`}</span>
+            <span
+              className="pl-acct-avatar size-7 text-[10px]"
+              style={{ background: profileGrad }}
+              aria-hidden="true"
+            >
+              {showProfileAvatarImg ? (
+                <ProgressiveImage
+                  src={profileAvatarUrl!}
+                  alt=""
+                  width={28}
+                  height={28}
+                  decoding="async"
+                  className="pl-avatar-img"
+                  onError={handleAvatarError}
+                />
+              ) : (
+                profileInitials
+              )}
+            </span>
+            <span className="hidden sm:inline lg:hidden xl:inline font-bold truncate max-w-[92px]" aria-hidden="true">{profileHandle}</span>
+            <span className="hidden xl:inline-flex" aria-hidden="true">
+              <UltraTag />
+            </span>
+          </>
+        )}
+        <MaestroIcon name="chevronDown" size={14} className="pl-profile-chip-chevron" />
+      </button>
+
+      <div
+        id={profileMenuId}
+        ref={profileMenuRef}
+        popover="auto"
+        className="pl-profile-menu"
+        role="dialog"
+        aria-label="Menú de tu cuenta"
+        onKeyDown={onProfileMenuKeyDown}
+        style={profileSheetSwipe.sheetStyle}
+        {...profileSheetSwipe.handleProps}
+      >
+        <ProfileMenuBody
+          activePath={activePath}
+          normalizedPath={normalizedPath}
+          profileMenuId={profileMenuId}
+          ownHandle={ownHandle}
+          profileHandle={profileHandle}
+          profileAvatarUrl={profileAvatarUrl}
+          showProfileAvatarImg={showProfileAvatarImg}
+          profileInitials={profileInitials}
+          profileGrad={profileGrad}
+          onAvatarError={handleAvatarError}
+          onClose={closeProfileMenu}
+        />
+      </div>
+    </>
+  );
+});
 
 function ClubWatermarkLayer({ label, handle }: { label: string; handle: string | null }): null {
   useSafeEffect(() => {
@@ -829,8 +1489,8 @@ function ClubWorkspaceShellImpl({
   initialHomeSport = ALL,
   initialHomeLeague = ALL,
 }: ClubWorkspaceShellProps): React.JSX.Element {
-  const { dataset, viewerRole, allowRoleSimulation, oddsFormat, favoriteLeagues, viewerIdentity, hasAccountSession, hasAccountSessionAuth, upgradeHref, userTimezone } = usePlatformCore();
-  const { setViewerRole, setCmdkOpen, logoutSession, navigateTo, prefetchRoute, setOddsFormat } = usePlatformActions();
+  const { dataset, viewerRole, favoriteLeagues, viewerIdentity, userTimezone } = usePlatformCore();
+  const { setCmdkOpen, navigateTo, prefetchRoute } = usePlatformActions();
   const { parlayLegs } = useParlayState();
   const journal = useJournalEntries();
   const homeNav = useOptionalHomeNavFilter();
@@ -905,8 +1565,6 @@ function ClubWorkspaceShellImpl({
   }, [activeLeagueSnapshot]);
 
   const displayedLeagues = activeLeagueSnapshot ?? lastLeaguesSnapshot;
-  const ownHandle = ownHandleFor(viewerIdentity, viewerRole);
-  const ownProfileHref = `/app/u/${ownHandle}`;
 
   useSafeEffect(() => {
     if (typeof window === "undefined") return;
@@ -941,101 +1599,8 @@ function ClubWorkspaceShellImpl({
     setIsApplePlatform(/Mac|iPhone|iPad|iPod/i.test(plat));
   }, []);
 
-  const profileTriggerRef = useRef<HTMLButtonElement>(null);
-  const profileMenuRef = useRef<HTMLDivElement>(null);
-  const profileMenuId = `pl-profile-menu${useId().replace(/:/g, "")}`;
-  const [profileMenuOpen, setProfileMenuOpen] = useState<boolean>(false);
-  useSafeEffect(() => {
-    const menu = profileMenuRef.current;
-    if (!menu) return;
-    const onToggle = (e: Event) => setProfileMenuOpen((e as ToggleEvent).newState === "open");
-    menu.addEventListener("beforetoggle", onToggle);
-    menu.addEventListener("toggle", onToggle);
-    return () => {
-      menu.removeEventListener("beforetoggle", onToggle);
-      menu.removeEventListener("toggle", onToggle);
-    };
-  }, []);
-  const ownRecord = useMemo(() => summarizeHeaderRecord(journal), [journal]);
-  const showHeaderRecord = (viewerRole !== "tipster" || Boolean(viewerIdentity)) && ownRecord.settled > 0;
-  const showHeaderOpen = (viewerRole !== "tipster" || Boolean(viewerIdentity)) && ownRecord.open > 0;
-  const profileMenuGroups = useMemo(() => {
-    if (viewerRole === "visitor") {
-      return [
-        {
-          label: "Ayuda",
-          items: [
-            { href: "/app/tech", label: "Cómo calculamos", icon: "cpu" },
-            { href: "/app/juego-responsable", label: "Juego responsable", icon: "responsible-play" },
-          ],
-        },
-      ] satisfies ProfileMenuGroup[];
-    }
-    const groups: ProfileMenuGroup[] = [
-      {
-        label: "Tu cuenta",
-        items: [
-          { href: "/app/account?tab=plan", label: "Mi plan Ultra", icon: "crown", accountTab: "plan" },
-          { href: "/app/account?tab=referrals", label: "Invitar amigos", icon: "gift", accountTab: "referrals" },
-          { href: "/app/account?tab=prefs", label: "Preferencias", icon: "settings", accountTab: "prefs" },
-        ],
-      },
-    ];
-    const roleItems: ProfileMenuItem[] = [];
-    if (viewerRole === "tipster" || viewerRole === "admin") {
-      roleItems.push({ href: "/app/tipster", label: "Portal tipster", icon: "star" });
-    }
-    if (viewerRole === "admin") {
-      roleItems.push({ href: "/app/admin", label: "Consola", icon: "chart" });
-    }
-    if (roleItems.length > 0) groups.push({ label: "Herramientas", items: roleItems });
-    groups.push({
-      label: "Ayuda",
-      items: [
-        { href: "/app/tech", label: "Cómo calculamos", icon: "cpu" },
-        { href: "/app/juego-responsable", label: "Juego responsable", icon: "responsible-play" },
-      ],
-    });
-    return groups;
-  }, [viewerRole]);
-
-  const docTheme = useDocumentTheme();
-  const onProfileMenuKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
-    if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(e.key)) return;
-    const items = Array.from(
-      e.currentTarget.querySelectorAll<HTMLElement>(
-        "a.pl-profile-menu-head, .pl-profile-menu-group a, .pl-profile-menu-logout, .pl-profile-menu-cta",
-      ),
-    );
-    if (items.length === 0) return;
-    e.preventDefault();
-    const i = items.indexOf(document.activeElement as HTMLElement);
-    const next =
-      e.key === "Home"
-        ? 0
-        : e.key === "End"
-          ? items.length - 1
-          : i < 0
-            ? 0
-            : (i + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length;
-    items[next]?.focus();
-  };
-
-  const closeProfileMenu = () => {
-    try {
-      profileMenuRef.current?.hidePopover();
-    } catch (err) {
-      void err;
-    }
-  };
   const headerRef = useRef<HTMLElement>(null);
   const [headerCompact, setHeaderCompact] = useState<boolean>(false);
-  const profileSheetSwipe = useSheetSwipeDismiss({
-    onDismiss: closeProfileMenu,
-    disabled: false,
-    scrollContainerRef: profileMenuRef,
-    dragHandleSelector: ".pl-sheet-drag-zone",
-  });
 
   useSafeEffect(() => {
     const el = headerRef.current;
@@ -1105,26 +1670,6 @@ function ClubWorkspaceShellImpl({
     () => primaryNavItems(parlayLegs.length, journal.length),
     [journal.length, parlayLegs.length],
   );
-
-  const profileHandle = `@${ownHandle}`;
-  const profileAvatarUrl = viewerIdentity?.avatarUrl ?? null;
-  const [brokenAvatarUrl, setBrokenAvatarUrl] = useState<string | null>(null);
-  const profileAvatarPreset = parseAvatarPresetRef(profileAvatarUrl);
-  const showProfileAvatarImg = Boolean(
-    profileAvatarUrl && !profileAvatarPreset && brokenAvatarUrl !== profileAvatarUrl,
-  );
-  const roleLabel = viewerRole === "tipster" ? "Tipster verificado" : viewerRole === "admin" ? "Admin" : "Socio";
-  const profileSubline = viewerIdentity
-    ? `${viewerIdentity.displayName} · ${roleLabel}`
-    : viewerRole === "tipster"
-      ? "Sofía Méndez · Tipster verificado"
-      : roleLabel;
-  const profileInitials = viewerIdentity?.initials ?? (viewerRole === "tipster" ? "SM" : "SP");
-  const profileGrad = profileAvatarPreset
-    ? getAvatarPreset(profileAvatarPreset).background
-    : viewerRole === "tipster"
-      ? "var(--avatar-grad-1)"
-      : "var(--avatar-grad-2)";
 
   return (
     <>
@@ -1227,324 +1772,7 @@ function ClubWorkspaceShellImpl({
 
             <div className="flex items-center gap-2 shrink-0">
             <NotificationBell />
-
-            <button
-              ref={profileTriggerRef}
-              type="button"
-              popoverTarget={profileMenuId}
-              className="pl-btn-glass pl-profile-chip"
-              aria-haspopup="dialog"
-              aria-expanded={profileMenuOpen}
-              data-profile-menu-trigger=""
-              onClick={() => {
-                const rect = profileTriggerRef.current?.getBoundingClientRect();
-                const menu = profileMenuRef.current;
-                if (rect && menu) {
-                  menu.style.setProperty("--menu-top", `${rect.bottom + 8}px`);
-                  menu.style.setProperty(
-                    "--menu-right",
-                    `${Math.max(8, document.documentElement.clientWidth - rect.right)}px`,
-                  );
-                }
-              }}
-            >
-              {viewerRole === "visitor" ? (
-                <>
-                  <span className="sr-only">Menú de cuenta, </span>
-                  <span className="pl-profile-chip-label">Entrar</span>
-                </>
-              ) : (
-                <>
-                  <span className="sr-only">{`Menú de ${profileHandle}`}</span>
-                  <span
-                    className="pl-acct-avatar size-7 text-[10px]"
-                    style={{ background: profileGrad }}
-                    aria-hidden="true"
-                  >
-                    {showProfileAvatarImg ? (
-                      <ProgressiveImage
-                        src={profileAvatarUrl!}
-                        alt=""
-                        width={28}
-                        height={28}
-                        decoding="async"
-                        className="pl-avatar-img"
-                        onError={() => setBrokenAvatarUrl(profileAvatarUrl)}
-                      />
-                    ) : (
-                      profileInitials
-                    )}
-                  </span>
-                  <span className="hidden sm:inline lg:hidden xl:inline font-bold truncate max-w-[92px]" aria-hidden="true">{profileHandle}</span>
-                  <span className="hidden xl:inline-flex" aria-hidden="true">
-                    <UltraTag />
-                  </span>
-                </>
-              )}
-              <MaestroIcon name="chevronDown" size={14} className="pl-profile-chip-chevron" />
-            </button>
-
-            <div
-              id={profileMenuId}
-              ref={profileMenuRef}
-              popover="auto"
-              className="pl-profile-menu"
-              role="dialog"
-              aria-label="Menú de tu cuenta"
-              onKeyDown={onProfileMenuKeyDown}
-              style={profileSheetSwipe.sheetStyle}
-              {...profileSheetSwipe.handleProps}
-            >
-              <div className="pl-profile-menu-sheet-top pl-sheet-drag-zone">
-                <span className="pl-profile-menu-grab" aria-hidden="true" />
-                <button
-                  type="button"
-                  className="pl-profile-menu-close"
-                  aria-label="Cerrar menú de tu cuenta"
-                  onClick={closeProfileMenu}
-                >
-                  <MaestroIcon name="x" size={16} />
-                </button>
-              </div>
-              {viewerRole === "visitor" && hasAccountSession && viewerIdentity ? (
-                <div className="pl-profile-menu-head pl-profile-menu-head--visitor">
-                  <div className="flex items-center gap-3">
-                    <span
-                      className="pl-acct-avatar size-10 text-xs"
-                      style={{ background: profileGrad }}
-                      aria-hidden="true"
-                    >
-                      {viewerIdentity.initials}
-                    </span>
-                    <div className="min-w-0">
-                      <strong className="pl-profile-menu-name">
-                        {viewerIdentity.displayName}
-                      </strong>
-                      <span className="pl-profile-menu-sub">
-                        {viewerIdentity.handle ? `@${viewerIdentity.handle} · ` : ""}
-                        Prueba finalizada · SIN PASE
-                      </span>
-                    </div>
-                  </div>
-                  <div className="pl-profile-menu-ctas">
-                    <a
-                      href={upgradeHref}
-                      className="pl-profile-menu-cta pl-profile-menu-cta--primary"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        closeProfileMenu();
-                        navigateTo(upgradeHref);
-                      }}
-                    >
-                      Activar Pase Ultra
-                    </a>
-                    <a
-                      href="/app/account"
-                      className="pl-profile-menu-cta"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        closeProfileMenu();
-                        navigateTo("/app/account");
-                      }}
-                    >
-                      Mi cuenta
-                    </a>
-                  </div>
-                </div>
-              ) : viewerRole === "visitor" ? (
-                <div className="pl-profile-menu-head pl-profile-menu-head--visitor">
-                  <div className="flex items-center gap-3">
-                    <span className="pl-acct-avatar pl-acct-avatar--empty size-10" aria-hidden="true">
-                      <MaestroIcon name="sparkles" size={18} />
-                    </span>
-                    <div className="min-w-0">
-                      <strong className="pl-profile-menu-name">Estás de visita</strong>
-                      <span className="pl-profile-menu-sub">Crea tu cuenta para registrar picks y seguir socios.</span>
-                    </div>
-                  </div>
-                  <div className="pl-profile-menu-ctas">
-                    <a
-                      href="/signup"
-                      className="pl-profile-menu-cta pl-profile-menu-cta--primary"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        closeProfileMenu();
-                        navigateTo("/signup");
-                      }}
-                    >
-                      Hazte socio
-                    </a>
-                    <a
-                      href="/login"
-                      className="pl-profile-menu-cta"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        closeProfileMenu();
-                        navigateTo("/login");
-                      }}
-                    >
-                      Entrar
-                    </a>
-                  </div>
-                </div>
-              ) : (
-                <a
-                  href={ownProfileHref}
-                  className="pl-profile-menu-head pl-profile-menu-head--link"
-                  aria-current={normalizedPath === ownProfileHref ? "page" : undefined}
-                  onPointerEnter={() => prefetchRoute(ownProfileHref)}
-                  onTouchStart={() => prefetchRoute(ownProfileHref)}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    closeProfileMenu();
-                    navigateTo(ownProfileHref);
-                  }}
-                >
-                  <span
-                    className="pl-acct-avatar size-10 text-xs"
-                    style={{ background: profileGrad }}
-                    aria-hidden="true"
-                  >
-                    {showProfileAvatarImg ? (
-                      <ProgressiveImage
-                        src={profileAvatarUrl!}
-                        alt=""
-                        width={40}
-                        height={40}
-                        loading="lazy"
-                        fetchPriority="low"
-                        decoding="async"
-                        className="pl-avatar-img"
-                        onError={() => setBrokenAvatarUrl(profileAvatarUrl)}
-                      />
-                    ) : (
-                      profileInitials
-                    )}
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <div className="pl-profile-menu-name">
-                      <span className="truncate">{profileHandle}</span>
-                      {viewerRole === "tipster" ? <VerifiedBadge size={15} /> : null}
-                      <UltraTag />
-                    </div>
-                    <span className="pl-profile-menu-sub">{profileSubline}</span>
-                    {showHeaderRecord || showHeaderOpen ? (
-                      <span className="pl-profile-menu-head-record num">
-                        {showHeaderRecord ? (
-                          <>
-                            <span className={ownRecord.netUnits >= 0 ? "pl-tone-pos" : "pl-tone-neg"}>
-                              {formatHeaderUnits(ownRecord.netUnits)}
-                            </span>
-                            <small>
-                              {ownRecord.won} de {ownRecord.settled}
-                            </small>
-                          </>
-                        ) : null}
-                        {showHeaderOpen ? (
-                          <span className="pl-profile-menu-count">
-                            <i aria-hidden="true" />
-                            {ownRecord.open} {ownRecord.open === 1 ? "abierto" : "abiertos"}
-                          </span>
-                        ) : null}
-                      </span>
-                    ) : (
-                      <span className="pl-profile-menu-head-record">Ver perfil</span>
-                    )}
-                  </div>
-                  <MaestroIcon
-                    name="chevronRight"
-                    size={15}
-                    className="pl-profile-menu-head-chevron"
-                  />
-                </a>
-              )}
-
-              {profileMenuGroups.map((group) => (
-                <nav key={group.label} className="pl-profile-menu-group" aria-label={group.label}>
-                  {group.items.map((item) => (
-                    <a
-                      key={item.href}
-                      href={item.href}
-                      aria-current={activePath === item.href ? "page" : undefined}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        closeProfileMenu();
-                        if (item.accountTab) {
-                          window.dispatchEvent(
-                            new CustomEvent(ACCOUNT_TAB_EVENT, { detail: item.accountTab }),
-                          );
-                        }
-                        navigateTo(item.href);
-                      }}
-                    >
-                      <MaestroIcon name={item.icon} size={17} />
-                      <span>{item.label}</span>
-                      {item.trail ?? null}
-                    </a>
-                  ))}
-                </nav>
-              ))}
-
-              <div className="pl-profile-menu-group pl-profile-menu-settings">
-                <div className="pl-profile-menu-setting">
-                  <span id={`${profileMenuId}-odds`}>Momio</span>
-                  <MenuSegment<OddsFormat>
-                    labelledBy={`${profileMenuId}-odds`}
-                    value={oddsFormat}
-                    onChange={setOddsFormat}
-                    options={[
-                      { value: "american", label: "Americano", hint: "−150" },
-                      { value: "decimal", label: "Decimal", hint: "1.67" },
-                    ]}
-                  />
-                </div>
-                <div className="pl-profile-menu-setting">
-                  <span id={`${profileMenuId}-theme`}>Tema</span>
-                  <MenuSegment<"dark" | "light">
-                    labelledBy={`${profileMenuId}-theme`}
-                    value={docTheme}
-                    onChange={(next) => applyTheme(next, hasAccountSessionAuth)}
-                    dataAttr="data-theme-option"
-                    options={[
-                      { value: "dark", label: "Oscuro", icon: "moon" },
-                      { value: "light", label: "Claro", icon: "sun" },
-                    ]}
-                  />
-                </div>
-                {allowRoleSimulation ? (
-                  <div className="pl-profile-menu-setting pl-profile-menu-setting--mobile-only">
-                    <span id={`${profileMenuId}-role`}>Rol</span>
-                    <MenuSegment<ViewerRole>
-                      labelledBy={`${profileMenuId}-role`}
-                      value={viewerRole}
-                      onChange={setViewerRole}
-                      options={[
-                        { value: "visitor", label: "Visita" },
-                        { value: "member", label: "Socio" },
-                        { value: "tipster", label: "Tipster" },
-                        { value: "admin", label: "Admin" },
-                      ]}
-                    />
-                  </div>
-                ) : null}
-              </div>
-
-              {viewerRole !== "visitor" ? (
-                <div className="pl-profile-menu-group pl-profile-menu-foot">
-                  <button
-                    type="button"
-                    className="pl-profile-menu-logout"
-                    onClick={() => {
-                      closeProfileMenu();
-                      void logoutSession();
-                    }}
-                  >
-                    <MaestroIcon name="logout" size={17} />
-                    <span>Salir</span>
-                  </button>
-                </div>
-              ) : null}
-            </div>
+            <ProfileMenuControl activePath={activePath} normalizedPath={normalizedPath} />
             </div>
           </div>
         </div>

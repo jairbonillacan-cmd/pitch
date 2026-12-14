@@ -541,8 +541,10 @@ export function ParlayBuilderClubView(): React.JSX.Element {
   const { parlayLegs, allowSgp, parlayStakeUnits, parlaySummary } = useParlayState();
 
   useSafeEffect(() => {
-    void requestFullShell();
-  }, [requestFullShell]);
+    if (dataset.games.length === 0) {
+      void requestFullShell();
+    }
+  }, [dataset.games.length, requestFullShell]);
 
   const isCompactViewport = useMediaQuery("(max-width: 1023px)", false);
   const leagueSelectId = useId();
@@ -1666,7 +1668,7 @@ export function ParlayBuilderClubView(): React.JSX.Element {
                         </div>
                       </div>
 
-                      {autoPreview.status === "insufficient" && autoPreview.message ? (
+                      {dataset.games.length > 0 && autoPreview.status === "insufficient" && autoPreview.message ? (
                         <div className="pl-pb-alert is-warning" role="status">
                           <div className="pl-pb-alert-body">
                             <MaestroIcon name="alert-warning" size={15} />
@@ -1734,6 +1736,7 @@ export function ParlayBuilderClubView(): React.JSX.Element {
                         ? "Vista previa de tu combinada"
                         : "Cartelera abierta elegible"
                     }
+                    className="pl-pb-preview-card"
                     meta={`${autoPreviewRows.length} ${autoPreviewRows.length === 1 ? "selección" : "selecciones"}`}
                     density="compact"
                   >
@@ -1779,6 +1782,7 @@ export function ParlayBuilderClubView(): React.JSX.Element {
                 >
                   <SofascoreCard
                     title="Selector de selecciones"
+                    className="pl-pb-manual-card"
                     density="compact"
                     meta={
                       <div className="pl-pb-switch-wrap">

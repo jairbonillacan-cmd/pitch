@@ -1,13 +1,20 @@
 "use client";
 
-import React, { startTransition, useId, useMemo, useRef, useState } from "react";
+import React, {
+  startTransition,
+  useDeferredValue,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import {
   canonicalGameHref,
   canonicalTeamHref,
   isNationalCompetition,
   isSafePublicLabel,
-} from "@pitchlab/contracts";
-import { LeagueBadge, TeamBadge } from "../../sports";
+} from "@pitchlab/contracts/client";
+import { LeagueBadge, TeamBadge } from "../../sports-badges";
 import { SofascoreTabs, type SofascoreTabItem } from "../../components/ui/primitives";
 import {
   useOverlayState,
@@ -274,10 +281,12 @@ function CommandPaletteModalBody({
   readonly onClose: () => void;
 }): React.JSX.Element {
   const { dataset, rawDataset, viewerRole, viewerIdentity, allowRoleSimulation } = usePlatformCore();
-  const { navigateTo, prefetchRoute } = usePlatformActions();
+  const { navigateTo, prefetchRoute, requestFullShell } = usePlatformActions();
   const [query, setQuery] = useState<string>(initialQuery);
   const [activeScope, setActiveScope] = useState<CommandScope>("all");
   const [activeHref, setActiveHref] = useState<string | null>(null);
+  const deferredQuery = useDeferredValue(query);
+  const deferredScope = useDeferredValue(activeScope);
   const cmdUid = useId().replace(/:/g, "");
   const listboxId = `${cmdUid}-listbox`;
   const inputRef = useRef<HTMLInputElement | null>(null);
@@ -299,7 +308,15 @@ function CommandPaletteModalBody({
   }, [initialQuery]);
 
   const q = query.trim().toLowerCase();
-  const nq = useMemo(() => normSearch(q), [q]);
+  const deferredQ = deferredQuery.trim().toLowerCase();
+  const deferredNq = useMemo(() => (deferredQ ? normSearch(deferredQ) : ""), [deferredQ]);
+
+  useSafeEffect(() => {
+    if (q.length > 0) {
+      requestFullShell();
+    }
+  }, [q.length, requestFullShell]);
+
   const searchTerm = useMemo(() => q.length >= 2 ? new URLSearchParams({ q, limit: "6" }).toString() : "", [q]);
   const playersUrl = searchTerm && (activeScope === "all" || activeScope === "players")
     ? "/api/search/players?" + searchTerm
@@ -313,7 +330,11 @@ function CommandPaletteModalBody({
   const playersRemote = useClientJsonSwr<PlayersSearchResponse>(playersUrl, policy);
   const refereesRemote = useClientJsonSwr<RefereesSearchResponse>(refereesUrl, policy);
 
+  const needsTeamIndex = deferredScope === "teams" || Boolean(deferredNq);
+  const needsSearchIndex = Boolean(deferredNq);
+
   const indexedTeams = useMemo(() => {
+    if (!needsTeamIndex) return [];
     const seen = new Map<
       string,
       {
@@ -399,46 +420,62 @@ function CommandPaletteModalBody({
       }
     }
     return [...deduped.values()];
-  }, [dataset.teams, dataset.leagues, dataset.games]);
+  }, [needsTeamIndex, dataset.teams, dataset.leagues, dataset.games]);
 
   const indexedGames = useMemo(
     () =>
-      dataset.games.map((g) => ({
-        item: g,
-        search: `${normSearch(g.home.name)} ${normSearch(g.away.name)} ${normSearch(g.home.shortName)} ${normSearch(g.away.shortName)} ${normSearch(g.leagueLabel)} ${normSearch(g.league)}`,
-      })),
-    [dataset.games],
+      needsSearchIndex
+        ? dataset.games.map((g) => ({
+            item: g,
+            search: `${normSearch(g.home.name)} ${normSearch(g.away.name)} ${normSearch(g.home.shortName)} ${normSearch(g.away.shortName)} ${normSearch(g.leagueLabel)} ${normSearch(g.league)}`,
+          }))
+        : [],
+    [needsSearchIndex, dataset.games],
   );
 
   const indexedLeagues = useMemo(
     () =>
-      dataset.leagues.map((lg) => ({
-        item: lg,
-        search: `${normSearch(lg.label)} ${normSearch(lg.league)} ${normSearch(lg.roundLabel)}`,
-      })),
-    [dataset.leagues],
+      needsSearchIndex
+        ? dataset.leagues.map((lg) => ({
+            item: lg,
+            search: `${normSearch(lg.label)} ${normSearch(lg.league)} ${normSearch(lg.roundLabel)}`,
+          }))
+        : [],
+    [needsSearchIndex, dataset.leagues],
   );
 
   const canSeeAdmin = viewerRole === "admin" || allowRoleSimulation;
   const canSeeTipster = viewerRole === "tipster" || viewerRole === "admin" || allowRoleSimulation;
   const { matchingTeams, matchingGames, matchingLeagues, matchingTipsters, quickRoutes } = useMemo(() => {
-    const all = activeScope === "all";
+    const all = deferredScope === "all";
+    const rawGames = all || deferredScope === "games"
+      ? deferredNq
+        ? firstMatches(indexedGames, deferredNq, 6)
+        : dataset.games.slice(0, 6)
+      : [];
+    const rawLeagues = all || deferredScope === "leagues"
+      ? deferredNq
+        ? firstMatches(indexedLeagues, deferredNq, indexedLeagues.length)
+        : all
+          ? dataset.leagues.slice(0, 6)
+          : [...dataset.leagues]
+      : [];
     return {
-      matchingTeams: activeScope === "teams" || (all && nq) ? firstMatches(indexedTeams, nq, 8) : [],
-      matchingGames: all || activeScope === "games"
-        ? firstMatches(indexedGames, nq, 6).map((game) => ({ game, href: canonicalGameHref(game.league, game) }))
+      matchingTeams: deferredScope === "teams" || (all && deferredNq) ? firstMatches(indexedTeams, deferredNq, 8) : [],
+      matchingGames: rawGames.map((game) => ({ game, href: canonicalGameHref(game.league, game) })),
+      matchingLeagues: rawLeagues,
+      matchingTipsters: all
+        ? deferredNq
+          ? TIPSTER_CREATORS.filter((c) =>
+              [c.handle, c.name, c.specialty, c.promoCode].some((term) => normSearch(term).includes(deferredNq)))
+          : [...TIPSTER_CREATORS]
         : [],
-      matchingLeagues: all || activeScope === "leagues"
-        ? firstMatches(indexedLeagues, nq, all && !nq ? 6 : indexedLeagues.length)
-        : [],
-      matchingTipsters: all ? TIPSTER_CREATORS.filter((c) => !nq ||
-        [c.handle, c.name, c.specialty, c.promoCode].some((term) => normSearch(term).includes(nq))) : [],
       quickRoutes: all ? CLUB_COMMAND_VIEWS.filter((r) =>
         (r.href !== "/app/admin" || canSeeAdmin) &&
         (r.href !== "/app/tipster" || canSeeTipster) &&
-        (!nq || normSearch(r.label).includes(nq) || normSearch(r.subtitle).includes(nq))) : [],
+        (!deferredNq || normSearch(r.label).includes(deferredNq) || normSearch(r.subtitle).includes(deferredNq))) : [],
     };
-  }, [activeScope, nq, canSeeAdmin, canSeeTipster, indexedTeams, indexedGames, indexedLeagues]);
+  }, [deferredScope, deferredNq, canSeeAdmin, canSeeTipster, indexedTeams, indexedGames, indexedLeagues, dataset.games, dataset.leagues]);
 
   const matchingPlayers = useMemo(() => safeHits(playersRemote.data?.items), [playersRemote.data]);
   const matchingReferees = useMemo(() => safeHits(refereesRemote.data?.items), [refereesRemote.data]);

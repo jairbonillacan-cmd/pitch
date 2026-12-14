@@ -1,10 +1,10 @@
 "use client";
 
 import React, { useId, useMemo, useRef, useState } from "react";
-import type { LeagueId, PlatformSport } from "@pitchlab/contracts";
-import { parseStrictFiniteNumber, sportScoringUnit } from "@pitchlab/contracts";
+import type { LeagueId, PlatformSport } from "@pitchlab/contracts/client";
+import { parseStrictFiniteNumber, sportScoringUnit } from "@pitchlab/contracts/client";
 import { Button } from "../../../components/ui/primitives";
-import { TeamBadge } from "../../../sports";
+import { TeamBadge } from "../../../sports-badges";
 import { formatOddsValue } from "../../access-guard";
 import { DrawerErrorBoundary } from "../../components/DrawerErrorBoundary";
 import { MaestroIcon } from "../../components/MaestroPrimitives";

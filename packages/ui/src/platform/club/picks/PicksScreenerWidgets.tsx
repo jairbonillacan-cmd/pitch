@@ -1,11 +1,10 @@
 "use client";
 
-import React, { memo, useCallback, useId, useMemo, useRef } from "react";
-import { canonicalGameHref, type LiveScoreboardEntry } from "@pitchlab/contracts";
+import React, { Suspense, lazy, memo, useCallback, useId, useMemo, useRef } from "react";
+import { canonicalGameHref, type LiveScoreboardEntry } from "@pitchlab/contracts/client";
 import { Button } from "../../../components/ui/primitives";
-import { LeagueBadge, TeamBadge } from "../../../sports";
+import { LeagueBadge, TeamBadge } from "../../../sports-badges";
 import { formatOddsValue, isPickUnlocked } from "../../access-guard";
-import { LivePickProgressBar } from "../../atomic";
 import { parseManualOddsInput } from "../../bookmakers";
 import { MaestroIcon } from "../../components/MaestroPrimitives";
 import { MarketCategoryIcon } from "../../components/PackSportIcons";
@@ -44,6 +43,12 @@ export const loadBetBuilderDrawer = () =>
   import("./BetBuilderDrawer").then((mod) => ({
     default: mod.BetBuilderDrawer,
   }));
+
+const LazyLivePickProgressBar = lazy(() =>
+  import("../../atomic/LivePickProgressBar").then((mod) => ({
+    default: mod.LivePickProgressBar,
+  })),
+);
 
 export function prefetchPickEvidenceLabDrawer(): void {
   void loadPickEvidenceLabDrawer();
@@ -394,20 +399,29 @@ export const ScreenerPickRow = memo(function ScreenerPickRow({
         ) : item.isLiveGame ? (
           <div className="pl-scr-live-cell" data-picks-live-progress="" data-live-progress-bar="">
             {hasNumericLiveBar ? (
-              <LivePickProgressBar
-                pickLabel={pick.label}
-                matchLabel={`${game.home.shortName} vs ${game.away.shortName}`}
-                clockLabel={liveClock}
-                actualValue={liveActual}
-                targetLine={liveTarget}
-                unitLabel={liveUnit}
-                direction={liveDirection}
-                projectedFinal={liveProjected}
-                asianState={trackedLive?.asianState ?? liveProgress?.asianState ?? null}
-                starterAlert={trackedLive?.starterAlert ?? null}
-                starterAlertDetail={trackedLive?.starterAlertDetail ?? null}
-                compact
-              />
+              <Suspense
+                fallback={
+                  <div className="pl-scr-live-fallback num">
+                    <span className="pl-scr-live-badge">{liveClock}</span>
+                    <span>{liveProgress?.statusText ?? "Seguimiento en vivo"}</span>
+                  </div>
+                }
+              >
+                <LazyLivePickProgressBar
+                  pickLabel={pick.label}
+                  matchLabel={`${game.home.shortName} vs ${game.away.shortName}`}
+                  clockLabel={liveClock}
+                  actualValue={liveActual}
+                  targetLine={liveTarget}
+                  unitLabel={liveUnit}
+                  direction={liveDirection}
+                  projectedFinal={liveProjected}
+                  asianState={trackedLive?.asianState ?? liveProgress?.asianState ?? null}
+                  starterAlert={trackedLive?.starterAlert ?? null}
+                  starterAlertDetail={trackedLive?.starterAlertDetail ?? null}
+                  compact
+                />
+              </Suspense>
             ) : (
               <div className="pl-scr-live-fallback num">
                 <span className="pl-scr-live-badge">{liveClock}</span>

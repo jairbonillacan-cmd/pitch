@@ -62,6 +62,7 @@
     gap: 16px;
     align-items: start;
     min-inline-size: 0;
+    min-block-size: 640px;
   }
 
   @media (min-width: 1024px) {
@@ -229,6 +230,22 @@
     font-size: 0.7rem;
     font-weight: 700;
     color: var(--pl-text-muted);
+  }
+
+  .pl-pb-auto-card {
+    min-block-size: 360px;
+  }
+
+  .pl-pb-preview-card {
+    min-block-size: 320px;
+  }
+
+  .pl-pb-manual-card {
+    min-block-size: 460px;
+  }
+
+  .pl-pb-slip-card {
+    min-block-size: 360px;
   }
 
   .pl-pb-auto-card .pl-sf-card-head,

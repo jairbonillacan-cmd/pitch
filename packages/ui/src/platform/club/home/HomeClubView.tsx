@@ -21,7 +21,7 @@ import {
   type LeagueId,
   type LiveScoreboard,
   type LiveScoreboardEntry,
-} from "@pitchlab/contracts";
+} from "@pitchlab/contracts/client";
 import { isPickUnlocked } from "../../access-guard";
 import { LivePicksTrackerStrip } from "../../components/LivePicksTrackerStrip";
 import { MaestroIcon } from "../../components/MaestroPrimitives";
@@ -151,6 +151,47 @@ interface HomePinnedViewItem {
 }
 
 
+function areGameListsStructurallySame(
+  prev: readonly PlatformGame[],
+  next: readonly PlatformGame[],
+): boolean {
+  if (prev === next) return true;
+  if (prev.length !== next.length) return false;
+  for (let i = 0; i < prev.length; i += 1) {
+    const a = prev[i]!;
+    const b = next[i]!;
+    if (
+      a.id !== b.id ||
+      a.status !== b.status ||
+      a.kickoffLocal !== b.kickoffLocal ||
+      a.score?.home !== b.score?.home ||
+      a.score?.away !== b.score?.away ||
+      a.picks.length !== b.picks.length ||
+      (a.parlayCandidates?.length ?? 0) !== (b.parlayCandidates?.length ?? 0) ||
+      (a.home.form?.length ?? 0) !== (b.home.form?.length ?? 0) ||
+      (a.away.form?.length ?? 0) !== (b.away.form?.length ?? 0) ||
+      a.markets.length !== b.markets.length
+    ) {
+      return false;
+    }
+    for (let j = 0; j < a.picks.length; j += 1) {
+      const ap = a.picks[j]!;
+      const bp = b.picks[j]!;
+      if (
+        ap.id !== bp.id ||
+        ap.label !== bp.label ||
+        ap.result !== bp.result ||
+        ap.isRedacted !== bp.isRedacted ||
+        ap.marketDecimal !== bp.marketDecimal ||
+        (ap.bookQuotes?.length ?? 0) !== (bp.bookQuotes?.length ?? 0)
+      ) {
+        return false;
+      }
+    }
+  }
+  return true;
+}
+
 const EMPTY_PINNED_VIEWS: readonly HomePinnedViewItem[] = [];
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -262,7 +303,24 @@ export function HomeClubView({
   } = usePlatformActions();
   const homeNav = useHomeNavFilter();
   const { setTodayOverride } = homeNav;
-  const games = dataset.games;
+  const stableGamesRef = useRef<{
+    readonly redacted: boolean;
+    readonly games: readonly PlatformGame[];
+  }>({
+    redacted: Boolean(dataset.isServerRedactedForVisitor),
+    games: dataset.games,
+  });
+  const games = useMemo<readonly PlatformGame[]>(() => {
+    const nextRedacted = Boolean(dataset.isServerRedactedForVisitor);
+    if (
+      stableGamesRef.current.redacted === nextRedacted &&
+      areGameListsStructurallySame(stableGamesRef.current.games, dataset.games)
+    ) {
+      return stableGamesRef.current.games;
+    }
+    stableGamesRef.current = { redacted: nextRedacted, games: dataset.games };
+    return dataset.games;
+  }, [dataset.games, dataset.isServerRedactedForVisitor]);
   const isDesktop = useMediaQuery("(min-width: 1024px)", false);
   const [detailPanelReady, setDetailPanelReady] = useState<boolean>(false);
   useSafeEffect(() => {
@@ -644,8 +702,33 @@ export function HomeClubView({
     activeModalFilterCount === 0 &&
     statusFilteredGames.length >= 5;
 
+  const lockedRecommendedRef = useRef<{
+    readonly key: string;
+    readonly ids: readonly string[];
+  }>({ key: "", ids: [] });
+  const recommendedLockKey = `${deferredDay}|${deferredSport}|${deferredLeague}|${boardView}|${statusFilter}|${signalFilter}|${activeModalFilterCount}`;
+
   const recommendedGames = useMemo<readonly PlatformGame[]>(() => {
-    if (!showRecommendedAccordion) return [];
+    if (!showRecommendedAccordion) {
+      if (lockedRecommendedRef.current.key !== recommendedLockKey) {
+        lockedRecommendedRef.current = { key: recommendedLockKey, ids: [] };
+      }
+      return [];
+    }
+    if (
+      lockedRecommendedRef.current.key === recommendedLockKey &&
+      lockedRecommendedRef.current.ids.length > 0
+    ) {
+      const byId = new Map(statusFilteredGames.map((g) => [g.id, g]));
+      const preserved: PlatformGame[] = [];
+      for (const id of lockedRecommendedRef.current.ids) {
+        const match = byId.get(id);
+        if (match) preserved.push(match);
+      }
+      if (preserved.length === lockedRecommendedRef.current.ids.length) {
+        return preserved;
+      }
+    }
     const ranked = statusFilteredGames
       .filter((g) => {
         const cap = getLeagueCapability(g.league);
@@ -669,8 +752,20 @@ export function HomeClubView({
         if (bScore !== aScore) return bScore - aScore;
         return a.kickoffUtc.localeCompare(b.kickoffUtc) || a.id.localeCompare(b.id);
       });
-    return ranked.slice(0, 3);
-  }, [liveByGameId, showRecommendedAccordion, statusFilteredGames, today, watchlistSet]);
+    const topThree = ranked.slice(0, 3);
+    lockedRecommendedRef.current = {
+      key: recommendedLockKey,
+      ids: topThree.map((g) => g.id),
+    };
+    return topThree;
+  }, [
+    liveByGameId,
+    recommendedLockKey,
+    showRecommendedAccordion,
+    statusFilteredGames,
+    today,
+    watchlistSet,
+  ]);
 
   const orderedDisplayGames = useMemo<readonly PlatformGame[]>(() => {
     const out: PlatformGame[] = [];

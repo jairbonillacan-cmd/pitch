@@ -2,9 +2,12 @@ import {
   parseStrictFiniteNumber,
   sportScoringUnit,
   type LiveScoreboardEntry,
-} from "@pitchlab/contracts";
+} from "@pitchlab/contracts/client";
 import { formatOddsValue } from "../../access-guard";
-import type { LiveAsianPickState, LivePickLineupAlert } from "../../atomic";
+import type {
+  LiveAsianPickState,
+  LivePickLineupAlert,
+} from "../../atomic/LivePickProgressBar";
 import { normalizeBookKey } from "../../bookmakers";
 import type { MaestroIconName } from "../../components/MaestroPrimitives";
 import type { MarketCategoryIconName } from "../../components/PackSportIcons";
