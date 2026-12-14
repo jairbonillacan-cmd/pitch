@@ -533,14 +533,12 @@ dialog.pl-native-dialog .glass-lens {
   from {
     opacity: 0;
     translate: 0 5px;
-    filter: blur(2.5px);
   }
 }
 @keyframes pl-soft-reveal {
   from {
     opacity: 0;
     translate: 0 6px;
-    filter: blur(3.5px);
   }
 }
 .pl-page-enter {
@@ -1107,12 +1105,10 @@ body {
 .pl-soft-reveal {
   opacity: 1;
   translate: none;
-  filter: none;
 }
 
 .pl-soft-busy {
   opacity: 1;
-  filter: none;
 }
 
 .badge[data-emblem-loaded] {
@@ -1169,14 +1165,11 @@ body {
     animation: pl-soft-reveal 220ms var(--pl-ease-reveal) backwards;
   }
   .pl-soft-busy {
-    transition:
-      opacity 170ms ease-out,
-      filter 170ms ease-out;
+    transition: opacity 170ms ease-out;
   }
   .pl-soft-busy[aria-busy="true"],
   .pl-soft-busy[data-loading-soft="true"] {
     opacity: 0.56;
-    filter: blur(1.5px);
   }
   .badge[data-emblem-loaded]::before {
     transition: opacity 200ms ease-out;
@@ -1218,12 +1211,10 @@ body {
     animation: none;
     opacity: 1;
     translate: none;
-    filter: none;
   }
   .pl-soft-busy[aria-busy="true"],
   .pl-soft-busy[data-loading-soft="true"] {
     opacity: 0.7;
-    filter: none;
   }
   .badge[data-emblem-loaded]::before {
     display: none;

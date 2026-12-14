@@ -1479,4 +1479,29 @@
       transition-duration: 0ms;
     }
   }
+
+  .pl-al-root > :nth-child(n + 3),
+  .pl-rf-root > :nth-child(n + 3) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto none auto 340px;
+  }
+
+  .pl-sb-bracket-details {
+    content-visibility: auto;
+    contain-intrinsic-size: auto none auto 220px;
+  }
+
+  .pl-sb-detail-row:nth-child(n + 8) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto none auto 64px;
+  }
+
+  @supports not (content-visibility: auto) {
+    .pl-al-root > :nth-child(n + 3),
+    .pl-rf-root > :nth-child(n + 3),
+    .pl-sb-bracket-details,
+    .pl-sb-detail-row:nth-child(n + 8) {
+      contain: layout style paint;
+    }
+  }
 }

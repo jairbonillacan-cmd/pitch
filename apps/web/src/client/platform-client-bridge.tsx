@@ -28,7 +28,7 @@ import type {
 type ShellTeamEntry = NonNullable<PlatformDataset["teams"]>[number];
 type ShellExtendScope = "base" | "parlays";
 
-interface WireExtendedPick {
+export interface WireExtendedPick {
   readonly id: string;
   readonly gameId?: string;
   readonly league?: PlatformGame["league"];
@@ -67,7 +67,7 @@ interface WireExtendedPick {
   readonly isRedacted?: boolean;
 }
 
-interface WireExtendedGame {
+export interface WireExtendedGame {
   readonly id: string;
   readonly league: PlatformGame["league"];
   readonly leagueLabel: string;
@@ -129,6 +129,9 @@ interface WireExtendedGame {
 }
 
 const MAX_PREFETCHED_ROUTES = 80;
+export const BACKGROUND_SHELL_IDLE_DELAY_MS = 2_500;
+export const LONG_TASK_BUDGET_MS = 50;
+const INTERACTION_WAKE_EVENTS = ["pointerdown", "keydown", "scroll", "touchstart"] as const;
 
 const EAGER_EXTEND_PATHS: ReadonlySet<string> = new Set([
   "/app/parlays",
@@ -301,30 +304,34 @@ function getBrowserScheduler(): BrowserSchedulerLike | null {
   return candidate;
 }
 
-async function yieldToMainThread(): Promise<void> {
+export async function yieldToMainThread(): Promise<void> {
   const scheduler = getBrowserScheduler();
   if (scheduler && typeof scheduler.yield === "function") {
     await scheduler.yield();
     return;
   }
   await new Promise<void>((resolve) => {
-    window.setTimeout(resolve, 0);
+    if (typeof window !== "undefined") {
+      window.setTimeout(resolve, 0);
+      return;
+    }
+    setTimeout(resolve, 0);
   });
 }
 
-async function hydrateExtendedGamesChunked(
+export async function hydrateExtendedGamesChunked(
   rawGames: readonly WireExtendedGame[],
 ): Promise<PlatformGame[]> {
-  if (rawGames.length <= 160 || typeof performance === "undefined") {
+  if (rawGames.length <= 16 || typeof performance === "undefined") {
     return rawGames.map(hydrateExtendedGame);
   }
   const out: PlatformGame[] = new Array(rawGames.length);
-  let deadline = performance.now() + 45;
+  let deadline = performance.now() + LONG_TASK_BUDGET_MS;
   for (let i = 0; i < rawGames.length; i += 1) {
     out[i] = hydrateExtendedGame(rawGames[i]!);
-    if ((i & 31) === 31 && performance.now() >= deadline) {
+    if ((i & 7) === 7 && performance.now() >= deadline) {
       await yieldToMainThread();
-      deadline = performance.now() + 45;
+      deadline = performance.now() + LONG_TASK_BUDGET_MS;
     }
   }
   return out;
@@ -590,6 +597,8 @@ function ScopedBridge({
       return;
     }
     let cancelled = false;
+    let scheduled = false;
+    let delayHandle: number | null = null;
     let idleHandle: number | null = null;
     let timeoutHandle: number | null = null;
     const abortController = typeof AbortController !== "undefined" ? new AbortController() : null;
@@ -610,7 +619,9 @@ function ScopedBridge({
               ...(abortController ? { signal: abortController.signal } : {}),
             },
           )
-          .catch(() => undefined);
+          .catch((err) => {
+            void err;
+          });
         return;
       }
       if (typeof window.requestIdleCallback === "function") {
@@ -627,18 +638,47 @@ function ScopedBridge({
       }, 180);
     };
 
+    const detachInteractionListeners = () => {
+      for (const evt of INTERACTION_WAKE_EVENTS) {
+        window.removeEventListener(evt, triggerDeferredSchedule);
+      }
+    };
+
+    const triggerDeferredSchedule = () => {
+      if (cancelled || scheduled) return;
+      scheduled = true;
+      detachInteractionListeners();
+      if (delayHandle !== null) {
+        window.clearTimeout(delayHandle);
+        delayHandle = null;
+      }
+      scheduleBackgroundExtend();
+    };
+
+    const armPostLcpDeferral = () => {
+      if (cancelled || scheduled) return;
+      for (const evt of INTERACTION_WAKE_EVENTS) {
+        window.addEventListener(evt, triggerDeferredSchedule, { passive: true, once: true });
+      }
+      delayHandle = window.setTimeout(triggerDeferredSchedule, BACKGROUND_SHELL_IDLE_DELAY_MS);
+    };
+
     const rafHandle =
       typeof window.requestAnimationFrame === "function"
-        ? window.requestAnimationFrame(scheduleBackgroundExtend)
+        ? window.requestAnimationFrame(armPostLcpDeferral)
         : null;
     if (rafHandle === null) {
-      scheduleBackgroundExtend();
+      armPostLcpDeferral();
     }
     return () => {
       cancelled = true;
+      detachInteractionListeners();
       abortController?.abort();
       if (rafHandle !== null && typeof window.cancelAnimationFrame === "function") {
         window.cancelAnimationFrame(rafHandle);
+      }
+      if (delayHandle !== null) {
+        window.clearTimeout(delayHandle);
       }
       if (idleHandle !== null && typeof window.cancelIdleCallback === "function") {
         window.cancelIdleCallback(idleHandle);

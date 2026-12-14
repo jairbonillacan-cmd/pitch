@@ -1,13 +1,16 @@
 "use client";
 
-import React, { useEffect, useLayoutEffect, useRef } from "react";
+import React, { Suspense, lazy, useEffect, useLayoutEffect, useRef } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { ClubLayoutShell } from "@pitchlab/ui/club-shell";
-import { ExpiredPassGate } from "@pitchlab/ui/expired-pass";
 import { clearRouteScroll, readRouteScroll } from "@pitchlab/ui/navigation-helpers";
 import type { PaymentMode } from "@pitchlab/ui/types";
 
-const PRIMARY_ROUTES = ["/app", "/app/picks", "/app/parlays", "/app/social"] as const;
+const LazyExpiredPassGate = lazy(() =>
+  import("@pitchlab/ui/expired-pass").then((mod) => ({
+    default: mod.ExpiredPassGate,
+  })),
+);
 
 function isAllowedRecoveryPath(rawPath: string): boolean {
   const pathOnly = (rawPath.split(/[?#]/, 1)[0] ?? "/").replace(/\/+$/, "") || "/";
@@ -42,7 +45,6 @@ export function ClubShellBridge({
   const router = useRouter();
   const prevPathnameRef = useRef<string>(pathname);
   const isBackNavigationRef = useRef<boolean>(false);
-  const mountPrefetchRef = useRef({ expiredPassGate, pathname, router });
 
   useEffect(() => {
     const onPopState = () => {
@@ -96,35 +98,23 @@ export function ClubShellBridge({
     return undefined;
   }, [pathname]);
 
-  useEffect(() => {
-    const {
-      expiredPassGate: initialExpiredPassGate,
-      pathname: initialPathname,
-      router: initialRouter,
-    } = mountPrefetchRef.current;
-    if (initialExpiredPassGate) return undefined;
-    const prefetchPrimaryRoutes = () => {
-      for (const href of PRIMARY_ROUTES) {
-        if (href !== initialPathname) initialRouter.prefetch(href);
-      }
-    };
-    if (
-      typeof window.requestIdleCallback === "function" &&
-      typeof window.cancelIdleCallback === "function"
-    ) {
-      const idleHandle = window.requestIdleCallback(prefetchPrimaryRoutes);
-      return () => window.cancelIdleCallback(idleHandle);
-    }
-    const timerId = window.setTimeout(prefetchPrimaryRoutes, 400);
-    return () => window.clearTimeout(timerId);
-  }, []);
-
   if (expiredPassGate && !isAllowedRecoveryPath(pathname)) {
     return (
-      <ExpiredPassGate
-        memberHandle={expiredPassGate.memberHandle}
-        paymentMode={expiredPassGate.paymentMode}
-      />
+      <Suspense
+        fallback={
+          <div
+            className="pl-stage min-h-dvh"
+            role="status"
+            aria-busy="true"
+            aria-label="Cargando acceso"
+          />
+        }
+      >
+        <LazyExpiredPassGate
+          memberHandle={expiredPassGate.memberHandle}
+          paymentMode={expiredPassGate.paymentMode}
+        />
+      </Suspense>
     );
   }
 

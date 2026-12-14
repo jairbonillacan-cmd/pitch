@@ -1206,6 +1206,31 @@
       transition-duration: 0ms;
     }
   }
+
+  .pl-lp-wrap.pl-ed-stack > :nth-child(n + 4),
+  .pl-ed-club-wrap > :nth-child(n + 3) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto none auto 420px;
+  }
+
+  .pl-rp-root > :nth-child(n + 3) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto none auto 360px;
+  }
+
+  .pl-ed-faq-item:nth-child(n + 4) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto none auto 120px;
+  }
+
+  @supports not (content-visibility: auto) {
+    .pl-lp-wrap.pl-ed-stack > :nth-child(n + 4),
+    .pl-ed-club-wrap > :nth-child(n + 3),
+    .pl-rp-root > :nth-child(n + 3),
+    .pl-ed-faq-item:nth-child(n + 4) {
+      contain: layout style paint;
+    }
+  }
 }
 
 @layer components {

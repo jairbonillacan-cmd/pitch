@@ -918,6 +918,23 @@
       transition-duration: 0ms;
     }
   }
+
+  .pl-mc-card-stack > :nth-child(n + 2) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto none auto 340px;
+  }
+
+  .pl-mc-ad-grid {
+    content-visibility: auto;
+    contain-intrinsic-size: auto none auto 380px;
+  }
+
+  @supports not (content-visibility: auto) {
+    .pl-mc-card-stack > :nth-child(n + 2),
+    .pl-mc-ad-grid {
+      contain: layout style paint;
+    }
+  }
 }
 
 @property --pl-hscroll-start {

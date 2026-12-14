@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useId, useMemo, useRef, useState } from "react";
+import React, { startTransition, useId, useMemo, useRef, useState } from "react";
 import {
   canonicalGameHref,
   canonicalTeamHref,
@@ -241,7 +241,7 @@ export function CommandPaletteModal({
       return undefined;
     }
     if (!rendered || typeof window === "undefined") return undefined;
-    const timer = window.setTimeout(() => setRendered(false), 240);
+    const timer = window.setTimeout(() => setRendered(false), 120);
     return () => window.clearTimeout(timer);
   }, [cmdkOpen, rendered]);
 
@@ -603,8 +603,10 @@ function CommandPaletteModalBody({
             value={activeScope}
             onChange={(next) => {
               if (isCommandScope(next)) {
-                setActiveScope(next);
-                resetSelection();
+                startTransition(() => {
+                  setActiveScope(next);
+                  resetSelection();
+                });
               }
             }}
             variant="segmented"

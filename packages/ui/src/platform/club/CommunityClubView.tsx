@@ -99,33 +99,40 @@ const FEED_PAGE = 8;
 const TOP_N = 10;
 
 const DEFAULT_COMMUNITY_TIMEZONE = "America/Mexico_City";
+const MAX_COMMUNITY_FMT_CACHE = 32;
+const COMMUNITY_KICKOFF_FMT_CACHE = new Map<string, Intl.DateTimeFormat>();
 
-const KICKOFF_FMT = new Intl.DateTimeFormat("es-MX", {
-  weekday: "short",
-  hour: "2-digit",
-  minute: "2-digit",
-  hourCycle: "h23",
-  timeZone: DEFAULT_COMMUNITY_TIMEZONE,
-});
+function getCommunityKickoffFormatter(timeZone: string): Intl.DateTimeFormat {
+  const cached = COMMUNITY_KICKOFF_FMT_CACHE.get(timeZone);
+  if (cached) return cached;
+  const fmt = new Intl.DateTimeFormat("es-MX", {
+    weekday: "short",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+    timeZone,
+  });
+  if (COMMUNITY_KICKOFF_FMT_CACHE.size >= MAX_COMMUNITY_FMT_CACHE) {
+    const oldest = COMMUNITY_KICKOFF_FMT_CACHE.keys().next().value;
+    if (oldest !== undefined) COMMUNITY_KICKOFF_FMT_CACHE.delete(oldest);
+  }
+  COMMUNITY_KICKOFF_FMT_CACHE.set(timeZone, fmt);
+  return fmt;
+}
 
-function kickoffLabel(iso?: string, timeZone?: string): string {
+export function kickoffLabel(iso?: string, timeZone?: string): string {
   if (!iso) return "";
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return "";
+  const tz = timeZone || DEFAULT_COMMUNITY_TIMEZONE;
   try {
-    const fmt = timeZone
-      ? new Intl.DateTimeFormat("es-MX", {
-          weekday: "short",
-          hour: "2-digit",
-          minute: "2-digit",
-          hourCycle: "h23",
-          timeZone,
-        })
-      : KICKOFF_FMT;
-    return fmt.format(d).replace(".", "").replace(",", "");
+    return getCommunityKickoffFormatter(tz).format(d).replace(".", "").replace(",", "");
   } catch (err) {
     void err;
-    return KICKOFF_FMT.format(d).replace(".", "").replace(",", "");
+    return getCommunityKickoffFormatter(DEFAULT_COMMUNITY_TIMEZONE)
+      .format(d)
+      .replace(".", "")
+      .replace(",", "");
   }
 }
 

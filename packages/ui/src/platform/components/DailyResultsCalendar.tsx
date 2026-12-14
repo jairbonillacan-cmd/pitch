@@ -27,15 +27,30 @@ function formatCompactSignedUnits(u: number): string {
   return u > 0 ? `+${abs.toFixed(1)}u` : `−${abs.toFixed(1)}u`;
 }
 
-function formatDayHeadingEs(dateIso: string): string {
-  const d = new Date(`${dateIso}T12:00:00Z`);
-  if (Number.isNaN(d.getTime())) return dateIso;
-  const raw = new Intl.DateTimeFormat("es-MX", {
+const MAX_DAY_HEADING_FMT_CACHE = 8;
+const DAY_HEADING_FMT_CACHE = new Map<string, Intl.DateTimeFormat>();
+
+function getDayHeadingFormatter(locale: string): Intl.DateTimeFormat {
+  const cached = DAY_HEADING_FMT_CACHE.get(locale);
+  if (cached) return cached;
+  const fmt = new Intl.DateTimeFormat(locale, {
     weekday: "long",
     day: "numeric",
     month: "long",
     timeZone: "UTC",
-  }).format(d);
+  });
+  if (DAY_HEADING_FMT_CACHE.size >= MAX_DAY_HEADING_FMT_CACHE) {
+    const oldest = DAY_HEADING_FMT_CACHE.keys().next().value;
+    if (oldest !== undefined) DAY_HEADING_FMT_CACHE.delete(oldest);
+  }
+  DAY_HEADING_FMT_CACHE.set(locale, fmt);
+  return fmt;
+}
+
+export function formatDayHeadingEs(dateIso: string): string {
+  const d = new Date(`${dateIso}T12:00:00Z`);
+  if (Number.isNaN(d.getTime())) return dateIso;
+  const raw = getDayHeadingFormatter("es-MX").format(d);
   return raw.charAt(0).toUpperCase() + raw.slice(1);
 }
 

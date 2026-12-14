@@ -4,6 +4,50 @@ import { PublicNavBarClient, type PublicNavPath } from "./PublicNavBarClient";
 
 export type { PublicNavPath };
 
+export const PUBLIC_MPA_SPECULATION_RULES = {
+  prefetch: [
+    {
+      tag: "pitchlab-public-prefetch",
+      where: {
+        and: [
+          { href_matches: "/*" },
+          { not: { href_matches: "/logout" } },
+          { not: { href_matches: "/logout/*" } },
+          { not: { href_matches: "/api" } },
+          { not: { href_matches: "/api/*" } },
+          { not: { href_matches: "/app" } },
+          { not: { href_matches: "/app/*" } },
+          { not: { href_matches: "/login" } },
+          { not: { href_matches: "/login/*" } },
+          { not: { href_matches: "/signup" } },
+          { not: { href_matches: "/signup/*" } },
+          { not: { href_matches: "/baja" } },
+          { not: { href_matches: "/baja/*" } },
+          { not: { href_matches: "/canjear" } },
+          { not: { href_matches: "/canjear/*" } },
+          { not: { selector_matches: "[rel~=nofollow]" } },
+        ],
+      },
+      eagerness: "moderate",
+    },
+  ],
+} as const;
+
+const PUBLIC_MPA_SPECULATION_RULES_JSON = JSON.stringify(PUBLIC_MPA_SPECULATION_RULES).replace(
+  /</g,
+  "\\u003c",
+);
+
+export function shouldEmitPublicSpeculationRules(
+  activePath?: PublicNavPath,
+  className?: string,
+): boolean {
+  if (activePath === "/" || activePath === "/motores" || activePath === "/resultados") {
+    return true;
+  }
+  return Boolean(className && className.split(/\s+/).includes("pl-lp--legal"));
+}
+
 function buildFooterLinks(activePath?: PublicNavPath) {
   const isHome = activePath === "/";
   return [
@@ -48,8 +92,15 @@ export function PublicSiteShell({
 }): React.JSX.Element {
   const extraClass = className && className !== "pl-lp--clean" ? ` ${className}` : "";
   const footerColumns = buildFooterLinks(activePath);
+  const emitSpeculationRules = shouldEmitPublicSpeculationRules(activePath, className);
   return (
     <div className={`pl-stage pl-lp pl-lp--clean${extraClass}`}>
+      {emitSpeculationRules ? (
+        <script
+          type="speculationrules"
+          dangerouslySetInnerHTML={{ __html: PUBLIC_MPA_SPECULATION_RULES_JSON }}
+        />
+      ) : null}
       <a className="skip-link" href="#main">
         Saltar al contenido principal
       </a>

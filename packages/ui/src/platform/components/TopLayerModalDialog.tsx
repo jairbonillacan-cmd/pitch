@@ -4,31 +4,15 @@ import React, { useRef } from "react";
 import { useMediaQuery, useSafeEffect } from "../hooks";
 import { useSheetSwipeDismiss } from "./use-sheet-swipe-dismiss";
 
-let cachedDisplayTransitionSupport: boolean | undefined;
+let cachedTopLayerExitSupport: boolean | undefined;
 
-function canTransitionDialogDisplay(): boolean {
-  if (cachedDisplayTransitionSupport !== undefined) return cachedDisplayTransitionSupport;
-  if (
-    typeof window === "undefined" ||
-    typeof document === "undefined" ||
-    !window.CSS?.supports?.("transition-behavior", "allow-discrete") ||
-    !document.body
-  ) {
-    return false;
-  }
-  const probe = document.createElement("div");
-  probe.style.cssText = "transition: display 1s allow-discrete !important; display: block;";
-  document.body.appendChild(probe);
-  window.getComputedStyle(probe).display;
-  probe.style.display = "none";
-  cachedDisplayTransitionSupport = window.getComputedStyle(probe).display === "block";
-  probe.remove();
-  return cachedDisplayTransitionSupport;
-}
-
-function supportsTopLayerExit(): boolean {
+export function supportsTopLayerExit(): boolean {
   if (typeof window === "undefined") return false;
-  return Boolean(window.CSS?.supports?.("overlay", "auto")) && canTransitionDialogDisplay();
+  if (cachedTopLayerExitSupport !== undefined) return cachedTopLayerExitSupport;
+  cachedTopLayerExitSupport =
+    Boolean(window.CSS?.supports?.("overlay", "auto")) &&
+    Boolean(window.CSS?.supports?.("transition-behavior", "allow-discrete"));
+  return cachedTopLayerExitSupport;
 }
 
 const DIALOG_DRAG_HEADER_SELECTOR =

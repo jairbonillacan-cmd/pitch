@@ -4253,7 +4253,6 @@
 .pl-astro-league-block {
     opacity: 1;
     translate: none;
-    filter: none;
   }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -4261,8 +4260,7 @@
 .pl-astro-league-block {
       transition:
         opacity var(--time-mid, 210ms) var(--pl-ease-reveal, cubic-bezier(0.23, 1, 0.32, 1)),
-        translate var(--time-mid, 210ms) var(--pl-ease-reveal, cubic-bezier(0.23, 1, 0.32, 1)),
-        filter var(--time-mid, 210ms) var(--pl-ease-reveal, cubic-bezier(0.23, 1, 0.32, 1));
+        translate var(--time-mid, 210ms) var(--pl-ease-reveal, cubic-bezier(0.23, 1, 0.32, 1));
     }
 
 @starting-style {
@@ -4270,7 +4268,6 @@
 .pl-astro-league-block {
         opacity: 0;
         translate: 0 5px;
-        filter: blur(3px);
       }
 }
 
@@ -4294,7 +4291,6 @@
 .pl-astro-league-block {
       opacity: 1;
       translate: none;
-      filter: none;
       transition: none;
     }
 
@@ -4312,7 +4308,6 @@
 .pl-astro-row.pl-home-md-row {
         opacity: 1;
         translate: none;
-        filter: none;
       }
 }
 }

@@ -909,4 +909,33 @@
     gap: 4px;
   }
 }
+
+.pl-mlist-day:nth-of-type(n + 2) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 480px;
+}
+
+.pl-league-news-card:nth-child(n + 5) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 220px;
+}
+
+.pl-st-legend {
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 260px;
+}
+
+.pl-team-dir-card:nth-child(n + 9) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 160px;
+}
+
+@supports not (content-visibility: auto) {
+  .pl-mlist-day:nth-of-type(n + 2),
+  .pl-league-news-card:nth-child(n + 5),
+  .pl-st-legend,
+  .pl-team-dir-card:nth-child(n + 9) {
+    contain: layout style paint;
+  }
+}
 }

@@ -7,6 +7,33 @@
   (la quita el componente a los 1.6 s), así los cambios de paso siguen siendo rápidos.
 */
 
+@keyframes pl-login-intro-rise {
+  from {
+    transform: translateY(6px);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes pl-login-intro-drop {
+  from {
+    transform: translateY(-6px);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes pl-login-intro-sheet {
+  from {
+    transform: translateY(8px);
+  }
+  to {
+    transform: none;
+  }
+}
+
 @keyframes pl-login-rise {
   from {
     opacity: 0;
@@ -121,85 +148,79 @@
   --pl-login-enter: 640ms;
 }
 
-/* ---------- Entrada escalonada (solo la primera carga) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .pl-auth--intro .pl-auth-header {
+    animation: pl-login-intro-drop 240ms var(--pl-login-ease) backwards;
+  }
 
-.pl-auth--intro .pl-auth-header {
-  animation: pl-login-drop 600ms var(--pl-login-ease) both;
+  .pl-auth--intro .pl-auth-sheet {
+    animation: pl-login-intro-sheet 260ms var(--pl-login-ease) backwards;
+  }
+
+  .pl-auth--intro .pl-auth-promo,
+  .pl-auth--intro .pl-auth-title,
+  .pl-auth--intro .pl-auth-subtitle,
+  .pl-auth--intro .pl-auth-social-grid,
+  .pl-auth--intro .pl-auth-divider,
+  .pl-auth--intro .pl-auth-field,
+  .pl-auth--intro .pl-auth-hint,
+  .pl-auth--intro .pl-auth-btn-primary,
+  .pl-auth--intro .pl-auth-signup-note,
+  .pl-auth--intro .pl-auth-footer,
+  .pl-auth--intro .pl-auth-preview,
+  .pl-auth--intro .pl-auth-preview-inner > .pl-auth-eyebrow,
+  .pl-auth--intro .pl-auth-preview-title,
+  .pl-auth--intro .pl-auth-match-card,
+  .pl-auth--intro .pl-auth-secondary-card,
+  .pl-auth--intro .pl-auth-preview-foot {
+    animation: pl-login-intro-rise 260ms var(--pl-login-ease) backwards;
+    animation-delay: var(--pl-login-delay, 0ms);
+  }
+
+  .pl-auth--intro .pl-auth-promo { --pl-login-delay: 20ms; }
+  .pl-auth--intro .pl-auth-title { --pl-login-delay: 30ms; }
+  .pl-auth--intro .pl-auth-subtitle { --pl-login-delay: 45ms; }
+  .pl-auth--intro .pl-auth-social-grid { --pl-login-delay: 60ms; }
+  .pl-auth--intro .pl-auth-divider { --pl-login-delay: 70ms; }
+  .pl-auth--intro .pl-auth-field { --pl-login-delay: 80ms; }
+  .pl-auth--intro .pl-auth-hint { --pl-login-delay: 90ms; }
+  .pl-auth--intro .pl-auth-btn-primary { --pl-login-delay: 100ms; }
+  .pl-auth--intro .pl-auth-signup-note { --pl-login-delay: 110ms; }
+  .pl-auth--intro .pl-auth-footer { --pl-login-delay: 120ms; }
+  .pl-auth--intro .pl-auth-preview { --pl-login-delay: 40ms; }
+  .pl-auth--intro .pl-auth-preview-inner > .pl-auth-eyebrow { --pl-login-delay: 60ms; }
+  .pl-auth--intro .pl-auth-preview-title { --pl-login-delay: 75ms; }
+  .pl-auth--intro .pl-auth-match-card { --pl-login-delay: 90ms; }
+  .pl-auth--intro .pl-auth-secondary-card { --pl-login-delay: 110ms; }
+  .pl-auth--intro .pl-auth-preview-foot { --pl-login-delay: 120ms; }
+
+  .pl-auth--intro .pl-auth-divider::before,
+  .pl-auth--intro .pl-auth-divider::after {
+    animation: pl-login-line 300ms var(--pl-login-ease) 60ms backwards;
+  }
+
+  .pl-auth--intro .pl-auth-divider::before {
+    transform-origin: right center;
+  }
+
+  .pl-auth--intro .pl-auth-divider::after {
+    transform-origin: left center;
+  }
 }
 
-.pl-auth--intro .pl-auth-sheet {
-  animation: pl-login-sheet var(--pl-login-enter) var(--pl-login-ease) 60ms both;
-}
-
-.pl-auth--intro .pl-auth-promo,
-.pl-auth--intro .pl-auth-title,
-.pl-auth--intro .pl-auth-subtitle,
-.pl-auth--intro .pl-auth-social-grid,
-.pl-auth--intro .pl-auth-divider,
-.pl-auth--intro .pl-auth-field,
-.pl-auth--intro .pl-auth-hint,
-.pl-auth--intro .pl-auth-btn-primary,
-.pl-auth--intro .pl-auth-signup-note,
-.pl-auth--intro .pl-auth-footer,
-.pl-auth--intro .pl-auth-preview,
-.pl-auth--intro .pl-auth-preview-inner > .pl-auth-eyebrow,
-.pl-auth--intro .pl-auth-preview-title,
-.pl-auth--intro .pl-auth-match-card,
-.pl-auth--intro .pl-auth-secondary-card,
-.pl-auth--intro .pl-auth-preview-foot {
-  animation: pl-login-rise var(--pl-login-enter) var(--pl-login-ease) both;
-  animation-delay: var(--pl-login-delay, 0ms);
-}
-
-.pl-auth--intro .pl-auth-promo { --pl-login-delay: 100ms; }
-.pl-auth--intro .pl-auth-title { --pl-login-delay: 120ms; }
-.pl-auth--intro .pl-auth-subtitle { --pl-login-delay: 180ms; }
-.pl-auth--intro .pl-auth-social-grid { --pl-login-delay: 240ms; }
-.pl-auth--intro .pl-auth-divider { --pl-login-delay: 300ms; }
-.pl-auth--intro .pl-auth-field { --pl-login-delay: 360ms; }
-.pl-auth--intro .pl-auth-hint { --pl-login-delay: 400ms; }
-.pl-auth--intro .pl-auth-btn-primary { --pl-login-delay: 440ms; }
-.pl-auth--intro .pl-auth-signup-note { --pl-login-delay: 520ms; }
-.pl-auth--intro .pl-auth-footer { --pl-login-delay: 600ms; }
-.pl-auth--intro .pl-auth-preview { --pl-login-delay: 180ms; }
-.pl-auth--intro .pl-auth-preview-inner > .pl-auth-eyebrow { --pl-login-delay: 300ms; }
-.pl-auth--intro .pl-auth-preview-title { --pl-login-delay: 340ms; }
-.pl-auth--intro .pl-auth-match-card { --pl-login-delay: 400ms; }
-.pl-auth--intro .pl-auth-secondary-card { --pl-login-delay: 640ms; }
-.pl-auth--intro .pl-auth-preview-foot { --pl-login-delay: 720ms; }
-
-/* Las líneas del divisor se dibujan desde el texto hacia afuera */
-.pl-auth--intro .pl-auth-divider::before,
-.pl-auth--intro .pl-auth-divider::after {
-  animation: pl-login-line 560ms var(--pl-login-ease) 380ms both;
-}
-
-.pl-auth--intro .pl-auth-divider::before {
-  transform-origin: right center;
-}
-
-.pl-auth--intro .pl-auth-divider::after {
-  transform-origin: left center;
-}
-
-/* Momento principal: la tarjeta del partido «calcula» (barras 700 ms, escalonadas 25 ms) */
 @media (prefers-reduced-motion: no-preference) and (min-width: 768px) {
   .pl-auth--intro .pl-auth-split .psplit > span {
-    animation-duration: 700ms;
-    animation-delay: 620ms;
+    animation-duration: 520ms;
+    animation-delay: 120ms;
   }
 
   .pl-auth--intro .pl-auth-split .psplit > span:nth-child(2) {
-    animation-delay: 645ms;
+    animation-delay: 145ms;
   }
 
   .pl-auth--intro .pl-auth-split .psplit > span:nth-child(3) {
-    animation-delay: 670ms;
+    animation-delay: 170ms;
   }
-}
-
-.pl-auth--intro .pl-auth-split .psplit-legend {
-  animation: pl-login-fade 400ms ease 900ms both;
 }
 
 /* ---------- Botones: hover, presión y onda del clic ---------- */
@@ -372,7 +393,10 @@
   .pl-auth--intro .pl-auth-preview-title,
   .pl-auth--intro .pl-auth-match-card,
   .pl-auth--intro .pl-auth-secondary-card,
-  .pl-auth--intro .pl-auth-preview-foot,
+  .pl-auth--intro .pl-auth-preview-foot {
+    animation: none;
+  }
+
   .pl-auth--login .pl-auth-sent .pl-auth-title--sent,
   .pl-auth--login .pl-auth-sent .pl-auth-sent-copy,
   .pl-auth--login .pl-auth-sent .pl-auth-sent-actions,

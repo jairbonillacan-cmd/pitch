@@ -77,18 +77,33 @@ export function parseKickoffUtcMs(kickoffUtc: string): number {
   const normalized = ISO_NO_OFFSET_RE.test(trimmed) ? `${trimmed}Z` : trimmed;
   return Date.parse(normalized);
 }
+const MAX_CLOCK_FMT_CACHE = 32;
+const CLOCK_HOUR24_FMT_CACHE = new Map<string, Intl.DateTimeFormat>();
+
+function getClockHour24Formatter(timeZone: string): Intl.DateTimeFormat {
+  const cached = CLOCK_HOUR24_FMT_CACHE.get(timeZone);
+  if (cached) return cached;
+  const fmt = new Intl.DateTimeFormat("es-MX", {
+    timeZone,
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+  });
+  if (CLOCK_HOUR24_FMT_CACHE.size >= MAX_CLOCK_FMT_CACHE) {
+    const oldest = CLOCK_HOUR24_FMT_CACHE.keys().next().value;
+    if (oldest !== undefined) CLOCK_HOUR24_FMT_CACHE.delete(oldest);
+  }
+  CLOCK_HOUR24_FMT_CACHE.set(timeZone, fmt);
+  return fmt;
+}
+
 export function formatClockHour24(
   utcMs: number,
   timeZone: string = DEFAULT_PRE_MATCH_TIMEZONE,
 ): string {
   if (!Number.isFinite(utcMs)) return "--:--";
   const formatWithTz = (tz: string): string => {
-    const parts = new Intl.DateTimeFormat("es-MX", {
-      timeZone: tz,
-      hour: "2-digit",
-      minute: "2-digit",
-      hourCycle: "h23",
-    }).formatToParts(new Date(utcMs));
+    const parts = getClockHour24Formatter(tz).formatToParts(new Date(utcMs));
     const hour = parts.find((p) => p.type === "hour")?.value ?? "00";
     const minute = parts.find((p) => p.type === "minute")?.value ?? "00";
     return `${hour.padStart(2, "0")}:${minute.padStart(2, "0")}`;

@@ -419,6 +419,26 @@ const FULL_MONTHS_ES = [
   "Diciembre",
 ] as const;
 
+const MAX_CALENDAR_DAY_FMT_CACHE = 32;
+const CALENDAR_DAY_FMT_CACHE = new Map<string, Intl.DateTimeFormat>();
+
+function getCalendarDayFormatter(timeZone: string): Intl.DateTimeFormat {
+  const cached = CALENDAR_DAY_FMT_CACHE.get(timeZone);
+  if (cached) return cached;
+  const fmt = new Intl.DateTimeFormat("en-CA", {
+    timeZone,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  });
+  if (CALENDAR_DAY_FMT_CACHE.size >= MAX_CALENDAR_DAY_FMT_CACHE) {
+    const oldest = CALENDAR_DAY_FMT_CACHE.keys().next().value;
+    if (oldest !== undefined) CALENDAR_DAY_FMT_CACHE.delete(oldest);
+  }
+  CALENDAR_DAY_FMT_CACHE.set(timeZone, fmt);
+  return fmt;
+}
+
 export function formatCalendarDayIso(
   iso: string | null | undefined,
   timeZone: string = "America/Mexico_City",
@@ -429,12 +449,7 @@ export function formatCalendarDayIso(
   if (!Number.isFinite(ms)) return null;
   const d = new Date(ms);
   try {
-    const parts = new Intl.DateTimeFormat("en-CA", {
-      timeZone,
-      year: "numeric",
-      month: "2-digit",
-      day: "2-digit",
-    }).formatToParts(d);
+    const parts = getCalendarDayFormatter(timeZone).formatToParts(d);
     const y = parts.find((p) => p.type === "year")?.value;
     const m = parts.find((p) => p.type === "month")?.value;
     const day = parts.find((p) => p.type === "day")?.value;

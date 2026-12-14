@@ -3,7 +3,9 @@
 import React, {
   Suspense,
   lazy,
+  startTransition,
   useCallback,
+  useDeferredValue,
   useMemo,
   useRef,
   useState,
@@ -262,10 +264,40 @@ export function HomeClubView({
   const { setTodayOverride } = homeNav;
   const games = dataset.games;
   const isDesktop = useMediaQuery("(min-width: 1024px)", false);
+  const [detailPanelReady, setDetailPanelReady] = useState<boolean>(false);
   useSafeEffect(() => {
-    if (isDesktop) {
-      void loadHomeMatchDetailPanel();
+    if (!isDesktop) {
+      setDetailPanelReady(false);
+      return undefined;
     }
+    let cancelled = false;
+    let raf1: number | null = null;
+    let raf2: number | null = null;
+    let timer: number | null = null;
+    const activate = () => {
+      if (cancelled) return;
+      void loadHomeMatchDetailPanel();
+      startTransition(() => {
+        setDetailPanelReady(true);
+      });
+    };
+    if (typeof window !== "undefined" && typeof window.requestAnimationFrame === "function") {
+      raf1 = window.requestAnimationFrame(() => {
+        raf2 = window.requestAnimationFrame(activate);
+      });
+    } else if (typeof window !== "undefined") {
+      timer = window.setTimeout(activate, 0);
+    } else {
+      activate();
+    }
+    return () => {
+      cancelled = true;
+      if (typeof window !== "undefined") {
+        if (raf1 !== null) window.cancelAnimationFrame(raf1);
+        if (raf2 !== null) window.cancelAnimationFrame(raf2);
+        if (timer !== null) window.clearTimeout(timer);
+      }
+    };
   }, [isDesktop]);
   const urlMatchId = useSyncExternalStore(
     subscribeUrlSearch,
@@ -415,8 +447,18 @@ export function HomeClubView({
     [dayOptions, day],
   );
 
-  const dayGames = useMemo(() => gamesForSelection(games, day, today), [games, day, today]);
-  const visible = useMemo(() => filterGames(dayGames, sport, league), [dayGames, sport, league]);
+  const deferredDay = useDeferredValue(day);
+  const deferredSport = useDeferredValue(sport);
+  const deferredLeague = useDeferredValue(league);
+
+  const dayGames = useMemo(
+    () => gamesForSelection(games, deferredDay, today),
+    [games, deferredDay, today],
+  );
+  const visible = useMemo(
+    () => filterGames(dayGames, deferredSport, deferredLeague),
+    [dayGames, deferredSport, deferredLeague],
+  );
 
   const isUnlocked = useCallback(
     (pick: MatchPick, game: PlatformGame) => isPickUnlocked(pick, game.status, viewerRole),
@@ -482,11 +524,13 @@ export function HomeClubView({
     selectedLeagues.length;
 
   const resetModalFilters = useCallback(() => {
-    setStatusFilter("all");
-    setSignalFilter("all");
-    setSelectedCountries([]);
-    setSelectedLeagues([]);
-    setActivePinnedViewId(null);
+    startTransition(() => {
+      setStatusFilter("all");
+      setSignalFilter("all");
+      setSelectedCountries([]);
+      setSelectedLeagues([]);
+      setActivePinnedViewId(null);
+    });
   }, []);
 
   const matchesPinnedView = useCallback(
@@ -509,20 +553,22 @@ export function HomeClubView({
   const applyPinnedView = useCallback(
     (view: HomePinnedViewItem) => {
       void requestFullShell();
-      if (effectiveActivePinnedViewId === view.id) {
-        setActivePinnedViewId(null);
-        homeNav.pickSport(ALL);
-        setLeague(ALL);
-        setSignalFilter("all");
-        return;
-      }
-      setActivePinnedViewId(view.id);
-      homeNav.pickSport(parseHomeSportFilter(view.sport));
-      setLeague(parseHomeLeagueFilter(view.league));
-      setSignalFilter(signalFilterForPinnedView(view));
-      setStatusFilter("all");
-      setSelectedCountries([]);
-      setSelectedLeagues([]);
+      startTransition(() => {
+        if (effectiveActivePinnedViewId === view.id) {
+          setActivePinnedViewId(null);
+          homeNav.pickSport(ALL);
+          setLeague(ALL);
+          setSignalFilter("all");
+          return;
+        }
+        setActivePinnedViewId(view.id);
+        homeNav.pickSport(parseHomeSportFilter(view.sport));
+        setLeague(parseHomeLeagueFilter(view.league));
+        setSignalFilter(signalFilterForPinnedView(view));
+        setStatusFilter("all");
+        setSelectedCountries([]);
+        setSelectedLeagues([]);
+      });
     },
     [effectiveActivePinnedViewId, homeNav, requestFullShell, setLeague],
   );
@@ -688,17 +734,49 @@ export function HomeClubView({
     visible,
   ]);
 
+  const deferredSelectedGame = useDeferredValue(selectedGame);
+  const panelSelectedGame = deferredSelectedGame ?? selectedGame;
+
   const effectiveRightMode: "match" | "parlay" =
     rightMode === "match" && selectedGame !== null ? "match" : "parlay";
 
+  const handleBoardViewChange = useCallback((next: HomeBoardView) => {
+    startTransition(() => {
+      setBoardView(next);
+    });
+  }, []);
+
+  const handleStatusFilterChange = useCallback((next: MatchStatusFilter) => {
+    startTransition(() => {
+      setStatusFilter(next);
+    });
+  }, []);
+
+  const handleShowOddsChange = useCallback((next: boolean) => {
+    startTransition(() => {
+      setShowOdds(next);
+    });
+  }, []);
+
   const handleSelectDesktopGame = useCallback(
     (game: PlatformGame) => {
-      setSelectedMatchId(game.id);
-      setRightMode("match");
-      setAuraFromGame(game);
+      void loadHomeMatchDetailPanel();
       syncMatchQueryParam(game.id);
+      startTransition(() => {
+        setDetailPanelReady(true);
+        setSelectedMatchId(game.id);
+        setRightMode("match");
+        setAuraFromGame(game);
+      });
       if (desktopPaneRef.current) {
-        desktopPaneRef.current.scrollTop = 0;
+        const pane = desktopPaneRef.current;
+        if (typeof window !== "undefined" && typeof window.requestAnimationFrame === "function") {
+          window.requestAnimationFrame(() => {
+            pane.scrollTop = 0;
+          });
+        } else {
+          pane.scrollTop = 0;
+        }
       }
     },
     [setAuraFromGame],
@@ -706,9 +784,18 @@ export function HomeClubView({
 
   const handleOpenParlay = useCallback(() => {
     if (isDesktop) {
-      setRightMode((prev) => (prev === "parlay" && selectedGame !== null ? "match" : "parlay"));
+      startTransition(() => {
+        setRightMode((prev) => (prev === "parlay" && selectedGame !== null ? "match" : "parlay"));
+      });
       if (desktopPaneRef.current) {
-        desktopPaneRef.current.scrollTop = 0;
+        const pane = desktopPaneRef.current;
+        if (typeof window !== "undefined" && typeof window.requestAnimationFrame === "function") {
+          window.requestAnimationFrame(() => {
+            pane.scrollTop = 0;
+          });
+        } else {
+          pane.scrollTop = 0;
+        }
       }
       return;
     }
@@ -745,13 +832,13 @@ export function HomeClubView({
     }
     return getTrendingMatches({
       games,
-      sport,
-      league,
+      sport: deferredSport,
+      league: deferredLeague,
       today,
       liveIds,
       maxItems: 12,
     });
-  }, [games, sport, league, today, liveByGameId]);
+  }, [games, deferredSport, deferredLeague, today, liveByGameId]);
 
   const orderedChips = useMemo(() => {
     return trendGames.map((game) => {
@@ -785,7 +872,7 @@ export function HomeClubView({
       string,
       { total: number; live: number; upcoming: number; finished: number; fav: number; leagues: Set<string> }
     >();
-    const scopedGames = filterGames(games, sport, league);
+    const scopedGames = filterGames(games, deferredSport, deferredLeague);
     let anyLive = false;
     for (const g of scopedGames) {
       const entry = liveByGameId.get(g.id);
@@ -821,14 +908,14 @@ export function HomeClubView({
 
     const horizon30 = addDays(today, 30);
     const sortedDays = [...countsByDay.keys()].sort();
-    const nearFuture = sortedDays.filter((d) => d > day && d <= horizon30);
+    const nearFuture = sortedDays.filter((d) => d > deferredDay && d <= horizon30);
     const nextActionDay =
       nearFuture[0] ??
-      sortedDays.find((d) => d >= today && d <= horizon30 && d !== day) ??
-      sortedDays.find((d) => d > day) ??
-      sortedDays.find((d) => d !== day) ??
+      sortedDays.find((d) => d >= today && d <= horizon30 && d !== deferredDay) ??
+      sortedDays.find((d) => d > deferredDay) ??
+      sortedDays.find((d) => d !== deferredDay) ??
       null;
-    const selectedStats = countsByDay.get(day) ?? null;
+    const selectedStats = countsByDay.get(deferredDay) ?? null;
 
     return {
       countsByDay,
@@ -837,15 +924,17 @@ export function HomeClubView({
       selectedStats,
       legendLabel: boardView === "favorites" ? "Días con tus favoritos" : "Días con partidos",
     };
-  }, [boardView, day, favoriteLeagueSet, favoriteTeamSet, games, league, liveByGameId, sport, today, watchlistSet]);
+  }, [boardView, deferredDay, favoriteLeagueSet, favoriteTeamSet, games, deferredLeague, liveByGameId, deferredSport, today, watchlistSet]);
 
   const pickDay = useCallback(
     (d: DaySelection) => {
       void requestFullShell();
-      setDay(d);
-      setLeague(
-        league !== ALL && gamesForSelection(games, d, today).some((g) => g.league === league) ? league : ALL,
-      );
+      startTransition(() => {
+        setDay(d);
+        setLeague(
+          league !== ALL && gamesForSelection(games, d, today).some((g) => g.league === league) ? league : ALL,
+        );
+      });
     },
     [games, league, requestFullShell, setDay, setLeague, today],
   );
@@ -853,16 +942,18 @@ export function HomeClubView({
   const jumpDay = useCallback(
     (targetDay: string, resetFilters: boolean) => {
       void requestFullShell();
-      if (resetFilters) {
-        homeNav.resetFilters(targetDay);
-        return;
-      }
-      setDay(targetDay);
-      setLeague(
-        league !== ALL && gamesForSelection(games, targetDay, today).some((g) => g.league === league)
-          ? league
-          : ALL,
-      );
+      startTransition(() => {
+        if (resetFilters) {
+          homeNav.resetFilters(targetDay);
+          return;
+        }
+        setDay(targetDay);
+        setLeague(
+          league !== ALL && gamesForSelection(games, targetDay, today).some((g) => g.league === league)
+            ? league
+            : ALL,
+        );
+      });
     },
     [games, homeNav, league, requestFullShell, setDay, setLeague, today],
   );
@@ -892,23 +983,25 @@ export function HomeClubView({
       countries: string[];
       leagues: LeagueId[];
     }) => {
-      setStatusFilter(status);
-      setSignalFilter(signal);
-      setSelectedCountries(countries);
-      setSelectedLeagues(leagues);
-      setActivePinnedViewId(null);
+      startTransition(() => {
+        setStatusFilter(status);
+        setSignalFilter(signal);
+        setSelectedCountries(countries);
+        setSelectedLeagues(leagues);
+        setActivePinnedViewId(null);
+      });
     },
     [],
   );
 
-  const selectedHomeForm = selectedGame
-    ? (teamFormLookup.get(`${selectedGame.league}::${selectedGame.home.slug.toLowerCase()}`) ??
-      teamFormLookup.get(`${selectedGame.league}::${selectedGame.home.code.toLowerCase()}`) ??
+  const selectedHomeForm = panelSelectedGame
+    ? (teamFormLookup.get(`${panelSelectedGame.league}::${panelSelectedGame.home.slug.toLowerCase()}`) ??
+      teamFormLookup.get(`${panelSelectedGame.league}::${panelSelectedGame.home.code.toLowerCase()}`) ??
       null)
     : null;
-  const selectedAwayForm = selectedGame
-    ? (teamFormLookup.get(`${selectedGame.league}::${selectedGame.away.slug.toLowerCase()}`) ??
-      teamFormLookup.get(`${selectedGame.league}::${selectedGame.away.code.toLowerCase()}`) ??
+  const selectedAwayForm = panelSelectedGame
+    ? (teamFormLookup.get(`${panelSelectedGame.league}::${panelSelectedGame.away.slug.toLowerCase()}`) ??
+      teamFormLookup.get(`${panelSelectedGame.league}::${panelSelectedGame.away.code.toLowerCase()}`) ??
       null)
     : null;
 
@@ -944,7 +1037,7 @@ export function HomeClubView({
 
             <HomeBoardBar
               boardView={boardView}
-              onBoardViewChange={setBoardView}
+              onBoardViewChange={handleBoardViewChange}
               day={day}
               today={today}
               prevDayOption={prevDayOption}
@@ -952,13 +1045,13 @@ export function HomeClubView({
               onPickDay={pickDay}
               calendarEventDays={calendarEventDays}
               statusFilter={statusFilter}
-              onStatusFilterChange={setStatusFilter}
+              onStatusFilterChange={handleStatusFilterChange}
               liveVisibleCount={liveVisibleCount}
               activeModalFilterCount={activeModalFilterCount}
               filtersOpen={filtersOpen}
               onOpenFilters={handleOpenFilters}
               showOdds={showOdds}
-              onShowOddsChange={setShowOdds}
+              onShowOddsChange={handleShowOddsChange}
               onRequestFullShell={handleRequestFullShell}
               parlayCount={parlayLegsCount}
               parlayActive={isDesktop && effectiveRightMode === "parlay"}
@@ -1062,11 +1155,11 @@ export function HomeClubView({
                     disabled={!selectedGame}
                     data-home-right-mode="match"
                     className={`pl-home-md-mode-btn ${effectiveRightMode === "match" ? "is-active" : ""}`.trim()}
-                    onClick={() => setRightMode("match")}
+                    onClick={() => startTransition(() => setRightMode("match"))}
                     onKeyDown={(e) => {
                       if (e.key === "ArrowRight" || e.key === "End") {
                         e.preventDefault();
-                        setRightMode("parlay");
+                        startTransition(() => setRightMode("parlay"));
                         document.getElementById("home-right-mode-parlay")?.focus();
                       }
                     }}
@@ -1085,11 +1178,11 @@ export function HomeClubView({
                     tabIndex={effectiveRightMode === "parlay" ? 0 : -1}
                     data-home-right-mode="parlay"
                     className={`pl-home-md-mode-btn ${effectiveRightMode === "parlay" ? "is-active" : ""}`.trim()}
-                    onClick={() => setRightMode("parlay")}
+                    onClick={() => startTransition(() => setRightMode("parlay"))}
                     onKeyDown={(e) => {
                       if ((e.key === "ArrowLeft" || e.key === "Home") && selectedGame) {
                         e.preventDefault();
-                        setRightMode("match");
+                        startTransition(() => setRightMode("match"));
                         document.getElementById("home-right-mode-match")?.focus();
                       }
                     }}
@@ -1106,7 +1199,7 @@ export function HomeClubView({
                 </div>
 
                 <div className="pl-home-md-panels-stack">
-                  {selectedGame ? (
+                  {panelSelectedGame ? (
                     <div
                       role="tabpanel"
                       aria-labelledby="home-right-mode-match"
@@ -1115,19 +1208,23 @@ export function HomeClubView({
                     >
                       {effectiveRightMode === "match" ? (
                         <div className="pl-home-md-mode-panel-inner">
-                          <Suspense fallback={<HomeMatchDetailFallback />}>
-                            <LazyHomeMatchDetailPanel
-                              game={selectedGame}
-                              liveEntry={liveByGameId.get(selectedGame.id)}
-                              isWatched={watchlistSet.has(selectedGame.id)}
-                              onToggleWatchlist={toggleWatchlistGame}
-                              parlayPickIds={parlayPickIds}
-                              onToggleParlay={handleToggleParlayPick}
-                              onSealPick={handleSealPick}
-                              homeFormFallback={selectedHomeForm}
-                              awayFormFallback={selectedAwayForm}
-                            />
-                          </Suspense>
+                          {detailPanelReady ? (
+                            <Suspense fallback={<HomeMatchDetailFallback />}>
+                              <LazyHomeMatchDetailPanel
+                                game={panelSelectedGame}
+                                liveEntry={liveByGameId.get(panelSelectedGame.id)}
+                                isWatched={watchlistSet.has(panelSelectedGame.id)}
+                                onToggleWatchlist={toggleWatchlistGame}
+                                parlayPickIds={parlayPickIds}
+                                onToggleParlay={handleToggleParlayPick}
+                                onSealPick={handleSealPick}
+                                homeFormFallback={selectedHomeForm}
+                                awayFormFallback={selectedAwayForm}
+                              />
+                            </Suspense>
+                          ) : (
+                            <HomeMatchDetailFallback />
+                          )}
                         </div>
                       ) : null}
                     </div>

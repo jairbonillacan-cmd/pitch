@@ -1,0 +1,329 @@
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import React from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { HomeClubView } from "../src/platform/club/home/HomeClubView";
+import { todayId } from "../src/platform/club/home/home-model";
+import { kickoffLabel } from "../src/platform/club/CommunityClubView";
+import { kickoffShortLabel } from "../src/platform/club/SocialPostCard";
+import { formatClockHour24 } from "../src/platform/club/match/pre-match-logic";
+import { PicksFinderClubView } from "../src/platform/club/PicksFinderView";
+import { formatDayHeadingEs } from "../src/platform/components/DailyResultsCalendar";
+import { supportsTopLayerExit } from "../src/platform/components/TopLayerModalDialog";
+import { PlatformProvider } from "../src/platform/platform-provider";
+import { LandingSurface } from "../src/platform/public/LandingSurface";
+import {
+  PUBLIC_MPA_SPECULATION_RULES,
+  PublicSiteShell,
+  shouldEmitPublicSpeculationRules,
+} from "../src/platform/public/PublicSiteShell";
+import { formatCalendarDayIso } from "../src/platform/record-stats";
+import { STORY_DATASET } from "../src/platform/story-fixtures";
+
+const THIS_DIR = path.dirname(fileURLToPath(import.meta.url));
+const REPO_ROOT = path.resolve(THIS_DIR, "../../..");
+
+function readRepoFile(relPath: string): string {
+  return fs.readFileSync(path.join(REPO_ROOT, relPath), "utf8");
+}
+
+afterEach(() => {
+  vi.restoreAllMocks();
+});
+
+describe("Frente C · Perf runtime, hidratación, INP, animaciones y navegación", () => {
+  it("detiene la tormenta de prefetch en mount y usa React.lazy en ExpiredPassGate sin romper la reevaluación cliente", () => {
+    const src = readRepoFile("apps/web/src/client/club-shell-bridge.tsx");
+
+    expect(src).not.toContain("PRIMARY_ROUTES");
+    expect(src).not.toContain("mountPrefetchRef");
+    expect(src).not.toContain(".prefetch(");
+    expect(src).toContain("lazy(");
+    expect(src).toContain('import("@pitchlab/ui/expired-pass")');
+    expect(src).toContain("<Suspense");
+    expect(src).toContain("if (expiredPassGate && !isAllowedRecoveryPath(pathname))");
+  });
+
+  it("difiere /api/shell/extend post-LCP (>= 2500 ms o primera interacción) con priority low y cortes de 50 ms con scheduler.yield", () => {
+    const src = readRepoFile("apps/web/src/client/platform-client-bridge.tsx");
+
+    expect(src).toContain("export const BACKGROUND_SHELL_IDLE_DELAY_MS = 2_500;");
+    expect(src).toContain("export const LONG_TASK_BUDGET_MS = 50;");
+    expect(src).toContain('priority: background ? "low" : "auto"');
+    expect(src).toContain("scheduler.yield");
+    expect(src).toContain("scheduler.postTask");
+    expect(src).toContain("window.setTimeout(resolve, 0)");
+    expect(src).toContain('["pointerdown", "keydown", "scroll", "touchstart"]');
+    expect(src).toContain("{ passive: true, once: true }");
+    expect(src).toContain("armPostLcpDeferral");
+    expect(src).toContain("performance.now() >= deadline");
+  });
+
+  it("difiere el chunk lazy HomeMatchDetailPanel tras el primer paint y envuelve filtros/selección en startTransition y useDeferredValue", () => {
+    const src = readRepoFile("packages/ui/src/platform/club/home/HomeClubView.tsx");
+
+    expect(src).toContain("detailPanelReady");
+    expect(src).toContain("window.requestAnimationFrame");
+    expect(src).toContain("startTransition");
+    expect(src).toContain("useDeferredValue");
+    expect(src).toContain("panelSelectedGame");
+    expect(src).toContain("handleBoardViewChange");
+    expect(src).toContain("handleStatusFilterChange");
+    expect(src).toContain("handleShowOddsChange");
+    expect(src).not.toMatch(/\buse(?:Layout)?Effect\s*\(/);
+
+    const html = renderToStaticMarkup(
+      <PlatformProvider dataset={STORY_DATASET} initialRole="member">
+        <HomeClubView initialToday="2026-11-27" />
+      </PlatformProvider>,
+    );
+    expect(html).toContain("data-home-master-detail");
+    expect(html).toContain("data-home-master-list");
+    expect(html).toContain("data-home-detail-pane");
+  });
+
+  it("elimina el fetch duplicado de /api/picks/screener en mount con SSR y usa startTransition en cambios de tab y filtros", () => {
+    const src = readRepoFile("packages/ui/src/platform/club/PicksFinderView.tsx");
+
+    expect(src).toContain("hasInitialSsrCatalogs");
+    expect(src).toContain("isInitialDefaultQuery");
+    expect(src).toContain("shouldFetchScreenerPage");
+    expect(src).toContain("enabled: shouldFetchScreenerPage");
+    expect(src).toContain("handleSelectTiming");
+    expect(src).toContain("startTransition");
+    expect(src).toContain("window.requestAnimationFrame");
+    expect(src).not.toMatch(/\buse(?:Layout)?Effect\s*\(/);
+
+    const html = renderToStaticMarkup(
+      <PlatformProvider dataset={STORY_DATASET} initialRole="member">
+        <PicksFinderClubView initialCatalogs={{}} initialPicksOfTheDay={[]} />
+      </PlatformProvider>,
+    );
+    expect(html).toContain("Explorar picks");
+    expect(html).toContain("data-screener-timing");
+  });
+
+  it("elimina forced reflow de TopLayerModalDialog y reduce delay de desmontaje de CommandPaletteModal a 120 ms", () => {
+    const dialogSrc = readRepoFile("packages/ui/src/platform/components/TopLayerModalDialog.tsx");
+    const cmdkSrc = readRepoFile("packages/ui/src/platform/components/CommandPaletteModal.tsx");
+
+    expect(dialogSrc).not.toContain("appendChild(probe)");
+    expect(dialogSrc).not.toContain("getComputedStyle(");
+    expect(dialogSrc).not.toContain('createElement("div")');
+    expect(dialogSrc).toContain('window.CSS?.supports?.("overlay", "auto")');
+    expect(dialogSrc).toContain('window.CSS?.supports?.("transition-behavior", "allow-discrete")');
+
+    expect(supportsTopLayerExit()).toBe(false);
+
+    expect(cmdkSrc).toContain("setRendered(false), 120");
+    expect(cmdkSrc).not.toContain("setRendered(false), 240");
+    expect(cmdkSrc).toContain("startTransition");
+  });
+
+  it("retira filter: blur de transiciones de ruta y elimina opacity: 0 bloqueante de LCP en login-motion.css", () => {
+    const v4Css = readRepoFile("apps/web/app/pitchlab-v4.css");
+    const homeCss = readRepoFile("apps/web/app/club-home.css");
+    const shellCss = readRepoFile("apps/web/app/shell-ergonomics.css");
+    const loginCss = readRepoFile("apps/web/app/login-motion.css");
+
+    const pageEnterMatch = v4Css.match(/@keyframes pl-page-enter\s*\{[\s\S]*?\}\s*\}/);
+    const softRevealMatch = v4Css.match(/@keyframes pl-soft-reveal\s*\{[\s\S]*?\}\s*\}/);
+    const softBusyMatches = v4Css.match(/\.pl-soft-busy[\s\S]*?\}/g) ?? [];
+
+    expect(pageEnterMatch).not.toBeNull();
+    expect(softRevealMatch).not.toBeNull();
+    expect(softBusyMatches.length).toBeGreaterThanOrEqual(2);
+    expect(pageEnterMatch![0]).not.toContain("filter:");
+    expect(pageEnterMatch![0]).not.toContain("blur(");
+    expect(softRevealMatch![0]).not.toContain("filter:");
+    expect(softRevealMatch![0]).not.toContain("blur(");
+    for (const block of softBusyMatches) {
+      expect(block).not.toContain("filter:");
+      expect(block).not.toContain("blur(");
+    }
+
+    expect(v4Css).toContain(".locked-redact");
+    expect(v4Css).toContain(".pl-prog-img");
+
+    expect(homeCss).not.toContain("blur(3px)");
+    expect(shellCss).not.toContain("blur(3px)");
+
+    const introRiseMatch = loginCss.match(/@keyframes pl-login-intro-rise\s*\{[\s\S]*?\}\s*\}/);
+    const introDropMatch = loginCss.match(/@keyframes pl-login-intro-drop\s*\{[\s\S]*?\}\s*\}/);
+    const introSheetMatch = loginCss.match(/@keyframes pl-login-intro-sheet\s*\{[\s\S]*?\}\s*\}/);
+
+    expect(introRiseMatch).not.toBeNull();
+    expect(introDropMatch).not.toBeNull();
+    expect(introSheetMatch).not.toBeNull();
+    expect(introRiseMatch![0]).not.toContain("opacity");
+    expect(introDropMatch![0]).not.toContain("opacity");
+    expect(introSheetMatch![0]).not.toContain("opacity");
+    expect(loginCss).not.toContain(".pl-auth--intro .pl-auth-split .psplit-legend");
+    expect(loginCss).not.toMatch(
+      /\.pl-auth--intro[^{]*\{[^}]*animation(?:-name)?:\s*pl-login-(?:rise|drop|sheet|fade)\b/,
+    );
+  });
+
+  it("aplica content-visibility: auto + contain-intrinsic-size + fallback @supports not debajo del pliegue en las 6 hojas CSS", () => {
+    const cssFiles = [
+      "apps/web/app/landing.css",
+      "apps/web/app/league-hub.css",
+      "apps/web/app/momios-compare.css",
+      "apps/web/app/editorial-verificacion.css",
+      "apps/web/app/team-profile.css",
+      "apps/web/app/alerts-referees.css",
+    ] as const;
+
+    for (const relPath of cssFiles) {
+      const css = readRepoFile(relPath);
+      expect(css, relPath).toContain("content-visibility: auto;");
+      expect(css, relPath).toContain("contain-intrinsic-size:");
+      expect(css, relPath).toContain("@supports not (content-visibility: auto)");
+      expect(css, relPath).toContain("contain: layout style paint;");
+      expect(css, relPath).not.toMatch(/backdrop-filter/i);
+      expect(css, relPath).not.toMatch(/transition[^;{}]*box-shadow/i);
+      expect(css, relPath).not.toMatch(/sofascore/i);
+    }
+  });
+
+  it("cachea Intl.DateTimeFormat por zona horaria en los 6 módulos calientes", () => {
+    const spy = vi.spyOn(Intl, "DateTimeFormat");
+    const fixedDate = new Date("2026-11-27T18:30:00Z");
+    const fixedIso = "2026-11-27T18:30:00Z";
+    const fixedMs = fixedDate.getTime();
+
+    spy.mockClear();
+    const t1 = todayId("Asia/Tokyo", fixedDate);
+    const t2 = todayId("Asia/Tokyo", fixedDate);
+    const t3 = todayId("Asia/Tokyo", fixedDate);
+    expect(t1).toBe("2026-11-28");
+    expect(t2).toBe(t1);
+    expect(t3).toBe(t1);
+    expect(spy.mock.calls.length).toBeLessThanOrEqual(1);
+
+    spy.mockClear();
+    const s1 = kickoffShortLabel(fixedIso, "Europe/Madrid");
+    const s2 = kickoffShortLabel(fixedIso, "Europe/Madrid");
+    const s3 = kickoffShortLabel(fixedIso, "Europe/Madrid");
+    expect(s1.length).toBeGreaterThan(4);
+    expect(s2).toBe(s1);
+    expect(s3).toBe(s1);
+    expect(spy.mock.calls.length).toBeLessThanOrEqual(2);
+
+    spy.mockClear();
+    const c1 = kickoffLabel(fixedIso, "Europe/London");
+    const c2 = kickoffLabel(fixedIso, "Europe/London");
+    const c3 = kickoffLabel(fixedIso, "Europe/London");
+    expect(c1.length).toBeGreaterThan(4);
+    expect(c2).toBe(c1);
+    expect(c3).toBe(c1);
+    expect(spy.mock.calls.length).toBeLessThanOrEqual(1);
+
+    spy.mockClear();
+    const h1 = formatClockHour24(fixedMs, "America/Bogota");
+    const h2 = formatClockHour24(fixedMs, "America/Bogota");
+    const h3 = formatClockHour24(fixedMs, "America/Bogota");
+    expect(h1).toBe("13:30");
+    expect(h2).toBe(h1);
+    expect(h3).toBe(h1);
+    expect(spy.mock.calls.length).toBeLessThanOrEqual(1);
+
+    spy.mockClear();
+    const d1 = formatCalendarDayIso(fixedIso, "Pacific/Auckland");
+    const d2 = formatCalendarDayIso(fixedIso, "Pacific/Auckland");
+    const d3 = formatCalendarDayIso(fixedIso, "Pacific/Auckland");
+    expect(d1).toBe("2026-11-28");
+    expect(d2).toBe(d1);
+    expect(d3).toBe(d1);
+    expect(spy.mock.calls.length).toBeLessThanOrEqual(1);
+
+    spy.mockClear();
+    const e1 = formatDayHeadingEs("2026-11-27");
+    const e2 = formatDayHeadingEs("2026-11-27");
+    const e3 = formatDayHeadingEs("2026-11-28");
+    expect(e1.length).toBeGreaterThan(5);
+    expect(e2).toBe(e1);
+    expect(e3.length).toBeGreaterThan(5);
+    expect(spy.mock.calls.length).toBeLessThanOrEqual(1);
+  });
+
+  it("corrige fetchPriority en LandingSurface sin combinar fetchPriority high con loading lazy", () => {
+    const html = renderToStaticMarkup(<LandingSurface dataset={STORY_DATASET} />);
+    const darkImgMatch = html.match(
+      /<img[^>]*class="only-dark"[^>]*src="\/landing\/parallax-stadium-bg\.webp"[^>]*>/,
+    );
+    const lightImgMatch = html.match(
+      /<img[^>]*class="only-light"[^>]*src="\/landing\/parallax-hero-light\.webp"[^>]*>/,
+    );
+    const phonesImgMatch = html.match(/<img[^>]*src="\/landing\/app-phones\.webp"[^>]*>/);
+
+    expect(darkImgMatch).not.toBeNull();
+    expect(lightImgMatch).not.toBeNull();
+    expect(phonesImgMatch).not.toBeNull();
+
+    expect(darkImgMatch![0]).toMatch(/fetchpriority="high"/i);
+    expect(darkImgMatch![0]).not.toMatch(/loading="lazy"/i);
+
+    expect(lightImgMatch![0]).toMatch(/fetchpriority="low"/i);
+    expect(lightImgMatch![0]).not.toMatch(/fetchpriority="high"/i);
+
+    expect(phonesImgMatch![0]).toMatch(/fetchpriority="high"/i);
+    expect(phonesImgMatch![0]).not.toMatch(/loading="lazy"/i);
+  });
+
+  it("emite speculationrules MPA únicamente en rutas públicas estáticas y excluye rutas sensibles y SPA /app", () => {
+    expect(shouldEmitPublicSpeculationRules("/", "pl-lp--landing")).toBe(true);
+    expect(shouldEmitPublicSpeculationRules("/motores")).toBe(true);
+    expect(shouldEmitPublicSpeculationRules("/resultados")).toBe(true);
+    expect(shouldEmitPublicSpeculationRules(undefined, "pl-lp--legal")).toBe(true);
+
+    expect(shouldEmitPublicSpeculationRules("/precio", "pl-lp--precio")).toBe(false);
+    expect(shouldEmitPublicSpeculationRules(undefined)).toBe(false);
+
+    const homeHtml = renderToStaticMarkup(
+      <PublicSiteShell activePath="/" className="pl-lp--landing">
+        <p>Inicio</p>
+      </PublicSiteShell>,
+    );
+    const scriptMatch = homeHtml.match(
+      /<script type="speculationrules">([\s\S]*?)<\/script>/,
+    );
+    expect(scriptMatch).not.toBeNull();
+    const parsed = JSON.parse(scriptMatch![1]!);
+    expect(parsed).toEqual(PUBLIC_MPA_SPECULATION_RULES);
+    expect(parsed.prefetch[0].eagerness).toBe("moderate");
+
+    const serialized = JSON.stringify(parsed.prefetch[0].where);
+    for (const excluded of [
+      "/logout",
+      "/logout/*",
+      "/api",
+      "/api/*",
+      "/app",
+      "/app/*",
+      "/login",
+      "/login/*",
+      "/signup",
+      "/signup/*",
+      "[rel~=nofollow]",
+    ]) {
+      expect(serialized).toContain(excluded);
+    }
+
+    const precioHtml = renderToStaticMarkup(
+      <PublicSiteShell activePath="/precio" className="pl-lp--precio">
+        <p>Precio</p>
+      </PublicSiteShell>,
+    );
+    expect(precioHtml).not.toContain("speculationrules");
+
+    const dynamicPublicHtml = renderToStaticMarkup(
+      <PublicSiteShell>
+        <p>Dinámica</p>
+      </PublicSiteShell>,
+    );
+    expect(dynamicPublicHtml).not.toContain("speculationrules");
+  });
+});

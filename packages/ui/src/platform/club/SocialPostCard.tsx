@@ -54,6 +54,38 @@ export function isPlainClick(e: React.MouseEvent<HTMLAnchorElement>): boolean {
 }
 
 const DEFAULT_CARD_TIMEZONE = "America/Mexico_City";
+const MAX_CARD_FMT_CACHE = 32;
+const CARD_KICKOFF_FMT_CACHE = new Map<
+  string,
+  { readonly date: Intl.DateTimeFormat; readonly time: Intl.DateTimeFormat }
+>();
+
+function getCardKickoffFormatters(timeZone: string): {
+  readonly date: Intl.DateTimeFormat;
+  readonly time: Intl.DateTimeFormat;
+} {
+  const cached = CARD_KICKOFF_FMT_CACHE.get(timeZone);
+  if (cached) return cached;
+  const entry = {
+    date: new Intl.DateTimeFormat("es-MX", {
+      day: "numeric",
+      month: "short",
+      timeZone,
+    }),
+    time: new Intl.DateTimeFormat("es-MX", {
+      hour: "2-digit",
+      minute: "2-digit",
+      hourCycle: "h23",
+      timeZone,
+    }),
+  };
+  if (CARD_KICKOFF_FMT_CACHE.size >= MAX_CARD_FMT_CACHE) {
+    const oldest = CARD_KICKOFF_FMT_CACHE.keys().next().value;
+    if (oldest !== undefined) CARD_KICKOFF_FMT_CACHE.delete(oldest);
+  }
+  CARD_KICKOFF_FMT_CACHE.set(timeZone, entry);
+  return entry;
+}
 
 export function kickoffShortLabel(iso?: string, timeZone?: string): string {
   if (!iso) return "";
@@ -61,36 +93,12 @@ export function kickoffShortLabel(iso?: string, timeZone?: string): string {
   if (Number.isNaN(d.getTime())) return "";
   const tz = timeZone || DEFAULT_CARD_TIMEZONE;
   try {
-    const datePart = new Intl.DateTimeFormat("es-MX", {
-      day: "numeric",
-      month: "short",
-      timeZone: tz,
-    })
-      .format(d)
-      .replace(/\./g, "");
-    const timePart = new Intl.DateTimeFormat("es-MX", {
-      hour: "2-digit",
-      minute: "2-digit",
-      hourCycle: "h23",
-      timeZone: tz,
-    }).format(d);
-    return `${datePart} ${timePart}`;
+    const { date, time } = getCardKickoffFormatters(tz);
+    return `${date.format(d).replace(/\./g, "")} ${time.format(d)}`;
   } catch (err) {
     void err;
-    const datePart = new Intl.DateTimeFormat("es-MX", {
-      day: "numeric",
-      month: "short",
-      timeZone: DEFAULT_CARD_TIMEZONE,
-    })
-      .format(d)
-      .replace(/\./g, "");
-    const timePart = new Intl.DateTimeFormat("es-MX", {
-      hour: "2-digit",
-      minute: "2-digit",
-      hourCycle: "h23",
-      timeZone: DEFAULT_CARD_TIMEZONE,
-    }).format(d);
-    return `${datePart} ${timePart}`;
+    const { date, time } = getCardKickoffFormatters(DEFAULT_CARD_TIMEZONE);
+    return `${date.format(d).replace(/\./g, "")} ${time.format(d)}`;
   }
 }
 

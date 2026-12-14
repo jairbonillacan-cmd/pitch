@@ -73,6 +73,7 @@ export function LandingSurface({
               sizes={HERO_BG_SIZES}
               width={1480}
               height={833}
+              fetchPriority="high"
               decoding="async"
               alt=""
             />
@@ -83,6 +84,7 @@ export function LandingSurface({
               sizes={HERO_BG_SIZES}
               width={1200}
               height={900}
+              fetchPriority="low"
               decoding="async"
               alt=""
             />

@@ -43,14 +43,29 @@ export function leagueRank(league: string): number {
   const i = LEAGUE_ORDER.indexOf(league);
   return i === -1 ? LEAGUE_ORDER.length : i;
 }
+const MAX_TODAY_FMT_CACHE = 32;
+const TODAY_ID_FMT_CACHE = new Map<string, Intl.DateTimeFormat>();
+
+function getTodayIdFormatter(timeZone: string): Intl.DateTimeFormat {
+  const cached = TODAY_ID_FMT_CACHE.get(timeZone);
+  if (cached) return cached;
+  const fmt = new Intl.DateTimeFormat("en-CA", {
+    timeZone,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  });
+  if (TODAY_ID_FMT_CACHE.size >= MAX_TODAY_FMT_CACHE) {
+    const oldest = TODAY_ID_FMT_CACHE.keys().next().value;
+    if (oldest !== undefined) TODAY_ID_FMT_CACHE.delete(oldest);
+  }
+  TODAY_ID_FMT_CACHE.set(timeZone, fmt);
+  return fmt;
+}
+
 export function todayId(timeZone: string, now: Date = new Date()): string {
   try {
-    return new Intl.DateTimeFormat("en-CA", {
-      timeZone,
-      year: "numeric",
-      month: "2-digit",
-      day: "2-digit",
-    }).format(now);
+    return getTodayIdFormatter(timeZone).format(now);
   } catch (err) {
     void err;
     return now.toISOString().slice(0, 10);

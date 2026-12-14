@@ -1662,4 +1662,21 @@ html[data-theme="light"] .pl-parallax-hero-bg img.only-light {
   .pl-clean-method-grid { gap: 64px; }
   .pl-matchday-analysis { padding: 40px 44px 44px; gap: 44px; }
 }
+
+.pl-lp--landing .pl-clean-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 620px;
+}
+
+.pl-lp--landing .pl-clean-closing {
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 420px;
+}
+
+@supports not (content-visibility: auto) {
+  .pl-lp--landing .pl-clean-section,
+  .pl-lp--landing .pl-clean-closing {
+    contain: layout style paint;
+  }
+}
 }
