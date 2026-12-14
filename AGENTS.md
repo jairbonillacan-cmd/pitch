@@ -14,7 +14,19 @@ Toda pantalla, componente, estilo, landing o demo visual de PitchLab sigue estas
 - **Skills de diseño**, cárgalos antes de escribir código:
   - `stageshow`: UI simulada del producto para la landing, heroes, tarjetas de features y demos animadas.
   - `prototype`: explorar una pantalla o flujo antes de construirlo.
-  - `modern-web-guidance`: guía obligatoria para HTML/CSS, modales, tablas, accesibilidad y web APIs en cliente.
+  - `modern-web-guidance`: guía obligatoria para HTML/CSS, modales, tablas, accesibilidad y web APIs en cliente. Política de compatibilidad y patrones adoptados en `ADR-066`.
+- **Skills de movimiento e interacción** (de `github.com/emilkowalski/skills`; aplica sus valores dentro de `ADR-065`):
+  - `animate`: crear una animación nueva.
+  - `review-animations`: revisar el movimiento de un cambio.
+  - `improve-animations`: auditar el movimiento de una zona y planear correcciones; solo lee.
+  - `animation-performance`: animaciones que pierden cuadros o al elegir qué propiedad animar.
+  - `choreograph`: entradas escalonadas y grupos que se mueven juntos.
+  - `gestures` y `interrupt-ui`: hojas, arrastre, deslizar para cerrar y animaciones interrumpibles.
+  - `remove-animations` y `find-animation-opportunities`: quitar movimiento que sobra o encontrar dónde falta.
+  - `fix-layout-shift`, `mobile-native` y `break-ui`: CLS, sensación nativa en móvil y prueba con datos extremos.
+  - `apple-design` y `emil-design-eng`: pulido de interacción al estándar *curado*.
+- **Skill de seguridad:** `security-audit` (de `github.com/cloudflare/security-audit-skill`). Usa el modo guía en cada PR que toque rutas API, autenticación, pagos o cabeceras. Usa el modo completo solo antes de un lanzamiento público o cuando se pida explícitamente. El proceso está en `ADR-067`.
+- Estas skills viven en `~/.claude/skills`, no en el repo. Si no están instaladas, sigue los ADR correspondientes.
 
 ## Servidor en vivo y ciclo de validación
 
