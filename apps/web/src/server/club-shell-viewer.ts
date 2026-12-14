@@ -266,8 +266,14 @@ export async function loadClubShellViewerState(
   };
 }
 
-export function yieldForStreamFlush(options?: { readonly force?: boolean }): Promise<void> {
-  if (!options?.force && hasWarmInitialShellCache()) {
+export function yieldForStreamFlush(options?: {
+  readonly force?: boolean;
+  readonly warm?: boolean;
+}): Promise<void> {
+  if (
+    !options?.force &&
+    (options?.warm === true || (options?.warm === undefined && hasWarmInitialShellCache()))
+  ) {
     return Promise.resolve().then(() => undefined);
   }
   return new Promise<void>((resolve) => {

@@ -37,6 +37,7 @@ import type {
   TeamVenueInfo,
 } from "@pitchlab/ui/team-profile";
 import {
+  getCachedFileMtimeMs,
   LEAGUE_LABELS,
   loadRawLeagueSnapshot,
   PRODUCT_LEAGUES,
@@ -257,14 +258,8 @@ const seasonResultsCache = new Map<string, { mtimeMs: number; entries: SeasonRes
 
 function loadSeasonResultsEntries(league: ProductLeague): SeasonResultEntry[] {
   const fullPath = path.join(resolveSnapshotsRoot(), league, "season-results.json");
-  if (!fs.existsSync(fullPath)) return [];
-
-  let mtimeMs = 0;
-  try {
-    mtimeMs = fs.statSync(fullPath).mtimeMs;
-  } catch {
-    return [];
-  }
+  const mtimeMs = getCachedFileMtimeMs(fullPath);
+  if (mtimeMs <= 0) return [];
 
   const cached = seasonResultsCache.get(fullPath);
   if (cached && cached.mtimeMs === mtimeMs) return cached.entries;
@@ -293,14 +288,8 @@ function loadSeasonResultsEntries(league: ProductLeague): SeasonResultEntry[] {
 function loadRecentHistoryEntries(league: ProductLeague): HistoryJsonlEntry[] {
   const filename = HISTORY_FILENAME_OVERRIDES[league] ?? `${league}.jsonl`;
   const fullPath = path.join(resolveHistoryRoot(), filename);
-  if (!fs.existsSync(fullPath)) return [];
-
-  let mtimeMs = 0;
-  try {
-    mtimeMs = fs.statSync(fullPath).mtimeMs;
-  } catch {
-    return [];
-  }
+  const mtimeMs = getCachedFileMtimeMs(fullPath);
+  if (mtimeMs <= 0) return [];
 
   const cached = historyCache.get(fullPath);
   if (cached && cached.mtimeMs === mtimeMs) return cached.entries;
@@ -1395,17 +1384,18 @@ const squadsCache = new Map<string, { mtimeMs: number; data: LeagueSquadsFile }>
 export function loadRawLeagueSquads(leagueRaw: string): LeagueSquadsFile | null {
   if (!isProductLeague(leagueRaw)) return null;
   const filePath = path.join(resolveSnapshotsRoot(), leagueRaw, "squads.json");
-  if (!fs.existsSync(filePath)) return null;
+  const mtimeMs = getCachedFileMtimeMs(filePath);
+  if (mtimeMs <= 0) return null;
   try {
-    const stat = fs.statSync(filePath);
     const cached = squadsCache.get(leagueRaw);
-    if (cached && cached.mtimeMs === stat.mtimeMs) return cached.data;
+    if (cached && cached.mtimeMs === mtimeMs) return cached.data;
     const raw = JSON.parse(fs.readFileSync(filePath, "utf8")) as unknown;
     const parsed = LeagueSquadsFileSchema.safeParse(raw);
     if (!parsed.success) return null;
-    squadsCache.set(leagueRaw, { mtimeMs: stat.mtimeMs, data: parsed.data });
+    squadsCache.set(leagueRaw, { mtimeMs, data: parsed.data });
     return parsed.data;
-  } catch {
+  } catch (err) {
+    void err;
     return null;
   }
 }
@@ -1959,10 +1949,50 @@ export interface ServerLeagueStandingsMeta {
   awayBySlug: Record<string, ServerStandingsSplitRow>;
 }
 
+const standingsMetaCache = new Map<
+  string,
+  { readonly stamp: string; readonly value: ServerLeagueStandingsMeta | null }
+>();
+
+function leagueStandingsMetaStamp(league: ProductLeague): string {
+  const root = resolveSnapshotsRoot();
+  const leagueDir = path.join(root, league);
+  const latestM = getCachedFileMtimeMs(path.join(leagueDir, "latest.json"));
+  const srM = getCachedFileMtimeMs(path.join(leagueDir, "season-results.json"));
+  const dirM = getCachedFileMtimeMs(leagueDir);
+  const histFilename = HISTORY_FILENAME_OVERRIDES[league] ?? `${league}.jsonl`;
+  const histM = getCachedFileMtimeMs(path.join(resolveHistoryRoot(), histFilename));
+  return `${root}|${league}|${latestM}|${srM}|${dirM}|${histM}`;
+}
+
+export function clearTeamProfileCachesForTests(): void {
+  historyCache.clear();
+  seasonResultsCache.clear();
+  squadsCache.clear();
+  standingsMetaCache.clear();
+  nbaPropsFileCache = null;
+}
+
+export function hasWarmLeagueStandingsMetaCache(leagueRaw: string): boolean {
+  if (!isProductLeague(leagueRaw)) return true;
+  const cached = standingsMetaCache.get(leagueRaw);
+  if (!cached) return false;
+  return cached.stamp === leagueStandingsMetaStamp(leagueRaw);
+}
+
 export function loadLeagueStandingsMeta(leagueRaw: string): ServerLeagueStandingsMeta | null {
   if (!isProductLeague(leagueRaw)) return null;
+  const stamp = leagueStandingsMetaStamp(leagueRaw);
+  const cached = standingsMetaCache.get(leagueRaw);
+  if (cached && cached.stamp === stamp) {
+    return cached.value;
+  }
+
   const snapshot = loadRawLeagueSnapshot(leagueRaw);
-  if (!snapshot || !snapshot.standings || snapshot.standings.length === 0) return null;
+  if (!snapshot || !snapshot.standings || snapshot.standings.length === 0) {
+    standingsMetaCache.set(leagueRaw, { stamp, value: null });
+    return null;
+  }
 
   const sport = toDisplaySport(sportForLeague(asLeagueId(leagueRaw)));
   const hasDraw = sportHasDraw(sport);
@@ -2117,5 +2147,7 @@ export function loadLeagueStandingsMeta(leagueRaw: string): ServerLeagueStanding
     }
   }
 
-  return { formBySlug, homeBySlug, awayBySlug };
+  const result: ServerLeagueStandingsMeta = { formBySlug, homeBySlug, awayBySlug };
+  standingsMetaCache.set(leagueRaw, { stamp, value: result });
+  return result;
 }

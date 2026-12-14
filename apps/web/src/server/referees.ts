@@ -1,6 +1,5 @@
 import fs from "node:fs";
 import path from "node:path";
-import { z } from "zod";
 import {
   canonicalGameHref,
   canonicalGameSlug,
@@ -14,6 +13,7 @@ import {
   type TeamSquadEntry,
 } from "@pitchlab/contracts";
 import {
+  getCachedFileMtimeMs,
   LEAGUE_LABELS,
   PRODUCT_LEAGUES,
   resolveSnapshotsRoot,
@@ -238,72 +238,15 @@ export interface RefereeSearchHit {
   readonly hasNextAssignment: boolean;
 }
 
-const RawRefereeStatsSchema = z.object({
-  country: z.string().optional(),
-  matches: z.number().int().nonnegative().optional(),
-  avgYellow: z.number().nonnegative().optional(),
-  avgRed: z.number().nonnegative().optional(),
-  avgPenalties: z.number().nonnegative().optional(),
-  avgFouls: z.number().nonnegative().optional(),
-  avgGoals: z.number().nonnegative().optional(),
-});
-
-const RawRefereeTeamSchema = z.object({
-  id: z.string().min(1),
-  name: z.string().min(1),
-  shortName: z.string().min(1),
-});
-
-const RawRefereeGameSchema = z.object({
-  id: z.string().min(1),
-  round: z.string().optional(),
-  startTime: z.string().min(8),
-  status: z.enum(["scheduled", "in_progress", "final", "postponed", "canceled"]),
-  home: RawRefereeTeamSchema,
-  away: RawRefereeTeamSchema,
-  venue: z.string().optional(),
-  referee: z.string().optional(),
-  result: z
-    .object({
-      home: z.number().int().nonnegative(),
-      away: z.number().int().nonnegative(),
-    })
-    .optional(),
-});
-
-const RawRefereeAnalysisSchema = z.object({
-  matchContext: z
-    .object({
-      referee: z.string().optional(),
-      refereeStats: RawRefereeStatsSchema.optional(),
-    })
-    .optional(),
-});
-
-const RawRefereeSnapshotSchema = z.object({
-  seasonLabel: z.string().optional(),
-  updatedAt: z.string().optional(),
-  games: z.array(RawRefereeGameSchema),
-  analyses: z.record(z.string(), RawRefereeAnalysisSchema).optional(),
-});
-
-const RawSeasonResultSchema = z.object({
-  id: z.string().optional(),
-  date: z.string().min(8),
-  startTime: z.string().optional(),
-  round: z.string().nullable().optional(),
-  homeTeam: z.string().min(1),
-  awayTeam: z.string().min(1),
-  homeScore: z.number().int().nonnegative(),
-  awayScore: z.number().int().nonnegative(),
-  referee: z.string().optional(),
-});
-
-const RawSeasonResultsFileSchema = z.object({
-  matches: z.array(RawSeasonResultSchema),
-});
-
-type RawRefereeStats = z.infer<typeof RawRefereeStatsSchema>;
+interface RawRefereeStats {
+  readonly country?: string;
+  readonly matches?: number;
+  readonly avgYellow?: number;
+  readonly avgRed?: number;
+  readonly avgPenalties?: number;
+  readonly avgFouls?: number;
+  readonly avgGoals?: number;
+}
 
 interface ObservedRefereeMatch {
   readonly dedupeKey: string;
@@ -385,12 +328,44 @@ const DATE_FMT_MX = new Intl.DateTimeFormat("es-MX", {
   year: "numeric",
 });
 
+interface CachedLeagueRefereeData {
+  readonly root: string;
+  readonly builtAtMs: number;
+  readonly data: {
+    readonly ranking: LeagueRefereeRankingResponse;
+    readonly matchesBySlug: Map<string, ObservedRefereeMatch[]>;
+  } | null;
+}
+
 let directoryCache: RefereeDirectoryCache | null = null;
+const leagueDataCache = new Map<ProductLeague, CachedLeagueRefereeData>();
 const squadsCache = new Map<string, { mtimeMs: number; file: LeagueSquadsFile }>();
 
 export function resetRefereesCacheForTests(): void {
   directoryCache = null;
+  leagueDataCache.clear();
   squadsCache.clear();
+}
+
+export function hasWarmLeagueRefereeRankingCache(
+  league: string,
+  nowMs: number = Date.now(),
+): boolean {
+  const normalized = league.trim().toLowerCase();
+  if (!isProductLeagueKey(normalized)) return true;
+  if (!isFootballRefereeLeague(normalized)) return true;
+  const root = resolveSnapshotsRoot();
+  if (
+    directoryCache &&
+    directoryCache.root === root &&
+    nowMs - directoryCache.builtAtMs < DIRECTORY_TTL_MS
+  ) {
+    return true;
+  }
+  const cached = leagueDataCache.get(normalized);
+  return Boolean(
+    cached && cached.root === root && nowMs - cached.builtAtMs < DIRECTORY_TTL_MS,
+  );
 }
 
 function round2(value: number): number {
@@ -600,26 +575,59 @@ function weightedLeaguePrior(
   return round2(weightedSum / weightTotal);
 }
 
+function isRecordObject(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function asNonNegInt(value: unknown): number | null {
+  return typeof value === "number" && Number.isInteger(value) && value >= 0 ? value : null;
+}
+
+function asNonNegFinite(value: unknown): number | undefined {
+  return typeof value === "number" && Number.isFinite(value) && value >= 0 ? value : undefined;
+}
+
+function parseRawRefereeStatsFast(raw: unknown): RawRefereeStats | undefined {
+  if (!isRecordObject(raw)) return undefined;
+  const matchesVal = raw.matches !== undefined ? asNonNegInt(raw.matches) : undefined;
+  if (raw.matches !== undefined && matchesVal === null) return undefined;
+  const stats: RawRefereeStats = {
+    ...(typeof raw.country === "string" ? { country: raw.country } : {}),
+    ...(matchesVal !== undefined && matchesVal !== null ? { matches: matchesVal } : {}),
+    ...(asNonNegFinite(raw.avgYellow) !== undefined ? { avgYellow: asNonNegFinite(raw.avgYellow) } : {}),
+    ...(asNonNegFinite(raw.avgRed) !== undefined ? { avgRed: asNonNegFinite(raw.avgRed) } : {}),
+    ...(asNonNegFinite(raw.avgPenalties) !== undefined ? { avgPenalties: asNonNegFinite(raw.avgPenalties) } : {}),
+    ...(asNonNegFinite(raw.avgFouls) !== undefined ? { avgFouls: asNonNegFinite(raw.avgFouls) } : {}),
+    ...(asNonNegFinite(raw.avgGoals) !== undefined ? { avgGoals: asNonNegFinite(raw.avgGoals) } : {}),
+  };
+  return stats;
+}
+
 function loadSeasonResultsScoreIndex(
   root: string,
   league: ProductLeague,
 ): Map<string, { readonly home: number; readonly away: number }> {
   const index = new Map<string, { readonly home: number; readonly away: number }>();
   const filePath = path.join(root, league, "season-results.json");
-  if (!fs.existsSync(filePath)) return index;
+  if (getCachedFileMtimeMs(filePath) <= 0) return index;
   try {
-    const parsed = RawSeasonResultsFileSchema.safeParse(
-      JSON.parse(fs.readFileSync(filePath, "utf8")),
-    );
-    if (!parsed.success) return index;
-    for (const m of parsed.data.matches) {
-      const day = m.date.slice(0, 10);
-      const hSlug = canonicalTeamAlias(m.homeTeam);
-      const aSlug = canonicalTeamAlias(m.awayTeam);
-      const score = { home: m.homeScore, away: m.awayScore };
+    const raw = JSON.parse(fs.readFileSync(filePath, "utf8")) as unknown;
+    if (!isRecordObject(raw) || !Array.isArray(raw.matches)) return index;
+    for (const item of raw.matches) {
+      if (!isRecordObject(item)) continue;
+      const date = typeof item.date === "string" && item.date.length >= 8 ? item.date : null;
+      const homeTeam = typeof item.homeTeam === "string" && item.homeTeam.length >= 1 ? item.homeTeam : null;
+      const awayTeam = typeof item.awayTeam === "string" && item.awayTeam.length >= 1 ? item.awayTeam : null;
+      const homeScore = asNonNegInt(item.homeScore);
+      const awayScore = asNonNegInt(item.awayScore);
+      if (!date || !homeTeam || !awayTeam || homeScore === null || awayScore === null) continue;
+      const day = date.slice(0, 10);
+      const hSlug = canonicalTeamAlias(homeTeam);
+      const aSlug = canonicalTeamAlias(awayTeam);
+      const score = { home: homeScore, away: awayScore };
       index.set(`${day}|${hSlug}|${aSlug}`, score);
-      if (m.id) {
-        index.set(m.id, score);
+      if (typeof item.id === "string" && item.id.length > 0) {
+        index.set(item.id, score);
       }
     }
   } catch (err) {
@@ -764,46 +772,85 @@ function buildLeagueRefereeData(
 
   for (const filePath of files) {
     try {
-      const parsed = RawRefereeSnapshotSchema.safeParse(
-        JSON.parse(fs.readFileSync(filePath, "utf8")),
-      );
-      if (!parsed.success) continue;
-      const snap = parsed.data;
-      if (snap.seasonLabel) season = snap.seasonLabel;
-      if (snap.updatedAt && snap.updatedAt > updatedAt) updatedAt = snap.updatedAt;
+      const rawSnap = JSON.parse(fs.readFileSync(filePath, "utf8")) as unknown;
+      if (!isRecordObject(rawSnap) || !Array.isArray(rawSnap.games)) continue;
+      if (typeof rawSnap.seasonLabel === "string" && rawSnap.seasonLabel.length > 0) {
+        season = rawSnap.seasonLabel;
+      }
+      if (typeof rawSnap.updatedAt === "string" && rawSnap.updatedAt > updatedAt) {
+        updatedAt = rawSnap.updatedAt;
+      }
+      const rawAnalyses = isRecordObject(rawSnap.analyses) ? rawSnap.analyses : null;
 
-      for (const game of snap.games) {
-        if (game.status === "canceled" || game.status === "postponed") continue;
-        const analysis = snap.analyses?.[game.id];
-        const rawRefName = (game.referee ?? analysis?.matchContext?.referee ?? "").trim();
+      for (const rawGame of rawSnap.games) {
+        if (!isRecordObject(rawGame)) continue;
+        const status = rawGame.status;
+        if (status !== "scheduled" && status !== "in_progress" && status !== "final") continue;
+        const gameId = typeof rawGame.id === "string" && rawGame.id.length >= 1 ? rawGame.id : null;
+        const startTime =
+          typeof rawGame.startTime === "string" && rawGame.startTime.length >= 8
+            ? rawGame.startTime
+            : null;
+        if (!gameId || !startTime) continue;
+
+        const analysisRaw = rawAnalyses ? rawAnalyses[gameId] : undefined;
+        const matchContextRaw =
+          isRecordObject(analysisRaw) && isRecordObject(analysisRaw.matchContext)
+            ? analysisRaw.matchContext
+            : null;
+        const gameRef = typeof rawGame.referee === "string" ? rawGame.referee : undefined;
+        const ctxRef =
+          matchContextRaw && typeof matchContextRaw.referee === "string"
+            ? matchContextRaw.referee
+            : undefined;
+        const rawRefName = (gameRef ?? ctxRef ?? "").trim();
         if (!rawRefName || !isSafePublicLabel(rawRefName)) continue;
         const refSlug = slugifyRefereeName(rawRefName);
         if (!refSlug || !parseCanonicalPublicSlug(refSlug)) continue;
 
-        const homeSlug = teamSlugFromId(game.home.id);
-        const awaySlug = teamSlugFromId(game.away.id);
-        const dateIso = normalizeIsoUtc(game.startTime);
+        if (!isRecordObject(rawGame.home) || !isRecordObject(rawGame.away)) continue;
+        const homeId = typeof rawGame.home.id === "string" && rawGame.home.id.length >= 1 ? rawGame.home.id : null;
+        const awayId = typeof rawGame.away.id === "string" && rawGame.away.id.length >= 1 ? rawGame.away.id : null;
+        const homeShort =
+          typeof rawGame.home.shortName === "string" && rawGame.home.shortName.length >= 1
+            ? rawGame.home.shortName
+            : null;
+        const awayShort =
+          typeof rawGame.away.shortName === "string" && rawGame.away.shortName.length >= 1
+            ? rawGame.away.shortName
+            : null;
+        if (!homeId || !awayId || !homeShort || !awayShort) continue;
+
+        const homeSlug = teamSlugFromId(homeId);
+        const awaySlug = teamSlugFromId(awayId);
+        const dateIso = normalizeIsoUtc(startTime);
         const dayKey = dateIso.slice(0, 10);
         const dedupeKey = `${league}|${dayKey}|${canonicalTeamAlias(homeSlug)}|${canonicalTeamAlias(awaySlug)}`;
 
+        let gameResult: { readonly home: number; readonly away: number } | null = null;
+        if (isRecordObject(rawGame.result)) {
+          const rHome = asNonNegInt(rawGame.result.home);
+          const rAway = asNonNegInt(rawGame.result.away);
+          if (rHome !== null && rAway !== null) {
+            gameResult = { home: rHome, away: rAway };
+          }
+        }
         const seasonScore =
-          scoreIndex.get(game.id) ??
+          scoreIndex.get(gameId) ??
           scoreIndex.get(`${dayKey}|${canonicalTeamAlias(homeSlug)}|${canonicalTeamAlias(awaySlug)}`) ??
           null;
-        const resolvedScore = game.result
-          ? { home: game.result.home, away: game.result.away }
-          : seasonScore;
+        const resolvedScore = gameResult ?? seasonScore;
         const resolvedStatus: "NS" | "LIVE" | "FT" =
-          game.status === "final" || resolvedScore !== null
+          status === "final" || resolvedScore !== null
             ? "FT"
-            : game.status === "in_progress"
+            : status === "in_progress"
               ? "LIVE"
               : "NS";
 
-        const homeTeam = sanitizeTeamLabel(game.home.shortName, homeSlug);
-        const awayTeam = sanitizeTeamLabel(game.away.shortName, awaySlug);
+        const homeTeam = sanitizeTeamLabel(homeShort, homeSlug);
+        const awayTeam = sanitizeTeamLabel(awayShort, awaySlug);
         const urlGame = {
-          id: game.id,
+          id: gameId,
           league,
           home: { slug: homeSlug, shortName: homeTeam, name: homeTeam },
           away: { slug: awaySlug, shortName: awayTeam, name: awayTeam },
@@ -818,8 +865,8 @@ function buildLeagueRefereeData(
           leagueLabel,
           dateIso,
           dateLabel: formatDateLabelEs(dateIso),
-          round: sanitizeOptionalLabel(game.round),
-          venue: sanitizeOptionalLabel(game.venue),
+          round: sanitizeOptionalLabel(typeof rawGame.round === "string" ? rawGame.round : null),
+          venue: sanitizeOptionalLabel(typeof rawGame.venue === "string" ? rawGame.venue : null),
           homeTeam,
           awayTeam,
           homeSlug,
@@ -846,7 +893,7 @@ function buildLeagueRefereeData(
           };
           accumulators.set(refSlug, acc);
         }
-        mergeStats(acc, analysis?.matchContext?.refereeStats);
+        mergeStats(acc, parseRawRefereeStatsFast(matchContextRaw?.refereeStats));
 
         const prevMatch = acc.gamesByKey.get(dedupeKey);
         if (!prevMatch || prevMatch.status !== "FT" || observedMatch.status === "FT") {
@@ -1018,6 +1065,23 @@ function buildLeagueRefereeData(
   };
 }
 
+function getLeagueRefereeData(
+  root: string,
+  league: ProductLeague,
+  nowMs: number = Date.now(),
+): {
+  readonly ranking: LeagueRefereeRankingResponse;
+  readonly matchesBySlug: Map<string, ObservedRefereeMatch[]>;
+} | null {
+  const cached = leagueDataCache.get(league);
+  if (cached && cached.root === root && nowMs - cached.builtAtMs < DIRECTORY_TTL_MS) {
+    return cached.data;
+  }
+  const built = buildLeagueRefereeData(root, league);
+  leagueDataCache.set(league, { root, builtAtMs: nowMs, data: built });
+  return built;
+}
+
 function getRefereeDirectory(): RefereeDirectoryCache {
   const root = resolveSnapshotsRoot();
   const nowMs = Date.now();
@@ -1043,7 +1107,7 @@ function getRefereeDirectory(): RefereeDirectoryCache {
 
   for (const league of PRODUCT_LEAGUES) {
     if (!isFootballRefereeLeague(league)) continue;
-    const built = buildLeagueRefereeData(root, league);
+    const built = getLeagueRefereeData(root, league, nowMs);
     if (!built) continue;
     rankingsByLeague.set(league, built.ranking);
 
@@ -1233,8 +1297,17 @@ export function loadLeagueRefereeRanking(league: string): LeagueRefereeRankingRe
   const normalized = league.trim().toLowerCase();
   if (!isProductLeagueKey(normalized)) return null;
   if (!isFootballRefereeLeague(normalized)) return null;
-  const directory = getRefereeDirectory();
-  return directory.rankingsByLeague.get(normalized) ?? null;
+  const root = resolveSnapshotsRoot();
+  const nowMs = Date.now();
+  if (
+    directoryCache &&
+    directoryCache.root === root &&
+    nowMs - directoryCache.builtAtMs < DIRECTORY_TTL_MS
+  ) {
+    return directoryCache.rankingsByLeague.get(normalized) ?? null;
+  }
+  const built = getLeagueRefereeData(root, normalized, nowMs);
+  return built?.ranking ?? null;
 }
 
 export function loadRefereeProfile(

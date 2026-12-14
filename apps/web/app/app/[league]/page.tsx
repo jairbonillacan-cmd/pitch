@@ -13,9 +13,19 @@ import { LeagueHubClubView } from "@pitchlab/ui/league-hub";
 import { LeagueHubSkeleton } from "@pitchlab/ui/route-skeletons";
 import { yieldForStreamFlush } from "../../../src/server/club-shell-viewer";
 import { loadLeagueNews } from "../../../src/server/league-news";
-import { loadLeagueHubGames, loadLeagueStandings } from "../../../src/server/platform-data";
-import { loadLeagueHubEnrichment } from "../../../src/server/standings-brackets";
-import { loadLeagueStandingsMeta } from "../../../src/server/team-profile";
+import {
+  hasWarmSingleLeagueCache,
+  loadLeagueHubGames,
+  loadLeagueStandings,
+} from "../../../src/server/platform-data";
+import {
+  hasWarmLeagueHubEnrichmentCache,
+  loadLeagueHubEnrichment,
+} from "../../../src/server/standings-brackets";
+import {
+  hasWarmLeagueStandingsMetaCache,
+  loadLeagueStandingsMeta,
+} from "../../../src/server/team-profile";
 import {
   PRODUCT_LEAGUES,
   type ProductLeague,
@@ -31,11 +41,16 @@ async function LeagueHubStreamContent({
 }: {
   league: ProductLeague;
 }): Promise<React.JSX.Element> {
-  await yieldForStreamFlush();
   const access = await getViewerAccess();
-  const [leagueGames, news, standingsMeta, initialStandings, enrichment] = await Promise.all([
-    loadLeagueHubGames(league, access.fullAccess),
-    loadLeagueNews(league, access.fullAccess),
+  const isWarm =
+    hasWarmSingleLeagueCache(league) &&
+    hasWarmLeagueStandingsMetaCache(league) &&
+    hasWarmLeagueHubEnrichmentCache(league, access.fullAccess);
+  await yieldForStreamFlush({ force: !isWarm, warm: isWarm });
+  const newsPromise = loadLeagueNews(league, access.fullAccess);
+  const [news, leagueGames, standingsMeta, initialStandings, enrichment] = await Promise.all([
+    newsPromise,
+    Promise.resolve().then(() => loadLeagueHubGames(league, access.fullAccess)),
     Promise.resolve().then(() => loadLeagueStandingsMeta(league)),
     Promise.resolve().then(() => loadLeagueStandings(league)),
     Promise.resolve().then(() => loadLeagueHubEnrichment(league, access.fullAccess)),

@@ -29,12 +29,24 @@ import {
   clearPlatformDataCachesForTests,
   getPlatformDataFilesStamp,
   hasWarmInitialShellCache,
+  hasWarmParlayStreamCache,
+  hasWarmSingleLeagueCache,
   loadExtendedShellSerializedBuffer,
   loadGamePreviewSerializedJson,
   loadInitialShellDatasetForAccess,
+  loadParlayStreamSupplementForAccess,
   loadScreenerApiSerializedBuffer,
   type ScreenerExtendedApiResponse,
 } from "../src/server/platform-data";
+import {
+  loadLeagueRefereeRanking,
+  resetRefereesCacheForTests,
+} from "../src/server/referees";
+import {
+  clearTeamProfileCachesForTests,
+  hasWarmLeagueStandingsMetaCache,
+  loadLeagueStandingsMeta,
+} from "../src/server/team-profile";
 import {
   buildRivalDefenseIndexCached,
   clearPropsExplorerCachesForTests,
@@ -387,6 +399,96 @@ describe("Frente A · Server, SSR y API performance optimizations", () => {
     expect(resultadosSrc).not.toContain("cookies(");
     expect(resultadosSrc).toContain("selectProjectedResultadosBoard");
     expect(resultadosSrc).toContain("RESULTADOS_INITIAL_BOARD_LIMIT = 36");
+  });
+
+  it("loads liga-mx referee ranking in O(1 league), caches standingsMeta, and forces macrotask flush when hub cache is cold", async () => {
+    resetRefereesCacheForTests();
+    clearTeamProfileCachesForTests();
+
+    const readSpy = vi.spyOn(fs, "readFileSync");
+    const ranking = loadLeagueRefereeRanking("liga-mx");
+    expect(ranking).not.toBeNull();
+    expect(ranking!.referees.length).toBeGreaterThan(0);
+
+    const otherLeagueReads = readSpy.mock.calls.filter(([fileArg]) => {
+      const normalized = String(fileArg).replace(/\\/g, "/");
+      return (
+        normalized.includes("/premier-league/") ||
+        normalized.includes("/la-liga/") ||
+        normalized.includes("/serie-a/")
+      );
+    });
+    expect(otherLeagueReads).toHaveLength(0);
+
+    const readsAfterFirstRef = readSpy.mock.calls.length;
+    const rankingCached = loadLeagueRefereeRanking("liga-mx");
+    expect(rankingCached?.referees.length).toBe(ranking?.referees.length);
+    expect(readSpy.mock.calls.length).toBe(readsAfterFirstRef);
+
+    expect(hasWarmLeagueStandingsMetaCache("liga-mx")).toBe(false);
+    const meta1 = loadLeagueStandingsMeta("liga-mx");
+    expect(hasWarmLeagueStandingsMetaCache("liga-mx")).toBe(true);
+    const readsAfterMeta1 = readSpy.mock.calls.length;
+    const meta2 = loadLeagueStandingsMeta("liga-mx");
+    expect(meta2).toEqual(meta1);
+    expect(readSpy.mock.calls.length).toBe(readsAfterMeta1);
+
+    loadInitialShellDatasetForAccess(true);
+    expect(hasWarmInitialShellCache()).toBe(true);
+    expect(hasWarmSingleLeagueCache("liga-mx")).toBe(false);
+
+    const order: string[] = [];
+    const forcedFlush = yieldForStreamFlush({ force: true, warm: false }).then(() => {
+      order.push("forced-flush");
+    });
+    Promise.resolve().then(() => {
+      order.push("microtask-1");
+      return Promise.resolve().then(() => {
+        order.push("microtask-2");
+      });
+    });
+    await forcedFlush;
+    expect(order).toEqual(["microtask-1", "microtask-2", "forced-flush"]);
+  });
+
+  it("builds hydrated <= 280 KB parlay stream supplement with caching and Cero-Fuga for visitors", () => {
+    clearPlatformDataCachesForTests();
+    expect(hasWarmParlayStreamCache(true)).toBe(false);
+
+    const memberSup = loadParlayStreamSupplementForAccess(true);
+    expect(hasWarmParlayStreamCache(true)).toBe(true);
+    expect(memberSup.isRedactedForVisitor).toBe(false);
+    expect(memberSup.games.length).toBeGreaterThan(0);
+
+    const memberBytes = Buffer.byteLength(JSON.stringify(memberSup), "utf8");
+    expect(memberBytes).toBeLessThanOrEqual(280 * 1024);
+
+    const sampleGame = memberSup.games[0]!;
+    expect(Array.isArray(sampleGame.markets)).toBe(true);
+    expect(Array.isArray(sampleGame.factors)).toBe(true);
+    if (sampleGame.picks[0]) {
+      expect(sampleGame.picks[0].gameId).toBe(sampleGame.id);
+      expect(typeof sampleGame.picks[0].fairAmerican).toBe("number");
+      expect(sampleGame.picks[0].matchLabel.length).toBeGreaterThan(0);
+    }
+
+    const memberSupCached = loadParlayStreamSupplementForAccess(true);
+    expect(memberSupCached).toBe(memberSup);
+
+    const visitorSup = loadParlayStreamSupplementForAccess(false);
+    expect(visitorSup.isRedactedForVisitor).toBe(true);
+    const visitorBytes = Buffer.byteLength(JSON.stringify(visitorSup), "utf8");
+    expect(visitorBytes).toBeLessThanOrEqual(280 * 1024);
+
+    for (const g of visitorSup.games) {
+      if (g.status === "FT") continue;
+      const hasOpenPromo = g.picks.some(
+        (p) => Boolean(p.isDailyOpenPromo) || Boolean(p.isTipsterWeeklyOpen),
+      );
+      if (!hasOpenPromo && g.x12) {
+        expect(g.x12).toEqual([0, 0, 0]);
+      }
+    }
   });
 });
 

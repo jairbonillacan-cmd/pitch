@@ -32,6 +32,7 @@ import type { ViewerIdentity } from "@pitchlab/ui/platform-provider";
 import type {
   MatchIntelligenceV5View,
   MatchOutlookSummary,
+  MatchPick,
   PaymentMode,
   PlatformDataset,
   PlatformGame,
@@ -54,7 +55,9 @@ import {
   projectShellGame,
   splitInitialShellDataset,
   withoutGameDetail,
+  type ExtendedShellGameWire,
   type ExtendedShellPayload,
+  type ExtendedShellPickWire,
 } from "./platform-shell-projection";
 
 export {
@@ -253,6 +256,15 @@ interface ScreenerBaseIndex {
   readonly unfilteredPicksOfTheDay: readonly CatalogPickItem[];
 }
 
+export interface ParlayStreamSupplement {
+  readonly games: readonly PlatformGame[];
+  readonly teams: NonNullable<PlatformDataset["teams"]>;
+  readonly dailyPromoPickId: string;
+  readonly tipsterWeeklyPickId: string;
+  readonly tipsterWeeklySlug: string;
+  readonly isRedactedForVisitor: boolean;
+}
+
 interface DatasetMemoBundle {
   value: PlatformDataset;
   stamp: string;
@@ -268,6 +280,8 @@ interface DatasetMemoBundle {
   extendBaseVisitorPayload: ExtendedShellPayload | null;
   extendMemberPayload: ExtendedShellPayload | null;
   extendVisitorPayload: ExtendedShellPayload | null;
+  parlayStreamMember: ParlayStreamSupplement | null;
+  parlayStreamVisitor: ParlayStreamSupplement | null;
   extendBaseMemberJson: string | null;
   extendBaseVisitorJson: string | null;
   slimMemberShellJson: string | null;
@@ -474,6 +488,8 @@ function createDatasetMemoBundle(params: {
     extendBaseVisitorPayload: null,
     extendMemberPayload: null,
     extendVisitorPayload: null,
+    parlayStreamMember: null,
+    parlayStreamVisitor: null,
     extendBaseMemberJson: null,
     extendBaseVisitorJson: null,
     slimMemberShellJson: null,
@@ -518,6 +534,7 @@ const screenerApiWireCache = new BoundedStampCache<{
 const singleLeagueBundleCache = new BoundedStampCache<DatasetMemoBundle>(24);
 let stage1MemberSelectiveMemo: { readonly key: string; readonly at: number; readonly dataset: PlatformDataset } | null = null;
 let stage1VisitorSelectiveMemo: { readonly key: string; readonly at: number; readonly dataset: PlatformDataset } | null = null;
+let parlaySelectiveBundleMemo: DatasetMemoBundle | null = null;
 let propsSelectiveMemo: { readonly key: string; readonly at: number; readonly items: PlayerPropItem[] } | null = null;
 const publicPreviewSelectiveCache = new BoundedStampCache<{
   readonly at: number;
@@ -536,6 +553,68 @@ export function hasWarmInitialShellCache(nowMs: number = Date.now()): boolean {
   }
   if (stage1VisitorSelectiveMemo && nowMs - stage1VisitorSelectiveMemo.at < DATASET_WINDOW_MS) {
     return true;
+  }
+  return false;
+}
+
+export function hasWarmSingleLeagueCache(
+  league: ProductLeague,
+  nowMs: number = Date.now(),
+): boolean {
+  const mxDay = mxDayId(new Date(nowMs));
+  if (datasetMemo && nowMs - datasetMemo.at < DATASET_WINDOW_MS && datasetMemo.mxDay === mxDay) {
+    return true;
+  }
+  const entry = singleLeagueBundleCache.getAny(league);
+  return Boolean(
+    entry &&
+      nowMs - entry.value.at < DATASET_WINDOW_MS &&
+      entry.value.mxDay === mxDay,
+  );
+}
+
+export function hasWarmParlayStreamCache(
+  fullAccess: boolean,
+  nowMs: number = Date.now(),
+): boolean {
+  const mxDay = mxDayId(new Date(nowMs));
+  if (datasetMemo && nowMs - datasetMemo.at < DATASET_WINDOW_MS && datasetMemo.mxDay === mxDay) {
+    return Boolean(fullAccess ? datasetMemo.parlayStreamMember : datasetMemo.parlayStreamVisitor);
+  }
+  if (
+    parlaySelectiveBundleMemo &&
+    nowMs - parlaySelectiveBundleMemo.at < DATASET_WINDOW_MS &&
+    parlaySelectiveBundleMemo.mxDay === mxDay
+  ) {
+    return Boolean(
+      fullAccess
+        ? parlaySelectiveBundleMemo.parlayStreamMember
+        : parlaySelectiveBundleMemo.parlayStreamVisitor,
+    );
+  }
+  return false;
+}
+
+export function hasWarmScreenerCatalogsCache(
+  fullAccess: boolean,
+  nowMs: number = Date.now(),
+): boolean {
+  const mxDay = mxDayId(new Date(nowMs));
+  if (datasetMemo && nowMs - datasetMemo.at < DATASET_WINDOW_MS && datasetMemo.mxDay === mxDay) {
+    const map = fullAccess
+      ? datasetMemo.screenerMemberCatalogsByMaxGames
+      : datasetMemo.screenerVisitorCatalogsByMaxGames;
+    return map.size > 0;
+  }
+  if (
+    screenerSelectiveBundleMemo &&
+    nowMs - screenerSelectiveBundleMemo.at < DATASET_WINDOW_MS &&
+    screenerSelectiveBundleMemo.mxDay === mxDay
+  ) {
+    const map = fullAccess
+      ? screenerSelectiveBundleMemo.screenerMemberCatalogsByMaxGames
+      : screenerSelectiveBundleMemo.screenerVisitorCatalogsByMaxGames;
+    return map.size > 0;
   }
   return false;
 }
@@ -570,6 +649,7 @@ export function clearPlatformDataCachesForTests(): void {
   singleLeagueBundleCache.clear();
   stage1MemberSelectiveMemo = null;
   stage1VisitorSelectiveMemo = null;
+  parlaySelectiveBundleMemo = null;
   propsSelectiveMemo = null;
   publicPreviewSelectiveCache.clear();
   previewStaticCache.clear();
@@ -986,6 +1066,313 @@ function getExtendedShellBundlePayload(
     bundle.extendVisitorPayload = projectParlayExtendPayload(slim, bundle.at);
   }
   return bundle.extendVisitorPayload;
+}
+
+const PARLAY_STREAM_MAX_BYTES = 280 * 1024;
+
+function decimalToAmericanOrDefault(decimal: number): number {
+  if (!Number.isFinite(decimal) || decimal <= 1.01) return 100;
+  if (decimal >= 2) return Math.round((decimal - 1) * 100);
+  return Math.round(-100 / (decimal - 1));
+}
+
+function hydrateExtendedShellPick(
+  raw: MatchPick | ExtendedShellPickWire,
+  g: PlatformGame | ExtendedShellGameWire,
+): MatchPick {
+  if ("gameId" in raw && typeof raw.gameId === "string") {
+    return raw;
+  }
+  return {
+    id: raw.id,
+    gameId: g.id,
+    league: g.league,
+    leagueLabel: g.leagueLabel,
+    matchLabel: `${g.home.shortName} vs ${g.away.shortName}`,
+    kickoffLocal: g.kickoffLocal,
+    gameStatus: g.status,
+    slotIndex: raw.slotIndex,
+    category: raw.category ?? "principal",
+    categoryLabel: raw.categoryLabel ?? "Pick principal",
+    risk: raw.risk ?? "medio",
+    engineKey: raw.engineKey ?? "tachyon",
+    engineName: raw.engineName ?? "Spacetime",
+    marketGroup: raw.marketGroup ?? "",
+    selectionKey: raw.selectionKey ?? "",
+    ...(raw.market !== undefined ? { market: raw.market } : {}),
+    ...(raw.line !== undefined ? { line: raw.line } : {}),
+    conflictGroup: raw.conflictGroup ?? "independent",
+    label: raw.label,
+    rationale: "",
+    p: raw.p,
+    fairDecimal: raw.fairDecimal,
+    fairAmerican: decimalToAmericanOrDefault(raw.fairDecimal),
+    marketDecimal: raw.marketDecimal,
+    marketAmerican:
+      raw.marketDecimal !== null ? decimalToAmericanOrDefault(raw.marketDecimal) : null,
+    ...(raw.marketBookLabel !== undefined ? { marketBookLabel: raw.marketBookLabel } : {}),
+    ...(raw.marketCapturedAtUtc !== undefined
+      ? { marketCapturedAtUtc: raw.marketCapturedAtUtc }
+      : {}),
+    ...(raw.bookQuotes !== undefined ? { bookQuotes: raw.bookQuotes } : {}),
+    edgePts: raw.edgePts,
+    confidenceScore: g.confidenceScore ?? 0,
+    suggestedUnits: raw.suggestedUnits ?? 1,
+    ...(raw.result !== undefined ? { result: raw.result } : {}),
+    ...(raw.isDailyOpenPromo ? { isDailyOpenPromo: true } : {}),
+    ...(raw.isTipsterWeeklyOpen ? { isTipsterWeeklyOpen: true } : {}),
+    ...(raw.tipsterSlug ? { tipsterSlug: raw.tipsterSlug } : {}),
+    ...(raw.isRedacted !== undefined ? { isRedacted: raw.isRedacted } : {}),
+  };
+}
+
+function hydrateExtendedShellGame(raw: PlatformGame | ExtendedShellGameWire): PlatformGame {
+  if ("markets" in raw && Array.isArray(raw.markets)) {
+    return raw;
+  }
+  return {
+    id: raw.id,
+    league: raw.league,
+    leagueLabel: raw.leagueLabel,
+    ...(raw.leagueLogoUrl ? { leagueLogoUrl: raw.leagueLogoUrl } : {}),
+    sport: raw.sport,
+    round: "",
+    dayId: raw.dayId,
+    dayLabel: raw.dayId,
+    kickoffUtc: raw.kickoffUtc,
+    kickoffLocal: raw.kickoffLocal,
+    venue: "",
+    status: raw.status,
+    ...(raw.score ? { score: raw.score } : {}),
+    home: {
+      slug: raw.home.slug,
+      name: raw.home.name,
+      shortName: raw.home.shortName,
+      code: raw.home.code,
+      ...(raw.home.logoUrl ? { logoUrl: raw.home.logoUrl } : {}),
+      record: "",
+      ...(raw.home.form ? { form: raw.home.form } : {}),
+    },
+    away: {
+      slug: raw.away.slug,
+      name: raw.away.name,
+      shortName: raw.away.shortName,
+      code: raw.away.code,
+      ...(raw.away.logoUrl ? { logoUrl: raw.away.logoUrl } : {}),
+      record: "",
+      ...(raw.away.form ? { form: raw.away.form } : {}),
+    },
+    ...(raw.hasForecast !== undefined ? { hasForecast: raw.hasForecast } : {}),
+    x12: raw.x12,
+    projection: raw.projection ?? null,
+    ...(raw.goalLine !== undefined ? { goalLine: raw.goalLine } : {}),
+    confidenceScore: raw.confidenceScore,
+    confidenceLevel: raw.confidenceLevel,
+    picks: raw.picks.map((pk) => hydrateExtendedShellPick(pk, raw)),
+    ...(raw.parlayCandidates !== undefined ? { parlayCandidates: raw.parlayCandidates } : {}),
+    preGame: {
+      ...(raw.preGame?.isRedacted ? { isRedacted: true } : {}),
+      cortexSynthesis: "",
+      tacticalKeys: [],
+      lineupStatusLabel: "",
+      lineupsConfirmed60m: Boolean(raw.preGame?.lineupsConfirmed60m),
+      absences: [],
+      moneyFlow: null,
+    },
+    markets: [],
+    factors: [],
+    headToHead: [],
+    updatedAtLabel: "",
+    spacetime: null,
+  };
+}
+
+function buildParlayStreamSupplementFromSlim(
+  slim: PlatformDataset,
+  nowMs: number,
+): ParlayStreamSupplement {
+  const projected = projectParlayExtendPayload(slim, nowMs);
+  const hydrated = projected.games.map((g) => hydrateExtendedShellGame(g));
+  const promoGameIds = collectPromoGameIds(
+    hydrated,
+    slim.dailyPromoPickId,
+    slim.tipsterWeeklyPickId,
+  );
+  const prioritized =
+    promoGameIds.size > 0
+      ? [
+          ...hydrated.filter((g) => promoGameIds.has(g.id)),
+          ...hydrated.filter((g) => !promoGameIds.has(g.id)),
+        ]
+      : hydrated;
+
+  let gamesOut: readonly PlatformGame[] = prioritized;
+  let supplement: ParlayStreamSupplement = {
+    games: gamesOut,
+    teams: [],
+    dailyPromoPickId: slim.dailyPromoPickId,
+    tipsterWeeklyPickId: slim.tipsterWeeklyPickId,
+    tipsterWeeklySlug: slim.tipsterWeeklySlug,
+    isRedactedForVisitor: projected.isRedactedForVisitor,
+  };
+
+  if (Buffer.byteLength(JSON.stringify(supplement), "utf8") > PARLAY_STREAM_MAX_BYTES) {
+    gamesOut = gamesOut.map((g) => ({
+      ...g,
+      picks: g.picks.map((pk, idx) =>
+        idx >= 1 && pk.bookQuotes ? { ...pk, bookQuotes: undefined } : pk,
+      ),
+    }));
+    supplement = { ...supplement, games: gamesOut };
+  }
+
+  if (Buffer.byteLength(JSON.stringify(supplement), "utf8") > PARLAY_STREAM_MAX_BYTES) {
+    let low = Math.max(1, promoGameIds.size);
+    let high = gamesOut.length;
+    let best = Math.min(low, gamesOut.length);
+    while (low <= high) {
+      const mid = (low + high) >> 1;
+      const candidate: ParlayStreamSupplement = {
+        ...supplement,
+        games: gamesOut.slice(0, mid),
+      };
+      if (Buffer.byteLength(JSON.stringify(candidate), "utf8") <= PARLAY_STREAM_MAX_BYTES) {
+        best = mid;
+        low = mid + 1;
+      } else {
+        high = mid - 1;
+      }
+    }
+    supplement = { ...supplement, games: gamesOut.slice(0, best) };
+  }
+
+  return supplement;
+}
+
+function getParlayStreamFromBundle(
+  bundle: DatasetMemoBundle,
+  fullAccess: boolean,
+): ParlayStreamSupplement {
+  if (fullAccess) {
+    if (!bundle.parlayStreamMember) {
+      bundle.parlayStreamMember = buildParlayStreamSupplementFromSlim(
+        getSlimMemberShell(bundle),
+        bundle.at,
+      );
+    }
+    return bundle.parlayStreamMember;
+  }
+  if (!bundle.parlayStreamVisitor) {
+    bundle.parlayStreamVisitor = buildParlayStreamSupplementFromSlim(
+      getSlimVisitorShell(bundle),
+      bundle.at,
+    );
+  }
+  return bundle.parlayStreamVisitor;
+}
+
+const PARLAY_SELECTIVE_TARGET_GAMES = 160;
+
+function getOrBuildSelectiveParlayBundle(
+  nowMs: number,
+  stamp: string,
+  mxDay: string,
+): DatasetMemoBundle | null {
+  if (isDatasetMemoFresh(parlaySelectiveBundleMemo, nowMs, stamp, mxDay)) {
+    return parlaySelectiveBundleMemo;
+  }
+  const shellIndex = readShellIndexEntryFast();
+  if (!shellIndex) return null;
+
+  const parlayHorizonMs = nowMs + 2 * 86_400_000;
+  const extendedHorizonMs = nowMs + 7 * 86_400_000;
+  const selectedLeagueSet = new Set<ProductLeague>();
+  let promoCandidatesAdded = 0;
+  const rankedCandidates: Array<{
+    readonly league: ProductLeague;
+    readonly live: number;
+    readonly inWindow: number;
+    readonly kickoffUtc: string;
+  }> = [];
+
+  for (const lg of PRODUCT_LEAGUES) {
+    const data = shellIndex.leagues[lg]?.data;
+    if (!data || data.games.length === 0) continue;
+    const isCoreLeague = CORE_SHELL_LEAGUES.has(lg);
+    let hasUpcoming = false;
+    for (const g of eligibleCalendarGames(data, nowMs)) {
+      if (g.status === "FT") continue;
+      hasUpcoming = true;
+      const kickoffMs = Date.parse(g.kickoffUtc);
+      const isLive = g.status === "LIVE";
+      const withinParlay = !Number.isFinite(kickoffMs) || kickoffMs <= parlayHorizonMs;
+      const withinExtended = !Number.isFinite(kickoffMs) || kickoffMs <= extendedHorizonMs;
+      if (!isLive && !withinExtended && !isCoreLeague) continue;
+      rankedCandidates.push({
+        league: lg,
+        live: isLive ? 0 : 1,
+        inWindow: withinParlay ? 0 : 1,
+        kickoffUtc: g.kickoffUtc || "",
+      });
+    }
+    if (hasUpcoming && promoCandidatesAdded < 3) {
+      selectedLeagueSet.add(lg);
+      promoCandidatesAdded += 1;
+    }
+    if (lg === "nfl" && hasUpcoming) {
+      selectedLeagueSet.add(lg);
+    }
+  }
+
+  rankedCandidates.sort((a, b) => {
+    if (a.live !== b.live) return a.live - b.live;
+    if (a.inWindow !== b.inWindow) return a.inWindow - b.inWindow;
+    return compareLeagueKickoffPriority(a.league, a.kickoffUtc, b.league, b.kickoffUtc);
+  });
+
+  const targetSlice = rankedCandidates.slice(0, PARLAY_SELECTIVE_TARGET_GAMES);
+  for (const item of targetSlice) {
+    selectedLeagueSet.add(item.league);
+  }
+
+  if (selectedLeagueSet.size === 0) return null;
+  const selectedLeagues = PRODUCT_LEAGUES.filter((lg) => selectedLeagueSet.has(lg));
+  const selectedEnvelopes = loadSelectedLeagueSnapshots(selectedLeagues);
+  const inputs = buildInputsFromEnvelopes(selectedEnvelopes, selectedLeagues);
+  const rawSelected = enrichDatasetWithBookQuotes(buildPlatformDataset(inputs));
+  const baseDataset: PlatformDataset = {
+    ...rawSelected,
+    serverNowUtc: new Date(nowMs).toISOString(),
+    leagues: [],
+    teams: [],
+    playerProps: [],
+  };
+  const resolvedStamp = getPlatformDataFilesStamp();
+  parlaySelectiveBundleMemo = createDatasetMemoBundle({
+    value: baseDataset,
+    stamp: resolvedStamp,
+    mxDay,
+    isFullDataset: false,
+    envelopesByLeague: selectedEnvelopes,
+    at: nowMs,
+  });
+  scheduleBackgroundFullDatasetWarmup();
+  return parlaySelectiveBundleMemo;
+}
+
+export function loadParlayStreamSupplementForAccess(fullAccess: boolean): ParlayStreamSupplement {
+  const now = Date.now();
+  const stamp = getPlatformDataFilesStamp();
+  const mxDay = mxDayId(new Date(now));
+  if (isDatasetMemoFresh(datasetMemo, now, stamp, mxDay)) {
+    return getParlayStreamFromBundle(datasetMemo, fullAccess);
+  }
+  const selectiveBundle = getOrBuildSelectiveParlayBundle(now, stamp, mxDay);
+  if (selectiveBundle) {
+    return getParlayStreamFromBundle(selectiveBundle, fullAccess);
+  }
+  const bundle = getDatasetMemoBundle();
+  return getParlayStreamFromBundle(bundle, fullAccess);
 }
 
 export function loadExtendedShellPayload(

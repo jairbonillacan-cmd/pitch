@@ -193,6 +193,17 @@ export function resetStandingsBracketsCacheForTests(): void {
   enrichmentCache.clear();
 }
 
+export function hasWarmLeagueHubEnrichmentCache(
+  league: ProductLeague,
+  fullAccess: boolean,
+): boolean {
+  const mapKey = `${league}|${fullAccess ? "full" : "visitor"}`;
+  const cached = enrichmentCache.get(mapKey);
+  if (!cached) return false;
+  const expectedKey = `${leagueFilesCacheKey(league)}|${fullAccess ? "full" : "visitor"}`;
+  return cached.key === expectedKey;
+}
+
 function isProductLeagueKey(raw: string): raw is ProductLeague {
   return PRODUCT_LEAGUE_SET.has(raw);
 }

@@ -1,4 +1,4 @@
-import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import {
   COMPETITION_BY_ID,
@@ -32,6 +32,7 @@ import type {
   PlatformGame,
   PlatformMarketRow,
 } from "@pitchlab/ui/types";
+import { getCachedFileMtimeMs } from "./snapshots";
 import { isMarketFresh, teamScore } from "./spacetime";
 
 interface RawQuoteTick {
@@ -547,6 +548,7 @@ function buildLookupKey(
 
 function isOlderCapture(existingUtc: string | undefined, incomingUtc: string | undefined): boolean {
   if (!existingUtc) return false;
+  if (existingUtc === incomingUtc) return false;
   const existingMs = Date.parse(existingUtc);
   if (!Number.isFinite(existingMs)) return false;
   if (!incomingUtc) return true;
@@ -609,10 +611,25 @@ function extractEventTeamHints(
 }
 
 let ledgerCache: {
-  mtimeMs: number;
+  path: string;
+  stamp: string;
   hourBucket: number;
   byLeague: Map<string, ParsedEventQuotes[]>;
 } | null = null;
+
+function resolveFileStamp(filePath: string, nowMs: number): string {
+  if (process.env.VITEST === "true" || process.env.NODE_ENV === "test") {
+    try {
+      const st = statSync(filePath);
+      return `${st.mtimeMs}:${st.size}`;
+    } catch (err) {
+      void err;
+      return "";
+    }
+  }
+  const mtimeMs = getCachedFileMtimeMs(filePath, nowMs);
+  return mtimeMs > 0 ? String(mtimeMs) : "";
+}
 
 export function parseQuotesLedgerTicks(
   ticks: readonly RawQuoteTick[],
@@ -629,6 +646,8 @@ export function parseQuotesLedgerTicks(
       quotesByKey: Map<string, Map<string, BookQuoteItem>>;
     }
   >();
+  const freshnessByTs = new Map<string, boolean>();
+  const bookInfoCache = new Map<string, { readonly book: string; readonly bookLabel: string } | null>();
 
   for (const tick of ticks) {
     if (!tick || typeof tick !== "object") continue;
@@ -636,16 +655,32 @@ export function parseQuotesLedgerTicks(
     if (typeof price !== "number" || !Number.isFinite(price) || price <= 1.01 || price > 500) {
       continue;
     }
-    if (!isMarketFresh(tick.ts_captured, nowMs)) continue;
+    const tsCaptured = tick.ts_captured;
+    if (!tsCaptured) continue;
+    let isFresh = freshnessByTs.get(tsCaptured);
+    if (isFresh === undefined) {
+      isFresh = isMarketFresh(tsCaptured, nowMs);
+      freshnessByTs.set(tsCaptured, isFresh);
+    }
+    if (!isFresh) continue;
+
     const appLeague = tick.league
       ? (QUOTE_LEAGUE_TO_APP[tick.league] ?? (COMPETITION_BY_ID[tick.league] ? tick.league : undefined))
       : undefined;
     if (!appLeague || !tick.event_id) continue;
-    const hints = extractEventTeamHints(tick.event_id, tick.ts_event_start);
-    if (!hints) continue;
-    const book = normalizeServerBookKey(tick.book ?? "");
-    const bookLabel = formatCanonicalBookLabel(book);
-    if (!book || !isPermittedMarketQuoteBook(book, bookLabel)) continue;
+
+    const rawBook = tick.book ?? "";
+    let bookInfo = bookInfoCache.get(rawBook);
+    if (bookInfo === undefined) {
+      const normalizedBook = normalizeServerBookKey(rawBook);
+      const label = formatCanonicalBookLabel(normalizedBook);
+      bookInfo =
+        normalizedBook && isPermittedMarketQuoteBook(normalizedBook, label)
+          ? { book: normalizedBook, bookLabel: label }
+          : null;
+      bookInfoCache.set(rawBook, bookInfo);
+    }
+    if (!bookInfo) continue;
 
     const selKey = buildSourceTickLookupKey(tick.market, tick.selection, tick.line);
     if (!selKey) continue;
@@ -653,6 +688,8 @@ export function parseQuotesLedgerTicks(
     const eventKey = `${appLeague}::${tick.event_id}`;
     let eventBucket = eventsMap.get(eventKey);
     if (!eventBucket) {
+      const hints = extractEventTeamHints(tick.event_id, tick.ts_event_start);
+      if (!hints) continue;
       eventBucket = {
         appLeague,
         homeHint: hints.homeHint,
@@ -662,10 +699,16 @@ export function parseQuotesLedgerTicks(
         quotesByKey: new Map(),
       };
       eventsMap.set(eventKey, eventBucket);
-    } else {
-      if (!eventBucket.eventDateYmd && hints.eventDateYmd) eventBucket.eventDateYmd = hints.eventDateYmd;
-      if (eventBucket.kickoffMs === undefined && hints.kickoffMs !== undefined) {
-        eventBucket.kickoffMs = hints.kickoffMs;
+    } else if (
+      tick.ts_event_start &&
+      (!eventBucket.eventDateYmd || eventBucket.kickoffMs === undefined)
+    ) {
+      const hints = extractEventTeamHints(tick.event_id, tick.ts_event_start);
+      if (hints) {
+        if (!eventBucket.eventDateYmd && hints.eventDateYmd) eventBucket.eventDateYmd = hints.eventDateYmd;
+        if (eventBucket.kickoffMs === undefined && hints.kickoffMs !== undefined) {
+          eventBucket.kickoffMs = hints.kickoffMs;
+        }
       }
     }
 
@@ -675,9 +718,8 @@ export function parseQuotesLedgerTicks(
       eventBucket.quotesByKey.set(selKey, bookMap);
     }
 
-    const capturedAtUtc = tick.ts_captured!;
-    const existing = bookMap.get(book);
-    if (existing && isOlderCapture(existing.capturedAtUtc, capturedAtUtc)) {
+    const existing = bookMap.get(bookInfo.book);
+    if (existing && isOlderCapture(existing.capturedAtUtc, tsCaptured)) {
       continue;
     }
 
@@ -694,11 +736,11 @@ export function parseQuotesLedgerTicks(
         }).legacyDirection
       : undefined;
 
-    bookMap.set(book, {
-      book,
-      bookLabel: formatCanonicalBookLabel(book),
+    bookMap.set(bookInfo.book, {
+      book: bookInfo.book,
+      bookLabel: bookInfo.bookLabel,
       decimal: roundedDec,
-      capturedAtUtc,
+      capturedAtUtc: tsCaptured,
       ...(openingDecimal !== undefined ? { openingDecimal } : {}),
       ...(movementDirection ? { movementDirection } : {}),
     });
@@ -728,223 +770,240 @@ export function parseQuotesLedgerTicks(
   return byLeague;
 }
 
-let snapshotLinesCache: {
-  hourBucket: number;
-  signature: string;
-  scannedAtMs: number;
-  root: string;
-  byLeague: Map<string, ParsedEventQuotes[]>;
-} | null = null;
-
-let mergedQuotesCache: {
-  key: string;
-  byLeague: Map<string, ParsedEventQuotes[]>;
-} | null = null;
-
-const SNAPSHOT_DIR_SCAN_TTL_MS = 30_000;
-
-function loadSnapshotMarketLinesByLeague(nowMs: number): {
-  signature: string;
-  byLeague: Map<string, ParsedEventQuotes[]>;
-} {
-  const root = resolveSnapshotsRoot();
-  if (!root) return { signature: "", byLeague: new Map() };
-  const hourBucket = Math.floor(nowMs / 3_600_000);
-  if (
-    snapshotLinesCache &&
-    snapshotLinesCache.root === root &&
-    snapshotLinesCache.hourBucket === hourBucket &&
-    Math.abs(nowMs - snapshotLinesCache.scannedAtMs) < SNAPSHOT_DIR_SCAN_TTL_MS
-  ) {
-    return { signature: snapshotLinesCache.signature, byLeague: snapshotLinesCache.byLeague };
+const perLeagueSnapshotLinesCache = new Map<
+  string,
+  {
+    readonly root: string;
+    readonly hourBucket: number;
+    readonly stamp: string;
+    readonly events: ParsedEventQuotes[];
   }
-  const files: Array<{ league: string; filePath: string; mtimeMs: number }> = [];
+>();
+
+function loadSnapshotMarketLinesForLeague(
+  root: string,
+  league: string,
+  nowMs: number,
+  hourBucket: number,
+): ParsedEventQuotes[] {
+  const filePath = path.join(root, league, "market-lines.json");
+  const stamp = resolveFileStamp(filePath, nowMs);
+  const cached = perLeagueSnapshotLinesCache.get(league);
+  if (
+    cached &&
+    cached.root === root &&
+    cached.hourBucket === hourBucket &&
+    cached.stamp === stamp
+  ) {
+    return cached.events;
+  }
+
+  if (!stamp) {
+    perLeagueSnapshotLinesCache.set(league, {
+      root,
+      hourBucket,
+      stamp: "",
+      events: [],
+    });
+    return [];
+  }
+
   try {
-    for (const entry of readdirSync(root, { withFileTypes: true })) {
-      if (!entry.isDirectory()) continue;
-      const fp = path.join(root, entry.name, "market-lines.json");
-      if (!existsSync(fp)) continue;
-      try {
-        files.push({ league: entry.name, filePath: fp, mtimeMs: statSync(fp).mtimeMs });
-      } catch (err) {
-        void err;
-      }
+    const parsed = JSON.parse(readFileSync(filePath, "utf8")) as RawSnapshotMarketLinesFile;
+    const appLeague = parsed.league && COMPETITION_BY_ID[parsed.league] ? parsed.league : league;
+    const fallbackCaptured =
+      typeof parsed.updatedAt === "string" && parsed.updatedAt.trim().length > 0
+        ? parsed.updatedAt.trim()
+        : undefined;
+    if (!Array.isArray(parsed.lines) || parsed.lines.length === 0) {
+      perLeagueSnapshotLinesCache.set(league, {
+        root,
+        hourBucket,
+        stamp,
+        events: [],
+      });
+      return [];
     }
+
+    const eventsMap = new Map<
+      string,
+      {
+        gameId: string;
+        homeHint: string;
+        awayHint: string;
+        quotesByKey: Map<string, Map<string, BookQuoteItem>>;
+      }
+    >();
+    const freshnessByTs = new Map<string, boolean>();
+    const bookInfoCache = new Map<string, { readonly book: string; readonly bookLabel: string } | null>();
+
+    for (const line of parsed.lines) {
+      if (!line || typeof line !== "object" || !line.gameId) continue;
+      const price = line.decimal;
+      if (typeof price !== "number" || !Number.isFinite(price) || price <= 1.01 || price > 500) {
+        continue;
+      }
+      const capturedAtUtc = line.capturedAtUtc ?? fallbackCaptured;
+      if (!capturedAtUtc) continue;
+      let isFresh = freshnessByTs.get(capturedAtUtc);
+      if (isFresh === undefined) {
+        isFresh = isMarketFresh(capturedAtUtc, nowMs);
+        freshnessByTs.set(capturedAtUtc, isFresh);
+      }
+      if (!isFresh) continue;
+
+      const rawBook = line.book ?? "";
+      let bookInfo = bookInfoCache.get(rawBook);
+      if (bookInfo === undefined) {
+        const normalizedBook = normalizeServerBookKey(rawBook);
+        const label = formatCanonicalBookLabel(normalizedBook);
+        bookInfo =
+          normalizedBook && isPermittedMarketQuoteBook(normalizedBook, label)
+            ? { book: normalizedBook, bookLabel: label }
+            : null;
+        bookInfoCache.set(rawBook, bookInfo);
+      }
+      if (!bookInfo) continue;
+
+      const selKey = buildSourceTickLookupKey(line.market, line.outcome, line.line);
+      if (!selKey) continue;
+
+      let bucket = eventsMap.get(line.gameId);
+      if (!bucket) {
+        bucket = {
+          gameId: line.gameId,
+          homeHint: line.homeName ?? "",
+          awayHint: line.awayName ?? "",
+          quotesByKey: new Map(),
+        };
+        eventsMap.set(line.gameId, bucket);
+      }
+      let bookMap = bucket.quotesByKey.get(selKey);
+      if (!bookMap) {
+        bookMap = new Map();
+        bucket.quotesByKey.set(selKey, bookMap);
+      }
+      const existingSnapQuote = bookMap.get(bookInfo.book);
+      if (existingSnapQuote && isOlderCapture(existingSnapQuote.capturedAtUtc, capturedAtUtc)) {
+        continue;
+      }
+      const roundedDec = round3(price);
+      const openingDecimal = parseValidDecimal(line.openingDecimal) ?? undefined;
+      const hasDirOrOpen =
+        openingDecimal !== undefined ||
+        line.movement === "shortening" ||
+        line.movement === "drifting" ||
+        line.movement === "stable";
+      const movementDirection = hasDirOrOpen
+        ? classifyQuoteMovement({
+            openingDecimal: openingDecimal ?? null,
+            currentDecimal: roundedDec,
+            rawDirection: line.movement ?? null,
+          }).legacyDirection
+        : undefined;
+
+      bookMap.set(bookInfo.book, {
+        book: bookInfo.book,
+        bookLabel: bookInfo.bookLabel,
+        decimal: roundedDec,
+        capturedAtUtc,
+        ...(openingDecimal !== undefined ? { openingDecimal } : {}),
+        ...(movementDirection ? { movementDirection } : {}),
+      });
+    }
+
+    const list: ParsedEventQuotes[] = [];
+    for (const ev of eventsMap.values()) {
+      const finalizedMap = new Map<string, readonly BookQuoteItem[]>();
+      for (const [k, bookMap] of ev.quotesByKey.entries()) {
+        const sorted = finalizeBookQuoteList([...bookMap.values()]);
+        if (sorted.length > 0) {
+          finalizedMap.set(k, sorted);
+        }
+      }
+      if (finalizedMap.size === 0) continue;
+      const eventDateYmd = extractYmdFromToken(ev.gameId);
+      list.push({
+        appLeague,
+        gameId: ev.gameId,
+        homeHint: ev.homeHint,
+        awayHint: ev.awayHint,
+        ...(eventDateYmd ? { eventDateYmd } : {}),
+        bySelectionKey: finalizedMap,
+      });
+    }
+
+    perLeagueSnapshotLinesCache.set(league, {
+      root,
+      hourBucket,
+      stamp,
+      events: list,
+    });
+    return list;
   } catch (err) {
     void err;
-    return { signature: "", byLeague: new Map() };
+    perLeagueSnapshotLinesCache.set(league, {
+      root,
+      hourBucket,
+      stamp,
+      events: [],
+    });
+    return [];
   }
-  const signature = files.map((f) => `${f.league}:${f.mtimeMs}`).sort().join("|");
-  if (
-    snapshotLinesCache &&
-    snapshotLinesCache.root === root &&
-    snapshotLinesCache.hourBucket === hourBucket &&
-    snapshotLinesCache.signature === signature
-  ) {
-    snapshotLinesCache.scannedAtMs = nowMs;
-    return { signature, byLeague: snapshotLinesCache.byLeague };
-  }
-
-  const byLeague = new Map<string, ParsedEventQuotes[]>();
-  for (const f of files) {
-    try {
-      const parsed = JSON.parse(readFileSync(f.filePath, "utf8")) as RawSnapshotMarketLinesFile;
-      const appLeague = parsed.league && COMPETITION_BY_ID[parsed.league] ? parsed.league : f.league;
-      const fallbackCaptured =
-        typeof parsed.updatedAt === "string" && parsed.updatedAt.trim().length > 0
-          ? parsed.updatedAt.trim()
-          : undefined;
-      if (!Array.isArray(parsed.lines) || parsed.lines.length === 0) continue;
-
-      const eventsMap = new Map<
-        string,
-        {
-          gameId: string;
-          homeHint: string;
-          awayHint: string;
-          quotesByKey: Map<string, Map<string, BookQuoteItem>>;
-        }
-      >();
-
-      for (const line of parsed.lines) {
-        if (!line || typeof line !== "object" || !line.gameId) continue;
-        const price = line.decimal;
-        if (typeof price !== "number" || !Number.isFinite(price) || price <= 1.01 || price > 500) {
-          continue;
-        }
-        const capturedAtUtc = line.capturedAtUtc ?? fallbackCaptured;
-        if (!capturedAtUtc || !isMarketFresh(capturedAtUtc, nowMs)) continue;
-        const book = normalizeServerBookKey(line.book ?? "");
-        const bookLabel = formatCanonicalBookLabel(book);
-        if (!book || !isPermittedMarketQuoteBook(book, bookLabel)) continue;
-        const selKey = buildSourceTickLookupKey(line.market, line.outcome, line.line);
-        if (!selKey) continue;
-
-        let bucket = eventsMap.get(line.gameId);
-        if (!bucket) {
-          bucket = {
-            gameId: line.gameId,
-            homeHint: line.homeName ?? "",
-            awayHint: line.awayName ?? "",
-            quotesByKey: new Map(),
-          };
-          eventsMap.set(line.gameId, bucket);
-        }
-        let bookMap = bucket.quotesByKey.get(selKey);
-        if (!bookMap) {
-          bookMap = new Map();
-          bucket.quotesByKey.set(selKey, bookMap);
-        }
-        const existingSnapQuote = bookMap.get(book);
-        if (existingSnapQuote && isOlderCapture(existingSnapQuote.capturedAtUtc, capturedAtUtc)) {
-          continue;
-        }
-        const roundedDec = round3(price);
-        const openingDecimal = parseValidDecimal(line.openingDecimal) ?? undefined;
-        const hasDirOrOpen =
-          openingDecimal !== undefined ||
-          line.movement === "shortening" ||
-          line.movement === "drifting" ||
-          line.movement === "stable";
-        const movementDirection = hasDirOrOpen
-          ? classifyQuoteMovement({
-              openingDecimal: openingDecimal ?? null,
-              currentDecimal: roundedDec,
-              rawDirection: line.movement ?? null,
-            }).legacyDirection
-          : undefined;
-
-        bookMap.set(book, {
-          book,
-          bookLabel: formatCanonicalBookLabel(book),
-          decimal: roundedDec,
-          capturedAtUtc,
-          ...(openingDecimal !== undefined ? { openingDecimal } : {}),
-          ...(movementDirection ? { movementDirection } : {}),
-        });
-      }
-
-      const list: ParsedEventQuotes[] = [];
-      for (const ev of eventsMap.values()) {
-        const finalizedMap = new Map<string, readonly BookQuoteItem[]>();
-        for (const [k, bookMap] of ev.quotesByKey.entries()) {
-          const sorted = finalizeBookQuoteList([...bookMap.values()]);
-          if (sorted.length > 0) {
-            finalizedMap.set(k, sorted);
-          }
-        }
-        if (finalizedMap.size === 0) continue;
-        const eventDateYmd = extractYmdFromToken(ev.gameId);
-        list.push({
-          appLeague,
-          gameId: ev.gameId,
-          homeHint: ev.homeHint,
-          awayHint: ev.awayHint,
-          ...(eventDateYmd ? { eventDateYmd } : {}),
-          bySelectionKey: finalizedMap,
-        });
-      }
-      if (list.length > 0) {
-        byLeague.set(appLeague, list);
-      }
-    } catch (err) {
-      void err;
-    }
-  }
-
-  snapshotLinesCache = { hourBucket, signature, scannedAtMs: nowMs, root, byLeague };
-  return { signature, byLeague };
 }
 
-function getParsedQuotesByLeague(nowMs: number = Date.now()): Map<string, ParsedEventQuotes[]> {
-  const hourBucket = Math.floor(nowMs / 3_600_000);
+function getParsedLedgerQuotesByLeague(
+  nowMs: number,
+  hourBucket: number,
+): Map<string, ParsedEventQuotes[]> | null {
   const quotesPath = resolveQuotesPath();
-  let quotesMtimeMs = 0;
-  let ledgerMap: Map<string, ParsedEventQuotes[]> | null = null;
+  if (!quotesPath) return null;
+  const stamp = resolveFileStamp(quotesPath, nowMs);
+  if (!stamp) return null;
 
-  if (quotesPath) {
-    try {
-      quotesMtimeMs = statSync(quotesPath).mtimeMs;
-    } catch (err) {
-      void err;
+  if (
+    ledgerCache &&
+    ledgerCache.path === quotesPath &&
+    ledgerCache.stamp === stamp &&
+    ledgerCache.hourBucket === hourBucket
+  ) {
+    return ledgerCache.byLeague;
+  }
+  try {
+    const raw = JSON.parse(readFileSync(quotesPath, "utf8")) as RawQuotesLedger;
+    const byLeague = Array.isArray(raw.ticks) ? parseQuotesLedgerTicks(raw.ticks, nowMs) : new Map();
+    ledgerCache = { path: quotesPath, stamp, hourBucket, byLeague };
+    return byLeague;
+  } catch (err) {
+    void err;
+    return null;
+  }
+}
+
+function getParsedQuotesForLeagues(
+  leagues: Iterable<string>,
+  nowMs: number = Date.now(),
+): Map<string, ParsedEventQuotes[]> {
+  const hourBucket = Math.floor(nowMs / 3_600_000);
+  const ledgerMap = getParsedLedgerQuotesByLeague(nowMs, hourBucket);
+  const snapshotsRoot = resolveSnapshotsRoot();
+  const result = new Map<string, ParsedEventQuotes[]>();
+
+  for (const league of leagues) {
+    if (result.has(league)) continue;
+    const fromLedger = ledgerMap?.get(league);
+    const fromSnapshot = snapshotsRoot
+      ? loadSnapshotMarketLinesForLeague(snapshotsRoot, league, nowMs, hourBucket)
+      : [];
+    if (fromLedger && fromLedger.length > 0 && fromSnapshot.length > 0) {
+      result.set(league, [...fromLedger, ...fromSnapshot]);
+    } else if (fromLedger && fromLedger.length > 0) {
+      result.set(league, fromLedger);
+    } else if (fromSnapshot.length > 0) {
+      result.set(league, fromSnapshot);
     }
-
-    if (
-      quotesMtimeMs > 0 &&
-      ledgerCache &&
-      ledgerCache.mtimeMs === quotesMtimeMs &&
-      ledgerCache.hourBucket === hourBucket
-    ) {
-      ledgerMap = ledgerCache.byLeague;
-    } else if (quotesMtimeMs > 0) {
-      try {
-        const raw = JSON.parse(readFileSync(quotesPath, "utf8")) as RawQuotesLedger;
-        ledgerMap = Array.isArray(raw.ticks) ? parseQuotesLedgerTicks(raw.ticks, nowMs) : new Map();
-        ledgerCache = { mtimeMs: quotesMtimeMs, hourBucket, byLeague: ledgerMap };
-      } catch (err) {
-        void err;
-      }
-    }
   }
-
-  const { signature: snapSig, byLeague: snapshotLines } = loadSnapshotMarketLinesByLeague(nowMs);
-  const cacheKey = `${hourBucket}|${quotesMtimeMs}|${snapSig}`;
-  if (mergedQuotesCache && mergedQuotesCache.key === cacheKey) {
-    return mergedQuotesCache.byLeague;
-  }
-
-  const merged = new Map<string, ParsedEventQuotes[]>();
-  if (ledgerMap) {
-    for (const [lg, list] of ledgerMap.entries()) {
-      merged.set(lg, [...list]);
-    }
-  }
-  for (const [lg, list] of snapshotLines.entries()) {
-    const existing = merged.get(lg);
-    merged.set(lg, existing ? [...existing, ...list] : [...list]);
-  }
-  mergedQuotesCache = { key: cacheKey, byLeague: merged };
-  return merged;
+  return result;
 }
 
 function evaluateKickoffWindowMatch(
@@ -1263,7 +1322,7 @@ export function enrichMarketRowsWithBookQuotes(
   byLeagueOverride?: Map<string, ParsedEventQuotes[]>,
 ): PlatformMarketRow[] {
   if (game.status === "FT" || rows.length === 0) return [...rows];
-  const byLeague = byLeagueOverride ?? getParsedQuotesByLeague(nowMs);
+  const byLeague = byLeagueOverride ?? getParsedQuotesForLeagues([game.league], nowMs);
   const ev = findEventQuotesForGame(game, byLeague);
   if (!ev) return [...rows];
 
@@ -1328,7 +1387,12 @@ export function enrichDatasetWithBookQuotes(
   nowMs: number = Date.now(),
   byLeagueOverride?: Map<string, ParsedEventQuotes[]>,
 ): PlatformDataset {
-  const byLeague = byLeagueOverride ?? getParsedQuotesByLeague(nowMs);
+  const activeLeagues = new Set<string>();
+  for (const g of dataset.games) {
+    if (g.status !== "FT") activeLeagues.add(g.league);
+  }
+  if (activeLeagues.size === 0) return dataset;
+  const byLeague = byLeagueOverride ?? getParsedQuotesForLeagues(activeLeagues, nowMs);
   if (byLeague.size === 0) return dataset;
 
   let anyChanged = false;
