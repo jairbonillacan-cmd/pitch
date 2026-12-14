@@ -12,6 +12,11 @@ export function isLivePhaseActive(phase: LivePhase): boolean {
   return phase === "live" || phase === "halftime" || phase === "penalties";
 }
 
+export function formatLiveClock(clock: string): string {
+  const value = clock.trim();
+  return /^\d+(\+\d+)?$/.test(value) ? `${value}'` : value;
+}
+
 export function isLivePhaseTerminal(phase: LivePhase): boolean {
   return phase === "final" || phase === "postponed" || phase === "cancelled";
 }

@@ -1,4 +1,5 @@
 import {
+  formatLiveClock,
   isLivePhaseActive,
   parseStrictFiniteNumber,
   type LeagueId,
@@ -143,9 +144,7 @@ export function formatLiveChipPhase(entry?: LiveScoreboardEntry): string {
   if (entry.phase === "halftime") return "Descanso";
   if (entry.phase === "penalties") return "Penales";
   const clk = entry.clock?.trim();
-  if (clk) {
-    return clk.endsWith("'") ? clk : `${clk}'`;
-  }
+  if (clk) return formatLiveClock(clk);
   return "En vivo";
 }
 

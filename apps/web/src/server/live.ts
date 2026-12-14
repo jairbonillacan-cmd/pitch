@@ -58,6 +58,17 @@ import {
 } from "@pitchlab/ingest/providers/bzzoiro-live";
 import { readProviderConfigs } from "@pitchlab/ingest/providers/config";
 import { hasBothTeamStats, matchesStatsEvent } from "./live-stats-policy";
+import {
+  ESPN_SITE_ORIGINS,
+  US_LIVE_LEAGUES,
+  espnDateKey,
+  espnScoreboardPath,
+  matchEspnEvent,
+  parseEspnScoreboard,
+  toUsScoreboardEntry,
+  type UsLiveCandidate,
+  type UsLiveLeague,
+} from "./espn-live";
 
 export const LIVE_LEAGUES: Readonly<Record<string, readonly number[]>> =
   LIVE_CAPABLE_BZZOIRO_LEAGUES;
@@ -248,14 +259,43 @@ function readBudget(): LiveBudget {
   };
 }
 
+export type UsLiveFetch = (pathWithQuery: string) => Promise<{ status: number; body: unknown }>;
+
+export interface UsLiveDeps {
+  fetch: UsLiveFetch | null;
+  candidates: (now: Date) => UsLiveCandidate[];
+}
+
 export interface LiveDeps {
   store: LiveStore;
   fetch: LiveFetch | null;
   budget: LiveBudget;
   now: () => Date;
   candidates: (now: Date) => LinkCandidate[];
+  us?: UsLiveDeps;
   includeRich?: boolean;
   log?: (msg: string) => void;
+}
+
+function espnFetch(timeoutMs = PROVIDER_TIMEOUT_MS): UsLiveFetch | null {
+  if (process.env.PITCHLAB_OFFLINE === "1" || process.env.PITCHLAB_US_LIVE === "0" || process.env.NODE_ENV === "test") return null;
+  return async (pathWithQuery) => {
+    let status = 0;
+    for (const origin of ESPN_SITE_ORIGINS) {
+      try {
+        const res = await fetch(`${origin}${pathWithQuery}`, {
+          headers: { accept: "application/json" },
+          signal: AbortSignal.timeout(timeoutMs),
+          cache: "no-store",
+        });
+        status = res.status;
+        if (res.ok) return { status, body: (await res.json()) as unknown };
+      } catch {
+        status = 0;
+      }
+    }
+    return { status, body: null };
+  };
 }
 
 function defaultDeps(): LiveDeps {
@@ -265,6 +305,7 @@ function defaultDeps(): LiveDeps {
     budget: readBudget(),
     now: () => new Date(),
     candidates: todaysCandidates,
+    us: { fetch: espnFetch(), candidates: todaysUsCandidates },
     log: (m) => logSecurityEvent("warn", "live_feed_warning", { detail: m }),
   };
 }
@@ -332,8 +373,8 @@ interface SnapshotGame {
   id: string;
   startTime: string;
   status: string;
-  home: { name: string };
-  away: { name: string };
+  home: { name: string; code?: string };
+  away: { name: string; code?: string };
   result?: { home: number; away: number } | null;
 }
 
@@ -378,6 +419,111 @@ export function todaysCandidates(now: Date): LinkCandidate[] {
     }
   }
   return out.sort((a, b) => a.kickoffUtc.localeCompare(b.kickoffUtc));
+}
+
+export function todaysUsCandidates(now: Date): UsLiveCandidate[] {
+  const from = now.getTime() - US_LIVE_WINDOW_AFTER_MS - 3_600_000;
+  const to = now.getTime() + 20 * 3_600_000;
+  const out: UsLiveCandidate[] = [];
+  for (const league of Object.keys(US_LIVE_LEAGUES) as UsLiveLeague[]) {
+    for (const g of snapshotGames(league)) {
+      const kickoffUtc = isoUtc(g.startTime);
+      const t = Date.parse(kickoffUtc);
+      if (t < from || t > to) continue;
+      out.push({
+        gameId: g.id,
+        league,
+        kickoffUtc,
+        homeName: g.home.name,
+        awayName: g.away.name,
+        homeCode: typeof g.home.code === "string" ? g.home.code : null,
+        awayCode: typeof g.away.code === "string" ? g.away.code : null,
+      });
+    }
+  }
+  return out.sort((a, b) => a.kickoffUtc.localeCompare(b.kickoffUtc));
+}
+
+const US_LIVE_WINDOW_AFTER_MS = 5 * 3_600_000;
+const US_SCOREBOARD_KEY = "live:us-scoreboard";
+const US_SCOREBOARD_TTL_MS = 25_000;
+
+function inUsLiveWindow(c: UsLiveCandidate, now: number): boolean {
+  const t = Date.parse(c.kickoffUtc);
+  return now >= t - LIVE_WINDOW_BEFORE_MS && now <= t + US_LIVE_WINDOW_AFTER_MS;
+}
+
+function fallbackUsEntry(
+  c: UsLiveCandidate,
+  prev: ReadonlyMap<string, LiveScoreboardEntry>,
+  now: number,
+): LiveScoreboardEntry | null {
+  const before = prev.get(c.gameId);
+  if (before) return before;
+  return Date.parse(c.kickoffUtc) > now ? toUsScoreboardEntry(c, null) : null;
+}
+
+async function refreshUsScoreboard(
+  us: UsLiveDeps & { fetch: UsLiveFetch },
+  candidates: readonly UsLiveCandidate[],
+  prev: ReadonlyMap<string, LiveScoreboardEntry>,
+  now: number,
+  log?: (msg: string) => void,
+): Promise<ScoreboardCache> {
+  const requests = new Map<string, { league: UsLiveLeague; dateKey: string }>();
+  for (const c of candidates) {
+    if (!inUsLiveWindow(c, now)) continue;
+    const dateKey = espnDateKey(c.kickoffUtc);
+    requests.set(`${c.league}:${dateKey}`, { league: c.league, dateKey });
+  }
+  const results = await Promise.allSettled(
+    [...requests.values()].map(async ({ league, dateKey }) => {
+      const res = await us.fetch(espnScoreboardPath(league, dateKey));
+      if (res.status < 200 || res.status >= 300) throw new Error(`ESPN ${league} respondió ${res.status}`);
+      return { league, events: parseEspnScoreboard(league, res.body) };
+    }),
+  );
+  const eventsByLeague = new Map<UsLiveLeague, ReturnType<typeof parseEspnScoreboard>>();
+  for (const r of results) {
+    if (r.status === "fulfilled") {
+      eventsByLeague.set(r.value.league, [...(eventsByLeague.get(r.value.league) ?? []), ...r.value.events]);
+    } else {
+      log?.(`${US_SCOREBOARD_KEY}: ${r.reason instanceof Error ? r.reason.message : "error"}`);
+    }
+  }
+  if (requests.size > 0 && eventsByLeague.size === 0) throw new Error("ESPN sin respuesta");
+  const entries: LiveScoreboardEntry[] = [];
+  for (const c of candidates) {
+    const event = eventsByLeague.has(c.league) ? matchEspnEvent(c, eventsByLeague.get(c.league) ?? []) : null;
+    const entry = event ? toUsScoreboardEntry(c, event) : fallbackUsEntry(c, prev, now);
+    if (entry) entries.push(entry);
+  }
+  return { entries };
+}
+
+async function usScoreboardEntries(deps: LiveDeps, now: Date): Promise<{ entries: LiveScoreboardEntry[]; fetchedAt: string | null }> {
+  const us = deps.us;
+  if (!us) return { entries: [], fetchedAt: null };
+  const candidates = us.candidates(now);
+  if (candidates.length === 0) return { entries: [], fetchedAt: null };
+  const prevHit = await deps.store.read<ScoreboardCache>(US_SCOREBOARD_KEY, now);
+  const prev = new Map((prevHit?.payload.entries ?? []).map((e) => [e.gameId, e]));
+  const nowMs = now.getTime();
+  const fetcher = us.fetch;
+  if (!fetcher || !candidates.some((c) => inUsLiveWindow(c, nowMs))) {
+    const entries = candidates
+      .map((c) => fallbackUsEntry(c, prev, nowMs))
+      .filter((e): e is LiveScoreboardEntry => e !== null);
+    return { entries, fetchedAt: null };
+  }
+  const result = await cached(deps, US_SCOREBOARD_KEY, US_SCOREBOARD_TTL_MS, () =>
+    refreshUsScoreboard({ ...us, fetch: fetcher }, candidates, prev, nowMs, deps.log),
+  );
+  const byId = new Map((result.value?.entries ?? []).map((e) => [e.gameId, e]));
+  const entries = candidates
+    .map((c) => byId.get(c.gameId) ?? fallbackUsEntry(c, prev, nowMs))
+    .filter((e): e is LiveScoreboardEntry => e !== null);
+  return { entries, fetchedAt: result.fetchedAt?.toISOString() ?? null };
 }
 
 export function findLiveCandidate(gameId: string): LinkCandidate | null {
@@ -479,6 +625,12 @@ export async function getLiveScoreboard(deps: LiveDeps = defaultDeps()): Promise
     entries = candidates.map((c) => byId.get(c.gameId) ?? scheduledEntry(c));
     sourceFetchedAt = result.fetchedAt?.toISOString() ?? null;
     notice = deps.fetch ? result.notice : "El marcador en vivo no está configurado en este entorno.";
+  }
+
+  const us = await usScoreboardEntries(deps, now);
+  if (us.entries.length > 0) {
+    entries = [...entries, ...us.entries];
+    sourceFetchedAt = sourceFetchedAt ?? us.fetchedAt;
   }
 
   const poll = nextPollSeconds(entries, now.getTime());

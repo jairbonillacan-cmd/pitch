@@ -230,7 +230,8 @@ describe("Encabezado unificado de filtros en Inicio", () => {
     expect(liveChipIdx).toBeGreaterThan(-1);
     expect(earlyChipIdx).toBeGreaterThan(liveChipIdx);
     expect(html).toContain("pl-home-live-sport");
-    expect(html).toContain("Q3&#x27;");
+    expect(html).toContain("Q3");
+    expect(html).not.toContain("Q3&#x27;");
     expect(html).toContain("28 - 3");
     expect(html).not.toContain("tipstar");
   });
@@ -333,7 +334,8 @@ describe("Encabezado unificado de filtros en Inicio", () => {
     expect(html).toContain("pl-team-link");
     expect(html).toContain('data-game-card="nfl-live"');
     expect(html).toContain("pl-home-card-live");
-    expect(html).toContain("Q3&#x27;");
+    expect(html).toContain("Q3");
+    expect(html).not.toContain("Q3&#x27;");
     expect(html).toContain("en vivo");
     expect(html).toContain("data-card-open");
     expect(html).not.toContain("pl-club-watermark");

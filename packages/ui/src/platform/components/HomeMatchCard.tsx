@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { canonicalGameHref, canonicalTeamHref, isLivePhaseActive, sportHasDraw, sportScoringUnit, type LiveScoreboardEntry } from "@pitchlab/contracts";
+import { canonicalGameHref, canonicalTeamHref, formatLiveClock, isLivePhaseActive, sportHasDraw, sportScoringUnit, type LiveScoreboardEntry } from "@pitchlab/contracts";
 import { getTeamColors } from "@pitchlab/sports-assets";
 import { LeagueBadge, PBar, ProbSplit, TeamBadge } from "../../sports";
 import { formatOddsValue, isPickUnlocked, isPreGameIntelUnlocked } from "../access-guard";
@@ -64,7 +64,7 @@ export const HomeMatchCard = React.memo(function HomeMatchCard({
               size={14}
             />
             <span className="pl-home-live-dot" aria-hidden="true" />
-            <span>Vivo{liveEntry?.clock ? ` · ${liveEntry.clock}'` : ""}</span>
+            <span>Vivo{liveEntry?.clock ? ` · ${formatLiveClock(liveEntry.clock)}` : ""}</span>
           </span>
         ) : (
           <span className="pl-pill inline-flex items-center gap-1.5 num">

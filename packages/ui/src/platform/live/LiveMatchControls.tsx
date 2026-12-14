@@ -3,6 +3,7 @@
 import React from "react";
 import {
   LIVE_PHASE_LABEL_ES,
+  formatLiveClock,
   isLivePhaseActive,
   type LiveScoreboardEntry,
 } from "@pitchlab/contracts/client";
@@ -21,11 +22,7 @@ export function formatLivePhaseText(
   kickoffLocal?: string,
   short = false,
 ): string {
-  if (entry.phase === "live" && entry.clock) {
-    return entry.clock.includes(":") || entry.clock.includes("'")
-      ? entry.clock
-      : `${entry.clock}'`;
-  }
+  if (entry.phase === "live" && entry.clock) return formatLiveClock(entry.clock);
   if (entry.phase === "scheduled" && kickoffLocal) return kickoffLocal;
   if (short && entry.phase === "halftime") return "MT";
   return LIVE_PHASE_LABEL_ES[entry.phase];
