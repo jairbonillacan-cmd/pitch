@@ -93,34 +93,12 @@ export function ClosingCtaSection({
       <div className="pl-lp-wrap">
         <div className="pl-clean-banner">
           <div className="pl-clean-banner-copy">
-            <h2 id="pl-clean-cta-title">{landing ? "¿A quién sigues?" : "Lee el juego con datos."}</h2>
-            <p>{landing ? "Elige tu equipo y revisa el pronóstico de su próximo partido." : "Abre la jornada y compara el momio justo antes de decidir."}</p>
+            <h2 id="pl-clean-cta-title">{landing ? "La jornada ya tiene pronóstico." : "Revisa la jornada antes de apostar."}</h2>
+            <p>{landing ? "Revisa lo más probable de cada partido y su momio justo antes de apostar." : "Lo más probable de cada partido y su momio justo."}</p>
             <a className="pl-lp-btn" href={hasSession ? "/app" : "/signup"}>
-              {landing && hasSession ? "Ir a la app" : "Probar 7 días gratis"} <span aria-hidden="true">→</span>
+              {hasSession ? "Ir a la app" : "Probar 7 días gratis"} <span aria-hidden="true">→</span>
             </a>
           </div>
-          <figure className="pl-clean-banner-render">
-            <picture>
-              <source
-                type="image/avif"
-                srcSet="/landing/cta-ball-cards-740w.avif 740w, /landing/cta-ball-cards.avif 1480w"
-                sizes="(max-width: 768px) 92vw, 640px"
-              />
-              <source
-                type="image/webp"
-                srcSet="/landing/cta-ball-cards-740w.webp 740w, /landing/cta-ball-cards.webp 1480w"
-                sizes="(max-width: 768px) 92vw, 640px"
-              />
-              <img
-                src="/landing/cta-ball-cards.webp"
-                width={1480}
-                height={1010}
-                loading="lazy"
-                decoding="async"
-                alt=""
-              />
-            </picture>
-          </figure>
         </div>
       </div>
     </section>

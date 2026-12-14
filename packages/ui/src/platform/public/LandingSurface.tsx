@@ -25,6 +25,11 @@ export interface LandingSurfaceProps {
 }
 
 const MATCH_ORDER = { NS: 0, LIVE: 1, FT: 2 };
+const METHOD_STEPS = [
+  { title: "Historial", body: "Comparamos a cada equipo en casa, de visita, en su forma reciente y con sus bajas confirmadas." },
+  { title: "Probabilidad", body: "Calculamos qué tan probable es cada resultado y el momio justo que le corresponde." },
+  { title: "Lectura", body: "Cortex IA resume en una frase qué pesa más en el partido." },
+] as const;
 const PHONE_SIZES = "(min-width: 1120px) 470px, (min-width: 900px) 42vw, (min-width: 520px) 360px, 82vw";
 const STADIUM_SIZES = "(min-width: 1120px) 1140px, 94vw";
 const HERO_BG_SIZES = "(min-width: 900px) 520px, 92vw";
@@ -48,19 +53,16 @@ export function LandingSurface({
     <PublicSiteShell activePath="/" hasSession={hasSession} className="pl-lp--landing">
       <section id="top" className="pl-lp-wrap pl-clean-hero" aria-labelledby="pl-clean-title">
         <header className="pl-clean-hero-copy">
-          <p className="pl-clean-kicker">
-            <span className="pl-clean-kicker-dot" aria-hidden="true" />
-            <span>Análisis deportivo con IA</span>
-          </p>
+          <p className="pl-clean-kicker">Fútbol, NFL, NBA, NHL y MLB</p>
           <h1 id="pl-clean-title">¿Quién gana? <em>¿Cuánto paga?</em></h1>
           <p className="pl-clean-lede">
-            Probabilidades reales, lectura de Cortex IA y momio justo para cada partido antes de apostar.
+            Te decimos qué es lo más probable en cada partido y cuánto debería pagar. Tú lo comparas con el momio de tu casa.
           </p>
           <div className="pl-clean-actions">
             <a className="pl-lp-btn pl-lp-btn-primary" href={hasSession ? "/app" : "/signup"}>
               {hasSession ? "Ver la jornada" : "Probar 7 días gratis"} <span className="pl-lp-arr" aria-hidden="true">→</span>
             </a>
-            <a href="#hoy" className="pl-lp-btn pl-lp-btn-ghost">Ver análisis <span aria-hidden="true">↓</span></a>
+            <a href="#hoy" className="pl-lp-btn pl-lp-btn-ghost">Ver la jornada <span aria-hidden="true">↓</span></a>
           </div>
           <p className="pl-lp-fine">{!hasSession && "Sin tarjeta · "}Solo para mayores de 18 años</p>
         </header>
@@ -87,7 +89,6 @@ export function LandingSurface({
               alt=""
             />
           </div>
-          <div className="pl-clean-phones-grid" aria-hidden="true" />
           <picture className="pl-parallax-hero-phones">
             <source type="image/avif" srcSet="/landing/app-phones-520w.avif 520w, /landing/app-phones.avif 913w" sizes={PHONE_SIZES} />
             <img src="/landing/app-phones.webp" srcSet="/landing/app-phones-520w.webp 520w, /landing/app-phones.webp 913w" sizes={PHONE_SIZES}
@@ -127,14 +128,12 @@ export function LandingSurface({
               />
             </div>
             <div className="pl-parallax-layer pl-parallax-layer--copy">
-              <p className="pl-parallax-kicker">Del estadio a los números</p>
+              <p className="pl-parallax-kicker">Cómo se calcula</p>
               <p className="pl-parallax-title">
-                Cinco motores leyendo cada jornada antes del silbatazo.
+                {SPACETIME_METRICS_HEADLINE.historicalMatches} partidos detrás de cada pronóstico.
               </p>
               <ul className="pl-parallax-pills num">
-                <li>{SPACETIME_METRICS_HEADLINE.historicalMatches} partidos</li>
-                <li>{SPACETIME_METRICS_HEADLINE.variablesPerMatch} variables</li>
-                <li>5 motores propios</li>
+                <li>{SPACETIME_METRICS_HEADLINE.variablesPerMatch} variables por partido</li>
               </ul>
             </div>
           </div>
@@ -142,26 +141,27 @@ export function LandingSurface({
         <div className="pl-lp-wrap pl-clean-method-grid">
           <header className="pl-clean-heading">
             <h2 id="pl-clean-method">¿De dónde sale el pronóstico?</h2>
-            <p>PitchLab compara el rendimiento de los equipos en casa y de visita. Cortex IA explica qué pesa más en el partido, desde la forma reciente hasta las bajas confirmadas.</p>
+            <ol className="pl-clean-steps">
+              {METHOD_STEPS.map((step) => (
+                <li key={step.title}>
+                  <strong>{step.title}</strong>
+                  <span>{step.body}</span>
+                </li>
+              ))}
+            </ol>
             <dl className="pl-clean-metrics">
               <div><dt>Partidos históricos</dt><dd className="num">{SPACETIME_METRICS_HEADLINE.historicalMatches}</dd></div>
               <div><dt>Partidos de prueba</dt><dd className="num">{SPACETIME_METRICS_HEADLINE.holdoutTestMatches}</dd></div>
             </dl>
-            <p>Para medir la precisión usamos partidos que no formaron parte del entrenamiento.</p>
+            <p>Medimos la precisión con partidos que el modelo no vio al entrenar.</p>
             <a href="/resultados">Ver el historial de pronósticos <span aria-hidden="true">→</span></a>
           </header>
           <div className="pl-clean-engines">
-            <div className="pl-clean-engines-head">
-              <h3>Qué analiza cada motor</h3>
-              <span className="pl-clean-engines-count num">5 motores</span>
-            </div>
+            <h3>Qué analiza cada motor</h3>
             <dl>
               {SPACETIME_ENGINES.map((engine) => (
                 <div key={engine.key}>
-                  <dt>
-                    <span className="pl-clean-engine-mono" data-engine={engine.key} aria-hidden="true">{engine.mono}</span>
-                    <span>{engine.shortName}</span>
-                  </dt>
+                  <dt>{engine.shortName}</dt>
                   <dd>{engine.roleLabel}</dd>
                 </div>
               ))}

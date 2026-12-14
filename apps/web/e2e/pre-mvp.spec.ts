@@ -105,7 +105,7 @@ test.describe("PitchLab v4 Liquid Glass & Spacetime Suite E2E", () => {
     expect(elapsed).toBeLessThan(6000);
 
     await expect(page.locator("h1")).toHaveText("¿Quién gana? ¿Cuánto paga?");
-    await expect(page.locator("#top")).toContainText("Análisis deportivo con IA");
+    await expect(page.locator("#top")).toContainText("Fútbol, NFL, NBA, NHL y MLB");
     await expect(page.locator("#hoy .pl-clean-match h3")).toContainText(/favorito|empate/i);
     await expect(page.locator("#hoy #tu-momio")).toHaveValue("");
     await expect(page.locator("#hoy .pl-clean-quote strong")).toHaveText(/[+−]\d+\s*\/\s*\d+\.\d{2}/);
@@ -155,7 +155,7 @@ test.describe("PitchLab v4 Liquid Glass & Spacetime Suite E2E", () => {
 
     // Comparador interactivo «Tu momio» (#tu-momio)
     const oddsInput = page.locator("#tu-momio");
-    await page.getByRole("link", { name: "Ver análisis", exact: true }).click();
+    await page.getByRole("link", { name: "Ver la jornada", exact: true }).click();
     await expect(oddsInput).toBeInViewport();
     const oddsFeedback = page.locator("#tu-momio-res");
 
@@ -205,13 +205,20 @@ test.describe("PitchLab v4 Liquid Glass & Spacetime Suite E2E", () => {
     for (const [index, title] of [
       [1, "Selecciones compatibles"],
       [2, "Recordatorio de partido"],
-      [3, "Pronóstico registrado antes del partido"],
+      [3, "Pronósticos registrados antes del partido"],
     ] as const) {
       await features.nth(index).click();
       await expect(features.nth(index)).toHaveAttribute("aria-pressed", "true");
       await expect(page.getByRole("heading", { name: title })).toBeVisible();
       await expect(page.locator("#que-obtienes")).not.toContainText(/\bejemplo\b/i);
     }
+    // Bitácora: hasta 4 pronósticos calificados por fecha, aciertos y fallos, con enlace a /resultados.
+    const recordRows = page.locator("#que-obtienes .pl-clean-record-row");
+    expect(await recordRows.count()).toBeLessThanOrEqual(4);
+    if ((await recordRows.count()) > 0) {
+      await expect(recordRows.first().locator(".pl-clean-tag")).toHaveText(/Se cumplió|No se cumplió/);
+    }
+    await expect(page.locator('#que-obtienes a[href="/resultados"]')).toBeVisible();
     await features.nth(0).click();
     const markets = page.locator("#que-obtienes").getByRole("table");
     await expect(markets.getByRole("columnheader")).toHaveText(["Pronóstico", "Probabilidad", "Momio justo"]);

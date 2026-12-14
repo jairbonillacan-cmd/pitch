@@ -989,7 +989,7 @@ describe("PitchLab Spacetime Suite v3.0 & Liquid Glass Platform v4", () => {
       </PlatformProvider>,
     );
 
-    expect(landingAndMenuHtml.replace(/<[^>]+>/g, "")).toContain("Análisis deportivo con IA");
+    expect(landingAndMenuHtml.replace(/<[^>]+>/g, "")).toContain("Fútbol, NFL, NBA, NHL y MLB");
     expect(landingAndMenuHtml.replace(/<[^>]+>/g, "")).toContain("¿Quién gana? ¿Cuánto paga?");
     expect(landingAndMenuHtml).toContain("Compara tu momio");
     expect(landingAndMenuHtml).toContain("Tachyon");

@@ -169,6 +169,26 @@
         "--no-open"
       ],
       "port": 6116
+    },
+    {
+      "name": "web-7200",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": [
+        "--filter",
+        "@pitchlab/web",
+        "exec",
+        "next",
+        "dev",
+        "-H",
+        "127.0.0.1",
+        "--port",
+        "7200"
+      ],
+      "port": 7200,
+      "env": {
+        "BETTER_AUTH_URL": "http://localhost:7200",
+        "PITCHLAB_DIST_DIR": ".next-7200-dev"
+      }
     }
   ]
 }

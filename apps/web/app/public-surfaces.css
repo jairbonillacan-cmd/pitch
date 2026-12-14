@@ -2542,10 +2542,9 @@ html[data-theme="light"] .pl-stage.pl-lp.pl-lp--clean {
 .pl-clean-banner {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 0.88fr);
+  grid-template-columns: minmax(0, 1fr);
   align-items: center;
   gap: 32px;
-  min-height: 310px;
   overflow: hidden;
   padding: 46px;
   border-radius: 28px;
@@ -2574,18 +2573,6 @@ html[data-theme="light"] .pl-stage.pl-lp.pl-lp--clean {
 
 .pl-clean-banner .pl-lp-btn:focus-visible {
   outline-color: var(--pl-clean-banner-ink);
-}
-
-.pl-clean-banner-render {
-  display: grid;
-  justify-items: end;
-  align-self: end;
-  margin: -40px -65px -48px -5px;
-}
-
-.pl-clean-banner-render img {
-  width: 100%;
-  height: auto;
 }
 
 .pl-clean-footer {
@@ -2647,15 +2634,8 @@ html[data-theme="light"] .pl-stage.pl-lp.pl-lp--clean {
   }
 
   .pl-clean-banner {
-    grid-template-columns: minmax(0, 1fr);
-    padding: 27px 24px 0;
+    padding: 28px 24px;
     gap: 19px;
-  }
-
-  .pl-clean-banner-render {
-    width: min(100%, 480px);
-    justify-self: end;
-    margin: 0 -36px -17px 0;
   }
 
   .pl-clean-footer {
@@ -2718,7 +2698,6 @@ html[data-theme="light"] .pl-stage.pl-lp.pl-lp--clean {
       .pl-lp-pricing-compare-grid > article,
       .pl-clean-faq details,
       .pl-clean-banner-copy,
-      .pl-clean-banner-render,
       .pl-clean-footer-links > div,
       .pl-clean-footer-note
     ):not(:focus-within) {

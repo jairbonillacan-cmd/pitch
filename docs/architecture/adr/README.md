@@ -71,3 +71,4 @@
 | [ADR-065](ADR-065-estandar-de-movimiento-e-interaccion.md) | Estándar de movimiento: frecuencia, 3 curvas como tokens, duraciones, física, interrupción y movimiento reducido | Propuesta |
 | [ADR-066](ADR-066-modern-web-guidance-como-estandar-de-plataforma.md) | `modern-web-guidance` como estándar de plataforma: compatibilidad Baseline, diálogos nativos con `closedby`, `switch`, `AbortSignal.timeout` y `lib` ES2023 | Propuesta |
 | [ADR-067](ADR-067-proceso-de-revision-de-seguridad.md) | Proceso de revisión de seguridad con `security-audit` (modo guía / completo), PIN beta y CSP de rutas públicas | Propuesta |
+| [ADR-068](ADR-068-portada-movil-primero-parallax-css-y-bitacora-publica.md) | Portada móvil-primero con parallax solo en CSS (`view-timeline`) y bitácora pública de 4 pronósticos con aciertos y fallos | Aceptada |

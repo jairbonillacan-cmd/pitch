@@ -46,6 +46,7 @@ import {
   OnboardingSurfaceV4,
 } from "./public/AuthAndOnboardingSurfaces";
 import { LandingSurface } from "./public/LandingSurface";
+import { buildFinishedResultItems } from "./public/landing-builders";
 import {
   PricingSurface,
   PublicTipsterPickSurface,
@@ -109,6 +110,45 @@ export const PublicLandingEmpty = {
 
 export const PublicLandingEmptyLight = {
   ...PublicLandingEmpty,
+  globals: { theme: "light" },
+};
+
+/** Bitácora con un acierto y un fallo: ambos se muestran igual, en orden de fecha. */
+const MIXED_RECENT_RESULTS = buildFinishedResultItems(STORY_DATASET.games, 4).map((item, index) =>
+  index === 1
+    ? {
+        ...item,
+        hit: false,
+        scoreLabel: item.scoreLabel.replace(/(\d+)–(\d+)/, (_match, home: string, away: string) => `${away}–${home}`),
+      }
+    : item,
+);
+
+function openBitacoraTab({ canvasElement }: { canvasElement: HTMLElement }): void {
+  const tabs = canvasElement.querySelectorAll<HTMLButtonElement>("#que-obtienes [aria-pressed]");
+  tabs[3]?.click();
+  tabs[3]?.scrollIntoView({ block: "center" });
+}
+
+export const PublicLandingBitacora = {
+  globals: { theme: "dark" },
+  render: () => <LandingSurface dataset={STORY_DATASET} recentResults={MIXED_RECENT_RESULTS} />,
+  play: openBitacoraTab,
+};
+
+export const PublicLandingBitacoraLight = {
+  ...PublicLandingBitacora,
+  globals: { theme: "light" },
+};
+
+export const PublicLandingBitacoraVacia = {
+  globals: { theme: "dark" },
+  render: () => <LandingSurface dataset={STORY_DATASET} recentResults={[]} />,
+  play: openBitacoraTab,
+};
+
+export const PublicLandingBitacoraVaciaLight = {
+  ...PublicLandingBitacoraVacia,
   globals: { theme: "light" },
 };
 

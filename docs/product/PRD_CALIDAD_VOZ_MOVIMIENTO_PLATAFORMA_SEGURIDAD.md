@@ -1,9 +1,9 @@
 # PRD · Calidad de voz, movimiento, plataforma web y seguridad
 
-- **Estado:** Propuesto
-- **Fecha:** 2026-12-13
+- **Estado:** En curso (H1 hecho; revisión de estado del 2026-12-14 en §9)
+- **Fecha:** 2026-12-13 · **Revisión:** 2026-12-14
 - **Dueño:** Fundador (producto) · Ingeniería web
-- **Decisiones relacionadas:** `ADR-064` (voz sin slop), `ADR-065` (movimiento), `ADR-066` (estándar de plataforma web), `ADR-067` (revisión de seguridad)
+- **Decisiones relacionadas:** `ADR-064` (voz sin slop), `ADR-065` (movimiento), `ADR-066` (estándar de plataforma web), `ADR-067` (revisión de seguridad), `ADR-068` (portada)
 - **Fuentes:** `apps/web/PRODUCT.md`, `docs/design/DESIGN_SYSTEM.md` §7, `docs/design/UI_LIBRARIES.md` §1 y §5, `AGENTS.md`
 
 ## 1. Resumen
@@ -14,6 +14,7 @@ PitchLab promete «método visible» y una experiencia al nivel de una app nativ
 2. **Movimiento:** curvas y duraciones escritas a mano, animación en acciones de alta frecuencia y rebotes en un producto de datos.
 3. **Plataforma web:** diálogos y hojas que no usan el comportamiento nativo del navegador de forma uniforme, y patrones de JavaScript anteriores a las APIs actuales.
 4. **Seguridad:** dos controles que dependen de configuración de despliegue que el código no garantiza.
+5. **Portada (añadido el 2026-12-14):** la promesa «el historial es íntegro» solo se veía como un enlace y un único resultado.
 
 Este PRD define qué se corrige, cómo se mide y qué queda fuera. La limpieza de voz ya se hizo en el árbol de trabajo (~92 archivos). Este documento la formaliza y la protege con reglas automáticas.
 
@@ -34,7 +35,7 @@ Esto viola `FD-16` y la regla de voz de `DESIGN_SYSTEM.md` §7: dato primero, fr
 | # | Severidad | Categoría | Ubicación | Hallazgo |
 | --- | --- | --- | --- | --- |
 | M1 | Alta | Propósito y frecuencia | `apps/web/app/club-legacy.css:1161` | La paleta `Cmd/Ctrl+K` (`.pl-cmd-dialog`) hace un fundido de `180ms` en cada apertura. Es la acción más repetida del producto y debe abrir sin animación. |
-| M2 | Media | Cohesión y tokens | `globals.css`, `pitchlab-v4.css`, hojas por ruta | 7 curvas `cubic-bezier` distintas. `cubic-bezier(0.22, 1, 0.36, 1)` aparece 43 veces escrita a mano y el token `--ease-out` de `@pitchlab/tokens` vale `cubic-bezier(0.2, 0.8, 0.2, 1)`, distinto de `--pl-ease-reveal`. |
+| M2 | Media | Cohesión y tokens | `globals.css`, `pitchlab-v4.css`, hojas por ruta | 7 curvas `cubic-bezier` distintas (8 al recontar el 2026-12-14). `cubic-bezier(0.22, 1, 0.36, 1)` aparece 43 veces escrita a mano y el token `--ease-out` de `@pitchlab/tokens` vale `cubic-bezier(0.2, 0.8, 0.2, 1)`, distinto de `--pl-ease-reveal`. |
 | M3 | Media | Cohesión (personalidad) | `live.css:133`, `globals.css:1068`, `legacy-d1-storybook.css` (7) | 9 usos de la curva con rebote `cubic-bezier(0.34, 1.56, 0.64, 1)` en un producto de datos que debe sentirse preciso. |
 | M4 | Baja | Cohesión | `legacy-d1-storybook.css:1987`, `public-surfaces.css:3394` | Escalonado con `:nth-child` repetido a mano. |
 
@@ -46,7 +47,7 @@ Revisado y descartado:
 
 ### 2.3 Plataforma web (auditoría con `modern-web-guidance`)
 
-- **Diálogos:** el cierre al tocar fuera (`closedby="any"` más el respaldo por rectángulo para Safari) solo existe en `BetBuilderDrawer`, `PickEvidenceLabDrawer` y `PicksScreenerWidgets`. No está en `TopLayerModalDialog`, `MobileParlaySheet`, `LeagueCategorySheet`, `BadgeInfoTrigger`, `FeedbackSupportDialog`, `BadgePickerDialog`, `components/ui/dialog.tsx` ni `PublicNavBarClient`.
+- **Diálogos (resuelto antes del 2026-12-14, ver §9):** el cierre al tocar fuera (`closedby="any"` más el respaldo por rectángulo para Safari) solo existía en `BetBuilderDrawer`, `PickEvidenceLabDrawer` y `PicksScreenerWidgets`. No está en `TopLayerModalDialog`, `MobileParlaySheet`, `LeagueCategorySheet`, `BadgeInfoTrigger`, `FeedbackSupportDialog`, `BadgePickerDialog`, `components/ui/dialog.tsx` ni `PublicNavBarClient`.
 - **Interruptor:** `HomeFilterBar.tsx:1251` usa `role="switch"` sin el atributo nativo `switch` ni su polyfill condicional.
 - **Tiempo de espera de red:** `apps/web/src/server/cortex.ts:201` y `market-alerts-copilot.ts:251` usan `AbortController` más `setTimeout` donde basta `AbortSignal.timeout()`.
 - **Causa de errores:** `apps/web/src/server/blog.ts:322` relanza errores sin `cause`.
@@ -77,6 +78,7 @@ Ninguno de estos puntos es un hallazgo confirmado. Son hipótesis que dependen d
    - 0 curvas con rebote fuera de momentos de celebración.
 3. **Plataforma:** todo diálogo modal se abre con `showModal()`, se cierra al tocar fuera con `closedby="any"` más su respaldo, y anima la capa superior incluyendo `overlay` en la transición.
 4. **Seguridad:** cada riesgo que dependa del despliegue tiene un dueño y una verificación escrita antes del lanzamiento público.
+5. **Portada:** un visitante ve aciertos y fallos recientes sin crear cuenta, y la profundidad visual no cuesta JavaScript ni cuadros.
 
 ## 4. Fuera de alcance
 
@@ -118,13 +120,24 @@ Ninguno de estos puntos es un hallazgo confirmado. Son hipótesis que dependen d
 - **R4.2** Documentar en la guía de despliegue el valor obligatorio de `PITCHLAB_TRUSTED_PROXY` por proveedor.
 - **R4.3** CSP pública: evaluar hashes de scripts en línea (o SRI) para retirar `'unsafe-inline'` de `script-src` en rutas estáticas, sin perder `revalidate`.
 
+### R5 · Portada (`ADR-068`)
+
+- **R5.1** La pestaña «Bitácora» muestra hasta 4 pronósticos calificados, los más recientes por fecha, con aciertos y fallos, y enlaza a `/resultados`. Sin porcentaje de acierto en la portada.
+- **R5.2** El parallax de la portada es solo CSS (`view-timeline`), anima solo `transform`, y queda dentro de `prefers-reduced-motion: no-preference` y `@supports`.
+- **R5.3** `docs/design/GUIA_RECREACION_GPT.md` §3 describe los archivos reales de la portada.
+- **R5.5** Copy de la portada sin relleno: una promesa concreta en el hero, cada cifra una sola vez y un cierre que pide lo que hace su botón (`ADR-068` §4).
+- **R5.6** Movimiento de entrada en la carga, en el cambio de liga y pestaña, y al desplazar, solo con `opacity` y `transform`, dentro de `prefers-reduced-motion: no-preference` (`ADR-068` §5).
+- **R5.4** `--pl-landing-ease` de `landing.css` pasa a apuntar al token `--ease-out` cuando R2.2 esté hecho.
+
 ## 6. Métricas de éxito
 
 | Métrica | Hoy | Meta |
 | --- | --- | --- |
 | Términos prohibidos en el DOM de `/motores`, `/verificacion`, `/app/picks`, `/app/alertas`, `/app/props` | 0 (verificado el 2026-12-13) | 0, cubierto por lint |
-| Curvas `cubic-bezier` distintas en CSS de producción | 7 | ≤ 3 tokens |
-| Diálogos con cierre nativo al tocar fuera | 3 de 11 | 11 de 11 |
+| Curvas `cubic-bezier` distintas en CSS de producción | 8 (recontado el 2026-12-14) | ≤ 3 tokens |
+| Diálogos con cierre nativo al tocar fuera | 11 de 11 (era 3 de 11) | 11 de 11 ✓ |
+| Curvas con rebote en CSS de producción | 9 | 0 fuera de celebraciones |
+| Pronósticos calificados visibles en la portada sin cuenta | 4, aciertos y fallos (era 1) | ≥ 4 |
 | Hallazgos reales de `legacy-scan` (sin contar los bloqueados por `lib`) | 6 | 0 |
 | Riesgos de seguridad sin dueño ni verificación | 2 | 0 |
 
@@ -132,12 +145,39 @@ Ninguno de estos puntos es un hallazgo confirmado. Son hipótesis que dependen d
 
 1. **H1 (hecho, sin commit):** limpieza de voz en ~92 archivos y `publicEngineLabel`.
 2. **H2:** lint de voz (R1.2 y R1.3) y token de curvas (R2.2).
-3. **H3:** diálogos (R3.1), interruptor (R3.2), paleta sin animación (R2.1).
+3. **H3:** diálogos (R3.1, hecho), interruptor (R3.2), paleta sin animación (R2.1).
 4. **H4:** seguridad R4.1 y R4.2, antes del lanzamiento público.
 5. **H5:** CSP pública (R4.3) y `lib` ES2023 (R3.4).
+6. **H6 (hecho el 2026-12-14, sin commit):** portada R5.1–R5.3 y `ADR-068`.
 
 ## 8. Riesgos
 
 - **Pruebas E2E con texto fijo:** dependen del texto visible. Cada cambio de copy debe actualizar su prueba en el mismo commit (ya pasó con `pre-mvp.spec.ts` y `beta1-transfers-coupons.spec.ts`).
 - **Safari:** no soporta `closedby`, así que sin el respaldo por rectángulo el cierre al tocar fuera falla en iOS.
 - **CSP de rutas estáticas:** pasar a `nonce` en rutas públicas obligaría a renderizado dinámico y rompería `revalidate` (`ADR-051`). Por eso se evalúan hashes.
+
+## 9. Estado de los requisitos (revisión del 2026-12-14)
+
+Revisado contra el código de `main` (`5456c88b` más el árbol de trabajo). «Pendiente» quiere decir que el código todavía muestra el problema descrito.
+
+| Requisito | Estado | Evidencia |
+| --- | --- | --- |
+| R1.1 `publicEngineLabel()` | Hecho | `packages/ui/src/platform/engine-label.ts` |
+| R1.2 lint de `ECE`, `Brier`, `log-loss`, `Spacetime` | Pendiente | `no-forbidden-math-jargon` aún no incluye esos términos |
+| R1.3 sugerencia sin «Motor Spacetime» | Pendiente | Depende de R1.2 |
+| R1.4 «Desvío de calibración» y «Error promedio» | Hecho | `CalibrationCurveChart.tsx`, `PublicSiteSections.tsx`, `TechAndPricingSurfaces.tsx` |
+| R2.1 paleta sin fundido | Pendiente | `.pl-cmd-dialog` sigue con transición de apertura (`club-legacy.css:1154–1186`) |
+| R2.2 curvas en tokens | Pendiente | `--ease-out` vale `cubic-bezier(0.2, 0.8, 0.2, 1)`; 42 copias de `0.22, 1, 0.36, 1` |
+| R2.3 sin rebote | Pendiente | 9 usos de `cubic-bezier(0.34, 1.56, 0.64, 1)` |
+| R2.4 duraciones | Sin medir | Requiere auditoría con `improve-animations` |
+| R3.1 `closedby="any"` | Hecho | 11 de 11 diálogos, incluido `TopLayerModalDialog` con respaldo por rectángulo |
+| R3.2 interruptor nativo | Pendiente | `HomeFilterBar.tsx:1251` sigue con `role="switch"` |
+| R3.3 `AbortSignal.timeout()` y `cause` | Pendiente | `cortex.ts:201`, `market-alerts-copilot.ts:251`, `blog.ts` |
+| R3.4 `lib` ES2023 | Pendiente | `tsconfig.base.json` sigue en `ES2022` |
+| R4.1 tope global del PIN | Pendiente | `/api/beta/unlock` solo limita por IP |
+| R4.2 `PITCHLAB_TRUSTED_PROXY` en la guía de despliegue | Pendiente | Solo aparece en `ADR-057`, `ADR-067` y `SECURITY.md` |
+| R4.3 CSP sin `'unsafe-inline'` | Pendiente | `next.config.mjs:45–46` |
+| R5.1–R5.3, R5.5 y R5.6 portada | Hecho | `LandingCoreIslands.tsx`, `landing.css`, `pre-mvp.spec.ts`, stories `PublicLandingBitacora*` |
+| R5.4 token de curva en la portada | Pendiente | Depende de R2.2 |
+
+Siguiente paso recomendado: H2 (R1.2, R1.3 y R2.2), porque protege con lint lo que ya se limpió y desbloquea R5.4.

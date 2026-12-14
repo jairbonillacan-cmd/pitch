@@ -635,7 +635,7 @@ export function FeatureShowcaseIsland({
 }): React.JSX.Element {
   const [activeIndex, setActiveIndex] = useState(0);
   const stageId = useId();
-  const result = results[0];
+  const recentRecord = results.slice(0, 4);
   const liveParlay = parlayDemo.isExample
     ? buildLiveParlayFromHero(heroCard)
     : parlayDemo;
@@ -767,27 +767,36 @@ export function FeatureShowcaseIsland({
             {activeIndex === 3 ? (
               <div className="pl-clean-preview">
                 <div className="pl-clean-preview-head">
-                  <h3>Pronóstico registrado antes del partido</h3>
-                  {result ? (
-                    <span className={`pl-clean-tag ${result.hit ? "pl-clean-tag--ok" : "pl-clean-tag--miss"}`}>
-                      {result.hit ? "Se cumplió" : "No se cumplió"}
-                    </span>
-                  ) : null}
+                  <h3>Pronósticos registrados antes del partido</h3>
+                  {recentRecord.length > 0 ? <span className="pl-clean-tag">Por fecha</span> : null}
                 </div>
-                {result ? (
-                  <ul className="pl-clean-receipt-list">
-                    <li>
-                      <div className="pl-clean-preview-match">
-                        <PublicTeamBadge league={result.league} slug={result.home.slug} name={result.home.name} emblemSrc={result.home.emblemSrc} size={22} decorative />
-                        <PublicTeamBadge league={result.league} slug={result.away.slug} name={result.away.name} emblemSrc={result.away.emblemSrc} size={22} decorative />
-                        <strong>{result.pickLabel}</strong>
-                      </div>
-                      <span className="num">{formatPctOneDecimal(result.p)} · justo {result.fairAmerican}</span>
-                    </li>
-                    <li><strong>Marcador final</strong><span className="num">{result.scoreLabel}</span></li>
-                    <li><strong>Jornada</strong><span>{result.metaLabel}</span></li>
-                  </ul>
+                {recentRecord.length > 0 ? (
+                  <>
+                    <ul className="pl-clean-slip-list">
+                      {recentRecord.map((item) => (
+                        <li key={item.id} className="pl-clean-slip-row pl-clean-record-row">
+                          <div className="pl-clean-slip-main">
+                            <span className={`pl-clean-badge ${item.hit ? "pl-clean-badge--ok" : "pl-clean-badge--miss"}`} aria-hidden="true">
+                              {item.hit ? "✓" : "✕"}
+                            </span>
+                            <div>
+                              <strong>{item.pickLabel}</strong>
+                              <span className="num">{formatPctOneDecimal(item.p)} · justo {item.fairAmerican}</span>
+                              <span className="num">{item.scoreLabel} · {item.metaLabel}</span>
+                            </div>
+                          </div>
+                          <span className={`pl-clean-tag ${item.hit ? "pl-clean-tag--ok" : "pl-clean-tag--miss"}`}>
+                            {item.hit ? "Se cumplió" : "No se cumplió"}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                    <p className="pl-clean-preview-foot">Los más recientes, se hayan cumplido o no. Lo publicado antes del inicio no se edita.</p>
+                  </>
                 ) : <p className="pl-clean-empty-msg">Aún no hay resultados publicados para mostrar.</p>}
+                <a className="pl-clean-preview-link" href="/resultados">
+                  Ver todos los resultados <span aria-hidden="true">→</span>
+                </a>
               </div>
             ) : null}
           </div>
@@ -866,7 +875,7 @@ export function PricingCardIsland({
                 <span className="pl-lp-price-amount">0</span>
               </p>
               <p className="pl-lp-price-note">
-                Vista previa pública
+                {landing ? "Sin cuenta" : "Vista previa pública"}
               </p>
             </div>
             <ul className="pl-lp-features">
@@ -897,16 +906,18 @@ export function PricingCardIsland({
               ))}
             </ul>
             <a className="pl-lp-btn pl-lp-btn--full pl-lp-btn-ghost" href="#hoy">
-              {landing ? "Ver el pronóstico" : "Explorar comparador gratis"}
+              {landing ? "Ver la jornada" : "Explorar comparador gratis"}
             </a>
-            <p className="pl-lp-pricing-foot">
-              Sin cuenta ni tarjeta.
-            </p>
+            {landing ? null : (
+              <p className="pl-lp-pricing-foot">
+                Sin cuenta ni tarjeta.
+              </p>
+            )}
           </article>
           <article className="pl-lp-card pl-lp-pricing-card pl-lp-pricing-card--featured glass-lens glass-ring glass-ring--featured">
             <div className="pl-lp-pricing-plan-head">
               <h3 className="pl-lp-plan-name">{planTitle}</h3>
-              <span className="pl-lp-pill pl-lp-pill--brand">7 días gratis</span>
+              {landing ? null : <span className="pl-lp-pill pl-lp-pill--brand">7 días gratis</span>}
             </div>
             <div>
               <p className="pl-lp-price-figure num">

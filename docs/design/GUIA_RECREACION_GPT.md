@@ -29,20 +29,26 @@ En este orden, y sin saltarte ninguno:
 
 ## 3. Landing (`/`): ya construida, mantenla
 
-La landing «Pregunta un partido» está implementada y probada. Para cambiarla, edita estos archivos; no la reescribas desde cero.
+La portada móvil-primero con parallax en CSS está implementada y probada. Sus decisiones están en `ADR-068`. Para cambiarla, edita estos archivos; no la reescribas desde cero. La landing «Pregunta un partido» (`landing-v2.tsx`, planes Free/Pro/Elite) es histórica y ya no existe en el repo.
 
 | Pieza | Archivo |
 |---|---|
-| Componente y secciones | `packages/ui/src/landing/landing-v2.tsx` |
-| Snapshot → datos de la landing | `packages/ui/src/landing/data.ts` (`landingLeagueFromSnapshot`) |
-| Planes, precios y ligas (fuente única) | `packages/ui/src/landing/content.ts` |
-| Estilos (todo bajo `.lv`) | `apps/web/app/landing-v2.css` (capa `components`) |
-| Carga en el servidor | `apps/web/src/server/landing.ts` |
-| Ruta | `apps/web/app/page.tsx` |
-| Story | `PitchLab/Landing definitiva` (`packages/ui/src/landing/landing-v2.stories.tsx`) |
-| E2E | `apps/web/e2e/pre-mvp.spec.ts`, pruebas 1, 4 y 5 |
+| Composición de la página (servidor) | `packages/ui/src/platform/public/LandingSurface.tsx` |
+| Islas cliente: jornada, «Compara tu momio», herramientas (incluida la bitácora) y precio | `packages/ui/src/platform/public/LandingCoreIslands.tsx` |
+| Preguntas frecuentes | `packages/ui/src/platform/public/LandingFaqSection.tsx` |
+| Barra, cierre y pie | `packages/ui/src/platform/public/PublicSiteShell.tsx` |
+| Snapshot → datos de la portada | `packages/ui/src/platform/public/landing-builders.ts` |
+| Precio, motores, cifras del método y preguntas (fuente única) | `packages/ui/src/platform/spacetime-catalog.ts` (`MEMBERSHIP_SPEC`, `SPACETIME_ENGINES`, `SPACETIME_METRICS_HEADLINE`, `LANDING_FAQS`) |
+| Estilos y parallax (`@layer components`) | `apps/web/app/landing.css` y `apps/web/app/public-surfaces.css` |
+| Carga en el servidor | `apps/web/src/server/public-site-data.ts` (`loadLandingViewProps`) |
+| Ruta | `apps/web/app/page.tsx` (`revalidate = 300`) |
+| Imágenes | `apps/web/public/landing/*.webp` y `*.avif` |
+| Stories | `PitchLab v4 / Liquid Glass & Spacetime Suite` → `PublicLanding*` (`packages/ui/src/platform/platform-v4.stories.tsx`) |
+| E2E | `apps/web/e2e/pre-mvp.spec.ts` |
 
-Orden de secciones: barra (logo, enlaces, tema, Entrar, «Prueba 7 días») → hero con selector de liga (Astryx SegmentedControl deslizable) y riel de partidos → hoja de análisis (probabilidad grande, barra 1X2, leyenda seleccionable, Más de 2.5, Ambos anotan, marcador más probable, campo «Tu cuota» de HeroUI y factores) → «Cómo se lee» (3 filas) → «Historial íntegro» → ligas → planes (Free, Pro $199, Elite $399 MXN/mes, IVA incluido) → cierre con Radar → pie.
+Orden de secciones: barra (Partidos · Herramientas · Planes · Preguntas, tema, Entrar, «Probar 7 días») → hero «¿Quién gana? ¿Cuánto paga?» con render de la app → jornada (`#hoy`: selector de liga, partido real, forma L5, Cortex IA y «Compara tu momio») → herramientas (`#que-obtienes`: Análisis, Parlays, Avisos y Bitácora con los 4 últimos pronósticos calificados) → escena de motores con parallax (`#motores`) → planes (`#precio`) → preguntas (`#faq`) → cierre → pie.
+
+Reglas propias de la portada: el parallax es solo CSS (`view-timeline`), anima solo `transform` y vive dentro de `prefers-reduced-motion: no-preference` y `@supports`. La bitácora muestra aciertos y fallos en orden de fecha, sin porcentaje de acierto. Las entradas (carga del hero, cambio de liga o pestaña, aparición al desplazar) y la voz sin relleno están en `ADR-068` §4 y §5.
 
 ## 4. `/app`: Inicio implementado
 
