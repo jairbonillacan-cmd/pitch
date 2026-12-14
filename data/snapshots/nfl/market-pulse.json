@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "league": "nfl",
-  "observedAt": "2026-12-14T02:29:37.724Z",
+  "observedAt": "2026-12-14T03:43:36.832Z",
   "entries": [
     {
       "gameId": "nfl-2026-w14-atlanta-falcons-cleveland-browns",
@@ -223,16 +223,16 @@
       "gameId": "nfl-2026-w14-pittsburgh-steelers-jacksonville-jaguars",
       "source": "kalshi",
       "unit": "contracts",
-      "observedAt": "2026-12-14T02:29:37.724Z",
+      "observedAt": "2026-12-14T03:43:36.832Z",
       "outcomes": [
         {
           "side": "home",
-          "volume": 85138.49,
+          "volume": 96690.01,
           "price": 0.73
         },
         {
           "side": "away",
-          "volume": 681381.51,
+          "volume": 767753.53,
           "price": 0.28
         }
       ]

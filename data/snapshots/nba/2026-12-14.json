@@ -5,7 +5,7 @@
   "season": "nba-2026-27",
   "seasonLabel": "Temporada 2026-27",
   "periodLabel": "12 dic – 16 dic",
-  "updatedAt": "2026-12-14T02:21:15.852Z",
+  "updatedAt": "2026-12-14T03:42:44.342Z",
   "source": "bzzoiro",
   "provenance": "derived",
   "isDemo": false,
@@ -64,11 +64,11 @@
       "shortName": "Spurs",
       "code": "SAS",
       "logoUrl": "https://sports.bzzoiro.com/img/basketball/team/7/?bg=transparent",
-      "forPerGame": 116.15384615384616,
-      "againstPerGame": 106.26923076923077,
-      "gamesPlayed": 26,
-      "adjustedFor": 116.15384615384616,
-      "adjustedAgainst": 106.26923076923077
+      "forPerGame": 115.96296296296296,
+      "againstPerGame": 106.25925925925925,
+      "gamesPlayed": 27,
+      "adjustedFor": 115.96296296296296,
+      "adjustedAgainst": 106.25925925925925
     },
     "nba.oklahoma-city-thunder": {
       "teamId": "nba.oklahoma-city-thunder",
@@ -328,11 +328,11 @@
       "shortName": "Clippers",
       "code": "LAC",
       "logoUrl": "https://sports.bzzoiro.com/img/basketball/team/20/?bg=transparent",
-      "forPerGame": 109.47826086956522,
-      "againstPerGame": 115.43478260869566,
-      "gamesPlayed": 23,
-      "adjustedFor": 109.47826086956522,
-      "adjustedAgainst": 115.43478260869566
+      "forPerGame": 109.33333333333333,
+      "againstPerGame": 115.25,
+      "gamesPlayed": 24,
+      "adjustedFor": 109.33333333333333,
+      "adjustedAgainst": 115.25
     },
     "nba.sacramento-kings": {
       "teamId": "nba.sacramento-kings",
@@ -398,7 +398,7 @@
       "result": {
         "home": 136,
         "away": 103,
-        "observedAt": "2026-12-14T02:20:07.900Z",
+        "observedAt": "2026-12-14T03:41:32.601Z",
         "source": "bzzoiro"
       }
     },
@@ -428,7 +428,7 @@
       "result": {
         "home": 90,
         "away": 96,
-        "observedAt": "2026-12-14T02:20:07.900Z",
+        "observedAt": "2026-12-14T03:41:32.601Z",
         "source": "bzzoiro"
       }
     },
@@ -458,7 +458,7 @@
       "result": {
         "home": 100,
         "away": 118,
-        "observedAt": "2026-12-14T02:20:07.900Z",
+        "observedAt": "2026-12-14T03:41:32.601Z",
         "source": "bzzoiro"
       }
     },
@@ -488,7 +488,7 @@
       "result": {
         "home": 106,
         "away": 116,
-        "observedAt": "2026-12-14T02:20:07.900Z",
+        "observedAt": "2026-12-14T03:41:32.601Z",
         "source": "bzzoiro"
       }
     },
@@ -518,7 +518,7 @@
       "result": {
         "home": 104,
         "away": 98,
-        "observedAt": "2026-12-14T02:20:07.900Z",
+        "observedAt": "2026-12-14T03:41:32.601Z",
         "source": "bzzoiro"
       }
     },
@@ -548,7 +548,7 @@
       "result": {
         "home": 119,
         "away": 131,
-        "observedAt": "2026-12-14T02:20:07.900Z",
+        "observedAt": "2026-12-14T03:41:32.601Z",
         "source": "bzzoiro"
       }
     },
@@ -578,7 +578,7 @@
       "result": {
         "home": 123,
         "away": 137,
-        "observedAt": "2026-12-14T02:20:07.900Z",
+        "observedAt": "2026-12-14T03:41:32.601Z",
         "source": "bzzoiro"
       }
     },
@@ -608,7 +608,7 @@
       "result": {
         "home": 114,
         "away": 121,
-        "observedAt": "2026-12-14T02:20:07.900Z",
+        "observedAt": "2026-12-14T03:41:32.601Z",
         "source": "bzzoiro"
       }
     },
@@ -634,12 +634,11 @@
         "code": "BOS",
         "logoUrl": "https://sports.bzzoiro.com/img/basketball/team/3/?bg=transparent"
       },
-      "referee": "Sean Wright",
       "neutralSite": false,
       "result": {
         "home": 105,
         "away": 115,
-        "observedAt": "2026-12-14T02:20:07.900Z",
+        "observedAt": "2026-12-14T03:41:32.601Z",
         "source": "bzzoiro"
       }
     },
@@ -665,12 +664,11 @@
         "code": "TOR",
         "logoUrl": "https://sports.bzzoiro.com/img/basketball/team/12/?bg=transparent"
       },
-      "referee": "Mark Lindsay",
       "neutralSite": false,
       "result": {
         "home": 116,
         "away": 110,
-        "observedAt": "2026-12-14T02:20:07.900Z",
+        "observedAt": "2026-12-14T03:41:32.601Z",
         "source": "bzzoiro"
       }
     },
@@ -696,12 +694,11 @@
         "code": "DET",
         "logoUrl": "https://sports.bzzoiro.com/img/basketball/team/9/?bg=transparent"
       },
-      "referee": "Marat Kogut",
       "neutralSite": false,
       "result": {
         "home": 122,
         "away": 108,
-        "observedAt": "2026-12-14T02:20:07.900Z",
+        "observedAt": "2026-12-14T03:41:32.601Z",
         "source": "bzzoiro"
       }
     },
@@ -727,12 +724,11 @@
         "code": "HOU",
         "logoUrl": "https://sports.bzzoiro.com/img/basketball/team/14/?bg=transparent"
       },
-      "referee": "Dedric Taylor",
       "neutralSite": false,
       "result": {
         "home": 115,
         "away": 107,
-        "observedAt": "2026-12-14T02:20:07.900Z",
+        "observedAt": "2026-12-14T03:41:32.601Z",
         "source": "bzzoiro"
       }
     },
@@ -741,7 +737,7 @@
       "league": "nba",
       "season": "nba-2026-27",
       "startTime": "2026-12-14T00:00:00.000Z",
-      "status": "in_progress",
+      "status": "final",
       "home": {
         "id": "nba.san-antonio-spurs",
         "league": "nba",
@@ -758,7 +754,13 @@
         "code": "LAC",
         "logoUrl": "https://sports.bzzoiro.com/img/basketball/team/20/?bg=transparent"
       },
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 111,
+        "away": 106,
+        "observedAt": "2026-12-14T03:41:32.601Z",
+        "source": "bzzoiro"
+      }
     },
     {
       "id": "nba-2026-12-14-nop-sac",
@@ -1381,6 +1383,30 @@
         "shortName": "Bucks",
         "code": "MIL",
         "logoUrl": "https://sports.bzzoiro.com/img/basketball/team/28/?bg=transparent"
+      },
+      "neutralSite": false
+    },
+    {
+      "id": "nba-2026-12-17-lal-min",
+      "league": "nba",
+      "season": "nba-2026-27",
+      "startTime": "2026-12-17T02:30:00.000Z",
+      "status": "scheduled",
+      "home": {
+        "id": "nba.minnesota-timberwolves",
+        "league": "nba",
+        "name": "Minnesota Timberwolves",
+        "shortName": "Timberwolves",
+        "code": "MIN",
+        "logoUrl": "https://sports.bzzoiro.com/img/basketball/team/2/?bg=transparent"
+      },
+      "away": {
+        "id": "nba.los-angeles-lakers",
+        "league": "nba",
+        "name": "Los Angeles Lakers",
+        "shortName": "Lakers",
+        "code": "LAL",
+        "logoUrl": "https://sports.bzzoiro.com/img/basketball/team/13/?bg=transparent"
       },
       "neutralSite": false
     }
@@ -11335,6 +11361,259 @@
           "Se esperan 230.5 pts: 123.2 de Rockets y 107.3 de Bucks."
         ]
       }
+    },
+    "nba-2026-12-17-lal-min": {
+      "game": "nba-2026-12-17-lal-min",
+      "model": {
+        "id": "pitchlab-ratings-nba",
+        "version": "1.0.0",
+        "status": "candidate",
+        "label": "Modelo PitchLab · en validación"
+      },
+      "projection": {
+        "home": 113.24146905465204,
+        "away": 109.46866563569571,
+        "total": 222.71013469034776,
+        "margin": 3.772803418956329
+      },
+      "x12": [
+        0.6141743039575309,
+        0,
+        0.3858256960424691
+      ],
+      "probabilities": [
+        {
+          "market": "h2h",
+          "selection": "Timberwolves gana",
+          "p": 0.6141743039575309,
+          "fairOdds": 1.6282022767092976
+        },
+        {
+          "market": "h2h",
+          "selection": "Lakers gana",
+          "p": 0.3858256960424691,
+          "fairOdds": 2.5918439602579677
+        },
+        {
+          "market": "spreads",
+          "selection": "MIN cubre",
+          "line": -4.5,
+          "p": 0.47769545021526183,
+          "fairOdds": 2.093383974139537
+        },
+        {
+          "market": "spreads",
+          "selection": "LAL cubre",
+          "line": 4.5,
+          "p": 0.5223045497847382,
+          "fairOdds": 1.914591784452459
+        },
+        {
+          "market": "totals",
+          "selection": "Más",
+          "line": 222.5,
+          "p": 0.5045313670660132,
+          "fairOdds": 1.982037322704575
+        },
+        {
+          "market": "totals",
+          "selection": "Menos",
+          "line": 222.5,
+          "p": 0.4954686329339868,
+          "fairOdds": 2.0182912368808497
+        },
+        {
+          "market": "team_totals",
+          "selection": "MIN más de 113.5",
+          "line": 113.5,
+          "p": 0.492116123180532,
+          "fairOdds": 2.0320407174165105
+        },
+        {
+          "market": "team_totals",
+          "selection": "MIN menos de 113.5",
+          "line": 113.5,
+          "p": 0.507883876819468,
+          "fairOdds": 1.9689540181159544
+        },
+        {
+          "market": "team_totals",
+          "selection": "LAL más de 109.5",
+          "line": 109.5,
+          "p": 0.4990443986376768,
+          "fairOdds": 2.003829724829822
+        },
+        {
+          "market": "team_totals",
+          "selection": "LAL menos de 109.5",
+          "line": 109.5,
+          "p": 0.5009556013623232,
+          "fairOdds": 1.9961848860069655
+        }
+      ],
+      "marketGroups": [
+        {
+          "group": "Ganador",
+          "rows": [
+            {
+              "market": "h2h",
+              "selection": "home",
+              "label": "Timberwolves gana",
+              "p": 0.6141743039575309,
+              "fairOdds": 1.6282022767092976
+            },
+            {
+              "market": "h2h",
+              "selection": "away",
+              "label": "Lakers gana",
+              "p": 0.3858256960424691,
+              "fairOdds": 2.5918439602579677
+            }
+          ]
+        },
+        {
+          "group": "Spread MIN -4.5",
+          "rows": [
+            {
+              "market": "spreads",
+              "selection": "home",
+              "label": "MIN cubre",
+              "line": -4.5,
+              "p": 0.47769545021526183,
+              "fairOdds": 2.093383974139537
+            },
+            {
+              "market": "spreads",
+              "selection": "away",
+              "label": "LAL cubre",
+              "line": 4.5,
+              "p": 0.5223045497847382,
+              "fairOdds": 1.914591784452459
+            }
+          ]
+        },
+        {
+          "group": "Total 222.5",
+          "rows": [
+            {
+              "market": "totals",
+              "selection": "over",
+              "label": "Más",
+              "line": 222.5,
+              "p": 0.5045313670660132,
+              "fairOdds": 1.982037322704575
+            },
+            {
+              "market": "totals",
+              "selection": "under",
+              "label": "Menos",
+              "line": 222.5,
+              "p": 0.4954686329339868,
+              "fairOdds": 2.0182912368808497
+            }
+          ]
+        },
+        {
+          "group": "Puntos por equipo",
+          "rows": [
+            {
+              "market": "team_totals",
+              "selection": "home_over",
+              "label": "MIN más de 113.5",
+              "line": 113.5,
+              "p": 0.492116123180532,
+              "fairOdds": 2.0320407174165105
+            },
+            {
+              "market": "team_totals",
+              "selection": "home_under",
+              "label": "MIN menos de 113.5",
+              "line": 113.5,
+              "p": 0.507883876819468,
+              "fairOdds": 1.9689540181159544
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_over",
+              "label": "LAL más de 109.5",
+              "line": 109.5,
+              "p": 0.4990443986376768,
+              "fairOdds": 2.003829724829822
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_under",
+              "label": "LAL menos de 109.5",
+              "line": 109.5,
+              "p": 0.5009556013623232,
+              "fairOdds": 1.9961848860069655
+            }
+          ]
+        }
+      ],
+      "factors": [
+        {
+          "key": "home_projection",
+          "label": "Local",
+          "value": "113.2 pts proyectados",
+          "detail": "26 partidos esta temporada"
+        },
+        {
+          "key": "away_projection",
+          "label": "Visitante",
+          "value": "109.5 pts proyectados",
+          "detail": "24 partidos esta temporada"
+        },
+        {
+          "key": "rest",
+          "label": "Descanso",
+          "value": "MIN: 3 días de descanso",
+          "detail": "LAL: 5 días de descanso"
+        }
+      ],
+      "steps": [
+        "Sincronizando NBA · corte 14 dic 2026, 03:41",
+        "Ataque y defensa actualizados partido a partido (3011 partidos)",
+        "Localía y altitud incluidas",
+        "Proyección 113.2 – 109.5 · margen +3.8",
+        "Simulando escenarios de margen y total",
+        "10 mercados listos"
+      ],
+      "inputsAsOf": "2026-12-14T03:41:32.601Z",
+      "publishedAt": "2026-12-14T03:41:32.601Z",
+      "source": "bzzoiro",
+      "picks": [
+        {
+          "profile": "intermedia",
+          "market": "h2h",
+          "selection": "home",
+          "label": "Timberwolves gana",
+          "p": 0.6141743039575309,
+          "fairOdds": 1.6282022767092976
+        },
+        {
+          "profile": "arriesgada",
+          "market": "team_totals",
+          "selection": "home_under",
+          "label": "MIN menos de 113.5 puntos",
+          "line": 113.5,
+          "p": 0.507883876819468,
+          "fairOdds": 1.9689540181159544
+        }
+      ],
+      "confidence": {
+        "score": 52,
+        "level": "media",
+        "reasons": [
+          "Muestra suficiente"
+        ]
+      },
+      "insights": {
+        "why": [
+          "Timberwolves gana en 61 % de los escenarios, por 3.8 puntos en promedio.",
+          "Se esperan 222.7 pts: 113.2 de Timberwolves y 109.5 de Lakers."
+        ]
+      }
     }
   },
   "standings": [
@@ -11344,24 +11623,24 @@
       "shortName": "Spurs",
       "code": "SAS",
       "logoUrl": "https://sports.bzzoiro.com/img/basketball/team/7/?bg=transparent",
-      "played": 25,
-      "won": 20,
+      "played": 26,
+      "won": 21,
       "drawn": 0,
       "lost": 5,
-      "goalsFor": 2936,
-      "goalsAgainst": 2669,
-      "points": 40,
+      "goalsFor": 3047,
+      "goalsAgainst": 2775,
+      "points": 42,
       "conference": "Oeste",
       "division": "Suroeste",
-      "winPct": 0.8,
+      "winPct": 0.808,
       "gamesBehind": "-",
       "seed": 1,
       "form": [
+        "W",
+        "W",
+        "W",
         "L",
-        "W",
-        "W",
-        "W",
-        "L"
+        "W"
       ]
     },
     {
@@ -11380,7 +11659,7 @@
       "conference": "Oeste",
       "division": "Suroeste",
       "winPct": 0.76,
-      "gamesBehind": "1",
+      "gamesBehind": "1.5",
       "seed": 2,
       "form": [
         "W",
@@ -11406,7 +11685,7 @@
       "conference": "Oeste",
       "division": "Pacífico",
       "winPct": 0.75,
-      "gamesBehind": "1.5",
+      "gamesBehind": "2",
       "seed": 3,
       "form": [
         "W",
@@ -11432,7 +11711,7 @@
       "conference": "Oeste",
       "division": "Noroeste",
       "winPct": 0.731,
-      "gamesBehind": "1.5",
+      "gamesBehind": "2",
       "seed": 4,
       "form": [
         "W",
@@ -11536,7 +11815,7 @@
       "conference": "Oeste",
       "division": "Suroeste",
       "winPct": 0.654,
-      "gamesBehind": "3.5",
+      "gamesBehind": "4",
       "seed": 5,
       "form": [
         "L",
@@ -11614,7 +11893,7 @@
       "conference": "Oeste",
       "division": "Noroeste",
       "winPct": 0.6,
-      "gamesBehind": "5",
+      "gamesBehind": "5.5",
       "seed": 6,
       "form": [
         "L",
@@ -11640,7 +11919,7 @@
       "conference": "Oeste",
       "division": "Pacífico",
       "winPct": 0.583,
-      "gamesBehind": "5.5",
+      "gamesBehind": "6",
       "seed": 7,
       "form": [
         "W",
@@ -11666,7 +11945,7 @@
       "conference": "Oeste",
       "division": "Suroeste",
       "winPct": 0.565,
-      "gamesBehind": "6",
+      "gamesBehind": "6.5",
       "seed": 8,
       "form": [
         "W",
@@ -11692,7 +11971,7 @@
       "conference": "Oeste",
       "division": "Noroeste",
       "winPct": 0.565,
-      "gamesBehind": "6",
+      "gamesBehind": "6.5",
       "seed": 9,
       "form": [
         "L",
@@ -11770,7 +12049,7 @@
       "conference": "Oeste",
       "division": "Noroeste",
       "winPct": 0.52,
-      "gamesBehind": "7",
+      "gamesBehind": "7.5",
       "seed": 10,
       "form": [
         "W",
@@ -11822,7 +12101,7 @@
       "conference": "Oeste",
       "division": "Pacífico",
       "winPct": 0.417,
-      "gamesBehind": "9.5",
+      "gamesBehind": "10",
       "seed": 11,
       "form": [
         "L",
@@ -11978,7 +12257,7 @@
       "conference": "Oeste",
       "division": "Suroeste",
       "winPct": 0.28,
-      "gamesBehind": "13",
+      "gamesBehind": "13.5",
       "seed": 12,
       "form": [
         "L",
@@ -12004,7 +12283,7 @@
       "conference": "Oeste",
       "division": "Noroeste",
       "winPct": 0.269,
-      "gamesBehind": "13.5",
+      "gamesBehind": "14",
       "seed": 13,
       "form": [
         "W",
@@ -12046,21 +12325,21 @@
       "shortName": "Clippers",
       "code": "LAC",
       "logoUrl": "https://sports.bzzoiro.com/img/basketball/team/20/?bg=transparent",
-      "played": 23,
+      "played": 24,
       "won": 5,
       "drawn": 0,
-      "lost": 18,
-      "goalsFor": 2518,
-      "goalsAgainst": 2655,
+      "lost": 19,
+      "goalsFor": 2624,
+      "goalsAgainst": 2766,
       "points": 10,
       "conference": "Oeste",
       "division": "Pacífico",
-      "winPct": 0.217,
-      "gamesBehind": "14",
+      "winPct": 0.208,
+      "gamesBehind": "15",
       "seed": 14,
       "form": [
-        "L",
         "W",
+        "L",
         "L",
         "L",
         "L"
@@ -12108,7 +12387,7 @@
       "conference": "Oeste",
       "division": "Pacífico",
       "winPct": 0.13,
-      "gamesBehind": "16",
+      "gamesBehind": "16.5",
       "seed": 15,
       "form": [
         "L",
