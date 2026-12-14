@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "copa-oro",
   "seasonLabel": "2025",
-  "observedAt": "2026-12-14T01:24:34.419Z",
+  "observedAt": "2026-12-14T02:29:14.576Z",
   "teams": [
     {
       "teamId": "copa-oro.arabia-saudita",
@@ -25,7 +25,7 @@
           "winPct": 41.5
         }
       },
-      "updatedAt": "2026-12-14T01:24:34.419Z",
+      "updatedAt": "2026-12-14T02:29:14.576Z",
       "players": [
         {
           "id": "177897",
@@ -1119,7 +1119,7 @@
           "winPct": 47.2
         }
       },
-      "updatedAt": "2026-12-14T01:24:34.419Z",
+      "updatedAt": "2026-12-14T02:29:14.576Z",
       "players": [
         {
           "id": "273499",
@@ -2358,7 +2358,7 @@
           "winPct": 25
         }
       },
-      "updatedAt": "2026-12-14T01:24:34.419Z",
+      "updatedAt": "2026-12-14T02:29:14.576Z",
       "players": [
         {
           "id": "310827",
@@ -3511,7 +3511,7 @@
       "teamSlug": "curazao",
       "teamName": "Curazao",
       "coachName": null,
-      "updatedAt": "2026-12-14T01:24:34.419Z",
+      "updatedAt": "2026-12-14T02:29:14.576Z",
       "players": [
         {
           "id": "310925",
@@ -4452,7 +4452,7 @@
       "teamSlug": "el-salvador",
       "teamName": "El Salvador",
       "coachName": null,
-      "updatedAt": "2026-12-14T01:24:34.419Z",
+      "updatedAt": "2026-12-14T02:29:14.576Z",
       "players": [
         {
           "id": "71067",
@@ -5378,7 +5378,7 @@
           "winPct": 57.9
         }
       },
-      "updatedAt": "2026-12-14T01:24:34.419Z",
+      "updatedAt": "2026-12-14T02:29:14.576Z",
       "players": [
         {
           "id": "148356",
@@ -5445,7 +5445,7 @@
               "line": 0.5,
               "projectionMean": 1.06,
               "projectionSd": 0.65,
-              "p": 0.617,
+              "p": 0.616,
               "fairDecimal": 1.62,
               "fairAmerican": -161,
               "rationale": "3 goles y 2 asistencias en 5 apariciones (100 % de producción por partido)."
@@ -6688,7 +6688,7 @@
           "winPct": 80
         }
       },
-      "updatedAt": "2026-12-14T01:24:34.419Z",
+      "updatedAt": "2026-12-14T02:29:14.576Z",
       "players": [
         {
           "id": "214764",
@@ -7733,7 +7733,7 @@
       "teamSlug": "guatemala",
       "teamName": "Guatemala",
       "coachName": null,
-      "updatedAt": "2026-12-14T01:24:34.419Z",
+      "updatedAt": "2026-12-14T02:29:14.576Z",
       "players": [
         {
           "id": "241950",
@@ -8914,7 +8914,7 @@
           "winPct": 72.2
         }
       },
-      "updatedAt": "2026-12-14T01:24:34.419Z",
+      "updatedAt": "2026-12-14T02:29:14.576Z",
       "players": [
         {
           "id": "250241",
@@ -9984,7 +9984,7 @@
         "styleLabel": null,
         "careerRecord": null
       },
-      "updatedAt": "2026-12-14T01:24:34.419Z",
+      "updatedAt": "2026-12-14T02:29:14.576Z",
       "players": [
         {
           "id": "133852",
@@ -11111,7 +11111,7 @@
           "winPct": 50
         }
       },
-      "updatedAt": "2026-12-14T01:24:34.419Z",
+      "updatedAt": "2026-12-14T02:29:14.576Z",
       "players": [
         {
           "id": "192034",
@@ -12992,7 +12992,7 @@
           "winPct": 27.8
         }
       },
-      "updatedAt": "2026-12-14T01:24:34.419Z",
+      "updatedAt": "2026-12-14T02:29:14.576Z",
       "players": [
         {
           "id": "241627",
@@ -14284,7 +14284,7 @@
           "winPct": 44.7
         }
       },
-      "updatedAt": "2026-12-14T01:24:34.419Z",
+      "updatedAt": "2026-12-14T02:29:14.576Z",
       "players": [
         {
           "id": "195326",
@@ -14380,15 +14380,15 @@
           "name": "Tomás Rodríguez",
           "shortName": "T. Rodríguez",
           "jersey": "24",
-          "positionGroup": "MID",
-          "positionLabel": "Mediocampista",
-          "age": 24,
+          "positionGroup": "FWD",
+          "positionLabel": "Delantero",
+          "age": 27,
           "birthDate": "1999-03-09",
           "heightCm": 183,
           "weightKg": 74,
           "preferredFoot": "R",
-          "nationality": "Argentina",
-          "nationalityCode": "ARG",
+          "nationality": "Panamá",
+          "nationalityCode": "PAN",
           "photoKey": "pl-p:54044",
           "fallbackPhotoKey": "https://a.espncdn.com/i/headshots/soccer/players/full/288563.png",
           "stats": {
@@ -15063,55 +15063,20 @@
           ]
         },
         {
-          "id": "286667",
-          "slug": "jose-cordoba",
-          "name": "José Córdoba",
-          "shortName": "J. Córdoba",
-          "jersey": "3",
-          "positionGroup": "DEF",
-          "positionLabel": "Defensa",
-          "age": 25,
-          "birthDate": "2001-06-03",
-          "heightCm": 188,
-          "weightKg": 87,
-          "preferredFoot": "L",
-          "nationality": "Panamá",
-          "nationalityCode": "PAN",
-          "photoKey": "pl-p:6393",
-          "fallbackPhotoKey": "https://a.espncdn.com/i/headshots/soccer/players/full/286667.png",
-          "stats": {
-            "appearances": 3,
-            "subIns": 2,
-            "goals": 0,
-            "assists": 0,
-            "shots": 0,
-            "shotsOnTarget": 0,
-            "foulsCommitted": 2,
-            "foulsSuffered": 1,
-            "yellowCards": 1,
-            "redCards": 0,
-            "offsides": 0,
-            "saves": 0,
-            "shotsFaced": 0,
-            "goalsConceded": 2
-          },
-          "candidatePicks": []
-        },
-        {
           "id": "189775",
           "slug": "andres-andrade",
           "name": "Andrés Andrade",
           "shortName": "A. Andrade",
           "jersey": "16",
-          "positionGroup": "MID",
-          "positionLabel": "Mediocampista",
-          "age": 37,
+          "positionGroup": "DEF",
+          "positionLabel": "Defensa",
+          "age": 28,
           "birthDate": "1998-10-16",
-          "heightCm": 183,
-          "weightKg": 73,
+          "heightCm": 188,
+          "weightKg": 86,
           "preferredFoot": "L",
-          "nationality": "Colombia",
-          "nationalityCode": "COL",
+          "nationality": "Panamá",
+          "nationalityCode": "PAN",
           "photoKey": "pl-p:16746",
           "fallbackPhotoKey": "https://a.espncdn.com/i/headshots/soccer/players/full/189775.png",
           "stats": {
@@ -15145,6 +15110,41 @@
               "rationale": "2 remates totales en 3 partidos (0.67 p/p)."
             }
           ]
+        },
+        {
+          "id": "286667",
+          "slug": "jose-cordoba",
+          "name": "José Córdoba",
+          "shortName": "J. Córdoba",
+          "jersey": "3",
+          "positionGroup": "DEF",
+          "positionLabel": "Defensa",
+          "age": 25,
+          "birthDate": "2001-06-03",
+          "heightCm": 188,
+          "weightKg": 87,
+          "preferredFoot": "L",
+          "nationality": "Panamá",
+          "nationalityCode": "PAN",
+          "photoKey": "pl-p:6393",
+          "fallbackPhotoKey": "https://a.espncdn.com/i/headshots/soccer/players/full/286667.png",
+          "stats": {
+            "appearances": 3,
+            "subIns": 2,
+            "goals": 0,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 2,
+            "foulsSuffered": 1,
+            "yellowCards": 1,
+            "redCards": 0,
+            "offsides": 0,
+            "saves": 0,
+            "shotsFaced": 0,
+            "goalsConceded": 2
+          },
+          "candidatePicks": []
         },
         {
           "id": "303538",
@@ -15582,7 +15582,7 @@
           "winPct": 50
         }
       },
-      "updatedAt": "2026-12-14T01:24:34.419Z",
+      "updatedAt": "2026-12-14T02:29:14.576Z",
       "players": [
         {
           "id": "316446",
@@ -16711,7 +16711,7 @@
           "winPct": 58.8
         }
       },
-      "updatedAt": "2026-12-14T01:24:34.419Z",
+      "updatedAt": "2026-12-14T02:29:14.576Z",
       "players": [
         {
           "id": "199663",
@@ -16828,11 +16828,11 @@
               "marketLabel": "Tiros totales",
               "selectionLabel": "Más de 1.5 tiros",
               "line": 1.5,
-              "projectionMean": 1.56,
+              "projectionMean": 1.57,
               "projectionSd": 1.15,
-              "p": 0.522,
-              "fairDecimal": 1.92,
-              "fairAmerican": -109,
+              "p": 0.526,
+              "fairDecimal": 1.9,
+              "fairAmerican": -111,
               "rationale": "5 remates totales en 3 partidos (1.67 p/p)."
             }
           ]
@@ -17782,7 +17782,7 @@
       "teamSlug": "trinidad-y-tobago",
       "teamName": "Trinidad y Tobago",
       "coachName": null,
-      "updatedAt": "2026-12-14T01:24:34.419Z",
+      "updatedAt": "2026-12-14T02:29:14.576Z",
       "players": [
         {
           "id": "288797",

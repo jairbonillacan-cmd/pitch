@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "league": "liga-portugal",
-  "observedAt": "2026-12-14T01:16:57.485Z",
+  "observedAt": "2026-12-14T02:21:48.761Z",
   "source": "pitchlab-availability",
   "coverageStatus": "ok",
   "entries": [
@@ -12,7 +12,16 @@
       "status": "Baja",
       "detail": "Broken Ankle",
       "injuryType": "Broken Ankle",
-      "reportedAt": "2026-12-14T01:16:57.485Z"
+      "reportedAt": "2026-12-14T02:21:48.761Z"
+    },
+    {
+      "teamId": "liga-portugal.benfica",
+      "player": "Clément Lenglet",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Overload",
+      "injuryType": "Overload",
+      "reportedAt": "2026-12-14T02:21:48.761Z"
     },
     {
       "teamId": "liga-portugal.benfica",
@@ -21,7 +30,7 @@
       "status": "Baja",
       "detail": "Knee Injury",
       "injuryType": "Knee Injury",
-      "reportedAt": "2026-12-14T01:16:57.485Z"
+      "reportedAt": "2026-12-14T02:21:48.761Z"
     },
     {
       "teamId": "liga-portugal.benfica",
@@ -30,7 +39,7 @@
       "status": "Baja",
       "detail": "Leg Injury",
       "injuryType": "Leg Injury",
-      "reportedAt": "2026-12-14T01:16:57.485Z"
+      "reportedAt": "2026-12-14T02:21:48.761Z"
     },
     {
       "teamId": "liga-portugal.benfica",
@@ -39,7 +48,7 @@
       "status": "Baja",
       "detail": "Cruciate Ligament Injury",
       "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-12-14T01:16:57.485Z"
+      "reportedAt": "2026-12-14T02:21:48.761Z"
     },
     {
       "teamId": "liga-portugal.benfica",
@@ -48,7 +57,7 @@
       "status": "Baja",
       "detail": "yellow_card_accumulation_suspension",
       "injuryType": "yellow_card_accumulation_suspension",
-      "reportedAt": "2026-12-14T01:16:57.485Z"
+      "reportedAt": "2026-12-14T02:21:48.761Z"
     },
     {
       "teamId": "liga-portugal.porto",
@@ -57,7 +66,7 @@
       "status": "Baja",
       "detail": "Ankle Injury",
       "injuryType": "Ankle Injury",
-      "reportedAt": "2026-12-14T01:16:57.485Z"
+      "reportedAt": "2026-12-14T02:21:48.761Z"
     },
     {
       "teamId": "liga-portugal.sporting-braga",
@@ -66,7 +75,7 @@
       "status": "Baja",
       "detail": "red_card_suspension",
       "injuryType": "red_card_suspension",
-      "reportedAt": "2026-12-14T01:16:57.485Z"
+      "reportedAt": "2026-12-14T02:21:48.761Z"
     },
     {
       "teamId": "liga-portugal.sporting-braga",
@@ -75,7 +84,7 @@
       "status": "Baja",
       "detail": "Unknown",
       "injuryType": "Unknown",
-      "reportedAt": "2026-12-14T01:16:57.485Z"
+      "reportedAt": "2026-12-14T02:21:48.761Z"
     },
     {
       "teamId": "liga-portugal.rio-ave",
@@ -84,16 +93,7 @@
       "status": "Baja",
       "detail": "Unknown",
       "injuryType": "Unknown",
-      "reportedAt": "2026-12-14T01:16:57.485Z"
-    },
-    {
-      "teamId": "liga-portugal.casa-pia",
-      "player": "David Sousa",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "yellow_card_accumulation_suspension",
-      "injuryType": "yellow_card_accumulation_suspension",
-      "reportedAt": "2026-12-14T01:16:57.485Z"
+      "reportedAt": "2026-12-14T02:21:48.761Z"
     }
   ]
 }

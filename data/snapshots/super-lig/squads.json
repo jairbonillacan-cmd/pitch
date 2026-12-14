@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "super-lig",
   "seasonLabel": "2026/27",
-  "observedAt": "2026-12-14T01:16:57.485Z",
+  "observedAt": "2026-12-14T02:21:48.761Z",
   "teams": [
     {
       "teamId": "super-lig.alanyaspor",
@@ -10,7 +10,7 @@
       "teamName": "Alanyaspor",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-14T01:16:57.485Z",
+      "updatedAt": "2026-12-14T02:21:48.761Z",
       "players": [
         {
           "id": "super-lig.alanyaspor.arda-usluoglu",
@@ -1130,7 +1130,7 @@
       "teamName": "Amedspor",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-14T01:16:57.485Z",
+      "updatedAt": "2026-12-14T02:21:48.761Z",
       "players": [
         {
           "id": "super-lig.amedspor.alban-lafont",
@@ -2213,7 +2213,7 @@
       "teamName": "Başakşehir FK",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-14T01:16:57.485Z",
+      "updatedAt": "2026-12-14T02:21:48.761Z",
       "players": [
         {
           "id": "super-lig.basaksehir.abbosbek-fayzullaev",
@@ -2786,8 +2786,8 @@
           "nationality": "Poland",
           "nationalityCode": null,
           "photoKey": "pl-p:6652",
-          "availability": "available",
-          "injuryDetail": null,
+          "availability": "suspended",
+          "injuryDetail": "yellow_card_accumulation_suspension",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -6952,7 +6952,7 @@
       "teamName": "Erzurumspor FK",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-14T01:16:57.485Z",
+      "updatedAt": "2026-12-14T02:21:48.761Z",
       "players": [
         {
           "id": "super-lig.erzurumspor.almamy-traore",
@@ -9229,7 +9229,7 @@
       "teamName": "Fenerbahçe",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-14T01:16:57.485Z",
+      "updatedAt": "2026-12-14T02:21:48.761Z",
       "players": [
         {
           "id": "super-lig.fenerbahce.alaettin-ekici",
@@ -11580,7 +11580,7 @@
       "teamName": "Gaziantep FK",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-14T01:16:57.485Z",
+      "updatedAt": "2026-12-14T02:21:48.761Z",
       "players": [
         {
           "id": "super-lig.gaziantep.abakar-sylla",
@@ -15014,7 +15014,7 @@
       "teamName": "Kocaelispor",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-14T01:16:57.485Z",
+      "updatedAt": "2026-12-14T02:21:48.761Z",
       "players": [
         {
           "id": "super-lig.kocaelispor.anfernee-jamal-dijksteel",
@@ -15994,7 +15994,7 @@
           "nationality": "Türkiye",
           "nationalityCode": null,
           "photoKey": "pl-p:6568",
-          "availability": "suspended",
+          "availability": "available",
           "injuryDetail": "yellow_card_accumulation_suspension",
           "expectedReturn": null,
           "stats": {
@@ -16097,7 +16097,7 @@
       "teamName": "Konyaspor",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-14T01:16:57.485Z",
+      "updatedAt": "2026-12-14T02:21:48.761Z",
       "players": [
         {
           "id": "super-lig.konyaspor.adil-demirbag",
@@ -16226,8 +16226,8 @@
           "nationality": "Türkiye",
           "nationalityCode": null,
           "photoKey": "pl-p:6623",
-          "availability": "available",
-          "injuryDetail": null,
+          "availability": "suspended",
+          "injuryDetail": "red_card_suspension",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -16966,7 +16966,7 @@
           "nationality": "Türkiye",
           "nationalityCode": null,
           "photoKey": "pl-p:6491",
-          "availability": "suspended",
+          "availability": "available",
           "injuryDetail": "yellow_card_accumulation_suspension",
           "expectedReturn": null,
           "stats": {

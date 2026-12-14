@@ -5,7 +5,7 @@
   "season": "mls-2026",
   "seasonLabel": "2026",
   "periodLabel": "League phase",
-  "updatedAt": "2026-12-14T01:16:57.485Z",
+  "updatedAt": "2026-12-14T02:21:48.761Z",
   "source": "pitchlab-football-v2",
   "provenance": "derived",
   "isDemo": false,
@@ -371,7 +371,7 @@
       "result": {
         "home": 0,
         "away": 1,
-        "observedAt": "2026-12-14T01:16:57.485Z",
+        "observedAt": "2026-12-14T02:21:48.761Z",
         "source": "pitchlab-feed"
       }
     },
@@ -404,7 +404,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-14T01:16:57.485Z",
+        "observedAt": "2026-12-14T02:21:48.761Z",
         "source": "pitchlab-feed"
       }
     },
@@ -437,7 +437,7 @@
       "result": {
         "home": 3,
         "away": 2,
-        "observedAt": "2026-12-14T01:16:57.485Z",
+        "observedAt": "2026-12-14T02:21:48.761Z",
         "source": "pitchlab-feed"
       }
     },
@@ -470,7 +470,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-12-14T01:16:57.485Z",
+        "observedAt": "2026-12-14T02:21:48.761Z",
         "source": "pitchlab-feed"
       }
     },
@@ -503,7 +503,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-12-14T01:16:57.485Z",
+        "observedAt": "2026-12-14T02:21:48.761Z",
         "source": "pitchlab-feed"
       }
     },
@@ -536,7 +536,7 @@
       "result": {
         "home": 4,
         "away": 1,
-        "observedAt": "2026-12-14T01:16:57.485Z",
+        "observedAt": "2026-12-14T02:21:48.761Z",
         "source": "pitchlab-feed"
       }
     },
@@ -569,7 +569,7 @@
       "result": {
         "home": 2,
         "away": 2,
-        "observedAt": "2026-12-14T01:16:57.485Z",
+        "observedAt": "2026-12-14T02:21:48.761Z",
         "source": "pitchlab-feed"
       }
     },
@@ -602,7 +602,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-14T01:16:57.485Z",
+        "observedAt": "2026-12-14T02:21:48.761Z",
         "source": "pitchlab-feed"
       }
     },
@@ -635,7 +635,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-12-14T01:16:57.485Z",
+        "observedAt": "2026-12-14T02:21:48.761Z",
         "source": "pitchlab-feed"
       }
     },
@@ -668,7 +668,7 @@
       "result": {
         "home": 3,
         "away": 1,
-        "observedAt": "2026-12-14T01:16:57.485Z",
+        "observedAt": "2026-12-14T02:21:48.761Z",
         "source": "pitchlab-feed"
       }
     },
@@ -702,7 +702,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-14T01:16:57.485Z",
+        "observedAt": "2026-12-14T02:21:48.761Z",
         "source": "pitchlab-feed"
       }
     },
@@ -736,7 +736,7 @@
       "result": {
         "home": 3,
         "away": 1,
-        "observedAt": "2026-12-14T01:16:57.485Z",
+        "observedAt": "2026-12-14T02:21:48.761Z",
         "source": "pitchlab-feed"
       }
     },
@@ -770,7 +770,7 @@
       "result": {
         "home": 0,
         "away": 2,
-        "observedAt": "2026-12-14T01:16:57.485Z",
+        "observedAt": "2026-12-14T02:21:48.761Z",
         "source": "pitchlab-feed"
       }
     },
@@ -804,7 +804,7 @@
       "result": {
         "home": 4,
         "away": 2,
-        "observedAt": "2026-12-14T01:16:57.485Z",
+        "observedAt": "2026-12-14T02:21:48.761Z",
         "source": "pitchlab-feed"
       }
     },
@@ -838,7 +838,7 @@
       "result": {
         "home": 2,
         "away": 0,
-        "observedAt": "2026-12-14T01:16:57.485Z",
+        "observedAt": "2026-12-14T02:21:48.761Z",
         "source": "pitchlab-feed"
       }
     },
@@ -872,9 +872,35 @@
       "result": {
         "home": 2,
         "away": 0,
-        "observedAt": "2026-12-14T01:16:57.485Z",
+        "observedAt": "2026-12-14T02:21:48.761Z",
         "source": "pitchlab-feed"
       }
+    },
+    {
+      "id": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
+      "league": "mls",
+      "season": "mls-2026",
+      "round": "League phase",
+      "phase": "League phase",
+      "startTime": "2026-12-19T02:00:00.000Z",
+      "status": "scheduled",
+      "home": {
+        "id": "mls.vancouver-whitecaps",
+        "league": "mls",
+        "name": "Vancouver Whitecaps",
+        "shortName": "Vancouver Whitecaps",
+        "code": "VAN",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/278/?bg=transparent"
+      },
+      "away": {
+        "id": "mls.new-england-revolution",
+        "league": "mls",
+        "name": "New England Revolution",
+        "shortName": "New England Revolution",
+        "code": "NEW",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/285/?bg=transparent"
+      },
+      "neutralSite": false
     }
   ],
   "analyses": {
@@ -8179,6 +8205,472 @@
           "away": 0
         },
         "stageName": "Western conference finals"
+      }
+    },
+    "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc": {
+      "game": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
+      "model": {
+        "id": "pitchlab-statistical-mls",
+        "version": "2.0.0",
+        "status": "candidate",
+        "label": "Modelo PitchLab · en validación"
+      },
+      "projection": {
+        "home": 1.7251757506221246,
+        "away": 1.086951059134395,
+        "total": 2.8121268097565197,
+        "margin": 0.6382246914877296
+      },
+      "x12": [
+        0.523683575353083,
+        0.23681404852939175,
+        0.2395023761175255
+      ],
+      "probabilities": [
+        {
+          "market": "h2h",
+          "selection": "Vancouver Whitecaps gana",
+          "p": 0.523683575353083,
+          "fairOdds": 1.9095500547745277
+        },
+        {
+          "market": "h2h",
+          "selection": "Empate",
+          "p": 0.23681404852939175,
+          "fairOdds": 4.222722453376269
+        },
+        {
+          "market": "h2h",
+          "selection": "New England Revolution gana",
+          "p": 0.2395023761175255,
+          "fairOdds": 4.175323920416108
+        },
+        {
+          "market": "double_chance",
+          "selection": "Vancouver Whitecaps o empate",
+          "p": 0.7604976238824748,
+          "fairOdds": 1.3149285002296565
+        },
+        {
+          "market": "double_chance",
+          "selection": "New England Revolution o empate",
+          "p": 0.47631642464691726,
+          "fairOdds": 2.099444714175619
+        },
+        {
+          "market": "double_chance",
+          "selection": "Sin empate",
+          "p": 0.7631859514706085,
+          "fairOdds": 1.3102966558452322
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.7704147741929355,
+          "fairOdds": 1.298002106784065
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 2.5 goles",
+          "line": 2.5,
+          "p": 0.5334310415575743,
+          "fairOdds": 1.8746565574438323
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 2.5 goles",
+          "line": 2.5,
+          "p": 0.46656895844242574,
+          "fairOdds": 2.1433058970282937
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 3.5 goles",
+          "line": 3.5,
+          "p": 0.3107602687803015,
+          "fairOdds": 3.2179145806665876
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 3.5 goles",
+          "line": 3.5,
+          "p": 0.6892397312196985,
+          "fairOdds": 1.4508739915941455
+        },
+        {
+          "market": "btts",
+          "selection": "Sí",
+          "p": 0.5441286488986891,
+          "fairOdds": 1.8378006782476717
+        },
+        {
+          "market": "btts",
+          "selection": "No",
+          "p": 0.45587135110131094,
+          "fairOdds": 2.1936013254269278
+        },
+        {
+          "market": "team_totals",
+          "selection": "Vancouver Whitecaps más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.5145314313165421,
+          "fairOdds": 1.9435158653792628
+        },
+        {
+          "market": "team_totals",
+          "selection": "Vancouver Whitecaps menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.4854685686834579,
+          "fairOdds": 2.0598655907052845
+        },
+        {
+          "market": "team_totals",
+          "selection": "New England Revolution más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.29619000901977244,
+          "fairOdds": 3.3762111129590604
+        },
+        {
+          "market": "team_totals",
+          "selection": "New England Revolution menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.7038099909802276,
+          "fairOdds": 1.4208380284673927
+        },
+        {
+          "market": "correct_score",
+          "selection": "1–1",
+          "p": 0.11209240313922375,
+          "fairOdds": 8.921211179297812
+        },
+        {
+          "market": "correct_score",
+          "selection": "1–0",
+          "p": 0.10420702630257846,
+          "fairOdds": 9.596281896542866
+        },
+        {
+          "market": "correct_score",
+          "selection": "2–1",
+          "p": 0.09717542498731063,
+          "fairOdds": 10.29066762641462
+        }
+      ],
+      "marketGroups": [
+        {
+          "group": "Resultado",
+          "rows": [
+            {
+              "market": "h2h",
+              "selection": "home",
+              "label": "Vancouver Whitecaps gana",
+              "p": 0.523683575353083,
+              "fairOdds": 1.9095500547745277
+            },
+            {
+              "market": "h2h",
+              "selection": "draw",
+              "label": "Empate",
+              "p": 0.23681404852939175,
+              "fairOdds": 4.222722453376269
+            },
+            {
+              "market": "h2h",
+              "selection": "away",
+              "label": "New England Revolution gana",
+              "p": 0.2395023761175255,
+              "fairOdds": 4.175323920416108
+            }
+          ]
+        },
+        {
+          "group": "Doble oportunidad",
+          "rows": [
+            {
+              "market": "double_chance",
+              "selection": "1x",
+              "label": "Vancouver Whitecaps o empate",
+              "p": 0.7604976238824748,
+              "fairOdds": 1.3149285002296565
+            },
+            {
+              "market": "double_chance",
+              "selection": "x2",
+              "label": "New England Revolution o empate",
+              "p": 0.47631642464691726,
+              "fairOdds": 2.099444714175619
+            },
+            {
+              "market": "double_chance",
+              "selection": "12",
+              "label": "Sin empate",
+              "p": 0.7631859514706085,
+              "fairOdds": 1.3102966558452322
+            }
+          ]
+        },
+        {
+          "group": "Goles totales",
+          "rows": [
+            {
+              "market": "totals",
+              "selection": "over_1.5",
+              "label": "Más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.7704147741929355,
+              "fairOdds": 1.298002106784065
+            },
+            {
+              "market": "totals",
+              "selection": "over_2.5",
+              "label": "Más de 2.5 goles",
+              "line": 2.5,
+              "p": 0.5334310415575743,
+              "fairOdds": 1.8746565574438323
+            },
+            {
+              "market": "totals",
+              "selection": "under_2.5",
+              "label": "Menos de 2.5 goles",
+              "line": 2.5,
+              "p": 0.46656895844242574,
+              "fairOdds": 2.1433058970282937
+            },
+            {
+              "market": "totals",
+              "selection": "over_3.5",
+              "label": "Más de 3.5 goles",
+              "line": 3.5,
+              "p": 0.3107602687803015,
+              "fairOdds": 3.2179145806665876
+            },
+            {
+              "market": "totals",
+              "selection": "under_3.5",
+              "label": "Menos de 3.5 goles",
+              "line": 3.5,
+              "p": 0.6892397312196985,
+              "fairOdds": 1.4508739915941455
+            }
+          ]
+        },
+        {
+          "group": "Ambos anotan",
+          "rows": [
+            {
+              "market": "btts",
+              "selection": "yes",
+              "label": "Sí",
+              "p": 0.5441286488986891,
+              "fairOdds": 1.8378006782476717
+            },
+            {
+              "market": "btts",
+              "selection": "no",
+              "label": "No",
+              "p": 0.45587135110131094,
+              "fairOdds": 2.1936013254269278
+            }
+          ]
+        },
+        {
+          "group": "Goles por equipo (1.5)",
+          "rows": [
+            {
+              "market": "team_totals",
+              "selection": "home_over",
+              "label": "Vancouver Whitecaps más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.5145314313165421,
+              "fairOdds": 1.9435158653792628
+            },
+            {
+              "market": "team_totals",
+              "selection": "home_under",
+              "label": "Vancouver Whitecaps menos de 1.5 goles",
+              "line": 1.5,
+              "p": 0.4854685686834579,
+              "fairOdds": 2.0598655907052845
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_over",
+              "label": "New England Revolution más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.29619000901977244,
+              "fairOdds": 3.3762111129590604
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_under",
+              "label": "New England Revolution menos de 1.5 goles",
+              "line": 1.5,
+              "p": 0.7038099909802276,
+              "fairOdds": 1.4208380284673927
+            }
+          ]
+        },
+        {
+          "group": "Marcador exacto (más probables)",
+          "rows": [
+            {
+              "market": "correct_score",
+              "selection": "1-1",
+              "label": "1–1",
+              "p": 0.11209240313922375,
+              "fairOdds": 8.921211179297812
+            },
+            {
+              "market": "correct_score",
+              "selection": "1-0",
+              "label": "1–0",
+              "p": 0.10420702630257846,
+              "fairOdds": 9.596281896542866
+            },
+            {
+              "market": "correct_score",
+              "selection": "2-1",
+              "label": "2–1",
+              "p": 0.09717542498731063,
+              "fairOdds": 10.29066762641462
+            }
+          ]
+        }
+      ],
+      "mostLikelyScore": {
+        "home": 1,
+        "away": 1,
+        "p": 0.11209240313922375
+      },
+      "factors": [
+        {
+          "key": "home_attack",
+          "label": "Ataque local",
+          "value": "1.36 goles/partido",
+          "detail": "20 % más que la media · 24 partidos"
+        },
+        {
+          "key": "away_defense",
+          "label": "Defensa visitante",
+          "value": "1.13 concedidos/partido",
+          "detail": "17 % menos que la media · 25 partidos"
+        },
+        {
+          "key": "away_attack",
+          "label": "Ataque visitante",
+          "value": "1.09 goles/partido",
+          "detail": "4 % más que la media · ajustado por rival"
+        },
+        {
+          "key": "home_defense",
+          "label": "Defensa local",
+          "value": "1.04 concedidos/partido",
+          "detail": "24 % menos que la media · ajustado por rival"
+        },
+        {
+          "key": "home_advantage",
+          "label": "Localía",
+          "value": "×1.27",
+          "detail": "estimada de 318 partidos"
+        },
+        {
+          "key": "uncertainty",
+          "label": "Intervalo 90%",
+          "value": "goles 2.2–3.8",
+          "detail": "local 36%–67% · 318 partidos"
+        },
+        {
+          "key": "home_position",
+          "label": "Posición local",
+          "value": "4.º · 44 pts",
+          "detail": "de 30 equipos"
+        },
+        {
+          "key": "away_position",
+          "label": "Posición visitante",
+          "value": "3.º · 45 pts",
+          "detail": "de 30 equipos"
+        },
+        {
+          "key": "home_form",
+          "label": "Forma local",
+          "value": "G-G-G-G-G · 15 pts",
+          "detail": "11 goles a favor · 2 en contra"
+        },
+        {
+          "key": "away_form",
+          "label": "Forma visitante",
+          "value": "G-P-G-G-G · 12 pts",
+          "detail": "8 goles a favor · 3 en contra"
+        }
+      ],
+      "steps": [
+        "Sincronizando MLS · corte 14 dic 2026, 02:21",
+        "Fuerza ajustada por rival · VAN 1.20 / 0.76 · NEW 1.04 / 0.83",
+        "Ponderando 272.2 partidos por antigüedad y calidad del rival",
+        "Proyección de goles 1.73 – 1.09 · total 2.81",
+        "Simulando 121 marcadores con incertidumbre del ajuste",
+        "20 mercados listos · marcador proyectado 2–1"
+      ],
+      "inputsAsOf": "2026-12-14T02:21:48.761Z",
+      "publishedAt": "2026-12-14T02:21:48.761Z",
+      "source": "pitchlab-football-v2",
+      "picks": [
+        {
+          "profile": "conservadora",
+          "market": "totals",
+          "selection": "over_1.5",
+          "label": "Más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.7704147741929355,
+          "fairOdds": 1.298002106784065
+        },
+        {
+          "profile": "intermedia",
+          "market": "totals",
+          "selection": "under_3.5",
+          "label": "Menos de 3.5 goles",
+          "line": 3.5,
+          "p": 0.6892397312196985,
+          "fairOdds": 1.4508739915941455
+        },
+        {
+          "profile": "arriesgada",
+          "market": "team_totals",
+          "selection": "home_over",
+          "label": "Vancouver Whitecaps más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.5145314313165421,
+          "fairOdds": 1.9435158653792628
+        }
+      ],
+      "confidence": {
+        "score": 60,
+        "level": "media",
+        "reasons": [
+          "Muestra suficiente"
+        ]
+      },
+      "projectedScore": {
+        "home": 2,
+        "away": 1,
+        "p": 0.09717542498731063
+      },
+      "insights": {
+        "why": [
+          "Se esperan 2.8 goles: 1.7 de Vancouver Whitecaps y 1.1 de New England Revolution.",
+          "Vancouver Whitecaps concede 24 % menos que la media.",
+          "New England Revolution concede 17 % menos que la media."
+        ],
+        "restDays": {
+          "home": 6,
+          "away": 7
+        }
+      },
+      "picksAt": "2026-12-14T02:21:48.761Z",
+      "matchContext": {
+        "stageName": "League phase"
       }
     }
   },

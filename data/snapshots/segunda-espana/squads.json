@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "segunda-espana",
   "seasonLabel": "2026/27",
-  "observedAt": "2026-12-14T01:16:57.485Z",
+  "observedAt": "2026-12-14T02:21:48.761Z",
   "teams": [
     {
       "teamId": "segunda-espana.ad-ceuta",
@@ -2287,7 +2287,7 @@
       "teamName": "Burgos Club de Fútbol",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-14T01:16:57.485Z",
+      "updatedAt": "2026-12-14T02:21:48.761Z",
       "players": [
         {
           "id": "segunda-espana.burgos.alberto-dadie",
@@ -3082,7 +3082,7 @@
           "nationality": "Spain",
           "nationalityCode": null,
           "photoKey": "pl-p:1983",
-          "availability": "suspended",
+          "availability": "available",
           "injuryDetail": "yellow_card_accumulation_suspension",
           "expectedReturn": null,
           "stats": {
@@ -3193,8 +3193,8 @@
           "nationality": "Spain",
           "nationalityCode": null,
           "photoKey": "pl-p:30613",
-          "availability": "available",
-          "injuryDetail": null,
+          "availability": "injured",
+          "injuryDetail": "Muscle Injury",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -3333,7 +3333,7 @@
       "teamName": "Cádiz",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-14T01:16:57.485Z",
+      "updatedAt": "2026-12-14T02:21:48.761Z",
       "players": [
         {
           "id": "segunda-espana.cadiz.aimen-moueffek",
@@ -6841,7 +6841,7 @@
       "teamName": "CD Tenerife",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-14T01:16:57.485Z",
+      "updatedAt": "2026-12-14T02:21:48.761Z",
       "players": [
         {
           "id": "segunda-espana.tenerife.alassan-manjam",
@@ -7155,7 +7155,7 @@
           "nationality": "Spain",
           "nationalityCode": null,
           "photoKey": "pl-p:27046",
-          "availability": "suspended",
+          "availability": "available",
           "injuryDetail": "yellow_card_accumulation_suspension",
           "expectedReturn": null,
           "stats": {
@@ -7192,7 +7192,7 @@
           "nationality": "Spain",
           "nationalityCode": null,
           "photoKey": "pl-p:27019",
-          "availability": "suspended",
+          "availability": "available",
           "injuryDetail": "red_card_suspension",
           "expectedReturn": null,
           "stats": {
@@ -7599,7 +7599,7 @@
           "nationality": "Spain",
           "nationalityCode": null,
           "photoKey": "pl-p:27037",
-          "availability": "doubtful",
+          "availability": "available",
           "injuryDetail": "Muscle Injury",
           "expectedReturn": null,
           "stats": {
@@ -10349,7 +10349,7 @@
       "teamName": "Córdoba",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-14T01:16:57.485Z",
+      "updatedAt": "2026-12-14T02:21:48.761Z",
       "players": [
         {
           "id": "segunda-espana.cordoba.adilson",
@@ -10404,6 +10404,43 @@
           "nationality": "Spain",
           "nationalityCode": null,
           "photoKey": "pl-p:32377",
+          "availability": "available",
+          "injuryDetail": null,
+          "expectedReturn": null,
+          "stats": {
+            "appearances": 0,
+            "subIns": 0,
+            "goals": 0,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsSuffered": 0,
+            "yellowCards": 0,
+            "redCards": 0,
+            "offsides": 0,
+            "saves": 0,
+            "shotsFaced": 0,
+            "goalsConceded": 0
+          },
+          "candidatePicks": []
+        },
+        {
+          "id": "segunda-espana.cordoba.alejandro-arevalo",
+          "slug": "alejandro-arevalo",
+          "name": "Alejandro Arevalo",
+          "shortName": "A. Arevalo",
+          "jersey": "26",
+          "positionGroup": "GK",
+          "positionLabel": "Portero",
+          "age": 19,
+          "birthDate": "2007-11-22",
+          "heightCm": 184,
+          "weightKg": null,
+          "preferredFoot": "R",
+          "nationality": "Spain",
+          "nationalityCode": null,
+          "photoKey": "pl-p:27161",
           "availability": "available",
           "injuryDetail": null,
           "expectedReturn": null,
@@ -13487,7 +13524,7 @@
       "teamName": "Girona FC",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-14T01:16:57.485Z",
+      "updatedAt": "2026-12-14T02:21:48.761Z",
       "players": [
         {
           "id": "segunda-espana.girona.abdul-mumin",
@@ -14356,7 +14393,7 @@
           "nationality": "Ukraine",
           "nationalityCode": null,
           "photoKey": "pl-p:31152",
-          "availability": "suspended",
+          "availability": "available",
           "injuryDetail": "red_card_suspension",
           "expectedReturn": null,
           "stats": {
@@ -14644,7 +14681,7 @@
       "teamName": "Granada",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-14T01:16:57.485Z",
+      "updatedAt": "2026-12-14T02:21:48.761Z",
       "players": [
         {
           "id": "segunda-espana.granada.abdoul-kader-bamba",
@@ -15328,7 +15365,7 @@
           "nationality": "Spain",
           "nationalityCode": null,
           "photoKey": "pl-p:56251",
-          "availability": "injured",
+          "availability": "available",
           "injuryDetail": "national_team",
           "expectedReturn": null,
           "stats": {
@@ -15661,8 +15698,8 @@
           "nationality": "Spain",
           "nationalityCode": null,
           "photoKey": "pl-p:27883",
-          "availability": "available",
-          "injuryDetail": null,
+          "availability": "injured",
+          "injuryDetail": "Muscle Injury",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -20281,7 +20318,7 @@
       "teamName": "Real Valladolid",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-14T01:16:57.485Z",
+      "updatedAt": "2026-12-14T02:21:48.761Z",
       "players": [
         {
           "id": "segunda-espana.real-valladolid.adrian-arnu",
@@ -22595,7 +22632,7 @@
       "teamName": "UD Las Palmas",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-14T01:16:57.485Z",
+      "updatedAt": "2026-12-14T02:21:48.761Z",
       "players": [
         {
           "id": "segunda-espana.las-palmas.aboubacar-bassinga",
