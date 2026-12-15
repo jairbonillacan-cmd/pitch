@@ -14,6 +14,18 @@ import {
   type LeagueSquadsFile,
   type TeamSquadEntry,
 } from "@pitchlab/contracts";
+import type {
+  LeagueRefereeRankingItem as CanonicalLeagueRefereeRankingItem,
+  LeagueRefereeRankingResponse as CanonicalLeagueRefereeRankingResponse,
+  RefereeBookablePlayer,
+  RefereeCompetitionBreakdownItem as CanonicalRefereeCompetitionBreakdownItem,
+  RefereeLastMatchSummary as CanonicalRefereeLastMatchSummary,
+  RefereeNextAssignment as CanonicalRefereeNextAssignment,
+  RefereeOfficialPriorSummary,
+  RefereeProfilePayload as CanonicalRefereeProfilePayload,
+  RefereeProfileTier,
+  RefereeSearchHit as CanonicalRefereeSearchHit,
+} from "@pitchlab/contracts/client";
 import {
   clearSnapshotSidecarsCachesForTests,
   loadCachedLeagueSquads,
@@ -48,20 +60,7 @@ export const REFEREE_WINDOW_DIR = "referee-window";
 const DATED_SNAPSHOT_NAME = /^\d{4}-\d{2}-\d{2}\.json$/;
 const DIRECTORY_TTL_MS = 5 * 60 * 1000;
 
-export type RefereeProfileTier = "estricto" | "promedio" | "permisivo";
-
-export interface RefereeOfficialPriorSummary {
-  readonly source: "historial_verificado" | "base_competicion";
-  readonly historicalGames: number;
-  readonly yellowMultiplier: number;
-  readonly redMultiplier: number;
-  readonly foulsMultiplier: number;
-  readonly bookingPointsExpected: number | null;
-  readonly pRedCardOver05: number | null;
-  readonly pBookingPointsOver355: number | null;
-  readonly pBookingPointsOver455: number | null;
-  readonly pBookingPointsOver555: number | null;
-}
+export type { RefereeBookablePlayer, RefereeOfficialPriorSummary, RefereeProfileTier };
 
 export interface RefereeOfficialPriorLookup {
   readonly league: ProductLeague;
@@ -82,172 +81,13 @@ export interface RefereeOfficialPriorLookup {
   readonly pBookingPointsOver555: number | null;
 }
 
-export interface RefereeLastMatchSummary {
-  readonly matchSlug: string;
-  readonly league: ProductLeague;
-  readonly leagueLabel: string;
-  readonly dateIso: string;
-  readonly dateLabel: string;
-  readonly round: string | null;
-  readonly homeTeam: string;
-  readonly awayTeam: string;
-  readonly homeSlug: string;
-  readonly awaySlug: string;
-  readonly score: { readonly home: number; readonly away: number } | null;
-  readonly status: "NS" | "LIVE" | "FT";
-  readonly href: string;
-}
-
-export interface RefereeNextAssignment {
-  readonly matchSlug: string;
-  readonly league: ProductLeague;
-  readonly leagueLabel: string;
-  readonly kickoffUtc: string;
-  readonly dateLabel: string;
-  readonly round: string | null;
-  readonly venue: string | null;
-  readonly homeTeam: string;
-  readonly homeSlug: string;
-  readonly awayTeam: string;
-  readonly awaySlug: string;
-  readonly status: "NS" | "LIVE";
-  readonly href: string;
-}
-
-export interface LeagueRefereeRankingItem {
-  readonly slug: string;
-  readonly name: string;
-  readonly country: string | null;
-  readonly league: ProductLeague;
-  readonly leagueLabel: string;
-  readonly href: string;
-  readonly matches: number;
-  readonly sampleGamesObserved: number;
-  readonly avgYellow: number | null;
-  readonly ebYellow: number | null;
-  readonly avgRed: number | null;
-  readonly ebRed: number | null;
-  readonly avgPenalties: number | null;
-  readonly ebPenalties: number | null;
-  readonly avgFouls: number | null;
-  readonly avgGoals: number | null;
-  readonly leagueMeanYellow: number;
-  readonly leagueMeanRed: number;
-  readonly leagueMeanPenalties: number;
-  readonly tier: RefereeProfileTier;
-  readonly tierLabel: string;
-  readonly rigorPercentile: number;
-  readonly rank: number;
-  readonly totalInLeague: number;
-  readonly lastMatch: RefereeLastMatchSummary | null;
-  readonly nextAssignment: RefereeNextAssignment | null;
-  readonly officialPrior?: RefereeOfficialPriorSummary | null;
-}
-
-export interface LeagueRefereeRankingResponse {
-  readonly league: ProductLeague;
-  readonly leagueLabel: string;
-  readonly season: string;
-  readonly updatedAt: string;
-  readonly kappa: number;
-  readonly leagueMeanYellow: number;
-  readonly leagueMeanRed: number;
-  readonly leagueMeanPenalties: number;
-  readonly totalReferees: number;
-  readonly referees: readonly LeagueRefereeRankingItem[];
-}
-
-export interface RefereeCompetitionBreakdownItem {
-  readonly league: ProductLeague;
-  readonly leagueLabel: string;
-  readonly matchesObserved: number;
-  readonly sampleMatches: number;
-  readonly avgYellow: number | null;
-  readonly ebYellow: number | null;
-  readonly avgRed: number | null;
-  readonly ebRed: number | null;
-  readonly avgPenalties: number | null;
-  readonly ebPenalties: number | null;
-  readonly avgFouls: number | null;
-  readonly avgGoals: number | null;
-  readonly tier: RefereeProfileTier;
-  readonly tierLabel: string;
-  readonly rankInLeague: number | null;
-  readonly totalInLeague: number;
-}
-
-export interface RefereeBookablePlayer {
-  readonly id: string;
-  readonly slug: string;
-  readonly name: string;
-  readonly shortName: string;
-  readonly teamSlug: string;
-  readonly teamName: string;
-  readonly side: "home" | "away";
-  readonly positionGroup: "GK" | "DEF" | "MID" | "FWD";
-  readonly positionLabel: string;
-  readonly appearances: number;
-  readonly yellowCards: number;
-  readonly redCards: number;
-  readonly foulsCommitted: number;
-  readonly yellowsPerMatch: number;
-  readonly foulsPerMatch: number;
-  readonly disciplineScore: number;
-  readonly href: string;
-}
-
-export interface RefereeProfilePayload {
-  readonly slug: string;
-  readonly name: string;
-  readonly country: string | null;
-  readonly primaryLeague: ProductLeague;
-  readonly primaryLeagueLabel: string;
-  readonly href: string;
-  readonly kappa: number;
-  readonly matches: number;
-  readonly observedMatches: number;
-  readonly avgYellow: number | null;
-  readonly ebYellow: number | null;
-  readonly avgRed: number | null;
-  readonly ebRed: number | null;
-  readonly avgPenalties: number | null;
-  readonly ebPenalties: number | null;
-  readonly avgFouls: number | null;
-  readonly avgGoals: number | null;
-  readonly leagueMeanYellow: number;
-  readonly leagueMeanRed: number;
-  readonly leagueMeanPenalties: number;
-  readonly tier: RefereeProfileTier;
-  readonly tierLabel: string;
-  readonly rigorPercentile: number;
-  readonly rankInPrimaryLeague: number | null;
-  readonly totalInPrimaryLeague: number;
-  readonly recentMatches: readonly RefereeLastMatchSummary[];
-  readonly competitionBreakdown: readonly RefereeCompetitionBreakdownItem[];
-  readonly nextAssignment: RefereeNextAssignment | null;
-  readonly bookablePlayers: readonly RefereeBookablePlayer[];
-  readonly officialPrior?: RefereeOfficialPriorSummary | null;
-}
-
-export interface RefereeSearchHit {
-  readonly slug: string;
-  readonly name: string;
-  readonly country: string | null;
-  readonly league: ProductLeague;
-  readonly leagueLabel: string;
-  readonly competitions: readonly ProductLeague[];
-  readonly matches: number;
-  readonly avgYellow: number | null;
-  readonly ebYellow: number | null;
-  readonly avgRed: number | null;
-  readonly ebRed: number | null;
-  readonly avgPenalties: number | null;
-  readonly ebPenalties: number | null;
-  readonly tier: RefereeProfileTier;
-  readonly tierLabel: string;
-  readonly href: string;
-  readonly hasNextAssignment: boolean;
-}
+export type RefereeLastMatchSummary = CanonicalRefereeLastMatchSummary<ProductLeague>;
+export type RefereeNextAssignment = CanonicalRefereeNextAssignment<ProductLeague>;
+export type LeagueRefereeRankingItem = CanonicalLeagueRefereeRankingItem<ProductLeague>;
+export type LeagueRefereeRankingResponse = CanonicalLeagueRefereeRankingResponse<ProductLeague>;
+export type RefereeCompetitionBreakdownItem = CanonicalRefereeCompetitionBreakdownItem<ProductLeague>;
+export type RefereeProfilePayload = CanonicalRefereeProfilePayload<ProductLeague>;
+export type RefereeSearchHit = CanonicalRefereeSearchHit<ProductLeague>;
 
 interface RawRefereeStats {
   readonly country?: string;

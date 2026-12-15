@@ -1,8 +1,26 @@
 "use client";
 
 import React, { useCallback, useMemo, useState } from "react";
-import type { StandingFormToken } from "@pitchlab/contracts";
-import { isSafePublicLabel, type PlatformSport } from "@pitchlab/contracts/client";
+import {
+  isSafePublicLabel,
+  type AttackDefenseMetricScore,
+  type BracketConferenceSection as BracketConferenceSectionData,
+  type BracketFormat,
+  type BracketLegDetail as BracketLegDetailData,
+  type BracketMode,
+  type BracketRound as BracketRoundData,
+  type BracketTeamSlot as BracketTeamSlotData,
+  type BracketTie as BracketTieData,
+  type LeagueAttackDefenseTeamRow as LeagueAttackDefenseTeamData,
+  type LeagueKnockoutBracketPayload as LeagueKnockoutBracketData,
+  type LeagueStandingsSplitsPayload as LeagueStandingsSplitsData,
+  type StandingsSplitKey,
+  type StandingsSplitRow,
+  type StandingsZoneDef,
+  type StandingsZoneTone,
+  type TeamAttackDefenseBlock as TeamAttackDefenseData,
+  type TeamAttackDefenseMetricRow as TeamAttackDefenseMetricData,
+} from "@pitchlab/contracts/client";
 import {
   SofascoreCard,
   SofascoreEmptyState,
@@ -20,202 +38,25 @@ import { ensureLazyCss } from "../lazy-css-registry";
 
 ensureLazyCss("standings-brackets");
 
-export type StandingsSplitKey = "total" | "home" | "away";
-export type StandingsZoneTone = "ucl" | "uel" | "uecl" | "warn" | "rel";
-export type BracketMode = "active_knockout" | "projected_seeding";
-export type BracketFormat =
-  | "liga_mx_liguilla"
-  | "uefa_knockout"
-  | "conmebol_knockout"
-  | "nba_playoffs"
-  | "generic_knockout";
-
-export interface StandingsZoneDef {
-  readonly id: string;
-  readonly label: string;
-  readonly tone: StandingsZoneTone;
-  readonly startRank: number;
-  readonly endRank: number;
-  readonly scope: "league" | "conference";
-}
-
-export interface StandingsSplitRow {
-  readonly rank: number;
-  readonly teamId: string;
-  readonly teamSlug: string;
-  readonly name: string;
-  readonly shortName: string;
-  readonly code: string;
-  readonly teamHref: string;
-  readonly conference: string | null;
-  readonly division: string | null;
-  readonly played: number;
-  readonly won: number;
-  readonly drawn: number;
-  readonly lost: number;
-  readonly goalsFor: number;
-  readonly goalsAgainst: number;
-  readonly goalDiff: number;
-  readonly points: number;
-  readonly winPct: number | null;
-  readonly gamesBehind: string | null;
-  readonly seed: number | null;
-  readonly form: readonly StandingFormToken[];
-  readonly zoneId: string | null;
-  readonly zoneLabel: string | null;
-  readonly zoneTone: StandingsZoneTone | null;
-}
-
-export interface LeagueStandingsSplitsData {
-  readonly league: string;
-  readonly leagueLabel: string;
-  readonly sport: PlatformSport;
-  readonly season: string;
-  readonly roundLabel: string;
-  readonly updatedAt: string;
-  readonly hasRelegationZones: boolean;
-  readonly hasConferences: boolean;
-  readonly conferences: readonly string[];
-  readonly total: readonly StandingsSplitRow[];
-  readonly home: readonly StandingsSplitRow[];
-  readonly away: readonly StandingsSplitRow[];
-  readonly zones: readonly StandingsZoneDef[];
-}
-
-export interface AttackDefenseMetricScore {
-  readonly value: number | null;
-  readonly rank: number | null;
-  readonly leagueSize: number;
-  readonly lowerIsBetter: boolean;
-}
-
-export interface LeagueAttackDefenseTeamData {
-  readonly teamId: string;
-  readonly teamSlug: string;
-  readonly name: string;
-  readonly shortName: string;
-  readonly code: string;
-  readonly teamHref: string;
-  readonly played: number;
-  readonly attackRank: number;
-  readonly defenseRank: number;
-  readonly overallRank: number;
-  readonly goalsForPerGame: AttackDefenseMetricScore;
-  readonly expectedGoalsFor: AttackDefenseMetricScore;
-  readonly shotsPerGame: AttackDefenseMetricScore;
-  readonly shotsOnTargetPerGame: AttackDefenseMetricScore;
-  readonly goalsAgainstPerGame: AttackDefenseMetricScore;
-  readonly expectedGoalsAgainst: AttackDefenseMetricScore;
-  readonly cleanSheets: AttackDefenseMetricScore;
-  readonly cleanSheetPct: AttackDefenseMetricScore;
-}
-
-export interface TeamAttackDefenseMetricData {
-  readonly key: string;
-  readonly category: "attack" | "defense";
-  readonly label: string;
-  readonly valueA: number | null;
-  readonly valueB: number | null;
-  readonly leagueAverage: number | null;
-  readonly rankA: number | null;
-  readonly rankB: number | null;
-  readonly leagueSize: number;
-  readonly lowerIsBetter: boolean;
-  readonly digits: number;
-  readonly pct: boolean;
-}
-
-export interface TeamAttackDefenseData {
-  readonly league: string;
-  readonly leagueLabel: string;
-  readonly sport: PlatformSport;
-  readonly leagueSize: number;
-  readonly teamA: LeagueAttackDefenseTeamData;
-  readonly teamB: LeagueAttackDefenseTeamData | null;
-  readonly attackMetrics: readonly TeamAttackDefenseMetricData[];
-  readonly defenseMetrics: readonly TeamAttackDefenseMetricData[];
-  readonly metrics: readonly TeamAttackDefenseMetricData[];
-}
-
-export interface BracketTeamSlotData {
-  readonly teamId: string | null;
-  readonly teamSlug: string | null;
-  readonly name: string;
-  readonly shortName: string;
-  readonly code: string;
-  readonly seed: number | null;
-  readonly conference: string | null;
-  readonly gamesBehind: string | null;
-  readonly teamHref: string | null;
-  readonly placeholder: string | null;
-}
-
-export interface BracketLegDetailData {
-  readonly legNumber: number;
-  readonly matchSlug: string;
-  readonly dateIso: string;
-  readonly status: "NS" | "LIVE" | "FT";
-  readonly homeTeamSlug: string;
-  readonly awayTeamSlug: string;
-  readonly homeScore: number | null;
-  readonly awayScore: number | null;
-  readonly extraTimeScore: { readonly home: number; readonly away: number } | null;
-  readonly penaltyShootout: { readonly home: number; readonly away: number } | null;
-  readonly href: string;
-}
-
-export interface BracketTieData {
-  readonly id: string;
-  readonly roundKey: string;
-  readonly conference: string | null;
-  readonly slotIndex: number;
-  readonly teamA: BracketTeamSlotData;
-  readonly teamB: BracketTeamSlotData;
-  readonly aggregateA: number | null;
-  readonly aggregateB: number | null;
-  readonly penaltiesA: number | null;
-  readonly penaltiesB: number | null;
-  readonly seriesWinsA: number | null;
-  readonly seriesWinsB: number | null;
-  readonly bestOf: number | null;
-  readonly legs: readonly BracketLegDetailData[];
-  readonly status: "projected" | "scheduled" | "in_progress" | "decided";
-  readonly winnerSide: "A" | "B" | null;
-  readonly winnerTeamSlug: string | null;
-  readonly note: string | null;
-}
-
-export interface BracketRoundData {
-  readonly key: string;
-  readonly label: string;
-  readonly order: number;
-  readonly twoLegged: boolean;
-  readonly bestOf: number | null;
-  readonly ties: readonly BracketTieData[];
-}
-
-export interface BracketConferenceSectionData {
-  readonly conference: string;
-  readonly label: string;
-  readonly playIn: readonly BracketTieData[];
-  readonly rounds: readonly BracketRoundData[];
-}
-
-export interface LeagueKnockoutBracketData {
-  readonly league: string;
-  readonly leagueLabel: string;
-  readonly sport: PlatformSport;
-  readonly season: string;
-  readonly updatedAt: string;
-  readonly mode: BracketMode;
-  readonly format: BracketFormat;
-  readonly hasRelegationZones: boolean;
-  readonly rounds: readonly BracketRoundData[];
-  readonly conferences: readonly BracketConferenceSectionData[];
-  readonly finalsTie: BracketTieData | null;
-  readonly championSlug: string | null;
-  readonly championName: string | null;
-}
+export type {
+  AttackDefenseMetricScore,
+  BracketConferenceSectionData,
+  BracketFormat,
+  BracketLegDetailData,
+  BracketMode,
+  BracketRoundData,
+  BracketTeamSlotData,
+  BracketTieData,
+  LeagueAttackDefenseTeamData,
+  LeagueKnockoutBracketData,
+  LeagueStandingsSplitsData,
+  StandingsSplitKey,
+  StandingsSplitRow,
+  StandingsZoneDef,
+  StandingsZoneTone,
+  TeamAttackDefenseData,
+  TeamAttackDefenseMetricData,
+};
 
 export interface StandingsSplitsPanelProps {
   readonly standings: LeagueStandingsSplitsData;

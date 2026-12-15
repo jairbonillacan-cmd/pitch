@@ -3,9 +3,11 @@
 import React, { useCallback, useId, useMemo, useState } from "react";
 import {
   LEAGUE_REGIONS,
+  type CompareAttackDefensePayload as CanonicalCompareAttackDefensePayload,
   type LeagueId,
   type LeagueRegionKey,
   type PlatformSport,
+  type TeamAttackDefenseMetricRow as CompareAttackDefenseMetric,
 } from "@pitchlab/contracts/client";
 import {
   Button,
@@ -101,36 +103,8 @@ export interface TeamComparisonPayload {
   h2hMatches: CompareH2HMatchRow[];
 }
 
-export interface CompareAttackDefenseMetric {
-  readonly key: string;
-  readonly category: "attack" | "defense";
-  readonly label: string;
-  readonly valueA: number | null;
-  readonly valueB: number | null;
-  readonly leagueAverage: number | null;
-  readonly rankA: number | null;
-  readonly rankB: number | null;
-  readonly leagueSize: number;
-  readonly lowerIsBetter: boolean;
-  readonly digits: number;
-  readonly pct: boolean;
-}
-
-export interface CompareAttackDefensePayload {
-  readonly league: LeagueId;
-  readonly leagueLabel: string;
-  readonly leagueSize: number;
-  readonly teamASlug: string;
-  readonly teamBSlug: string;
-  readonly teamAAttackRank: number;
-  readonly teamADefenseRank: number;
-  readonly teamAOverallRank: number;
-  readonly teamBAttackRank: number;
-  readonly teamBDefenseRank: number;
-  readonly teamBOverallRank: number;
-  readonly attackMetrics: readonly CompareAttackDefenseMetric[];
-  readonly defenseMetrics: readonly CompareAttackDefenseMetric[];
-}
+export type { CompareAttackDefenseMetric };
+export type CompareAttackDefensePayload = CanonicalCompareAttackDefensePayload<LeagueId>;
 
 export interface ComparePlayerOption {
   ref: string;

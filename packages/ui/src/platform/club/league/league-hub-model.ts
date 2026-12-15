@@ -8,6 +8,12 @@ import {
   parseStrictFiniteNumber,
   type PlatformSport,
 } from "@pitchlab/contracts";
+import type {
+  LeagueAttackDefensePayload as LeagueAttackDefenseTableData,
+  LeagueKnockoutBracketPayload as LeagueKnockoutBracketData,
+  LeagueRefereeRankingResponse as LeagueRefereeRankingData,
+  LeagueStandingsSplitsPayload as LeagueStandingsSplitsData,
+} from "@pitchlab/contracts/client";
 import { isPreGameIntelUnlocked } from "../../access-guard";
 import { normalizeBookKey, resolvePreferredBookQuote } from "../../bookmakers";
 import { scrollNearestIntoView } from "../../components/scroll-helpers";
@@ -19,12 +25,6 @@ import type {
   ViewerRole,
 } from "../../types";
 import { shortDateLabel } from "../home/home-model";
-import type { LeagueRefereeRankingData } from "../RefereesClubView";
-import type {
-  LeagueAttackDefenseTeamData,
-  LeagueKnockoutBracketData,
-  LeagueStandingsSplitsData,
-} from "../StandingsBracketsSection";
 
 export type LeagueHubSectionKey =
   | "tabla"
@@ -122,15 +122,7 @@ export interface LeagueHubCapabilitiesData {
   readonly hasPlayerProps: boolean;
 }
 
-export interface LeagueAttackDefenseTableData {
-  readonly league: string;
-  readonly leagueLabel: string;
-  readonly sport: PlatformSport;
-  readonly season: string;
-  readonly updatedAt: string;
-  readonly leagueSize: number;
-  readonly teams: readonly LeagueAttackDefenseTeamData[];
-}
+export type { LeagueAttackDefenseTableData };
 
 export interface LeagueHubEnrichmentData {
   readonly league: string;

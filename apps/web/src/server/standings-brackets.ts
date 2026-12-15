@@ -16,6 +16,13 @@ import {
   type PlatformSport,
   type StandingFormToken,
 } from "@pitchlab/contracts";
+import type {
+  AttackDefenseMetricScore,
+  LeagueAttackDefensePayload as CanonicalLeagueAttackDefensePayload,
+  LeagueAttackDefenseTeamRow,
+  TeamAttackDefenseBlock as CanonicalTeamAttackDefenseBlock,
+  TeamAttackDefenseMetricRow,
+} from "@pitchlab/contracts/client";
 import {
   loadLeagueRefereeRanking,
   type LeagueRefereeRankingResponse,
@@ -72,70 +79,13 @@ export {
   type StandingsZoneTone,
 };
 
-export interface AttackDefenseMetricScore {
-  readonly value: number | null;
-  readonly rank: number | null;
-  readonly leagueSize: number;
-  readonly lowerIsBetter: boolean;
-}
-
-export interface LeagueAttackDefenseTeamRow {
-  readonly teamId: string;
-  readonly teamSlug: string;
-  readonly name: string;
-  readonly shortName: string;
-  readonly code: string;
-  readonly teamHref: string;
-  readonly played: number;
-  readonly attackRank: number;
-  readonly defenseRank: number;
-  readonly overallRank: number;
-  readonly goalsForPerGame: AttackDefenseMetricScore;
-  readonly expectedGoalsFor: AttackDefenseMetricScore;
-  readonly shotsPerGame: AttackDefenseMetricScore;
-  readonly shotsOnTargetPerGame: AttackDefenseMetricScore;
-  readonly goalsAgainstPerGame: AttackDefenseMetricScore;
-  readonly expectedGoalsAgainst: AttackDefenseMetricScore;
-  readonly cleanSheets: AttackDefenseMetricScore;
-  readonly cleanSheetPct: AttackDefenseMetricScore;
-}
-
-export interface LeagueAttackDefensePayload {
-  readonly league: ProductLeague;
-  readonly leagueLabel: string;
-  readonly sport: PlatformSport;
-  readonly season: string;
-  readonly updatedAt: string;
-  readonly leagueSize: number;
-  readonly teams: readonly LeagueAttackDefenseTeamRow[];
-}
-
-export interface TeamAttackDefenseMetricRow {
-  readonly key: string;
-  readonly category: "attack" | "defense";
-  readonly label: string;
-  readonly valueA: number | null;
-  readonly valueB: number | null;
-  readonly leagueAverage: number | null;
-  readonly rankA: number | null;
-  readonly rankB: number | null;
-  readonly leagueSize: number;
-  readonly lowerIsBetter: boolean;
-  readonly digits: number;
-  readonly pct: boolean;
-}
-
-export interface TeamAttackDefenseBlock {
-  readonly league: ProductLeague;
-  readonly leagueLabel: string;
-  readonly sport: PlatformSport;
-  readonly leagueSize: number;
-  readonly teamA: LeagueAttackDefenseTeamRow;
-  readonly teamB: LeagueAttackDefenseTeamRow | null;
-  readonly attackMetrics: readonly TeamAttackDefenseMetricRow[];
-  readonly defenseMetrics: readonly TeamAttackDefenseMetricRow[];
-  readonly metrics: readonly TeamAttackDefenseMetricRow[];
-}
+export type {
+  AttackDefenseMetricScore,
+  LeagueAttackDefenseTeamRow,
+  TeamAttackDefenseMetricRow,
+};
+export type LeagueAttackDefensePayload = CanonicalLeagueAttackDefensePayload<ProductLeague>;
+export type TeamAttackDefenseBlock = CanonicalTeamAttackDefenseBlock<ProductLeague>;
 
 export interface LeagueDefenseSummaryTeamRow {
   readonly teamSlug: string;
