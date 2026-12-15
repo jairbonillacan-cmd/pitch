@@ -1,31 +1,17 @@
-import { isNationalCompetition } from "@pitchlab/contracts";
+import {
+  isNationalCompetition,
+  type LeagueStandingsMeta,
+  type LeagueStandingsSplitMeta,
+  type LeagueStandingsZoneDef as StandingsZoneDef,
+  type StandingsZoneTone,
+} from "@pitchlab/contracts/client";
 
-export interface LeagueStandingsSplitMeta {
-  played: number;
-  won: number;
-  drawn: number;
-  lost: number;
-  goalsFor: number;
-  goalsAgainst: number;
-  points: number;
-  form: ReadonlyArray<"G" | "E" | "P">;
-}
-
-export interface LeagueStandingsMeta {
-  formBySlug: Readonly<Record<string, ReadonlyArray<"G" | "E" | "P">>>;
-  homeBySlug?: Readonly<Record<string, LeagueStandingsSplitMeta>>;
-  awayBySlug?: Readonly<Record<string, LeagueStandingsSplitMeta>>;
-}
-
-export type StandingsZoneTone = "ucl" | "uel" | "uecl" | "warn" | "rel";
-
-export interface StandingsZoneDef {
-  id: string;
-  label: string;
-  tone: StandingsZoneTone;
-  startRank: number;
-  endRank: number;
-}
+export type {
+  LeagueStandingsMeta,
+  LeagueStandingsSplitMeta,
+  StandingsZoneDef,
+  StandingsZoneTone,
+};
 
 export function resolveLeagueStandingsZones(
   league: string,
