@@ -1,52 +1,50 @@
 # ADR-067 · Proceso de revisión de seguridad con la skill `security-audit`
 
-- **Estado:** Propuesta
-- **Fecha:** 2026-12-13
-- **Complementa:** `ADR-050` (portabilidad), `ADR-057` (ciberseguridad nivel alto), `ADR-061` (cierre de `ADR-057`)
-- **PRD:** `docs/product/PRD_CALIDAD_VOZ_MOVIMIENTO_PLATAFORMA_SEGURIDAD.md` (R4)
+- **Estado:** Aceptada. El proceso rige desde su publicación. De las acciones, la única urgente es confirmar que el PIN beta está apagado en producción (P0.3 del PRD).
+- **Fecha:** 2026-12-13 · **Revisada:** 2026-12-14
+- **Complementa:** `ADR-050` (portabilidad), `ADR-057` (ciberseguridad), `ADR-061` (cierre de `ADR-057`)
+- **PRD:** `docs/product/PRD_CALIDAD_VOZ_MOVIMIENTO_PLATAFORMA_SEGURIDAD.md`
 
 ## Contexto
 
-`ADR-057` define los controles: `api-guards.ts`, límite de tasa en PostgreSQL, CSP con `nonce` y el trigger inmutable de `sealed_picks`. Lo que no define es cómo se revisan. Una revisión enfocada del 2026-12-13 con la skill `security-audit` (modo guía, solo lectura del código, sin ejecutar nada) produjo dos hipótesis que dependen de hechos fuera del repositorio:
+`ADR-057` define los controles de seguridad, pero no cómo se revisan. El 2026-12-13 se hizo una revisión enfocada, leyendo solo el código, de tres superficies. Salieron dos riesgos que dependen de la configuración del despliegue, no del código:
 
-- **S1 · PIN beta (`/api/beta/unlock`, `apps/web/src/server/beta-auth.ts`).**
-  - El PIN es de 4 dígitos (`/^\d{4}$/`, 10,000 combinaciones). Se compara por HMAC en tiempo constante, con límite de 5 intentos cada 15 minutos por IP.
-  - La IP sale de `trustedClientIp`: `xff-last` en producción, configurable con `PITCHLAB_TRUSTED_PROXY`.
-  - Si el proxy real no coincide con ese modo, la clave del límite se puede falsear. No hay tope global contra intentos distribuidos.
-  - Mitigaciones existentes:
-    - El PIN se apaga en producción cuando hay cuentas, salvo `PITCHLAB_ALLOW_BETA_PIN_IN_PROD=1`.
-    - La cookie se firma con una clave derivada del PIN, así que rotarlo invalida las sesiones.
-- **S2 · CSP de rutas públicas.**
-  - Las rutas fuera del `matcher` de `apps/web/middleware.ts` (`/`, `/resultados`, `/motores`, `/blog/*`, `/legal/*`, `/verificacion`) reciben la CSP de `next.config.mjs` con `script-src 'self' 'unsafe-inline'`.
-  - Las rutas del matcher usan `nonce` más `'strict-dynamic'`.
-  - No se encontró un punto de inyección.
-- **Revisado sin hallazgo:**
-  - El verificador de recibos (`VerificationSurface.tsx`) corre solo en el cliente, solo afecta al propio usuario y limita la profundidad de canonicalización (`MAX_CANONICAL_DEPTH = 32`).
-  - No usa `dangerouslySetInnerHTML`, `innerHTML` ni `eval`.
+- **S1 · PIN beta** (`/api/beta/unlock`).
+  - Son 4 dígitos, con 5 intentos cada 15 minutos por IP.
+  - Si la IP del cliente se lee mal detrás del proxy (`PITCHLAB_TRUSTED_PROXY`), un atacante puede cambiarla en cada intento. No hay un tope global.
+  - **Qué lo limita:** con cuentas activas, el código apaga el PIN en producción, salvo que `PITCHLAB_ALLOW_BETA_PIN_IN_PROD` valga `1` (`isBetaPinEnabled` en `beta-auth.ts`). El riesgo solo existe si esa variable está encendida.
+- **S2 · CSP de las páginas públicas.** Las rutas fuera del `matcher` del middleware (`/`, `/resultados`, `/motores`, `/blog`, `/legal`, `/verificacion`) permiten `script-src 'unsafe-inline'`. No se encontró ningún punto donde un atacante pueda inyectar un script. Es endurecimiento, no una vulnerabilidad.
+
+El verificador de recibos (`VerificationSurface.tsx`) se revisó sin hallazgos: corre solo en el navegador de quien lo usa y no inserta HTML.
 
 ## Decisión
 
-1. **Dos modos de revisión:**
-   - **Modo guía (por defecto):** revisión enfocada de una superficie que cambia (ruta API nueva, autenticación, pagos, cabeceras). Se hace en el mismo PR y no genera artefactos.
-   - **Modo completo:** antes de cada lanzamiento público y cuando el fundador lo pida explícitamente. Seis fases, `findings.json` validado y reportes fuera del repositorio (`~/security-audit-skill/pitchlab/run-<N>`).
-2. **Criterio de evidencia:**
-   - Un hallazgo confirmado necesita principal de menor confianza, control que se cruza, recurso afectado y resultado observable.
-   - Lo que depende del proxy, del proveedor o de la configuración de despliegue se registra como «necesita validación», sin severidad, con el dato faltante y un plan de verificación local.
-   - Nunca se prueba contra entornos desplegados (`ADR-050`).
-3. **Acciones para S1, antes del lanzamiento público:**
-   - Tope global por ventana en el *bucket* del PIN, además del tope por IP.
-   - PIN de 6 dígitos o más (`/^\d{6,}$/`).
-   - `PITCHLAB_TRUSTED_PROXY` documentado como obligatorio por proveedor en `docs/product/GUIA_CUENTAS_Y_DESPLIEGUE.md`, con `/api/health` reportando el modo activo sin revelar cabeceras.
-4. **Acción para S2:**
-   - Evaluar hashes SHA-256 de los scripts en línea (o SRI de Next) para retirar `'unsafe-inline'` de `script-src` en rutas estáticas, sin perder `revalidate` ni `Cache-Control` (`ADR-051`).
-   - Se descarta el `nonce` en esas rutas porque obliga a renderizado dinámico.
+1. **Dos modos de revisión.**
+   - **Guía**, por defecto: revisión enfocada en el mismo PR cuando cambia una ruta API, la autenticación, los pagos o las cabeceras. No genera reportes.
+   - **Completo:** antes de promover PitchLab fuera de la beta (fase 3 del MVP) y cuando el fundador lo pida. Los reportes se guardan fuera del repositorio.
+2. **Qué cuenta como hallazgo.** Hace falta un atacante concreto, un control que se salta, algo afectado y un resultado que se pueda observar. Lo que depende del despliegue se anota como «por validar», sin severidad. Las pruebas se hacen en local, nunca contra producción.
+3. **Acciones de S1, en orden:**
+   1. Confirmar en Vercel que `PITCHLAB_ALLOW_BETA_PIN_IN_PROD` no vale `1`. Es una revisión de un minuto, antes de la beta con cobro.
+   2. Si el PIN tiene que seguir encendido en algún entorno público: agregar un tope global de intentos y subir a 6 dígitos. Al cambiar a 6 dígitos se actualizan el valor de desarrollo `2026`, `AGENTS.md`, las E2E que escriben el PIN y las pruebas `ola1-security`, `ola3-security` y `ola7-security-regressions`.
+   3. Documentar el valor de `PITCHLAB_TRUSTED_PROXY` por proveedor en `docs/product/GUIA_CUENTAS_Y_DESPLIEGUE.md`.
+4. **Acción de S2:** evaluar hashes SHA-256 de los scripts en línea para quitar `'unsafe-inline'` de esas rutas. No se usa `nonce`, porque obligaría a renderizar en cada visita y se perdería el caché (`ADR-051`). Prioridad baja.
 
 ## Alternativas descartadas
 
-- **Auditoría completa en cada PR:** demasiado costosa. El modo guía cubre el cambio y el modo completo cubre el lanzamiento.
-- **Escáneres externos contra producción:** violan la regla de no probar entornos compartidos y no ven el código, que es donde está la evidencia.
+- **Auditoría completa en cada PR:** demasiado cara para un equipo de una persona.
+- **Escáneres contra producción:** prueban el entorno de los usuarios y no ven el código.
+
+## Cómo se comprueba
+
+| Acción | Prueba |
+| --- | --- |
+| PIN apagado en producción | Variable revisada en Vercel |
+| Tope global, si aplica | Prueba unitaria: intentos desde IP distintas agotan el tope y reciben `429` |
+| PIN de 6 dígitos, si aplica | Prueba unitaria: `1234` se rechaza por formato |
+| Proxy documentado | La guía de despliegue lista el valor por proveedor |
+| CSP pública | Nota con los scripts en línea de esas rutas y sus hashes |
 
 ## Consecuencias
 
-- Cada riesgo que dependa del despliegue tiene dueño y verificación escrita.
-- La skill `security-audit` (Cloudflare, instalada en `~/.claude/skills`) es la referencia de método para agentes y personas.
+- Cada riesgo que depende del despliegue tiene una persona responsable y una forma de comprobarlo.
+- Esta revisión no cubre pagos SPEI, canje de cupones ni sesiones. Entran en la auditoría completa antes de promover PitchLab fuera de la beta.

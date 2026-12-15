@@ -1,46 +1,54 @@
 # ADR-064 · Voz de producto sin slop y nombres públicos de motor
 
-- **Estado:** Aceptada (puntos 1–3 aplicados; ampliación de la regla del punto 4 pendiente, hito H2 del PRD)
-- **Fecha:** 2026-12-13
+- **Estado:** Aceptada. Aplicada en el texto. Falta la regla de lint (punto 5, prioridad P1.1 del PRD).
+- **Fecha:** 2026-12-13 · **Revisada:** 2026-12-14
 - **Complementa:** `ADR-054`, `ADR-058`, `ADR-060`, `ADR-061`
-- **PRD:** `docs/product/PRD_CALIDAD_VOZ_MOVIMIENTO_PLATAFORMA_SEGURIDAD.md` (R1)
+- **PRD:** `docs/product/PRD_CALIDAD_VOZ_MOVIMIENTO_PLATAFORMA_SEGURIDAD.md`
 
 ## Contexto
 
-`FD-16` permite nombrar en la interfaz solo los 5 motores propios (`Tachyon`, `Singularity`, `Minkowski`, `Geodesic`, `Cortex IA`), y `DESIGN_SYSTEM.md` §7 exige dato primero y frases cortas en es-MX. Una revisión del 2026-12-13 encontró que esas reglas no se aplicaban de forma automática:
+`FD-16` permite nombrar solo los 5 motores propios (`Tachyon`, `Singularity`, `Minkowski`, `Geodesic`, `Cortex IA`). `DESIGN_SYSTEM.md` §7 pide dato primero y frases cortas en español de México.
 
-- **Nombre interno visible:** «Spacetime» y la versión del motor (`engineName: "PitchLab Spacetime v6.0"`, `originType: "Spacetime Suite"`) se pintaban tal cual en tarjetas de picks, social y props.
-- **Jerga de estadística** en calibración y motores: «ECE», «Brier», «log-loss», «pp».
-- **Texto de relleno y duplicados:** «En vivo (En vivo)», promesas («dinero grande») y explicaciones de fórmula en lugar del dato.
-- **Una regla que sugiere el término prohibido:** `no-forbidden-math-jargon` en `scripts/lint-codebase.mjs` solo cubre `Fréchet-Hoeffding`, `Armador Inteligente Geodesic` y `Beta(a, b)`, y su propia sugerencia de reemplazo proponía «Motor Spacetime».
+Ninguna de las dos reglas se verificaba sola. En diciembre se encontraron en pantalla:
+
+- Nombres internos: «Spacetime», «v6.0», «Spacetime Suite».
+- Estadística: «ECE», «Brier», «log-loss», «pp».
+- Texto armado por el servidor con etiquetas de implementación: «acoplada», «Guardia >=», «Núcleo discreto», «multi-pierna».
+- Anglicismos de apuestas: «Steam», «push», «extra innings», «empty-net».
+
+La regla de lint que debía impedirlo (`no-forbidden-math-jargon`) solo detecta 3 términos, y su mensaje de ayuda sugería «Motor Spacetime».
 
 ## Decisión
 
-1. **Los datos conservan su nombre interno y la interfaz lo traduce.** `packages/ui/src/platform/engine-label.ts` expone `publicEngineLabel(raw)`:
-   - Mapea cualquier cadena que contenga `tachyon`, `singularity`, `minkowski`, `geodesic`, `cortex`, `nba`, `nhl` o `mlb` a su nombre público.
-   - Todo lo demás devuelve `DEFAULT_PUBLIC_ENGINE_LABEL = "Modelo PitchLab"`.
-   - Toda etiqueta de motor que llegue al DOM pasa por esta función. Ninguna vista lee `engineName` u `originType` directamente.
-2. **Vocabulario de calibración:**
-   - «ECE» se escribe «Desvío de calibración».
-   - «Brier» se escribe «Error promedio».
-   - «pp» se escribe «pts».
-   - `calibrationError` se publica como «< 2 pts».
-3. **Lista de términos prohibidos en texto visible:**
-   - Los de `FD-16`: proveedores y fórmulas crudas.
-   - `Spacetime`, `ECE`, `Brier`, `log-loss`, `Elo`, `Monte Carlo`, `Poisson` y `Dixon-Coles`.
-   - «pick seguro», y «gana» o «cobra» usados como recomendación.
-   - Las etiquetas de mercado del tipo «X gana» no cuentan: describen el mercado, no recomiendan.
-4. **Cumplimiento automático:**
-   - `no-forbidden-math-jargon` amplía su expresión a esa lista (solo en literales JSX y cadenas de UI, no en identificadores ni datos).
-   - Su sugerencia de reemplazo pasa a decir «nombre público del motor (`publicEngineLabel`)».
-   - `packages/ui/tests/sport-outlook.test.tsx` sigue siendo la prueba de referencia de la lista.
+1. **Los datos conservan su nombre interno y la interfaz lo traduce.** Toda etiqueta de motor que llega al DOM pasa por `publicEngineLabel()` (`packages/ui/src/platform/engine-label.ts`). Lo que no reconoce se muestra como «Modelo PitchLab».
+2. **Términos prohibidos en texto visible:**
+   - Proveedores y fórmulas, según `FD-16`.
+   - `Spacetime`, `ECE`, `Brier`, `log-loss`, `Elo`, `Monte Carlo`, `Poisson`, `Dixon-Coles`.
+   - «pick seguro», y «gana» o «cobra» como recomendación. «América gana» como nombre de mercado sí se permite.
+3. **El texto que arma el servidor también es interfaz.** Razones de picks, evidencia y narrativa de Cortex siguen las mismas reglas. Dato primero: «Más de 2.5 goles: 55 %.», no «La línea de 2.5 goles ubica el Más en 55 %».
+4. **Vocabulario:**
+
+   | No usar | Usar |
+   | --- | --- |
+   | ECE | Desvío de calibración |
+   | Brier | Error promedio |
+   | pp | pts |
+   | Steam | Caída fuerte |
+   | push | reembolso |
+   | extra innings | entradas extra |
+   | empty-net | portería vacía |
+   | H2H (en una frase) | cara a cara |
+   | Web Push, VAPID | notificaciones |
+
+   Se conservan los nombres de función del producto: Bet Builder, Bet Lab y Parlay. Los valores internos (`"steam"`, `sharp_steam`) no cambian.
+5. **Cumplimiento automático:** `no-forbidden-math-jargon` suma a su expresión `/\b(Spacetime|ECE|Brier|log-loss|Elo|Monte Carlo|Poisson|Dixon-Coles)\b|pick seguro/i`, solo sobre literales JSX y cadenas de interfaz. Su ayuda dice «usa `publicEngineLabel`».
 
 ## Alternativas descartadas
 
-- **Renombrar `engineName` y `originType` en datos y snapshots:** rompe fixtures inmutables (`ADR-061`, `ADR-063`) y la trazabilidad de `sealed_picks`.
-- **Revisión manual de copy en cada PR:** ya falló. La deuda se acumuló en ~92 archivos sin que ninguna prueba lo detectara.
+- **Renombrar `engineName` en datos y snapshots:** rompe fixtures inmutables (`ADR-061`, `ADR-063`) y la trazabilidad de `sealed_picks`.
+- **Revisar el texto a mano en cada PR:** ya falló una vez.
 
 ## Consecuencias
 
-- **Positivas:** la voz pública queda protegida por una regla con *ratchet* en `0` (`ADR-056`), los cambios de motor internos no se filtran a la UI y la calibración se lee sin conocimientos de estadística.
-- **Costo:** las pruebas E2E y unitarias que fijan texto visible se actualizan junto con el copy. Ya se actualizaron `atomic-kit`, `sofascore-primitives`, `roadmap-v3-components`, `spacetime-v5-ui`, `pre-mvp.spec.ts` y `beta1-transfers-coupons.spec.ts`.
+- Cambiar un motor por dentro ya no cambia lo que ve el usuario.
+- Las pruebas que fijan texto visible se actualizan en el mismo commit que el texto. No se hizo con `team-profile.spec.ts` (que esperaba «Tachyon v3.0») y el CI de `main` quedó en rojo. La limpieza se había validado con `vitest related`, que no corre Playwright. Desde entonces, antes de cada commit de texto se busca el texto viejo en `apps/web/e2e/`.

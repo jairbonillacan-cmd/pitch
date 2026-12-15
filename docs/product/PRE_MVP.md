@@ -1,5 +1,7 @@
 # Pre-MVP: vista para socios (landing + panel de partidos y análisis)
 
+> **Documento histórico.** El pre-MVP ya se publicó. El plan vigente está en `MVP_DEFINITION.md` (2026-12-14).
+
 > **Propósito:** poner algo real en pitchlab.mx **para que lo vean los socios** cuanto antes. Solo dos superficies: **landing** y **panel** (deporte → liga → partidos → análisis). No es el MVP ni una fase del producto. Es una vitrina construida sobre un subconjunto de la arquitectura definitiva, para no tirar nada después.
 > **Decisión del fundador (2026-11-08):** el pre-MVP tiene su propio plan (este documento) y **no reemplaza ni retrasa el plan robusto**, que sigue su curso (F3b → diseño → F4 → F5 → waves).
 > **Consumidores:** fundador, socios y el owner del pre-MVP.
