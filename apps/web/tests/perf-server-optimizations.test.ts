@@ -110,6 +110,7 @@ interface ExtendWireBody {
 describe("Frente A · Server, SSR y API performance optimizations", () => {
   afterEach(() => {
     vi.restoreAllMocks();
+    vi.unstubAllGlobals();
     setSnapshotsStampTtlMsForTests(null);
     resetRateLimitsForTests();
     resetScrapingVelocityForTests();
@@ -315,6 +316,9 @@ describe("Frente A · Server, SSR y API performance optimizations", () => {
     pendingResolvers.shift()?.();
     await new Promise<void>((resolve) => setTimeout(resolve, 20));
 
+    vi.stubGlobal("fetch", vi.fn(async () => {
+      throw new Error("sin red en prueba");
+    }));
     const readSpy = vi.spyOn(fs, "readFileSync");
     const firstNews = await loadLeagueNews("premier-league", false);
     const readsAfterFirst = readSpy.mock.calls.length;
