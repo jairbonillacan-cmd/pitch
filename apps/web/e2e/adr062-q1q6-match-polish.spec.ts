@@ -82,7 +82,14 @@ test.describe("ADR-062 · Pulido Q1–Q6, bordes nativos y paneles profundos", (
     const isMobile = testInfo.project.name === "mobile";
     await unlockMemberBeta(page);
     await page.goto("/app");
-    await expect(page.locator("[data-row-form-dashes]").first()).toBeVisible();
+    const rowSides = page.locator("[data-row-form-dashes], .pl-home-md-score");
+    await expect(rowSides.first()).toBeVisible();
+    const pendingSides = page.locator("[data-row-form-dashes], .pl-home-md-score.is-empty");
+    if ((await pendingSides.count()) > 0) {
+      await expect(page.locator("[data-row-form-dashes]").first()).toBeVisible();
+    } else {
+      await expect(page.locator("strong.pl-home-md-score").first()).toHaveText(/^\d+$/);
+    }
 
     if (!isMobile) {
       const detailPane = page.locator("[data-home-detail-pane]");
